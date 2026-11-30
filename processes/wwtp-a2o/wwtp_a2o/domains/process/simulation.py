@@ -8,6 +8,7 @@ from typing import Any
 
 from wwtp_a2o.domains.process.model import (
     REACTORS,
+    clarifier_solids,
     clarifier_solubles,
     connections,
     validate_inputs,
@@ -38,6 +39,7 @@ class Calculation:
     states: Any
     headers: list[list[str]]
     component_order: list[str]
+    clarifier_tss: list[float] | None = None
 
 
 class IntegrationStopped(RuntimeError):
@@ -189,6 +191,7 @@ def calculate(data: dict, reference: bool = False) -> Calculation:
         "executable": sys.executable,
         "verification": {
             "clarifier_solubles": clarifier_solubles(data),
+            "clarifier_solids": clarifier_solids(data),
             "whole_system_N_P_balance_with_accumulation_and_gas": "not_verified",
             "solver_method_and_tolerance_robustness": "not_verified",
             "initialization_robustness": "not_tested",
@@ -222,4 +225,7 @@ def calculate(data: dict, reference: bool = False) -> Calculation:
         states=sol.y.copy(),
         headers=headers,
         component_order=list(cmps.IDs),
+        clarifier_tss=(
+            units["C1"].layer_tss.tolist() if clarifier_solids(data) == "bsm1-layered" else None
+        ),
     )

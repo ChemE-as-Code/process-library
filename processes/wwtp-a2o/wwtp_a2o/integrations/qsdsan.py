@@ -5,8 +5,30 @@ import hashlib
 from pathlib import Path
 
 
+def _bind_metal_rates_to_current_state(model, components):
+    """Clear inactive metal rates in QSDsan 1.5.3's reused ASM2d rate array."""
+    kinetics = model.rate_function
+    evaluate = kinetics.function
+    hydroxide, phosphate = components.indices(("X_MeOH", "X_MeP"))
+    precipitation = model.index("precipitation")
+    redissolution = model.index("redissolution")
+
+    def state_local_rates(state, params):
+        rates = evaluate(state, params)
+        # The upstream function leaves these entries unchanged when the
+        # corresponding solid is absent, including during Jacobian probes.
+        if state[hydroxide] <= 0:
+            rates[precipitation] = 0.0
+        if state[phosphate] <= 0:
+            rates[redissolution] = 0.0
+        return rates
+
+    kinetics.function = state_local_rates
+
+
 def build_model(data, reactor_ids, upstream_reference=False):
     layered = data.get("clarifier_solubles") == "bsm1-layered"
+    layered_solids = data.get("clarifier_solids") == "bsm1-layered"
     if upstream_reference and layered:
         raise ValueError("The unmodified upstream reference requires mixed clarifier solubles")
     # Heavy third-party imports stay at the integration boundary.
@@ -56,7 +78,13 @@ def build_model(data, reactor_ids, upstream_reference=False):
         if layered:
             from wwtp_a2o.integrations.clarifier import use_layered_clarifier
 
-            system = use_layered_clarifier(system, reactor_ids, c1)
+            if layered_solids:
+                from wwtp_a2o.integrations.component_clarifier import LayeredComponentClarifier
+
+                _bind_metal_rates_to_current_state(u.O3.suspended_growth_model, u.O3.components)
+                system = use_layered_clarifier(system, reactor_ids, c1, LayeredComponentClarifier)
+            else:
+                system = use_layered_clarifier(system, reactor_ids, c1)
     u = system.flowsheet.unit
     # ChemE IDs map to the actual QSDsan stream objects.
     streams = {
@@ -88,6 +116,10 @@ def upstream_evidence(data, reference=False):
 
 def integrate(system, solver):
     """Keep the pre-refactor numerical settings and call order unchanged."""
+    options = {}
+    clarifier = system.flowsheet.unit.C1
+    if solver["method"] in ("BDF", "Radau") and hasattr(clarifier, "jacobian_pattern"):
+        options["jac_sparsity"] = clarifier.jacobian_pattern(system.units)
     system.simulate(
         state_reset_hook="reset_cache",
         t_span=(0, solver["days"]),
@@ -97,5 +129,6 @@ def integrate(system, solver):
         max_step=solver["max_step_days"],
         dense_output=True,
         timeout=solver.get("wall_limit_s", 180),
+        **options,
     )
     return system.scope.sol

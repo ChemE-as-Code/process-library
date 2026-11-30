@@ -44,8 +44,9 @@ In a separate copy of the example, add the top-level key
 The default `mixed` uses one dissolved concentration throughout the clarifier.
 The layered option tracks dissolved constituents in each of the configured layers
 (10 in the baseline geometry). Effluent uses the top layer and return and waste
-sludge use the bottom layer. The solids settling calculation is the same in both
-modes. Saved runs record the selected mode under `verification.clarifier_solubles`.
+sludge use the bottom layer. Both settings use bulk solids by default. Saved runs
+record the two settings under `verification.clarifier_solubles` and
+`verification.clarifier_solids`.
 
 In a separate dry-weather benchmark using the [released seven-reactor ASM2d
 example](https://github.com/wwtmodels/Activated-Sludge-Models/releases/tag/v1),
@@ -57,6 +58,21 @@ peaked 15 minutes early. The local benchmark used the released varying influent
 and evaluated the last seven days of the second dry-weather period. The standard
 commands above simulate the constant-influent teaching case. This comparison
 uses two simulations of the public benchmark scenario.
+
+### Track individual solids through the clarifier
+
+To calculate particulate transport and return-sludge composition by layer, set
+both `"clarifier_solubles": "bsm1-layered"` and
+`"clarifier_solids": "bsm1-layered"` in the same two input files. This retains the
+existing geometry, nonreactive clarifier and settling parameters. Each interlayer
+settling flux carries particles in the proportions of the layer it leaves. The
+effluent uses the top-layer composition and the return and waste streams use the
+bottom-layer composition. The design review takes TSS from the same component
+inventories. The default `"clarifier_solids": "bulk"` tracks total solids and
+uses the current clarifier inlet to estimate their composition.
+
+The released ASM2d rain scenario is a separate dynamic benchmark with varying
+influent, a distinct initialization protocol and a comparison against the public code.
 
 ## Inspect the output
 
