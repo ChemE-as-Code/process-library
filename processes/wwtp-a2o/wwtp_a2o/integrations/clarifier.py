@@ -73,7 +73,7 @@ class LayeredSolubleClarifier(FlatBottomCircularClarifier):
         self._ODE = layered_ode
 
 
-def use_layered_clarifier(system, reactor_ids, settings):
+def use_layered_clarifier(system, reactor_ids, settings, clarifier_type=LayeredSolubleClarifier):
     """Reuse the staged A2/O streams, clarifier settings and initial conditions."""
     units = system.flowsheet.unit
     previous = units.C1
@@ -89,7 +89,7 @@ def use_layered_clarifier(system, reactor_ids, settings):
         previous._was,
     ):
         auxiliary.registry.discard(auxiliary)
-    clarifier = LayeredSolubleClarifier("C1", inlet, outlets, **settings)
+    clarifier = clarifier_type("C1", inlet, outlets, **settings)
     if previous._solubles is not None:
         solubles = dict(zip(previous.components.IDs, previous._solubles, strict=True))
         clarifier.set_init_solubles(**solubles)

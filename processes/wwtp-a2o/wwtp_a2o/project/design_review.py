@@ -5,6 +5,7 @@ import math
 from hashlib import sha256
 from pathlib import Path
 
+from wwtp_a2o.domains.process.model import clarifier_solids
 from wwtp_a2o.project.artifacts import write_json
 
 ZONES = {
@@ -37,18 +38,25 @@ def design_snapshot(data, calculation, run_id):
         )
     clarifier = data["clarifier"]
     count = clarifier["N_layer"]
-    # The solver archive stores time in a separate array, but the header includes it.
-    headers = [field for field in calculation.headers if field != ["-", "t [d]"]]
-    states = calculation.states[:, -1]
-    layers = {}
-    if len(headers) == len(states):
-        layers = {
-            label: float(value)
-            for (unit, label), value in zip(headers, states, strict=True)
-            if unit == "C1"
-        }
-    profile = [layers.get(f"TSS{i + 1} [mg/L]") for i in range(count)]
-    complete = all(value is not None and math.isfinite(value) and value >= 0 for value in profile)
+    if clarifier_solids(data) == "bsm1-layered":
+        profile = calculation.clarifier_tss
+    else:
+        # The solver archive stores time in a separate array, but the header includes it.
+        headers = [field for field in calculation.headers if field != ["-", "t [d]"]]
+        states = calculation.states[:, -1]
+        layers = {}
+        if len(headers) == len(states):
+            layers = {
+                label: float(value)
+                for (unit, label), value in zip(headers, states, strict=True)
+                if unit == "C1"
+            }
+        profile = [layers.get(f"TSS{i + 1} [mg/L]") for i in range(count)]
+    complete = (
+        profile is not None
+        and len(profile) == count
+        and all(value is not None and math.isfinite(value) and value >= 0 for value in profile)
+    )
     return {
         "case": data["case_id"],
         "run_id": run_id,

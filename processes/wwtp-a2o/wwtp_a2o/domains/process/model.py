@@ -18,8 +18,18 @@ def clarifier_solubles(data):
     return mode
 
 
+def clarifier_solids(data):
+    mode = data.get("clarifier_solids", "bulk")
+    if mode not in ("bulk", "bsm1-layered"):
+        raise ValueError("clarifier_solids must be bulk or bsm1-layered")
+    if mode == "bsm1-layered" and clarifier_solubles(data) != "bsm1-layered":
+        raise ValueError("Layered clarifier_solids requires bsm1-layered clarifier_solubles")
+    return mode
+
+
 def validate_inputs(data):
     clarifier_solubles(data)
+    clarifier_solids(data)
 
     def positive(value, name, zero=False):
         if not isinstance(value, (int, float)) or not math.isfinite(value):
