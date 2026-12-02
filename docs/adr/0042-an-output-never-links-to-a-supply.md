@@ -83,8 +83,9 @@ a gap again, as its `lca.yaml` already said ("an emission of hydrogen to air", n
 - An output can no longer be booked as a purchase by a slug or a mapping, and a curator sees
   the attempt as an error or a gap with the reason instead of a passing build.
 - The strict and public builds of `main` gain two gaps (4-aminophenol-1 `product:VENT`,
-  mto-olefins-1 `product:HPS`) and lose one (hydrogen-1 `product:BD`, now linked to treatment);
-  all three processes were preliminary already. No other output of the library changes link.
+  mto-olefins-1 `product:HPS`; 574 to 576), and hydrogen-1 `product:BD` moves from the water
+  supply to wastewater treatment. 4-aminophenol-1 and mto-olefins-1 were preliminary already;
+  hydrogen-1 stays without gaps. No other output of the library changes link.
 - A new treatment or disposal entry (incineration, hazardous waste, a flare) must carry
   `treatment: true`, or outputs mapped to it are refused. A wrongly flagged supply would
   reintroduce the bug; the flag is reviewed with the entry.
