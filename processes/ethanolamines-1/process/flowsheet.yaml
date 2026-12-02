@@ -212,7 +212,7 @@ steps:
       outlets:
         top: {NH3: 0.88, H2O: 0.0005, EO: 1.0}
       provenance: assumed
-      source: "D-005: ASSUMED split; ammonia taken overhead at 1800 kPa(a) and condensed with cooling water (its saturation 318.5 K), 12 % of the ammonia left in the bottoms so that they boil near 443 K (the ethanolamines discolour above about 443 K, SRC-1), stripped in C-102; a little water in the recycle ammonia"
+      source: "D-005: ASSUMED split; ammonia taken overhead at 1800 kPa(a) and condensed with cooling water (its saturation 318.5 K), 12 % of the ammonia left in the bottoms so that they boil near 443 K (SRC-1's 170 C discolouration limit is for the reaction; taken over to the column bottoms as an ASSUMED guide), stripped in C-102; a little water in the recycle ammonia"
     links: [{target: equipment, ref: C-101}]
     ports:
       - {id: in, direction: in, delegates: in}
@@ -333,7 +333,7 @@ streams:
         pressure: {value: 2000, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: ammonia-1's product, anhydrous liquid ammonia"}
-        flow: {value: 2725.22, provenance: calculated, source: 'cheme process propagate: spec ratio (S5 NH3 per S5 EO (mole) 7.6)', fingerprint: 6cc2385eee992f27}
+        flow: {value: 2725.22, provenance: calculated, source: 'cheme process propagate: spec ratio (S5 NH3 per S5 EO (mole) 7.6)', fingerprint: 404053ea5587f6d7}
   - id: S2
     title: Ethylene oxide
     from: EOF.out
@@ -357,7 +357,7 @@ streams:
         pressure: {value: 2000, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: the site's demineralised water"}
-        flow: {value: 8.55099, provenance: calculated, source: 'cheme process propagate: spec water (S4 NH3 mass fraction 0.87)', fingerprint: 6cc2385eee992f27}
+        flow: {value: 8.55099, provenance: calculated, source: 'cheme process propagate: spec water (S4 NH3 mass fraction 0.87)', fingerprint: 404053ea5587f6d7}
   - id: S4
     title: Aqueous ammonia (87 wt%) at the pump discharge
     from: M101.out
@@ -428,8 +428,8 @@ streams:
         temperature: {value: 318.5, provenance: assumed, source: "D-005"}
         pressure: {value: 1800, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 26034.6, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: e6eabf2256812b3d}
-        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.999914, H2O: 8.62405e-05, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+        flow: {value: 26034.6, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: 863474c347f96e31}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.999914, H2O: 8.62405e-05, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: 863474c347f96e31}
   - id: S10
     title: C-101 bottoms to the low-pressure stripper
     from: C101.bot
@@ -464,8 +464,8 @@ streams:
         temperature: {value: 526.1, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 (D-008)"}
         pressure: {value: 1850, provenance: assumed, source: "D-005"}
         phase: {value: vapor, provenance: assumed, source: "D-005"}
-        flow: {value: 4026.61, provenance: calculated, source: 'cheme process propagate: recycle K101 from S11 (tear, broyden)', fingerprint: e6eabf2256812b3d}
-        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.887758, H2O: 0.112242, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S11 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+        flow: {value: 4026.61, provenance: calculated, source: 'cheme process propagate: recycle K101 from S11 (tear, broyden)', fingerprint: 863474c347f96e31}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.887758, H2O: 0.112242, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S11 (tear, broyden)', fingerprint: 863474c347f96e31}
   - id: S13
     title: C-102 bottoms (water and amines)
     from: C102.bot
@@ -488,8 +488,8 @@ streams:
         temperature: {value: 334.0, provenance: assumed, source: "D-006: condensed at 20 kPa(a) (thermo's vapour pressure of water)"}
         pressure: {value: 2000, provenance: assumed, source: "D-006: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 4286.14, provenance: calculated, source: 'cheme process propagate: recycle C103 from S13 (tear, broyden)', fingerprint: e6eabf2256812b3d}
-        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.998634, MEA: 0.00136574, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C103 from S13 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+        flow: {value: 4286.14, provenance: calculated, source: 'cheme process propagate: recycle C103 from S13 (tear, broyden)', fingerprint: 863474c347f96e31}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.998634, MEA: 0.00136574, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C103 from S13 (tear, broyden)', fingerprint: 863474c347f96e31}
   - id: S15
     title: Crude ethanolamines
     from: C103.bot

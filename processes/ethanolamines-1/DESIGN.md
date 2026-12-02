@@ -29,7 +29,8 @@ and `thermo`).
 | SRC-4 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT): ideal-gas formation enthalpies (ATcT for ethylene oxide and ammonia, API TDB for MEA, CRC for DEA and TEA), the NIST WebBook liquid formation enthalpy of TEA (-664.2 kJ/mol) as packaged, heats of vaporization (HEOS fits; Morgan-Kobayashi for TEA), liquid heat capacities (HEOS fits; Zabransky spline for TEA), ideal-gas heat capacities (HEOS fits) and vapour pressures (HEOS fits, IAPWS for water, the WebBook Antoine for TEA) | formation enthalpies, kJ/mol (ideal gas): ethylene oxide -52.68, ammonia -45.56, MEA -210.18, DEA -397.10, TEA -558.3; heats of vaporization at 298.15 K: ethylene oxide 24.72, ammonia 19.85, water 43.99, MEA 61.55, DEA 84.04 kJ/mol; the liquid heat capacities and the column bubble points of D-005 to D-007 | open-source packages queried 2026-12-02; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, API TDB, the CRC Handbook, the NIST WebBook, the HEOS reference equations, Zabransky et al.) were not read here. The packaged WebBook liquid enthalpy of MEA (-507.5 kJ/mol) is not used: it would make MEA's heat of vaporization 297 kJ/mol, so it is evidently a wrong entry | materials, reactions, scripts/balance.py, the column temperatures |
 | SRC-5 | PubChem (PUG REST), ChEBI (OLS search) | ethylene oxide CID 6354, CHEBI:27561; MEA CID 700, CHEBI:16000; DEA CID 8113, CHEBI:28123; TEA CID 7618, CHEBI:28621; formulas and InChIKeys | read | registry |
 | SRC-6 | processes/ammonia-1, ethylene-glycol-1, carbon-capture-1, natural-gas-processing-1 (this library) | ammonia-1's product NH3, anhydrous liquid; ethylene-glycol-1 is a glycols-only EO/EG plant whose ethylene oxide is hydrated in place (no EO product in its chemistry or flowsheet); carbon-capture-1 conditions a high-purity CO2 with TEG (no amine); natural-gas-processing-1 uses MDEA (a different amine, its gap names methylamine and ethylene oxide) | library, internal | D-003, D-010 |
-| SRC-7 | Ullmann's Encyclopedia of Industrial Chemistry, Ethanolamines and Propanolamines; Kirk-Othmer, Alkanolamines; the kinetic studies of the ethylene oxide-ammonia reaction (Ferrero et al. and later) | - | not read (licensed or not found open); known leads for kinetics, by-products and plant energy | route lead only |
+| SRC-7 | US 6 696 610 B2 (BASF SE, priority 2001-09-05): Continuous preparation of monoethanolamine, diethanolamine and triethanolamine, https://patents.google.com/patent/US6696610B2/en | background: a known continuous tubular-reactor process needs an ammonia to ethylene oxide molar feed ratio of 10:1 to reach 60 wt% MEA in the ethanolamines (its own invention, a reactive distillation at 1.3:1, is not used here) | read (Google Patents); patent, facts only | D-004 (independent check of the split) |
+| SRC-9 | Ullmann's Encyclopedia of Industrial Chemistry, Ethanolamines and Propanolamines; Kirk-Othmer, Alkanolamines; the kinetic studies of the ethylene oxide-ammonia reaction (Ferrero et al. and later) | - | not read (licensed or not found open); known leads for kinetics, by-products and plant energy | route lead only |
 
 ## D-001 Route and boundary (2026-12-02)
 
@@ -119,6 +120,8 @@ plug flow, its two rate constants relative to ammonia's fitted to SRC-1's split 
 
 At 9.6 mol/mol it predicts 58.3 wt% MEA, where SRC-1 states 58.7 wt%: the patent's two
 statements are consistent with one consecutive scheme, and the design point is not an outlier.
+An independent source agrees too: US 6 696 610 B2 (SRC-7) states that a tubular-reactor process
+needs 10 mol/mol for 60 wt% MEA, and the model gives 59.3 wt% (31.1 DEA, 9.6 TEA) at 10 mol/mol.
 DEA peaks near 36 % at 4-5 mol/mol. A higher ratio gives more MEA but more ammonia to recycle
 (C-101's duty scales with it); 7.6 is SRC-1's own example point, between SRC-2's 4-12.
 
@@ -142,7 +145,7 @@ The separators are component splits (`recovery:`, ASSUMED design specifications)
 
 | step | split (share of each component's inlet) | basis |
 |---|---|---|
-| C101 | ammonia 88 %, water 0.05 % overhead; the rest to the bottoms | the bottoms keep 12 % of the ammonia (17 wt%), so that they boil near 443 K at 1850 kPa(a): water alone boils at 480 K there, and the amines discolour above about 443 K (SRC-1: 170 C); the bottoms temperature is ASSUMED, no property package of core covers ammonia-water-amine equilibria (L-2), and Raoult's law cannot hold supercritical ammonia (405.6 K) |
+| C101 | ammonia 88 %, water 0.05 % overhead; the rest to the bottoms | the bottoms keep 12 % of the ammonia (17 wt%), so that they boil near 443 K at 1850 kPa(a): water alone boils at 480 K there; SRC-1's 170 C (443 K) discolouration limit is stated for the reaction, and is taken over to the column bottoms as an ASSUMED guide, not a sourced column limit; the bottoms temperature is ASSUMED, no property package of core covers ammonia-water-amine equilibria (L-2), and Raoult's law cannot hold supercritical ammonia (405.6 K) |
 | X101 | 0.05 % of the overhead vented | the reflux drum's vent carries the inerts (dissolved in the ammonia and the ethylene oxide, not modelled) with some ammonia to the site's scrubber; it is also what lets ammonia leave the loop. ASSUMED |
 | C102 | ammonia 100 %, water 10 % overhead | the rest of the ammonia stripped at 450 kPa(a) (SRC-2: 0.45-0.65 MPa); the overhead's dew point 358 K and the bottoms' bubble point about 440 K (thermo's vapour pressures, Raoult's law) |
 
@@ -180,7 +183,9 @@ so the ideal mixture is a fair first estimate):
 
 Relative volatilities at 450 K are about 30 for MEA over DEA and 11 for DEA over TEA (thermo), so
 low reflux ratios suffice (D-008). The DEA and TEA columns run at very low pressure and the
-bottoms of C-202 near 477 K, above the 443 K at which SRC-1 notes discolouration; plants use
+bottoms of C-202 near 477 K, above the 443 K (170 C) at which SRC-1 notes discolouration in the
+reaction (its limit is for the reactor, not a sourced column limit; the residence time in a
+reboiler is much shorter); plants use
 short residence times (falling-film or wiped-film reboilers, short-path evaporation for TEA).
 The 2 % of the TEA left in C-203's residue (34 kg/h) stands for the heavy ends (higher
 ethoxylates, colour bodies), which are not modelled; ASSUMED, to incineration. Products: MEA
@@ -253,7 +258,13 @@ next-stage item.
   temperature trip along the tube, pressure relief sized for the runaway (which needs kinetics,
   L-3), and a two-phase check: SRC-1 keeps the mixture single-phase by the pressure; ammonia at
   413 K is above its critical temperature, so the 9000 kPa(a) must hold the mixture liquid (to
-  be checked with a property package, L-2). Ethylene oxide must never be stored or pumped where
+  be checked with a property package, L-2). The margin is thin: a rough flash in the review of
+  PR #594 puts the outlet mixture's bubble pressure at about 8.8 MPa at 413 K, against the
+  9.0 MPa(a) of the design, and at about 14 MPa at 450 K (the adiabatic outlet). A loss of
+  cooling therefore boils the tube's contents well before the relief of a 9.0 MPa system would
+  hold them. Next-stage options: a higher operating pressure (SRC-1 allows up to 120 bar, which
+  restores a margin at the design outlet) and a loss-of-cooling relief case sized for the
+  two-phase runaway (needs kinetics, L-3). Ethylene oxide must never be stored or pumped where
   ammonia or amines can flow back into it: amines catalyse its polymerisation and its reaction
   (check valves and a block on the EO line, as a design rule to confirm).
 - **Ammonia.** Toxic and corrosive gas, 26 t/h recycled as liquid at 1800 kPa(a) and 318 K and
@@ -284,8 +295,9 @@ links electricity (medium voltage) and cooling water. The Atlas gaps: **the ethy
 (D-003: no library producer exports it), the residue's incineration and the vent's scrubbing.
 process.yaml names the residue's TEA and the vent's ammonia in notes, without an inventory key:
 with the key, the build takes the exchange's substance and links the vent to the ammonia market
-as if it were an input (checked in a build of this change), so the two wastes stay unlinked
-until a treatment entry exists.
+as if it were an input (checked in a build of this change; filed as library issue #596, outputs
+linked to supply markets as purchased inputs), so the two wastes stay unlinked until a treatment
+entry exists and #596 is fixed.
 The core study links no background, so every exchange is listed as missing with the activity it
 should connect to. No emissions to air are modelled: the vent goes to a scrubber, the vacuum
 pumps' exhaust too (both declared as exclusions or gaps).
