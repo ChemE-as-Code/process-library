@@ -1,0 +1,50 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Cyclohexanone by gas-phase hydrogenation of phenol with cyclohexanol dehydrogenation, issue
+# ChemE-as-Code/process-library#576. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision and source locator is in
+# DESIGN.md. The capacity is the feed of caprolactam-1, a normalisation for the inventory, not a
+# claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: distilled cyclohexanone to storage (stream S19)
+  product_kg_per_h: 11230.3             # 11224.5 kg/h cyclohexanone at 99.95 wt% (D-002)
+  product_t_per_a: 89842                # x 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002), as caprolactam-1
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Phenol (acetone-1, cumene route)
+    terminal: PHF
+    source_of_values: "library process acetone-1 (product PHENOL, stream S24: modelled pure, 333 K, 300 kPa(a)), D-003"
+    composition_wt_percent: {phenol: 100}
+    consumption: "0.9625 kg/kg cyclohexanone (stream S01)"
+  - name: Hydrogen (hydrogen-1)
+    terminal: H2F
+    source_of_values: "library process hydrogen-1 (product H2: 99.90 mol% H2, 0.10 mol% N2, 2850 kPa(a), 313 K), D-003"
+    composition_mol_percent: {H2: 99.9, N2: 0.1}
+    consumption: "0.0422 kg/kg cyclohexanone (stream S05)"
+  - name: Demineralised process water
+    terminal: DMW
+    source_of_values: "1 wt% of the fresh phenol, the water added in US 10,301,243 B2's examples (D-003)"
+products:
+  - name: Cyclohexanone
+    terminal: PROD
+    purity: "99.95 wt% with 510 ppm(wt) cyclohexanol (US 10,301,243 B2 Examples: about 500 ppm, at least 99.5 wt% for nylon grade); other impurities not modelled (D-006)"
+    delivery: {pressure_kPa_a: 300, temperature_K: 313.15, battery_limit: "liquid to storage, to caprolactam-1"}
+  - name: Aqueous phase of the lights column (to biological treatment), loop purge gas (to the site fuel gas), heavy residue (to incineration)
+utilities:
+  - {name: LP steam raised in R-101, pressure_kPa_a: 650, saturation_K: 435.1, use: "phenol evaporator V-101 and C-202's reboiler (internal, D-009)", note: "US 8,772,550 B2 Example 6: steam at 6.5 bar on the reactor shell"}
+  - {name: LP steam import, pressure_kPa_a: 650, saturation_K: 435.1, use: "reboilers of C-201, C-202 (the rest) and C-203 (D-009)", note: "ASSUMED: the same header as R-101's steam"}
+  - {name: HP steam, pressure_kPa_a: 4000, saturation_K: 523.5, use: "cyclohexanol evaporator E-301, dehydrogenation reactor R-301, C-204's reboiler (D-009)", note: "ASSUMED level above R-301's 513 K; saturation from chemicals 1.5.2 IAPWS-95"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-009); C-204's condenser on tempered water above phenol's melting point (D-010)"}
+  - {name: Electric power, use: "recycle and hydrogen compressors, distillation pumps, vacuum systems", note: "ASSUMED estimates (D-009)"}
+site:
+  location: ASSUMED generic site beside acetone-1 (phenol), hydrogen-1 and caprolactam-1, not chosen
+  design_ambient_K: 298.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Hydrogenation: gas phase over Pd/Al2O3 with Na at 423 K in, 443 K out, 370 kPa(a) (US 8,772,550 B2, US 5,395,976, US 3,305,586); 5 mol H2 per mol phenol ASSUMED inside the sources' ranges; per pass 92 % of the phenol converted, 86.0 % to cyclohexanone, 5.9 % to cyclohexanol, 0.1 % to high boilers (US 10,301,243 B2 Examples, US 3,305,586 Example 1), D-004."
+  - "Loop: the effluent condensed to 313 K, a Raoult flash with insoluble hydrogen and nitrogen (scripts/flash_splits.py); the purge holds nitrogen at 5 mol% of the reactor feed, ASSUMED (D-005)."
+  - "Distillation: four columns as component splits, ASSUMED fractions inside the compositions US 10,301,243 B2 states; reflux ratios ASSUMED; no property package of core covers these liquids (D-006, D-009, L-2)."
+  - "Dehydrogenation: 58 % of the cyclohexanol per pass with full selectivity at 513 K and 170 kPa(a) over Na-promoted CuO/ZnO (US 4,670,605 Examples 5 and 9), D-007."
+  - "Energy: the reactors' duties from core (ideal-gas formation data); every other duty and the mixers' and compressors' temperatures from scripts/balance.py on constant liquid heat capacities and heats of vaporization at 298.15 K, ASSUMED (D-009)."
+  - "All flows are concept estimates; accuracy not stated, roughly +/-30 % on the utilities."

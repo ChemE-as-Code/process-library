@@ -1,0 +1,110 @@
+# Process Atlas manifest of cyclohexanone-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: cyclohexanone-1
+title: Cyclohexanone by gas-phase hydrogenation of phenol with cyclohexanol dehydrogenation (89.8 kt/a)
+summary: >-
+  A continuous plant: phenol is hydrogenated in a hydrogen loop over Pd/Al2O3 in a
+  steam-raising multitubular reactor, the crude distilled under vacuum and the cyclohexanol
+  dehydrogenated over CuO/ZnO. Concept stage, 89.8 kt/a for caprolactam-1, the loops solved by
+  core's design specifications, preliminary LCI.
+description: |
+  Phenol vapour and hydrogen (5 mol per mol) react over 1 wt% palladium on alumina promoted with
+  sodium at 423 to 443 K and 370 kPa(a): C6H5OH + 2 H2 -> C6H10O. Part of the phenol goes on to
+  cyclohexanol, a trace to high boilers (cyclohexylcyclohexanone). The reactor R-101 is a
+  multitubular fixed bed with boiling water on the shell, raising steam at 650 kPa(a), as in
+  Cap III's US 10,301,243 B2 and DSM's US 8,772,550 B2. Per pass 92 % of the phenol is converted
+  with 93.5 % selectivity to cyclohexanone (US 10,301,243 B2 Examples). The effluent is condensed;
+  the gas goes back to the reactor through a recycle compressor with a purge that holds the
+  hydrogen's nitrogen at 5 mol%. A lights column takes the water overhead; three vacuum columns
+  give cyclohexanone (99.95 wt%, 510 ppm cyclohexanol), a cyclohexanol cut and recycle phenol,
+  and leave the high boilers as a residue. The cyclohexanol cut is evaporated and dehydrogenated
+  at 513 K over sodium-promoted CuO/ZnO, 58 % per pass (US 4,670,605); its hydrogen is
+  compressed back into the loop and its liquid returns to the distillation.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070). Design specifications
+  set the phenol feed for the 11224.5 kg/h of cyclohexanone caprolactam-1 takes, the fresh
+  hydrogen for the reactor's hydrogen-to-phenol ratio and the purge for the nitrogen; the
+  hydrogen, phenol and cyclohexanol recycles are tear streams and the separators component
+  splits (`recovery:`, ASSUMED, the flash drums from a Raoult flash). R-101's heat, 4.22 MW, and
+  R-301's, 0.13 MW, are written by core from the ideal-gas data (core ADR 0059); every other duty
+  comes from scripts/balance.py. Per kg of cyclohexanone: 0.9625 kg phenol, 0.0422 kg hydrogen,
+  0.35 kWh imported LP steam, 0.066 kWh HP steam, 0.022 kWh electricity. See DESIGN.md for every
+  assumption.
+families: [oxygenates]
+keywords: [cyclohexanone, anone, phenol hydrogenation, gas-phase hydrogenation, palladium, Pd/Al2O3, cyclohexanol, cyclohexanol dehydrogenation, copper zinc oxide, hydrogen recycle, purge, multitubular reactor, steam raising, vacuum distillation, phenol recovery, caprolactam, nylon 6, KA oil, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, distillation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the reflux ratios, the temperatures of the columns and the power are assumed; conversions,
+# selectivities and reactor conditions from the patents' examples (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 18 steps within tolerance). cheme process propagate
+    solves the feeds with three design specifications (11224.5 kg/h of cyclohexanone, the feed
+    of caprolactam-1; 5 mol hydrogen per mol phenol at the reactor inlet, ASSUMED inside the
+    sources' 3.5 to 10; 5 mol% nitrogen in the reactor feed held by the purge split, ASSUMED)
+    together with three tear streams (the recycle gas S06, the recycle phenol S03, the
+    cyclohexanol cut S21), the conversion reactors R101 (92 % of the phenol per pass, 93.5 % to
+    cyclohexanone, from US 10,301,243 B2's examples; 0.1 % to high boilers from US 3,305,586)
+    and R301 (58 % of the cyclohexanol, US 4,670,605 Example 5) and seven component separators
+    with ASSUMED splits (the drums from a Raoult flash, scripts/flash_splits.py). Propagate
+    writes the reactors' duties on the elements basis from the ideal-gas data (chemicals 1.5.2,
+    CRC formation enthalpies; the high boilers a Joback estimate). scripts/balance.py gives every
+    other duty and power on a constant-liquid-heat-capacity basis with heats of vaporization at
+    298.15 K (no property package of core covers these liquids), and the mixers' and
+    compressors' outlet temperatures; the column duties rest on ASSUMED reflux ratios. The
+    result, 2.84 MJ of heat per kg of which R-101's steam covers 1.35 MJ, lies inside US
+    10,301,243 B2's claimed limit and near its Example 2. Preliminary gate-to-gate LCI; in the
+    Atlas build the phenol and hydrogen are linked to acetone-1 and hydrogen-1, the steam counted
+    as heat, the process water as deionised water, and electricity, cooling water and the
+    effluent through the shared proxies; the purge gas and the heavy residue are the gaps. The
+    catalysts' replacement is an open input (no open rate). cheme maturity reaches no level
+    (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an
+    evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: phenol, role: feedstock, inventory_key: "feed:PHF", note: "Phenol (acetone-1, cumene route), 0.9625 kg/kg; 99.6 % of it ends in the product (the stoichiometric 0.9589 kg/kg)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% (hydrogen-1), 0.0422 kg/kg; about 1 % leaves with the purge"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised process water, 1 wt% of the fresh phenol (US 10,301,243 B2 Examples), to the effluent through C-201"}
+  outputs:
+    - {chemical: cyclohexanone, role: main-product, inventory_key: "product:PROD", note: "Cyclohexanone, modelled 99.95 wt% with 510 ppm(wt) cyclohexanol, to storage; the feed of caprolactam-1"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous phase of the lights column to biological treatment, 0.0106 kg/kg with 7.9 wt% cyclohexanone"}
+    # The purge and the residue carry no inventory_key: their slugs would link them as purchased
+    # hydrogen and phenol in the Atlas build; they are wastes to treatment and stay gaps (D-011).
+    - {chemical: hydrogen, role: waste, note: "product:PURGE: loop purge to the site fuel gas, 1.06 g/kg (38 wt% hydrogen, 55 wt% nitrogen, 7 wt% cyclohexanone)"}
+    - {chemical: phenol, role: waste, note: "product:RES: heavy residue to incineration, 2.67 g/kg: 62 wt% phenol, 38 wt% high boilers (cyclohexylcyclohexanone)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.348 kWh/kg of LP steam 650 kPa(a) imported for the reboilers of C-201, C-202 (the rest) and C-203; R-101's steam (0.376 kWh/kg) covers the evaporator and part of C-202"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "0.066 kWh/kg of HP steam 4000 kPa(a): the cyclohexanol evaporator, the dehydrogenation reactor and C-204's reboiler"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.022 kWh/kg: recycle and hydrogen compressors, distillation pumps and vacuum systems (ASSUMED)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.781 kWh/kg removed: the effluent condensers and the column condensers"}
+basis:
+  capacity: "89.8 kt/a cyclohexanone (11.23 t/h in 8000 h): the feed of caprolactam-1 (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside the phenol (acetone-1), hydrogen (hydrogen-1) and caprolactam (caprolactam-1) plants, not chosen
+references:
+  - {title: "Tinge, J.T.; Daguenet, C.; Verschuren, I.; Martens, W.R.M.; Brands, R.W.T.M.; de Korte, R.J. (Cap III BV, priority 2014) US 10,301,243 B2: Process for the production of cyclohexanone from phenol (sections I hydrogenation, II distillation, III cyclohexanol dehydrogenation; per-pass conversion and selectivity, feed ratios, product purity, net energy and steam per kg in Examples 1 and 2)", url: "https://patents.google.com/patent/US10301243B2/en"}
+  - {title: "Parton, R.F.M.J.; Tinge, J.T.; Hoeksema, B. (DSM IP Assets, priority 2009) US 8,772,550 B2: Catalysed phenol hydrogenation (Pd/Al2O3 with Na; 170-210 C, 3.4-3.6 bar; shell-and-tube reactor raising steam at 6.5 bar; water in the feed)", url: "https://patents.google.com/patent/US8772550B2/en"}
+  - {title: "Phielix, B. (Stamicarbon, priority 1959) US 3,305,586: Process for preparing cyclohexanone (gas-phase hydrogenation of phenol over Pd/Al2O3; 75-250 C, 1-5 atm, 3:1 to 25:1 hydrogen; Example 1 continuous plant with high boilers)", url: "https://patents.google.com/patent/US3305586A/en"}
+  - {title: "Scharschmidt, J.; Mendoza-Frohn, C.; Buysch, H.-J.; Klotzbücher, R. (Bayer AG, priority 1992) US 5,395,976: Process for the preparation of a mixture of cyclohexanone and cyclohexanol (gas phase over Pd, 150-250 C, 0.8-8 bar, 3-30 mol H2 per mol phenol; examples at 150 C and 1.0 g/(ml h))", url: "https://patents.google.com/patent/US5395976A/en"}
+  - {title: "Chiu, H.-M.; Rei, M.-H. (Industrial Technology Research Institute, priority 1985) US 4,670,605: Process and catalyst for the conversion of cyclohexanol to cyclohexanone (alkali-promoted CuO/ZnO, 220-260 C, WHSV 0.5-1.5; conversions and selectivities in Examples 4 to 10)", url: "https://patents.google.com/patent/US4670605A/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies (CRC, ATcT), entropies, Poling et al. heat capacities, liquid heat capacities, heats of vaporization, vapour pressures; Joback estimates for the high boilers; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/cyclohexanone-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
