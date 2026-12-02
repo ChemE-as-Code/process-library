@@ -326,15 +326,17 @@ the same change (its lca/mappings.yaml), so its diamine is no longer an Atlas ga
   stream"); R101 has four (adiponitrile, caustic, water, gas). A mixer ahead of it would allow
   the screening, but the adiabatic rise of the undiluted feed converting completely says nothing
   about a back-mixed slurry whose hold-up is mostly HMDA and whose rate the hydrogen supply
-  limits; D-009 reasons the hazard instead (related to methylchlorosilanes-1's L-6).
+  limits; D-009 reasons the hazard instead (related to methylchlorosilanes-1's L-6). Opened as
+  ChemE-as-Code/core#398.
 - **L-4** Temperatures of mixers and compressors are not derived by propagate: the script solves
   K-101's discharge, the gas mixer M101 and the effluent mixer M201, and the flowsheet takes them
   from it; a change of these needs a second propagate for Q1 (as vinyl-acetate-1's L-4).
 - **L-5** A catalyst that is inventoried in the reactor and drawn off for washing has no stream
   model: the Raney nickel is not a component, its make-up an LCI consumable only (D-005).
 
-These are the limits already recorded by earlier entries (column model, property packages,
-mixer temperatures, continuous-reactor screening); no new core issue is opened for them.
+L-1, L-2 and L-4 are limits earlier entries recorded (column model, property packages, mixer
+temperatures); no new core issue is opened for them. L-3 is new in its form (a multi-inlet
+conversion step) and is core#398. L-5 is specific to a slurry catalyst and stays here.
 
 ## Open inputs
 
