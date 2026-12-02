@@ -1,0 +1,1158 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# A monoclonal antibody by CHO fed-batch culture at 500 L, harvest by disc-stack centrifuge and
+# depth filtration, Protein A capture, low-pH virus inactivation, cation-exchange (bind and
+# elute) and anion-exchange (flow-through) polishing, virus filtration, UF/DF and formulation
+# into a drug substance (DESIGN.md D-001). The plant runs batches on a dedicated train
+# (process/recipe.yaml, library ADR 0035): every flow here is the year average of one batch,
+# per-batch amount x 60 batches / 8040 h (D-003). Where the values come from:
+# - the boundary feeds (medium water and powder, air, the pH-control base, the process and
+#   formulation buffers' water and chemicals) are the per-batch charges of scripts/balance.py
+#   (library ADR 0027), which sizes the batch from the source's titre and the columns' volumes
+#   and cycles; core cannot solve them (no cell-culture and no chromatography model, limits L-1
+#   to L-4), and the capacity follows from the batch, not from a product rate, so the flowsheet
+#   declares no design specification;
+# - the seed train SR101 and the production bioreactor BR101 follow the conversions of
+#   process/reactions.yaml (D-005), their vents the gas split of SV101 and BV101;
+# - the centrifuge, depth filter, the three chromatography steps, the two filtrations, the virus
+#   filter, the UF/DF and the final sterile filtration follow their specified component
+#   recoveries (`recovery:`, D-007, D-008): sourced step yields of the antibody, assumed
+#   clearances of the host-cell protein lump and the water shares that give each eluate's or
+#   retentate's volume. Core has no chromatography, membrane or virus-filtration model
+#   (limits L-2 to L-4);
+# - temperatures and pressures are design choices, ASSUMED (process/design-basis.yaml);
+# - Q2 and Q3 are written by propagate from the heats of reaction and the heat capacities of
+#   process/materials.yaml; Q1 (medium warming) and P1 to P3 (electricity) are hand estimates
+#   from scripts/balance.py, ASSUMED (D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Monoclonal antibody by CHO fed-batch culture (500 L, 123 kg/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+cases:
+  - {id: design, description: "Design case: 500 L fed-batch CHO culture at a harvest titre of 6.6 g/L, 60 batches a year on one downstream train, 2.05 kg of formulated drug substance per batch (123 kg/a)", default: true}
+tolerance: {abs: 0.001, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - id: WFIF
+    title: Water for injection (site utility, generated outside the battery limit)
+    category: raw_material
+    ports: [{id: med, direction: out}, {id: base, direction: out}, {id: buf, direction: out}, {id: form, direction: out}]
+  - {id: MEDF, title: "Chemically defined CHO medium, powder (no library process)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: AIRF
+    title: Sterile-filtered compressed air (sparge)
+    category: raw_material
+    ports: [{id: seed, direction: out}, {id: prod, direction: out}]
+  - id: NAOHF
+    title: "Sodium hydroxide, 32 wt% concentrate as delivered (chlor-alkali-1), diluted on site"
+    category: raw_material
+    ports: [{id: base, direction: out}, {id: buf, direction: out}]
+  - {id: NACLF, title: "Sodium chloride (chlor-alkali-1 feed grade, pharmacopoeial)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAPHOSF, title: "Sodium dihydrogen phosphate (no library process)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACOHF, title: "Acetic acid, glacial (acetic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: TRISF, title: "Tris base (tromethamine; no library process)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HISF, title: "L-Histidine (no library process)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SUCF, title: "Sucrose, pharmacopoeial grade (no library process)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PS80F, title: "Polysorbate 80 (no library process)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: "LP steam 450 kPa(a) (the medium tank's hot-water loop, condensate returned)"
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 421.1, provenance: assumed, source: "saturation at 450 kPa(a) (thermo 0.6.1, IAPWS), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports: [{id: mp101, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: usp, direction: out, kind: energy}, {id: harv, direction: out, kind: energy}, {id: dsp, direction: out, kind: energy}]
+products:
+  - {id: DS, title: "Formulated drug substance (bulk, to frozen storage)", category: product, ports: [{id: in, direction: in}]}
+  - id: CELLS
+    title: Cell concentrate and spent depth-filter solids (to inactivation and disposal)
+    category: solid_waste
+    ports: [{id: cake, direction: in}, {id: solids, direction: in}]
+  - id: WASTE
+    title: Spent buffers, filtrates and permeates (to inactivation and the site's wastewater treatment)
+    category: wastewater
+    ports: [{id: pa, direction: in}, {id: vi, direction: in}, {id: cx, direction: in}, {id: ax, direction: in}, {id: vf, direction: in}, {id: uf, direction: in}, {id: fm, direction: in}]
+  - id: OFFGAS
+    title: Bioreactor off-gas (through the exhaust filters)
+    category: off_gas
+    ports: [{id: seed, direction: in}, {id: prod, direction: in}]
+  - id: CW
+    title: Cooling water return (bioreactor jackets)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports: [{id: sr101, direction: in, kind: energy}, {id: br101, direction: in, kind: energy}]
+blocks:
+  - id: BUF
+    title: Buffer and medium preparation (water for injection, buffer chemicals, medium powder)
+    class: Mixing
+    ports:
+      - {id: wmed, direction: in}
+      - {id: powder, direction: in}
+      - {id: wbase, direction: in}
+      - {id: naohb, direction: in}
+      - {id: wbuf, direction: in}
+      - {id: nacl, direction: in}
+      - {id: naphos, direction: in}
+      - {id: acoh, direction: in}
+      - {id: naohc, direction: in}
+      - {id: tris, direction: in}
+      - {id: wform, direction: in}
+      - {id: his, direction: in}
+      - {id: suc, direction: in}
+      - {id: ps80, direction: in}
+      - {id: medseed, direction: out}
+      - {id: medprod, direction: out}
+      - {id: base, direction: out}
+      - {id: bufpa, direction: out}
+      - {id: bufvi, direction: out}
+      - {id: bufcx, direction: out}
+      - {id: bufax, direction: out}
+      - {id: bufvf, direction: out}
+      - {id: bufform, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: USP
+    title: Seed train and production bioreactor (CHO fed batch)
+    class: ReactingChemicals
+    ports:
+      - {id: medseed, direction: in}
+      - {id: medprod, direction: in}
+      - {id: airseed, direction: in}
+      - {id: airprod, direction: in}
+      - {id: base, direction: in}
+      - {id: offseed, direction: out}
+      - {id: offprod, direction: out}
+      - {id: broth, direction: out}
+      - {id: qseed, direction: out, kind: energy}
+      - {id: qprod, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+  - id: HARV
+    title: Harvest (disc-stack centrifuge and depth filtration)
+    class: Separating
+    ports:
+      - {id: broth, direction: in}
+      - {id: cake, direction: out}
+      - {id: solids, direction: out}
+      - {id: clarified, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: CAPT
+    title: Protein A capture and low-pH virus inactivation
+    class: Adsorbing
+    ports:
+      - {id: load, direction: in}
+      - {id: buffer, direction: in}
+      - {id: base, direction: in}
+      - {id: waste, direction: out}
+      - {id: wastevi, direction: out}
+      - {id: out, direction: out}
+  - id: POL
+    title: Polishing (cation exchange bind-and-elute, anion exchange flow-through)
+    class: Adsorbing
+    ports:
+      - {id: load, direction: in}
+      - {id: bufcx, direction: in}
+      - {id: bufax, direction: in}
+      - {id: wastecx, direction: out}
+      - {id: wasteax, direction: out}
+      - {id: out, direction: out}
+  - id: FIN
+    title: Virus filtration, UF/DF and formulation
+    class: Separating
+    ports:
+      - {id: load, direction: in}
+      - {id: bufvf, direction: in}
+      - {id: bufform, direction: in}
+      - {id: wastevf, direction: out}
+      - {id: wasteuf, direction: out}
+      - {id: wastefm, direction: out}
+      - {id: ds, direction: out}
+      - {id: power, direction: in, kind: energy}
+steps:
+  # buffer and medium preparation (D-004, D-008)
+  - id: MP101
+    block: BUF
+    title: Medium preparation tank and 0.2 um sterilising filtration
+    class: Mixing
+    links: [{target: equipment, ref: T-101}, {target: equipment, ref: F-101}]
+    ports:
+      - {id: water, direction: in, delegates: wmed}
+      - {id: powder, direction: in, delegates: powder}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+  - id: SP102
+    block: BUF
+    title: Medium to the seed train and to the production bioreactor
+    class: SplittingMaterial
+    split: {seed: 0.1}
+    ports:
+      - {id: in, direction: in}
+      - {id: seed, direction: out, delegates: medseed}
+      - {id: prod, direction: out, delegates: medprod}
+  - id: BP103
+    block: BUF
+    title: pH-control base preparation (1 M sodium hydroxide)
+    class: Mixing
+    links: [{target: equipment, ref: T-102}]
+    ports:
+      - {id: water, direction: in, delegates: wbase}
+      - {id: naoh, direction: in, delegates: naohb}
+      - {id: out, direction: out, delegates: base}
+  - id: BP101
+    block: BUF
+    title: Process buffer preparation (the averaged chromatography buffer, D-008)
+    class: Mixing
+    links: [{target: equipment, ref: T-103}, {target: equipment, ref: F-102}]
+    ports:
+      - {id: water, direction: in, delegates: wbuf}
+      - {id: nacl, direction: in, delegates: nacl}
+      - {id: naphos, direction: in, delegates: naphos}
+      - {id: acoh, direction: in, delegates: acoh}
+      - {id: naoh, direction: in, delegates: naohc}
+      - {id: tris, direction: in, delegates: tris}
+      - {id: out, direction: out}
+  - id: SP101
+    block: BUF
+    title: Process buffer to the capture, hold, polishing and virus-filtration steps
+    class: SplittingMaterial
+    split: {pa: 0.716305, vi: 0.00377003, cx: 0.257304, ax: 0.0188501}
+    ports:
+      - {id: in, direction: in}
+      - {id: pa, direction: out, delegates: bufpa}
+      - {id: vi, direction: out, delegates: bufvi}
+      - {id: cx, direction: out, delegates: bufcx}
+      - {id: ax, direction: out, delegates: bufax}
+      - {id: vf, direction: out, delegates: bufvf}
+  - id: BP102
+    block: BUF
+    title: Formulation and diafiltration buffer preparation (histidine, sucrose, polysorbate 80)
+    class: Mixing
+    links: [{target: equipment, ref: T-104}, {target: equipment, ref: F-103}]
+    ports:
+      - {id: water, direction: in, delegates: wform}
+      - {id: his, direction: in, delegates: his}
+      - {id: suc, direction: in, delegates: suc}
+      - {id: ps80, direction: in, delegates: ps80}
+      - {id: out, direction: out, delegates: bufform}
+  # seed train and production bioreactor (D-003, D-005)
+  - id: SR101
+    block: USP
+    title: "Seed bioreactor N-1 (single-use, 50 L; the flask and N-2 stages lumped into it)"
+    class: ReactingChemicals
+    reactions: [GROW, LACT, RESP, GLNM]
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: med, direction: in, delegates: medseed}
+      - {id: air, direction: in, delegates: airseed}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: qseed}
+  - id: SV101
+    block: USP
+    title: Seed bioreactor headspace and exhaust filter
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-005: every sparged and formed gas leaves through the exhaust filter, the liquid stays; the off-gas carries no water vapour in this model (ASSUMED; a saturated off-gas would take about 0.5 kg of water per batch, limit L-7)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offseed}
+      - {id: liq, direction: out}
+  - id: BR101
+    block: USP
+    title: "Production bioreactor (single-use, 500 L working volume, fed batch, 4 in parallel)"
+    class: ReactingChemicals
+    reactions: [GROW, LACT, RESP, GLNM, MABF, HCPF]
+    energy_port: cw
+    links: [{target: equipment, ref: R-102A}, {target: equipment, ref: R-102B}, {target: equipment, ref: R-102C}, {target: equipment, ref: R-102D}]
+    ports:
+      - {id: med, direction: in, delegates: medprod}
+      - {id: inoc, direction: in}
+      - {id: air, direction: in, delegates: airprod}
+      - {id: base, direction: in, delegates: base}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: qprod}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: BV101
+    block: USP
+    title: Production bioreactor headspace and exhaust filter
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-005: as SV101; the carbon dioxide the culture forms leaves with the sparged air"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offprod}
+      - {id: liq, direction: out, delegates: broth}
+  # harvest (D-007)
+  - id: CF101
+    block: HARV
+    title: Disc-stack centrifuge (cell removal)
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: S-201}]
+    recovery:
+      outlets:
+        cake: {BIO: 0.95, MAB: 0.08, HCP: 0.08, H2O: 0.05, GLC: 0.05, GLN: 0.05, AAM: 0.05, SALT: 0.05, LAC: 0.05, NH3: 0.05, NACL: 0.05, NAOH: 0.05, NAPHOS: 0.05, ACOH: 0.05, TRIS: 0.05, HIS: 0.05, SUC: 0.05, PS80: 0.05}
+      provenance: given
+      source: "D-007: the centrifuge's antibody yield 92 % at the source's 10 % biomass content (SRC-1 Table 1), so 8 % of the antibody leaves with the concentrate; 95 % of the cell mass is removed, i.e. the source's 5 % solid carry-over goes forward (SRC-1 Table 1); the concentrate takes 5 wt% of the liquor and 8 % of the host-cell protein with it, ASSUMED"
+    ports:
+      - {id: in, direction: in, delegates: broth}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: centrate, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: DF101
+    block: HARV
+    title: Depth filtration and 0.2 um sterilising filtration
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: F-201}, {target: equipment, ref: F-202}]
+    recovery:
+      outlets:
+        solids: {BIO: 1, MAB: 0.05, HCP: 0.1, H2O: 0.01, GLC: 0.01, GLN: 0.01, AAM: 0.01, SALT: 0.01, LAC: 0.01, NH3: 0.01, NACL: 0.01, NAOH: 0.01, NAPHOS: 0.01, ACOH: 0.01, TRIS: 0.01, HIS: 0.01, SUC: 0.01, PS80: 0.01}
+      provenance: given
+      source: "D-007: the depth filter's antibody yield 95 % at this biomass (SRC-1 Table 1), so 5 % of the antibody stays in the filter; it retains the cell mass the centrifuge let through and, ASSUMED, 10 % of the host-cell protein and 1 wt% of the liquor as hold-up"
+    ports:
+      - {id: in, direction: in}
+      - {id: solids, direction: out, delegates: solids}
+      - {id: filtrate, direction: out, delegates: clarified}
+  # capture and virus inactivation (D-007)
+  - id: MX201
+    block: CAPT
+    title: Protein A load and buffers (equilibration, wash, elution, regeneration)
+    class: Mixing
+    ports:
+      - {id: load, direction: in, delegates: load}
+      - {id: buffer, direction: in, delegates: buffer}
+      - {id: out, direction: out}
+  - id: PA201
+    block: CAPT
+    title: "Protein A affinity chromatography (50 L column, 4 cycles per batch)"
+    class: Adsorbing
+    links: [{target: equipment, ref: C-301}]
+    recovery:
+      outlets:
+        eluate: {MAB: 0.9, HCP: 0.01, ACOH: 0.4, H2O: 0.0936145, NACL: 0.02, NAPHOS: 0.02}
+      provenance: given
+      source: "D-007: 90 % of the antibody recovered in 2 of the 5 column volumes of elution buffer (SRC-2), so 40 % of the buffer's acetic acid leaves with it; the water share 0.0936145 is the eluate's 400 L of the step's inlet water (scripts/balance.py); 1 % of the host-cell protein lump stays with the product (a 2-log clearance, ASSUMED) and 2 % of the phosphate and sodium chloride, ASSUMED; everything else (medium components, cells' leftovers, the regenerant) leaves with the spent buffer"
+    ports:
+      - {id: in, direction: in}
+      - {id: eluate, direction: out}
+      - {id: waste, direction: out, delegates: waste}
+  - id: VI201
+    block: CAPT
+    title: "Low-pH virus inactivation (pH 3.5, 60 min hold) and neutralisation with 1 M Tris"
+    class: Mixing
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: base, direction: in, delegates: base}
+      - {id: out, direction: out}
+  - id: FI201
+    block: CAPT
+    title: Post-hold depth and 0.2 um filtration (turbidity from the neutralisation)
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: F-301}]
+    recovery:
+      outlets:
+        waste: {MAB: 0.01, HCP: 0.2, H2O: 0.005}
+      provenance: assumed
+      source: "D-007: 1 % of the antibody lost with the precipitate the neutralisation forms and the filter's hold-up (ASSUMED; the hold itself does not lose product), with 20 % of the host-cell protein lump and 0.5 wt% of the liquid"
+    ports:
+      - {id: in, direction: in}
+      - {id: waste, direction: out, delegates: wastevi}
+      - {id: out, direction: out, delegates: out}
+  # polishing (D-008)
+  - id: MX301
+    block: POL
+    title: Cation-exchange load and buffers
+    class: Mixing
+    ports:
+      - {id: load, direction: in, delegates: load}
+      - {id: buffer, direction: in, delegates: bufcx}
+      - {id: out, direction: out}
+  - id: CX301
+    block: POL
+    title: "Cation-exchange chromatography, bind and elute (65 L column, one cycle)"
+    class: Adsorbing
+    links: [{target: equipment, ref: C-401}]
+    recovery:
+      outlets:
+        eluate: {MAB: 0.9, HCP: 0.1, H2O: 0.0729149, NACL: 0.2, ACOH: 0.1, NAOH: 0.02, TRIS: 0.05, NAPHOS: 0.02}
+      provenance: given
+      source: "D-008: 90 % of the antibody recovered in 2 of the 5 column volumes of elution buffer (SRC-2's ion-exchange step); the water share 0.0729149 is the eluate's 130 L of the step's inlet water (scripts/balance.py); 10 % of the host-cell protein lump stays with the product (a 1-log clearance, ASSUMED), and the salt shares that the eluting 2 column volumes carry, ASSUMED"
+    ports:
+      - {id: in, direction: in}
+      - {id: eluate, direction: out}
+      - {id: waste, direction: out, delegates: wastecx}
+  - id: MX302
+    block: POL
+    title: Anion-exchange load and equilibration buffer
+    class: Mixing
+    ports:
+      - {id: load, direction: in}
+      - {id: buffer, direction: in, delegates: bufax}
+      - {id: out, direction: out}
+  - id: AX302
+    block: POL
+    title: "Anion-exchange chromatography, flow-through (10 L column)"
+    class: Adsorbing
+    links: [{target: equipment, ref: C-402}]
+    recovery:
+      outlets:
+        product: {MAB: 0.95, HCP: 0.3, H2O: 0.782609, NACL: 0.782609, NAOH: 0.782609, NAPHOS: 0.782609, ACOH: 0.782609, TRIS: 0.782609}
+      provenance: assumed
+      source: "D-008: a flow-through polishing step, 95 % of the antibody through (ASSUMED; a bind-and-elute step would lose more), 30 % of the host-cell protein lump through (a 0.5-log clearance of what is left, ASSUMED); the product fraction takes 0.782609 of the step's water, the load plus half of the buffer as the chase (scripts/balance.py), the rest leaves as the equilibration and strip waste"
+    ports:
+      - {id: in, direction: in}
+      - {id: product, direction: out, delegates: out}
+      - {id: waste, direction: out, delegates: wasteax}
+  # virus filtration, UF/DF and formulation (D-008)
+  - id: MX303
+    block: FIN
+    title: Virus filter feed and buffer flush
+    class: Mixing
+    ports:
+      - {id: load, direction: in, delegates: load}
+      - {id: buffer, direction: in, delegates: bufvf}
+      - {id: out, direction: out}
+  - id: VF401
+    block: FIN
+    title: "Virus filtration (20 nm parvovirus-retentive filter)"
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: F-501}]
+    recovery:
+      outlets:
+        filtrate: {MAB: 0.98, HCP: 0.95, H2O: 0.99, NACL: 0.99, NAOH: 0.99, NAPHOS: 0.99, ACOH: 0.99, TRIS: 0.99}
+      provenance: assumed
+      source: "D-008: 98 % of the antibody through the filter and 1 wt% of the liquid held up, ASSUMED; 5 % of the host-cell protein lump retained with the aggregates, ASSUMED. The filter's virus retention (a validated 4 to 6 log reduction) is not modelled: core carries no virus titre (limit L-4)"
+    ports:
+      - {id: in, direction: in}
+      - {id: filtrate, direction: out}
+      - {id: waste, direction: out, delegates: wastevf}
+  - id: MX401
+    block: FIN
+    title: UF/DF feed and formulation buffer (7 diavolumes)
+    class: Mixing
+    ports:
+      - {id: load, direction: in}
+      - {id: buffer, direction: in, delegates: bufform}
+      - {id: out, direction: out}
+  - id: UF401
+    block: FIN
+    title: "Ultrafiltration and diafiltration (30 kDa membrane, buffer exchange and concentration)"
+    class: Separating
+    links: [{target: equipment, ref: X-501}]
+    recovery:
+      outlets:
+        retentate: {MAB: 0.97, HCP: 0.97, H2O: 0.0621246, HIS: 0.0866071, SUC: 0.0866071, PS80: 0.0866071, NACL: 0.01, NAOH: 0.01, NAPHOS: 0.01, ACOH: 0.01, TRIS: 0.01}
+      provenance: given
+      source: "D-008: 97 % of the antibody retained (SRC-2's UF/DF step), with the host-cell protein lump; the retentate's water share 0.0621246 gives the 43.5137 L the batch is concentrated to, and the excipients' 0.0866071 is that volume over the 7 diavolumes of formulation buffer, so the retentate holds them at the buffer's concentration (scripts/balance.py); 1 % of the buffer salts of the upstream steps is left, ASSUMED (7 diavolumes clear more than 99 %)"
+    ports:
+      - {id: in, direction: in}
+      - {id: retentate, direction: out}
+      - {id: permeate, direction: out, delegates: wasteuf}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: FM401
+    block: FIN
+    title: Formulation adjustment, 0.2 um sterile filtration and filling into the drug-substance containers
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: V-501}, {target: equipment, ref: F-502}]
+    recovery:
+      outlets:
+        waste: {H2O: 0.02, GLC: 0.02, GLN: 0.02, AAM: 0.02, SALT: 0.02, BIO: 0.02, LAC: 0.02, NH3: 0.02, CO2: 0.02, O2: 0.02, N2: 0.02, MAB: 0.02, HCP: 0.02, NACL: 0.02, NAOH: 0.02, NAPHOS: 0.02, ACOH: 0.02, TRIS: 0.02, HIS: 0.02, SUC: 0.02, PS80: 0.02}
+      provenance: assumed
+      source: "D-008: 2 % of the batch lost in the sterile filtration, the sampling for release testing and the line's hold-up, ASSUMED; the same share of every component"
+    ports:
+      - {id: in, direction: in}
+      - {id: waste, direction: out, delegates: wastefm}
+      - {id: out, direction: out, delegates: ds}
+streams:
+  - id: S1
+    title: Water for injection to the medium preparation tank
+    from: WFIF.med
+    to: MP101.water
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "D-004: the water of the medium for one 500 L batch, 490.1 kg per batch (seed train and production bioreactor), x 60 batches / 8040 h"}
+        flow: {value: 3.65709, provenance: assumed, source: "scripts/balance.py: D-004: the water of the medium for one 500 L batch, 490.1 kg per batch (seed train and production bioreactor), x 60 batches / 8040 h"}
+  - id: S2
+    title: Chemically defined medium powder (basal and feed medium)
+    from: MEDF.out
+    to: MP101.powder
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {GLC: 0.35, GLN: 0.12, AAM: 0.4, SALT: 0.13}, provenance: assumed, source: "D-004: 14.95 kg of powder per batch at 29.9 g per L of culture (SRC-2's 448.52 kg per 15 000 L), composition ASSUMED 35 % glucose, 40 % amino acids, 12 % glutamine, 13 % salts and vitamins"}
+        flow: {value: 0.111567, provenance: assumed, source: "scripts/balance.py: D-004: 14.95 kg of powder per batch at 29.9 g per L of culture (SRC-2's 448.52 kg per 15 000 L), composition ASSUMED 35 % glucose, 40 % amino acids, 12 % glutamine, 13 % salts and vitamins"}
+  - id: S3
+    title: Sterile medium
+    from: MP101.out
+    to: SP102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.76866, provenance: calculated, source: 'cheme process propagate: mixer MP101 from S1 S2', fingerprint: 67f245945a51cb72}
+        composition: {basis: mole_fraction, values: {H2O: 0.995786, GLC: 0.00106321, GLN: 0.00044936, AAM: 0.00199007, SALT: 0.000711449, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MP101 from S1 S2', fingerprint: a49b221edf0f269e}
+  - id: S4
+    title: Medium to the seed train
+    from: SP102.seed
+    to: SR101.med
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.376866, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: 44002921463dcac8}
+        composition: {basis: mole_fraction, values: {H2O: 0.995786, GLC: 0.00106321, GLN: 0.00044936, AAM: 0.00199007, SALT: 0.000711449, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: bc4f6e23ab38a71f}
+  - id: S5
+    title: Medium to the production bioreactor (basal charge and feed)
+    from: SP102.prod
+    to: BR101.med
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.39179, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3 S4', fingerprint: ace9294c0f5571e3}
+        composition: {basis: mole_fraction, values: {H2O: 0.995786, GLC: 0.00106321, GLN: 0.00044936, AAM: 0.00199007, SALT: 0.000711449, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: bc4f6e23ab38a71f}
+  - id: S6
+    title: Sterile air to the seed bioreactor
+    from: AIRF.seed
+    to: SR101.air
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 150.0, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {O2: 0.2329, N2: 0.7671}, provenance: assumed, source: "D-005: 0.01 vvm over the 15 d seed train, 12.8 kg per batch, dry air 23.29 wt% oxygen (ASSUMED)"}
+        flow: {value: 0.0954269, provenance: assumed, source: "scripts/balance.py: D-005: 0.01 vvm over the 15 d seed train, 12.8 kg per batch, dry air 23.29 wt% oxygen (ASSUMED)"}
+  - id: S7
+    title: Seed culture with its headspace gas
+    from: SR101.out
+    to: SV101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.472293, provenance: calculated, source: 'cheme process propagate: reactor SR101 from S4 S6', fingerprint: 32cd276a218b9bde}
+        composition: {basis: mole_fraction, values: {H2O: 0.857381, GLC: 7.12222e-20, GLN: 3.15354e-05, AAM: 0.00170565, SALT: 0.000609768, BIO: 0.000637878, MAB: 0.0, HCP: 0.0, LAC: 0.000328052, NH3: 6.93246e-05, O2: 0.0263161, N2: 0.109858, CO2: 0.00306199, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor SR101 from S4 S6', fingerprint: 21a8e0f5605d9778}
+  - id: S8
+    title: Seed bioreactor off-gas
+    from: SV101.gas
+    to: OFFGAS.seed
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.0964362, provenance: calculated, source: 'cheme process propagate: separator SV101 from S7', fingerprint: bd381a0253f5a3ff}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.189003, N2: 0.789005, CO2: 0.0219914, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator SV101 from S7', fingerprint: bd381a0253f5a3ff}
+  - id: S9
+    title: Inoculum to the production bioreactor (10 vol%)
+    from: SV101.liq
+    to: BR101.inoc
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.375857, provenance: calculated, source: 'cheme process propagate: separator SV101 from S7', fingerprint: bd381a0253f5a3ff}
+        composition: {basis: mole_fraction, values: {H2O: 0.996071, GLC: 8.27431e-20, GLN: 3.66366e-05, AAM: 0.00198156, SALT: 0.000708404, BIO: 0.000741061, MAB: 0.0, HCP: 0.0, LAC: 0.000381118, NH3: 8.05385e-05, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator SV101 from S7', fingerprint: bd381a0253f5a3ff}
+  - id: S10
+    title: Sterile air to the production bioreactor
+    from: AIRF.prod
+    to: BR101.air
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 150.0, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {O2: 0.2329, N2: 0.7671}, provenance: assumed, source: "D-005: 0.01 vvm over the 14 d culture, 119.3 kg per batch, dry air (ASSUMED)"}
+        flow: {value: 0.890651, provenance: assumed, source: "scripts/balance.py: D-005: 0.01 vvm over the 14 d culture, 119.3 kg per batch, dry air (ASSUMED)"}
+  - id: S11
+    title: Water for injection to the base preparation tank
+    from: WFIF.base
+    to: BP103.water
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "D-005: 10.5 L of 1 M sodium hydroxide per batch for the pH control, as much base as the lactate the culture forms (ASSUMED)"}
+        flow: {value: 0.0780294, provenance: assumed, source: "scripts/balance.py: D-005: 10.5 L of 1 M sodium hydroxide per batch for the pH control, as much base as the lactate the culture forms (ASSUMED)"}
+  - id: S12
+    title: Sodium hydroxide concentrate for the base
+    from: NAOHF.base
+    to: BP103.naoh
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {NAOH: 1}, provenance: assumed, source: "D-005: 0.418 kg of sodium hydroxide per batch (1 M in 10.5 L)"}
+        flow: {value: 0.00312094, provenance: assumed, source: "scripts/balance.py: D-005: 0.418 kg of sodium hydroxide per batch (1 M in 10.5 L)"}
+  - id: S13
+    title: 1 M sodium hydroxide for the pH control
+    from: BP103.out
+    to: BR101.base
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.0811503, provenance: calculated, source: 'cheme process propagate: mixer BP103 from S11 S12', fingerprint: e6674b9346541648}
+        composition: {basis: mole_fraction, values: {H2O: 0.982304, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0176962, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer BP103 from S11 S12', fingerprint: e6b243473fa9a4a2}
+  - id: S14
+    title: Harvest culture with its headspace gas
+    from: BR101.out
+    to: BV101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 4.73945, provenance: calculated, source: 'cheme process propagate: reactor BR101 from S5 S9 S10 S13', fingerprint: 2b38bb122e1f6a41}
+        composition: {basis: mole_fraction, values: {H2O: 0.868437, GLC: 7.06402e-20, GLN: 3.09962e-05, AAM: 0.00068751, SALT: 0.000604785, BIO: 0.000632665, MAB: 6.93806e-07, HCP: 1.55569e-07, LAC: 0.000325371, NH3: 6.93211e-05, O2: 0.0244551, N2: 0.101697, CO2: 0.00273468, NACL: 0.0, NAOH: 0.000325372, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor BR101 from S5 S9 S10 S13', fingerprint: 1aadcca1843d79e5}
+  - id: S15
+    title: Production bioreactor off-gas
+    from: BV101.gas
+    to: OFFGAS.prod
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.899743, provenance: calculated, source: 'cheme process propagate: separator BV101 from S14', fingerprint: cd83024f0d2ba3e3}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.189741, N2: 0.789041, CO2: 0.0212177, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BV101 from S14', fingerprint: cd83024f0d2ba3e3}
+  - id: S16
+    title: Harvest broth to the centrifuge
+    from: BV101.liq
+    to: CF101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.83971, provenance: calculated, source: 'cheme process propagate: separator BV101 from S14', fingerprint: cd83024f0d2ba3e3}
+        composition: {basis: mole_fraction, values: {H2O: 0.996927, GLC: 8.10918e-20, GLN: 3.55823e-05, AAM: 0.000789231, SALT: 0.000694266, BIO: 0.000726271, MAB: 7.96458e-07, HCP: 1.78586e-07, LAC: 0.000373511, NH3: 7.95775e-05, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.000373513, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BV101 from S14', fingerprint: cd83024f0d2ba3e3}
+  - id: S17
+    title: Cell concentrate
+    from: CF101.cake
+    to: CELLS.cake
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.208226, provenance: calculated, source: 'cheme process propagate: separator CF101 from S16', fingerprint: db0bbc25b547648c}
+        composition: {basis: mole_fraction, values: {H2O: 0.984062, GLC: 8.00453e-20, GLN: 3.51231e-05, AAM: 0.000779046, SALT: 0.000685307, BIO: 0.0136211, MAB: 1.25789e-06, HCP: 2.8205e-07, LAC: 0.000368691, NH3: 7.85506e-05, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.000368693, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CF101 from S16', fingerprint: db0bbc25b547648c}
+  - id: S18
+    title: Centrate to the depth filter
+    from: CF101.centrate
+    to: DF101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.63148, provenance: calculated, source: 'cheme process propagate: separator CF101 from S16', fingerprint: db0bbc25b547648c}
+        composition: {basis: mole_fraction, values: {H2O: 0.997614, GLC: 8.11476e-20, GLN: 3.56068e-05, AAM: 0.000789774, SALT: 0.000694744, BIO: 3.82511e-05, MAB: 7.71838e-07, HCP: 1.73066e-07, LAC: 0.000373768, NH3: 7.96323e-05, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.00037377, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CF101 from S16', fingerprint: db0bbc25b547648c}
+  - id: S19
+    title: Spent depth-filter solids and hold-up
+    from: DF101.solids
+    to: CELLS.solids
+    template: process
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.038225, provenance: calculated, source: 'cheme process propagate: separator DF101 from S18', fingerprint: dced03583779e83c}
+        composition: {basis: mole_fraction, values: {H2O: 0.993845, GLC: 8.08411e-20, GLN: 3.54723e-05, AAM: 0.00078679, SALT: 0.000692119, BIO: 0.00381066, MAB: 3.84461e-06, HCP: 1.72412e-06, LAC: 0.000372356, NH3: 7.93315e-05, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.000372358, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator DF101 from S18', fingerprint: dced03583779e83c}
+  - id: S20
+    title: Clarified harvest to the capture step
+    from: DF101.filtrate
+    to: MX201.load
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.59326, provenance: calculated, source: 'cheme process propagate: separator DF101 from S18', fingerprint: dced03583779e83c}
+        composition: {basis: mole_fraction, values: {H2O: 0.997652, GLC: 8.11507e-20, GLN: 3.56081e-05, AAM: 0.000789804, SALT: 0.00069477, BIO: 0.0, MAB: 7.40681e-07, HCP: 1.57339e-07, LAC: 0.000373782, NH3: 7.96353e-05, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.000373784, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator DF101 from S18', fingerprint: dced03583779e83c}
+  - id: S21
+    title: Water for injection to the buffer preparation tank
+    from: WFIF.buf
+    to: BP101.water
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "D-008: 5305 L of process buffer per batch from the column volumes and cycles of the capture, hold, polishing and virus-filtration steps (scripts/balance.py `downstream()`)"}
+        flow: {value: 39.5896, provenance: assumed, source: "scripts/balance.py: D-008: 5305 L of process buffer per batch from the column volumes and cycles of the capture, hold, polishing and virus-filtration steps (scripts/balance.py `downstream()`)"}
+  - id: S22
+    title: Sodium chloride for the process buffer
+    from: NACLF.out
+    to: BP101.nacl
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {NACL: 1}, provenance: assumed, source: "D-008: 29.103 kg per batch, the averaged recipe's 5.486 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+        flow: {value: 0.217187, provenance: assumed, source: "scripts/balance.py: D-008: 29.103 kg per batch, the averaged recipe's 5.486 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+  - id: S23
+    title: Sodium dihydrogen phosphate for the process buffer
+    from: NAPHOSF.out
+    to: BP101.naphos
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {NAPHOS: 1}, provenance: assumed, source: "D-008: 5.808 kg per batch, the averaged recipe's 1.095 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+        flow: {value: 0.0433433, provenance: assumed, source: "scripts/balance.py: D-008: 5.808 kg per batch, the averaged recipe's 1.095 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+  - id: S24
+    title: Acetic acid for the process buffer
+    from: ACOHF.out
+    to: BP101.acoh
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {ACOH: 1}, provenance: assumed, source: "D-008: 7.317 kg per batch, the averaged recipe's 1.379 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+        flow: {value: 0.0546062, provenance: assumed, source: "scripts/balance.py: D-008: 7.317 kg per batch, the averaged recipe's 1.379 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+  - id: S25
+    title: Sodium hydroxide for the regeneration and cleaning buffers for the process buffer
+    from: NAOHF.buf
+    to: BP101.naoh
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {NAOH: 1}, provenance: assumed, source: "D-008: 2.965 kg per batch, the averaged recipe's 0.559 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+        flow: {value: 0.0221269, provenance: assumed, source: "scripts/balance.py: D-008: 2.965 kg per batch, the averaged recipe's 0.559 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+  - id: S26
+    title: Tris base for the process buffer
+    from: TRISF.out
+    to: BP101.tris
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {TRIS: 1}, provenance: assumed, source: "D-008: 2.726 kg per batch, the averaged recipe's 0.514 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+        flow: {value: 0.0203396, provenance: assumed, source: "scripts/balance.py: D-008: 2.726 kg per batch, the averaged recipe's 0.514 g/L in 5305 L (scripts/balance.py `BUFFERS`)"}
+  - id: S27
+    title: Process buffer (averaged chromatography buffer)
+    from: BP101.out
+    to: SP101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 39.9472, provenance: calculated, source: 'cheme process propagate: mixer BP101 from S21 S22 S23 S24 S25 S26', fingerprint: 61dabda9fc433838}
+        composition: {basis: mole_fraction, values: {H2O: 0.997409, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00168675, NAOH: 0.000251084, NAPHOS: 0.000163965, ACOH: 0.000412706, TRIS: 7.62078e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer BP101 from S21 S22 S23 S24 S25 S26', fingerprint: 28a40270a9dccf83}
+  - id: S28
+    title: Process buffer to the Protein A step
+    from: SP101.pa
+    to: MX201.buffer
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 28.6144, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: 69cc3c1cd67a14fb}
+        composition: {basis: mole_fraction, values: {H2O: 0.997409, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00168675, NAOH: 0.000251084, NAPHOS: 0.000163965, ACOH: 0.000412706, TRIS: 7.62078e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: ba3f2476cf9f47ff}
+  - id: S29
+    title: Tris base to the virus-inactivation hold
+    from: SP101.vi
+    to: VI201.base
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.150602, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: 69cc3c1cd67a14fb}
+        composition: {basis: mole_fraction, values: {H2O: 0.997409, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00168675, NAOH: 0.000251084, NAPHOS: 0.000163965, ACOH: 0.000412706, TRIS: 7.62078e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: ba3f2476cf9f47ff}
+  - id: S30
+    title: Process buffer to the cation-exchange step
+    from: SP101.cx
+    to: MX301.buffer
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 10.2786, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: 69cc3c1cd67a14fb}
+        composition: {basis: mole_fraction, values: {H2O: 0.997409, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00168675, NAOH: 0.000251084, NAPHOS: 0.000163965, ACOH: 0.000412706, TRIS: 7.62078e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: ba3f2476cf9f47ff}
+  - id: S31
+    title: Process buffer to the anion-exchange step
+    from: SP101.ax
+    to: MX302.buffer
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.753009, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: 69cc3c1cd67a14fb}
+        composition: {basis: mole_fraction, values: {H2O: 0.997409, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00168675, NAOH: 0.000251084, NAPHOS: 0.000163965, ACOH: 0.000412706, TRIS: 7.62078e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: ba3f2476cf9f47ff}
+  - id: S32
+    title: Process buffer to the virus filter's flush
+    from: SP101.vf
+    to: MX303.buffer
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.150589, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27 S28 S29 S30 S31', fingerprint: 034a4cf0dd1a1f1e}
+        composition: {basis: mole_fraction, values: {H2O: 0.997409, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00168675, NAOH: 0.000251084, NAPHOS: 0.000163965, ACOH: 0.000412706, TRIS: 7.62078e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S27', fingerprint: ba3f2476cf9f47ff}
+  - id: S33
+    title: Protein A load and buffers
+    from: MX201.out
+    to: PA201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 32.2077, provenance: calculated, source: 'cheme process propagate: mixer MX201 from S20 S28', fingerprint: b28b2b66499fedf5}
+        composition: {basis: mole_fraction, values: {H2O: 0.997436, GLC: 8.97834e-21, GLN: 3.9396e-06, AAM: 8.73822e-05, SALT: 7.68678e-05, BIO: 0.0, MAB: 8.19473e-08, HCP: 1.74076e-08, LAC: 4.13544e-05, NH3: 8.81068e-06, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00150013, NAOH: 0.000264659, NAPHOS: 0.000145824, ACOH: 0.000367045, TRIS: 6.77764e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MX201 from S20 S28', fingerprint: a1a0c49673a24872}
+  - id: S34
+    title: Protein A eluate (pH 3.5)
+    from: PA201.eluate
+    to: VI201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.02384, provenance: calculated, source: 'cheme process propagate: separator PA201 from S33', fingerprint: 41c9ad6592897e6b}
+        composition: {basis: mole_fraction, values: {H2O: 0.998078, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 7.8834e-07, HCP: 1.8607e-09, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000320697, NAOH: 0.0, NAPHOS: 3.11742e-05, ACOH: 0.00156933, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator PA201 from S33', fingerprint: 41c9ad6592897e6b}
+  - id: S35
+    title: Spent Protein A buffers and flow-through
+    from: PA201.waste
+    to: WASTE.pa
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 29.1839, provenance: calculated, source: 'cheme process propagate: separator PA201 from S33', fingerprint: 41c9ad6592897e6b}
+        composition: {basis: mole_fraction, values: {H2O: 0.99737, GLC: 9.905e-21, GLN: 4.34621e-06, AAM: 9.64009e-05, SALT: 8.48013e-05, BIO: 0.0, MAB: 9.04051e-09, HCP: 1.90122e-08, LAC: 4.56226e-05, NH3: 9.72003e-06, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00162186, NAOH: 0.000291974, NAPHOS: 0.000157657, ACOH: 0.000242957, TRIS: 7.47716e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator PA201 from S33', fingerprint: 41c9ad6592897e6b}
+  - id: S36
+    title: Neutralised hold to the filtration
+    from: VI201.out
+    to: FI201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.17444, provenance: calculated, source: 'cheme process propagate: mixer VI201 from S29 S34', fingerprint: 4a8a7e22cadc0621}
+        composition: {basis: mole_fraction, values: {H2O: 0.998046, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 7.50776e-07, HCP: 1.77204e-09, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000385789, NAOH: 1.1964e-05, NAPHOS: 3.75016e-05, ACOH: 0.00151422, TRIS: 3.63126e-06, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer VI201 from S29 S34', fingerprint: c8d63000b30e633c}
+  - id: S37
+    title: Precipitate and filter hold-up after the hold
+    from: FI201.waste
+    to: WASTE.vi
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.0158684, provenance: calculated, source: 'cheme process propagate: separator FI201 from S36', fingerprint: 874c5bfa6cab9ca0}
+        composition: {basis: mole_fraction, values: {H2O: 0.999998, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.50449e-06, HCP: 7.10203e-08, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator FI201 from S36', fingerprint: 874c5bfa6cab9ca0}
+  - id: S38
+    title: Neutralised capture product to the polishing
+    from: FI201.out
+    to: MX301.load
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 3.15857, provenance: calculated, source: 'cheme process propagate: separator FI201 from S36', fingerprint: 874c5bfa6cab9ca0}
+        composition: {basis: mole_fraction, values: {H2O: 0.998036, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 7.46996e-07, HCP: 1.42474e-09, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000387724, NAOH: 1.2024e-05, NAPHOS: 3.76897e-05, ACOH: 0.00152181, TRIS: 3.64947e-06, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator FI201 from S36', fingerprint: 874c5bfa6cab9ca0}
+  - id: S39
+    title: Cation-exchange load and buffers
+    from: MX301.out
+    to: CX301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 13.4372, provenance: calculated, source: 'cheme process propagate: mixer MX301 from S30 S38', fingerprint: 63b5b5117772c0a4}
+        composition: {basis: mole_fraction, values: {H2O: 0.997556, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.75006e-07, HCP: 3.33788e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00138241, NAOH: 0.000195077, NAPHOS: 0.000134381, ACOH: 0.000672547, TRIS: 5.92088e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MX301 from S30 S38', fingerprint: 81921ff544d50c6e}
+  - id: S40
+    title: Cation-exchange eluate
+    from: CX301.eluate
+    to: MX302.load
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 1.00299, provenance: calculated, source: 'cheme process propagate: separator CX301 from S39', fingerprint: 500df44de889114a}
+        composition: {basis: mole_fraction, values: {H2O: 0.995164, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 2.15495e-06, HCP: 4.5668e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00378275, NAOH: 5.33798e-05, NAPHOS: 3.67713e-05, ACOH: 0.000920161, TRIS: 4.0504e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CX301 from S39', fingerprint: 500df44de889114a}
+  - id: S41
+    title: Spent cation-exchange buffers
+    from: CX301.waste
+    to: WASTE.cx
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 12.4342, provenance: calculated, source: 'cheme process propagate: separator CX301 from S39', fingerprint: 500df44de889114a}
+        composition: {basis: mole_fraction, values: {H2O: 0.997745, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.88806e-08, HCP: 3.24098e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00119313, NAOH: 0.00020625, NAPHOS: 0.000142078, ACOH: 0.000653022, TRIS: 6.06838e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CX301 from S39', fingerprint: 500df44de889114a}
+  - id: S42
+    title: Anion-exchange load and equilibration buffer
+    from: MX302.out
+    to: AX302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 1.756, provenance: calculated, source: 'cheme process propagate: mixer MX302 from S31 S40', fingerprint: 560bae5237a92675}
+        composition: {basis: mole_fraction, values: {H2O: 0.996139, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.21921e-06, HCP: 2.58377e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00287261, NAOH: 0.000139228, NAPHOS: 9.20022e-05, ACOH: 0.000699811, TRIS: 5.60076e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MX302 from S31 S40', fingerprint: 05bdd9ab585c65a5}
+  - id: S43
+    title: Anion-exchange flow-through product
+    from: AX302.product
+    to: MX303.load
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 1.37715, provenance: calculated, source: 'cheme process propagate: separator AX302 from S42', fingerprint: 58108ae13660c7a3}
+        composition: {basis: mole_fraction, values: {H2O: 0.996139, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.47998e-06, HCP: 9.90445e-11, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00287261, NAOH: 0.000139228, NAPHOS: 9.20022e-05, ACOH: 0.000699811, TRIS: 5.60076e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator AX302 from S42', fingerprint: 58108ae13660c7a3}
+  - id: S44
+    title: Spent anion-exchange buffers
+    from: AX302.waste
+    to: WASTE.ax
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.37885, provenance: calculated, source: 'cheme process propagate: separator AX302 from S42', fingerprint: 58108ae13660c7a3}
+        composition: {basis: mole_fraction, values: {H2O: 0.99614, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 2.80419e-07, HCP: 8.31976e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00287261, NAOH: 0.000139228, NAPHOS: 9.20023e-05, ACOH: 0.000699812, TRIS: 5.60077e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator AX302 from S42', fingerprint: 58108ae13660c7a3}
+  - id: S45
+    title: Virus filter feed
+    from: MX303.out
+    to: VF401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 1.52774, provenance: calculated, source: 'cheme process propagate: mixer MX303 from S32 S43', fingerprint: ed838398b69eb1eb}
+        composition: {basis: mole_fraction, values: {H2O: 0.996266, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.33216e-06, HCP: 8.91522e-11, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00275417, NAOH: 0.0001504, NAPHOS: 9.91896e-05, ACOH: 0.000671136, TRIS: 5.80251e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MX303 from S32 S43', fingerprint: 535a21fb7b13292c}
+  - id: S46
+    title: Virus filtrate
+    from: VF401.filtrate
+    to: MX401.load
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 1.5123, provenance: calculated, source: 'cheme process propagate: separator VF401 from S45', fingerprint: c6ba45c9bedd198c}
+        composition: {basis: mole_fraction, values: {H2O: 0.996266, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.3187e-06, HCP: 8.55501e-11, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00275417, NAOH: 0.0001504, NAPHOS: 9.91896e-05, ACOH: 0.000671136, TRIS: 5.80251e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator VF401 from S45', fingerprint: c6ba45c9bedd198c}
+  - id: S47
+    title: Virus filter hold-up
+    from: VF401.waste
+    to: WASTE.vf
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.0154414, provenance: calculated, source: 'cheme process propagate: separator VF401 from S45', fingerprint: c6ba45c9bedd198c}
+        composition: {basis: mole_fraction, values: {H2O: 0.996264, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 2.66432e-06, HCP: 4.4576e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.00275417, NAOH: 0.0001504, NAPHOS: 9.91894e-05, ACOH: 0.000671135, TRIS: 5.8025e-05, HIS: 0.0, SUC: 0.0, PS80: 0.0}, provenance: calculated, source: 'cheme process propagate: separator VF401 from S45', fingerprint: c6ba45c9bedd198c}
+  - id: S48
+    title: Water for injection to the formulation buffer
+    from: WFIF.form
+    to: BP102.water
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: assumed, source: "D-008: 502 L of formulation buffer per batch, 7 diavolumes of the UF/DF (scripts/balance.py)"}
+        flow: {value: 3.74945, provenance: assumed, source: "scripts/balance.py: D-008: 502 L of formulation buffer per batch, 7 diavolumes of the UF/DF (scripts/balance.py)"}
+  - id: S49
+    title: L-Histidine for the formulation buffer
+    from: HISF.out
+    to: BP102.his
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {HIS: 1}, provenance: assumed, source: "D-008: 1.559 kg per batch, 3.103 g/L in 502 L (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED)"}
+        flow: {value: 0.0116345, provenance: assumed, source: "scripts/balance.py: D-008: 1.559 kg per batch, 3.103 g/L in 502 L (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED)"}
+  - id: S50
+    title: Sucrose for the formulation buffer
+    from: SUCF.out
+    to: BP102.suc
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {SUC: 1}, provenance: assumed, source: "D-008: 40.194 kg per batch, 80.000 g/L in 502 L (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED)"}
+        flow: {value: 0.299956, provenance: assumed, source: "scripts/balance.py: D-008: 40.194 kg per batch, 80.000 g/L in 502 L (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED)"}
+  - id: S51
+    title: Polysorbate 80 for the formulation buffer
+    from: PS80F.out
+    to: BP102.ps80
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {PS80: 1}, provenance: assumed, source: "D-008: 0.100 kg per batch, 0.200 g/L in 502 L (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED)"}
+        flow: {value: 0.000749889, provenance: assumed, source: "scripts/balance.py: D-008: 0.100 kg per batch, 0.200 g/L in 502 L (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED)"}
+  - id: S52
+    title: Formulation and diafiltration buffer
+    from: BP102.out
+    to: MX401.buffer
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 4.06179, provenance: calculated, source: 'cheme process propagate: mixer BP102 from S48 S49 S50 S51', fingerprint: 94dfa096b0eed324}
+        composition: {basis: mole_fraction, values: {H2O: 0.995447, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 0.0, HCP: 0.0, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.0, NAOH: 0.0, NAPHOS: 0.0, ACOH: 0.0, TRIS: 0.0, HIS: 0.000358642, SUC: 0.00419121, PS80: 2.73786e-06}, provenance: calculated, source: 'cheme process propagate: mixer BP102 from S48 S49 S50 S51', fingerprint: a29dad80f94d0b47}
+  - id: S53
+    title: UF/DF feed
+    from: MX401.out
+    to: UF401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 5.57409, provenance: calculated, source: 'cheme process propagate: mixer MX401 from S46 S52', fingerprint: 0e60d31dd6971b62}
+        composition: {basis: mole_fraction, values: {H2O: 0.995679, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 3.72556e-07, HCP: 2.41694e-11, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000778102, NAOH: 4.24907e-05, NAPHOS: 2.80228e-05, ACOH: 0.000189608, TRIS: 1.63931e-05, HIS: 0.000257319, SUC: 0.00300712, PS80: 1.96437e-06}, provenance: calculated, source: 'cheme process propagate: mixer MX401 from S46 S52', fingerprint: 12eeb93555ec5a5d}
+  - id: S54
+    title: UF/DF permeate
+    from: UF401.permeate
+    to: WASTE.uf
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 5.20654, provenance: calculated, source: 'cheme process propagate: separator UF401 from S53', fingerprint: 242127f26294ba3f}
+        composition: {basis: mole_fraction, values: {H2O: 0.995706, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 1.19173e-08, HCP: 7.73132e-13, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000821369, NAOH: 4.48534e-05, NAPHOS: 2.9581e-05, ACOH: 0.000200151, TRIS: 1.73046e-05, HIS: 0.000250609, SUC: 0.0029287, PS80: 1.91314e-06}, provenance: calculated, source: 'cheme process propagate: separator UF401 from S53', fingerprint: 242127f26294ba3f}
+  - id: S55
+    title: Concentrated and buffer-exchanged antibody
+    from: UF401.retentate
+    to: FM401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 300.0, provenance: assumed, source: "design basis"}
+        flow: {value: 0.367552, provenance: calculated, source: 'cheme process propagate: separator UF401 from S53', fingerprint: 242127f26294ba3f}
+        composition: {basis: mole_fraction, values: {H2O: 0.995273, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 5.81463e-06, HCP: 3.77222e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000125198, NAOH: 6.8368e-06, NAPHOS: 4.5089e-06, ACOH: 3.05081e-05, TRIS: 2.63767e-06, HIS: 0.000358579, SUC: 0.00419048, PS80: 2.73739e-06}, provenance: calculated, source: 'cheme process propagate: separator UF401 from S53', fingerprint: 242127f26294ba3f}
+  - id: S56
+    title: Sterile-filtration hold-up and release samples
+    from: FM401.waste
+    to: WASTE.fm
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.00735104, provenance: calculated, source: 'cheme process propagate: separator FM401 from S55', fingerprint: 5dde93931e1014aa}
+        composition: {basis: mole_fraction, values: {H2O: 0.995273, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 5.81463e-06, HCP: 3.77222e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000125198, NAOH: 6.8368e-06, NAPHOS: 4.5089e-06, ACOH: 3.05081e-05, TRIS: 2.63767e-06, HIS: 0.000358579, SUC: 0.00419048, PS80: 2.73739e-06}, provenance: calculated, source: 'cheme process propagate: separator FM401 from S55', fingerprint: 5dde93931e1014aa}
+  - id: S57
+    title: Formulated drug substance
+    from: FM401.out
+    to: DS.in
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "design basis, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 0.360201, provenance: calculated, source: 'cheme process propagate: separator FM401 from S55', fingerprint: 5dde93931e1014aa}
+        composition: {basis: mole_fraction, values: {H2O: 0.995273, GLC: 0.0, GLN: 0.0, AAM: 0.0, SALT: 0.0, BIO: 0.0, MAB: 5.81463e-06, HCP: 3.77222e-10, LAC: 0.0, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, NACL: 0.000125198, NAOH: 6.8368e-06, NAPHOS: 4.5089e-06, ACOH: 3.05081e-05, TRIS: 2.63767e-06, HIS: 0.000358579, SUC: 0.00419048, PS80: 2.73739e-06}, provenance: calculated, source: 'cheme process propagate: separator FM401 from S55', fingerprint: 5dde93931e1014aa}
+  - id: Q1
+    title: Medium warmed from 293.15 to 310.15 K in the preparation tank
+    from: LPS.mp101
+    to: MP101.heat
+    kind: energy
+    state:
+      design:
+        duty: {value: 0.0744069, provenance: assumed, source: "scripts/balance.py `duties()`: 505.0 kg of medium per batch x 4.181 kJ/(kg K) x 17 K, year average (D-009)"}
+  - id: Q2
+    title: Seed bioreactor jacket (metabolic heat)
+    from: SR101.cw
+    to: CW.sr101
+    kind: energy
+    state:
+      design: {duty: {value: 0.00858562, provenance: calculated, source: 'cheme process propagate: conversion duty SR101 from S4 S6 S7', fingerprint: ad0306aa950c2255}}
+  - id: Q3
+    title: Production bioreactor jacket (metabolic heat)
+    from: BR101.cw
+    to: CW.br101
+    kind: energy
+    state:
+      design: {duty: {value: 2.67261, provenance: calculated, source: 'cheme process propagate: conversion duty BR101 from S5 S9 S10 S13 S14', fingerprint: 7a4993461bb32bbb}}
+  - id: P1
+    title: Bioreactor agitators, blowers and medium pumps
+    from: POWER.usp
+    to: BR101.power
+    kind: energy
+    state:
+      design:
+        duty: {value: 2.59701, provenance: assumed, source: "scripts/balance.py `duties()`: 0.5 kW over the 696 h of seed train and culture, 348 kWh per batch, year average, ASSUMED (D-009)"}
+  - id: P2
+    title: Disc-stack centrifuge and depth-filter pump
+    from: POWER.harv
+    to: CF101.power
+    kind: energy
+    state:
+      design:
+        duty: {value: 0.119403, provenance: assumed, source: "scripts/balance.py `duties()`: 8 kW over 2 h of harvest, 16 kWh per batch, year average, ASSUMED (D-009)"}
+  - id: P3
+    title: Chromatography, virus-filtration and UF/DF skids and the buffer pumps
+    from: POWER.dsp
+    to: UF401.power
+    kind: energy
+    state:
+      design:
+        duty: {value: 1.07463, provenance: assumed, source: "scripts/balance.py `duties()`: 3 kW over the 48 h downstream batch, 144 kWh per batch, year average, ASSUMED (D-009)"}

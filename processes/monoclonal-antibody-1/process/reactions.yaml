@@ -1,0 +1,76 @@
+# Reactions of monoclonal-antibody-1 (DESIGN.md D-005). Schema: `cheme schema
+# process-reactions`.
+#
+# Conversion models of a CHO fed-batch culture, not kinetics: each extent follows from the
+# conversion of the key component given here (a fraction of its inlet flow of the step). Core
+# 1.13.0 has no cell-growth, substrate-uptake or product-formation kinetics and no viable-cell
+# model (limit L-1), so the culture is written as six lumped conversions over the medium's
+# glucose, glutamine and amino acids. The same conversions run in the seed train and in the
+# production bioreactor; only the production bioreactor carries the two protein syntheses
+# (MABF, HCPF), whose conversions are calibrated to the source's harvest titre and to an assumed
+# host-cell-protein level (D-005). GROW, LACT, RESP and GLNM balance their elements; MABF and
+# HCPF use the lumps MAB, HCP and AAM, which carry no formula, and conserve mass exactly instead
+# (`cheme validate` reports element-balance-not-evaluable for them, limit L-5).
+#
+# Heats of reaction, kJ/kmol of the key component (D-009): the three oxidative reactions at the
+# oxycaloric equivalent of -460 kJ per mol of oxygen consumed (SRC-5, Thornton's rule, the usual
+# approximation of aerobic culture heat), the homolactic glycolysis from formation enthalpies,
+# the two protein syntheses ASSUMED 0 (peptide-bond formation is nearly thermoneutral; the ATP
+# the cell spends on it is already counted in the oxidative reactions).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: GROW
+    title: Growth of CHO cells on glucose and glutamine (net, lumped)
+    equation: C6H12O6 + 0.5 C5H10N2O3 + 3.25 O2 -> C5H7NO2 + 3.5 CO2 + 5 H2O
+    stoichiometry: {GLC: -1, GLN: -0.5, O2: -3.25, BIO: 1, CO2: 3.5, H2O: 5}
+    phase: liquid
+    conversion: {key: GLC, value: 0.70, provenance: assumed, source: "D-005: 70 % of the glucose to cell mass, ASSUMED, so that the harvest holds about 4.6 g/L of dry cell mass at the source's 10 % biomass content (SRC-1 Table 1, a packed-cell volume); the amino acids' and ammonia's nitrogen beyond the glutamine's is not carried (limit L-5)"}
+    heat_of_reaction: {value: -1495000, provenance: assumed, source: "D-009: 3.25 mol of O2 per mol of glucose at the oxycaloric equivalent -460 kJ/mol O2 (SRC-5), ASSUMED"}
+    catalyst: "CHO cell line (generic, not named), 310.15 K, pH 7.0, dissolved oxygen 40 % of air saturation"
+    sources: ["SRC-1 Table 1", "D-005"]
+  - id: LACT
+    title: Homolactic glycolysis of glucose to lactate
+    equation: C6H12O6 -> 2 C3H6O3
+    stoichiometry: {GLC: -1, LAC: 2}
+    phase: liquid
+    conversion: {key: GLC, value: 0.18, provenance: assumed, source: "D-005: 18 % of the glucose to lactate, ASSUMED, which leaves about 1.9 g/L of lactate in the harvest, the order of a controlled fed-batch; the pH is held with the 1 M sodium hydroxide of D-005"}
+    heat_of_reaction: {value: -117160, provenance: assumed, source: "D-009: glucose(s) -1271 kJ/mol (a secondary value, ASSUMED, as processes/lactic-acid-1 uses) to 2 L-lactic acid(s) at -694.08 kJ/mol (chemicals 1.5.2 `Hfs`, method WEBBOOK, the NIST WebBook value as packaged, not read here): 2(-694.08) + 1271 = -117.16 kJ/mol; heats of solution left out"}
+    catalyst: "CHO cell line (generic)"
+    sources: ["D-005"]
+  - id: RESP
+    title: Complete oxidation of glucose for maintenance
+    equation: C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O
+    stoichiometry: {GLC: -1, O2: -6, CO2: 6, H2O: 6}
+    phase: liquid
+    conversion: {key: GLC, value: 0.12, provenance: assumed, source: "D-005: the remaining 12 % of the glucose oxidised for maintenance, ASSUMED; with GROW and LACT the glucose is spent at the end of the fed batch (0.70 + 0.18 + 0.12 = 1)"}
+    heat_of_reaction: {value: -2760000, provenance: assumed, source: "D-009: 6 mol of O2 at -460 kJ/mol O2 (SRC-5), ASSUMED; the combustion enthalpy of glucose, -2805 kJ/mol, is within 2 % of it"}
+    catalyst: "CHO cell line (generic)"
+    sources: ["D-005"]
+  - id: GLNM
+    title: Glutaminolysis to ammonia (the glutamine the growth does not take)
+    equation: C5H10N2O3 + 4.5 O2 -> 2 H3N + 5 CO2 + 2 H2O
+    stoichiometry: {GLN: -1, O2: -4.5, NH3: 2, CO2: 5, H2O: 2}
+    phase: liquid
+    conversion: {key: GLN, value: 0.09, provenance: assumed, source: "D-005: 9 % of the glutamine catabolised beyond the growth's demand, ASSUMED, which leaves about 0.08 g/L of ammonia in the harvest (cultures run at a few millimoles per litre)"}
+    heat_of_reaction: {value: -2070000, provenance: assumed, source: "D-009: 4.5 mol of O2 at -460 kJ/mol O2 (SRC-5), ASSUMED"}
+    catalyst: "CHO cell line (generic)"
+    sources: ["D-005"]
+  - id: MABF
+    title: Antibody synthesis from the medium's amino acids (lumped)
+    equation: 1345.4545 AAM -> MAB
+    stoichiometry: {AAM: -1345.4545, MAB: 1}
+    phase: liquid
+    conversion: {key: AAM, value: 0.5518, provenance: assumed, source: "D-005: calibrated so that the harvest reaches the source's titre of 6.6 g/L (SRC-1 Table 1), 3300 g of antibody per 500 L batch, from the 5.98 kg of amino-acid lump the medium brings (scripts/balance.py `culture()`); the implied use of 55 % of the medium's amino acids for the product is high and is an open input (D-004, D-012)"}
+    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED thermoneutral on the residue basis; the energy of the synthesis is counted in GROW and RESP"}
+    catalyst: "CHO cell line (generic), 310.15 K, fed batch over 14 d"
+    sources: ["SRC-1 Table 1", "D-005"]
+  - id: HCPF
+    title: Release of host-cell protein and DNA (lumped)
+    equation: 454.5455 AAM -> HCP
+    stoichiometry: {AAM: -454.5455, HCP: 1}
+    phase: liquid
+    conversion: {key: AAM, value: 0.0418, provenance: assumed, source: "D-005: ASSUMED 0.5 g/L of host-cell protein and DNA in the harvest, 250 g per batch, about 8 % of the antibody; the clearance of this lump is what the capture and the two polishing steps are credited with (D-007, D-008)"}
+    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED thermoneutral, as MABF"}
+    catalyst: "CHO cell line (generic)"
+    sources: ["D-005"]

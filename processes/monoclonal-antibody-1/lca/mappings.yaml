@@ -1,0 +1,18 @@
+# monoclonal-antibody-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR
+# 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives
+# the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-012): the sodium hydroxide to chlor-alkali-1, the acetic acid to
+# acetic-acid-1, and the LP steam counted as heat delivered (kWh). The shared lci/mappings.yaml
+# links the water for injection (as deionised water, an understatement recorded in lca.yaml and
+# D-012), the electricity, the cooling water and the wastewater. Everything else is a gap, as
+# the build reports it (lci/gaps.json): the medium powder, the sodium chloride, the phosphate,
+# the Tris, the histidine, the sucrose, the polysorbate 80, the compressed air, the cell cake,
+# the off-gas and every single-use consumable and resin with its disposal. Never map to a guess
+# to close a gap (CONTRIBUTING, "Gaps").
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda from the membrane cell; the plant buys the concentrate and dilutes it with water for injection on site (D-005, D-008)"}
+  "feed:ACOHF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid by methanol carbonylation; kg for kg of the acid in the Protein A elution and the acetate buffers (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the medium tank's hot-water loop (Q1), counted as heat delivered (kWh), D-009"}
