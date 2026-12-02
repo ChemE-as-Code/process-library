@@ -106,6 +106,12 @@ comes first.
 - **Waste treatment without recovery** (landfill, incineration without recovery, wastewater
   treatment) stays in the producer's system as a technosphere exchange to the treatment
   activity.
+- **Direction** ([ADR 0042](adr/0042-an-output-never-links-to-a-supply.md)): a technosphere
+  exchange is a consumption, so an output links only to an entry marked `treatment: true` in
+  `lci/mappings.yaml` (wastewater treatment, heat rejected to cooling water, landfill) or to a
+  cut-off exclusion, never to a supply. An override or `link.factor` that names a supply for an
+  output is a build error; an output whose inventory key's chemical maps to a supply (a vent of
+  hydrogen, an exported steam) is a reported gap until a treatment or exclusion is chosen.
 - **In the build:** `lci/mappings.yaml` `cutoff_exclusions:` lists the technosphere ids the
   cut-off model leaves out, each with its decision. An exchange that resolves to one of them is
   not exported, and the decision is written into the activity comment ("Excluded by the cut-off

@@ -204,6 +204,9 @@ CO2 is kept apart by origin of its carbon through the two natural gas terminals:
 feedstock carbon (process CO2: reforming and shift, released when the tail gas burns) and
 the trim fuel carbon (combustion CO2). Backgrounds are deliberately unmapped (`missing:`
 with the activity they should connect to), so the result is a gap list, not a footprint.
+Amended 2026-12-03 (#596): the blowdown BD links to the shared wastewater treatment entry
+(`lca/mappings.yaml`); before, its inventory key's slug `water` linked it, as an output, to
+the deionised water supply, booking it as water bought in (library ADR 0042).
 Allocation (revised 2026-10-27 after review 2026-10-27-pfd-lci-review#1 and the library
 build's refusal of `none` for a multi-output dataset): **exergy** between H2 and export steam,
 H2 121 243.5 kJ/kg (physical 4 128.4 at 313 K / 2.85 MPa + chemical 117 115.1) and steam

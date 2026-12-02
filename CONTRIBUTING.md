@@ -156,6 +156,11 @@ a cross-check instead): the checker reports it as `duplicate`, which fails the j
 - **Several outputs.** A multi-output process needs an allocation that follows the hierarchy of
   [docs/system-model.md](docs/system-model.md), often a curated `allocation:` entry in the
   mappings. Recycling or energy-recovery outputs need a `cutoff_exclusions:` decision.
+- **Outputs.** A waste, vent or export links only to a treatment entry (`treatment: true` in
+  `lci/mappings.yaml`) or a cut-off exclusion, never to the supply of its chemical: the build
+  books a linked output as bought in, so it refuses such a mapping and reports an output whose
+  inventory key maps to a supply as a gap
+  ([ADR 0042](docs/adr/0042-an-output-never-links-to-a-supply.md)).
 
 #### Markets for the products other processes consume
 

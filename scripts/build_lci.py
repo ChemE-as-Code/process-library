@@ -1001,6 +1001,13 @@ def _chemical(process: Process, exchange: dict, mappings: dict, registry: set[st
     return name if name in registry else None
 
 
+def _outgoing(exchange: dict) -> bool:
+    """An output the plant sends away (a waste, a vent, an export): the direction rule of ADR 0042
+    applies. A negative output linked to a supply is an avoided-burden credit, which the cut-off
+    build refuses by its sign and the substitution variant takes."""
+    return exchange["type"] == "output" and float(exchange["amount"]) >= 0
+
+
 @dataclass
 class Linker:
     mappings: dict
@@ -1033,6 +1040,36 @@ class Linker:
 
     def known(self, tid: str | None) -> bool:
         return bool(tid) and (tid in self.mappings["technosphere"] or tid in self.mappings["cutoff_exclusions"])
+
+    def takes_output(self, tid: str) -> bool:
+        """Whether a plant's output may link to the technosphere id *tid* (ADR 0042): a treatment
+        or disposal service (``treatment: true``: wastewater treatment, heat rejected to cooling
+        water, landfill), a cut-off exclusion (not exported), or a credit of the substitution
+        variant (``substitution.technosphere``). Every other entry is a supply (a market or a
+        producer): a positive technosphere exchange is a consumption, so an output linked to it
+        would be booked as bought in (#596)."""
+        if tid in self.mappings.get("cutoff_exclusions", {}):
+            return True
+        if self.model != "cutoff" and tid in (self.mappings.get("substitution") or {}).get("technosphere", {}):
+            return True
+        return bool((self.mappings["technosphere"].get(tid) or {}).get("treatment"))
+
+    def service(self, chemical: str | None) -> bool:
+        """Whether an output of *chemical* is a service another Atlas process provides (heat to
+        cooling water, wastewater to treatment): a utility of the registry whose technosphere
+        entry, if it has one, takes outputs. An output of a supplied utility (exported steam,
+        electricity) is not."""
+        return chemical in self.utilities and (chemical not in self.mappings["technosphere"] or self.takes_output(chemical))
+
+    def refuse_supply(self, exchange: dict, tid: str, where: str, how: str) -> None:
+        """An explicit mapping (an override's ``use``, the dataset's ``link.factor``) that links an
+        output to a supply is an error in every build (ADR 0042): it would book the output as bought in."""
+        if _outgoing(exchange) and not self.takes_output(tid):
+            raise BuildError(
+                f"{where}: an output, but {how} {tid!r}, a supply: a technosphere exchange is a consumption, so the output would be "
+                "booked as bought in (#596, ADR 0042). An output links only to a treatment entry (treatment: true in lci/mappings.yaml) "
+                "or a cut-off exclusion; without one, remove the mapping and it stays a reported gap"
+            )
 
     def link(self, tid: str, unit: str, where: str, key: str) -> tuple[str, dict | str]:
         """A technosphere id as ``("technosphere", fields)``, or ``("excluded", decision)`` when
@@ -1095,6 +1132,7 @@ class Linker:
         if override.get("use"):
             if not self.known(override["use"]):
                 raise BuildError(f"{where}: override uses unknown technosphere entry {override['use']!r}")
+            self.refuse_supply(exchange, override["use"], where, "its override uses")
             return self.link(override["use"], unit, where, exchange["key"])
         if override.get("dataset"):  # the mappings' form of link.dataset: a chosen Atlas producer
             link = {"dataset": override["dataset"]}
@@ -1126,13 +1164,26 @@ class Linker:
             refusal = carrier_refusal(exchange.get("carrier"), row.get("carrier"))
             if refusal:
                 raise BuildError(f"{where}: link.dataset {ref['path']}#{product} is outside its operating range: {refusal}")
+            if _outgoing(exchange) and not self.service(row.get("chemical")):
+                raise BuildError(
+                    f"{where}: an output, but linked to the Atlas product {ref['path']}#{product} ({row.get('chemical') or 'no chemical'}), "
+                    "which is not a treatment service: the output would be booked as bought in (#596, ADR 0042)"
+                )
             return "technosphere", {**self._own(row), "atlas location rule": "fixed", "atlas code": row["code"], "atlas link": "pinned"}
 
         chemical = _chemical(process, exchange, self.mappings, self.registry)
         if self.known(chemical):
+            if _outgoing(exchange) and not self.takes_output(chemical):
+                # the inventory key names the output's substance, not where it goes (ADR 0042)
+                raise GapError(
+                    f"{where}: an output of {chemical!r}, whose mapping is a supply: an output is never linked to it (it would be "
+                    f"booked as bought in, #596); map it to a treatment entry or a cut-off exclusion in the process's {PROCESS_MAPPINGS}",
+                    "technosphere",
+                )
             return self.link(chemical, unit, where, exchange["key"])
         factor = link.get("factor")
         if self.known(factor):
+            self.refuse_supply(exchange, factor, where, "its link.factor names")
             return self.link(factor, unit, where, exchange["key"])
         tried = ", ".join(x for x in (f"chemical {chemical!r}" if chemical else "", f"factor {factor!r}" if factor else "") if x) or "no chemical slug or factor id"
         raise GapError(f"{where}: no mapping ({tried}); add it to lci/mappings.yaml technosphere or to the process's {PROCESS_MAPPINGS} exchanges", "technosphere")
@@ -1200,7 +1251,7 @@ class Linker:
         never replaces the first silently). A producer of another grade than the one the input
         names is refused. *chemical* replaces the exchange's own (an estimate proxy's, ADR 0039)."""
         chemical = chemical or _chemical(process, exchange, self.mappings, self.registry)
-        if not (exchange["type"] == "input" or (exchange["type"] == "output" and chemical in self.utilities)):
+        if not (exchange["type"] == "input" or (exchange["type"] == "output" and self.service(chemical))):
             return None
         override = self.mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or self.mappings["exchanges"].get(exchange["key"]) or {}
         if override.get("atlas") is False:
@@ -1925,7 +1976,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     kind = "biosphere" if failure.link == "biosphere" else "technosphere"
                     target = {"name": _name(exchange), "unit": BW_UNITS[exchange["unit"]], "atlas gap": f"unlinked, no {failure.link} mapping: {reason}"}
                 except BuildError as failure:
-                    report.errors.append(str(failure))
+                    if str(failure) not in report.errors:  # once per exchange, not per co-product
+                        report.errors.append(str(failure))
                     continue
                 if kind == "skip":
                     skipped.append(str(target))

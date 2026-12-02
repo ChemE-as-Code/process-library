@@ -667,3 +667,124 @@ def test_a_process_mappings_file_is_validated_with_its_path(library: Path, tmp_p
 @pytest.mark.parametrize("path", sorted(KIT.glob("processes/*/lca/mappings.yaml")), ids=lambda p: p.parents[1].name)
 def test_process_mapping_files_are_valid(path: Path) -> None:
     assert build_lci._schema_problems(yaml.safe_load(path.read_text()), "lci-process-mappings.schema.json") == []
+
+
+# --- direction: an output never links to a supply (#596, ADR 0042) --------------------------------
+
+
+def _vent(library: Path, inventory_key: bool = True, **fields) -> None:
+    """fixture-electrolysis (public) gets a hydrogen vent, an output; with *inventory_key* its
+    process.yaml names it hydrogen, whose shared mapping is a supply (market for hydrogen)."""
+    _edit_dataset(library, lambda d: d["exchanges"].append(
+        {"key": "product:VENT", "title": "Hydrogen vented", "type": "output", "amount": 0.3, "unit": "kg", **fields}
+    ))
+    if inventory_key:
+        manifest = library / "processes" / "fixture-electrolysis" / "process.yaml"
+        data = yaml.safe_load(manifest.read_text())
+        data["chemistry"]["outputs"].append({"chemical": "hydrogen", "role": "emission", "inventory_key": "product:VENT"})
+        manifest.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+def _vent_overrides(library: Path, entry: dict) -> None:
+    path = library / "processes" / "fixture-electrolysis" / "lca" / "mappings.yaml"
+    path.write_text(yaml.safe_dump({"schema": "cheme-as-code/lci-process-mappings/v1", "exchanges": {"product:VENT": {"source": "test", **entry}}}))
+
+
+@pytest.mark.parametrize("public", [False, True])
+def test_an_output_whose_chemical_maps_to_a_supply_is_a_gap_not_a_purchase(library: Path, tmp_path: Path, capsys, public: bool) -> None:
+    _vent(library)
+    out = tmp_path / "out"
+    flags = ["--public"] if public else []
+    assert build_lci.main(["--library", str(library), "--out", str(out), "--version", "0.1.0", "--strict", *flags]) == 0
+    printed = capsys.readouterr()
+    assert "product:VENT: an output of 'hydrogen', whose mapping is a supply" in printed.err
+    shared = build_lci.load_mappings(library / "lci" / "mappings.yaml")["technosphere"]["hydrogen"]["activity"]["name"]
+    for code in (H2, "fixture-electrolysis:fixture-electrolysis:product:O2"):
+        vent = _exchange(_activities(out / "lci" / f"{DB}.xlsx")[code], "product:VENT")
+        assert vent["atlas gap"].startswith("unlinked, no technosphere mapping: an output of 'hydrogen'")
+        assert vent["name"] != shared and not {"database", "reference product", "location"} & set(vent)
+    gaps = _json(out / "lci" / "gaps.json")
+    assert gaps["count"] == 1 and [(g["key"], g["type"]) for g in gaps["processes"]["fixture-electrolysis"]] == [("product:VENT", "output")]
+    # no Atlas alternative either: a hydrogen output is not a purchase from the hydrogen market or plant
+    assert not any(link["key"] == "product:VENT" for link in _json(out / "lci" / "datapackage.json")["atlas_links"])
+
+
+@pytest.mark.parametrize(
+    "entry, fields, says",
+    [
+        ({"use": "hydrogen"}, {}, "its override uses 'hydrogen', a supply"),
+        ({"use": "water"}, {}, "its override uses 'water', a supply"),
+        (None, {"link": {"factor": "hydrogen", "source": "test"}}, "its link.factor names 'hydrogen', a supply"),
+        ({"dataset": {"path": "processes/fixture-electrolysis/lca/dataset.yaml", "product": "product:O2"}}, {}, "linked to the Atlas product"),
+    ],
+    ids=["override-use", "override-use-water", "link-factor", "atlas-dataset"],
+)
+def test_a_mapping_that_links_an_output_to_a_supply_is_an_error(library: Path, tmp_path: Path, entry: dict | None, fields: dict, says: str) -> None:
+    _vent(library, inventory_key=False, **fields)
+    if entry is not None:
+        _vent_overrides(library, entry)
+    for public in (False, True):
+        report = build_lci.build(library, tmp_path / f"out-{public}", "0.1.0", commit="fixture", public=public)
+        errors = [e for e in report.errors if "product:VENT" in e]
+        assert len(errors) == 1 and says in errors[0] and "booked as bought in" in errors[0], report.errors  # once, not per co-product
+        assert not (tmp_path / f"out-{public}" / "lci").exists()
+
+
+def test_an_output_links_to_a_treatment_entry(library: Path, tmp_path: Path) -> None:
+    """The fixture's wastewater entry is a treatment (treatment: true): the blowdown links to it,
+    and so does an override of the vent; without the flag the same override is refused."""
+    _vent(library, unit="m3", amount=0.1)
+    _vent_overrides(library, {"use": "wastewater"})
+    report = _build(library, tmp_path / "out")
+    assert report.errors == [] and report.gaps == []
+    activity = _activities(tmp_path / "out" / "lci" / f"{DB}.xlsx")[H2]
+    for key in ("waste:WASTEWATER", "product:VENT"):
+        linked = _exchange(activity, key)
+        assert linked["name"].startswith("treatment of wastewater") and "atlas gap" not in linked
+    _edit(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["wastewater"].pop("treatment"))
+    report = _build(library, tmp_path / "unflagged")
+    assert any("waste:WASTEWATER" in e and "its link.factor names 'wastewater', a supply" in e for e in report.errors), report.errors
+
+
+def test_an_output_to_a_cutoff_exclusion_is_left_out(library: Path, tmp_path: Path) -> None:
+    _edit(library / "lci" / "mappings.yaml", lambda m: m.update(cutoff_exclusions={"vent-gas": {"decision": "test: vented, counted by its emissions"}}))
+    _vent(library, inventory_key=False)
+    _vent_overrides(library, {"use": "vent-gas"})
+    report = _build(library, tmp_path / "out")
+    assert report.errors == [] and report.gaps == []
+    assert not any(e.get("atlas key") == "product:VENT" for e in _activities(tmp_path / "out" / "lci" / f"{DB}.xlsx")[H2]["exchanges"])
+
+
+def _edit(path: Path, change) -> None:
+    data = yaml.safe_load(path.read_text())
+    change(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+def _library_outputs() -> list[tuple[str, str, dict]]:
+    found = []
+    for path in sorted(KIT.glob("processes/*/lca/mappings.yaml")):
+        overrides = (yaml.safe_load(path.read_text()) or {}).get("exchanges") or {}
+        exchanges = {}
+        for dataset in [path.parent / "dataset.yaml", *sorted((path.parent / "datasets").glob("*.yaml"))]:
+            if dataset.is_file():
+                exchanges.update({e["key"]: e for e in (yaml.safe_load(dataset.read_text()) or {}).get("exchanges") or []})
+        for key, entry in overrides.items():
+            exchange = exchanges.get(key)
+            if exchange and exchange["type"] == "output" and float(exchange["amount"]) >= 0 and entry.get("use"):
+                found.append((path.parents[1].name, key, entry))
+    return found
+
+
+def test_no_library_override_links_an_output_to_a_supply() -> None:
+    """The library's own overrides (#596: mto-olefins-1's exported steam was `use: steam-heat`):
+    every output's `use` is a treatment entry or a cut-off exclusion."""
+    shared = build_lci.load_mappings(KIT / "lci" / "mappings.yaml")
+    linker = build_lci.Linker(shared, DB, set())
+    outputs = _library_outputs()
+    assert outputs, "the library has outputs with overrides (wastewater, landfill)"
+    wrong = [(pid, key, e["use"]) for pid, key, e in outputs if not linker.takes_output(e["use"])]
+    assert wrong == []
+    mto = {key: e for pid, key, e in outputs if pid == "mto-olefins-1"}
+    assert "product:HPS" not in mto
+    assert ("hydrogen-1", "product:BD", "wastewater") in [(pid, key, e["use"]) for pid, key, e in outputs]
