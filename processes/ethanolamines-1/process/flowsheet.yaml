@@ -1,0 +1,595 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Mono-, di- and triethanolamine from ethylene oxide and excess aqueous ammonia, 100 kt/a of
+# ethanolamines (D-001, D-002). Where the values come from:
+# - the ethylene oxide feed is the capacity basis (ASSUMED, D-002); the fresh ammonia and the
+#   make-up water are solved by core's design specifications (`specs:`, core ADR 0070) for the
+#   reactor feed of US 5 545 757 A (SRC-1): ammonia and ethylene oxide at 7.6 mol/mol, the
+#   ammonia as an 87 wt% solution in water (D-004);
+# - R101 converts all the ethylene oxide at the selectivities of BASF's split at that ratio
+#   (52.6/33.9/13.5 wt% MEA/DEA/TEA, process/reactions.yaml); its duty Q1 is written by
+#   propagate on Hess's path for a liquid step (core ADR 0059) from the liquid heats of reaction
+#   and heat capacities of process/reactions.yaml and process/materials.yaml;
+# - the separators' splits (`recovery:`) are ASSUMED design specifications (D-005 to D-007);
+#   the vent split X101 is ASSUMED (D-005);
+# - the ammonia recycle S9, the recompressed stripper overhead S12 and the water recycle S14 are
+#   torn (core ADR 0060) and solved with the specifications by `cheme process propagate --fill`;
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges or bubble
+#   points checked with thermo's vapour pressures (D-005 to D-007); the outlets of the mixers
+#   and of the compressor, and every duty and power but Q1, come from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Ethanolamines (MEA, DEA, TEA) from ethylene oxide and aqueous ammonia (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 9.79 t/h of ethylene oxide, about 100 kt/a of ethanolamines in 8000 h, ammonia to ethylene oxide 7.6 mol/mol with one ethylene oxide feed point (US 5 545 757 A; D-002, D-004)"
+    default: true
+    capacity: 12.5 t/h ethanolamines
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S9
+    initial: {flow: 26030, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.9995, H2O: 0.0005}}
+  - stream: S12
+    initial: {flow: 4030, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.88, H2O: 0.12}}
+  - stream: S14
+    initial: {flow: 4310, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.9954, MEA: 0.0046}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: ratio
+    vary: {stream: S1, initial: 2725}
+    target: {stream: S5, component: NH3, quantity: ratio, basis: mole, per: {stream: S5, component: EO}, value: 7.6}
+    provenance: given
+    source: "US 5 545 757 A (SRC-1), description: ammonia to ethylene oxide 7.6 mol/mol, the ethylene oxide fed at one point (D-004)"
+  - id: water
+    vary: {stream: S3, initial: 10}
+    target: {stream: S4, component: NH3, quantity: fraction, basis: mass, value: 0.87}
+    provenance: given
+    source: "US 5 545 757 A (SRC-1), Example 1: aqueous ammonia with 87 wt% NH3 (D-004)"
+
+feeds:
+  - {id: EOF, title: "Ethylene oxide (high-purity, boundary feed)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3F, title: "Liquid ammonia (ammonia-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised make-up water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-008"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
+      - {id: c103, direction: out, kind: energy}
+  - id: HPS
+    title: HP steam 4000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 523.5, provenance: assumed, source: "saturation at 4000 kPa(a), D-008"}
+    ports:
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+      - {id: c203, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: m101, direction: out, kind: energy}
+      - {id: m102, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: vac, direction: out, kind: energy}
+products:
+  - {id: MEAP, title: Monoethanolamine to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: DEAP, title: Diethanolamine to storage (heated), category: product, ports: [{id: in, direction: in}]}
+  - {id: TEAP, title: Triethanolamine to storage (heated), category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "TEA column residue (heavy ends) to incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Ammonia column vent to the site's ammonia scrubber, category: off_gas, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Ammonia solution make-up and ethanolamines reactor
+    class: ReactingChemicals
+    ports:
+      - {id: nh3, direction: in}
+      - {id: eo, direction: in}
+      - {id: dmw, direction: in}
+      - {id: rec, direction: in}
+      - {id: wat, direction: in}
+      - {id: out, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: REC
+    title: Ammonia recovery and recycle, water removal
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: vent, direction: out}
+      - {id: wat, direction: out}
+      - {id: crude, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: DIS
+    title: Vacuum distillation into MEA, DEA and TEA
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: mea, direction: out}
+      - {id: dea, direction: out}
+      - {id: tea, direction: out}
+      - {id: res, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- reaction (D-004)
+  - id: M101
+    block: RXN
+    title: Ammonia solution tank and high-pressure feed pumps (fresh and recycle ammonia, recycle water)
+    class: Mixing
+    links: [{target: equipment, ref: T-101}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M102
+    block: RXN
+    title: Ethylene oxide feed pumps and mixing nozzle (one feed point)
+    class: Mixing
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: sol, direction: in}
+      - {id: eo, direction: in, delegates: eo}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: R101
+    block: RXN
+    title: Tubular reactor, liquid full at 9000 kPa(a), cooling-water jacket
+    class: ReactingChemicals
+    reactions: [R1, R2, R3]
+    reactor: conversion
+    selectivity:
+      key: EO
+      conversion: 1.0
+      products: {MEA: 0.48446382, DEA: 0.18140414, TEA: 0.05090930}
+      provenance: given
+      source: "US 5 545 757 A (SRC-1), description: ammonia to ethylene oxide 7.6 mol/mol, one ethylene oxide feed point, give 52.6 wt% MEA, 33.9 wt% DEA and 13.5 wt% TEA in the amines; kmol per kmol of ethylene oxide converted (process/reactions.yaml header); the ethylene oxide converted completely (SRC-2: nearly complete), D-004"
+    # Q1: the reaction heat less the heating of the feed to the outlet temperature, to the
+    # cooling-water jacket (D-004, D-008)
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- ammonia and water (D-005, D-006)
+  - id: C101
+    block: REC
+    title: High-pressure ammonia column (liquid ammonia overhead, total condenser)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {NH3: 0.88, H2O: 0.0005, EO: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split; ammonia taken overhead at 1800 kPa(a) and condensed with cooling water (its saturation 318.5 K), 12 % of the ammonia left in the bottoms so that they boil near 443 K (the ethanolamines discolour above about 443 K, SRC-1), stripped in C-102; a little water in the recycle ammonia"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: rec, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: X101
+    block: REC
+    title: Reflux drum vent (inerts with ammonia) and recycle ammonia
+    class: SplittingMaterial
+    split: {vent: 0.0005}
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: rec, direction: out, delegates: rec}
+  - id: C102
+    block: REC
+    title: Low-pressure ammonia stripper (vapour overhead to K-101)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {NH3: 1.0, H2O: 0.10, EO: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split; the rest of the ammonia stripped at 450 kPa(a) (US 9 120 720 B2, SRC-2: ammonia stripper at 0.45-0.65 MPa), the overhead vapour with a tenth of the water (its dew point 358 K, thermo's vapour pressures and Raoult's law); the bottoms' bubble point about 440 K"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+  - id: K101
+    block: REC
+    title: Ammonia vapour compressor (stripper overhead back to C-101)
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: C103
+    block: REC
+    title: Dewatering column under vacuum (water and a little MEA overhead, recycled)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.998, MEA: 0.003}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the water distilled at 20 kPa(a) top (condensing at 334 K) and returned to the ammonia solution; the crude amines leave the bottoms at about 410 K at 23 kPa(a) (thermo's vapour pressures, Raoult's law) with 0.2 % of the water"
+    links: [{target: equipment, ref: C-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: wat}
+      - {id: bot, direction: out, delegates: crude}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- amine columns (D-007)
+  - id: C201
+    block: DIS
+    title: MEA column (vacuum, MEA overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEA: 0.998, H2O: 1.0, DEA: 0.003}
+      provenance: assumed
+      source: "D-007: ASSUMED split; MEA overhead at 5 kPa(a) (bubble point 366 K), DEA and TEA at the bottom at 7 kPa(a) (about 460 K), thermo's vapour pressures and Raoult's law; MEA is about thirty times more volatile than DEA there"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out, delegates: mea}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: DEA column (vacuum, DEA overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEA: 1.0, DEA: 0.997, TEA: 0.005}
+      provenance: assumed
+      source: "D-007: ASSUMED split; DEA overhead at 0.5 kPa(a) (bubble point 395 K), TEA at the bottom at 1.5 kPa(a) (about 477 K), thermo's vapour pressures and Raoult's law"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: dea}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C203
+    block: DIS
+    title: TEA column (vacuum, TEA overhead, heavy-ends residue)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {DEA: 1.0, TEA: 0.98}
+      provenance: assumed
+      source: "D-007: ASSUMED split; TEA overhead at 0.2 kPa(a) (bubble point 433 K), 2 % of the TEA left as the residue that carries the heavy ends (not modelled) to incineration at 0.7 kPa(a) (about 462 K)"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: tea}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+
+streams:
+  - id: S1
+    title: Fresh liquid ammonia
+    from: NH3F.out
+    to: M101.nh3
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from the site's ammonia storage, pumped"}
+        pressure: {value: 2000, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: ammonia-1's product, anhydrous liquid ammonia"}
+        flow: {value: 2725.22, provenance: calculated, source: 'cheme process propagate: spec ratio (S5 NH3 per S5 EO (mole) 7.6)', fingerprint: 6cc2385eee992f27}
+  - id: S2
+    title: Ethylene oxide
+    from: EOF.out
+    to: M102.eo
+    template: process
+    state:
+      design:
+        temperature: {value: 293.15, provenance: given, source: "US 5 545 757 A (SRC-1), Example 1: ethylene oxide at 20 C (D-003)"}
+        pressure: {value: 9200, provenance: assumed, source: "D-004: P-102's discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 9787.5, provenance: assumed, source: "D-002: 222.2 kmol/h, the ethylene oxide of 12.5 t/h of ethanolamines at the split of D-004 (0.7830 kg/kg)"}
+        composition: {basis: mass_fraction, values: {EO: 1.0}, provenance: assumed, source: "D-003: high-purity ethylene oxide (its traces of water and aldehydes not modelled)"}
+  - id: S3
+    title: Make-up water
+    from: DMW.out
+    to: M101.dmw
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 2000, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: the site's demineralised water"}
+        flow: {value: 8.55099, provenance: calculated, source: 'cheme process propagate: spec water (S4 NH3 mass fraction 0.87)', fingerprint: 6cc2385eee992f27}
+  - id: S4
+    title: Aqueous ammonia (87 wt%) at the pump discharge
+    from: M101.out
+    to: M102.sol
+    template: process
+    state:
+      design:
+        temperature: {value: 321.0, provenance: assumed, source: "scripts/balance.py: S1, S3, S9 and S14 mixed adiabatically, with P-101's work (D-008)"}
+        pressure: {value: 9200, provenance: assumed, source: "D-004: P-101's discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 33054.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3 S9 S14', fingerprint: 12170e29b4d86f2e}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.876575, H2O: 0.123257, MEA: 0.000168137, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3 S9 S14', fingerprint: f2fd2d8a98e4b590}
+  - id: S5
+    title: Reactor feed
+    from: M102.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 319.11, provenance: assumed, source: "scripts/balance.py: S2 and S4 mixed adiabatically, with P-102's work (D-008)"}
+        pressure: {value: 9200, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: single liquid phase (SRC-1)"}
+        flow: {value: 42842.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S2 S4', fingerprint: c232f19a8a46f515}
+        composition: {basis: mole_fraction, values: {EO: 0.103411, NH3: 0.785927, H2O: 0.110511, MEA: 0.00015075, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S2 S4', fingerprint: bf3bf8079eca4205}
+  - id: S6
+    title: Reactor effluent
+    from: R101.out
+    to: C101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-004: 140 C at the outlet, below the 147 C peak of SRC-1's Example 1 and its 150 C limit"}
+        pressure: {value: 9000, provenance: assumed, source: "D-004: SRC-1 Example 1 at 90 bar"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: single liquid phase (SRC-1)"}
+        flow: {value: 42842.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 9110d6282b0d5c26}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.793903, H2O: 0.123257, MEA: 0.0560454, DEA: 0.0209228, TEA: 0.00587179}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 59ab769fe0dd82a1}
+  - id: S7
+    title: Liquid ammonia from C-101's condenser
+    from: C101.top
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 318.5, provenance: assumed, source: "D-005: ammonia's saturation at 1800 kPa(a) (thermo)"}
+        pressure: {value: 1800, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 26047.7, provenance: calculated, source: 'cheme process propagate: separator C101 from S6 S12', fingerprint: 5574161e71a7538d}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.999914, H2O: 8.62402e-05, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S6 S12', fingerprint: 5574161e71a7538d}
+  - id: S8
+    title: Vent of the reflux drum
+    from: X101.vent
+    to: VENT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 318.5, provenance: assumed, source: "D-005"}
+        pressure: {value: 1800, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 13.0239, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: b866c9a20b298653}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.999914, H2O: 8.62402e-05, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: 106b4417a56102ec}
+  - id: S9
+    title: Recycle ammonia
+    from: X101.rec
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 318.5, provenance: assumed, source: "D-005"}
+        pressure: {value: 1800, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 26034.6, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.999914, H2O: 8.62405e-05, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+  - id: S10
+    title: C-101 bottoms to the low-pressure stripper
+    from: C101.bot
+    to: C102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 443.15, provenance: assumed, source: "D-005: ASSUMED bottoms temperature, the residual ammonia keeping the bubble point at 1850 kPa(a) near 443 K"}
+        pressure: {value: 1850, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 20821.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S6 S12', fingerprint: 5574161e71a7538d}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.330084, H2O: 0.417336, MEA: 0.170883, DEA: 0.0637938, TEA: 0.0179031}, provenance: calculated, source: 'cheme process propagate: separator C101 from S6 S12', fingerprint: 5574161e71a7538d}
+  - id: S11
+    title: C-102 overhead vapour
+    from: C102.top
+    to: K101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.0, provenance: assumed, source: "D-005: dew point at 450 kPa(a) (thermo's vapour pressures, Raoult's law)"}
+        pressure: {value: 450, provenance: assumed, source: "D-005: US 9 120 720 B2 (SRC-2), stripper at 0.45-0.65 MPa"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 4026.63, provenance: calculated, source: 'cheme process propagate: separator C102 from S10', fingerprint: 4a78a1904ea2f0f4}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.887758, H2O: 0.112242, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S10', fingerprint: 4a78a1904ea2f0f4}
+  - id: S12
+    title: Recompressed ammonia vapour to C-101
+    from: K101.out
+    to: C101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 526.1, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 1850, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 4026.61, provenance: calculated, source: 'cheme process propagate: recycle K101 from S11 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.887758, H2O: 0.112242, MEA: 0.0, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S11 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+  - id: S13
+    title: C-102 bottoms (water and amines)
+    from: C102.bot
+    to: C103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 440.0, provenance: assumed, source: "D-005: bubble point at 470 kPa(a) (thermo's vapour pressures, Raoult's law)"}
+        pressure: {value: 470, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 16794.4, provenance: calculated, source: 'cheme process propagate: separator C102 from S10', fingerprint: 4a78a1904ea2f0f4}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.597919, MEA: 0.272028, DEA: 0.101553, TEA: 0.0284998}, provenance: calculated, source: 'cheme process propagate: separator C102 from S10', fingerprint: 4a78a1904ea2f0f4}
+  - id: S14
+    title: Recycle water from C-103
+    from: C103.top
+    to: M101.wat
+    template: process
+    state:
+      design:
+        temperature: {value: 334.0, provenance: assumed, source: "D-006: condensed at 20 kPa(a) (thermo's vapour pressure of water)"}
+        pressure: {value: 2000, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4286.14, provenance: calculated, source: 'cheme process propagate: recycle C103 from S13 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.998634, MEA: 0.00136574, DEA: 0.0, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C103 from S13 (tear, broyden)', fingerprint: e6eabf2256812b3d}
+  - id: S15
+    title: Crude ethanolamines
+    from: C103.bot
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 410.0, provenance: assumed, source: "D-006: bubble point at 23 kPa(a) (thermo's vapour pressures, Raoult's law)"}
+        pressure: {value: 23, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 12508.3, provenance: calculated, source: 'cheme process propagate: separator C103 from S13', fingerprint: 4fcb13f229419e78}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.00297132, MEA: 0.673884, DEA: 0.25233, TEA: 0.0708139}, provenance: calculated, source: 'cheme process propagate: separator C103 from S13', fingerprint: 4fcb13f229419e78}
+  - id: S16
+    title: Monoethanolamine product
+    from: C201.top
+    to: MEAP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: subcooled in C-201's condenser and rundown cooler"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 6583.0, provenance: calculated, source: 'cheme process propagate: separator C201 from S15', fingerprint: c980cb7539d81ff0}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.00439372, MEA: 0.994487, DEA: 0.00111937, TEA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S15', fingerprint: c980cb7539d81ff0}
+  - id: S17
+    title: C-201 bottoms (DEA and TEA)
+    from: C201.bot
+    to: C202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 460.0, provenance: assumed, source: "D-007: bubble point at 7 kPa(a) (thermo's vapour pressures, Raoult's law)"}
+        pressure: {value: 7, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 5925.3, provenance: calculated, source: 'cheme process propagate: separator C201 from S15', fingerprint: c980cb7539d81ff0}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.00416319, DEA: 0.777096, TEA: 0.218741}, provenance: calculated, source: 'cheme process propagate: separator C201 from S15', fingerprint: c980cb7539d81ff0}
+  - id: S18
+    title: Diethanolamine product
+    from: C202.top
+    to: DEAP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-007: cooled to heated storage above DEA's melting point (301 K)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 4233.6, provenance: calculated, source: 'cheme process propagate: separator C202 from S17', fingerprint: 1442ed87d0127672}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.00533728, DEA: 0.993261, TEA: 0.00140215}, provenance: calculated, source: 'cheme process propagate: separator C202 from S17', fingerprint: 1442ed87d0127672}
+  - id: S19
+    title: C-202 bottoms (TEA)
+    from: C202.bot
+    to: C203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 477.0, provenance: assumed, source: "D-007: bubble point at 1.5 kPa(a) (thermo's vapour pressures, Raoult's law)"}
+        pressure: {value: 1.5, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1691.7, provenance: calculated, source: 'cheme process propagate: separator C202 from S17', fingerprint: 1442ed87d0127672}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, DEA: 0.0105978, TEA: 0.989402}, provenance: calculated, source: 'cheme process propagate: separator C202 from S17', fingerprint: 1442ed87d0127672}
+  - id: S20
+    title: Triethanolamine product
+    from: C203.top
+    to: TEAP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-007: cooled to heated storage above TEA's melting point (294 K)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1658.12, provenance: calculated, source: 'cheme process propagate: separator C203 from S19', fingerprint: 06dbd600f1b53a17}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, DEA: 0.0108117, TEA: 0.989188}, provenance: calculated, source: 'cheme process propagate: separator C203 from S19', fingerprint: 06dbd600f1b53a17}
+  - id: S21
+    title: TEA column residue
+    from: C203.bot
+    to: RES.in
+    template: process
+    state:
+      design:
+        temperature: {value: 462.0, provenance: assumed, source: "D-007: bubble point at 0.7 kPa(a) (thermo's vapour pressure of TEA)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to the residue tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 33.5805, provenance: calculated, source: 'cheme process propagate: separator C203 from S19', fingerprint: 06dbd600f1b53a17}
+        composition: {basis: mole_fraction, values: {EO: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, DEA: 0.0, TEA: 1.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S19', fingerprint: 06dbd600f1b53a17}
+  # energy streams: Q1 written by propagate (R101's conversion duty, core ADR 0059); the rest
+  # from scripts/balance.py (D-008)
+  - {id: Q1, title: "R-101 jacket to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 2149.21, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S5 S6', fingerprint: 499adda5c63e863e}}}}
+  - {id: Q2, title: "MP steam to C-101's reboiler", kind: energy, from: MPS.c101, to: C101.stm, state: {design: {duty: {value: 6713.3, provenance: assumed, source: "scripts/balance.py: C-101's balance with its condenser Q3 (S7 + S10 - S6 - S12)"}}}}
+  - {id: Q3, title: "C-101 ammonia condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 11658.7, provenance: assumed, source: "scripts/balance.py: the ammonia overhead S7 condensed at 318.5 K, reflux 0.5, ASSUMED"}}}}
+  - {id: Q4, title: "MP steam to C-102's reboiler", kind: energy, from: MPS.c102, to: C102.stm, state: {design: {duty: {value: 494.6, provenance: assumed, source: "scripts/balance.py: C-102's balance (S11 vapour + S13 - S10)"}}}}
+  - {id: Q5, title: "MP steam to C-103's reboiler", kind: energy, from: MPS.c103, to: C103.stm, state: {design: {duty: {value: 2809.0, provenance: assumed, source: "scripts/balance.py: C-103's balance with its condenser Q6"}}}}
+  - {id: Q6, title: "C-103 condenser", kind: energy, from: C103.cw, to: CW.c103, state: {design: {duty: {value: 3635.9, provenance: assumed, source: "scripts/balance.py: the water overhead S14 condensed at 334 K, reflux 0.3, ASSUMED"}}}}
+  - {id: Q7, title: "HP steam to C-201's reboiler", kind: energy, from: HPS.c201, to: C201.stm, state: {design: {duty: {value: 2503.9, provenance: assumed, source: "scripts/balance.py: C-201's balance with its condenser Q8"}}}}
+  - {id: Q8, title: "C-201 condenser and MEA rundown cooler", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 2802.3, provenance: assumed, source: "scripts/balance.py: the MEA overhead condensed at 366 K, reflux 0.5 (ASSUMED), subcooled to 313 K"}}}}
+  - {id: Q9, title: "HP steam to C-202's reboiler", kind: energy, from: HPS.c202, to: C202.stm, state: {design: {duty: {value: 1347.3, provenance: assumed, source: "scripts/balance.py: C-202's balance with its condenser Q10"}}}}
+  - {id: Q10, title: "C-202 condenser and DEA rundown cooler", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 1739.5, provenance: assumed, source: "scripts/balance.py: the DEA overhead condensed at 395 K, reflux 0.8 (ASSUMED), cooled to 333 K"}}}}
+  - {id: Q11, title: "HP steam to C-203's reboiler", kind: energy, from: HPS.c203, to: C203.stm, state: {design: {duty: {value: 370.9, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q12"}}}}
+  - {id: Q12, title: "C-203 condenser and TEA rundown cooler", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 543.2, provenance: assumed, source: "scripts/balance.py: the TEA overhead condensed at 433 K, reflux 0.5 (ASSUMED), cooled to 333 K"}}}}
+  - {id: P1, title: "Ammonia solution feed pumps P-101", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 171.9, provenance: assumed, source: "scripts/balance.py: S4 from 1800 to 9200 kPa(a), 640 kg/m3, efficiency 0.65, drive 0.95, ASSUMED"}}}}
+  - {id: P2, title: "Ethylene oxide feed pumps P-102", kind: energy, from: POWER.m102, to: M102.pw, state: {design: {duty: {value: 43.5, provenance: assumed, source: "scripts/balance.py: S2 from 500 to 9200 kPa(a), 880 kg/m3, efficiency 0.65, drive 0.95, ASSUMED"}}}}
+  - {id: P3, title: "Ammonia vapour compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 449.7, provenance: assumed, source: "scripts/balance.py: S11 compressed to 1850 kPa(a), ideal gas, isentropic efficiency 0.75, drive 0.95, ASSUMED"}}}}
+  - {id: P4, title: "Vacuum systems and column pumps", kind: energy, from: POWER.vac, to: C201.pw, state: {design: {duty: {value: 240.0, provenance: assumed, source: "scripts/balance.py: vacuum pumps of C-103 and C-201 to C-203 and the reflux, bottoms and rundown pumps, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}
