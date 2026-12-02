@@ -306,11 +306,13 @@ they are (rewriting their datasets is their own change).
   aromatics: no heats of mixing and dilution, no vapour pressure of water over the acid, no
   liquid-liquid split of the acid and the crude. The flash's split, its temperature, the heat
   of desorption and the acid's heat capacity are ASSUMED or ideal (D-005, D-009). The nitration's
-  heat is the sources' effective value, not derived.
+  heat is the sources' effective value, not derived. Use case added to core's roadmap issue
+  ChemE-as-Code/core#9 (electrolyte thermodynamics).
 - **L-3** No thermal screening for a continuous adiabatic reactor without kinetics; the runaway
   is reasoned in D-010.
 - **L-4** Propagate derives no temperature of a mixer or an adiabatic reactor without ideal-gas
   data, and none for liquids: the script solves them and the flowsheet takes them from it.
+  Opened as ChemE-as-Code/core#399.
 
 ## Open inputs
 
