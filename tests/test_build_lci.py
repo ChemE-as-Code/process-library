@@ -788,3 +788,25 @@ def test_no_library_override_links_an_output_to_a_supply() -> None:
     mto = {key: e for pid, key, e in outputs if pid == "mto-olefins-1"}
     assert "product:HPS" not in mto
     assert ("hydrogen-1", "product:BD", "wastewater") in [(pid, key, e["use"]) for pid, key, e in outputs]
+
+
+def test_the_atlas_alternative_of_an_output_is_a_treatment_service_only() -> None:
+    """prefer_atlas (``atlas_alternative``): an input of a utility links its Atlas producer; an
+    output links one only when the utility's entry is a treatment (wastewater to the WWTP), never
+    a supplied utility (exported water or steam to its producer), nor a utility without an entry
+    (instrument air is a utility of the registry, but a supply)."""
+    mappings = build_lci.load_mappings(LIBRARY / "lci" / "mappings.yaml")
+    rows = {slug: {"name": f"{slug} plant", "reference product": slug, "unit": "kilogram", "location": "GLO", "code": f"{slug}-plant", "chemical": slug}
+            for slug in ("water", "wastewater", "instrument-air")}
+    linker = build_lci.Linker(mappings, DB, set(rows), utilities=set(rows), producers={slug: [(f"{slug}-plant", row)] for slug, row in rows.items()})
+    process = build_lci.Process("consumer", {}, None, None, [], {f"product:{s}": s for s in rows} | {f"feed:{s}": s for s in rows})
+
+    def alternative(kind: str, slug: str):
+        key = f"{'product' if kind == 'output' else 'feed'}:{slug}"
+        return linker.atlas_alternative(process, {"key": key, "type": kind, "amount": 1.0, "unit": "kg"}, "kilogram")
+
+    assert linker.service("wastewater") and not linker.service("water") and not linker.service("instrument-air")
+    assert alternative("output", "wastewater").target["code"] == "wastewater-plant"
+    assert alternative("output", "water") is None
+    assert alternative("output", "instrument-air") is None
+    assert alternative("input", "water").target["code"] == "water-plant"

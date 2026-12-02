@@ -50,24 +50,31 @@ Options considered:
   `wastewater` and `wastewater-treatment`, and `inert-waste-landfill`. Every other entry is a
   **supply** (a market or a producer of a product).
 - **An output links only to a treatment entry or a cut-off exclusion** (which is not exported),
-  and in the substitution variant also to a credit of `substitution.technosphere`. "Output"
+  and in the substitution variant also to a credit of `substitution.technosphere`. This is the
+  rule for wastes and vents. An exported utility or fuel (steam, heat, electricity, a fuel gas)
+  is not resolved by a link at all: it is a co-product (docs/system-model.md section 2),
+  allocated by energy or exergy in the cut-off build and credited only in the substitution
+  variant; until a process does so, it is a gap. "Output"
   means a dataset exchange of type `output` with an amount of zero or more; a negative output
   linked to a supply is an avoided-burden credit, which the cut-off build refuses by its sign and
   the substitution variant takes, as before.
 - **An explicit mapping to a supply is an error**, in every build: an override's `use:` or the
   dataset's `link.factor` naming a supply for an output, or an override's `dataset:` (or the
   dataset's `link.dataset`) naming an Atlas product that is not a treatment service (a utility
-  of the registry whose entry, if any, takes outputs). The message names the exchange and says
+  of the registry whose technosphere entry is a treatment). The message names the exchange and says
   it would be booked as bought in.
 - **An implicit link is a reported gap.** When an output's inventory-key slug (or registry name)
   maps to a supply, the key names the output's substance, not where it goes: the exchange is a
   gap (ADR 0022, ADR 0026), exported unlinked with the reason, listed in `lci/gaps.json`, and its
   process is marked preliminary. It is not an error, so an entry may name a vent's substance
-  without breaking the build, and the mapping that resolves the gap is the process's to choose
-  (a treatment entry, or a cut-off exclusion with its decision).
+  without breaking the build. What resolves the gap depends on the output: a waste or vent gets
+  a treatment entry, a cut-off exclusion with its decision, or its emissions; an exported
+  utility or fuel becomes a co-product of the allocation (or a credit in the substitution
+  variant).
 - **No Atlas alternative for a supplied utility.** `prefer_atlas` links an output inside the
-  Atlas only when it is a service (`Linker.service`): heat to cooling water, wastewater to
-  treatment; never an exported steam to the steam boiler.
+  Atlas only when it is a service (`Linker.service`: a registry utility whose technosphere entry
+  is a treatment): heat to cooling water, wastewater to treatment; never an exported steam to
+  the steam boiler.
 - An output's own `link.activity` (a Brightway activity named by the dataset) and
   `link.biosphere` are explicit choices of a treatment or an elementary flow and are not checked.
 - `resolve` errors are reported once per exchange, not once per co-product activity.
@@ -75,7 +82,7 @@ Options considered:
 The three entries above are corrected in the same change: `hydrogen-1`'s blowdown links to the
 shared `wastewater` treatment (as `power-generation-1`'s blowdown does); `mto-olefins-1`'s
 exported steam loses its `use: steam-heat` and becomes a reported gap, as `ethylene-1`'s and
-`acrylonitrile-1`'s are, until its credit or allocation is decided; `4-aminophenol-1`'s vent is
+`acrylonitrile-1`'s are, until it is allocated as a co-product (below); `4-aminophenol-1`'s vent is
 a gap again, as its `lca.yaml` already said ("an emission of hydrogen to air", not yet modelled).
 
 ## Consequences
@@ -89,9 +96,18 @@ a gap again, as its `lca.yaml` already said ("an emission of hydrogen to air", n
 - A new treatment or disposal entry (incineration, hazardous waste, a flare) must carry
   `treatment: true`, or outputs mapped to it are refused. A wrongly flagged supply would
   reintroduce the bug; the flag is reviewed with the entry.
-- Exported steam and other by-products that are neither co-products of the allocation nor
-  wastes remain gaps: the library has not decided between allocation and a cut-off exclusion for
-  them (ethylene-1 D-015, D-016). That decision is open and is not made here.
+- Exported steam stays a gap where a process keeps it outside its allocation. The library's
+  rule already says how to resolve it (docs/system-model.md section 2: a co-product allocated
+  by energy or exergy in the cut-off build, credited only in the substitution variant), and
+  hydrogen-1 does so with its export steam (exergy, D-013). **Open maintainer decision:** whether
+  mto-olefins-1 (D-007, D-012) and ethylene-1 (D-015, D-016) move their exported steam into an
+  energy or exergy allocation, which changes their per-kg figures. Until then the gap stays;
+  this ADR makes no such decision.
+- Only a utility whose technosphere entry is a treatment is a service an output may link to
+  inside the Atlas (`Linker.service`); the registry kind alone does not say which utilities are
+  sinks (instrument air is a utility, but a supply). The sinks without a background entry today
+  (chilled water, flare gas) stay gaps, and cannot be pinned to an Atlas utility, until their
+  entry is added with `treatment: true`.
 - The rule reads the exchange's type and sign only; core's `treatment:` block on an exchange
   (kind, route) is not used yet. It could later select the treatment entry by route.
 

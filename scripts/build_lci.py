@@ -1057,9 +1057,10 @@ class Linker:
     def service(self, chemical: str | None) -> bool:
         """Whether an output of *chemical* is a service another Atlas process provides (heat to
         cooling water, wastewater to treatment): a utility of the registry whose technosphere
-        entry, if it has one, takes outputs. An output of a supplied utility (exported steam,
-        electricity) is not."""
-        return chemical in self.utilities and (chemical not in self.mappings["technosphere"] or self.takes_output(chemical))
+        entry is a treatment (``treatment: true``). An output of a supplied utility (exported
+        steam, electricity, instrument air) is not, and neither is a utility without an entry:
+        the flag, not the registry kind, says which utilities take outputs (ADR 0042)."""
+        return chemical in self.utilities and chemical in self.mappings["technosphere"] and self.takes_output(chemical)
 
     def refuse_supply(self, exchange: dict, tid: str, where: str, how: str) -> None:
         """An explicit mapping (an override's ``use``, the dataset's ``link.factor``) that links an
