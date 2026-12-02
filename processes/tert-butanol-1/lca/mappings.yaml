@@ -1,8 +1,21 @@
-# tert-butanol-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The diisobutene needs no entry: it is marked
-# free in the dataset (burned as site fuel, ASSUMED; cut-off at the point of energy recovery,
-# docs/system-model.md section 3).
+# tert-butanol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the raffinate's converted isobutene to butadiene-1's raffinate-1 (per kg; that
+# dataset allocates by mass, DESIGN.md D-010), as mtbe-1 links its isobutene, the LP steam
+# counted as heat delivered (kWh) and the process water to deionised water. Electricity and
+# cooling water are linked by the shared lci/mappings.yaml. The passing isobutene, the inert C4
+# and the raffinate-2 are free (outside the system by subdivision, lca/lca.yaml).
+#
+# Changed from the Tier 0 entry: its feed:isobutene linked isobutene-1's high-purity isobutene
+# (MTBE cracking) as a proxy for the raffinate feed, because a hand-written dataset could not
+# return the raffinate-2; the flowsheet now books the raffinate-2, so the raffinate-1 producer is
+# linked directly (D-003, D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:isobutene": {dataset: {path: processes/isobutene-1/lca/dataset.yaml, product: "product:IBP"}, source: "the Atlas producer isobutene-1, high-purity isobutene by MTBE cracking, the grade the dataset models (a pure isobutene feed, which US 7,179,948 B2 allows). ASSUMED as a proxy for the raffinate feed most plants take: the library's raffinate-I producer, butadiene-1's product:c4-raffinate, is not linked, because the dataset counts the isobutene consumed (kg C4H8) while that product is the whole mixture per kg, the registry records no composition for c4-raffinate to set the isobutene share, and the butenes and butanes would return as a raffinate-2 co-product that the dataset does not model"}
-  "feed:heat": {use: heat-natural-gas, source: "core's Tier 0 default heat from fossil fuel, counted as heat in kWh; natural gas as the fuel is ASSUMED (the default names no fuel)"}
+  "feed:IBC": {chemical: c4-raffinate, dataset: {path: processes/butadiene-1/lca/datasets/butadiene-c4-extractive-distillation.yaml, product: "product:c4-raffinate"}, source: "the Atlas producer butadiene-1, raffinate-1 of butadiene extraction: the isobutene the hydration converts, by mass at the raffinate's burden per kg (butadiene-1 allocates by mass, so a kg of its isobutene carries the burden of a kg of raffinate); the passing isobutene and the inert C4 return free (D-010)"}
+  "feed:DMW": {use: water, source: "demineralised process water by mass: the shared entry is water, deionised (D-005)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboilers of C-101 and C-201 (Q2, Q4), counted as the heat it delivers (kWh), D-008"}

@@ -1,30 +1,101 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of tert-butanol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 0 manifest-only entry (stoichiometry, core's energy defaults) to a Tier 2
+# concept flowsheet (issue #155); DESIGN.md D-010 lists what changed.
 schema: cheme-as-code/process/v1
 id: tert-butanol-1
-title: tert-Butanol by direct hydration of isobutene over an acidic ion-exchange resin
+title: tert-Butanol by direct hydration of the isobutene of a C4 raffinate over acidic ion-exchange resin (100 kt/a)
 summary: >-
-  Tier 0 screening per tonne of tert-butanol: stoichiometry with a patent's by-product rate,
-  electricity and heat from core's defaults (no open energy figure found). No flowsheet; not reviewed.
+  A continuous plant: the isobutene of a C4 raffinate and water react in four fixed beds of acidic
+  ion-exchange resin in series, with recycled tert-butanol as solubiliser; a C4 column returns the
+  raffinate-2 and a tert-butanol column dries the product, its near-azeotrope going back to the
+  reactors. Concept stage, after Oxeno's patent, balance solved by core, preliminary LCI.
+description: |
+  Isobutene and water react to tert-butanol, C4H8 + H2O <=> (CH3)3COH, on a strongly acidic
+  sulfonic-acid ion-exchange resin. The plant follows Oxeno's US 7 179 948 B2: a C4 raffinate
+  (raffinate I, 45 wt% isobutene) is hydrated in four fixed-bed reactors in series at 67-70,
+  53-56, 42-46 and 38-42 degC and 14 bar, water is fed between the beds, and recycled
+  tert-butanol keeps the C4, water and alcohol in one liquid phase. The train converts 80 % of
+  the isobutene (ASSUMED, the middle of the patent's preferred 70 to 90 %) with no by-product
+  (the patent reports the oligomerisation practically suppressed). A C4 column at 6 bar takes the
+  inert C4 and the unconverted isobutene overhead as raffinate-2 back to the C4 supplier; part of
+  its bottoms (crude tert-butanol with 2.9 wt% water) returns to the first reactor, as the
+  patent's figure shows. A tert-butanol column near atmospheric pressure leaves dry
+  tert-butanol (99.96 wt%) at its bottom and sends its near-azeotrope with water (88.9 wt%
+  tert-butanol) back to the reactors.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the reactor train is a
+  conversion step, both columns are component splits; three design specifications set the
+  raffinate for 100 kt/a, the crude recycle (0.25 kg of tert-butanol per kg of raffinate) and
+  the water (1.7 wt% in the last reactor's effluent), with two tears. The reactors' heat removal
+  is core's conversion-step duty on the liquid basis; the column duties come from a balance
+  script on modified UNIFAC bubble points, the tert-butanol column at 1.3 times its minimum
+  reflux. Per kg of tert-butanol: 0.757 kg isobutene converted (taken out of 2.10 kg of
+  raffinate-1, whose 1.35 kg of inert C4 and passing isobutene return as raffinate-2),
+  0.244 kg process water, 0.945 kWh LP steam, 1.04 kWh to cooling and tempered water,
+  0.0033 kWh electricity. See DESIGN.md for every assumption.
 families: [oxygenates]
-keywords: [tert-butanol, tert-butyl alcohol, TBA, isobutene, isobutylene, hydration, ion-exchange resin, raffinate]
-facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [reaction, distillation], region: generic}
+keywords: [tert-butanol, tert-butyl alcohol, TBA, 2-methylpropan-2-ol, isobutene, isobutylene, hydration, ion-exchange resin, Amberlyst, raffinate-1, raffinate-2, C4 raffinate, azeotrope, fixed bed, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The reactor train's arrangement and
+# temperatures are the patent's; the conversion, the column splits, the reflux of C-101 and the
+# steam levels are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 8 steps within tolerance). cheme process propagate
+    solves the feeds and the crude recycle with three design specifications (100 kt/a; 0.25 kg
+    of recycled tert-butanol per kg of raffinate inside the patent's 0.1 to 1.7; 1.7 wt% water in
+    the last reactor's effluent, the highest outlet water of the patent's examples) together
+    with two tears, the conversion step R101 (80 % of the isobutene, ASSUMED in US 7 179 948 B2's
+    preferred 70 to 90 %) and two component separators with ASSUMED splits. R101's heat removal
+    (1.59 MW) is core's conversion-step duty on the liquid heat of reaction (-35.8 kJ/mol);
+    scripts/balance.py gives the column duties (modified UNIFAC bubble points, liquid heat
+    capacities, heats of vaporization; thermo 0.6.1; no property package of core covers these
+    liquids, L-2) and C-201's reflux at 1.3 times its minimum from the pinch. Preliminary
+    gate-to-gate LCI with the raffinate subdivided: its converted isobutene linked to
+    butadiene-1's raffinate-1, the passing isobutene, the inert C4 and the raffinate-2 outside
+    the system; LP steam as heat, process water as deionised water, electricity and cooling
+    water through the shared proxies. The resin's replacement is cut off with an ASSUMED life.
+    cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the
+    lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: isobutene, role: feedstock, inventory_key: "feed:isobutene", note: "isobutene consumed; a raffinate feed's C4 inerts pass through and are not counted"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "water of reaction only"}
+    - {chemical: c4-raffinate, role: feedstock, inventory_key: "feed:IBC", note: "The isobutene of raffinate-1 (butadiene-1's c4-raffinate) the reactors convert, 0.757 kg/kg. The raffinate's isobutene that passes the reactors (feed:IBU, 0.189 kg/kg) and its inert C4 (feed:C4I, 1.156 kg/kg) return as raffinate-2, outside the system (DESIGN.md D-010)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised process water fed between the reactors, 0.244 kg/kg (0.243 kg/kg is the water of reaction)"}
   outputs:
-    - {chemical: tert-butanol, role: main-product, inventory_key: "product:tert-butanol"}
+    - {chemical: tert-butanol, role: main-product, inventory_key: "product:TBAP", note: "Dry tert-butanol, 99.96 wt% with 0.04 wt% water, 12.5 t/h"}
+    - {chemical: c4-raffinate-2, role: by-product, inventory_key: "product:RAF2", note: "Raffinate-2: the inert C4 with the unconverted isobutene (14.1 wt%), about 400 ppm(wt) water and 140 ppm(wt) tert-butanol, back to the C4 supplier; outside the system with the feeds it comes from (DESIGN.md D-010)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "core's Tier 0 default (ASSUMED, dated); the dataset's feed:heat (core's default heat from fossil fuel, kWh) has no registry slug and is mapped in lca/mappings.yaml"}
-basis: {capacity: "per tonne of tert-butanol (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.945 kWh/kg of LP steam 450 kPa(a) for the reboilers of C-101 (5.50 MW) and C-201 (6.32 MW)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0033 kWh/kg: pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.997 kWh/kg removed by cooling water: the reactors' coolers (1.59 MW), both condensers, the crude recycle cooler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:TW", note: "0.047 kWh/kg removed by tempered water at 303/313 K in the product cooler (above tert-butanol's melting point)"}
+basis:
+  capacity: "100 kt/a of dry tert-butanol (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside a C4 supplier (steam cracker with butadiene extraction), not chosen
 references:
-  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.1.8 (routes only, no figures)", doi: 10.2760/77304}
-  - {title: "US 7,179,948 B2 (2007) Process for preparing tert-butanol (Oxeno Olefinchemie): continuous fixed-bed reactors in series over acidic ion-exchange resin, route and operating ranges", url: "https://patents.google.com/patent/US7179948B2/en"}
-  - {title: "US 4,180,688 A (1979) Method for continuously producing tert-butyl alcohol (Nippon Oil): Example 4 (two plant-scale reactors in series), isobutylene dimer by-product rate", url: "https://patents.google.com/patent/US4180688A/en"}
+  - {title: "US 7,179,948 B2 (2007) Process for preparing tert-butanol (Oxeno Olefinchemie): four fixed-bed reactors of acidic ion-exchange resin in series with water between them and recycled tert-butanol, the water solubility correlation, the C4 column and the crude recycle (FIG. 3), Examples 1 to 10", url: "https://patents.google.com/patent/US7179948B2/en"}
+  - {title: "US 4,180,688 A (1979) Method for continuously producing tert-butyl alcohol (Nippon Oil): plant-scale Examples 3, 4, 6 and 7, by-product rates at 85-91 degC (an upper bound, not modelled)", url: "https://patents.google.com/patent/US4180688A/en"}
   - {title: "US 4,307,257 A (1981) Process for production of tertiary butyl alcohol (Sumitomo Chemical): Table 2, selectivity of isobutylene to TBA (benchmark only)", url: "https://patents.google.com/patent/US4307257A/en"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/tert-butanol-1, access: public}
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.1.8 (routes only, no figures)", doi: 10.2760/77304}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas and liquid formation enthalpies, heat capacities, heats of vaporization, vapour pressures, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/tert-butanol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
