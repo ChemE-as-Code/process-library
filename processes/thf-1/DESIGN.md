@@ -199,7 +199,7 @@ Note 2026-12-02 (issue #579): `feed:BDOF` is now linked in the Atlas LCI to the 
 butanediol producer, processes/1-4-butanediol-1 (Reppe route: acetylene and formaldehyde to
 butynediol, hydrogenation, vacuum distillation), kg for kg through `lca/mappings.yaml`. Grade:
 this plant takes pure BDO (D-003); that entry's product is modelled 99.95 wt% BDO with 0.05 wt%
-heavies and 60 ppm water, counted here as BDO (a 0.05 % overstatement, accepted at the concept
+heavies and 50 ppm water, counted here as BDO (a 0.05 % overstatement, accepted at the concept
 stage). The other gaps stay; the core study (`cheme assess lca`) still links no background.
 
 ## LCI summary (lca/inventory.csv, per kg THF)

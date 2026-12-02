@@ -27,19 +27,22 @@ Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and the core 
 The library's tetrahydrofuran plant, thf-1, links its butanediol to this entry.
 
 Headline numbers and their caveats:
-- Per kg of BDO: 0.306 kg acetylene, 1.392 kg formalin 50 wt%, 0.0487 kg hydrogen; 0.724 kg
-  aqueous effluent, 14 g of residue, 6.6 g acetylene purge, 1.6 g hydrogen purge; 0.584 kWh MP
-  steam, 1.93 kWh to cooling water, 0.091 kWh of electricity. Yields 94.9 % on acetylene, 95.7 %
-  on formaldehyde, 93.1 % on hydrogen.
+- Per kg of BDO: 0.307 kg acetylene, 1.398 kg formalin 50 wt%, 0.0490 kg hydrogen; 0.732 kg
+  aqueous effluent, 14 g of residue, 6.7 g acetylene purge, 1.6 g hydrogen purge; 0.585 kWh MP
+  steam, 1.94 kWh to cooling water, 0.091 kWh of electricity. Yields 94.5 % on acetylene, 95.3 %
+  on formaldehyde, 92.6 % on hydrogen: upper bounds of the losses the model carries (purges,
+  by-products, residue), not plant figures; no open plant consumption was found (D-010).
 - The ethynylation's per-pass shares (92.0 % of the formaldehyde to butynediol, 1.6 % to
   propargyl alcohol) come from US 4 117 248 A Example 1's effluent; the acetylene excess, the
   propargyl alcohol's recycle conversion, the splits and the purges are ASSUMED (D-004).
-- The hydrogenation's 1.5 % n-butanol is US 6 262 317 B1 Example 5's; the 0.5 % heavies are
-  ASSUMED (D-005).
+- The hydrogenation's n-butanol is US 6 262 317 B1 Example 5's 1.5 wt%, taken as 1.9 % of the
+  butynediol (molar); the 0.5 % heavies are ASSUMED (D-005).
 - Acetylene: R-101's pressure (140 kPa(a)) and temperature (368 K) are chosen so that the
-  acetylene's partial pressure is Example 1's and the compressor's discharge holds about 1.39
-  bar of acetylene, at the 1.4 bar limit and below 200 kPa absolute; the margin is thin and is
-  a next-stage item. The copper acetylide catalyst must stay wet (D-009).
+  acetylene's partial pressure is Example 1's and, at the design point, the compressor's
+  discharge holds about 139 kPa of acetylene, at the 1.4 bar acetylene partial pressure
+  (absolute) limit and below 200 kPa absolute. R-101's liquid head at a submerged gas inlet and
+  start-up on fresh acetylene both take it over the limit; the gas inlet (headspace feed, or
+  decomposition-rated lines and compressor) is an open next-stage decision. The copper acetylide catalyst must stay wet (D-009).
 - No property package of core covers these aqueous liquids: every duty comes from
   `scripts/balance.py` on formation enthalpies, with estimated data for butynediol and
   propargyl alcohol (L-2); the columns are component splits (L-3).

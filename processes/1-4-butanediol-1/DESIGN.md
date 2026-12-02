@@ -27,7 +27,7 @@ in this work (Google Patents machine text, Wikipedia, MDPI, the data packaged in
 | SRC-3 | US 3 950 441 A, S. Rudoff, W. DeThomas (GAF Corp.), priority 1970-09-16: Process and catalyst for preparing 1,4-butanediol, https://patents.google.com/patent/US3950441A/en | two-stage hydrogenation of 35-40 % butynediol at pH 6-8: Raney nickel at 50-60 C and 200-300 psig, then Ni (12-20 %), Cu (1-10 %), Mn on alumina at 120-175 C and 1000-3000 psig; complete conversion at 150 C and 1000 or 2500 psig | read (Google Patents); patent, facts only | D-001 (rejected high-pressure variant), D-005 |
 | SRC-4 | Wikipedia, 1,4-Butanediol, https://en.wikipedia.org/wiki/1,4-Butanediol | routes: acetylene with two formaldehyde to butynediol then hydrogenation; butane via maleic anhydride; the Davy process (maleic anhydride to its methyl ester, then hydrogenation); butadiene, allyl acetate, succinic acid; a commercial biological route via 4-hydroxybutyrate; about one million tonnes per year, BASF the largest producer; almost half of the production dehydrated to THF; melting point 20.1 C, boiling point 235 C, flash point 121 C, autoignition 350 C; H302, H336 | read 2026-12-02 (first 100 000 characters); CC BY-SA, facts only | D-001, D-002, D-009, coverage |
 | SRC-5 | Wikipedia, Acetylene, https://en.wikipedia.org/wiki/Acetylene | acetylene can decompose explosively (to carbon and hydrogen) when its absolute pressure exceeds about 200 kPa, and can explode from 15 psig; copper catalyses its decomposition, so it is not transported in copper pipes; copper(I) and silver acetylides form easily from aqueous solutions; explosive limits in air 2.5-100 %, autoignition 300 C; Reppe ethynylation of formaldehyde gives butynediol with propargyl alcohol as the by-product, copper acetylide the catalyst | read 2026-12-02 (first 100 000 characters); CC BY-SA, facts only | D-004, D-009 |
-| SRC-6 | processes/acetylene-1, formaldehyde-1, hydrogen-1, thf-1 (this library); acetylene-1's S-4 (BASF US 10 059 640 B2: acetylene partial pressure held at or below 1.4 bar) | the feeds' grades and pressures (acetylene 99.55 mol% with CO2 and water at 120 kPa(a); formalin 50.0 wt% with 0.28 wt% methanol at 300 kPa(a), its heat of solution of formaldehyde, 62 kJ/mol, ASSUMED there; hydrogen 99.9 mol% with nitrogen at 2850 kPa(a)); thf-1's butanediol feed | library, internal | D-003, D-008, D-009, D-010 |
+| SRC-6 | processes/acetylene-1, formaldehyde-1, hydrogen-1, thf-1 (this library); acetylene-1's S-4 (BASF US 10 059 640 B2: a 1.4 bar acetylene partial pressure (absolute, the patent's convention) not to be exceeded without further safety precautions) | the feeds' grades and pressures (acetylene 99.55 mol% with CO2 and water at 120 kPa(a); formalin 50.0 wt% with 0.28 wt% methanol at 300 kPa(a), its heat of solution of formaldehyde, 62 kJ/mol, ASSUMED there; hydrogen 99.9 mol% with nitrogen at 2850 kPa(a)); thf-1's butanediol feed | library, internal | D-003, D-008, D-009, D-010 |
 | SRC-7 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | formation enthalpies, kJ/mol: ideal gas acetylene 228.32, water -241.822, methanol -200.7, formaldehyde -109.16 (ATcT), 1,4-butanediol -428.7, 1-propanol -255.1, 1-butanol -274.9 (CRC), butynediol -155.0 and propargyl alcohol 42.2 (Yaws), the acetal -564.42 (Joback); liquid water -285.825, methanol -238.4 (ATcT), 1,4-butanediol -505.3, 1-propanol -302.6, 1-butanol -327.3 (CRC); heats of vaporization at 298.15 K by Morgan-Kobayashi (butynediol 100.33, propargyl alcohol 49.77, acetal 92.50); ideal-gas heat capacities (HEOS fits, TRCIG, Joback); liquid heat capacities (HEOS, Zabransky, CRC standard-state for 1,4-butanediol 200.1 J/(mol K), Dadgostar-Shaw estimates for the rest); vapour pressures (IAPWS for water, Landolt for butanediol and butynediol, Wagner-McGarry for the alcohols, Ambrose-Walton for the acetal); normal boiling points (CRC) | open-source packages queried 2026-12-02; single values, facts only, with their source and method; not open data (library ADR 0037); the underlying works (ATcT, the CRC Handbook, Yaws's handbook, the TRC tables, Zabransky et al.) were not read here, the printed (licensed) handbooks not at all | materials, reactions, scripts/balance.py, the bubble points of D-006 and D-007 |
 | SRC-8 | Zhang, K.; Zhao, W.; Xu, L.; Li, Y. (2026) Advances in Bio-Based Production of 1,4-Butanediol. Processes 14(2), 221, doi:10.3390/pr14020221 (CC BY 4.0) | review of microbial routes: titres up to about 35 g/l (E. coli on glucose, 5 l fed batch, 0.35 g/g) and 5-17 g/l on glycerol, xylose, arabinose or galacturonate; current production relies on petroleum feedstocks | read 2026-12-02; CC BY 4.0, facts only | D-001 (rejected alternative) |
 | SRC-9 | US 7 271 295 B1 (Lyondell), Hydroformylation process, https://patents.google.com/patent/US7271295 | allyl alcohol hydroformylated with CO/H2 over a rhodium catalyst to 4-hydroxybutyraldehyde, with the branched 3-hydroxy-2-methylpropionaldehyde as by-product; hydrogenated to butanediol (and 2-methyl-1,3-propanediol) | search abstract only (2026-12-02), not read | D-001 (rejected alternative) |
@@ -80,7 +80,7 @@ Rejected:
 100 kt/a of 1,4-butanediol in 8000 h (12.5 t/h), ASSUMED: a normalisation basis for the
 inventory of the order of a single train, not an owner figure (world production is about
 1 Mt/a, SRC-4). The product is C-302's distillate cooled to 313 K, above its 293 K melting point:
-99.95 wt% butanediol with 0.05 wt% heavies and 60 ppm(wt) water, as the ASSUMED splits give
+99.95 wt% butanediol with 0.05 wt% heavies and 50 ppm(wt) water, as the ASSUMED splits give
 it (D-007). No customer specification was read; a commercial grade is usually stated at 99.5
 wt% or more (not sourced).
 
@@ -99,8 +99,8 @@ formaldehyde, inside SRC-1's practical 20-50 wt%, and the degassed effluent 51 w
 
 R-101 is SRC-1's reactor: three back-mixed stirred stages in series with the cuprous acetylide
 catalyst slurried in the liquor, at 368 K and 140 kPa(a), ASSUMED inside SRC-1's preferred
-85-105 C. Example 1 ran at 105 C and 13 psig (191 kPa(a)); the lower pressure here keeps the
-compressed acetylene below the decomposition limits (D-009), and the lower temperature lowers
+85-105 C. Example 1 ran at 105 C and 13 psig (191 kPa(a)); the lower pressure here holds the
+compressed acetylene at the 1.4 bar partial-pressure limit at the design point (D-009), and the lower temperature lowers
 the liquor's water vapour pressure so that the acetylene's partial pressure stays at Example 1's
 (below). It is a conversion reactor (process/reactions.yaml): 92.0 % of the formaldehyde entering goes to
 butynediol (EB) and 1.6 % to propargyl alcohol (EP). These are the shares of the third stage's
@@ -140,8 +140,8 @@ with the butynediol.
 R-201 follows SRC-2's Example 5: a packed tube with Raney nickel/molybdenum suspended in the
 liquid, run upflow with the liquid circulated through a separator, here through a cooler that
 raises LP steam. It runs at 3000 kPa(a) and 418-424 K (30 bar, 145-151 C). The butynediol is
-converted completely: 98.0 % to 1,4-butanediol (HA), 1.5 % to n-butanol (HB, the example's
-1.5 %) and 0.5 % to the heavies (HC, the acetal with water, ASSUMED inside the 0.7-2.7 % of
+converted completely: 97.6 % to 1,4-butanediol (HA), 1.9 % to n-butanol (HB: the example's
+1.5 wt% in the anhydrous product, as moles 1.5/74.12 against 93.3/90.12) and 0.5 % to the heavies (HC, the acetal with water, ASSUMED inside the 0.7-2.7 % of
 Examples 4 and 7 at lower temperatures). The residual propargyl alcohol goes to n-propanol (HD;
 SRC-2: the feed's propynol appears as propanol). The residual formaldehyde goes to methanol in
 the model (HE), standing for the 2-methyl-1,4-butanediol it forms in the plant (L-4).
@@ -179,9 +179,9 @@ acetal's an Ambrose-Walton estimate). Underwood's minimum reflux for this split 
 0.4; the reflux is taken as 1 (ASSUMED). The distillate condenses at 421.3 K and the residue
 boils at 435.9 K at 8 kPa(a) (Raoult's law).
 
-The effluent, the condensates of EV-301 and C-301 (0.724 kg/kg), carries 1.6 wt% methanol,
-1.8 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol to biological treatment.
-Recovering the butanol (13 g per kg of product) and the methanol is a next-stage option. Losses
+The effluent, the condensates of EV-301 and C-301 (0.732 kg/kg), carries 1.6 wt% methanol,
+2.2 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol to biological treatment.
+Recovering the butanol (16 g per kg of product) and the methanol is a next-stage option. Losses
 of butanediol: 0.2 % with the effluent, 1.0 % with the residue.
 
 ## D-008 Heat and power: every energy flow (2026-12-02)
@@ -201,49 +201,65 @@ losses) within 0.2 kW.
 
 | stream | duty, kW | basis |
 |---|---|---|
-| Q1 | 4297.8 | R-101's coils: the heats of EB, EP, EPB, the feeds to 368 K, the agitation, less the off-gas's water |
-| Q2 | 1011.7 | E-101: the off-gas to 313 K, its water condensed; K-101's seal-water cooler |
-| Q3 | 2449.2 | C-101's reboiler, LP steam 300 kPa(a) raised in R-201 |
-| Q4 | 2244.0 | C-101's condenser, reflux 0.5 on the overhead (ASSUMED) |
-| Q5 | 3882.2 | EV-301, LP steam raised in R-201 |
-| Q6 | 3312.0 | R-201's trim cooler: its 9.64 MW less Q3 and Q5 |
-| Q7 | 258.3 | E-201: the cycle gas to 313 K |
-| Q8 | 5104.0 | EV-301's condenser |
-| Q9 | 2255.6 | C-301's reboiler, MP steam 2000 kPa(a) |
-| Q10 | 1747.7 | C-301's condenser, reflux 1 (ASSUMED) |
+| Q1 | 4314.4 | R-101's coils: the heats of EB, EP, EPB, the feeds to 368 K, the agitation, less the off-gas's water |
+| Q2 | 1015.9 | E-101: the off-gas to 313 K, its water condensed; K-101's seal-water cooler |
+| Q3 | 2459.4 | C-101's reboiler, LP steam 300 kPa(a) raised in R-201 |
+| Q4 | 2253.2 | C-101's condenser, reflux 0.5 on the overhead (ASSUMED) |
+| Q5 | 3908.2 | EV-301, LP steam raised in R-201 |
+| Q6 | 3331.3 | R-201's trim cooler: its 9.70 MW less Q3 and Q5 |
+| Q7 | 258.8 | E-201: the cycle gas to 313 K |
+| Q8 | 5137.8 | EV-301's condenser |
+| Q9 | 2267.0 | C-301's reboiler, MP steam 2000 kPa(a) |
+| Q10 | 1760.0 | C-301's condenser, reflux 1 (ASSUMED) |
 | Q11 | 5045.7 | C-302's reboiler, MP steam |
 | Q12 | 5351.5 | C-302's condenser, reflux 1 (ASSUMED) |
 | Q13 | 834.2 | E-302 product cooler |
-| P1 | 109.8 | K-101, isothermal efficiency 0.45, drive 0.95 (ASSUMED) |
+| P1 | 110.3 | K-101, isothermal efficiency 0.45, drive 0.95 (ASSUMED) |
 | P2 | 300 | R-101's agitators and the filters' slurry pumps (ASSUMED allowance) |
-| P3 | 50.8 | K-201, isentropic efficiency 0.75, drive 0.95 (ASSUMED) |
-| P4 | 530.0 | R-201's circulation pump and the feed pump P-201, pump efficiency 0.70 (ASSUMED) |
+| P3 | 51.0 | K-201, isentropic efficiency 0.75, drive 0.95 (ASSUMED) |
+| P4 | 532.1 | R-201's circulation pump and the feed pump P-201, pump efficiency 0.70 (ASSUMED) |
 | P5 | 150 | vacuum and column pumps (ASSUMED allowance) |
 
 R-201's heat raises LP steam at 300 kPa(a) (406.7 K), 11-17 K below the reactor, for C-101 and
-EV-301; 3.31 MW are left to the trim cooler. C-302's condenser (5.35 MW at 421 K) could raise LP
+EV-301; 3.33 MW are left to the trim cooler. C-302's condenser (5.35 MW at 421 K) could raise LP
 steam too and C-302's reboiler could take R-201's surplus at a higher steam level; neither is
 done at this stage (Open inputs). The script derives the temperatures of the mixers' outlets (S3,
 S5, S14, S28) and of K-201's discharge (S15); the flowsheet takes them from it (L-6). The bubble
 points of S12, S22, S24, S25 and S27 are design values from Raoult's law (D-004, D-006, D-007).
-Per kg of product: 0.584 kWh MP steam, 1.93 kWh to cooling water, 0.091 kWh electricity.
+Per kg of product: 0.585 kWh MP steam, 1.94 kWh to cooling water, 0.091 kWh electricity.
 
 ## D-009 Hazards (2026-12-02)
 
 - **Acetylene: decomposition and pressure.** Acetylene can decompose explosively without air
-  when its absolute pressure exceeds about 200 kPa (SRC-5). acetylene-1's source holds its
-  partial pressure at or below 1.4 bar (SRC-6), and SRC-1's process runs below 2 atm. The plant
-  is designed to these limits. R-101 runs at 140 kPa(a) and 368 K, where the acetylene's partial
-  pressure over the liquor is about 66 kPa (Example 1's 9.7 psi). The highest acetylene pressure
-  is K-101's discharge: 150 kPa(a) total with about 93 mol% acetylene, so about 139 kPa of
-  acetylene. That is at the 1.4 bar limit and below the 200 kPa absolute. A first design had
-  R-101 at Example 1's 191 kPa(a) and the discharge at 210 kPa(a), above both limits, and was
-  changed. The margin is thin. At the next stage: the pressure drop of the gas spargers and
-  lines, a discharge pressure trip below 150 kPa(a), the dilution with recycle gas at low load
-  (the fresh acetylene is the purer stream), flame arresters, and lines sized for decomposition
-  following the acetylene codes of practice (SRC-10, not read). A liquid-ring compressor keeps
-  the gas wet and near isothermal. Every acetylene line is purged with nitrogen before start-up
-  and after shutdown.
+  when its absolute pressure exceeds about 200 kPa (SRC-5). acetylene-1's source sets a 1.4 bar
+  acetylene partial pressure (absolute, the patent's convention) that is not to be exceeded
+  without further safety precautions (SRC-6). SRC-1's process runs below 2 atm.
+  - **Where the limit holds.** R-101 runs at 140 kPa(a) and 368 K, where the acetylene's partial
+    pressure over the liquor is about 66 kPa (Example 1's 9.7 psi). The highest acetylene
+    pressure is K-101's discharge: 150 kPa(a) total with about 93 mol% acetylene, so about
+    139 kPa of acetylene, at the 1.4 bar limit and below 200 kPa absolute. That holds only at
+    the design point: at the steady-state cycle-gas composition (12 mol% CO2), and with no
+    more than about 1 m of sparger submergence and line losses within the 10 kPa between the
+    discharge and R-101's top (slurry about 11-12 kPa per metre).
+  - **Where it does not.** A stirred stage of realistic depth (2-4 m) fed through submerged
+    spargers needs a discharge of about 165-190 kPa(a): 150-175 kPa of acetylene, over the
+    limit. On start-up with fresh acetylene (99.55 mol%) before the cycle gas holds its CO2,
+    the discharge at 150 kPa(a) holds about 149 kPa of acetylene, also over the limit.
+  - **Open decision for the next stage**, not solved here: either feed the gas to the
+    headspace (or a shallow sparger) with gas-inducing agitators, so that the discharge stays
+    at R-101's top pressure plus line losses; or accept more than 1.4 bar with SRC-6's further
+    precautions, i.e. decomposition-rated (pressure-resistant) acetylene lines and a
+    decomposition-rated K-101, flame arresters and dilution, following the acetylene codes of
+    practice (SRC-10, not read).
+  - A first design had R-101 at Example 1's 191 kPa(a) and the discharge at 210 kPa(a), above
+    both limits even at the design point, and was changed.
+  - Next-stage list: R-101's liquid head at the gas inlet with the spargers' and lines'
+    pressure drop; start-up on fresh acetylene (about 149 kPa of acetylene at 150 kPa(a), so a
+    lower discharge setpoint or nitrogen dilution until the cycle gas holds its CO2); a
+    discharge pressure trip; dilution with recycle gas at low load (the fresh acetylene is the
+    purer stream); flame arresters; lines sized for decomposition. A liquid-ring compressor
+    keeps the gas wet and near isothermal. Every acetylene line is purged with nitrogen before
+    start-up and after shutdown.
 - **Copper acetylide.** The catalyst is a copper(I) acetylide, which is explosive when dry and
   is formed from copper and acetylene in water (SRC-5). It must stay wet and under liquid; the
   filter-concentrator, the catalyst make-up and the spent-catalyst handling must never let it
@@ -257,7 +273,7 @@ Per kg of product: 0.584 kWh MP steam, 1.93 kWh to cooling water, 0.091 kWh elec
 - **Toxicity.** Formaldehyde is toxic and a carcinogen (formaldehyde-1); butynediol is toxic
   and corrosive; 1,4-butanediol is harmful if swallowed and may cause drowsiness (H302, H336;
   flash point 121 C, SRC-4).
-- **Thermal.** R-101 releases 5.6 MW of reaction heat (to the coils and the off-gas), R-201 9.6
+- **Thermal.** R-101 releases 5.6 MW of reaction heat (to the coils and the off-gas), R-201 9.7
   MW. A loss of cooling with full feed lets the liquors heat up. In R-201 the liquid circulation
   is the heat sink: a circulation-pump trip must stop the butynediol feed. Core's thermal
   screening (`reactor-hazards`) needs kinetics; these are conversion reactors, so no screening
@@ -279,6 +295,14 @@ lca/gaps.csv) links no background, so there every exchange is listed as missing 
 activity it should connect to. One product, no allocation. The LP steam R-201 raises is used
 inside the plant (D-008), so the LCI holds only the MP steam import.
 
+**The yields are upper bounds.** 94.5 % on acetylene, 95.3 % on formaldehyde and 92.6 % on
+hydrogen count only the losses the model carries: the two purges, propargyl alcohol to
+propanol, the residual formaldehyde, n-butanol, the heavies and the butanediol in the effluent
+and the residue. Formic acid and methanol from the Cannizzaro reaction, cuprene and other
+acetylene polymers, and the dissolved acetylene and hydrogen lost on degassing are not modelled
+(L-4, L-5). No open plant consumption was found (benchmarks: `no_open_reference`), so the feeds
+per kg are optimistic, not plant figures.
+
 Inputs not in the inventory:
 - **The ethynylation catalyst** (cuprous acetylide with bismuth on magnesium silicate): SRC-1
   replaces about 2 % of R-101's catalyst per day. R-101's volume is not sized (no open rate),
@@ -292,7 +316,7 @@ Each is an open input; an amount would be a guess.
 of THF). Until now that feed was a gap, with the candidate routes named and no library
 producer. Its lca/mappings.yaml now links feed:BDOF to this entry's product:BDOP kg for kg. Grade:
 thf-1 takes butanediol as a pure feed (D-003 there); this product is 99.95 wt% butanediol. The
-0.05 wt% heavies and 60 ppm water count as butanediol, a 0.05 % overstatement accepted at the
+0.05 wt% heavies and 50 ppm water count as butanediol, a 0.05 % overstatement accepted at the
 concept stage.
 
 ## Method and dependency table
@@ -338,6 +362,8 @@ concept stage.
 - Kinetics of the ethynylation and the hydrogenation from an open source, for reactor volumes,
   the catalyst inventories and the thermal screening.
 - The catalysts' replacement rates (copper and bismuth, Raney nickel and molybdenum) for the LCI.
+- The gas inlet decision of D-009 (headspace feed with gas-inducing agitators, or
+  decomposition-rated lines and K-101) and the start-up dilution.
 - The acetylene pressure and dilution limits of the compressor discharge from the codes of
   practice (D-009).
 - Heat integration: C-302's condenser raising LP steam, R-201's surplus to C-302 (D-008).

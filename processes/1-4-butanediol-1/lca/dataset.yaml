@@ -20,7 +20,8 @@ technology: 'Reppe route: ethynylation of 50 wt% formalin with acetylene over a 
   and returned; hydrogenation of the 58 wt% butynediol solution over suspended Raney nickel/molybdenum
   at 3000 kPa(a) and 418-424 K with liquid circulation through a steam-raising cooler (US 6 262 317 B1);
   vacuum evaporation on the hydrogenation''s steam, a dewatering column and a butanediol column on MP
-  steam; 100 kt/a in 8000 h, yields 94.9 % on acetylene and 95.7 % on formaldehyde'
+  steam; 100 kt/a in 8000 h, yields 94.5 % on acetylene and 95.3 % on formaldehyde (upper bounds of the
+  modelled losses)'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: emission-excluded:fugitive-losses
@@ -63,15 +64,15 @@ exchanges:
 - key: feed:ACET
   title: Acetylene (acetylene-1, 99.55 mol%)
   type: input
-  amount: 3827.84
+  amount: 3843.53
   unit: kg
   link:
-    source: flowsheet stream S1, 0.306 kg/kg (D-003, D-004)
+    source: flowsheet stream S1, 0.307 kg/kg (D-003, D-004)
     missing: 'linked to processes/acetylene-1 (lca/mappings.yaml): acetylene 99.55 mol% by partial oxidation
       of natural gas'
   streams:
   - S1
-  source: flowsheet stream S1, 0.306 kg/kg (D-003, D-004)
+  source: flowsheet stream S1, 0.307 kg/kg (D-003, D-004)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -89,15 +90,15 @@ exchanges:
 - key: feed:FORM
   title: Formalin 50 wt% (formaldehyde-1)
   type: input
-  amount: 17411.7
+  amount: 17483.0
   unit: kg
   link:
-    source: flowsheet stream S2, 1.392 kg of 50 wt% formalin per kg (D-003, D-004)
+    source: flowsheet stream S2, 1.398 kg of 50 wt% formalin per kg (D-003, D-004)
     missing: 'linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% by methanol oxidation
       over iron molybdate, per kg of solution'
   streams:
   - S2
-  source: flowsheet stream S2, 1.392 kg of 50 wt% formalin per kg (D-003, D-004)
+  source: flowsheet stream S2, 1.398 kg of 50 wt% formalin per kg (D-003, D-004)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -115,15 +116,15 @@ exchanges:
 - key: feed:H2F
   title: Hydrogen (hydrogen-1, 99.9 mol%)
   type: input
-  amount: 608.77
+  amount: 612.417
   unit: kg
   link:
-    source: flowsheet stream S13, 0.0487 kg/kg (D-003, D-005)
+    source: flowsheet stream S13, 0.0490 kg/kg (D-003, D-005)
     missing: 'linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane
       reforming and PSA'
   streams:
   - S13
-  source: flowsheet stream S13, 0.0487 kg/kg (D-003, D-005)
+  source: flowsheet stream S13, 0.0490 kg/kg (D-003, D-005)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -139,10 +140,10 @@ exchanges:
 - key: feed:MPS
   title: MP steam import 2000 kPa(a)
   type: input
-  amount: 7301.299999999999
+  amount: 7312.7
   unit: kWh
   link:
-    source: flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.584 kWh/kg; R-201's
+    source: flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.585 kWh/kg; R-201's
       LP steam covers C-101 and EV-301 inside the plant (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       2000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
@@ -150,7 +151,7 @@ exchanges:
   streams:
   - Q9
   - Q11
-  source: flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.584 kWh/kg; R-201's
+  source: flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.585 kWh/kg; R-201's
     LP steam covers C-101 and EV-301 inside the plant (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -165,7 +166,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 1140.6
+  amount: 1143.4
   unit: kWh
   link:
     source: 'flowsheet energy streams P1 to P5: the two compressors, R-101''s agitators, R-201''s circulation
@@ -203,16 +204,16 @@ exchanges:
     phase: liquid
     pressure: 3.0
     temperature: 40.0
-    purity: 0.999465
+    purity: 0.999458
     basis: mole
     component: BDO
   composition:
     fractions:
-      H2O: 5.2198e-05
-      BDO: 0.999476087
-      NPROH: 2.21e-07
-      NBUOH: 1.2735e-05
-      ACETAL: 0.000458758
+      H2O: 5.2474e-05
+      BDO: 0.999470467
+      NPROH: 2.22e-07
+      NBUOH: 1.6197e-05
+      ACETAL: 0.00046064
     formulas:
       H2O: H2O
       BDO: C4H10O2
@@ -223,16 +224,16 @@ exchanges:
 - key: product:PURGEA
   title: Acetylene cycle-gas purge to the flare
   type: output
-  amount: 83.6871
+  amount: 84.0303
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S9, 0.0066 kg/kg (D-004)
+    source: flowsheet stream S9, 0.0067 kg/kg (D-004)
     missing: 'not mapped (an Atlas gap, D-010); connect to: flaring of a hydrocarbon vent gas, with the
       CO2 of its acetylene, per kg (processes/utility-flare)'
   streams:
   - S9
-  source: flowsheet stream S9, 0.0066 kg/kg (D-004)
+  source: flowsheet stream S9, 0.0067 kg/kg (D-004)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -242,9 +243,9 @@ exchanges:
     route: the acetylene loop's purge (78 wt% acetylene, 19 wt% CO2) burnt in the site's flare
   composition:
     fractions:
-      C2H2: 0.772132677
-      CO2: 0.192096878
-      H2O: 0.035770445
+      C2H2: 0.772134214
+      CO2: 0.192095442
+      H2O: 0.035770344
     formulas:
       C2H2: C2H2
       CO2: CO2
@@ -253,7 +254,7 @@ exchanges:
 - key: product:PURGEH
   title: Hydrogen cycle-gas purge to the fuel gas
   type: output
-  amount: 19.7027
+  amount: 19.776
   unit: kg
   provenance: calculated
   link:
@@ -272,8 +273,8 @@ exchanges:
     route: the hydrogen loop's purge (57 wt% hydrogen, 43 wt% nitrogen) to the site's fuel gas
   composition:
     fractions:
-      H2: 0.574624791
-      N2: 0.425375209
+      H2: 0.573664161
+      N2: 0.426335839
     formulas:
       H2: H2
       N2: N2
@@ -281,17 +282,17 @@ exchanges:
 - key: product:WW
   title: Aqueous effluent to biological treatment
   type: output
-  amount: 9060.42
+  amount: 9150.4
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S28, 0.724 kg/kg (D-006, D-007)
+    source: flowsheet stream S28, 0.732 kg/kg (D-006, D-007)
     missing: 'linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy),
       D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic
       load (processes/utility-wwtp)'
   streams:
   - S28
-  source: flowsheet stream S28, 0.724 kg/kg (D-006, D-007)
+  source: flowsheet stream S28, 0.732 kg/kg (D-006, D-007)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -299,15 +300,15 @@ exchanges:
   treatment:
     kind: waste
     route: 'biological treatment of the aqueous effluent: the evaporator''s and the dewatering column''s
-      condensates, water with 1.6 wt% methanol, 1.8 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol;
+      condensates, water with 1.6 wt% methanol, 2.2 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol;
       a butanol recovery is a next-stage option (D-007)'
   composition:
     fractions:
-      H2O: 0.960623851
-      CH3OH: 0.015972814
-      BDO: 0.002791322
-      NPROH: 0.003051094
-      NBUOH: 0.017560919
+      H2O: 0.956206838
+      CH3OH: 0.015880485
+      BDO: 0.00276385
+      NPROH: 0.003033479
+      NBUOH: 0.022115348
     formulas:
       H2O: H2O
       CH3OH: CH4O
@@ -318,7 +319,7 @@ exchanges:
 - key: product:HEAVY
   title: Distillation residue to incineration
   type: output
-  amount: 177.901
+  amount: 178.111
   unit: kg
   provenance: calculated
   link:
@@ -338,22 +339,20 @@ exchanges:
       with heat recovery
   composition:
     fractions:
-      BYD: 0.0
-      BDO: 0.709739291
-      ACETAL: 0.290260709
+      BDO: 0.708894185
+      ACETAL: 0.291105815
     formulas:
-      BYD: C4H6O2
       BDO: C4H10O2
       ACETAL: C8H16O3
     source: stream table (S27)
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 24161.2
+  amount: 24257.1
   unit: kWh
   link:
     source: 'flowsheet energy streams Q1, Q2, Q4, Q6, Q7, Q8, Q10, Q12 and Q13: R-101''s coils, the condensers,
-      R-201''s trim cooler and the coolers, 1.93 kWh/kg (D-008)'
+      R-201''s trim cooler and the coolers, 1.94 kWh/kg (D-008)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with
       cooling tower (processes/utility-cooling-tower), per kWh removed'
@@ -368,7 +367,7 @@ exchanges:
   - Q12
   - Q13
   source: 'flowsheet energy streams Q1, Q2, Q4, Q6, Q7, Q8, Q10, Q12 and Q13: R-101''s coils, the condensers,
-    R-201''s trim cooler and the coolers, 1.93 kWh/kg (D-008)'
+    R-201''s trim cooler and the coolers, 1.94 kWh/kg (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -384,8 +383,8 @@ provenance:
     distillation (100 kt/a)'
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:1ceb879a8888dd0aa70587247c2af5694c820767a8ef9c67f87d2a2e8c8a74dd
-    lca/lca.yaml: sha256:73db4b3e36035c09586141af4c6220d8dbb75a4dc8d5588b8317f54e38128854
-    process.yaml: sha256:611f3d5448a22e6d78468bdec416a473f50f4b8664198930f5457a60c0719368
-    process/flowsheet.yaml: sha256:4409ce528745b1daab1ca5e15f62fbff9378056d08031f4a24af1014ae65343d
+    equipment/equipment-list.yaml: sha256:30ae129c62f3e9d8c51a4227acc2e590ab9f82ef2d68423a46ca3354cabf74e6
+    lca/lca.yaml: sha256:3bef522f34e40ef92990455965a8bf4099877f2982ce0f37208593521bed1370
+    process.yaml: sha256:e1db99628bef1c48ba660767ea8b953b385e9ba3484c81dc60fd865bddc2bb05
+    process/flowsheet.yaml: sha256:39077bb188e6710639bb69cd4ae5533c4e775246e331079963a9a17d2c55c7b1
     process/materials.yaml: sha256:cb30d9a7387d082a896816e81119a6a06e03b0a346a50ca6a66fc105b577ae2d

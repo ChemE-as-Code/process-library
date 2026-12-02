@@ -28,39 +28,39 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Reppe route: ethynylation of 50 wt% formalin with acetylene over a complex cuprous acetylide with bismuth on magnesium silicate, slurried in three stirred stages at 368 K and 140 kPa(a), acetylene partial pressure about 0.65 atm (US 4 117 248 A), the unreacted formaldehyde and propargyl alcohol stripped and returned; hydrogenation of the 58 wt% butynediol solution over suspended Raney nickel/molybdenum at 3000 kPa(a) and 418-424 K with liquid circulation through a steam-raising cooler (US 6 262 317 B1); vacuum evaporation on the hydrogenation's steam, a dewatering column and a butanediol column on MP steam; 100 kt/a in 8000 h, yields 94.9 % on acetylene and 95.7 % on formaldehyde"
+technology: "Reppe route: ethynylation of 50 wt% formalin with acetylene over a complex cuprous acetylide with bismuth on magnesium silicate, slurried in three stirred stages at 368 K and 140 kPa(a), acetylene partial pressure about 0.65 atm (US 4 117 248 A), the unreacted formaldehyde and propargyl alcohol stripped and returned; hydrogenation of the 58 wt% butynediol solution over suspended Raney nickel/molybdenum at 3000 kPa(a) and 418-424 K with liquid circulation through a steam-raising cooler (US 6 262 317 B1); vacuum evaporation on the hydrogenation's steam, a dewatering column and a butanediol column on MP steam; 100 kt/a in 8000 h, yields 94.5 % on acetylene and 95.3 % on formaldehyde (upper bounds of the modelled losses)"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
   # --- raw materials
   - key: feed:ACET
     missing: "linked to processes/acetylene-1 (lca/mappings.yaml): acetylene 99.55 mol% by partial oxidation of natural gas"
-    source: "flowsheet stream S1, 0.306 kg/kg (D-003, D-004)"
+    source: "flowsheet stream S1, 0.307 kg/kg (D-003, D-004)"
   - key: feed:FORM
     missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% by methanol oxidation over iron molybdate, per kg of solution"
-    source: "flowsheet stream S2, 1.392 kg of 50 wt% formalin per kg (D-003, D-004)"
+    source: "flowsheet stream S2, 1.398 kg of 50 wt% formalin per kg (D-003, D-004)"
   - key: feed:H2F
     missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
-    source: "flowsheet stream S13, 0.0487 kg/kg (D-003, D-005)"
+    source: "flowsheet stream S13, 0.0490 kg/kg (D-003, D-005)"
   # --- utilities
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.584 kWh/kg; R-201's LP steam covers C-101 and EV-301 inside the plant (D-008)"
+    source: "flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.585 kWh/kg; R-201's LP steam covers C-101 and EV-301 inside the plant (D-008)"
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1 to P5: the two compressors, R-101's agitators, R-201's circulation and feed pumps, the vacuum and column pumps, 0.091 kWh/kg (D-008)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q1, Q2, Q4, Q6, Q7, Q8, Q10, Q12 and Q13: R-101's coils, the condensers, R-201's trim cooler and the coolers, 1.93 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q1, Q2, Q4, Q6, Q7, Q8, Q10, Q12 and Q13: R-101's coils, the condensers, R-201's trim cooler and the coolers, 1.94 kWh/kg (D-008)"
   # --- wastes to treatment
   - key: product:WW
-    treatment: {kind: waste, route: "biological treatment of the aqueous effluent: the evaporator's and the dewatering column's condensates, water with 1.6 wt% methanol, 1.8 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol; a butanol recovery is a next-stage option (D-007)"}
+    treatment: {kind: waste, route: "biological treatment of the aqueous effluent: the evaporator's and the dewatering column's condensates, water with 1.6 wt% methanol, 2.2 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol; a butanol recovery is a next-stage option (D-007)"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
-    source: "flowsheet stream S28, 0.724 kg/kg (D-006, D-007)"
+    source: "flowsheet stream S28, 0.732 kg/kg (D-006, D-007)"
   - key: product:PURGEA
     treatment: {kind: waste, route: "the acetylene loop's purge (78 wt% acetylene, 19 wt% CO2) burnt in the site's flare"}
     missing: "not mapped (an Atlas gap, D-010); connect to: flaring of a hydrocarbon vent gas, with the CO2 of its acetylene, per kg (processes/utility-flare)"
-    source: "flowsheet stream S9, 0.0066 kg/kg (D-004)"
+    source: "flowsheet stream S9, 0.0067 kg/kg (D-004)"
   - key: product:PURGEH
     treatment: {kind: waste, route: "the hydrogen loop's purge (57 wt% hydrogen, 43 wt% nitrogen) to the site's fuel gas"}
     missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a hydrogen-rich off-gas in the site's boiler with its heat recovered, per kg"

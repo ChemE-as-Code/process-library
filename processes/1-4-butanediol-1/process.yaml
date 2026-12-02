@@ -16,15 +16,17 @@ description: |
   GAF's low-pressure process of US 4 117 248 A runs it: HC#CH + 2 HCHO -> HOCH2C#CCH2OH, with
   propargyl alcohol as the intermediate. The acetylene is fed in excess at a partial pressure
   of about 0.65 atm (the patent: below 2 atm), compressed by a water-sealed liquid-ring machine
-  to 150 kPa(a), so that it stays below 1.4 bar of acetylene, and recycled; 3 % of the cycle gas is purged to the flare to hold the CO2 of the
+  to 150 kPa(a), so that it holds about 139 kPa of acetylene, at the 1.4 bar acetylene
+  partial pressure (absolute) limit at the design point; liquid head and start-up are open
+  (D-009). It is recycled; 3 % of the cycle gas is purged to the flare to hold the CO2 of the
   acetylene. Per pass 92.0 % of the formaldehyde goes to butynediol and 1.6 % to propargyl
   alcohol (the patent's Example 1). A stripper returns the unreacted formaldehyde, the
   propargyl alcohol and the methanol to the reactors.
 
   The 58 wt% butynediol solution is hydrogenated completely at 3000 kPa(a) and 418-424 K over
   suspended Raney nickel/molybdenum, the liquid circulated through a cooler that raises LP
-  steam, as BASF's US 6 262 317 B1 (Example 5) describes it: 98.0 % to 1,4-butanediol, 1.5 % to
-  n-butanol (the example's value) and 0.5 % to heavies. A vacuum evaporator on the reactor's
+  steam, as BASF's US 6 262 317 B1 (Example 5) describes it: 97.6 % to 1,4-butanediol, 1.9 % to
+  n-butanol (the example's 1.5 wt% as a molar share) and 0.5 % to heavies. A vacuum evaporator on the reactor's
   steam takes 85 % of the water; a dewatering column and a butanediol column, both on MP steam,
   give 99.95 wt% 1,4-butanediol overhead and a residue to incineration.
 
@@ -33,9 +35,10 @@ description: |
   the ethynylation and the hydrogen for 4 mol per mol of butynediol, solved together with three
   tear streams (the acetylene cycle gas, the stripped formaldehyde, the hydrogen cycle gas). The
   separators are component splits (`recovery:`, ASSUMED). scripts/balance.py gives every duty on
-  a formation-enthalpy basis. Per kg of butanediol: 0.306 kg acetylene, 1.392 kg formalin
-  50 wt%, 0.0487 kg hydrogen, 0.584 kWh MP steam, 0.091 kWh electricity; yields 94.9 % on
-  acetylene and 95.7 % on formaldehyde. See DESIGN.md for every assumption.
+  a formation-enthalpy basis. Per kg of butanediol: 0.307 kg acetylene, 1.398 kg formalin
+  50 wt%, 0.0490 kg hydrogen, 0.585 kWh MP steam, 0.091 kWh electricity; yields 94.5 % on
+  acetylene and 95.3 % on formaldehyde, upper bounds of the modelled losses (no open plant
+  figure). See DESIGN.md for every assumption.
 families: [oxygenates]
 keywords: ["1,4-butanediol", BDO, butanediol, Reppe, ethynylation, acetylene, formaldehyde, formalin, "2-butyne-1,4-diol", butynediol, propargyl alcohol, copper acetylide, cuprous acetylide, bismuth, slurry reactor, hydrogenation, Raney nickel, molybdenum, vacuum distillation, evaporation, design specification, recycle, tetrahydrofuran feedstock]
 facets:
@@ -58,8 +61,8 @@ validation:
     cycle gas S8, the stripped formaldehyde and propargyl alcohol S11, the hydrogen cycle gas
     S19), the conversion reactors R101 (92.0 % and 1.6 % of the inlet formaldehyde to
     butynediol and propargyl alcohol, from US 4 117 248 A Example 1's effluent; half of the
-    recycled propargyl alcohol to butynediol, ASSUMED) and R201 (butynediol 98.0 % to
-    butanediol, 1.5 % to n-butanol from US 6 262 317 B1 Example 5, 0.5 % to heavies ASSUMED; the
+    recycled propargyl alcohol to butynediol, ASSUMED) and R201 (butynediol 97.6 % to
+    butanediol, 1.9 % to n-butanol from US 6 262 317 B1 Example 5's 1.5 wt%, 0.5 % to heavies ASSUMED; the
     residual propargyl alcohol and formaldehyde hydrogenated) and six component separators with
     ASSUMED splits. scripts/balance.py gives every duty and power on a formation-enthalpy basis
     (chemicals 1.5.2 and thermo 0.6.1; butynediol, propargyl alcohol and the heavies from
@@ -74,23 +77,23 @@ validation:
     DESIGN.md D-009. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: acetylene, role: feedstock, inventory_key: "feed:ACET", note: "Acetylene 99.55 mol% at 120 kPa(a) (acetylene-1), 0.306 kg/kg; 94.9 % of it ends in the product (the purge takes 1.7 %)"}
-    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORM", note: "Formalin 50 wt% with 0.28 wt% methanol (formaldehyde-1), 1.392 kg of solution per kg; 95.7 % of the formaldehyde ends in the product"}
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% at 2850 kPa(a) (hydrogen-1), 0.0487 kg/kg; 93.1 % of it ends in the product"}
+    - {chemical: acetylene, role: feedstock, inventory_key: "feed:ACET", note: "Acetylene 99.55 mol% at 120 kPa(a) (acetylene-1), 0.307 kg/kg; 94.5 % of it ends in the product (the purge takes 1.7 %; an upper bound, D-010)"}
+    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORM", note: "Formalin 50 wt% with 0.28 wt% methanol (formaldehyde-1), 1.398 kg of solution per kg; 95.3 % of the formaldehyde ends in the product (an upper bound, D-010)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% at 2850 kPa(a) (hydrogen-1), 0.0490 kg/kg; 92.6 % of it ends in the product (an upper bound, D-010)"}
   outputs:
     - {chemical: butane-1-4-diol, role: main-product, inventory_key: "product:BDOP", note: "1,4-Butanediol, modelled 99.95 wt% with 0.05 wt% heavies, to storage"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent to biological treatment, 0.724 kg/kg with 1.6 wt% methanol, 1.8 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent to biological treatment, 0.732 kg/kg with 1.6 wt% methanol, 2.2 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol"}
   # The distillation residue (product:HEAVY, 14.2 g/kg, 71 wt% butanediol with the heavies, to
   # incineration, a gap) carries no chemical: the registry has no slug for a butanediol heavies
   # mixture. The two purges carry none either, on purpose: the acetylene purge to the flare
-  # (product:PURGEA, 6.6 g/kg, 78 wt% acetylene, 19 wt% CO2) and the hydrogen purge to the fuel
+  # (product:PURGEA, 6.7 g/kg, 78 wt% acetylene, 19 wt% CO2) and the hydrogen purge to the fuel
   # gas (product:PURGEH, 1.6 g/kg, 57 wt% hydrogen, 43 wt% nitrogen) are wastes to treatment;
   # named `acetylene` or `hydrogen`, the Atlas build would link them to the background's
   # production of that gas as if they were bought (DESIGN.md D-010). They stay gaps.
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.584 kWh/kg of MP steam 2000 kPa(a): the reboilers of C-301 and C-302; R-201's LP steam covers C-101's reboiler and the evaporator"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.585 kWh/kg of MP steam 2000 kPa(a): the reboilers of C-301 and C-302; R-201's LP steam covers C-101's reboiler and the evaporator"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.091 kWh/kg: the two compressors, R-101's agitators, R-201's circulation and feed pumps, the vacuum and column pumps"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.93 kWh/kg removed by cooling water: R-101's coils, the condensers, R-201's trim cooler and the coolers"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.94 kWh/kg removed by cooling water: R-101's coils, the condensers, R-201's trim cooler and the coolers"}
 basis:
   capacity: "100 kt/a 1,4-butanediol (12.5 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
   operating_hours_per_year: 8000
