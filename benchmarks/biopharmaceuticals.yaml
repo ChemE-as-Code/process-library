@@ -1,0 +1,86 @@
+# Benchmarks of biopharmaceuticals. Schema: schemas/benchmarks.schema.json; rules:
+# docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
+#
+# Monoclonal antibody (monoclonal-antibody-1, #572). Open, citable specific consumptions of a
+# mAb plant are rare: process-economics papers publish costs, yields and outputs, and only
+# Petrides et al. (2014, CC BY) publishes a full material table per kg of purified antibody for a
+# 15 000 L platform process at a titre of about 2 g/L. Two of its figures are bound here. They
+# are not fully independent of the dataset: the same paper also supplied the entry's Protein A
+# binding capacity, its column volumes per cycle and three step yields (DESIGN.md SRC-2). What
+# the paper did not supply is what these two KPIs measure: the entry's water and medium per kg
+# follow from its own batch size, titre, column sizes and cycle counts, so the comparison still
+# says something, and the difference in scale and titre is stated with each binding.
+# The source of the entry's titre, campaign and harvest yields (Brechmann et al. 2024, SRC-1)
+# publishes no specific consumptions, so nothing is bound to it.
+# Electricity, cooling and the single-use consumables per kg have no open reference at all.
+schema: cheme-as-code/benchmarks/v1
+family: biopharmaceuticals
+kpis:
+  mab-specific-wfi:
+    title: Water for injection per kg of antibody in the drug substance
+    unit: kg/kg
+    references:
+      - id: petrides-2014-wfi
+        range: [2617.62, 2617.62]
+        basis: unallocated
+        conditions: {technology: "Protein A capture, UF/DF, ion exchange, hydrophobic interaction, viral exclusion and buffer exchange after a 15 000 L fed-batch culture at about 2 g/L", capacity: "19.5 kg of purified antibody per batch, 1580 kg/a", product: "purified monoclonal antibody", year: 2014}
+        note: "One modelled plant, not a range of plants: recorded as a zero-width range (docs/benchmarks.md: never invent a range). The water for injection includes the paper's cleaning and buffer preparation."
+        source: {citation: "Petrides, D.; Carmichael, D.; Siletti, C.; Koulouris, A. (2014) Biopharmaceutical Process Optimization with Simulation and Scheduling Tools, Bioengineering 1(4), 154-187 (CC BY 4.0), raw-material table: water for injection per kg of main product", url: "https://doi.org/10.3390/bioengineering1040154", locator: "Table 1", kind: peer-reviewed, accessed: "2026-12-02"}
+  mab-specific-medium:
+    title: Cell-culture medium powder per kg of antibody in the drug substance
+    unit: kg/kg
+    references:
+      - id: petrides-2014-medium
+        range: [23.0, 23.0]
+        basis: unallocated
+        conditions: {technology: "serum-free low-protein medium powder, 17 g/L in the initial charge plus a fed-batch feed, 15 000 L culture at about 2 g/L", capacity: "19.5 kg of purified antibody per batch", product: "purified monoclonal antibody", year: 2014}
+        note: "One modelled plant, a zero-width range."
+        source: {citation: "Petrides, D.; Carmichael, D.; Siletti, C.; Koulouris, A. (2014) Biopharmaceutical Process Optimization with Simulation and Scheduling Tools, Bioengineering 1(4), 154-187 (CC BY 4.0), raw-material table: serum-free medium per kg of main product", url: "https://doi.org/10.3390/bioengineering1040154", locator: "Table 1", kind: peer-reviewed, accessed: "2026-12-02"}
+  mab-specific-electricity:
+    title: Electricity of the process drives per kg of antibody in the drug substance
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source gives the electricity of a mAb plant's process equipment per kg of product.
+      Searched 2026-12-02: the two open process-economics papers of this entry's source register
+      report cost of goods, yields and facility output but no energy; published biopharmaceutical
+      energy figures are facility-wide (HVAC, water for injection, utilities), which is a
+      different boundary from this entry's process drives, and were not read. The KPI is computed
+      and shown without a reference.
+datasets:
+  - process: monoclonal-antibody-1
+    dataset: monoclonal-antibody-by-cho-fed-batch-culture-500-l-123-kg-a
+    conditions: {scale: "500 L production bioreactor, four in staggered mode", titre: "6.6 g/L", batch: "2.047 kg of antibody in 48.27 kg of drug substance", technology: "Protein A capture, low-pH virus inactivation, cation and anion exchange, virus filtration, UF/DF and formulation", note: "30 times smaller and at three times the titre of the bound reference; the buffer volumes follow the column volumes, which follow the antibody loaded, so the water per kg is higher at the smaller batch, and the medium per kg is lower at the higher titre"}
+    constants:
+      mab-content:
+        value: 0.042407
+        unit: kg/kg
+        provenance: calculated
+        source: "the drug substance's antibody content, 2.0469 kg of antibody in 48.2671 kg of solution (scripts/balance.py of processes/monoclonal-antibody-1, D-008); the LCA's functional unit is 1 kg of drug substance, so each KPI divides by this to read per kg of antibody"
+    kpis:
+      mab-specific-wfi:
+        expression: feed:WFIF / product:DS / const:mab-content
+        per: product:DS
+        reference: petrides-2014-wfi
+        out_of_range_reason: >-
+          3082 against 2618 kg/kg, 18 % above the reference. Expected, and the direction is
+          right: the buffers are 84 % of this entry's water and they follow the column volumes,
+          which follow the antibody loaded per batch, while the reference's plant purifies 19.5
+          kg per batch against this plant's 2.05 kg and so spreads its column, cleaning and
+          flush volumes over ten times more product. This entry's figure also leaves out the
+          cleaning and sterilisation water that the reference's includes (D-009, D-012), so the
+          like-for-like gap is larger. Not a correction of the dataset: the buffer volumes are
+          what the column volumes and cycles of D-007 and D-008 give.
+
+      mab-specific-medium:
+        expression: feed:MEDF / product:DS / const:mab-content
+        per: product:DS
+        reference: petrides-2014-medium
+        out_of_range_reason: >-
+          7.30 against 23.0 kg/kg, a third of the reference. Expected: the medium per litre of
+          culture is practically the same (29.9 g/L here, taken from that very paper, D-004),
+          but this entry's culture reaches 6.6 g/L against the reference's about 2 g/L, so three
+          times less medium is spent per kg of antibody, and its downstream yield (62 %) is
+          close to the reference's (64 % downstream). A high-titre platform really does use less
+          medium per gram; the comparison measures the titre, not a modelling error.
+
+      mab-specific-electricity: {expression: feed:POWER / product:DS / const:mab-content, per: product:DS}
