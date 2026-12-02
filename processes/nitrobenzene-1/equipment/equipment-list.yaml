@@ -1,0 +1,35 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering); materials named are usual choices for the hot mixed acid and spent acid,
+# to be confirmed. All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: TubularReactor, service: "Adiabatic pipe nitrator: benzene dispersed into the mixed acid by a series of dispersing elements",
+     notes: "Volume about 6.8 m3 at the space-time yield of 5 t of nitrobenzene per m3 and hour that US 7 763 759 B2 aims at (its examples 4.3-6.0, SRC-7), about 66 s of residence for the 366 m3/h of both phases (US 5 313 009 A: about 70 s for essentially full conversion, SRC-2); likely two parallel tubes at this capacity (US 12 180 135 B2 runs three reactors of about 264 t/h each into one separator, SRC-10); mixed acid in at 373.6 K and 600 kPa(a), effluent at 396.3 K (scripts/balance.py, D-009; SRC-7's examples end at 123.6-137.3 C); dispersing elements of tantalum in SRC-7, the tube lined or of acid-resistant alloy (to be confirmed); runaway safeguards in D-010."}
+  - {tag: V-101, type: Separator, service: "Phase separator: crude nitrobenzene from the spent acid, the nitrous off-gas to the waste-gas scrubbing",
+     notes: "Near atmospheric pressure (SRC-2 runs it at atmospheric pressure, SRC-10 at 50-100 mbar above ambient), at the nitrator's outlet temperature; the off-gas is scrubbed with nitrobenzene to recover its benzene before the NOx treatment (US 9 227 909 B2, SRC-3; not drawn as a step); 0.5 wt% acid entrained with the crude, ASSUMED (D-005)."}
+  - {tag: E-101, type: HeatExchanger, service: "Spent-acid heater on LP steam ahead of the flash",
+     notes: "5.06 MW (Q1, scripts/balance.py): the heat the flash needs beyond what the nitration leaves in the acid, mostly for the water that comes with the 60 wt% nitric acid (D-009); spent acid 68.6 wt% H2SO4 heated from 396 to 411 K; tantalum or glass-lined graphite tubes (to be confirmed)."}
+  - {tag: V-102, type: Vessel, service: "Vacuum flash concentrator for the sulfuric acid",
+     notes: "8 kPa(a), 373 K (D-005; US 8 729 309 B2: 60-120 mbar, SRC-9): flashes 16.5 t/h of water and the 0.2 % of the nitric acid left, the acid back from 68.6 to 70.8 wt% H2SO4; enamelled or lined (to be confirmed)."}
+  - {tag: P-101, type: CentrifugalPump, service: "Acid circulation pump",
+     notes: "515 t/h of 70.8 wt% sulfuric acid, about 320 m3/h, from the flash to 600 kPa(a); 75 kW (P1, efficiency 0.70, ASSUMED); takes suction from the flash at 8 kPa(a), so the flash is elevated for its NPSH (basic engineering)."}
+  - {tag: E-102, type: HeatExchanger, service: "Flash vapour condenser with the vacuum pump of the concentrator",
+     notes: "11.5 MW to cooling water (Q2): the flash vapour condensed at 8 kPa(a) (water saturates at 314.7 K) and cooled to 313 K; vacuum pump 75 kW (P2, ASSUMED); the condensate pumped to the acid wash."}
+  - {tag: E-103, type: HeatExchanger, service: "Crude nitrobenzene cooler",
+     notes: "1.10 MW to cooling water (Q3): the crude from 396 to 323 K before the washes (US 9 302 978 B1 cools it to about 40-50 C, SRC-4); a heat recovery to the benzene or nitric acid feeds is a next-stage option (SRC-2, D-009)."}
+  - {tag: W-101, type: Separator, service: "Acid wash (mixer-settler) with the flash condensate",
+     notes: "Takes the entrained sulfuric and nitric acid out of the crude (0.63 wt% H2SO4 in the wash water; US 7 344 650 B2: 0.5-2 wt%, SRC-6), D-006."}
+  - {tag: W-102, type: Separator, service: "Alkaline wash (mixer-settler) with dilute caustic",
+     notes: "Extracts the nitrophenols as their sodium salts: 1.36 wt% nitrophenolates and 1.25 wt% NaOH in the 5.2 t/h of wash water, to thermal pressure decomposition (US 7 344 650 B2, SRC-6; D-007)."}
+  - {tag: W-103, type: Separator, service: "Neutral wash (mixer-settler) with demineralised water",
+     notes: "3.0 t/h of demineralised water; SRC-4 prefers two to three neutral washes and an electrophoresis step in the last, not modelled (D-007)."}
+  - {tag: E-104, type: HeatExchanger, service: "Feed/bottoms exchanger of the stripping column",
+     notes: "1.53 MW (Q4): the column feed from 309 to 412 K against the bottoms from 448 to 339 K, 30 K cold-end approach (ASSUMED, D-009)."}
+  - {tag: C-101, type: Column, service: "Benzene stripping column under vacuum, with reboiler, overhead condenser and vacuum pump",
+     notes: "Top 35 kPa(a) (US 9 227 909 B2: 220-480 mbar, SRC-3), bottoms 40 kPa(a) and 447.7 K (nitrobenzene's boiling point; SRC-3: 160-180 C preferred); 3-40 theoretical plates in US 8 729 309 B2 (SRC-9), reflux 1 ASSUMED; reboiler 0.90 MW on MP steam 1500 kPa(a) (Q6), condenser 0.47 MW (Q5); bottoms 100 ppm benzene and 63 ppm water (SRC-3: below 100 ppm water), D-008."}
+  - {tag: V-103, type: Vessel, service: "Overhead decanter of C-101",
+     notes: "Separates 1.41 t/h of recycle benzene (2.4 wt% nitrobenzene; US 8 729 309 B2: below 4 wt% preferred, SRC-9) from 0.10 t/h of water, D-008."}
+  - {tag: E-105, type: HeatExchanger, service: "Product cooler",
+     notes: "0.37 MW to cooling water (Q7): nitrobenzene from 339 to 313 K to storage and to aniline-1 (D-008)."}

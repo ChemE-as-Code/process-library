@@ -1,0 +1,56 @@
+# Reactions of nitrobenzene-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications on the nitric acid, not kinetics. The adiabatic
+# nitrator R101 converts 99.8 % of the nitric acid it receives (ASSUMED: US 7 763 759 B2, SRC-7,
+# reaches 99.07-99.6 % at its pipe reactor's outlet and finds about 0.2 % of the nitric acid in
+# the flash condensate; US 4 091 042 A, SRC-1, 99.5 %). The 0.2 % left is driven off in the flash
+# concentrator (D-005). Its share among the four reactions follows from the by-products of the
+# crude nitrobenzene, ASSUMED after SRC-7's examples (2079-2127 ppm nitrophenols of which
+# 239-354 ppm picric acid, 153-224 ppm dinitrobenzene; US 9 227 909 B2, SRC-3, gives 100-300 ppm
+# dinitrobenzene and 1500-2500 ppm nitrophenols): 200 ppm(wt) 1,3-dinitrobenzene, 1800 ppm
+# 2,4-dinitrophenol and 300 ppm picric acid on the nitrobenzene formed. Per kmol of nitrobenzene:
+#   DNB  200e-6 x 123.111 / 168.108 = 1.4647e-4 kmol, 2 HNO3 each     -> 2.9293e-4 kmol HNO3
+#   DNP 1800e-6 x 123.111 / 184.107 = 1.20365e-3 kmol, 8/3 HNO3 each  -> 3.20973e-3 kmol HNO3
+#   PA   300e-6 x 123.111 / 229.104 = 1.61207e-4 kmol, 11/3 HNO3 each -> 5.91093e-4 kmol HNO3
+#   nitric acid per kmol of nitrobenzene 1 + 2.9293e-4 + 3.20973e-3 + 5.91093e-4 = 1.00409375
+# and of the 0.998 converted (x 0.998 / 1.00409375 = 0.993931): NB 0.993931, DNB 0.000291,
+# DNP 0.003190, PA 0.000588 (they add up to 0.998000).
+# The nitrophenols come from the oxidation of benzene by nitric acid (the oxidised benzene is
+# nitrated on); the nitric acid reduced in that step leaves as nitrous gases, written here as
+# nitric oxide (the real gas is NO with NO2 and N2O; SRC-2 vents them from the separator).
+# Heat: R101 is adiabatic and has no energy stream; the temperature rise and the flash
+# concentration are calculated in scripts/balance.py with the effective heat of nitration in
+# mixed acid, -117 kJ/mol (SRC-5), on the nitrobenzene formed (D-009). The side reactions' heats
+# (less than 0.5 % of the nitric acid) are left out. Negative = exothermic, J/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NIT
+    title: Mononitration of benzene in mixed acid
+    equation: C6H6 + HNO3 -> C6H5NO2 + H2O
+    stoichiometry: {BZ: -1, HNO3: -1, NB: 1, H2O: 1}
+    phase: liquid
+    catalyst: sulfuric acid (the nitronium ion, NO2+, forms in it)
+    conversion: {key: HNO3, value: 0.993931, provenance: assumed, source: "D-004: 99.8 % of the nitric acid converted (ASSUMED, SRC-7: 99.07-99.6 % at the reactor outlet, 0.2 % in the condensate), its share to nitrobenzene after the by-products of SRC-7's crude (header)"}
+    heat_of_reaction: {value: -117000, provenance: given, source: "SRC-5 (Wikipedia, Nitrobenzene): dH = -117 kJ/mol for the nitration in mixed acid; the pure-liquid formation enthalpies of chemicals 1.5.2 give -148.3 kJ/mol (D-009)"}
+    sources: ["US 4 091 042 A (American Cyanamid, 1977)", "US 5 313 009 A (NRM International Technologies, 1990)", "US 7 763 759 B2 (Bayer MaterialScience, 2008)"]
+  - id: DNB
+    title: Dinitration to 1,3-dinitrobenzene (by-product)
+    equation: C6H6 + 2 HNO3 -> C6H4(NO2)2 + 2 H2O
+    stoichiometry: {BZ: -1, HNO3: -2, DNB: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: HNO3, value: 0.000291, provenance: assumed, source: "D-004: 200 ppm(wt) dinitrobenzene in the crude, inside SRC-7's 153-224 ppm and SRC-3's 100-300 ppm (header)"}
+    sources: ["US 7 763 759 B2 (Bayer MaterialScience, 2008)", "US 9 227 909 B2 (Bayer MaterialScience, 2012)"]
+  - id: DNP
+    title: Oxidation and nitration to 2,4-dinitrophenol (by-product), nitrous gases released
+    equation: 3 C6H6 + 8 HNO3 -> 3 C6H3(OH)(NO2)2 + 2 NO + 7 H2O
+    stoichiometry: {BZ: -3, HNO3: -8, DNP: 3, NOX: 2, H2O: 7}
+    phase: liquid
+    conversion: {key: HNO3, value: 0.003190, provenance: assumed, source: "D-004: 1800 ppm(wt) 2,4-dinitrophenol in the crude; with the picric acid 2100 ppm of nitrophenols, as SRC-7's 2079-2127 ppm (header)"}
+    sources: ["US 7 763 759 B2 (Bayer MaterialScience, 2008)", "US 9 227 909 B2 (Bayer MaterialScience, 2012)"]
+  - id: PA
+    title: Oxidation and nitration to picric acid (by-product), nitrous gases released
+    equation: 3 C6H6 + 11 HNO3 -> 3 C6H2(OH)(NO2)3 + 2 NO + 10 H2O
+    stoichiometry: {BZ: -3, HNO3: -11, PA: 3, NOX: 2, H2O: 10}
+    phase: liquid
+    conversion: {key: HNO3, value: 0.000588, provenance: assumed, source: "D-004: 300 ppm(wt) picric acid in the crude, inside SRC-7's 239-354 ppm (14 % of the nitrophenols; SRC-3: 10-50 %), header"}
+    sources: ["US 7 763 759 B2 (Bayer MaterialScience, 2008)", "US 9 227 909 B2 (Bayer MaterialScience, 2012)"]

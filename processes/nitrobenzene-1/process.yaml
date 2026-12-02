@@ -1,0 +1,116 @@
+# Process Atlas manifest of nitrobenzene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: nitrobenzene-1
+title: Nitrobenzene by adiabatic mixed-acid nitration of benzene, flash acid reconcentration and washing (270 kt/a)
+summary: >-
+  A continuous plant: benzene is nitrated adiabatically in a pipe reactor with mixed acid; the
+  spent sulfuric acid is reconcentrated in a vacuum flash and recycled; the crude is washed (acid,
+  alkaline, neutral) and stripped of the excess benzene, which is recycled. Concept stage,
+  270 kt/a for the library's aniline, the loops solved by core's design specifications,
+  preliminary LCI.
+description: |
+  Benzene reacts with nitric acid in sulfuric acid, which forms the nitronium ion and takes up
+  the water: C6H6 + HNO3 -> C6H5NO2 + H2O. The plant follows the adiabatic process of the open
+  patents (US 4 091 042 A, US 5 313 009 A, the Bayer/Covestro family from US 7 763 759 B2 on):
+  60 wt% nitric acid from nitric-acid-1 is metered into the circulating acid, giving a mixed acid
+  of 3.2 wt% HNO3 and 67.1 wt% H2SO4 at about 374 K; benzene from btx-1 in 6 % excess is
+  dispersed into it in a pipe nitrator, where the heat of nitration takes the two phases to about
+  396 K. 99.8 % of the nitric acid is converted; side reactions give 200 ppm dinitrobenzene and
+  2100 ppm nitrophenols (2,4-dinitrophenol, picric acid) in the crude, with nitrous gases. A
+  separator divides the crude from the spent acid (68.6 wt%), which is heated on LP steam and
+  flashed at 8 kPa(a) back to 70.8 wt% and pumped round; the make-up from sulfuric-acid-1
+  replaces what the crude entrains. The crude is washed with the flash condensate (acid wash),
+  with dilute caustic (alkaline wash, which takes the nitrophenols as their sodium salts to
+  thermal pressure decomposition) and with demineralised water, then stripped of benzene and
+  water in a vacuum column; the benzene is decanted and recycled. The product holds 99.96 wt%
+  nitrobenzene.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): design specifications
+  set the nitric acid for 270 kt/a, the fresh benzene for 6 % excess, the sulfuric acid make-up
+  for 3.2 wt% nitric acid in the mixed acid and the caustic for 1.25 wt% NaOH in the alkaline
+  wash water; the circulating acid and the recycle benzene are tear streams; the separators are
+  component splits (`recovery:`, ASSUMED). The energy balance is a script (no property package of
+  core covers the acid): the nitration's -117 kJ/mol leaves the acid 5.1 MW short of the flash's
+  need, because the 60 wt% nitric acid brings 0.34 kg of water per kg of product. Per kg of
+  nitrobenzene: 0.637 kg benzene, 0.859 kg nitric acid 60 wt%, 3.2 g sulfuric acid, 0.177 kWh
+  of steam. See DESIGN.md for every assumption.
+families: [nitrogen-organics]
+keywords: [nitrobenzene, mononitrobenzene, MNB, nitration, mixed acid, adiabatic nitration, benzene, nitric acid, sulfuric acid, nitronium, pipe reactor, dispersing elements, flash concentration, sulfuric acid reconcentration, dinitrobenzene, nitrophenols, picric acid, 2 4-dinitrophenol, alkaline wash, thermal pressure decomposition, aniline, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, separation, flash, evaporation, washing, stripping, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the splits, the wash
+# waters, the temperatures and the energy basis are assumed; the mixed acid, conversion and
+# by-products from the patents' examples (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 19 steps within tolerance). cheme process propagate
+    solves the feeds with four design specifications (270 kt/a of nitrobenzene; 6 % benzene
+    excess, US 9 302 978 B1; 3.2 wt% nitric acid in the mixed acid, US 7 763 759 B2 Example 3;
+    1.25 wt% NaOH in the alkaline wash water, US 7 344 650 B2) together with two tear streams
+    (the circulating acid S20, the recycle benzene S30), the conversion reactor R101 (four
+    reactions on the nitric acid, 99.8 % converted, by-products after US 7 763 759 B2) and seven
+    component separators with ASSUMED splits. scripts/balance.py gives every duty and power and
+    the temperatures of the mixers, the adiabatic nitrator and the washes on constant liquid heat
+    capacities with ideal mixing (chemicals 1.5.2), the effective heat of nitration -117 kJ/mol
+    and an ASSUMED heat of desorption of water from the acid; the nitrator's outlet, 396 K, is at
+    the low end of US 7 763 759 B2's 123.6-137.3 C. Preliminary gate-to-gate LCI; in the Atlas
+    build the benzene, nitric acid, sulfuric acid and caustic are linked to btx-1,
+    nitric-acid-1, sulfuric-acid-1 and chlor-alkali-1, the steam counted as heat, the wash water
+    as deionised water, electricity, cooling water and both effluents through the shared
+    proxies (which leave out the alkaline wash water's thermal pressure decomposition); the NOx
+    off-gas is the gap. No thermal screening by core: the pipe nitrator is a conversion reactor without
+    kinetics; the runaway, the nitrophenols and the wash water's treatment are reasoned in
+    DESIGN.md D-010. cheme maturity reaches no level (assumed splits); the claim `maturity:
+    concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs
+    cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF", note: "Benzene from btx-1, 0.637 kg/kg; 99.6 % of it ends in the product (the nitrophenols, the dinitrobenzene, the wash waters and the off-gas take the rest)"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:NAF", note: "Weak nitric acid 60 wt% from nitric-acid-1, 0.859 kg of solution per kg (0.516 kg HNO3); 99.2 % of the HNO3 ends in the product"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:SAF", note: "Sulfuric acid 98.5 wt% (sulfuric-acid-1), 3.2 g/kg: the make-up of the circulating acid, which the crude entrains to the acid wash"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% (chlor-alkali-1), 3.9 g/kg of solution, for the alkaline wash"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised water for the caustic's dilution and the neutral wash, 0.237 kg/kg"}
+  outputs:
+    - {chemical: nitrobenzene, role: main-product, inventory_key: "product:NBP", note: "Nitrobenzene, modelled 99.96 wt% with 200 ppm dinitrobenzene, 100 ppm benzene and 63 ppm water, to storage and to aniline-1"}
+    - {chemical: nitric-oxide, role: waste, inventory_key: "product:OFFG", note: "Separator off-gas to the waste-gas treatment, 0.23 g/kg: the nitrous gases of the side reactions (modelled as NO) with 5 wt% benzene"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWA", note: "Acidic and neutral effluent to neutralisation and biological treatment, 0.585 kg/kg with 0.53 wt% H2SO4, 0.18 wt% HNO3 and about 2000 ppm nitrobenzene"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWB", note: "Alkaline wash water, 0.154 kg/kg with 1.36 wt% sodium nitrophenolates and 1.25 wt% NaOH, to thermal pressure decomposition and biological treatment"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.150 kWh/kg of LP steam 600 kPa(a) to the spent-acid heater ahead of the flash"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.027 kWh/kg of MP steam 1500 kPa(a) to the stripping column's reboiler"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.009 kWh/kg: acid circulation pump, vacuum pumps, wash and distillation pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.398 kWh/kg removed by cooling water: the flash vapour condenser (85 %), the crude and product coolers, the column's condenser"}
+basis:
+  capacity: "270 kt/a nitrobenzene (33.75 t/h in 8000 h), ASSUMED to cover aniline-1 and 4-aminophenol-1 (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with benzene, nitric acid and sulfuric acid supply and an aniline plant beside it (not chosen)
+references:
+  - {title: "Alexanderson, V.; Trecek, J. B.; Vanderwaart, C. M. (American Cyanamid, priority 1977) US 4 091 042 A: Continuous adiabatic process for the mononitration of benzene (mixed acid 3-7.5 % HNO3, 58.5-66.5 % H2SO4; four stirred reactors; temperatures and conversions; spent acid flashed under vacuum with the heat of reaction and recycled; dinitrobenzene and nitrophenols; sodium carbonate wash; benzene stripped and recycled)", url: "https://patents.google.com/patent/US4091042A/en"}
+  - {title: "Guenkel, A. A.; Rae, J. M.; Hauptmann, E. G. (NRM International Technologies, priority 1990) US 5 313 009 A: Nitration process (plug-flow nitrator with static mixing elements, about 25 s for 90 % and 70 s for full conversion, 0.5-3 % HNO3, inlet 97-120 C, atmospheric separator venting the nitrous gases, vacuum flash concentrator, by-products)", url: "https://patents.google.com/patent/US5313009A/en"}
+  - {title: "Knauf, T.; Racoes, A.; Dohmen, W.; Rausch, A. (Bayer MaterialScience, priority 2008) US 7 763 759 B2: Continuous process for the manufacture of nitrobenzene (tubular reactor with dispersing elements, start temperature 100-102 C, end 123.6-137.3 C, mixed acid 3.0-5.0 % HNO3 and 67-75 % H2SO4, 7 % benzene excess, crude by-products, 0.2 % of the nitric acid in the flash condensate)", url: "https://patents.google.com/patent/US7763759B2/en"}
+  - {title: "Knauf, T.; Racoes, A.; Rausch, A. K.; Wulf, D. (Bayer, priority 2010) US 8 729 309 B2: Method for producing nitrobenzene by adiabatic nitration (flash at 60-120 mbar, three-stage washes, benzene distillation at 0.05-1 bar with 3-40 plates, recycle benzene below 4 % nitrobenzene)", url: "https://patents.google.com/patent/US8729309B2/en"}
+  - {title: "Knauf, T.; Muennig, J.; Schmiedler, J. (Bayer MaterialScience, priority 2012) US 9 227 909 B2: Method for the continuous production of nitrobenzene (acid, alkaline and neutral washes, distillation at 220-480 mbar and 100-200 C, water below 100 ppm, crude by-products, off-gas scrubbing with nitrobenzene)", url: "https://patents.google.com/patent/US9227909B2/en"}
+  - {title: "Mairata, A.; Knauf, T. (Covestro, priority 2013) US 9 302 978 B1: Process for the preparation of nitrobenzene by adiabatic nitration (benzene excess 2-20 %, 5-10 % preferred, 6 % in the examples; crude cooled to 40-50 C; wash stages)", url: "https://patents.google.com/patent/US9302978B1/en"}
+  - {title: "Knauf, T.; von Gehlen, F.-U.; Dohmen, W.; Schmiedler, J. (Bayer MaterialScience, priority 2004) US 7 344 650 B2: Process for the working-up of waste waters containing aromatic nitro compounds (alkaline wash water: composition, settling, stripping, thermal pressure decomposition at 150-500 C, preferably 270-290 C, 70-130 bar, 15-30 min)", url: "https://patents.google.com/patent/US7344650B2/en"}
+  - {title: "Knauf, T.; Kalem, M.; Drumm, C.; Racoes, A. (Covestro, priority 2019) US 12 180 135 B2: Process for the continuous production of nitrobenzene (mixed acid 2-4 % HNO3 and 66-75 % H2SO4, reactor 98-140 C, separator 50-100 mbar above ambient, phase flows per reactor)", url: "https://patents.google.com/patent/US12180135B2/en"}
+  - {title: "Wikipedia: Nitrobenzene (heat of nitration -117 kJ/mol; about 95 % of the output hydrogenated to aniline; physical data, GHS classification)", url: "https://en.wikipedia.org/wiki/Nitrobenzene"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): CRC standard-state liquid heat capacities and formation enthalpies, heats of vaporization, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/nitrobenzene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

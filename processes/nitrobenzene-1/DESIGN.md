@@ -1,0 +1,324 @@
+# Design decisions
+
+One entry per decision: what was decided, why, what was rejected, and what it assumes.
+Nitrobenzene by continuous adiabatic mixed-acid nitration of benzene, issue
+ChemE-as-Code/process-library#578, a continuous Tier 2 entry of the library. Concept stage:
+design basis, balanced BFD/PFD solved by core, duties, equipment list and a preliminary
+gate-to-gate LCI. Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.
+
+Starting point (2026-12-02): library `main` at ef715ff0 with cheme-as-code 1.13.0 (the version
+the library CI pins). Core solves a loop with design specifications and component separators
+(core ADR 0070) together with tear streams (ADR 0060); this entry uses both, so the whole
+material balance is calculated by `cheme process propagate`. The energy balance is a script
+(`scripts/balance.py`, library ADR 0027), as no property package of core covers the acid (L-2).
+Templates: `vinyl-acetate-1` (structure, specifications, the balance-output script) and
+`aniline-1`, the consumer of the product.
+
+## Source register
+
+Facts are restated in our own words; nothing is copied. "Read" means the passage named was read
+in this work (Google Patents machine text, Wikipedia, PubChem, the data packaged in `chemicals`
+and `thermo`).
+
+| id | source | locator | access / terms | used for |
+|---|---|---|---|---|
+| SRC-1 | US 4 091 042 A, V. Alexanderson, J. B. Trecek, C. M. Vanderwaart (American Cyanamid), filed 1977-08-19: Continuous adiabatic process for the mononitration of benzene, https://patents.google.com/patent/US4091042A/en | mixed acid 3-7.5 % HNO3, 58.5-66.5 % H2SO4, 28-37 % water; benzene up to about 10 % in excess (1.05 in Examples 4-9); four stirred reactors in series at superatmospheric pressure; mixed acid at 80-120 C, at most about 145 C; Example 1: feed 90 C with 5.2 % HNO3, 62.5 % H2SO4, outlets 132-136 C, 91 to 99.5 % conversion, spent acid 65 % flashed under vacuum at 90 C and 60 mmHg to 68 % with the heat of reaction and recycled; DNB below 500 ppm (below 100 ppm in Examples 1-3), dinitrophenol and picric acid about 0.1 % each; sodium carbonate wash in four counter-current stages; excess benzene steam-stripped and recycled | read (Google Patents); patent, facts only | D-001, D-004, D-005, D-009 check |
+| SRC-2 | US 5 313 009 A, A. A. Guenkel, J. M. Rae, E. G. Hauptmann (NRM International Technologies), priority 1990-01-04: Nitration process, https://patents.google.com/patent/US5313009A/en | plug-flow pipe nitrator with static mixing elements, optionally followed by a stirred back-mix stage; 0.5-3 % HNO3 (examples 2.8-3.0 % with 68-72 % H2SO4), benzene in 0.5-25 % molar excess; inlet 97-120 C, at most 120-135 C; about 25 s for 90 % and 70 s for essentially full conversion; atmospheric separator from which the nitrous gases are vented; vacuum flash concentrator returning about 71 % acid; feeds preheated with waste heat of the washing and stripping; by-products of the crude (DNB 50 ppm, nitrophenols 1700-4500 ppm) | read (Google Patents, first 100 000 characters); patent, facts only | D-001, D-005, D-009 |
+| SRC-3 | US 9 227 909 B2, T. Knauf, J. Muennig, J. Schmiedler (Bayer MaterialScience), priority 2012-10-10: Method for the continuous production of nitrobenzene, https://patents.google.com/patent/US9227909B2/en | adiabatic nitration with benzene excess, the acid concentrated and recycled, the excess benzene recycled; acid, alkaline (NaOH) and neutral washes; distillation at 220-480 mbar top pressure, 100-200 C bottoms (160-180 C preferred), below 100 ppm water; crude with about 100-300 ppm DNB and 1500-2500 ppm nitrophenols, picric acid 10-50 % of them; the off-gas scrubbed with nitrobenzene to recover its benzene (Example 5 at 42 t/h: 0.5 kg/h lost), NOx removed after the scrubbing because of the benzene/oxygen explosive limits | read (Google Patents); patent, facts only | D-004, D-005, D-008, D-010 |
+| SRC-4 | US 9 302 978 B1, A. Mairata, T. Knauf (Covestro), priority 2013-04-29: Process for the preparation of nitrobenzene by adiabatic nitration, https://patents.google.com/patent/US9302978B1/en | benzene 2-20 % over theory (5-10 % preferred; 6 % in the examples); tube reactor with dispersing elements, product at about 130 C; crude cooled to about 40-50 C before washing; one or two acid washes, one or two alkaline washes (NaOH preferred), two to four neutral washes with an electrophoresis step in the last; a rectifying column takes water and benzene overhead, the benzene recycled | read (Google Patents); patent, facts only | D-005, D-006, D-007 |
+| SRC-5 | Wikipedia, Nitrobenzene, https://en.wikipedia.org/wiki/Nitrobenzene | made by nitrating benzene with mixed acid, dH = -117 kJ/mol, "one of the most dangerous processes" for its exothermicity; about 95 % hydrogenated to aniline; melting point 5.7 C, boiling point 210.9 C, flash point 88 C, autoignition 480 C, 0.19 g/100 ml in water at 20 C; H301, H311, H331, H351, H360, H372, H412 | read; CC BY-SA, facts only | D-001, D-009, D-010 |
+| SRC-6 | US 7 344 650 B2, T. Knauf, F.-U. von Gehlen, W. Dohmen, J. Schmiedler (Bayer MaterialScience), priority 2004-04-10: Process for the working-up of waste waters containing aromatic nitro compounds, https://patents.google.com/patent/US7344650B2/en | acid wash at 0.5-2 wt% H2SO4 then alkaline wash; the alkaline wash water with 100-3000 ppm benzene, 1000-10 000 ppm nitrobenzene and 2000-25 000 ppm nitrophenolates at pH 10-14; undissolved organics settled and recycled (1200-3000 ppm nitrobenzene, 100-1000 ppm benzene left), optionally stripped, then thermal pressure decomposition at 150-500 C (270-290 C preferred), 50-350 bar (70-130), 5-120 min (15-30) without oxygen, nitrophenolates below 5-10 ppm, then biological treatment; Example 3: 13 568 ppm nitrophenolates, 1.7 wt% NaOH; Example 4: 12 250 ppm, 1.0 wt% NaOH | read (Google Patents); patent, facts only | D-006, D-007, D-010, D-011 |
+| SRC-7 | US 7 763 759 B2, T. Knauf, A. Racoes, W. Dohmen, A. Rausch (Bayer MaterialScience), priority 2008-09-24: Continuous process for the manufacture of nitrobenzene, https://patents.google.com/patent/US7763759B2/en | mixed acid at least 3.0 % HNO3 and 67.0 % H2SO4 (3.0-5.0 and 67-75 preferred; examples 2.3-3.7 % HNO3 with 67.0-68.0 % H2SO4); start temperature 100-102 C, end 123.6-137.3 C; 7 % benzene excess; tubular reactor with tantalum dispersing elements; space-time yield above 5 t/(m3 h) (examples 4.3-6.0); 99.07-99.6 % of the nitric acid converted at the outlet; condensate of the flash with 0.06 wt% HNO3, about 0.2 % of the nitric acid; crude with 2079-2127 ppm nitrophenols, 239-354 ppm picric acid, 153-224 ppm DNB | read (Google Patents); patent, facts only | D-004, D-005, equipment list |
+| SRC-8 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | CRC standard-state liquid heat capacities, J/(mol K): benzene 136.0, nitrobenzene 185.8, nitric acid 109.9, sulfuric acid 138.9, water 75.3; liquid formation enthalpies (CRC), kJ/mol: benzene 49.1, nitric acid -174.1, nitrobenzene 12.5, water -285.825 (ATcT); heats of vaporization (water 40.65 kJ/mol at 373.15 K, benzene 32.90, water 43.25 and nitrobenzene 53.93 at 315.4 K, nitric acid 38.77 at 373.15 K); vapour pressures: nitrobenzene boils at 447.7 K at 40 kPa, benzene and water together boil at 315.4 K at 35 kPa, water at 314.7 K at 8 kPa; normal boiling points | open-source packages queried 2026-12-02; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (the CRC Handbook, ATcT, VDI, the property correlations) were not read here | balance.py, materials, D-008, D-009 |
+| SRC-9 | US 8 729 309 B2, T. Knauf, A. Racoes, A. K. Rausch, D. Wulf (Bayer), priority 2010-07-28: Method for producing nitrobenzene by adiabatic nitration, https://patents.google.com/patent/US8729309B2/en | crude at above 100 to 145 C; spent acid flashed at 60-120 mbar; three-stage counter-current washing at 20-95 C, nitrophenols below 200 ppm after washing; benzene distillation at 0.05-1.0 bar(a) (0.1-0.5 preferred), 3-40 theoretical plates, about 100 ppm benzene left, recycle benzene below 4 % nitrobenzene; simulated energy of the distillation after washing (40 to 170 C, 350 mbar): 39.2 kW per t/h of nitrobenzene, 18.9-37.4 kW per t/h in the integrated variants | read (Google Patents); patent, facts only | D-005, D-008, benchmark context |
+| SRC-10 | US 12 180 135 B2, T. Knauf, M. Kalem, C. Drumm, A. Racoes (Covestro), priority 2019-04-17: Process for the continuous production of nitrobenzene, https://patents.google.com/patent/US12180135B2/en | benzene 2-40 % over theory; mixed acid at least 2.0 % HNO3 and 66 % H2SO4 (2.0-4.0 and 66-75 particularly); adiabatic reactor 98-140 C; gas and phase separators 50-100 mbar above ambient; three reactors into one separator, each about 250 t/h aqueous and 14 t/h organic phase | read (Google Patents, first 100 000 characters); patent, facts only | D-005, equipment list |
+| SRC-11 | PubChem CID 145068 (PUG REST); ChEBI | nitric oxide: NO, InChIKey MWUXSHHQAYIFBG-UHFFFAOYSA-N; CHEBI:16480 | read | registry |
+| SRC-12 | processes/btx-1, nitric-acid-1, sulfuric-acid-1, chlor-alkali-1, aniline-1, 4-aminophenol-1 (this library) | the feeds' grades (benzene 99.8 % or more, nitric acid 60 wt%, sulfuric acid 98.5 wt%, caustic soda 50 wt%); aniline-1 takes 33 222 kg/h of nitrobenzene at 500 kPa(a) and 313 K, 4-aminophenol-1 178.7 kg/h | library, internal | D-002, D-003, D-011 |
+| SRC-13 | Wikipedia, Picric acid, https://en.wikipedia.org/wiki/Picric_acid | an explosive; its metal salts can be more sensitive than the acid; picrate build-up on metal is an explosion hazard; stored wet | read; CC BY-SA, facts only | D-010 |
+| SRC-14 | Ullmann's Encyclopedia, Nitrobenzene and Nitrobenzene Derivatives; the EU BREF for Large Volume Organic Chemicals (2017); Gmitro and Vermeulen, Vapor-liquid equilibria for aqueous sulfuric acid (UCRL-10886, 1963) | - | not read (licensed, or not found in full text); leads for the acid's partial enthalpies and vapour pressures and for plant consumption figures | open inputs |
+
+## D-001 Route and boundary (2026-12-02)
+
+Decided: continuous adiabatic nitration of benzene with mixed acid, as the open patents of the
+licensors and producers describe it (SRC-1, SRC-2, SRC-7, SRC-3): C6H6 + HNO3 -> C6H5NO2 + H2O in
+sulfuric acid, which forms the nitronium ion and binds the water. The heat of reaction stays in
+the large circulation of acid, which leaves the nitrator hotter; a vacuum flash then evaporates
+the water that came with the nitric acid and that the reaction formed, so the acid goes back at
+its strength. The nitrator is a pipe with dispersing elements (SRC-2, SRC-7, SRC-4), the crude is
+washed with acid, alkaline and neutral water (SRC-3, SRC-4) and stripped of the excess benzene,
+which is recycled (SRC-9). Nitrobenzene is the precursor of aniline (about 95 % of it, SRC-5),
+and this plant is sized for the library's aniline-1.
+
+The boundary is the plant gate: benzene, nitric acid, sulfuric acid make-up and caustic from the
+library's producers (btx-1, nitric-acid-1, sulfuric-acid-1, chlor-alkali-1), demineralised water
+and utilities from the site; the off-gas, the acidic effluent and the alkaline wash water to the
+site's treatment, which is outside the boundary and named in the LCI (D-011).
+
+Rejected:
+- **Isothermal nitration in cooled stirred tanks** (the older batch and continuous route, e.g.
+  US 3 092 671, cited in SRC-10 at 49-66 C): the heat goes to cooling water and the spent acid
+  must be reconcentrated with steam; the adiabatic route uses the heat of reaction for the
+  concentration, runs faster and has displaced it in large plants (SRC-1, SRC-2).
+- **A train of stirred reactors** (SRC-1) instead of the pipe nitrator: valid, but the newer
+  sources (SRC-2, SRC-7, SRC-10) and the large plants use pipe reactors with dispersing
+  elements, with seconds of residence and a small hold-up of nitrating mixture (D-010).
+- **Vapour-phase nitration and nitration with nitrogen oxides or solid acids**: no open process
+  data at this scale were found; not the industrial route.
+- **Buying 65-70 % nitric acid** to avoid the steam of D-009: the library's nitric-acid-1 makes
+  60 wt% acid, and linking the library's producer is the point of this entry. The effect of a
+  stronger acid is quantified in D-009.
+
+## D-002 Capacity, product and operating hours (2026-12-02)
+
+270 kt/a of nitrobenzene in 8000 h (33.75 t/h), ASSUMED: aniline-1 takes 33.22 t/h and
+4-aminophenol-1 0.18 t/h (SRC-12), so one plant covers both with about 1 % to spare; of the order
+of a single world-scale train (SRC-3's Examples run 42 t/h). The design specification `rate`
+holds the nitrobenzene component of the product at 270 000 t/a; the product stream is 33.76 t/h
+with 99.96 wt% nitrobenzene, 200 ppm dinitrobenzene, 100 ppm benzene and 63 ppm water. The
+dinitrobenzene stays in the product (no residue column is modelled): aniline-1 takes its feed as
+pure nitrobenzene (its D-002), which is the difference.
+
+## D-003 Feeds (2026-12-02)
+
+The feeds are the library producers' products (SRC-12): benzene (btx-1, 99.8 % or more, taken as
+pure; its toluene would give nitrotoluenes and its aliphatics collect in the recycle benzene,
+not modelled), nitric acid 60 wt% (nitric-acid-1), sulfuric acid 98.5 wt% (sulfuric-acid-1) and
+caustic soda 50 wt% (chlor-alkali-1). Their flows are not given: core's design specifications
+solve them (D-005, D-007). Demineralised water: 5.0 t/h to dilute the caustic and 3.0 t/h to the
+neutral wash (D-007).
+
+## D-004 Reactions and by-products (2026-12-02)
+
+R101 is a conversion reactor on the nitric acid (process/reactions.yaml shows the arithmetic):
+99.8 % of the nitric acid it receives reacts, ASSUMED (SRC-7: 99.07-99.6 % at the pipe's outlet,
+with about 0.2 % of the nitric acid found in the flash condensate; SRC-1: 99.5 %). The by-products
+are set by the crude's composition, ASSUMED after SRC-7's examples: 200 ppm 1,3-dinitrobenzene
+(standing for the dinitrobenzenes), 1800 ppm 2,4-dinitrophenol and 300 ppm picric acid on the
+nitrobenzene formed (2100 ppm nitrophenols; SRC-7 2079-2127 ppm with 239-354 ppm picric acid;
+SRC-3 100-300 ppm DNB and 1500-2500 ppm nitrophenols). The nitrophenols come from the oxidation
+of benzene by nitric acid; the nitric acid reduced in it is written as nitric oxide, so the
+element balance closes (the real nitrous gases are NO, NO2 and N2O, vented from the separator as
+SRC-2 does). Per kg of product the reactions consume 0.516 kg HNO3; 99.2 % of it and 99.6 % of
+the benzene end in the product.
+
+## D-005 Nitration loop, separator and flash (2026-12-02)
+
+Three design specifications (`specs:`, core ADR 0070) set the loop, solved with the two tears:
+- `rate`: the nitric acid S2 for 270 kt/a (D-002);
+- `excess`: the fresh benzene S1 for 1.06 mol of benzene per mol of nitric acid into the
+  nitrator, ASSUMED 6 % (SRC-4's examples; SRC-7 uses 7 %);
+- `acid`: the sulfuric acid make-up S3 for 3.2 wt% HNO3 in the mixed acid S4, as SRC-7's
+  Example 3; the mixed acid then holds 67.1 wt% H2SO4 (SRC-7's examples 67.0-67.2 wt%). As the
+  make-up replaces only the acid the crude entrains, this specification fixes the circulation:
+  515 t/h of acid for 33.75 t/h of product, about 15 kg of mixed acid per kg of crude (SRC-10:
+  250 t/h aqueous and 14 t/h organic per reactor, about 18).
+
+The separator V101 is a component split, ASSUMED: the organics to the crude (their solution in
+the spent acid not modelled), the nitric oxide to the off-gas with 3e-4 of the benzene (0.42 kg/h,
+of the order of what SRC-3's Example 5 loses after scrubbing the off-gas with nitrobenzene; the
+scrubber is part of the step, not drawn), and 0.5 wt% of spent acid entrained in the crude with
+0.3 wt% water in all (both ASSUMED; the acid goes to the acid wash and is the make-up). The spent
+acid (68.6 wt% H2SO4) is heated (E101, D-009) and flashed at 8 kPa(a) and 373 K (V102, ASSUMED
+inside SRC-9's 60-120 mbar; SRC-1 flashes 68 % acid at 90 C and 60 mmHg); the split takes 9.89 %
+of its water and all of its nitric acid into the vapour, which returns the acid at 70.8 wt%. The
+split's value is a design choice: it sets the circulating strength. Temperatures: the circulating
+acid at the flash's 373 K (SRC-7's start temperature 100-102 C), feeds at 298 K. Pressures: the
+pump P-101 gives 600 kPa(a) at the tee (the dispersing elements take 0.5-4 bar each in SRC-7),
+the separator runs at 110 kPa(a) (SRC-10: 50-100 mbar above ambient).
+
+Tears: the circulating acid S20 and the recycle benzene S30 (core ADR 0060); the Newton solver
+converges them with the four specifications (with `caustic`, D-007) in a few iterations
+(`cheme.process-recycle`: worst residual below 1e-5 kg/h).
+
+## D-006 Acid wash (2026-12-02)
+
+The crude is cooled to 323 K (E-103; SRC-4: 40-50 C) and washed with the flash condensate in
+W101, ASSUMED split: all the entrained sulfuric acid and the nitric acid go to the water
+(0.63 wt% H2SO4 in it; SRC-6's acid wash runs at 0.5-2 wt%). The wash water leaves saturated,
+with about 2000 ppm nitrobenzene and 500 ppm benzene (ASSUMED inside what SRC-6 measures in the
+settled alkaline water, 1200-3000 and 100-1000 ppm; nitrobenzene's solubility is 1900 ppm at
+20 C, SRC-5). The nitrophenols are left in the crude for the alkaline wash (ASSUMED: picric acid,
+a strong acid, would partly go to the acid wash water in a plant). Using the condensate as the
+acid wash water saves 16.5 t/h of fresh water; it goes to the effluent WWA.
+
+## D-007 Alkaline and neutral wash; the wash waters (2026-12-02)
+
+W102 takes the nitrophenols into dilute caustic as their sodium salts. The neutralisation is not
+written as a reaction (the mass is the same; its heat, about 5 kW, is left out). The design
+specification `caustic` sets the 50 wt% caustic S17 for 1.25 wt% NaOH in the wash water S22, of
+which about 0.27 wt% is bound by the phenols and 1.0 wt% free, as SRC-6's Example 4. The
+dilution water S18, 5.0 t/h (ASSUMED), gives 1.36 wt% nitrophenolates in the 5.2 t/h of wash
+water, as SRC-6's examples (12 250-13 568 ppm). The neutral wash W103 takes 3.0 t/h of
+demineralised water (ASSUMED, about 0.09 kg per kg of crude; SRC-4 runs two to three neutral
+washes and an electrophoresis step, not modelled). Each wash leaves its water saturated (D-006)
+and the crude with 0.3 wt% water.
+
+The **alkaline wash water** WWB, 0.154 kg/kg, goes to the treatment of SRC-6: undissolved
+organics settled and returned to the plant, stripping, thermal pressure decomposition at about
+270-290 C and 70-130 bar for 15-30 min without oxygen, which takes the nitrophenolates below
+5-10 ppm, then biological treatment. Outside the boundary; the LCI links it to the generic
+wastewater proxy, which leaves this treatment out (D-011). The **acidic and
+neutral effluent** WWA, 0.585 kg/kg (the acid wash water, the neutral wash water and the
+column's water), is neutralised and treated biologically; a stripper recovering its dissolved
+benzene and nitrobenzene (about 1.5 kg/t of product) is a next-stage option.
+
+## D-008 Benzene stripping (2026-12-02)
+
+C101 strips benzene and water from the washed crude under vacuum, ASSUMED split: 99.75 % of the
+benzene, 98 % of the water and 0.1 % of the nitrobenzene overhead, leaving 100 ppm benzene and
+63 ppm water in the bottoms (SRC-9: about 100 ppm benzene; SRC-3: below 100 ppm water). Top
+35 kPa(a) (SRC-3: 220-480 mbar), bottoms 40 kPa(a) at nitrobenzene's boiling point 447.7 K
+(SRC-8; SRC-3: 160-180 C preferred); 3-40 theoretical plates in SRC-9, reflux 1 ASSUMED. The
+overhead condenses at 313 K (benzene and water together boil at 315.4 K at 35 kPa, SRC-8) and is
+decanted: 1.41 t/h of recycle benzene with 2.4 wt% nitrobenzene (SRC-9: below 4 %) back to the
+nitrator, 0.10 t/h of water to the effluent. SRC-9 strips the benzene from the hot crude before
+the washes to save heat; this entry keeps the conventional order of SRC-3 and SRC-4 (its
+energy is small, D-009).
+
+## D-009 Heat and power: every energy flow (2026-12-02)
+
+No step asks core for a duty: the nitrator is adiabatic (`process/simulation.yaml`), and core
+has no property package for the acid (L-2). `scripts/balance.py` (balance-output contract,
+library ADR 0027) gives every duty and power and the temperatures core does not derive (L-4),
+on one basis: liquids from 298.15 K at the constant mass heat capacities of SRC-8 (the nitro
+by-products at nitrobenzene's, ASSUMED), mixtures by mass-weighted sum (ideal mixing, ASSUMED),
+vapours through their heats of vaporization at their temperature (SRC-8).
+
+- **Nitration.** -117 kJ/mol of nitrobenzene formed in mixed acid (SRC-5), 8.92 MW; the side
+  reactions' heats are left out. The pure-liquid formation enthalpies give -148.3 kJ/mol (SRC-8);
+  the difference is the heats of solution of the acids, which are not tabulated in an open source
+  read here. Check: with this basis SRC-1's Example 1 (5.2 % HNO3, 90 C feed) gives a rise of
+  about 39 K against the 46 K it reports, so the ideal-mixing heat capacity of the acid is some
+  15 % too high and the nitrator's outlet here, 396.3 K, is likely a few kelvin low (SRC-7's
+  examples end at 123.6-137.3 C, this one at 123.2 C). The steam below barely depends on it: the
+  acid's sensible heat goes round the loop.
+- **Water in the acid.** The 60 wt% nitric acid's water dilutes the acid at the tee and the
+  flash takes it out again; both are counted with one partial heat of desorption of water from
+  about 70 wt% acid, HDES = 10 kJ/mol, ASSUMED (no open table read, SRC-14). The tee releases
+  1.79 MW; the flash needs it back on all the water it evaporates.
+- **Flash and steam (Q1).** The flash evaporates 16.5 t/h of water at 373 K, which with its heat
+  of desorption needs 12.9 MW beyond the spent acid at 373 K; the acid leaving the nitrator
+  brings 7.8 MW of it, and **E-101 adds 5.06 MW of LP steam** (600 kPa(a), 432 K; the acid to
+  411 K). The deficit comes from the feed: 60 wt% nitric acid brings 0.34 kg of water per kg of
+  product. With HDES 0 or 20 kJ/mol Q1 is 4.31 or 5.82 MW; with 65 wt% nitric acid about
+  1.4 MW less water heat. The sources say the heat of reaction concentrates the acid (SRC-1,
+  SRC-2); their nitric acid strength was not stated in the passages read, so no deficit is
+  claimed for them.
+
+| stream | duty, kW | basis |
+|---|---|---|
+| Q1 | 5064.7 | E-101: the flash's need less S9's heat above 373 K (above) |
+| Q2 | 11482.4 | E-102: the flash vapour condensed at 8 kPa(a) and cooled to 313 K |
+| Q3 | 1100.5 | E-103: the crude from 396.3 to 323.15 K |
+| Q4 | 1532.9 | E-104: the bottoms from 447.7 K to 30 K above the column feed (339.4 K); the feed to 411.9 K |
+| Q5 | 472.2 | C-101's condenser: top vapour twice the decanted top product (reflux 1) at 315.4 K, to 313 K |
+| Q6 | 899.9 | C-101's reboiler on MP steam 1500 kPa(a): the column's balance with Q5 |
+| Q7 | 371.8 | E-105: the product from 339.4 to 313.15 K |
+| P1 | 74.9 | P-101: 515 t/h at 1615 kg/m3 (ASSUMED) over 592 kPa, efficiency 0.70 |
+| P2, P3 | 75, 150 | the flash's vacuum pump; C-101's vacuum pump and the wash, reflux, product and effluent pumps, ASSUMED |
+
+The script also gives the temperatures of the mixed acid S4 (373.6 K), the benzene S5 (299.1 K),
+the nitrator's outlet S6 and with it S8 and S9 (396.3 K), the heated acid S10 (411.4 K), the
+washes' outlets (317.6, 312.0 and 309.4 K), the dilute caustic S19, the effluent S33, the
+column feed S26 and the cooled bottoms S31; the flowsheet takes them from it. Heats left out,
+each below about 25 kW: the make-up acid's dilution, the caustic's dilution, the acids'
+dilution in the acid wash, the phenols' neutralisation. C-101's reboiler, 26.7 kWh per t of
+product, compares with SRC-9's simulated 18.9-39.2 kW per t/h for the distillation of a washed
+crude. Per kg of product: 0.150 kWh LP and 0.027 kWh MP steam, 0.398 kWh to cooling water
+(85 % of it the flash condenser), 0.009 kWh of electricity. Heat recovery from the crude cooler
+or the product to the feeds (SRC-2) is a next-stage option: the crude cooler's 1.1 MW would
+cover a fifth of Q1.
+
+## D-010 Hazards (2026-12-02)
+
+- **Runaway of the nitration.** The nitration is strongly exothermic, "one of the most dangerous
+  processes" of the industry (SRC-5). In the adiabatic loop the circulating acid is the heat
+  sink: at about 15 kg of mixed acid per kg of crude the mixture rises about 23 K (to 396 K). The rise
+  scales with the nitric acid per kg of acid: a loss of acid circulation while nitric acid and
+  benzene keep flowing, a mis-set ratio or a too-strong mixed acid takes it up; half the
+  circulation roughly doubles the rise, to about 145 C, where SRC-1 sets its maximum and above
+  which dinitration and oxidation grow and the nitro compounds' own decomposition comes nearer. A
+  loss of dispersion lets nitric acid and benzene accumulate and react later in the separator.
+  Core's thermal screening (`reactor-hazards`) needs a rate law; the conversion reactor has none
+  and no open kinetics were read, so no screening is run (L-3). For the next stage: the nitric
+  acid fed in ratio to the measured acid circulation, trips of the nitric acid and the benzene
+  on low acid flow, high nitrator temperature and low pressure drop of the dispersing elements,
+  the pipe's small hold-up (about 66 s, equipment list) as an inherent limit, the decomposition
+  onset of the crude with its nitrophenols from calorimetry.
+- **Nitrophenols and their salts.** Picric acid is an explosive and its metal salts can be more
+  sensitive; picrate deposits on metal are an explosion hazard; it is kept wet (SRC-13). The
+  alkaline wash water carries 1.36 wt% sodium nitrophenolates (D-007): it is never evaporated
+  to dryness, its lines and tanks are kept free of deposits, and it is treated by thermal
+  pressure decomposition, which destroys the nitrophenolates (SRC-6), before biological
+  treatment. 2,4-Dinitrophenol is acutely toxic as well.
+- **Benzene and nitrobenzene.** Benzene is a carcinogen and highly flammable; nitrobenzene is
+  toxic by every route, absorbed through the skin, suspected of carcinogenicity and of damage
+  to fertility (H301, H311, H331, H351, H360, H372; flash point 88 C, SRC-5). The off-gas of the
+  separator carries benzene with nitrous gases: SRC-3 scrubs the benzene out with nitrobenzene
+  before the NOx treatment because of the explosive limits of benzene with oxygen.
+- **Acids and nitrous gases.** Hot 67-71 wt% sulfuric acid with nitric acid is corrosive (lined
+  equipment, tantalum elements, to be confirmed); the nitrous gases are toxic. The vacuum
+  flash and the column run below atmospheric pressure: air ingress into the benzene-bearing
+  column is a next-stage item.
+
+## D-011 Preliminary gate-to-gate LCI (2026-12-02)
+
+`lca/lca.yaml` takes every exchange of the design case per kg of product (`cheme assess lca
+--write`). In the Atlas LCI (`scripts/build_lci.py`), lca/mappings.yaml links the benzene to
+btx-1, the nitric acid (60 wt%, by mass of solution) to nitric-acid-1, the sulfuric acid make-up
+to sulfuric-acid-1 and the caustic (50 wt%, by mass of solution) to chlor-alkali-1, the steam as
+heat (kWh) and the wash water to deionised water; the shared lci/mappings.yaml links electricity,
+cooling water and both effluents (the wastewater proxy per kg). For the alkaline wash water WWB
+that proxy (average treatment) leaves out the thermal pressure decomposition it needs, so its
+burden is understated; a treatment entry for it is an open input. The one Atlas gap is the
+off-gas OFFG (no mapping for a NOx waste gas). The core study (`cheme assess lca`, lca/gaps.csv) links no background,
+so there every exchange is listed as missing with the activity it should connect to. One
+product, no allocation. The neutralisation chemicals of WWA and the vents of the vacuum pumps
+are not inventoried (named in lca.yaml).
+
+Consumers linked in the same change: aniline-1's and 4-aminophenol-1's `feed:NBF` now take this
+dataset (their lca/mappings.yaml); paracetamol-1's 4-aminophenol is linked to 4-aminophenol-1,
+which closes its nitrobenzene through that producer. Their own `lca.yaml` texts are left as
+they are (rewriting their datasets is their own change).
+
+## Method and dependency table
+
+| value | from | changes when |
+|---|---|---|
+| feeds S1, S2, S3, S17 and every other flow and composition | propagate: specs, R101, separators, tears | reactions.yaml, the splits, the targets |
+| Q1 to Q7, P1 to P3, the temperatures of S4, S5, S6, S8, S9, S10, S15, S16, S19, S21, S22, S24, S25, S26, S31, S33 | scripts/balance.py | any stream (rerun the script after propagate) |
+| LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
+
+## Core features used (core 1.13.0)
+
+- `specs:` with four design specifications on feed flows: an annual component target, a mole
+  ratio across two streams, two mass fractions (ADR 0070)
+- `recovery:` component separators on seven steps (ADR 0070)
+- `tears:` on two streams, converged with the specifications (ADR 0060)
+- `reactor: conversion` with four reactions keyed on one component, and `mode: adiabatic` in
+  process/simulation.yaml
+
+## Core limits hit (each a candidate core issue)
+
+- **L-1** No continuous column model: C-101 is a component split, its duties from the script on
+  an ASSUMED reflux (as vinyl-acetate-1's L-1).
+- **L-2** No property package for the sulfuric acid, nitric acid and water electrolyte with the
+  aromatics: no heats of mixing and dilution, no vapour pressure of water over the acid, no
+  liquid-liquid split of the acid and the crude. The flash's split, its temperature, the heat
+  of desorption and the acid's heat capacity are ASSUMED or ideal (D-005, D-009). The nitration's
+  heat is the sources' effective value, not derived.
+- **L-3** No thermal screening for a continuous adiabatic reactor without kinetics; the runaway
+  is reasoned in D-010.
+- **L-4** Propagate derives no temperature of a mixer or an adiabatic reactor without ideal-gas
+  data, and none for liquids: the script solves them and the flowsheet takes them from it.
+
+## Open inputs
+
+- The partial heats of water and the water vapour pressure over 65-72 wt% sulfuric acid from an
+  open source (SRC-14), for the flash and the tee (D-009).
+- Kinetics of the nitration in the pipe nitrator from an open source, for the thermal screening.
+- The crude's decomposition onset with its nitrophenols (calorimetry).
+- The nitric acid strength the sources' self-sufficient concentration assumes.
+- A stripper on the acidic effluent; heat recovery from the crude and the product to the feeds.
+- A treatment entry for the alkaline wash water (thermal pressure decomposition), to replace the
+  generic wastewater proxy (D-011); a NOx waste-gas treatment mapping for the off-gas.
