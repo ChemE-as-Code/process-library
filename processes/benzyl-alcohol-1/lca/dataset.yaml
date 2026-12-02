@@ -40,8 +40,12 @@ cutoff:
 - key: emission-excluded:vacuum-vents
   title: storage-tank emissions of C-201, C-202, T-201
   direction: output
-  reason: The exhausts of the two liquid-ring vacuum pumps (leaked air saturated with toluene at the solvent
-    column's condenser) and the breathing of the toluene and product tanks are not estimated (D-010).
+  reason: 'The exhausts of the two liquid-ring vacuum pumps and the breathing of the toluene and product
+    tanks are not inventoried. Order of magnitude (D-006, D-010): the solvent column''s pump exhausts
+    its leaked air saturated with toluene at the condenser (7.9 kPa of toluene at 313 K and 20 kPa(a),
+    0.65 mol per mol of air); at an ASSUMED 3 kg/h of air leakage that is about 6 kg/h of toluene, as
+    much as the counted degassing vent (6.2 kg/h). An after-condenser on the pump or the vent treatment
+    of D-006 would take most of it; the air leakage is not known at concept stage.'
 uuid: 1c1d1777-049d-5c9e-9c03-c8c646d2b7e5
 version: 0.2.0
 geography:
@@ -381,13 +385,13 @@ exchanges:
   unit: kg
   provenance: calculated
   link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: 'template component, zero in the vent: V101''s split sends no benzyl chloride to it'
+    source: flowsheet stream S15
+    missing: 'not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components;
+      V101''s split sends only the CO2, toluene and water to the vent (D-006)'
   cas: 100-44-7
   streams:
   - S15
-  source: 'template component, zero in the vent: V101''s split sends no benzyl chloride to it'
+  source: flowsheet stream S15
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -405,13 +409,13 @@ exchanges:
   unit: kg
   provenance: calculated
   link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: 'template component, zero in the vent: V101''s split sends no benzyl alcohol to it'
+    source: flowsheet stream S15
+    missing: 'not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components;
+      V101''s split sends only the CO2, toluene and water to the vent (D-006)'
   cas: 100-51-6
   streams:
   - S15
-  source: 'template component, zero in the vent: V101''s split sends no benzyl alcohol to it'
+  source: flowsheet stream S15
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -464,13 +468,13 @@ exchanges:
   unit: kg
   provenance: calculated
   link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: 'template component, zero in the vent: V101''s split sends no dibenzyl ether to it'
+    source: flowsheet stream S15
+    missing: 'not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components;
+      V101''s split sends only the CO2, toluene and water to the vent (D-006)'
   cas: 103-50-4
   streams:
   - S15
-  source: 'template component, zero in the vent: V101''s split sends no dibenzyl ether to it'
+  source: flowsheet stream S15
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -509,13 +513,13 @@ exchanges:
   unit: kg
   provenance: calculated
   link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: 'template component, zero in the vent: V101''s split sends no sodium carbonate to it'
+    source: flowsheet stream S15
+    missing: 'not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components;
+      V101''s split sends only the CO2, toluene and water to the vent (D-006)'
   cas: 497-19-8
   streams:
   - S15
-  source: 'template component, zero in the vent: V101''s split sends no sodium carbonate to it'
+  source: flowsheet stream S15
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -533,13 +537,13 @@ exchanges:
   unit: kg
   provenance: calculated
   link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: 'template component, zero in the vent: V101''s split sends no sodium chloride to it'
+    source: flowsheet stream S15
+    missing: 'not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components;
+      V101''s split sends only the CO2, toluene and water to the vent (D-006)'
   cas: 7647-14-5
   streams:
   - S15
-  source: 'template component, zero in the vent: V101''s split sends no sodium chloride to it'
+  source: flowsheet stream S15
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -583,7 +587,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:d43118df7231a953edeb5a55e666014a1961c00bece2e9020cfb819d1aac791a
-    lca/lca.yaml: sha256:83848ac4722d4d77c91d4c5881ae8e2458e28b1171c53da0896cee73e2100781
-    process.yaml: sha256:2ec34818b893343adb7e36531e4be30fb52e06df6da3f08169775dc990131228
+    lca/lca.yaml: sha256:be455108f8ba8f1c003e9d8b8d78687e5ef7497a910c32dcad8ffba931a77b4f
+    process.yaml: sha256:e1c35c00abecda6a4b4ae0b3ad385cee54b303d6a879bc26e9018fec5ade82ea
     process/flowsheet.yaml: sha256:0da53e30d2a00c3424b9d4beee1cd63747ddfc7a85fc152e26bf6e48eab07382
     process/materials.yaml: sha256:1658be543b4a3816362ad22a9d1078f66ee46e5eec8b4cbb07439ffe08077d64

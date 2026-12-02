@@ -153,7 +153,15 @@ water; the condensate returns to the crude. The condenser takes 16.6 kW (Q3, scr
 In the base case the vent goes to atmosphere. Its toluene, about 47 g/Nm3, is far above what a
 European permit allows for a VOC vent; an end-of-pipe treatment (activated carbon with the
 toluene recovered, or thermal oxidation) is a next-stage item. The LCI counts the toluene as
-an emission to air (D-010), the conservative choice until the treatment is chosen. The CO2 is
+an emission to air (D-010), the conservative choice until the treatment is chosen.
+
+The vacuum pumps' exhausts are a second toluene source of the same order. Air leaking into the
+solvent column leaves its condenser saturated with toluene: 7.9 kPa at 313 K and 20 kPa(a),
+0.65 mol per mol of air. At an ASSUMED 3 kg/h of air leakage that is about 6 kg/h of toluene,
+as much as the degassing vent's 6.2 kg/h. The leakage is not known at concept stage, so this is
+recorded as an emission exclusion with that order of magnitude (`vacuum-vents`, D-010), not as
+an emission. An after-condenser on the pump or the same vent treatment would take most of it,
+and the toluene make-up would rise by the same amount. The CO2 is
 the carbonate's: the reacted part only. The excess carbonate (0.050 kg/kg) leaves in the brine;
 if neutralised there, it would release about 0.021 kg/kg more. SRC-4's full-release factor on
 all the soda fed gives 0.227 kg/kg, against 0.207 counted.
@@ -223,7 +231,7 @@ cooling water, 0.013 kWh to chilled water, 0.024 kWh of electricity. Cross-check
 Table 3 (pilot, pumping left out): reactor column 0.153 kWh/kg (ours 0.210: our soda solution
 reaches 395 K in the tubes, the pilot's approach is not stated), the two columns 0.802 kWh/kg
 (ours 0.631; the first column 0.442 against our 0.360). The reflux ratios are not stated by the
-source: at reflux 1.5 in both columns the reboilers would match the pilot's within 5 %.
+source: at reflux 1.5 in both columns the columns' reboilers would match the pilot's within 3 % (0.778 against 0.802 kWh/kg).
 
 ## D-010 Preliminary gate-to-gate LCI (2026-12-02)
 
@@ -232,9 +240,13 @@ source: at reflux 1.5 in both columns the reboilers would match the pilot's with
 soda-ash-1 (as the Tier 0 dataset did), the toluene make-up to btx-1's reformate extraction (as
 benzyl-bromide-1 does), the MP steam as heat (kWh) and the process water to the shared water
 entry; the shared lci/mappings.yaml links electricity, cooling water and the effluent's
-treatment through its proxies. The Atlas gaps: the benzyl chloride (no library producer, D-001),
-the chilled water (no shared entry), the residue's incineration, and the vent's toluene to air
-(no biosphere identity in the shared vocabulary yet). The core study (`cheme assess lca`,
+treatment through its proxies, and the vent's toluene to the shared biosphere entry `TOL`
+(Toluene, air, unspecified; UUID from ecoinvent elementary flows 3.9 as shipped with bw2io
+0.9.17, added in this change); it has no GWP factor, so it is listed, not counted in the carbon
+footprint. The Atlas gaps: the benzyl chloride (no library producer, D-001), the chilled water
+(no shared entry) and the residue's incineration. The vent's other template components are 0 kg
+and declared "not a flow" in the study; the Atlas build still lists them as zero-amount gaps, as it does sodium-chlorate-1's. Not inventoried, with their order of magnitude: the vacuum pumps'
+exhausts (about 6 kg/h of toluene from the solvent column's, D-006). The core study (`cheme assess lca`,
 lca/gaps.csv) links no background at all, so there every feed, utility and waste is listed as
 missing with the activity it should connect to. The vented CO2 (0.207 kg/kg, the carbonate's
 carbon, mineral, counted as fossil as the Tier 0 dataset and chlor-alkali-1 count it) is the one
@@ -255,7 +267,10 @@ alcohol (benzyl-bromide-1 rejected the route from benzyl alcohol and HBr, its D-
 
 Kept: the route, the boundary of the dataset (benzyl chloride bought in, soda ash from
 soda-ash-1), the source and its reading (Example 1, the reagent grade as product), the CO2
-reasoning, the benchmarks' references. Changed: the numbers now come from a balance that core
+reasoning, the benchmarks' references. The effluent's salt moved from an emission to water to
+an emission exclusion: under the library's system model a waste to treatment without recovery
+stays in the system as a technosphere exchange (docs/system-model.md, section 3), here the
+wastewater proxy by mass, which does not carry the salt (D-010). Changed: the numbers now come from a balance that core
 solves, the energy is split by user and calculated instead of read as one pilot figure, and
 the flows the Tier 0 dataset left out (toluene, cooling, chilled water, the vent's toluene) are
 in. Per kg of benzyl alcohol:

@@ -51,7 +51,9 @@ Headline numbers and their caveats, per kg of benzyl alcohol:
   ASSUMED), 0.643 kWh to cooling water, 0.013 kWh to chilled water, 0.024 kWh of electricity.
   The source's pilot needed 0.955 kWh/kg; at reflux 1.5 the columns would match it within 3 %.
 - The vent's toluene (about 47 g/Nm3 after the condenser) needs an end-of-pipe treatment the
-  concept does not size; the LCI counts it as an emission (D-006).
+  concept does not size; the LCI lists it as an emission to air (Toluene, air), which has no
+  GWP factor, so it adds nothing to the carbon footprint. The vacuum pumps' exhaust may carry
+  about as much again; it is an exclusion with that order of magnitude (D-006).
 - The separators' splits are ASSUMED, read from the source's flows and grades (D-005 to D-008).
   All numbers rest on one pilot example of 1982.
 
@@ -62,7 +64,11 @@ The route, the sources and their reading are kept; the hand-written dataset is r
 one derived from the flowsheet. Benzyl chloride 1.1926 -> 1.190 kg/kg, soda ash 0.551 -> 0.548,
 steam 0.955 -> 0.841 kWh/kg (split by user and calculated), electricity 0.333 (core's default)
 -> 0.024 kWh/kg (the plant's drives); toluene make-up, cooling and chilled water and the vent's
-toluene are now counted. DESIGN.md D-011 has the full table.
+toluene are now counted. The effluent's salt (0.549 kg NaCl, 0.050 kg Na2CO3 per kg) moved from
+an emission to water to an emission exclusion: the brine goes to the site's wastewater
+treatment, a treatment without recovery that stays in the system as a technosphere exchange
+(docs/system-model.md, section 3), and the wastewater proxy counts it by mass, not by its
+salt. DESIGN.md D-011 has the full table.
 
 ## Linking
 

@@ -10,9 +10,10 @@
 # should connect to, never zero, and no values from licensed databases. In the Atlas LCI
 # (scripts/build_lci.py) lca/mappings.yaml links the soda ash to soda-ash-1, the toluene make-up
 # to btx-1 and the MP steam as heat; the shared lci/mappings.yaml links electricity, cooling
-# water, process water and the effluent's treatment through its proxies; there the benzyl
-# chloride (no library producer), the chilled water, the residue's incineration and the vent's
-# toluene stay gaps.
+# water, process water and the effluent's treatment through its proxies, and the vent's toluene
+# to its shared biosphere identity (Toluene, air); there the benzyl chloride (no library
+# producer), the chilled water and the residue's incineration stay gaps. The vent's zero
+# template components are declared not a flow.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -79,26 +80,16 @@ flows:
     elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
     source: "toluene saturating the vent at 278 K, 4.99 g/kg (D-006); an end-of-pipe treatment would remove most of it (next stage)"
   - {key: emission:H2O, free: true, source: "water saturating the vent at 278 K, 0.68 g/kg"}
-  - key: emission:BCL
-    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
-    source: "template component, zero in the vent: V101's split sends no benzyl chloride to it"
-  - key: emission:BNOH
-    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
-    source: "template component, zero in the vent: V101's split sends no benzyl alcohol to it"
-  - key: emission:DBE
-    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
-    source: "template component, zero in the vent: V101's split sends no dibenzyl ether to it"
-  - key: emission:NA2CO3
-    elementary: {compartment: air, subcompartment: non-urban-high-stack}
-    source: "template component, zero in the vent: V101's split sends no sodium carbonate to it"
-  - key: emission:NACL
-    elementary: {compartment: air, subcompartment: non-urban-high-stack}
-    source: "template component, zero in the vent: V101's split sends no sodium chloride to it"
+  - {key: emission:BCL, missing: "not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components; V101's split sends only the CO2, toluene and water to the vent (D-006)", source: "flowsheet stream S15"}
+  - {key: emission:BNOH, missing: "not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components; V101's split sends only the CO2, toluene and water to the vent (D-006)", source: "flowsheet stream S15"}
+  - {key: emission:DBE, missing: "not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components; V101's split sends only the CO2, toluene and water to the vent (D-006)", source: "flowsheet stream S15"}
+  - {key: emission:NA2CO3, missing: "not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components; V101's split sends only the CO2, toluene and water to the vent (D-006)", source: "flowsheet stream S15"}
+  - {key: emission:NACL, missing: "not a flow: 0 kg in the degassing vent S15, whose template lists the liquid components; V101's split sends only the CO2, toluene and water to the vent (D-006)", source: "flowsheet stream S15"}
 emission_exclusions:
   - {id: saline-discharge, method: effluent, exchange: product:WW, reason: "The effluent's salt passes the site's treatment to surface water: 0.549 kg NaCl and 0.050 kg Na2CO3 per kg of product (flowsheet stream S25). The wastewater proxy counts the effluent by its mass, not its salt; the Tier 0 dataset counted both salts as dissolved solids to water (DESIGN.md D-010, D-011). Not inventoried as elementary flows here because the effluent is a treated waste, not a direct discharge (as benzyl-chloroformate-1 treats its saline liquor)."}
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of toluene, benzyl chloride and benzyl alcohol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
   - {id: soda-dissolving, method: storage-tank, equipment: [T-101], reason: "The dissolving tank holds an aqueous soda solution with nothing volatile; the dust of the soda ash conveying (filtered) is not estimated at the concept stage (D-010)."}
-  - {id: vacuum-vents, method: storage-tank, equipment: [C-201, C-202, T-201], reason: "The exhausts of the two liquid-ring vacuum pumps (leaked air saturated with toluene at the solvent column's condenser) and the breathing of the toluene and product tanks are not estimated (D-010)."}
+  - {id: vacuum-vents, method: storage-tank, equipment: [C-201, C-202, T-201], reason: "The exhausts of the two liquid-ring vacuum pumps and the breathing of the toluene and product tanks are not inventoried. Order of magnitude (D-006, D-010): the solvent column's pump exhausts its leaked air saturated with toluene at the condenser (7.9 kPa of toluene at 313 K and 20 kPa(a), 0.65 mol per mol of air); at an ASSUMED 3 kg/h of air leakage that is about 6 kg/h of toluene, as much as the counted degassing vent (6.2 kg/h). An after-condenser on the pump or the vent treatment of D-006 would take most of it; the air leakage is not known at concept stage."}
 operation:
   hours_per_year: 8000
   life_years: 20
