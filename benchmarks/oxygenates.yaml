@@ -52,9 +52,10 @@
 # tablet-grade crystals only. The anhydride records no_open_reference.
 #
 # tert-butanol-1:
-# The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the dataset's
-# by-product rate is from another applicant's patent (Nippon Oil, US 4,180,688, Example 4). The selectivity
-# examples are laboratory tests, not plant data. No energy KPI has an open reference.
+# The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the Tier 2
+# dataset (2026-12, issue #155) takes its reactor train from Oxeno's US 7,179,948 B2 and models no
+# by-product, so it sits above the range, with its reason. The selectivity examples are laboratory
+# tests, not plant data. No energy KPI has an open reference.
 #
 # acrylic-acid-1 (#475): the propylene reference is the reactors' yield in two Mitsubishi patents'
 # examples. It is not independent of the dataset, which takes its yields from US 4 873 368 A's
@@ -398,22 +399,25 @@ kpis:
     title: Electricity per t of tert-butanol
     unit: kWh/t
     no_open_reference: >-
-      No usable open source with a tert-butanol electricity figure found (2026-11-05). Read: LVOC BREF 2017
+      No usable open source with a tert-butanol electricity figure found (2026-11-05; none in US 7,179,948 B2
+      re-read 2026-12-02). Read: LVOC BREF 2017
       section 2.1.2.1.8 (routes only, "endothermic process", no figure); patents US 7,179,948 B2,
       US 7,002,050 B2, US 7,115,787 B2, US 7,709,690 B2, US 4,180,688 A and US 4,307,257 A (no utility
       figures). Web searches for open simulation studies with reboiler duties found only abstracts
       and theses that could not be read. One abstract was read and not used: a student preliminary design
       (Universitas Muhammadiyah Surakarta, eprints.ums.ac.id/47175, 80 kt/a, bubble reactor) states 321.62 kW
       of electricity, about 32 kWh/t at 330 d/a; its isobutylene use is below stoichiometry and the route
-      differs, so it is not a reference. The dataset's value is core's Tier 0 default, ASSUMED.
+      differs, so it is not a reference. The Tier 2 dataset's value is its pumps' power from its own
+      balance (tert-butanol-1 DESIGN.md D-008); the Tier 0 dataset used core's default.
   tba-specific-heat:
     title: Heat per t of tert-butanol
     unit: kWh/t
     no_open_reference: >-
       No usable open source with a tert-butanol heat or steam figure found (2026-11-05); the same sources as
       for electricity were read. The student design named under electricity states 9388 kg/h of steam,
-      about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The dataset's value
-      is core's Tier 0 default heat from fossil fuel, ASSUMED.
+      about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The Tier 2 dataset's
+      value is the LP steam to its two columns' reboilers from its own balance (tert-butanol-1 DESIGN.md
+      D-008), counted as heat delivered; the Tier 0 dataset used core's default heat from fossil fuel.
   kotbu-specific-potassium:
     title: Potassium metal consumption per kg of potassium tert-butoxide
     unit: kg/kg
@@ -742,14 +746,15 @@ datasets:
           (126.583 / 108.140).
       benzyl-alcohol-specific-heat: {expression: feed:steam / product:benzyl-alcohol, per: product:benzyl-alcohol}
   - process: tert-butanol-1
-    dataset: tert-butanol-isobutene-hydration
-    conditions: {technology: continuous fixed-bed resin hydration, feed: pure isobutene (ASSUMED), basis: Tier 0 screening}
+    dataset: tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a
+    conditions: {technology: "hydration of the isobutene of a C4 raffinate (45 wt%) in four fixed beds of acidic ion-exchange resin in series at 67 to 38 degC, water between the beds, crude and near-azeotrope recycles as solubiliser, C4 column and tert-butanol column, dry product", basis: "concept balance after US 7,179,948 B2, 80 % conversion and no by-product ASSUMED, column duties on modified UNIFAC (tert-butanol-1 DESIGN.md D-004 to D-008)"}
     kpis:
       tba-isobutene-selectivity:
-        expression: product:tert-butanol * 56.108 / 74.123 / feed:isobutene
+        expression: product:TBAP * 0.99961 * 56.106 / 74.122 / feed:IBC
         reference: us4307257-tba-selectivity
-      tba-specific-electricity: {expression: feed:electricity / product:tert-butanol, per: product:tert-butanol}
-      tba-specific-heat: {expression: feed:heat / product:tert-butanol, per: product:tert-butanol}
+        out_of_range_reason: "The dataset forms no by-product: its reactor train follows US 7,179,948 B2, which reports the olefins' oligomerisation practically suppressed in its homogeneous operation at 38-70 degC, and the only losses are the 140 ppm(wt) of tert-butanol in the raffinate-2, so 99.98 %. Sumitomo's laboratory examples at 70 degC (97.3 to 99.8 %) say some by-product forms; at Nippon Oil's plant-scale dimer rate (6.9 g/kg, US 4,180,688 A, 85-91 degC), which the Tier 0 dataset used, the selectivity would be 99.1 %, inside the range (tert-butanol-1 DESIGN.md D-004). 0.99961 is the product's tert-butanol mass fraction."
+      tba-specific-electricity: {expression: feed:POWER / product:TBAP, per: product:TBAP}
+      tba-specific-heat: {expression: feed:LPS / product:TBAP, per: product:TBAP}
   - process: potassium-tert-butoxide-1
     dataset: potassium-tert-butoxide-from-potassium-and-dry-tert-butanol-by-semi-batch-alcohol-strip-and-vacuum-drying
     conditions: {technology: "molten potassium dosed into dry tert-butanol at 348 K (semi-batch, hydrogen vent through a vent condenser), the alcohol stripped in a batch still and recycled, the solvate vacuum-dried at 433 K, the azeotropic make-up dried on a molecular sieve", basis: "concept balance, the charge ratio after Organic Syntheses, ASSUMED kinetics, losses and work-up (DESIGN.md D-004 to D-008)"}

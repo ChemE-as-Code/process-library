@@ -377,7 +377,7 @@ def test_downstream_links_this_product():
     dataset = _yaml("lca/dataset.yaml")
     assert any(e["key"] == "product:KOTBU" and e["unit"] == "kg" for e in dataset["exchanges"])
     mine = _yaml("lca/mappings.yaml")["exchanges"]
-    assert mine["feed:TBAF"]["dataset"]["product"] == "product:tert-butanol"
+    assert mine["feed:TBAF"]["dataset"] == {"path": "processes/tert-butanol-1/lca/dataset.yaml", "product": "product:TBAP"}
     assert "feed:K" not in mine  # potassium metal stays a gap (D-012)
 
 
