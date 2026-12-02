@@ -392,7 +392,13 @@ Update (2026-12-02, tert-butanol-1's Tier 2 entry, issue #155): tert-butanol-1's
 dry tert-butanol (`product:TBAP`, `lca/dataset.yaml`), linked kg for kg on the alcohol contained.
 Its plant dries the alcohol in its own column, so this plant's sieve drying counts a drying a
 second time: the link is an upper bound for the azeotrope grade, kept until a producer of the
-azeotrope grade exists.
+azeotrope grade exists. The size: tert-butanol-1's crude (2.9 wt% water) is already drier than
+the azeotrope grade (11.76 wt%), so the whole of its column C-201 is the over-count: 0.506 kWh
+of LP steam per kg of tert-butanol, 0.37 kWh per kg of KOtBu at 0.734 kg/kg, with about
+0.42 kWh to cooling water; this plant's own sieve unit A-001 adds 0.22 kWh of steam (Q10) and
+0.15 kWh of electricity (P4) per kg. The 0.37 kWh is about 24 % on top of this plant's own
+steam (1.55 kWh/kg, LP and MP). Issue #587 proposes either an azeotrope-grade product from
+tert-butanol-1 or a dry feed here, dropping A-001 and feed:TBAW.
 - **Potassium metal** has no library producer, and no sodium producer either: its stoichiometric
   proxy by the thermal route (SRC-8: Na + KCl -> NaCl + K), 1.907 kg KCl and 0.588 kg sodium per
   kg, is recorded in lca.yaml and here and not linked (CONTRIBUTING, "Gaps").

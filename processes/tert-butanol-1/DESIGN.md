@@ -118,6 +118,8 @@ bound, not modelled:
   would be needed, which no source read here describes;
 - sec-butanol would form from the inert C4, which the LCI books free, and would end in the
   product.
+- at the low end of SRC-3's selectivities, 97.3 %, the isobutene converted would be 0.778 kg/kg,
+  2.8 % more than the 0.757 here.
 SRC-3's laboratory selectivities (97.3 to 99.8 % at 70 degC, homogeneous feed) say some
 by-product forms; the benchmark records the gap (benchmarks/oxygenates.yaml).
 
@@ -286,8 +288,17 @@ What changed against the Tier 0 dataset (per kg of tert-butanol):
 
 Kept from the Tier 0 entry: the route, the id and slug, its sources (SRC-2 to SRC-4), the link
 from potassium-tert-butoxide-1 (now to `lca/dataset.yaml`, product `product:TBAP`, kg for kg
-on the alcohol contained; that consumer dries its azeotrope grade itself, so the drying is
-counted twice there, an upper bound recorded in its D-012).
+on the alcohol contained).
+
+That consumer dries its azeotrope grade itself, so the drying is counted twice there, an upper
+bound also recorded in its D-012. The size: C-101's crude (2.9 wt% water) is already drier than
+the azeotrope grade (11.76 wt%), so the whole of C-201 is drying the azeotrope grade would not
+need: its reboiler, 0.506 kWh of LP steam per kg of tert-butanol, is 0.37 kWh per kg of
+potassium tert-butoxide at its 0.734 kg/kg, with about 0.42 kWh to cooling water (C-201's
+condenser). Its own sieve unit adds 0.22 kWh of steam and 0.15 kWh of electricity per kg. The
+0.37 kWh is about 24 % on top of the consumer's own steam (1.55 kWh/kg). Issue #587 proposes
+either an azeotrope-grade product here or a dry feed there, dropping its sieve unit and water
+feed.
 
 ## Method and dependency table
 
