@@ -1,0 +1,119 @@
+# Components and templates of benzyl-chloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula, as chemicals/chemicals.yaml),
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6), single facts with the package named
+# (library ADR 0037), no table copied:
+# - normal boiling and melting points: the `chemicals` 1.5.2 / thermo 0.6.1 values (CRC Handbook
+#   tables as packaged there; toluene, HCl, Cl2, O2 and water from the HEOS reference equations
+#   packaged there).
+# - liquid_heat_capacity near the reactor's 363 K: thermo 0.6.1 (toluene and water the HEOS fits;
+#   benzyl chloride, benzal chloride and benzotrichloride Dadgostar-Shaw estimates, ASSUMED for
+#   the two heavies, which hold 5 % of the crude).
+# - heat_of_vaporization near the columns' temperatures: thermo 0.6.1 (toluene HEOS fit at 330 K;
+#   benzyl chloride VDI PPDS at 363 K; benzal chloride and benzotrichloride Morgan-Kobayashi
+#   estimates at 383 K, ASSUMED).
+# - ideal_gas of the permanent gases (HCl, Cl2, O2) and of toluene and water: dHf_298 ATcT and
+#   S_298 CRC as packaged in chemicals 1.5.2, cp_R the Poling et al. (5th ed.) polynomials
+#   packaged there. The chlorinated toluenes have no Poling polynomial and no ideal-gas data
+#   here: they are liquids in every stream but traces (D-005, D-008).
+# The reactions' heats are declared on the liquid basis with HCl as gas (process/reactions.yaml).
+# Ring-chlorinated toluenes (chlorotoluenes, chlorobenzyl chlorides) are not modelled: the plant
+# keeps iron out (D-004, D-011).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: TOL
+    name: Toluene
+    formula: C7H8
+    cas: 108-88-3
+    inchikey: YXFVVABEGXRONW-UHFFFAOYSA-N
+    molar_mass: 92.141
+    normal_boiling_point: 383.75
+    melting_point: 178.15
+    liquid_heat_capacity: 177.5   # thermo 0.6.1 (HEOS fit) at 363 K
+    heat_of_vaporization: 36130   # thermo 0.6.1 (HEOS fit) at 333 K, C-201's top
+    ideal_gas: {dHf_298: 50410.0, S_298: 321.08, cp_R: [3.866, 0.003558, 0.00013356, -1.8659e-07, 7.69e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CL2
+    name: Chlorine
+    formula: Cl2
+    cas: 7782-50-5
+    inchikey: KZBUYRJDOAKODT-UHFFFAOYSA-N
+    molar_mass: 70.90
+    normal_boiling_point: 239.20
+    ideal_gas: {dHf_298: 0.0, S_298: 223.1, cp_R: [3.056, 0.0053708, -8.098e-06, 5.693e-09, -1.5256e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: O2
+    name: Oxygen (the impurity of the chlorine)
+    formula: O2
+    cas: 7782-44-7
+    inchikey: MYMOFIZGZYHOMD-UHFFFAOYSA-N
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6.0e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: HCL
+    name: Hydrogen chloride
+    formula: HCl
+    cas: 7647-01-0
+    inchikey: VEXZGXHMUGYJMC-UHFFFAOYSA-N
+    molar_mass: 36.458
+    normal_boiling_point: 188.17
+    ideal_gas: {dHf_298: -92173.0, S_298: 186.9, cp_R: [3.827, -0.002936, 8.79e-06, -1.031e-08, 4.39e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: BNCL
+    name: Benzyl chloride
+    formula: C7H7Cl
+    cas: 100-44-7
+    inchikey: KCXMKQUNVWSEMD-UHFFFAOYSA-N
+    molar_mass: 126.583
+    normal_boiling_point: 447.15
+    melting_point: 230.15
+    liquid_heat_capacity: 206.4   # thermo 0.6.1 (Dadgostar-Shaw) at 363 K
+    heat_of_vaporization: 45980   # thermo 0.6.1 (VDI PPDS) at 363 K, C-202's top
+  - id: BZCL2
+    name: Benzal chloride ((dichloromethyl)benzene)
+    formula: C7H6Cl2
+    cas: 98-87-3
+    inchikey: CAHQGWAXKLQREW-UHFFFAOYSA-N
+    molar_mass: 161.025
+    normal_boiling_point: 478.15
+    melting_point: 257.15
+    liquid_heat_capacity: 217.8   # ASSUMED: thermo 0.6.1 Dadgostar-Shaw estimate at 363 K
+    heat_of_vaporization: 48540   # ASSUMED: thermo 0.6.1 Morgan-Kobayashi estimate at 383 K
+  - id: BTC
+    name: Benzotrichloride ((trichloromethyl)benzene)
+    formula: C7H5Cl3
+    cas: 98-07-7
+    inchikey: XEMRAKSQROQPBR-UHFFFAOYSA-N
+    molar_mass: 195.467
+    normal_boiling_point: 494.15
+    melting_point: 268.15
+    liquid_heat_capacity: 225.2   # ASSUMED: thermo 0.6.1 Dadgostar-Shaw estimate at 363 K
+    heat_of_vaporization: 45680   # ASSUMED: thermo 0.6.1 Morgan-Kobayashi estimate at 383 K
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_heat_capacity: 75.3   # thermo 0.6.1 (HEOS fit) at 308 K
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+templates:
+  - id: toluene
+    title: Toluene (fresh feed and recycle)
+    components: [TOL, BNCL]
+  - id: chlorine
+    title: Dry chlorine gas (chlorine with its oxygen)
+    components: [CL2, O2]
+  - id: process
+    title: Chlorinator liquids and gases (toluene, chlorinated toluenes, HCl, chlorine, oxygen)
+    components: [TOL, BNCL, BZCL2, BTC, HCL, CL2, O2]
+  - id: acid
+    title: Absorber water, hydrochloric acid and tail gas (the organics and oxygen at zero in the acid)
+    components: [HCL, H2O, TOL, BNCL, BZCL2, BTC, CL2, O2]
+# property_method is a placeholder: no benchmarked package of core covers the chlorinated
+# toluenes or HCl-water (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder
