@@ -6,8 +6,8 @@
 # with its amount per kg of caprolactam, from the flowsheet. The backgrounds are left unmapped
 # (`missing:` with the activity each should connect to), except where lca/mappings.yaml links a
 # library producer or a shared entry: a gap, never zero, and no values from licensed databases.
-# Cyclohexanone and oleum have no library producer: their gaps name the proxy each should
-# connect to (D-012).
+# The cyclohexanone is linked to cyclohexanone-1 (lca/mappings.yaml). Oleum has no library
+# producer: its gap names the proxy it should connect to (D-012).
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -51,7 +51,7 @@ allocation:
 flows:
   # raw materials
   - key: feed:CHNF
-    missing: "not mapped yet (D-012); no library process makes cyclohexanone. Connect to: cyclohexanone from phenol hydrogenation (the LVOC BREF's cyclohexanone plant: phenol and hydrogen, cyclohexanol dehydrogenated) or from cyclohexane oxidation to KA oil (processes/adipic-acid-1 makes KA oil inside its boundary and does not export it); recorded proxy, not linked"
+    missing: "linked to processes/cyclohexanone-1 (lca/mappings.yaml): cyclohexanone by gas-phase phenol hydrogenation with cyclohexanol dehydrogenation (the LVOC BREF's cyclohexanone plant: phenol and hydrogen, cyclohexanol dehydrogenated), sized on this feed (D-012)"
     source: "flowsheet stream S01 (D-003, D-004)"
   - key: feed:HASF
     missing: "linked to processes/hydroxylamine-1 (lca/mappings.yaml): its hydroxylammonium sulfate solution 25.4 wt%, kg for kg"

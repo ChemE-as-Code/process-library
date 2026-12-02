@@ -42,7 +42,8 @@ Headline numbers and their caveats (per kg of caprolactam, 100.1 kt/a at 8000 h/
   the column take 1.84 kWh of steam and the plant rejects 3.79 kWh to cooling water; three
   effects, the recoveries, the dryer and all power are ASSUMED.
 - The LCI is preliminary: economic allocation at an ASSUMED relative price (85.2 % to the
-  caprolactam); cyclohexanone and oleum have no library producer and are gaps.
+  caprolactam); the cyclohexanone is linked to `cyclohexanone-1` (phenol hydrogenation); oleum
+  has no library producer and is a gap.
 - Hazards for the next stage (not assessed here): oleum and SO3, the strongly exothermic
   rearrangement at loss of cooling or circulation, ammonia, and benzene as the extraction
   solvent (DESIGN.md O-8).

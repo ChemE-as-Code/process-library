@@ -229,10 +229,11 @@ instrument lists empty until P&IDs. All ASSUMED.
 Decision: `cheme assess lca --write` per kg of caprolactam. Linked (lca/mappings.yaml): the
 hydroxylammonium sulfate solution to hydroxylamine-1's product:PROD (same composition, kg for
 kg), the ammonia to ammonia-1's product:NH3, the LP and MP steam as heat (steam-heat). The benzene
-make-up is `atlas: false` (supplier undecided, as cumene-1). Gaps with recorded proxies:
-cyclohexanone (phenol hydrogenation, SRC-9, or cyclohexane oxidation; adipic-acid-1 keeps its KA
-oil internal); oleum (0.68 kg sulfuric acid of sulfuric-acid-1 and 0.32 kg SO3 per kg; a shared
-estimate proxy, ADR 0039, is a separate change of lci/mappings.yaml). The rest are gaps.
+make-up is `atlas: false` (supplier undecided, as cumene-1). The cyclohexanone is linked to
+cyclohexanone-1 (phenol hydrogenation, SRC-9's route, sized on this feed; added 2026-12-02,
+issue #576). Gap with a recorded proxy: oleum (0.68 kg sulfuric acid of sulfuric-acid-1 and 0.32
+kg SO3 per kg; a shared estimate proxy, ADR 0039, is a separate change of lci/mappings.yaml).
+The rest are gaps.
 Allocation: economic between caprolactam and the ammonium sulfate crystals, written as shares
 0.8522 and 0.1478 at an ASSUMED relative price per kg of 1 : 0.07: no physical relationship of the
 library hierarchy applies, and the WBCSD rule gives economic allocation above a price ratio of 5.
