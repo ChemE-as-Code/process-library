@@ -38,7 +38,8 @@ Headline numbers and their caveats:
   counts as fossil with the rest (ASSUMED, D-011). NOx, CO, SO2 and particulates are NETL's
   stack rates for this plant's DLN burners and SCR; CH4 and N2O are EPA AP-42 factors for
   natural-gas turbines (D-011). The preliminary gate-to-gate LCI links the
-  natural gas, the water and the SCR's ammonia (ammonia-1) in the Atlas build; the raw water is
+  natural gas, the water and the SCR's aqueous ammonia (ammonium-hydroxide-1, the 25 wt%
+  solution diluted to 19 wt%) in the Atlas build; the raw water is
   a gap.
 - Base load at ISO conditions only, 7446 full-load hours a year (NETL's 85 % capacity factor,
   ASSUMED as full-load hours); no part load, start-ups or ambient variation (D-002, L-4).

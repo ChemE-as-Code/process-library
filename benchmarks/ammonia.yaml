@@ -286,14 +286,16 @@ kpis:
       (2026-11-05). Read: US 4,752,452 (states that the heat of dilution is large, gives no
       figure), LVIC-AAF BREF 2007 (no aqueous ammonia production section; ammonia solutions only
       as recycled scrubber liquor), ATSDR 2004 (properties only). The dataset's value is our
-      enthalpy balance from the NBS tables (1982) and the ammonia equation of state, not a check.
+      enthalpy balance from the NBS tables (1982) and the ammonia equation of state, not a check;
+      the Tillner-Roth and Friend equation of state gives a 4 % larger heat of solution at
+      25 wt% (processes/ammonium-hydroxide-1 DESIGN.md D-006), a cross-check of the same kind.
   aqua-ammonia-specific-electricity:
     title: Electricity per t of aqueous ammonia
     unit: kWh/t
     no_open_reference: >-
       No open source with an electricity figure for aqueous ammonia production found
       (2026-11-05). Read: US 4,752,452 (pumps and fans named, no power), LVIC-AAF BREF 2007, ATSDR
-      2004. The dataset's value is an ASSUMED pump-work estimate.
+      2004. The dataset's value is an ASSUMED pump-work estimate (four pumps at 50 % efficiency).
 
 # Binding added 2026-10-30 after the design was final (basic stage signed off on main, tag
 # nh3-run-S5). The values were computed blind by a separate job (processes/ammonia-1/runs/
@@ -403,13 +405,13 @@ datasets:
           of 1.5 % of the fired duty (D-014, D-040). Natural gas feed plus fuel is 28.0 GJ/t (LHV), against 32.1 GJ/t in the
           IEA BAT row (processes/ammonia-1/runs/benchmark-kpis.md).
   - process: ammonium-hydroxide-1
-    dataset: ammonium-hydroxide-25wt-dilution
-    conditions: {technology: continuous single-stage dilution of refrigerated liquid ammonia with demineralised water, product: "aqueous ammonia, 25 wt% NH3, 25 degC", basis: Tier 0 screening}
+    dataset: aqueous-ammonia-25-wt-nh3-by-absorbing-liquid-ammonia-in-demineralised-water-20-kt-a
+    conditions: {technology: "absorption of refrigerated liquid ammonia in demineralised water in a pressurised in-line absorber with a cooled circulation, tank vent scrubbed with the make-up water", product: "aqueous ammonia, 25.0 wt% NH3, 303 K", basis: Tier 2 concept flowsheet}
     kpis:
       aqua-ammonia-strength:
-        expression: feed:ammonia / product:ammonium-hydroxide
-        per: product:ammonium-hydroxide
+        expression: feed:NH3 / product:AQ
+        per: product:AQ
         reference: atsdr-2004-commercial-strength
-        out_of_range_reason: "0.250 kg/kg: the dataset models the 25 wt% technical grade, the midpoint of the 20 to 30 wt% that US 4,752,452 names for this dilution route, while ATSDR's 28 to 30 wt% is the most common commercial (nearly saturated) formulation. A different grade, not a modelling error; the patent range stays listed as a reference but is not bound, because the dataset takes its value from it."
-      aqua-ammonia-cooling-duty: {expression: output:cooling-water / product:ammonium-hydroxide, per: product:ammonium-hydroxide}
-      aqua-ammonia-specific-electricity: {expression: feed:electricity / product:ammonium-hydroxide, per: product:ammonium-hydroxide}
+        out_of_range_reason: "0.250 kg/kg: the plant makes the 25 wt% technical grade, which boils at 37 degC at atmospheric pressure and can be kept in a low-pressure tank, while ATSDR's 28 to 30 wt% is the most common commercial (nearly saturated) formulation, which boils near 28 to 31 degC (DESIGN.md D-002, D-005). A different grade, not a modelling error; the patent range stays listed as a reference but is not bound, because the design takes its grade from it."
+      aqua-ammonia-cooling-duty: {expression: product:CW / product:AQ, per: product:AQ}
+      aqua-ammonia-specific-electricity: {expression: feed:POWER / product:AQ, per: product:AQ}

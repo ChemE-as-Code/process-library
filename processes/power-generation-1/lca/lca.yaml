@@ -56,20 +56,22 @@ flows:
   # losses: heat to the surroundings
   - {key: product:AMBIENT, free: true, source: "Q2, Q4, Q10: generator and transformer losses, heat to the surroundings, no burden (D-005, D-007, D-010)"}
 # The SCR's aqueous ammonia (19 wt%), not a flowsheet stream (D-011): SRC-1 Exhibit 5-19, 3.45
-# short tons (907.185 kg) a day = 3,129.8 kg/d of solution at full load: 594.66 kg/d NH3 and
-# 2,535.13 kg/d water; x 7446 h / 24 h a year.
+# short tons (907.185 kg) a day = 3,129.8 kg/d of solution at full load: 594.66 kg/d NH3, booked
+# as the library's 25 wt% aqueous ammonia (ammonium-hydroxide-1) diluted with water to 19 wt%:
+# 2,378.65 kg/d of the 25 wt% solution (594.66 / 0.25) and 751.15 kg/d of water; x 7446 h / 24 h a
+# year.
 consumables:
   - id: scr-ammonia
-    title: Ammonia (NH3 content of the 19 wt% aqueous ammonia) for the SCR
+    title: Aqueous ammonia, 25 wt% NH3, diluted to the SCR's 19 wt% reagent
     unit: kg
-    per_year: 184493
-    source: "SRC-1 Exhibit 5-19 (Case B31A consumables): 3.45 ton/d of 19 wt% ammonia, x 907.185 kg/ton x 0.19 = 594.66 kg/d NH3, x 7446/24 d/a (D-011)"
-    missing: "not linked here: anhydrous ammonia; linked to processes/ammonia-1 in the Atlas build (lca/mappings.yaml); the dilution to 19 wt% is the next consumable"
+    per_year: 737973
+    source: "SRC-1 Exhibit 5-19 (Case B31A consumables): 3.45 ton/d of 19 wt% ammonia, x 907.185 kg/ton x 0.19 / 0.25 = 2,378.65 kg/d of 25 wt% solution, x 7446/24 d/a (D-011)"
+    missing: "not linked here: aqueous ammonia, 25 wt% NH3; linked to processes/ammonium-hydroxide-1 in the Atlas build (lca/mappings.yaml); the dilution to 19 wt% is the next consumable"
   - id: scr-dilution-water
-    title: Water of the 19 wt% aqueous ammonia
+    title: Water diluting the 25 wt% aqueous ammonia to 19 wt%
     unit: kg
-    per_year: 786523
-    source: "SRC-1 Exhibit 5-19: 3.45 ton/d x 907.185 kg/ton x 0.81 = 2,535.13 kg/d water, x 7446/24 d/a (D-011)"
+    per_year: 233044
+    source: "SRC-1 Exhibit 5-19: 3.45 ton/d x 907.185 kg/ton x (1 - 0.19 / 0.25) = 751.15 kg/d water, x 7446/24 d/a (D-011)"
     missing: "not linked here: deionised water; linked in the Atlas build by lca/mappings.yaml (water)"
 operation:
   hours_per_year: 7446

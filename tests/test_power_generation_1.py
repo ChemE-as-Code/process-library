@@ -135,8 +135,9 @@ def test_the_lci_co2_and_the_scr_consumables():
     assert hours == round(8760 * 0.85)
     solution_per_day = 3.45 * 907.18474
     cons = {c["id"]: c for c in lca["consumables"]}
-    assert cons["scr-ammonia"]["per_year"] == pytest.approx(solution_per_day * 0.19 * hours / 24, abs=1)
-    assert cons["scr-dilution-water"]["per_year"] == pytest.approx(solution_per_day * 0.81 * hours / 24, abs=1)
+    # the 19 wt% reagent as ammonium-hydroxide-1's 25 wt% solution and the water diluting it
+    assert cons["scr-ammonia"]["per_year"] == pytest.approx(solution_per_day * 0.19 / 0.25 * hours / 24, abs=1)
+    assert cons["scr-dilution-water"]["per_year"] == pytest.approx(solution_per_day * (1 - 0.19 / 0.25) * hours / 24, abs=1)
     est = lca["emission_estimates"][0]
     gj = 93_272.0 * HHV_KJ_KG / 1e6
     assert est["activity"]["value"] == pytest.approx(gj, abs=0.01)
