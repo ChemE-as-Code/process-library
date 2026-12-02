@@ -1,0 +1,114 @@
+# Goal and scope of the benzyl-alcohol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of benzyl alcohol from the design case of process/flowsheet.yaml. It
+# replaces the Tier 0 dataset of 2026-11-06 (lca/datasets/benzyl-alcohol-continuous-soda-
+# hydrolysis.yaml, removed), whose facts stay the cross-check in DESIGN.md D-011. This study
+# links no background, so every feed, utility and waste carries `missing:` with the activity it
+# should connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the soda ash to soda-ash-1, the toluene make-up
+# to btx-1 and the MP steam as heat; the shared lci/mappings.yaml links electricity, cooling
+# water, process water and the effluent's treatment through its proxies; there the benzyl
+# chloride (no library producer), the chilled water, the residue's incineration and the vent's
+# toluene stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of reagent-grade benzyl alcohol made by
+  continuous countercurrent hydrolysis of benzyl chloride with aqueous sodium carbonate, toluene
+  as inert solvent, and two vacuum columns, at the concept stage: which raw materials, utilities,
+  wastes and emissions the plant exchanges per kg of benzyl alcohol, as the foreground for a
+  cradle-to-gate study with the library's soda ash and toluene and a benzyl chloride producer
+  still to come.
+functional_unit: {product: BA, amount: 1, unit: kg, source: "1 kg of reagent-grade benzyl alcohol (modelled 99.98 wt%) at the plant gate to storage, stream S23 (D-002, D-008)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous countercurrent hydrolysis of benzyl chloride with a 10.9 wt% sodium carbonate solution (10 % molar excess) at 418 K and 1900 kPa(a) in a reactor column with extraction, hydrolysis and washing zones, toluene as inert solvent (1 kg per kg of benzyl chloride), after EP 0 064 486 A1 (Eka AB, 1982); CO2 vented at a degassing tank with a chilled vent condenser; vacuum solvent column (toluene recycled) and vacuum product column (reagent grade overhead, dibenzyl ether residue); 10 000 t/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:BCLF
+    missing: "no library process makes it (an Atlas gap, D-001, D-010); connect to: benzyl chloride by side-chain chlorination of toluene (toluene from btx-1, chlorine from chlor-alkali-1), with its HCl and benzal chloride co-products allocated"
+    source: "flowsheet stream S1, 1.190 kg/kg (D-003, D-004)"
+  - key: feed:SODA
+    missing: "linked to processes/soda-ash-1 (lca/mappings.yaml): light soda ash by the Solvay process"
+    source: "flowsheet stream S2, 0.548 kg/kg, 10 % molar excess (D-003)"
+  - key: feed:PW
+    missing: "linked in the Atlas LCI by the shared mapping (process water per kg), D-010; connect to: process water from the site's water treatment, per kg"
+    source: "flowsheet streams S3 (soda solution water, 4.480 kg/kg) and S4 (cold wash water, 1.478 kg/kg), 5.958 kg/kg (D-003)"
+  - key: feed:TOLF
+    missing: "linked to processes/btx-1 (lca/mappings.yaml): toluene from the solvent extraction of reformate"
+    source: "flowsheet stream S5, 8.10 g/kg: the toluene the brine (3.0 g/kg), the vent (5.0 g/kg) and the product carry out of the recycle (D-005, D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (feed pumps into the reactor column), P2 (soda conveying and dissolving), P3 and P4 (vacuum and column pumps), 0.0242 kWh/kg (D-009)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1100 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 (the reactor column, 0.210 kWh/kg, cheme process propagate), Q4 and Q6 (the two reboilers, 0.631 kWh/kg), 0.841 kWh/kg (D-009)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q5 and Q7 (the column condensers) and Q8 (the product cooler), 0.643 kWh/kg (D-009)"
+  - key: product:CHW
+    missing: "not mapped (an Atlas gap: the shared vocabulary has no chilled-water entry), D-010; connect to: cold from a compression chiller (processes/utility-chiller), per kWh removed"
+    source: "flowsheet energy stream Q3, the vent condenser E-103 to 278 K, 0.0133 kWh/kg (D-006)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "site wastewater treatment of a saline effluent: the spent brine (8.5 wt% NaCl, 0.77 wt% excess Na2CO3) with 0.064 wt% benzyl alcohol and 0.046 wt% toluene, and the solvent column's decanter water; the organics degraded biologically, the salt discharged dissolved"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of a saline industrial effluent, per kg, with its organic load (processes/utility-wwtp); the 0.549 kg NaCl and 0.050 kg Na2CO3 per kg it carries pass the treatment to surface water (emission_exclusions saline-discharge)"
+    source: "flowsheet stream S25, 6.480 kg/kg (D-005, D-007)"
+  - key: product:RES
+    treatment: {kind: waste, route: "hazardous-waste incineration of the product column's bottoms (45 wt% dibenzyl ether, 55 wt% benzyl alcohol)", hazardous: true}
+    missing: "not mapped (an Atlas gap, D-010): its fate is not stated by the source (a plant may sell the ether as a solvent or plasticiser); connect to: incineration of an organic chemical waste (processes/waste-incineration-1), per kg, with the CO2 of its fossil carbon"
+    source: "flowsheet stream S24, 12.1 g/kg (D-008)"
+  # --- emissions
+  - key: product:VENT
+    emission: true
+    source: "flowsheet stream S15: the degassing vent after the vent condenser at 278 K, to atmosphere in the base case (D-006)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the reacted carbonate, half a mole per mole of benzyl chloride, 0.207 kg/kg; mineral carbonate carbon counted as fossil, as the Tier 0 dataset and chlor-alkali-1 count it (D-006)"
+  - key: emission:TOL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "toluene saturating the vent at 278 K, 4.99 g/kg (D-006); an end-of-pipe treatment would remove most of it (next stage)"
+  - {key: emission:H2O, free: true, source: "water saturating the vent at 278 K, 0.68 g/kg"}
+  - key: emission:BCL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the vent: V101's split sends no benzyl chloride to it"
+  - key: emission:BNOH
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the vent: V101's split sends no benzyl alcohol to it"
+  - key: emission:DBE
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the vent: V101's split sends no dibenzyl ether to it"
+  - key: emission:NA2CO3
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "template component, zero in the vent: V101's split sends no sodium carbonate to it"
+  - key: emission:NACL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "template component, zero in the vent: V101's split sends no sodium chloride to it"
+emission_exclusions:
+  - {id: saline-discharge, method: effluent, exchange: product:WW, reason: "The effluent's salt passes the site's treatment to surface water: 0.549 kg NaCl and 0.050 kg Na2CO3 per kg of product (flowsheet stream S25). The wastewater proxy counts the effluent by its mass, not its salt; the Tier 0 dataset counted both salts as dissolved solids to water (DESIGN.md D-010, D-011). Not inventoried as elementary flows here because the effluent is a treated waste, not a direct discharge (as benzyl-chloroformate-1 treats its saline liquor)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of toluene, benzyl chloride and benzyl alcohol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: soda-dissolving, method: storage-tank, equipment: [T-101], reason: "The dissolving tank holds an aqueous soda solution with nothing volatile; the dust of the soda ash conveying (filtered) is not estimated at the concept stage (D-010)."}
+  - {id: vacuum-vents, method: storage-tank, equipment: [C-201, C-202, T-201], reason: "The exhausts of the two liquid-ring vacuum pumps (leaked air saturated with toluene at the solvent column's condenser) and the breathing of the toluene and product tanks are not estimated (D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic chemical site, not chosen (GLO); one design case after a 1982 patent's pilot example"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #154, unreviewed"

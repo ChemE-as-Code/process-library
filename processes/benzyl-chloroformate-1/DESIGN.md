@@ -347,6 +347,12 @@ cooling water 0.354 kWh removed, spent liquor 5.80 kg.
   link is a plant-gate one (no transport or losses, the build's `pinned` check), and the linked
   dataset's time is a 1982 pilot example (valid_until 1987, lapsed). benzyl-alcohol-1's own
   benzyl chloride feed is a gap of that entry, so the alcohol's burden is partial upstream.
+  **Update (process-library#154):** benzyl-alcohol-1 became a concept flowsheet entry whose
+  `lca/dataset.yaml` (`product:BA`, written by `cheme assess lca --write`) replaced the Tier 0
+  dataset; the link now names it, kg for kg as before. Same substance and unit; the product is
+  modelled at 99.98 wt% (at least 99.8 wt% by its grade), so the proxy note above holds. Its
+  benzyl chloride stays a gap of that entry (no library producer of toluene side-chain
+  chlorination yet).
 
 ## D-013 Dedicated train (2026-11-05)
 Decision: R-101, E-102, K-201 and T-201 make only BCF, batch after batch: 565 batches in 7920 h
