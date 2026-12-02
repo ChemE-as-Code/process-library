@@ -11,7 +11,7 @@ no model for (DESIGN.md L-1 to L-4):
 - the lamps' power P1, scaled on the chlorine from US 3 816 287 A (D-005);
 - the temperature of the mixed toluene S3 (M101, adiabatic; L-4);
 - the vent condenser's brine duty Q2 and a check of V101's toluene split (D-005);
-- the absorber's cooling Q3 from an ASSUMED integral heat of solution of HCl (D-006);
+- the absorber's cooling Q3 from the integral heat of solution of HCl of the NBS tables (D-006);
 - the columns' reboilers and condensers Q4 to Q7 from the minimum reflux (Underwood, binary
   key pair, constant relative volatility from thermo 0.6.1's vapour pressures) times 1.3, and
   the energy balance of each column on liquid enthalpies (D-007);
@@ -46,11 +46,11 @@ LAMP_KWH_PER_KMOL_CL2 = 5 * 2.0 / (129.0 / 22.414)
 # toluene's vapour pressure, Pa: the DIPPR equation 101 of Perry's 8th ed. table 2-8 as
 # chemicals 1.5.2 packages it (178-592 K); thermo 0.6.1 gives the same within 1 % at 258-363 K
 TOL_PSAT = (76.945, -6729.8, -8.179, 5.3017e-06, 2.0)
-# integral heat of solution of HCl gas to 32 wt% acid (4.3 mol water per mol HCl), kJ/kmol:
-# ASSUMED -62000, 83 % of the heat at infinite dilution (-74.85 kJ/mol from the CODATA
-# formation enthalpies of HCl(aq) -167.16 and HCl(g) -92.31 kJ/mol); the integral heat falls in
-# magnitude as the acid gets stronger. To be replaced by a sourced value (D-006).
-H_ABS_HCL = -62000.0
+# integral heat of solution of HCl gas to 32 wt% acid (4.30 mol water per mol HCl), kJ/kmol:
+# the NBS tables (Wagman et al. 1982, J. Phys. Chem. Ref. Data 11 Suppl. 2, p. 2-47, DESIGN.md
+# SRC-9): dfH of HCl in 4.0 H2O -152.917 and in 4.5 H2O -154.503 kJ/mol, interpolated linearly to
+# n = 4.30 (-153.870), less HCl (g) -92.307 kJ/mol (D-006)
+H_ABS_HCL = -61563.0
 CP_ACID = 2.5  # kJ/(kg K) of 32 wt% hydrochloric acid, ASSUMED (D-006)
 # relative volatilities from thermo 0.6.1's vapour pressures (Raoult's law, D-007):
 # toluene/benzyl chloride 15.1 at C-201's top (330 K) and 8.1 at its bottom (390 K), the

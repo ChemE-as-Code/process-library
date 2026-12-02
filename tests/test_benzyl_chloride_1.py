@@ -137,12 +137,12 @@ def test_specific_numbers_as_stated(streams, materials):
     cw = sum(_duty(streams, q) for q in ("Q1", "Q3", "Q5", "Q7")) / p
     power = (_duty(streams, "P1") + _duty(streams, "P2")) / p
     assert steam == pytest.approx(0.335, abs=5e-4)
-    assert cw == pytest.approx(0.841, abs=5e-4)
+    assert cw == pytest.approx(0.839, abs=5e-4)
     assert power == pytest.approx(0.025, abs=5e-4)
     assert _duty(streams, "Q2") / p == pytest.approx(0.011, abs=5e-4)
     readme = _text("README.md")
     for stated in ("0.800 kg toluene", "0.670 kg chlorine", "0.726 kg water", "1.068 kg of 32 wt%",
-                   "0.121 kg of crude benzal chloride", "0.335 kWh of LP steam", "0.841 kWh to cooling water"):
+                   "0.121 kg of crude benzal chloride", "0.335 kWh of LP steam", "0.839 kWh to cooling water"):
         assert stated in readme, stated
 
 

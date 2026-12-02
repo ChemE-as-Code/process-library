@@ -33,7 +33,7 @@ description: |
   ASSUMED). R101's duty, 1.19 MW to cooling water, comes from the heats of reaction (benzyl
   chloride's from the CRC and ATcT formation enthalpies, -137 kJ/mol; the series steps ASSUMED
   equal). The other duties come from scripts/balance.py: the columns at 1.3 times Underwood's
-  minimum reflux, the absorber from an ASSUMED heat of solution. Per kg of benzyl chloride:
+  minimum reflux, the absorber from the NBS tables' heat of solution. Per kg of benzyl chloride:
   0.800 kg toluene, 0.670 kg chlorine, 0.726 kg water; out 1.068 kg of 32 wt% acid and 0.121 kg
   of crude benzal chloride. See DESIGN.md for every assumption.
 families: [chlorinated-organics]
@@ -64,7 +64,7 @@ validation:
     benzotrichloride's ASSUMED equal), the streams' sensible heat and the lamps' power.
     scripts/balance.py gives the other duties and powers: the columns' reboilers and condensers
     at 1.3 times Underwood's minimum reflux with relative volatilities from thermo's vapour
-    pressures, the absorber's cooling at an ASSUMED heat of solution, the brine vent condenser,
+    pressures, the absorber's cooling at the NBS tables' integral heat of solution, the brine vent condenser,
     the lamps scaled on chlorine from US 3 816 287 A and the pumps. Preliminary gate-to-gate LCI;
     in the Atlas build toluene and chlorine are linked to btx-1 and chlor-alkali-1, the steam
     counted as heat, the absorber water as deionised water, electricity and cooling water through
@@ -89,7 +89,7 @@ chemistry:
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.335 kWh/kg of LP steam 450 kPa(a) to the two column reboilers"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.025 kWh/kg: the photochlorinators' mercury lamps (0.016) and the vacuum and liquid pumps"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.841 kWh/kg removed by cooling water: R-101 (0.316), the absorber, the column condensers and the product cooler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.839 kWh/kg removed by cooling water: R-101 (0.316), the absorber, the column condensers and the product cooler"}
 basis:
   capacity: "30 kt/a benzyl chloride (3.75 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
   operating_hours_per_year: 8000

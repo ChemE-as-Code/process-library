@@ -32,7 +32,7 @@ in this work (Google Patents machine text and machine translation, PubChem, the 
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT): ATcT and CRC formation enthalpies and entropies, Poling et al. (5th ed.) ideal-gas heat-capacity polynomials, vapour pressures (toluene HEOS fit and Perry's DIPPR 101; benzyl chloride VDI PPDS; benzal chloride and benzotrichloride NIST Antoine), liquid heat capacities (HEOS fits; Dadgostar-Shaw estimates for the chlorinated toluenes), heats of vaporization (HEOS, VDI PPDS; Morgan-Kobayashi estimates for the heavies), normal boiling and melting points | formation enthalpies (kJ/mol): toluene (l) 12.36 (ATcT), benzyl chloride (l) -32.5 (CRC), HCl (g) -92.173 (ATcT); vapour pressures giving the bubble points of D-005 and D-007 and the relative volatilities toluene/benzyl chloride 15.1 at 330 K to 8.1 at 390 K, benzyl chloride/benzal chloride 2.34 | open-source packages queried 2026-12-02; single values, facts only, with their source (library ADR 0037); the underlying works (ATcT, the CRC Handbook, Poling et al., VDI, Perry's) not read here | materials, reactions, scripts/balance.py, D-005, D-007 |
 | SRC-7 | PubChem CID 7411 (PUG REST), ChEBI (EBI OLS) | benzal chloride: formula C7H6Cl2, InChIKey CAHQGWAXKLQREW-UHFFFAOYSA-N, CHEBI:82273, CAS 98-87-3 | read | registry |
 | SRC-8 | processes/btx-1, chlor-alkali-1 (this library) | the feeds: toluene from reformate extraction; dry chlorine 99.19 wt% with 0.81 wt% oxygen at 400 kPa(a) and 313 K (chlor-alkali-1, stream S42) | library, internal | D-003, D-010 |
-| SRC-9 | CODATA key values (Cox, Wagman, Medvedev 1989), as widely tabulated | formation enthalpies HCl (g) -92.31 and HCl (aq, infinite dilution) -167.16 kJ/mol | facts only; the tables not read here | D-006 (bound of the ASSUMED heat of solution) |
+| SRC-9 | Wagman, D. D. et al. (1982) The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11, Suppl. 2, https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf | p. 2-47, Table 10 (Cl), HCl: dfH at 298.15 K of the gas -92.307 kJ/mol and of HCl in n H2O, -152.917 at n = 4.0 and -154.503 at n = 4.5 (-167.159 at infinite dilution) | read (the scanned page, 2026-12-03); facts only | D-006 (the integral heat of solution, scripts/balance.py) |
 | SRC-10 | Ullmann's Encyclopedia of Industrial Chemistry, Chlorinated Toluenes; Kirk-Othmer, Benzyl Chloride, Benzal Chloride, and Benzotrichloride | - | not read (licensed); the HSDB summary (SRC-3) cites such handbooks | route lead only |
 
 ## D-001 Route and boundary (2026-12-02)
@@ -96,7 +96,11 @@ the product distribution of SRC-2, not kinetics:
 - **Chlorination depth (given):** benzyl chloride : benzal chloride : benzotrichloride = 45 :
   4.5 : 0.45, read as wt% of the chlorinated liquid with the rest toluene (ASSUMED reading; the
   source gives no basis). The design specification `depth` varies the chlorine feed until the
-  degassed crude S6 holds 45 wt% benzyl chloride.
+  degassed crude S6 holds 45 wt% benzyl chloride. The reading matters: read as mol%, 90.1 % of
+  the toluene converted would go to benzyl chloride (92.2 % as wt%), the toluene conversion per
+  pass would be 50 %, and the plant would use about 0.82 kg of toluene per kg (yield about 89 %,
+  scaling this design's losses), outside the 0.728-0.809 kg/kg that the entry's own HSDB
+  benchmark (above 90 % yield) allows; the wt% reading is the one consistent with it.
 - **Selectivities:** per kmol of chlorine converted 0.849872 kmol benzyl chloride, 0.066808
   benzal chloride and 0.005504 benzotrichloride, the source's ratio in moles (header of
   process/reactions.yaml); core solves the three extents from them (`selectivity:` on R101).
@@ -156,10 +160,11 @@ Design specifications (ADR 0070), solved with the tear by propagate:
   the tail gas S9 (31.1 kg/h) to the site's caustic vent scrubber and thermal oxidiser.
   Toluene dissolved in the acid is not modelled (its solubility in strong acid is small); an
   organics stripper or carbon bed on the acid is a basic-engineering option.
-- **Q3 = 553 kW**: the integral heat of solution of HCl gas to the 32 wt% acid (4.3 mol of water
-  per mol of HCl) ASSUMED -62 kJ/mol, 83 % of the heat at infinite dilution (-74.85 kJ/mol from
-  SRC-9); the integral heat falls in magnitude as the acid gets stronger. Acid heat capacity 2.5
-  kJ/(kg K) ASSUMED. To be replaced by a sourced integral heat (open input; L-2).
+- **Q3 = 548 kW**: the integral heat of solution of HCl gas to the 32 wt% acid (4.30 mol of
+  water per mol of HCl), -61.56 kJ/mol, from the NBS tables (SRC-9): the formation enthalpies of
+  HCl in 4.0 and 4.5 H2O (-152.917 and -154.503 kJ/mol) interpolated linearly to 4.30
+  (-153.870), less HCl (g) -92.307 kJ/mol. Acid heat capacity 2.5 kJ/(kg K) ASSUMED; the duty
+  is hand arithmetic in the script (L-2, core#405).
 - **Anhydrous HCl** (rejected for the base case): a desorption of the acid to dry HCl gas (an
   azeotropic HCl-water column) for an oxychlorination or a hydrochlorination consumer; no library
   consumer takes anhydrous HCl by pipe from this plant (D-009).
@@ -195,7 +200,7 @@ Two packed vacuum columns in series (SRC-5's arrangement, SRC-2's pressures):
 | P1 | R-101's mercury lamps | 61.2 | scaled on chlorine from SRC-4 (D-005) |
 | Q1 | R-101 cooling to cooling water | 1186.1 | `cheme process propagate`: reaction 1340.2, less 215.3 to warm the feeds to 363 K, plus the lamps |
 | Q2 | vent condenser E-101 to brine | 40.3 | script (D-005) |
-| Q3 | HCl absorber A-101 to cooling water | 552.6 | script, ASSUMED heat of solution (D-006) |
+| Q3 | HCl absorber A-101 to cooling water | 548.3 | script, NBS heat of solution (D-006) |
 | Q4 | C-201 reboiler, LP steam | 539.1 | script (D-007) |
 | Q5 | C-201 condenser to cooling water | 559.5 | script (D-007) |
 | Q6 | C-202 reboiler, LP steam | 718.1 | script (D-007) |
@@ -203,7 +208,7 @@ Two packed vacuum columns in series (SRC-5's arrangement, SRC-2's pressures):
 | P2 | vacuum pumps (2 x 15 kW, ASSUMED) and liquid pumps (300 kPa at 50 % efficiency, ASSUMED) | 33.8 | script |
 
 Per kg of benzyl chloride (unallocated): LP steam 0.335 kWh (450 kPa(a), ASSUMED level),
-cooling water 0.841 kWh, brine 0.011 kWh (253 K supply), electricity 0.025 kWh. The mixed toluene
+cooling water 0.839 kWh, brine 0.011 kWh (253 K supply), electricity 0.025 kWh. The mixed toluene
 S3 (315.52 K) is the adiabatic mix of the fresh toluene and the recycle (script, L-4). The
 crude benzal chloride leaves hot (387 K) to its tank; its cooler is not modelled (it would add
 about 13 kW of cooling water to 313 K). No heat integration at this stage: C-202's condenser at 362 K
@@ -300,7 +305,7 @@ to the vent scrubber. The benzyl chloride stabiliser and a toluene drier are not
 | V101's toluene split | saturation at 258 K, checked by the script | scripts/balance.py, L-5 |
 | S3 temperature | adiabatic mix, script | L-4 |
 | column duties | Underwood Rmin x 1.3, energy balance, script | L-1 |
-| absorber duty | ASSUMED heat of solution, script | L-2 |
+| absorber duty | NBS integral heat of solution, script | L-2 |
 | lamps | scaled from SRC-4, script | L-3 |
 
 ## Core features used (core 1.13.0)
@@ -330,7 +335,6 @@ with a curated allocation, the balance-output contract of the library (ADR 0027)
 
 ## Open inputs
 
-- An open integral heat of solution of HCl to 32 wt% acid (D-006).
 - Prices of 32 wt% hydrochloric acid, benzal chloride and benzyl chloride from an open source for
   the allocation (D-009).
 - Photochlorination kinetics or a pilot with calorimetry and lamp power (D-004, D-005, L-3).

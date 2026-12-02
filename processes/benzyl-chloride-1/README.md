@@ -20,6 +20,11 @@ condenser and is absorbed to 32 wt% hydrochloric acid. The crude is stripped of 
 kPa(a), which is recycled, and benzyl chloride is distilled overhead at 5 kPa(a) from the crude
 benzal chloride. Iron is kept out of every wetted part.
 
+Hazards (DESIGN.md D-011): chlorine and HCl (toxic, corrosive); benzyl chloride, a lachrymator
+and carcinogen (category 1B); iron- and metal-catalysed ring chlorination and Friedel-Crafts
+self-condensation of benzyl chloride (no iron in any wetted part); a runaway if the chlorine is
+fed without cooling or into the dark liquid (chlorine trips on temperature, lamps and off-gas).
+
 `cheme process propagate` solves the whole material balance: three design specifications
 (`specs:`, core ADR 0070) set the toluene for 30 kt/a, the chlorine for the source's
 chlorination depth and the absorber water for 32 wt% acid, together with the recycle toluene's
@@ -30,7 +35,7 @@ Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and the core 
 Headline numbers and their caveats:
 - Per kg of benzyl chloride (unallocated): 0.800 kg toluene, 0.670 kg chlorine, 0.726 kg water;
   out 1.068 kg of 32 wt% hydrochloric acid, 0.121 kg of crude benzal chloride and 8.3 g of tail
-  gas to the site's vent scrubber; 0.335 kWh of LP steam, 0.841 kWh to cooling water, 0.011 kWh
+  gas to the site's vent scrubber; 0.335 kWh of LP steam, 0.839 kWh to cooling water, 0.011 kWh
   to brine, 0.025 kWh of electricity (0.016 of it the lamps).
 - Yield 90.8 % on toluene (the open sources: above 90 %), 84.1 % on chlorine; product 99.86 wt%.
 - The hydrochloric acid and the crude benzal chloride are co-products: the benzal chloride
@@ -39,7 +44,7 @@ Headline numbers and their caveats:
   converted; the lamp power is scaled from a 1974 Bayer patent (D-004, D-005, L-3).
 - The separators' splits are ASSUMED; no property package of core covers these liquids, so every
   duty but R-101's comes from `scripts/balance.py` (Underwood's minimum reflux for the columns,
-  an ASSUMED heat of solution for the absorber; L-1, L-2).
+  the NBS tables' heat of solution for the absorber; L-1, L-2).
 - The runaway and the metal-catalysed decomposition are reasoned in D-011, not screened.
 
 | path | what |
