@@ -1,0 +1,56 @@
+# Reactions of hexamethylenediamine-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: a conversion with selectivities (R101's `selectivity:` in process/flowsheet.yaml),
+# not kinetics. Adiponitrile is hydrogenated in the liquid over Raney nickel in a medium of
+# hexamethylenediamine, water and sodium hydroxide (US 3 821 305 A, SRC-1): the main reaction gives
+# the diamine; the side reactions give the by-products that the distillation separates
+# (1,2-diaminocyclohexane, hexamethyleneimine, 6-aminocapronitrile as the half-hydrogenated
+# intermediate left, bis(hexamethylene)triamine as the high boiler). The ammonia that the cyclisation
+# to the imine and the condensation to the triamine release is handled in the gas loop, the flash
+# and the dewatering column (D-006).
+#
+# Heats of reaction: liquid basis at 298.15 K (adiponitrile and the amines liquid, hydrogen and
+# ammonia gas), kJ/kmol of extent, negative = exothermic. The main reaction's comes from the
+# formation enthalpies `chemicals` 1.5.2 gives: adiponitrile liquid +85.1 kJ/mol (CRC), HMDA solid
+# -205.0 kJ/mol (CRC) with its heat of fusion 21.7 kJ/mol (Joback's estimate, packaged there):
+# HMDA liquid -183.3 kJ/mol, so -183.3 - 85.1 = -268.4 kJ/mol (-67 kJ per mol H2). The side
+# reactions' heats are estimates (ASSUMED, DESIGN.md D-004); together they carry 0.8 % of the
+# extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydrogenation of adiponitrile to hexamethylenediamine (Raney nickel, caustic medium)
+    equation: NC(CH2)4CN + 4 H2 -> H2N(CH2)6NH2
+    stoichiometry: {ADN: -1, H2: -4, HMDA: 1}
+    phase: liquid
+    catalyst: Raney nickel (chromium-promoted) suspended in the HMDA-water-NaOH medium (SRC-1, SRC-2)
+    heat_of_reaction: {value: -268400, provenance: calculated, source: "formation enthalpies of chemicals 1.5.2 (header): HMDA liquid -183.3 (CRC solid -205.0 plus Joback's heat of fusion 21.7), adiponitrile liquid +85.1 kJ/mol (CRC); D-004"}
+    sources: ["US 3 821 305 A (Montedison Fibre, 1974), Example 1", "Wikipedia, Hexamethylenediamine (the reaction, the Raney nickel route without ammonia)"]
+  - id: CYC
+    title: Cyclising hydrogenation to 1,2-diaminocyclohexane (side reaction)
+    equation: NC(CH2)4CN + 3 H2 -> C6H10(NH2)2
+    stoichiometry: {ADN: -1, H2: -3, DCH: 1}
+    phase: liquid
+    heat_of_reaction: {value: -210000, provenance: assumed, source: "D-004: ASSUMED; DCH has only Joback's ideal-gas formation enthalpy (-65.6 kJ/mol, chemicals 1.5.2); with a heat of vaporization of about 60 kJ/mol (as HMDA's) its liquid is about -125 kJ/mol"}
+    sources: ["US 12 415 775 (BASF SE, priority EP 20165605.5 of 2020-03-25): DCH formed in the Raney nickel hydrogenation, 0.19 wt% in the reference example"]
+  - id: IMI
+    title: Hydrogenation with deamination to hexamethyleneimine (side reaction)
+    equation: NC(CH2)4CN + 4 H2 -> C6H12NH + NH3
+    stoichiometry: {ADN: -1, H2: -4, HMI: 1, NH3: 1}
+    phase: liquid
+    heat_of_reaction: {value: -220000, provenance: calculated, source: "chemicals 1.5.2: hexamethyleneimine liquid -89.3 kJ/mol (NIST WebBook), ammonia gas -45.56 kJ/mol (ATcT), adiponitrile liquid +85.1 kJ/mol (CRC): -219.96 kJ/mol"}
+    sources: ["US 3 821 305 A (SRC-1): ammonia, hexamethyleneimine and aminocapronitrile together about 400 ppm (as ammonia)", "Wikipedia, Hexamethylenediamine (side products)"]
+  - id: HALF
+    title: Half-hydrogenation to 6-aminocapronitrile (intermediate left unconverted)
+    equation: NC(CH2)4CN + 2 H2 -> NC(CH2)5NH2
+    stoichiometry: {ADN: -1, H2: -2, ACN: 1}
+    phase: liquid
+    heat_of_reaction: {value: -134200, provenance: assumed, source: "D-004: ASSUMED half of HYD (one of the two nitrile groups); no open formation enthalpy of ACN but Joback's"}
+    sources: ["US 3 821 305 A (SRC-1): aminocapronitrile among the light impurities"]
+  - id: TRI
+    title: Hydrogenation with condensation to bis(hexamethylene)triamine (side reaction)
+    equation: 2 NC(CH2)4CN + 8 H2 -> [H2N(CH2)6]2NH + NH3
+    stoichiometry: {ADN: -2, H2: -8, BHMT: 1, NH3: 1}
+    phase: liquid
+    heat_of_reaction: {value: -537000, provenance: assumed, source: "D-004: ASSUMED twice HYD; the condensation of two amines to the secondary amine and ammonia taken as thermoneutral (no open formation enthalpy of BHMT but Joback's)"}
+    sources: ["US 3 821 305 A (SRC-1): non-distillable residue and high boilers 0.3 %", "Wikipedia, Hexamethylenediamine (the triamine side product)"]

@@ -1,0 +1,66 @@
+# Components and templates of hexamethylenediamine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6, SRC-7):
+# - normal boiling points: adiponitrile, hexamethylenediamine and hexamethyleneimine as the
+#   `chemicals` 1.5.2 package gives them (NIST WebBook for HMDA, 477.7 K; the CRC Handbook's
+#   organic table for adiponitrile and hexamethyleneimine); 6-aminocapronitrile the CAS Common
+#   Chemistry value packaged there (508.65 K); 1,2-diaminocyclohexane (cis/trans about 30/70)
+#   191 C at 760 mmHg from the producer's product page (SRC-7; the packaged CAS value, 365.65 K,
+#   is a reduced-pressure boiling point and is not used); bis(hexamethylene)triamine has no
+#   atmospheric boiling point in an open source read here (it is the distillation residue,
+#   D-007) and none is given; light gases and water from the reference equations packaged
+#   in `chemicals` (HEOS).
+# - melting points (for the condenser-freezing check): HMDA 314.15 K, adiponitrile 275.15 K,
+#   1,2-diaminocyclohexane 327.04 K, bis(hexamethylene)triamine 306.15 K as `chemicals` 1.5.2
+#   gives them (CRC organic table, the last two its other packaged sources); water 273.15 K.
+# Single facts with the package named, not open data (library ADR 0037); no table copied.
+#
+# - liquid heat capacities (kJ/(kmol K), at the reactor's 353 K): water 75.6 (IAPWS-95, thermo 0.6.1
+#   HEOS_FIT); the organics thermo 0.6.1's estimate DADGOSTAR_SHAW (from the molecular structure,
+#   not a measurement: ADN 202.4, HMDA 262.6, DCH 249.6, HMI 221.7, ACN 235.3, BHMT 484.4), ASSUMED
+#   by that method; sodium hydroxide 59.5 (the solid's at 298 K, CRC, packaged in chemicals; the
+#   dissolved caustic's partial heat capacity is not modelled, 5 kg/h).
+# - the gases' ideal-gas data (hydrogen, nitrogen, ammonia): chemicals 1.5.2 (ATcT, CRC, the
+#   Poling et al. 5th ed. polynomials).
+# No ideal-gas formation data are given for the liquids: the reactor is a liquid-phase slurry, and its duty is
+# written by `cheme process propagate` from the heats of reaction of process/reactions.yaml on the
+# liquid basis (D-004, D-008). Raney nickel is not a stream component: it stays in the reactor,
+# and its make-up is an LCI consumable (D-005, D-010). Sodium hydroxide stands for the caustic
+# promoter in the reaction medium. Hydrogen's impurity in hydrogen-1's product is nitrogen.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: ADN, name: "Adiponitrile (hexanedinitrile)", formula: C6H8N2, cas: 111-69-3, molar_mass: 108.144, normal_boiling_point: 568.15, melting_point: 275.15, liquid_heat_capacity: 202.4}
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37,
+     ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: N2, name: "Nitrogen (impurity of the hydrogen)", formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36,
+     ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7.0e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: NH3, name: "Ammonia (by-product of the hexamethyleneimine and triamine formation)", formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83,
+     ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [4.238, -0.004215, 2.041e-05, -2.126e-08, 7.61e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, melting_point: 273.15, liquid_heat_capacity: 75.6}
+  - {id: NAOH, name: "Sodium hydroxide (caustic promoter)", formula: NaOH, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 59.5}
+  - {id: HMDA, name: "Hexamethylenediamine (hexane-1,6-diamine)", formula: C6H16N2, cas: 124-09-4, molar_mass: 116.208, normal_boiling_point: 477.7, melting_point: 314.15, liquid_heat_capacity: 262.6}
+  - {id: DCH, name: "1,2-Diaminocyclohexane (cis/trans)", formula: C6H14N2, cas: 694-83-7, molar_mass: 114.192, normal_boiling_point: 464.15, melting_point: 327.04, liquid_heat_capacity: 249.6}
+  - {id: HMI, name: "Hexamethyleneimine (azepane)", formula: C6H13N, cas: 111-49-9, molar_mass: 99.177, normal_boiling_point: 409.15, liquid_heat_capacity: 221.7}
+  - {id: ACN, name: "6-Aminocapronitrile (6-aminohexanenitrile)", formula: C6H12N2, cas: 2432-74-8, molar_mass: 112.176, normal_boiling_point: 508.65, liquid_heat_capacity: 235.3}
+  - {id: BHMT, name: "Bis(hexamethylene)triamine", formula: C12H29N3, cas: 143-23-7, molar_mass: 215.385, melting_point: 306.15, liquid_heat_capacity: 484.4}
+templates:
+  - id: adn
+    title: Adiponitrile feed
+    components: [ADN]
+  - id: gas
+    title: "Fresh hydrogen (hydrogen, nitrogen; ammonia at zero)"
+    components: [H2, N2]
+  - id: aqueous
+    title: "Caustic soda and demineralised water feeds"
+    components: [H2O, NAOH]
+  - id: process
+    title: "Process streams after the feeds: the reactor's outlet, the gas loop, the crude, the cuts, the product, the residue and the effluent (every component; the gases at zero in the liquids after the flash, the liquids at zero in the gas)"
+    components: [H2, N2, NH3, H2O, NAOH, ADN, HMDA, DCH, HMI, ACN, BHMT]
+# property_method is a placeholder: no benchmarked package of core covers the amines, adiponitrile
+# and caustic water (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder
