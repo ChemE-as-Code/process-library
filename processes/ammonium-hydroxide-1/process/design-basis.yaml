@@ -1,0 +1,45 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Aqueous ammonia (ammonium hydroxide), 25 wt% NH3, by absorbing refrigerated liquid ammonia in
+# demineralised water, issue ChemE-as-Code/process-library#158. Values marked ASSUMED are
+# engineering choices of this concept study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+capacity:
+  basis: aqueous ammonia, 25.0 wt% NH3, from the storage tank T-101 to road tanker loading
+  product_t_per_d: 60                   # 2.5 t/h
+  product_kg_per_h: 2500                # 20 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Liquid ammonia, refrigerated
+    terminal: NH3
+    source_of_values: "ammonia-1's product, its stream S60: 240.15 K, 110 kPa(a), 99.981 mol% NH3 with 94 ppm CH4 and 94 ppm argon dissolved (D-003); flow solved for 20 kt/a"
+    composition_mol_percent: {ammonia: 99.9812, methane: 0.0094, argon: 0.0094}
+    conditions: {pressure_kPa_a: 110, temperature_K: 240.15}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "the site's demineralised water, ASSUMED (D-003): the whole make-up passes the vent scrubber; flow solved for 25.0 wt% NH3 in the product"
+    composition_wt_percent: {water: 100}
+    conditions: {pressure_kPa_a: 300, temperature_K: 298.15}   # ASSUMED site supply
+  - name: Ambient air into the storage tank
+    terminal: AIR
+    source_of_values: "the air T-101 draws in as it is emptied, 0.256 kg per t of product, from the phase equilibrium of its vapour (D-007)"
+products:
+  - name: Aqueous ammonia (ammonium hydroxide), 25.0 wt% NH3
+    terminal: AQ
+    purity: "25.0 wt% NH3 in demineralised water (D-002); no commercial specification was read: the metals and the carbonate a grade limits are not modelled"
+  - name: Scrubbed vent
+    terminal: VENT
+    use: "to atmosphere: the tank's breathing air with the feed's methane and argon, saturated with water, about 0.04 mg NH3 per t of product (D-007)"
+utilities:
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-004); the absorber cooler E-101 only"}
+  - {name: Electric power, use: "four pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED next to the ammonia plant or its refrigerated storage (ammonia-1), not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "Liquid ammonia is injected into a cooled circulating solution under 400 kPa(a) (US 4 752 452's mixing nozzle under pressure, with a circulation of 1 kg per kg of product added, ASSUMED); the solution stays subcooled, so all the ammonia dissolves and the absorber has no vent in normal operation (D-004)."
+  - "The phase equilibrium of ammonia-water is Tillner-Roth and Friend's equation of state (IAPWS G4-01) in teqp 0.23.2, checked against ICSC 0215 and a supplier's safety data sheet (D-005)."
+  - "The heat of solution is the NBS tables' (Wagman et al. 1982) at the product's 2.84 mol water per mol NH3, through a three-row fit; the feed's refrigeration takes up most of it (D-006)."
+  - "T-101 breathes out one volume of equilibrium vapour per volume of product and draws in air when emptied (no vapour return to it credited); the vapour is scrubbed with the whole make-up water in two theoretical stages (D-007)."
+  - "Pumps at 50 % wire-to-fluid efficiency, ASSUMED (D-008)."
