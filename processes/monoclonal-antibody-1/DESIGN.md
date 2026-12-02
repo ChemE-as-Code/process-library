@@ -190,9 +190,13 @@ and the production bioreactor, with only the two protein syntheses in the produc
   C5H7NO2; the "10 % biomass content" of SRC-1 is a packed-cell volume, and the 4.6 g/L of dry
   mass taken here is an ASSUMED equivalent of it.
 - **Air** at 0.01 vvm over the seed train and the culture, ASSUMED: 132 kg per batch, of which
-  3.1 kg of oxygen is consumed, an oxygen uptake of about 0.6 mmol/(L h), the low end of what
-  CHO cultures demand. Oxygen enrichment and carbon-dioxide stripping control, which every real
-  bioreactor needs, are not modelled. The vents SV101 and BV101 take every gas component out of
+  3.1 kg of oxygen is consumed. That is an oxygen uptake of about 0.58 mmol/(L h), which is not
+  merely the low end of the range but three to five times below a real high-titre CHO culture's;
+  it is the consequence of the under-specified medium (D-004), since the uptake here follows the
+  assumed conversions instead of a measured demand, and the off-gas carbon dioxide (4.3 kg per
+  batch) is low with it. A real plant also sizes its sparger and agitation from the uptake and
+  kLa, which core cannot model (L-1). Oxygen enrichment and carbon-dioxide stripping control,
+  which every real bioreactor needs, are not modelled. The vents SV101 and BV101 take every gas component out of
   the liquid; the off-gas carries no water vapour in this model (about 0.5 kg per batch if
   saturated, L-7).
 - **pH control** with 10.5 L of 1 M sodium hydroxide per batch, as much base as the lactate the
