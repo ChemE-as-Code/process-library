@@ -42,6 +42,12 @@
 # 4-aminophenol) are for another route (sulfided catalysts at 132 to 155 C and 1.4 to 3.4 MPa)
 # and are not bound either. The stoichiometric floor of the nitrobenzene, 1.128 kg/kg, is a
 # limit, not a range.
+#
+# Nitrobenzene (nitrobenzene-1, #578): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset's yields rest on the open patents' conversions and crude
+# compositions (US 7 763 759 B2, US 9 227 909 B2), which give no plant's benzene or nitric acid
+# use per kg; no other open figure was found. The stoichiometric floors (0.6345 kg benzene and
+# 0.5118 kg HNO3 per kg) are limits, not ranges.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -213,6 +219,14 @@ kpis:
     title: Ammonium sulfate liquor (mother liquor, wash and condensate) per kg of 4-aminophenol
     unit: kg/kg
     no_open_reference: "No open source with the liquor volume of 4-aminophenol manufacture found (searched 2026-11-19 as for pap-specific-nitrobenzene); the patents give laboratory charges (1700 g of water on 271 g of nitrobenzene, about 6.3 g per g, in US 3 383 416 A Example 1(A)), no plant figure."
+  nb-specific-benzene:
+    title: Benzene consumption per kg of nitrobenzene
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's benzene use per kg of nitrobenzene found (searched 2026-12-02: Google Patents US 4 091 042 A, US 5 313 009 A, US 7 763 759 B2, US 8 729 309 B2, US 9 227 909 B2, US 9 302 978 B1, US 12 180 135 B2 read; Wikipedia, Nitrobenzene; the LVOC BREF 2017 PDF could not be fetched in full). The patents give conversions and crude compositions, which the dataset uses, not plant consumptions; the stoichiometric floor is 0.6345 kg/kg."
+  nb-specific-nitric-acid:
+    title: Nitric acid (as HNO3) consumption per kg of nitrobenzene
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's nitric acid use per kg of nitrobenzene found (searched 2026-12-02 as for nb-specific-benzene). US 7 763 759 B2's 99.07-99.6 % conversion at the reactor outlet and its crude by-products are the dataset's own basis; the stoichiometric floor is 0.5118 kg HNO3/kg."
 
 datasets:
   - process: caprolactam-1
@@ -279,3 +293,9 @@ datasets:
     kpis:
       pap-specific-nitrobenzene: {expression: feed:NBF / product:PAPP, per: product:PAPP}
       pap-specific-wastewater: {expression: product:WW / product:PAPP, per: product:PAPP}
+  - process: nitrobenzene-1
+    dataset: nitrobenzene-by-adiabatic-mixed-acid-nitration-of-benzene-270-kt-a
+    conditions: {technology: "continuous adiabatic nitration in a pipe nitrator with mixed acid (3.2 wt% HNO3, 67.1 wt% H2SO4) from 60 wt% nitric acid, 6 % benzene excess, vacuum flash reconcentration of the acid, acid/alkaline/neutral washes, vacuum benzene stripping", basis: "concept balance, conversions and by-products after US 7 763 759 B2 and ASSUMED splits (DESIGN.md D-004 to D-008)"}
+    kpis:
+      nb-specific-benzene: {expression: feed:BZF / product:NBP, per: product:NBP}
+      nb-specific-nitric-acid: {expression: 0.6 * feed:NAF / product:NBP, per: product:NBP}
