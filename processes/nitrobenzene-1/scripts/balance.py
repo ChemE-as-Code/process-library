@@ -19,7 +19,7 @@ mixtures, the sulfuric acid included, at the mass-weighted sum (ideal mixing, AS
 vapours from the liquid at their temperature through the heat of vaporization at that
 temperature (thermo 0.6.1). The nitration releases -117 kJ/mol of nitrobenzene in mixed acid
 (SRC-5); the water flashed off the acid takes its heat of vaporization and its partial heat of
-desorption from the acid, HDES (ASSUMED); the nitric acid's water releases the same HDES when it
+desorption from the acid, HDES (Zeleznik 1991, SRC-15); the nitric acid's water releases the same HDES when it
 dilutes the circulating acid at the tee. Heats of dilution of the make-up acid, of the caustic
 and of the acids in the wash water, and the neutralisation of the nitrophenols are left out
 (each below about 25 kW, DESIGN.md D-009).
@@ -72,7 +72,11 @@ HVAP = {
 
 # design choices (DESIGN.md D-005 to D-009), ASSUMED unless the source says otherwise
 DH_NITRATION = -117000.0  # kJ/kmol of nitrobenzene formed, in mixed acid (SRC-5)
-HDES = 10000.0  # kJ/kmol: partial heat of desorption of water from about 70 wt% sulfuric acid
+# kJ/kmol: partial heat of desorption of water from the acid, the negative of water's relative
+# partial molar enthalpy in Zeleznik's Table 7 at 350 K (its highest temperature) relative to
+# pure water at 350 K: 10.2 kJ/mol at the spent acid's 68.6 wt% (x1 0.286) and 11.6 at the
+# circulating acid's 70.8 wt% (x1 0.308); the mean over the flash's concentration path (SRC-15)
+HDES = 10900.0
 T_FLASH = 373.15  # K, the reconcentrated acid and the flash vapour (D-005)
 T_COND = 313.15  # K, the flash condensate (D-005)
 T_CRUDE_COOLED = 323.15  # K, the crude to the acid wash (D-006)
@@ -83,7 +87,7 @@ T_PRODUCT = 313.15  # K, to storage (D-008)
 APPROACH_E104 = 30.0  # K, the bottoms leave E-104 this much above the column feed (D-009)
 REFLUX = 1.0  # C-101's reflux ratio on the decanted top product (D-008)
 RHO_ACID = 1615.0  # kg/m3 of about 70 wt% sulfuric acid (ASSUMED, D-009)
-DP_ACID = 600.0 - 8.0  # kPa, P-101 from the flash to the tee
+DP_ACID = 600.0 - 10.0  # kPa, P-101 from the flash to the tee
 ETA_PUMP = 0.70
 P2_KW = 75.0  # the flash concentrator's vacuum pump (non-condensables and leaks), ASSUMED
 P3_KW = 150.0  # C-101's vacuum pump, the wash, reflux, product and effluent pumps, ASSUMED

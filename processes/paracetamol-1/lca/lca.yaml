@@ -5,7 +5,7 @@
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the batch
 # plant with its amount per kg of dried paracetamol, from the flowsheet's year averages of the
 # recipe (D-003). Per batch: multiply by 2602.10 kg. Each exchange names the activity it should
-# connect to (`missing:`); the Atlas build links the acetic anhydride and the LP steam through
+# connect to (`missing:`); the Atlas build links the 4-aminophenol, the acetic anhydride and the LP steam through
 # lca/mappings.yaml, and water, electricity, cooling water, the wastewater and the sodium sulfite
 # through the shared lci/mappings.yaml; the rest is a gap, never zero, and no values from
 # licensed databases. The plant has no
@@ -19,8 +19,7 @@ goal: >-
   acetylation of 4-aminophenol with acetic anhydride in aqueous acetic acid at the concept
   stage: which raw materials, utilities and wastes the batch plant exchanges per kg of dried
   paracetamol, as the foreground for a later cradle-to-gate study. No impact results: the
-  4-aminophenol, the chilled water's refrigeration and the decolourising agents have no
-  background yet (D-012).
+  chilled water's refrigeration and the decolourising agents have no background yet (D-012).
 functional_unit: {product: APAP, amount: 1, unit: kg, source: "1 kg of dried paracetamol (99.8 wt%, crude, before a pharmacopoeial recrystallisation) at the plant gate to packing, stream S15 (D-002, D-012)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
 # being mapped free (the schema's gate-to-gate maps every feed free), as thionyl-chloride-1 does.
@@ -33,7 +32,7 @@ rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICE
 flows:
   # raw materials
   - key: feed:PAPF
-    missing: "not mapped yet (D-012); connect to: 4-aminophenol, technical grade, by the catalytic hydrogenation of nitrobenzene in sulfuric acid (SRC-2, background); no library process makes 4-aminophenol or nitrobenzene; proxy recorded in DESIGN.md D-012, not linked"
+    missing: "linked to processes/4-aminophenol-1 (lca/mappings.yaml): 4-aminophenol by the catalytic hydrogenation of nitrobenzene in sulfuric acid, its nitrobenzene from nitrobenzene-1 (D-012)"
     source: "flowsheet stream S2 (D-004)"
   - key: feed:AC2OF
     missing: "linked to processes/acetic-anhydride-1 (lca/mappings.yaml): acetic anhydride 99.5 wt% by the ketene route"

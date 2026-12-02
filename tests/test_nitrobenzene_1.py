@@ -130,7 +130,7 @@ def test_duty_table_matches_the_energy_streams(streams):
         assert f"| {sid} | {streams[sid]['duty']['value']:.1f} |" in design, sid
     q = {k: streams[k]["duty"]["value"] for k in ("Q1", "Q6")}
     product = streams["S32"]["flow"]["value"]
-    assert q["Q1"] / product == pytest.approx(0.150, abs=5e-4)
+    assert q["Q1"] / product == pytest.approx(0.152, abs=5e-4)
     assert q["Q6"] / product == pytest.approx(0.027, abs=5e-4)
 
 

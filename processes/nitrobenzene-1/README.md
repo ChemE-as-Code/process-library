@@ -14,8 +14,8 @@ A continuous plant for nitrobenzene by adiabatic mixed-acid nitration of benzene
 the open patents of US 4 091 042 A, US 5 313 009 A and the Bayer/Covestro family (US 7 763 759 B2
 and its successors): 60 wt% nitric acid is metered into circulating sulfuric acid, and benzene in
 6 % excess is dispersed into the mixed acid (3.2 wt% HNO3, 67.1 wt% H2SO4) in a pipe nitrator,
-C6H6 + HNO3 -> C6H5NO2 + H2O, which runs adiabatically from about 374 to 396 K. A separator
-divides the crude from the spent acid; the acid is heated and flashed at 8 kPa(a) back to its
+C6H6 + HNO3 -> C6H5NO2 + H2O, which runs adiabatically from about 374 to 397 K. A separator
+divides the crude from the spent acid; the acid is heated and flashed at 10 kPa(a) back to its
 strength and pumped round. The crude is washed with the flash condensate, with dilute caustic
 (which takes the nitrophenols to thermal pressure decomposition) and with demineralised water,
 and stripped of benzene and water under vacuum; the benzene is recycled. The plant makes the
@@ -33,14 +33,15 @@ Headline numbers and their caveats:
 - Per kg of nitrobenzene: 0.637 kg benzene, 0.859 kg nitric acid 60 wt% (0.516 kg HNO3),
   3.2 g sulfuric acid, 3.9 g caustic soda 50 wt%, 0.237 kg demineralised water; 0.585 kg acidic
   and neutral effluent, 0.154 kg alkaline wash water with 1.36 wt% nitrophenolates, 0.23 g of
-  off-gas; 0.150 kWh LP and 0.027 kWh MP steam, 0.398 kWh to cooling water, 0.009 kWh of
+  off-gas; 0.152 kWh LP and 0.027 kWh MP steam, 0.398 kWh to cooling water, 0.009 kWh of
   electricity.
 - The product holds 99.96 wt% nitrobenzene with 200 ppm dinitrobenzene, 100 ppm benzene and
   63 ppm water; 99.6 % of the benzene and 99.2 % of the nitric acid end in it.
 - The steam: the nitration's heat (-117 kJ/mol) does not quite evaporate the water the 60 wt%
   nitric acid brings, so 5.1 MW of LP steam heats the spent acid ahead of the flash (D-009).
-  The acid's heat capacity, heats of mixing and vapour pressure are ASSUMED or ideal: no open
-  table was read and no property package of core covers the acid (L-2).
+  The heat of desorption of water from the acid and the flash's pressure come from Zeleznik's
+  tables (J. Phys. Chem. Ref. Data 1991); the acid's heat capacity is ideal mixing, and no
+  property package of core covers the acid (L-2).
 - The washes' splits, the entrained acid and the wash water amounts are ASSUMED inside what the
   patents state (D-005 to D-007).
 - The runaway of the nitration, the nitrophenols in the alkaline wash water and its treatment
