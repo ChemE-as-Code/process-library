@@ -35,7 +35,8 @@ Headline numbers and their caveats:
   lower edge of US 10,301,243 B2's examples ("more than 91 %", "more than 93 %"); over the plant
   99.6 % of the phenol ends in the product (the patent: more than 99 %).
 - Bought steam and power, 1.57 MJ/kg, sit at the patent's Example 2 (about 1.6 MJ/kg); its
-  Example 1 reaches 0.7 MJ/kg with more heat recovery. The columns are component splits with
+  Example 1 (0.7 MJ/kg) has the same energy consumers with fresh catalyst, so a higher
+  cyclohexanone/cyclohexanol ratio; this plant's ratio is Example 2's. The columns are component splits with
   ASSUMED reflux ratios: no property package of core covers these liquids or the
   phenol-cyclohexanone azeotrope, so every duty but the reactors' comes from `scripts/balance.py`
   (L-1, L-2).

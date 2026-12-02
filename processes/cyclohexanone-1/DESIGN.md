@@ -1,7 +1,7 @@
 # Design decisions
 
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
-Cyclohexanone for caprolactam, issue ChemE-as-Code/process-library#576, coverage rank 140
+Cyclohexanone for caprolactam, issue ChemE-as-Code/process-library#576, coverage rank 141
 (`cyclohexanone`, provisional). Concept stage: design basis, balanced BFD/PFD with three
 recycles and three design specifications, the reactors' duties from formation enthalpies, the
 other duties from a balance script, a preliminary gate-to-gate LCI. Out of scope here: P&IDs,
@@ -20,7 +20,7 @@ queried).
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | US 10,301,243 B2, J.T. Tinge, C. Daguenet, I. Verschuren, W.R.M. Martens, R.W.T.M. Brands, R.J. de Korte (Cap III BV), priority EP 14192423.3, 2014-11-10: Process for the production of cyclohexanone from phenol, https://patents.google.com/patent/US10301243B2/en | description and claims: section I phenol hydrogenation (vapour phase preferred; 1 wt% Pd on alumina with 1 wt% Na as NaHCO3; shell-and-tube reactor, catalyst in the tubes, boiler feed water evaporated on the shell; cyclohexanone/phenol 0.02 to 0.10 and cyclohexanol/phenol 0.001 to 0.10 at the reactor inlet; water about 1 wt% of the fresh phenol); section II distillation (lights column below 0.2 MPa with hydrogen off-gas, aqueous phase and organic lights; cyclohexanone column below 0.1 MPa, product above 99 wt%; cyclohexanol column, overhead above 85 wt% cyclohexanol to the dehydrogenation; phenol/heavies columns, phenol back to the hydrogenation; product at least 99.5 wt%, cyclohexanol below 5000 ppm); section III dehydrogenation (gas phase above 200 C, Cu/Zn catalysts, shell-and-tube, steam or thermal oil; hydrogen back to section I, another user or fuel); Examples 1 and 2 (about 12.5 t/h; fresh hydrogen 94 vol% H2, 6 vol% N2; per-pass phenol conversion above 91 %, per-pass selectivity above 93 %, more than 99 % of the fresh phenol to cyclohexanone; more than 80 % of the reaction heat as steam; product with about 500 ppm cyclohexanol, about 99.95 wt%; net energy about 0.7 and 1.6 MJ/kg, net steam about 0.3 and 0.7 kg/kg); prior art cited (Dimian and Bildea, not read): about 3.4 MJ/kg; claims 1, 9, 12, 13 | read (Google Patents); patent, facts only. The examples' temperatures and pressures are not in the text read | D-001, D-003 to D-007, D-009, benchmarks |
+| SRC-1 | US 10,301,243 B2, J.T. Tinge, C. Daguenet, I. Verschuren, W.R.M. Martens, R.W.T.M. Brands, R.J. de Korte (Cap III BV), priority EP 14192423.3, 2014-11-10: Process for the production of cyclohexanone from phenol, https://patents.google.com/patent/US10301243B2/en | description and claims: section I phenol hydrogenation (vapour phase preferred; 1 wt% Pd on alumina with 1 wt% Na as NaHCO3; shell-and-tube reactor, catalyst in the tubes, boiler feed water evaporated on the shell; cyclohexanone/phenol 0.02 to 0.10 and cyclohexanol/phenol 0.001 to 0.10 at the reactor inlet; water about 1 wt% of the fresh phenol); section II distillation (lights column below 0.2 MPa with hydrogen off-gas, aqueous phase and organic lights; cyclohexanone column below 0.1 MPa, product above 99 wt%; cyclohexanol column, overhead above 85 wt% cyclohexanol to the dehydrogenation; phenol/heavies columns, phenol back to the hydrogenation; product at least 99.5 wt%, cyclohexanol below 5000 ppm); section III dehydrogenation (gas phase above 200 C, Cu/Zn catalysts, shell-and-tube, steam or thermal oil; hydrogen back to section I, another user or fuel); Examples 1 and 2 (about 12.5 t/h; fresh hydrogen 94 vol% H2, 6 vol% N2; per-pass phenol conversion above 91 %, per-pass selectivity above 93 %, more than 99 % of the fresh phenol to cyclohexanone; more than 80 % of the reaction heat as steam; product with about 500 ppm cyclohexanol, about 99.95 wt%; net energy about 0.7 and 1.6 MJ/kg, net steam about 0.3 and 0.7 kg/kg); prior art cited (Dimian and Bildea, not read): about 3.4 MJ/kg; claims 1, 8 (net energy below 3 MJ/kg), 9, 12, 13 | read (Google Patents); patent, facts only. The examples' temperatures and pressures are not in the text read | D-001, D-003 to D-007, D-009, benchmarks |
 | SRC-2 | US 5,395,976 A, J. Scharschmidt, C. Mendoza-Frohn, H.-J. Buysch, R. Klotzbücher (Bayer AG), priority DE 4242947, 1992-12-18: Process for the preparation of a mixture of cyclohexanone and cyclohexanol, https://patents.google.com/patent/US5395976A/en | gas-phase hydrogenation over Pd: 150 to 250 C, 0.8 to 8 bar (preferably 1 to 5), 3 to 30 mol H2 per mol phenol (preferably 3.5 to 10); examples at 150 C, 4 to 4.5 mol/mol, 0.7 to 1.0 g phenol per ml catalyst and hour, complete or 95 to 99.9 % conversion, 99.7 to 99.98 % selectivity to cyclohexanone plus cyclohexanol, ketone/alcohol ratios from 1.3 to 47 depending on the catalyst's activation; catalyst regenerated after about 6000 h; feed impurities (N, S, Hg, CO) below 10 ppm | read (Google Patents); patent, facts only | D-004, D-011 |
 | SRC-3 | US 3,305,586 A, B. Phielix (Stamicarbon), priority NL 239268, 1959-05-15: Process for preparing cyclohexanone, https://patents.google.com/patent/US3305586A/en | gas-phase hydrogenation of phenol over 0.1 to 0.8 wt% Pd on alumina, 75 to 250 C (claim 8: 130 to 155 C), 1 to 5 atm, 3:1 to 25:1 hydrogen; the older route hydrogenated phenol to cyclohexanol and dehydrogenated it; Example 1, a continuous plant: 1895 kg/h cyclohexanone, 83 kg/h cyclohexanol, 100 kg/h phenol and about 2 kg/h high boilers (mainly cyclohexylcyclohexanone), more than five months without catalyst replenishment | read (Google Patents; some example temperatures garbled in the machine text); patent, facts only | D-001, D-004, D-011 |
 | SRC-4 | US 4,670,605 A, H.-M. Chiu, M.-H. Rei (Industrial Technology Research Institute), filed 1985-05-31: Process and catalyst for the conversion of cyclohexanol to cyclohexanone, https://patents.google.com/patent/US4670605A/en | CuO/ZnO promoted with 0.1 to 5 wt% alkali (sodium carbonate), 200 to 320 C (preferably 220 to 260), WHSV 0.1 to 3.0 (preferably 0.5 to 1.5); selectivity 97 to 99 % at 50 to 60 % conversion; Example 5: 58 % conversion, 100 % selectivity, 390 ppm phenol at 235 C and WHSV 0.6; Example 9: pilot plant, 103 tubes, 240 C, 1.7 kg/cm2 abs; Example 10: 51 to 68 % conversion, 96 to 98 % selectivity; tube-and-shell reactor | read (Google Patents); patent, facts only | D-007 |
@@ -115,7 +115,10 @@ phenol (2 C6H5OH + 5 H2 -> C12H20O + H2O), the net of the ketone's condensation 
 hydrogenation, with Joback data (SRC-8, ASSUMED).
 Results: the inlet holds 0.0225 mol cyclohexanone and 0.0056 mol cyclohexanol per mol phenol,
 inside SRC-1's claimed 0.02 to 0.10 and 0.001 to 0.10 (its examples about 0.04 and 0.005 to
-0.024). Over the plant 99.6 % of the phenol ends in the product (SRC-1: more than 99 %).
+0.024). Over the plant 99.6 % of the phenol ends in the product (SRC-1: more than 99 %). This is
+at the optimistic end: the lights (benzene, cyclohexane; O-5) and the dehydrogenation's 1 to 4 %
+by-products (SRC-4, D-007) are not modelled, and would put the yield at about 99.3 to 99.5 %
+(phenol about 0.964 to 0.966 kg/kg, still inside SRC-1's bound).
 Duty: 4221.8 kW raised as 650 kPa(a) steam (SRC-5), core's conversion-step duty on the elements
 basis from the ideal-gas data; the heats these give, -129.7 and -189.8 kJ/mol (SRC-8), are not
 checked against a measured value (none read). The catalyst volume is not sized: SRC-2's loading
@@ -204,7 +207,11 @@ and C-204 (bottoms about 450 K) take HP steam at 4000 kPa(a) (ASSUMED level, 10 
 Results per kg of cyclohexanone: heat demand 0.790 kWh (2.84 MJ), of which R-101 covers 0.376
 kWh; imported LP steam 0.348 kWh, HP steam 0.066 kWh, electricity 0.022 kWh, cooling 0.781 kWh.
 Bought steam and power, 0.436 kWh/kg (1.57 MJ/kg), lie at SRC-1's Example 2 (about 1.6 MJ/kg) and
-inside its claim (below 3 MJ/kg); SRC-1's Example 1 reaches 0.7 MJ/kg with more heat recovery.
+inside its claim 8 (below 3 MJ/kg). SRC-1's two examples have the same energy consumers and
+producers and differ by catalyst age: Example 1 (about 1 week, cyclohexanone/cyclohexanol above
+100 in the reactor effluent) 0.7 MJ/kg, Example 2 (about 9 months, about 12) 1.6 MJ/kg; this
+plant's effluent ratio, 13.7, is Example 2's state. SRC-1 counts steam only (every consumer and
+producer there is a steam consumer or producer): the bought steam alone is 1.49 MJ/kg.
 Not modelled: a feed/effluent exchanger on R-101 and the use of E-102's and the condensers' heat
 (O-4).
 
@@ -279,7 +286,7 @@ same change). adipic-acid-1 is not linked (D-001: it buys cyclohexane).
 | O-1 | VLE of phenol/cyclohexanone/cyclohexanol/water (UNIFAC or measured), column stages and reflux | the columns' splits and duties, the phenol recycle's cyclohexanone |
 | O-2 | the examples' temperatures, pressures and hydrogen ratio of SRC-1, a kinetic model of the hydrogenation | the per-pass figures, R-101's size and its runaway screening |
 | O-3 | catalyst life, palladium loss and regeneration (SRC-2's air/hydrogen treatment) | the LCI's catalyst input |
-| O-4 | heat integration: a feed/effluent exchanger on R-101, E-102's heat to the lights column | steam import (SRC-1's Example 1 reaches 0.7 MJ/kg) |
+| O-4 | heat integration: a feed/effluent exchanger on R-101, E-102's heat to the lights column | steam import (SRC-1's plant integrates its heat; its examples, 0.7 and 1.6 MJ/kg, differ by catalyst age) |
 | O-5 | lights (benzene, cyclohexane) and heavies beyond the 0.1 %, their fate | effluent, residue, product quality |
 | O-6 | hazards: shell-side level and temperature trips, relief, hydrogen and vacuum-air ingress, phenol exposure | HAZOP at basic engineering (D-008) |
 | O-7 | the cyclohexane-oxidation route as a second entry (with benzene hydrogenation from btx-1) | adipic-acid-1's cyclohexane gap, a KA-oil producer |
