@@ -1,0 +1,41 @@
+# Reactions of phthalimide-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+#
+# Imidation of molten phthalic anhydride with gaseous ammonia, continuous, in an ejector and a
+# heated tube (BASF, US 4,419,519, SRC-1): C8H4O3 + NH3 -> C8H5NO2 + H2O. The patent reports
+# that 50 to 80 wt% of the anhydride reacts in the ejector already and the rest in the tube; the
+# model lumps both into R101 (D-004). Model basis: a conversion, not kinetics (no open rate law
+# was found). The conversion is the patent's Example 2 (the 100 mm packed tube), computed by us
+# from its masses: 715 parts/h of anhydride and 82.5 of ammonia give 567 parts/h of melt and 142
+# of phthalimide recovered from the off-gas, both 99.8 % phthalimide (0.2 % anhydride):
+#   anhydride fed 715 / 148.117 = 4.82726 kmol; phthalimide (709 x 0.998) / 147.133 = 4.80913 kmol
+#   conversion of the anhydride = 4.80913 / 4.82726 = 0.99624
+# (Example 1, the 25 mm empty tube, gives 0.9901 on the same basis; D-004 says why Example 2.)
+#
+# Heat of reaction (scripts/balance.py's enthalpy table, DESIGN.md D-008), at 533.15 K on the
+# phases in the tube: anhydride liquid and ammonia gas to phthalimide liquid and water vapour,
+# ammonia and water as ideal gas:
+#   H(PI, l) + H(H2O, ig) - H(PA, l) - H(NH3, ig) = -240 610.7 - 233 716.6 + 383 405.7 + 36 347.8
+#                                                  = -54 574 kJ/kmol
+# with phthalimide from its crystal (dHf -318.0 kJ/mol, Ribeiro da Silva et al. 2006), solid heat
+# capacity (thermo LASTOVKA_S), fusion at 511.15 K (28.6 kJ/mol, Cantor 1978 via NIST WebBook) and
+# liquid heat capacity (thermo DADGOSTAR_SHAW); the anhydride from its gas (dHf -371.4 kJ/mol, CRC
+# via chemicals) less its heat of vaporization (thermo DIPPR_PERRY_8E); ammonia and water from
+# ATcT gas values and CoolProp 8.0.0's reference equations of state. The patent says only that
+# the reaction is exothermic (no value). At 298.15 K with both organics solid and the water
+# liquid the same data give -98.2 kJ/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: IMID
+    title: Imidation of phthalic anhydride with ammonia to phthalimide
+    equation: C8H4O3 + NH3 -> C8H5NO2 + H2O
+    stoichiometry: {PA: -1, NH3: -1, PI: 1, H2O: 1}
+    phase: mixed
+    reversible: false
+    conversion: {key: PA, value: 0.99624, provenance: given, source: "US 4,419,519 (SRC-1), Example 2: 4.80913 kmol of phthalimide (709 parts/h at 99.8 %) per 4.82726 kmol of anhydride fed (715 parts/h), computed by us (header, D-004)"}
+    heat_of_reaction:
+      value: -54574
+      temperature: 533.15
+      provenance: given
+      source: "scripts/balance.py enthalpy table (header): anhydride and phthalimide liquid, ammonia and water ideal gas, at 533.15 K; from the formation enthalpies of Ribeiro da Silva et al. 2006 (phthalimide crystal), the CRC (anhydride gas) and ATcT (ammonia, water) with thermo 0.6.1 heat capacities and heats of vaporization and NIST WebBook's fusion enthalpy (D-008)"
+    sources: ["US 4,419,519 (BASF AG, 1983) Continuous preparation of phthalimide: description and Examples 1 and 2", "US 4,001,273 (BASF AG, 1977) Continuous manufacture of phthalimide: the countercurrent column variant (route context)"]
