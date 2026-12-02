@@ -1,0 +1,23 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering); materials named are usual choices for hot amines and caustic, to be
+# confirmed. All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: Reactor, service: "Hydrogenation reactor: vertical gas-lift slurry reactor with an internal ejector, Raney nickel suspended in the HMDA-water-NaOH medium, gas-liquid separation and clarified-liquid draw at the top",
+     notes: "353 K, 2500 kPa(a) (D-004); after US 3 821 305 A's vertical tubular vessel with an internal ejector stirred by the hydrogen and US 9 446 373 B2's gas-lift reactor. Liquid hold-up about 17 m3 for an ASSUMED residence time of about 1 h (13.2 t/h of crude, about 800 kg/m3, ASSUMED), with about 2 t of Raney nickel at 12 parts per 100 parts of liquid (US 3 821 305 A Example 1); 7.74 MW of reaction heat to cooling water through internal coils or an external loop cooler (Q1, D-008). Carbon steel or stainless steel for caustic amines, to be confirmed."}
+  - {tag: K-101, type: Compressor, service: "Recycle-gas circulator: the reactor's gas back to its gas distributor",
+     notes: "735 kg/h of 95 mol% hydrogen from 2450 to 2600 kPa(a), 16 kW (P1, scripts/balance.py, isentropic efficiency 0.70 ASSUMED); the purge X101 upstream of it (D-006)."}
+  - {tag: V-102, type: Vessel, service: "Let-down flash drum: the crude from 2500 to 150 kPa(a), dissolved hydrogen and most of the ammonia to the off-gas header",
+     notes: "353 K; 6.7 kg/h of gas (S12) with the purge to the thermal oxidiser (D-006)."}
+  - {tag: V-103, type: Vessel, service: "Catalyst withdrawal and washing (counter-current wash column) and caustic decanter: the alkaline aqueous phase off to the effluent",
+     notes: "After US 9 446 373 B2: the catalyst drawn from R-101 is washed with water and returned, the wash water mixed with crude HMDA separates the alkali into an aqueous phase (161 kg/h, S15, D-005); the spent catalyst leaves here for nickel recovery (D-010)."}
+  - {tag: C-201, type: Column, service: "Dewatering column: water, ammonia and part of the hexamethyleneimine overhead at 30 kPa(a)",
+     notes: "Reboiler 1.04 MW on MP steam (Q2), condenser 0.39 MW (Q3), reflux 0.5 ASSUMED; bottoms 435 K at 35 kPa(a) (D-007, D-008)."}
+  - {tag: C-202, type: Column, service: "Lights column: hexamethyleneimine and 1,2-diaminocyclohexane overhead at 10 kPa(a), vacuum",
+     notes: "The close-boiling DCH/HMDA split (relative volatility 1.43 ASSUMED): reflux ratio about 390 on a 82 kg/h lights cut, 1.2 times Underwood's minimum; reboiler 5.1 MW on MP steam (Q4), condenser 5.3 MW (Q5) on tempered water above DCH's melting point (327 K); minimum stages by Fenske about 24, so of the order of 50-60 theoretical stages, structured packing for a low pressure drop (D-007, D-008)."}
+  - {tag: C-203, type: Column, service: "HMDA column: HMDA overhead at 10 kPa(a), triamine, aminocapronitrile and caustic at the bottom, with a residue evaporator",
+     notes: "Top 10 kPa(a), bottom 443 K (US 8 436 212 B2: 10-300 mbar top, 120-170 C bottom, 10-50 theoretical plates); reflux 0.98 (1.2 times the minimum), reboiler 3.28 MW on MP steam (Q6), condenser 3.37 MW (Q7) on tempered water above HMDA's melting point (314 K) (D-007, D-008)."}
+  - {tag: E-201, type: HeatExchanger, service: "Product cooler: HMDA from 398 K to 333 K, molten to storage",
+     notes: "0.51 MW (Q8) on tempered water (ASSUMED above 314 K so that the HMDA does not freeze on the tubes), D-008."}

@@ -267,8 +267,9 @@ to `asu-1`, the hot oil as heat from natural gas (as polystyrene-1) and the LP s
 The library's shared lci/mappings.yaml links the water (market for water, deionised, with
 demineralised-water-1 as the Atlas producer), the power (medium-voltage electricity), the
 cooling water (utility-cooling-tower) and the condensate (utility-wwtp) in the Atlas build. Gaps
-of the Atlas build (`build_lci.py --strict`): the diamine (no library producer: an adiponitrile
-hydrogenation entry is the next step of the chain) and the nitrogen's disposal with the vents.
+of the Atlas build (`build_lci.py --strict`): the nitrogen's disposal with the vents. The diamine
+was a gap until `hexamethylenediamine-1` (adiponitrile hydrogenation, #577) gave it a library
+producer: lca/mappings.yaml links feed:HMDAF to that entry's molten HMDA (2026-12-02).
 The screening LCA of core (lca/gaps.csv, with the packaged factors only) has no factor for most
 of these exchanges and lists them as missing there. ISIC 2013. No rinses: the autoclave is not washed between batches of one grade (D-013).
 
@@ -326,4 +327,4 @@ screening of the semi-batch and the conversion step; LCA with consumables per ba
   temperature or a stopped agitator, with their cause-and-effect entries (D-011).
 - Heat recovery from the condenser E-201; the pellets' drying under nitrogen and the quench
   water loop.
-- A library producer of hexamethylenediamine (adiponitrile hydrogenation).
+- A library producer of hexamethylenediamine (adiponitrile hydrogenation): done, hexamethylenediamine-1 (#577); its adiponitrile is still bought in.

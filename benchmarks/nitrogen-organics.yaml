@@ -42,10 +42,36 @@
 # 4-aminophenol) are for another route (sulfided catalysts at 132 to 155 C and 1.4 to 3.4 MPa)
 # and are not bound either. The stoichiometric floor of the nitrobenzene, 1.128 kg/kg, is a
 # limit, not a range.
+#
+# Hexamethylenediamine (hexamethylenediamine-1, #577): benchmarks must be independent of the
+# dataset (docs/benchmarks.md). The dataset takes its HMDA yield (99.2 %) from US 3 821 305 A
+# Example 1, so that patent is not bound. The adiponitrile KPI is bound to the continuous
+# fixed-bed yields of US 3 758 584 A (98.1 to 99.0 % over iron oxide with ammonia at about
+# 330 atm): another route, and a reactor yield, not a plant's net use with its distillation
+# losses; the stoichiometric floor is 0.931 kg/kg. No open source gives a plant's hydrogen use.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
 kpis:
+  hmda-specific-adiponitrile:
+    title: Adiponitrile consumption per kg of hexamethylenediamine
+    unit: kg/kg
+    references:
+      - id: us3758584-continuous-yield
+        range: [0.940, 0.949]
+        basis: unallocated
+        note: "Converted from the patent's continuous HMDA yields on adiponitrile, 98.1 to 99.0 % (Examples 1 to 3): 108.144 / 116.208 / yield kg/kg. A reactor yield (hydrogenation only), not a plant's net use, and the high-pressure iron route, not the dataset's Raney nickel route."
+        conditions: {technology: "continuous fixed-bed hydrogenation of adiponitrile over activated iron oxide with ammonia, about 4800 psig, US patent examples", year: 1973}
+        source:
+          citation: "US 3 758 584 A, Bivens, Patton, Thomas (E. I. du Pont de Nemours), Hydrogenation of adiponitrile, priority 1970-12-23"
+          url: https://patents.google.com/patent/US3758584A/en
+          locator: "Examples 1 to 3"
+          kind: other
+          accessed: "2026-12-02"
+  hmda-specific-hydrogen:
+    title: Hydrogen consumption (fresh, with the purge) per kg of hexamethylenediamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of HMDA found (searched 2026-12-02: Google Patents US 3 821 305 A, US 9 446 373 B2, US 3 758 584 A, US 12 415 775 read; Wikipedia, Hexamethylenediamine). The patents give yields on adiponitrile, not the hydrogen fed or vented. The stoichiometric floor is 4 x 2.016 / 116.208 = 0.0694 kg/kg."
   mdi-specific-phosgene:
     title: Phosgene consumption per kg of MDI (crude, monomeric and polymeric together)
     unit: kg/kg
@@ -279,3 +305,9 @@ datasets:
     kpis:
       pap-specific-nitrobenzene: {expression: feed:NBF / product:PAPP, per: product:PAPP}
       pap-specific-wastewater: {expression: product:WW / product:PAPP, per: product:PAPP}
+  - process: hexamethylenediamine-1
+    dataset: hexamethylenediamine-by-low-pressure-hydrogenation-of-adiponitrile-over-raney-nickel-100-kt-a
+    conditions: {technology: "liquid-phase hydrogenation of adiponitrile over Raney nickel in HMDA-water-NaOH at 353 K and 2500 kPa(a), recycle hydrogen with purge, vacuum distillation", basis: "concept balance, the yield of US 3 821 305 A and ASSUMED splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      hmda-specific-adiponitrile: {expression: feed:ADNF / product:HMDAP, per: product:HMDAP, reference: us3758584-continuous-yield}
+      hmda-specific-hydrogen: {expression: feed:H2F / product:HMDAP, per: product:HMDAP}

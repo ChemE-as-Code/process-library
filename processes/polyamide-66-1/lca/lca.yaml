@@ -6,10 +6,10 @@
 # plant with its amount per kg of polyamide 66 pellets, from the flowsheet's year averages of the
 # recipe (D-003). The adipic acid is linked to its library producer (adipic-acid-1), the hot oil
 # counted as heat from natural gas, the LP steam as heat, the nitrogen linked to asu-1
-# (lca/mappings.yaml); the water, power, cooling water and condensate are linked by the shared
-# lci/mappings.yaml in the library's Atlas build; the diamine, which no library entry makes yet,
-# and the nitrogen's disposal stay gaps there (`missing:` with the activity to connect to): a
-# gap, never zero, and no values from licensed databases.
+# (lca/mappings.yaml), and the diamine to hexamethylenediamine-1 (#577); the water, power, cooling
+# water and condensate are linked by the shared lci/mappings.yaml in the library's Atlas build; the
+# nitrogen's disposal stays a gap there (`missing:` with the activity to connect to): a gap, never
+# zero, and no values from licensed databases.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -18,8 +18,8 @@ goal: >-
   to a 52 wt% salt solution, concentrated, polycondensed to 548 K with the steam bled off,
   finished, extruded and pelletised) at the concept stage: which raw materials, utilities and
   wastes the batch plant exchanges per kg of polyamide 66, as the foreground of a cradle-to-gate
-  study and the first library consumer of adipic acid as a polymer. The diamine and the
-  nitrogen's disposal are not mapped yet (D-012).
+  study and the first library consumer of adipic acid as a polymer. The nitrogen's disposal
+  is not mapped yet (D-012).
 functional_unit: {product: PA66, amount: 1, unit: kg, source: "1 kg of polyamide 66 pellets (modelled 99.22 wt% polymer, 0.58 wt% unlinked ends, 0.2 wt% water) at the plant gate to the silos, stream S11 (D-002, D-007, D-012)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
 # being mapped free (the schema's gate-to-gate maps every feed free), as oxalyl-chloride-1 does.
@@ -36,7 +36,7 @@ flows:
     missing: "linked to processes/adipic-acid-1 (lca/mappings.yaml): adipic acid from cyclohexane via KA oil and nitric acid oxidation, with catalytic N2O decomposition"
     source: "flowsheet stream S1 (D-004)"
   - key: feed:HMDAF
-    missing: "not mapped yet (D-012): no library entry makes hexamethylenediamine; connect to: hexamethylenediamine from the hydrogenation of adiponitrile (e.g. a future library entry), per kg"
+    missing: "linked to processes/hexamethylenediamine-1 (lca/mappings.yaml): hexamethylenediamine by low-pressure hydrogenation of adiponitrile over Raney nickel"
     source: "flowsheet stream S4 (D-004)"
   - key: feed:DW
     missing: "background: demineralised water from the site water treatment, per kg; the shared entry `water` links it in the library's Atlas build (market for water, deionised, with processes/demineralised-water-1 as the Atlas producer) (D-012)"
