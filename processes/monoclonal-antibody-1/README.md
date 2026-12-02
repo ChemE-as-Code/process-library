@@ -35,7 +35,11 @@ the entry has not been reviewed by a bioprocess engineer yet.
   chromatography buffers and 502 L of formulation buffer per batch.
 - **3082 kg of water for injection per kg of antibody**, 2615 kg of it as chromatography
   buffers. 19.6 kg of sucrose, 14.2 kg of sodium chloride and 7.3 kg of medium powder go in per
-  kg of antibody, and 3093 kg of dilute salt solution comes out as wastewater.
+  kg of antibody, and 3093 kg of dilute salt solution comes out as wastewater. The medium figure
+  is a **lower bound**: its 29.9 g per litre of culture is taken from a source running at a
+  third of this titre and cannot really support 6.6 g/L, so the medium, the glucose, the oxygen
+  uptake and the off-gas carbon dioxide of this entry are all on the low side (DESIGN.md D-004,
+  D-005).
 - **Energy is not where the burden is.** The process drives take 248 kWh per kg of antibody and
   the medium's warming 4.9 kWh; the classified rooms' air handling and the generation of the
   water for injection, both outside this battery limit, are larger in published assessments and

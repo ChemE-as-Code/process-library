@@ -120,6 +120,18 @@ year averages and the recipe agree (no `cheme.recipe-basis` finding).
 One batch takes 760 h (31.7 d) from the seed train's start to the filled drug substance, which
 is SRC-1's 31 d total batch time; `cheme process recipe` reports 900 h because it counts the
 production bioreactor's changeover and stand-by after the harvest as part of the same batch.
+SRC-1 states that batch time twice and not alike: 31 d in its Table 1 and 29 d in its text,
+against the same 15 d seed train, 14 d culture and 2 d downstream, which sum to 31. This entry
+follows Table 1; the difference is the source's, not a reading error, and issue #572 recorded it
+when the sources were first read.
+
+**The cycle and the source's words.** SRC-1 also describes the staggering as giving "a harvest
+every second day", which four 14 d cultures cannot sustain on their own (four reactors on a 14 d
+culture harvest about every 3.5 d, and on SRC-1's own 15 batches per reactor and year about
+every 6 d). This entry takes the campaign table instead (60 batches in 335 operating days, one
+every 134 h), because the plant's output, the batch size, the flowsheet's year averages and the
+LCI per kg must all share one basis; the quoted phrase describes how closely the harvests follow
+one another inside a group of four, not the year's plan.
 
 The inoculum is 10 vol% of the production volume (50 L), ASSUMED.
 
@@ -133,6 +145,17 @@ The inoculum is 10 vol% of the production volume (50 L), ASSUMED.
   glucose, 40 wt% amino acids and peptides (the lump AAM), 12 wt% glutamine, 13 wt% salts,
   vitamins and trace elements (the spectator lump SALT). The split carries the culture's
   stoichiometry (D-005) and nothing else; it is the entry's weakest input and an open one.
+- **The medium charge is a lower bound, not a consumption.** SRC-2 measures its 29.9 g/L on a
+  process that reaches about 2 g/L, and a culture that reaches 6.6 g/L cannot run on it. With
+  the split above it would mean 59 % of all the amino acids fed ending up in secreted protein
+  (6.6 g/L of antibody and 0.5 g/L of host-cell protein out of 11.96 g/L), with nothing left for
+  biomass protein, maintenance or catabolism, and 10.5 g/L of glucose supporting 4.6 g/L of dry
+  cell mass; a real high-titre fed batch feeds several times that, mostly through the feed
+  medium. So the medium powder (7.30 kg per kg of antibody), the glucose, the oxygen uptake
+  (D-005) and the off-gas carbon dioxide of this entry are all low, and the wastewater's organic
+  load with them. The balance closes on what is fed; the feed itself is under-specified. A
+  measured medium consumption per gram of antibody is the one open input that would raise all
+  four together (D-012, benchmarks/biopharmaceuticals.yaml).
 - **Water for injection**: 490 L for the medium, 10.5 L for the base, 5305 L for the process
   buffer and 502 L for the formulation buffer, 6308 kg per batch and 3082 kg per kg of antibody.
   It is generated outside the battery limit (D-009, D-012).
@@ -212,7 +235,14 @@ annual rate, so no feed is solved for a target.
   re-equilibration, 2 of 0.1 M sodium hydroxide for regeneration and 5 of 0.6 wt% acetic acid
   for elution (the 14 + 5 of SRC-2, split by us), 3800 L per batch. The product leaves in 2 of
   the 5 elution volumes (SRC-2), 400 L, at 90 % (SRC-2). ASSUMED: 1 % of the host-cell protein
-  lump stays with the product (a 2-log clearance) and 2 % of the phosphate and sodium chloride.
+  lump stays with the product (a 2-log clearance, which is conservative: 2.5 to 3.5 log is usual
+  for this step, so the 22 ppm of host-cell protein the entry ends with is if anything
+  pessimistic) and 2 % of the phosphate and sodium chloride.
+  **The loading is aggressive.** 2884 g against the 3000 g the four cycles can bind is 96 % of
+  the dynamic binding capacity, where a plant loads about 70 to 80 % of it to keep breakthrough
+  off the product. A fifth cycle (3750 g of capacity, 77 % loaded) or a 65 L column would be the
+  real answer; both add buffer volume, which is this process's dominant flow, so the decision
+  belongs with the resin capacity above.
   **Sensitivity**: a modern 50 g/L resin at the same four cycles would need a 15 L column and
   about 1140 L of buffer, a quarter of this step's, and would cut the plant's water by about a
   half. Not taken (D-001), and the number to challenge first in a review.
@@ -305,7 +335,8 @@ which is not a runaway scenario. What matters instead:
   A bag failure is a spill of 500 L of broth into a clean room: a containment and cleanup case,
   not a toxic one.
 - **Contamination.** The real hazard to the product is a contaminated or mycoplasma-positive
-  culture, lost after 29 days of occupancy. The answers are sterile boundaries, single-use
+  culture, lost after the 29 to 31 days of occupancy the source states (D-003). The answers are
+  sterile boundaries, single-use
   assemblies with integrity tests, filter integrity testing and the seed train's release
   testing; none of them is in this concept.
 - **Sodium hydroxide** (0.1 M to 32 wt% as delivered) and **acetic acid** (glacial as delivered)
@@ -398,7 +429,8 @@ with changeovers and cleaning validation between them; that is out of scope here
 
 ## Open inputs
 
-A measured medium consumption and composition per gram of antibody; open per-batch masses of the
+A measured medium consumption and composition per gram of antibody, which also sets the glucose,
+the oxygen uptake and the off-gas carbon dioxide (D-004, D-005); open per-batch masses of the
 single-use assemblies, filters and chromatography media; the energy of the clean rooms, the
 water-for-injection plant and the clean steam; a modern Protein A binding capacity from an open
 source (D-007); per-step host-cell-protein and virus clearances; the inactivation duty of the

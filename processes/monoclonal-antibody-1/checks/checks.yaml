@@ -41,6 +41,8 @@ checks:
     rules: [cheme.process-refine-pending, cheme.process-balance*,
             cheme.process-component-balance*, cheme.process-calculated-stale,
             cheme.generated-*]
+    accept:
+      - {id: "process/flowsheet.yaml#process-component-balance-not-evaluable:*", reason: "D-004, D-005 and limit L-5: the antibody, the host-cell protein, the medium's amino acids and its salts are lumps without a formula, so a component balance over them is not evaluable; every mass balance closes and the two protein syntheses conserve mass by construction. A formula would be invented data"}
   - id: process-links
     title: Every process link resolves against the lists and sheets
     stage: basic
