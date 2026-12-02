@@ -1,88 +1,89 @@
 # Ethanolamines (MEA, DEA, TEA)
 
-<p align="center">
-  <a href="https://cheme-as-code.org"><img src="https://img.shields.io/badge/built_with-ChemE--as--Code-0b7285" alt="Built with ChemE-as-Code"></a>
-  <a href="https://atlas.cheme-as-code.org"><img src="https://img.shields.io/badge/Process_Atlas-atlas.cheme--as--code.org-2b8a3e" alt="Process Atlas"></a>
-  <a href="https://docs.cheme-as-code.org"><img src="https://img.shields.io/badge/docs-cheme--as--code-1c7ed6" alt="Documentation"></a>
-  <img src="https://img.shields.io/badge/status-research_preview-orange" alt="Status: research preview">
-  <a href="../../actions/workflows/validate.yml"><img src="../../actions/workflows/validate.yml/badge.svg" alt="validate"></a>
-</p>
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction and is checked by automated tools; it has had
+> no independent human review. It is not approved for construction, operation, procurement or
+> safety decisions and comes with no warranty. Check the design maturity and review status in
+> `process.yaml` before relying on any number.
 
-A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange
-standard) in `pid/`, engineering lists as YAML, decisions and progress as Markdown. Edited by
-people and by coding agents (Claude Code), checked by
-[`cheme-as-code`](https://github.com/ChemE-as-Code/core).
+A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineering lists as
+YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
+checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
-New to ChemE-as-Code? [cheme-as-code.org](https://cheme-as-code.org) explains the idea in plain
-language, the [documentation](https://docs.cheme-as-code.org) describes the commands and files,
-and the [Process Atlas](https://atlas.cheme-as-code.org) is a library of chemical processes built
-with the same tools. ChemE-as-Code is research software in active development: research output,
-not engineering advice.
+A continuous plant for mono-, di- and triethanolamine from ethylene oxide and excess aqueous
+ammonia, after BASF's US 5 545 757 A. Ethylene oxide reacts with the ammonia and, in series,
+with the amines already formed (EO + NH3 -> MEA, EO + MEA -> DEA, EO + DEA -> TEA), without a
+catalyst; the water of the 87 wt% aqueous ammonia promotes it. At 7.6 mol of ammonia per mol of
+ethylene oxide, fed at one point, the amines are 52.6 wt% MEA, 33.9 wt% DEA and 13.5 wt% TEA.
+The reactor R-101 is a liquid-full tube at 9000 kPa(a) with a cooling-water jacket (319 K in,
+413 K out). The ammonia is distilled off at 1800 kPa(a), condensed and recycled; the rest is
+stripped at 450 kPa(a) and the vapour recompressed into the column. The water is distilled off
+under vacuum and recycled. Three vacuum columns give MEA (99.7 wt%), DEA (99.5 wt%) and TEA
+(99.2 wt%), with a small residue standing for the heavy ends.
 
-## What is where
+`cheme process propagate` solves the whole material balance: two design specifications
+(`specs:`, core ADR 0070) set the fresh ammonia for the 7.6 mol/mol ratio and the make-up water
+for the 87 wt% solution, together with three tear streams (ADR 0060), the conversion step R-101
+given by its selectivities and six component separators (`recovery:`). It writes R-101's heat on
+the liquid basis (ADR 0059): 7.93 MW released, 2.15 MW to the jacket. Needs cheme-as-code
+1.13.0. DESIGN.md lists the core features used and the core limits hit.
 
-| Path | Contents |
+Headline numbers and their caveats:
+- Capacity 100 kt/a of ethanolamines (12.5 t/h formed, 9.79 t/h ethylene oxide), ASSUMED.
+- Per kg of ethanolamines: 0.785 kg ethylene oxide, 0.218 kg ammonia; 0.80 kWh of MP steam,
+  0.34 kWh of HP steam, 1.81 kWh to cooling water, 0.073 kWh of electricity; 2.7 g of residue to
+  incineration, 1.0 g of vent to the ammonia scrubber. The ammonia recycle (26 t/h) takes two
+  thirds of the MP steam (D-008).
+- The split is the patent's at 7.6 mol/mol. A consecutive-reaction model fitted to it predicts
+  58.3 wt% MEA at 9.6 mol/mol, where the patent states 58.7 wt% (D-004); DESIGN.md tabulates the
+  split from 3 to 20 mol/mol.
+- MEA, DEA and TEA are co-products, allocated by mass (52.8, 33.9, 13.3 %); no open prices were
+  sourced for the price-ratio test (D-010).
+- Ethylene oxide is a boundary feed and an LCI gap: the library's ethylene-glycol-1 is a
+  glycols-only EO/EG plant and exports none (D-003). Ammonia is linked to ammonia-1.
+- The separators' splits, the vent, the reflux ratios and the ammonia column's bottoms
+  temperature are ASSUMED (D-005 to D-008); no property package of core covers ammonia, water and
+  the amines, so every duty but R-101's comes from `scripts/balance.py` on constant heat
+  capacities and latent heats (L-1, L-2).
+- Hazards (D-009): ethylene oxide (toxic, carcinogenic, flammable from 3 to 100 %, decomposes),
+  the runaway of the ethylene oxide-ammonia reaction without cooling or ammonia flow, and the
+  ammonia inventory.
+
+| path | what |
 |---|---|
 | `plant.yaml` | name, stage, sheets |
-| `pid/` | P&ID sheets (DEXPI 2.0.1 XML) |
+| `pid/` | P&ID sheets (DEXPI 2.0.1 XML); none yet |
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
-| `process/materials.yaml`, `process/flowsheet.yaml` | components, blocks and streams: the source of the block flow and process flow diagrams (BFD, PFD) in `process/*.xml` |
-| `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists, consistent with the P&IDs |
-| `control/cause-effect.yaml` | interlocks and trips (cause and effect) |
-| `piping/special-items.yaml` (optional) | tagged piping components: safety valves, silencers, rupture discs (skill `lists-sync`) |
-| `safety/` | HAZOP studies (`safety/hazop/<id>/study.yaml`) and the risk matrix they rate against; `safety/README.md` says how |
-| `layout/`, `electrical/`, `estimate/`, `lca/` | 3D layout, electrical, cost estimate and life cycle assessment; each folder's `README.md` says what goes there |
-| `checks/checks.yaml` | engineering-step gates (checks that must pass before a stage is signed off); `checks/status.json` their result at the last sign-off |
-| `reviews/` | review records |
-| `runs/` | one record per design session, written by `cheme runs record` (`runs/README.md`); never edited |
+| `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components (with their liquid heat capacities), blocks, steps, streams, design specifications, tears and reactions: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
+| `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
+| `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
+| `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
-| `scripts/` | scripts that generate sheets (see `generator:` in `plant.yaml`) |
-| `.claude/skills/` | skills: the instructions an AI agent follows when it works here |
+| `scripts/balance.py` | the duties and powers core does not calculate, the mixers' and the compressor's outlet temperatures, the split's arithmetic and the consecutive-model check (D-004, D-008) |
+| `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
 
 - **This repository holds your plant**: drawings, lists, decisions. It does not hold the tools.
 - **The tools come from [`cheme-as-code`](https://github.com/ChemE-as-Code/core)**, installed once on
   your computer (`uv tool install git+https://github.com/ChemE-as-Code/core.git`). Every check,
-  drawing and generated file is made by the `cheme` command, so you need it to work here. The
-  continuous integration (CI) in `.github/workflows/` installs it too.
-- **The skills in `.claude/skills/` are copies** of the ones in cheme-as-code, so that Claude Code
-  finds them here. After upgrading (`uv tool upgrade cheme-as-code`), run `cheme skills update` to
-  refresh them; `cheme skills status` shows which are out of date. A skill you changed here is
-  kept.
+  drawing and generated file is made by the `cheme` command, so you need it to work here.
+- **Licences.** This folder is part of the ChemE-as-Code process library. Its data and designs are
+  under CC BY 4.0 (`LICENSE-DATA`, unless `process.yaml` states otherwise); its skills and scripts
+  are under AGPL-3.0-or-later (`LICENSE`), like the ChemE-as-Code tools. It is public
+  (`publication` in `process.yaml`: public, CC-BY-4.0).
+- **The skills in `.claude/skills/` are not in git.** They come with cheme-as-code: run
+  `cheme skills update` once in this folder after cloning, so that Claude Code finds them here.
 
-## Quick start
+## Working here
 
 ```sh
-uv tool install git+https://github.com/ChemE-as-Code/core.git   # once: the cheme command
-cheme git-setup                 # once per clone: readable P&ID diffs + pre-commit hook
 cheme validate                  # after every change
-```
-
-To look at the plant in a browser (P&IDs, streams, 3D layout), install the Viewer extra with
-`uv tool install 'cheme-as-code[serve] @ git+https://github.com/ChemE-as-Code/core.git'`, run
-`cheme serve` here, and see the [Viewer documentation](https://docs.cheme-as-code.org/viewer/).
-
-## More commands
-
-```sh
-cheme status                    # where the plant stands: sheets, findings, gates, sign-offs
-cheme fmt                       # canonical XML, stable ids
-cheme render [--png] [--crop]   # build/<sheet>[_crop-X0-Y0-X1-Y1].svg (or .png)
-cheme render --png --tiles auto # build/<sheet>_tile-A1.png ... to read the whole sheet
-cheme show <id or tag>          # where an object and its drawing are in the file
-cheme diff main [--list]        # build/diff.html, or one line per changed plant item
 cheme check                     # engineering-step gates (--write only at sign-off)
-cheme runs list                 # the record of each design session in runs/
 cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
+cheme process propagate --fill  # the feeds, the loops and R-101's duty
+cheme run scripts/balance.py    # the other duties and powers (then propagate again: Q1 follows S5)
+cheme process reactors          # R-101's extents and duty
+cheme assess lca --write        # the preliminary LCI
 ```
-
-## Licence
-
-The ChemE-as-Code tools, including the skill copies in `.claude/skills/` and the scripts in
-`scripts/` that `cheme init` wrote, are licensed under AGPL-3.0-or-later (see
-[`.claude/skills/NOTICE.md`](.claude/skills/NOTICE.md) and
-[cheme-as-code.org/licence](https://cheme-as-code.org/licence/)). Your plant data and models (P&IDs,
-YAML, reports, generated drawings and results) are yours, and you can license them however you
-choose. Running the tools does not put AGPL on what they produce.
