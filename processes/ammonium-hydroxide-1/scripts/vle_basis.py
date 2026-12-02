@@ -4,7 +4,7 @@ Not part of the balance (core's environment has no teqp): it prints the values t
 scripts/balance.py and DESIGN.md take as constants, and the checks against published facts.
 
 Model: the Tillner-Roth and Friend (1998) Helmholtz-energy equation of state for ammonia-water,
-the formulation of IAPWS G4-01 (2001), as implemented in teqp (I. H. Bell et al., MIT licence;
+the formulation of IAPWS G4-01 (2001), as implemented in teqp (I. H. Bell et al., NIST licence: public domain in the US, a permissive grant elsewhere;
 model kind ``AmmoniaWaterTillnerRoth``). Bubble points by teqp's ``mix_VLE_Tx`` at the liquid
 composition. Pure ammonia and pure water from CoolProp (Gao et al. 2020 ammonia; IAPWS-95).
 
