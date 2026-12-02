@@ -134,8 +134,8 @@ def test_specific_numbers_per_kg(streams, materials):
     steam = sum(_duty(streams, q) for q in ("Q2", "Q4", "Q6"))
     cw = sum(_duty(streams, q) for q in ("Q1", "Q3", "Q5", "Q7", "Q8"))
     power = _duty(streams, "P1") + _duty(streams, "P2")
-    assert steam / product == pytest.approx(0.65, abs=0.005)
-    assert cw / product == pytest.approx(1.28, abs=0.005)
+    assert steam / product == pytest.approx(0.754, abs=0.005)
+    assert cw / product == pytest.approx(1.386, abs=0.005)
     assert power / product == pytest.approx(0.012, abs=0.0005)
     assert _duty(streams, "Q1") == pytest.approx(7736, abs=1)
 

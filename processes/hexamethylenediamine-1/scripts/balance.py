@@ -54,7 +54,14 @@ ETA_CIRCULATOR = 0.70        # isentropic efficiency of K-101
 ETA_DRIVE = 0.95             # motor and coupling
 R_C201 = 0.5                 # reflux ratio of the dewatering column (water from the amines: easy)
 R_FACTOR = 1.2               # reflux = 1.2 x minimum for the lights and the HMDA columns
-HVAP_ALPHA = 57000.0         # kJ/kmol, for the relative volatilities from the normal boiling points
+# kJ/kmol, for the relative volatilities from the normal boiling points: the Clausius-Clapeyron
+# slope of thermo 0.6.1's LANDOLT vapour pressure of HMDA (the curve the flowsheet's bubble points
+# use) between 10 kPa (398.15 K) and 101.325 kPa (472.59 K), 48.67 kJ/mol; the relative
+# volatilities stay ASSUMED (DESIGN.md D-007). HVAP["HMDA"] above is the latent heat at the
+# columns' 398 K top, which the condensers take; the curve's mean slope over 398-473 K is the
+# value for the volatility near the normal boiling points (MORGAN_KOBAYASHI gives 50.3 kJ/mol at
+# 470 K, close to it).
+HVAP_ALPHA = 48670.0
 T_TOP = {"C201": 342.25, "C202": 390.0}   # K: water at 30 kPa(a) (IAPWS-95); C-202's top, ASSUMED
 ADN_DENSITY = 951.0          # kg/m3 at 298 K (Wikipedia, Adiponitrile: 0.951 g/mL)
 DP_ADN_PUMP = 2600.0         # kPa, storage to the reactor

@@ -28,7 +28,7 @@ and `thermo`).
 | SRC-3 | US 12 415 775 (BASF SE), priority EP 20165605.5 of 2020-03-25: Process for the preparation of hexamethylenediamine by hydrogenation of adiponitrile, https://patents.google.com/patent/US12415775 | two industrial routes: with ammonia at high pressure over iron (or ruthenium) catalysts, and at lower temperature over Raney nickel with a basic compound (e.g. 25 bar and 80 C); 1,2-diaminocyclohexane (DCH) troublesome because it boils close to HMDA; reference example 0.1939 wt% DCH, 0.2540 wt% total impurities; Raney nickel keeps 2-10 wt% aluminium after leaching | read (Google Patents); patent, facts only | D-001, D-004, D-007 |
 | SRC-4 | US 3 758 584 A (E. I. du Pont de Nemours), priority 1970-12-23: Hydrogenation of adiponitrile, https://patents.google.com/patent/US3758584A/en | the high-pressure route: granular iron (or cobalt) oxide activated by hydrogen and ammonia, fixed bed, about 70-260 C (preferably 90-200), hydrogen at about 250-400 atm (examples 2500-5000 psig), ammonia at least about 1.8 kg per kg of adiponitrile (preferred); continuous examples 98.1-99.0 % HMDA yield | read (Google Patents); patent, facts only | D-001 (rejected alternative), benchmark |
 | SRC-5 | US 8 436 212 B2 (Rhodia Operations), priority FR 0707134 of 2007-10-11: Purification of impure hexamethylenediamines, https://patents.google.com/patent/US8436212B2/en | HMDA distilled at 10-300 mbar top pressure, 120-170 C bottom temperature, 10-50 theoretical plates (preferably 15-35), short residence time; the product taken at or near the top, heavies at the bottom | read (Google Patents); patent, facts only | D-007 |
-| SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | formation enthalpies: adiponitrile liquid +85.1 kJ/mol (CRC), HMDA solid -205.0 kJ/mol (CRC), hexamethyleneimine liquid -89.3 kJ/mol (NIST WebBook), ammonia gas -45.56 kJ/mol (ATcT); Joback estimates (HMDA's heat of fusion 21.7 kJ/mol, the ideal-gas formation enthalpies of DCH, ACN and BHMT); normal boiling points HMDA 477.7 K (WebBook), adiponitrile 568.15 K and hexamethyleneimine 409.15 K (CRC), 6-aminocapronitrile 508.65 K (CAS Common Chemistry); melting points; liquid heat capacities at 353 K by the DADGOSTAR_SHAW estimation method (ADN 202.4, HMDA 262.6, DCH 249.6, HMI 221.7, ACN 235.3, BHMT 484.4 kJ/(kmol K)), water's by IAPWS-95; heats of vaporization (water at 342 K 42.07 kJ/mol, IAPWS-95; HMDA 57.0 kJ/mol at 398 K and HMI 39.6 kJ/mol at 343 K, MORGAN_KOBAYASHI estimates); HMDA's vapour pressure (LANDOLT correlation): bubble points 398.15 K at 10 kPa, 409.6 K at 15 kPa, 434.9 K at 35 kPa; the gases' Poling et al. heat-capacity polynomials | open-source packages queried 2026-12-02; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (the CRC Handbook, NIST WebBook, ATcT, Joback's method, Dadgostar-Shaw, Morgan-Kobayashi, Landolt-Boernstein, Poling et al.) were not read here | materials, reactions, scripts/balance.py |
+| SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | formation enthalpies: adiponitrile liquid +85.1 kJ/mol (CRC), HMDA solid -205.0 kJ/mol (CRC), hexamethyleneimine liquid -89.3 kJ/mol (NIST WebBook), ammonia gas -45.56 kJ/mol (ATcT); Joback estimates (HMDA's heat of fusion 21.7 kJ/mol, the ideal-gas formation enthalpies of DCH, ACN and BHMT); normal boiling points HMDA 477.7 K (WebBook), adiponitrile 568.15 K and hexamethyleneimine 409.15 K (CRC), 6-aminocapronitrile 508.65 K (CAS Common Chemistry); melting points; liquid heat capacities at 353 K by the DADGOSTAR_SHAW estimation method (ADN 202.4, HMDA 262.6, DCH 249.6, HMI 221.7, ACN 235.3, BHMT 484.4 kJ/(kmol K)), water's by IAPWS-95; heats of vaporization (water at 342 K 42.07 kJ/mol, IAPWS-95; HMDA 57.0 kJ/mol at 398 K and HMI 39.6 kJ/mol at 343 K, MORGAN_KOBAYASHI estimates); HMDA's vapour pressure (LANDOLT correlation): bubble points 398.15 K at 10 kPa, 409.6 K at 15 kPa, 434.9 K at 35 kPa, 472.59 K at 101.325 kPa (a Clausius-Clapeyron slope of 48.67 kJ/mol); DCH's packaged boiling points 365.65 K (CAS 694-83-7) and 496.82 K (the cis and trans CAS numbers); the gases' Poling et al. heat-capacity polynomials | open-source packages queried 2026-12-02; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (the CRC Handbook, NIST WebBook, ATcT, Joback's method, Dadgostar-Shaw, Morgan-Kobayashi, Landolt-Boernstein, Poling et al.) were not read here | materials, reactions, scripts/balance.py |
 | SRC-7 | INVISTA, Dytek DCH-99 product page, https://dytek.invista.com/products/dytek-dch-99/ (via a web search summary) | 1,2-diaminocyclohexane, about 30 % cis and 70 % trans, boils at 191 C at 760 mmHg | read as a search-result summary; manufacturer literature, one fact | materials (DCH's boiling point), D-007 |
 | SRC-8 | Wikipedia, Hexamethylenediamine, https://en.wikipedia.org/wiki/Hexamethylenediamine, and Adiponitrile, https://en.wikipedia.org/wiki/Adiponitrile | HMDA: hydrogenation of molten adiponitrile diluted with ammonia over cobalt or iron, or over Raney nickel with HMDA as the solvent, without ammonia, at lower pressure; side products 1,2-diaminocyclohexane, hexamethyleneimine and the triamine; melting point 39-42 C, boiling point 204.6 C, flash point 80 C, explosive limits 0.7-6.3 %, H302, H312, H314, H335; the 2007 Seal Sands release. Adiponitrile: most made by nickel-catalysed hydrocyanation of butadiene (DuPont), the other by electrolytic coupling of acrylonitrile (Monsanto); about 1 Mt in 2005; density 0.951 g/mL, melting point 1-3 C, flash point 93 C, H301, H315, H319, H330, H335 | read; CC BY-SA, facts only | D-001, D-003, D-009 |
 | SRC-9 | PubChem (PUG REST) CIDs 8128, 16402, 4610, 8119, 17079, 8924; ChEBI (EBI OLS) | formulas, InChIKeys, IUPAC names; CHEBI:760698 hexanedinitrile; boiling points 295 C (adiponitrile), 205 C (HMDA), 138 C (hexamethyleneimine) | read | registry, materials |
@@ -197,20 +197,35 @@ SRC-6:
 | C-203 HMDA | 10 / 20 kPa(a); bottoms 443 K | HMDA 99.8 %, DCH 100 %, aminocapronitrile 4.8 % overhead | SRC-5: 10-300 mbar top, 120-170 C bottom |
 
 - **DCH.** DCH boils at 464 K (SRC-7), HMDA at 477.7 K (SRC-6). From the two normal boiling
-  points at one heat of vaporization (57 kJ/mol) the relative volatility is 1.52, ASSUMED. The
-  packaged vapour pressures disagree: HMDA's LANDOLT correlation puts its normal boiling point at
-  472.6 K, and the packaged DCH data rest on a reduced-pressure boiling point; with them the
-  relative volatility falls to about 1.0-1.2. This is the entry's largest uncertainty and an open
-  input: at 1.52, Fenske's minimum is about 20 stages for the split above and Underwood's minimum
-  reflux about 270 on the 82 kg/h distillate, so C-202's reboiler takes 4.2 MW, half of the
-  plant's steam. Taking more HMDA overhead (a larger lights cut, sold or burnt) trades steam for
-  yield; SRC-3's DCH suppression by a CO2-modified catalyst would reduce both. The imine boils
+  points by Clausius-Clapeyron, with the heat of vaporization that HMDA's packaged LANDOLT
+  vapour pressure implies (its slope between 10 kPa at 398.15 K and 101.325 kPa at 472.59 K,
+  48.67 kJ/mol, SRC-6), the relative volatility is 1.43, ASSUMED. No open source gives a measured
+  value (SRC-3 only says DCH boils close to HMDA). The packaged DCH vapour pressures cannot
+  decide it: thermo 0.6.1 gives CAS 694-83-7 a boiling point of 365.65 K (a reduced-pressure
+  value taken as the normal one), on which DCH is about 5 times as volatile as HMDA at 398 K, and
+  the cis and trans CAS numbers 496.8 K (Joback), on which it is about 0.4 times; neither is
+  used. This is the entry's largest uncertainty and an open input: at 1.43, Fenske's minimum is
+  about 24 stages for the split above and Underwood's minimum reflux about 330 on the 82 kg/h
+  distillate, so C-202's reboiler takes 5.1 MW, more than half of the plant's steam. The plant's
+  MP steam per kg of HMDA against the relative volatility (same split, 1.2 times the minimum
+  reflux, scripts/balance.py with the volatility fixed):
+
+  | DCH/HMDA relative volatility | C-202 reflux | plant MP steam, kWh/kg |
+  |---|---|---|
+  | 1.43 (this design) | 391 | 0.75 |
+  | 1.30 | 561 | 0.94 |
+  | 1.20 | 842 | 1.24 |
+
+  Taking more HMDA overhead (a larger lights cut, sold or burnt) trades steam for yield; SRC-3's
+  DCH suppression by a CO2-modified catalyst would reduce both. Until 2026-12-02 (PR #580's
+  review) the volatilities used 57 kJ/mol (the MORGAN_KOBAYASHI latent heat at 398 K), which is
+  not consistent with the packaged HMDA curve and gave 1.52 and 0.65 kWh/kg. The imine boils
   70 K below HMDA and is split between C-201's water (an azeotrope with water is likely but not
   sourced; ASSUMED half) and C-202's lights.
 - **The heavies.** Aminocapronitrile (509 K) and the triamine stay at the bottom of C-203 with
   the NaOH left (24 %) and 0.2 % of the HMDA, ASSUMED recovered by a residue evaporator in the
-  sump; the relative volatility HMDA/aminocapronitrile is 2.40 on the same basis, so C-203 runs
-  at a reflux of 0.76 (1.2 times Underwood's minimum).
+  sump; the relative volatility HMDA/aminocapronitrile is 2.11 on the same basis, so C-203 runs
+  at a reflux of 0.98 (1.2 times Underwood's minimum).
 - **Losses.** HMDA leaves with the alkaline phase (25 kg/h), C-201's water (6 kg/h), the lights
   cut (50 kg/h) and the residue (25 kg/h): 0.85 % of the HMDA formed. With the reactor's 99.2 %,
   98.4 % of the adiponitrile ends as product HMDA: 0.946 kg of adiponitrile per kg (the
@@ -230,8 +245,8 @@ the heats of vaporization of SRC-6 at the column tops:
 |---|---|---|
 | Q1 | 7736.3 | propagate: R101's heats of reaction and the feeds' warming to 353 K, to cooling water |
 | Q2, Q3 | 1035.5, 393.5 | C-201 reboiler (MP steam) and condenser: reflux 0.5 on the water distillate (ASSUMED), the feed heated from 353 to 435 K |
-| Q4, Q5 | 4196.1, 4398.3 | C-202: reflux 1.2 times Underwood's minimum (DCH/HMDA at 1.52) |
-| Q6, Q7 | 2912.8, 3004.1 | C-203: reflux 1.2 times the minimum (HMDA/aminocapronitrile at 2.40), the distillate condensed at its bubble point |
+| Q4, Q5 | 5118.7, 5320.8 | C-202: reflux 1.2 times Underwood's minimum (DCH/HMDA at 1.43) |
+| Q6, Q7 | 3275.2, 3366.6 | C-203: reflux 1.2 times the minimum (HMDA/aminocapronitrile at 2.11), the distillate condensed at its bubble point |
 | Q8 | 510.1 | E-201: product from 398 to 333 K |
 | P1 | 16.4 | K-101: isentropic, efficiency 0.70, drive 0.95 (ASSUMED) |
 | P2 | 135.8 | adiponitrile pump (16 kW: 2600 kPa, efficiency 0.6) and 120 kW for the three vacuum systems and the column pumps (ASSUMED) |
@@ -243,7 +258,10 @@ the product cooler run on tempered water above the amines' melting points (HMDA 
 cooled by cooling water; the LCI counts their heat as cooling water. MP steam at 1300 kPa(a)
 (465 K) heats all three reboilers; the reaction heat at 353 K is too cold to raise useful steam
 and goes to cooling water (a heat integration with C-201's feed is a next-stage option). Per kg
-of HMDA: 0.65 kWh of MP steam (2.35 MJ), 1.28 kWh to cooling water, 0.012 kWh of electricity.
+of HMDA: 0.75 kWh of MP steam (2.72 MJ), 1.39 kWh to cooling water, 0.012 kWh of electricity.
+The condensers take HMDA's latent heat at the columns' 398 K top (57.0 kJ/mol, SRC-6); the
+relative volatilities take the packaged vapour-pressure curve's mean slope near the normal
+boiling points (48.67 kJ/mol; the same estimate gives 50.3 kJ/mol at 470 K).
 
 ## D-009 Hazards (2026-12-02)
 

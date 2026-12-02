@@ -253,7 +253,7 @@ steps:
       outlets:
         top: {H2O: 1.0, NH3: 1.0, HMI: 1.0, DCH: 0.95, HMDA: 0.004}
       provenance: assumed
-      source: "D-007: ASSUMED split; the close-boiling DCH (464 K against HMDA's 478 K, relative volatility about 1.5, ASSUMED) taken overhead with 0.4 % of the HMDA, so that the product holds about 100 ppm DCH; US 12 415 775 names DCH the troublesome by-product for its boiling point close to HMDA's"
+      source: "D-007: ASSUMED split; the close-boiling DCH (464 K against HMDA's 478 K, relative volatility about 1.43, ASSUMED) taken overhead with 0.4 % of the HMDA, so that the product holds about 100 ppm DCH; US 12 415 775 names DCH the troublesome by-product for its boiling point close to HMDA's"
     links: [{target: equipment, ref: C-202}]
     ports:
       - {id: in, direction: in}
@@ -308,7 +308,7 @@ streams:
         pressure: {value: 2700, provenance: assumed, source: "D-003: pumped into the reactor"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {ADN: 1.0}, provenance: assumed, source: "D-003: polymer-grade adiponitrile, its impurities not modelled"}
-        flow: {value: 11826.6, provenance: calculated, source: 'cheme process propagate: spec rate (S22 HMDA t/a 100000)', fingerprint: 6c5ad93827576682}
+        flow: {value: 11826.6, provenance: calculated, source: 'cheme process propagate: spec rate (S22 HMDA t/a 100000)', fingerprint: acb57318e739511a}
   - id: S2
     title: Fresh hydrogen
     from: H2F.out
@@ -320,7 +320,7 @@ streams:
         pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's delivery pressure, let down into the loop"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product, 99.9 mol% H2 with nitrogen"}
-        flow: {value: 909.427, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S5 H2 per S1 ADN (mole) 6)', fingerprint: 6c5ad93827576682}
+        flow: {value: 909.427, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S5 H2 per S1 ADN (mole) 6)', fingerprint: acb57318e739511a}
   - id: S3
     title: Caustic soda 50 wt%
     from: NAOH50.out
@@ -332,7 +332,7 @@ streams:
         pressure: {value: 2700, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         composition: {basis: mass_fraction, values: {H2O: 0.5, NAOH: 0.5}, provenance: assumed, source: "D-005: chlor-alkali-1's caustic soda, diluted with S4 to the reactor's caustic solution"}
-        flow: {value: 10.4074, provenance: calculated, source: 'cheme process propagate: spec rate (0.00088 x S1)', fingerprint: 6c5ad93827576682}
+        flow: {value: 10.4074, provenance: calculated, source: 'cheme process propagate: spec rate (0.00088 x S1)', fingerprint: acb57318e739511a}
   - id: S4
     title: Demineralised water (caustic dilution and catalyst slurry)
     from: DW.out
@@ -344,7 +344,7 @@ streams:
         pressure: {value: 2700, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         composition: {basis: mass_fraction, values: {H2O: 1.0, NAOH: 0.0}, provenance: assumed, source: "D-005: demineralised water"}
-        flow: {value: 521.979, provenance: calculated, source: 'cheme process propagate: spec rate (0.044136 x S1)', fingerprint: 6c5ad93827576682}
+        flow: {value: 521.979, provenance: calculated, source: 'cheme process propagate: spec rate (0.044136 x S1)', fingerprint: acb57318e739511a}
   - id: S5
     title: Hydrogen to the reactor (fresh and recycle)
     from: M101.out
@@ -589,10 +589,10 @@ streams:
   - {id: Q1, title: "R-101 reaction heat to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 7736.33, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S1 S3 S4 S5 S6', fingerprint: cc21963855fa7666}}}}
   - {id: Q2, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 1035.5, provenance: assumed, source: "scripts/balance.py: C-201's balance with its condenser Q3"}}}}
   - {id: Q3, title: "C-201 condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 393.5, provenance: assumed, source: "scripts/balance.py: C-201's distillate S17 at reflux 0.5, ASSUMED, condensed and subcooled"}}}}
-  - {id: Q4, title: "C-202 reboiler (MP steam)", kind: energy, from: MPS.c202, to: C202.stm, state: {design: {duty: {value: 4196.1, provenance: assumed, source: "scripts/balance.py: C-202's balance with its condenser Q5"}}}}
-  - {id: Q5, title: "C-202 condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 4398.3, provenance: assumed, source: "scripts/balance.py: C-202's distillate S19 at 1.2 times Underwood's minimum reflux (DCH/HMDA, relative volatility 1.52), ASSUMED"}}}}
-  - {id: Q6, title: "C-203 reboiler (MP steam)", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 2912.8, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q7"}}}}
-  - {id: Q7, title: "C-203 condenser", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 3004.1, provenance: assumed, source: "scripts/balance.py: C-203's distillate S21 at 1.2 times Underwood's minimum reflux (HMDA/ACN, relative volatility 2.40), ASSUMED"}}}}
+  - {id: Q4, title: "C-202 reboiler (MP steam)", kind: energy, from: MPS.c202, to: C202.stm, state: {design: {duty: {value: 5118.7, provenance: assumed, source: "scripts/balance.py: C-202's balance with its condenser Q5"}}}}
+  - {id: Q5, title: "C-202 condenser", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 5320.8, provenance: assumed, source: "scripts/balance.py: C-202's distillate S19 at 1.2 times Underwood's minimum reflux (DCH/HMDA, relative volatility 1.43), ASSUMED"}}}}
+  - {id: Q6, title: "C-203 reboiler (MP steam)", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 3275.2, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q7"}}}}
+  - {id: Q7, title: "C-203 condenser", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 3366.6, provenance: assumed, source: "scripts/balance.py: C-203's distillate S21 at 1.2 times Underwood's minimum reflux (HMDA/ACN, relative volatility 2.11), ASSUMED"}}}}
   - {id: Q8, title: "Product cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 510.1, provenance: assumed, source: "scripts/balance.py: S21 cooled to S22"}}}}
   - {id: P1, title: "Recycle-gas circulator K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 16.4, provenance: assumed, source: "scripts/balance.py: isentropic compression S9 to S10's pressure, efficiency 0.70, drive 0.95, ASSUMED"}}}}
   - {id: P2, title: "Feed pumps, column pumps and vacuum systems", kind: energy, from: POWER.pumps, to: C203.pw, state: {design: {duty: {value: 135.8, provenance: assumed, source: "scripts/balance.py: the adiponitrile feed pump (2600 kPa, efficiency 0.6, drive 0.95) and 120 kW for the three vacuum systems and the column pumps, ASSUMED"}}}}

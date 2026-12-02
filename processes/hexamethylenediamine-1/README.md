@@ -35,13 +35,13 @@ from `hydrogen-1`, caustic soda from `chlor-alkali-1`; the product feeds `polyam
 Headline numbers and their caveats:
 - Per kg of HMDA: 0.946 kg adiponitrile (98.4 % of it ends as product), 0.0727 kg hydrogen,
   0.83 g of 50 wt% caustic soda, 0.042 kg demineralised water, 0.65 g Raney nickel; 0.046 kg
-  aqueous effluent, 6.6 g lights and 6.3 g residue to incineration, 2.6 g off-gas; 0.65 kWh of
-  MP steam, 1.28 kWh to cooling water, 0.012 kWh of electricity.
+  aqueous effluent, 6.6 g lights and 6.3 g residue to incineration, 2.6 g off-gas; 0.75 kWh of
+  MP steam, 1.39 kWh to cooling water, 0.012 kWh of electricity.
 - The reactor's 99.2 % yield and the caustic and water ratios are US 3 821 305 A Example 1's;
   the DCH level US 12 415 775's; the split of the other by-products is ASSUMED (D-004).
-- The DCH/HMDA separation (relative volatility 1.52 from the two boiling points, ASSUMED) takes
-  half of the steam; the packaged vapour pressures would make it harder still (D-007, open
-  input).
+- The DCH/HMDA separation (relative volatility 1.43 from the two boiling points, ASSUMED) takes
+  more than half of the steam; at 1.3 the plant would need 0.94 and at 1.2 1.24 kWh/kg of steam
+  (D-007, open input).
 - The high-pressure iron or cobalt route with liquid ammonia (US 3 758 584 A) is the rejected
   alternative: ammonia is here a by-product (6 kg/h), handled in the purge, the flash and the
   dewatering column, not a feed (D-001, D-006).
