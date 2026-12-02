@@ -1,0 +1,113 @@
+# Reactions of 1-4-butanediol-1 (DESIGN.md D-004, D-005). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics (L-1).
+#
+# Ethynylation (R101), after GAF's continuous low-pressure process (US 4 117 248 A, SRC-1):
+# acetylene and aqueous formaldehyde over a complex cuprous acetylide (with bismuth) on
+# magnesium silicate, slurried in three back-mixed stirred stages at 353-383 K and an acetylene
+# partial pressure below 2 atm. Its Example 1 leaves 1.31 wt% formaldehyde, 30.6 wt%
+# butynediol and 0.7 wt% propargyl alcohol in the third stage's effluent. Converted to moles
+# per 100 g: butynediol 0.3554 mol (0.7109 mol formaldehyde consumed), propargyl alcohol
+# 0.0125 mol (0.0125 consumed), formaldehyde left 0.0436 mol, so 0.7670 mol in:
+#   to butynediol 0.7109 / 0.7670 = 0.927, to propargyl alcohol 0.0125 / 0.7670 = 0.016,
+#   left 5.7 %.
+# Here EB converts 0.920 and EP 0.016 of the formaldehyde entering R101 (ASSUMED from that
+# example; the patent states no selectivity). Propargyl alcohol is the intermediate: it adds a
+# second formaldehyde to butynediol (EPB). The propargyl alcohol C-101 strips and returns
+# converts by EPB at 0.50 of its inlet per pass, ASSUMED (no open rate read).
+#
+# Hydrogenation (R201), after BASF's US 6 262 317 B1 (SRC-2): Raney nickel/molybdenum
+# suspended in the aqueous butynediol, liquid the continuous phase, 3000 kPa(a), 418-424 K
+# (Example 5: 30 bar, 145-151 C, butynediol converted completely; the product 93.3 wt%
+# 1,4-butanediol, 1.5 % n-butanol, 4.2 % n-propanol, 0.3 % 2-methylbutanediol, anhydrous). The
+# n-propanol corresponds to the propargyl alcohol of the feed (SRC-2), which here is mostly
+# recycled in the ethynylation; HA, HB and HC split the butynediol 0.980 / 0.015 / 0.005
+# (n-butanol at Example 5's 1.5 %, the heavies, as the acetal, at 0.5 %, ASSUMED inside the
+# 0.7-2.7 % acetal of Examples 4 and 7). The propargyl alcohol and formaldehyde left in the
+# feed are hydrogenated completely (HD, HE): HE stands for the 2-methyl-1,4-butanediol that
+# formaldehyde forms (L-4).
+#
+# Heats of reaction at 298.15 K, J/mol, on the states of the step: liquid organics and water,
+# gaseous acetylene and hydrogen, formaldehyde dissolved in water. Formation enthalpies from
+# `chemicals` 1.5.2 (SRC-7; D-008), kJ/mol: gas acetylene 228.32 (ATcT); liquid water -285.825,
+# methanol -238.4 (ATcT); liquid 1,4-butanediol -505.3, 1-propanol -302.6, 1-butanol -327.3
+# (CRC); gas formaldehyde -109.16 (ATcT) less its heat of solution in water, 62.0 (ASSUMED, as
+# formaldehyde-1), so -171.16 dissolved; butynediol, propargyl alcohol and the acetal have only
+# estimated gas values packaged (butynediol -155.0 and propargyl alcohol 42.2 Yaws, the acetal
+# -564.42 Joback) less thermo's Morgan-Kobayashi heats of vaporization at 298.15 K (100.33,
+# 49.77, 92.50), so liquid -255.33, -7.57 and -656.92: estimates, ASSUMED. Negative =
+# exothermic.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: EB
+    title: Ethynylation of formaldehyde to 2-butyne-1,4-diol
+    equation: HC#CH + 2 HCHO -> HOCH2C#CCH2OH
+    stoichiometry: {C2H2: -1, HCHO: -2, BYD: 1}
+    phase: mixed
+    catalyst: complex cuprous acetylide with bismuth on magnesium silicate, slurried (SRC-1)
+    conversion: {key: HCHO, value: 0.920, provenance: assumed, source: "D-004: the formaldehyde to butynediol in the third-stage effluent of US 4 117 248 A Example 1 (SRC-1), header"}
+    heat_of_reaction: {value: -141330, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid butynediol -255.33 (estimate) - acetylene 228.32 + 2 x dissolved formaldehyde 171.16 kJ/mol"}
+    sources: ["US 4 117 248 A (GAF, 1977), Example 1"]
+  - id: EP
+    title: Ethynylation of formaldehyde to propargyl alcohol
+    equation: HC#CH + HCHO -> HC#CCH2OH
+    stoichiometry: {C2H2: -1, HCHO: -1, PA: 1}
+    phase: mixed
+    catalyst: complex cuprous acetylide (SRC-1)
+    conversion: {key: HCHO, value: 0.016, provenance: assumed, source: "D-004: the propargyl alcohol in the effluent of US 4 117 248 A Example 1 (SRC-1), header"}
+    heat_of_reaction: {value: -64730, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid propargyl alcohol -7.57 (estimate) - acetylene 228.32 + dissolved formaldehyde 171.16 kJ/mol"}
+    sources: ["US 4 117 248 A (GAF, 1977), Example 1"]
+  - id: EPB
+    title: Ethynylation of propargyl alcohol to 2-butyne-1,4-diol
+    equation: HC#CCH2OH + HCHO -> HOCH2C#CCH2OH
+    stoichiometry: {PA: -1, HCHO: -1, BYD: 1}
+    phase: liquid
+    catalyst: complex cuprous acetylide (SRC-1)
+    conversion: {key: PA, value: 0.50, provenance: assumed, source: "D-004: ASSUMED, no open rate of the recycled propargyl alcohol read"}
+    heat_of_reaction: {value: -76600, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid butynediol -255.33 - propargyl alcohol -7.57 + dissolved formaldehyde 171.16 kJ/mol (estimates)"}
+    sources: ["Wikipedia, Acetylene: butynediol with propargyl alcohol as the by-product, copper acetylide the catalyst"]
+  - id: HA
+    title: Hydrogenation of 2-butyne-1,4-diol to 1,4-butanediol
+    equation: HOCH2C#CCH2OH + 2 H2 -> HO(CH2)4OH
+    stoichiometry: {BYD: -1, H2: -2, BDO: 1}
+    phase: mixed
+    catalyst: Raney nickel with 2 wt% molybdenum, suspended (SRC-2)
+    conversion: {key: BYD, value: 0.980, provenance: assumed, source: "D-005: complete conversion (US 6 262 317 B1 Example 5, SRC-2), less the n-butanol and heavies, header"}
+    heat_of_reaction: {value: -249970, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid 1,4-butanediol -505.3 (CRC) - butynediol -255.33 (estimate) kJ/mol"}
+    sources: ["US 6 262 317 B1 (BASF, 1996), Example 5"]
+  - id: HB
+    title: Hydrogenolysis of 2-butyne-1,4-diol to 1-butanol (side reaction)
+    equation: HOCH2C#CCH2OH + 3 H2 -> CH3(CH2)3OH + H2O
+    stoichiometry: {BYD: -1, H2: -3, NBUOH: 1, H2O: 1}
+    phase: mixed
+    catalyst: Raney nickel/molybdenum (SRC-2)
+    conversion: {key: BYD, value: 0.015, provenance: assumed, source: "D-005: the 1.5 % n-butanol of US 6 262 317 B1 Example 5 (SRC-2)"}
+    heat_of_reaction: {value: -357800, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid 1-butanol -327.3 + water -285.825 - butynediol -255.33 kJ/mol"}
+    sources: ["US 6 262 317 B1 (BASF, 1996), Example 5"]
+  - id: HC
+    title: Heavies (the acetal of 4-hydroxybutanal with 1,4-butanediol) from 2-butyne-1,4-diol
+    equation: 2 HOCH2C#CCH2OH + 3 H2 -> C8H16O3 + H2O
+    stoichiometry: {BYD: -2, H2: -3, ACETAL: 1, H2O: 1}
+    phase: mixed
+    catalyst: Raney nickel/molybdenum (SRC-2)
+    conversion: {key: BYD, value: 0.005, provenance: assumed, source: "D-005: ASSUMED 0.5 % of the butynediol to heavies, inside the 0.7-2.7 % acetal of US 6 262 317 B1 Examples 4 and 7 at lower temperatures (SRC-2)"}
+    heat_of_reaction: {value: -432090, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid acetal -656.92 (Joback estimate) + water -285.825 - 2 x butynediol -255.33 kJ/mol"}
+    sources: ["US 6 262 317 B1 (BASF, 1996), Examples 4 and 7"]
+  - id: HD
+    title: Hydrogenation of propargyl alcohol to 1-propanol
+    equation: HC#CCH2OH + 2 H2 -> CH3CH2CH2OH
+    stoichiometry: {PA: -1, H2: -2, NPROH: 1}
+    phase: mixed
+    catalyst: Raney nickel/molybdenum (SRC-2)
+    conversion: {key: PA, value: 1.0, provenance: assumed, source: "D-005: US 6 262 317 B1 (SRC-2): the propargyl alcohol of the feed appears as n-propanol"}
+    heat_of_reaction: {value: -295030, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid 1-propanol -302.6 (CRC) - propargyl alcohol -7.57 (estimate) kJ/mol"}
+    sources: ["US 6 262 317 B1 (BASF, 1996), Example 1"]
+  - id: HE
+    title: Hydrogenation of the residual formaldehyde (to methanol in the model)
+    equation: HCHO + H2 -> CH3OH
+    stoichiometry: {HCHO: -1, H2: -1, CH3OH: 1}
+    phase: mixed
+    catalyst: Raney nickel/molybdenum (SRC-2)
+    conversion: {key: HCHO, value: 1.0, provenance: assumed, source: "D-005, L-4: the residual formaldehyde is hydrogenated completely; it stands for the 2-methyl-1,4-butanediol it forms in practice"}
+    heat_of_reaction: {value: -67240, provenance: assumed, source: "chemicals 1.5.2 (SRC-7): liquid methanol -238.4 (ATcT) - dissolved formaldehyde -171.16 kJ/mol"}
+    sources: ["US 6 262 317 B1 (BASF, 1996), Example 5 (2-methylbutanediol in the product)"]

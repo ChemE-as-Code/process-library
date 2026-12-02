@@ -1,0 +1,17 @@
+# 1-4-butanediol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the three raw materials to their Atlas producers and the imported MP steam
+# counted as heat delivered (kWh). Electricity, cooling water and the effluent are linked by the
+# shared lci/mappings.yaml (its electricity, cooling-water and wastewater proxies). The acetylene
+# purge (flare), the hydrogen purge (fuel gas) and the distillation residue (incineration) stay
+# gaps: the shared vocabulary has no entry for these treatments; lca/lca.yaml names the
+# activity each should connect to (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ACET": {dataset: {path: processes/acetylene-1/lca/dataset.yaml, product: "product:ACETYLENE"}, source: "the Atlas producer acetylene-1, acetylene 99.55 mol% at 120 kPa(a), the grade and pressure this feed takes (D-003)"}
+  "feed:FORM": {dataset: {path: processes/formaldehyde-1/lca/dataset.yaml, product: "product:FORMALIN"}, source: "the Atlas producer formaldehyde-1, formalin 50 wt% counted by mass of the solution, as this exchange counts it (D-003), as mdi-1 links it"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), the delivery pressure K-201 takes (D-003)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 2000 kPa(a) to the reboilers of C-301 and C-302, counted as heat delivered (kWh), D-008"}

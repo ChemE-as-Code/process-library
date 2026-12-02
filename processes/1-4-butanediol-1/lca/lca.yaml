@@ -1,0 +1,94 @@
+# Goal and scope of the 1-4-butanediol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of 1,4-butanediol from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the acetylene to acetylene-1, the formalin
+# to formaldehyde-1, the hydrogen to hydrogen-1 and the MP steam as heat, and the shared
+# lci/mappings.yaml links electricity, cooling water and the effluent's treatment through its
+# proxies; there the two purges (flare, fuel gas) and the distillation residue (incineration)
+# stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of 1,4-butanediol made by the Reppe route:
+  ethynylation of aqueous formaldehyde with acetylene over a cuprous acetylide catalyst to
+  2-butyne-1,4-diol, its hydrogenation over suspended Raney nickel, evaporation and vacuum
+  distillation, at the concept stage: which raw materials, utilities, wastes and emissions the
+  plant exchanges per kg of 1,4-butanediol, as the foreground for a cradle-to-gate study with
+  the library's acetylene, formaldehyde and hydrogen, and as the producer thf-1 links its
+  butanediol to.
+functional_unit: {product: BDOP, amount: 1, unit: kg, source: "1 kg of 1,4-butanediol (modelled 99.95 wt%) at the plant gate to storage, stream S26 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Reppe route: ethynylation of 50 wt% formalin with acetylene over a complex cuprous acetylide with bismuth on magnesium silicate, slurried in three stirred stages at 368 K and 140 kPa(a), acetylene partial pressure about 0.65 atm (US 4 117 248 A), the unreacted formaldehyde and propargyl alcohol stripped and returned; hydrogenation of the 58 wt% butynediol solution over suspended Raney nickel/molybdenum at 3000 kPa(a) and 418-424 K with liquid circulation through a steam-raising cooler (US 6 262 317 B1); vacuum evaporation on the hydrogenation's steam, a dewatering column and a butanediol column on MP steam; 100 kt/a in 8000 h, yields 94.9 % on acetylene and 95.7 % on formaldehyde"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ACET
+    missing: "linked to processes/acetylene-1 (lca/mappings.yaml): acetylene 99.55 mol% by partial oxidation of natural gas"
+    source: "flowsheet stream S1, 0.306 kg/kg (D-003, D-004)"
+  - key: feed:FORM
+    missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% by methanol oxidation over iron molybdate, per kg of solution"
+    source: "flowsheet stream S2, 1.392 kg of 50 wt% formalin per kg (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
+    source: "flowsheet stream S13, 0.0487 kg/kg (D-003, D-005)"
+  # --- utilities
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q9 and Q11 (the reboilers of C-301 and C-302), 0.584 kWh/kg; R-201's LP steam covers C-101 and EV-301 inside the plant (D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P5: the two compressors, R-101's agitators, R-201's circulation and feed pumps, the vacuum and column pumps, 0.091 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q2, Q4, Q6, Q7, Q8, Q10, Q12 and Q13: R-101's coils, the condensers, R-201's trim cooler and the coolers, 1.93 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the aqueous effluent: the evaporator's and the dewatering column's condensates, water with 1.6 wt% methanol, 1.8 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol; a butanol recovery is a next-stage option (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S28, 0.724 kg/kg (D-006, D-007)"
+  - key: product:PURGEA
+    treatment: {kind: waste, route: "the acetylene loop's purge (78 wt% acetylene, 19 wt% CO2) burnt in the site's flare"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: flaring of a hydrocarbon vent gas, with the CO2 of its acetylene, per kg (processes/utility-flare)"
+    source: "flowsheet stream S9, 0.0066 kg/kg (D-004)"
+  - key: product:PURGEH
+    treatment: {kind: waste, route: "the hydrogen loop's purge (57 wt% hydrogen, 43 wt% nitrogen) to the site's fuel gas"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a hydrogen-rich off-gas in the site's boiler with its heat recovered, per kg"
+    source: "flowsheet stream S18, 0.0016 kg/kg (D-005)"
+  - key: product:HEAVY
+    treatment: {kind: waste, route: "C-302's residue (71 wt% butanediol, 29 wt% heavies) burnt in an incinerator or the site's boiler with heat recovery"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of a non-halogenated liquid organic residue with heat recovery, per kg"
+    source: "flowsheet stream S27, 0.0142 kg/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of acetylene, formaldehyde, hydrogen and the alcohols from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the formalin, butynediol, crude and product tanks (nitrogen-blanketed, vented to a scrubber or the flare, ASSUMED) is not estimated (D-010)."}
+  - {id: vacuum-vents, method: non-routine, equipment: [EV-301, C-301, C-302], reason: "The vacuum pumps' vents (the air leaking in with the vapour it carries) are not estimated: no P&ID and no leak rates at the concept stage (D-010)."}
+# Not inventoried, and not cut off: the replacement of the ethynylation catalyst (US 4 117 248 A
+# removes about 2 % of R-101's catalyst per day; R-101's volume and so its copper and bismuth
+# inventory are not sized here) and of the Raney nickel/molybdenum of R-201 (no open life or
+# loss read). An amount would be a guess; they are added as consumables once a rate is sourced
+# (DESIGN.md D-010, Open inputs). The pH buffer of the ethynylation (not modelled, D-004) is
+# also left out.
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with acetylene, formaldehyde, hydrogen and steam supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #579, unreviewed"

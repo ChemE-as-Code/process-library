@@ -1,0 +1,721 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# 1,4-Butanediol by the Reppe route, 100 kt/a (D-001, D-002). Where the values come from:
+# - the feeds' compositions are the library producers' products (acetylene-1, formaldehyde-1,
+#   hydrogen-1, D-003); their flows are solved by core's design specifications (`specs:`, core
+#   ADR 0070): the formalin for the product rate, the acetylene for 0.75 mol per mol of the
+#   formaldehyde entering the ethynylation, the hydrogen for 4 mol per mol of butynediol entering
+#   the hydrogenation (US 6 262 317 B1, SRC-2);
+# - R101 and R201 convert the fractions of process/reactions.yaml (D-004, D-005); the
+#   separators' splits (`recovery:`) and the purges are ASSUMED design specifications (D-004 to
+#   D-007);
+# - the acetylene cycle gas, the stripped formaldehyde/propargyl alcohol and the hydrogen cycle
+#   gas are torn (S8, S11, S19, core ADR 0060) and solved together with the specifications by
+#   `cheme process propagate --fill`, which writes every flow and composition but the feeds';
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges (D-004 to
+#   D-007), the mixers' and compressors' outlets from scripts/balance.py;
+# - every duty and power comes from scripts/balance.py (D-008), which reads the propagated
+#   streams (no property package of core covers these liquids, L-2).
+schema: cheme/process/v1
+kind: flowsheet
+title: "1,4-Butanediol by the Reppe route: ethynylation of formaldehyde, hydrogenation of butynediol, distillation (100 kt/a)"
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a of 1,4-butanediol (12.5 t/h in 8000 h), D-002"
+    default: true
+    capacity: 12.5 t/h 1,4-butanediol
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S8
+    initial: {flow: 2700, unit: kg/h, basis: mass_fraction, composition: {C2H2: 0.78, CO2: 0.195, H2O: 0.025}}
+  - stream: S11
+    initial: {flow: 2900, unit: kg/h, basis: mass_fraction, composition: {HCHO: 0.16, PA: 0.17, H2O: 0.52, CH3OH: 0.15}}
+  - stream: S19
+    initial: {flow: 960, unit: kg/h, basis: mass_fraction, composition: {H2: 0.57, N2: 0.43}}
+convergence: {method: wegstein, max_iterations: 200}
+specs:
+  - id: rate
+    vary: {stream: S2, initial: 17600}
+    target: {stream: S26, component: BDO, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a of 1,4-butanediol in 8000 h, ASSUMED normalisation basis"
+  - id: acetylene
+    vary: {stream: S1, initial: 3870}
+    target: {stream: S4, component: C2H2, quantity: ratio, per: {stream: S5, component: HCHO}, basis: mole, value: 0.75}
+    provenance: assumed
+    source: "D-004: acetylene in 50 % excess over the stoichiometric 0.5 mol per mol of the formaldehyde fed to R-101 (US 4 117 248 A runs with acetylene in excess at a partial pressure below 2 atm; the excess is not stated), ASSUMED"
+  - id: hydrogen
+    vary: {stream: S13, initial: 610}
+    target: {stream: S15, component: H2, quantity: ratio, per: {stream: S12, component: BYD}, basis: mole, value: 4.0}
+    provenance: given
+    source: "US 6 262 317 B1 (SRC-2): hydrogen to butynediol at least 3:1, preferably 4:1 to 100:1; the lower end of the preferred range (D-005)"
+
+feeds:
+  - {id: ACET, title: "Acetylene (acetylene-1, 99.55 mol%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FORM, title: "Formalin 50 wt% (formaldehyde-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen (hydrogen-1, 99.9 mol%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam import 2000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 2000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 485.5, provenance: assumed, source: "saturation at 2000 kPa(a), D-008"}
+    ports:
+      - {id: c301, direction: out, kind: energy}
+      - {id: c302, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: r201, direction: out, kind: energy}
+      - {id: dis, direction: out, kind: energy}
+products:
+  - {id: BDOP, title: "1,4-Butanediol to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: PURGEA, title: Acetylene cycle-gas purge to the flare, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: PURGEH, title: Hydrogen cycle-gas purge to the fuel gas, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Aqueous effluent to biological treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: HEAVY, title: Distillation residue to incineration, category: by_product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: v101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: v201, direction: in, kind: energy}
+      - {id: ev301, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: e302, direction: in, kind: energy}
+
+blocks:
+  - id: ETH
+    title: Ethynylation (acetylene and formaldehyde to butynediol) and formaldehyde stripping
+    class: ReactingChemicals
+    ports:
+      - {id: acet, direction: in}
+      - {id: form, direction: in}
+      - {id: purge, direction: out}
+      - {id: byd, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: HYD
+    title: Hydrogenation of butynediol (suspended Raney nickel, 3 MPa)
+    class: ReactingChemicals
+    ports:
+      - {id: byd, direction: in}
+      - {id: h2, direction: in}
+      - {id: purge, direction: out}
+      - {id: crude, direction: out}
+      - {id: stm1, direction: out, kind: energy}
+      - {id: stm2, direction: out, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: DIS
+    title: Evaporation and vacuum distillation
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: bdo, direction: out}
+      - {id: heavy, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: mp1, direction: in, kind: energy}
+      - {id: mp2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- ethynylation (D-004)
+  - id: M101
+    block: ETH
+    title: Fresh acetylene into the cycle gas
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in, delegates: acet}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: K101
+    block: ETH
+    title: Acetylene compressor (liquid ring, water-sealed)
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M102
+    block: ETH
+    title: Formalin and the stripped formaldehyde and propargyl alcohol
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in, delegates: form}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: ETH
+    title: Ethynylation reactors (three stirred slurry stages, cuprous acetylide on magnesium silicate, 368 K, 140 kPa(a))
+    class: ReactingChemicals
+    reactions: [EB, EP, EPB]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: liq, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: V101
+    block: ETH
+    title: Catalyst filter and gas separator with the off-gas condenser
+    class: Separating
+    recovery:
+      outlets:
+        gas: {C2H2: 1.0, CO2: 1.0, H2O: 0.0097}
+      provenance: assumed
+      source: "D-004: ASSUMED split; the undissolved acetylene and CO2 leave as gas, cooled to 313 K in the off-gas condenser E-101 and saturated with water there (about 5.5 mol%, water's vapour pressure 7.4 kPa at 135 kPa(a)); the dissolved acetylene and CO2 are not modelled (L-5); the catalyst is held back by the filter (SRC-1) and is no stream"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: X101
+    block: ETH
+    title: Cycle-gas purge (the CO2 of the acetylene)
+    class: SplittingMaterial
+    split: {purge: 0.03}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  - id: C101
+    block: ETH
+    title: Formaldehyde and propargyl alcohol stripper (overhead back to the ethynylation)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {HCHO: 0.80, PA: 0.95, CH3OH: 0.90, H2O: 0.15}
+      provenance: assumed
+      source: "D-004: ASSUMED split; the unreacted formaldehyde, the propargyl alcohol and the methanol stripped with part of the water and returned to R-101, the butynediol solution from the bottom"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: byd}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  # ---------------------------------------------------------------- hydrogenation (D-005)
+  - id: M201
+    block: HYD
+    title: Fresh hydrogen into the cycle gas
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in, delegates: h2}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: K201
+    block: HYD
+    title: Hydrogen cycle-gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: R201
+    block: HYD
+    title: Hydrogenation reactor (suspended Raney Ni/Mo, liquid circulation through a steam-raising cooler, 3000 kPa(a), 418-424 K)
+    class: ReactingChemicals
+    reactions: [HA, HB, HC, HD, HE]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: liq, direction: in, delegates: byd}
+      - {id: gas, direction: in}
+      - {id: out, direction: out}
+      - {id: stm1, direction: out, kind: energy, delegates: stm1}
+      - {id: stm2, direction: out, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: V201
+    block: HYD
+    title: Catalyst filter, high-pressure separator and cycle-gas cooler
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 1.0, N2: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split; the hydrogen and nitrogen leave as cycle gas, cooled to 313 K (the water it carries condensed back), the dissolved hydrogen not modelled (L-5)"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: crude}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: X201
+    block: HYD
+    title: Hydrogen cycle-gas purge (the nitrogen of the hydrogen)
+    class: SplittingMaterial
+    split: {purge: 0.02}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  # ---------------------------------------------------------------- distillation (D-006, D-007)
+  - id: EV301
+    block: DIS
+    title: Vacuum evaporator with a short rectifying section (most of the water and the light alcohols)
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        vap: {H2O: 0.85, CH3OH: 0.98, NPROH: 0.90, NBUOH: 0.80, BDO: 0.001}
+      provenance: assumed
+      source: "D-006: ASSUMED split; 85 % of the water evaporated at 50 kPa(a) with R-201's LP steam, the concentrate at its bubble point; the rectifying section holds the butanediol back to 0.1 %"
+    links: [{target: equipment, ref: EV-301}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: vap, direction: out}
+      - {id: conc, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C301
+    block: DIS
+    title: Dewatering and light-ends column (20 kPa(a) top)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.9995, CH3OH: 1.0, NPROH: 0.999, NBUOH: 0.995, BDO: 0.001}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the rest of the water and the light alcohols overhead, butanediol and the heavies from the bottom"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: mp, direction: in, kind: energy, delegates: mp1}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C302
+    block: DIS
+    title: Butanediol column (5 kPa(a) top, the product overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BDO: 0.99, H2O: 1.0, NPROH: 1.0, NBUOH: 1.0, ACETAL: 0.10}
+      provenance: assumed
+      source: "D-007: ASSUMED split; butanediol overhead, 1 % of it left in the residue with 90 % of the heavies (the acetal is hard to separate, SRC-2)"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: heavy}
+      - {id: mp, direction: in, kind: energy, delegates: mp2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: E302
+    block: DIS
+    title: Product cooler
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: bdo}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: M301
+    block: DIS
+    title: Aqueous effluents (evaporator and dewatering column condensates)
+    class: Mixing
+    ports:
+      - {id: ev, direction: in}
+      - {id: c301, direction: in}
+      - {id: out, direction: out, delegates: ww}
+
+streams:
+  # ---------------------------------------------------------------- ethynylation
+  - id: S1
+    title: Fresh acetylene
+    from: ACET.out
+    to: M101.fresh
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: acetylene-1's product S18"}
+        pressure: {value: 120, provenance: assumed, source: "D-003: acetylene-1's product at 120 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {C2H2: 0.995512, CO2: 0.00248751, H2O: 0.002}, provenance: assumed, source: "D-003: acetylene-1's product S18 (99.55 mol% acetylene)"}
+        flow: {value: 3827.84, provenance: calculated, source: 'cheme process propagate: spec acetylene (S4 C2H2 per S5 HCHO (mole) 0.75)', fingerprint: 2ae3268a869bec89}
+  - id: S2
+    title: Fresh formalin
+    from: FORM.out
+    to: M102.fresh
+    template: liquid
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-003: formaldehyde-1's product S14"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {HCHO: 0.375573, CH3OH: 0.001977, H2O: 0.62245}, provenance: assumed, source: "D-003: formaldehyde-1's product S14 (50.0 wt% formaldehyde, 0.28 wt% methanol)"}
+        flow: {value: 17411.7, provenance: calculated, source: 'cheme process propagate: spec rate (S26 BDO t/a 100000)', fingerprint: 2ae3268a869bec89}
+  - id: S3
+    title: Acetylene to the compressor
+    from: M101.out
+    to: K101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S1 and S8 mixed adiabatically (D-008)"}
+        pressure: {value: 115, provenance: assumed, source: "D-004: compressor suction"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 6533.73, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S8', fingerprint: 4c513f20b6a2da9a}
+        composition: {basis: mole_fraction, values: {C2H2: 0.926956, CO2: 0.049847, H2: 0.0, N2: 0.0, H2O: 0.0231974, HCHO: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S8', fingerprint: e2c1ce2eebf4b2e6}
+  - id: S4
+    title: Compressed acetylene to the ethynylation
+    from: K101.out
+    to: R101.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-004: the liquid-ring compressor's discharge, cooled by its seal water, ASSUMED"}
+        pressure: {value: 150, provenance: assumed, source: "D-004, D-009: the acetylene's partial pressure below 1.4 bar and the total below 200 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 6533.73, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 63d5146d9699d8bd}
+        composition: {basis: mole_fraction, values: {C2H2: 0.926956, CO2: 0.049847, H2: 0.0, N2: 0.0, H2O: 0.0231974, HCHO: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 63d5146d9699d8bd}
+  - id: S5
+    title: Formaldehyde feed to the ethynylation
+    from: M102.out
+    to: R101.liq
+    template: liquid
+    state:
+      design:
+        temperature: {value: 331.63, provenance: assumed, source: "scripts/balance.py: S2 and S11 mixed adiabatically (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 20229.1, provenance: calculated, source: 'cheme process propagate: mixer M102 from S2 S11', fingerprint: 87bd8c9dc68b0d60}
+        composition: {basis: mole_fraction, values: {HCHO: 0.338738, H2O: 0.63433, CH3OH: 0.0171245, PA: 0.00980727, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S2 S11', fingerprint: 76d344fc0419a9bd}
+  - id: S6
+    title: Ethynylation effluent (catalyst held back)
+    from: R101.out
+    to: V101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 368.15, provenance: assumed, source: "D-004: 95 C, inside US 4 117 248 A's preferred 85-105 C (SRC-1)"}
+        pressure: {value: 140, provenance: assumed, source: "D-004: the acetylene's partial pressure of US 4 117 248 A Example 1 (9.7 psi, about 67 kPa) at 368 K over the liquor's water"}
+        phase: {value: two-phase, provenance: assumed, source: "D-004"}
+        flow: {value: 26762.8, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: 1c5b32e2f7b01aa1}
+        composition: {basis: mole_fraction, values: {C2H2: 0.0974823, CO2: 0.0143489, H2: 0.0, N2: 0.0, H2O: 0.672914, HCHO: 0.0176194, CH3OH: 0.0179858, PA: 0.0108427, BYD: 0.168807, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: d1befc93ee4356cb}
+  - id: S7
+    title: Off-gas after the condenser
+    from: V101.gas
+    to: X101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: off-gas condenser E-101"}
+        pressure: {value: 135, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 2789.57, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: de7260eef43ed539}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.0551483, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.823619, CO2: 0.121233, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: de7260eef43ed539}
+  - id: S8
+    title: Acetylene cycle gas
+    from: X101.out
+    to: M101.rec
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 115, provenance: assumed, source: "D-004: let down to the compressor suction"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 2705.89, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: 8eae1c8317dd6d1a}
+        composition: {basis: mole_fraction, values: {C2H2: 0.82362, CO2: 0.121232, H2: 0.0, N2: 0.0, H2O: 0.0551482, HCHO: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S7 (tear, broyden)', fingerprint: 8eae1c8317dd6d1a}
+  - id: S9
+    title: Acetylene cycle-gas purge to the flare
+    from: X101.purge
+    to: PURGEA.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 135, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 83.6871, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: 65ce85827a00ce7e}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.0551483, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.823619, CO2: 0.121233, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S7', fingerprint: 54c9aa82bdb7e570}
+  - id: S10
+    title: Crude butynediol solution
+    from: V101.liq
+    to: C101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 368.15, provenance: assumed, source: "D-004: at the reactor's temperature"}
+        pressure: {value: 140, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 23973.2, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: de7260eef43ed539}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0199848, H2O: 0.755848, CH3OH: 0.0204004, PA: 0.0122983, BYD: 0.191469, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: de7260eef43ed539}
+  - id: S11
+    title: Stripped formaldehyde, propargyl alcohol and methanol back to the ethynylation
+    from: C101.top
+    to: M102.rec
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-004: condensed and cooled"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 2817.43, provenance: calculated, source: 'cheme process propagate: recycle C101 from S10 (tear, broyden)', fingerprint: 8eae1c8317dd6d1a}
+        composition: {basis: mole_fraction, values: {HCHO: 0.100294, H2O: 0.711235, CH3OH: 0.115178, PA: 0.073292, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S10 (tear, broyden)', fingerprint: 8eae1c8317dd6d1a}
+  - id: S12
+    title: Butynediol solution to the hydrogenation
+    from: C101.bot
+    to: R201.liq
+    template: liquid
+    state:
+      design:
+        temperature: {value: 387.8, provenance: assumed, source: "D-004: C-101's bottoms at its bubble point at 130 kPa(a) (Raoult's law with thermo's vapour pressures)"}
+        pressure: {value: 3100, provenance: assumed, source: "D-005: pumped by P-201"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 21155.8, provenance: calculated, source: 'cheme process propagate: separator C101 from S10', fingerprint: bcbcbab96d9775df}
+        composition: {basis: mole_fraction, values: {HCHO: 0.00475494, H2O: 0.764308, CH3OH: 0.00242691, PA: 0.000731526, BYD: 0.227779, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S10', fingerprint: bcbcbab96d9775df}
+  # ---------------------------------------------------------------- hydrogenation
+  - id: S13
+    title: Fresh hydrogen
+    from: H2F.out
+    to: M201.fresh
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: hydrogen-1's product S17"}
+        pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's product at 2850 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.998996, N2: 0.00100356}, provenance: assumed, source: "D-003: hydrogen-1's product S17 (99.9 mol% H2, the rest N2)"}
+        flow: {value: 608.77, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S15 H2 per S12 BYD (mole) 4)', fingerprint: 2ae3268a869bec89}
+  - id: S14
+    title: Hydrogen to the cycle-gas compressor
+    from: M201.out
+    to: K201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S13 and S19 mixed (D-008)"}
+        pressure: {value: 2850, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 1574.2, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S19', fingerprint: 427439e511ad9e5c}
+        composition: {basis: mole_fraction, values: {C2H2: 0.0, CO2: 0.0, H2: 0.974558, N2: 0.0254421, H2O: 0.0, HCHO: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S19', fingerprint: 67200bf7aea4970a}
+  - id: S15
+    title: Compressed hydrogen to the hydrogenation
+    from: K201.out
+    to: R201.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 323.36, provenance: assumed, source: "scripts/balance.py: K-201's discharge, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 3100, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 1574.2, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S14', fingerprint: c5cdb6ecebd1544c}
+        composition: {basis: mole_fraction, values: {C2H2: 0.0, CO2: 0.0, H2: 0.974558, N2: 0.0254421, H2O: 0.0, HCHO: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S14', fingerprint: c5cdb6ecebd1544c}
+  - id: S16
+    title: Hydrogenation effluent (catalyst held back)
+    from: R201.out
+    to: V201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 421.15, provenance: given, source: "US 6 262 317 B1 Example 5 (SRC-2): 145-151 C"}
+        pressure: {value: 3000, provenance: given, source: "US 6 262 317 B1 Example 5 (SRC-2): 30 bar"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005"}
+        flow: {value: 22730.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12 S15', fingerprint: 3f267ca4171e99fa}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.521338, CH3OH: 0.00487336, PA: 0.0, BYD: 1.00626e-17, BDO: 0.151472, NPROH: 0.000496388, NBUOH: 0.00231844, ACETAL: 0.000386407, C2H2: 0.0, CO2: 0.0, H2: 0.302976, N2: 0.0161403}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12 S15', fingerprint: 6f976ae36a4e441a}
+  - id: S17
+    title: Hydrogen cycle gas after the cooler
+    from: V201.gas
+    to: X201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 2950, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 985.133, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 13f5e25cfe2883c7}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.949422, N2: 0.0505781}, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 13f5e25cfe2883c7}
+  - id: S18
+    title: Hydrogen cycle-gas purge to the fuel gas
+    from: X201.purge
+    to: PURGEH.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 2950, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 19.7027, provenance: calculated, source: 'cheme process propagate: splitter X201 from S17', fingerprint: e2bda3747c6e67fe}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.949422, N2: 0.0505781}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S17', fingerprint: 894b7631b8679022}
+  - id: S19
+    title: Hydrogen cycle gas
+    from: X201.out
+    to: M201.rec
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 2850, provenance: assumed, source: "D-005: let down to the compressor suction"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 965.429, provenance: calculated, source: 'cheme process propagate: recycle X201 from S17 (tear, broyden)', fingerprint: 8eae1c8317dd6d1a}
+        composition: {basis: mole_fraction, values: {C2H2: 0.0, CO2: 0.0, H2: 0.949422, N2: 0.0505782, H2O: 0.0, HCHO: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.0, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S17 (tear, broyden)', fingerprint: 8eae1c8317dd6d1a}
+  - id: S20
+    title: Crude butanediol solution
+    from: V201.liq
+    to: EV301.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 421.15, provenance: assumed, source: "D-005: separated hot"}
+        pressure: {value: 2950, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 21744.9, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 13f5e25cfe2883c7}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.765677, CH3OH: 0.0071574, PA: 0.0, BYD: 1.47787e-17, BDO: 0.222464, NPROH: 0.000729034, NBUOH: 0.00340504, ACETAL: 0.000567507, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 13f5e25cfe2883c7}
+  # ---------------------------------------------------------------- distillation
+  - id: S21
+    title: Evaporator condensate
+    from: EV301.vap
+    to: M301.ev
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: condensed at 50 kPa(a) and cooled"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 7705.43, provenance: calculated, source: 'cheme process propagate: separator EV301 from S20', fingerprint: 5165a6d9573a3ebd}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.983949, CH3OH: 0.0106045, PA: 0.0, BYD: 0.0, BDO: 0.000336332, NPROH: 0.000991969, NBUOH: 0.00411832, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EV301 from S20', fingerprint: 5165a6d9573a3ebd}
+  - id: S22
+    title: Butanediol concentrate
+    from: EV301.conc
+    to: C301.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 383.6, provenance: assumed, source: "D-006: bubble point at 50 kPa(a) (Raoult's law with thermo's vapour pressures)"}
+        pressure: {value: 50, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 14039.5, provenance: calculated, source: 'cheme process propagate: separator EV301 from S20', fingerprint: 5165a6d9573a3ebd}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.339238, CH3OH: 0.000422817, PA: 0.0, BYD: 4.36519e-17, BDO: 0.656436, NPROH: 0.000215335, NBUOH: 0.0020115, ACETAL: 0.00167625, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EV301 from S20', fingerprint: 5165a6d9573a3ebd}
+  - id: S23
+    title: Dewatering column overhead (water and light alcohols)
+    from: C301.top
+    to: M301.c301
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007: condensed at 20 kPa(a) and cooled"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1354.99, provenance: calculated, source: 'cheme process propagate: separator C301 from S22', fingerprint: 23975898d31ef2f7}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.990373, CH3OH: 0.00123499, PA: 0.0, BYD: 0.0, BDO: 0.00191736, NPROH: 0.000628336, NBUOH: 0.00584595, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S22', fingerprint: 23975898d31ef2f7}
+  - id: S24
+    title: Crude butanediol to the butanediol column
+    from: C301.bot
+    to: C302.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 460.6, provenance: assumed, source: "D-007: bubble point at 25 kPa(a) (Raoult's law with thermo's vapour pressures)"}
+        pressure: {value: 25, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12684.5, provenance: calculated, source: 'cheme process propagate: separator C301 from S22', fingerprint: 23975898d31ef2f7}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.000257922, CH3OH: 0.0, PA: 0.0, BYD: 6.6377e-17, BDO: 0.997178, NPROH: 3.27438e-07, NBUOH: 1.52934e-05, ACETAL: 0.0025489, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S22', fingerprint: 23975898d31ef2f7}
+  - id: S25
+    title: Butanediol distillate
+    from: C302.top
+    to: E302.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 421.3, provenance: assumed, source: "D-007: bubble point at 5 kPa(a) (Raoult's law with thermo's vapour pressures)"}
+        pressure: {value: 5, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12506.6, provenance: calculated, source: 'cheme process propagate: separator C302 from S24', fingerprint: 7b8ce564adb9730c}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.000261125, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.999465, NPROH: 3.31504e-07, NBUOH: 1.54833e-05, ACETAL: 0.000258055, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S24', fingerprint: 7b8ce564adb9730c}
+  - id: S26
+    title: 1,4-Butanediol product
+    from: E302.out
+    to: BDOP.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: cooled to storage (above the melting point, 293 K)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12506.6, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S25', fingerprint: 6e5f9ef165e84bd4}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.000261125, CH3OH: 0.0, PA: 0.0, BYD: 0.0, BDO: 0.999465, NPROH: 3.31504e-07, NBUOH: 1.54833e-05, ACETAL: 0.000258055, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S25', fingerprint: 6e5f9ef165e84bd4}
+  - id: S27
+    title: Distillation residue
+    from: C302.bot
+    to: HEAVY.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 435.9, provenance: assumed, source: "D-007: bubble point at 8 kPa(a) (Raoult's law with thermo's vapour pressures; the acetal's an Ambrose-Walton estimate)"}
+        pressure: {value: 8, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 177.901, provenance: calculated, source: 'cheme process propagate: separator C302 from S24', fingerprint: 7b8ce564adb9730c}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.0, CH3OH: 0.0, PA: 0.0, BYD: 5.41156e-15, BDO: 0.812975, NPROH: 0.0, NBUOH: 0.0, ACETAL: 0.187025, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S24', fingerprint: 7b8ce564adb9730c}
+  - id: S28
+    title: Aqueous effluent
+    from: M301.out
+    to: WW.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: S21 and S23 mixed (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 9060.42, provenance: calculated, source: 'cheme process propagate: mixer M301 from S21 S23', fingerprint: 130236ee902e88c1}
+        composition: {basis: mole_fraction, values: {HCHO: 0.0, H2O: 0.984907, CH3OH: 0.00920742, PA: 0.0, BYD: 0.0, BDO: 0.000572078, NPROH: 0.000937748, NBUOH: 0.00437593, ACETAL: 0.0, C2H2: 0.0, CO2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S21 S23', fingerprint: 5c5e5e0bab1d9334}
+  # ---------------------------------------------------------------- energy streams (scripts/balance.py, D-008)
+  - {id: Q1, title: "R-101's cooling coils", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 4297.8, provenance: assumed, source: "scripts/balance.py: R-101's balance: the heats of EB, EP and EPB with the feeds heated to 368 K and the agitation, less the water the off-gas carries to E-101 (D-008)"}}}}
+  - {id: Q2, title: "Off-gas condenser E-101", kind: energy, from: V101.cw, to: CW.v101, state: {design: {duty: {value: 1011.7, provenance: assumed, source: "scripts/balance.py: E-101: the off-gas cooled to 313 K and its water condensed back (saturated at 368 K by Raoult's law), with K-101's seal-water cooler (D-008)"}}}}
+  - {id: Q3, title: "LP steam (300 kPa(a)) raised in R-201 to C-101's reboiler", kind: energy, from: R201.stm1, to: C101.stm, state: {design: {duty: {value: 2449.2, provenance: assumed, source: "scripts/balance.py: C-101's reboiler: its balance with the condenser Q4 (D-008)"}}}}
+  - {id: Q4, title: "C-101's condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 2244.0, provenance: assumed, source: "scripts/balance.py: C-101's condenser: the overhead at reflux 0.5 (ASSUMED) condensed at 370 K and cooled to 323 K (D-008)"}}}}
+  - {id: Q5, title: "LP steam (300 kPa(a)) raised in R-201 to the evaporator EV-301", kind: energy, from: R201.stm2, to: EV301.stm, state: {design: {duty: {value: 3882.2, provenance: assumed, source: "scripts/balance.py: EV-301: S20 flashed and evaporated at 50 kPa(a), its balance with the condenser Q8 (D-008)"}}}}
+  - {id: Q6, title: "R-201's trim cooler", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 3312.0, provenance: assumed, source: "scripts/balance.py: R-201's heat (the heats of HA to HE, the feeds to 421 K and the pumps' work) less Q3 and Q5 (D-008)"}}}}
+  - {id: Q7, title: "Cycle-gas cooler E-201", kind: energy, from: V201.cw, to: CW.v201, state: {design: {duty: {value: 258.3, provenance: assumed, source: "scripts/balance.py: E-201: the cycle gas cooled from 421 to 313 K (D-008)"}}}}
+  - {id: Q8, title: "Evaporator condenser", kind: energy, from: EV301.cw, to: CW.ev301, state: {design: {duty: {value: 5104.0, provenance: assumed, source: "scripts/balance.py: EV-301's condenser: the vapour at 355 K condensed and cooled to 323 K (D-008)"}}}}
+  - {id: Q9, title: "C-301's reboiler", kind: energy, from: MPS.c301, to: C301.mp, state: {design: {duty: {value: 2255.6, provenance: assumed, source: "scripts/balance.py: C-301's reboiler: its balance with the condenser Q10 (D-008)"}}}}
+  - {id: Q10, title: "C-301's condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 1747.7, provenance: assumed, source: "scripts/balance.py: C-301's condenser: the overhead at reflux 1 (ASSUMED) at 333.2 K, cooled to 323 K (D-008)"}}}}
+  - {id: Q11, title: "C-302's reboiler", kind: energy, from: MPS.c302, to: C302.mp, state: {design: {duty: {value: 5045.7, provenance: assumed, source: "scripts/balance.py: C-302's reboiler: its balance with the condenser Q12 (D-008)"}}}}
+  - {id: Q12, title: "C-302's condenser", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 5351.5, provenance: assumed, source: "scripts/balance.py: C-302's condenser: the distillate's vapour at reflux 1 (ASSUMED) condensed at 421.3 K (D-008)"}}}}
+  - {id: Q13, title: "Product cooler E-302", kind: energy, from: E302.cw, to: CW.e302, state: {design: {duty: {value: 834.2, provenance: assumed, source: "scripts/balance.py: E-302: the distillate cooled from 421.3 to 313 K (D-008)"}}}}
+  - {id: P1, title: "Acetylene compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 109.8, provenance: assumed, source: "scripts/balance.py: K-101: isothermal compression 115 to 150 kPa(a) at efficiency 0.45, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P2, title: "R-101's agitators and catalyst filter pumps", kind: energy, from: POWER.r101, to: R101.pw, state: {design: {duty: {value: 300.0, provenance: assumed, source: "scripts/balance.py: R-101's agitators and the catalyst filters' slurry pumps, an ASSUMED allowance (D-008)"}}}}
+  - {id: P3, title: "Hydrogen compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 50.8, provenance: assumed, source: "scripts/balance.py: K-201: 2850 to 3100 kPa(a), isentropic efficiency 0.75, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P4, title: "R-201's circulation pump and the feed pump P-201", kind: energy, from: POWER.r201, to: R201.pw, state: {design: {duty: {value: 530.0, provenance: assumed, source: "scripts/balance.py: R-201's liquid circulation (200 x the feed, 300 kPa rise) and the feed pump P-201, pump efficiency 0.70, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P5, title: "Vacuum pumps and distillation pumps", kind: energy, from: POWER.dis, to: C302.pw, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: vacuum pumps of EV-301, C-301 and C-302 and the column pumps, an ASSUMED allowance (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

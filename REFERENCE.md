@@ -28,13 +28,14 @@ says how to add a process.
 
 ## Processes
 
-The table lists 143 public process folders: 103 engineering projects (a `plant.yaml` with a process
+The table lists 144 public process folders: 104 engineering projects (a `plant.yaml` with a process
 flowsheet), 34 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
 | id | process | design maturity | engineering project |
 |---|---|---|---|
+| [`1-4-butanediol-1`](processes/1-4-butanediol-1/) | 1,4-Butanediol by the Reppe route: acetylene and formaldehyde to butynediol, hydrogenation, distillation (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`2-ethylhexanol-1`](processes/2-ethylhexanol-1/) | 2-Ethylhexanol by propylene hydroformylation with an aqueous Rh/TPPTS catalyst, n/iso-butanal column, aldol condensation with aqueous caustic, gas-phase Cu and liquid-phase Ni hydrogenation and three columns (120 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`4-aminophenol-1`](processes/4-aminophenol-1/) | 4-Aminophenol by semi-batch Pt/C hydrogenation of nitrobenzene in dilute sulfuric acid with the Bamberger rearrangement, stopped at 88 % on a recycled nitrobenzene/catalyst heel, strip, ammonia neutralisation, aniline still, one crop crystallised, centrifuge and vacuum dryer (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`acetaldehyde-1`](processes/acetaldehyde-1/) | Acetaldehyde by the one-stage Wacker oxidation of ethylene (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
