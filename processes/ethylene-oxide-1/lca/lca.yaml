@@ -1,0 +1,139 @@
+# Goal and scope of the ethylene-oxide-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of high-purity ethylene oxide from the design case of
+# process/flowsheet.yaml. One product: the crude glycols and the bleed condensate are wastes
+# (D-006, D-010). This study links no background, so every feed, utility, waste and consumable
+# carries `missing:` with the activity it should connect to, never zero, and no values from
+# licensed databases. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the
+# ethylene to ethylene-1, the oxygen to asu-1, the methane ballast to natural gas and the
+# imported steam as heat, and the shared lci/mappings.yaml links electricity, cooling water and
+# the condensate's treatment through its proxies; there the purge's combustion, the crude
+# glycols' incineration and the two consumables stay gaps.
+#
+# What the energy figures leave out (visible below as emission_exclusions and cut-offs, and in
+# DESIGN.md D-008): the steam raised in R-101 (26.7 MW, 4.8 GJ/t) is used inside the plant and
+# is not an exchange; its boiler feedwater make-up and blowdown, the nitrogen for blanketing and
+# purging, the vent treatment (catalytic oxidation of the CO2 vent, the EO scrubber) and the
+# ethylene recovery from the purge are not modelled; the duties are a lumped estimate (L-2).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of high-purity ethylene oxide made by direct
+  oxidation of ethylene with oxygen over a silver catalyst in a methane-ballasted recycle loop,
+  with water absorption and stripping of the ethylene oxide, hot potassium carbonate CO2
+  removal, an inerts purge, light-ends recycle and distillation to high purity, at the concept
+  stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg of
+  ethylene oxide, as the foreground for a cradle-to-gate study with the library's ethylene and
+  oxygen.
+functional_unit: {product: EOP, amount: 1, unit: kg, source: "1 kg of high-purity ethylene oxide (modelled 99.998 wt%, 15 ppm(wt) water) at the plant gate, chilled to storage, stream S32 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Direct oxidation of ethylene with pipeline oxygen over a silver catalyst moderated with ethyl chloride, in a multitubular fixed bed at 1870 kPa(a) inlet, 473 to 530 K, cooled by boiling water raising steam at about 3600 kPa(a); reactor feed 28 mol% ethylene, 7.4 mol% oxygen, 5.2 mol% CO2, methane ballast (US 7 193 094 B2 Example 1; BREF LVOC 2017 chapter 7); 9 % of the ethylene converted per pass at 85 % selectivity; ethylene oxide absorbed in water and stripped, 0.15 % of the cycle gas purged to fuel, 14 % of it through hot potassium carbonate CO2 removal; stripper overhead condensed, light ends recompressed into the loop, ethylene oxide distilled to 99.998 wt% and chilled; glycol bleed concentrated; 160 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ETH
+    missing: "linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene from steam cracking"
+    source: "flowsheet stream S1, 0.770 kg/kg (D-003, D-004)"
+  - key: feed:OXY
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): GOX from cryogenic air separation"
+    source: "flowsheet stream S5, 0.761 kg/kg (D-003, D-004)"
+  - key: feed:MET
+    missing: "linked in the Atlas LCI to natural gas by mass, taken as methane (lca/mappings.yaml); connect to: natural gas, high pressure, at the site, per kg"
+    source: "flowsheet stream S2: the methane ballast lost with the purge and the CO2 vent, 0.0146 kg/kg (D-003, D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P6: the cycle-gas compressor (74 %), the light-ends compressor, the absorbent and carbonate pumps, the product chiller and the auxiliaries, 0.212 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q5: the part of the EO stripper's reboiler that R-101's steam does not cover, 0.136 kWh/kg (0.49 GJ/t); R-101's 26.7 MW cover the regenerator, the EO column, the bleed concentrator and the rest of the stripper (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q7, Q9 to Q15: the effluent trim cooler, the lean absorbent cooler, the stripper overhead condenser, the EO column's condenser, the regenerator's condenser, the bleed concentrator's condenser, the chiller and K-102's coolers, 2.74 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the bleed concentrator's condensate (water with 18 ppm(wt) ethylene oxide)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S33, 0.136 kg/kg (D-006)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "combustion of the inerts purge (32 wt% ethylene, 39 wt% methane, 12 wt% CO2, the argon) in the site's fuel gas system with energy recovery (SRC-1 section 7.2.2.1); its heat is a credit only under a crediting system model"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a hydrocarbon purge gas in an industrial boiler, with the fossil CO2 of its carbon (about 2.2 kg CO2 per kg purge by carbon balance), per kg"
+    source: "flowsheet stream S11: 0.15 % of the cycle gas, 0.0354 kg/kg (D-005)"
+  - key: product:GLY
+    treatment: {kind: waste, route: "incineration of the crude glycols (72 wt% monoethylene glycol in water) in the base case; SRC-1 section 7.3.6.2: such residues are sold as a by-product or incinerated"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: treatment of an aqueous organic residue (glycols), hazardous-waste incineration, per kg; or glycol recovery in an EG unit"
+    source: "flowsheet stream S34, 0.0201 kg/kg (14.4 g of glycol per kg of ethylene oxide, D-006)"
+  # --- emissions: the CO2 vent of the carbonate regenerator to atmosphere (base case)
+  - key: product:CO2V
+    emission: true
+    source: "flowsheet stream S19: the carbonate regenerator's CO2 to atmosphere in the base case, with the co-absorbed hydrocarbons (SRC-1 section 7.2.2.3: vented or recovered; D-005)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the ethylene burnt in R-101, desorbed in the carbonate regenerator, 0.352 kg/kg (inside SRC-1's 0.22-0.86 t/t for 90-70 % selectivity, section 7.3.6.1), D-005"
+  - key: emission:C2H4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "ethylene co-absorbed in the carbonate solution and released with the CO2, 1.07 g/kg (ASSUMED 0.1 % of the slip's ethylene; with the ethane inside SRC-1 Table 7.4's 0.07-1.35 kg NMVOC per t before treatment), D-005"
+  - key: emission:C2H6
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "ethane co-absorbed with the ethylene, 0.035 g/kg (D-005)"
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "methane co-absorbed and released with the CO2, 0.65 g/kg (ASSUMED 0.05 % of the slip's methane, inside SRC-1 Table 7.4's 0.03-1.45 kg/t before treatment), D-005"
+  - {key: emission:O2, free: true, source: "oxygen co-absorbed and released with the CO2 (D-005)"}
+  - {key: emission:AR, free: true, source: "argon co-absorbed and released with the CO2 (D-005)"}
+  - {key: emission:H2O, free: true, source: "template component, zero in the vent (the regenerator's water stays with the solution, D-005)"}
+  - key: emission:EO
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the vent: the slip carries 0.02 mol% ethylene oxide, which the carbonate split (A101) passes back to the loop with the treated gas; in a plant the carbonate solution hydrolyses traces of it (D-005)"
+  - key: emission:MEG
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the vent: the glycol stays in the absorbent (D-005)"
+consumables:
+  - id: eo-catalyst
+    title: Silver ethylene oxide catalyst (replacement charge, silver reclaimed)
+    unit: t
+    per_year: 48
+    catalyst: true
+    missing: "not mapped (an Atlas gap, D-010); connect to: production of a promoted silver-on-alpha-alumina ethylene oxide catalyst, with the silver's recovery by a reclaimer and the support's landfilling, per kg of spent catalyst"
+    source: "SRC-1 section 7.3.6.3: spent catalyst 0.12-0.8 kg/t of EO (0.12-0.3 kg/t for the lowest 50 % of units), changed every one to four years, the silver reclaimed, the support landfilled; ASSUMED 0.3 kg/t x 160 000 t/a = 48 t/a (D-010)"
+    disposal:
+      kind: waste
+      route: "spent catalyst to a silver reclaimer; the inert alumina support to landfill (SRC-1 section 7.3.6.3)"
+      source: "the spent charge, its mass as charged (D-010)"
+      missing: "not mapped (an Atlas gap, D-010); connect to: silver recovery from spent catalyst and landfilling of the alumina support, per kg"
+  - id: moderator
+    title: Ethyl chloride, the moderator dosed into the cycle gas
+    unit: t
+    per_year: 32
+    missing: "not mapped (an Atlas gap, D-010); connect to: production of chloroethane (ethyl chloride), per kg"
+    source: "ASSUMED upper bound (D-004, D-010): 2.9 ppmv in the reactor feed (US 7 193 094 B2 Example 1) of 21 412 kmol/h, consumed once per pass = 0.062 kmol/h, 4.0 kg/h, 0.2 kg/t; most of it recycles in the loop, so the real make-up is lower; no open consumption figure found"
+cutoff:
+  - {id: carbonate-make-up, title: "K2CO3 make-up of the hot carbonate CO2 removal", unit: kg, per_year: 16000, cas: "584-08-7", reason: "the carbonate lost with the regenerator's drift and bleed, not sourced: ASSUMED 0.1 kg per t of ethylene oxide; about 0.003 % of the input mass", source: "D-010, ASSUMED"}
+  - {id: blanket-nitrogen, title: "Nitrogen for EO storage blanketing, transfers and purges", unit: kg, per_year: 160000, reason: "the nitrogen of the EO storage blanket, rail-car transfers (SRC-1 section 7.2.2.4: about 350 kPa) and purges is not in the balance: ASSUMED 1 kg per t of ethylene oxide, about 0.03 % of the input mass; the library's asu-1 makes it", source: "D-010, ASSUMED"}
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene, methane and ethylene oxide from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: eo-scrubber-vent, method: non-routine, equipment: [V-201, C-202], reason: "The EO-containing vents (storage, light-ends drum relief, column vents, rail-car loading) go to a water scrubber that recovers the ethylene oxide; its nitrogen outlet keeps 0.1-40 ppm(wt) ethylene oxide (SRC-1 section 7.3.1.4); the flow is not modelled, so its emission is not estimated (D-009, D-010)."}
+  - {id: purge-combustion, method: combustion, equipment: [K-101], reason: "The purge's combustion emissions (CO2 of its carbon, NOx) belong to the receiving boiler; they are counted with the purge's treatment (a gap), not here (D-010)."}
+  - {id: steam-system, method: effluent, equipment: [R-101], reason: "The boiler feedwater make-up, blowdown and treatment chemicals of R-101's steam system are not modelled: the steam is raised and used inside the plant (D-008, D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic petrochemical site with ethylene, oxygen and natural gas supply, a steam system and a wastewater plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #670, unreviewed"
