@@ -2,17 +2,20 @@
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
-# The dataset counts its product by mass of merchant-grade acid (53.97 wt% P2O5), while the sources
-# state everything per t of P2O5; each expression divides by the product times 0.53967 (kg P2O5 per
-# kg of the modelled acid, from its formula). How independent each check is:
-# - rock, sulfuric acid and phosphogypsum are calculated from a model rock (BREF Table 5.2) and the
-#   BREF's DH efficiency, so the plant ranges below test the stoichiometry, not a transcription;
-#   the rock range and the efficiency are from the same family of documents (EFMA 2000, which the
-#   BREF cites as [31]);
-# - electricity and steam are the upper ends of EFMA's ranges, so a check against EFMA would be a
-#   transcription; they are bound instead to one EU DH plant's reported values (Nilefos, VITO 2005,
-#   in BREF Table 5.5), plant data from another underlying source. The dataset cites those plant
-#   values as support for taking the upper ends, so the check is only partly independent;
+# The dataset counts its product by mass of merchant-grade acid (54.0 % P2O5, stream S33), while the
+# sources state everything per t of P2O5; each expression divides by the product times its P2O5
+# content (const:p2o5-content). How independent each check is (phosphoric-acid-1 DESIGN.md D-012):
+# - rock, sulfuric acid and phosphogypsum come from the flowsheet's balance (a mineral model of the
+#   BREF's Khouribga rock, sourced conversions, the specified filter and the design specification
+#   for the free acid), so the plant ranges test the model, not a transcription;
+# - the P2O5 efficiency lands at the top of the BREF's 94-96 %: its losses are ASSUMED splits chosen
+#   with that range in view (D-005), so the check is not independent;
+# - the steam comes from the energy balance of scripts/balance.py and is independent of the
+#   sources' ranges; the electricity is EFMA's upper end, so it is bound to one EU plant's reported
+#   values (Nilefos, VITO 2005, in BREF Table 5.5), which the dataset cites as support: only partly
+#   independent;
+# - the fluosilicic acid follows EFMA's fluorine distribution and scrubber recovery, and is checked
+#   against EFMA's product range, so it tests the two figures against each other;
 # - fluoride to air is compared with US EPA AP-42, independent of the EU sources.
 schema: cheme-as-code/benchmarks/v1
 family: phosphoric-acid
@@ -49,13 +52,13 @@ kpis:
           kind: bref
           accessed: "2026-11-05"
   pa-phosphogypsum:
-    title: Phosphogypsum generated per t of P2O5 produced
+    title: Phosphogypsum generated per t of P2O5 produced (dry)
     unit: t/t
     references:
       - id: bref-lvic-aaf-pa-gypsum
         range: [4.0, 5.0]
         basis: unallocated
-        note: The source says about four to five tonnes of gypsum per t P2O5; it does not state the moisture basis, read here as dry. The binding sums the dataset's four phosphogypsum outputs (gypsum, P2O5 loss, fluoride, gangue).
+        note: The source says about four to five tonnes of gypsum per t P2O5; it does not state the moisture basis, read here as dry. EFMA booklet 4 (2.3.1, 2.5) says about five tonnes.
         conditions: {technology: "wet process with sulfuric acid", region: EU}
         source:
           citation: "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007"
@@ -63,6 +66,51 @@ kpis:
           locator: Chapter 5, Sections 5.2.2 and 5.2.2.5, pp. 215 and 221
           kind: bref
           accessed: "2026-11-05"
+  pa-p2o5-efficiency:
+    title: P2O5 efficiency (P2O5 in the product per P2O5 in the rock)
+    unit: "%"
+    references:
+      - id: bref-lvic-aaf-pa-dh-efficiency
+        range: [94, 96]
+        basis: unallocated
+        note: The dihydrate process's P2O5 efficiency, losses mostly by co-crystallisation with the calcium sulphate; a modified DH plant reaches more than 97.5 %. EFMA booklet 4 (2.3.1) gives 4-6 % P2O5 losses.
+        conditions: {technology: "dihydrate process", region: EU, year: 2007}
+        source:
+          citation: "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf
+          locator: Chapter 5, Section 5.4.1, p. 227
+          kind: bref
+          accessed: "2026-12-03"
+  pa-process-water:
+    title: Process water per t of P2O5 produced (scrubber water not included)
+    unit: t/t
+    references:
+      - id: efma-pa-process-water
+        range: [4, 7]
+        basis: unallocated
+        note: 4-7 m3 per t P2O5, read at 1 t/m3; depends on the weak acid's concentration and whether the evaporator's condensed water is returned; scrubber water not included.
+        conditions: {technology: "wet process with sulfuric acid", region: EU, year: 2000}
+        source:
+          citation: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels"
+          url: https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf
+          locator: Section 4.1, p. 29
+          kind: other
+          accessed: "2026-12-03"
+  pa-fluosilicic-acid:
+    title: Fluosilicic acid (as 100 % H2SiF6) per t of P2O5 produced
+    unit: kg/t
+    references:
+      - id: efma-pa-fsa
+        range: [20, 30]
+        basis: unallocated
+        note: The by-product is obtained as 20-25 % H2SiF6; its amount depends on the rock's composition and is normally 20-30 kg per t P2O5 as 100 % acid.
+        conditions: {technology: "wet process with sulfuric acid, fluorine recovery", region: EU, year: 2000}
+        source:
+          citation: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels"
+          url: https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf
+          locator: Section 4.2, p. 30
+          kind: other
+          accessed: "2026-12-03"
   pa-fluoride-air:
     title: Fluoride to air (as F) per t of P2O5 produced
     unit: g/t
@@ -111,7 +159,7 @@ kpis:
       - id: efma-pa-steam
         range: [0.5, 2.2]
         basis: unallocated
-        note: Mainly for concentration. Not independent of the dataset, which takes the upper end of this range; listed for context, not bound.
+        note: Mainly for concentration; per t P2O5 concentrated.
         conditions: {technology: "wet process with sulfuric acid, acid concentrated", region: EU, year: 2000}
         source:
           citation: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4 of 8: Production of Phosphoric Acid. European Fertilizer Manufacturers' Association (now Fertilizers Europe), Brussels"
@@ -122,7 +170,7 @@ kpis:
       - id: bref-lvic-aaf-pa-steam-nilefos
         range: [1.9, 2.4]
         basis: unallocated
-        note: One plant's reported range (Nilefos, Belgium, a dihydrate plant), depending on the fraction of the acid concentrated; data of VITO (2005) as reported in the BREF. The dataset cites it as support for taking EFMA's upper end, so the check is only partly independent.
+        note: One plant's reported range (Nilefos, Belgium, a dihydrate plant), depending on the fraction of the acid concentrated; data of VITO (2005) as reported in the BREF.
         conditions: {technology: "dihydrate process (modified), part of the acid concentrated", region: "EU (Belgium)", year: 2005}
         source:
           citation: "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), adopted August 2007"
@@ -133,16 +181,44 @@ kpis:
 
 datasets:
   - process: phosphoric-acid-1
-    dataset: phosphoric-acid-dihydrate
-    conditions: {technology: "dihydrate, closed loop, with concentration to merchant grade", rock: "model of Moroccan (Khouribga) rock", basis: conceptual inventory}
+    dataset: merchant-grade-phosphoric-acid-by-the-wet-dihydrate-process-1000-t-d-p2o5
+    conditions: {technology: "dihydrate, closed loop, all filter acid concentrated to 54 % P2O5, fluorine recovered from the evaporator vapour", rock: "mineral model of Moroccan (Khouribga) rock, 33.4 % P2O5, 4.0 % F", basis: "concept balance solved by core (phosphoric-acid-1 DESIGN.md D-003 to D-008)"}
+    constants:
+      p2o5-content:
+        value: 0.54
+        unit: kg/kg
+        provenance: calculated
+        source: "P2O5 in the merchant acid S33: 74.5604 wt% H3PO4 x 141.943 / (2 x 97.994) = 0.5400, held by the design specification conc (processes/phosphoric-acid-1/process/flowsheet.yaml, D-007)"
+      rock-p2o5:
+        value: 0.334
+        unit: kg/kg
+        provenance: sourced
+        source: "P2O5 of the Khouribga rock, LVIC-AAF BREF Table 5.2 (= EFMA booklet 4, Table 1), as the mineral model writes it (processes/phosphoric-acid-1 D-003)"
+      gypsum-dry-share:
+        value: 0.7519
+        unit: kg/kg
+        provenance: calculated
+        source: "dry solids in the phosphogypsum cake S21 (4.991 of 6.639 t per t P2O5), from the specified filter's 0.33 kg of liquid per kg of solid (processes/phosphoric-acid-1/process/flowsheet.yaml F303, D-004)"
+      lp-steam-latent:
+        value: 2163.46
+        unit: kJ/kg
+        provenance: calculated
+        source: "condensing heat of saturated steam at 300 kPa(a), IAPWS-95 via CoolProp 8.0.0 (processes/phosphoric-acid-1/scripts/balance.py, D-008): the dataset counts the steam as heat delivered (kWh)"
     kpis:
-      pa-specific-rock: {expression: feed:phosphate-rock / (product:phosphoric-acid * 0.53967), per: product:phosphoric-acid, reference: efma-pa-rock}
-      pa-specific-sulfuric-acid: {expression: feed:sulfuric-acid * 0.98492 / (product:phosphoric-acid * 0.53967), per: product:phosphoric-acid, reference: bref-lvic-aaf-pa-h2so4-nilefos}
-      pa-phosphogypsum: {expression: (output:phosphogypsum + output:gypsum-p2o5-loss + output:gypsum-fluoride + output:gypsum-silica) / (product:phosphoric-acid * 0.53967), per: product:phosphoric-acid, reference: bref-lvic-aaf-pa-gypsum}
+      pa-specific-rock: {expression: feed:ROCK / (product:MGA * const:p2o5-content), per: product:MGA, reference: efma-pa-rock}
+      pa-specific-sulfuric-acid: {expression: feed:ACID * 0.985 / (product:MGA * const:p2o5-content), per: product:MGA, reference: bref-lvic-aaf-pa-h2so4-nilefos}
+      pa-phosphogypsum: {expression: product:PG * const:gypsum-dry-share / (product:MGA * const:p2o5-content), per: product:MGA, reference: bref-lvic-aaf-pa-gypsum}
+      pa-p2o5-efficiency: {expression: product:MGA * const:p2o5-content / (feed:ROCK * const:rock-p2o5), reference: bref-lvic-aaf-pa-dh-efficiency}
+      pa-process-water: {expression: feed:WW / (product:MGA * const:p2o5-content), per: product:MGA, reference: efma-pa-process-water}
+      pa-fluosilicic-acid:
+        expression: product:FSA * 0.2 / (product:MGA * const:p2o5-content)
+        per: product:MGA
+        reference: efma-pa-fsa
+        out_of_range_reason: "46.6 kg/t, above the 20-30 kg/t that EFMA booklet 4 (4.2) calls normal: the dataset takes EFMA's own DH fluorine distribution (35 % of the rock's F to the concentrator vapour, 2.4) and its single-stage scrubber recovery (83-86 %, 2.4.1) for a rock at the top of the 2-4 % F range (Khouribga 4.0 %) whose whole filter acid is concentrated; plants that concentrate part of the acid or recover less give less (processes/phosphoric-acid-1 DESIGN.md D-006, D-012)."
       pa-fluoride-air:
-        expression: emission:HF * 0.94961 / (product:phosphoric-acid * 0.53967)
-        per: product:phosphoric-acid
+        expression: emission:HF * 0.94961 / (product:MGA * const:p2o5-content)
+        per: product:MGA
         reference: ap42-pa-fluoride-controlled
-        out_of_range_reason: "The dataset takes the EU achievable stack level for new plants, 40 g F/t P2O5 at 5 mg/Nm3 (EFMA booklet 4, section 8.1.1), an upper bound rather than a measurement; the US source-test factors are about 17 times lower. Both are far below the BREF's reported 90 to 135 g/t at one EU DH plant (Table 5.6)."
-      pa-specific-electricity: {expression: feed:electricity / (product:phosphoric-acid * 0.53967), per: product:phosphoric-acid, reference: bref-lvic-aaf-pa-electricity-nilefos}
-      pa-specific-steam: {expression: feed:steam / (product:phosphoric-acid * 0.53967), per: product:phosphoric-acid, reference: bref-lvic-aaf-pa-steam-nilefos}
+        out_of_range_reason: "The off-gas scrubber is set to EFMA's achievable stack level for new plants, 40 g F/t P2O5 at 5 mg/Nm3 (booklet 4, 8.1.1), an upper bound rather than a measurement; the US source-test factors are about 17 times lower. Both are far below the BREF's reported 90 to 135 g/t at one EU DH plant (Table 5.6), processes/phosphoric-acid-1 DESIGN.md D-007."
+      pa-specific-electricity: {expression: feed:POWER / (product:MGA * const:p2o5-content), per: product:MGA, reference: bref-lvic-aaf-pa-electricity-nilefos}
+      pa-specific-steam: {expression: feed:LPS / const:lp-steam-latent / (product:MGA * const:p2o5-content), per: product:MGA, reference: efma-pa-steam}
