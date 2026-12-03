@@ -6,60 +6,79 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of raw (not upgraded) pyrolysis oil made from sorted, pretreated mixed polyolefin (PE and PP) waste by continuous thermal pyrolysis. Part of the non-condensable gas is burnt to heat the reactor. The rest of the gas leaves as a co-product, and the char leaves as a residue. After upgrading, the oil is a naphtha substitute in steam crackers, which is how this entry feeds `ethylene` in `coverage.yaml`.
+A concept-stage design of one line that turns sorted mixed polyolefin packaging waste into raw
+(not upgraded) pyrolysis oil: 5 t/h of bales, a balanced flowsheet solved by
+[cheme-as-code](https://github.com/ChemE-as-Code/core) 1.13, an energy balance from a balance
+script, and a preliminary life cycle inventory per kg of oil. After upgrading, the oil is a
+naphtha substitute in steam crackers, which is how this entry feeds `ethylene` in
+`coverage.yaml`. Decisions and sources: [DESIGN.md](DESIGN.md).
 
-## Why this route
+## The process
 
-- **Pyrolysis is the main chemical recycling technology in Europe.** It is 71 to 90 % of installed capacity in the counts that JRC 2026 collects (EUR 40766, Table 3, p. 19).
-- **Its feed is mixed polyolefins.** JRC 2026 (section 5.2, p. 42) notes that most processes take MPO and treat other plastics as contaminants. Its model runs from mixed plastic waste to a naphtha-equivalent output. This dataset covers only the pyrolysis step (unit operation 4 of its Table 6).
-- **Plants are fed continuously.** JRC 2023 (EUR 31423, section 3.4.4) names continuous feeding of the viscous melt as the first design challenge. Of the reactor types it lists, only fluidised beds and screw kilns are free of scale-up problems, and both run continuously. Small vendor-built batch units exist, but they are not modelled here. The sources do not give each plant's operating mode, so "continuous" describes the scalable designs and does not come from a plant census.
-- **The WT BREF does not cover this process.** The WT BREF leaves pyrolysis out of its scope and points to the WI or LCP BREF (EUR 29362, doi:10.2760/407967, Scope, pp. xxvii-xxviii). This entry therefore does not cite it for any number, and `coverage.yaml` names the two JRC reports used instead.
+1. **Feed.** Bales of the DKR 323-2 fraction (flexible and rigid PE/PP packaging): 63.5 wt% PE,
+   25.5 % PP, 3 % PET, 1 % PVC, 2 % inerts, 5 % water. The polyolefins are 93.7 % of the dry
+   matter, inside the specification's 90 % purity.
+2. **Pretreatment.** A bale breaker and shredder, then a belt dryer heated by the furnace's flue
+   gas, down to 0.5 % water.
+3. **Extruder.** It melts the flakes to 573 K. Its degassing zone draws off the remaining water
+   and the HCl that 90 % of the PVC gives off, and sends them to the scrubber.
+4. **Rotary kiln at 475 degC.** The kiln is indirectly fired. The char and the inerts leave
+   through a water-cooled screw under nitrogen.
+5. **Condensers.** A hot condenser at 573 K sends the wax back to the kiln until it cracks. A
+   water-cooled condenser then gives the raw oil at 313 K.
+6. **Gas.** A pH-controlled caustic scrubber washes the gas and the extruder vent. A third of the
+   clean gas fires the kiln, with air preheated to 573 K. The rest is exported.
 
-## How it is built
+## Key numbers (per kg of raw oil)
 
-`lca/datasets/plastic-pyrolysis-mixed-polyolefins.yaml` is a hand-written Tier 1 dataset. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed C/H/O balance.
-
-| Item | Source | Value |
+| | value | open reference |
 |---|---|---|
-| Oil yield | JRC 2026, Annex A.5, p. 99: literature and stakeholder data converge on 67 to 71 % | 0.69 kg oil per kg feed, so 1449 kg feed per t oil |
-| Process heat | JRC 2026, Annex A.5, p. 99, reporting Netsch et al. (2024): 4 to 6 % of the feed's calorific value in theory, about 10 % in real reactors | 10 %, read as fuel fired (ASSUMED reading) |
-| Feed calorific value | LHV of (CH2)n by the Channiwala and Parikh (2002) correlation, the feed as the element balance models it | 43.7 MJ/kg (ASSUMED that the correlation holds) |
-| Gas fired | the heat over the IPCC NCV of ethane (46.4 TJ/Gg, IPCC 2006 Vol. 2 Table 1.2) | 137 kg/t |
-| Electricity | Benavides et al. 2017, Table 1: 87 % of 1775 MJ purchased energy per t of liquid, median of five US companies | 429 kWh/t |
-| CH4, N2O from firing | IPCC 2006 Vol. 2 Table 2.3, refinery gas in manufacturing: 1 and 0.1 kg/TJ | 6.3 g and 0.63 g per t |
-| Gas and char split | element balance of model compounds: feed (CH2)n, oil C10H20, gas C2H6, char C (all ASSUMED) | 321 kg gas (185 kg exported), 128 kg char |
+| raw oil per kg of dry feed | 0.690 kg | JRC 2026: 67-71 % (69 %), the design value |
+| raw oil per kg of bales as received | 0.656 kg | US survey 0.60-0.80 (after upgrading): inside |
+| gas, without the nitrogen, per kg of dry feed | 0.275 kg | Petrik et al. 2024 (DKR-350, fluidised bed): 0.254 unwashed, 0.283 washed |
+| char per kg of dry feed | 0.029 kg | Petrik et al. 2024: solids 0.066 (DKR-350 with PET and paper) |
+| gas exported | 0.277 kg (LHV 46.4 MJ/kg) | |
+| fuel fired in the kiln furnace | 10.4 % of the feed's LHV (12.5 % with the extruder's melt heat) | JRC 2026: about 10 % in real reactors; Petrik et al. 2024 assumed 15 % |
+| the plastic's physical heat demand (model) | 5.5 % of the feed's LHV (4.9 % without the wax reflux) | JRC 2026 / Netsch et al. 2024: 4-6 % |
+| electricity | 0.525 kWh | US survey 0.429 (with upgrading) |
+| fossil CO2 from the furnace | 0.379 kg (unallocated) | |
+| chlorine in the oil | 173 mg/kg (ASSUMED 2 % of the feed's Cl) | Genuino et al. 2022: above 150 ppm (washed DKR-350) |
+| caustic 50 wt% / nitrogen / water | 19.5 / 15 / 139 g | |
 
-The CO2 comes from the carbon of the gas fired, 399 kg/t, which is 63.1 t/TJ. That sits inside IPCC's range for ethane (56.5 to 68.6 t/TJ). The char of the model compounds comes out at 8.85 % of the feed. The median of the US survey is 9 wt% (Benavides et al. 2017, section 3.3). That survey is not where the char figure comes from, but the agreement is loose, because both depend on how contaminated the feed is.
+The LCI allocates by energy (LHV) between the oil and the exported gas: 76.6 % goes to the oil.
+The screening carbon footprint is 0.291 kg CO2-eq per kg of oil. It counts the furnace's CO2 only
+and leaves every purchased input as a gap (`lca/results.md`). The Atlas build links the caustic
+to chlor-alkali-1 and the nitrogen to asu-1.
+
+## Convention: the waste is burden-free
+
+The library's cut-off model (docs/system-model.md section 3) lets the sorted bales enter without
+burden, as waste-incineration-1 takes its waste. The cut-off point is the sorted bale at the
+plant gate: collection and sorting stay with the waste system. Whether sorting should instead be
+carried by the recycled material is an open maintainer decision (DESIGN.md D-002).
 
 ## What is weak
 
-- **Electricity is a US figure for a different product.** It covers pretreatment, pyrolysis and on-site upgrading to diesel and naphtha at small plants of about 2016. It is taken per tonne of raw oil, so it is an upper view. No second open figure was found (`benchmarks/chemical-recycling.yaml`).
-- **Purchased electricity and own gas fired are added together.** This follows the survey's base case, in which the plants fire their own fuel gas for the process heat and buy the 1775 MJ on top (Benavides et al. 2017, sections 3 and 3.3, Tables 1 and 2). The survey does not say how much of the purchased electricity heats the reactor. If some of it does, the heat is counted twice. The electricity is then high, or the gas fired and its CO2 are high.
-- **The CO2 and the water from firing carry pedigree 4.** They depend on the ASSUMED reading of the heat share and on the estimated calorific value, the same as the CH4 and N2O.
-- **The heat share is reported through JRC 2026, not read in Netsch et al. (2024).** The feed's calorific value is that of the modelled pure (CH2)n, 43.7 MJ/kg, so that the feed and its products carry the same energy (63.3 against 63.6 GJ per t of oil, char counted as carbon). A real sorted feed has less, for example 34 GJ/t for PE film bales (JRC 2023, section 3.2.2.1.4). With that value the gas fired and its CO2 would be 22 % lower, but the products would carry 29 % more energy than the feed, because the feed is modelled without moisture and inerts.
-- **The feed is modelled as pure (CH2)n.** Moisture, PET, PVC, fillers and other contaminants are left out. So is their chlorine, oxygen and metal, together with their fate. A real feed gives more char and gas and a contaminated oil.
-- The products are model compounds that close the balance. Real oil is a C5 to C30+ mixture.
-- **The yield is a central value of a narrow consolidated range.** Companies report 65 to 82 %, which JRC 2026 calls unverified. The US survey gives 60 to 80 % liquid after upgrading. The dataset sits inside that range, which serves as the bound KPI reference.
-- **Allocation is by energy between the oil and the exported gas** (`lci/mappings.yaml`, rule `physical-energy`). The LHVs are IPCC 2006 category defaults, naphtha (44.5 MJ/kg) for the oil and ethane (46.4 MJ/kg) for the gas. Matching them to these categories is ASSUMED. The two differ by 4 %, so mass allocation would give close shares.
-- `valid_until` is 2030. The electricity data are older than the 10-year limit for secondary data.
+- **The yield is one consolidated value.** The split of the rest into gas, wax and char comes
+  from other feeds and reactors. The gas composition comes from DKR-350, a mixed waste. PE and
+  PP take the same product slate (D-005).
+- **The oil is one lump, C16H27.** The condensers are sharp splits, and their duties use
+  surrogate compounds (core cannot flash the lumps).
+- **The kiln's heat reads JRC's "close to 10 %" of the feed's LHV.** Against the model's own
+  physical demand, this leaves 2.8 MW of kiln losses as the closing term (D-008).
+- **The feed has no paper, other plastics, additives or real metals.** Real bales give more char
+  and CO, and oxygen and nitrogen in the oil (D-003).
+- **Not counted.** Washing, NOx and CO of the burners, start-up gas, dust and odour of the dryer,
+  fugitives, and the char's fate (a gap). The full list is in `lca/lca.yaml` (D-011).
+- **Concept stage only.** There are no P&IDs, layout, HAZOP or cost. The hazards are listed in
+  DESIGN.md D-010: flammable gas, wax and oil fires, HCl, char self-heating and dust.
 
-## Linking
+## Files
 
-- **Feed:** the waste is `free`. Under the cut-off model it enters without burden, and collection, sorting and pretreatment belong to the waste system.
-- **Electricity:** linked to the medium-voltage grid by `link.factor`.
-- **Char:** a reported gap, because its fate is not decided. Landfill and energy recovery are treated differently under cut-off.
-- **Oil:** no Atlas process consumes it yet. `ethylene-1` cracks ethane, not naphtha. A naphtha cracker or an upgrading entry would link to `product:plastic-pyrolysis-oil` explicitly.
-- **Registry slugs:** `mixed-polyolefin-waste`, `plastic-pyrolysis-oil`, `plastic-pyrolysis-gas` and `pyrolysis-char`, all mixtures without a composition.
-
-## Not counted yet (TODO)
-
-- Natural gas, which is 13 % of the survey's purchased energy.
-- NOx, CO, particulates and HCl from the firing.
-- Nitrogen for inerting.
-- Cooling water.
-- Water and wastewater from feed moisture and washing.
-- Heteroatoms of real waste.
-- The fate of the char and of the exported gas.
-- Upgrading of the oil.
-
-The full list is in the dataset's `system_boundary.excluded`.
+- `process/`: the design basis, materials, reactions and flowsheet. `BFD.xml` and `PFD.xml` are
+  built from them.
+- `scripts/balance.py`: the cracking stoichiometry and the energy side. Run it with `cheme run
+  scripts/balance.py`.
+- `lca/`: the goal and scope and the Atlas mappings. `cheme assess lca --write` writes the
+  dataset and the results.
+- `DESIGN.md`: sources, decisions D-001 to D-014, core limits L-1 to L-4 and open inputs.
