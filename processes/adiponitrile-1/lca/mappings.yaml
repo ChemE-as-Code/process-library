@@ -1,0 +1,17 @@
+# adiponitrile-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# The preliminary LCI links the acrylonitrile to acrylonitrile-1 and the nitrogen to asu-1, counts
+# the HP and LP steam as heat delivered (kWh) and the demineralised water as deionised water.
+# Electricity, cooling water and the purge are linked by the shared lci/mappings.yaml. The
+# off-gas's thermal oxidation, the incineration of the propionitrile cut and of the residue, the
+# electrolyte salts and the cathodes' lead are the Atlas build's gaps (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ANF": {dataset: {path: processes/acrylonitrile-1/lca/dataset.yaml, product: "product:ACNP"}, source: "the Atlas producer acrylonitrile-1, acrylonitrile 99.75 wt% (water 0.21 wt%, acetonitrile 0.04 wt%) by propylene ammoxidation, the grade this feed takes; kg for kg (D-003)"}
+  "feed:N2F": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), let down for the off-gas dilution (D-006)"}
+  "feed:DW": {use: water, source: "demineralised water make-up by mass: the shared entry is water, deionised (D-005)"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 5000 kPa(a) to the reboilers of C-201 and C-203 (Q4, Q8), counted as heat delivered (kWh), D-008"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the reboiler of C-202 (Q6), counted as heat delivered (kWh), D-008"}

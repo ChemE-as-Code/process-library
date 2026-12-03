@@ -81,6 +81,14 @@ unsourced chemistry. The other route, the electrolytic hydrodimerisation of acry
 (`acrylonitrile-1` exists), was not read either. Adiponitrile stays an Atlas gap (D-010); an
 adiponitrile entry is the next step of the chain.
 
+Update (2026-12-03): `adiponitrile-1` (electrohydrodimerisation of acrylonitrile, US 4 789 442 A)
+now makes adiponitrile, and the LCI links feed:ADNF to its product (D-010). This entry's
+flowsheet keeps the adiponitrile as a pure boundary feed; the 24 ppm(wt) trimer of
+adiponitrile-1's product is not modelled here. A correction to the paragraph above:
+`acrylonitrile-1` exports hydrogen cyanide as a co-product (product:HCNP, 0.036 kg per kg of
+acrylonitrile), so the library does hold HCN as a product, though far less than a
+hydrocyanation plant would need (adiponitrile-1 D-001).
+
 ## D-002 Capacity, product and operating hours (2026-12-02)
 
 100 kt/a of HMDA in 8000 h (12.5 t/h), ASSUMED: a normalisation basis for the inventory, not an
@@ -291,9 +299,10 @@ boiling points (48.67 kJ/mol; the same estimate gives 50.3 kJ/mol at 470 K).
 deionised water; the shared lci/mappings.yaml links electricity (medium voltage), cooling water
 (its screening proxy per kWh rejected) and the effluent (the wastewater treatment proxy per kg).
 The Atlas gaps:
-- **the adiponitrile** (no library producer; D-001), 0.946 kg/kg, which carries most of the
-  footprint of HMDA: the entry's cradle-to-gate result stays preliminary until an adiponitrile
-  entry exists;
+- ~~the adiponitrile~~: linked since 2026-12-03 to `adiponitrile-1` (product:ADNP,
+  electrohydrodimerisation of acrylonitrile), kg for kg, 0.946 kg/kg; it carries most of the
+  footprint of HMDA and is itself preliminary (its off-gas, cuts and electrolyte salts are
+  gaps there);
 - **the off-gas's** thermal oxidation (no mapping for a hydrogen and ammonia vent gas), with the
   NOx from its ammonia;
 - **the incineration** of the lights cut and of the residue (no mapping for hazardous organic
@@ -363,6 +372,6 @@ conversion step) and is core#398. L-5 is specific to a slurry catalyst and stays
 - The split of the remaining by-products between the imine and the aminocapronitrile, and the
   imine-water azeotrope (D-004, D-007).
 - The reactor's residence time and the catalyst inventory (D-004).
-- A library entry for adiponitrile (butadiene hydrocyanation needs hydrogen cyanide as a library
-  product) and a background for Raney nickel (D-001, D-010).
+- A background for Raney nickel (D-010). (A library entry for adiponitrile: done, adiponitrile-1;
+  the butadiene hydrocyanation route remains without an entry.)
 - The high-pressure iron/cobalt route with its ammonia loop, as a second entry (D-001).

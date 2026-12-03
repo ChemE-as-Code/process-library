@@ -332,4 +332,4 @@ screening of the semi-batch and the conversion step; LCA with consumables per ba
   temperature or a stopped agitator, with their cause-and-effect entries (D-011).
 - Heat recovery from the condenser E-201; the pellets' drying under nitrogen and the quench
   water loop.
-- A library producer of hexamethylenediamine (adiponitrile hydrogenation): done, hexamethylenediamine-1 (#577); its adiponitrile is still bought in.
+- A library producer of hexamethylenediamine (adiponitrile hydrogenation): done, hexamethylenediamine-1 (#577); its adiponitrile comes from adiponitrile-1 (electrohydrodimerisation of acrylonitrile, linked 2026-12-03), so the diamine's chain is in the library back to acrylonitrile.
