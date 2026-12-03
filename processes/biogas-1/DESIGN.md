@@ -32,7 +32,8 @@ biogas upgrading (Biotechnology Advances 36, 452); the Waste Treatment BREF.
   (`CHEME_QSDSAN_PYTHON`); core validates and stores the stream results. Core ships no
   biological model: the worker and its model are the project's. The library's QSDsan entry
   `wwtp-a2o` is an ASM2d activated-sludge waterline (seven reactors and a clarifier, no sludge
-  line and no digester), and `utility-wwtp` is a Tier 1 LCI dataset. Neither provides an
+  line and no digester), and `utility-wwtp` was a Tier 1 LCI dataset (since 2026-12-03 a Tier 2
+  concept entry on the BSM1 activated-sludge plant, also without a sludge line). Neither provides an
   anaerobic digestion model (ADM1) to use (L-1).
 
 ## D-001 Route: wet co-digestion of slurry and biowastes, membrane upgrading to biomethane (2026-11-19)

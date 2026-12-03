@@ -346,8 +346,8 @@ so every process links to the same documented models instead of its own proxy:
 |---|---|---|
 | `utility-steam-ng-boiler` | saturated steam, natural-gas boiler, kg | steam at 11 bar(a) or below, heat up to 184 degC; emission factors for a boiler up to about 30.7 t/h of steam (not checked), above which NOx may be 1.7 to 2.8 times higher |
 | `utility-cooling-tower` | heat rejected, evaporative tower, kWh | cooling water at 25 degC supply or warmer |
-| `utility-wwtp` | wastewater, activated sludge, kg (1 m3 = 1000 kg) | a fixed design COD of 1 kg/m3 (ASSUMED) |
-| `utility-flare` | gas flared, as methane, kg | methane-rich gas |
+| `utility-wwtp` | wastewater, activated sludge with pre-denitrification, kg (1 m3 = 1000 kg) | one defined influent, the IWA BSM1's (COD 381, TKN 54, TP 12.5 g/m3) |
+| `utility-flare` | gas flared, as methane, kg | methane-rich gas, routine flow 500 kg/h |
 | `utility-chiller` | cold, chilled water, kWh | 6 degC or warmer |
 | `utility-instrument-air` | dry instrument air, 8 bar(a), kg | 8 bar(a) (not checked yet) |
 
@@ -364,7 +364,11 @@ so every process links to the same documented models instead of its own proxy:
   are first-principles screening models with pedigree `[4, 4, 3, 4, 4]` (the steam boiler's combustion
   emissions are cited AP-42 factors, see its README). What each leaves out is
   in its `system_boundary.excluded` and README (e.g. the boiler's water chemicals, cooling-water chemicals,
-  N2O of the WWTP, the chiller's refrigerant losses).
+  the WWTP's sludge dewatering, the chiller's refrigerant losses). `utility-wwtp` and
+  `utility-flare` are concept-stage engineering projects (Tier 2): their dataset, in the same
+  form and with the same product key, is written from the solved flowsheet by
+  `scripts/write_dataset.py` (core's `cheme assess lca` cannot take a treatment service, a
+  feed, as the functional unit), with `generation.tier: 2` and its sources in each DESIGN.md.
 - **Linking: Atlas first, background as the alternative.** Each utility product has a registry
   slug of kind `utility` (`steam`, `cooling-water`, `wastewater`, `flare-gas`, `chilled-water`,
   `instrument-air`). A consumer's input of one, and also its *output* of a utility service (heat
