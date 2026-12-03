@@ -144,6 +144,8 @@ NO_REGISTRY_IDENTITY = {
     "polyethylene-1/consumable:additives": "a stabiliser package (phenolic and phosphite antioxidants, calcium stearate), compounds and shares not fixed in the dataset",
     "propylene-pdh-1/consumable:dehydrogenation-catalyst": CATALYST,
     "propylene-pdh-1/consumable:phosphate": "a phosphate, compound not named in the dataset",
+    "polypropylene-1/consumable:catalyst-system": "a supported Ziegler-Natta catalyst with triethylaluminium and an alkoxysilane donor, counted together, not one substance",
+    "polypropylene-1/consumable:additives": "stabilisers and processing additives (antioxidants, acid scavenger), not named in the source, not one substance",
     "pvc-1/feed:STOPF": "the short-stop, a hindered-phenol antioxidant as a 30 wt% aqueous dispersion, compound not named in the dataset",
     "sodium-chlorate-1/consumable:sodium-dichromate": "sodium dichromate, Na2Cr2O7: the registry's atomic weights have no chromium, so it cannot carry the entry yet (the LCI keeps it a gap)",
     "sodium-cyanide-1/consumable:hcn-stabiliser": "an acid stabiliser, compound not named in the dataset",

@@ -1,0 +1,118 @@
+# Components and templates of polypropylene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at
+# 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6, SRC-7):
+# - ideal-gas and critical data: `cheme chemistry thermo 115-07-1 74-98-6 1333-74-0 7732-18-5
+#   7727-37-9 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT and CRC
+#   formation enthalpies and entropies, heat capacities fitted to thermo's TRC and HEOS ideal-gas
+#   correlations, HEOS critical constants), single values with the package named (library ADR
+#   0037).
+# - normal boiling points: chemicals 1.5.2 (Tb). liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1
+#   HeatCapacityLiquid (method HEOS_FIT) at 328.15 K, the middle of the loops' 313 to 343 K
+#   (propylene 135.77, propane 141.16, water 75.36); one constant value per component is all a
+#   conversion step takes (L-3). Near its critical temperature (364.2 K) propylene's liquid heat
+#   capacity rises steeply (thermo: 112.3 at 298 K, 155.0 at 343 K), so the feed's warming in
+#   the loops is uncertain by about +/-15 % (D-006). Hydrogen and nitrogen are dissolved or gas
+#   wherever they occur: their value is the ideal-gas heat capacity at 328.15 K (thermo
+#   HeatCapacityGas, HEOS_FIT), as propylene-oxide-1 does for its oxygen and nitrogen.
+# - liquid_molar_volume: thermo 0.6.1 VolumeLiquid (HEOS_FIT) at 298.15 K for propylene, propane
+#   and water.
+# - heats of vaporization at the normal boiling point: thermo 0.6.1 EnthalpyVaporization
+#   (HEOS_FIT). scripts/balance.py takes the heats of vaporization and vapour pressures at
+#   temperature from the same fits (D-007).
+# - polypropylene (PP) is written per mole of its repeat unit C3H6 (the registry's polymer rule,
+#   docs/registry.md): molar mass 42.081 kg/kmol, the same as the monomer's, so that the
+#   polymerisation PROP -> PP is one kmol of repeat units per kmol of propylene and the element
+#   balance closes. Its liquid_heat_capacity, 92.60 kJ/(kmol K) (2.20 kJ/(kg K)), is Gaur and
+#   Wunderlich's recommended heat capacity of amorphous and molten polypropylene, Cp = 0.151291 T
+#   + 42.9561 J/(mol K) (NIST JPCRD 10 (1981) 1051, eq. 9, valid 260 to 600 K), at 328.15 K; the
+#   semicrystalline powder's is lower below the melt (D-006). Its molar volume is that of a
+#   semicrystalline isotactic powder of 900 kg/m3 (ASSUMED between the same paper's amorphous
+#   855.4 and crystalline 946 kg/m3). PP is non-volatile: it never leaves with a vapour.
+# - HEND is the hydrogen bound in the chain ends (one H2 per chain transferred to hydrogen, D-005):
+#   formula H2, a pseudo-component that stays with the polymer, so that the number-average degree
+#   of polymerisation is PP / HEND (mol/mol) and the hydrogen consumed by chain transfer is a
+#   stream of the balance (core#410, L-1). Its heat capacity is hydrogen's ideal-gas value (its
+#   flow is about 32 g per t of polymer, so the value does not matter).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: PROP
+    name: Propylene (propene)
+    formula: C3H6
+    cas: 115-07-1
+    molar_mass: 42.081
+    normal_boiling_point: 225.53
+    liquid_molar_volume: 0.08312
+    liquid_heat_capacity: 135.77
+    heat_of_vaporization: 18468
+    critical: {Tc: 364.211, Pc: 4555, omega: 0.146, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 20370.0, S_298: 266.71, cp_R: [3.14043, 0.00690481, 4.7118e-05, -7.22396e-08, 3.35094e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: PRPN
+    name: Propane
+    formula: C3H8
+    cas: 74-98-6
+    molar_mass: 44.097
+    normal_boiling_point: 231.04
+    liquid_molar_volume: 0.08956
+    liquid_heat_capacity: 141.16
+    heat_of_vaporization: 18767
+    critical: {Tc: 369.89, Pc: 4251.2, omega: 0.1521, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -104390.0, S_298: 270.3, cp_R: [3.701, 0.00316625, 7.62041e-05, -1.12413e-07, 5.19589e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.05%)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    liquid_heat_capacity: 29.01
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.4108, 0.0080766, -2.2027e-05, 2.64233e-08, -1.16288e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.04%)"}
+  - id: PP
+    name: Polypropylene (per repeat unit C3H6)
+    formula: C3H6
+    cas: 9003-07-0
+    molar_mass: 42.081
+    liquid_molar_volume: 0.04676
+    liquid_heat_capacity: 92.60
+  - id: HEND
+    name: Hydrogen bound in the polymer's chain ends (one H2 per chain)
+    formula: H2
+    molar_mass: 2.016
+    liquid_molar_volume: 0.00224
+    liquid_heat_capacity: 29.01
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_molar_volume: 0.01807
+    liquid_heat_capacity: 75.36
+    heat_of_vaporization: 40651
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.35
+    liquid_heat_capacity: 29.14
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.48948, 0.000431083, -2.87544e-06, 6.40812e-09, -3.67187e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+templates:
+  # The separators write every component of their inlet's template to each outlet, so the
+  # monomer streams carry the polymer's components at zero and the finishing streams all seven.
+  - {id: monomer, title: "Propylene, propane and hydrogen (fresh feed, recycle, flash gases, purge; no polymer)", components: [PROP, PRPN, H2, PP, HEND]}
+  - {id: slurry, title: "Polymer powder in liquid propylene (loops, flash line, powder from the flashes)", components: [PROP, PRPN, H2, PP, HEND]}
+  - {id: powder, title: "Polymer powder with residual monomer and water (steamer, dryer, extruder, pellets)", components: [PP, HEND, PROP, PRPN, H2, H2O, N2]}
+  - {id: steam, title: "Steam (steamer feed)", components: [H2O]}
+  - {id: gas, title: "Nitrogen, water vapour and stripped hydrocarbons (dryer gas, vents)", components: [N2, H2O, PROP, PRPN, H2, PP, HEND]}
+# property_method is a placeholder: no benchmarked package of core covers a polymer, so no stream
+# property is calculated (L-3); the duties core does not write come from scripts/balance.py.
+property_method:
+  adapter: thermo
+  status: placeholder
