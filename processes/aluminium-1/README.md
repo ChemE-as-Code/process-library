@@ -51,9 +51,9 @@ of tapped metal.
   must be linked before a result is used.
 - **The anodes and the aluminium fluoride are gaps**: no anode plant or AlF3 entry exists in the
   library. The anode plant's baking fuel and emissions are therefore missing from the inventory.
-- **The PFCs are a calculation** (IPCC 2006, high-voltage anode effects only) and core's own
-  climate method does not characterise them yet: `lca/results.md` shows the anode CO2 only
-  (core#421; the Atlas build counts them).
+- **The PFCs are a calculation** (IPCC 2006, high-voltage anode effects only). Core's climate
+  method characterises them since core#428 (GWP100 7380 for CF4, 12 400 for C2F6): they add
+  0.48 kg CO2-eq per kg to the anode CO2's 1.57, a climate total of 2.05 kg CO2-eq per kg.
 - The cell voltage, the hood capture, the rectifier efficiency, the auxiliaries and the casthouse
   figures are ASSUMED inside the sources' ranges. The cell's heat is booked to the pot room as one
   sum; there is no thermal model of the cell.

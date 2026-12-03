@@ -46,7 +46,7 @@ ISO 14067 and the TfS PCF Guideline v3: emissions, removals and the product's ca
 | biogenic CO2 taken up in the foreground | 0 | kg CO2 |
 | CO2 sent to geological storage | 0 | kg CO2 |
 
-Carbon balance of the dataset (kg C per 1 h of operation): in 3923.41 (biogenic 0), out 3923.43 (biogenic 0), residual -0.0224866; biogenic share of the pool 0.0%.
+Carbon balance of the dataset (kg C per 1 h of operation): in 3923.41 (biogenic 0), out 3923.43 (biogenic 0), residual -0.0223712; biogenic share of the pool 0.0%.
 
 ## Climate change (kg CO2-eq, GWP100), baseline
 

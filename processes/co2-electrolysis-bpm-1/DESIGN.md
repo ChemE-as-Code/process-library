@@ -865,9 +865,9 @@ Results (both scenarios): see D-009, D-010, D-013 to D-015 and the README table.
 WDE one sd low the reservoir sized at the mean reaches pH 12 at 80 % of the campaign (804 of
 1,000 h); FE CO one sd low, or the 20 degC meter basis, needs 32 cells (4 x 8) and raises
 kWh/kg by 11.7 % and 7.3 %; U moves kWh/kg by -2.7 % / +2.7 % and not the cells. Core issues met
-(not fixed here): `cheme datasheets fill` fails on NPSH (P-x01, P-202: "flash failed") and leaves
-the coolers' duty TBD (water is outside the property package); a specified cell's duty refuses
-without `product:`.
+(not fixed here): `cheme datasheets fill` leaves the NPSH (P-x01, P-202) and the coolers' duty TBD
+(water and the electrolyte are outside the property packages; core before cc94ad8 reported the
+NPSH as "flash failed"); a specified cell's duty refuses without `product:`.
 
 Reason: the results are reviewable as files, the hand expectations are checked by the library
 test `tests/test_co2_electrolysis_bpm_skids.py` on the committed records (fast) and on a fresh

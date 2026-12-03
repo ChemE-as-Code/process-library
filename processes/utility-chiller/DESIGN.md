@@ -182,7 +182,8 @@ Links in the Atlas build: electricity to the shared grid entry; heat rejected to
 licensed background yet); HFC-134a to air by the new biosphere identity `R134A` of
 `lci/mappings.yaml`. Left out: the closed chilled-water loop's inhibited make-up (tens of kg of
 water a year, ASSUMED), infrastructure. In the plant's own assessment the inputs are gaps and the
-HFC-134a has no factor in core's packaged method (L-5).
+HFC-134a is characterised by core's packaged method since core#428 (L-5): 2.64164 kg CO2-eq per
+1000 kWh cold.
 
 **Consumers.** No library plant links this dataset today: 32 exchanges of 30 plants name
 `chilled-water` for an output of heat (`product:CHW`, `product:BRINE`, ...). chlor-alkali-1's
@@ -215,10 +216,9 @@ concept entries.
   converged by Wegstein moves by about 6 x that per step (q bounded at -5), so the tear's flow is
   a design value from the script and core iterates the composition only. The losses are lumped
   at one split.
-- **L-5: core's packaged ipcc2021 method and crosswalk have no HFC-134a** (CAS 811-97-2 is in
-  `HIGH_CF_CAS` of `cutoff.py` but not in `data/methods.yaml` or `data/elementary-flows.yaml`):
-  the emission is an uncharacterised gap in the plant's own assessment. The same gap as core#421
-  (PFCs, HF); a comment there with this case was not posted (permission), the text is in the PR.
+- **L-5 (resolved by core#428, pin cc94ad8): core's packaged ipcc2021 method and crosswalk had no
+  HFC-134a**, so the emission was an uncharacterised gap in the plant's own assessment (the same
+  gap as core#421, PFCs). Core#428 adds HFC-134a (GWP100 1530) with CF4 and C2F6.
 - **L-6: one full-load case.** No part-load or seasonal (IPLV) operation.
 
 ## Open inputs

@@ -571,7 +571,7 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-005"}
         phase: {value: two-phase, provenance: assumed, source: "D-005: ammonia gas and liquid acid"}
         flow: {value: 94829.2, provenance: calculated, source: 'cheme process propagate: mixer M101 from S03 S07', fingerprint: e66f020bbd47e94c}
-        composition: {basis: mole_fraction, values: {NH3: 0.230936, HNO3: 0.23082, AN: 0.0, H2O: 0.538243, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S03 S07', fingerprint: cd9e9d02ba774eee}
+        composition: {basis: mole_fraction, values: {NH3: 0.230936, HNO3: 0.23082, AN: 0.0, H2O: 0.538244, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S03 S07', fingerprint: cd9e9d02ba774eee}
   - id: S11
     title: Neutraliser loop solution to the separator
     from: R101.out
@@ -582,8 +582,8 @@ streams:
         temperature: {value: 453.15, provenance: given, source: "LVIC-AAF BREF section 9.2.2: 180 degC for 76 % solution at 4 bar; the neutraliser's temperature limit (D-005, D-009)"}
         pressure: {value: 400, provenance: assumed, source: "D-005: the BREF's 4 bar, read as absolute"}
         phase: {value: liquid, provenance: assumed, source: "D-005: counted on the liquid basis; its water boils in D-101 on Q03 (D-008)"}
-        flow: {value: 94829.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: 17430d1c8a7fa8ab}
-        composition: {basis: mole_fraction, values: {NH3: 0.00015081, HNO3: 0.0, AN: 0.300086, H2O: 0.699763, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: 7d1ba3703fed4c7e}
+        flow: {value: 94829.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: 69a632837b536649}
+        composition: {basis: mole_fraction, values: {NH3: 0.00015081, HNO3: 0.0, AN: 0.300086, H2O: 0.699763, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: e8fce7d6f33b6892}
   - id: S12
     title: Process steam from the neutraliser
     from: D101.vap
@@ -893,7 +893,7 @@ streams:
   - {id: Q13, title: "R-301 neutralisation heat to cooling water", kind: energy, from: R301.cw, to: CW.r301, state: {design: {duty: {value: 35.4766, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S09 S28 S29', fingerprint: b11ca5ece0672ce3}}}}
   - {id: Q11, title: "E-203 process steam to E-201's first stage", kind: energy, from: E203.evap, to: E201.pstm, state: {design: {duty: {value: 3984.7, provenance: assumed, source: "scripts/balance.py: the heat E-201 needs less the loop's Q04"}}}}
   - {id: Q03, title: "R-101's heat that boils the process steam in D-101", kind: energy, from: R101.boil, to: D101.heat, state: {design: {duty: {value: 7274.0, provenance: assumed, source: "scripts/balance.py: the water and ammonia of S12 vaporised at 453.15 K"}}}}
-  - {id: Q04, title: "Neutraliser loop heat to the vacuum evaporator E-201", kind: energy, from: R101.loop, to: E201.loop, state: {design: {duty: {value: 6990.55, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S10 S11', fingerprint: bae1df8c732dad56}}}}
+  - {id: Q04, title: "Neutraliser loop heat to the vacuum evaporator E-201", kind: energy, from: R101.loop, to: E201.loop, state: {design: {duty: {value: 6990.54, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S10 S11', fingerprint: e2a77b22f84cbb11}}}}
   - {id: Q05, title: "E-203 process steam surplus to cooling water", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 3899.7, provenance: assumed, source: "scripts/balance.py: S12 condensed to S14, less Q02"}}}}
   - {id: Q06, title: "E-204 vacuum condenser to cooling water", kind: energy, from: E204.cw, to: CW.e204, state: {design: {duty: {value: 7269.6, provenance: assumed, source: "scripts/balance.py: S16 condensed to S18, less Q01"}}}}
   - {id: Q07, title: "E-202 final concentrator (MP steam)", kind: energy, from: MPS.e202, to: E202.mps, state: {design: {duty: {value: 2586.5, provenance: assumed, source: "scripts/balance.py: E-202's energy balance"}}}}

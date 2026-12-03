@@ -64,9 +64,9 @@ and is linked.
 - Infrastructure (the chiller, its initial charge as equipment, which is recovered at end of
   life); the closed chilled-water loop's inhibited make-up (a few tens of kg of water a year).
 - Part-load operation: one full-load case (a chiller's seasonal efficiency is better).
-- In the plant's own assessment (`lca/results.md`) the HFC-134a has no characterisation factor in
-  core's packaged method (DESIGN.md L-5); the library build characterises it with its background
-  method.
+- In the plant's own assessment (`lca/results.md`) the HFC-134a leak is the only characterised
+  flow (core#428, GWP100 1530): 2.64 kg CO2-eq per 1000 kWh cold; the electricity and the other
+  inputs are gaps there and are linked in the library build (DESIGN.md L-5).
 
 Concept stage: no P&ID, layout or datasheets. `cheme check` passes every concept gate except
 `layout-plot-plan` (no layout at concept, as other concept entries).
