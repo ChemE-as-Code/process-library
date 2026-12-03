@@ -129,8 +129,7 @@ def test_the_lci_subdivides_the_raffinate():
         assert flows[key].get("free") is True, key
     assert "free" not in flows["feed:IBC"]
     link = _load("lca/mappings.yaml")["exchanges"]["feed:IBC"]["dataset"]
-    assert link == {"path": "processes/butadiene-1/lca/datasets/butadiene-c4-extractive-distillation.yaml",
-                    "product": "product:c4-raffinate"}
+    assert link == {"path": "processes/butadiene-1/lca/dataset.yaml", "product": "product:RAF1"}
     assert not (PROCESS / "lca" / "datasets").exists()
     dataset = _load("lca/dataset.yaml")
     assert any(e["key"] == "product:TBAP" for e in dataset["exchanges"])
