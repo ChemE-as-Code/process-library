@@ -288,7 +288,15 @@ removed; its figures are benchmark references now (benchmarks/polyolefins.yaml).
 - **Triethylaluminium** is pyrophoric and reacts violently with water: handled under nitrogen in
   closed systems (SRC-2: cocatalyst in drums and ISO containers); the steamer hydrolyses its
   residues to ethane.
-- **Hydrogen** in the reactor feed (flammable, small amounts) and in D-201's vent.
+- **Hydrogen** in the reactor feed (flammable, small amounts) and in D-201's vent; it collects in
+  D-201's vapour space if it does not dissolve (D-007), so the drum needs a vent to the flare or
+  the producer.
+- **The finishing vent.** The dryer's gas is nitrogen and water vapour with traces of C3, inert
+  until it meets air; the steamer's gas after E-301 (S21, 2.8 kg/t) is almost pure propylene and
+  propane. Mixed with air in the thermal oxidiser's inlet it must be diluted to well below the
+  lower flammable limit (about 2 vol% for propylene; the usual design is a quarter of it, not
+  read here), with an LEL analyser on the oxidiser's inlet, or the steamer gas goes to the flare
+  instead. Not modelled; basic engineering.
 - **Powder and dust:** PP powder in the flashes, steamer, dryer and conveying is a combustible dust;
   the dryer and conveying run under nitrogen (asphyxiation in confined spaces) and are earthed
   (static).
