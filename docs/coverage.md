@@ -252,6 +252,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 141 | `cyclohexanone` | Cyclohexanone (phenol hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | caprolactam | 2 | cyclohexanone-1 (T2) |
 | 142 | `nitrobenzene` | Nitrobenzene (mixed-acid nitration of benzene) | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, 4-aminophenol | 2 | nitrobenzene-1 (T2) |
 | 143 | `1-4-butanediol` | 1,4-Butanediol (Reppe route via butynediol) | oxygenates | 1-10 (wikipedia-1-4-butanediol) | n/a | - | tetrahydrofuran | 2 | 1-4-butanediol-1 (T2) |
+| 144 | `monoclonal-antibody` | Monoclonal antibody (therapeutic IgG by CHO fed-batch culture) | biopharmaceuticals | n/a | n/a | - | - | 2 | monoclonal-antibody-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
