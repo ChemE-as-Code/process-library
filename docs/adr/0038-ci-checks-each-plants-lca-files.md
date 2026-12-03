@@ -46,8 +46,13 @@ Options considered:
   a refresh, a changed result is a design change and is reviewed as one.
 - **A core pin bump rewrites every plant's LCA** (`cheme assess lca --write`) together with the
   scenario records, as the header of `validate.yml` says.
+- **A plant without `lca/lca.yaml` is skipped, not failed** (both steps), like the
+  `lca/scenarios` guard of the scenario step. Today that is wwtp-a2o, wwtp-adm1 and wwtp-mle.
 - `tests/test_workflows.py` (`test_lca_files_checked_per_plant`) checks that the step exists,
-  is limited to folders with `lca/lca.yaml`, and does not continue on error.
+  is limited to folders with `lca/lca.yaml`, and does not continue on error;
+  `test_lca_steps_skip_a_plant_without_lca_and_fail_a_stale_one` runs both steps' shell text
+  under `bash -e` (as GitHub runs a `run:` step) with a stub `cheme` that always fails: a plant
+  without `lca/lca.yaml` passes without calling it, a plant with one fails both steps.
 
 ## Consequences
 
@@ -77,5 +82,10 @@ Options considered:
   string (1.7 to 1.11) only (`processes/lng-terminal-1/PROGRESS.md`, 2026-11-12). After that,
   the check passed in all 64 plant folders with `lca/lca.yaml`, with core installed both with all
   extras and without any (as CI installs it).
+- Refreshed on `main` at 13392768 (2026-12-03, core v1.13.0, b97a833, the CI pin): both steps,
+  run as CI runs them, pass in all 146 plant folders with a `plant.yaml`; 143 have
+  `lca/lca.yaml` and are current, the three wwtp plants without one are skipped, and
+  co2-electrolysis-bpm-1 `skid-b` is still the only case dataset (current). No LCA had to be
+  rewritten.
 - `.github/workflows/validate.yml` (job `validate`, step "LCA files current"),
   `tests/test_workflows.py`, `scripts/publication.py` (`lca_withheld`).
