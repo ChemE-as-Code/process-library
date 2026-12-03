@@ -280,7 +280,7 @@ exported MP steam at share 0 (no burden, no credit). The shares are written out 
 `method: mass` so that the steam can carry share 0 in the same allocation.
 Linked in lca/mappings.yaml: the methyl chloride to chloromethane-1's product (kg for kg) and the
 MP and LP steam drawn as heat delivered (steam-heat). Gaps in lca/lca.yaml, each naming the
-activity it should connect to: silicon (no library producer; carbothermic reduction of quartz),
+activity it should connect to: silicon (then no library producer; linked since, see the amendment below),
 copper, electricity and cooling water (the Atlas build links these two through the shared
 lci/mappings.yaml), the brine of E-304 (refrigeration at 243 K from an electric
 vapour-compression unit, as acetyl-chloride-1 leaves its brine), and the three waste
@@ -289,6 +289,12 @@ mass (copper recovery or landfill) and the vent (the site's thermal oxidiser). N
 and fugitives, tank breathing and dust are recorded exclusions.
 The consumer tert-butyldimethylsilyl-chloride-1 (feed:SILF) names Me2SiCl2 from the direct
 process as its open gap; linking it to this entry is that entry's own change (a follow-up).
+Amendment (2026-12-03, process-library#672): the silicon feed:SIF is linked in the Atlas LCI to
+the new producer silicon-metal-1 (product:MGSI, refined lump of 99.27 wt% Si) at its Si content
+(`content: {component: SI, fraction: 0.992705}`, ADR 0043): this flowsheet counts pure Si, so the
+build links 1.0073 kg of silicon metal per kg of Si. The grade fits: SRC-1 asks for at least
+98 % Si. The milling to 100 to 150 um stays this plant's electricity allowance (D-009); the
+silicon's Fe, Al and Ca (0.73 wt%) are still not in this balance (D-001).
 
 ## Method and dependency table
 
