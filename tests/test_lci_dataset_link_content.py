@@ -63,13 +63,14 @@ def _lime(library: Path, composition: dict | None = None) -> None:
              [{"chemical": "water", "role": "main-product", "inventory_key": "product:lime"}])
 
 
-def _scrubber(library: Path, override: dict | None, composition: dict | None = None, kind: str = "input") -> None:
+def _scrubber(library: Path, override: dict | None, composition: dict | None = None, kind: str = "input", **extra) -> None:
     """fixture-scrubber takes 10 kg of pure CaO per tonne of its product (its own composition: CaO 1),
     linked to fixture-lime's product by *override* (``dataset`` added)."""
     feed = {"key": "feed:CAO", "title": "Quicklime (fixture-lime)", "type": kind, "amount": 10.0, "unit": "kg",
             "composition": composition if composition is not None else {"fractions": {"CaO": 1.0}, "formulas": {"CaO": "CaO"}}}
     if not feed["composition"]:
         del feed["composition"]
+    feed.update(extra)
     _process(library, "fixture-scrubber", [feed, {"key": "product:blend", "title": "Blend", "type": "product", "amount": 1000.0, "unit": "kg"}],
              [{"chemical": "ammonia", "role": "main-product", "inventory_key": "product:blend"}])
     entry = {"dataset": {"path": LIME_PATH, "product": "product:lime"}, "source": "fixture", **(override or {})}
@@ -197,11 +198,41 @@ def test_a_content_needs_a_dataset_link_and_an_input(library: Path, tmp_path: Pa
     path.write_text(yaml.safe_dump(data, sort_keys=False))
     report = _build(library, tmp_path / "out")
     assert any("'dataset' is a dependency of 'content'" in e for e in report.errors), report.errors
-    # an output takes in no product: a content on it is refused
-    shutil.rmtree(library / "processes" / "fixture-scrubber")
-    _scrubber(library, {"content": {"component": "CAO", "fraction": CAO}}, kind="output")
-    report = _build(library, tmp_path / "output")
-    assert any("feed:CAO" in e and ("a content on a output" in e or "ADR 0042" in e) for e in report.errors), report.errors
+
+
+@pytest.mark.parametrize(
+    "kind, extra, what",
+    [
+        ("output", {}, "an output"),
+        ("emission", {"cas": "1305-78-8"}, "an emission"),
+        ("resource", {"cas": "1305-78-8"}, "a resource"),
+        ("input", {"free": True, "source": "fixture: free"}, "a free input"),
+        ("emission", {"free": True, "cas": "1305-78-8"}, "a free emission"),
+    ],
+    ids=["output", "emission", "resource", "free-input", "free-emission"],
+)
+def test_a_content_on_anything_but_a_linked_input_is_refused(library: Path, tmp_path: Path, kind: str, extra: dict, what: str) -> None:
+    # an output, an emission or a resource takes in no product, and a free exchange is not linked:
+    # the content would be ignored, so it is refused before any skip, biosphere link or output rule
+    _lime(library)
+    _scrubber(library, {"content": {"component": "CAO", "fraction": CAO}}, kind=kind, **extra)
+    report = _build(library, tmp_path / "out")
+    message = f"fixture-scrubber/lca/datasets/blend.yaml feed:CAO: a content on {what}: a content counts a component"
+    assert any(message in e and "(ADR 0043)" in e for e in report.errors), report.errors
+    assert sum("feed:CAO" in e for e in report.errors) == 1  # once per exchange
+
+
+def test_a_content_on_a_product_not_in_kilogram_is_refused(library: Path, tmp_path: Path) -> None:
+    # a mass fraction scales mass: a product (and the exchange linked to it) counted by volume is refused
+    _lime(library)
+    path = library / "processes" / "fixture-lime" / "lca" / "datasets" / "blend.yaml"
+    data = yaml.safe_load(path.read_text())
+    next(e for e in data["exchanges"] if e["key"] == "product:lime")["unit"] = "m3"
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    _scrubber(library, {"content": {"component": "CAO", "fraction": CAO}}, unit="m3")
+    report = _build(library, tmp_path / "out")
+    assert any(f"feed:CAO: a content on {LIME_PATH}#product:lime, which is in cubic meter: a mass fraction scales kilogram only (ADR 0043)" in e
+               for e in report.errors), report.errors
 
 
 #: the six consumers of lime-1 that count pure CaO (issue #631) and their exchange

@@ -57,7 +57,10 @@ Options considered (#631):
     within `CONTENT_TOLERANCE` (0.0001, the tolerance of ADR 0039, now one constant for both;
     `Linker.content_problem`, shared with `check_estimate_proxies`); a component the composition
     does not state, or a product with no composition, is refused;
-  - the exchange is an input and the product is in kilogram (a mass fraction scales mass);
+  - the exchange is an input that the build links: a content on a free exchange, an output, an
+    emission or a resource is refused before anything else, since it would otherwise be ignored
+    silently (a free exchange is skipped, an emission or resource links the biosphere);
+  - the product is in kilogram (a mass fraction scales mass);
   - the consumer's own stated composition, if it states one, is that component alone (matched
     by its key in either case, or by its formula: lime-1's `CAO` is alumina-1's `CaO`), so that
     the exchange's amount is the component's mass. A consumer that counts another grade of the
@@ -107,7 +110,8 @@ Options considered (#631):
   `datapackage.json`, a link without content kg for kg, a fraction the product contradicts, a
   component it does not state and a product without a composition (errors, once per exchange),
   the tolerance, a consumer that does not count the component alone, a match by formula, a
-  content without `dataset` and on an output, and the six library consumers' contents against
+  content without `dataset`, a content on an output, an emission, a resource and a free input or
+  emission, a product not in kilogram, and the six library consumers' contents against
   lime-1's dataset. `tests/test_lci_estimate_proxies.py` still passes on the shared check.
 - The six consumers' `lca/mappings.yaml`, `lca/lca.yaml` and regenerated `lca/` outputs;
   `processes/lime-1/DESIGN.md` D-014 (amendment), `README.md`, `PROGRESS.md`;

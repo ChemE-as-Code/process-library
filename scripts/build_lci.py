@@ -1128,6 +1128,14 @@ class Linker:
         where = f"{dataset.path} {exchange['key']}"
         unit = BW_UNITS[exchange["unit"]]
         link = exchange.get("link") or {}
+        override = self.mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or self.mappings["exchanges"].get(exchange["key"]) or {}
+        if override.get("content") and (exchange.get("free") or exchange["type"] != "input"):
+            # ADR 0043: checked before any skip or biosphere link, which would otherwise ignore the content silently
+            what = f"a free {exchange['type']}" if exchange.get("free") else ("an " if exchange["type"][0] in "aeiou" else "a ") + exchange["type"]
+            raise BuildError(
+                f"{where}: a content on {what}: a content counts a component of an Atlas product the exchange takes in, "
+                "so it applies to a linked input only, never to a free exchange, an output, an emission or a resource (ADR 0043)"
+            )
         if exchange.get("free"):
             if exchange["type"] == "emission":
                 component = _name(exchange)
@@ -1138,7 +1146,6 @@ class Linker:
         if exchange["type"] == "output" and not link and str(exchange.get("source", "")).startswith(RELEASED):
             return "skip", f"{exchange['key']} (released to the environment: counted by its emission:* exchanges)"
 
-        override = self.mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or self.mappings["exchanges"].get(exchange["key"]) or {}
         if override.get("use"):
             if not self.known(override["use"]):
                 raise BuildError(f"{where}: override uses unknown technosphere entry {override['use']!r}")
@@ -1224,15 +1231,15 @@ class Linker:
         """An exchange override's ``content`` (ADR 0043): the exchange counts the component
         ``content.component`` of the linked Atlas product *product* of *path* (its activity row
         *provider*), a mixture that holds it at ``content.fraction``. Checked: the exchange is an
-        input in kilogram; the fraction is the one the product's composition states
-        (``content_problem``); and the exchange's own stated composition, if it states one, is
-        that component alone (by its key in either case, or its formula), so that its amount is
-        the component's mass. Returns the ``amount factor`` (1/fraction kg of the product per kg
+        input (``resolve`` refuses a content on a free exchange, an output, an emission or a
+        resource before anything else); the product is in kilogram; the fraction is the one the
+        product's composition states (``content_problem``); and the exchange's own stated
+        composition, if it states one, is that component alone (by its key in either case, or its
+        formula), so that its amount is the component's mass. Returns the ``amount factor`` (1/fraction kg of the product per kg
         of the component) and the ``atlas content`` text."""
         component, fraction = content["component"], content["fraction"]
         label = f"{path}#{product}"
-        if exchange["type"] != "input":
-            raise BuildError(f"{where}: a content on a {exchange['type']}: an exchange counts a component of a product it takes in, an input only (ADR 0043)")
+        # resolve() has refused a content on anything but a linked input already
         if provider["unit"] != "kilogram":
             raise BuildError(f"{where}: a content on {label}, which is in {provider['unit']}: a mass fraction scales kilogram only (ADR 0043)")
         problem = self.content_problem(provider, product, content)
