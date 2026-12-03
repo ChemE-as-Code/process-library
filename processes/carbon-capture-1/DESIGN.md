@@ -230,8 +230,9 @@ of solution), TEG to ethylene-glycol-1 (`product:TEG`), LP steam as heat deliver
 a site boiler, not the NGCC's steam cycle), both condensates to wastewater treatment by mass;
 electricity and cooling water by the shared entries. The flue gas enters free (D-011); the
 depleted gas's N2, O2, Ar, water and the 10 % of the CO2 not captured are free (the power plant's
-emissions); NH3 and MEA are elementary emissions to air (no climate factor; MEA, and the declared
-zeros of formate and NaOH, have no biosphere3 identity: reported gaps). Gaps: the reclaimer waste
+emissions); NH3 and MEA are elementary emissions to air (no climate factor; MEA has no biosphere3
+identity: a reported gap); formate and NaOH are declared zeros in the depleted gas (free, with
+their pass-through decisions in lci/mappings.yaml). Gaps: the reclaimer waste
 (no hazardous-waste incineration entry with `treatment: true` in the shared vocabulary).
 
 Energy left out and visible in the dataset: the reclaimer's steam and the TEG regenerator's heat
@@ -265,9 +266,10 @@ to keep in mind: (1) combining power-generation-1's electricity with this CO2 in
 the captured CO2 once as the power plant's emission and once more if the consumer releases it,
 which is the cut-off model's known double count of CCU, to be resolved by the system's user; (2)
 the shared pass-through entry `CO2` in lci/mappings.yaml, which the build uses for this dataset's
-free CO2, has a decision text written for atmospheric CO2 returned by an air separation; its
-effect here is the same (not exported), but its text should name this case too. That is a shared
-vocabulary change for its own PR (CONTRIBUTING), not made here.
+free CO2, was written for atmospheric CO2 returned by an air separation; its effect here is the
+same (not exported), and its decision text now names this case too; the declared zeros HCOOH and
+NAOH were added beside it, as waste-incineration-1 and bioethanol-1 added theirs. A maintainer may
+prefer a pass-through entry of its own for passed-through flue-gas CO2.
 
 ## D-012 Consumers of captured CO2 (2026-12-03)
 

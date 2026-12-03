@@ -65,16 +65,16 @@ Carbon content unknown (not balanced): consumable:teg.
 | emission:AR (output) | operation | 0.218209 kg | calculated | free |
 | emission:CO2 (output) | operation | 0.111091 kg | calculated | free |
 | emission:H2O (output) | operation | 0.767267 kg | calculated | free |
-| emission:HCOOH (output) | operation | 0 kg | calculated | elementary:air, fossil |
+| emission:HCOOH (output) | operation | 0 kg | calculated | free |
 | emission:MEA (output) | operation | 7.55592e-08 kg | calculated | elementary:air, fossil |
 | emission:N2 (output) | operation | 12.8708 kg | calculated | free |
-| emission:NAOH (output) | operation | 0 kg | calculated | elementary:air, fossil |
+| emission:NAOH (output) | operation | 0 kg | calculated | free |
 | emission:NH3 (output) | operation | 0.000288848 kg | calculated | elementary:air, fossil |
 | emission:O2 (output) | operation | 2.37319 kg | calculated | free |
 | consumable:teg (input) | operation | 0.000997702 kg | assumed | missing: linked to processes/ethylene-glycol-1's product:TEG (lca/mappings.yaml); the spent TEG to disposal is not counted |
 
 Co-products are listed with what is made alongside one functional unit.
-Without burden (free): feed:FG, emission:AR, emission:CO2, emission:H2O, emission:N2, emission:O2.
+Without burden (free): feed:FG, emission:AR, emission:CO2, emission:H2O, emission:HCOOH, emission:N2, emission:NAOH, emission:O2.
 
 ## Gaps (baseline)
 
@@ -98,9 +98,7 @@ Elementary flows a method does not list contribute nothing to that category by t
 
 | category | flow | quantity | method |
 |---|---|---|---|
-| climate-change | emission:HCOOH | 0 kg | ipcc2021-gwp100: CAS 64-18-6, air, fossil |
 | climate-change | emission:MEA | 7.55592e-08 kg | ipcc2021-gwp100: CAS 141-43-5, air, fossil |
-| climate-change | emission:NAOH | 0 kg | ipcc2021-gwp100: CAS 1310-73-2, air, fossil |
 | climate-change | emission:NH3 | 0.000288848 kg | ipcc2021-gwp100: CAS 7664-41-7, air, fossil |
 
 ## Boundary check
