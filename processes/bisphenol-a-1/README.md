@@ -22,7 +22,8 @@ vapour to 12 kPa(a) so that it condenses on cooling water. The 1:1 adduct of BPA
 crystallises, is filtered, washed with polished phenol, melted, flashed under vacuum and
 steam-stripped of its phenol. The mother liquor is isomerised over resin and recycled, 5 % of it purged
 to a still that recovers its phenol. Phenol and acetone come from the library's cumene-phenol
-plant `acetone-1`. Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and the
+plant `acetone-1`; the library's interfacial polycarbonate plant `polycarbonate-1` takes the
+bisphenol A. Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and the
 core limits hit.
 
 Headline numbers and their caveats:

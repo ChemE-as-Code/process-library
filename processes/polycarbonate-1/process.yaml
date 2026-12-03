@@ -1,0 +1,119 @@
+# Process Atlas manifest of polycarbonate-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# A new Tier 2 concept entry (issue #669); DESIGN.md D-001 records the route and the rejected
+# phosgene-free melt route.
+schema: cheme-as-code/process/v1
+id: polycarbonate-1
+title: Bisphenol A polycarbonate by continuous interfacial phosgenation in dichloromethane (100 kt/a)
+summary: >-
+  Bisphenol A in caustic soda phosgenated in dichloromethane with a phenol chain terminator and an
+  amine catalyst, the polymer solution washed, evaporated and devolatilised in an extruder to
+  pellets, the solvent recycled, the brine stripped. Concept stage after the Bayer/Covestro
+  patents and the PBL/TNO MIDDEN report, balance solved by core, preliminary LCI.
+description: |
+  Bisphenol A flakes are dissolved at 15 wt% in caustic soda with 2.1 mol NaOH per mol (US 8 106 144
+  B2) and pumped into a phosgenation loop at 309 K with liquid phosgene (1.15 mol per mol, the
+  MIDDEN report's 15 mol% excess) and phenol (4.5 mol%, US 5 043 203 A) in dichloromethane; caustic
+  is added for the reaction and to keep the brine at about pH 12. After a tubular reactor,
+  triethylamine couples the chloroformate-ended oligomers in residence reactors, where the excess
+  phosgene is hydrolysed to carbonate. The polymer solution (15 wt%) is separated from the brine
+  (9.4 wt% NaCl), washed with 0.6 wt% hydrochloric acid and four times with water in centrifugal
+  separators, concentrated on LP steam to about 65 wt% (US 9 828 464 B2), freed of solvent in a
+  strand evaporator on heat-transfer medium and a devolatilising extruder (0.5 ppm
+  dichloromethane) and pelletised. The solvent vapours are condensed, decanted and recycled, the
+  vent passes a refrigerated condenser and carbon adsorbers; the brine, the wash waters and the
+  decanter water are neutralised and steam-stripped of solvent before wastewater treatment.
+
+  The polymer is carried per repeat unit with one end pseudo-component per chain (two phenyl
+  carbonate ends, or one phenyl and one hydroxyl end), so the number-average degree of
+  polymerisation counts every chain end: about 43 bisphenol A units, Mn about 11 200 g/mol, 80 ppm
+  phenolic OH (DESIGN.md D-005, core#410). The material balance is solved by cheme-as-code (core
+  ADRs 0060, 0070): the reactors and neutralisations are conversion steps, the separations
+  component splits; three design specifications set the bisphenol A for 100 kt/a, the reactors'
+  caustic for the brine's free NaOH and the solvent make-up for the organic phase's polymer
+  content, with two tears (the recovered solvent and the stripper overhead). The reactors' duties
+  are core's; the evaporators, condensers, stripper, pelletiser and drives come from a balance
+  script. Per kg of pellets: 0.881 kg bisphenol A, 0.439 kg phosgene, 0.793 kg caustic soda 50 wt%,
+  16.3 g phenol, 12.1 g hydrochloric acid 33 wt%, 6.05 kg demineralised water, 0.745 kWh of LP
+  steam, 0.158 kWh of HTM heat, 0.201 kWh electricity, 1.27 kWh to cooling water; 7.19 kg of
+  wastewater with 0.53 kg NaCl, 3.4 mg dichloromethane to air. The heat is the process duties
+  without heat integration or losses, and the brine is not recycled to a chlor-alkali electrolysis
+  (lca/lca.yaml system_boundary). See DESIGN.md for every assumption.
+families: [polymers]
+keywords: [polycarbonate, PC, bisphenol A polycarbonate, BPA, phosgene, interfacial polycondensation, phosgenation, dichloromethane, methylene chloride, caustic soda, phenol, chain terminator, end-capping, triethylamine, brine, acid wash, centrifugal separator, devolatilising extruder, pelletising, degree of polymerisation, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, phase-separation, washing, evaporation, extrusion, pelletizing, stripping]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The ratios and reactor conditions are
+# the sources'; the conversions, the end-group split, the separators' splits and the drives are
+# assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 18 steps within tolerance). cheme process propagate solves
+    the feeds and both recycles with three design specifications (100 kt/a of pellets; 0.03 wt%
+    free NaOH in the brine, ASSUMED; 15 wt% polymer in the organic phase, ASSUMED inside US 9 828
+    464 B2's 10 to 20 wt%), the conversion steps R101 (phosgenation and polycondensation), R102
+    (phosgene hydrolysis), R201 (acid wash) and R401 (brine neutralisation) with ASSUMED
+    conversions that give about 43 bisphenol A units per chain (every chain end counted) and
+    80 ppm phenolic OH, and nine component separators with ASSUMED splits. The reactors' duties
+    are core's conversion-step duties on the liquid basis; scripts/balance.py gives the
+    evaporators, condensers, extruder, pelletiser, stripper and drives (thermo 0.6.1; no property
+    package of core covers the polymer solution, the brine or the melt, L-2). Preliminary
+    gate-to-gate LCI with the bisphenol A, phosgene, caustic soda, phenol, hydrochloric acid,
+    demineralised water and nitrogen linked to their library producers; dichloromethane and
+    triethylamine stay gaps. cheme maturity reaches no level (assumed splits); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: bisphenol-a, role: feedstock, inventory_key: "feed:BPA", note: "0.881 kg/kg as flakes; linked to bisphenol-a-1 (lca/mappings.yaml)"}
+    - {chemical: phosgene, role: feedstock, inventory_key: "feed:PHOS", note: "0.439 kg/kg liquid phosgene, 1.15 mol per mol of bisphenol A; a captive supply linked to phosgene-1"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "0.793 kg/kg of caustic soda 50 wt% (0.396 kg NaOH, 2.57 mol per mol of bisphenol A), counted by mass of the solution; linked to chlor-alkali-1"}
+    - {chemical: phenol, role: feedstock, inventory_key: "feed:PHOH", note: "Chain terminator, 16.3 g/kg (4.5 mol% of the bisphenol A); linked to acetone-1"}
+    - {chemical: dichloromethane, role: feedstock, inventory_key: "feed:DCM", note: "Solvent make-up, 0.013 g/kg (the modelled losses only); no library producer, a reported gap"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLA", note: "Hydrochloric acid 33 wt% for the acid wash, 12.1 g/kg counted by mass of the acid; linked to hydrogen-chloride-1"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the dissolver, the washes and the water bath, 6.05 kg/kg; linked to demineralised-water-1"}
+    - {chemical: triethylamine, role: feedstock, inventory_key: "consumable:triethylamine", note: "Polycondensation catalyst, 1.95 g/kg (0.5 mol% of the bisphenol A, ASSUMED), lost to the acid wash water; no library producer, a reported gap"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Blanketing, 2 g/kg (ASSUMED); linked to asu-1"}
+  outputs:
+    - {chemical: polycarbonate, role: main-product, inventory_key: "product:PC", note: "Bisphenol A polycarbonate pellets, phenyl carbonate end-capped, about 43 bisphenol A units per chain (Mn about 11 200 g/mol), 80 ppm phenolic OH, 0.5 ppm dichloromethane, 12.5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "7.19 kg/kg: the stripped brine with the wash waters (7.4 wt% NaCl, 0.6 wt% Na2CO3, about 17 ppm bisphenol A and phenol) and the water bath blowdown"}
+    - {chemical: dichloromethane, role: emission, inventory_key: "emission:DCM", note: "3.4 mg/kg in the vent after the carbon adsorbers (the eco-profile's aggregated figure, ASSUMED)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.074 g/kg fossil CO2 from the carbonate the acid wash decomposes"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.201 kWh/kg: dissolver, reactor loop pump and agitators, wash centrifuges, devolatilising extruder (0.10 kWh/kg), pelletiser, vacuum pumps, vent refrigeration, pumps"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.745 kWh/kg of LP steam heat: the pre-evaporator and the brine stripper's reboiler"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HTM", note: "0.158 kWh/kg of heat from a natural-gas-fired heat-transfer-medium heater to the strand evaporator, counted as heat absorbed"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.27 kWh/kg removed: reactors, solvent condensers, pelletiser and extruder barrel, brine cooler"}
+basis:
+  capacity: "100 kt/a of polycarbonate pellets (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site integrated with chlor-alkali, phosgene and bisphenol A units, not chosen
+references:
+  - {title: "US 8,106,144 B2 (2012) Process for the preparation of polycarbonate (Bayer MaterialScience): the continuous interfacial process with the sodium chloride wastewater sent to electrolysis; 15 wt% bisphenol A with 2.1 mol NaOH per mol, loop at 36 degC, N-ethylpiperidine or triethylamine, 0.5 to 1.0 wt% HCl in the wash liquid, reaction wastewater with 5 to 10 wt% NaCl and 0.3 to 1.5 wt% carbonates (example 1a)", url: "https://patents.google.com/patent/US8106144B2/en"}
+  - {title: "US 6,613,868 B2 (2003) Process for producing polycarbonates (Bayer AG): pump loop and tubular reactors; phosgene 1.12/1 to 1.22/1 of the theoretical; examples 1 to 3: 10 to 20 ppm bisphenol A and phenols in the wastewater, 0.19 to 0.25 % water in the organic phase, 70 to 85 ppm phenolic OH", url: "https://patents.google.com/patent/US6613868B2/en"}
+  - {title: "US 9,828,464 B2 Process for producing polycarbonate (Bayer/Covestro): 10 to 20 wt% polycarbonate in the organic phase after the reaction, washed to below 100 ppb sodium, flash pre-evaporation to about 65 %, final devolatilisation to below 0.5 ppm dichloromethane", url: "https://patents.google.com/patent/US9828464B2/en"}
+  - {title: "US 5,043,203 A (1991) General Electric: interfacial polycarbonate at pH 9 to 12 with 0.05 to 2 mol tertiary amine per 100 mol bisphenol; example 1: 4.5 mol% phenol, 0.5 mol% triethylamine, Mw 21 800 to 23 000", url: "https://patents.google.com/patent/US5043203A/en"}
+  - {title: "US 4,722,995 A General Electric: the heat of phosgene hydrolysis by excess aqueous NaOH, about -104 kcal/mol COCl2", url: "https://patents.google.com/patent/US4722995A/en"}
+  - {title: "Mooij, A. and Muller, J. (2021) Decarbonisation options for the Dutch polycarbonate industry. PBL Netherlands Environmental Assessment Agency and TNO (MIDDEN), PBL publication 4580, section 2.2.4 and Table 6: interfacial process with 15 mol% excess phosgene at pH 10 to 12, brine recovered to the chlorine plant, steam precipitation; 5.45 to 6.65 GJ steam and 0.33 to 0.40 GJ electricity per t of powder", url: "https://publications.tno.nl/publication/34638351/9BGZWk/mooij-2021-decarbonisation.pdf"}
+  - {title: "Plastics Europe (2019) Eco-profiles and Environmental Product Declarations of the European Plastics Manufacturers: Polycarbonate (PC), thinkstep; both routes, five plants, reference year 2016; Table 2: 2.45 kg process water per kg; GWP 3.40 kg CO2 eq per kg cradle to gate (benchmarks)", url: "https://web.archive.org/web/2023/https://legacy.plasticseurope.org/application/files/5515/5180/2405/Polycarbonate_March_2019.zip"}
+  - {title: "Gaur, U., Lau, S.-F. and Wunderlich, B. (1983) Heat capacity and other thermodynamic properties of linear macromolecules. IX. Final group of aromatic and inorganic polymers, J. Phys. Chem. Ref. Data 12, 91, doi:10.1063/1.555679: polycarbonate's glass transition at 418 K, the glass's and the melt's heat capacities (melt 418 to 560 K: 0.579 T + 237.08 J/(mol K) per repeat unit)", url: "https://srd.nist.gov/jpcrdreprint/1.555679.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, heats of vaporization and vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Wikipedia: Polycarbonate (heat capacity, Tg, density) and Dichloromethane (solubility in water, vapour pressure, hazards), accessed 2026-12-03", url: "https://en.wikipedia.org/wiki/Polycarbonate"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polycarbonate-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
