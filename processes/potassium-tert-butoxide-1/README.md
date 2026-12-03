@@ -18,16 +18,16 @@ the alcohol's vapour, through a vent condenser that returns the condensate (`ven
 `vent.condenser`); the solution is stripped of most of the alcohol in the batch still ST101
 (`still:` with the charge's heat-up and the vessel's metal) down to the 1:1 solvate, and the paste
 is vacuum-dried at 433 K under nitrogen in the paddle dryer D101 (`dryer:`). The alcohol is
-recycled, the loop converged at its tear (`tears:`). The make-up comes from `tert-butanol-1` as
-the azeotrope with water and is dried past it in a molecular-sieve unit (a specified split from
-`scripts/makeup_drying.py`: core has no adsorption model). `process/recipe.yaml` holds the batch
+recycled, the loop converged at its tear (`tears:`). The make-up is `tert-butanol-1`'s dry
+tert-butanol (99.96 wt%), charged as delivered: that plant's column dries it, so this plant has
+no drying of its own (DESIGN.md D-018). `process/recipe.yaml` holds the batch
 recipe the cycle (6.586 h, 1202 batches a year), the vessel sizes, the jacket check and the
 flowsheet's year-average flows come from (`cheme process recipe`, `cheme process reactor-hazards`,
 `cheme process stills`, `cheme process crystallizers`).
 
 The thermal screening compares the cooling-failure temperature, 350.1 K at a 3.1 % accumulation of
 the dispersed metal, with the alcohol's boiling point (355.45 K), and the hydrogen it releases
-with the liquid's vapour (on core 1.12.0 at most 179.2 m3/h over the batch) with an ASSUMED vent
+with the liquid's vapour (on core 1.13.0 at most 179.4 m3/h over the batch) with an ASSUMED vent
 capacity of 400 m3/h (no vent sized yet), enough up to 11.3 % accumulated metal, where the dosing
 must trip (DESIGN.md D-015). The kinetics are ASSUMED: at a ten times slower rate the MTSR is 366.9 K, above the boiling
 point, and the alcohol would boil with its hydrogen in a cooling failure (a design finding:
@@ -36,11 +36,11 @@ sized from calorimetry are required, not yet designed; DESIGN.md D-011). Hydroge
 reaction of potassium with water are the plant's main hazards.
 Needs cheme-as-code 1.12.0 (melting point, D-016). DESIGN.md lists the core features used and the core limits hit.
 
-Two headline numbers carry caveats. The modelled product is 99.47 wt% KOtBu (0.23 wt% KOH, 0.30
+Two headline numbers carry caveats. The modelled product is 99.61 wt% KOtBu (0.09 wt% KOH, 0.30
 wt% tert-butanol), an upper bound on the assay: the metal's sodium, moisture picked up in handling
 and any decomposition are not modelled, and no open product specification was read. The modelled
-yield is 99.5 % on potassium and 89.5 % on the tert-butanol bought, on ASSUMED losses (the vent's
-alcohol, the purge, the sieve's regeneration). The LCI's `product:KOTBU` is the feed
+yield is 99.8 % on potassium and 90.4 % on the tert-butanol bought, on ASSUMED losses (the vent's
+alcohol, the dryer's bleed, the purge). The LCI's `product:KOTBU` is the feed
 `di-tert-butyl-dicarbonate-1` links kg for kg (DESIGN.md D-014); potassium metal stays a gap.
 
 | path | what |
@@ -56,7 +56,7 @@ alcohol, the purge, the sieve's regeneration). The LCI's `product:KOTBU` is the 
 | `reviews/` | review records |
 | `runs/` | one record per design session, written by `cheme runs record` (`runs/README.md`); never edited |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
-| `scripts/` | the make-up dehydration's balance script `makeup_drying.py` (library ADR 0027) and the generator example |
+| `scripts/` | the generator example (no balance script) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
@@ -79,8 +79,7 @@ cheme validate                  # after every change
 cheme check                     # engineering-step gates (--write only at sign-off)
 cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
-cheme run scripts/makeup_drying.py  # the sieve unit's split and duties (values cited in the flowsheet)
-cheme process propagate --fill  # every other stream from the feeds (semi-batch, still, dryer, the recycle at its tear)
+cheme process propagate --fill  # every stream from the feeds (semi-batch, still, dryer, the recycle at its tear)
 cheme process recipe            # batch cycle: occupancy, bottleneck, batches per year, vessels, vent (--svg)
 cheme process reactor-hazards   # thermal screening of the semi-batch, the gas release against the vent
 cheme process stills            # the alcohol strip: path, boil-up time, duty

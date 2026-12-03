@@ -1,13 +1,8 @@
 # Scripts
 
-`makeup_drying.py` is a balance script (library ADR 0027): the make-up tert-butanol's dehydration
-on a molecular sieve (A001, DESIGN.md D-004), which core has no model for. It reads the two feeds
-S3 and S4 from `process/flowsheet.yaml` and prints the dried make-up S6, the regeneration
-condensate S7 and the unit's energy streams Q10, Q11, Q12 and P4; the flowsheet cites them with
-sources that start `scripts/makeup_drying.py`. With `BALANCE_OUTPUT` set it writes them as JSON,
-which the library's `scripts/check_balance_scripts.py` compares with the flowsheet. Run it with
-`cheme run scripts/makeup_drying.py` after a change to S3 or S4, and copy its values into the
-flowsheet in the same commit.
+No balance script: every flowsheet value comes from core or from hand arithmetic in its
+`source`. (`makeup_drying.py`, the molecular-sieve dehydration of an azeotropic make-up, was
+removed with the sieve unit when the make-up became dry tert-butanol, DESIGN.md D-018.)
 
 Generator scripts for P&ID sheets. Run them with `cheme run scripts/<script>.py ARGS`: it
 uses cheme-as-code's own interpreter, where pyDEXPI and the authoring API `chemeascode.domains.piping.authoring`
