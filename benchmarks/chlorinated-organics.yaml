@@ -2,14 +2,17 @@
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
-# vcm-1:
-# Independence: the oxygen and residue KPIs come from the dataset's own document (LVOC BREF 2017),
-# but neither value is transcribed: both are calculated from the chlorine and ethylene figures by
-# stoichiometry, so they test the model's closure, not new plant data. The ethylene and CO2 KPIs are
-# bound to IPCC 2006 defaults, which average the plant data of the earlier (2003) LVOC BREF: a
-# different data collection, though not a fully independent one. The EU ETS benchmark is the most
-# independent figure (verified 2016-2017 emissions of EU installations), but it is the mean of the
-# 10 % best plants, not a range, so it is recorded and not bound.
+# vcm-1 (Tier 2 since #603, its dataset written from the flowsheet):
+# Independence: the dataset takes no consumption from the LVOC BREF any more. Its ethylene, oxygen
+# and chlorine follow from the oxychlorination patent's selectivities (US 6 180 841 B1), the
+# ASSUMED direct-chlorination by-products, splits and purge, and the chlorine balance, so the
+# BREF's plant figures check the flowsheet. The CO2 KPI keeps IPCC 2006's default, which averages
+# the plant data of the earlier (2003) LVOC BREF: a different data collection, though not a fully
+# independent one. The EU ETS benchmark is the most independent figure (verified 2016-2017
+# emissions of EU installations), but it is the mean of the 10 % best plants, not a range, so it is
+# recorded and not bound. The residue KPI is not bound any more: the light and heavy residues are
+# incinerated inside the boundary and are no exchange of the dataset (33.0 kg/t of them, inside the
+# BREF's 20-62, vcm-1 DESIGN.md D-004).
 #
 # Benzyl chloroformate (benzyl-chloroformate-1, #153): no open source gives a plant's specific
 # consumptions. The stoichiometric floors are 0.634 kg benzyl alcohol and 0.580 kg phosgene per
@@ -111,7 +114,7 @@ kpis:
       - id: bref-lvoc-vcm-ethylene
         range: [0.46, 0.47]
         basis: unallocated
-        note: The dataset's own source for its ethylene (it takes the midpoint), so binding it would be transcription only.
+        note: The Tier 1 dataset's own source for its ethylene (it took the midpoint); the Tier 2 dataset calculates its ethylene from the flowsheet, so the range now checks it.
         conditions: {technology: "balanced EDC/VCM unit (the table is headed for air-based oxychlorination but gives both air and oxygen figures)", region: EU}
         source: &bref-vcm
           citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
@@ -127,6 +130,16 @@ kpis:
         range: [0.13, 0.14]
         basis: unallocated
         note: Our reading is that the oxygen figure belongs to oxygen-based oxychlorination and the 0.73 kg/kg air figure of the same table to air-based units; the source does not say so explicitly.
+        conditions: {technology: balanced EDC/VCM unit, region: EU}
+        source: *bref-vcm
+  vcm-specific-chlorine:
+    title: Chlorine (Cl2) consumption per t of VCM
+    unit: kg/kg
+    references:
+      - id: bref-lvoc-vcm-chlorine
+        range: [0.59, 0.59]
+        basis: unallocated
+        note: One value of the source, recorded as a zero-width range and not widened; the stoichiometric floor is 0.567 kg/kg.
         conditions: {technology: balanced EDC/VCM unit, region: EU}
         source: *bref-vcm
   vcm-specific-residues:
@@ -311,21 +324,21 @@ kpis:
     no_open_reference: "No open source with a plant's chlorine use per kg of benzyl chloride found (searched 2026-12-02: Google Patents CN 107473931 A, CN 101219927 A, US 3 816 287 A and EP 0 612 707 B1 read, none states a chlorine consumption per product; PubChem CID 7503 (HSDB) gives the yield on toluene only). CN 107473931 A's chlorination depth is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.560 kg/kg, is known."
 datasets:
   - process: vcm-1
-    dataset: vcm-balanced-oxygen
-    conditions: {technology: "balanced process, oxygen-based oxychlorination, thermal EDC cracking", basis: conceptual inventory}
+    dataset: vinyl-chloride-monomer-by-the-balanced-edc-process-oxygen-based-oxychlorination-300-kt-a
+    conditions: {technology: "balanced process: HTC direct chlorination, oxygen-based fixed-bed oxychlorination, thermal EDC cracking, residues incinerated with caustic scrubbing", basis: "concept balance solved by core (vcm-1 DESIGN.md D-004 to D-010)"}
     kpis:
-      vcm-specific-ethylene:
-        expression: feed:ethylene / product:vinyl-chloride
-        per: product:vinyl-chloride
-        reference: ipcc-2006-vcm-balanced-ethylene
-        out_of_range_reason: "The dataset takes the midpoint of the 2017 BREF's 0.46 to 0.47 kg/kg (newer EU plants, two thirds with oxygen-based oxychlorination, which the BREF says raises the yield); the IPCC default rests on the 2003 BREF data."
-      vcm-specific-oxygen: {expression: feed:oxygen / product:vinyl-chloride, per: product:vinyl-chloride, reference: bref-lvoc-vcm-oxygen}
-      vcm-specific-residues: {expression: output:residues / product:vinyl-chloride, per: product:vinyl-chloride, reference: bref-lvoc-vcm-residues}
+      vcm-specific-ethylene: {expression: feed:ETH / product:VCMP, per: product:VCMP, reference: bref-lvoc-vcm-ethylene}
+      vcm-specific-oxygen: {expression: feed:OXY * 0.996401 / product:VCMP, per: product:VCMP, reference: bref-lvoc-vcm-oxygen}
+      vcm-specific-chlorine:
+        expression: feed:CL2 * 0.9918815 / product:VCMP
+        per: product:VCMP
+        reference: bref-lvoc-vcm-chlorine
+        out_of_range_reason: "0.595 kg Cl2/kg (the chlorine gas's 99.19 wt% Cl2), 0.9 % above the source's single value: the model neutralises the HCl of the incinerated vents and residues (21.7 kg Cl/t) and of the oxychlorination water (5.8 kg Cl/t) with caustic; many plants recover the incinerator's HCl to oxychlorination (LVOC BREF 11.2.2.6), which would give about 0.573 (vcm-1 DESIGN.md D-010)."
       vcm-direct-co2:
-        expression: emission:CO2 / product:vinyl-chloride
-        per: product:vinyl-chloride
+        expression: emission:CO2 / product:VCMP
+        per: product:VCMP
         reference: ipcc-2006-vcm-balanced-co2
-        out_of_range_reason: "The dataset burns the 2017 BREF's fuel midpoint (3.8 GJ/t) and only the ethylene left unconverted; the IPCC default averages older plants (2003 BREF data) and includes support fuel of the waste-gas incinerators, which is not counted separately here (see the dataset's parameter fuel). Nor is the CO2 of incinerating the dataset's 28.5 kg/t of residues (about 19 kg/t as 1,1,2-trichloroethane, 0.214 kmol x 2 x 44.009): the residues are an output to treatment that no Atlas entry takes yet (a mapping gap), so that CO2 belongs to the unlinked treatment. The value lies between it and the EU ETS mean of the 10 % best plants (0.171 t/t, which also counts steam and hydrogen fuel), recorded beside it."
+        out_of_range_reason: "0.264 t/t from the two stacks (furnace 0.197, incinerator with its vents, residues and support fuel 0.067): the furnace burns 3.58 GJ/t at 90.8 % on the LHV and the oxygen-based oxychlorinator burns only 0.13 % of its ethylene (US 6 180 841 B1), where the IPCC default averages older plants (2003 LVOC BREF data); it lies between the default and the EU ETS mean of the 10 % best plants (0.171 t/t, which also counts steam and hydrogen fuel), recorded beside it (vcm-1 DESIGN.md D-008, D-013)."
   - process: benzyl-chloroformate-1
     dataset: benzyl-chloroformate-by-semi-batch-phosgenation-of-benzyl-alcohol-1000-t-a
     conditions: {technology: "phosgenation of neat benzyl alcohol with phosgene gas at 278 K and 50 kPa(a), semi-batch, degassed, not distilled, caustic off-gas scrubber", basis: "concept balance, ratios from the patent's Ex. 3 and ASSUMED kinetics (DESIGN.md D-004, D-005)"}

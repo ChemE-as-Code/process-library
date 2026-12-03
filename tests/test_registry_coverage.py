@@ -157,7 +157,7 @@ NO_REGISTRY_IDENTITY = {
     "utility-wwtp/feed:nitrogen": CONSUMER_STREAM,
     "utility-wwtp/feed:organics": CONSUMER_STREAM,
     "utility-wwtp/feed:water": CONSUMER_STREAM,
-    "vcm-1/input:catalyst": CATALYST,
+    "vcm-1/consumable:oxychlorination-catalyst": CATALYST,
 }
 
 
