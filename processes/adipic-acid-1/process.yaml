@@ -1,44 +1,116 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# datasets are lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of adipic-acid-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded on 2026-12-03 (#600) from a manifest-only entry with two hand-written Tier 1 datasets
+# (cyclohexane via KA oil; abated and unabated) to a Tier 2 concept entry; the id is kept.
 schema: cheme-as-code/process/v1
 id: adipic-acid-1
-title: Adipic acid from cyclohexane via KA oil and nitric acid oxidation
+title: Adipic acid by nitric acid oxidation of cyclohexanone with catalytic N2O decomposition (100 kt/a)
 summary: >-
-  Sourced conceptual inventory per tonne of adipic acid, with and without catalytic N2O
-  decomposition: feeds from stoichiometry with US EPA yield ranges, N2O from the IPCC 2006
-  defaults, energy from IEA Western European averages, air emissions from AP-42. No flowsheet;
-  not reviewed.
+  A continuous plant: cyclohexanone (from cyclohexanone-1) is oxidised with nitric acid over
+  copper and vanadium in a circulating mother liquor, the NOx bleached and absorbed back to acid,
+  the N2O of the tail gas decomposed catalytically, the adipic acid crystallised, recrystallised
+  from water and dried. Concept stage, 100 kt/a, the loops solved by core's design
+  specifications, preliminary LCI.
+description: |
+  Cyclohexanone, the K of KA oil, is fed into a mother liquor circulating 40 mol of nitric acid
+  per mol of ketone (EPA-450/3-91-026) and oxidised over dissolved copper and vanadium at 313 to
+  343 K and 0.3 to 0.4 MPa: 94 % to adipic acid, the rest to glutaric and succinic acid. The
+  main reaction is written with N2O as its nitrogen product (0.75 mol per mol adipic acid, the
+  electron balance of the ketone), the by-products with NO. The NOx are stripped with air in a
+  bleacher and absorbed back to nitric acid (95 % of the NO); the absorber's tail gas, about
+  39 mol% N2O, goes to a catalytic N2O decomposition reactor that destroys 92.5 % of what it
+  receives and runs 89 % of the year (the IPCC 2006 defaults), its heat raising steam for the
+  water column. The bleached liquor loses its water overhead in a vacuum column, is cooled to
+  crystallise adipic acid, and the mother liquor (31 wt% HNO3, 20 % water, 27 % glutaric, 12 %
+  succinic, 10 % adipic acid, as US 5,210,297 reports) returns to the reactors; a purge leaves
+  the dibasic acids after the nitric acid is distilled off it. The crude crystals are
+  recrystallised from water and dried to 99.87 wt% adipic acid.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): design specifications
+  set the cyclohexanone for 12.5 t/h of adipic acid, the nitric acid make-up for the 40 : 1 ratio
+  and the purge for 26.5 wt% glutaric acid in the mother liquor; the reactor feed and the
+  recrystallisation liquor are tear streams. The reactors' duties are written by core from the
+  formation enthalpies; every other duty comes from scripts/balance.py. Per kg of adipic acid:
+  0.724 kg cyclohexanone, 1.123 kg of 60 wt% nitric acid (0.674 kg HNO3), 1.59 kWh LP steam,
+  0.038 kWh electricity; 229 g N2O generated, 40.5 g emitted. See DESIGN.md for every
+  assumption.
 families: [oxygenates]
-keywords: [adipic acid, hexanedioic acid, cyclohexane oxidation, KA oil, cyclohexanol, cyclohexanone, nitric acid oxidation, N2O, nitrous oxide, N2O abatement, nylon 6.6]
-facets: {feedstock_basis: [fossil, atmospheric], product_classes: [chemicals], unit_operations: [reaction, distillation, absorption, crystallisation, drying], region: generic}
+keywords: [adipic acid, hexanedioic acid, nitric acid oxidation, cyclohexanone, KA oil, copper vanadium catalyst, N2O, nitrous oxide, N2O abatement, catalytic N2O decomposition, NOx absorption, bleaching, crystallisation, recrystallisation, mother liquor purge, dibasic acids, glutaric acid, succinic acid, nylon 6.6, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, atmospheric]
+  product_classes: [chemicals]
+  unit_operations: [reaction, absorption, distillation, crystallisation, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the per-pass crystallisation, the NOx recovery and the power are assumed; the reactor
+# conditions, the yield, the nitric acid ratio, the mother liquor and the abatement factors are
+# from the sources (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams). cheme process propagate solves the feeds with three design
+    specifications (12500 kg/h of adipic acid, ASSUMED; 40 mol HNO3 per mol cyclohexanone in the
+    reactor feed, EPA-450/3-91-026; 26.5 wt% glutaric acid in the mother liquor, US 5,210,297)
+    together with two tear streams (the reactor feed S05 and the recrystallisation liquor S29),
+    the conversion steps R101 (94 % to adipic acid, EPA's 92 to 96 %), R102 (NO absorption, 95 %
+    ASSUMED) and R301 (N2O decomposition, IPCC default 92.5 %) and component separators with
+    ASSUMED splits; the water column's and the crystalliser's splits are set by hand for US
+    5,210,297's mother liquor (L-1). Propagate writes R101's and R102's duties on the liquid
+    basis and R301's on the ideal-gas elements basis from chemicals 1.5.2 formation enthalpies;
+    scripts/balance.py gives every other duty on a constant-heat-capacity basis (no property
+    package of core covers these liquors, L-2). Preliminary gate-to-gate LCI; in the Atlas
+    build the cyclohexanone and nitric acid are linked to cyclohexanone-1 and nitric-acid-1, the
+    steam counted as heat, the waters as deionised water, and electricity, cooling water and the
+    effluent through the shared proxies; the dibasic acid residue and the copper and vanadium
+    make-up are the gaps. cheme maturity reaches no level (assumed splits); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not
+    reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: cyclohexane, role: feedstock, inventory_key: "feed:cyclohexane"}
-    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:nitric-acid", note: "net make-up as 60 wt% weak acid, linked to nitric-acid-1"}
-    - {chemical: air, role: feedstock, note: "feed:oxygen: oxygen of the process air, free (closes the balance)"}
+    - {chemical: cyclohexanone, role: feedstock, inventory_key: "feed:KAF", note: "Cyclohexanone 99.95 wt% (cyclohexanone-1, phenol hydrogenation), the KA of this plant, 0.724 kg/kg (stoichiometric 0.672 kg/kg)"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:HNF", note: "Weak nitric acid 60 wt% (nitric-acid-1), 1.123 kg/kg of solution, 0.674 kg/kg HNO3"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air for bleaching and NO oxidation, 0.26 kg/kg, free"}
+    - {chemical: water, role: utility, inventory_key: "feed:PWA", note: "Process water to the NOx absorber, 0.123 kg/kg"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised water to the dissolver, 0.615 kg/kg"}
+    # No inventory_key: the slug would link the catalyst loss to bought copper; it stays a gap (D-011).
+    - {chemical: copper, role: feedstock, note: "consumable:cu-v-catalyst-loss: copper and vanadium of the oxidation catalyst not recovered from the purge, 48 g/t (89.6 % Cu, 10.4 % V), ASSUMED 95 % recovery (D-011, O-3)"}
   outputs:
-    - {chemical: adipic-acid, role: main-product, inventory_key: "product:adipic-acid"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "KA-section off-gas and residue burned on site, and the nitric acid oxidation"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
-  # emission:N2O, the flow that separates the two datasets (53 kg/t with catalytic decomposition,
-  # 300 kg/t unabated), is not listed: the registry has no slug for N2O yet (as nitric-acid-1).
-  # Nor are emission:NOX and NMVOC (no slug), emission:CO, or the N2 and O2 of the N2O
-  # decomposition (free). See the datasets' exchanges.
+    - {chemical: adipic-acid, role: main-product, inventory_key: "product:PROD", note: "Adipic acid, dried crystals, 99.87 wt% (0.09 wt% glutaric, 0.04 wt% succinic acid); the feed of polyamide-66-1"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Water column condensate, 1.28 kg/kg with 0.7 wt% nitric acid, to neutralisation and biological treatment"}
+    - {chemical: nitrogen, role: emission, inventory_key: "product:STACK", note: "Treated tail gas, 0.47 kg/kg (N2 with 16 mol% O2): 40.5 g N2O (registry nitrous-oxide), 3.1 g NO, 26 g CO2 per kg adipic acid; 229 g N2O generated, 82.3 % removed in the yearly average"}
+    # The dibasic acid melt carries no inventory_key: its slugs (glutaric and succinic acid have
+    # none yet) would not name a treatment; it stays a gap (D-011). The dryer vent is water vapour
+    # with 1 g/kg nitric acid, counted by its components.
+    - {chemical: adipic-acid, role: waste, note: "product:DBA: dibasic acid melt, 71.5 g/kg (52 % glutaric, 26 % succinic, 17 % adipic, 5 % nitric acid by moles) to catalyst recovery and sale (US 5,210,297) or incineration"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "counted as heat delivered (kWh), gross"}
-    - {chemical: methane, role: utility, note: "feed:fuel: fuel counted as heat from natural gas (kWh), ASSUMED natural gas"}
-basis: {capacity: "per tonne of adipic acid (the datasets' basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.59 kWh/kg of LP steam 450 kPa(a): the water column's reboiler (after the 0.08 kWh/kg from the N2O decomposition), the purge evaporator, the dissolver and the dryer"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.038 kWh/kg: air compressor, liquor pumps, centrifuges and dryer (ASSUMED)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.13 kWh/kg removed: the reactors, the absorber, the condensers and the crystallisers"}
+basis:
+  capacity: "100 kt/a adipic acid (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-003)"
+  operating_hours_per_year: 8000
+  location: generic site beside the cyclohexanone (cyclohexanone-1) and nitric acid (nitric-acid-1) plants, not chosen
 references:
+  - {title: "US EPA (1991) Alternative Control Techniques Document: Nitric and Adipic Acid Manufacturing Plants, EPA-450/3-91-026, sections 3.1.4, 3.2.2, 4.2 and 7.2", url: "https://webarchive.library.unt.edu/web/20090511184712/http://www.epa.gov/ttn/catc/dir1/nitric.pdf"}
+  - {title: "US EPA (1995) AP-42, Fifth Edition, Volume I, section 6.2 Adipic Acid, Tables 6.2-1 and 6.2-2", url: "https://19january2021snapshot.epa.gov/sites/static/files/2020-10/documents/c06s02.pdf"}
+  - {title: "Frank, G.; Herrmann, G.; Buerger, G.; Manegold, J.H.; Karbach, S.; Schmitz, R. (BASF, priority 1991) US 5,210,297 A: Workup of mother liquors resulting from the preparation of adipic acid (the mother liquor's composition; nitric acid distilled off; Cu and V by cation exchange)", url: "https://patents.google.com/patent/US5210297A/en"}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, Ch. 3 Chemical Industry Emissions, section 3.4 Adipic acid production, Table 3.4", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"}
-  - {title: "US EPA (1991) Alternative Control Techniques Document: Nitric and Adipic Acid Manufacturing Plants, EPA-450/3-91-026, chapter 3.2", url: "https://webarchive.library.unt.edu/web/20090511184712/http://www.epa.gov/ttn/catc/dir1/nitric.pdf"}
-  - {title: "US EPA (1995) AP-42, Fifth Edition, Volume I, section 6.2 Adipic Acid", url: "https://19january2021snapshot.epa.gov/sites/static/files/2020-10/documents/c06s02.pdf"}
-  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
-  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.3.3", doi: 10.2760/77304}
   - {title: "Ecofys, Fraunhofer ISI, Öko-Institut (2009) Methodology for the free allocation of emission allowances in the EU ETS post 2012: Sector report for the chemical industry, chapter 6 Adipic acid (benchmark reference only)", url: "https://climate.ec.europa.eu/document/download/b5e9cb5a-ff10-4a89-a083-e69663b708d3_en"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/adipic-acid-1, access: public}
+  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13 (benchmark reference only)", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.3.3 (cited through the Tier 1 entry, not re-read)", doi: 10.2760/77304}
+  - {title: "Wikipedia, Adipic acid (CC BY-SA; facts: N2O about 1 mol per mol, solubility in water, melting point, GHS)", url: "https://en.wikipedia.org/wiki/Adipic_acid"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (CRC, ATcT), entropies, Poling et al. heat capacities, liquid heat capacities, heats of vaporization and fusion; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/adipic-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

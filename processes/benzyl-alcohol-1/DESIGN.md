@@ -243,9 +243,9 @@ entry; the shared lci/mappings.yaml links electricity, cooling water and the eff
 treatment through its proxies, and the vent's toluene to the shared biosphere entry `TOL`
 (Toluene, air, unspecified; UUID from ecoinvent elementary flows 3.9 as shipped with bw2io
 0.9.17, added in this change); it has no GWP factor, so it is listed, not counted in the carbon
-footprint. The Atlas gaps: the benzyl chloride (no library producer, D-001), the chilled water
-(no shared entry) and the residue's incineration. The vent's other template components are 0 kg
-and declared "not a flow" in the study; the Atlas build still lists them as zero-amount gaps, as it does sodium-chlorate-1's. Not inventoried, with their order of magnitude: the vacuum pumps'
+footprint. The Atlas gaps: the chilled water (no shared entry) and the residue's incineration;
+the benzyl chloride, a gap until 2026-12-03, links benzyl-chloride-1 (D-013). The vent's other
+template components are 0 kg and declared "not a flow" in the study; the Atlas build still lists them as zero-amount gaps, as it does sodium-chlorate-1's. Not inventoried, with their order of magnitude: the vacuum pumps'
 exhausts (about 6 kg/h of toluene from the solvent column's, D-006). The core study (`cheme assess lca`,
 lca/gaps.csv) links no background at all, so there every feed, utility and waste is listed as
 missing with the activity it should connect to. The vented CO2 (0.207 kg/kg, the carbonate's
@@ -311,6 +311,32 @@ ethylbenzene-1 did on their upgrade); its facts stay this table's left column.
   kinetics (L-5), so it is reasoned, not screened. The hydrolysis with hydroxide alone is
   about -65 kJ/mol: a caustic route (rejected, D-001) would need cooling.
 
+## D-013 Benzyl chloride linked to benzyl-chloride-1 (2026-12-03)
+
+Decided: `feed:BCLF` links the Atlas producer benzyl-chloride-1 (`dataset: {path:
+processes/benzyl-chloride-1/lca/dataset.yaml, product: "product:BNCLP"}` in lca/mappings.yaml),
+the entry D-001 asked for, as its D-012 planned. Checked before linking:
+- **Unit and basis**: both exchanges are kg of liquid benzyl chloride; the producer's dataset is
+  per hour, the build scales it per kg of its product. No amount factor is needed.
+- **Grade**: the producer's distillate is 99.86 wt% benzyl chloride (0.11 wt% toluene, 0.03 wt%
+  benzal chloride; its D-002), above the at least 99.5 % of merchant benzyl chloride. S1 takes
+  merchant benzyl chloride as pure (D-003), so this is the grade it stands for; the 0.14 wt% of
+  impurities stay unmodelled here, as D-003 says.
+- **State**: the producer stores it at 313 K and 300 kPa(a); S1 is taken at 298 K from storage
+  and pumped to 2000 kPa(a) by this plant (D-005). Same phase, so no `properties_reason`.
+- **Allocation**: the producer's dataset has two products and the acid; its D-009 gives the
+  benzyl chloride 0.8923 of the burdens by mass (the benzal chloride 0.1077, the 32 wt%
+  hydrochloric acid none), a recorded deviation from the hierarchy that the Atlas build applies.
+  This entry takes that share as it is.
+
+What changes: the Atlas LCI (scripts/build_lci.py) no longer reports `feed:BCLF` as a gap, so
+benzyl alcohol reaches toluene (btx-1) and chlorine (chlor-alkali-1) through it, and
+benzyl-chloroformate-1 through this entry. The core study (`cheme assess lca`) links no
+background, so its per-kg results do not change; only the feed's `missing:` text and its
+title (the flowsheet's BCLF block, the BFD and PFD rebuilt by `cheme process build`) do.
+D-001's boundary stands: the chlorination stays outside this entry, now as a library entry of
+its own.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -351,8 +377,6 @@ ethylbenzene-1 did on their upgrade); its facts stay this table's left column.
 
 ## Open inputs
 
-- A benzyl chloride producer (side-chain chlorination of toluene, with benzal chloride,
-  benzotrichloride and HCl) as its own entry, to link this feed and benzoyl-chloride-1's.
 - A plant's consumptions and the share of continuous against batch production (SRC-9 not read).
 - The reflux ratios and stages of both columns; the alcohol's residual in the brine.
 - The vent's end-of-pipe treatment and the residue's fate (sale or incineration).

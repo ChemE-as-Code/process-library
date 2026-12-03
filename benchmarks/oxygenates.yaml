@@ -10,19 +10,21 @@
 # from the cited source, in our own form.
 #
 # terephthalic-acid-1:
-# The bound references are independent of the dataset's numbers (the dataset takes its feeds from
-# patent CN105001073A, its electricity from the MIDDEN report's Table 3 and its steam from the IEA
-# paper's best-practice value), but all three values sit outside their range, each with a reason.
-# Read them as a statement of how far the open sources disagree, not as a validation. The IEA's PTA
-# figures are recorded beside the energy KPI and not bound, because the dataset's steam is one of them.
+# The bound references are independent of the dataset's numbers: the Tier 2 flowsheet (#599) tunes
+# its conversions to patent CN105001073A's p-xylene and acetic acid, and its energy is its own
+# balance, not the MIDDEN report's or the IEA's. All three sit outside their ranges, each with a
+# reason: the acetic acid just below LBNL's (the patent's conventional plants use 38 to 40 kg/t),
+# the yield and the energy further off. The IEA's PTA figures are
+# recorded beside the energy KPI and not bound.
 #
 # adipic-acid-1:
-# Independence: the two N2O KPIs are bound to sources the datasets do not use (AP-42 for the
-# generation, the EU ETS benchmark study for the abated emission). The energy KPIs record
-# no_open_reference: the only open figures found are the IEA paper's, which the datasets use, and a
-# check against a dataset's own source would pass by construction (as bref-lvoc-vcm-ethylene in
-# chlorinated-organics.yaml). No open source with a cyclohexane or nitric acid consumption per t was
-# found.
+# The Tier 2 entry (#600) takes cyclohexanone, not cyclohexane, so aa-specific-cyclohexane is no
+# longer bound (kept for a future KA-oil entry). Independence: the two N2O KPIs are bound to
+# sources the dataset does not use for its numbers (AP-42 for the generation, the EU ETS benchmark
+# study for the abated emission); the dataset's generation follows from its own stoichiometry, its
+# abatement from the IPCC defaults. The energy KPIs record no_open_reference: the IEA paper's
+# figures cover the cyclohexane oxidation too and are discussed in the entry's DESIGN.md (D-009),
+# not bound.
 #
 # propylene-oxide-1:
 # Independence: the chlorine and propylene references (ANL 1980) and the calcium chloride references
@@ -161,7 +163,7 @@ kpis:
       - id: ipcc-2006-aa-n2o-generation
         range: [270, 330]
         basis: unallocated
-        note: The default of 300 kg/t with its stated +/- 10 %, which covers feeds from pure ketone to pure alcohol. The datasets take the 300 kg/t from this source, so it is not an independent check.
+        note: The default of 300 kg/t with its stated +/- 10 %, which the GHG Protocol adipic acid tool (v2.0, 2007, p. 1) attributes to the ketone to alcohol ratio of the KA; a plant KA feed, not a pure ketone. The Tier 1 datasets took the 300 kg/t from this source; the Tier 2 dataset (2026-12-03) does not.
         conditions: {technology: "nitric acid oxidation of cyclohexanone and cyclohexanol; generation factor, before any abatement", region: global, year: 2006}
         source:
           citation: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 3 Industrial Processes and Product Use, Chapter 3 Chemical Industry Emissions"
@@ -208,8 +210,9 @@ kpis:
       No open source with an adipic acid steam figure independent of the datasets found (2026-11-05).
       The IEA information paper (Saygin et al. 2009) gives 18.5 GJ/t at best practice (Table 1, p. 14,
       estimated, footnote 2) and 25.7 GJ/t as the estimated current Western European average (Table 13,
-      p. 50), both after Chauvel and Lefebvre (1989), that is 5139 to 7139 kWh/t; the datasets take the
-      average, so binding it would be transcription only. Also read: LVOC BREF 2017 section 2.1.2.3.3, the
+      p. 50), both after Chauvel and Lefebvre (1989), that is 5139 to 7139 kWh/t, for cyclohexane to
+      adipic acid (both stages, our reading); the Tier 2 dataset (2026-12-03) has the nitric acid stage
+      only, from cyclohexanone, so the IEA figures are not its range (DESIGN.md D-009). Also read: LVOC BREF 2017 section 2.1.2.3.3, the
       EU ETS benchmark study of 2009 chapter 6 (CO2 of the steam only), EPA-450/3-91-026 and AP-42 6.2 (no
       energy figures).
   aa-specific-electricity:
@@ -218,8 +221,8 @@ kpis:
     no_open_reference: >-
       No open source with an adipic acid electricity figure independent of the datasets found
       (2026-11-05), in the same documents as aa-specific-steam. The IEA paper gives 0.5 GJ/t at best
-      practice and 1.4 GJ/t as the Western European average (139 to 389 kWh/t); the datasets take the
-      average.
+      practice and 1.4 GJ/t as the Western European average (139 to 389 kWh/t), both stages; not a
+      range for the Tier 2 dataset's nitric acid stage alone (2026-12-03).
   aa-specific-cyclohexane:
     title: Cyclohexane consumption per t of adipic acid
     unit: kg/t
@@ -232,10 +235,25 @@ kpis:
   aa-specific-nitric-acid:
     title: Nitric acid (100 % HNO3) consumption per t of adipic acid
     unit: kg/t
-    no_open_reference: >-
-      No open source with a nitric acid consumption per t of adipic acid found (2026-11-05), in the
-      same documents as aa-specific-cyclohexane. The datasets' make-up is the nitrogen of the N2O
-      and NOx only, a lower bound.
+    references:
+      - id: us2844626-aa-nitric-acid
+        range: [500, 750]
+        basis: unallocated
+        note: >-
+          The patent's stated consumption of its own process, 0.5 to 0.75 kg of 100 % HNO3 per kg
+          of adipic acid (its examples about 0.50 with cyclohexanol and 0.60 with a KA-type oil),
+          against 1.6 to 3.5 kg/kg it gives for the prior art. A 1950s process that feeds oxygen
+          to the oxidation to regenerate the nitrogen oxides, so a loose comparison for a modern
+          plant; the examples' feed figures are not fully consistent. Independent of the Tier 2
+          dataset, whose make-up follows from its own stoichiometry (stoichiometric floor for a
+          ketone feed 647 kg/t; N2 formation not modelled, so a lower bound).
+        conditions: {technology: "nitric acid oxidation of cyclohexanol or KA with oxygen regeneration of the NOx (Cu or V catalyst)", region: US, year: 1958}
+        source:
+          citation: "Kamlet, J. (The Goodyear Tire & Rubber Company) (1958) US 2,844,626 A: Process for the manufacture of adipic acid, filed 1955-05-27"
+          url: https://patents.google.com/patent/US2844626A/en
+          locator: Description and Summary (0.5 to 0.75 kg/kg; prior art 1.6 to 3.5 kg/kg), Examples I and II
+          kind: other
+          accessed: "2026-12-03"
   po-chlorohydrin-specific-chlorine:
     title: Chlorine consumption per t of propylene oxide, chlorohydrin process
     unit: t/t
@@ -688,54 +706,36 @@ kpis:
           accessed: "2026-12-02"
 datasets:
   - process: terephthalic-acid-1
-    dataset: pta-px-air-oxidation
-    conditions: {technology: "air oxidation in acetic acid with hydropurification", basis: conceptual inventory}
+    dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
+    conditions: {technology: "air oxidation of p-xylene in acetic acid (Co/Mn/Br, 473 K, 2000 kPa(a)) with mother-liquor recycle, azeotropic dehydration, catalytic off-gas oxidation with an expander, and hydropurification over Pd/C at 558 K", basis: "concept balance after AP-42 6.11, US 5 723 656 A, US 5 961 942 A and US 3 584 039 A; conversions ASSUMED to reproduce CN105001073A's p-xylene and acetic acid; separator splits and efficiencies ASSUMED (terephthalic-acid-1 DESIGN.md D-004 to D-008)"}
     kpis:
       pta-px-yield:
-        expression: product:terephthalic-acid / feed:p-xylene * 106.168 / 166.132
+        expression: product:PTA * 0.99992 / feed:PX * 106.168 / 166.132
         reference: midden-pta-yield
-        out_of_range_reason: "The dataset's p-xylene is a whole plant's unit consumption (655 to 657 kg/t, patent CN105001073A), which includes the losses to the oxidation residue, pond solids and mother liquor and the p-xylene burnt to CO2. The reference is the yield of the reaction steps only."
+        out_of_range_reason: "97.5 %: the flowsheet's p-xylene (655 kg/t) is a whole plant's unit consumption, tuned to patent CN105001073A's conventional plants; it includes the p-xylene burnt to CO2 in the reactor (1.7 %), the intermediates purged to the residue and the p-toluic and terephthalic acid lost in the purification mother liquor (0.3 % of the acid). The reference is the yield of the reaction steps only. 0.99992 is the product's terephthalic acid mass fraction."
       pta-specific-acetic-acid:
-        expression: feed:acetic-acid / product:terephthalic-acid
-        per: product:terephthalic-acid
+        expression: feed:HAC / product:PTA
+        per: product:PTA
         reference: lbnl-pta-acetic-acid
-        out_of_range_reason: "The dataset takes 38 to 40 kg/t from patent CN105001073A, stated for a conventional 1.2 Mt/a plant of about 2015. That is at or just below the low end of the older literature range."
+        out_of_range_reason: "0.0390 t/t: the flowsheet's acetic acid burn is tuned to the midpoint of patent CN105001073A's 38 to 40 kg/t for conventional 1.2 Mt/a plants of about 2015, just below the low end of LBNL's older literature range (its 0.04 t/t lower bound)."
       pta-specific-energy:
-        expression: (feed:electricity + feed:steam) / product:terephthalic-acid
-        per: product:terephthalic-acid
+        expression: (feed:POWER + feed:HOT) / product:PTA
+        per: product:PTA
         reference: lbnl-pta-energy
-        out_of_range_reason: "The dataset's 2.95 GJ/t is final energy: one EU plant's electricity (MIDDEN report Table 3) and the IEA's best-practice steam for PTA (2.6 GJ/t; the IEA figures are recorded beside the range as iea-2009-pta-energy). LBNL does not state its basis. The IEA's Western European average in primary energy with its 1.6 GJ/t of fuel, 7.6 GJ/t, lies inside the range, so most of the gap is the primary basis and the fuel, which the dataset does not count (a plant that fires its hydropurification heaters would need it). The steam remains the main energy uncertainty of the dataset (README)."
+        out_of_range_reason: "1.47 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008)."
   - process: adipic-acid-1
-    dataset: adipic-acid-ka-nitric-catalytic-n2o-abatement
-    conditions: {technology: "cobalt-catalysed cyclohexane oxidation, nitric acid oxidation, catalytic N2O decomposition at IPCC defaults", basis: conceptual inventory}
+    dataset: adipic-acid-by-nitric-acid-oxidation-of-cyclohexanone-with-catalytic-n2o-decomposition-100-kt-a
+    conditions: {technology: "nitric acid oxidation of cyclohexanone (from cyclohexanone-1) over Cu/V, NOx absorption, catalytic N2O decomposition at the IPCC default destruction and availability, crystallisation and recrystallisation; 100 kt/a", basis: "concept balance, EPA's yield and 40:1 acid ratio, US 5,210,297's mother liquor, ASSUMED separator splits (DESIGN.md D-004 to D-010)", region: generic, year: 2026}
     kpis:
       aa-n2o-generation:
-        expression: (emission:N2O + emission:N2 * 1.57111) / product:adipic-acid
-        per: product:adipic-acid
+        expression: emission:N2O / 0.17675 / product:PROD
+        per: product:PROD
         reference: ap42-aa-n2o-uncontrolled
-        out_of_range_reason: "The datasets take the IPCC default of 300 kg/t; AP-42's 291 kg/t from two US plants is 3 % lower and inside the IPCC's +/- 10 %. The N2O destroyed is counted back from the N2 of its decomposition (44.013 / 28.014)."
-      aa-n2o-emission-abated:
-        expression: emission:N2O / product:adipic-acid
-        per: product:adipic-acid
-        reference: ecofys-2009-de-aa-co2eq
-        out_of_range_reason: "The dataset applies the IPCC defaults for catalytic destruction, 92.5 % destruction at 89 % utilisation, an overall 82 % removal; the German production of 2001 to 2007 removed about 86 to 94 % on the reading of the reference. Thermal destruction (IPCC 98.5 % at 97 %) or a higher utilisation would fall inside."
-      aa-specific-steam: {expression: feed:steam / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-electricity: {expression: feed:electricity / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-cyclohexane: {expression: feed:cyclohexane / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-nitric-acid: {expression: feed:nitric-acid * 0.59985 / product:adipic-acid, per: product:adipic-acid}
-  - process: adipic-acid-1
-    dataset: adipic-acid-ka-nitric-unabated
-    conditions: {technology: "cobalt-catalysed cyclohexane oxidation, nitric acid oxidation, no N2O abatement", basis: conceptual inventory}
-    kpis:
-      aa-n2o-generation:
-        expression: emission:N2O / product:adipic-acid
-        per: product:adipic-acid
-        reference: ap42-aa-n2o-uncontrolled
-        out_of_range_reason: "The datasets take the IPCC default of 300 kg/t; AP-42's 291 kg/t from two US plants is 3 % lower and inside the IPCC's +/- 10 %."
-      aa-specific-steam: {expression: feed:steam / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-electricity: {expression: feed:electricity / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-cyclohexane: {expression: feed:cyclohexane / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-nitric-acid: {expression: feed:nitric-acid * 0.59985 / product:adipic-acid, per: product:adipic-acid}
+        out_of_range_reason: "The flowsheet generates 229 kg/t: its feed is cyclohexanone, and the main reaction is written with N2O as its only nitrogen product, 0.75 mol per mol adipic acid, the ketone's electron balance (DESIGN.md D-005); AP-42's two plants and the IPCC default (about 1 mol per mol) oxidise KA with its alcohol, which takes 8 electrons instead of 6. The generation is counted back from the emission through the share not removed, 1 - 0.89 x 0.925 = 0.17675 (D-008)."
+      aa-n2o-emission-abated: {expression: emission:N2O / product:PROD, per: product:PROD, reference: ecofys-2009-de-aa-co2eq}
+      aa-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+      aa-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
+      aa-specific-nitric-acid: {expression: feed:HNF * 0.6 / product:PROD, per: product:PROD, reference: us2844626-aa-nitric-acid}
   - process: propylene-oxide-1
     dataset: propylene-oxide-chlorohydrin-lime
     conditions: {technology: chlorohydrin with lime, basis: Tier 0 screening}

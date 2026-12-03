@@ -1,0 +1,31 @@
+# Equipment list. Schema: `cheme schema equipment`.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet).
+# Design pressure and temperature are ASSUMED concept values (DESIGN.md D-012): the highest
+# operating value + 10 % (at least + 2 bar) and + 25 K. Sizes come at basic engineering. Materials
+# are first choices for hot nitric acid (D-012), an open input.
+schema: cheme/equipment/v1
+equipment:
+  # ---- Oxidation, bleaching, absorption (block OXI)
+  - {tag: R-101, type: Vessel, service: "Oxidation reactors in series (nitric acid, Cu/V)", design_pressure_barg: 6, design_temperature_degc: 95, material: "SS 304L (nitric acid grade)",
+     notes: "780 t/h of liquor from 313 to 343 K, 0.3 to 0.4 MPa(a); 1.98 MW to cooling water (Q1, core's conversion-step duty). Runaway above 150 C (AP-42 6.2.2): temperature trips and the large acid ratio (D-013). ASSUMED."}
+  - {tag: K-101, type: Compressor, service: Process air compressor, design_pressure_barg: 4, design_temperature_degc: 210, material: CS,
+     notes: "3.3 t/h air to 330 kPa(a), 154 kW (P1, efficiency 0.75 ASSUMED). ASSUMED."}
+  - {tag: C-101, type: Column, service: "Bleacher (NOx stripping with air)", design_pressure_barg: 3, design_temperature_degc: 95, material: "SS 304L (nitric acid grade)", notes: "290 kPa(a), 345 K. ASSUMED."}
+  - {tag: C-102, type: Column, service: "NOx absorber (NO to nitric acid)", design_pressure_barg: 3, design_temperature_degc: 95, material: "SS 304L (nitric acid grade)",
+     notes: "270 kPa(a), cooled to 313 K, 0.87 MW to cooling water (Q2); 95 % of the NO recovered as 54 wt% acid. ASSUMED."}
+  # ---- N2O abatement (block ABT)
+  - {tag: R-301, type: Vessel, service: "Catalytic N2O decomposition reactor with feed-effluent exchanger and waste-heat boiler", design_pressure_barg: 3, design_temperature_degc: 850, material: "SS 321 / alloy (high temperature)",
+     notes: "5.9 t/h tail gas with 39 mol% N2O; 92.5 % destroyed; 0.99 MW raised as steam for C-201 (Q3). Dilution of the feed by recycled product gas to hold the bed temperature not modelled (D-008). ASSUMED."}
+  - {tag: S-301, type: Vessel, service: Stack, design_pressure_barg: 0.5, design_temperature_degc: 225, material: "SS 304L", notes: "ASSUMED."}
+  # ---- Water removal, crystallisation, mother liquor (block CRY)
+  - {tag: C-201, type: Column, service: "Water column (vacuum, water overhead)", design_pressure_barg: 3, design_temperature_degc: 105, material: "SS 304L (nitric acid grade)",
+     notes: "10 kPa(a) top (ASSUMED); reflux 0.5 ASSUMED; reboiler 17.7 MW (Q3 from R-301, Q4 LP steam). ASSUMED."}
+  - {tag: K-201, type: Vessel, service: "Cooling crystalliser and centrifuges (crude adipic acid)", design_pressure_barg: 3, design_temperature_degc: 105, material: "SS 304L (nitric acid grade)",
+     notes: "760 t/h from 350 to 313 K, 17.8 MW to cooling water (Q6). ASSUMED."}
+  - {tag: E-202, type: Vessel, service: "Purge evaporator (nitric acid recovery, US 5,210,297 step a)", design_pressure_barg: 3, design_temperature_degc: 155, material: "SS 304L / titanium",
+     notes: "100 to 150 mbar, to 403 K; 0.40 MW LP steam (Q7). ASSUMED."}
+  # ---- Recrystallisation and drying (block PUR)
+  - {tag: V-401, type: Vessel, service: Dissolver, design_pressure_barg: 3, design_temperature_degc: 115, material: "SS 316L", notes: "363 K, 2.31 MW LP steam (Q9). ASSUMED."}
+  - {tag: K-401, type: Vessel, service: "Recrystalliser and centrifuge", design_pressure_barg: 3, design_temperature_degc: 115, material: "SS 316L", notes: "363 to 303 K, 2.31 MW to cooling water (Q10). ASSUMED."}
+  - {tag: D-401, type: Dryer, service: "Dryer and cooler", design_pressure_barg: 0.5, design_temperature_degc: 150, material: "SS 316L",
+     notes: "0.42 MW LP steam (Q11), fans 63 kW (P3); baghouse on the vent (AP-42 6.2.3). Adipic acid dust is combustible (D-013). ASSUMED."}
