@@ -1,10 +1,17 @@
-# adipic-acid-1's own exchange overrides for the Atlas LCI build (ADR 0022), for both datasets.
-# Schema: schemas/lci-process-mappings.schema.json. Cyclohexane stays a reported gap: the shared
-# vocabulary has no entry and the library has no producer. The dibasic-acid output stays a gap
-# too: its treatment or sale is not chosen. The KA-section residue is burned on site in the
-# datasets, so it is not an output.
+# adipic-acid-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Linked here: the cyclohexanone to cyclohexanone-1 (the KA source, DESIGN.md D-002) and the 60
+# wt% nitric acid to nitric-acid-1, the LP steam counted as heat delivered (kWh) and both process
+# waters to deionised water. Electricity, cooling water and the effluent are linked by the shared
+# lci/mappings.yaml (its electricity, cooling-water and wastewater proxies). The dibasic acid
+# residue stays a gap; lca/lca.yaml names the activity it should connect to (D-011).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:nitric-acid": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of the acid, the strength this feed is counted in"}
-  "feed:steam": {use: steam-heat, source: "steam counted as heat delivered (kWh), as hda-1 and ethylbenzene-1 do"}
-  "feed:fuel": {use: heat-natural-gas, source: "fuel counted as heat from natural gas (kWh), as hda-1's feed heater; natural gas ASSUMED"}
+  "feed:KAF": {dataset: {path: processes/cyclohexanone-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer cyclohexanone-1, cyclohexanone 99.95 wt% (510 ppm cyclohexanol) by gas-phase hydrogenation of phenol, the KA of this plant; kg for kg (D-002)"}
+  "feed:HNF": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of solution, the strength this make-up takes (D-002)"}
+  "feed:PWA": {use: water, source: "process water to the NOx absorber by mass: the shared entry is water, deionised (D-007)"}
+  "feed:DMW": {use: water, source: "demineralised water to the dissolver by mass: the shared entry is water, deionised (D-010)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the water column, the purge evaporator, the dissolver and the dryer (Q4, Q7, Q9, Q11), counted as heat delivered (kWh), D-009"}
