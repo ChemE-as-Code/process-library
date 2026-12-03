@@ -6,37 +6,67 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Library utility (process-library#45), manifest only. Cold delivered as chilled water at 6 degC by an electric vapour-compression chiller, per MWh of cold. COP = 0.5 x the Carnot COP between 2 degC evaporating and 40 degC condensing (all ASSUMED), about 3.6. Its condenser heat (cold plus compressor work) goes to the cooling tower.
+Library utility (process-library#45), a concept-stage Tier 2 entry. Cold delivered as chilled
+water at 6 degC (return 12 degC) by a water-cooled vapour-compression chiller: R-134a, a
+semi-hermetic screw compressor, a flooded evaporator and a shell-and-tube condenser on the site's
+cooling water at 25/35 degC (`utility-cooling-tower`), 1000 kW of cold.
+
+| per 1000 kWh of cold | Tier 1 (until 2026-12) | Tier 2 (this entry) |
+|---|---|---|
+| electricity | 276.2 kWh (COP 3.62: 0.5 x Carnot, ASSUMED) | 203.8 kWh: compressor 186.4 (COP 5.46), chilled-water pump 17.3 |
+| heat to cooling water | 1276.2 kWh | 1203.8 kWh |
+| R-134a make-up / HFC-134a to air | not counted | 1.727 g / 1.727 g (about 2.6 kg CO2-eq at GWP100 1530) |
+| compressor oil | not counted | 1.25 g (re-refined, burden-free under cut-off) |
 
 ## How it is built
 
-`lca/datasets/chiller-chilled-water-6c.yaml` is a hand-written LCI dataset (`cheme/lci_dataset/v2`) in core's Tier 1
-form as far as it goes: every amount is the `formula` of the dataset's `parameters`,
-which core's validator re-checks. It has no `generation` block, because it has no material
-flow and core's Tier 1 form requires a closed element balance.
-Physical properties and stoichiometry have their sources (IAPWS-95 and humid-air properties
-evaluated with CoolProp 8.0.0, IUPAC 2021 atomic weights, the chemicals registry). **Every
-design parameter is ASSUMED**, with its reason and a TODO to source it: the dataset is a
-first-principles screening model, not sourced plant data. Its pedigree is therefore no better
-than `[4, 4, 3, 4, 4]` and `maturity` stays `concept`.
+- `process/flowsheet.yaml`: the refrigeration circuit (compressor, condenser, receiver with the
+  make-up, the lumped losses, expansion valve, evaporator) with its mass balance solved by `cheme
+  process propagate`; the cold delivered (E3), the condenser heat (E4) and the power (E1, E2) as
+  energy streams. BFD and PFD are generated from it.
+- `scripts/balance.py` (run with `cheme run scripts/balance.py`): the R-134a cycle with CoolProp,
+  the compressor's overall efficiency from the ASHRAE 90.1 Path A full-load minimum for its size
+  (0.628 kW/ton at AHRI 550/590 conditions, as US DOE FEMP tabulates it) carried to 4/37 degC, the
+  chilled-water pump, and the refrigerant losses from the IPCC good-practice ranges for chillers
+  (250 kg charge, 5 %/a leakage, 0.5 % at installation and 10 % at end of life over 20 a).
+- `lca/lca.yaml` -> `lca/dataset.yaml` (`cheme assess lca --write`): the preliminary
+  gate-to-gate LCI. It keeps the Tier 1 dataset's id (`chiller-chilled-water-6c`), uuid, product
+  key (`product:cold`), unit (kWh) and 1000 kWh functional unit, so the Atlas activity code is
+  unchanged; the dataset's basis is now core's "1 h of operation" (one hour of the 1000 kW design
+  is 1000 kWh). The hand-written Tier 1 dataset is removed.
+- `DESIGN.md`: the decisions (refrigerant choice, water-cooled condenser, efficiency, losses), the
+  sources and the core limits.
 
 ## Linking
 
-Its product has a registry slug (`chilled-water`). A consumer's input of cold (kWh) of that slug links to this
-dataset by default (`install(prefer_atlas=True)`) and to the background alternative in
-`lci/mappings.yaml` otherwise (none curated yet: a consumer of `chilled-water` fails the build until one is added).
+Its product has the registry slug `chilled-water`. A consumer's input of cold (kWh) of that slug
+links to this dataset by default (`install(prefer_atlas=True)`); `lci/mappings.yaml` has no
+curated background alternative yet. In the dataset, the electricity links the shared grid entry,
+the condenser heat `utility-cooling-tower`, the R-134a make-up the shared entry
+`1-1-1-2-tetrafluoroethane` (refrigerant R134a), the oil the shared `lube-oil`, and the HFC-134a
+lost is an emission to air (biosphere identity `R134A`).
+
+No library plant links it today: 32 exchanges of 30 plants name `chilled-water` for an output of
+heat; chlor-alkali-1's is mapped free, the other 31 are gaps because `chilled-water` has no
+treatment entry in the shared mappings (DESIGN.md D-008).
 
 ## Operating range
 
-Chilled water at 6 degC. It serves a duty that needs 6 degC or warmer; colder duties (brine, ammonia or propane refrigeration at lower levels) are refused and need their own level. A consumer exchange that states a `carrier` outside this range is not linked here: the
-build warns (which fails `--strict`) and keeps the background mapping, and an explicit
-`link.dataset` to it is an error (`scripts/build_lci.py` `carrier_refusal`). An exchange without
-a carrier cannot be checked and is linked.
+Chilled water at 6 degC. It serves a duty that needs 6 degC or warmer; colder duties (brine,
+ammonia or propane refrigeration at lower levels) are refused and need their own level. A consumer
+exchange that states a `carrier` outside this range is not linked here: the build warns (which
+fails `--strict`) and keeps the background mapping, and an explicit `link.dataset` to it is an
+error (`scripts/build_lci.py` `carrier_refusal`). An exchange without a carrier cannot be checked
+and is linked.
 
-## Not counted yet (TODO)
+## Not counted (in the dataset)
 
-- **Refrigerant losses are not counted.** An HFC loss may not be cut (docs/system-model.md section 4), so the dataset is incomplete until the refrigerant and its loss rate are sourced.
-- Chilled-water pumps; further temperature levels; a sourced COP.
-- The dataset has no material flows, so it carries no element balance and no `generation` block (core's Tier 1 form requires a closed balance).
+- Infrastructure (the chiller, its initial charge as equipment, which is recovered at end of
+  life); the closed chilled-water loop's inhibited make-up (a few tens of kg of water a year).
+- Part-load operation: one full-load case (a chiller's seasonal efficiency is better).
+- In the plant's own assessment (`lca/results.md`) the HFC-134a has no characterisation factor in
+  core's packaged method (DESIGN.md L-5); the library build characterises it with its background
+  method.
 
-Infrastructure is excluded. The full list is in the dataset's `system_boundary.excluded`.
+Concept stage: no P&ID, layout or datasheets. `cheme check` passes every concept gate except
+`layout-plot-plan` (no layout at concept, as other concept entries).

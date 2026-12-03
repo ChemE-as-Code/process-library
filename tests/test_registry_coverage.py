@@ -160,7 +160,7 @@ NO_REGISTRY_IDENTITY = {
     "terephthalic-acid-1/consumable:manganese-acetate": "manganese(II) acetate tetrahydrate, the oxidation catalyst's make-up: no registry entry yet (its identifiers not verified in #599)",
     "terephthalic-acid-1/consumable:oxidiser-catalyst": CATALYST,
     "titanium-dioxide-1/consumable:still-oil": "a mineral oil of no fixed composition",
-    "utility-instrument-air/feed:moisture": "the water vapour of the intake air, part of air",
+    "utility-chiller/consumable:lube-oil": "a polyolester refrigeration compressor oil of no fixed composition",
     "utility-wwtp/feed:nitrogen": CONSUMER_STREAM,
     "utility-wwtp/feed:organics": CONSUMER_STREAM,
     "utility-wwtp/feed:water": CONSUMER_STREAM,
