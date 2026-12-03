@@ -119,8 +119,6 @@ NO_REGISTRY_IDENTITY = {
     "hydroxylamine-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "iodine-1/feed:BRINE": "natural iodide brine from the wellfield, of no fixed composition",
     "iodomethane-1/consumable:molecular-sieve": SORBENT,
-    "iron-steel-1/feed:other-iron": "not named by the source, so no registry identity (process.yaml comment)",
-    "iron-steel-1/feed:sinter-additives": "not named by the source, so no registry identity (process.yaml comment)",
     "isobutene-1/product:FUELGAS": FUEL_RESIDUE,
     "isobutene-1/product:HEAVIES": FUEL_RESIDUE,
     "lime-1/consumable:refractory-lining": ARTICLE,
