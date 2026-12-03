@@ -370,7 +370,7 @@ entry `fischer-tropsch-fuel` stays (no other product of the library replaces it)
   n-alkane per cut at the cut's mole-average carbon number; no olefins or oxygenates; the heavy
   lumps' properties (C18, C27) are thermo's estimates (C27 heat capacity by Joback).
 - **L-3** Core's equilibrium step does not converge (200 Newton steps) with the C2+ hydrogenolysis
-  reactions at 1173 K; they are a conversion step ahead of it. Opened as a core issue.
+  reactions at 1173 K; they are a conversion step ahead of it (core#420, opened for this).
 - **L-4** The equilibrium step writes no duty (core#403): the reformer's radiant heat Q1 comes from
   scripts/balance.py on core's ideal-gas data.
 - **L-5** No furnace model for a fired process heater: the bridgewall and stack temperatures and
