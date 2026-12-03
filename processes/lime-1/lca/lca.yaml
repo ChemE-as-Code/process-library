@@ -1,0 +1,131 @@
+# Goal and scope of the lime-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
+# kg of screened quicklime from the design case of process/flowsheet.yaml. This study links no
+# background, so every feed and utility carries `missing:` with the activity it should connect to,
+# never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the limestone to the shared limestone entry and the natural gas to the
+# shared natural-gas entry; the shared lci/mappings.yaml links the electricity.
+#
+# The product key is product:quicklime, as in the Tier 1 dataset this replaces, so the library's
+# consumers keep their key and unit (kg); the product is now commercial quicklime of the
+# flowsheet's composition (93.6 wt% CaO), no longer pure CaO (D-012, D-014).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of high-calcium quicklime made by calcining
+  limestone in a natural-gas-fired parallel flow regenerative kiln, at the concept stage: which raw
+  materials, fuel, utilities, co-products and emissions the plant exchanges per kg of screened
+  quicklime, as the foreground for a cradle-to-gate study and for the library processes that buy
+  quicklime (alumina-1, bioethanol-1, hydrogen-fluoride-1, iron-steel-1, kraft-pulp-1,
+  lactic-acid-1, titanium-dioxide-1, waste-incineration-1).
+functional_unit: {product: quicklime, amount: 1, unit: kg, source: "1 kg of screened high-calcium quicklime (93.6 wt% CaO, 1.5 wt% CO2 as CaCO3, 1.6 wt% MgO, 3.3 wt% other oxides and residual carbonate in total), stream S9, at the plant gate (D-002, D-011)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free), as other entries do.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "One parallel flow regenerative kiln (two shafts, alternating firing periods of 8 to 15 minutes, natural gas through lances), 500 t/d of screened quicklime: limestone of a defined EU composition (97.3 % CaCO3, 1.9 % MgCO3, 0.8 % inert oxides, dry, 2 wt% moisture), 98 % of the CaCO3 calcined (1.5 wt% residual CO2), air ratio 1.2, exhaust at about 100 C through a fabric filter, lime drawn at 80 C, crushed and screened; 3 % of the production by-product lime (screen fines and filter dust); fuel from core's condensed-phase kiln energy balance (CLM BREF 2013 chapter 2)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [quicklime, byproduct-lime]
+  source: >-
+    D-011: the screen fines and the filter dust (3.1 % of the product's mass) are by-product lime
+    sold for other uses (CLM BREF section 2.3.4, p. 245-246: 1 to 5 % of production, the filter
+    dust used in commercial products), so a co-product above 1 % of the output, not a cut-off;
+    both are lime of the same composition, so mass and the CaO content allocate alike. As the
+    Tier 1 dataset did.
+  deviation: >-
+    No open prices of quicklime and by-product lime are sourced, so the WBCSD price ratio
+    (docs/system-model.md section 2, step 3) cannot be computed; mass is the preliminary choice
+    and gives the quicklime 97.0 % of the burdens. A price allocation would load the quicklime
+    more, since the fines sell for less.
+flows:
+  # --- raw materials and fuel
+  - key: feed:STONE
+    missing: "linked to the shared limestone entry (lca/mappings.yaml): limestone, crushed, washed, by mass as charged (2 wt% moisture); no Atlas producer of limestone"
+    source: "flowsheet stream S1, set by the design specification for 500 t/d of quicklime: 1.843 kg/kg (D-004)"
+  - key: feed:FUEL
+    missing: "linked to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site, per kg (its combustion is in this inventory's stack gas, so only the supply chain)"
+    source: "flowsheet stream S2: the fuel that closes the kiln's energy balance in cheme process furnace, 72.2 g/kg, 3.61 MJ/kg (LHV), scripts/balance.py (D-007)"
+  - {key: feed:AIR, free: true, source: "combustion, lance and cooling air S3: a resource taken from nature without burden; its N2, Ar and excess O2 leave in the stack gas"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "not mapped yet in this folder (D-011; the Atlas build links it through the shared lci/mappings.yaml electricity entry): electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 (kiln: blowers, exhaust fan, drives, 30 kWh per t of the kiln's lime) and P2 (crusher and screen, 3 kWh per t), 0.034 kWh/kg (D-010)"
+  - {key: product:LOSS, free: true, source: "Q1: the heat lost through the shells of the shafts and the crossover channel (D-007); no burden of its own"}
+  # --- the co-product byproduct-lime (stream S11, 0.031 kg/kg) needs no entry: it shares the
+  # burdens by the allocation above
+  # --- the stack
+  - {key: product:STACK, emission: true, source: "kiln exhaust gas S8 after the fabric filter F-101 to atmosphere (D-008)"}
+  - key: emission:CO2P
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "process CO2 released from the limestone's CaCO3 and MgCO3 (reactions CAL and MGC): geogenic carbonate carbon, counted as fossil, 0.775 kg/kg (D-005, D-011)"
+  - key: emission:CO2F
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "combustion CO2 of the natural gas (reaction COMB), 0.198 kg/kg (D-005, D-007)"
+  - {key: emission:H2O, free: true, source: "water vapour of the stack: the stone's moisture and the combustion water"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the kiln air"}
+  - {key: emission:N2, free: true, source: "nitrogen of the kiln air"}
+  - {key: emission:AR, free: true, source: "argon of the kiln air"}
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stack (complete combustion in the model, D-007); the CO after each reversal is estimated (emission_estimates kiln-combustion)"
+  - {key: emission:CAO, missing: "elementary flow to name later: particulate matter (lime dust, size not known) to air, high stack; no CAS-based identity in the packaged crosswalk (as ethylene-1)", source: "dust in the stack after the fabric filter, about 21 g per t of quicklime with the other dust keys, about 8 mg/Nm3 at 11 % O2 (D-008)"}
+  - {key: emission:CACO3, missing: "elementary flow to name later: particulate matter (lime dust, size not known) to air, high stack", source: "residual carbonate of the stack dust (D-008)"}
+  - {key: emission:MGO, missing: "elementary flow to name later: particulate matter (lime dust, size not known) to air, high stack", source: "MgO of the stack dust (D-008)"}
+  - {key: emission:SIO2, missing: "elementary flow to name later: particulate matter (lime dust, size not known) to air, high stack", source: "inert oxides of the stack dust (D-008)"}
+  - {key: emission:AL2O3, missing: "elementary flow to name later: particulate matter (lime dust, size not known) to air, high stack", source: "alumina of the stack dust (D-008)"}
+  - {key: emission:FE2O3, missing: "elementary flow to name later: particulate matter (lime dust, size not known) to air, high stack", source: "iron oxide of the stack dust (D-008)"}
+  - {key: emission:MGCO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "template component, zero in the stack (all MgCO3 decomposed, D-006): a zero-amount exchange"}
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "kiln estimate, as NO2 (emission_estimates kiln-combustion, D-011)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "kiln estimate (emission_estimates kiln-combustion, D-011)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "kiln estimate, the CO peaks after each reversal (emission_estimates kiln-combustion, D-011)"}
+emission_estimates:
+  - id: kiln-combustion
+    title: PFRK kiln exhaust (NOx, SO2, CO)
+    method: combustion
+    equipment: [K-101]
+    stream: S2
+    lhv: {value: 50.025, unit: MJ/kg, source: "methane's LHV as core's furnace model calculates it from the NASA data (scripts/balance.py, D-007)"}
+    source: >-
+      D-011: the CLM BREF's concentrations for PFRKs (mg/Nm3, dry, 11 % O2) converted with this
+      kiln's own exhaust gas: 54 981 Nm3/h at 11 % O2 (30 182 Nm3/h dry at 2.8 % O2, stream S8) per
+      75.2 GJ/h of fuel, 731 Nm3/GJ (our calculation). The BREF's own kg/t figures rest on 3000
+      Nm3/t, this kiln has 2640 Nm3/t of quicklime. Concentrations outside the element balance
+      (the flowsheet burns the gas completely and has no fuel or stone sulfur or nitrogen).
+    add: true
+    cas: {NOx: "10102-44-0", SO2: "7446-09-5", CO: "630-08-0"}
+    factors:
+      NOx: {value: 219.3, unit: g/GJ, source: "CLM BREF 2013 section 2.3.3.2, p. 230: shaft kilns (PFRK among them) usually 100 to 500 mg/Nm3; midpoint 300 mg/Nm3 (our choice) x 731 Nm3/GJ; the PFRK BAT-AEL is 100 to 350 mg/Nm3 (Table 4.9), and around 80 % of PFRKs, MFSKs and OSKs achieve below 100 mg/Nm3 as half-hourly values (p. 230), so this is a high reading, kept as the Tier 1 dataset's midpoint (D-011)"}
+      SO2: {value: 36.6, unit: g/GJ, source: "CLM BREF 2013 section 2.3.3.3, p. 233: shaft kilns usually 50 to 400 mg/Nm3 depending on the fuel; the low end, 50 mg/Nm3, for natural gas (ASSUMED: little fuel sulfur, and the lime takes up SO2) x 731 Nm3/GJ"}
+      CO: {value: 182.8, unit: g/GJ, source: "CLM BREF 2013 section 2.3.3.4.2, p. 236: PFRKs usually 100 to 400 mg/Nm3 (short peaks after each reversal); midpoint 250 mg/Nm3 (our choice) x 731 Nm3/GJ; inside the PFRK BAT-AEL of <500 mg/Nm3 (Table 4.11)"}
+emission_exclusions:
+  - {id: kiln-trace-pollutants, method: combustion, equipment: [K-101], reason: "HCl, HF, TOC, PCDD/F and metals of the kiln exhaust: the CLM BREF (Table 2.24, p. 226) gives ranges for all lime kilns, not per kiln type, and the model stone and fuel carry no chlorine, fluorine or metals (Table 2.10 lists the stone's trace elements); not estimated (D-011)"}
+  - {id: silo-venting, method: storage-tank, equipment: [T-201, T-202], reason: "The quicklime and by-product bunkers hold dry solids, no volatile liquid: their displaced air is dedusted by bin-vent filters (CLM BREF section 2.3.3.1.1, p. 228: quicklime storage silos with fabric filters, below 10 to 20 mg/m3); that dust is not estimated (D-011)"}
+  - {id: diffuse-dust, method: non-routine, reason: "Diffuse dust from the stone and lime stockpiles, conveyors and loading, and the dust of the crusher and screen's own filter: not estimated; the CLM BREF (section 2.3.3.1) gives no flow per t (D-011)"}
+consumables:
+  - id: refractory-lining
+    title: Refractory relining of the burning zone and crossover channel
+    unit: kg
+    per_year: 0
+    missing: "no amount sourced: the CLM BREF gives a campaign life of 4 to 8 years for the burning zone's and crossover channel's refractory (p. 205) but no mass; connect to: refractory, basic (magnesia or alumina bricks), per kg, with its disposal"
+    source: "D-011, TODO a sourced lining mass"
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 30 a, the low end of the 30 to 45 years the CLM BREF gives for lime kilns (section 2.2.7, p. 199)"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2394"}   # ISIC Rev.4 2394 Manufacture of cement, lime and plaster
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU site next to its limestone quarry, not chosen (RER); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #618, unreviewed"
