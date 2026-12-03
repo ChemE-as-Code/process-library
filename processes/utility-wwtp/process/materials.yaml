@@ -8,6 +8,8 @@
 # particulate inert organics. BIO is biomass, active and decayed (X_BH + X_BA + X_P), as
 # C5H7NO2 (1.4144 g COD per g). NH3 carries all reduced nitrogen (ammonium and organic
 # nitrogen), HNO3 the nitrate, H3PO4 all phosphorus. No ions, alkalinity or pH are modelled.
+# Phosphorus precipitation (D-008): FECL3 the ferric chloride dosed (counted without water),
+# FEPO4 and FEOH3 the chemical sludge, HCL the acid it releases (in the effluent as chloride).
 schema: cheme/process/v1
 kind: materials
 components:
@@ -25,10 +27,14 @@ components:
   - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009}
   - {id: CH4, name: Methane, formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.66}
   - {id: N2O, name: Dinitrogen monoxide, formula: N2O, cas: 10024-97-2, molar_mass: 44.013, normal_boiling_point: 184.67}
+  - {id: FECL3, name: "Iron(III) chloride", formula: FeCl3, cas: 7705-08-0, molar_mass: 162.195}
+  - {id: FEPO4, name: "Iron(III) phosphate (chemical sludge)", formula: FePO4, cas: 10045-86-0, molar_mass: 150.815}
+  - {id: FEOH3, name: "Iron(III) hydroxide (chemical sludge)", formula: FeH3O3, cas: 1309-33-7, molar_mass: 106.866}
+  - {id: HCL, name: "Hydrogen chloride (dissolved, as chloride)", formula: HCl, cas: 7647-01-0, molar_mass: 36.458}
 templates:
   - id: water
     title: "Wastewater, mixed liquor, effluent, sludge, aeration air and off-gas"
-    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O]
+    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O, FECL3, FEPO4, FEOH3, HCL]
 # property_method is a placeholder: dilute water at 20 degC throughout (BSM1's temperature); no
 # enthalpy is needed (no heat duty: the biological heat is not counted, D-003).
 property_method:
