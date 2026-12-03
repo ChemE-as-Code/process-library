@@ -23,7 +23,8 @@ from pathlib import Path
 
 # --- molar masses, g/mol (IUPAC 2021 standard atomic weights; as process/materials.yaml) ----
 M = {"H2O": 18.015, "CH2O": 30.026, "C5H7NO2": 113.116, "NH3": 17.031, "HNO3": 63.012, "H3PO4": 97.994,
-     "O2": 31.998, "N2": 28.014, "AR": 39.948, "CO2": 44.009, "CH4": 16.043, "N2O": 44.013, "N": 14.007, "P": 30.974}
+     "O2": 31.998, "N2": 28.014, "AR": 39.948, "CO2": 44.009, "CH4": 16.043, "N2O": 44.013, "N": 14.007, "P": 30.974,
+     "FeCl3": 162.195, "FePO4": 150.815, "FeH3O3": 106.866, "HCl": 36.458}
 COD_ORG = M["O2"] / M["CH2O"]          # g COD per g CH2O (CH2O + O2 -> CO2 + H2O)
 COD_BIO = 5 * M["O2"] / M["C5H7NO2"]   # g COD per g C5H7NO2 (C5H7NO2 + 5 O2 -> 5 CO2 + NH3 + 2 H2O)
 N_BIO = M["N"] / M["C5H7NO2"]          # g N per g C5H7NO2
@@ -45,6 +46,15 @@ I_XB, I_XP = 0.08, 0.06                              # g N/g COD of biomass and 
 # and ASM2d's default i_P of the particulates), total 12.5256 g P/m3 (SRC-5, D-002)
 TP_IN = 12.5256
 I_P_BIO, I_P_INERT = 0.02, 0.01                      # g P/g COD: ASM2d defaults in QSDsan 1.5.3 (SRC-5)
+
+# --- chemical phosphorus precipitation (D-008): ferric chloride dosed into the bioreactor ------
+# (simultaneous precipitation): 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl
+P_EFF_LIMIT = 1.0        # g total P per m3 of effluent, an ASSUMED design target: 91/271/EEC Annex I Table 2 asks
+                         # 2 mg/l of BSM1's about 59 500 p.e. (1 mg/l above 100 000), the 2024/3019 recast 0.7 mg/l
+                         # (SRC-7, SRC-8; annual means), D-008
+FE_P = 1.5               # mol Fe dosed per mol P precipitated, ASSUMED: the low end of the US EPA's 1.5 to 2.0 mol
+                         # Fe per mol initial soluble P (SRC-9 p. 3-4); fixed in reaction PREC
+S_PREC = 1.0             # share of the precipitates (FePO4, Fe(OH)3) settling to the waste sludge, ASSUMED
 
 # --- IPCC defaults (SRC-3, SRC-4) ------------------------------------------------------------
 EF_N2O_PLANT = 0.016     # kg N2O-N per kg N in the influent, centralised aerobic plant (IPCC 2019, SRC-3)
@@ -112,8 +122,19 @@ def design() -> dict:
         "XI": fw * WAS["XI"] / (fe * EFF["XI"] + fw * WAS["XI"]),
         "SUB": fw * (WAS["SS"] + WAS["XS"]) / (fe * (EFF["SS"] + EFF["XS"]) + fw * (WAS["SS"] + WAS["XS"])),
         "SI": fw, "NH3": fw, "HNO3": fw, "H2O": fw,
-        "H3PO4": p_was / TP_IN,
     }
+    # phosphorus precipitation (D-008): the ferric chloride that brings the effluent to P_EFF_LIMIT,
+    # after the phosphorus the biomass takes into the waste sludge
+    p_eff = P_EFF_LIMIT * fe                          # g P per m3 influent
+    p_prec = (TP_IN - p_was - p_eff) / S_PREC         # g P precipitated
+    r["p_eff"], r["p_prec"] = p_eff, p_prec
+    r["fecl3"] = FE_P * p_prec / M["P"] * M["FeCl3"]  # g FeCl3 (without water) per m3
+    r["fepo4"] = p_prec / M["P"] * M["FePO4"]         # g chemical sludge per m3
+    r["feoh3"] = (FE_P - 1) * p_prec / M["P"] * M["FeH3O3"]
+    r["hcl"] = 3 * FE_P * p_prec / M["P"] * M["HCl"]
+    r["split_was"]["H3PO4"] = p_was / (TP_IN - p_prec)
+    r["split_was"]["FEPO4"] = r["split_was"]["FEOH3"] = S_PREC
+    r["split_was"]["HCL"] = fw
     # aeration: BSM1's aeration energy (SRC-1 section 6: valid for Degremont DP230 porous disks at
     # 4 m immersion) per kg O2 its steady state transfers gives the field efficiency
     otr_bsm1 = sum(k * v * (SO_SAT - so) for k, v, so in zip(KLA, V_AER, SO)) / 1000      # kg O2/d
@@ -152,6 +173,7 @@ def main() -> None:
     write_balance_output({"design": {
         "S1": {"flow": round(inf_kg, 1), "composition": {c: w(g / 1000 / RHO) for c, g in r["inf"].items()}},
         "S3": {"flow": round(r["air"] / 1000 * q, 1), "composition": {c: w(x) for c, x in r["air_frac"].items()}},
+        "S10": {"flow": round(r["fecl3"] / 1000 * q, 2)},
         "E1": {"duty": round(r["e_lift"] * q, 3)},
         "E2": {"duty": round(r["e_aer"] * q, 3)},
         "E3": {"duty": round((r["e_pump"] + r["e_mix"]) * q, 3)},

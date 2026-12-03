@@ -23,6 +23,10 @@ in this work.
 | SRC-4 | US EPA GHG Inventory 2024, ch. 7, footnote 7 (p. 7-26) and footnote 9 (p. 7-34) | B0 0.25 kg CH4/kg COD for industrial wastewater; MCF 0.03 for aerobic domestic treatment (IPCC 2019 Table 6.3); MCF 0 for aerobic industrial systems in the EPA's industrial estimate | read | D-005 |
 | SRC-5 | EXPOsan 1.5.3 / QSDsan 1.5.3 (open source), exposan/bsm1 ASM2d branch, as processes/wwtp-a2o uses it | the ASM2d influent of the same BSM1 flow (S_PO4 9.01 g P/m3, S_NH4 40.04 g N/m3, the same 381.19 g COD/m3); total phosphorus 12.5256 g P/m3 with QSDsan's default i_P (biomass 0.02, X_S 0.01, X_I 0.01, S_F 0.01 g P/g COD), evaluated in this work | software, run in this work; facts only | D-002, D-008 |
 | SRC-6 | Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021, Pure Appl. Chem. 94:573 | molar masses | as chemicals/chemicals.yaml | materials, dataset |
+| SRC-7 | Council Directive 91/271/EEC concerning urban waste water treatment, OJ L 135, 30.5.1991, as amended, read in the legislation.gov.uk rendering of the EU text (https://www.legislation.gov.uk/eudr/1991/271/annex/I) | Article 2(6): 1 p.e. is 60 g BOD5 per day; Annex I Table 2 (discharges to sensitive areas): total P 2 mg/l (10 000 to 100 000 p.e.) or 1 mg/l (above 100 000 p.e.), or at least 80 % reduction, as annual means | EU legislation, reuse with attribution; facts only | D-008 |
+| SRC-8 | Directive (EU) 2024/3019 concerning urban wastewater treatment (recast), OJ L, 12.12.2024, https://eur-lex.europa.eu/eli/dir/2024/3019/oj, read in the LawPlayer rendering of the EU text | Annex I Table 2: total P 0.7 mg/l (10 000 to below 150 000 p.e.) or 87.5 % reduction, 0.5 mg/l (150 000 p.e. and above) or 90 %; Article 7: 150 000 p.e. and above by 31 December 2039, 10 000 p.e. and above in eutrophication-sensitive areas by 31 December 2045, annual means | EU legislation, reuse with attribution; facts only | D-008 |
+| SRC-9 | US EPA (2010) Nutrient Control Design Manual, EPA/600/R-10/100, https://pdhonline.com/courses/c427/600r10100.pdf (a copy of the public-domain EPA report) | ch. 3, p. 3-3: the stoichiometric dose is 1 mol metal per mol P and holds above about 1 mg P/l effluent, higher ratios below; Eq. 3-2 (ferric chloride consumes bicarbonate and releases CO2); p. 3-4: ferric doses above 1.5 to 2.0 mol Fe per mol of the initial soluble P remove 80 to 98 % of it (Smith et al. 2007); p. 3-6: secondary dosing to 0.5 to 1.0 mg P/l at about 2.0 times the stoichiometric dose | US government work, public domain; facts only | D-008 |
+
 
 Not read: the EU BREF for common waste water and waste gas treatment (CWW, 2016); a chemical
 site's measured influent. Searched and not found openly: an industrial (chemical-site) defined
@@ -62,7 +66,7 @@ Decision: core has no activated-sludge model (L-2), so the flowsheet carries mod
 biomass (active and decayed) as C5H7NO2, reduced nitrogen as NH3, nitrate as HNO3,
 phosphorus as H3PO4. One conversion step R101 (the five tanks with internal recycle) runs six
 lumped reactions (process/reactions.yaml): growth, denitrification, N2O, nitrification,
-methane and oxidation. scripts/balance.py sets their conversions so that the outlet is BSM1's
+methane and oxidation, and a seventh, the phosphorus precipitation (D-008). scripts/balance.py sets their conversions so that the outlet is BSM1's
 steady state: biomass out (X_BH + X_BA + X_P of effluent and underflow) less biomass in;
 biodegradable organics out (S_S + X_S); ammonium and organic nitrogen out (S_NH + S_ND + X_ND);
 nitrate out (S_NO 10.4); the IPCC N2O and CH4 (D-005); denitrified nitrogen closing the
@@ -112,20 +116,56 @@ dewatering, screening and grit removal, primary settling, buildings and odour co
 municipal plant typically uses more per m3 than its biological stage; this dataset is the
 biological stage and clarifier only.
 
-## D-008 No phosphorus removal (2026-12-03)
-Decision: no chemical or biological phosphorus removal (BSM1's MLE): phosphorus leaves only
-with the biomass taken up into the waste sludge (ASM2d's default i_P on BSM1's underflow
-solids, SRC-5): 2.89 of 12.53 g P/m3; the effluent carries 9.64 g P per m3 of influent (9.8 g
-P/m3 of effluent), counted as phosphate to surface water. BSM1 sets no phosphorus limit; a
-discharge to a sensitive water would need precipitation (an iron or aluminium salt), a TODO
-variant. The nitrogen limits of BSM1 are met (Table 9: total N about 14 g/m3 against 18).
+## D-008 Simultaneous phosphorus precipitation with ferric chloride (2026-12-03)
+Decision: ferric chloride (FeCl3) is dosed into the bioreactor R101 (simultaneous
+precipitation, stream S10) so that the effluent carries 1 g total P per m3 of effluent, an
+ASSUMED design target. The limits it sits between (read at the review, 2026-12-03): Council
+Directive 91/271/EEC asks a discharge to a sensitive area for 2 mg P/l from a plant of 10 000 to
+100 000 p.e. and 1 mg P/l above 100 000 p.e., as annual means (SRC-7, Annex I Table 2); its
+recast, Directive (EU) 2024/3019, asks for 0.7 mg P/l below 150 000 p.e. (sensitive areas, by
+2045) and 0.5 mg P/l from 150 000 p.e. (by 2039) (SRC-8). BSM1's plant is about 59 500 p.e.: its
+influent BOD5, 0.65 (S_S + X_S + (1 - f_P)(X_BH + X_BA)) on the constant influent (SRC-1 p. 20,
+Table 5), is 193.5 g/m3, 3570 kg/d at 18 446 m3/d, against 60 g BOD5 per p.e. and day (SRC-7,
+Article 2). So 1 g P/m3 is stricter than 91/271/EEC asks of a plant of this size (2 mg/l) and
+looser than the recast (0.7 mg/l); TODO a variant at the recast's 0.7 mg/l. One lumped reaction
+PREC, 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl, takes all the iron dosed at
+1.5 mol Fe per mol P precipitated (ASSUMED); the iron above 1 mol leaves as the hydroxide. The
+US EPA's design manual (SRC-9) puts the stoichiometric 1 mol Fe per mol P at effluents above
+about 1 mg P/l and higher ratios below; ferric doses above 1.5 to 2.0 mol Fe per mol of the
+initial soluble P remove 80 to 98 % of it, and dosing the secondary stage to 0.5 to 1.0 mg P/l
+takes about 2.0. The 1.5 used here is 1.44 mol Fe per mol of the influent's soluble P (S_PO4
+9.01 g P/m3, SRC-5): the low end of that range; at 2.0 mol per mol P precipitated the dose would
+be 90.7 g FeCl3 per m3, a third more. Phosphorus balance per m3 of influent: 12.53 g P in; 2.89 g
+P taken up by the biomass into the waste sludge (ASM2d's default i_P on BSM1's underflow solids,
+SRC-5, as before); 8.66 g P precipitated; 0.98 g P (1 g P/m3 of effluent) to surface water as
+phosphate. The dose is 68.0 g FeCl3 (without water) per m3; the chemical sludge 42.2 g FePO4 and
+14.9 g Fe(OH)3, all to the waste sludge (ASSUMED: the precipitate settles with the floc; the
+effluent's suspended solids would carry some, not counted); the acid released, 45.9 g as HCl,
+leaves dissolved: 44.9 g of it with the effluent, counted as 43.7 g of chloride (dissolved
+solids, the flow lci/mappings.yaml uses for salts), and the rest with the sludge's water. The
+ferric chloride links through `link.factor: ferric-chloride` to the background entry of
+lci/mappings.yaml (market for iron(III) chloride, without water, in 40% solution state, GLO: the
+name of ecoinvent 3.10 and later, which the library's default background 3.11 uses; 3.9 wrote
+the product "iron (III) chloride"; no library process makes it). Not counted, and stated in the
+dataset's `system_boundary.excluded`: the alkalinity the iron consumes and the CO2 it releases
+from the influent's bicarbonate (L-2: no alkalinity is carried), about 43 g CO2 per m3 by the
+EPA's Eq. 3-2 (SRC-9: 2 mol CO2 per mol FePO4) and, by the same charge balance, 3 per mol
+Fe(OH)3 (calculated here): 3.5 mol per mol P precipitated, a fifth of the 0.210 kg the dataset counts; the solution's water (0.1 kg/m3), dosing pumps and
+storage, and the extra sludge's dewatering (D-009).
+Before (2026-12-03, #685): no phosphorus removal, 9.64 g P per m3 of influent (9.8 g P/m3 of
+effluent) to water, which dominated the eutrophication of the dataset's consumers.
+Rejected: biological phosphorus removal (an A2O layout; the library's processes/wwtp-a2o runs
+it in ASM2d), a change of the plant BSM1 defines; an aluminium salt (iron is the more common
+precipitant; either is a variant of the same reaction). The nitrogen limits of BSM1 are met
+(Table 9: total N about 14 g/m3 against 18).
 
 ## D-009 Waste sludge: incineration with energy recovery, cut-off (2026-12-03)
 Decision: the waste activated sludge (385 m3/d at 6394 g SS/m3, 0.137 kg dry solids and 20.9 kg
 of water per m3 of influent) leaves to thickening, dewatering and incineration with energy
 recovery outside the boundary, burden-free under the library's cut-off model
-(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are six free
-outputs (biomass, organics, water, ammonium, nitrate, phosphorus) so that the element balance
+(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are nine free
+outputs (biomass, organics, water, ammonium, nitrate, phosphorus, and the chemical sludge's
+iron phosphate, iron hydroxide and dissolved chloride, D-008) so that the element balance
 closes. The route is ASSUMED: landfill or incineration without recovery would carry a burden
 (TODO the site's route; an Atlas sludge treatment entry does not exist; waste-incineration-1
 is municipal solid waste on a grate). Dewatering's electricity and polymer go with the route.
@@ -135,9 +175,9 @@ Decision: scripts/write_dataset.py writes the dataset from the flowsheet: every 
 formula of parameters (the influent's mass fractions, the reactions' conversions, the
 clarifier's splits, the power E1 to E3, IPCC's effluent factor, molar masses), so the amounts
 equal the flowsheet's per m3 and core's validator re-checks each; the element balance (C, H, N,
-O, P) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
+O, P, Fe, Cl) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
 effluent's constituents are emissions to surface water through their elementary flows (COD
-from the organics and the biomass, ammonium, nitrate, phosphate, water), each counted in the
+from the organics and the biomass, ammonium, nitrate, phosphate, chloride, water), each counted in the
 kg of its model substance with the flow's per-unit factor. `--check` fails when the dataset
 and the flowsheet differ; tests/test_utilities.py runs it.
 
@@ -154,14 +194,16 @@ confined spaces whose entry needs gas testing, ventilation and a permit.
 | exchange | Tier 1 (main) | Tier 2 (this entry) |
 |---|---|---|
 | electricity | 0.391 kWh | 0.236 kWh |
+| ferric chloride (FeCl3 without water) | none | 68.0 g |
 | CO2, fossil | 0.713 kg | 0.210 kg |
 | N2O | not counted | 1.48 g (plant 1.37, effluent 0.11) |
 | CH4 | not counted | 1.52 g |
 | COD to water | 100 g | 46.6 g |
 | nitrogen to water | not counted | 13.7 g N (nitrate 10.2, ammonium and organic 2.5, in biomass 1.0 as COD only) |
-| phosphorus to water | not counted | 9.64 g P (as phosphate) |
+| phosphorus to water | not counted | 0.98 g P (as phosphate; 9.64 g P before the precipitation, D-008) |
+| chloride to water | none | 43.7 g (as dissolved solids) |
 | N2 to air | none | 28.2 g |
-| waste sludge (dry) | 0.27 kg | 0.137 kg (plus 20.9 kg of water) |
+| waste sludge (dry) | 0.27 kg | 0.194 kg: 0.137 biological, 0.057 chemical (FePO4, Fe(OH)3), plus 20.9 kg of water |
 
 ## Core limits
 

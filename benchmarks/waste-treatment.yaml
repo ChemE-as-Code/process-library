@@ -12,6 +12,10 @@
 #   the dataset uses: the dataset's CO2 follows its carbon (inside the Table 1.6 range, closed so that
 #   the composition gives the 9 GJ/t LHV of Table 2.10), and its bottom ash is the mineral matter of
 #   Table 1.6 less the boiler ash, fly ash and dust, not the Table 3.13 range below.
+#
+# utility-flare (Tier 2): both KPIs come from US EPA AP-42 section 13.5 (02/18), which the dataset
+# also uses for its destruction efficiency and its NOx factor (processes/utility-flare/DESIGN.md
+# D-005): a plausibility check of the dataset's arithmetic, not an independent validation.
 schema: cheme-as-code/benchmarks/v1
 family: waste-treatment
 
@@ -71,6 +75,38 @@ kpis:
           locator: Section 3.4.1, Table 3.13, p. 244
           kind: bref
           accessed: "2026-11-05"
+  flare-destruction-efficiency:
+    title: Share of the methane fed to an elevated flare (waste gas, purge and pilot gas) that is destroyed
+    unit: "1"
+    references:
+      - id: ap42-13-5-destruction-efficiency
+        range: [0.98, 1.0]
+        basis: unallocated
+        note: >-
+          "Properly operated flares achieve at least 98 percent destruction efficiency" (AP-42
+          p. 13.5-3); the upper end is the physical limit of a share, not a figure of the source.
+        conditions: {technology: "properly operated industrial elevated flares", region: US, year: 2018}
+        source: &ap42flare
+          citation: "US EPA (2018) AP-42, Compilation of Air Emissions Factors, fifth edition, Volume I, section 13.5 Industrial Flares (February 2018)"
+          url: https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf
+          locator: "p. 13.5-3"
+          kind: government
+          accessed: "2026-12-03"
+  flare-nox-per-heat-input:
+    title: NOx (as NO2) per GJ of the gross heating value of the gas burnt in an elevated flare
+    unit: kg/GJ
+    references:
+      - id: ap42-13-5-nox
+        range: [0.029235, 0.029235]
+        basis: unallocated
+        note: >-
+          AP-42 Table 13.5-1: NOx 0.068 lb per 10^6 Btu of the vent gas's gross heating value
+          (rating B, from tests with crude propylene); converted here with 0.45359237 kg/lb and
+          1.05505585 GJ per 10^6 Btu: 0.029235 kg/GJ. One value, not widened.
+        conditions: {technology: "industrial elevated flares (steam- and air-assisted test flares, crude propylene)", region: US, year: 2018}
+        source:
+          <<: *ap42flare
+          locator: "Table 13.5-1"
 
 datasets:
   - process: waste-incineration-1
@@ -89,3 +125,23 @@ datasets:
       wi-bottom-ash:
         expression: product:BA / feed:MSW
         reference: bref-wi-bottom-ash
+  - process: utility-flare
+    dataset: flare-methane-per-kg
+    conditions: {technology: "non-assisted elevated flare, 12 in tip, two pilots, natural-gas purge, methane-rich waste gas at 500 kg/h", basis: "concept flowsheet: 98 % destruction and the AP-42 NOx factor (DESIGN.md D-005)"}
+    constants:
+      ch4-hhv:
+        value: 55.495
+        unit: MJ/kg
+        provenance: calculated
+        source: "processes/utility-flare/DESIGN.md D-005: methane's HHV from the CODATA key values (SRC-3), as the flowsheet's NOx reaction uses it; purge and pilot gas taken as methane (D-003)"
+    kpis:
+      flare-destruction-efficiency:
+        # all the methane fed (waste gas plus purge and pilot natural gas, D-003) against the unburnt CH4
+        expression: 1 - emission:CH4 / (feed:gas + feed:natural-gas)
+        per: product:flare-gas
+        reference: ap42-13-5-destruction-efficiency
+      flare-nox-per-heat-input:
+        expression: emission:NOx / ((feed:gas + feed:natural-gas) * const:ch4-hhv)
+        per: product:flare-gas
+        reference: ap42-13-5-nox
+        out_of_range_reason: "D-005 in processes/utility-flare/DESIGN.md: the dataset applies this same AP-42 factor; its 0.0292346 kg/GJ differs from the single value only in the rounding of the lb and Btu conversion (about 0.0003 %)"

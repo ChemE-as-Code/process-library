@@ -20,8 +20,8 @@ description: |
   biomass as C5H7NO2) and six lumped reactions whose conversions reproduce BSM1's steady-state
   effluent and waste sludge (which the library's wwtp-mle reproduces with EXPOsan/QSDsan), with
   the IPCC 2019 default N2O (0.016 kg N2O-N/kg N) and CH4 (MCF 0.03). Electricity follows BSM1's
-  aeration, pumping and mixing conventions. No phosphorus removal; sludge treatment outside the
-  boundary. See DESIGN.md for every assumption.
+  aeration, pumping and mixing conventions. Simultaneous ferric chloride precipitation brings
+  the effluent to 1 g P/m3 (D-008); sludge treatment outside the boundary. See DESIGN.md for every assumption.
 families: [wastewater-treatment]
 keywords: [utility, wastewater, activated sludge, MLE, nitrification, denitrification, COD, aeration, N2O, BSM1]
 facets:
@@ -41,6 +41,7 @@ chemistry:
   inputs:
     - {chemical: wastewater, role: feedstock, note: "the consumers' wastewater, free (feed:water, feed:organics, feed:biomass, feed:nitrogen, feed:phosphorus: its constituents at the BSM1 influent)"}
     - {chemical: air, role: feedstock, note: "aeration air, free (feed:O2: the oxygen the reactions take)"}
+    - {chemical: ferric-chloride, role: feedstock, inventory_key: "feed:ferric-chloride", note: "the phosphorus precipitant, 68.0 g FeCl3 (without water) per m3 (D-008)"}
   outputs:
     - {chemical: wastewater, role: main-product, inventory_key: "product:wastewater", note: "the treatment service, per kg (1 m3 = 1000 kg), as the Tier 1 dataset"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil carbon ASSUMED (a chemical site)"}
