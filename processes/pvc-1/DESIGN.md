@@ -32,7 +32,7 @@ in this work.
 | SRC-7 | NIST Chemistry WebBook, SRD 69: vinyl chloride, https://webbook.nist.gov/cgi/cbook.cgi?ID=C75014 | boiling point 259.45 K (Dreisbach and Martin 1949); heat of vaporization 22.7 to 23.3 kJ/mol near 245 to 265 K; an Antoine fit only from 165 to 259 K (not used above it) | read | materials (cross-check) |
 | SRC-8 | EBI OLS (ChEBI) and PubChem PUG REST | CHEBI:53243 poly(vinyl chloride) with CAS 9002-86-2; CHEBI:17246 poly(vinyl alcohol) macromolecule with CAS 9002-89-5; CID 85963 for di(2-ethylhexyl) peroxydicarbonate's InChIKey; no CID for CAS 9002-86-2 | read (2026-11-19) | registry |
 | SRC-9 | Stoessel, F. (2008) Thermal Safety of Chemical Processes, Wiley-VCH, doi:10.1002/9783527621606 | MTSR, MTT and the criticality classes (method, implemented in core ADRs 0050, 0058) | method reference, no data taken | D-010 |
-| SRC-10 | processes/vcm-1 (this library) | vinyl chloride monomer by the balanced EDC process, its Tier 1 dataset | library, internal | D-004, D-011 |
+| SRC-10 | processes/vcm-1 (this library) | vinyl chloride monomer by the balanced EDC process: its Tier 1 dataset until 2026-12-03, since then its Tier 2 dataset lca/dataset.yaml (product:VCMP) written from its flowsheet (process-library#603) | library, internal | D-004, D-011 |
 
 Searched and not found openly (2026-11-19): a complete kinetic parameter set with gel-effect
 constants for an industrial recipe, a measured heat-release curve of a plant batch, a TD24 of
@@ -255,7 +255,7 @@ The screening values are screening only; they do not replace calorimetry or a re
 
 ## D-011 Preliminary gate-to-gate LCI (2026-11-19)
 Decision: `lca/lca.yaml`, per kg of dried resin (S23), single product. Linked (lca/mappings.yaml):
-the VCM to vcm-1 (SRC-10), the demineralised water to the shared water entry, the live steam by
+the VCM to vcm-1 (SRC-10; since 2026-12-03 its Tier 2 dataset `lca/dataset.yaml`, product:VCMP, which replaced the Tier 1 dataset `vcm-balanced-oxygen`), the demineralised water to the shared water entry, the live steam by
 mass to the shared steam entry (11 bar(a), about 1 % more enthalpy than 450 kPa(a) steam), the LP
 steam as heat delivered; the electricity, the cooling water and the wastewater to the library
 defaults. Gaps with the activity each should connect to: the suspending agent, the initiator,
