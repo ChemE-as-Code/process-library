@@ -112,13 +112,15 @@ depends on the water ratio and r only. **r = 1.76 reproduces SRC-1 Comparative E
 | SRC-1 Comp. Ex. 1, 250 degC | 16.1 | MPG/DPG 10.7 by weight | 10.7 | 1.76 |
 | SRC-4 (relayed), about 200 degC | about 15 | 0.1 t DPG per t MPG (MPG/DPG 10) | 10.0 | 1.76 |
 | SRC-8 (product), conditions not given | - | 20 % MPG, 1.5 % DPG (MPG/DPG 13.3) | 13.3 at about 20 mol/mol | - |
-| SRC-2 Example III, 125 degC, 82 % hydrolysed | 16.1 | 91.8/8.2 % of the oxide to MPG/DPG | 89.9/10.1 % | 1.4 (oxide basis) |
-| SRC-2 Example II, 150 degC, 89 % hydrolysed | 12.9 | 87.3/12.7 % | 86.9/12.6 % (oxide basis, full conversion) | about 1.8 |
+| SRC-2 Example III, 125 degC, 82 % hydrolysed | 16.1 | 91.8/8.2 % of the oxide to MPG/DPG | 89.9/9.5 % (oxide basis, full conversion) | 1.4 |
+| SRC-2 Example II, 150 degC, 89 % hydrolysed | 12.9 | 87.3/12.7 % | 87.7/11.5 % | 1.8 |
+| SRC-2 Example I, 92 % hydrolysed | 9.7 | 88.5/11.5 % | 84.1/14.5 % | 1.2 |
 | SRC-3 Example 4.3, 160 degC | 5 | 81.5 % MPG, 17.8 % DPG of the oxide | 72.4 % MPG | about 1.0 |
 | SRC-5 laboratory, 358 to 388 K | 7.5 | k2/k1 1.75 to 2.53 | - | 1.75 to 2.53 |
 
 The values agree within the data's spread (pH, temperature and incomplete conversion differ
-between them; SRC-2 controls the pH, SRC-3 reports selectivity at only 5 mol/mol). r = 1.76 lies
+between them; SRC-2 controls the pH and its examples fit r = 1.2 to 1.8, SRC-3 reports
+selectivity at only 5 mol/mol and fits r = 1.0). r = 1.76 lies
 at the low end of SRC-5's laboratory ratios and matches the two sources nearest the design
 point (SRC-1, SRC-4). TPG: the model gives 0.0054 t TPG per t MPG against SRC-4's relayed 0.01;
 the TPG figure is the least certain.
