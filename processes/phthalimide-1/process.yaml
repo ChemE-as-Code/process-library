@@ -1,31 +1,99 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of phthalimide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here. Upgraded in
+# place from the Tier 0 manifest-only entry (issue #161): the flowsheet's LCI replaces the
+# hand-written Tier 0 dataset (DESIGN.md D-012 compares the two).
 schema: cheme-as-code/process/v1
 id: phthalimide-1
-title: Phthalimide by continuous reaction of molten phthalic anhydride with ammonia
+title: Phthalimide by continuous reaction of molten phthalic anhydride with ammonia in an ejector and tube reactor (10 kt/a)
 summary: >-
-  Tier 0 screening per tonne of phthalimide: stoichiometry with a BASF patent's yield and ammonia
-  ratio (ejector and tube reactor, continuous), electricity and heat from core's defaults. Phthalic
-  anhydride is bought in. No flowsheet; not reviewed.
+  Continuous, after BASF's US 4,419,519: anhydride melt and ammonia at 533 K mixed in an ejector
+  and reacted in jacketed tubes at 538 K; the melt flaked, the phthalimide carried off with the
+  steam recovered by water quench, centrifuge and dryer. Concept stage, 10 kt/a, balance solved
+  by core, preliminary LCI.
+description: |
+  Phthalic anhydride melt from phthalic-anhydride-1 is heated to 533 K and liquid ammonia from
+  ammonia-1 is evaporated and superheated to 533 K; an ejector mixes them at 1.0035 mol of
+  ammonia per mol of anhydride, and two jacketed tubes (100 mm, 10 m) at 538 K and about 5 bar
+  complete the imidation: C8H4O3 + NH3 -> C8H5NO2 + H2O. Conversion, ratio, temperatures,
+  pressures and the product split are those of Example 2 of US 4,419,519: 99.62 % of the
+  anhydride converted, 80 % of the phthalimide leaving the receiver as melt and 20 % with the
+  steam, both products 99.8 wt% phthalimide. The melt is flaked on a cooled drum; the off-gas
+  is quenched in circulating water at 313 K, the phthalimide crystals centrifuged, washed and
+  dried and added to the flakes; the filtrate takes the reaction water, the excess ammonia and
+  the unconverted anhydride to the site's wastewater treatment.
+
+  The reaction releases 54.6 kJ/mol at 533 K (from the formation enthalpies, no source gives a
+  value). A tempered-oil circuit on the tubes' jacket takes their 124.9 kW, preheats both feeds
+  to 513 K with 69.3 kW and gives the rest to cooling water; hot oil from a natural-gas-fired
+  heater gives the feeds' last 20 K and the receiver's heat (63.2 kW); the quench liquor
+  evaporates the ammonia. Per kg of phthalimide: 1.0086 kg anhydride, 0.1164 kg ammonia,
+  0.101 kg wash water, 0.0204 kWh electricity, 0.0506 kWh hot oil, 0.0276 kWh LP steam,
+  0.267 kWh to cooling water, 0.191 kg filtrate. See DESIGN.md for every assumption.
 families: [nitrogen-organics]
-keywords: [phthalimide, phthalic anhydride, ammonia, ammonolysis, imidation, melt reaction, flaking]
-facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [reaction, absorption], region: generic}
+keywords: [phthalimide, phthalic anhydride, ammonia, ammonolysis, imidation, melt reaction, ejector, tube reactor, hot oil, flaking, quench, centrifuge, dryer, design specification]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, heat-exchange, absorption, crystallization, centrifugation, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the quench, centrifuge and
+# dryer splits, the heat losses and the drives' power are assumed; conversion, ratio, conditions
+# and the receiver split from the patent's Example 2 (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 13 steps within tolerance; cheme assess lca --balance
+    closes C, H, N, O). cheme process propagate solves the anhydride feed with one design
+    specification (10 000 t/a of product in 8000 h), the ammonia and the wash water following it
+    at fixed ratios; the conversion step R101 (99.624 % of the anhydride, US 4,419,519 Example 2)
+    and three component separators with specified splits (the receiver's from Example 2, the
+    centrifuge's and dryer's ASSUMED). Propagate writes R101's duty from the declared heat of
+    reaction, -54 574 kJ/kmol at 533.15 K on the melt basis, less the feeds' preheat on the
+    tempered oil, onto the oil cooler (anhydride and phthalimide liquid,
+    ammonia and water vapour), derived from Ribeiro da Silva et al. 2006's phthalimide crystal,
+    CRC, ATcT and NIST WebBook data; scripts/balance.py gives every other duty from one enthalpy
+    table (thermo 0.6.1 estimation methods for the organics' heat capacities, CoolProp for
+    ammonia and water) and cross-checks R101 (within 0.01 kW). No property package of core
+    covers the organics; no thermal screening by core applies to the melt-phase conversion step
+    (DESIGN.md D-009, L-3). Preliminary gate-to-gate LCI; in the Atlas build the anhydride and
+    the ammonia are linked to phthalic-anhydride-1 and ammonia-1, the hot oil as heat from
+    natural gas, the steam as heat, and water, power, cooling water and the filtrate through
+    the shared proxies (the filtrate by mass, without its nitrogen and organic load); the
+    vent's zero ammonia, anhydride and phthalimide are the only gaps. cheme maturity reaches no
+    level (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not
+    an evidenced level. Not reviewed. Needs cheme-as-code 1.13.
 chemistry:
   inputs:
-    - {chemical: phthalic-anhydride, role: feedstock, inventory_key: "feed:phthalic-anhydride", note: "molten, bought in: no library process makes it"}
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:ammonia", note: "vaporised; linked to ammonia-1"}
+    - {chemical: phthalic-anhydride, role: feedstock, inventory_key: "feed:PA", note: "Phthalic anhydride melt at 433 K (phthalic-anhydride-1), 1.0086 kg/kg; 99.62 % converted"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3", note: "Refrigerated liquid ammonia (ammonia-1), 0.1164 kg/kg, 1.0035 mol per mol of anhydride"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised water for the centrifuge's cake wash, 0.101 kg/kg (ASSUMED), to the filtrate"}
   outputs:
-    - {chemical: phthalimide, role: main-product, inventory_key: "product:phthalimide"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "reaction water from the off-gas absorber; the absorption water itself is not counted (TODO)"}
+    - {chemical: phthalimide, role: main-product, inventory_key: "product:PIP", note: "Phthalimide flakes, modelled 99.8 wt% with 0.2 wt% phthalic anhydride (US 4,419,519 Example 2), 80 % from the melt and 20 % recovered from the off-gas"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Filtrate to biological treatment, 0.191 kg/kg with 0.94 wt% anhydride (as phthalic acid), 0.44 wt% ammonia and 0.07 wt% phthalimide"}
+    - {chemical: water, role: emission, inventory_key: "product:VENT", note: "Dryer vapour to atmosphere after the dust filter, 0.035 kg/kg water"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "core's Tier 0 default (ASSUMED, dated)"}
-basis: {capacity: "per tonne of phthalimide (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0204 kWh/kg: pumps, flaker, quench circulation, centrifuge, dryer (ASSUMED allowances)"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOIL", note: "0.0506 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the receiver and the feeds' last 20 K; the tubes' reaction heat preheats the feeds to 513 K (0.055 kWh/kg)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.0276 kWh/kg of LP steam 400 kPa(a) to the contact dryer"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.267 kWh/kg removed: the flaker drum, the quench liquor cooler and the tempered-oil cooler"}
+basis:
+  capacity: "10 000 t/a phthalimide (1250 kg/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with phthalic anhydride and ammonia supply (not chosen)
 publication: {status: public, license: CC-BY-4.0}
 references:
-  - {title: "BASF AG (1983) Continuous preparation of phthalimide. US Patent 4,419,519 (description and Examples 1 and 2)", url: "https://patents.google.com/patent/US4419519A/en"}
+  - {title: "BASF AG (1983) Continuous preparation of phthalimide. US Patent 4,419,519 (description; Examples 1 and 2: ejector and tube, feeds, temperatures, pressures, melt and off-gas products, purities, yields)", url: "https://patents.google.com/patent/US4419519A/en"}
   - {title: "BASF AG (1977) Continuous manufacture of phthalimide. US Patent 4,001,273 (route context: countercurrent column and off-gas wash)", url: "https://patents.google.com/patent/US4001273A/en"}
-  - {title: "Chemcess: Phthalimide: properties, reactions, production and uses (secondary summary citing Ullmann's; continuous industrial practice, tube-process yield)", url: "https://chemcess.com/?p=28683"}
+  - {title: "Chemcess: Phthalimide: properties, reactions, production and uses (secondary summary citing Ullmann's; continuous industrial practice, tube-process yield, urea and ammoxidation routes, hazards)", url: "https://chemcess.com/?p=28683"}
+  - {title: "Ribeiro da Silva, M. A. V. et al. (2006) Thermochemical study of phthalimide and N-alkylphthalimides. J. Therm. Anal. Calorim. 83, 533-539 (crystal enthalpy of formation -318.0 kJ/mol; sublimation enthalpy, as NIST WebBook gives it)", url: "https://doi.org/10.1007/s10973-005-7448-3"}
+  - {title: "NIST Chemistry WebBook, SRD 69: Phthalimide, phase change data (fusion 28.6 kJ/mol at 507 K, Cantor 1978; sublimation 106.3 kJ/mol; melting point 511.15 K)", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C85416&Mask=4"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT), CoolProp 8.0.0 (MIT): formation enthalpies (CRC, ATcT), heat capacities and heats of vaporization, ammonia and water reference equations of state; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "PubChem CID 6809, Phthalimide: water solubility 0.036 g/100 mL at 25 C and 0.07 at 40 C (Merck Index via HSDB)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/6809"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/phthalimide-1, access: public}

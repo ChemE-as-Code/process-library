@@ -9,7 +9,8 @@
 # hypochlorite, other conditions, and are not bound either.
 #
 # Phthalimide (phthalimide-1, #161): benchmarks must be independent of the dataset
-# (docs/benchmarks.md). phthalimide-1 takes its yield and ammonia ratio from US 4,419,519, so the
+# (docs/benchmarks.md). phthalimide-1 (Tier 2 since its flowsheet; Tier 0 before) takes its
+# conversion and ammonia ratio from US 4,419,519 Example 2, so the
 # patent's anhydride range is recorded but not bound, and the ammonia KPI has no independent open
 # reference. The anhydride KPI is bound to the only other open figure found (Chemcess, a secondary
 # summary of Ullmann's): a single yield for another variant, the co-current tube with excess
@@ -171,15 +172,16 @@ kpis:
       and US 4,001,273 (full text, no utility data), the Chemcess summary (no energy figures). Searched
       the web for phthalimide energy or steam per tonne: only phthalic anhydride figures came up. Ullmann's
       chapter (later edition doi:10.1002/14356007.a20_181.pub3; Chemcess cites the earlier .pub2) is
-      licensed and was not read. The dataset's value is
-      core's Tier 0 default, ASSUMED.
+      licensed and was not read. The dataset's value is the sum of the
+      drives' ASSUMED allowances of its flowsheet (phthalimide-1 DESIGN.md D-008).
   phthalimide-specific-heat:
     title: Heat per t of phthalimide
     unit: kWh/t
     no_open_reference: >-
       No open source with a heat or steam figure for phthalimide found (2026-11-05); same search as the
       electricity KPI. The patents only state that the reaction is exothermic and that the feeds and the
-      tube are heated. The dataset's value is core's Tier 0 default, ASSUMED.
+      tube are heated. The dataset's value is its flowsheet's hot oil and LP steam, from an
+      enthalpy balance in which the reaction heat preheats the feeds (phthalimide-1 DESIGN.md D-008).
   acn-specific-propylene:
     title: Propylene consumption per t of acrylonitrile (SOHIO ammoxidation)
     unit: t/t
@@ -284,17 +286,17 @@ datasets:
       nbs-specific-bromine: {expression: feed:BR2 / product:NBS, per: product:NBS}
       nbs-specific-wastewater: {expression: product:WW / product:NBS, per: product:NBS}
   - process: phthalimide-1
-    dataset: phthalimide-pa-ammonia-continuous
-    conditions: {technology: continuous ejector and tube reactor, basis: Tier 0 screening on a patent's examples}
+    dataset: phthalimide-from-molten-phthalic-anhydride-and-ammonia-in-an-ejector-and-tube-reactor-10-kt-a
+    conditions: {technology: "continuous ejector and jacketed tube reactor at 538 K, receiver, drum flaker, off-gas water quench, centrifuge and dryer", basis: "concept balance on US 4,419,519 Example 2 (conversion, ratio, receiver split, purity), ASSUMED recovery splits and duties from an enthalpy table (DESIGN.md D-004 to D-008)"}
     kpis:
       phthalimide-specific-anhydride:
-        expression: feed:phthalic-anhydride / product:phthalimide
-        per: product:phthalimide
+        expression: feed:PA / product:PIP
+        per: product:PIP
         reference: chemcess-tube-yield
-        out_of_range_reason: "Another variant: the reference's 98 % yield is for the older co-current tube with excess ammonia and a sublimation chamber, whereas the dataset takes the ejector and tube process's 99.6 % (US 4,419,519, Examples 1 and 2; the patent's own range, 1.0085 to 1.0127 t/t, is recorded as a reference but not bound, as it is the dataset's source). So the dataset uses about 1.6 % less anhydride."
-      phthalimide-specific-ammonia: {expression: feed:ammonia / product:phthalimide, per: product:phthalimide}
-      phthalimide-specific-electricity: {expression: feed:electricity / product:phthalimide, per: product:phthalimide}
-      phthalimide-specific-heat: {expression: feed:heat / product:phthalimide, per: product:phthalimide}
+        out_of_range_reason: "Another variant: the reference's 98 % yield is for the older co-current tube with excess ammonia and a sublimation chamber, whereas the dataset takes the ejector and tube process's Example 2 of US 4,419,519 (99.62 % of the anhydride converted, the product's 0.2 wt% anhydride counted; the patent's own range, 1.0085 to 1.0127 t/t, is recorded as a reference but not bound, as it is the dataset's source, and the dataset's 1.0086 sits at its lower end). So the dataset uses about 1.8 % less anhydride."
+      phthalimide-specific-ammonia: {expression: feed:NH3 / product:PIP, per: product:PIP}
+      phthalimide-specific-electricity: {expression: feed:POWER / product:PIP, per: product:PIP}
+      phthalimide-specific-heat: {expression: (feed:HOIL + feed:LPS) / product:PIP, per: product:PIP}
   - process: acrylonitrile-1
     dataset: acrylonitrile-sohio-propylene-ammoxidation-15-t-h
     conditions: {technology: "fluid-bed propylene ammoxidation over a Bi-Mo catalyst (US 6 596 897 B1 product slate), acid quench, absorption, recovery and purification, HCN and acetonitrile recovered, off-gas thermal oxidiser", basis: "concept balance, sourced selectivities and ASSUMED separator splits (DESIGN.md D-004 to D-008)"}

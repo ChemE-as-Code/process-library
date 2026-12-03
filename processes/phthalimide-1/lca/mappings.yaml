@@ -1,11 +1,16 @@
-# phthalimide-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Phthalic anhydride stays a reported gap: no
-# library process makes it and the shared vocabulary has no entry for it. The excess ammonia and
-# the unconverted anhydride in the absorber effluent (output:ammonia-effluent,
-# output:phthalic-anhydride-effluent) stay reported gaps too, as hydrogen-iodide-1's iodine load
-# does: the shared `wastewater` entry counts the water, not a dissolved load, and no entry treats
-# a nitrogen or organic load. The reaction water links by its `link.factor` (wastewater).
+# phthalimide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the phthalic anhydride and the ammonia to their Atlas producers, the hot oil's net
+# make-up counted as heat from natural gas (as polyamide-66-1 and polystyrene-1) and the LP steam
+# as heat delivered (kWh). Water, power, cooling water and the filtrate are linked by the shared
+# lci/mappings.yaml (entries water, electricity, cooling-water, wastewater); the filtrate's
+# ammonia and organic load is not counted by that by-mass entry (DESIGN.md D-011).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ammonia": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia; its vaporisation and heating to about 260 degC are in this dataset's heat"}
-  "feed:heat": {use: heat-natural-gas, source: "core's Tier 0 heat default, heat from fossil fuel in kWh, taken as natural-gas-fired heat absorbed (ASSUMED carrier; the patent's heated jackets and melt lines may run on hot oil or HP steam instead)"}
+  "feed:PA": {dataset: {path: processes/phthalic-anhydride-1/lca/dataset.yaml, product: "product:PAN"}, source: "the Atlas producer phthalic-anhydride-1, phthalic anhydride melt (99.99 wt%) at 433 K, the state this feed takes; kg for kg (D-003)"}
+  "feed:NH3": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia (240 K, 110 kPa(a)), the state this feed takes; kg for kg (D-003)"}
+  "feed:HOIL": {use: heat-natural-gas, source: "the net make-up of the hot-oil circuit from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polyamide-66-1 and polystyrene-1 count their hot oil (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 400 kPa(a) to the contact dryer (Q8), counted as heat delivered (kWh) (D-008)"}
