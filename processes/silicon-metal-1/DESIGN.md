@@ -240,6 +240,22 @@ the microsilica price is ASSUMED (no authoritative open price; supplier pages su
 150-800 USD/t, uncited and also ASSUMED); the ratio stays above 5 for prices up to about 790 USD/t,
 most but not all of that range, and the share itself depends on the price. Mass allocation would
 give the microsilica 26 %.
+**Price search (2026-12-03), no open citable microsilica price found; the 400 USD/t stays
+ASSUMED.** Sources tried: USGS Mineral Commodity Summaries 2025 and 2026, Silicon (SRC-4; prices
+only ferrosilicon and silicon metal); USGS Minerals Yearbook, Silicon 2004 (names silica fume as a
+by-product of silicon furnaces and its addition to the EPA procurement guideline for cement and
+concrete; no price in the parts seen); USGS Mineral Commodity Summaries 2025, Sand and gravel
+(industrial) (prices industrial sand, not silica fume); EPD International EPD-IES-0005963, silica
+fume (product page states no price or allocation factor); EPD Australasia draft guidance on the
+allocation of supplementary cementitious materials v0.3, 2025-12-12 (per its search excerpt it asks
+for economic allocation between silicon metal, ferrosilicon and silica fume on market prices
+averaged over at least 3 years; it is a draft and its text could not be extracted here, so no
+figure was taken); a 2024 Journal of Sustainable Metallurgy LCA of metallurgical silicon
+(doi:10.1007/s40831-024-00941-z, behind a login redirect, not read) and an NREL report
+(docs/fy25osti/89464, not reachable). Not tried: trade unit values (US ITC DataWeb, UN Comtrade)
+for HS 2811.22, which lumps silica fume with precipitated and pyrogenic silica and so would not
+price microsilica alone. Leads for a later pass: the EPD Australasia guidance once final, and the
+Journal of Sustainable Metallurgy paper's allocation inputs.
 **Result** (packaged screening factors, a partial footprint): 2.69 kg CO2-eq per kg after
 allocation, which is the furnace's direct fossil CO2 only; the Atlas build adds the linked
 electricity, oxygen, cooling water and landfill. It is not a carbon footprint (the gaps above).
@@ -319,7 +335,7 @@ At the concept stage, for the next stage's HAZOP; nothing here is a safeguard de
 - Furnace size and count, the plant's actual reductant mix and its analyses (coal, charcoal,
   woodchips, quartz), the yield and carbon loss of a real furnace, electrode type (prebaked,
   graphite or combined Soderberg) and its composition.
-- Microsilica price (allocation), refining slag amount and its metal content, refining gas use.
+- Microsilica price (allocation; open sources searched without result, D-011), refining slag amount and its metal content, refining gas use.
 - Energy recovery as a variant (D-001), with its electricity co-product.
 - Emission data: CO slip, NOx of the specific furnace, PAH and metals.
 
