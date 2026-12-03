@@ -1,7 +1,15 @@
-# propylene-pdh-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Propane, the catalyst, the adsorbent, DMDS and
-# phosphate stay reported gaps: the shared vocabulary has no entry, and no Atlas process makes them.
+# propylene-pdh-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (<kind>:<id>), the dataset cheme assess lca --write generates from the
+# flowsheet (DESIGN.md D-011).
+#
+# Linked here: the caustic soda and the chlorine to chlor-alkali-1, as the Tier 1 entry did.
+# Electricity and cooling water are linked by the shared lci/mappings.yaml. Propane, the
+# dehydrogenation catalyst, the activated alumina (in and out), DMDS and phosphate stay reported
+# gaps: the shared vocabulary has no entry, and no library process makes them (natural-gas-
+# processing-1 exports a mixed C2+ NGL, not propane). The allocation between propylene, hydrogen
+# and the exported steam is the curated rule `propylene-pdh-1` of lci/mappings.yaml.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:caustic-50": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it"}
-  "feed:chlorine": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas 400 kPa(a); the design's chlorine is probably delivered liquid, whose liquefaction is not counted (screening)"}
+  "consumable:caustic-50": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-012)"}
+  "consumable:chlorine": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas 400 kPa(a); the design's chlorine is probably delivered liquid, whose liquefaction is not counted (screening, D-012)"}

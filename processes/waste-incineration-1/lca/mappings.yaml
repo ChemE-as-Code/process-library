@@ -1,14 +1,15 @@
 # waste-incineration-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The quicklime links the Atlas producer lime-1
-# explicitly. Activated carbon and the three residues stay reported gaps: the shared vocabulary
-# has no entry for them yet. Natural gas links by its factor (lci/mappings.yaml
-# natural-gas), as utility-steam-ng-boiler's does. The ammonia water's own producer,
-# ammonium-hydroxide-1 (product:AQ, 25.0 wt% NH3), exists since 2026-12-03, but feed:ammonia
-# counts the NH3 contained, not the solution, and this schema has no amount factor: the link
-# waits for the dataset's re-basing on the solution and its element balance (issue #595).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (the Tier 2 dataset written by cheme assess lca from the flowsheet; DESIGN.md
+# D-011). The ammonia water links its own producer, ammonium-hydroxide-1, kg for kg of the 25 wt%
+# solution: the flowsheet counts the solution (stream S4) and its water goes into the flue gas, so
+# no amount factor is needed (issue #595). The quicklime links lime-1 as before. The natural gas
+# links by mass to the shared entry, as utility-steam-ng-boiler's and power-generation-1's do;
+# the process water to the shared water entry. The activated carbon and the three residues stay
+# reported gaps: the shared vocabulary has no entry for them yet.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ammonia":
-    dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}
-    source: "the Atlas producer ammonia-1, liquid ammonia, for the NH3 of the 25 % ammonia water; the dilution water is not counted (dataset system_boundary)"
-  "feed:quicklime": {dataset: {path: processes/lime-1/lca/datasets/quicklime-pfrk-natural-gas.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1, quicklime counted as CaO, as this exchange counts it (Tier 1, EU natural-gas PFRK)"}
+  "feed:NH3W": {chemical: ammonium-hydroxide, dataset: {path: processes/ammonium-hydroxide-1/lca/dataset.yaml, product: "product:AQ"}, source: "the Atlas producer ammonium-hydroxide-1, aqueous ammonia at 25.0 wt% NH3 (Tier 2 concept flowsheet), kg for kg of solution: the SNCR's 25 % ammonia water (WI BREF section 3.7.2.2), D-006. Before (Tier 1): ammonia-1's anhydrous ammonia for the NH3 contained only (issue #595)"}
+  "feed:CAO": {dataset: {path: processes/lime-1/lca/datasets/quicklime-pfrk-natural-gas.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1, quicklime counted as CaO, as this exchange counts it (Tier 1, EU natural-gas PFRK), D-007"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas of the support burners, counted by mass and taken as methane by the shared natural-gas entry, as utility-steam-ng-boiler and power-generation-1 link theirs (D-004)"}
+  "feed:PW": {use: water, source: "process water for slaking and the lime slurry, evaporated in the spray absorber (D-007)"}

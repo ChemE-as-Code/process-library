@@ -1,35 +1,112 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of propylene-pdh-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the manifest-only entry (a Tier 1 LCI dataset from one published 2022 design with
+# the net gas burnt on site) to a Tier 2 concept flowsheet with the hydrogen exported (issue #624);
+# DESIGN.md D-001 records the route, D-011 the LCI and what changed from the Tier 1 dataset.
 schema: cheme-as-code/process/v1
 id: propylene-pdh-1
 title: Propylene by catalytic propane dehydrogenation (moving bed with continuous catalyst regeneration)
 summary: >-
-  Sourced conceptual inventory per tonne of propylene: propane and electricity from one published
-  2022 design (Oleflex type), the hydrogen-rich net gas and light ends burnt on site, combustion
-  CO2 from the carbon balance. No flowsheet; not reviewed.
+  Propane dehydrogenation of the Oleflex type, from open sources: Pt-Sn moving beds with
+  interheaters and continuous regeneration, cold box, PSA hydrogen, heat-pumped C3 splitter.
+  Concept stage, equilibrium solved by core, preliminary LCI.
+description: |
+  Propane is dehydrogenated to propylene and hydrogen, C3H8 <=> C3H6 + H2 (about +125 kJ/mol),
+  over platinum-tin on alumina in four radial-flow moving-bed reactors; a charge heater and three
+  interheaters supply the heat, and the catalyst flows down through the reactors and on to a
+  continuous regenerator, where the coke is burnt off with air. The reactor feed holds 0.40 mol
+  of hydrogen per mol of hydrocarbon (the reduced ratio of a UOP patent, US 10,843,984 B2). The
+  dehydrogenation is limited by its equilibrium: core solves it as an ideal-gas equilibrium at the
+  last bed's outlet, 873 K and 150 kPa(a), with an approach of -10 K, and 31 % of the propane is
+  converted per pass. The side reactions (cracking to ethylene and methane, hydrogenolysis to
+  ethane and methane, coke) are ASSUMED so that 90 % of the propane converted becomes propylene,
+  the middle of the 89 to 91 % an open review gives for the process. The effluent heats the feed,
+  is compressed to 1.3 MPa(a), dried and chilled in a cold box; part of the hydrogen-rich gas
+  returns to the reactors, the rest goes to a PSA that exports 88 % of its hydrogen. The liquid
+  passes a deethaniser and a heat-pumped propane-propylene splitter; the propane returns to the
+  reactors. The PSA tail gas and the deethaniser off-gas fire the heaters; the heat the reactors
+  do not need raises steam for the deethaniser and HP steam for export.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): four design
+  specifications (480 kt/a, the hydrogen ratio, the combustion and regeneration air) with two
+  tears. Core writes the heaters' convection-section steam and the regenerator's duty; a balance
+  script gives the dehydrogenation heat (core writes none for an equilibrium step), the
+  exchangers, compressors, refrigeration and heat pump on ideal-gas enthalpies and Raoult's law.
+  Per kg of propylene: 1.188 kg propane, 0.040 kg hydrogen exported, 0.755 kWh electricity, 0.30
+  kWh of HP steam exported, 0.419 kg of fossil CO2 from the heaters and the regenerator (before
+  allocation). Propylene, hydrogen and steam are allocated by energy content. See DESIGN.md for
+  every assumption.
 families: [olefins]
-keywords: [propylene, propene, propane dehydrogenation, PDH, Oleflex, continuous catalyst regeneration, platinum catalyst, on-purpose propylene]
-facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [reaction, compression, distillation, combustion], region: generic}
+keywords: [propylene, propene, propane dehydrogenation, PDH, Oleflex, moving bed, continuous catalyst regeneration, CCR, platinum-tin catalyst, equilibrium, hydrogen, PSA, cold box, deethaniser, C3 splitter, heat pump, on-purpose propylene, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, cryogenic-distillation, distillation, adsorption, combustion]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The equilibrium is core's; the side
+# reactions, the splits, the temperatures and the machine efficiencies are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 6 blocks and 18 steps within tolerance). cheme process propagate solves
+    the feeds with four design specifications (480 kt/a of propylene; 0.40 mol hydrogen per mol
+    hydrocarbon at the reactor inlet after US 10,843,984 B2; 3 mol% oxygen in the flue gas; 2 mol%
+    in the regenerator's vent) together with two tears (recycle gas and recycle propane), the
+    dehydrogenation as core's ideal-gas equilibrium (R102), the side reactions, the fireboxes and
+    the regenerator as conversion steps and seven component separators with ASSUMED splits. Core
+    writes the duties of the fireboxes (the exported steam) and the regenerator and checks the
+    side-reaction step's duty against the balance script's; scripts/balance.py (balance-output
+    contract) gives the dehydrogenation heat (core#403), the exchangers, the compressors, the
+    refrigeration and the heat pump on the ideal-gas data of process/materials.yaml, thermo 0.6.1's
+    heats of vaporization and Raoult's law (no property package of core covers these hydrocarbons
+    with hydrogen, L-2). Preliminary gate-to-gate LCI, allocated by energy between propylene,
+    hydrogen and the exported steam: caustic soda and chlorine linked to chlor-alkali-1,
+    electricity and cooling water through the shared entries; propane, the catalyst, alumina,
+    DMDS and phosphate are gaps. cheme maturity reaches no level (assumed splits); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: propane, role: feedstock, inventory_key: "feed:propane", note: "C3 LPG taken as pure propane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "combustion air, free; its O2 is feed:O2"}
-    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:caustic-50", note: "caustic soda 50 wt-%, per kg of solution; linked to chlor-alkali-1 (lca/mappings.yaml)"}
-    - {chemical: chlorine, role: feedstock, inventory_key: "feed:chlorine", note: "chloride make-up of the catalyst regeneration; linked to chlor-alkali-1 (lca/mappings.yaml)"}
+    - {chemical: propane, role: feedstock, inventory_key: "feed:propane", note: "C3 LPG taken as pure propane, 1.188 kg per kg of propylene; no library producer (a gap)"}
+    - {chemical: air, role: feedstock, note: "combustion air of the fired heaters and regeneration air, free (feed:AIR, feed:RAIR)"}
+    - {chemical: sodium-hydroxide, role: feedstock, note: "caustic soda 50 wt% for the regenerator vent scrubber, 2.1 g per kg (consumable:caustic-50, linked to chlor-alkali-1 in lca/mappings.yaml)"}
+    - {chemical: chlorine, role: feedstock, note: "chloride make-up of the catalyst regeneration, 0.16 g per kg (consumable:chlorine, linked to chlor-alkali-1 in lca/mappings.yaml)"}
   outputs:
-    - {chemical: propylene, role: main-product, inventory_key: "product:propylene"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "from burning the light ends of the net gas"}
+    - {chemical: propylene, role: main-product, inventory_key: "product:propylene", note: "Polymer-grade propylene, 99.6 mol% (0.39 mol% propane), 60 t/h; allocated about 89 % of the burdens by energy content (D-011)"}
+    - {chemical: hydrogen, role: co-product, inventory_key: "product:H2", note: "PSA hydrogen at 1150 kPa(a), counted as pure, 0.040 kg/kg; allocated about 9 % by energy content (D-011)"}
+    - {chemical: steam, role: co-product, note: "HP steam raised in the heaters' convection sections and exported (product:HPS), 0.30 kWh/kg; allocated about 2 % by energy (D-011)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "from the fired heaters (0.413 kg/kg) and the coke burn (0.006 kg/kg), before allocation"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "the design's PDH-unit electricity; its renewable supply contract is not modelled (grid at the site)"}
-basis: {capacity: "per tonne of propylene (the dataset's basis); the source design is about 480 kt/a propylene"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.755 kWh/kg: effluent compressor 0.357, cold box refrigeration 0.228, splitter heat pump 0.156, pumps, fans, blower and the deethaniser's condenser 0.015"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.49 kWh/kg removed: effluent and compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler"}
+basis:
+  capacity: "480 kt/a of polymer-grade propylene (60 t/h in 8000 h), ASSUMED (DESIGN.md D-002), the scale of the one open design read"
+  operating_hours_per_year: 8000
+  location: generic site with a propane supply, not chosen
 references:
-  - {title: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1, sections 3.1 and 4.1, Table 4.1 (published by the US International Development Finance Corporation, February 2023)", url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"}
+  - {title: "Marsh, M., Wery, J. (2019) Filling the propylene gap: shaping the future with on-purpose technologies. Honeywell UOP white paper UOP8395 (manufacturer literature): PDH propylene yield 85 %, the Oleflex unit's sections, positive reactor pressure, no steam added, sulfur injection, recoverable platinum", url: "https://pages2.honeywell.com/rs/828-DHL-685/images/Filling%20the%20Propylene%20Gap%20On%20purpose%20technologies.pdf"}
+  - {title: "UOP LLC (2017) UOP Oleflex process for propylene production, datasheet UOP4524-2c (manufacturer literature): four radial-flow reactors with charge and interstage heaters and a feed-effluent exchanger, effluent cooled, compressed, dried and sent to a cryogenic separation, hydrogen recycle and net gas, selective hydrogenation, deethaniser and P-P splitter, propane recycle", url: "https://www.honeywell.com/content/dam/uop/en-us/documents/industry-solutions/petrochemicals/olefins/uop-oleflex-process-for-propylene-production-datasheet.pdf"}
+  - {title: "US 4,376,225 A (1983) Dehydrogenation process utilizing indirect heat exchange and direct combustion heating (UOP Inc., B. V. Vora): propane dehydrogenation at about 600 to 700 degC and 1.0 to 3.0 atm, platinum-tin-alkali catalyst, moving bed", url: "https://patents.google.com/patent/US4376225A/en"}
+  - {title: "Zuo, C., Su, Q. (2023) Research progress on propylene preparation by propane dehydrogenation. Molecules 28, 3594, Table 1 (CC BY 4.0): Oleflex moving bed, 3 to 4 reactors, Pt-Sn/Al2O3, regeneration cycle 2 to 7 d, 550 to 620 degC, H2 diluent, propylene selectivity 89 to 91 %", doi: 10.3390/molecules28083594}
+  - {title: "US 10,843,984 B2 (2020) Dehydrogenation process at reduced hydrogen to hydrocarbon ratios (UOP LLC): base case H2/HC 0.50 at 635 degC, the invention's 0.40 at about 630 degC, 3 to 4 reactors in series", url: "https://patents.google.com/patent/US10843984B2/en"}
+  - {title: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1, sections 3.1 and 4.1, Table 4.1 (published by the US International Development Finance Corporation, February 2023): propane, electricity and consumables of a PDH unit design (benchmarks, consumables)", url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"}
+  - {title: "Ceyhan PDH-PP Project ESIA Final Draft Report (February 2023), Chapter 2 Project Description, section 2.1.1: four reactors and four fired heaters (one charge heater, three interheaters), recycle gas, combined feed exchanger, adsorbents, PSA and hydrogen booster compressors, depropaniser, CCR section", url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Main_Body_ESIA%5CCeyhan_ESIA_Final_Report_Part1.pdf"}
   - {title: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan PDH-PP Project, BAT-BREF Evaluation (ESIA Annex P): air emission sources of the PDH unit named, not quantified per t", url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-P%20BAT-BREF%20Evaluation_final.pdf"}
-  - {title: "Marsh, M., Wery, J. (2019) Filling the propylene gap: shaping the future with on-purpose technologies. Honeywell UOP white paper UOP8395 (manufacturer literature)", url: "https://pages2.honeywell.com/rs/828-DHL-685/images/Filling%20the%20Propylene%20Gap%20On%20purpose%20technologies.pdf"}
   - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), sections 2.2.7 and 3.2.1 (PDH named, not described)", doi: 10.2760/77304}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/propylene-pdh-1, access: public}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies, entropies and heat capacities, critical constants, vapour pressures and heats of vaporization; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "NIST Chemistry WebBook, SRD 69: graphite (condensed phase), entropy and heat capacity, the stand-in for coke", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782425&Mask=2"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/propylene-pdh-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

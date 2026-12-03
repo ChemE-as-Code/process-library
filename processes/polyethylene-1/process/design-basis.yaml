@@ -1,0 +1,61 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# High-density polyethylene by slurry polymerisation of ethylene in a loop reactor with isobutane
+# as the diluent (Ziegler-Natta catalyst, 1-butene comonomer, hydrogen for the molecular weight),
+# flash and purge-column degassing, diluent and monomer recovery, extrusion and underwater
+# pelletising (issue ChemE-as-Code/process-library#614). The arrangement follows the POL BREF
+# (2007) section 3.2.3 (DESIGN.md source register); values marked ASSUMED are engineering choices
+# of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: HDPE pellets from the blending and degassing silos T-401 to the product silos
+  product_t_per_d: 900                  # 37.5 t/h
+  product_kg_per_h: 37500               # 300 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Polymer-grade ethylene
+    terminal: ETH
+    source_of_values: "ethylene-1's product (99.95 mol% ethylene, 0.05 mol% ethane, 1900 kPa(a)); flow solved for 300 kt/a of pellets"
+    composition_mol_percent: {ethylene: 99.95, ethane: 0.05}
+  - name: 1-Butene (comonomer)
+    terminal: C4E
+    source_of_values: "flow solved for 1.6 wt% butene units in the polymer (D-003), taken as pure (ASSUMED)"
+    composition_mol_percent: {1-butene: 100}
+  - name: Hydrogen (chain-transfer agent)
+    terminal: H2F
+    source_of_values: "0.24 kg per t of polymer, the Plastics Europe eco-profile's HDPE average (D-003); taken as pure"
+    composition_mol_percent: {hydrogen: 100}
+  - name: Isobutane (diluent make-up)
+    terminal: IC4
+    source_of_values: "flow solved for 59 wt% ethylene units in the reactor discharge (about 60 wt% polymer, D-004), taken as pure (ASSUMED)"
+    composition_mol_percent: {isobutane: 100}
+  - name: Nitrogen (purge column)
+    terminal: N2
+    source_of_values: "10 kg per t of polymer, once through, ASSUMED (D-006)"
+    composition_mol_percent: {nitrogen: 100}
+  - name: Demineralised water (pellet water make-up)
+    terminal: DMW
+    source_of_values: "100 kg per t of polymer, leaving as blowdown, ASSUMED (D-006)"
+    composition_wt_percent: {water: 100}
+  - name: Air (silo degassing and flare)
+    terminal: AIR
+    source_of_values: "silo air 0.2 kg per kg of pellets, ASSUMED; flare air solved for 8 mol% O2 in the flue gas, ASSUMED (D-006, D-007)"
+    composition_mol_percent: {oxygen: 21, nitrogen: 79}
+products:
+  - name: HDPE pellets
+    terminal: HDPE
+    purity: "unimodal (type 1) HDPE, 1.6 wt% butene units (about 4 ethyl branches per 1000 C), number-average molar mass about 20 000 g/mol; additives not in the balance (D-002, D-005, all from ASSUMED conversions)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.0, use: "flash-line heaters and the lights column reboiler", note: "ASSUMED level (D-008)"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); loop reactor jackets, recycle condenser, vent recovery, pellet water cooler"}
+  - {name: Electric power, use: "ethylene feed compressor, loop circulation pump, recycle and lights compressors, the lights column's refrigeration, vent recovery compressor, extruder and pelletiser, silo blowers and conveying (D-008)"}
+site:
+  location: ASSUMED generic site next to an ethylene cracker (ethylene by pipeline), with a nitrogen supply, a steam header and a flare system, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "One vertical loop reactor at 373 K and 4100 kPa(a) (POL BREF: 90-110 degC, 3-4.5 MPa), 97 % of the ethylene polymerised per pass (BREF: 96-98 %), the discharge at about 60 wt% polymer (BREF: 55-65 wt% after the sedimentation zone) (D-004)."
+  - "1-butene converted 25 % per pass and hydrogen taken up 35 % per pass by chain transfer, every chain ended by hydrogen (Mn about 20 000 g/mol); ethylene hydrogenation 0.03 %: all ASSUMED (D-005)."
+  - "Flash tank, purge column, vent recovery, recycle condenser and lights column are component splits with ASSUMED shares (D-006); 35 % of the lights column's overhead purged to the flare (ASSUMED)."
+  - "The flare burns 98 % of the hydrocarbons and hydrogen (ASSUMED) (D-007)."
+  - "Polymer solid heat capacity 2.3 kJ/(kg K), melt 2.6 kJ/(kg K) (ASSUMED), heat of fusion 188.6 kJ/kg (Wikipedia, HDPE); the extruder's motor energy from the polymer's enthalpy rise (D-008)."

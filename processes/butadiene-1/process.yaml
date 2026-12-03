@@ -1,37 +1,124 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of butadiene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written LCI on an EPA typical cut, the
+# licensor's recovery bound and IEA energy averages) to a Tier 2 concept flowsheet (issue #615);
+# DESIGN.md D-012 lists what changed.
 schema: cheme-as-code/process/v1
 id: butadiene-1
-title: 1,3-Butadiene by extractive distillation of a steam-cracker crude C4 cut
+title: 1,3-Butadiene by extractive distillation of a steam-cracker crude C4 cut with aqueous NMP (100 kt/a)
 summary: >-
-  Sourced conceptual inventory per tonne of 1,3-butadiene, with raffinate-1 and an acetylenes purge to fuel
-  as co-products: a typical naphtha-cracker C4 cut, the licensor's recovery bound and IEA Western European
-  energy averages. No flowsheet; not reviewed.
+  A continuous plant: a naphtha cracker's crude C4 is absorbed in NMP with 8.3 wt% water;
+  raffinate-1 leaves the main washer, crude butadiene the after-washer, the degasser recycles its
+  gas and draws off the C4 acetylenes, and two columns finish the product. Concept stage after
+  BASF's patents, balance solved by core, preliminary LCI.
+description: |
+  Almost all 1,3-butadiene is recovered from the C4 cut of steam crackers: over 96 % of world
+  production in 2022 (ACC overview) and the only route in Western Europe (Neelis et al. 2007).
+  Butadiene and the butanes and butenes boil too close together for plain distillation, so a
+  polar solvent makes the separation: here N-methyl-2-pyrrolidone with 8.3 wt% water, the BASF
+  process as its patents describe it (US 7 226 527 B2's prior art, US 6 337 429 B1's example).
+  The crude C4 is US EPA (1996)'s typical naphtha-cracker cut (39.3 wt% butadiene). It is
+  vaporised on the lean solvent's heat and absorbed in a main washer at 450 kPa(a) with 11 kg of
+  solvent per kg of feed, 13.3 kg in all with the after-washer's (US 6 337 429 B1's example on a
+  like basis, ASSUMED to carry over); the butanes and butenes leave overhead as raffinate-1. The
+  rectifier and after-washer give crude butadiene (97.6 wt%) and send the loaded solvent to the
+  degasser (170 kPa(a), 423 K, US 9 744 475 B2's conventional design), whose gas returns through
+  a recycle compressor and whose side draw takes the C4 acetylenes out; raffinate-1 dilutes the
+  side draw ahead of its water wash, so that the washed gas holds 17 mol% vinylacetylene (27 kPa,
+  36 % of the 0.075 MPa of US 7 994 378 B2's safe condition) and 24 mol% acetylenes. The
+  propyne column (700 kPa(a)) takes propyne overhead with butadiene, at about 41 mol% propyne
+  under the 50 vol% safety limit of US 6 337 429 B1; the butadiene column (420 kPa(a)) leaves
+  cis-2-butene, 1,2-butadiene and 2-butyne at its bottom. TBC (100 mg/kg) inhibits the product.
+
+  The material balance is solved by cheme-as-code: six component splits, five design
+  specifications (100 kt/a; 13.3 kg of solvent per kg of feed through the NMP make-up; 8.3 wt%
+  water through the wash water; 100 mg/kg TBC; the acetylene dilution) and two tears (the lean
+  solvent and the recycle gas). The duties come from a balance script: the degasser's steam and
+  the compressor per kg of solvent and recycle gas from US 9 744 475 B2's conventional design,
+  the other duties from energy balances (the plant closes within 0.7 %). The lean solvent heats
+  the rectifier reboiler, the butadiene column reboiler and the feed vaporiser. Per t of
+  butadiene: 2.647 t crude C4, 1.573 t raffinate-1 co-product, 74.9 kg of C3/C4 residues to
+  the fuel system, 5.35 GJ steam (4.34 GJ MP, 1.01 GJ LP), 101.1 kWh electricity, 1.553 MWh to
+  cooling water; 96.0 % of the feed's butadiene recovered, the largest loss (3.1 %) the
+  butadiene that dilutes the propyne of this propyne-rich cut. The steam and electricity are
+  lower bounds, below the open references (the dataset's system boundary says by how much and
+  why). See DESIGN.md.
 families: [olefins]
-keywords: [butadiene, "1,3-butadiene", crude C4, C4 extraction, extractive distillation, NMP, raffinate-1, steam cracking]
-facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [distillation, extraction], region: EU}
+keywords: [butadiene, "1,3-butadiene", crude C4, C4 extraction, extractive distillation, NMP, N-methyl-2-pyrrolidone, raffinate-1, degasser, vinylacetylene, propyne, TBC, steam cracking]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [distillation, extraction, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The column splits, the solvent ratio
+# and the refluxes are assumed; the solvent loop's steam is scaled from one patent's design.
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 17 steps within tolerance). cheme process propagate
+    solves the feeds and the recycles with five design specifications (100 kt/a; 13.3 kg of lean
+    solvent per kg of crude C4; 8.3 wt% water in the solvent; 100 mg/kg TBC; 17 mol%
+    vinylacetylene in the washed, diluted acetylenes) and two tears, with six component separators whose
+    ASSUMED splits follow the compositions of BASF's and Lummus's patents (raffinate 0.30 wt%
+    butadiene, crude butadiene impurities, the acetylenes off-gas, the propyne off-gas, 25 wt%
+    butadiene in the final bottoms). scripts/balance.py gives every duty (thermo 0.6.1 heat
+    capacities and heats of vaporization, Raoult bubble and dew points; no property package of
+    core covers C4 in aqueous NMP, L-2). Preliminary gate-to-gate LCI with mass allocation among
+    butadiene, raffinate-1 and three residues to the fuel system; the crude C4 linked to
+    ethylene-1's C4 cut, the steams as heat; NMP and TBC are gaps. cheme maturity reaches no level
+    (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an
+    evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: crude-c4, role: feedstock, inventory_key: "feed:crude-c4", note: "naphtha-cracker C4 cut, 39.3 wt% butadiene (typical cut, ASSUMED); not linked to ethylene-1, whose ethane-cracker cut is another grade (lca/mappings.yaml)"}
+    - {chemical: crude-c4, role: feedstock, inventory_key: "feed:CC4", note: "Naphtha-cracker crude C4, 39.3 wt% butadiene (US EPA 1996, Table 4-3), 2.647 kg/kg; linked to ethylene-1's C4 cut by mass (D-010)"}
+    - {chemical: n-methyl-2-pyrrolidone, role: feedstock, inventory_key: "feed:NMPM", note: "NMP make-up for the NMP leaving with the products, 7 g per t; the regeneration's losses are not counted (D-005)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water to the acetylene wash, the solvent's water make-up, 1.23 g/kg"}
+    - {chemical: 4-tert-butylcatechol, role: feedstock, inventory_key: "feed:TBCF", note: "TBC inhibitor, 100 mg per kg of product (D-007)"}
   outputs:
-    - {chemical: butadiene, role: main-product, inventory_key: "product:butadiene"}
-    - {chemical: c4-raffinate, role: co-product, inventory_key: "product:c4-raffinate", note: "raffinate-1: butenes, with the isobutene, and butanes"}
-    - {chemical: c4-acetylenes-purge, role: co-product, inventory_key: "product:c4-purge", note: "C3 and C4 acetylenes with the unrecovered butadiene, to fuel use (ASSUMED fate)"}
-    - {chemical: butadiene, role: emission, inventory_key: "emission:C4H6", note: "process vents and wastewater, US facility means of 1984"}
+    - {chemical: butadiene, role: main-product, inventory_key: "product:BDP", note: "1,3-Butadiene, 99.89 wt%, with 100 mg/kg TBC, 12.5 t/h"}
+    - {chemical: c4-raffinate, role: co-product, inventory_key: "product:RAF1", note: "Raffinate-1: butenes (48.5 wt% isobutene) and butanes with 0.30 wt% butadiene, 1.573 kg/kg; to mtbe-1 and tert-butanol-1; allocated by mass (D-011)"}
+    - {chemical: c4-acetylenes-purge, role: co-product, inventory_key: "product:C4AC", note: "The C4 acetylenes with butadiene, diluted with raffinate-1 ahead of their water wash to 17 mol% vinylacetylene, 17.0 g/kg, to the fuel system"}
+    - {chemical: c4-acetylenes-purge, role: co-product, inventory_key: "product:C3L", note: "Propyne column overhead, 35 wt% propyne and 64 wt% butadiene, 49.5 g/kg, to the fuel system"}
+    - {chemical: c4-acetylenes-purge, role: co-product, inventory_key: "product:HVY", note: "Butadiene column bottoms: 2-butyne, 1,2-butadiene, cis-2-butene and 25 wt% butadiene, 8.3 g/kg, to the fuel system"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "counted as heat delivered (final energy); pressure not stated by the source"}
-basis: {capacity: "per tonne of 1,3-butadiene (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "1.205 kWh/kg of MP steam 1100 kPa(a) to the degasser reboiler (15.1 MW); a lower bound with the LP steam (D-008, D-013)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.281 kWh/kg of LP steam 500 kPa(a): the degasser feed heating (1.91 MW) and the propyne column reboiler (1.61 MW)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.1011 kWh/kg: the recycle-gas compressor (1.13 MW) and the pumps; a lower bound (D-008, D-013)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.553 kWh/kg removed: the condensers, the degasser's top cooler, the acetylene wash and the solvent trim cooler"}
+basis:
+  capacity: "100 kt/a of 1,3-butadiene (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside a naphtha steam cracker, not chosen
 references:
-  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris (Tables 1 and 13)", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
-  - {title: "Neelis, M., Patel, M., Blok, K., Haije, W., Bach, P. (2007) Approximation of theoretical energy-saving potentials for the petrochemical industry using energy balances for 68 key processes. Energy 32:1104-1123 (Table A1)", doi: 10.1016/j.energy.2006.08.005}
+  - {title: "US 7,226,527 B2 (2007) Method for recovering crude 1,3-butadiene by extractive distillation from a C4 cut (BASF): the three-column NMP process of its prior art (main washer, countercurrent column, after-washer, degasser with C4 acetylenes side draw and water scrub), the typical C4 composition ranges, NMP with 7 to 10 (8.3) wt% water", url: "https://patents.google.com/patent/US7226527B2/en"}
+  - {title: "US 6,337,429 B1 (2002) Method for separating a C4-hydrocarbon mixture (BASF): example with NMP of 8.3 wt% water at 38 degC, solvent ratios, column pressures and plates, the propyne column (7 bar, 50 vol% propyne limit) and the final column (4.2 bar), the product specification", url: "https://patents.google.com/patent/US6337429B1/en"}
+  - {title: "US 9,744,475 B2 (2017) Butadiene extraction process (Lummus Technology): Table 1, the conventional design's degasser (0.7 kg/cm2 gauge, 105/150 degC), rectifier reboiler, degasser inlet flash and degasser reboiler duties, solvent flow and recycle compressor; vinylacetylene below 20 mol% in a hot degasser", url: "https://patents.google.com/patent/US9744475B2/en"}
+  - {title: "US 7,132,038 B2 (2006) Method and device for the distillation of crude 1,3-butadiene (BASF): crude butadiene composition and the dividing-wall column's heating duty (benchmark)", url: "https://patents.google.com/patent/US7132038B2/en"}
+  - {title: "US 7,994,378 B2 (2011) Process of butadiene-1,3 extraction: the conventional vinylacetylene off-gas (about 50 % vinylacetylene, 30 % butadiene, diluted with butane/butylene; safe below 50 % and below 0.075 MPa partial pressure), the methylacetylene off-gas (about 35 % propyne, 65 % butadiene), butadiene below 0.3 % in the butane/butylene, a conventional yield of about 97 %", url: "https://patents.google.com/patent/US7994378B2/en"}
+  - {title: "US 7,393,992 B2 (2008) Method for working up crude 1,3-butadiene (BASF): acetylenes diluted (there with butadiene) to below 30 mol%, generally sufficient against spontaneous decomposition", url: "https://patents.google.com/patent/US7393992B2/en"}
   - {title: "US EPA (1996) Locating and Estimating Air Emissions from Sources of 1,3-Butadiene, EPA-454/R-96-008 (section 4.1, Tables 4-3 and 4-5)", url: "https://19january2021snapshot.epa.gov/sites/static/files/2020-09/documents/butadien.pdf"}
-  - {title: "BASF SE, Butadiene extraction technology (manufacturer web page; yield and purity)", url: "https://www.basf.com/cn/en/products/chemicals/Intermediates/solutions/butadiene-extraction"}
+  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris (Tables 1 and 13; benchmark)", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
+  - {title: "Neelis, M., Patel, M., Blok, K., Haije, W., Bach, P. (2007) Approximation of theoretical energy-saving potentials for the petrochemical industry using energy balances for 68 key processes. Energy 32:1104-1123 (Table A1; benchmark)", doi: 10.1016/j.energy.2006.08.005}
+  - {title: "BASF SE, Butadiene extraction technology (manufacturer web page; yield above 98 %, purity above 99.7 %, a third of the world's plants)", url: "https://www.basf.com/cn/en/products/chemicals/Intermediates/solutions/butadiene-extraction"}
   - {title: "US DOE Office of Industrial Technologies (2000) Energy and Environmental Profile of the U.S. Chemical Industry, prepared by Energetics (route share, p. 34)", url: "https://www.energy.gov/sites/prod/files/2013/11/f4/profile_full.pdf"}
   - {title: "US EPA (2025) Environmental Release and Occupational Exposure Assessment for 1,3-Butadiene, EPA-740-R-25-058 (section 3.1, process description)", url: "https://www.epa.gov/system/files/documents/2025-12/03-1-3-butadiene-env-rel-and-occ-exp-assess-qc-complete-hero-dec-2025_0.pdf"}
   - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 3.2.2.4 and Table 3.3", doi: 10.2760/77304}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/butadiene-1, access: public}
+  - {title: "American Chemistry Council: Overview - 1,3-Butadiene Physical and Chemical Properties (route share 2022, TBC against peroxides, pressurised storage)", url: "https://americanchemistry.com/content/download/17025/file/Overview-1-3-Butadiene-Physical-and-Chemical-Properties.pdf"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: 1,3-Butadiene (LEL 2.0 %, UEL 12.0 %, potential occupational carcinogen, explosive peroxides with air)", url: "https://www.cdc.gov/niosh/npg/npgd0067.html"}
+  - {title: "ASTM D1157-23 Standard Test Method for Total Inhibitor Content (TBC) of Light Hydrocarbons (section 4.1: 50 to 250 mg/kg commonly added to commercial butadiene)", url: "https://store.astm.org/d1157-23.html"}
+  - {title: "Commission Regulation (EU) 2018/588 amending Annex XVII to REACH as regards 1-methyl-2-pyrrolidone (entry 71)", url: "https://eur-lex.europa.eu/eli/reg/2018/588/oj"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas and liquid heat capacities, heats of vaporization, vapour pressures, liquid volumes, LHVs; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/butadiene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
