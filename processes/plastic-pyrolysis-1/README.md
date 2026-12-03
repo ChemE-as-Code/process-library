@@ -71,7 +71,14 @@ carried by the recycled material is an open maintainer decision (DESIGN.md D-002
 - **Not counted.** Washing, NOx and CO of the burners, start-up gas, dust and odour of the dryer,
   fugitives, and the char's fate (a gap). The full list is in `lca/lca.yaml` (D-011).
 - **Concept stage only.** There are no P&IDs, layout, HAZOP or cost. The hazards are listed in
-  DESIGN.md D-010: flammable gas, wax and oil fires, HCl, char self-heating and dust.
+  DESIGN.md D-010: flammable gas, HCl, char self-heating and dust, and two more:
+  - The hot wax (573 K) and the kiln vapour (748 K) are above their auto-ignition temperatures.
+    A leak there ignites without an ignition source, so the hot section relies on leak-tight
+    design and fire protection.
+  - The extruder's degassing vent runs under suction and joins the fuel gas in the scrubber,
+    so air can get into the fuel-gas system. The concept answer is a nitrogen sweep at the
+    vent and an O2 analyser with a trip to the flare. A separate vent scrubber is the
+    alternative to compare.
 
 ## Files
 

@@ -35,7 +35,8 @@ them. "Read for the Tier 1 entry" means the locator was read when the Tier 1 dat
 | SRC-8 | Benavides, P.T., Sun, P., Han, J., Dunn, J.B., Wang, M. (2017) Life-cycle analysis of fuels from post-use non-recycled plastics. Fuel 203:11-22, doi:10.1016/j.fuel.2017.04.070 (OSTI 1353191) | Table 1: 1775 MJ purchased energy per t of liquid, 87 % electricity (429 kWh/t), median of five US companies; section 3.2: 60-80 % liquid (median 75 %) after on-site upgrading; section 3.3: char median 9 wt% | read for the Tier 1 entry; accepted manuscript; facts only | D-009, D-012, D-013 |
 | SRC-9 | Garcia-Gutierrez, P. et al. (2023) Environmental and economic assessment of plastic waste recycling. JRC132067, EUR 31423 EN, doi:10.2760/0472 | section 3.4.4: continuous feeding of the viscous melt the first design challenge; of the reactor types only fluidised beds and screw kilns free of scale-up problems; section 3.2.2.1.4: PE film bales about 34 GJ/t | read for the Tier 1 entry; EU publication; facts only | D-001 |
 | SRC-10 | processes/polyethylene-1, polypropylene-1, chlor-alkali-1, asu-1, waste-incineration-1 (this library) | polymers per repeat unit (core#410); HDPE heat capacities and heat of fusion (polyethylene-1 scripts/balance.py, ASSUMED there); caustic soda 50 wt% (product NAOH); gaseous nitrogen (product GANP); the cut-off treatment of a waste input (waste-incineration-1 D-002) | library | D-002, D-003, D-006, D-011 |
-| SRC-11 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell, MIT) | ideal-gas formation enthalpies (Hfg) of H2, CH4, C2H4, C2H6, C3H6, C3H8, CO2, H2O; ideal-gas heat capacities (HeatCapacityGas); normal boiling points, heats of vaporisation at the boiling point and liquid heat capacities of n-hexadecane, n-triacontane, benzoic acid and chloroprene (surrogates of the lumps) | queried; single facts (library ADR 0037) | D-005, D-008, scripts/balance.py |
+| SRC-11 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell, MIT) | ideal-gas formation enthalpies (Hfg) of H2, CH4, C2H4, C2H6, C3H6, C3H8, CO2, H2O; ideal-gas heat capacities (HeatCapacityGas); normal boiling points, heats of vaporisation at the boiling point and liquid heat capacities of n-hexadecane, n-triacontane, benzoic acid and chloroprene (surrogates of the lumps); auto-ignition temperatures (`chemicals.safety.T_autoignition`, from IEC 60079-20-1 (2010) and NFPA 497 (2008)): n-decane 508 K, propylene 728 K (NFPA 733 K), propane 723 K, ethylene 713 K | queried; single facts (library ADR 0037) | D-005, D-008, D-010, scripts/balance.py |
+| SRC-12 | PubChem, n-hexadecane (CID 11006), Safety and Hazards, Autoignition Temperature | 202 degC (396 degF), from the Hazardous Substances Data Bank; 401 degF from CAMEO Chemicals (NTP 1992) | read (PubChem PUG View, 2026-12-03); public-domain US government data; facts only | D-010 |
 
 ## D-001 Route (2026-12-03)
 
@@ -184,7 +185,8 @@ n-triacontane (wax) as surrogates (SRC-11): 1054.9 and 1088.7 kW.
 - **Extruder** (X-102): melts the dry flakes to 573 K; its degassing zone under slight suction
   draws off the residual water and the HCl of **90 % of the PVC** (ASSUMED), which loses its HCl
   in its first decomposition step at these temperatures; the polyene left (PVCR) chars in the
-  kiln. Drive: the feed's enthalpy rise (polyethylene-1's HDPE heat capacities 2.3 and 2.6 kJ/(kg
+  kiln. The vent joins the pyrolysis gas in C-401: an air-ingress path into the fuel gas,
+  named in D-010 with its safeguards. Drive: the feed's enthalpy rise (polyethylene-1's HDPE heat capacities 2.3 and 2.6 kJ/(kg
   K) and heat of fusion 188.6 kJ/kg, ASSUMED there and applied to the whole dry feed) over a 93 %
   drive: 1235.2 kW. Sending the HCl to the scrubber before the kiln keeps it out of the
   condensers (D-010).
@@ -273,11 +275,33 @@ screw.
   purge before start-up and after a trip; a flare (not modelled) takes the gas at start-up,
   upsets and when export is not possible. Gas leaks at the seals, the condensers and the
   blower are fire and explosion sources (area classification at basic engineering).
-- **Wax and oil fires.** The wax at 573 K and the oil vapour leaving the kiln at 748 K are far
-  above their flash points; a leak forms a flammable mist or vapour and can ignite on the hot
-  surfaces of the kiln and the furnace. Heat-traced wax lines, the reflux pump and the hot condenser
-  need leak-tight design and fire protection; the oil tanks a nitrogen blanket and vapour
-  return. Benzoic acid and terephthalic fragments from PET sublime and plug cold lines and the
+- **Air ingress through the extruder's degassing vent into the fuel gas.** The degassing zone
+  runs under slight suction (D-006), and its vent (S6) joins the pyrolysis gas in the scrubber
+  C-401, whose clean gas fires the kiln burners and is exported. A vacuum vent on a melt
+  extruder draws air through the feed throat, a starved screw or a leaking vent seal, so air
+  could enter the fuel-gas system and form a flammable mixture with its hydrogen and C1-C3.
+  Concept-level answer (to be fixed at basic engineering): a nitrogen sweep at the vent port and
+  the feed throat so the vent carries nitrogen rather than air; an O2 analyser on the vent line
+  and one on the scrubber outlet (S25) with a trip that diverts the vent to the flare (or to its
+  own caustic scrubber and atmosphere) and isolates the fuel gas from the burners and the export
+  on high O2; flame arresters on the vent line. The alternative, a vent with its own scrubber
+  that never joins the fuel gas, removes the path and is the option to compare first. The
+  flowsheet keeps the joined route and models S6 without air (an ASSUMED leak-free, nitrogen-swept
+  vent).
+- **Wax and oil fires: above the auto-ignition temperature.** The wax at 573 K and the vapour
+  leaving the kiln at 748 K are not only above their flash points but above their auto-ignition
+  temperatures. Long-chain paraffins auto-ignite low: n-hexadecane, the oil's surrogate, at 202
+  degC (475 K; HSDB via PubChem CID 11006; 401 degF, 478 K, in CAMEO Chemicals; SRC-12), n-decane
+  at 508 K (IEC 60079-20-1 (2010) via `chemicals` 1.5.2, SRC-11). The 748 K vapour is above even propylene's 728 K
+  (IEC 60079-20-1 via `chemicals`; NFPA 497: 733 K) and propane's 723 K. **A leak from the kiln
+  outlet, the vapour line, the hot condenser, the wax drum, the reflux pump or the heat-traced wax
+  lines ignites on contact with air, without an ignition source**, so ignition-source control
+  (area classification) gives no protection there. The protection is leak-tight construction
+  (welded joints, few flanges, seal-less or double-sealed reflux pump), the kiln's slight
+  overpressure kept low and its nitrogen-purged seals, leak and fire detection, emergency
+  isolation and depressuring of the kiln to the flare, and passive and active fire protection
+  of the hot section (basic engineering). The oil tanks (313 K, below the oil's auto-ignition
+  temperature) take a nitrogen blanket and vapour return. Benzoic acid and terephthalic fragments from PET sublime and plug cold lines and the
   condenser, which can block the vapour path and pressurise the kiln: relief and plugging
   detection (differential pressure) at basic engineering.
 - **HCl from PVC.** HCl is toxic and, with water, highly corrosive: the extruder's vent line is
