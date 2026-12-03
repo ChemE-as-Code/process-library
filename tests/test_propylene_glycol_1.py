@@ -116,12 +116,20 @@ def test_specific_consumptions_as_stated(streams):
     assert streams["S2"]["flow"]["value"] / p == pytest.approx(0.270, abs=5e-4)
     assert streams["S19"]["flow"]["value"] / p == pytest.approx(0.100, abs=5e-4)
     steam = sum(_duty(streams, q) for q in ("Q1", "Q2", "Q4", "Q6", "Q9", "Q12")) / p
-    assert steam == pytest.approx(1.315, abs=5e-4)
+    assert steam == pytest.approx(1.241, abs=5e-4)
     cooling = sum(_duty(streams, q) for q in ("Q3", "Q5", "Q7", "Q8", "Q10", "Q11", "Q13", "Q14")) / p
-    assert cooling == pytest.approx(1.677, abs=5e-4)
+    assert cooling == pytest.approx(1.603, abs=5e-4)
     assert (_duty(streams, "P1") + _duty(streams, "P2")) / p == pytest.approx(0.0201, abs=5e-5)
     for text in (_text("process.yaml"), _text("README.md")):
-        assert "0.854 kg" in text and "1.315 kWh" in text
+        assert "0.854 kg" in text and "1.241 kWh" in text
+
+
+def test_evaporator_steam_on_the_steam_latent_heat(streams):
+    """D-005 (review of #679): steam = water evaporated / economy 3.2, at MP steam's condensing heat."""
+    kg7, kg9 = _kg(streams["S7"]), _kg(streams["S9"])
+    water = kg7["H2O"] - kg9["H2O"]
+    gross = water / 3.2 * 1946.4 / 3600.0
+    assert _duty(streams, "Q2") == pytest.approx(gross - 2904.6, abs=2.0)
 
 
 def test_lci_allocation_links_and_steam_gap():

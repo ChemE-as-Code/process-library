@@ -111,7 +111,7 @@ depends on the water ratio and r only. **r = 1.76 reproduces SRC-1 Comparative E
 |---|---|---|---|---|
 | SRC-1 Comp. Ex. 1, 250 degC | 16.1 | MPG/DPG 10.7 by weight | 10.7 | 1.76 |
 | SRC-4 (relayed), about 200 degC | about 15 | 0.1 t DPG per t MPG (MPG/DPG 10) | 10.0 | 1.76 |
-| SRC-8 (product), conditions not given | - | 20 % MPG, 1.5 % DPG (MPG/DPG 13.3) | 13.3 at about 20 mol/mol | - |
+| SRC-8 (product), conditions not given | about 16 (implied by the composition: 20 wt% MPG, 1.5 wt% DPG, the rest water, back-calculated to 16.2) | MPG/DPG 13.3 by weight | 10.8 | about 1.4 |
 | SRC-2 Example III, 125 degC, 82 % hydrolysed | 16.1 | 91.8/8.2 % of the oxide to MPG/DPG | 89.9/9.5 % (oxide basis, full conversion) | 1.4 |
 | SRC-2 Example II, 150 degC, 89 % hydrolysed | 12.9 | 87.3/12.7 % | 87.7/11.5 % | 1.8 |
 | SRC-2 Example I, 92 % hydrolysed | 9.7 | 88.5/11.5 % | 84.1/14.5 % | 1.2 |
@@ -120,7 +120,10 @@ depends on the water ratio and r only. **r = 1.76 reproduces SRC-1 Comparative E
 
 The values agree within the data's spread (pH, temperature and incomplete conversion differ
 between them; SRC-2 controls the pH and its examples fit r = 1.2 to 1.8, SRC-3 reports
-selectivity at only 5 mol/mol and fits r = 1.0). r = 1.76 lies
+selectivity at only 5 mol/mol and fits r = 1.0). Wikipedia's product composition (SRC-8)
+itself fixes the water ratio at about 16 mol/mol; there r = 1.76 gives MPG/DPG 10.8, not its
+13.3, which fits r of about 1.4, like SRC-2's Example III (corrected after the review of PR
+#679: the first version compared it at an assumed 20 mol/mol). r = 1.76 lies
 at the low end of SRC-5's laboratory ratios and matches the two sources nearest the design
 point (SRC-1, SRC-4). TPG: the model gives 0.0054 t TPG per t MPG against SRC-4's relayed 0.01;
 the TPG figure is the least certain.
@@ -163,10 +166,13 @@ emission exclusion (D-010).
   condenses on cooling water at 349 K (SRC-6).
 - **Steam economy 3.2 kg of water per kg of steam**, from SRC-6: a single stage takes 1.2 to
   1.4 t of steam per t of water (1/1.25 = 0.8 per effect), four effects 4 x 0.8 = 3.2, at the low
-  end of SRC-6's "three to six units of water" per unit of steam. The reactor effluent comes in
-  at 491 K, above the first effect's 439 K: its 2.90 MW of sensible heat flashes there and works
-  like steam in the first effect, so it is credited 1:1 against the steam (ASSUMED, the usual
-  treatment of a hot feed). Steam 3.80 MW.
+  end of SRC-6's "three to six units of water" per unit of steam. The economy is a mass ratio,
+  so the steam is 35.3 / 3.2 = 11.0 t/h, its heat the MP steam's condensing heat at 1500 kPa(a)
+  (1946 kJ/kg, SRC-9): 5.96 MW. The reactor effluent comes in at 491 K, above the first effect's
+  439 K: its 2.90 MW of sensible heat flashes there and works like steam in the first effect, so
+  it is credited 1:1 against the steam heat (ASSUMED, the usual treatment of a hot feed). Steam
+  3.06 MW. (Corrected after the review of PR #679: the first version took water's latent heat at
+  the effects' mean temperature, 2189 kJ/kg, for the steam's, 3.80 MW.)
 - **C-201, drying column** at 20 kPa(a) top (water condensing at 333 K on cooling water), reflux
   0.5 (ASSUMED), 99.7 % of the remaining water overhead with 0.3 % of the propylene glycol
   (ASSUMED); the bottoms (419 K) are dry glycols with 0.05 wt% water.
@@ -215,8 +221,8 @@ products' enthalpies) to 0.000 %.
 | stream | duty, kW | basis |
 |---|---|---|
 | Q1 | 2461.5 | E-101: the feed from 377 to 423.15 K, MP steam |
-| Q2 | 3802.1 | EV-201's steam: 35.3 t/h of water x 2189 kJ/kg / economy 3.2, less the effluent's 2.90 MW flash credit (D-005) |
-| Q3 | 9487.3 | EV-201's cooling water, from its energy balance (the last effect's condenser and the condensates' cooling) |
+| Q2 | 3058.8 | EV-201's steam: 35.3 t/h of water / economy 3.2 = 11.0 t/h of steam x 1946 kJ/kg (MP steam at 1500 kPa(a)), less the effluent's 2.90 MW flash credit (D-005) |
+| Q3 | 8744.0 | EV-201's cooling water, from its energy balance (the last effect's condenser and the condensates' cooling) |
 | Q4, Q5 | 2432.8, 1918.1 | C-201's reboiler and condenser, reflux 0.5 |
 | Q6, Q7 | 4207.4, 4394.6 | C-301's reboiler and condenser, reflux 1.0 |
 | Q8 | 642.1 | E-301: MPG from 395 to 313 K |
@@ -227,13 +233,13 @@ products' enthalpies) to 0.000 %.
 | P1 | 76.0 | pumps (V dP / 0.65): the reactor feed to 3.3 MPa(a), the condensate, refluxes, products, residue and bleed |
 | P2 | 125.0 | vacuum systems: 25 kW each for EV-201's last effect, C-201, C-301, C-302 and C-303, ASSUMED (no source read) |
 
-Per kg of MPG: **1.315 kWh of MP steam (4.74 GJ/t)**: feed heater 0.246, evaporator 0.380,
+Per kg of MPG: **1.241 kWh of MP steam (4.47 GJ/t)**: feed heater 0.246, evaporator 0.306,
 drying column 0.243, MPG column 0.421, DPG and TPG columns 0.025 kWh. **Water removal and feed
-heating together are two thirds of the steam (0.870 kWh/kg)**; the MPG column is the single
-largest user. 1.677 kWh/kg to cooling water, 0.0201 kWh/kg electricity.
+heating together are 64 % of the steam (0.795 kWh/kg)**; the MPG column is the single
+largest user. 1.603 kWh/kg to cooling water, 0.0201 kWh/kg electricity.
 
-The steam's sensitivity to the economy (SRC-6's range): at 3.0 the plant takes 4.90 GJ/t, at
-6.0 (seven effects or vapour recompression) 3.61 GJ/t. The feed heater's steam is in effect
+The steam's sensitivity to the economy (SRC-6's range): at 3.0 the plant takes 4.61 GJ/t, at
+6.0 (seven effects or vapour recompression) 3.47 GJ/t. The feed heater's steam is in effect
 recovered in the first effect through the flash; heating the feed with the effluent instead
 would move, not save, that heat in this model. Not modelled: heat losses, tracing, start-up,
 the vacuum systems' motive steam if ejectors are used, the evaporator's boiling-point rise
@@ -250,6 +256,13 @@ beyond the bubble points, MVR or TVR. See D-012 for the benchmark.
   conversion (D-004); the next stage needs an online propylene oxide analyser on R-101's outlet
   with a trip of the oxide feed, and the evaporator's and the vacuum systems' vents to a vent
   treatment, never to atmosphere.
+- **Catalysed polymerisation of propylene oxide.** In the oxide's storage and feed system the
+  oxide can polymerise exothermically when catalysed by alkalis, acids or metal halides such as
+  iron or aluminium chlorides (rust and corrosion products included); in a closed tank or line the
+  heat can run away to a pressure burst. Clean, dry, dedicated oxide equipment free of rust and of
+  caustic or acid traces, no back-flow of the base-containing or hot recycle water into the
+  oxide's line (a check valve and the mixing point at M101 only), and temperature monitoring of
+  the oxide tank are the next stage's safeguards.
 - **Loss of water: runaway and boiling in the reactor.** The water is the reactor's heat sink.
   With 15 mol/mol the adiabatic rise is 67 K (to 491 K, core's screen: MTSR 492.6 K); at
   10 mol/mol it is 95 K (to 518 K, where water alone boils at 3.6 MPa, above the reactor's
@@ -307,10 +320,11 @@ treatment. Open input: open prices of MPG, DPG and TPG.
   of SRC-2's Examples I to III (the MPG share of the hydrolysed oxide, 9.7 to 16.1 mol/mol, the
   unconverted oxide counted as recycled): 58.08/76.09 divided by the share. A laboratory batch,
   not a plant's consumption.
-- `pg-specific-steam`: 1315 kWh/t, `no_open_reference`. No open plant figure was found. SRC-4's
-  Aspen simulation gives 10 to 11 MMBtu of **natural gas** per ton (its two tables disagree, the
-  ton is not defined, the fuel is not steam), about 2.9 to 3.2 MWh per tonne if a metric ton; our
-  steam heat is about half of that. The difference is visible in the dataset (system_boundary
+- `pg-specific-steam`: 1241 kWh/t (4.47 GJ/t), `no_open_reference`. No open plant figure was
+  found. SRC-4's Aspen simulation gives 10 to 11 MMBtu of **natural gas** per ton (its two tables
+  disagree, the ton is not defined, the fuel is not steam): 10.6 to 11.6 GJ per metric ton, or
+  11.6 to 12.8 GJ/t if GREET's usual short ton, **2.4 to 2.9 times** this dataset's steam heat
+  (2.2 to 2.7 times before the evaporator's latent-heat correction of D-005). The difference is visible in the dataset (system_boundary
   .excluded and the flow's note): our model credits the reaction heat in the first effect,
   counts no losses, and uses a four-effect economy of 3.2; SRC-4's model has three flashes and no
   stated economy.

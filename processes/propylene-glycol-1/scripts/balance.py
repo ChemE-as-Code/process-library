@@ -25,9 +25,9 @@ capacity integrated (thermo's HeatCapacityLiquid); a vapour adds its heat of vap
 temperature (thermo's EnthalpyVaporization). Heats of mixing are left out.
 
 Evaporator (D-005, D-008): four effects, forward feed, from 700 to 40 kPa(a). Its steam is the
-water evaporated times the latent heat over the steam economy ECONOMY (kg of water per kg of
-steam), less the heat the reactor effluent brings above the first effect's boiling point (it
-flashes there and works like steam in the first effect). ECONOMY = 3.2: four effects at 0.8 kg
+water evaporated over the steam economy ECONOMY (kg of water per kg of steam, a mass ratio), times
+the MP steam's latent heat at its supply pressure, less the heat the reactor effluent brings above
+the first effect's boiling point (it flashes there and works like steam in the first effect). ECONOMY = 3.2: four effects at 0.8 kg
 per kg each, from the EU Food, Drink and Milk BREF (2019), section 2.3.2.2.4: a single-stage
 evaporator takes 1.2 to 1.4 t of steam per t of water (1/1.25 = 0.8 per effect), and one unit of
 steam in a multiple-effect plant removes three to six units of water. The cooling water closes
@@ -247,10 +247,10 @@ def main() -> None:
 
     # --- evaporator
     e_water = evap["H2O"] * mw["H2O"]  # kg/h
-    lam = chem("H2O").EnthalpyVaporization(sum(t_eff) / len(t_eff)) / mw["H2O"]  # kJ/kg
+    lam = chem("H2O").EnthalpyVaporization(STEAM_K) / mw["H2O"]  # kJ/kg: the MP steam's, condensing
     q_flash = h_liq(n7, t7) - h_liq(n7, t_eff[0])
-    q_ev = e_water * lam / ECONOMY / 3600.0 - q_flash
-    q_ev_range = [e_water * lam / e / 3600.0 - q_flash for e in ECONOMY_RANGE]
+    q_ev = e_water / ECONOMY * lam / 3600.0 - q_flash  # steam (kg/h) = water / economy
+    q_ev_range = [e_water / e * lam / 3600.0 - q_flash for e in ECONOMY_RANGE]
     q_ev_cw = q_ev + h_liq(n7, t7) - h_liq(n["S8"], t8) - h_liq(n["S9"], t9)
 
     # --- columns

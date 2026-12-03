@@ -31,9 +31,9 @@ cheme-as-code 1.13.0.
 |---|---|
 | propylene oxide | 0.854 kg (propylene-oxide-1) |
 | make-up water | 0.270 kg |
-| MP steam | 1.315 kWh (4.74 GJ/t; feed heater and water removal 0.870, MPG column 0.421) |
+| MP steam | 1.241 kWh (4.47 GJ/t; feed heater and water removal 0.795, MPG column 0.421) |
 | electricity | 0.020 kWh |
-| cooling water | 1.68 kWh removed |
+| cooling water | 1.60 kWh removed |
 | co-products | 0.100 kg DPG, 0.0054 kg TPG (mass allocation: MPG 90.5 %) |
 | wastes | 0.019 kg bleed to treatment, 0.28 g residue to incineration |
 
