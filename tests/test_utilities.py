@@ -22,6 +22,12 @@ import build_lci  # noqa: E402
 
 UTILITIES = sorted(p.parent.name for p in (KIT / "processes").glob("utility-*/process.yaml"))
 DATASETS = {pid: sorted((KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml")) for pid in UTILITIES}
+# Tier 2 utilities (concept-stage engineering projects) have the generated lca/dataset.yaml instead
+# of a hand-written Tier 1 dataset; their own tests are in tests/test_utility_chiller_air.py
+TIER2 = sorted(pid for pid in UTILITIES if (KIT / "processes" / pid / "plant.yaml").is_file())
+TIER1 = [pid for pid in UTILITIES if pid not in TIER2]
+for _pid in TIER2:
+    DATASETS[_pid] = [KIT / "processes" / _pid / "lca" / "dataset.yaml"]
 DB = "cheme-as-code-atlas-0.1.0"
 WATER_RESOURCE = "831f249e-53f2-49cf-a93c-7cee105f048e"
 # kg exchanges deliberately outside the element balance (generation.balance.outside): the reference
@@ -54,7 +60,7 @@ def test_the_utility_family_is_there() -> None:
     assert all(len(files) == 1 for files in DATASETS.values()), DATASETS
 
 
-@pytest.mark.parametrize("pid", UTILITIES)
+@pytest.mark.parametrize("pid", TIER1)
 def test_every_parameter_has_a_source_and_every_assumption_a_todo(pid: str) -> None:
     for parameter in _load(pid)["parameters"]:
         assert parameter["source"], parameter
@@ -62,7 +68,7 @@ def test_every_parameter_has_a_source_and_every_assumption_a_todo(pid: str) -> N
             assert "TODO" in parameter["source"], parameter
 
 
-@pytest.mark.parametrize("pid", UTILITIES)
+@pytest.mark.parametrize("pid", TIER1)
 def test_the_dataset_loads_in_core_and_its_tier_checks_pass(pid: str) -> None:
     schemas = pytest.importorskip("chemeascode.domains.assessment.lca.schemas")
     estimate = pytest.importorskip("chemeascode.domains.assessment.lca.estimate")
@@ -141,25 +147,6 @@ def test_flare_stoichiometry() -> None:
     a, p = _amounts(_load("utility-flare")), _params(_load("utility-flare"))
     assert a["emission:CH4"] == pytest.approx(a["feed:gas"] * (1 - p["eta"]))
     assert a["emission:CO2"] == pytest.approx(a["feed:gas"] * p["eta"] * 44.009 / 16.043)
-
-
-def test_chiller_first_law_and_cop() -> None:
-    data = _load("utility-chiller")
-    a, p = _amounts(data), _params(data)
-    assert a["output:heat-rejected"] == pytest.approx(a["product:cold"] + a["feed:electricity"])
-    carnot = (p["t_evap"] + 273.15) / (p["t_cond"] - p["t_evap"])
-    assert a["product:cold"] / a["feed:electricity"] == pytest.approx(p["carnot_fraction"] * carnot)
-    assert "generation" not in data  # no material flow: no element balance, so no Tier 1 block
-    assert any("refrigerant" in x for x in data["system_boundary"]["excluded"])
-
-
-def test_instrument_air_moisture_balance_and_isothermal_work() -> None:
-    data = _load("utility-instrument-air")
-    a, p = _amounts(data), _params(data)
-    assert a["feed:moisture"] == pytest.approx(a["output:condensate"] + a["emission:H2O"])
-    compressed = a["product:instrument-air"] / (1 - p["purge"])
-    work = compressed * (1 / p["M_air"] + p["w1"] / p["M_H2O"]) * p["R"] * p["t1"] * math.log(p["p2"] / p["p1"]) / p["eta_iso"] / 3600
-    assert a["feed:electricity"] == pytest.approx(work)
 
 
 # --- the export --------------------------------------------------------------------------------
@@ -241,9 +228,9 @@ def test_utilities_link_one_another_inside_the_atlas_and_asu_1_stays_on_its_prox
     links = {
         ("utility-steam-ng-boiler:steam-mp-11bara-natural-gas-boiler:product:steam", "output:blowdown"): wwtp,
         ("utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected", "output:blowdown"): wwtp,
-        ("utility-chiller:chiller-chilled-water-6c:product:cold", "output:heat-rejected"): tower,
-        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "output:heat-rejected"): tower,
-        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "output:condensate"): wwtp,
+        ("utility-chiller:chiller-chilled-water-6c:product:cold", "product:heat-rejected"): tower,
+        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "product:heat-rejected"): tower,
+        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "product:condensate"): wwtp,
     }
     for (code, key), name in links.items():
         exchange = _exchange(acts[code], key)
