@@ -1,0 +1,191 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg instrument-air",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:8ec9c3425c816d28cbf2c87e4245cf5102055ab16425dafe975272a53755d2a7",
+    "process/materials.yaml": "sha256:2fa2c9030747a22c60f3718c2dad6ef4dbe7935a6521dcf71eb6b3f00c7265b7",
+    "process/flowsheet.yaml": "sha256:67de242f71067caca7ff87b0ca21f7f564c8ce1ca2fcbaf27c294dd280b208ed",
+    "lca/lca.yaml": "sha256:3013274f6bda4a6942eaef5e53696380a15d20828531c16f84cf1e55c04de22e",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:ccff3ee8cd0d6cac1075ccd03f348324411d34934ca1abc2e278327ebe816cc3",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.13"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 5,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:AIR": "none",
+      "feed:electricity": "gap",
+      "product:instrument-air": "none",
+      "product:condensate": "gap",
+      "product:PURGE": "none",
+      "product:heat-rejected": "gap",
+      "product:AMBIENT": "none",
+      "emission:AR": "none",
+      "emission:CO2": "none",
+      "emission:H2O": "none",
+      "emission:N2": "none",
+      "emission:O2": "none",
+      "consumable:desiccant": "gap",
+      "disposal:consumable.desiccant": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.8,
+    "C": 4.0,
+    "dqr_pef": 2.7,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 5
+  },
+  "balance": {
+    "dataset": "instrument-air-8bara-dried",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:desiccant (no composition), disposal:consumable.desiccant (no composition)",
+      "carbon balance not assessable: no composition for consumable:desiccant (no composition), disposal:consumable.desiccant (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 1533.771875,
+      "out": 1533.768335,
+      "residual": 0.00354,
+      "relative": 2e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "Ar": {
+        "in": 19.5826746,
+        "out": 19.582652972,
+        "residual": 2.1628e-05,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "C": {
+        "in": 0.26413361,
+        "out": 0.264133235,
+        "residual": 3.74e-07,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 1.492680551,
+        "out": 1.492680599,
+        "residual": -4.8e-08,
+        "relative": -0.0,
+        "closed": true
+      },
+      "N": {
+        "in": 1148.067404419,
+        "out": 1148.064680507,
+        "residual": 0.002723912,
+        "relative": 2e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 364.343106821,
+        "out": 364.342312687,
+        "residual": 0.000794134,
+        "relative": 2e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:desiccant": "no composition",
+      "disposal:consumable.desiccant": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.26413361,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 0.224513313,
+        "emissions": 0.039619923
+      },
+      "declared_outputs": {},
+      "in": 0.26413361,
+      "out": 0.264133235,
+      "residual": 3.74e-07,
+      "relative": 1e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 152.121,
+        "heat rejected": 142.054
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [
+        "product:AMBIENT"
+      ],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:electricity": "energy: in the energy closure",
+      "product:AMBIENT": "energy: in the energy closure",
+      "product:PURGE": "counted by its emission:* or resource:* exchanges",
+      "product:heat-rejected": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:filter-elements": {
+        "direction": "input",
+        "amount": 0.001875,
+        "unit": "kg"
+      }
+    }
+  }
+}

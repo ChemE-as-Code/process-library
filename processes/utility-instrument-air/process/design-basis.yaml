@@ -1,0 +1,35 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Dry instrument air at 8 bar(a), a library utility (process-library#45). Values marked ASSUMED are
+# engineering choices of this concept study, not client or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: dry instrument air at the battery limit to the site's header
+  instrument_air_Nm3_per_h: 1000    # ASSUMED (D-002): DIN 1343 (0 degC, 1.01325 bar), 1292.4 kg/h
+  operating_hours_per_year: 8000    # ASSUMED (D-002)
+feeds:
+  - name: Ambient air
+    terminal: AIR
+    source_of_values: "ASSUMED (D-002): 20 degC, 60 % RH, 1.01325 bar (the Tier 1 dataset's ambient state); dry air as the registry's air"
+    conditions: {temperature_K: 293.15, pressure_kPa_a: 101.325}
+products:
+  - name: Instrument air
+    terminal: instrument-air
+    purity: "-40 degC pressure dew point (SRC-1: the rating of desiccant dryers), oil-free (oil-free compressor), particulate afterfilter"
+    delivery: {temperature_K: 303.15, pressure_kPa_a: 800, battery_limit: site instrument-air header}
+  - name: Condensate
+    terminal: condensate
+    note: "aftercooler and prefilter drains, oil-free, to the site's wastewater treatment (D-004)"
+  - name: Dryer purge
+    terminal: PURGE
+    note: "15 % of the dryer's inlet air with the moisture, to the atmosphere through a silencer (D-005)"
+utilities:
+  - {name: Electricity, note: "152.1 kW, the compressor drive (D-003)"}
+  - {name: Cooling water, note: "25/35 degC from utility-cooling-tower: 142.1 kW (D-004)"}
+site:
+  location: generic (not chosen); ambient 20 degC and 60 % RH, a cooling-water system at 25/35 degC
+assumptions:
+  - "Compressor specific power 19.5 kW/100 cfm at 100 psig, the middle of the DOE sourcebook's 17-22 kW/100 cfm for lubricant-free rotary screws (SRC-1), carried to 8.5 bar(a) at the same isothermal efficiency (D-003): ASSUMED."
+  - "Heatless dryer purge 15 % of its inlet air, inside SRC-1's 10-18 % (D-005): ASSUMED."
+  - "Aftercooler outlet 30 degC, 0.5 bar from the compressor discharge to the header (D-004, D-005): ASSUMED."
+  - "Motor efficiency 92 % (SRC-1's footnote), its losses to the room air (D-004)."
+  - "Design (full) load all year: part-load operation is not modelled (L-6)."
