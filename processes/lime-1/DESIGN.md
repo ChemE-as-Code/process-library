@@ -258,6 +258,11 @@ lca --check` is current; lactic-acid-1's dataset was already stale on main (equi
 basic-engineering change, #568) and is rewritten, without a lime-related change. iron-steel-1 and
 waste-incineration-1 are manifest-only (no folder LCA to check).
 
+Amended 2026-12-03 (process-library#659): iron-steel-1 is now a Tier 2 engineering entry. Its
+quicklime key is `feed:LIME` (was `feed:lime`), still linked kg for kg on `product:quicklime`, and
+its flowsheet charges lime-1's quicklime composition (its stream S27), so the bases match; its
+`cheme assess lca --check` is current.
+
 ## Method and dependency table
 
 | quantity | method | depends on |
