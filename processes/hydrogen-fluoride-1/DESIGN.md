@@ -262,5 +262,5 @@ outside the boundary (D-011).
 - A vapour-liquid model for HF-H2O and the low boilers, to replace the splits (L-2), and with it
   the HF association heat in Q4 and the absorption and dilution heats of T201 (D-009).
 - Kiln residence time and wall heat flux against the zone temperatures of SRC-2 (L-1).
-- A fluorspar producer for the LCI, and the downstream aluminium fluoride entry that would let
-  aluminium-1 close its fluorine balance.
+- A fluorspar producer for the LCI, and the downstream aluminium fluoride entry that would link
+  aluminium-1's AlF3 feed (aluminium-1 closes its fluorine balance in its flowsheet since #658).

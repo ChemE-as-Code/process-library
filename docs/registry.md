@@ -197,7 +197,7 @@ by-products (`blast-furnace-slag`, `steelmaking-slag`, `coal-tar`) and the `preb
 mixtures without a composition and without an `lhv`, and so is `cement-clinker`. Their datasets keep them outside the element
 balance or use a model of their own with its sources (the clinker in cement-clinker-1, carried
 in its flowsheet as the four Bogue phases with free lime and the minor constituents; the anode in
-aluminium-1).
+aluminium-1, carried in its flowsheet as carbon with 2.01 wt% sulfur).
 
 The energy, carbon and waste entries follow the same rule. e-fuels-1 brought
 `fischer-tropsch-fuel`, plastic-pyrolysis-1 brought `mixed-polyolefin-waste`,
