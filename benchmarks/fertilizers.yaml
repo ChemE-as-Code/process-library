@@ -30,10 +30,13 @@
 # - The rock per t P2O5 is the only check of a feed that does not share its number with the
 #   dataset (the dataset's rock grade is from the BREF's Table 5.2, the booklet's from its plant).
 #
-# ammonium-sulfate-1:
+# ammonium-sulfate-1 (the Tier 2 dataset generated from its flowsheet, #613):
 # The dust reference is a US emission limit, not plant data: any compliant dryer is inside it. The
-# dataset's dust factor (AP-42 Table 8.4-1) comes from a 1990 compliance test against this limit, so
-# the two are separate documents but not independent measurements of one plant population.
+# dataset's dust factor (AP-42 Table 8.4-1, fluidized-bed dryer with wet scrubber, from one 1978/79
+# source test) is a separate document but not an independent measurement of one plant population.
+# The ammonia and acid KPIs are UNIDO's stoichiometric requirements: a formula and transcription
+# check, independent of the dataset's losses only in that the dataset does not take the numbers
+# from it. Electricity and steam keep no_open_reference; their values now come from the flowsheet.
 #
 # potassium-chloride-1:
 # The ore per t is the one figure of the Brazil Potash S-K 1300 summary (2024) that the dataset does
@@ -197,20 +200,53 @@ kpis:
           locator: "Section 60.422, Standards for particulate matter"
           kind: government
           accessed: "2026-11-05"
+  as-specific-ammonia:
+    title: Ammonia per t of ammonium sulfate
+    unit: t/t
+    references:
+      - id: unido-as-ammonia-stoichiometric
+        range: [0.2578, 0.2578]
+        basis: unallocated
+        note: >-
+          The stoichiometric requirement per t of product, recorded as a zero-width range and not
+          widened. It is stoichiometry, not plant data: it checks that a dataset applies
+          2 NH3 + H2SO4 -> (NH4)2SO4, not its losses.
+        conditions: {technology: "any route that neutralises sulfuric acid with ammonia", product: pure ammonium sulfate}
+        source: &unido-as-t1
+          citation: "UNIDO, fertilizer manual chapter VIII, Ammonium Salts, Nitric Acid, and Nitrates (UNIDO Open Archive document 19836, undated, literature to 1992)"
+          url: https://downloads.unido.org/ot/48/19/4819811/15001-20000_19836.pdf
+          locator: "Table 1, Properties of pure ammonium sulfate: stoichiometric requirements, tons per ton of product"
+          kind: other
+          accessed: "2026-12-03"
+  as-specific-sulfuric-acid:
+    title: Sulfuric acid (as 100 % H2SO4) per t of ammonium sulfate
+    unit: t/t
+    references:
+      - id: unido-as-sulfuric-acid-stoichiometric
+        range: [0.7422, 0.7422]
+        basis: unallocated
+        note: >-
+          The stoichiometric requirement per t of product, recorded as a zero-width range and not
+          widened; stoichiometry, not plant data (see as-specific-ammonia).
+        conditions: {technology: "any route that neutralises sulfuric acid with ammonia", product: pure ammonium sulfate}
+        source: *unido-as-t1
   as-specific-electricity:
     title: Electricity per t of ammonium sulfate
     unit: kWh/t
     no_open_reference: >-
-      No open source with an electricity figure for ammonium sulfate found (2026-11-05). Read: US EPA
-      AP-42 section 8.4 and its background report (emissions only), the 1980 NSPS (control equipment
-      energy only as a share of plant energy, no plant figure), the GEA Messo PT brochure (2010; pump power
-      only as a ratio between crystallizer types), the UNIDO fertilizer manual chapter VIII (no utility
-      figures), the LVIC-AAF BREF 2007 (no ammonium sulfate chapter). Not readable: Crystallization of
-      Ammonium Sulphate, State of the Art and New Developments (ResearchGate, HTTP 403); CRU/BC Insight
-      articles (paywalled). A web search (2026-11-05) found only university plant-design theses that
-      state an installed electrical load in kVA. That is not consumption, so they were not used. The
-      dataset's value is an ASSUMED analogue, the midpoint of the solid AN range of LVIC-AAF BREF Table 9.3
-      (25 to 60 kWh/t), not a check.
+      No open source with an electricity figure for ammonium sulfate found (2026-11-05, again
+      2026-12-03). Read: US EPA AP-42 section 8.4 and its background report (emissions only), the 1980
+      NSPS (control equipment energy only as a share of plant energy, no plant figure), the GEA Messo PT
+      brochure (2010; pump power only as a ratio between crystallizer types), the UNIDO fertilizer manual
+      chapter VIII (no utility figures), the LVIC-AAF BREF 2007 (no ammonium sulfate chapter; searched
+      for ammonium sulphate on 2026-12-03: it appears only as a gypsum outlet, a plate-bank-cooler
+      application and an additive to urea and AN). Not readable: Crystallization of Ammonium Sulphate,
+      State of the Art and New Developments (ResearchGate, HTTP 403); CRU/BC Insight articles
+      (paywalled). A web search (2026-11-05) found only university plant-design theses that state an
+      installed electrical load in kVA. That is not consumption, so they were not used. The Tier 2
+      dataset's value (about 28 kWh/t) is computed from the flowsheet's pumps, centrifuge and fans with
+      ASSUMED efficiencies and pressure drops (ammonium-sulfate-1 DESIGN.md D-008); the solid AN range
+      of LVIC-AAF BREF Table 9.3 (25 to 60 kWh/t) is another salt plant, not a reference.
   kcl-specific-ore:
     title: Sylvinite ore per kg of potassium chloride product
     unit: kg/kg
@@ -245,12 +281,13 @@ kpis:
     title: Steam, as heat delivered, per t of ammonium sulfate
     unit: kWh/t
     no_open_reference: >-
-      No open figure for the heat of an ammonium sulfate plant found (2026-11-05), in the sources listed
-      under as-specific-electricity. GEA (2010, PDF p. 4) and UNIDO chapter VIII state qualitatively that
-      a reaction crystallizer with concentrated reactants needs no external heat for evaporation; the
-      dataset's value is the dryer only, our estimate with an ASSUMED efficiency. An evaporative (by-product)
-      crystallizer is heated with steam and its energy is the main running cost (GEA 2010, PDF p. 6), so a
-      figure for that route would not apply here.
+      No open figure for the heat of an ammonium sulfate plant found (2026-11-05, again 2026-12-03), in
+      the sources listed under as-specific-electricity. GEA (2010, PDF p. 4) and UNIDO chapter VIII state
+      qualitatively that a reaction crystallizer with concentrated reactants needs no external heat for
+      evaporation; the Tier 2 dataset's value is the fluid-bed dryer only, core's dryer model with an
+      ASSUMED efficiency (ammonium-sulfate-1 DESIGN.md D-006). An evaporative (by-product) crystallizer is
+      heated with steam and its energy is the main running cost (GEA 2010, PDF p. 6), so a figure for that
+      route would not apply here.
 
 datasets:
   - process: ammonium-nitrate-1
@@ -301,12 +338,22 @@ datasets:
         reference: efma-2000-npk-np-rock
         out_of_range_reason: "2.98 t/t against about 3.5: the dataset's model rock is the Khouribga rock of BREF Table 5.2 (33.6 % P2O5 as modelled, 33.4 % in the analysis, which would give 2.99 t/t), while the source's plant takes a leaner rock (about 28.6 % P2O5). The rock grade differs, not the stoichiometry (dataset parameter M_R)."
   - process: ammonium-sulfate-1
-    dataset: ammonium-sulfate-neutralisation
-    conditions: {technology: "synthetic, saturator-crystallizer with rotary dryer and wet scrubber", basis: conceptual inventory}
+    dataset: ammonium-sulfate-by-direct-neutralisation-of-ammonia-with-sulfuric-acid-in-a-vacuum-saturator-crystallizer-150-kt-a
+    conditions: {technology: "synthetic: vacuum saturator-crystallizer at 343 K on the heat of neutralisation, pusher centrifuge, steam-heated fluid-bed dryer and cooler with a venturi scrubber, acid vent scrubber; 150 kt/a", feed: "liquid ammonia and 98.5 wt% sulfuric acid", product: "crystalline ammonium sulfate, 99.88 wt% (NH4)2SO4", basis: "concept balance solved by core; dust factors of AP-42, solubility and heats of UNIDO and CRC (DESIGN.md D-003 to D-008)", year: 2026}
     kpis:
-      as-dryer-dust: {expression: emission:PM / product:ammonium-sulfate, per: product:ammonium-sulfate, reference: us-nsps-1980-as-dryer}
-      as-specific-electricity: {expression: feed:electricity / product:ammonium-sulfate, per: product:ammonium-sulfate}
-      as-specific-steam-heat: {expression: feed:steam / product:ammonium-sulfate, per: product:ammonium-sulfate}
+      as-specific-ammonia:
+        expression: feed:NHF / ( product:PROD * 0.9988 )
+        per: product:PROD
+        reference: unido-as-ammonia-stoichiometric
+        out_of_range_reason: "The dataset's 0.25783 t per t of (NH4)2SO4 contained (the product is 99.88 wt%) is the stoichiometric 0.25777 t/t plus about 0.05 kg/t of losses the flowsheet carries: the ammonia to air (0.5 g/t), in the surplus condensate (11 g/t) and in the dust that leaves (0.14 kg/t of salt, 36 g/t of ammonia), and the rounding of the product's purity; UNIDO's 0.2578 is the same stoichiometry rounded to four places (DESIGN.md D-003)."
+      as-specific-sulfuric-acid:
+        expression: feed:ACF * 0.985 / ( product:PROD * 0.9988 )
+        per: product:PROD
+        reference: unido-as-sulfuric-acid-stoichiometric
+        out_of_range_reason: "The dataset's 0.74237 t of H2SO4 per t of (NH4)2SO4 contained is the stoichiometric 0.74223 t/t plus about 0.14 kg/t: the acid in the dust that leaves (0.10 kg/t) and the rounding of the product's purity; UNIDO's 0.7422 is the same stoichiometry rounded (DESIGN.md D-003)."
+      as-dryer-dust: {expression: emission:AS_s / product:PROD, per: product:PROD, reference: us-nsps-1980-as-dryer}
+      as-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
+      as-specific-steam-heat: {expression: feed:LPS / product:PROD, per: product:PROD}
   - process: potassium-chloride-1
     dataset: potassium-chloride-by-hot-leaching-of-sylvinite-and-vacuum-cooling-crystallisation-150-t-h
     conditions: {technology: "hot leaching of crushed sylvinite (27.3 wt% KCl) at 363 K, seven-stage vacuum cooling crystallisation to 318 K, centrifuge, gas-fired dryer, mother liquor reheated by the stages' vapour and LP steam", basis: "concept balance, the Brazil Potash summary's grade and recovery, ASSUMED brine KCl, crystallizer yield and electricity (DESIGN.md D-003 to D-008)"}
