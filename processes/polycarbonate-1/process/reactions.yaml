@@ -1,0 +1,88 @@
+# Reactions of polycarbonate-1 (DESIGN.md D-004 to D-006). Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`). Model basis: conversion specifications, not kinetics (L-1).
+#
+# Interfacial phosgenation: bisphenol A dissolved in caustic soda as its disodium salt reacts at the
+# interface with phosgene dissolved in dichloromethane to chloroformate-ended oligomers, which a
+# tertiary amine catalyst couples to the polymer; phenol ends the chains as phenyl carbonate; the
+# excess phosgene and the remaining chloroformate ends are hydrolysed by the caustic to carbonate
+# and chloride (US 6 613 868 B2, US 8 106 144 B2, PBL/TNO MIDDEN report 2021). The polymer is
+# written per repeat unit with one end pseudo-component per chain (materials.yaml): the overall
+# stoichiometry of each step is what the bookkeeping needs, not the mechanism. Each conversion is
+# the fraction of its key component's inlet flow, all applied at once (core's conversion step);
+# every reactor step states its own conversions in flowsheet.yaml (D-005).
+#
+# Heats of reaction at 298.15 K, negative = exothermic, kJ/kmol of extent, on the condensed basis
+# the steps work on:
+# - no open value of the heat of the interfacial polycarbonate reaction was read (US 4 722 995 A
+#   states only that it is lower than that of phosgene hydrolysis). The repeat unit's formation
+#   enthalpy is taken as that of bisphenol A plus diphenyl carbonate less two phenol, i.e. the
+#   transesterification BPA + DPC -> unit + 2 phenol taken as thermoneutral, ASSUMED, as pet-1 takes
+#   its transesterification. Solids from chemicals 1.5.2: bisphenol A -368.6 (CRC), diphenyl
+#   carbonate -401.4 (WEBBOOK), phenol -165.1 (CRC) kJ/mol;
+# - phosgene as the liquid: the gas's -219.03 kJ/mol (chemicals 1.5.2, ATCT_G) less its heat of
+#   vaporization at 298.15 K, 23.77 kJ/mol (thermo 0.6.1, VDI_PPDS): -242.80 kJ/mol;
+# - aqueous species at infinite dilution, NBS tables (Wagman et al. 1982, as kraft-pulp-1 and
+#   sodium-nitrite-1 take them): NaOH(aq) -470.11, NaCl(aq) -407.27, Na2CO3(aq) -1157.38,
+#   NaHCO3(aq) -932.11, HCl(aq) -167.16 kJ/mol; water(l) -285.825 (chemicals 1.5.2, ATCT_L);
+#   CO2(g) -393.474 (ATCT_G). Wikipedia's table gives NaOH(aq) -469.15 and NaCl(aq) -407.27.
+# - bisphenol A and phenol are written as the solids and the caustic as NaOH(aq), so the heat of
+#   dissolving bisphenol A in the caustic (its neutralisation to the bisphenolate) is counted in the
+#   reaction steps, not in the dissolver (D-004). Heats of dilution and of mixing with the solvent
+#   are not counted (L-2).
+# The phosgene hydrolysis so comes out at -420.3 kJ/mol of liquid phosgene, -444 kJ/mol of gas,
+# close to the "about -104 kcal/mole" (-435 kJ/mol) US 4 722 995 A gives.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ------------------------------------------------- phosgenation and polycondensation (D-005)
+  - id: PCU
+    title: Bisphenol A phosgenated and condensed to a carbonate repeat unit
+    equation: C15H16O2 + COCl2 + 2 NaOH -> C16H14O3 (unit) + 2 NaCl + 2 H2O
+    stoichiometry: {BPA: -1, COCL2: -1, NAOH: -2, PCU: 1, NACL: 2, H2O: 2}
+    phase: liquid
+    catalyst: "triethylamine, 0.5 mol% of the bisphenol A (US 5 043 203 A, example 1; ASSUMED), a consumable outside the material balance (D-005)"
+    conversion: {key: BPA, value: 0.99995, provenance: assumed, source: "D-005: R101; the bisphenol A left in the brine, about 7 ppm, inside US 6 613 868 B2's 10 to 20 ppm of bisphenol A and phenol in the untreated wastewater (examples 1 to 3)"}
+    heat_of_reaction: {value: -274370, temperature: 298.15, provenance: assumed, source: "formation enthalpies (header): unit = BPA(s) + DPC(s) - 2 phenol(s) (ASSUMED thermoneutral transesterification), phosgene(l), NaOH(aq), NaCl(aq), water(l)"}
+  - id: PCE
+    title: Two phenol phosgenated to the two phenyl carbonate ends of a chain
+    equation: 2 C6H6O + COCl2 + 2 NaOH -> C13H10O3 (chain ends) + 2 NaCl + 2 H2O
+    stoichiometry: {PHOH: -2, COCL2: -1, NAOH: -2, PCE: 1, NACL: 2, H2O: 2}
+    phase: liquid
+    conversion: {key: PHOH, value: 0.96991, provenance: assumed, source: "D-005: R101; with PHOE 99.7 % of the phenol built in as chain ends (ASSUMED), the rest to the brine; the split between PCE and PHOE set for 80 ppm phenolic OH in the pellets"}
+    heat_of_reaction: {value: -274370, temperature: 298.15, provenance: assumed, source: "as PCU (header): the chain ends' formula is that of diphenyl carbonate, -401.4 kJ/mol"}
+  - id: PHOE
+    title: Phenol built in as the phenyl carbonate end of a chain whose other end stays a phenolic hydroxyl
+    equation: C6H6O -> C6H6O (chain ends)
+    stoichiometry: {PHOH: -1, PHOE: 1}
+    phase: liquid
+    conversion: {key: PHOH, value: 0.02709, provenance: assumed, source: "D-005: R101; set for 80 ppm phenolic OH (4.7 mmol/kg) in the pellets, inside US 6 613 868 B2's 70 to 85 ppm (examples 1 to 3; US 8 106 144 B2 example 1a: 85 ppm)"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "a pseudo-reaction of the bookkeeping: the carbonate bond to the phenyl end is counted in PCU (header)"}
+  - id: HYD
+    title: Excess phosgene and the remaining chloroformate ends hydrolysed by the caustic
+    equation: COCl2 + 4 NaOH -> Na2CO3 + 2 NaCl + 2 H2O
+    stoichiometry: {COCL2: -1, NAOH: -4, NA2CO3: 1, NACL: 2, H2O: 2}
+    phase: liquid
+    conversion: {key: COCL2, value: 1.0, provenance: assumed, source: "D-005: R102; no phosgene left in the polymer solution after the catalysed residence time (US 8 106 144 B2: 3 to 30 min with the catalyst; ASSUMED complete)"}
+    heat_of_reaction: {value: -420330, temperature: 298.15, provenance: calculated, source: "formation enthalpies (header): Na2CO3(aq) + 2 NaCl(aq) + 2 water(l) - phosgene(l) - 4 NaOH(aq); US 4 722 995 A: about -104 kcal/mol (-435 kJ/mol) for the gas"}
+  # ------------------------------------------------- acid wash and brine neutralisation (D-006)
+  - id: NEU1
+    title: Entrained caustic neutralised by hydrochloric acid
+    equation: NaOH + HCl -> NaCl + H2O
+    stoichiometry: {NAOH: -1, HCL: -1, NACL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: NAOH, value: 1.0, provenance: assumed, source: "D-006: complete neutralisation of the caustic the acid meets (R201: the entrained brine in excess acid; R401: the brine's free caustic)"}
+    heat_of_reaction: {value: -55825, temperature: 298.15, provenance: calculated, source: "formation enthalpies (header): NaCl(aq) + water(l) - NaOH(aq) - HCl(aq)"}
+  - id: NEU2
+    title: Entrained carbonate decomposed by excess hydrochloric acid
+    equation: Na2CO3 + 2 HCl -> 2 NaCl + CO2 + H2O
+    stoichiometry: {NA2CO3: -1, HCL: -2, NACL: 2, CO2: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: NA2CO3, value: 1.0, provenance: assumed, source: "D-006: R201, the entrained carbonate in the acid wash's excess acid (US 8 106 144 B2: 0.5 to 1.0 wt% HCl in the wash liquid)"}
+    heat_of_reaction: {value: -2139, temperature: 298.15, provenance: calculated, source: "formation enthalpies (header): 2 NaCl(aq) + CO2(g) + water(l) - Na2CO3(aq) - 2 HCl(aq)"}
+  - id: NEU3
+    title: Acid wash water's remaining acid taken up by the brine's carbonate (to hydrogen carbonate)
+    equation: Na2CO3 + HCl -> NaHCO3 + NaCl
+    stoichiometry: {NA2CO3: -1, HCL: -1, NAHCO3: 1, NACL: 1}
+    phase: liquid
+    conversion: {key: HCL, value: 0.60, provenance: assumed, source: "D-006: R401; the acid left after NEU1 meets a tenfold excess of carbonate, which buffers it to hydrogen carbonate without CO2 (ASSUMED); NEU1 and NEU3 act on R401's inlet at once, so this fraction of the inlet acid is set by hand to what NEU1 leaves, less about 1 % (scripts/balance.py prints the acid left)"}
+    heat_of_reaction: {value: -14840, temperature: 298.15, provenance: calculated, source: "formation enthalpies (header): NaHCO3(aq) + NaCl(aq) - Na2CO3(aq) - HCl(aq)"}

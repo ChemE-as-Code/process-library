@@ -1,0 +1,16 @@
+# propylene-glycol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the propylene oxide to propylene-oxide-1 (HPPO), the MP steam counted as heat
+# delivered (kWh) and the make-up water to deionised water. Electricity, cooling water and the
+# bleed are linked by the shared lci/mappings.yaml. The residue to incineration stays a reported
+# gap (DESIGN.md D-010). The DPG and TPG are co-products of the mass allocation (D-011), never
+# outputs linked to a supply (ADR 0042).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:POF": {dataset: {path: processes/propylene-oxide-1/lca/dataset.yaml, product: "product:POP"}, source: "the Atlas producer propylene-oxide-1, propylene oxide by the HPPO route, 99.99 wt%, kg for kg; its traces of methanol and water are left out of this flowsheet (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised make-up water by mass: the shared entry is water, deionised (D-003)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the feed heater, the evaporator and the reboilers (Q1, Q2, Q4, Q6, Q9, Q12), counted as heat delivered (kWh), D-008"}

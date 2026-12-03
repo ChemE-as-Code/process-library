@@ -1,5 +1,7 @@
-# Benchmarks of oxygenated intermediates: purified terephthalic acid, adipic acid and propylene
-# oxide (HPPO), and vinyl acetate (vinyl-acetate-1: the ethylene KPI is bound to the reactor
+# Benchmarks of oxygenated intermediates: purified terephthalic acid, adipic acid, propylene
+# oxide (HPPO) and propylene glycol (propylene-glycol-1: the propylene oxide KPI is bound to our
+# reading of US 2,623,909 A's examples, independent of the EP 2 108 639 A1 example the dataset's
+# glycol split is fitted to; steam and electricity have no open reference), and vinyl acetate (vinyl-acetate-1: the ethylene KPI is bound to the reactor
 # selectivity of the patent the dataset takes its own selectivity from, so it tests the plant's
 # losses beside the reactor, not new data; the acetic acid KPI has no open reference), and MTBE
 # (mtbe-1: the isobutene KPI is bound to the industrial and Nijhuis et al.'s conversions that
@@ -313,6 +315,39 @@ kpis:
           locator: Table 1, p. 15, and Table 13, p. 51
           kind: iea
           accessed: "2026-11-05"
+  pg-specific-propylene-oxide:
+    title: Propylene oxide per t of propylene glycol (MPG), non-catalytic hydration, unallocated
+    unit: t/t
+    references:
+      - id: us2623909-pg-oxide
+        range: [0.831, 0.874]
+        basis: unallocated
+        note: "Our reading of Examples I to III (300, 400 and 500 parts water per 100 parts propylene oxide, 9.7 to 16.1 mol/mol, 125 to 150 degC, 60 min): of the hydrolysed oxide 88.5, 87.3 and 91.8 % to propylene glycol (Example III states this basis; I and II are read the same way), the rest to dipropylene glycol; oxide per propylene glycol = (58.08 / 76.09) / that share, the unconverted oxide counted as recycled. A laboratory batch with pH control, not a plant's consumption; TPG not reported."
+        conditions: {technology: "propylene oxide hydrolysed with 3 to 5 parts water by weight at autogenous pressure, pH held with methyl formate or CO2", region: generic, year: 1950}
+        source:
+          citation: "Celanese Corporation of America (1952) Hydrolysis of 1,2-propylene oxide to 1,2-propylene glycol. US Patent 2,623,909 A (filed 1950-07-12)"
+          url: https://patents.google.com/patent/US2623909A/en
+          locator: Examples I to III
+          kind: other
+          accessed: "2026-12-03"
+  pg-specific-steam:
+    title: Steam (as heat) per t of propylene glycol (MPG), non-catalytic hydration, unallocated
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant or pilot figure for the steam of a propylene glycol plant found (searched
+      2026-12-03: EP 2 108 639 A1, US 2,623,909 A, the LVOC BREF 2017 sections 2.1.2.1.7 and 7.3.4,
+      which declines to give glycol energy ranges, the US DOE chemical bandwidth study 2006, web
+      search; Ullmann and Kirk-Othmer are licensed). The only open whole-plant number is the
+      Argonne report ANL/ESD-14/9 Rev. (2015), Tables 45 and 46: 11 and 10 MMBtu of natural gas
+      per ton of propylene glycol from an Aspen simulation, the ton not defined and the fuel not
+      steam; it is not used as a range (processes/propylene-glycol-1 DESIGN.md D-012).
+  pg-specific-electricity:
+    title: Electricity per t of propylene glycol (MPG), non-catalytic hydration, unallocated
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant figure found (searched as for pg-specific-steam, 2026-12-03). The Argonne report
+      ANL/ESD-14/9 Rev. (2015), Table 45, gives 0.01 MMBtu per ton from an Aspen simulation, a
+      single simulated value with the ton not defined, not used as a range.
   boc2o-specific-potassium-tert-butoxide:
     title: Potassium tert-butoxide consumption per kg of di-tert-butyl dicarbonate
     unit: kg/kg
@@ -759,6 +794,13 @@ datasets:
         per: product:POP
         reference: iea-2009-po-steam
         out_of_range_reason: "The dataset's 5126 kWh/t (18.5 GJ/t) is 2.5 % above the IEA's Western European average for propylene oxide: 73 % of it is the methanol column at reflux 2 with no heat integration (DESIGN.md D-008); a two-pressure methanol column or vapour recompression, as integrated HPPO plants use, would bring it well inside the range. The IEA figures are not route-specific."
+  - process: propylene-glycol-1
+    dataset: propylene-glycol-by-non-catalytic-hydration-of-propylene-oxide-80-kt-a-mpg
+    conditions: {technology: "non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor, four-effect evaporator (steam economy 3.2), vacuum drying column, MPG, DPG and TPG vacuum columns; 80 kt/a MPG", basis: "concept balance solved by core; glycol split from a consecutive-reaction model fitted to EP 2 108 639 A1, ASSUMED splits and refluxes, the evaporator on the FDM BREF's steam economy (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
+    kpis:
+      pg-specific-propylene-oxide: {expression: feed:POF / product:MPGP, per: product:MPGP, reference: us2623909-pg-oxide}
+      pg-specific-steam: {expression: feed:MPS / product:MPGP, per: product:MPGP}
+      pg-specific-electricity: {expression: feed:POWER / product:MPGP, per: product:MPGP}
   - process: di-tert-butyl-dicarbonate-1
     dataset: di-tert-butyl-dicarbonate-by-semi-batch-carbonation-and-phosgenation-of-potassium-tert-butoxide-in-hexane
     conditions: {technology: "potassium tert-butoxide carbonated with CO2 and phosgenated with DABCO in hexane at 278 K (one semi-batch, CO2 vent through a vent condenser), hexane strip and recycle, water wash of the melt, vacuum distillation from a paraffin heel", basis: "concept balance, ratios after the patents' examples and ASSUMED kinetics, side share, heats of solution and work-up (DESIGN.md D-004 to D-008, D-015)"}

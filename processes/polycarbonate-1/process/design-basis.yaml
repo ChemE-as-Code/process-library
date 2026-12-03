@@ -1,0 +1,64 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Bisphenol A polycarbonate by continuous interfacial phosgenation in dichloromethane, issue
+# ChemE-as-Code/process-library#669. The arrangement follows the Bayer/Covestro continuous-process
+# patents (US 6 613 868 B2, US 8 106 144 B2, US 9 828 464 B2), the PBL/TNO MIDDEN report on the
+# Dutch polycarbonate industry and the Plastics Europe eco-profile (DESIGN.md source register);
+# values marked ASSUMED are engineering choices of this concept study, not owner, licensor or
+# vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: polycarbonate pellets from the strand pelletiser P-301 to the silos
+  product_t_per_d: 300                  # 12.5 t/h
+  product_kg_per_h: 12500               # 100 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Bisphenol A
+    terminal: BPA
+    source_of_values: "bisphenol-a-1's product taken as pure, as flakes (D-004); flow solved for 100 kt/a of pellets"
+    composition_mol_percent: {bisphenol A: 100}
+  - name: Phosgene
+    terminal: PHOS
+    source_of_values: "phosgene-1's liquid phosgene taken as pure, 1.15 mol per mol of bisphenol A (PBL/TNO MIDDEN 2021: 15 mol% excess; US 6 613 868 B2: 1.12 to 1.22 of the theoretical) (D-004)"
+    composition_mol_percent: {phosgene: 100}
+  - name: Caustic soda 50 wt%
+    terminal: NAOH
+    source_of_values: "chlor-alkali-1's product; 2.1 mol NaOH per mol of bisphenol A in the dissolver (US 8 106 144 B2, example 1a), the rest in the reactors for 0.03 wt% free NaOH in the brine (ASSUMED) (D-004)"
+    composition_wt_percent: {sodium hydroxide: 50, water: 50}
+  - name: Phenol (chain terminator)
+    terminal: PHOH
+    source_of_values: "acetone-1's phenol, 4.5 mol% of the bisphenol A (US 5 043 203 A, example 1) (D-004)"
+    composition_mol_percent: {phenol: 100}
+  - name: Dichloromethane make-up
+    terminal: DCM
+    source_of_values: "flow solved for 15 wt% polymer in the organic phase with the recovered solvent (ASSUMED; US 9 828 464 B2: 10 to 20 wt%); it replaces the modelled losses only (D-007)"
+    composition_mol_percent: {dichloromethane: 100}
+  - name: Hydrochloric acid 33 wt%
+    terminal: HCLA
+    source_of_values: "hydrogen-chloride-1's product, for an acid wash at 0.6 wt% HCl (US 8 106 144 B2: 0.5 to 1.0 wt%) (D-006)"
+    composition_wt_percent: {hydrogen chloride: 33, water: 67}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "the dissolver (for 15 wt% bisphenol A), the acid wash, the water washes and the pelletiser's water bath, at fixed ratios (D-004, D-006, D-007)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Polycarbonate pellets
+    terminal: PC
+    purity: "Bisphenol A homopolycarbonate, phenyl carbonate end-capped: about 43 bisphenol A units per chain (Mn about 11 200 g/mol, every chain end counted), 80 ppm phenolic OH, 0.5 ppm dichloromethane (all from the ASSUMED conversions and splits, D-005); a general-purpose moulding grade (US 5 043 203 A reports Mw 21 800 to 23 000 at 4.5 mol% phenol)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 600, saturation_K: 431.98, use: "the pre-evaporator and the brine stripper's reboiler", note: "ASSUMED level (D-008)"}
+  - {name: Heat-transfer medium, supply_K: 603.15, return_K: 583.15, use: "the strand evaporator", note: "ASSUMED, natural-gas-fired HTM heater (D-008)"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 303.15, note: "ASSUMED (D-008); reactors, solvent condensers, pelletiser and extruder barrel, brine cooler"}
+  - {name: Electric power, use: "dissolver, reactor loop pump and agitators, wash centrifuges, extruder, pelletiser, vacuum pumps, vent refrigeration, pumps (D-008)"}
+site:
+  location: ASSUMED generic site integrated with a chlor-alkali, phosgene and bisphenol A complex, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Bisphenol A dissolved at 15 wt% with 2.1 mol NaOH per mol (US 8 106 144 B2, example 1a); phosgene 1.15 mol per mol, phenol 4.5 mol% (D-004)."
+  - "The pump loop and tubular reactor lumped as one conversion step at 309 K (99.995 % of the bisphenol A and 99.7 % of the phenol built in), the catalysed residence reactors as a second one (the excess phosgene hydrolysed); conversions ASSUMED (D-005)."
+  - "The polymer carried per repeat unit with one end pseudo-component per chain; the end-group split set for 80 ppm phenolic OH (US 6 613 868 B2, examples 1 to 3: 70 to 85 ppm) (D-005)."
+  - "Phase separator, washes, evaporators, extruder, condensers and stripper are component splits with ASSUMED shares (D-006, D-007)."
+  - "15 wt% polymer in the organic phase, 65 wt% after the pre-evaporator (US 9 828 464 B2), 0.5 wt% solvent after the strand evaporator, 0.5 ppm in the pellets (D-007)."
+  - "Heats of reaction from formation enthalpies with the repeat unit taken as BPA + DPC - 2 phenol (ASSUMED); the polymer's heat capacities 1.25 kJ/(kg K) in solution and the glass/melt curve in the script (D-008, L-3)."
+  - "The brine is sent to wastewater treatment, not recycled to the chlor-alkali electrolysis (D-006)."
