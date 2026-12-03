@@ -39,7 +39,9 @@ description: |
   saturation and the spherodiser's air and gas. Per kg of NPK: 0.450 kg rock, 1.151 kg of 60 wt%
   nitric acid, 0.219 kg ammonia, 0.154 kg CO2, 0.240 kg potash, 0.084 kg dolomite, 7.2 g natural
   gas, 0.145 kWh of MP steam (257 kg/t), 0.031 kWh electricity, 0.45 kWh to cooling water; 0.549
-  kg of 95 wt% AN solution and 0.430 kg of lime cake as co-products, allocated by mass for now.
+  kg of 95 wt% AN solution and 0.430 kg of lime cake as co-products (shares: NPK 64.5 %, AN
+  solution 35.5 % by mass, the lime cake 0 as a low-value by-product). Rock handling, product
+  handling and compressed air are a declared electricity cut-off.
   99.7 % of the rock's P2O5 reaches the NPK. Emissions to air follow EFMA's BAT levels (acid and
   conversion units) and AMI Linz's combined scrubber (NPK unit). See DESIGN.md for every
   assumption and D-011 for the hazards (ammonium nitrate in slurries and melts, nitric acid, NOx,
@@ -64,8 +66,8 @@ validation:
     washes and seven component separators; the yield and the water, HF, NOx and ammonia shares
     are set by hand to the sources' compositions and emission levels (DESIGN.md L-1). No property
     model covers the nitrate-phosphate liquors with solids (L-2): the reaction heats are those of
-    the pure substances. Preliminary gate-to-gate LCI with three co-products (mass allocation, a
-    recorded deviation): nitric acid linked to nitric-acid-1, ammonia to ammonia-1, potash to
+    the pure substances. Preliminary gate-to-gate LCI with three co-products (shares by mass for
+    the NPK and the AN solution, 0 for the lime cake, a recorded deviation): nitric acid linked to nitric-acid-1, ammonia to ammonia-1, potash to
     potassium-chloride-1; phosphate rock, dolomite and CO2 are reported gaps. Not reviewed.
     Needs cheme-as-code 1.13.0.
 chemistry:
@@ -81,7 +83,7 @@ chemistry:
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "air to the spherodiser's air heater, 1.19 kg/kg; free in the LCI"}
   outputs:
     - {chemical: npk-fertilizer, role: main-product, inventory_key: "product:NPK", note: "NPK 15-15-15 granules, 1.0 wt% water, uncoated, 50 t/h"}
-    - {chemical: ammonium-nitrate/solution, role: co-product, inventory_key: "product:ANS", note: "AN solution 95 wt% from the CNTH conversion, 0.549 kg/kg (0.522 kg NH4NO3), counted by mass of the solution, meant for CAN (not linked yet)"}
+    - {chemical: ammonium-nitrate/solution-95, role: co-product, inventory_key: "product:ANS", note: "AN solution 95 wt% from the CNTH conversion, 0.549 kg/kg (0.522 kg NH4NO3), counted by mass of the solution, meant for CAN (not linked yet)"}
     - {chemical: calcium-carbonate, role: co-product, inventory_key: "product:LIME", note: "lime filter cake from the CNTH conversion, 0.430 kg/kg (0.343 kg CaCO3, about 19 wt% water), meant for CAN (not linked yet)"}
     - {chemical: silicon-dioxide, role: by-product, inventory_key: "product:SAND", note: "washed sand to building use, 9.1 g/kg, burden-free (cut-off)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "sand wash liquor, digester scrubber liquor and AN evaporator condensate to biological treatment, 0.354 kg/kg"}

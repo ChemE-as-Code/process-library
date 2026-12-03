@@ -41,7 +41,8 @@ The sources are the EFMA/Fertilizers Europe BAT booklet No. 7 (2000) and the EU 
 - **The heats are those of the pure substances.** No property model covers these liquors (nitrates, phosphates, solids). Heats of solution and dilution are left out, and the CNTH heat of crystallisation and CaHPO4's formation enthalpy are assumptions.
 - **Several shares are set by hand** to the sources' compositions and emission levels: the crystalliser's yield, the water of the slurry, granules and AN solution, the HF, NOx and ammonia released. A script prints the value each needs; core cannot yet vary them (core#401, #409, #415).
 - **The emissions are BAT levels and one plant's loads**, not a model of how they form. The rock's organics and iron, which make the NOx, are not modelled, so N to water from the acid units is far below the EFMA level.
-- **The allocation is by mass** (NPK 50.5 %, AN solution 27.8 %, lime 21.7 %), a recorded deviation: no open prices were found, and core makes one dataset per flowsheet, so the conversion cannot yet be subdivided. Mass gives the co-products half of the potash and the spherodiser gas.
+- **The allocation is by fixed shares**, a recorded deviation: NPK 64.5 % and AN solution 35.5 % by their masses, the lime cake 0 as a low-value by-product. No open prices were found for economic allocation, and core makes one dataset per flowsheet, so the conversion cannot yet be subdivided. The AN solution still carries a third of the potash and spherodiser gas that serve only the NPK.
+- **Electricity is incomplete**: rock handling, product screening, coating, conveying, storage and compressed air are a declared cut-off without an amount, which is why 31 kWh/t lies below the BREF's 50 and 109 kWh/t.
 - The spherodiser's air comes from its heat balance and is a quarter of AMI Linz's gas volume; its gas use is below AMI Linz's.
 - The dolomite filler stands for every product component the model leaves out.
 
@@ -49,7 +50,7 @@ The sources are the EFMA/Fertilizers Europe BAT booklet No. 7 (2000) and the EU 
 
 The product has the registry slug `npk-fertilizer`; no library plant consumes it yet. Nitric acid links to `nitric-acid-1`, ammonia to `ammonia-1` and potash to `potassium-chloride-1` (`lca/mappings.yaml`). Phosphate rock, the dolomite filler and the CO2 (ammonia-1 vents its CO2, carbon-capture-1's is dense-phase pipeline CO2) are reported gaps.
 
-The co-products are the AN solution (`ammonium-nitrate/solution`, counted by the mass of the 95 wt% solution) and the lime cake (`calcium-carbonate`). They share the burden by the allocation and never link to the supply of AN or limestone (ADR 0042). They are meant for CAN production, but nothing links them yet: `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`, hand-written at Tier 1 beside its Tier 2 AN prills) makes its own AN solution and takes limestone. A CAN plant of a nitrophosphate complex taking these co-products is an open input.
+The co-products are the AN solution (registry grade `ammonium-nitrate/solution-95`, counted by the mass of the 95 wt% solution) and the lime cake (`calcium-carbonate`). The AN solution shares the burden with the NPK; the lime cake, a low-value by-product, takes none (D-012). Neither links to the supply of AN or limestone (ADR 0042). They are meant for CAN production, but nothing links them yet: `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`, hand-written at Tier 1 beside its Tier 2 AN prills) makes its own AN solution and takes limestone. A CAN plant of a nitrophosphate complex taking these co-products is an open input.
 
 ## Not counted yet
 

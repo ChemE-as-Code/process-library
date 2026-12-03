@@ -23,6 +23,15 @@ technology: 'Nitrophosphate (ODDA) route at 50 t/h: Khouribga-type rock digested
   7, LVIC-AAF BREF chapter 7)'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: cutoff:handling-and-auxiliary-power
+  title: Electricity of rock handling, product screening and crushing outside G-501, coating, conveying,
+    storage and loading, and compressed air
+  unit: kWh
+  reason: Not in the flowsheet, which counts its gas fans, pumps and ASSUMED drive allowances only (30.7
+    kWh/t, D-008); LVIC-AAF BREF Table 7.3 gives 50 (infoMil) and 109 kWh/t (AMI Linz, with 38 Nm3/t of
+    compressed air) for the route, without a breakdown, so no amount is given. With the cooling-water
+    pumps (in the shared cooling-water proxy) they are why feed:POWER lies below both (benchmarks/fertilizers.yaml
+    npk-np-specific-electricity)
 - key: cutoff:coating-agent
   title: Anticaking coating of the granules
   reason: 'EFMA booklet No. 7, 2.2.5.3: the product is coated before storage; the agent and amount are
@@ -85,9 +94,11 @@ classification:
   isic: '2012'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation mass: D-012: the NPK, the
-    95 wt% AN solution and the lime filter cake share the burdens by the mass of their streams (NPK 50.0,
-    AN solution 27.5, lime cake 21.5 t/h: 50.5, 27.8 and 21.7 %).'
+  multifunctionality: 'unallocated multi-output dataset; default allocation shares: D-012: the NPK and
+    the 95 wt% AN solution share the burdens by the mass of their streams (NPK 50.0, AN solution 27.5
+    t/h: 64.54 and 35.46 %); the lime filter cake (21.5 t/h, 80 wt% CaCO3 with 19 wt% water) is a low-value
+    by-product that takes no burden and earns no credit, conservative for the NPK and the AN solution,
+    as nitric-acid-1 does with its exported steam (shares 1/0) and as the washed sand leaves burden-free.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #617, unreviewed'
@@ -1295,23 +1306,31 @@ exchanges:
       SIO2: SiO2
     source: stream table (S17, S30, S60)
 allocation:
+  method: shares
   coproducts:
   - NPK
   - ANS
   - LIME
-  source: 'D-012: the NPK, the 95 wt% AN solution and the lime filter cake share the burdens by the mass
-    of their streams (NPK 50.0, AN solution 27.5, lime cake 21.5 t/h: 50.5, 27.8 and 21.7 %).'
+  shares:
+    NPK: 0.6454
+    ANS: 0.3546
+    LIME: 0.0
+  source: 'D-012: the NPK and the 95 wt% AN solution share the burdens by the mass of their streams (NPK
+    50.0, AN solution 27.5 t/h: 64.54 and 35.46 %); the lime filter cake (21.5 t/h, 80 wt% CaCO3 with
+    19 wt% water) is a low-value by-product that takes no burden and earns no credit, conservative for
+    the NPK and the AN solution, as nitric-acid-1 does with its exported steam (shares 1/0) and as the
+    washed sand leaves burden-free.'
   deviation: 'The library hierarchy (docs/system-model.md section 2) asks for subdivision first, then
     the WBCSD price ratio. Subdivision: the flowsheet separates the conversion (CNTH to lime and AN, its
     ammonia, CO2, acid and steam) from the NPK finishing (potash, filler, neutralisation, spherodiser
     gas), but core''s LCA makes one dataset per flowsheet, so the shared digestion and crystallisation
     would still need a split; a subdivided set of datasets is an open input. Price ratio: no sourced prices
-    of the three products were found (the lime cake has no market price as such), so the ratio cannot
-    be computed; it would very likely exceed 5 and call for economic allocation. Mass is the preliminary
-    choice, as in the Tier 0 dataset it replaces. It gives the AN and the lime half of every burden, including
-    the potash, filler and spherodiser gas that serve only the NPK; allocation by nutrient content would
-    give the NPK about 71 % (22.5 t/h of N + P2O5 + K2O against 9.1 t/h of N in the AN solution and none
-    in the lime).'
+    of the three products were found, so the ratio cannot be computed; it would very likely exceed 5 and
+    call for economic allocation, in which the lime cake (a filler with no market price as such) would
+    take a share near zero. The shares are therefore mass between the two priced products and 0 for the
+    lime cake. Plain mass would give the NPK 50.5 % and the wet lime cake 21.7 %; allocation by nutrient
+    content would give the NPK about 71 % (22.5 t/h of N + P2O5 + K2O against 9.1 t/h of N in the AN solution
+    and none in the lime). The lime is still an output of the dataset, never linked to a supply (ADR 0042).'
 provenance:
   generator: cheme assess lca
   plant: NPK 15-15-15 by the nitrophosphate (ODDA) route with CNTH conversion to ammonium nitrate and
@@ -1319,8 +1338,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:fee8210a54c23ab7c7294d7bda7d9882081b34ce959d7f97c2b45c5abb2a042c
-    lca/lca.yaml: sha256:398456759ee7d69ddf01b2998e4c48ffda23c39c53fd42edae20ca85ed86a65f
-    process.yaml: sha256:c8539a0e55de4e0833aee70a4d70d7a5228614ae61669ec248b9aff05c31a4a4
+    lca/lca.yaml: sha256:4b164e002d3993a717ee237a3ed4939ebfc34648203af36ce941cea71d49009e
+    process.yaml: sha256:09ca75ef5aa15ac4e0bd2aa4d3231b9f5bd692c082937acef03d27770995c84e
     process/flowsheet.yaml: sha256:c2ef96a6754647a7c3772b3b18caaf6cb54338b160bdf306d532e782452249f4
     process/materials.yaml: sha256:b29af67226a80504a9cccf29a4a20b359ea722baac1ec54e964adec678882491
     process/simulation.yaml: sha256:a3a99edee51199ce8890febf4b580d461c70fffc51a0584ca57bec2babb8ae3c

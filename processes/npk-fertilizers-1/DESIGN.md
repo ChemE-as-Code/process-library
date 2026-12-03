@@ -194,9 +194,12 @@ effects with half the water evaporated in each (ASSUMED). Fans: the gas volumes 
 pressure drops (7 kPa for the spherodiser line, 3 kPa for the digester off-gas) over 0.75;
 pumps: every process liquid once at 300 kPa plus the combined scrubber's 1800 m3/h (SRC-1
 7.4.10) over 0.65; drives: ASSUMED allowances (spherodiser drum 300, screens, crusher, elevators
-and conveyors 350, belt filters with their vacuum 250, agitators 150 kW). Not counted: product
-screening, coating, storage and loading; rock handling and grinding; cooling-water pumps (in the
-shared cooling-water proxy).
+and conveyors 350, belt filters with their vacuum 250, agitators 150 kW). Not counted: rock
+handling and grinding; product screening and crushing outside G-501, coating, conveying, storage
+and loading; compressed air (AMI Linz 38 Nm3/t, SRC-1 Table 7.3). They are the LCI's declared
+cut-off `handling-and-auxiliary-power` (kWh, no amount: the BREF gives no breakdown) and, with the
+cooling-water pumps (in the shared cooling-water proxy), why the 30.7 kWh/t lie below the BREF's
+50 (infoMil) and 109 kWh/t (AMI Linz).
 
 ## D-009 Neutralisation, product model and grade (2026-12-03)
 
@@ -238,7 +241,11 @@ values, L-1). The granules are cooled to 308 K in a plate bank cooler on cooling
 Result: 59.3 t/h of air and 359 kg/h of natural gas (0.36 GJ/t, LHV) from the heater's adiabatic
 temperature and the spherodiser's heat balance with a 10 % loss (ASSUMED). The gas volume, 59 000
 Nm3/h at the stack, is a quarter of AMI Linz's 250 000 Nm3/h: AMI Linz draws dedusting and cooler
-air through its spherodisers and burns more gas (23 Nm3/t), which the model does not.
+air through its spherodisers and burns more gas (23 Nm3/t), which the model does not. So the
+stack concentrations are about four times AMI Linz's: 6.6 kg/h of dust in about 59 000 Nm3/h is
+about 112 mg/Nm3, against SRC-2's 50 mg/Nm3 (4.1.5). The loads per t in the LCI, which are what
+the sources give, are unaffected; a real plant of this gas volume would need better dedusting
+(or the dilution air the model leaves out) to meet the concentration.
 
 Assumptions: the granulation loop (screens, crusher, fines return) is inside G-501 and not drawn;
 the heater's thermal NOx and CO are inside AMI Linz's stack NOx (lca exclusion); coating is
@@ -256,8 +263,20 @@ Named for the basic engineering; not a HAZOP (SRC-2, 6 and 7; SRC-1 7.2.2.1):
   inventory below 100 t (SRC-2, 6, new plants), saturated steam only in E-301 (at most 9 bar),
   low-flow and high-temperature trips on AN pumps, no copper or zinc in AN service, the product
   cooled well below 130 degC (308 K here).
+- **Self-sustaining decomposition of the product itself**: the granules (stream S62) hold 35.2 wt%
+  NH4NO3 and 11.4 wt% chlorine from the potash. An NPK of this kind can sustain a decomposition
+  front once a part of it is heated ("cigar burning"), so it must be tested for self-sustaining
+  decomposition (the trough test), on which its classification depends; this entry has no test
+  result. Where it can start: in the spherodiser, whose air enters at 593 K (deposits, a stopped
+  drum, hot spots at the air inlet), in the crusher of the granulation loop and on hot conveyors,
+  and in storage near heat sources (lamps, motors, hot equipment). SRC-2 (6) gives the levers:
+  temperature control of the product during production, the formulation, and fewer impurities.
+  Safeguards to design: product temperature measurement and trips at the spherodiser outlet and
+  the cooler, interlocks of the air heater on a stopped drum, cleaning of deposits, storage
+  rules of the IFA/EFMA handbook (SRC-2, 9, reference 1).
 - **Toxic gases**: NOx from the digesters (urea addition and the lowest digestion temperature
-  reduce it, SRC-2 4.1.1), HF from the digesters and the neutraliser, ammonia; decomposition of an
+  reduce it, SRC-2 4.1.1), HF and SiF4 (the rock's silica with the fluoride; the model counts the
+  fluoride as HF, D-004) from the digesters, HF from the neutraliser, ammonia; decomposition of an
   NPK gives large amounts of toxic gases with delayed lung oedema (SRC-2, 7).
 - **Ammonia as the refrigerant**: 11 t/h of liquid ammonia evaporating in the crystallisers' coils
   and the precooler: a coil leak puts ammonia into an acid liquor (heat, fumes) or the liquor into
@@ -280,14 +299,19 @@ sources kept here (SRC-1, SRC-2, SRC-8).
   (ammonia-1 vents its CO2; carbon-capture-1's dense-phase CO2 is another grade; under the
   co2-cutoff rule only conditioning would carry a burden); fertiliser dust to air (no particulate
   identity); NH3, NO2 and HF have no climate factor (not gaps in the build, warnings in core).
-- **Co-products**: the 95 wt% AN solution and the lime cake share the burden with the NPK; they are
-  never linked to the supply of AN or limestone (library ADR 0042: an output links only to a
-  treatment or a cut-off exclusion), so they carry their share instead of earning a credit. The
-  **allocation is by mass** of the three streams (NPK 50.5, AN solution 27.8, lime cake 21.7 %), a
-  recorded deviation (lca/lca.yaml): the hierarchy's subdivision would need a set of datasets
-  core does not make from one flowsheet, and the WBCSD price ratio needs prices of the three
-  products that no open source gave. Mass gives the co-products half of the potash, filler and
-  spherodiser gas, which serve only the NPK; by nutrient content the NPK would carry about 71 %.
+- **Co-products**: the 95 wt% AN solution (registry grade `ammonium-nitrate/solution-95`, by mass
+  of the solution) and the lime cake are never linked to the supply of AN or limestone (library
+  ADR 0042: an output links only to a treatment or a cut-off exclusion), so they carry a share
+  instead of earning a credit. The **allocation is by shares** (lca/lca.yaml), a recorded
+  deviation: **NPK 64.54 %, AN solution 35.46 % (their masses), lime cake 0**. The hierarchy's
+  subdivision would need a set of datasets core does not make from one flowsheet (L-4), and the
+  WBCSD price ratio needs prices of the products that no open source gave; it would very likely
+  exceed 5 and so call for economic allocation, in which the wet lime cake, a CAN filler with no
+  market price as such, would take a share near zero. The lime is therefore a low-value
+  by-product with a 0 share (conservative for the NPK and the AN, as nitric-acid-1's shares 1/0
+  for its exported steam). For comparison: plain mass would give the NPK 50.5 % and the lime
+  21.7 %; nutrient content would give the NPK about 71 %. Economic shares with sourced prices
+  stay an open input.
 - The washed sand is a recyclable that leaves burden-free (cut-off).
 - Consumers: no library plant consumes NPK (searched every `processes/*/lca/mappings.yaml`, the
   shared mappings and the markets), so no relink. The AN solution and lime are meant for a CAN

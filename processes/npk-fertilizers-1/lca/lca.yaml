@@ -14,8 +14,9 @@
 #
 # Three products: the NPK, the 95 wt% AN solution and the lime filter cake from the CNTH
 # conversion. They are co-products of one allocation (D-012): never linked to the supply of their
-# substance (ADR 0042), so the database gives the AN and lime their share of the burden instead of
-# a credit. The washed sand leaves to building use without a burden (a recyclable, cut-off).
+# substance (ADR 0042), so the database gives them their share of the burden instead of a credit:
+# the AN solution its mass share beside the NPK, the lime cake, a low-value by-product, a share of
+# 0. The washed sand leaves to building use without a burden (a recyclable, cut-off).
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -36,23 +37,28 @@ technology: "Nitrophosphate (ODDA) route at 50 t/h: Khouribga-type rock digested
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
-  method: mass
+  method: shares
   coproducts: [NPK, ANS, LIME]
+  shares: {NPK: 0.6454, ANS: 0.3546, LIME: 0.0}
   source: >-
-    D-012: the NPK, the 95 wt% AN solution and the lime filter cake share the burdens by the mass
-    of their streams (NPK 50.0, AN solution 27.5, lime cake 21.5 t/h: 50.5, 27.8 and 21.7 %).
+    D-012: the NPK and the 95 wt% AN solution share the burdens by the mass of their streams
+    (NPK 50.0, AN solution 27.5 t/h: 64.54 and 35.46 %); the lime filter cake (21.5 t/h, 80 wt%
+    CaCO3 with 19 wt% water) is a low-value by-product that takes no burden and earns no credit,
+    conservative for the NPK and the AN solution, as nitric-acid-1 does with its exported steam
+    (shares 1/0) and as the washed sand leaves burden-free.
   deviation: >-
     The library hierarchy (docs/system-model.md section 2) asks for subdivision first, then the
     WBCSD price ratio. Subdivision: the flowsheet separates the conversion (CNTH to lime and AN,
     its ammonia, CO2, acid and steam) from the NPK finishing (potash, filler, neutralisation,
     spherodiser gas), but core's LCA makes one dataset per flowsheet, so the shared digestion and
     crystallisation would still need a split; a subdivided set of datasets is an open input.
-    Price ratio: no sourced prices of the three products were found (the lime cake has no market
-    price as such), so the ratio cannot be computed; it would very likely exceed 5 and call for
-    economic allocation. Mass is the preliminary choice, as in the Tier 0 dataset it replaces. It
-    gives the AN and the lime half of every burden, including the potash, filler and spherodiser
-    gas that serve only the NPK; allocation by nutrient content would give the NPK about 71 %
-    (22.5 t/h of N + P2O5 + K2O against 9.1 t/h of N in the AN solution and none in the lime).
+    Price ratio: no sourced prices of the three products were found, so the ratio cannot be
+    computed; it would very likely exceed 5 and call for economic allocation, in which the lime
+    cake (a filler with no market price as such) would take a share near zero. The shares are
+    therefore mass between the two priced products and 0 for the lime cake. Plain mass would give
+    the NPK 50.5 % and the wet lime cake 21.7 %; allocation by nutrient content would give the NPK
+    about 71 % (22.5 t/h of N + P2O5 + K2O against 9.1 t/h of N in the AN solution and none in the
+    lime). The lime is still an output of the dataset, never linked to a supply (ADR 0042).
 flows:
   # --- raw materials
   - key: feed:ROCK
@@ -135,6 +141,7 @@ emission_exclusions:
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: ammonia, nitric acid and NOx from flanges, seals and valves and spillages are not estimated at the concept stage (D-012)."}
   - {id: storage-breathing, method: storage-tank, reason: "Ammonia and NOx from the vents of acid, NP solution and AN solution tanks are not estimated: the flowsheet has no tanks (D-012)."}
 cutoff:
+  - {id: handling-and-auxiliary-power, title: "Electricity of rock handling, product screening and crushing outside G-501, coating, conveying, storage and loading, and compressed air", unit: kWh, reason: "Not in the flowsheet, which counts its gas fans, pumps and ASSUMED drive allowances only (30.7 kWh/t, D-008); LVIC-AAF BREF Table 7.3 gives 50 (infoMil) and 109 kWh/t (AMI Linz, with 38 Nm3/t of compressed air) for the route, without a breakdown, so no amount is given. With the cooling-water pumps (in the shared cooling-water proxy) they are why feed:POWER lies below both (benchmarks/fertilizers.yaml npk-np-specific-electricity)"}
   - {id: coating-agent, title: "Anticaking coating of the granules", unit: kg, reason: "EFMA booklet No. 7, 2.2.5.3: the product is coated before storage; the agent and amount are proprietary and not in the flowsheet (D-010)"}
   - {id: rock-trace-metals, title: "The rock's trace metals (Cd and others) and their fate", unit: kg, reason: "not in the five-mineral rock model (D-003); AMI Linz's effluent reports Cd (LVIC-AAF BREF Table 7.6), the product carries the rest"}
   - {id: filter-cloths-and-membranes, title: "Belt filter cloths, scrubber packing and demister elements", unit: kg, reason: "not sized at the concept stage; small masses replaced every few years (D-012)"}

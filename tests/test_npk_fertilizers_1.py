@@ -186,8 +186,14 @@ def test_the_lci_links_and_allocation():
     assert mappings["feed:KCLF"]["dataset"] == {"path": "processes/potassium-chloride-1/lca/dataset.yaml", "product": "product:KCLP"}
     assert mappings["feed:CO2F"]["atlas"] is False
     lca = _load("lca/lca.yaml")
-    assert lca["allocation"]["method"] == "mass"
-    assert set(lca["allocation"]["coproducts"]) == {"NPK", "ANS", "LIME"}
+    allocation = lca["allocation"]
+    assert allocation["method"] == "shares"
+    assert set(allocation["coproducts"]) == {"NPK", "ANS", "LIME"}
+    assert allocation["shares"]["LIME"] == 0.0
+    assert sum(allocation["shares"].values()) == pytest.approx(1.0, abs=1e-9)
+    # NPK and AN solution by the masses of their streams
+    assert allocation["shares"]["NPK"] == pytest.approx(50000 / (50000 + 27471.1), abs=1e-4)
+    assert any(c["id"] == "handling-and-auxiliary-power" and c["unit"] == "kWh" for c in lca["cutoff"])
     assert lca["allocation"]["deviation"]
     assert not (PROCESS / "lca" / "datasets").exists() or not any((PROCESS / "lca" / "datasets").iterdir())
 
