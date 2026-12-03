@@ -1,0 +1,54 @@
+# Components and templates of silicon-metal-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formulas; normal boiling points in K at 101.325 kPa where the component
+# boils.
+#
+# Model basis (DESIGN.md D-004, L-1, L-2):
+# - quartz, the ashes, the microsilica and the refining slag are carried as their oxides (SiO2,
+#   Al2O3, Fe2O3, CaO; phase: solid). The alkalis and MgO of the ashes are counted as CaO and the
+#   TiO2, P and B of the quartz are not carried (L-2);
+# - the metal is SI with the dissolved FE, AL and CA (liquid in the furnace and the ladle, solid as
+#   product); tramp elements (Ti, P, B, C, O) are not carried (L-2);
+# - the reductants are carried by their proximate analysis: C is their fixed carbon (and the
+#   electrode carbon), VOLC the volatile matter of the coal and VOLW that of the woodchips and the
+#   charcoal, each a lump of C, H and O whose formula closes the stated ultimate analysis (D-004);
+#   the coal's nitrogen is N2 and its sulfur S. One C for fossil and biogenic carbon: the LCI
+#   traces the origin by carbon pool (lca/lca.yaml carbon_accounting, D-011);
+# - SIO is the silicon monoxide gas that leaves the reaction zone and burns to amorphous silica
+#   (microsilica) at the charge top;
+# - air is N2, O2 and AR.
+# No property package covers these solids, melts and lumps (L-1): the energy balances of the
+# furnace, the hood, the ladle and the casting are scripts/balance.py, with the NASA Glenn data
+# Cantera ships (DESIGN.md D-008).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: SIO2, name: "Silicon dioxide (quartz; ash silica; microsilica; slag silica)", formula: SiO2, cas: 7631-86-9, molar_mass: 60.083, phase: solid}
+  - {id: SI, name: "Silicon (the metal)", formula: Si, cas: 7440-21-3, molar_mass: 28.085, phase: solid}
+  - {id: FE2O3, name: "Iron(III) oxide (in the quartz, the ashes and the electrode)", formula: Fe2O3, cas: 1309-37-1, molar_mass: 159.687, phase: solid}
+  - {id: FE, name: "Iron (dissolved in the silicon)", formula: Fe, cas: 7439-89-6, molar_mass: 55.845, phase: solid}
+  - {id: AL2O3, name: "Aluminium oxide (quartz and ash; furnace and refining slag)", formula: Al2O3, cas: 1344-28-1, molar_mass: 101.960, phase: solid}
+  - {id: AL, name: "Aluminium (dissolved in the silicon)", formula: Al, cas: 7429-90-5, molar_mass: 26.982, phase: solid}
+  - {id: CAO, name: "Calcium oxide (quartz and ash, with the ash alkalis and MgO; slags)", formula: CaO, cas: 1305-78-8, molar_mass: 56.077, phase: solid}
+  - {id: CA, name: "Calcium (dissolved in the silicon)", formula: Ca, cas: 7440-70-2, molar_mass: 40.078, phase: solid}
+  - {id: C, name: "Carbon (fixed carbon of coal, charcoal and woodchips; electrode carbon; soot)", formula: C, cas: 7440-44-0, molar_mass: 12.011, phase: solid}
+  - {id: VOLC, name: "Volatile matter of the coal (lumped C, H, O)", formula: C100H365O46, molar_mass: 2304.974, phase: solid}
+  - {id: VOLW, name: "Volatile matter of woodchips and charcoal (lumped C, H, O)", formula: C100H214O96, molar_mass: 2952.716, phase: solid}
+  - {id: S, name: "Sulfur (of the coal and the charcoal)", formula: S, cas: 7704-34-9, molar_mass: 32.060, phase: solid}
+  - {id: H2O, name: "Water (moisture of the raw materials; combustion water)", formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: SIO, name: "Silicon monoxide (gas leaving the reaction zone)", formula: SiO, cas: 10097-28-6, molar_mass: 44.084}
+  - {id: CO, name: Carbon monoxide, formula: CO, cas: 630-08-0, molar_mass: 28.010, normal_boiling_point: 81.6}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+  - {id: SO2, name: Sulfur dioxide, formula: SO2, cas: 7446-09-5, molar_mass: 64.058, normal_boiling_point: 263.13}
+  - {id: N2, name: "Nitrogen (air; the coal's nitrogen)", formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  - {id: O2, name: "Oxygen (air; refining oxygen)", formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: AR, name: Argon (of the air), formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.30}
+templates:
+  - id: plant
+    title: Every stream of the plant (raw materials, metal, slags, gases, microsilica)
+    components: [SIO2, SI, FE2O3, FE, AL2O3, AL, CAO, CA, C, VOLC, VOLW, S, H2O, SIO, CO, CO2, SO2, N2, O2, AR]
+# property_method is a placeholder: no benchmarked package of core covers solids, melts and the
+# fuel lumps (L-1).
+property_method:
+  adapter: thermo
+  status: placeholder
