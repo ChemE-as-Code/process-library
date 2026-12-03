@@ -1,10 +1,20 @@
-# ammonium-sulfate-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Both feeds link their Atlas producers explicitly.
-# Water, electricity and cooling water resolve by their registry slugs.
-# The dust emission (emission:PM) has no biosphere entry in lci/mappings.yaml yet and stays a
-# reported gap.
+# ammonium-sulfate-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the liquid ammonia to ammonia-1, the 98.5 wt% sulfuric acid to sulfuric-acid-1 (by
+# mass of the acid, the same grade) and the LP steam counted as heat delivered (kWh). Electricity,
+# cooling water, the process water and the surplus condensate are linked by the shared
+# lci/mappings.yaml. The ammonium sulfate dust to air stays a reported gap (no particulate
+# identity in the crosswalk, D-010).
+#
+# Changed from the manifest-only entry (one Tier 0 dataset, keys feed:ammonia,
+# feed:sulfuric-acid, feed:steam): the same two producers, now under the flowsheet's keys; the
+# steam is the fluid-bed dryer's heat, as before counted as heat delivered (D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ammonia": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid anhydrous ammonia, which this feed names (as sodium-nitrite-1 links it)"}
-  "feed:sulfuric-acid": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, the strong acid this route takes, counted by mass of the 98.5 wt% acid as the producer counts it (the model acid (H2SO4)12(H2O) is 98.49 wt%)"}
-  "feed:steam": {use: steam-heat, source: "steam to the dryer's air heater, counted as heat delivered (kWh), as hda-1 does"}
+  "feed:NHF": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia (240 K), kg for kg; vaporised here on the crystallizer vapour (D-003)"}
+  "feed:ACF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt% counted by mass of the acid, the strength this plant takes (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 700 kPa(a), saturated, to the fluid-bed dryer's air heater (Q04), counted as the heat it delivers (kWh), D-006, D-008"}

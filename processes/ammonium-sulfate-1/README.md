@@ -6,49 +6,67 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of crystalline ammonium sulfate. Anhydrous ammonia and strong sulfuric acid react in a continuous vacuum saturator-crystallizer, whose vapour is condensed against cooling water. The crystals are then centrifuged, dried in a steam-heated rotary dryer with a wet scrubber, and screened.
+A continuous concept-stage plant for 150 kt/a of crystalline fertiliser-grade ammonium sulfate:
+gaseous ammonia and 98.5 wt% sulfuric acid react in a vacuum saturator-crystallizer, whose heat of
+neutralisation evaporates water and so crystallizes the salt. The crystals are centrifuged and
+washed, dried in a steam-heated fluid-bed dryer and cooler, and screened. The balance is solved by
+cheme-as-code, and the LCI is generated from the flowsheet.
 
 ## Why this route
 
-Most ammonium sulfate is a by-product. The GEA brochure (2010, PDF p. 3) puts caprolactam, methyl methacrylate and acrylonitrile at 60 to 70 % of world output, of about 17 Mt/a. AP-42 section 8.4.2 names the three main routes: caprolactam by-product, synthetic and coke-oven by-product.
+Most of the world's ammonium sulfate is a by-product: of caprolactam (the largest single source),
+of coke-oven gas, of methyl methacrylate and acrylonitrile (US EPA AP-42 section 8.4.2; UNIDO
+fertilizer manual chapter VIII). Such a by-product's inventory is a share of its main process's
+dataset. The caprolactam route is in `caprolactam-1`.
 
-**Caprolactam by-product** is the largest single source, but it is not modelled here. In that route the salt comes out of the caprolactam plant, whose oleum is neutralised with ammonia. Its inventory is a co-product split of the caprolactam process, so it belongs in the multi-output dataset of the `caprolactam` coverage entry. Modelling it here would mean building the caprolactam plant inside this entry.
+This entry is the **direct (synthetic) route**, the one whose purpose is the salt. It links the
+library's `ammonia-1` and `sulfuric-acid-1`. A reader who needs the market average must add the
+by-product routes; the direct route is the smaller share (DESIGN.md D-001).
 
-**Direct neutralisation** is the route whose purpose is ammonium sulfate. It links to `ammonia-1` and `sulfuric-acid-1`. Both UNIDO chapter VIII (Production Details) and GEA describe it as continuous saturator-crystallizers, vacuum or atmospheric. A reader who needs the market average should note that it is the smaller share.
+## How it works
 
-## How it is built
-
-`lca/datasets/ammonium-sulfate-neutralisation.yaml` is a hand-written **Tier 0** dataset, a stoichiometric screening. Tier 1 would need a sourced electricity figure and yield, and neither was found in an open source. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed element balance (H, N, O, S), water included.
-
-| Item | Source | Standing |
+| section | what | source |
 |---|---|---|
-| Ammonia, sulfuric acid | stoichiometry plus the dryer dust | 257.8 kg NH3 and 753.6 kg of 98.5 wt% acid (742.2 kg as 100 %, the stoichiometric requirement printed in UNIDO chapter VIII, Table 1); other losses are not counted |
-| No crystallizer heat | GEA brochure, PDF p. 4 and p. 6; UNIDO chapter VIII | with reasonably concentrated reactants, the heat of reaction evaporates the water without an external source |
-| Heat to cooling water, 470 kWh/t | NBS tables (Wagman et al. 1982), Table 14:S p. 2-58 and Table 18:N pp. 2-64 and 2-71; ammonia equation of state in CoolProp 8.0.0 | calculated: heat of reaction with gaseous NH3 (274.6 kJ/mol) less what the refrigerated liquid feed takes up (51.2 kJ/mol). It evaporates about 0.7 t water per t, which is condensed (ASSUMED vacuum saturator) |
-| Water | water balance | the dryer evaporates 15.8 kg/t to air; the acid brings 11.4 kg, and 4.4 kg of make-up closes it (condensate returned, ASSUMED) |
-| Dryer steam, 20.9 kWh/t | our estimate | cake moisture 1 to 2.5 % (AP-42 8.4.2, midpoint), product 0.2 % (UNIDO), latent heat at 50 degC, dryer efficiency 0.5 (ASSUMED) |
-| Dust to air, 0.02 kg/t | AP-42 Table 8.4-1 | rotary dryer with wet scrubber, rating A, one 1990 compliance test; older controlled rotary-dryer tests in the AP-42 background report (0.08 and 0.16 kg/t) set the uncertainty |
-| Electricity, 42.5 kWh/t | LVIC-AAF BREF Table 9.3 (solid AN, new facility, 25 to 60 kWh/t) | an ASSUMED analogue from another fertiliser salt plant, the midpoint, with a TODO; no open ammonium sulfate figure was found |
-| Anti-caking agent, 0.5 kg/t | AP-42 8.4.2 | recorded under `cutoff`: its identity is not stated |
+| Ammonia | refrigerated liquid from ammonia-1, vaporised on the crystallizer vapour, 0.1 % excess | ASSUMED excess |
+| Saturator-crystallizer CR-101 | ammonia and acid react in the circulation line at 343 K; the flash at 25.3 kPa(a) evaporates 0.84 t of water per t; no steam | UNIDO chapter VIII (Oslo units, flash at 55 to 58 cm Hg vacuum); heat of reaction 275.1 kJ/mol (CRC) |
+| Crystallizer model | core's, the liquor saturated at 0.938 kg/kg water; slurry 35 wt% crystals | UNIDO Table 1 solubility |
+| Centrifuge CF-301 | 2 wt% liquid in the cake, water wash 0.05 kg/kg | AP-42: 1 to 2.5 % moisture |
+| Fluid-bed dryer DR-401 | LP steam 53 kWh/t, cooling zone, 59 400 Nm3/h of air | AP-42: fluid beds are steam heated; efficiency ASSUMED |
+| Venturi scrubber S-401 | 109 kg/t of dust in, 0.14 kg/t out, the liquor back to the saturator | AP-42 Table 8.4-1 (one caprolactam plant, rating C) |
+| Vent scrubber S-201 | the vacuum vent's ammonia absorbed in 10 % acid | ASSUMED shares |
+
+Per t of product (99.88 wt% (NH4)2SO4, 21.2 % N): 257.5 kg ammonia, 752.8 kg of 98.5 wt% acid,
+58 kg of wash water, 53.2 kWh of steam heat (dryer only), 27.9 kWh of electricity, 464 kWh to
+cooling water, 46 kg of surplus condensate; 0.14 kg of dust and 0.5 g of ammonia to air.
 
 ## What is weak
 
-- **Electricity is an analogue, not data.** It is the midpoint of the range for a new solid AN plant, which runs a neutraliser, liquor pumps, a particle-forming step, fans and scrubbers. An ammonium sulfate plant has a crystallizer circulation pump, a vacuum system and a centrifuge instead. No open ammonium sulfate figure was found (`benchmarks/fertilizers.yaml` records the search). core's Tier 0 default of 333 kWh/t is not used: it is a site average of organic chemistry and would be 8 times the analogue.
-- **The condensate route is ASSUMED.** A vacuum saturator with a surface condenser is taken, so the heat of reaction goes to cooling water (470 kWh/t) and the condensate goes back to the crystallizer and the centrifuge wash. An atmospheric saturator would vent about 0.7 t of vapour per t to air and take the same water as make-up, with no cooling water. A plant that purges condensate takes more make-up. Ammonia slip, any vacuum-ejector steam and the purge liquors are TODO.
-- **The dryer heat rests on an ASSUMED efficiency.** The type of dryer is a choice too. AP-42 also names fluidized-bed and directly fired dryers, which would change both the heat carrier and the dust.
-- **Zero crystallizer heat holds only with concentrated reactants.** GEA (2010, PDF p. 4) puts 80 to 90 % of ammonium sulfate crystallizers in the steam-heated evaporative mode. AP-42 8.4.2 describes the liquor of every route passing through an evaporator. A synthetic plant that takes dilute or spent acid, or that adds more make-up water than the reaction heat can evaporate, needs evaporator steam that this dataset does not count.
-- **The dust factor comes from one plant**, and its process type is not stated. The test recorded no production rate, so the background report divided by a rate estimated from TVA capacity data. Older controlled rotary-dryer tests gave 4 to 8 times as much. The NSPS limit of 0.15 kg/t (1980) is the benchmark.
-- The sources are old: emission tests 1978 to 1990, a UNIDO chapter with literature to 1992, and a 2010 brochure. `valid_until` is 2015, so it has already lapsed.
+- **The dust factors come from one caprolactam by-product plant tested in 1978/79** (AP-42's
+  fluid-bed factors, rating C). They set the 11 % dust recycle and the dust to air, 0.14 kg/t,
+  just inside the 1980 US limit of 0.15 kg/t.
+- **No electrolyte model.** The liquor has no pH or free acid; the solubility is linear between two
+  points; the boiling point comes from a constant water activity (DESIGN.md L-2).
+- **Energy targets are entered by hand.** Core cannot vary a feed until an energy balance closes,
+  so the evaporated water and the dryer air come from `scripts/balance.py` (L-1). The plant's energy
+  balance closes to 0.01 %.
+- **The scrubber's humidification is not modelled** (about 70 kg/t of water, L-3). Counted, the
+  plant would import about 24 kg/t of make-up water instead of exporting 46 kg/t of condensate.
+- **Ammonia to air rests on ASSUMED shares.** No open figure was found.
+- **Electricity and steam have no open reference.** Their values come from the flowsheet's pumps,
+  fans and dryer, with ASSUMED efficiencies.
 
 ## Linking
 
-The product has the registry slug `ammonium-sulfate`. `lca/mappings.yaml` links two feeds to Atlas producers:
+`lca/mappings.yaml` links the liquid ammonia to `ammonia-1` and the 98.5 wt% acid to
+`sulfuric-acid-1`, and counts the LP steam as heat delivered. Electricity, cooling water, process
+water and the surplus condensate resolve through the shared mappings. The dust to air is a reported
+gap (no particulate identity yet).
 
-- `feed:ammonia` links to `ammonia-1`.
-- `feed:sulfuric-acid` links to `sulfuric-acid-1`. Both count kg of 98.5 wt% acid; the dataset writes it as (H2SO4)12(H2O), 98.49 wt%, as `phosphoric-acid-1` does.
+No library plant consumes ammonium sulfate. The hand-written Tier 0 dataset of the manifest-only
+entry is replaced (DESIGN.md D-012).
 
-Water, electricity and cooling water resolve by their registry slugs. The dust emission has no biosphere entry yet and stays a reported gap.
+## Files
 
-## Not counted yet (TODO)
-
-A condensate purge, ammonia to air, ejector steam, mother-liquor and scrubber purges, trace additives, and the by-product routes. The full list is in the dataset's `system_boundary.excluded`.
+`process/` (flowsheet, materials, reactions, design basis, BFD and PFD), `scripts/balance.py`,
+`equipment/equipment-list.yaml`, `lca/` and `DESIGN.md` (decisions D-001 to D-012, core limits
+L-1 to L-5, open inputs). Needs cheme-as-code 1.13.0.
