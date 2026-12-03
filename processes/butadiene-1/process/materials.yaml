@@ -1,0 +1,151 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS ...> --fit 298.15,700` (core 1.13.0
+# with chemicals 1.5.2 and thermo 0.6.1: ATcT, CRC and API TDB formation enthalpies, Yaws, NIST
+# WebBook and CRC entropies, heat capacities fitted to thermo's TRC ideal-gas correlations
+# (NMP: Joback), HEOS, IUPAC and PSRK critical constants), single values with the package named
+# (library ADR 0037; DESIGN.md SRC-9). Normal boiling points: chemicals (Tb). No reaction runs in
+# the plant, so these data serve the BFD/PFD and the stream table only; the duties come from
+# scripts/balance.py (DESIGN.md D-008).
+# The components are those of the typical naphtha-cracker crude C4 cut of US EPA (1996), Table
+# 4-3 (DESIGN.md D-003), the solvent (NMP with water) and the inhibitor TBC. thermo has no
+# ideal-gas heat capacity for TBC over 298-700 K, so it has no ideal_gas entry; it is only dosed
+# into the liquid product.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: BD
+    name: 1,3-Butadiene
+    formula: C4H6
+    cas: 106-99-0
+    molar_mass: 54.090
+    normal_boiling_point: 268.66
+    critical: {Tc: 425.135, Pc: 4305.3, omega: 0.192, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 110000.0, S_298: 278.83, cp_R: [1.07444, 0.0213464, 5.04743e-05, -1.05332e-07, 5.54304e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.07%)"}
+  - id: IB
+    name: Isobutene (2-methylpropene)
+    formula: C4H8
+    cas: 115-11-7
+    molar_mass: 56.106
+    normal_boiling_point: 266.15
+    critical: {Tc: 418.09, Pc: 4009.8, omega: 0.193, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -17600.0, S_298: 293.59, cp_R: [3.38712, 0.0179196, 3.76558e-05, -6.48818e-08, 3.03488e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: B1
+    name: 1-Butene
+    formula: C4H8
+    cas: 106-98-9
+    molar_mass: 56.106
+    normal_boiling_point: 266.84
+    critical: {Tc: 419.29, Pc: 4005.1, omega: 0.192, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -30.0, S_298: 307.88, cp_R: [3.05781, 0.0151478, 5.34005e-05, -8.90664e-08, 4.24742e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: T2B
+    name: trans-2-Butene
+    formula: C4H8
+    cas: 624-64-6
+    molar_mass: 56.106
+    normal_boiling_point: 274.03
+    critical: {Tc: 428.61, Pc: 4027.3, omega: 0.21, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -11180.0, S_298: 296.48, cp_R: [5.02759, 0.00637139, 6.46705e-05, -9.24201e-08, 4.09797e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.03%)"}
+  - id: C2B
+    name: cis-2-Butene
+    formula: C4H8
+    cas: 590-18-1
+    molar_mass: 56.106
+    normal_boiling_point: 276.87
+    critical: {Tc: 435.75, Pc: 4225.5, omega: 0.202, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -7330.0, S_298: 301.17, cp_R: [4.06788, 0.00259948, 8.61909e-05, -1.25128e-07, 5.73409e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.06%)"}
+  - id: NB
+    name: n-Butane
+    formula: C4H10
+    cas: 106-97-8
+    molar_mass: 58.122
+    normal_boiling_point: 272.66
+    critical: {Tc: 425.125, Pc: 3796, omega: 0.201, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -125850.0, S_298: 304.4, cp_R: [5.79373, -0.000299729, 0.000109865, -1.58172e-07, 7.23081e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: IBA
+    name: Isobutane
+    formula: C4H10
+    cas: 75-28-5
+    molar_mass: 58.122
+    normal_boiling_point: 261.4
+    critical: {Tc: 407.81, Pc: 3629, omega: 0.184, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -135360.0, S_298: 295.34, cp_R: [4.10962, 0.00749578, 9.82191e-05, -1.51543e-07, 7.14825e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.05%)"}
+  - id: PD
+    name: Propadiene (allene)
+    formula: C3H4
+    cas: 463-49-0
+    molar_mass: 40.064
+    normal_boiling_point: 240.87
+    critical: {Tc: 398, Pc: 5215.6, omega: 0.115, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 190160.0, S_298: 243.7, cp_R: [1.89671, 0.0165869, 1.12079e-05, -3.33542e-08, 1.85107e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: MA
+    name: Propyne (methylacetylene)
+    formula: C3H4
+    cas: 74-99-7
+    molar_mass: 40.064
+    normal_boiling_point: 249.95
+    critical: {Tc: 402.38, Pc: 5626, omega: 0.204, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 185830.0, S_298: 248.39, cp_R: [2.48907, 0.0169412, 8.22682e-07, -1.39927e-08, 7.97718e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.01%)"}
+  - id: VA
+    name: Vinylacetylene (but-1-en-3-yne)
+    formula: C4H4
+    cas: 689-97-4
+    molar_mass: 52.075
+    normal_boiling_point: 279.15
+    critical: {Tc: 455, Pc: 4964.93, omega: 0.092, provenance: given, source: "chemicals 1.5.2: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: 304630.0, S_298: 279.62, cp_R: [0.427093, 0.036522, -3.16356e-05, 1.10583e-08, 6.32164e-13], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: EA
+    name: Ethylacetylene (1-butyne)
+    formula: C4H6
+    cas: 107-00-6
+    molar_mass: 54.090
+    normal_boiling_point: 281.23
+    critical: {Tc: 432, Pc: 4141.6, omega: 0.28, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 165390.0, S_298: 290.23, cp_R: [1.82031, 0.0285675, -4.29737e-07, -2.37994e-08, 1.45616e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.03%)"}
+  - id: BD12
+    name: 1,2-Butadiene
+    formula: C4H6
+    cas: 590-19-2
+    molar_mass: 54.090
+    normal_boiling_point: 284.15
+    critical: {Tc: 443.7, Pc: 4498.83, omega: 0.255, provenance: given, source: "chemicals 1.5.2: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: 162300.0, S_298: 292.58, cp_R: [3.64694, 0.0136361, 3.70397e-05, -6.35895e-08, 3.0296e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.03%)"}
+  - id: DMA
+    name: 2-Butyne (dimethylacetylene)
+    formula: C4H6
+    cas: 503-17-3
+    molar_mass: 54.090
+    normal_boiling_point: 300.25
+    critical: {Tc: 488.6, Pc: 4900, omega: 0.1078, provenance: given, source: "chemicals 1.5.2: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: 145760.0, S_298: 283.19, cp_R: [4.95082, 0.00553394, 4.94929e-05, -6.98137e-08, 3.03912e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: NMP
+    name: N-Methyl-2-pyrrolidone
+    formula: C5H9NO
+    cas: 872-50-4
+    molar_mass: 99.131
+    normal_boiling_point: 477.35
+    critical: {Tc: 721.8, Pc: 4520, omega: 0.3577, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -195390.0, S_298: 338.97, cp_R: [-4.47654, 0.0724304, -4.16142e-05, 8.45515e-09], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-700 K (max deviation 0.00%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: TBC
+    name: 4-tert-Butylcatechol (polymerisation inhibitor)
+    formula: C10H14O2
+    cas: 98-29-3
+    molar_mass: 166.217
+    normal_boiling_point: 559.15
+templates:
+  - {id: mixture, title: "C3 and C4 hydrocarbons, aqueous NMP and TBC", components: [BD, IB, B1, T2B, C2B, NB, IBA, PD, MA, VA, EA, BD12, DMA, NMP, H2O, TBC]}
+# property_method is a placeholder: no property package of core covers C4 hydrocarbons in
+# aqueous NMP (a strongly non-ideal solvent system, the reason for the extractive distillation),
+# so `props --fill` and `simulate --fill` are not used (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

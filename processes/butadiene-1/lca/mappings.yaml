@@ -1,9 +1,23 @@
-# butadiene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The crude C4 stays a reported gap: its only
-# Atlas producer makes another grade, and the shared vocabulary has no entry.
+# butadiene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the crude C4 to ethylene-1's C4 cut by mass (DESIGN.md D-010), both steams as heat
+# delivered (kWh) and the acetylene wash water to deionised water. Electricity and cooling water
+# are linked by the shared lci/mappings.yaml. The NMP and TBC make-ups stay reported gaps: no
+# library entry makes them and the shared vocabulary has no proxy. The four co-products
+# (raffinate-1 and the three residues to the fuel system) are allocated by mass (D-011) and are
+# never linked: an output never links to a supply (ADR 0042).
+#
+# Changed from the Tier 1 entry: its feed:crude-c4 was left unlinked because ethylene-1's cut is
+# another grade (an ethane cracker's, about 80 mol% butadiene). ethylene-1 allocates by mass, so a
+# kg of its C4 cut carries the same burden as a kg of any of its hydrocarbon products whatever its
+# composition; the link stands for the cracker's burden per kg, not for the cut (D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:steam": {use: steam-heat, source: "steam counted as heat delivered (kWh, final energy of the source), as hda-1 does"}
-  "feed:crude-c4":
-    atlas: false
-    source: "Naphtha-cracker C4 cut, 39.3 wt% butadiene. ethylene-1's product:CRUDEC4 is an ethane-cracker cut of about 80 mol% butadiene, so per kg it is another grade and would misstate the feed mass; a naphtha cracker or a cut-specific market is the supplier to link once one exists."
+  "feed:CC4": {chemical: crude-c4, dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:CRUDEC4"}, source: "the Atlas producer ethylene-1, its crude C4 cut by mass: ethylene-1 allocates by mass among its hydrocarbon products (its D-016), so every kg of its C4 cut carries the cracker's average burden per kg; an ethane cracker standing in for the naphtha cracker this cut comes from (D-010)"}
+  "feed:DMW": {use: water, source: "demineralised wash water by mass: the shared entry is water, deionised (D-006)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 500 kPa(a) to the degasser feed heater and the propyne column reboiler (Q3, Q8), counted as the heat it delivers (kWh), D-008"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the degasser reboiler (Q4), counted as the heat it delivers (kWh), D-008"}

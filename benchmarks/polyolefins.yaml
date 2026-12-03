@@ -2,23 +2,32 @@
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
-# HDPE: the references are the POL BREF's 1999 data collection (APME, 24 HDPE plants); the dataset
-# takes its numbers from Plastics Europe's 2011 data collection (19 HDPE units). Both are industry
-# averages of European plants with producers in common, so the checks are of a different period,
-# not of fully independent plants. Each Table 3.11 range spans the source's group averages (the
-# top half and the 4th quartile), not single plants' extremes.
+# HDPE: the dataset is polyethylene-1's concept flowsheet of one slurry loop in isobutane (core's
+# balance with a balance script; only its hydrogen and the catalyst amount come from Plastics
+# Europe). The references are the POL BREF's 1999 data collection (APME, 24 HDPE plants), the IEA
+# information paper (after Schyns 2006) and Plastics Europe's 2011 data collection (19 HDPE
+# units): industry figures for every HDPE process together (stirred-tank and loop slurry, gas
+# phase), whole plants, so a single loop's process duties are expected below them in energy.
+# Each Table 3.11 range spans the source's group averages (the top half and the 4th quartile),
+# not single plants' extremes: half of the top-half plants are below its lower end. The
+# dataset's monomer, 1008.1 kg/t, sits at that boundary (the top-half average and the BAT-AEL)
+# through two ASSUMED values: without the 2 kg/t of polymer waste it would be 1006, and the 35 %
+# lights purge sets the 5.2 kg/t of ethylene flared (polyethylene-1 DESIGN.md D-006).
 #
-# PP: the POL BREF reports no PP plant data. Its section 3.3.5 (p. 66) says PP plants can be compared
-# with PE plants (gas-phase PP with LLDPE, bulk PP with modern PE gas phase), and suspension PP
-# (slurry or bulk) with the HDPE slurry process for energy; the HDPE figures are bound to
-# polypropylene-1 on that basis, with the LLDPE figures noted. They are independent of the
-# dataset, whose numbers come from US plant data (ACC/Franklin 2021). The electricity is bound to the
-# IEA paper's PP range (best practice to Western European average), with the Plastics Europe
-# eco-profile's 2011 European average (its gate-to-gate PP column) recorded beside it.
-# A direct-energy KPI (electricity and natural gas) is not bound for PP: the fuel is in kg, and an
-# expression cannot add kg to kWh (docs/benchmarks.md). By hand, 300 kWh plus 23.0 kg at
-# 50.01 MJ/kg gives about 620 kWh/t, inside the BREF's HDPE direct energy of 570 to 940 kWh/t
-# (Table 3.11, p. 64: the top-50 % and the 4th-quartile averages of 1999).
+# PP: polypropylene-1 is a Tier 2 concept flowsheet of the bulk loop homopolymer process since #616
+# (its Tier 1 dataset of US plant data, ACC/Franklin 2021, was removed; that report's figures are
+# references here now). The POL BREF reports no PP plant data. Its section 3.3.5 (p. 66) pairs the
+# PP suspension (bulk) process with a modern PE gas-phase process and the traditional PP slurry
+# process with HDPE slurry, and for energy suspension PP (slurry or bulk) with the HDPE slurry
+# process: the propylene is bound to the LLDPE monomer figures (Table 3.13) as that stated proxy,
+# with the HDPE ones beside them, and the direct energy to the HDPE figures (Table 3.11). The
+# propylene KPI is gross; net of the purge returned to the producer the flowsheet sits below both
+# top-half averages (the reference's note). The electricity and steam are bound to the IEA
+# paper's PP figures (best practice to Western European average). Beside them: the Ceyhan PDH-PP
+# design's Spheripol homopolymer unit (RINA 2022, the source propylene-pdh-1 also uses), the US
+# plants (ACC/Franklin 2021) and the Plastics Europe eco-profile's 2011 European average (its
+# gate-to-gate PP column). All are independent of the flowsheet, whose numbers are design choices
+# inside the BREF's and open plant descriptions' ranges (processes/polypropylene-1/DESIGN.md).
 schema: cheme-as-code/benchmarks/v1
 family: polyolefins
 
@@ -69,26 +78,115 @@ kpis:
         note: "Converted from g/t. The source's VOC includes all hydrocarbons and other organics, fugitives included. Germany reports 0.64 to 0.67 kg/t (Table 3.12); the BAT-associated levels are 0.3 to 0.5 kg/t for new and 0.5 to 1.8 kg/t for existing installations (Table 13.4)."
         conditions: {technology: "HDPE plants, slurry and gas phase not separated", region: EU, year: 1999}
         source: *bref-pol-hdpe
+  hdpe-specific-electricity:
+    title: Electricity per t of HDPE
+    unit: kWh/t
+    references:
+      - id: iea-2009-hdpe-electricity
+        range: [250, 250]
+        basis: unallocated
+        note: "0.9 GJ/t of electricity in final energy terms both at best practice (Table 1) and as the estimated current Western European average (Table 13), after Schyns (2006), converted at 3.6 MJ/kWh; one value, recorded as a zero-width range and not widened. The same rows give 1.0 GJ/t (best practice) and 2.9 GJ/t (average) of steam."
+        conditions: {technology: "HDPE production, process not named", region: Western Europe, year: 2009}
+        source: &iea-2009
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 16, and Table 13, p. 51
+          kind: iea
+          accessed: "2026-12-03"
+      - id: plasticseurope-2026-hdpe-electricity
+        range: [432, 432]
+        basis: unallocated
+        note: One value, 0.432 kWh/kg, the average of 19 European HDPE units in 2011, polymerisation only, without on-site energy production; recorded as a zero-width range and not widened. The same column gives 1.345 MJ/kg of net thermal energy.
+        conditions: {technology: "HDPE plants, slurry and gas phase not separated; 2011 data", region: "EU28, Norway and Switzerland", year: 2011}
+        source: &plasticseurope-2026-hdpe
+          citation: "Plastics Europe (2026) Eco-profile of Polyolefins: High Density Polyethylene (HDPE), Low Density Polyethylene (LDPE), Linear Low Density Polyethylene (LLDPE), Polypropylene (PP). January 2026, LCA practitioner ifeu Heidelberg"
+          url: https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip
+          locator: Table 5, p. 17 (HDPE column)
+          kind: other
+          accessed: "2026-12-03"
+  hdpe-specific-steam:
+    title: Steam (heat delivered) per t of HDPE
+    unit: kWh/t
+    references:
+      - id: iea-2009-hdpe-steam
+        range: [277.8, 805.6]
+        basis: unallocated
+        note: "From the best-practice value (1.0 GJ/t, Table 1) to the estimated current Western European average (2.9 GJ/t, Table 13), both after Schyns (2006), in final energy terms, converted at 3.6 MJ/kWh."
+        conditions: {technology: "HDPE production, process not named", region: Western Europe, year: 2009}
+        source: *iea-2009
+      - id: plasticseurope-2026-hdpe-heat
+        range: [373.6, 373.6]
+        basis: unallocated
+        note: "One value, the 'thermal energy (net)' of 1.345 MJ/kg, the average of 19 European HDPE units in 2011, converted at 3.6 MJ/kWh; net, so it may hold a credit for exported heat. Recorded as a zero-width range and not widened."
+        conditions: {technology: "HDPE plants, slurry and gas phase not separated; 2011 data", region: "EU28, Norway and Switzerland", year: 2011}
+        source: *plasticseurope-2026-hdpe
   pp-specific-propylene:
     title: Propylene consumption per t of polypropylene
     unit: kg/t
     references:
+      - id: bref-pol-lldpe-monomer-for-pp
+        range: [1015, 1043]
+        basis: unallocated
+        note: >-
+          LLDPE plants, a proxy: the BREF reports no PP figures (section 3.3.5). Its section 3.3.5 pairs
+          the PP suspension (bulk) process with a modern PE gas-phase process, the LLDPE-type plants of
+          Table 3.13, and adds that PP monomer use differs slightly from the PE figures with the
+          purity of the propylene. The ends are the average of the top 50 % of plants and the average
+          of the 4th quartile, not single-plant extremes; the European average is 1026 kg/t (3rd
+          quartile 1031). The KPI is gross: polypropylene-1's 1028 kg/t of feed is inside only because
+          25.6 kg/t goes back to the propylene producer with the propane purge; net of that return it
+          takes 1002 kg/t of feed (1001.8 kg/t of propylene), below this range's top-half average
+          (1015) and below the HDPE one (1008), because the flowsheet loses only the vent's 2.3 kg/t
+          of propylene: fugitives, flaring, V-203's vent, off-spec and grade transitions are excluded
+          (processes/polypropylene-1/DESIGN.md D-012, an open input).
+        conditions: {technology: "LLDPE plants (8 reporting, average age 10 years, average capacity 200 kt/a)", region: EU, year: 1999}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Section 3.3.4, Table 3.13, p. 65; section 3.3.5, p. 66
+          kind: bref
+          accessed: "2026-12-03"
       - id: bref-pol-hdpe-monomer-for-pp
         range: [1008, 1066]
         basis: unallocated
         note: >-
-          HDPE plants, applied to PP by the BREF's own comparison (section 3.3.5, which adds that PP
-          monomer use differs slightly from these HDPE figures with the purity of the propylene). The
+          HDPE plants. The BREF reports no PP figures; section 3.3.5 pairs the traditional PP slurry
+          process with the HDPE slurry process (and suspension PP with HDPE slurry for energy), so for
+          bulk PP the LLDPE range above is the stated proxy and this one is recorded beside it. The
           ends are the average of the top 50 % of plants and the average of the 4th quartile, not
-          single-plant extremes; the European average is 1027 kg/t. Section 3.3.5 pairs gas-phase PP with
-          LLDPE and bulk PP with modern PE gas-phase plants process by process; the LLDPE range (Table
-          3.13: 1015 to 1043 kg/t) would put the dataset's 1014 kg/t 1 kg/t below its top-50 % average.
+          single-plant extremes; the European average is 1027 kg/t (3rd quartile 1024).
         conditions: {technology: "HDPE plants (24 reporting, average age 15 years, average capacity 161 kt/a)", region: EU, year: 1999}
         source:
           citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
           url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
           locator: Section 3.3.3, Table 3.11, p. 64; section 3.3.5, p. 66
           kind: bref
+          accessed: "2026-12-03"
+      - id: ceyhan-2022-pp-propylene
+        range: [1015.6, 1015.6]
+        basis: unallocated
+        note: >-
+          One design value recorded as a zero-width range and not widened: the PDH unit's 59.981 t/h of
+          propylene for the PP unit's 59.0625 t/h of homopolymer (printed as "59,981 t/h" and
+          "59,062.5 t/h"; 472 500 t/a in about 8000 h), 1.01556 t/t. Whether the purge and propylene the
+          PP unit returns to the battery limit (Figure 3.2) are netted out of it is not stated.
+        conditions: {technology: "Spheripol homopolymer unit (LyondellBasell licence) of a planned PDH-PP complex", region: Turkey, year: 2022}
+        source:
+          citation: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1"
+          url: https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf
+          locator: Section 3.1, pp. 11 and 12
+          kind: other
+          accessed: "2026-12-03"
+      - id: franklin-2021-pp-propylene
+        range: [1014, 1014]
+        basis: unallocated
+        note: One value, 1014 kg/t, the weighted average of three US plants of 2015-2016 (about two-thirds bulk loop and one-third gas phase), as the Tier 1 entry of polypropylene-1 read it (removed in #616); not re-read here. Recorded as a zero-width range and not widened.
+        conditions: {technology: "bulk loop and gas phase, two-thirds bulk, three plants, data of 2015 and 2016", region: US, year: 2016}
+        source:
+          citation: "Franklin Associates, a Division of Eastern Research Group (2021) Cradle-to-gate life cycle analysis of polypropylene (PP) resin, final report for the American Chemistry Council Plastics Division"
+          url: https://www.americanchemistry.com/content/download/8063/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Polypropylene-PP-Resin.pdf
+          locator: Table 12, p. 38
+          kind: other
           accessed: "2026-11-05"
   pp-specific-electricity:
     title: Electricity per t of polypropylene
@@ -97,7 +195,7 @@ kpis:
       - id: iea-2009-pp-electricity
         range: [250, 277.8]
         basis: unallocated
-        note: From the best-practice value (0.9 GJ/t, Table 1) to the estimated current Western European average (1.0 GJ/t, Table 13), both after Schyns (2006), in final energy terms, converted at 3.6 MJ/kWh. The same rows give 0.1 GJ/t (best practice) and 1.0 GJ/t (average) of steam. Independent of the dataset, which takes US plant data.
+        note: From the best-practice value (0.9 GJ/t, Table 1) to the estimated current Western European average (1.0 GJ/t, Table 13), both after Schyns (2006), in final energy terms, converted at 3.6 MJ/kWh. The same rows give 0.1 GJ/t (best practice) and 1.0 GJ/t (average) of steam (pp-specific-steam). Independent of the dataset, a concept flowsheet.
         conditions: {technology: "PP production, process not named", region: Western Europe, year: 2009}
         source:
           citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
@@ -108,7 +206,7 @@ kpis:
       - id: plasticseurope-2026-pp-electricity
         range: [352, 352]
         basis: unallocated
-        note: One value, 0.352 kWh/kg, the average of 33 European PP units (72 % of the capacity) in 2011, polymerisation only, without on-site energy production; recorded as a zero-width range and not widened. The same column gives 0.808 MJ/kg of net thermal energy and 0.988 kg propylene plus 0.05 kg ethylene per kg. Independent of the dataset; the polyethylene-1 dataset uses the HDPE column of the same table.
+        note: One value, 0.352 kWh/kg, the average of 33 European PP units (72 % of the capacity) in 2011, polymerisation only, without on-site energy production; recorded as a zero-width range and not widened. The same column gives 0.808 MJ/kg of net thermal energy and 0.988 kg propylene plus 0.05 kg ethylene per kg. Independent of the dataset; the HDPE column of the same table is a reference of the HDPE electricity and steam KPIs.
         conditions: {technology: "PP plants, processes not separated; 2011 data", region: "EU28, Norway and Switzerland", year: 2011}
         source:
           citation: "Plastics Europe (2026) Eco-profile of Polyolefins: High Density Polyethylene (HDPE), Low Density Polyethylene (LDPE), Linear Low Density Polyethylene (LLDPE), Polypropylene (PP). January 2026, LCA practitioner ifeu Heidelberg"
@@ -116,29 +214,112 @@ kpis:
           locator: Table 5, p. 17 (PP column); Table 3, p. 11 (participating units)
           kind: other
           accessed: "2026-11-05"
+      - id: ceyhan-2022-pp-electricity
+        range: [354, 354]
+        basis: unallocated
+        note: One design value, 0.354 MWh per t of homopolymer for the PP unit (renewable electricity in the source), recorded as a zero-width range and not widened. The same table gives 0.269 MWh/t for the complex's utilities and offsites (U&O), not split between the PDH and PP units, and is not counted here.
+        conditions: {technology: "Spheripol homopolymer unit of a planned PDH-PP complex, 472.5 kt/a", region: Turkey, year: 2022}
+        source:
+          citation: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1"
+          url: https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf
+          locator: Section 4.1, Table 4.1 (phase PP), p. 16
+          kind: other
+          accessed: "2026-12-03"
+      - id: franklin-2021-pp-electricity
+        range: [300, 300]
+        basis: unallocated
+        note: One value, 300 kWh/t (160 kWh from the grid and 140 kWh from cogeneration), the weighted average of three US plants of 2015-2016, as the Tier 1 entry of polypropylene-1 read it (removed in #616); recorded as a zero-width range and not widened.
+        conditions: {technology: "bulk loop and gas phase, two-thirds bulk, three plants, data of 2015 and 2016", region: US, year: 2016}
+        source:
+          citation: "Franklin Associates, a Division of Eastern Research Group (2021) Cradle-to-gate life cycle analysis of polypropylene (PP) resin, final report for the American Chemistry Council Plastics Division"
+          url: https://www.americanchemistry.com/content/download/8063/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Polypropylene-PP-Resin.pdf
+          locator: Table 12, p. 38
+          kind: other
+          accessed: "2026-11-05"
+  pp-specific-steam:
+    title: Steam per t of polypropylene (heat delivered and live steam)
+    unit: GJ/t
+    references:
+      - id: iea-2009-pp-steam
+        range: [0.1, 1.0]
+        basis: unallocated
+        note: From the best-practice value (0.1 GJ/t, Table 1) to the estimated current Western European average (1.0 GJ/t, Table 13), both after Schyns (2006), final energy, the Steam column (its primary value is the final one over 0.9, 0.1 and 1.1 GJ/t). Process not named.
+        conditions: {technology: "PP production, process not named", region: Western Europe, year: 2009}
+        source:
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 16, and Table 13, p. 52
+          kind: iea
+          accessed: "2026-12-03"
+  pp-direct-energy:
+    title: Electricity and steam as delivered per t of polypropylene
+    unit: kWh/t
+    references:
+      - id: bref-pol-hdpe-direct-energy-for-pp
+        range: [570, 940]
+        basis: unallocated
+        note: "HDPE plants, applied to suspension (slurry or bulk) PP by the BREF's own comparison for energy (section 3.3.5). Direct energy is the energy as delivered; the ends are the top-50 % and the 4th-quartile averages of 1999. The source notes that impact copolymers and high molecular weight grades need more energy (up to 20 % between plants)."
+        conditions: {technology: "HDPE plants, slurry and gas phase not separated, 1999", region: EU, year: 1999}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Section 3.3.3, Table 3.11, p. 64; section 3.3.5, p. 66
+          kind: bref
+          accessed: "2026-12-03"
 
 datasets:
   - process: polyethylene-1
-    dataset: hdpe-low-pressure-eu-average
-    conditions: {technology: "HDPE, slurry and gas-phase plants averaged by the source", region: EU, year: 2011, basis: conceptual inventory}
+    dataset: high-density-polyethylene-by-slurry-polymerisation-in-a-loop-reactor-with-isobutane-diluent-300-kt-a
+    conditions: {technology: "one slurry loop in isobutane at 373 K and 4100 kPa(a), Ziegler-Natta catalyst, 1-butene comonomer (1.6 wt%), 97 % of the ethylene per pass, flash, nitrogen purge column, vent recovery, lights column with a purge to the flare, extruder and underwater pelletiser; 300 kt/a", basis: "concept flowsheet (core propagate with a balance script for the compressors, flash, condenser, column, extruder and drives), ASSUMED conversions, splits and efficiencies (polyethylene-1 DESIGN.md D-004 to D-008)"}
     kpis:
       hdpe-specific-monomer:
-        expression: (feed:ethylene + feed:1-butene) / product:polyethylene
-        per: product:polyethylene
+        expression: (feed:ETH + feed:C4E) / product:HDPE
+        per: product:HDPE
         reference: bref-pol-hdpe-monomer
-      hdpe-direct-energy: {expression: (feed:electricity + feed:steam) / product:polyethylene, per: product:polyethylene, reference: bref-pol-hdpe-direct-energy}
+      hdpe-direct-energy:
+        expression: (feed:POWER + feed:LPS) / product:HDPE
+        per: product:HDPE
+        reference: bref-pol-hdpe-direct-energy
+        out_of_range_reason: "307 kWh/t, about half of the range's lower end (570 kWh/t, the better half of 24 plants in 1999): the flowsheet counts the process duties of one light-diluent loop (293 kWh electricity, 14 kWh LP steam; polyethylene-1 DESIGN.md D-008), with the condensed diluent returned without the distillation the BREF's loop process has (ASSUMED, D-006; its steam excluded). The BREF's plants include stirred-tank slurry plants in hexane with a centrifuge, a dryer and a solvent distillation, and gas-phase plants, and count whole sites: tracing, the treaters' regeneration, buildings, chilled water, compressed air and the utilities' own power are not in the flowsheet (the dataset's system_boundary.excluded)."
+      hdpe-specific-electricity:
+        expression: feed:POWER / product:HDPE
+        per: product:HDPE
+        reference: plasticseurope-2026-hdpe-electricity
+        out_of_range_reason: "293 kWh/t, between the two references: 17 % above the IEA's 250 kWh/t (iea-2009-hdpe-electricity) and 32 % below Plastics Europe's 2011 European average of 432 kWh/t. The extruder line is 179 kWh/t, its main drive calculated from the polymer's enthalpy rise to a 493 K melt (polyethylene-1 DESIGN.md D-008); the site utilities' own power (chilled water, compressed air, buildings) and grade changes are not counted, and high molar mass or bimodal grades need more extrusion energy (POL BREF section 3.3.5)."
+      hdpe-specific-steam:
+        expression: feed:LPS / product:HDPE
+        per: product:HDPE
+        reference: iea-2009-hdpe-steam
+        out_of_range_reason: "13.7 kWh/t, a twentieth of the IEA's best-practice 278 kWh/t (and of Plastics Europe's 374 kWh/t of net thermal energy): the flowsheet counts the flash-line heaters (the flash from 373 K evaporates the isobutane mostly with the slurry's own heat) and the reboiler of a lights column that takes only the uncondensed 3.7 % of the flash gas. The POL BREF's loop process (section 3.2.3.1.2) sends the whole compressed flash gas to a distillation column; this flowsheet's direct return of the condensate to the loop, without that distillation or a diluent slipstream column, is ASSUMED (polyethylene-1 DESIGN.md D-006) and departs from the BREF. The steam of that distillation, roughly 20 to 50 kWh/t by a reviewer's estimate (more with a heavies column), is excluded (the dataset's system_boundary.excluded). The references also cover every HDPE process (stirred-tank plants in hexane distil their solvent) and whole sites; tracing, the treaters' regeneration, a heated powder dryer, tank and building heat and flare steam are not counted (D-008)."
       hdpe-voc-air:
-        expression: (emission:C2H4 + emission:CH4) / product:polyethylene
-        per: product:polyethylene
+        expression: (emission:C2H4 + emission:C2H6 + emission:C4H8 + emission:IC4) / product:HDPE
+        per: product:HDPE
         reference: bref-pol-hdpe-voc
-        out_of_range_reason: "The eco-profile reports ethylene and methane only; the diluent and comonomer the plants release are not stated there, and the dataset burns the diluent loss instead (ASSUMED). The value is a lower bound: TODO in the dataset's system_boundary.excluded."
+        out_of_range_reason: "0.23 kg/t, a third of the range's lower end: the flowsheet carries the flare's 2 % unburnt hydrocarbons (ASSUMED) and the silo air's residual hydrocarbons only; the BREF's VOC includes fugitive emissions from flanges, valves, seals and the loop pump, which are not estimated at the concept stage (a declared emission exclusion), and the treaters' regeneration gas. Below even the BAT-AEL for new plants (0.3 to 0.5 kg/t), so it is a lower bound."
   - process: polypropylene-1
-    dataset: polypropylene-bulk-gas-phase
-    conditions: {technology: "bulk loop and gas phase, two-thirds bulk", region: US, year: "2015-2016", basis: published unit process}
+    dataset: polypropylene-homopolymer-by-bulk-polymerisation-of-propylene-in-loop-reactors-400-kt-a
+    conditions: {technology: "bulk polymerisation in liquid propylene in two loop reactors (Spheripol type), homopolymer only, flash degassing with recycle and propane purge, steamer, nitrogen dryer, extruder; 400 kt/a", basis: "concept balance solved by core; ASSUMED conversions, recoveries and drives inside open ranges (processes/polypropylene-1/DESIGN.md D-005 to D-009)", region: generic, year: 2026}
+    constants:
+      lp-steam-heat:
+        value: 0.74453
+        unit: kWh/kg
+        provenance: calculated
+        source: "saturated steam at 450 kPa(a) (2743.4 kJ/kg) less liquid water at 15 degC and 101.325 kPa (63.1 kJ/kg), IAPWS-95 via CoolProp 8.0.0: the heat the steamer's live steam carries above make-up water, the basis of the shared steam proxy (lci/mappings.yaml steam-mp)"
     kpis:
-      pp-specific-propylene: {expression: feed:propylene / product:polypropylene, per: product:polypropylene, reference: bref-pol-hdpe-monomer-for-pp}
+      # gross: the propane purge's 25.6 kg/t (20.7 kg/t of propylene) goes back to the producer;
+      # net 1002 kg/t of feed, below the LLDPE (1015) and HDPE (1008) top-half averages (see the note)
+      pp-specific-propylene: {expression: feed:C3F / product:PELLETS, per: product:PELLETS, reference: bref-pol-lldpe-monomer-for-pp}
       pp-specific-electricity:
-        expression: feed:electricity / product:polypropylene
-        per: product:polypropylene
+        expression: feed:POWER / product:PELLETS
+        per: product:PELLETS
         reference: iea-2009-pp-electricity
-        out_of_range_reason: "The dataset's 300 kWh/t is the average of three US plants of 2015-2016 (ACC/Franklin 2021), 8 % above the IEA's Western European average (278 kWh/t, after Schyns 2006). The Plastics Europe eco-profile's 2011 European average, 352 kWh/t (recorded beside it as plasticseurope-2026-pp-electricity), is 17 % above the dataset, so the dataset lies between the two European figures."
+        out_of_range_reason: "The flowsheet's 229 kWh/t is 8 % below the IEA's best-practice 250 kWh/t, and below the Ceyhan design's PP unit (354 kWh/t), the US plants (300 kWh/t) and the Plastics Europe 2011 average (352 kWh/t), all recorded beside it. It counts the process drives only, each an ASSUMED allowance or a script estimate (processes/polypropylene-1/DESIGN.md D-009): the extruder 160 kWh/t, pelletising, conveying and blending 27, the loops' pumps 21, the dryer and powder conveying 12, the recycle compressor and pumps 9. Not in it: the cooling-water pumps and fans (in the shared cooling-water proxy), nitrogen compression (in asu-1), refrigeration of the catalyst feed, instrument air, the thermal oxidiser, packaging, lighting and buildings."
+      pp-specific-steam:
+        expression: (feed:LPS + feed:STM * const:lp-steam-heat) / product:PELLETS
+        per: product:PELLETS
+        reference: iea-2009-pp-steam
+      pp-direct-energy:
+        expression: (feed:POWER + feed:LPS + feed:STM * const:lp-steam-heat) / product:PELLETS
+        per: product:PELLETS
+        reference: bref-pol-hdpe-direct-energy-for-pp
+        out_of_range_reason: "The flowsheet's 354 kWh/t (229 electricity, 78 LP steam heat, 48 live steam) is 38 % below the BREF's 1999 HDPE top-half average of 570 kWh/t, and below the Plastics Europe 2011 PP average (0.352 kWh/kg of electricity and 0.808 MJ/kg of net thermal energy, about 576 kWh/t). Bulk PP has no diluent to recover; the flowsheet counts only the process duties as delivered (no steam losses, no heat tracing, no utilities and offsites, no thermal oxidiser fuel), and its electric drives are ASSUMED (processes/polypropylene-1/DESIGN.md D-009, D-012). An open input, not a validation."

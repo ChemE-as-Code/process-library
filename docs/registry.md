@@ -203,8 +203,8 @@ The energy, carbon and waste entries follow the same rule. e-fuels-1 brought
 brought `municipal-solid-waste`. All are mixtures without a composition. The pyrolysis oil and
 gas carry the IPCC category NCV their dataset allocates by (naphtha and ethane, an ASSUMED match),
 as the refining products do. The others have no `lhv`. The incinerated waste's ultimate analysis
-is in waste-incineration-1's dataset, not in the registry, because it is one average waste built
-from separate ranges.
+is in waste-incineration-1's flowsheet (its lumped components, process/materials.yaml, and
+DESIGN.md D-003), not in the registry, because it is one average waste built from separate ranges.
 
 ## Polymers
 

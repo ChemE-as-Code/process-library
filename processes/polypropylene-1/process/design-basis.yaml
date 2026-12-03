@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Isotactic polypropylene homopolymer by continuous bulk polymerisation of propylene in loop
+# reactors (Spheripol type), issue ChemE-as-Code/process-library#616. Values marked ASSUMED are
+# engineering choices of this concept study, not client or licensor data; every decision is in
+# DESIGN.md. Facts are from the EU POL BREF (2007, section 3.2.5), the Ceyhan PDH-PP LCA report
+# (RINA 2022) and Lee et al. (2015), in our own form (DESIGN.md source register).
+schema: cheme/design_basis/v1
+capacity:
+  basis: polypropylene homopolymer pellets (general-purpose grade, about 0.04 wt% water, no additives counted) to the blending silos at the battery limit
+  polypropylene_t_per_year: 400000       # ASSUMED (D-002): one line, between the POL BREF's 300 kt/a maximum (2007) and the Ceyhan design's 472.5 kt/a (2022)
+  operating_hours_per_year: 8000         # ASSUMED (D-002): continuous operation (the Ceyhan design: about 8000 h)
+feeds:
+  - name: Propylene, polymer grade (propylene-pdh-1)
+    source_of_values: "ASSUMED (D-003): 99.5 mol% propylene, the rest propane; 1.028 kg per kg of pellets, of which 0.026 kg goes back to the producer with the propane purge"
+    composition: "propylene 99.5 mol%, propane 0.5 mol%; catalyst poisons (water, CO, CO2, COS, oxygenates) removed in guard beds at the battery limit, not modelled"
+    conditions: {temperature_K: 298.15, pressure_kPa_a: 1800}
+  - name: Hydrogen (hydrogen-1)
+    source_of_values: "ASSUMED (D-005): 40 ppm(wt) in the reactor feed (Lee et al. 2015); about 33 g per t of polymer, of which 32 g is bound in the chain ends"
+    composition: "hydrogen 99.9 mol%, taken as pure"
+    conditions: {temperature_K: 313.15, pressure_kPa_a: 2850}
+  - name: LP steam to the steamer
+    source_of_values: "ASSUMED (D-008): about 64 kg per t of polymer, what closes the steamer's heat balance (scripts/balance.py)"
+    conditions: {temperature_K: 421.05, pressure_kPa_a: 450}
+  - name: Nitrogen to the dryer
+    source_of_values: "ASSUMED (D-008): about 20 kg per t of polymer, once through; another 44 kg/t for conveying, blanketing and purges is an LCI consumable (lca/lca.yaml)"
+  - name: Catalyst system (Ziegler-Natta catalyst, TEAL, external donor) and additives
+    source_of_values: "ASSUMED (D-010): LCI consumables after the Ceyhan design's PP unit (catalysts 0.228 kg/t, solid additives 2.955 kg/t, liquid additives 0.056 kg/t); not flowsheet streams"
+products:
+  - name: Polypropylene homopolymer pellets
+    purity: "number-average degree of polymerisation 1500 (Mn about 63 kg/mol, ASSUMED, D-005); about 0.04 wt% water and traces of hydrogen-bound chain ends; catalyst residue below 100 g/t (POL BREF 3.2.5.2.1) not modelled"
+    delivery: {temperature_K: 323.15, pressure_kPa_a: 101.325, battery_limit: blending silos}
+  - name: Propane-rich C3 purge
+    note: "2.6 % of the recycle, about 26 kg/t (82 mol% propylene, 18 mol% propane), back to the propylene producer's C3 splitter at the battery limit (D-007)"
+  - name: Finishing vent
+    note: "the steamer's stripped hydrocarbons (about 2.8 kg/t) and the dryer's nitrogen and water vapour to the regenerative thermal oxidiser (D-008)"
+  - name: Steamer condensate
+    note: "about 28 kg/t of water to wastewater treatment (D-008)"
+utilities:
+  - {name: Electric power, use: "the loops' axial pumps, the recycle compressor and pumps, the extruder, the pelletiser, conveying and blending (D-009)", note: ASSUMED}
+  - {name: LP steam, supply_K: 421.05, use: "the flash line E-201 and the dryer's nitrogen heater; the steamer's live steam is a feed (D-007, D-008)", note: "450 kPa(a), ASSUMED"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the loops' jackets, the recycle condenser, K-201's coolers, the steamer condenser, the pelletiser's water loop (D-005 to D-009)", note: ASSUMED}
+  - {name: Nitrogen, use: "the dryer (flowsheet) and conveying, blanketing and purges (lca/lca.yaml, D-010)", note: ASSUMED}
+site:
+  location: ASSUMED generic site integrated with a propylene producer (propane dehydrogenation) with a regenerative thermal oxidiser, flare and wastewater treatment, not chosen
+  design_ambient_K: 298.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: homopolymer only, bulk polymerisation in liquid propylene in two loop reactors in series at 343 K and about 4 MPa(a), the prepolymeriser lumped into R-101, no gas-phase reactor (D-001)."
+  - "Two lumped reactions: propylene -> repeat unit with 2009 kJ/kg (US 10 487 247 B2), and chain transfer to hydrogen; the conversions per pass (0.35 and 0.31) are ASSUMED for about 50 wt% polymer leaving R-102; no rate law, no molar-mass distribution, no tacticity (D-005, L-1)."
+  - "The flashes, the steamer, the dryer and the extruder are component separators with ASSUMED recoveries; no polymer-monomer phase equilibrium (D-007, D-008, L-2)."
+  - "Constant liquid heat capacities in core's loop duties; the script's duties on thermo's temperature-dependent values (D-006)."
+  - "The duties and powers are concept estimates; accuracy +/-30 % not demonstrated."

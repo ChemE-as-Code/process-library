@@ -1,43 +1,87 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of waste-incineration-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here. Upgraded in
+# place from the Tier 1 manifest-only entry (issue #595): the flowsheet's LCI replaces the
+# hand-written Tier 1 dataset, which is removed (DESIGN.md D-012 compares the two).
 #
 # The products carry no inventory_key (ADR 0028 allows a stated reason): with one, the build would
 # offer this plant as the Atlas producer of `electricity` to every consumer of grid power, and of
-# heat to steam consumers. Its energy is a by-product of a treatment, not a supply a consumer
-# should be linked to by default; a study that wants it pins it (link.dataset).
+# heat to steam consumers. Its energy is recovered from a waste, not a supply a consumer should be
+# linked to by default; a study that wants it pins it (link.dataset). Under the library's cut-off
+# model the waste enters burden-free and the energy carries the treatment (DESIGN.md D-002).
 schema: cheme-as-code/process/v1
 id: waste-incineration-1
 title: Waste incineration with energy recovery (mixed MSW, moving grate, heat-oriented CHP)
 summary: >-
-  Sourced conceptual inventory per tonne of mixed municipal solid waste burnt on a moving grate
-  with district-heating CHP: the waste by its ultimate analysis, combustion stoichiometry, energy,
-  reagents, residues and air emissions from EU WI BREF ranges, N2O and CH4 from IPCC 2006. The
-  net electricity and heat are the products. No flowsheet; not reviewed.
+  One 20 t/h line burning mixed MSW on a moving grate with SNCR, a 4.0 MPa(a) boiler, a
+  back-pressure turbine to district heating at 1.7 bar(a) and semi-wet lime/carbon flue-gas
+  cleaning. Concept stage, balance solved by core, preliminary LCI per kWh of net electricity,
+  heat allocated by exergy.
+description: |
+  Mixed municipal solid waste, described by its ultimate analysis at the WI BREF's midpoints for
+  German waste (carbon closed on the 9 GJ/t LHV, 41.5 % of it fossil) and represented by two
+  lumped combustible components (fossil and biogenic carbon) and a mineral lump, burns out
+  completely on a moving grate in dry ambient air, the air set by a design specification for 7
+  mol% O2 at the boiler inlet; natural-gas support burners (12.25 Nm3/t as a year average) keep
+  the secondary combustion zone hot. 25 wt% ammonia water from ammonium-hydroxide-1 is injected
+  into the upper furnace (SNCR). The boiler raises 2.94 kg of steam per kg of waste at 4.0
+  MPa(a) and 673 K; a back-pressure turbine expands it to 170 kPa(a), and the exhaust condenses in
+  the district-heating condenser. The flue gas leaves the boiler at 473 K into a spray absorber
+  where lime slurry (quicklime from lime-1, slaked on site) neutralises HCl, SO2 and HF and its
+  water cools the gas to 413 K; activated carbon is injected and a bag filter retains the fly
+  ash, the salts, the excess lime and the carbon. The cleaned gas meets the WI BREF's BAT-AEL
+  midpoints for existing plants (dust, HCl, SO2, HF, NOx, NH3, CO, TVOC, Hg, PCDD/F).
+
+  The material balance is solved by cheme-as-code: conversion steps for the furnace, the SNCR
+  zone, the slaker and the absorber, component separators for the bottom ash, the boiler ash and
+  the bag filter, and one design specification. The gas-side energy balance and the steam cycle
+  (IAPWS-95) are scripts/balance.py's. Per t of waste: 312.5 kWh of net electricity and 1639.5 kWh
+  of net heat at full district-heating load (gross efficiency 84.9 % under the WI BREF's definition, the support gas in the input), 439.5
+  kg fossil and 587.1 kg biogenic CO2, 234 kg bottom ash, 30 kg boiler ash, 37.5 kg FGC residue,
+  8.5 kg quicklime, 2.25 kg ammonia water, 1.75 kg activated carbon, 159 kg process water. The
+  LCI is per kWh of net electricity, the heat a co-product allocated by exergy (45.1 % to
+  electricity). See DESIGN.md for every assumption.
 families: [waste-treatment]
-keywords: [waste incineration, waste-to-energy, municipal solid waste, moving grate, CHP, district heating, flue-gas cleaning, SNCR, bottom ash]
-facets: {feedstock_basis: [fossil, biogenic], unit_operations: [combustion, heat-exchange, power-generation, absorption], region: EU}
+keywords: [waste incineration, waste-to-energy, municipal solid waste, MSW, moving grate, CHP, district heating, back-pressure turbine, steam cycle, flue-gas cleaning, semi-wet, spray absorber, lime, SNCR, ammonia water, activated carbon, bag filter, bottom ash, FGC residue, design specification]
+facets:
+  feedstock_basis: [fossil, biogenic]
+  unit_operations: [combustion, incineration, heat-exchange, power-generation, absorption, filtration]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. Capacity, excess air, the steam
+# cycle's efficiencies and temperatures, and the SNCR's ammonia use are assumed; the waste, the
+# reagents, the residues and the emissions from the WI BREF's ranges and BAT-AELs (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 16 steps within tolerance; cheme assess lca --balance
+    closes C, H, O, N, S, Cl, F, Ca, Si and Ar). cheme process propagate solves the combustion air
+    by a design specification (7 mol% O2 at the boiler inlet), the conversion steps F101, R102,
+    R302 and R301 and the component separators V101, V102 and F301; their conversions and splits,
+    the spray water, the gas-side temperatures, the steam cycle and every energy stream come from
+    scripts/balance.py (23 values re-checked by the library's scripts/check_balance_scripts.py).
 chemistry:
   inputs:
-    - {chemical: municipal-solid-waste, role: feedstock, note: "feed:msw-water, feed:msw-carbon-fossil, feed:msw-carbon-biogenic, feed:msw-hydrogen, feed:msw-oxygen, feed:msw-nitrogen, feed:msw-mineral: 1 t of mixed MSW by its ultimate analysis, free (cut-off)"}
-    - {chemical: air, role: feedstock, note: "feed:O2: combustion oxygen from ambient air, free; nitrogen and excess oxygen pass through"}
-    - {chemical: methane, role: feedstock, note: "feed:natural-gas: support burners, natural gas taken as methane, linked by its factor (no inventory_key, as utility-steam-ng-boiler)"}
-    - {chemical: calcium-oxide, role: reactant, note: "feed:quicklime: semi-wet flue-gas cleaning"}
-    - {chemical: ammonia, role: reactant, note: "feed:ammonia: NH3 of the 25 % ammonia water for SNCR, linked to ammonia-1 in lca/mappings.yaml"}
+    - {chemical: municipal-solid-waste, role: feedstock, inventory_key: "feed:MSW", note: "feed:MSW: mixed municipal solid waste as received, 20 t/h, burden-free under the library's cut-off (D-002, D-003)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "feed:AIR: combustion air, free; its N2, O2 and argon leave with the flue gas"}
+    - {chemical: methane, role: feedstock, note: "feed:NG: support burners' natural gas, taken as methane, linked by mass to the shared natural-gas entry (no inventory_key, as utility-steam-ng-boiler and power-generation-1)"}
+    - {chemical: ammonium-hydroxide, role: reactant, inventory_key: "feed:NH3W", note: "feed:NH3W: 25 wt% ammonia water for SNCR, 2.25 kg/t, linked kg for kg to ammonium-hydroxide-1's product AQ (issue #595)"}
+    - {chemical: calcium-oxide, role: reactant, inventory_key: "feed:CAO", note: "feed:CAO: quicklime for the semi-wet flue-gas cleaning, slaked on site, linked to lime-1"}
+    - {chemical: water, role: utility, inventory_key: "feed:PW", note: "feed:PW: process water for slaking and the lime slurry, evaporated in the spray absorber"}
+    - {chemical: activated-carbon, role: reactant, inventory_key: "feed:AC", note: "feed:AC: powdered activated carbon injected upstream of the bag filter; no background yet (a gap)"}
   outputs:
-    - {chemical: electricity, role: main-product, note: "product:electricity: net export (generation less own use), kWh; no inventory_key (see the header)"}
-    - {chemical: steam, role: co-product, note: "product:heat: net heat export to district heating from 1.7 bar(a) steam, kWh; no inventory_key (see the header)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil CO2 of the waste and the support fuel"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2-biogenic", note: "biogenic CO2 of the waste"}
+    - {chemical: electricity, role: main-product, note: "product:ELEC: net electricity export (generation less own use), kWh; the functional unit; no inventory_key (see the header)"}
+    - {chemical: steam, role: co-product, note: "product:DH: net heat to district heating from 1.7 bar(a) exhaust steam, kWh, allocated by exergy; no inventory_key (see the header)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil CO2 of the waste and the support gas"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2B", note: "biogenic CO2 of the waste"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "water vapour in the flue gas"}
-basis: {capacity: "per tonne of mixed municipal solid waste (the dataset's basis); no plant size"}
+basis: {capacity: "20 t/h of mixed municipal solid waste (160 kt/a in 8000 h, ASSUMED); the LCI per kWh of net electricity (3.20 kg of waste per kWh)"}
 publication: {status: public, license: CC-BY-4.0}
 references:
   - {title: "Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration. JRC Science for Policy Report EUR 29971 EN (JRC118637)", doi: 10.2760/761437}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 5 Waste, chapter 5 Incineration and Open Burning of Waste. IGES, Hayama", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol5.html"}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, chapter 2 Stationary Combustion, Table 2.2 (CH4 of municipal wastes). IGES, Hayama", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf"}
   - {title: "Channiwala, S.A., Parikh, P.P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063 (the waste's LHV from its ultimate analysis)", doi: 10.1016/S0016-2361(01)00131-4}
-  - {title: "Reimann, D.O. (2012) CEWEP Energy Report III (Status 2007-2010). Confederation of European Waste-to-Energy Plants, Brussels (benchmarks and context only: own heat use, exported energy)", url: "https://www.cewep.eu/wp-content/uploads/2017/09/13_01_15_cewep_energy_report_iii.pdf"}
+  - {title: "Reimann, D.O. (2012) CEWEP Energy Report III (Status 2007-2010). Confederation of European Waste-to-Energy Plants, Brussels (own heat use of CHP plants; benchmarks)", url: "https://www.cewep.eu/wp-content/uploads/2017/09/13_01_15_cewep_energy_report_iii.pdf"}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/waste-incineration-1, access: public}

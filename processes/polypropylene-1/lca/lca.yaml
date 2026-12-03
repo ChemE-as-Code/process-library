@@ -1,0 +1,117 @@
+# Goal and scope of the polypropylene-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of pellets from the design case of process/flowsheet.yaml, plus the
+# catalyst system, the additives and the nitrogen the flowsheet does not carry, as consumables.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the propylene to propylene-pdh-1, the hydrogen to hydrogen-1, the
+# nitrogen to asu-1, the steamer's steam by mass and the LP steam heat by energy; the shared
+# lci/mappings.yaml links electricity, cooling water and the condensate through its entries. The
+# vent to the thermal oxidiser, the catalyst system and the additives stay gaps.
+#
+# Polypropylene is the one product. The propane-rich C3 purge goes back to the propylene
+# producer: under cut-off it leaves burden-free (recyclable), with no credit, so the plant
+# carries the whole propylene it takes (D-010); no allocation.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of isotactic polypropylene homopolymer pellets
+  made by bulk polymerisation of propylene in two loop reactors (Spheripol type) at the concept
+  stage: which raw materials, utilities and wastes the plant exchanges per kg of pellets, as the
+  foreground for a cradle-to-gate study with the library's propylene, hydrogen and nitrogen
+  producers, and as the producer future plastic recycling and pyrolysis entries link.
+functional_unit: {product: PELLETS, amount: 1, unit: kg, source: "1 kg of polypropylene homopolymer pellets (about 0.04 wt% water; additives not counted) at the plant gate to the blending silos, stream S27 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Bulk polymerisation of propylene (99.5 mol%, 9.5 wt% propane and 40 ppm(wt) hydrogen in the reactor feed) on a 4th/5th-generation Ziegler-Natta catalyst with TEAL and an external donor in two loop reactors in series at 343 K and about 4 MPa(a), about 50 wt% polymer in the slurry; flash line heated on LP steam, high-pressure flash at 1.8 MPa(a) with the C3 condensed on cooling water, low-pressure flash with a two-stage recycle compressor, 2.6 % of the recycle purged to the propylene producer; steamer, nitrogen dryer, twin-screw extruder, underwater pelletiser; homopolymer only; 400 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:C3F
+    missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): polymer-grade propylene by propane dehydrogenation, kg for kg"
+    source: "flowsheet stream S1, fresh propylene with 0.5 mol% propane, 1.028 kg per kg of pellets: 1.000 kg to the polymer, 0.026 kg back to the propylene producer with the purge, 0.003 kg to the finishing vent (D-003, D-007)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% at 2850 kPa(a), kg for kg"
+    source: "flowsheet stream S2, 33 mg per kg: 32 mg bound in the chain ends, the rest with the purge (D-005)"
+  - key: feed:STM
+    missing: "linked as steam by mass (lca/mappings.yaml); connect to: LP steam from the site's boiler (processes/utility-steam-ng-boiler), per kg"
+    source: "flowsheet stream S17, live steam to the steamer, 0.064 kg per kg (D-008)"
+  - key: feed:NIT
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen to the battery limit, per kg"
+    source: "flowsheet stream S22, the dryer's nitrogen purge, 0.020 kg per kg (D-008)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P7, 0.229 kWh per kg: the extruder 0.160, the pelletiser, conveying and blending 0.027, the loops' pumps 0.021, the dryer and conveying 0.012, the propylene pumps and the recycle compressor 0.009 (D-009); the unit's auxiliaries and offsites cut off (cutoff: unit-auxiliaries, D-010)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q3 (the flash line, 0.065 kWh/kg) and Q7 (the dryer, 0.013 kWh/kg), D-007, D-008"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 and Q2 (the loops, 0.525 kWh/kg), Q4 (recycle condenser), Q5 (K-201's coolers), Q6 (steamer condenser) and Q8 (pelletiser water loop), 0.798 kWh/kg in all (D-005 to D-009)"
+  # --- by-product and wastes
+  - key: product:C3RET
+    treatment: {kind: recyclable, route: "the propane-rich C3 purge (82 mol% propylene, 18 mol% propane) back to the propylene producer's C3 splitter, which recovers its propylene and sends the propane to its feed or fuel (D-007; the Ceyhan PDH-PP design returns its purge gas and propylene to the battery limit)"}
+    missing: "burden-free under cut-off, with no credit: the plant carries all the propylene it takes, the producer gets the purge free (D-010); a system model that credits the recovered propylene would lower this plant's propylene by up to 0.021 kg/kg"
+    source: "flowsheet stream S15, 0.026 kg per kg (D-007)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "regenerative thermal oxidation of the finishing vent (steamer gas, dryer nitrogen and water vapour) with its propylene and propane (the Ceyhan design's RTO package)"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: thermal oxidation of a VOC-bearing vent gas, per kg of hydrocarbon, with the CO2 of its propylene and propane"
+    source: "flowsheet stream S25, 0.058 kg per kg: 2.8 g of C3, 20 g of nitrogen and 35 g of water vapour (D-008)"
+  - key: product:WW
+    treatment: {kind: waste, route: "the steamer's condensate (with dissolved hydrocarbons and the hydrolysed TEAL's aluminium, not modelled) to biological wastewater treatment"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S20, 0.028 kg per kg (D-008)"
+# What the plant uses and the flowsheet does not carry.
+consumables:
+  - id: catalyst-system
+    title: "Ziegler-Natta catalyst (TiCl4 on MgCl2 with an internal donor), triethylaluminium (TEAL) and the external silane donor"
+    unit: kg
+    per_year: 91200
+    source: "0.228 kg per t of polypropylene (the Ceyhan design's PP unit, 'Catalysts', RINA 2022 Table 4.1; taken here as the whole catalyst system, ASSUMED) x 400 000 t/a (D-010). The POL BREF (3.2.5.2.1) puts the catalyst left in the product below 100 g/t; 4th-generation yields of 30 to 50 t/kg (3.2.5.1.4) give 20 to 33 g/t of solid catalyst"
+    missing: "not mapped (an Atlas gap, D-010): no open dataset for a supported Ziegler-Natta catalyst, TEAL or an alkoxysilane donor; connect to: titanium tetrachloride, magnesium chloride and an organic donor (catalyst), and triethylaluminium from aluminium and ethylene"
+  - id: additives
+    title: "Stabilisers and processing additives (antioxidants, acid scavenger), solid and liquid, compounded in the extruder"
+    unit: kg
+    per_year: 1204400
+    source: "2.955 kg solid and 0.056 kg liquid additives per t of polypropylene (the Ceyhan design's PP unit, RINA 2022 Table 4.1) x 400 000 t/a; their mass (0.3 wt%) goes into the pellets but is not a flowsheet stream (D-010). The Ceyhan figures for peroxide (0.205 kg/t) and talc (0.800 kg/t), for controlled-rheology and nucleated grades, are left out for this general-purpose homopolymer (ASSUMED)"
+    missing: "not mapped (an Atlas gap, D-010): no open dataset for hindered-phenol and phosphite antioxidants or calcium stearate; connect to: organic chemicals, per kg"
+  - id: nitrogen
+    title: "Nitrogen for powder and pellet conveying, blanketing of the silos and tanks, and purges"
+    unit: kg
+    per_year: 17600000
+    source: "44 kg per t of polypropylene x 400 000 t/a: the US plants' 64 kg/t of nitrogen (Franklin Associates 2021, Table 12) less the 20 kg/t of the dryer that the flowsheet carries (S22), ASSUMED (D-010)"
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen to the battery limit"
+    disposal:
+      kind: waste
+      route: "with the conveying, silo and purge vents to atmosphere, unchanged (D-010)"
+      source: "the conveying and purge nitrogen leaves with the vents (D-010)"
+      missing: "nitrogen released unchanged; no treatment needed (inert), recorded so that the disposal is not silent"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive propylene and propane from the loops' and the recycle's flanges, seals and valves are not estimated at the concept stage (D-010). The POL BREF's VOC for HDPE plants, 0.65 to 5.75 kg/t (Table 3.11), includes fugitives."}
+  - {id: rto-combustion, method: flare, reason: "The finishing vent's 2.8 g of C3 per kg burns in the regenerative thermal oxidiser to about 8.6 g of CO2 per kg (stoichiometry); the oxidiser is the gap product:VENT, not modelled here, and its support fuel (the Ceyhan design's PP unit lists 8.1 MJ/t of natural gas) is not counted (D-010)."}
+  - {id: v203-vent, method: storage-tank, reason: "The recycle drum V-203's non-condensable vent (hydrogen with propylene) to the flare or the propylene producer is not modelled: the hydrogen is taken as dissolved in the recycle (D-007)."}
+  - {id: powder-dust, method: equipment-leaks, reason: "Dust from the powder's and pellets' conveying and silos (the POL BREF's HDPE dust, 56 to 175 g/t, Table 3.11) is not estimated at the concept stage (D-010)."}
+cutoff:
+  - {id: unit-auxiliaries, title: "Auxiliary electricity and offsites of the PP unit (refrigeration of the catalyst and prepolymeriser feed, instrument air, the thermal oxidiser's fans, on-site nitrogen compression, product storage, blending and bagging, lighting and buildings; the extruder barrels' HP steam)", unit: kWh, reason: "Not in the flowsheet, which counts the process drives only (229 kWh/t, D-009); no open source splits these loads, so no amount is given. Their size: the flowsheet is 21 kWh/t below the IEA's best-practice PP electricity (250 kWh/t, Saygin et al. 2009) and 125 kWh/t below the Ceyhan Spheripol unit's 354 kWh/t (RINA 2022, Table 4.1, phase PP), which also lists 269 kWh/t for the whole PDH-PP complex's utilities and offsites, not split between the units; the cooling-water pumps and fans are in the shared cooling-water proxy and the nitrogen's compression in asu-1 (D-010, D-012)"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2013"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms
+  modelling: {principle: attributional}
+  geography: {description: "Generic site integrated with a propylene producer (propane dehydrogenation), not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #616, unreviewed"
