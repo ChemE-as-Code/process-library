@@ -37,7 +37,7 @@ The plants are chained per t of liquid steel: 859.5 kg hot metal per t (BOF tabl
 
 ## Linking
 
-The product has the registry slug `crude-steel`, not `steel`. That keeps it apart from fabricated steel, such as the sections `asu-1` builds with. Oxygen and nitrogen link the Atlas producer `asu-1` (GOX and GAN) explicitly, burnt lime links `lime-1`, and natural gas links the shared background (`lca/mappings.yaml`). Ores, pellets, coals, oil, dolomite, scrap, ferroalloys, sinter additives, other iron-bearing material and argon are reported mapping gaps: their backgrounds are not chosen yet. The by-products are co-products with a share of 0, so they are not exported as activities. The lime is linked kg for kg, while the BREF's lime is commercial burnt lime and lime-1 counts pure CaO, so the lime burden is overstated by the lime's impurities (about 5 % at the IPCC default of 95 % CaO).
+The product has the registry slug `crude-steel`, not `steel`. That keeps it apart from fabricated steel, such as the sections `asu-1` builds with. Oxygen and nitrogen link the Atlas producer `asu-1` (GOX and GAN) explicitly, burnt lime links `lime-1`, and natural gas links the shared background (`lca/mappings.yaml`). Ores, pellets, coals, oil, dolomite, scrap, ferroalloys, sinter additives, other iron-bearing material and argon are reported mapping gaps: their backgrounds are not chosen yet. The by-products are co-products with a share of 0, so they are not exported as activities. The lime is linked kg for kg: the BREF's lime is commercial burnt lime, and so is lime-1's product (93.6 wt% CaO, 1.5 wt% residual CO2); steel lime often carries more residual CO2 than that.
 
 ## Not counted yet (TODO)
 

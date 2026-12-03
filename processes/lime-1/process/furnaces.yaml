@@ -1,0 +1,86 @@
+# Energy basis of the kiln: `cheme process furnace` (core's furnace model, extra cantera).
+# Schema: `cheme schema furnaces`. WRITTEN by `cheme run scripts/balance.py --write` from the
+# propagated limestone S1 and the flowsheet's air ratio; do not edit by hand (DESIGN.md D-007).
+# The fuel is solved here (no mass_flow given) and copied into stream S2 by the script's
+# balance output. The stone's MgCO3 is entered as its MgO and its decomposition heat is in
+# losses.heat, because the model takes CaCO3 as the only carbonate (DESIGN.md L-1).
+schema: cheme/furnaces/v1
+furnaces:
+- id: KILN
+  name: Parallel flow regenerative kiln, natural gas (both shafts, averaged over the cycle)
+  block: KLN
+  kiln_type: parallel-flow-regenerative
+  reaction: calcination-caco3
+  method: energy-balance
+  feed:
+    mass_flow:
+      value: 38024.38
+      unit: kg/h
+      provenance: assumed
+      source: 'scripts/balance.py: flowsheet stream S1 less the CO2 of its MgCO3 (L-1)'
+    temperature:
+      value: 298.15
+      unit: K
+      provenance: assumed
+      source: stream S1 (D-007)
+    composition:
+      fractions:
+        CaCO3: 0.9629794
+        MgO: 0.0090058
+        SiO2: 0.0042554
+        Al2O3: 0.002672
+        Fe2O3: 0.0008907
+        H2O: 0.0201967
+      provenance: assumed
+      source: 'scripts/balance.py: stream S1 (D-004) with its MgCO3 as MgO, renormalised (L-1)'
+  conversion:
+    value: 0.98
+    unit: '1'
+    provenance: assumed
+    source: process/reactions.yaml CAL (D-006)
+  product_temperature:
+    value: 353.15
+    unit: K
+    provenance: assumed
+    source: stream S5 (D-007)
+  off_gas_temperature:
+    value: 373.15
+    unit: K
+    provenance: assumed
+    source: stream S6 (D-007)
+  calcining_temperature:
+    value: 1173.15
+    unit: K
+    provenance: assumed
+    source: 'D-007: the low end of the PFRK''s 900 to 1100 C (CLM BREF p. 205), the top of the calcite
+      data'
+  fuel:
+    gas:
+      fractions:
+        CH4: 1.0
+      provenance: assumed
+      source: 'stream S2: natural gas as methane (D-007)'
+    temperature:
+      value: 298.15
+      unit: K
+      provenance: assumed
+      source: stream S2
+  air:
+    excess:
+      value: 1.2
+      unit: '1'
+      provenance: assumed
+      source: flowsheet specification air (D-007)
+    temperature:
+      value: 298.15
+      unit: K
+      provenance: assumed
+      source: stream S3
+  losses:
+    heat:
+      value: 1289.1
+      unit: kW
+      provenance: assumed
+      source: 'scripts/balance.py: 1044.5 kW shell loss (5% of the fuel heat, ASSUMED, D-007) plus 244.6
+        kW to decompose the stone''s MgCO3 and heat its CO2 to the off-gas temperature (not in the furnace
+        model, L-1)'

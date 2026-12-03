@@ -3,13 +3,14 @@
 # lca/dataset.yaml (the Tier 2 dataset written by cheme assess lca from the flowsheet; DESIGN.md
 # D-011). The ammonia water links its own producer, ammonium-hydroxide-1, kg for kg of the 25 wt%
 # solution: the flowsheet counts the solution (stream S4) and its water goes into the flue gas, so
-# no amount factor is needed (issue #595). The quicklime links lime-1 as before. The natural gas
+# no amount factor is needed (issue #595). The quicklime links lime-1's Tier 2 dataset kg for kg
+# (about 7 % understated, process-library#631). The natural gas
 # links by mass to the shared entry, as utility-steam-ng-boiler's and power-generation-1's do;
 # the process water to the shared water entry. The activated carbon and the three residues stay
 # reported gaps: the shared vocabulary has no entry for them yet.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:NH3W": {chemical: ammonium-hydroxide, dataset: {path: processes/ammonium-hydroxide-1/lca/dataset.yaml, product: "product:AQ"}, source: "the Atlas producer ammonium-hydroxide-1, aqueous ammonia at 25.0 wt% NH3 (Tier 2 concept flowsheet), kg for kg of solution: the SNCR's 25 % ammonia water (WI BREF section 3.7.2.2), D-006. Before (Tier 1): ammonia-1's anhydrous ammonia for the NH3 contained only (issue #595)"}
-  "feed:CAO": {dataset: {path: processes/lime-1/lca/datasets/quicklime-pfrk-natural-gas.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1, quicklime counted as CaO, as this exchange counts it (Tier 1, EU natural-gas PFRK), D-007"}
+  "feed:CAO": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1 (Tier 2, EU natural-gas PFRK), kg for kg: this exchange counts pure CaO (D-007), lime-1's product is commercial quicklime with 93.6 wt% CaO (its stream S9), so the lime burden is understated by about 7 % (1/0.936); a mapping cannot carry a CaO-content factor yet, process-library#631 (lime-1 DESIGN.md D-014)"}
   "feed:NG": {use: natural-gas, atlas: false, source: "natural gas of the support burners, counted by mass and taken as methane by the shared natural-gas entry, as utility-steam-ng-boiler and power-generation-1 link theirs (D-004)"}
   "feed:PW": {use: water, source: "process water for slaking and the lime slurry, evaporated in the spray absorber (D-007)"}
