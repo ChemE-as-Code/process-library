@@ -53,12 +53,16 @@ Per t of pellets (design case):
 
 ## How it compares
 
-`benchmarks/polyolefins.yaml`: propylene 1028 kg/t inside the POL BREF's HDPE monomer range
-(1008 to 1066 kg/t, which the BREF applies to PP); steam 0.45 GJ/t inside the IEA's PP range
+`benchmarks/polyolefins.yaml`: propylene 1028 kg/t gross inside the POL BREF's LLDPE monomer range
+(1015 to 1043 kg/t): the BREF gives no PP figures and pairs bulk PP with modern gas-phase PE;
+the HDPE range, 1008 to 1066 kg/t, is recorded beside it. The gross value is inside only because
+25.6 kg/t goes back to the propylene producer; net the plant takes 1002 kg/t of feed, below both
+top-half averages, because fugitives, flaring, off-spec and grade changes are not counted. Steam 0.45 GJ/t inside the IEA's PP range
 (0.1 to 1.0 GJ/t); electricity 229 kWh/t below the IEA's best practice (250 kWh/t), the Ceyhan
 design's PP unit (354 kWh/t) and the US plants (300 kWh/t), because only the process drives are
-counted; direct energy 354 kWh/t below the BREF's HDPE range (570 to 940 kWh/t). The two values
-outside are explained in the benchmark file and `DESIGN.md` D-012.
+counted (the unit's auxiliaries and offsites are a cut-off of the LCI, about 125 kWh/t against
+the Ceyhan unit); direct energy 354 kWh/t below the BREF's HDPE range (570 to 940 kWh/t). The two
+values outside are explained in the benchmark file and `DESIGN.md` D-012.
 
 ## What is weak
 
@@ -66,7 +70,10 @@ outside are explained in the benchmark file and `DESIGN.md` D-012.
   crystallinity is calculated (core#410). The degree of polymerisation is an assumption.
 - The loops' conversions, the flashes', steamer's and dryer's recoveries and the electric drives
   are ASSUMED inside open ranges; no kinetics.
-- The heat of polymerisation is a patent's round figure for a solution process.
+- The heat of polymerisation is a patent's round figure for a solution process (2009 kJ/kg; its
+  own BTU figure converts to 2093), within 1 % of the textbook value.
+- The unit's auxiliary electricity and offsites are cut off; propylene losses (fugitives,
+  flaring, off-spec) are not counted.
 - The finishing vent's thermal oxidation, the catalyst system and the additives are gaps of the
   LCI; fugitives and dust are not estimated.
 - Not reviewed.

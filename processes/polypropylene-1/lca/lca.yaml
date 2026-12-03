@@ -50,7 +50,7 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1 to P7, 0.229 kWh per kg: the extruder 0.160, the pelletiser, conveying and blending 0.027, the loops' pumps 0.021, the dryer and conveying 0.012, the propylene pumps and the recycle compressor 0.009 (D-009)"
+    source: "flowsheet energy streams P1 to P7, 0.229 kWh per kg: the extruder 0.160, the pelletiser, conveying and blending 0.027, the loops' pumps 0.021, the dryer and conveying 0.012, the propylene pumps and the recycle compressor 0.009 (D-009); the unit's auxiliaries and offsites cut off (cutoff: unit-auxiliaries, D-010)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy streams Q3 (the flash line, 0.065 kWh/kg) and Q7 (the dryer, 0.013 kWh/kg), D-007, D-008"
@@ -98,8 +98,10 @@ consumables:
 emission_exclusions:
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive propylene and propane from the loops' and the recycle's flanges, seals and valves are not estimated at the concept stage (D-010). The POL BREF's VOC for HDPE plants, 0.65 to 5.75 kg/t (Table 3.11), includes fugitives."}
   - {id: rto-combustion, method: flare, reason: "The finishing vent's 2.8 g of C3 per kg burns in the regenerative thermal oxidiser to about 8.6 g of CO2 per kg (stoichiometry); the oxidiser is the gap product:VENT, not modelled here, and its support fuel (the Ceyhan design's PP unit lists 8.1 MJ/t of natural gas) is not counted (D-010)."}
-  - {id: d201-vent, method: storage-tank, reason: "The recycle drum D-201's non-condensable vent (hydrogen with propylene) to the flare or the propylene producer is not modelled: the hydrogen is taken as dissolved in the recycle (D-007)."}
+  - {id: v203-vent, method: storage-tank, reason: "The recycle drum V-203's non-condensable vent (hydrogen with propylene) to the flare or the propylene producer is not modelled: the hydrogen is taken as dissolved in the recycle (D-007)."}
   - {id: powder-dust, method: equipment-leaks, reason: "Dust from the powder's and pellets' conveying and silos (the POL BREF's HDPE dust, 56 to 175 g/t, Table 3.11) is not estimated at the concept stage (D-010)."}
+cutoff:
+  - {id: unit-auxiliaries, title: "Auxiliary electricity and offsites of the PP unit (refrigeration of the catalyst and prepolymeriser feed, instrument air, the thermal oxidiser's fans, on-site nitrogen compression, product storage, blending and bagging, lighting and buildings; the extruder barrels' HP steam)", unit: kWh, reason: "Not in the flowsheet, which counts the process drives only (229 kWh/t, D-009); no open source splits these loads, so no amount is given. Their size: the flowsheet is 21 kWh/t below the IEA's best-practice PP electricity (250 kWh/t, Saygin et al. 2009) and 125 kWh/t below the Ceyhan Spheripol unit's 354 kWh/t (RINA 2022, Table 4.1, phase PP), which also lists 269 kWh/t for the whole PDH-PP complex's utilities and offsites, not split between the units; the cooling-water pumps and fans are in the shared cooling-water proxy and the nitrogen's compression in asu-1 (D-010, D-012)"}
 operation:
   hours_per_year: 8000
   life_years: 25

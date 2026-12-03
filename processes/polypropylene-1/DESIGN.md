@@ -28,7 +28,7 @@ in this work.
 | SRC-2 | RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1, https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf | 3.1: 556 000 t/a of propane to 472 500 t/a of homopolymer in about 8000 h; the PDH unit makes "59,981 t/h" of propylene, the PP unit "59,062.5 t/h" of polymer (read as 59.981 and 59.0625 t/h, 1.01556 t/t); the PP unit a LyondellBasell Spheripol homopolymer unit, no ethylene; catalyst slurry with cold (10 C) propylene to a cooled prepolymerisation reactor, then tubular loop reactors fed with catalyst, liquid propylene and hydrogen for the molecular weight, a finishing section evaporating the liquid propylene at high polymer concentration, separating and recycling the monomer. Figure 3.2 (listed, not reproduced): the PP unit's sections (catalyst preparation, prepolymerisation, loop reactors, polymer degassing, propylene storage, steaming, drying, monomer purification, additivation and extrusion, pellet conveying and blending), its raw materials (propylene, hydrogen, cocatalysts, catalyst, additives), utilities (cooling water, LP steam, nitrogen, electric power, HP steam for the extruder barrels) and recoveries ("purge gas" and "propylene back" to the battery limit); a refrigeration unit and nitrogen compression; the finishing vent gas to a regenerative thermal oxidiser. Table 4.1, phase PP, per t of PP: renewable electricity 0.354 MWh, catalysts 0.228 kg, solid additives 2.955 kg, peroxide 0.205 kg, natural gas 8.096 MJ, talc 0.800 kg, liquid additives 0.056 kg, raw water 2.027 m3; utilities and offsites (U&O) 0.269 MWh | read (PDF text and page 14 rendered, 2026-12-03); a published ESIA annex, facts only | D-001 to D-003, D-008, D-010, benchmarks |
 | SRC-3 | Lee, J.C., Kofi, O.S., Kim, S.H., Hong, S.U., Oh, M. (2015) Polypropylene production simulation with CAPE-OPEN interfacing of PRO/II and gPROMS. Journal of Engineering Science and Technology, Special Issue SOMCHE 2014 & RSCE 2014, 48-61, https://www.colan.org/wp-content/uploads/2014/10/SOMCHE_2014_2_2015_048_061.pdf | Table 2 (reactor simulation conditions after a reference plant of Daelim, 1998): 318 K, 38.2 bar, 53 000 kg/h, mass fractions propylene 0.904, propane 0.095, catalyst 6.15e-5, hydrogen 3.72e-5, AlR3 1.61e-3. Table 3 (a simulated reference plant): two reactor feeds with 9.245 and 9.489 wt% propane and 0.00004 hydrogen; 54 wt% polymer from the reactor; the flash drum after a heater at 70 C and 2.0 kg/cm2(g); polymer from the bag filter at 65 C and 0.5 kg/cm2(g) with 0.276 wt% propylene; from the steamer at 104.3 C with 3.27 wt% water and 0.004 wt% propylene; from the dryer at 89 C with 0.042 wt% water | read (PDF text, 2026-12-03); journal article, facts only | D-005, D-007, D-008 |
 | SRC-4 | Manuyko, G. et al. (2022) Modelling of propylene polymerization in a loop reactor on the titanium-magnesium catalyst taking into account the transformation of active centers. Processes 10, 2705, doi 10.3390/pr10122705 | section 1: a 4th-generation titanium-magnesium catalyst pre-activated with aluminium alkyl and an external donor, fed with monomer and hydrogen to the first loop; the second loop with a side feed; the solid polymer separated from the monomer, deactivated with steam, extruded; gas-phase reactors for impact copolymers; loops liquid-full, an axial pump at 5 to 7 m/s; liquid-phase processes about 35 % of PP; most TiCl4/MgCl2 catalysts fastest at 60 to 70 C | read (PDF text, 2026-12-03); CC BY 4.0, facts only | D-001, D-005, D-009 |
-| SRC-5 | US 10 487 247 B2 (2019) Adhesive composition, Dow Global Technologies LLC, https://patents.google.com/patent/US10487247B2/en | detailed description: polymerisation exothermic, about 900 BTU released per pound (2009 kJ/kg) of propylene polymerised (1500 BTU/lb, 3489 kJ/kg, for ethylene); a low-pressure solution loop reactor | read (Google Patents, via a fetch summary of the passage, 2026-12-03); patent, facts only | D-005 |
+| SRC-5 | US 10 487 247 B2 (2019) Adhesive composition, Dow Global Technologies LLC, https://patents.google.com/patent/US10487247B2/en | detailed description: polymerisation exothermic, about 900 BTU released per pound (2009 kJ/kg) of propylene polymerised (1500 BTU/lb, 3489 kJ/kg, for ethylene); a low-pressure solution loop reactor. The patent's conversion is inconsistent: 900 BTU/lb is 2093 kJ/kg (a 4 % band); the 2009 kJ/kg agrees within 1 % with the textbook -84 kJ/mol (D-005) | read (Google Patents, via a fetch summary of the passage, 2026-12-03; re-read by the review of #621); patent, facts only | D-005 |
 | SRC-6 | Gaur, U., Wunderlich, B. (1981) Heat capacity and other thermodynamic properties of linear macromolecules. IV. Polypropylene. J. Phys. Chem. Ref. Data 10, 1051, doi 10.1063/1.555650 (NIST reprint https://srd.nist.gov/jpcrdreprint/1.555650.pdf) | repeat unit 42.08 g/mol; isotactic crystallinity 0.45 to 0.65; crystalline density 946, amorphous 855.4 kg/m3; equilibrium melting 460.7 K; heat of fusion 6.94 +/- 0.76 kJ/mol; crystalline Cp = 1.5912e6/T^2 + 0.3837 T - 64.551 J/(mol K) (230 to 350 K, used to 460.7 K, eq. 5); amorphous and molten Cp = 0.151291 T + 42.9561 J/(mol K) (260 to 600 K, eq. 9) | read (PDF text, 2026-12-03); NIST reference data, facts only | materials, D-006, scripts/balance.py |
 | SRC-7 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`, ATcT and CRC formation enthalpies, TRC and HEOS heat capacities, HEOS critical constants); liquid heat capacities, heats of vaporization, vapour pressures and saturated liquid volumes of propylene, propane and water (HEOS fits); CoolProp 8.0.0 for the steam enthalpy of the benchmark constant | open-source packages queried 2026-12-03; single values, facts only, with their source (library ADR 0037); the underlying works were not read here | materials, reactions (CT), scripts/balance.py, benchmarks |
 | SRC-8 | Franklin Associates, a Division of Eastern Research Group (2021) Cradle-to-gate life cycle analysis of polypropylene (PP) resin, final report for the American Chemistry Council Plastics Division, Table 12 | three US plants of 2015-2016, about two-thirds bulk loop and one-third gas phase: propylene 1014 kg/t, nitrogen 64 kg/t, electricity 300 kWh/t (160 grid, 140 cogeneration), natural gas 34.0 m3/t | read by the Tier 1 entry (2026-11-05), not re-read | D-010 (nitrogen), benchmarks |
@@ -111,9 +111,16 @@ crystallinity are not stream properties (L-1, core#410).
 ## D-005 Loops and reaction model (2026-12-03)
 
 - **Two reactions** (process/reactions.yaml): POLY, propylene -> PP with 2009 kJ/kg (SRC-5,
-  stated for a solution loop process; -84 541 kJ/kmol at 298.15 K, liquid to polymer ASSUMED);
-  CT, H2 -> HEND, the net saturation of one double bond per chain (-124 760 kJ/kmol from
-  chemicals' gas-phase formation enthalpies, SRC-7), 0.08 % of the loops' heat.
+  stated for a solution loop process; -84 541 kJ/kmol at 298.15 K, liquid to polymer ASSUMED).
+  The patent's own conversion is inconsistent: 900 BTU/lb is 2093 kJ/kg, not 2009, so its figure
+  carries a 4 % band; the 2009 kJ/kg (84.5 kJ/mol) is used because it agrees within 1 % with the
+  textbook standard enthalpy of propylene polymerisation, about -84 kJ/mol (Odian, Principles of
+  Polymerization, Table 3-14, licensed, the value a fact; reviewer's cross-check, not read here),
+  and with the usual about -20 kcal/mol for olefins. CT, H2 -> HEND, one H2 per chain: its heat is
+  taken as the saturation of one double bond (-124 760 kJ/kmol from chemicals' gas-phase formation
+  enthalpies, SRC-7), which over-counts, since POLY already credits every repeat unit, also the
+  one inserted into Ti-H: the net change per chain is the hydrogenolysis of one C-C link, about
+  -40 to -60 kJ/mol. Either way under 0.1 % of the loops' heat (0.08 % as taken).
 - **Loop conditions:** both loops at 343.15 K (SRC-1: about 70 C; Table 3.8: 60 to 80 C; SRC-4:
   fastest at 60 to 70 C) and 4.0 / 3.9 MPa(a) (SRC-1: about 4 MPa), liquid-full above the feed's
   bubble pressure (propylene's vapour pressure at 343 K is 3.08 MPa, thermo). The prepolymeriser
@@ -177,13 +184,13 @@ the polymer (sorption of propylene in the amorphous phase) is modelled (L-2).
   limit. Rejected: burning it (20.7 kg/t of propylene lost); a propylene/propane splitter in this
   plant (the producer has one). The purge sets the gross propylene, 1028 kg/t (D-011).
 - **Hydrogen in the recycle** is taken as dissolved in the condensate (ASSUMED; about 50 ppm(wt));
-  D-201's non-condensable vent is not modelled (an emission exclusion of the LCI).
+  V-203's non-condensable vent is not modelled (an emission exclusion of the LCI).
 - **Pumps (P4):** the recycle from 1.75 and the fresh propylene from 1.8 MPa(a) to 4.4 MPa(a),
   saturated liquid densities, 65 % with the motor: 229 kW.
 
 ## D-008 Steamer, dryer and the finishing vent (2026-12-03)
 
-- **Steamer D-301** (SRC-1, SRC-2, SRC-4: the catalyst deactivated with steam): live LP steam
+- **Steamer X-301** (SRC-1, SRC-2, SRC-4: the catalyst deactivated with steam): live LP steam
   (450 kPa(a), saturated) at 64 kg/t, the amount that closes the steamer's heat balance in
   scripts/balance.py (the powder heated from 338 to 377 K and the last C3 stripped; gap 3 kW);
   56 % of the steam stays in the powder as water, 3.46 wt% (SRC-3: 3.27 wt% at 104.3 C), 44 %
@@ -191,7 +198,7 @@ the polymer (sorption of propylene in the amorphous phase) is modelled (L-2).
   (to aluminium hydroxide and ethane, not modelled; 0.2 kg/t of catalyst system in all, D-010).
 - **E-301** condenses the overhead to 313 K on cooling water (Q6 0.99 MW): 28 kg/t of condensate to
   wastewater treatment; the C3 (2.8 kg/t) to the vent.
-- **Dryer D-302** (SRC-1: hot nitrogen): 20 kg/t of nitrogen purged once through (ASSUMED), the
+- **Dryer X-302** (SRC-1: hot nitrogen): 20 kg/t of nitrogen purged once through (ASSUMED), the
   powder dried to 0.04 wt% water at 362 K (SRC-3: 0.042 wt% at 89 C); the circulating nitrogen
   heated on LP steam by what closes the dryer's balance, Q7 0.63 MW.
 - **Finishing vent** (steamer gas and dryer purge, 58 kg/t: 35 kg water vapour, 20 kg nitrogen,
@@ -227,7 +234,10 @@ the polymer (sorption of propylene in the amorphous phase) is modelled (L-2).
   the condensate go through the shared lci/mappings.yaml.
 - **The C3 purge** (product:C3RET) is `recyclable`: back to the producer, burden-free under
   cut-off with no credit, so this plant carries all 1028 kg/t of propylene it takes. A crediting
-  system model would lower that by up to the purge's 20.7 kg/t of propylene.
+  system model would lower that by up to the purge's 20.7 kg/t of propylene. propylene-pdh-1's
+  propane per t is derived from the integrated Ceyhan complex (SRC-2), whose PP unit returns its
+  purge to the PDH unit: charging the gross 1028 kg/t against it double-counts nothing but may
+  overstate PP's propylene burden by up to the 2.5 % return.
 - **Gaps:** product:VENT (the finishing vent to the regenerative thermal oxidiser; no shared
   treatment entry, as vinyl-acetate-1's and propylene-oxide-1's vents); the consumables below; the
   conveying nitrogen's release (inert).
@@ -239,8 +249,15 @@ the polymer (sorption of propylene in the amorphous phase) is modelled (L-2).
   this general-purpose grade (ASSUMED); nitrogen for conveying, blanketing and purges 44 kg/t
   (SRC-8's 64 kg/t less the dryer's 20 kg/t, ASSUMED).
 - **Emission exclusions:** fugitive C3, the thermal oxidiser's combustion of the vent's 2.8 g C3/kg
-  (about 8.6 g CO2/kg) and its support fuel (SRC-2: 8.1 MJ/t of natural gas in the PP unit), D-201's
+  (about 8.6 g CO2/kg) and its support fuel (SRC-2: 8.1 MJ/t of natural gas in the PP unit), V-203's
   non-condensable vent, powder dust.
+- **Cut off: the unit's auxiliaries and offsites** (`cutoff: unit-auxiliaries` in lca/lca.yaml):
+  refrigeration of the catalyst and prepolymeriser feed, instrument air, the thermal oxidiser's
+  fans, nitrogen compression on site, product storage, blending and bagging, lighting and
+  buildings, and the extruder barrels' HP steam. No open source splits them. Their size: the
+  flowsheet's 229 kWh/t of electricity is 21 kWh/t below the IEA's best practice (250 kWh/t,
+  SRC-10) and 125 kWh/t below SRC-2's Spheripol unit (354 kWh/t); SRC-2 lists another 269 kWh/t
+  for the whole complex's utilities and offsites, not split between PDH and PP (D-009, D-012).
 
 ## D-011 What changed from the Tier 1 entry (2026-12-03)
 
@@ -260,12 +277,21 @@ removed; its figures are benchmark references now (benchmarks/polyolefins.yaml).
 ## D-012 Benchmarks (2026-12-03)
 
 `benchmarks/polyolefins.yaml`, the new dataset bound to four KPIs:
-- `pp-specific-propylene` 1028 kg/t, **inside** the BREF's HDPE monomer range 1008 to 1066 (SRC-1,
-  applied to PP by its section 3.3.5; European average 1027). Beside it: SRC-2's design 1015.6
-  (whether its purge return is netted out is not stated) and SRC-8's US plants 1014 kg/t. Net of
-  the purge's propylene the flowsheet takes 1007 kg/t.
+- `pp-specific-propylene` 1028 kg/t gross, **inside** the LLDPE monomer range 1015 to 1043 kg/t
+  (SRC-1 Table 3.13, top-half to 4th-quartile averages, European average 1026). The BREF gives no
+  PP figures; section 3.3.5 pairs the PP suspension (bulk) process with a modern PE gas-phase
+  process, the LLDPE-type plants, so that range is the stated proxy; the HDPE range 1008 to 1066
+  (Table 3.11) is recorded beside it, with SRC-2's design 1015.6 (whether its purge return is
+  netted out is not stated) and SRC-8's US plants 1014 kg/t. **The gross value is inside only
+  because 25.6 kg/t goes back to the producer with the propane purge.** Net of that return the
+  flowsheet takes 1002 kg/t of feed (1027.9 less 25.6), 1001.8 kg/t of propylene (1022.5 less the
+  purge's 20.7), below both top-half averages (LLDPE 1015, HDPE 1008): the flowsheet loses only
+  the vent's 2.3 kg/t of propylene, because fugitives, flaring, V-203's vent, off-spec and grade
+  transitions are excluded (D-010). An open input, not a validation.
 - `pp-specific-electricity` 229 kWh/t, **explained**, 8 % below the IEA's best practice (250,
-  SRC-10); below SRC-2's PP unit (354), SRC-8 (300) and SRC-9 (352): process drives only (D-009).
+  SRC-10) and 35 % below SRC-2's Spheripol unit (354); below SRC-8 (300) and SRC-9 (352): process
+  drives only (D-009). The unit's auxiliaries and offsites are a `cutoff:` entry of the LCI with
+  that gap, about 125 kWh/t against SRC-2 (D-010).
 - `pp-specific-steam` 0.451 GJ/t (LP steam heat plus the live steam at 0.745 kWh/kg), **inside** the
   IEA's 0.1 to 1.0 GJ/t (SRC-10).
 - `pp-direct-energy` 354 kWh/t, **explained**, below the BREF's HDPE 570 to 940 kWh/t and SRC-9's
@@ -275,12 +301,19 @@ removed; its figures are benchmark references now (benchmarks/polyolefins.yaml).
 
 - **Runaway in the loops.** `cheme process reactor-hazards` screens R101 and R102 as conversion
   steps: complete polymerisation of the feed adiabatically would raise R101 by 564 K (MTSR 869 K)
-  and R102 by 408 K (MTSR 751 K); chain transfer adds under 1 K. Propylene (critical at 364 K)
-  vaporises long before, so a loss of cooling or circulation (axial pump trip) is a pressure rise
-  of a liquid-full loop and a relief case with two-phase flow and polymer, and polymer can foul or
-  plug the legs. The MTT and TD24 are open (no heats of vaporization at 4 MPa given, no
-  calorimetry), so no criticality class. The next stage needs the loops' relief and a catalyst
-  kill (an injected deactivator) on loss of the axial pump or of cooling water (not sourced here).
+  and R102 by 408 K (MTSR 751 K); chain transfer adds under 1 K. The loops run liquid-full at
+  343 K and 4.0 MPa(a), only 21 K below propylene's critical temperature (364 K) and 0.55 MPa below
+  its critical pressure (4.56 MPa). On a loss of cooling or of the axial pump the pressure of the
+  liquid-full loop rises hydraulically first (thermal expansion of a liquid near its critical
+  point), and near or above the critical point there is little or no liquid to boil, so
+  vaporisation through the relief gives little tempering. The relief must take a supercritical
+  or two-phase discharge with polymer, which can foul or plug the legs and the relief path.
+  **The primary protection is therefore a catalyst kill**: an injected deactivator (carbon
+  monoxide or a similar poison; not sourced here) on loss of the axial pump, of cooling water or
+  on high temperature or pressure, with the loops' **pressure relief the last line**. The MTT and
+  TD24 are open (no heats of vaporization at 4 MPa given, no calorimetry), so no criticality class;
+  the kill system, its injection points and its response time, and the relief cases are the next
+  stage's.
 - **Pressurised liquid propylene** (about 100 t/h through the loops at 4 MPa, 50 t/h of condensate
   at 1.8 MPa): extremely flammable, a large inventory; releases flash and form vapour clouds;
   fire relief of the loops, flashes and drums; low-temperature embrittlement of carbon steel on a
@@ -288,8 +321,8 @@ removed; its figures are benchmark references now (benchmarks/polyolefins.yaml).
 - **Triethylaluminium** is pyrophoric and reacts violently with water: handled under nitrogen in
   closed systems (SRC-2: cocatalyst in drums and ISO containers); the steamer hydrolyses its
   residues to ethane.
-- **Hydrogen** in the reactor feed (flammable, small amounts) and in D-201's vent; it collects in
-  D-201's vapour space if it does not dissolve (D-007), so the drum needs a vent to the flare or
+- **Hydrogen** in the reactor feed (flammable, small amounts) and in V-203's vent; it collects in
+  V-203's vapour space if it does not dissolve (D-007), so the drum needs a vent to the flare or
   the producer.
 - **The finishing vent.** The dryer's gas is nitrogen and water vapour with traces of C3, inert
   until it meets air; the steamer's gas after E-301 (S21, 2.8 kg/t) is almost pure propylene and
@@ -300,6 +333,12 @@ removed; its figures are benchmark references now (benchmarks/polyolefins.yaml).
 - **Powder and dust:** PP powder in the flashes, steamer, dryer and conveying is a combustible dust;
   the dryer and conveying run under nitrogen (asphyxiation in confined spaces) and are earthed
   (static).
+- **Hybrid mixtures in the bins and silos.** Residual propylene and propane desorb from the powder
+  and the pellets in the purge bins and the powder and pellet silos and form hybrid dust-vapour
+  mixtures, flammable below either one's own limit. The flowsheet's pellets carry no C3 (the
+  steamer and dryer recoveries, D-008); that is a model idealisation, not the hazard basis. The
+  bins and silos need ventilation or a nitrogen purge with LEL monitoring, and explosion venting
+  or suppression on the powder and pellet silos (basic engineering).
 - **Hot melt** at 503 K and about 15 MPa at the die; the extruder's start-up.
 
 ## Method and dependency table
@@ -352,4 +391,4 @@ removed; its figures are benchmark references now (benchmarks/polyolefins.yaml).
   D-008).
 - The extruder's specific energy and the drives (D-009); a plant's consumptions for the benchmarks.
 - What the catalyst system and additives are, and open datasets for them (D-010).
-- D-201's vent and its hydrogen; whether the producer nets the purge (D-007, D-010).
+- V-203's vent and its hydrogen; whether the producer nets the purge (D-007, D-010).
