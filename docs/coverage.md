@@ -160,7 +160,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 49 | `bio-ethylene` | Bio-ethylene by ethanol dehydration | bio-based-chemicals | n/a, to be sourced | medium | - | polyethylene | 2 | bio-ethylene-1 (T2) |
 | 50 | `waste-incineration` | Waste incineration with energy recovery | waste-treatment | n/a, to be sourced | medium | - | steam-generation | 2 | waste-incineration-1 (T2) |
 | 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium | - | - | 2 | caprolactam-1 (T2) |
-| 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | acrylonitrile-1 (T2) |
+| 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | adiponitrile | 2 | acrylonitrile-1 (T2) |
 | 53 | `mdi-tdi` | Isocyanates (MDI, TDI) | nitrogen-organics | n/a, to be sourced | medium | - | - | 0 | mdi-1 (T2) |
 | 54 | `polystyrene` | Polystyrene | polymers | n/a, to be sourced | low | - | - | 0 | polystyrene-1 (T2) |
 | 55 | `biogas` | Biogas and biomethane | biogas | n/a, to be sourced | medium | anaerobic-digestion, upgrading | steam-generation, hydrogen | 2 | biogas-1 (T2) |
@@ -255,6 +255,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 144 | `monoclonal-antibody` | Monoclonal antibody (therapeutic IgG by CHO fed-batch culture) | biopharmaceuticals | n/a | n/a | - | - | 2 | monoclonal-antibody-1 (T2) |
 | 145 | `ethanolamines` | Ethanolamines (MEA, DEA, TEA from ethylene oxide and ammonia) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | ethanolamines-1 (T2) |
 | 146 | `benzyl-chloride` | Benzyl chloride (side-chain chlorination of toluene) | chlorinated-organics | n/a, to be sourced | n/a | - | benzyl-alcohol | 2 | benzyl-chloride-1 (T2) |
+| 148 | `adiponitrile` | Adiponitrile (electrohydrodimerisation of acrylonitrile) | nitrogen-organics | n/a, to be sourced | n/a | - | hexamethylenediamine | 2 | adiponitrile-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

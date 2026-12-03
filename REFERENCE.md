@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 144 engineering projects (a `plant.yaml` with a process
+The table lists 151 public process folders: 145 engineering projects (a `plant.yaml` with a process
 flowsheet) and 6 library utilities (manifest and LCI dataset only); no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
@@ -47,6 +47,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`acetylsalicylic-acid-1`](processes/acetylsalicylic-acid-1/) | Acetylsalicylic acid (aspirin) by semi-batch acetylation of salicylic acid with acetic anhydride in acetic acid, cooling crystallisation, filter-dryers, mother liquor recycle and acetic acid recovery in a vacuum batch still (1291 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`acrylic-acid-1`](processes/acrylic-acid-1/) | Acrylic acid by two-stage propylene oxidation with air and steam, water quench absorption, azeotropic dehydration with toluene and vacuum distillation with inhibitors, HP steam export (100 kt/a, continuous) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`acrylonitrile-1`](processes/acrylonitrile-1/) | Acrylonitrile by SOHIO propylene ammoxidation in a fluidised bed (120 kt/a, HCN and acetonitrile co-products) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`adiponitrile-1`](processes/adiponitrile-1/) | Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, emulsion electrolyte), nitrogen-diluted anode gas, decantation and distillation; the feed of hexamethylenediamine-1 (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`adipic-acid-1`](processes/adipic-acid-1/) | Adipic acid by nitric acid oxidation of cyclohexanone-1's cyclohexanone over Cu/V with NOx absorption, catalytic N2O decomposition, crystallisation and recrystallisation; the feed of polyamide-66-1 (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`alumina-1`](processes/alumina-1/) | Alumina by the Bayer process (3000 t/d smelter-grade alumina, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`aluminium-1`](processes/aluminium-1/) | Primary aluminium by Hall-Heroult electrolysis in point-feed prebake cells (one 350 kA potline on core's electrochemical cell), dry alumina scrubbing with the fluoride returned to the cells, holding furnaces and casting of ingot; anodes bought in | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
