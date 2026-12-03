@@ -196,11 +196,31 @@ shares inside SRC-2's ranges, its duties from scripts/balance.py (D-008, L-1).
   4.0 g of propylene per kg of product in the vent.
 - **Oxygen and nitrogen.** The decomposition makes 8.7 kmol/h of oxygen in R101 and 5.2 kmol/h
   in R-301. Mixed with propylene or methanol vapour it is flammable: two design specifications
-  add nitrogen until both vents hold 8 mol% oxygen (S25 into D-102's vent side, S26 into
-  V-301), ASSUMED with a margin below the limiting oxygen concentration of propylene and
-  methanol with nitrogen (about 11 to 12 vol% in the usual tables, not read here). That takes
+  add nitrogen until both vents hold 8 mol% oxygen (S25 at D-102, S26 into V-301). That takes
   0.357 kg of nitrogen per kg (asu-1's 9 bar gas, boosted to 19 bar for D-102 with its power in
-  P1). The C3 gas before D-102 holds 3.5 mol% oxygen, below the limit without dilution.
+  P1).
+- **Where the nitrogen enters D-102.** The C3 gas S8 holds 3.5 mol% oxygen (8.7 kmol/h with
+  239.8 kmol/h of propylene). D-102 keeps 99.5 % of the propylene, so as it condenses and is
+  absorbed the gas left behind grows richer in oxygen: without nitrogen it would end at about
+  **88 mol% oxygen and 12 mol% propylene at 1.8 MPa**, deep inside propylene's flammable range
+  in oxygen. Diluting only the vent would let the gas cross that range inside the condenser and
+  absorber. **The nitrogen (S25) must therefore enter upstream of the condensation: at K-101's
+  discharge or D-102's inlet, with the compressed C3 gas.** The gas then starts at about 2.5
+  mol% oxygen and rises to 8 mol% at the vent, never above it. In the flowsheet S25 is a
+  second inlet of the lumped D-102 and all of it leaves with the vent, so the amount is the same
+  wherever it enters upstream; the script's D-102 duty counts it entering at 298 K.
+- **The 8 mol% target is a thin margin.** The limiting oxygen concentration with nitrogen is
+  about 11.5 vol% for propylene and about 10 vol% for methanol in the common tables (NFPA 69;
+  Crowl and Louvar), both not read here and both at ambient conditions. It falls with pressure
+  (D-102 runs at 1.8 MPa) and temperature (V-301 at 372 K). So 8 mol% leaves only about 2 points
+  against methanol at ambient conditions, and less at the plant's conditions. The next stage sets
+  the target from the LOC at the actual pressure and temperature; a lower target means more
+  nitrogen (open input).
+- **Methanol in V-301's vent, left out (ASSUMED).** The oxygen released at 372 K from a liquid of
+  about 73 wt% methanol leaves saturated with methanol vapour, so V-301's real vent is
+  methanol-rich. The balance assumes a vent condenser on V-301 that returns the methanol to
+  C-301's feed; its duty and the methanol that passes it are not modelled, and the methanol's
+  vapour counts toward the flammable mixture that the nitrogen must keep below the LOC.
 - **Vent.** The two vents join (S23, 0.397 kg/kg: 90 wt% nitrogen, 9 wt% oxygen, 1.0 wt%
   propylene) and go to the site's flare (a gap in the LCI, D-010).
 
@@ -238,6 +258,11 @@ temperatures of S6, S16 and S23 are the script's too (core#399 asks for the mixe
 plant's energy balance (steam, power, heats of reaction, feeds and products against the cooling
 duties) closes to 0.20 % in the script.
 
+The electricity counts only the plant's drives (K-101 with the nitrogen booster, 49.5 kWh/t,
+and the pumps, 9.4 kWh/t); the vent absorber's refrigeration is not modelled, and the IEA's
+propylene oxide figures (222 to 278 kWh/t, route not named) are four to five times higher
+(benchmark out of range with that reason).
+
 Per kg of propylene oxide: **5.13 kWh LP steam** (18.5 GJ/t; C-101 0.92, C-102 0.47, C-301
 3.74 kWh), 6.33 kWh to cooling water (1.08 of it the reactor), 0.0589 kWh electricity. **No
 heat integration**: C-301 alone is 73 % of the steam, at reflux 2 with a 51 t/h methanol
@@ -254,8 +279,16 @@ so this dataset's steam is an upper estimate.
   ammonia dosing, and no H2O2 into a reboiler (R-301 destroys it before C-301, D-006). Its
   storage and feed lines need venting for oxygen.
 - **Oxygen with flammables.** The decomposition oxygen meets propylene at 300 kPa to 2.6 MPa and
-  methanol vapour; the vents are diluted with nitrogen to 8 mol% oxygen (D-007). The oxygen
-  content of the C3 gas and the vents needs analysers with trips at the next stage.
+  methanol vapour; the vents are diluted with nitrogen to 8 mol% oxygen (D-007), with a thin
+  margin to the LOC at these pressures and temperatures (D-007).
+- **Oxygen-enriched gas in D-102 at 1.8 MPa.** As the propylene condenses and is absorbed, the
+  uncondensed gas would reach about 88 mol% oxygen and 12 mol% propylene without nitrogen. The
+  dilution nitrogen must enter upstream of the condenser and absorber, at K-101's discharge or
+  D-102's inlet, never only on the vent (D-007). The next stage needs an oxygen analyser on
+  D-102's gas with a trip that stops the C3 gas to D-102 and opens nitrogen purging on high
+  oxygen or low nitrogen flow, and the same on the C3 gas S8 and on V-301's vent.
+- **Methanol-rich vent of V-301.** The oxygen leaves V-301 at 372 K saturated with methanol; the
+  vent condenser assumed in D-007 and the nitrogen keep it below the LOC; it goes to the flare.
 - **Thermal.** `cheme process reactor-hazards` screens R101 as a conversion step: if every
   H2O2 in the feed epoxidised adiabatically the rise would be 218.7 K (MTSR 526.8 K from 308.1
   K); the screen's largest case (all of it to the methoxypropanols) is 313.7 K; the
@@ -281,7 +314,8 @@ in the effluent to treatment, so there is no allocation.
   shared lci/mappings.yaml.
 - **Gap:** product:VENT, the nitrogen-diluted vent to the flare, has no shared treatment entry
   (as vinyl-acetate-1's purge); its 4.0 g of propylene per kg would burn to about 12.5 g of CO2
-  (stoichiometry), recorded as an emission exclusion.
+  (stoichiometry), recorded as an emission exclusion. The methanol that would pass V-301's vent
+  condenser (D-007) is not estimated and is also recorded as an emission exclusion.
 - **Cut off with amounts:** the TS-1 catalyst (about 4.6 t/a, ASSUMED volume and a three-year
   life), the ammonia for the H2O2's pH (about 150 t/a, 1.5 g/kg, SRC-1's dosing), R-301's
   catalyst (ASSUMED 1 t/a); the regeneration methanol stays inside the loop. Fugitive and
@@ -343,6 +377,8 @@ routes, so the comparison shows what the entry now says, not an error in the old
 - Hydrogenation of the solvent bottoms instead of the decomposer (D-006).
 - The extraction water ratio and C-102's stages; C-101's splits against a column model (D-006).
 - The absorber that holds the vent's propylene loss at 0.5 % (D-007).
+- The vents' oxygen target from the LOC at 1.8 MPa and 372 K, and with it the nitrogen; V-301's
+  vent condenser and the methanol that passes it (D-007).
 - Heat integration of C-301 (D-008).
 - Recovery of the glycol ethers and glycol from the effluent (D-006).
 - A commercial product specification (D-002); a plant's consumptions for the benchmarks.

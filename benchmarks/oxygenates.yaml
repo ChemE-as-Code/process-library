@@ -29,8 +29,8 @@
 # The H2O2 KPI is bound to the conversion and selectivity of US 7,141,683 B2's example, a sister
 # patent of the same applicants that the dataset does not use (it takes US 6,878,836 B2 Example 4),
 # so the check is partly independent. The steam KPI is bound to the IEA paper's propylene oxide
-# figures (route not named), which the dataset does not use. The propylene KPI records
-# no_open_reference.
+# figures (route not named), which the dataset does not use, and so is the electricity KPI (out of
+# range with its reason: the plant's own drives only). The propylene KPI records no_open_reference.
 #
 # Di-tert-butyl dicarbonate (di-tert-butyl-dicarbonate-1, #160; an organic dicarbonate, an
 # oxygenate): no open source gives a plant's specific consumptions. The stoichiometric floors are
@@ -267,6 +267,21 @@ kpis:
         range: [3944, 5000]
         basis: unallocated
         note: "The steam for propylene oxide from the best-practice value (14.2 GJ/t, Table 1, estimated 20 % below the average) to the estimated current Western European average (18.0 GJ/t, Table 13), as kWh/t (/3.6 MJ/kWh). The route is not named, so the figures give the order only, not an HPPO range."
+        conditions: {technology: "propylene oxide, route not named", region: Western Europe, year: 2009}
+        source:
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 15, and Table 13, p. 51
+          kind: iea
+          accessed: "2026-11-05"
+  po-hppo-specific-electricity:
+    title: Electricity per t of propylene oxide, HPPO
+    unit: kWh/t
+    references:
+      - id: iea-2009-po-electricity
+        range: [222, 278]
+        basis: unallocated
+        note: "The electricity for propylene oxide from the best-practice value (0.8 GJ/t, Table 1, estimated 20 % below the average) to the estimated current Western European average (1.0 GJ/t, Table 13), as kWh/t (/3.6 MJ/kWh). The route is not named, so the figures give the order only, not an HPPO range."
         conditions: {technology: "propylene oxide, route not named", region: Western Europe, year: 2009}
         source:
           citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
@@ -682,6 +697,11 @@ datasets:
     kpis:
       po-hppo-specific-hydrogen-peroxide: {expression: feed:HPF * 0.5 / product:POP, per: product:POP, reference: us7141683-hppo-h2o2}
       po-hppo-specific-propylene: {expression: feed:PRF / product:POP, per: product:POP}
+      po-hppo-specific-electricity:
+        expression: feed:POWER / product:POP
+        per: product:POP
+        reference: iea-2009-po-electricity
+        out_of_range_reason: "The dataset's 58.9 kWh/t is a quarter of the IEA's best-practice figure for propylene oxide (route not named). It counts only the plant's own drives: the C3 gas compressor and nitrogen booster (49.5 kWh/t) and the pumps (9.4 kWh/t). Not in it: the chilled methanol of the vent absorber (no refrigeration modelled, D-007), the nitrogen's compression at asu-1 (in asu-1's dataset), the cooling-water pumps and fans (in the shared cooling-water proxy), and the site's other electric loads; the IEA averages cover other routes too (chlorohydrin with its brine handling, PO/SM and PO/TBA). An open input, not a validation (DESIGN.md D-008)."
       po-hppo-specific-steam:
         expression: feed:LPS / product:POP
         per: product:POP

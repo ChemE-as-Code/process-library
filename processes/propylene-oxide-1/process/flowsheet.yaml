@@ -68,12 +68,12 @@ specs:
     vary: {stream: S25, initial: 2800}
     target: {stream: S22, component: O2, quantity: fraction, basis: mole, value: 0.08}
     provenance: assumed
-    source: "D-007: nitrogen into D-102's vent side for 8 mol% oxygen in its vent, ASSUMED: a margin below the limiting oxygen concentration of propylene with nitrogen (about 11 to 12 vol% in the usual tables, not read here)"
+    source: "D-007: nitrogen into D-102's inlet with the compressed C3 gas, upstream of the condenser and absorber, for 8 mol% oxygen in its vent, ASSUMED: a thin margin below the limiting oxygen concentration with nitrogen (about 11.5 vol% for propylene, about 10 vol% for methanol in the common tables, not read here, lower at pressure)"
   - id: nitrogen-v301
     vary: {stream: S26, initial: 1700}
     target: {stream: S18, component: O2, quantity: fraction, basis: mole, value: 0.08}
     provenance: assumed
-    source: "D-007: nitrogen into V-301 for 8 mol% oxygen in its vent over the methanol solution, ASSUMED as for D-102"
+    source: "D-007: nitrogen into V-301 for 8 mol% oxygen in its vent over the methanol solution, ASSUMED as for D-102; the methanol vapour is returned by a vent condenser, not modelled"
   - id: extractant
     vary: {stream: S12, initial: 3400}
     target: {stream: S15, component: H2O, quantity: fraction, basis: mass, value: 0.15}
@@ -371,7 +371,7 @@ streams:
         pressure: {value: 2600, provenance: assumed, source: "D-003: pumped to the reactor"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C3: 1.0}, provenance: assumed, source: "D-003: polymer-grade propylene taken as pure (propylene-pdh-1's product)"}
-        flow: {value: 9377.46, provenance: calculated, source: 'cheme process propagate: spec propylene (S6 C3 per S6 H2O2 (mole) 1.85)', fingerprint: 3a5fb5b94e1d7eee}
+        flow: {value: 9377.46, provenance: calculated, source: 'cheme process propagate: spec propylene (S6 C3 per S6 H2O2 (mole) 1.85)', fingerprint: d18bcccc260d3ceb}
   - id: S2
     title: Hydrogen peroxide 50 wt%
     from: HPF.out
@@ -383,7 +383,7 @@ streams:
         pressure: {value: 2600, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O2: 0.50, H2O: 0.50}, provenance: assumed, source: "D-003: hydrogen-peroxide-1's 50 wt% product (US 6,878,836 B2 uses 60 wt%, US 7,141,683 B2 40 wt%)"}
-        flow: {value: 16979.2, provenance: calculated, source: 'cheme process propagate: spec rate (S14 t/a 100000)', fingerprint: 3a5fb5b94e1d7eee}
+        flow: {value: 16979.2, provenance: calculated, source: 'cheme process propagate: spec rate (S14 t/a 100000)', fingerprint: d18bcccc260d3ceb}
   - id: S3
     title: Methanol make-up
     from: MEF.out
@@ -395,7 +395,7 @@ streams:
         pressure: {value: 2600, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003: Grade AA methanol (methanol-1) taken as pure"}
-        flow: {value: 245.432, provenance: calculated, source: 'cheme process propagate: spec methanol (S6 MEOH mass fraction 0.57)', fingerprint: 3a5fb5b94e1d7eee}
+        flow: {value: 245.432, provenance: calculated, source: 'cheme process propagate: spec methanol (S6 MEOH mass fraction 0.57)', fingerprint: d18bcccc260d3ceb}
   - id: S4
     title: Propylene recycle (liquid, from D-102)
     from: D102.liq
@@ -406,8 +406,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed on cooling water"}
         pressure: {value: 2600, provenance: assumed, source: "D-007: pumped to the reactor"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 10064.8, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: b36539659196137a}
-        composition: {basis: mole_fraction, values: {C3: 0.999096, PO: 0.000903625, MEOH: 0.0, H2O: 0.0, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: b36539659196137a}
+        flow: {value: 10064.8, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: 228bbb6f6a759c5a}
+        composition: {basis: mole_fraction, values: {C3: 0.999096, PO: 0.000903625, MEOH: 0.0, H2O: 0.0, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: 228bbb6f6a759c5a}
   - id: S5
     title: Methanol recycle to the reactor
     from: E301.out
@@ -418,8 +418,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC, ASSUMED"}
         pressure: {value: 2600, provenance: assumed, source: "D-005: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 51427.1, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: b36539659196137a}
-        composition: {basis: mole_fraction, values: {C3: 0.0, PO: 0.000395069, MEOH: 0.951467, H2O: 0.048138, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: b36539659196137a}
+        flow: {value: 51427.1, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: 228bbb6f6a759c5a}
+        composition: {basis: mole_fraction, values: {C3: 0.0, PO: 0.000395069, MEOH: 0.951467, H2O: 0.048138, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: 228bbb6f6a759c5a}
   - id: S6
     title: Reactor feed
     from: M101.out
@@ -503,7 +503,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water, as US 7,141,683 B2 prefers water as the extractant"}
-        flow: {value: 3395.78, provenance: calculated, source: 'cheme process propagate: spec extractant (S15 H2O mass fraction 0.15)', fingerprint: 3a5fb5b94e1d7eee}
+        flow: {value: 3395.78, provenance: calculated, source: 'cheme process propagate: spec extractant (S15 H2O mass fraction 0.15)', fingerprint: d18bcccc260d3ceb}
   - id: S13
     title: Propylene oxide (C-102 distillate) to the product cooler
     from: C102.top
@@ -659,7 +659,7 @@ streams:
         pressure: {value: 1900, provenance: assumed, source: "D-007: asu-1's 900 kPa(a) nitrogen boosted, ASSUMED (its power in P1)"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-007: site nitrogen taken as pure"}
-        flow: {value: 2777.69, provenance: calculated, source: 'cheme process propagate: spec nitrogen-d102 (S22 O2 mole fraction 0.08)', fingerprint: 3a5fb5b94e1d7eee}
+        flow: {value: 2777.69, provenance: calculated, source: 'cheme process propagate: spec nitrogen-d102 (S22 O2 mole fraction 0.08)', fingerprint: d18bcccc260d3ceb}
   - id: S26
     title: Dilution nitrogen to V-301
     from: NIT.v301
@@ -671,7 +671,7 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-007: site nitrogen taken as pure"}
-        flow: {value: 1688.48, provenance: calculated, source: 'cheme process propagate: spec nitrogen-v301 (S18 O2 mole fraction 0.08)', fingerprint: 3a5fb5b94e1d7eee}
+        flow: {value: 1688.48, provenance: calculated, source: 'cheme process propagate: spec nitrogen-v301 (S18 O2 mole fraction 0.08)', fingerprint: d18bcccc260d3ceb}
   # energy streams: Q1 and Q8 are core's conversion-step duties; the rest from scripts/balance.py
   # (D-008)
   - {id: Q1, title: "R-101 coolant (tempered water loop on cooling water)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 13468.7, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: 24970c7762d758fe}}}}

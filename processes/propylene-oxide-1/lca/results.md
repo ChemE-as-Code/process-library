@@ -81,4 +81,5 @@ It does not check:
 - cut off by the study's criteria: cutoff:decomposer-catalyst (Not chosen or sized; about 1 t/a ASSUMED, 0.01 g per kg of product, about 4 ppm of the input mass; cut off with the amount)
 - cut off by the study's criteria: emission-excluded:fugitive-losses (No P&ID yet: fugitive losses of propylene, propylene oxide and methanol from flanges, seals and valves are not estimated at the concept stage (D-010).)
 - cut off by the study's criteria: emission-excluded:storage-breathing (The propylene oxide and methanol tanks' losses (nitrogen-blanketed, vented to the flare, ASSUMED) are not estimated (D-010).)
+- cut off by the study's criteria: emission-excluded:v301-vent-methanol (The methanol vapour carried by V-301's oxygen and nitrogen at 372 K is ASSUMED returned by a vent condenser; what passes it to the flare is not estimated (D-007, D-010).)
 - cut off by the study's criteria: emission-excluded:flare-combustion (The vent's 4.0 g of propylene per kg burns to about 12.5 g CO2 in the flare; the flare is the gap product:VENT, not modelled here (D-010).)
