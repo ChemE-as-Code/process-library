@@ -1,0 +1,101 @@
+# Process Atlas manifest of adiponitrile-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: adiponitrile-1
+title: Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (100 kt/a)
+summary: >-
+  Acrylonitrile is hydrodimerised at the lead-alloy cathodes of undivided cells in an emulsion
+  with an aqueous phosphate electrolyte and a quaternary ammonium salt, oxygen forming at the steel
+  anodes; the organic phase is decanted and distilled, the unreacted acrylonitrile recycled and
+  adiponitrile distilled under vacuum from the trimer. Concept stage, 100 kt/a, preliminary
+  gate-to-gate LCI.
+description: |
+  The electrohydrodimerisation (EHD) route of Monsanto and Asahi Kasei as their patents describe
+  it (US 4 789 442 A, US 3 898 140 A): an emulsion of acrylonitrile in an aqueous phase of about
+  10 wt% potassium phosphate, 3 wt% potassium borate and 0.04 mol/L ethyltributylammonium
+  phosphate circulates at 1.5 m/s through 2 mm gaps between lead-alloy cathodes and steel anodes
+  at 328 K and 2 kA/m2: 2 CH2=CHCN + H2O -> NC(CH2)4CN + 1/2 O2, water giving the protons at the
+  cathode and the oxygen at the anode. 89 % of the acrylonitrile converted gives adiponitrile; the
+  rest gives propionitrile and the trimer (1,3,6-hexanetricarbonitrile), and 1 % of the current
+  hydrogen. The anode gas leaves through a vent condenser and is diluted with nitrogen to the
+  thermal oxidiser; the organic phase is decanted (the aqueous phase returns through a chelate
+  resin, a purge of it is bled) and distilled: acrylonitrile, propionitrile and water off at
+  25 kPa(a), acrylonitrile and water recovered from the propionitrile and returned to the cells,
+  adiponitrile overhead at 3 kPa(a) from the trimer residue.
+
+  The balance is solved by cheme-as-code: three design specifications (core ADR 0070) for the
+  product rate, the organic phase's water and the off-gas's oxygen, a tear on the acrylonitrile
+  recycle (ADR 0060), the cell section as a conversion step with selectivities and six component
+  separators; the cells' DC power (30.35 MW) and heat (26.9 MW) are core's Faraday balance
+  (process/cells.yaml, `cheme process cell`) at 4.0 V and a current efficiency of 0.834.
+  scripts/balance.py gives the rectifiers, the emulsion circulation and the column duties. The
+  butadiene hydrocyanation (DuPont/Invista, nickel phosphite catalysts and hydrogen cyanide) is
+  the rejected alternative (DESIGN.md D-001).
+families: [nitrogen-organics]
+keywords: [adiponitrile, ADN, hexanedinitrile, "1,4-dicyanobutane", acrylonitrile, electrohydrodimerisation, electrohydrodimerization, EHD, hydrodimerisation, electrosynthesis, organic electrochemistry, undivided cell, emulsion electrolyte, quaternary ammonium salt, lead cathode, Monsanto process, Asahi process, propionitrile, "1,3,6-hexanetricarbonitrile", vacuum distillation, hexamethylenediamine precursor, nylon 66 intermediate]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [electrolysis, separation, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the by-product split, the
+# cell voltage, the separator splits, the purge, the nitrogen dilution and the reflux ratios are
+# assumed; the cell conditions, the adiponitrile yield, the organic phase and the hydrogen share
+# are the patents' (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams). The acrylonitrile for 100 kt/a of adiponitrile, the water for the organic phase's 12
+    wt% (US 4 789 442 A Example 1) and the nitrogen for 8 mol% oxygen in the off-gas (ASSUMED) are
+    solved by core's design specifications with the acrylonitrile recycle torn. EL101 converts 66 %
+    of the acrylonitrile fed to the cell section by the selectivities of D-004 (89 % to
+    adiponitrile); the separators are ASSUMED component splits. `cheme process cell` gives the
+    cells' DC power (379 cells x 20.02 kA x 4.0 V, 30.35 MW) and heat (26.9 MW to cooling water);
+    scripts/balance.py the rectifiers' losses, the emulsion circulation (1.49 MW), the three
+    columns' duties and the product cooler (checked by scripts/check_balance_scripts.py). Per kg of
+    adiponitrile: 1.146 kg acrylonitrile (85.8 % of it ends as product), 0.326 kg water, 1.815 kg
+    nitrogen; 2.634 kWh electricity (2.503 kWh of it for the cells), 0.643 kWh HP and 0.573 kWh LP
+    steam, 3.55 kWh to cooling water; 0.109 kg purge, 0.105 kg propionitrile cut, 0.067 kg residue,
+    2.0 kg off-gas. Preliminary gate-to-gate LCI: acrylonitrile linked to acrylonitrile-1, nitrogen
+    to asu-1, steam as heat, the water, power, cooling water and purge by the shared mappings; the
+    off-gas, the cuts' incineration, the electrolyte salts and the anodes' steel are gaps. cheme
+    maturity reaches no level (assumed splits and duties); the claim `maturity: concept` is the
+    lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: acrylonitrile, role: feedstock, inventory_key: "feed:ANF", note: "Acrylonitrile 99.75 wt% from acrylonitrile-1, 1.146 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DW", note: "Demineralised water: the cells' proton source and anode oxygen, the purge and the propionitrile cut, 0.326 kg/kg"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:N2F", note: "Gaseous nitrogen from asu-1 to dilute the anode gas to 8 mol% oxygen (ASSUMED), 1.815 kg/kg"}
+  outputs:
+    - {chemical: adiponitrile, role: main-product, inventory_key: "product:ADNP", note: "Adiponitrile 99.998 wt% (24 ppm trimer), liquid at 313 K, 12.5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Electrolyte purge after the chelate resin, 0.109 kg/kg, to biological treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "2.634 kWh/kg: the cells through the rectifiers (2.503), the emulsion circulation and the vacuum systems and pumps"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "0.643 kWh/kg of HP steam 5000 kPa(a) to the reboilers of C-201 and C-203, counted as heat delivered"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.573kWh/kg of LP steam 350 kPa(a) to the reboiler of C-202, counted as heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.55 kWh/kg removed: the cells' heat (2.15), the rectifier losses, the pumps' work, the condensers and the product cooler"}
+basis:
+  capacity: "100 kt/a adiponitrile: 12.5 t/h in 8000 h, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with acrylonitrile, nitrogen and power supply (not chosen)
+references:
+  - {title: "US 4 789 442 A, K. Nakagawa, Y. Nagamori (Asahi Kasei Kogyo), priority JP 61-256883 of 1986-10-30: Method for producing adiponitrile (undivided cells, lead-alloy cathode, steel anode, 2 mm gap, 1.5 m/s, 55 C, 20 A/dm2; an emulsion of 80 wt% aqueous phase with about 10 wt% potassium phosphate, 3 wt% potassium borate and 0.02-0.08 mol/L ethyltributylammonium phosphate and 20 wt% organic phase of about 28 wt% acrylonitrile, 50 wt% adiponitrile, 5 wt% by-products and 12 wt% water; adiponitrile yields 88.1-89.5 %, hydrogen 0.08-0.31 vol% of the gas, anode corrosion 0.24-0.51 mm/yr in Examples 1 to 4; decanter, distillation of the organic phase, chelate resin on the aqueous phase). Facts only", url: "https://patents.google.com/patent/US4789442A/en"}
+  - {title: "US 3 898 140 A, J. H. Lester, J. S. Stewart (Monsanto), priority 1973-08-06: Electrolytic hydrodimerization process improvement (undivided cells, carbon steel anode, cadmium or lead cathode, 1.5-6.2 mm gap, 0.9-2.4 m/s preferred, 40-65 C; cell voltages 3.8 V at 0.16 A/cm2 (Example I), 4.25 V at 0.22 A/cm2 (Example VI), 4.5 V at 0.23 A/cm2 (Example II); selectivity to adiponitrile 87-89 % (Examples X, XI); the current lost to hydrogen as 50 x %H2 / (100 - %H2) per cent). Facts only", url: "https://patents.google.com/patent/US3898140A/en"}
+  - {title: "US 4 306 949 A, C. R. Campbell, C. J. H. King, M. H. Luca (Monsanto), priority 1979-12-19: Electrohydrodimerization process (undivided cell, cadmium cathode, steel anode; the cell effluent let down through an off-gas separator and a decanter, the hydrodimer distilled from the organic portion, the aqueous portion recycled with a purge). Facts only", url: "https://patents.google.com/patent/US4306949A/en"}
+  - {title: "Blanco, D. E.; Atwi, R.; Sethuraman, S.; Lasri, A.; Morales, J.; Rajput, N. N.; Modestino, M. A. (2020) Effect of Electrolyte Cations on Organic Electrosynthesis: The Case of Adiponitrile Electrochemical Production. J. Electrochem. Soc. 167, 155526 (CC BY 4.0): propionitrile and hydrogen evolution the competing cathodic reactions, the trimer a by-product; facts only", doi: 10.1149/1945-7111/abc766}
+  - {title: "Wikipedia, Adiponitrile (the hydrocyanation of butadiene for most of the output and the electrohydrodimerisation of acrylonitrile; the equation; properties and hazards)", url: "https://en.wikipedia.org/wiki/Adiponitrile"}
+  - {title: "The chemicals 1.5.2 and thermo 0.6.1 Python packages, open-source packages queried for single values (facts only, the underlying works not read; library ADR 0037): formation enthalpies (CRC, ATcT), boiling and melting points, liquid heat capacities (DADGOSTAR_SHAW estimates, IAPWS-95), heats of vaporization (DIPPR_PERRY_8E, IAPWS-95, MORGAN_KOBAYASHI), vapour pressures (LANDOLT, DIPPR_PERRY_8E, WAGNER_MCGARRY), Joback estimates for the trimer", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/adiponitrile-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

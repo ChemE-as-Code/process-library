@@ -1,0 +1,24 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering). All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: T-101, type: Transformer, service: "Transformer-rectifiers for the cells' DC load",
+     notes: "30.35 MW DC (379 cells x 20.02 kA x 4.0 V, cheme process cell), efficiency 0.97 ASSUMED, 0.94 MW losses to cooling water (D-008)."}
+  - {tag: EL-101, type: Electrolyser, service: "Undivided EHD cells: lead-alloy cathodes, steel anodes, 2 mm gap, an emulsion of acrylonitrile in the aqueous phosphate electrolyte at 1.5 m/s",
+     notes: "379 cells of 10.0 m2 at 2 kA/m2 and 4.0 V (US 4 789 442 A Example 1: 20 A/dm2, 2 mm gap, 1.5 m/s, 55 C; voltage ASSUMED inside US 3 898 140 A's 3.8-4.6 V), arranged in bipolar stacks, hydraulically in trains of three cells in series; current efficiency to adiponitrile 0.834; 2.38 kWh DC per kg adiponitrile formed; cell heat 26.9 MW removed by emulsion coolers on cooling water (D-004, D-008). The aqueous phase passes a chelate-resin column to take out iron and lead (US 4 789 442 A)."}
+  - {tag: P-101, type: CentrifugalPump, service: "Emulsion circulation pumps through the cell stacks and the emulsion coolers",
+     notes: "About 15 260 m3/h over 250 kPa (ASSUMED), 1.49 MW (P3, scripts/balance.py), the flow from US 4 789 442 A's oxygen-to-emulsion ratio at a three-cell train's outlet (D-008)."}
+  - {tag: V-101, type: Vessel, service: "Gas separator with vent condenser: anode oxygen, hydrogen and nitrile vapour off the emulsion; nitrogen dilution of the gas space and the vent",
+     notes: "2.40 t/h of cell gas (S5: 95 wt% oxygen, 4.5 wt% acrylonitrile vapour, 0.1 wt% hydrogen) after the vent condenser at 283 K, diluted with 22.7 t/h of nitrogen to 8 mol% oxygen (ASSUMED) to the thermal oxidiser; the flammability of the gas space is the main hazard (D-006, D-009)."}
+  - {tag: V-102, type: Vessel, service: "Decanter: organic phase to distillation, aqueous phase back to the cells through the chelate resin, electrolyte purge",
+     notes: "24.4 t/h of organic phase (S10: 29 wt% acrylonitrile, 52 wt% adiponitrile, 12 wt% water); purge 1.36 t/h (S9) to heavy-metal removal and biological treatment (D-005)."}
+  - {tag: C-201, type: Column, service: "Lights column: acrylonitrile, propionitrile and water overhead at 25 kPa(a), crude adiponitrile at the bottom",
+     notes: "Bottom 30 kPa(a), 522 K; reflux 0.3 ASSUMED; reboiler 5.55 MW on HP steam (Q4), condenser 4.36 MW (Q5) at 316 K (D-007, D-008)."}
+  - {tag: C-202, type: Column, service: "Acrylonitrile recovery column: acrylonitrile and water overhead to the cells, propionitrile at the bottom",
+     notes: "101 kPa(a) top (344 K), reflux 1.41 (1.3 times Underwood's minimum), reboiler 7.17 MW on LP steam (Q6), condenser 6.95 MW (Q7); a decanter on the overhead for the acrylonitrile-water azeotrope is likely (not modelled) (D-007, D-008)."}
+  - {tag: C-203, type: Column, service: "Adiponitrile column: product overhead at 3 kPa(a), trimer residue through a wiped-film evaporator at the sump",
+     notes: "Top 446 K, sump 5 kPa(a) and about 480 K (ASSUMED); reflux 0.5 ASSUMED; reboiler and evaporator 2.48 MW on HP steam (Q8), condenser 2.97 MW (Q9) (D-007, D-008)."}
+  - {tag: E-201, type: HeatExchanger, service: "Product cooler: adiponitrile from 446 K to 313 K to storage",
+     notes: "0.82 MW (Q10) on cooling water (D-008)."}

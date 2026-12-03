@@ -1,0 +1,140 @@
+# Goal and scope of the adiponitrile-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of adiponitrile from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the acrylonitrile to acrylonitrile-1, the
+# nitrogen to asu-1, the steam as heat and the water to deionised water; the shared
+# lci/mappings.yaml links electricity, cooling water and the purge's treatment through its
+# proxies. The off-gas's thermal oxidation, the incineration of the propionitrile cut and of the
+# residue, and the electrolyte salts and the anodes' steel stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of adiponitrile made by electrohydrodimerisation
+  of acrylonitrile in undivided cells with lead-alloy cathodes and steel anodes, an emulsion
+  electrolyte of aqueous potassium phosphate with a quaternary ammonium salt, nitrogen dilution
+  of the anode gas, decantation and distillation, at the concept stage: which raw materials,
+  utilities, wastes and emissions the plant exchanges per kg of adiponitrile, as the foreground
+  for a cradle-to-gate study with the library's acrylonitrile, and the adiponitrile of the
+  library's hexamethylenediamine.
+functional_unit: {product: ADNP, amount: 1, unit: kg, source: "1 kg of adiponitrile (modelled 99.998 wt%, 24 ppm(wt) trimer), liquid at 313 K at the plant gate to storage, stream S16 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, 2 mm gap, 2 kA/m2, 4.0 V, 328 K) in an emulsion of acrylonitrile in aqueous potassium phosphate and borate with ethyltributylammonium phosphate (US 4 789 442 A, US 3 898 140 A); 89 % of the acrylonitrile to adiponitrile, current efficiency 0.834; anode oxygen diluted with nitrogen to the thermal oxidiser; organic phase decanted, acrylonitrile and water distilled off at 25 kPa(a) and recovered from propionitrile at 101 kPa(a), adiponitrile distilled at 3 kPa(a) from the trimer; electrolyte purge through a chelate resin; 100 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ANF
+    missing: "linked to processes/acrylonitrile-1 (lca/mappings.yaml): acrylonitrile 99.75 wt% by propylene ammoxidation"
+    source: "flowsheet stream S1, 1.146 kg/kg (D-003, D-004)"
+  - key: feed:DW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S2, the cells' water consumption and the water the purge and the propionitrile cut take, 0.326 kg/kg (D-005)"
+  - key: feed:N2F
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen 99.97 mol% at 9 bar(a) by cryogenic air separation"
+    source: "flowsheet stream S6, the dilution of the anode gas to 8 mol% oxygen (ASSUMED target), 1.815 kg/kg (D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (the rectifiers' AC input for the cells' 30.35 MW DC), P3 (the emulsion circulation) and P4 (vacuum systems and pumps), 2.634 kWh/kg, of which 2.503 kWh/kg for the cells (D-004, D-008)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 5000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q4 and Q8: the reboilers of C-201 and C-203, 0.643 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 350 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream Q6: the reboiler of C-202, 0.573 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (rectifier losses), Q2 (the cells' heat, cheme process cell), Q3 (the circulation pumps' work), Q5, Q7, Q9 (the condensers) and Q10 (the product cooler), 3.548 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "heavy-metal removal (chelate resin; iron from the anodes, lead from the cathodes) and biological treatment of the electrolyte purge (water with about 5 wt% acrylonitrile, 1.6 wt% propionitrile, 0.9 wt% adiponitrile and the electrolyte's salts, not modelled as components)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with nitriles and phosphate, per kg, after heavy-metal removal (processes/utility-wwtp); its nitrile and phosphate load is not in the proxy"
+    source: "flowsheet stream S9, 0.109 kg/kg (D-005)"
+  - key: product:OFFG
+    treatment: {kind: waste, route: "thermal oxidation of the nitrogen-diluted anode gas (8 mol% oxygen, 0.23 mol% acrylonitrile, 0.16 mol% hydrogen) at the site's thermal oxidiser; the acrylonitrile's NOx not estimated"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: thermal oxidation of a nitrogen-rich vent gas with acrylonitrile, per kg (processes/utility-flare or a regenerative thermal oxidiser); its support fuel is not estimated"
+    source: "flowsheet stream S7, 2.007 kg/kg, 90 wt% of it the dilution nitrogen (D-006)"
+  - key: product:PNCUT
+    treatment: {kind: waste, route: "incineration of the propionitrile cut (74.6 wt% propionitrile, 22.3 wt% water, 2.7 wt% acrylonitrile: C, H, N, O; no halogens or sulfur), hazardous organic liquid waste", hazardous: true}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of hazardous organic liquid waste of this composition, per kg (processes/waste-incineration-1 if it accepts it); a sale of the propionitrile is a next-stage option"
+    source: "flowsheet stream S14, 0.105 kg/kg (D-007)"
+  - key: product:RESIDUE
+    treatment: {kind: waste, route: "incineration of the distillation residue (69 wt% 1,3,6-hexanetricarbonitrile, 31 wt% adiponitrile), hazardous organic liquid waste", hazardous: true}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of hazardous organic liquid waste, per kg"
+    source: "flowsheet stream S17, 0.067 kg/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of acrylonitrile, propionitrile and adiponitrile from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the acrylonitrile and adiponitrile tanks (nitrogen-blanketed, vented to the thermal oxidiser, ASSUMED) is not estimated (D-010)."}
+  - {id: oxidiser-nox, method: non-routine, reason: "The NOx, N2O and any HCN the thermal oxidiser forms from the off-gas's 109 kg/h of acrylonitrile belong to the oxidiser's treatment activity, a gap of product:OFFG; not estimated here (D-006, D-010)."}
+consumables:
+  - id: potassium-phosphate
+    title: Potassium phosphate make-up of the electrolyte (lost with the purge)
+    unit: t
+    per_year: 1090
+    missing: "no background: potassium phosphate (as dipotassium hydrogen phosphate) not mapped yet; connect to: potassium phosphate from phosphoric acid and potassium hydroxide"
+    uncertainty: {gsd2: 2.0, source: "the purge rate is ASSUMED (D-005)"}
+    source: >-
+      D-005: the purge S9 (1363 kg/h, 10.9 kt/a) at the aqueous phase's about 10 wt% potassium
+      phosphate (US 4 789 442 A, Example 1): about 1.09 kt/a, 0.011 kg per kg of adiponitrile.
+      ASSUMED that none is recovered from the purge.
+  - id: potassium-borate
+    title: Potassium borate make-up of the electrolyte (lost with the purge)
+    unit: t
+    per_year: 330
+    missing: "no background: potassium borate not mapped yet; connect to: borax or boric acid with potassium hydroxide"
+    uncertainty: {gsd2: 2.0, source: "the purge rate is ASSUMED (D-005)"}
+    source: >-
+      D-005: the purge S9 (10.9 kt/a) at the aqueous phase's about 3 wt% potassium borate
+      (US 4 789 442 A, Example 1): about 0.33 kt/a.
+  - id: quaternary-ammonium-salt
+    title: Ethyltributylammonium phosphate make-up (lost with the purge)
+    unit: t
+    per_year: 130
+    missing: "no background: quaternary ammonium salt (ethyltributylammonium phosphate) not mapped yet; connect to: tributylamine quaternised with diethyl sulfate or ethyl chloride, and phosphoric acid"
+    uncertainty: {gsd2: 3.0, source: "the purge rate and the salt's loss to the organic phase are ASSUMED (D-005)"}
+    source: >-
+      D-005: the purge S9 (about 10.4 million litres a year at an ASSUMED 1050 kg/m3) at the
+      aqueous phase's 0.04 mol/L of ethyltributylammonium phosphate (US 4 789 442 A, Example 1):
+      about 415 kmol/a; at 311 kg/kmol of salt (the ethyltributylammonium cation, C14H32N+, 214.4,
+      with one dihydrogen phosphate, 97.0, ASSUMED) about 130 t/a. The salt that goes with the organic phase (0.1 mol/L there) is ASSUMED
+      recovered in the distillation and returned; its loss is not estimated.
+  - id: anode-steel
+    title: Steel of the anodes corroded and replaced
+    unit: t
+    per_year: 12
+    metals: {Fe: 0.98}
+    missing: "no background: low-alloy (nickel) steel plate not mapped yet; connect to: steel, low-alloyed, with sheet rolling"
+    uncertainty: {gsd2: 2.0, source: "US 4 789 442 A: anode corrosion 0.24-0.51 mm/yr in its Examples 1 to 4, more outside its salt window"}
+    source: >-
+      D-005: 379 anodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (US 4 789 442 A,
+      Examples 1 to 4: 0.24-0.51 mm/yr) at 7850 kg/m3: about 12 t/a of steel, which goes to the
+      purge as iron and is taken out by the chelate resin. The lead-alloy cathodes' wear is not
+      estimated.
+    disposal:
+      kind: waste
+      route: iron in the chelate resin's regenerate and the purge's sludge, to the site's treatment
+      missing: "no background: the resin regenerate's treatment not mapped"
+      source: "ASSUMED: the corroded iron leaves with the chelate resin's regenerate"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with acrylonitrile, nitrogen and power supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5), unreviewed"
