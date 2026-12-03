@@ -1,0 +1,156 @@
+# Goal and scope of the catalytic-reforming-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the reformer
+# with its amount per kg of C5+ reformate, from the balanced flowsheet. In core's screening the
+# backgrounds are left unmapped (`missing:` with the activity each should connect to): a gap, never
+# zero, and no values from licensed databases. The library's Atlas build links the fired heat to
+# the shared natural-gas heat entry, the electricity, cooling water and waste water through the
+# shared vocabulary, the scrubber water as process water (lca/mappings.yaml); the naphtha, the
+# chloriding agent and the catalyst stay gaps (no library producer of hydrotreated heavy naphtha).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of C5+ reformate (with hydrogen-rich net gas, LPG
+  and off-gas as co-products) from the catalytic reforming of hydrotreated heavy naphtha with
+  continuous catalyst regeneration at the concept stage: which feeds, utilities, wastes and
+  emissions the reformer exchanges per kg of reformate, as the foreground of a cradle-to-gate
+  study and as the library's reformate producer for aromatics extraction (btx-1).
+functional_unit: {product: reformate, amount: 1, unit: kg, source: "1 kg of stabilised C5+ reformate (75.8 wt% aromatics, RON about 100 by its aromatics) at the battery limit to storage, stream S29 (D-002, D-004)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "CCR reforming: hydrotreated heavy naphtha (twelve class and carbon-number lumps of an industrial CCR feed) over Pt-Sn/alumina in four stacked adiabatic radial-flow moving-bed reactors at 515 degC inlet and 0.6 to 0.45 MPa(a), fired charge heater and three interheaters, H2/naphtha about 1.7 mol/mol, welded-plate feed/effluent exchanger, continuous regenerator (coke burn 0.28 kg/t, oxychlorination with tetrachloroethylene, water-scrubbed vent), product separator, recycle and net gas compressors, recontacting at 2.4 MPa(a), debutaniser; 200 t/h of naphtha in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: energy
+  coproducts: [reformate, hydrogen, lpg, fuel-gas]
+  source: >-
+    D-010: energy (LHV) allocation, the library's hierarchy step 2 for co-produced fuels and
+    hydrogen (docs/system-model.md section 2; lci/mappings.yaml allocation.catalytic-reforming-1,
+    rule physical-energy). Every output is a fuel or hydrogen sold as an energy carrier; an
+    exported fuel gas is a co-product, never a credit in the cut-off model (ADR 0042). Shares at
+    the LHVs below: reformate 82.9 %, net gas 12.9 %, LPG 3.6 %, off-gas 0.6 %.
+  # LHV per kg, ideal gas at 298.15 K, from the formation enthalpies of process/materials.yaml and
+  # CO2(g) -393.474, H2O(g) -241.822 kJ/mol (the same data); each product by its flowsheet
+  # composition (lumps as their representative compounds), calculated, D-010. The gas basis is kept
+  # for the liquid products too (their heats of vaporization, about 0.3 to 0.4 MJ/kg, move the
+  # shares by well under one percentage point).
+  properties:
+    reformate: {energy: 42130, source: "LHV of S29 (75.8 wt% aromatics, the rest C5 to C9 paraffins and some naphthenes) from formation enthalpies, gas basis (D-010); IPCC's motor gasoline default is 44.3 MJ/kg"}
+    hydrogen: {energy: 73640, source: "LHV of S24 (90.7 mol% H2, 36.7 wt% H2, the rest C1 to C4 and traces) from formation enthalpies (D-010); pure hydrogen 119.95 MJ/kg"}
+    lpg: {energy: 45910, source: "LHV of S27 (38 mol% propane, 60 % butane, 1.5 % pentane) from formation enthalpies (D-010); IPCC's LPG default 47.3 MJ/kg"}
+    fuel-gas: {energy: 53060, source: "LHV of S26 (54 mol% H2, 35 % ethane, 7 % methane, 4 % propane) from formation enthalpies (D-010)"}
+flows:
+  # --- raw materials
+  - key: feed:NAP
+    missing: "not linked (an Atlas gap, D-010): no library process makes hydrotreated heavy naphtha (refinery-distillation-1 makes untreated full-range naphtha, another grade, and there is no naphtha hydrotreater entry); connect to: hydrotreated heavy naphtha, C6 to C9+, sulfur below 0.5 ppm, from a refinery naphtha hydrotreater, per kg"
+    source: "flowsheet stream S1, 200 t/h: 1.135 kg per kg of reformate before allocation (D-003)"
+  - {key: feed:AIR, free: true, source: "regeneration air, a resource taken from nature without burden (O2 consumed, N2 returned), stream S30"}
+  - key: feed:PCE
+    missing: "not linked (an Atlas gap, D-010): no library producer of tetrachloroethylene; connect to: tetrachloroethylene, per kg (an ASSUMED dose of 1.75 g per t of naphtha, D-007)"
+    source: "flowsheet stream S31, the chloriding agent, ASSUMED 1.5 g Cl per t of naphtha (D-007)"
+  - key: feed:SCW
+    missing: "linked in the Atlas LCI as process water by mass (lca/mappings.yaml); connect to: process water from the refinery's water system, per kg"
+    source: "flowsheet stream S33, the vent scrubber water, 2 kg per t of naphtha (D-007)"
+  # --- utilities
+  - key: feed:FUEL
+    missing: "linked as heat from natural gas (lca/mappings.yaml); connect to: heat from refinery fuel gas fired in a process heater, per kWh absorbed (natural-gas heat as the proxy)"
+    source: "flowsheet energy streams Q2 to Q5 and Q8: charge heater, interheaters and stabiliser reboiler, 74.9 MW, 374 kWh (1348 MJ) per t of naphtha (D-008)"
+    notes: "Heat absorbed by the process (sensible heat and the endothermic reactions, the stabiliser's boil-up); the heaters' efficiency is in the linked background heat, so none is added here. 1348 MJ per t of naphtha, against the REF BREF's 1400 to 2900 MJ/t of fuel fired for reformers of all types: the convection-section steam the heaters' flue gas raises in real units and the heaters' losses are not in it (dataset system_boundary.excluded)."
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P5: pumps, recycle and net gas compressors, regeneration blowers, 10.5 MW, 52.6 kWh per t of naphtha (D-008)"
+    notes: "Electric drives for both compressors are ASSUMED; many reformers drive the recycle compressor by steam turbine. The air coolers' fans are not counted: every cooler is on cooling water in this model (dataset system_boundary.excluded)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q6, Q7, Q9, Q10 and Q11, 32.2 MW, 161 kWh per t of naphtha (D-008)"
+    notes: "All heat rejection is counted on cooling water (ASSUMED): real reformers reject most of the effluent's and the reformate's heat in air coolers, so this is far above the REF BREF's 1 to 3 m3/t of cooling water at a 10 K rise (12 to 35 kWh/t of naphtha against 161 kWh/t here); see the dataset's system_boundary.excluded."
+  # --- products are the allocation's co-products (above)
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "the regenerator vent scrubber's water with its HCl to the refinery's waste water treatment (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of refinery waste water, per kg, with its chloride load"
+    source: "flowsheet stream S35, 1.9 kg per t of naphtha with the HCl of the chloriding agent (D-007)"
+  # --- vents
+  - {key: product:VENT, emission: true, source: "the regenerator vent after the water scrubber to atmosphere, stream S34 (D-007)"}
+  - {key: emission:N2, free: true, source: "nitrogen of the regeneration air returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 returned (the unreacted half)"}
+  - {key: emission:H2O, free: true, source: "water vapour to the atmosphere"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: unspecified, origin: fossil}
+    source: "CO2 of the coke burnt off in the regenerator and of the chloriding agent, fossil (the coke from the naphtha), stream S34 (D-005, D-007)"
+  - key: emission:HCL
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "the HCl the scrubber leaves in the vent (1 %, ASSUMED), stream S34 (D-007)"
+  # the vent's template lists every component; these are 0 kg in S34
+  - {key: emission:H2, missing: "not a flow: 0 kg in the vent, whose template lists the hydrocarbon lumps too (D-007)", source: "flowsheet stream S34"}
+  - {key: emission:CH4, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:C2H6, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:C3H8, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:NC4, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:NC5, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:P6, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:P7, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:P8, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:P9, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:N6, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:N7, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:N8, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:N9, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:A6, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:A7, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:A8, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:A9, missing: "not a flow: 0 kg in the vent (template component)", source: "flowsheet stream S34"}
+  - {key: emission:COKE, missing: "not a flow: 0 kg in the vent, the coke burnt completely (D-007)", source: "flowsheet stream S34"}
+  - {key: emission:PCE, missing: "not a flow: 0 kg in the vent, the chloriding agent burnt completely (ASSUMED, D-007)", source: "flowsheet stream S34"}
+consumables:
+  - id: reforming-catalyst
+    title: "Pt-Sn/alumina reforming catalyst make-up (0.3 wt% Pt, 0.3 wt% Sn)"
+    unit: t
+    per_year: 2.16
+    missing: "no background chosen (D-010): Pt-Sn on chlorided alumina spheres, per kg, with its platinum (the spent catalyst goes to platinum recovery); about 4.9 g of platinum per t of naphtha a year at 0.3 wt% before recovery"
+    source: "1.35 t per Mt/yr of capacity (REF BREF Table 3.42, all reformer types), read as the yearly make-up (ASSUMED reading, as the Tier 1 dataset read it), x 1.6 Mt/a of naphtha; Pt and Sn contents SRC-2 (D-007)"
+cutoff:
+  - {id: chloride-guards, title: "Chloride guard and dryer adsorbents of the net gas and the regenerator", unit: kg, per_year: 0, reason: "Discontinuous solid waste of the chloride treaters on the net gas and LPG and of the regeneration air dryer; no open quantity found, so not estimated, not claimed negligible (D-010)", source: "D-010"}
+  - {id: lift-nitrogen, title: "Nitrogen for the catalyst lift and the lock hoppers' purges", unit: kg, per_year: 0, reason: "Purge and lift gas of the catalyst transfer (nitrogen on the regenerator side, hydrogen on the reactor side); not quantified at the concept stage (D-007)", source: "D-007"}
+emission_exclusions:
+  - {id: heater-flue-gas, method: combustion, equipment: [H-101, H-102, H-103, H-104, C-101], reason: "The heaters' and the stabiliser reboiler's flue gas (CO2, NOx, CO, SO2 of the fuel gas) belong to the background heat activity the fired heat links (heat from natural gas, lca/mappings.yaml), not to this foreground (D-010).", source: "D-010"}
+  - {id: regenerator-vent-traces, method: combustion, equipment: [R-201], reason: "Traces of the regeneration vent not in the balance: chlorine, CO, SO2 and PCDD/F (the REF BREF reports dioxins in CCR regeneration vents, section 3.6 and Table 3.43); not estimated, not claimed negligible (D-007).", source: "D-007"}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive hydrocarbons and hydrogen from flanges, valves, compressor seals and the catalyst transfer system are not estimated at the concept stage (D-010).", source: "D-010"}
+  - {id: storage-tanks, method: storage-tank, reason: "Naphtha, reformate and LPG storage are outside the battery limit (design basis): their breathing losses belong to the storage (D-010).", source: "design basis"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (D-010)"
+dataset:
+  version: 0.2.0
+  classification: {isic: "1920"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products
+  modelling: {principle: attributional}
+  geography: {description: "Generic refinery site with a naphtha hydrotreater, a hydrogen header, an LPG plant and a fuel gas system, not chosen (GLO); one design case. The feed composition is that of an industrial CCR in Iran (SRC-1), the reactor train that of an industrial CCR in Iraq (SRC-2)."}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "naphtha charge, combined feed/effluent exchange, charge heater and interheaters, four reactors, catalyst withdrawal and continuous regeneration with oxychlorination and vent scrubbing"
+      - "product separation, recycle gas and net gas compression, recontacting, stabiliser with feed/bottoms exchange and reformate cooling"
+      - "the process duties of the fired heaters (heat absorbed) and of the coolers, and the process drives"
+    excluded:
+      - "HP steam raised in the heaters' convection section from their flue gas (the REF BREF gives 50 to 90 kg per t of feed of steam produced, Table 3.42): an exported co-product in the cut-off model, not yet an exchange; the heat absorbed counted here (1348 MJ per t of naphtha) is the process duty, and the fuel fired for it with the convection steam is what the REF BREF's 1400 to 2900 MJ/t of fuel covers (D-008)."
+      - "The heaters' efficiency and losses: in the linked background heat (heat from natural gas per MJ delivered), not missing here (D-008)."
+      - "Air coolers and their fans: every cooler is counted on cooling water (ASSUMED), so the cooling water (161 kWh per t of naphtha) is about five to thirteen times the REF BREF's 1 to 3 m3/t at a 10 K rise and the fan power (a few kWh/t) is not in the electricity (D-008)."
+      - "Steam-turbine drives: the recycle and net gas compressors are counted as electric drives (52.6 kWh per t of naphtha with them, against the REF BREF's 25 to 50 kWh/t for all reformer types); a steam drive would move about 47 kWh/t from electricity to steam (D-008)."
+      - "Naphtha hydrotreating upstream, a separate unit (its hydrogen, heat and sulfur removal)."
+      - "Platinum recovery from the spent catalyst; the chloride guard and dryer adsorbents; the lift and purge gas of the catalyst transfer (D-007, D-010)."
+      - "Regeneration vent traces (Cl2, CO, SO2, PCDD/F) and fugitive losses (emission_exclusions)."
+    cutoff: "the chloride guard adsorbents and the catalyst transfer gas are not quantified (cut-off entries with no amount); the catalyst make-up is a consumable gap with its amount"
+    infrastructure: excluded
+    catalysts: included
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #637, unreviewed"

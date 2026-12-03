@@ -1,0 +1,35 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering): the reactor section is hot hydrogen service (Cr-Mo steels
+# against high-temperature hydrogen attack, to be checked against the operating envelope), the
+# regenerator and its vent see wet HCl and chlorine (corrosion-resistant materials and dry
+# operation, to be selected). All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: P-101, type: Pump, service: "Naphtha charge pump", notes: "200 t/h from 400 to 800 kPa(a), 50 kW (P1, efficiency 0.65, ASSUMED)."}
+  - {tag: E-101, type: HeatExchanger, service: "Combined feed/effluent exchanger (welded plate, vertical, one large unit as in modern CCR units)",
+     notes: "87.4 MW (Q1): the combined feed (naphtha and recycle gas, 228.6 t/h) heated from 334 K, two-phase, to 723 K vapour; the R-104 effluent cooled from 756 to 356 K (Peng-Robinson, D-008). Hot-end approach 33 K, ASSUMED."}
+  - {tag: H-101, type: Furnace, service: "Charge heater (radiant cell of the common reformer heater box)", notes: "14.3 MW absorbed (Q2): 723 to 788 K. Fired on refinery fuel gas; the shared convection section raises steam in real units (not modelled, D-008)."}
+  - {tag: H-102, type: Furnace, service: "Interheater 1", notes: "19.6 MW absorbed (Q3): 698 to 788 K."}
+  - {tag: H-103, type: Furnace, service: "Interheater 2", notes: "15.6 MW absorbed (Q4): 718 to 788 K."}
+  - {tag: H-104, type: Furnace, service: "Interheater 3", notes: "12.4 MW absorbed (Q5): 732 to 788 K."}
+  - {tag: R-101, type: Reactor, service: "Reactor 1 of the stack: radial-flow moving bed of Pt-Sn/alumina (0.3 wt% Pt, 0.3 wt% Sn, SRC-2), catalyst flowing down from the regenerator",
+     notes: "12 wt% of the catalyst (SRC-2's distribution); inlet 788 K and 610 kPa(a), outlet 698 K and 581 kPa(a) (outlet pressure SRC-2); mostly naphthene dehydrogenation (D-005). The four reactors hold about 110 t of catalyst at an LHSV of about 1.6 1/h on the naphtha's 267 m3/h and a bulk density of 680 kg/m3 (SRC-2), ASSUMED, not sized from kinetics."}
+  - {tag: R-102, type: Reactor, service: "Reactor 2 of the stack", notes: "18 wt% of the catalyst; outlet 718 K and 535 kPa(a)."}
+  - {tag: R-103, type: Reactor, service: "Reactor 3 of the stack", notes: "25 wt% of the catalyst; outlet 732 K and 490 kPa(a)."}
+  - {tag: R-104, type: Reactor, service: "Reactor 4 of the stack; the spent catalyst leaves its bottom to the lift to the regenerator",
+     notes: "45 wt% of the catalyst; outlet 756 K and 446 kPa(a); 55 kg/h of coke laid down (0.275 kg per t of naphtha, D-005)."}
+  - {tag: R-201, type: Reactor, service: "CCR regenerator: burn zone, oxychlorination zone, drying zone, with the reduction zone on top of the reactor stack; lock hoppers and lift system lumped",
+     notes: "55 kg/h of coke burnt with 1285 kg/h of air (half its oxygen left, ASSUMED); 0.35 kg/h of tetrachloroethylene (ASSUMED); heat to cooling water 0.81 MW (Q11, core's conversion duty) with the regeneration gas cooled to 313 K; blowers 300 kW (P5, ASSUMED) (D-007)."}
+  - {tag: C-201, type: Column, service: "Regenerator vent scrubber (water wash)", notes: "400 kg/h of water takes 99 % of the HCl (ASSUMED, D-007); the effluent to the refinery waste water treatment."}
+  - {tag: E-102, type: HeatExchanger, service: "Effluent cooler to the product separator", notes: "11.2 MW (Q6), 356 to 313 K, on cooling water in this model (an air cooler with a trim cooler in practice, D-008)."}
+  - {tag: D-101, type: Vessel, service: "Product separator", notes: "380 kPa(a), 313 K; the gas (55.6 t/h, 85.9 mol% H2) to K-101 and K-102, the liquid to P-102 (D-006)."}
+  - {tag: K-101, type: Compressor, service: "Recycle gas compressor", notes: "28.6 t/h from 380 to 800 kPa(a), 2.93 MW (P2, Peng-Robinson, isentropic efficiency 0.75, drive 0.95, ASSUMED); discharge 390 K; electric drive ASSUMED (a steam turbine is common)."}
+  - {tag: K-102, type: Compressor, service: "Net gas compressor, two stages with intercooler and aftercooler", notes: "27.0 t/h from 380 to 2450 kPa(a), 7.02 MW (P3), coolers 7.2 MW (Q7), ASSUMED efficiencies as K-101 (D-008)."}
+  - {tag: P-102, type: Pump, service: "Separator liquid pump to the recontacting drum", notes: "173 t/h from 380 to 2450 kPa(a), 206 kW (P4)."}
+  - {tag: D-102, type: Vessel, service: "Recontacting drum", notes: "2400 kPa(a), 313 K: the compressed net gas recontacted with the separator liquid, which takes up most of its C3+; net gas 15.7 t/h at 90.7 mol% H2 (D-006)."}
+  - {tag: E-104, type: HeatExchanger, service: "Stabiliser feed/bottoms exchanger", notes: "13.0 MW (Q12): the feed from 313 to 433 K, the reformate from 526 to 424 K."}
+  - {tag: C-101, type: Column, service: "Stabiliser (debutaniser) with partial condenser and fired reboiler",
+     notes: "1450 to 1500 kPa(a); off-gas 1.0 t/h, LPG 7.0 t/h, reformate 176.2 t/h at its bubble point 526 K; reflux 1.5 on the LPG (ASSUMED); condenser 1.88 MW (Q9), reboiler 13.0 MW absorbed (Q8) (D-006, D-008)."}
+  - {tag: E-103, type: HeatExchanger, service: "Reformate cooler", notes: "11.1 MW (Q10), 424 to 313 K, on cooling water in this model (an air cooler in practice)."}
