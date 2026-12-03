@@ -316,6 +316,10 @@ The main hazards of a smelter, for the HAZOP of a later stage; no safeguard is d
 - **Dross**: hot dross keeps oxidising; it is cooled under an inert gas blanket or pressed (SRC-1
   4.1.3.1, 4.2.3.4.2) and kept dry.
 - **Dust**: alumina and bath dust in the pot room and FTC; heat stress at the cells.
+- **PAH**: low at prebake cells, whose anodes are baked in a separate operation (SRC-1 4.2.3.2.4:
+  negligible, a little from collar or pin paste); anode baking, the main PAH source of a prebake
+  smelter (pitch volatiles, SRC-1 4.2.2.2.1), is outside the boundary (D-003) and belongs to the
+  anode plant's own hazard and emission assessment.
 
 ## Method and dependency table
 
