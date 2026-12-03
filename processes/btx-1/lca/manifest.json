@@ -1,0 +1,221 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg BENZENE",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:8fb066c1cf90b67cf11aee0eb440978c03403d1fa01509cb806d029aae881182",
+    "process/materials.yaml": "sha256:f91a1c6e6e83b9ec1bb14f2c7c7b6821b3a97c4b39bf8ac1f4e19e7bd2a1b91a",
+    "process/flowsheet.yaml": "sha256:de15f4addac826f484af604b841d3f602a35dbce0991c8428edb85d981fbe8ea",
+    "lca/lca.yaml": "sha256:ba24893d03dc503e3ba5cc87d2816b69b2b485e8a8ef69385651c1528c1a2aa1",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:36701985b888a3ce24fef5c74258ecffee0073bfaef1da4aa399b2c4fcb8ce50",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.13"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 11,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:RFF": "gap",
+      "feed:DMW": "gap",
+      "feed:SLF": "gap",
+      "feed:FUEL": "gap",
+      "feed:MPS": "gap",
+      "feed:POWER": "gap",
+      "product:BENZENE": "none",
+      "product:TOLUENE": "none",
+      "product:XYLENES": "none",
+      "product:RAFFINATE": "none",
+      "product:C9ARO": "none",
+      "product:WW": "gap",
+      "product:SLUDGE": "gap",
+      "product:CW": "gap",
+      "consumable:clay": "gap",
+      "disposal:consumable.clay": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.8182,
+    "C": 4.0,
+    "dqr_pef": 2.7045,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 11
+  },
+  "balance": {
+    "dataset": "benzene-toluene-and-mixed-xylenes-from-reformate-by-sulfolane-extraction-100-t-h-reformate",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:clay (no composition), disposal:consumable.clay (no composition)",
+      "carbon balance not assessable: no composition for consumable:clay (no composition), disposal:consumable.clay (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 100042.62773,
+      "out": 100042.73728,
+      "residual": -0.10955,
+      "relative": -1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 89077.93034876,
+        "out": 89078.02098523,
+        "residual": -0.09063647,
+        "relative": -1e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 10924.973824565,
+        "out": 10924.992738885,
+        "residual": -0.01891432,
+        "relative": -2e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 16.598249818,
+        "out": 16.598249423,
+        "residual": 3.95e-07,
+        "relative": 0.0,
+        "closed": true
+      },
+      "S": {
+        "in": 0.500306857,
+        "out": 0.500306461,
+        "residual": 3.96e-07,
+        "relative": 1e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:clay": "no composition",
+      "disposal:consumable.clay": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 89077.93034876,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 89077.37537424,
+        "outputs": 0.645610991
+      },
+      "declared_outputs": {},
+      "in": 89077.93034876,
+      "out": 89078.02098523,
+      "residual": -0.09063647,
+      "relative": -1e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "heat": 18631.7,
+        "steam": 39731.7,
+        "electricity": 217.5,
+        "heat rejected": 58561.5
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:FUEL": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:clay-steaming": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kg"
+      },
+      "cutoff:ejector-steam": {
+        "direction": "input",
+        "amount": 600.0,
+        "unit": "kWh"
+      },
+      "cutoff:other-power": {
+        "direction": "input",
+        "amount": 400.0,
+        "unit": "kWh"
+      },
+      "emission-excluded:effluent-organics": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-voc": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:sulfolane-so2": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:vent-voc": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -172,7 +172,7 @@ def test_allocation_shares_are_the_organic_mass_shares(streams):
 
 def test_feeds_linked_to_library_producers():
     ex = _load("lca/mappings.yaml")["exchanges"]
-    assert ex["feed:TOL"]["dataset"]["path"] == "processes/btx-1/lca/datasets/btx-reformate-extraction.yaml"
+    assert ex["feed:TOL"]["dataset"]["path"] == "processes/btx-1/lca/dataset.yaml"
     assert ex["feed:CL2"]["dataset"] == {"path": "processes/chlor-alkali-1/lca/dataset.yaml", "product": "product:CL2"}
     for d in (ex["feed:TOL"]["dataset"], ex["feed:CL2"]["dataset"]):
         assert (KIT / d["path"]).is_file()
