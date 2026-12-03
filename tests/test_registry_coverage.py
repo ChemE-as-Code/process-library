@@ -72,7 +72,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "titanium-dioxide-1/consumable:scouring-sand": "silicon-dioxide",  # silica sand
     "utility-flare/feed:O2": "air",  # combustion oxygen from ambient air
     "utility-wwtp/feed:O2": "air",  # oxygen of the aeration air
-    "waste-incineration-1/feed:activated-carbon": "activated-carbon",
 }
 
 CATALYST = "a catalyst charge or make-up (active metal or oxide on a support), not one substance"
