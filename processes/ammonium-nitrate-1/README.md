@@ -14,8 +14,11 @@ cheme-as-code, the energy flows come from core and a balance script, and the LCI
 from the flowsheet. Needs cheme-as-code 1.13.0.
 
 Until December 2026 this folder held two hand-written Tier 1 datasets (solid AN and calcium
-ammonium nitrate, CAN, from BREF values) and no flowsheet. The upgrade models one product, AN
-prills (DESIGN.md D-001); the CAN dataset is in the git history until a CAN entry exists.
+ammonium nitrate, CAN, from BREF values) and no flowsheet. The upgrade models AN prills at Tier 2
+and replaces the solid AN dataset (DESIGN.md D-001). The CAN dataset stays in this folder,
+hand-written at Tier 1 (`lca/datasets/calcium-ammonium-nitrate-granulation.yaml`): CAN made from
+its own AN solution and ground limestone, about 27 % N. A Tier 2 CAN design (granulation, or the
+AN of this flowsheet mixed with a filler) is an open input.
 
 ## The process
 
@@ -28,7 +31,7 @@ prills (DESIGN.md D-001); the CAN dataset is in the git history until a CAN entr
   steam, takes the solution to 95 wt% without imported heat, as the BREF says pressure
   neutralisation can. A final concentrator on saturated MP steam makes a 99.7 wt% melt, into which
   a little ammonia is dosed for pH.
-- **Prilling (PT-101, S-301, E-301).** The melt is sprayed into a prill tower against 280 000 Nm3/h
+- **Prilling (PT-101, S-301, E-301).** The melt is sprayed into a prill tower against 356 000 Nm3/h
   of air. The air passes an acidified scrubber and irrigated candle filters; the prills are cooled
   in a plate cooler.
 - **Process steam and condensate (E-203 to E-206, R-201, C-202).** The evaporator's vapour
@@ -38,7 +41,7 @@ prills (DESIGN.md D-001); the CAN dataset is in the git history until a CAN entr
 
 Core solves the balance with seven design specifications and two recycles. The neutraliser's
 loop heat is core's conversion-step duty; `scripts/balance.py` gives the other duties and closes
-the energy balance to 0.04 %. The 104 MJ/kmol reproduces the BREF's pipe reactor (63 % acid at
+the energy balance to 0.05 %. The 104 MJ/kmol reproduces the BREF's pipe reactor (63 % acid at
 60 degC to a 97 % solution) within 1 %.
 
 ## Key numbers (per t of prills, 99.7 wt% NH4NO3, 34.9 % N)
@@ -48,11 +51,11 @@ the energy balance to 0.04 %. The 104 MJ/kmol reproduces the BREF's pipe reactor
 | ammonia | 212 kg (212.8 kg per t NH4NO3; BREF, new plants: 213) |
 | nitric acid 60 wt% | 1308 kg (787 kg HNO3 per t NH4NO3; BREF: 789) |
 | MP steam | 41.4 kWh (75 kg; EFMA: 0 to 50 kg/t) |
-| electricity | 11.8 kWh (EFMA, new solid AN plant: 25 to 60 kWh/t; screening, conveying and coating not in this flowsheet) |
-| cooling water | 279 kWh |
+| electricity | 14.0 kWh (EFMA, new solid AN plant: 25 to 60 kWh/t; screening, conveying, coating and loading cut off) |
+| cooling water | 284 kWh |
 | effluent to treatment | 0.52 t, 2 g N (EFMA, new plants: at most 0.2 kg N/t) |
-| AN dust to air | 64 g, 14 mg/Nm3 (EFMA: 15 mg/Nm3, at most 0.5 kg/t in total) |
-| ammonia to air | 44 g, 10 mg/Nm3 (EFMA: 10 mg/Nm3, at most 0.2 kg/t in total) |
+| AN dust to air | 85 g, 15 mg/Nm3 (EFMA: 15 mg/Nm3, at most 0.5 kg/t in total) |
+| ammonia to air | 57 g, 10 mg/Nm3 (EFMA: 10 mg/Nm3, at most 0.2 kg/t in total) |
 
 ## Hazards
 
@@ -70,16 +73,18 @@ relief that is never closed in. DESIGN.md D-009 has the list; no HAZOP has been 
 Linked: ammonia to `ammonia-1`, 60 wt% nitric acid to `nitric-acid-1` (by mass of solution), MP
 steam as heat; electricity, cooling water and the effluent through the shared mappings. Emissions
 to air: ammonia, and AN dust, which stays a gap (no particulate identity in the crosswalk yet).
-Not counted: the anticaking agent and coating, N2O from decomposition (no open figure), vents of
-the neutraliser and the vacuum systems, dust of product handling (DESIGN.md D-010). No library
-plant consumes AN yet.
+Not counted: the anticaking agent and coating, the electricity and dust of product handling, N2O
+from decomposition (no open figure), vents of the neutraliser and the vacuum systems (DESIGN.md
+D-010). No library plant consumes AN yet. The CAN dataset keeps its own links (ammonia-1,
+nitric-acid-1, background limestone and steam).
 
 ## Where to look
 
-- `DESIGN.md`: sources (SRC-1 to SRC-7), decisions D-001 to D-010, core limits L-1 to L-4, open
+- `DESIGN.md`: sources (SRC-1 to SRC-8), decisions D-001 to D-010, core limits L-1 to L-4, open
   inputs.
 - `process/flowsheet.yaml`, `process/reactions.yaml`, `process/materials.yaml`; the BFD and PFD
   are generated (`cheme process build`).
 - `scripts/balance.py` (`cheme run scripts/balance.py`): the duties core does not derive and the
   checks.
-- `lca/`: the generated inventory and dataset.
+- `lca/`: the generated inventory and dataset of the prills; `lca/datasets/` the hand-written CAN
+  dataset.

@@ -30,7 +30,8 @@ here reproduces core's Q04. Ammonia, nitrogen and oxygen carry their ideal-gas h
 temperature (thermo 0.6.1 EnthalpyVaporization, IAPWS fit). The liquid ammonia feed (S01) is
 vaporised on thermo's own data. Solid ammonium nitrate (prills): its heat of fusion (5.86
 kJ/mol at 442.85 K, chemicals 1.5.2) and CRC's solid heat capacity (139.3 kJ/(kmol K),
-chemicals 1.5.2); its crystal transitions below the melting point are not counted (L-2). Heats of
+chemicals 1.5.2), and the heats of its crystal transitions I->II (125.2 degC) and II->III (84.2
+degC) from Laurent (2002, DESIGN.md SRC-8); one solid heat capacity for every phase (L-2). Heats of
 dilution and solution are inside the heat of reaction (D-004) and are otherwise left out (L-2).
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
@@ -57,6 +58,10 @@ AN_E202 = 0.997  # E202's target (D-005)
 AN_D101 = 0.76  # D101's (D-005)
 EXHAUST_K = 333.15  # prill tower air out (S26), ASSUMED
 AN_TM, AN_HFUS, AN_CPS = 442.85, 5860.0, 139.3  # chemicals 1.5.2: Tm, Hfus (kJ/kmol), CRC Cp solid
+# Crystal transitions on cooling (K, kJ/kmol released): I->II at 125.2 degC, 13.25 kcal/kg, and
+# II->III at 84.2 degC, 4.03 kcal/kg (Laurent 2002, IFA Technical Conference, Table 4; DESIGN.md
+# SRC-8); x 4.1868 kJ/kcal x 80.043 kg/kmol. III->IV at 32.3 degC is not reached (storage at 313 K).
+AN_TRANSITIONS = ((398.35, 13.25 * 4.1868 * 80.043), (357.35, 4.03 * 4.1868 * 80.043))
 FAN_DP_KPA = 4.0  # prill tower 0.5 + scrubber 1.0 + irrigated candle filters 2.5 kPa, ASSUMED
 FAN_EFF = 0.75  # fan and motor, ASSUMED
 PUMP_EFF = 0.65  # pump and motor, ASSUMED
@@ -122,11 +127,13 @@ def h_vap(n: dict[str, float], t: float, comps: dict) -> float:
 
 def h_solid(n: dict[str, float], t: float, comps: dict) -> float:
     """kW: prills (solid ammonium nitrate below its melting point, its water as a liquid), on the
-    liquid basis: the melt's enthalpy at the melting point less the heat of fusion, then the solid
-    heat capacity (crystal transitions not counted, L-2)."""
+    liquid basis: the melt's enthalpy at the melting point less the heat of fusion and the heats of
+    the crystal transitions above t, then one solid heat capacity (per-phase heat capacities not
+    used, L-2)."""
     an = n.get("AN", 0.0)
     rest = {c: v for c, v in n.items() if c != "AN"}
-    h_an = an * (comps["AN"]["liquid_heat_capacity"] * (AN_TM - T0) - AN_HFUS + AN_CPS * (t - AN_TM))
+    released = sum(h for t_tr, h in AN_TRANSITIONS if t < t_tr)
+    h_an = an * (comps["AN"]["liquid_heat_capacity"] * (AN_TM - T0) - AN_HFUS - released + AN_CPS * (t - AN_TM))
     return h_liq(rest, t, comps) + h_an / 3600.0
 
 
@@ -246,6 +253,15 @@ def main() -> None:
     print(f"PT101: heat given to the air {heat_given:.1f} kW; air {kmol_air:.1f} kmol/h, "
           f"{kmol_air * 22.414:.0f} Nm3/h; N2 per AN in the melt (spec air) {n2_per_an:.4f} kg/kg "
           f"(flowsheet: {air_in_flowsheet:.0f} kg/h of air)")
+    # S301: the shares of the dust and the ammonia reaching the air that give EFMA's levels for
+    # prill towers of new plants (15 mg/Nm3 dust, 10 mg/Nm3 ammonia) in the flowsheet's air (L-1)
+    nm3 = sum(n["S27"].values()) * 22.414
+    an_in = n["S26"].get("AN", 0.0) * comps["AN"]["molar_mass"]
+    nh3_in = n["S26"].get("NH3", 0.0) * comps["NH3"]["molar_mass"]
+    kg27 = {c: v * comps[c]["molar_mass"] for c, v in n["S27"].items()}
+    print(f"S301: {nm3:.0f} Nm3/h; AN {kg27.get('AN', 0.0) * 1e6 / nm3:.2f} mg/Nm3, NH3 "
+          f"{kg27.get('NH3', 0.0) * 1e6 / nm3:.2f} mg/Nm3; shares for 15 and 10 mg/Nm3: AN "
+          f"{15e-6 * nm3 / an_in:.4f}, NH3 {10e-6 * nm3 / nh3_in:.4f}")
 
     # E301: prills from the tower foot to storage temperature
     q10 = h_solid(n["S24"], temp["S24"], comps) - h_solid(n["S25"], temp["S25"], comps)

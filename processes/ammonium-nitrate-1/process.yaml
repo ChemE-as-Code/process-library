@@ -2,11 +2,12 @@
 # (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
 # derived from the ChemE-as-Code files by the catalog builder and not repeated here.
 # Upgraded from the manifest-only entry (two hand-written Tier 1 datasets, solid AN and CAN, LVIC-AAF
-# BREF chapter 9 values) to a Tier 2 concept flowsheet of fertiliser-grade AN prills (issue #609);
-# DESIGN.md D-001 records the product decision, D-010 what changed in the LCI.
+# BREF chapter 9 values): the solid AN dataset is replaced by a Tier 2 concept flowsheet of
+# fertiliser-grade AN prills (issue #609); the CAN dataset stays, hand-written at Tier 1, in
+# lca/datasets/. DESIGN.md D-001 records the product decision, D-010 what changed in the LCI.
 schema: cheme-as-code/process/v1
 id: ammonium-nitrate-1
-title: Ammonium nitrate, fertiliser-grade prills, by pressure neutralisation of 60 wt% nitric acid with ammonia (500 kt/a)
+title: Ammonium nitrate, fertiliser-grade prills, by pressure neutralisation of 60 wt% nitric acid with ammonia (500 kt/a), and calcium ammonium nitrate (Tier 1)
 summary: >-
   Continuous plant for fertiliser-grade AN prills: ammonia and 60 wt% nitric acid in a pressure
   neutraliser at 4 bar and 180 degC whose heat concentrates the solution, a final concentrator,
@@ -32,11 +33,17 @@ description: |
   specifications set the acid for 500 kt/a, the ammonia excess, the melt's ammonia, the two acid
   dosings, the prill tower air and the scrubbing water, with two tears (the scrubber liquor and
   the condensate). The neutraliser's loop heat to the evaporator is core's conversion-step duty;
-  the other duties come from a balance script whose energy balance closes to 0.04 %. Per kg of
+  the other duties come from a balance script whose energy balance closes to 0.05 %. Per kg of
   prills (99.7 wt% NH4NO3, 34.9 % N): 0.212 kg ammonia, 1.308 kg of 60 wt% nitric acid (0.785 kg
-  HNO3), 0.041 kWh of MP steam (75 kg/t), 0.012 kWh electricity, 0.28 kWh to cooling water; 0.52 kg
-  of clean condensate to treatment; 64 mg of AN dust and 44 mg of ammonia to air. See DESIGN.md for
+  HNO3), 0.041 kWh of MP steam (75 kg/t), 0.014 kWh electricity, 0.28 kWh to cooling water; 0.52 kg
+  of clean condensate to treatment; 85 mg of AN dust and 57 mg of ammonia to air. Screening,
+  conveying, coating and loading of the prills are cut off. See DESIGN.md for
   every assumption and D-009 for the hazards of ammonium nitrate and their safeguards.
+
+  The folder also keeps a hand-written Tier 1 dataset of calcium ammonium nitrate (CAN, about 27 %
+  N with limestone filler; lca/datasets/calcium-ammonium-nitrate-granulation.yaml) from the
+  LVIC-AAF BREF's chapter 9 values: it makes its own AN solution from ammonia and nitric acid and
+  is not derived from this flowsheet. A Tier 2 CAN (granulation) design is an open input.
 families: [fertilizers]
 keywords: [ammonium nitrate, AN, NH4NO3, nitrogen fertiliser, fertiliser grade, high-density prills, prilling, prill tower, neutralisation, pressure neutraliser, nitric acid, ammonia, evaporation, falling film, candle filter, reverse osmosis, oxidiser, design specification, recycle]
 facets:
@@ -59,26 +66,35 @@ validation:
     water splits of the neutraliser separator and the evaporators are set by hand to 76, 95 and
     99.7 wt% (DESIGN.md L-1). The neutraliser's loop heat (7.0 MW) is core's conversion-step duty;
     scripts/balance.py gives the other duties on the liquid basis of materials.yaml and closes the
-    plant's energy balance to 0.04 %. No property model covers aqueous ammonium nitrate (L-2), so
+    plant's energy balance to 0.05 %. No property model covers aqueous ammonium nitrate (L-2), so
     temperatures of the evaporators are the sources' or ASSUMED. Preliminary gate-to-gate LCI:
     ammonia linked to ammonia-1, nitric acid to nitric-acid-1, MP steam as heat, electricity,
     cooling water and the effluent through the shared entries; AN dust to air is a gap (no
-    particulate identity). cheme maturity reaches no level (assumed splits); the claim `maturity:
+    particulate identity). The CAN dataset is the manifest-only entry's hand-written Tier 1
+    dataset, unchanged (LVIC-AAF BREF values, its own validation in its file). cheme maturity reaches no level (assumed splits); the claim `maturity:
     concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs
     cheme-as-code 1.13.0.
 chemistry:
   inputs:
     - {chemical: ammonia, role: feedstock, inventory_key: "feed:NHF", note: "Refrigerated liquid ammonia (ammonia-1), 0.212 kg/kg, vaporised on the evaporator's waste heat; 0.05 % excess at the neutraliser and 0.4 kg/t dosed into the melt, both neutralised back to AN"}
     - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:HNF", note: "Nitric acid 60 wt% (nitric-acid-1), 1.308 kg of solution per kg (0.785 kg HNO3), counted by mass of the solution"}
-    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Prill tower air, 5.77 kg/kg (280 000 Nm3/h), returned to atmosphere after the scrubber; free in the LCI"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Prill tower air, 7.33 kg/kg (356 000 Nm3/h), returned to atmosphere after the scrubber; free in the LCI"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:ammonia", note: "CAN dataset calcium-ammonium-nitrate-granulation (Tier 1): linked to ammonia-1 (lca/mappings.yaml)"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:nitric-acid", note: "CAN dataset (Tier 1): 60 wt% acid by mass of solution, linked to nitric-acid-1 (lca/mappings.yaml)"}
+    - {chemical: limestone, role: feedstock, inventory_key: "feed:limestone", note: "CAN dataset (Tier 1): the filler, taken as pure CaCO3 (ASSUMED)"}
   outputs:
     - {chemical: ammonium-nitrate/solid, role: main-product, inventory_key: "product:PRILL", note: "Fertiliser-grade high-density prills, 99.7 wt% NH4NO3 (34.9 % N) and 0.3 wt% water, 62.5 t/h; no stabiliser or coating counted"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "RO permeate to biological treatment, 0.520 kg/kg with about 11 mg/kg ammonium nitrate (2 g N per t)"}
-    - {chemical: air, role: emission, inventory_key: "product:EXH", note: "Cleaned prill tower air: 64 mg of AN dust and 44 mg of ammonia per kg of prills (14 and 10 mg/Nm3)"}
+    - {chemical: air, role: emission, inventory_key: "product:EXH", note: "Cleaned prill tower air: 85 mg of AN dust and 57 mg of ammonia per kg of prills (15 and 10 mg/Nm3)"}
+    - {chemical: calcium-ammonium-nitrate, role: main-product, inventory_key: "product:calcium-ammonium-nitrate", note: "CAN dataset calcium-ammonium-nitrate-granulation (Tier 1, about 27 % N, limestone filler; LVIC-AAF BREF chapter 9 values)"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "CAN dataset (Tier 1): the acid's water as vapour (ASSUMED residual of the water balance); in the prills' dataset the zero water of the cleaned air"}
+    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "CAN dataset (Tier 1): process condensate and scrubber water to treatment"}
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.0414 kWh/kg of saturated MP steam 1200 kPa(a) (75 kg/t) for the final concentrator"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0118 kWh/kg: prill tower and scrubber fans (0.0081), pumps, the neutraliser loop, reverse osmosis and vacuum pumps"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.279 kWh/kg removed by cooling water: the surplus process steam, the vacuum condenser, the final concentrator's condenser, the condensate cooler, the prill cooler and the two small neutralisations"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0140 kWh/kg: prill tower and scrubber fans (0.0103), pumps, the neutraliser loop, reverse osmosis and vacuum pumps; product handling cut off"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.284 kWh/kg removed by cooling water: the surplus process steam, the vacuum condenser, the final concentrator's condenser, the condensate cooler, the prill cooler and the two small neutralisations"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "CAN dataset (Tier 1): electricity, the midpoint of the EFMA/infoMil range"}
+    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "CAN dataset (Tier 1): imported steam by mass; the source states no pressure for these ranges"}
 basis:
   capacity: "500 kt/a of ammonium nitrate prills (62.5 t/h in 8000 h, 1500 t/d), ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000

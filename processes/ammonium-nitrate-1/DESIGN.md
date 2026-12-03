@@ -9,9 +9,10 @@ scope here: P&IDs, layout, HAZOP, TEA, datasheets.
 Starting point (2026-12-03): library `main` at fc30ffac with the core pin v1.13.0, and the
 manifest-only entry of this folder (`process.yaml`, `README.md`, two hand-written Tier 1 LCI
 datasets, solid AN and CAN, from LVIC-AAF BREF chapter 9 values). This change keeps the entry's
-id, coverage rank (21), family and registry slug, makes **one product, fertiliser-grade AN
-prills** (D-001), and replaces both datasets by the dataset generated from the flowsheet. The git
-history keeps them. Templates: `propylene-oxide-1`, `adipic-acid-1` and `terephthalic-acid-1`
+id, coverage rank (21), family and registry slug, models **fertiliser-grade AN prills** at Tier 2
+(D-001) and replaces the solid AN dataset by the dataset generated from the flowsheet (the git
+history keeps it). The **CAN dataset stays**, hand-written at Tier 1, beside it (D-001, review of
+PR #611). Templates: `propylene-oxide-1`, `adipic-acid-1` and `terephthalic-acid-1`
 (upgrades in place, balance-output script), `nitric-acid-1` (the acid's producer). Requires
 cheme-as-code 1.13 (plant.yaml).
 
@@ -29,6 +30,7 @@ in this work.
 | SRC-5 | processes/ammonia-1, nitric-acid-1, npk-fertilizers-1 (this library) | ammonia-1's refrigerated liquid ammonia at 240.15 K and 110 kPa(a); nitric-acid-1's 60 wt% acid at 313.15 K and 500 kPa(a); npk-fertilizers-1 makes AN solution and calcium carbonate as co-products (not consumers of AN) | library, internal | D-003, D-010 |
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); formation enthalpies NH3 gas (ATcT), HNO3 liquid and NH4NO3 solid (CRC); ammonium nitrate's melting point (442.85 K) and heat of fusion (5.86 kJ/mol); CRC's solid heat capacity of NH4NO3 (139.3 J/(mol K)) and liquid heat capacity of HNO3 (109.9 J/(mol K)); the Dadgostar-Shaw estimate of liquid NH4NO3 (137.1 J/(mol K) at 420 K); water's and ammonia's heats of vaporization, vapour pressures and heat capacities (HEOS fits) | open-source packages queried 2026-12-03; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, CRC, the HEOS correlations) were not read here | materials, reactions, scripts/balance.py, D-004, D-008 |
 | SRC-7 | NBS Tables of Chemical Thermodynamic Properties (Wagman et al. 1982, J. Phys. Chem. Ref. Data 11 Suppl. 2) for the enthalpies of HNO3 and NH4NO3 in water | - | downloaded, but a scanned PDF without text: not read; named for the next stage (heats of dilution and solution, L-2) | leads only |
+| SRC-8 | Laurent, B. (Kemira, 2002) Straight ammonium nitrate fertilizer granule-prill stabilization: theoretical possibilities. IFA Technical Conference, Chennai, 24-27 September 2002, https://www.fertilizer.org/wp-content/uploads/2023/01/2002_tech_laurent.pdf | section 1.3.1, Table 4: the crystal forms of AN on cooling with their transition temperatures and heats: melt to I at 169.6 degC (heat of fusion 16.75 to 18.3 kcal/kg), I to II at 125.2 degC (13.25 kcal/kg), II to III at 84.2 degC (4.03 kcal/kg), III to IV at 32.3 degC (5.08 kcal/kg); section 1.3.2: form II can pass directly to IV at about 51 degC (5.56 kcal/kg) | read (PDF text, 2026-12-03); IFA conference paper, openly downloadable, facts only | D-007, scripts/balance.py |
 
 ## D-001 Product, route and boundary (2026-12-03)
 
@@ -48,12 +50,20 @@ Product grade, decided against the alternatives:
   the plant's main air issue, so the entry shows them. Counted as 99.7 wt% NH4NO3 with 0.3 wt%
   water, 34.9 % N: the stabiliser and coating that bring commercial grades to 33.5 to 34.5 % N
   are cut off (D-010).
-- **Granulated AN or CAN**: granulation needs recycle loops, a drier and screens (SRC-1 9.2.5.2)
-  that core cannot model as solids; it treats far less air (the BREF's environmental advantage).
-  CAN adds a filler (limestone or dolomite) and grinding. The manifest-only CAN dataset (about
-  27 % N) is removed with this upgrade, so the registry's `calcium-ammonium-nitrate` has no
-  producer until a CAN entry (with granulation, or fed by npk-fertilizers-1's AN and calcium
-  carbonate) exists; open input.
+- **Granulated AN** at Tier 2: granulation needs recycle loops, a drier and screens (SRC-1
+  9.2.5.2) that core cannot model as solids; it treats far less air (the BREF's environmental
+  advantage). Not modelled now.
+- **CAN** (calcium ammonium nitrate) is a different product and **stays at Tier 1**: the
+  hand-written dataset `lca/datasets/calcium-ammonium-nitrate-granulation.yaml` of the
+  manifest-only entry (about 27 % N, limestone filler, LVIC-AAF BREF chapter 9 values) is kept
+  unchanged beside the generated `lca/dataset.yaml`, with its own keys, mappings (ammonia-1,
+  nitric-acid-1, background limestone and steam) and benchmarks. Removing it would have left
+  `calcium-ammonium-nitrate` without a producer, a maintainer's decision this upgrade does not
+  take (review of PR #611). Its AN is made inside the dataset from ammonia and nitric acid: it has
+  no AN input, so it cannot link to the prills' dataset without being rewritten, and it is left
+  as it is. Later, CAN can be derived from this flowsheet's AN: the 95 % solution of E-201 mixed
+  with ground limestone or dolomite and granulated (SRC-1 9.2.5, SRC-2 2.3), or fed by
+  npk-fertilizers-1's AN solution and calcium carbonate; a Tier 2 CAN design is an open input.
 - **Technical (low-density, porous) AN** for explosives: from a 95 to 97.5 % melt with a dryer
   (SRC-4); a different market with its own safety regime; not modelled.
 - **AN solution** only: no finishing; not modelled.
@@ -164,23 +174,29 @@ outlet temperature, which the BREF does not give (taken as 453 K).
 ## D-007 Prilling, abatement and cooling (2026-12-03)
 
 - **PT-101**, prill tower: the 448 K melt sprayed against rising ambient air; prills leave at
-  373 K (SRC-4: 66 to 124 degC), the air at 333 K (ASSUMED). The air, 361 t/h (280 000 Nm3/h,
-  4.43 kg N2 per kg AN, spec `air`), follows from the tower's heat balance in scripts/balance.py
-  (heat of fusion, solid and liquid heat capacities, SRC-6; crystal transitions not counted, L-2).
-  The ratio is entered by hand (L-1).
+  373 K (SRC-4: 66 to 124 degC), the air at 333 K (ASSUMED). The air, 458 t/h (356 000 Nm3/h,
+  5.63 kg N2 per kg AN, spec `air`), follows from the tower's heat balance in scripts/balance.py:
+  4.51 MW from the melt's sensible heat, its heat of fusion and one solid heat capacity (SRC-6) and
+  the heat of the I/II crystal transition at 125.2 degC (13.25 kcal/kg, SRC-8), which the prills
+  cross before 373 K; the transition adds about a quarter to the air (review of PR #611). The
+  ratio is entered by hand (L-1). The II/III transition at 84.2 degC (4.03 kcal/kg) falls in the
+  prill cooler E-301 and is counted there; III/IV at 32.3 degC is not reached at 313 K.
 - **Uncontrolled emissions**: 1.6 kg of AN dust and fume per t to the air (SRC-4 Table 2.3-1,
   high-density prill towers, 1.59 kg/Mg) and all of the melt's free ammonia (0.4 kg/t, ASSUMED).
 - **S-301 and R-301**: the whole tower air through a wet scrubber acidified with nitric acid and
-  irrigated glass-fibre candle filters (SRC-1 9.2.5.1, Table 9.10; SRC-2 2.3.1), to 14 mg/Nm3 AN
-  and 10 mg/Nm3 ammonia (SRC-2 8.1.1: 15 and 10 mg/Nm3 for prill towers of new plants): 64 g of
-  dust and 46 g of ammonia per t, inside SRC-2's totals of 0.5 and 0.2 kg/t. The shares are set to
-  reach these levels (ASSUMED). The scrubbing water is permeate (spec `scrub-water`: 30 wt% AN in
+  irrigated glass-fibre candle filters (SRC-1 9.2.5.1, Table 9.10; SRC-2 2.3.1), to 15 mg/Nm3 AN
+  and 10 mg/Nm3 ammonia (SRC-2 8.1.1: 15 and 10 mg/Nm3 for prill towers of new plants): 85 g of
+  dust and 57 g of ammonia per t, inside SRC-2's totals of 0.5 and 0.2 kg/t. The shares (5.35 % of
+  the dust and 14.2 % of the ammonia reaching the air) are set to these levels for the
+  flowsheet's air (ASSUMED; the script prints them, L-1). The scrubbing water is permeate (spec `scrub-water`: 30 wt% AN in
   the liquor, ASSUMED); the liquor's ammonia is neutralised (R-301) and the liquor returns to the
   evaporator. EFMA's shroud (about 30 % of the air to the candle filters) would cut the fan power
-  but not chosen: the whole air is treated (SRC-2 8.3 i: then the fan power reaches up to
-  70 kWh/t when it must go to ground level; here 8 kWh/t at an ASSUMED 4 kPa).
+  but is not chosen: the whole air is treated. SRC-2 8.3 i puts the fan for bringing all prill
+  tower air to ground-level abatement at up to 70 kWh/t; here 10.3 kWh/t at an ASSUMED 4 kPa
+  through tower, scrubber and candle filters, so the fan power is at the low end and an open input.
 - **E-301**: bulk-flow plate cooler on cooling water to 313 K (SRC-1 9.2.6 and BAT 9.5: plate bank
-  cooling, no air, no dust). Screening, coating and loading are outside this flowsheet (D-010).
+  cooling, no air, no dust), 2.11 MW with the II/III transition. Screening, conveying, coating and
+  loading are outside this flowsheet and declared as a cut-off (D-010).
 - The scrubbed air's cooling and humidification are not modelled (L-3).
 
 ## D-008 Heat and power: every energy flow (2026-12-03)
@@ -188,26 +204,27 @@ outlet temperature, which the BREF does not give (taken as 453 K).
 Enthalpy basis of scripts/balance.py: each component as a liquid at 298.15 K with materials.yaml's
 constant liquid heat capacities (the basis of core's conversion-step duty), ammonia, nitrogen and
 oxygen as gases, water vapour with its heat of vaporization at its temperature, the prills with
-the heat of fusion and the solid heat capacity (SRC-6).
+the heat of fusion, the solid heat capacity (SRC-6) and the heats of the crystal transitions they
+cross (SRC-8).
 
 | stream | what | kW | from |
 |---|---|---|---|
-| R-101 | heat of reaction | 22 442 | 104 MJ/kmol x 776.7 kmol/h |
-| Q03 | R-101 to D-101: the process steam boiled at 453 K | 7 273 | script |
-| Q04 | R-101's loop to E-201 | 6 990 | core (conversion duty, less Q03) |
-| Q11 | process steam (E-203) to E-201 | 3 994 | script: E-201's need less Q04 |
-| Q05 | E-203 surplus to cooling water | 3 890 | script |
+| R-101 | heat of reaction | 22 444 | 104 MJ/kmol x 776.7 kmol/h |
+| Q03 | R-101 to D-101: the process steam boiled at 453 K | 7 274 | script |
+| Q04 | R-101's loop to E-201 | 6 991 | core (conversion duty, less Q03) |
+| Q11 | process steam (E-203) to E-201 | 3 985 | script: E-201's need less Q04 |
+| Q05 | E-203 surplus to cooling water | 3 900 | script |
 | Q01, Q02 | E-204 to the ammonia vaporiser and the acid preheater | 5 504, 1 240 | script |
-| Q06 | E-204 to cooling water | 7 278 | script |
-| Q07 | MP steam to E-202 | 2 586 | script |
-| Q08, Q09, Q10 | E-205, E-206, E-301 to cooling water | 2 140, 2 270, 1 820 | script |
-| Q12, Q13 | R-201, R-301 to cooling water | 46 in all | core (conversion duties) |
-| P1 | fans, 92 m3/s at 4 kPa, efficiency 0.75 (ASSUMED) | 506 | script |
+| Q06 | E-204 to cooling water | 7 270 | script |
+| Q07 | MP steam to E-202 | 2 587 | script |
+| Q08, Q09, Q10 | E-205, E-206, E-301 to cooling water | 2 141, 2 270, 2 112 | script |
+| Q12, Q13 | R-201, R-301 to cooling water | 45 in all | core (conversion duties) |
+| P1 | fans, 121 m3/s at 4 kPa, efficiency 0.75 (ASSUMED) | 644 | script |
 | P2 | pumps (efficiency 0.65), the neutraliser loop (10 times the solution at 300 kPa), the RO pump (3 MPa), 60 kW of vacuum pumps (all ASSUMED) | 233 | script |
 
-The rest of R-101's heat warms the feeds to 453 K. The plant's energy balance closes to 0.04 %
-(scripts/balance.py). Per t of prills: MP steam 41.4 kWh (75 kg), electricity 11.8 kWh, cooling
-water 279 kWh. No heat leaves as steam export. Cooling water: 25/35 degC (ASSUMED).
+The rest of R-101's heat warms the feeds to 453 K. The plant's energy balance closes to 0.05 %
+(scripts/balance.py). Per t of prills: MP steam 41.4 kWh (75 kg), electricity 14.0 kWh, cooling
+water 284 kWh. No heat leaves as steam export. Cooling water: 25/35 degC (ASSUMED).
 
 ## D-009 Hazards and safeguards (concept level) (2026-12-03)
 
@@ -262,15 +279,20 @@ at concept level (no HAZOP, no SIL; skill `process-safety` not run beyond the sc
 - Emissions to air by component: ammonia (characterised in the crosswalk) and AN dust, which stays
   a gap: the crosswalk has no particulate identity yet (as ethylene-1's emission:PM). Nitric acid
   and water are zero in the design case.
-- Not counted: the anticaking agent and coating, the RO membranes and the candle filter elements
-  (cut off without amounts); N2O from AN decomposition (no open figure; an emission exclusion);
+- Not counted: the electricity of screening, conveying, coating and loading (cut-off
+  `product-handling`: not in this flowsheet, no open figure), the anticaking agent and coating,
+  the RO membranes and the candle filter elements (cut off without amounts); N2O from AN
+  decomposition (no open figure; an emission exclusion);
   the neutraliser's inert vent, the vacuum vents, the dust of screening, coating and loading,
   fugitive losses and tank breathing (emission exclusions). The effluent's nitrogen goes with the
   shared wastewater mapping by mass, without its nitrate (the crosswalk's water flows do not
   carry it).
-- Changed from the manifest-only entry: the solid AN and CAN datasets are replaced; their
-  ammonia and acid links stay (now on the flowsheet's keys); the CAN dataset's limestone link
-  goes with it.
+- Changed from the manifest-only entry: the solid AN dataset is replaced by this one (its
+  ammonia and acid links stay, now on the flowsheet's keys). The CAN dataset
+  (`lca/datasets/calcium-ammonium-nitrate-granulation.yaml`) is kept unchanged at Tier 1 with its
+  own keys and links (feed:ammonia to ammonia-1, feed:nitric-acid to nitric-acid-1, feed:limestone
+  and feed:steam to the shared entries) and its CAN benchmarks; it is not part of lca/lca.yaml's
+  study. Its AN is made inside it, so it does not link to the prills (D-001).
 
 ## Method and dependency table
 
@@ -303,9 +325,10 @@ at concept level (no HAZOP, no SIL; skill `process-safety` not run beyond the sc
   added to both issues.
 - **L-2** No property model for aqueous ammonium nitrate (an electrolyte, refused by `process
   simulate`): no boiling points, no crystallisation temperature, no heats of dilution or solution
-  beyond the heat of reaction, no solid phase and no crystal transitions of the prills. Temperatures
-  of the evaporators and the prill tower are ASSUMED from the sources; the script uses constant
-  heat capacities.
+  beyond the heat of reaction, and no solid phase: the prills' heat (fusion, the crystal
+  transitions from SRC-8, one solid heat capacity for every crystal form) is counted in the script.
+  Temperatures of the evaporators and the prill tower are ASSUMED from the sources; the script uses
+  constant heat capacities.
 - **L-3** A component separator has no energy balance: the prill tower scrubber's outlet
   temperatures and the air's humidification are ASSUMED (no water to the air).
 - **L-4** reactor-hazards gives no MTT without heats of vaporization at the neutraliser's pressure
@@ -313,7 +336,9 @@ at concept level (no HAZOP, no SIL; skill `process-safety` not run beyond the sc
 
 ## Open inputs
 
-- A CAN or granulated AN entry, so that `calcium-ammonium-nitrate` has a producer again (D-001).
+- A Tier 2 CAN (granulation) design, from this flowsheet's AN or npk-fertilizers-1's AN solution
+  and calcium carbonate, to replace the Tier 1 CAN dataset; granulated AN (D-001).
+- The electricity of product handling (cut off) and the prill tower fans' pressure drop (D-007).
 - Boiling and crystallisation points of AN solutions for the evaporators' pressures and
   temperatures; the split between E-201's two stages (D-005, L-2).
 - Heats of dilution of nitric acid and of solution of AN (SRC-7) to check the 104 MJ/kmol (D-004).

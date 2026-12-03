@@ -1,5 +1,5 @@
-# Benchmarks of fertilisers: ammonium nitrate (AN), NPK by the nitrophosphate route, ammonium
-# sulfate and potassium chloride. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of fertilisers: ammonium nitrate (AN) and calcium ammonium nitrate (CAN), NPK by the
+# nitrophosphate route, ammonium sulfate and potassium chloride. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # ammonium-nitrate-1 (the Tier 2 dataset generated from its flowsheet, #609), how independent
@@ -18,7 +18,9 @@
 #   8.1.1). Not fully independent: the dataset's scrubber shares are set to reach EFMA's
 #   concentration levels for prill towers (15 and 10 mg/Nm3) in the same section; the total per t
 #   then follows from the air the tower's heat balance needs.
-# - The CAN KPIs went with the Tier 1 CAN dataset (no library producer of CAN now).
+# - CAN electricity and steam (the hand-written Tier 1 CAN dataset, kept beside the prills'
+#   dataset) are bound to the one plant figure of BREF Table 9.3 (AMI Linz), which the dataset
+#   does not use, so they are independent of it; both are explained.
 #
 # npk-fertilizers-1:
 # What is and is not independent of npk-fertilizers-1's dataset:
@@ -145,6 +147,38 @@ kpis:
           limit; not a range of measured plants.
         conditions: {technology: "new AN plants, prilling or granulation", product: solid AN, region: EU, year: 2000}
         source: *efma-b6-81
+  can-specific-electricity:
+    title: Electricity per t of calcium ammonium nitrate
+    unit: kWh/t
+    references:
+      - id: bref-lvic-aaf-can-electricity-ami-linz
+        range: [13.2, 13.2]
+        basis: unallocated
+        note: >-
+          One plant's reported figure, recorded as a zero-width range and not widened. The dataset
+          does not use it: it takes the midpoint of the EFMA/infoMil range of 10 to 50 kWh/t in the
+          same table.
+        conditions: {technology: "CAN plant, AMI Linz (663000 t CAN in 2000)", product: CAN, region: AT, year: 2000}
+        source: &bref-t93
+          citation: "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf
+          locator: Section 9.3, Table 9.3, p. 370
+          kind: bref
+          accessed: "2026-11-06"
+  can-specific-steam:
+    title: Steam per t of calcium ammonium nitrate
+    unit: kg/t
+    references:
+      - id: bref-lvic-aaf-can-steam-ami-linz
+        range: [13, 13]
+        basis: unallocated
+        note: >-
+          One plant's reported figure, recorded as a zero-width range and not widened. The dataset
+          does not use it: it takes the midpoint of the EFMA/infoMil range of 150 to 200 kg/t in the
+          same table. The source does not say why AMI Linz is so far below that range (autothermal
+          granulation, section 9.4.5, is one reading).
+        conditions: {technology: "CAN plant, AMI Linz (663000 t CAN in 2000)", product: CAN, region: AT, year: 2000}
+        source: *bref-t93
   npk-np-specific-electricity:
     title: Electricity per t of NPK, nitrophosphate route
     unit: kWh/t
@@ -286,7 +320,7 @@ datasets:
         expression: feed:NHF / ( product:PRILL * 0.997 )
         per: product:PRILL
         reference: bref-lvic-aaf-an-ammonia-new-plants
-        out_of_range_reason: "The dataset's 0.2128 t per t of NH4NO3 is stoichiometry plus the ammonia to air (44 g/t); the reference rounds to whole kg per t and is for a 96 wt% solution plant. The difference, 0.1 %, is within the reference's rounding."
+        out_of_range_reason: "The dataset's 0.2128 t per t of NH4NO3 is stoichiometry plus the ammonia to air (57 g/t); the reference rounds to whole kg per t and is for a 96 wt% solution plant. The difference, 0.1 %, is within the reference's rounding."
       an-specific-nitric-acid:
         expression: feed:HNF * 0.6 / ( product:PRILL * 0.997 )
         per: product:PRILL
@@ -296,12 +330,12 @@ datasets:
         expression: feed:POWER / product:PRILL
         per: product:PRILL
         reference: efma-2000-an-electricity-new-solid
-        out_of_range_reason: "The dataset's 11.8 kWh/t is below EFMA's 25 to 60 kWh/t for a new solid AN facility: it counts the prill tower fans (8.1 kWh/t at an ASSUMED 4 kPa), pumps, the neutraliser loop, the RO pump and vacuum pumps. Not in it: screening, conveying, coating and loading of the prills and the cooling-water pumps and tower fans (in the shared cooling-water proxy). EFMA notes that bringing all prill tower air to ground-level abatement can take up to 70 kWh/t more (DESIGN.md D-007, D-008)."
+        out_of_range_reason: "The dataset's 14.0 kWh/t is below EFMA's 25 to 60 kWh/t for a new solid AN facility. It counts the prill tower fans (10.3 kWh/t at an ASSUMED 4 kPa through tower, scrubber and candle filters, a low-end pressure drop), pumps, the neutraliser loop, the RO pump and vacuum pumps. Not in it: screening, conveying, coating and loading of the prills (declared as the cut-off product-handling in lca/lca.yaml, no open figure) and the cooling-water pumps and tower fans (in the shared cooling-water proxy). EFMA section 8.3 puts the fan for bringing all prill tower air to ground-level abatement, this design's arrangement, at up to 70 kWh/t, so the fan here is at the low end (DESIGN.md D-007, D-008)."
       an-specific-steam:
         expression: feed:MPS / const:mps-latent-heat / product:PRILL
         per: product:PRILL
         reference: efma-2000-an-steam-import
-        out_of_range_reason: "The dataset's 75 kg/t of MP steam (41.4 kWh/t of heat) is above EFMA's 0 to 50 kg/t: the concept uses the neutraliser's heat and the process steam to reach 95 % (no import, as the BREF says pressure neutralisation can), but the final concentrator takes the 95 % solution from 423 to 448 K and to 99.7 % on imported steam, and 3.9 MW of process steam heat goes to cooling water unused (DESIGN.md D-005, D-006). The BREF's 4 bar plant (Table 9.8) imports 52 kg/t for a 96 % solution while exporting 240 kg/t."
+        out_of_range_reason: "The dataset's 75 kg/t of MP steam (41.4 kWh/t of heat) is above EFMA's 0 to 50 kg/t because the last concentration step is on imported steam: E-202 takes the 95 % solution from 423 to 448 K and to a 99.7 % melt, which the neutraliser loop (453 K) and the process steam (417 K) cannot do; about 50 kg of water evaporated and the melt heated by 25 K need about 44 kWh/t. The pressure neutraliser itself reaches 95 % without imported heat (DESIGN.md D-005). The BREF's 4 bar plant (Table 9.8) imports 52 kg/t for a 96 % solution only, while exporting 240 kg/t."
       an-dust-to-air:
         expression: emission:AN / product:PRILL
         per: product:PRILL
@@ -310,6 +344,20 @@ datasets:
         expression: emission:NH3 / product:PRILL
         per: product:PRILL
         reference: efma-2000-an-ammonia-total
+  - process: ammonium-nitrate-1
+    dataset: calcium-ammonium-nitrate-granulation
+    conditions: {technology: neutralisation and granulation with limestone filler, feed: 60 wt% nitric acid, product: CAN about 27 % N, basis: conceptual inventory}
+    kpis:
+      can-specific-electricity:
+        expression: feed:electricity / product:calcium-ammonium-nitrate
+        per: product:calcium-ammonium-nitrate
+        reference: bref-lvic-aaf-can-electricity-ami-linz
+        out_of_range_reason: "30 kWh/t, the midpoint of the EFMA/infoMil range of 10 to 50 kWh/t (BREF Table 9.3) for CAN plants with filler grinding; AMI Linz, one plant of the same table, is near the low end of that range. The dataset represents the range, not one plant."
+      can-specific-steam:
+        expression: feed:steam / product:calcium-ammonium-nitrate
+        per: product:calcium-ammonium-nitrate
+        reference: bref-lvic-aaf-can-steam-ami-linz
+        out_of_range_reason: "175 kg/t, the midpoint of the EFMA/infoMil range of 150 to 200 kg/t (BREF Table 9.3); AMI Linz reports 13 kg/t, more than ten times less, without a stated reason (autothermal granulation, BREF 9.4.5, is one reading). The dataset represents the range, not one plant, so it may overstate the steam of a plant like AMI Linz."
   - process: npk-fertilizers-1
     dataset: npk-nitrophosphate-odda
     conditions: {technology: "nitrophosphate route with CNTH conversion, model rock 33.6 % P2O5 (Khouribga, as phosphoric-acid-1)", product: NPK 15-15-15, basis: stoichiometric screening}

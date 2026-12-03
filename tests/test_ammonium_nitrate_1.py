@@ -11,8 +11,8 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
   0.2 kg/t in total);
 - the specific consumptions stated in process.yaml and README.md follow from the streams;
   DESIGN.md's duty table matches the energy streams;
-- the LCI links ammonia and nitric acid to their library producers and the Tier 1 datasets are
-  gone;
+- the LCI links ammonia and nitric acid to their library producers; the solid AN Tier 1
+  dataset is replaced and the CAN Tier 1 dataset kept;
 - the process is public with CC-BY-4.0 and requires cheme-as-code 1.13.
 """
 
@@ -107,12 +107,14 @@ def test_emissions_to_air_at_efma_levels(streams, comps):
     n27 = _kmol(streams["S27"], comps)
     nm3 = sum(n27.values()) * NM3_PER_KMOL
     kg27 = _kg(streams["S27"], comps)
-    assert kg27["AN"] * 1e6 / nm3 == pytest.approx(14, abs=1.0)
-    assert kg27["NH3"] * 1e6 / nm3 == pytest.approx(10, abs=0.5)
+    assert kg27["AN"] * 1e6 / nm3 == pytest.approx(15, abs=0.2)
+    assert kg27["NH3"] * 1e6 / nm3 == pytest.approx(10, abs=0.2)
     product_t = streams["S25"]["flow"]["value"] / 1000
     assert kg27["AN"] / product_t < 0.5
     assert kg27["NH3"] / product_t < 0.2
-    assert nm3 == pytest.approx(280000, rel=0.01)
+    assert nm3 == pytest.approx(356000, rel=0.01)
+    assert kg27["AN"] / product_t == pytest.approx(0.085, abs=0.001)
+    assert kg27["NH3"] / product_t == pytest.approx(0.057, abs=0.001)
     # before abatement: 1.6 kg/t of dust (AP-42)
     assert _kg(streams["S26"], comps)["AN"] / product_t == pytest.approx(1.6, rel=0.01)
 
@@ -125,42 +127,49 @@ def test_specific_consumptions_as_stated(streams):
     assert streams["S35"]["flow"]["value"] / p == pytest.approx(0.520, abs=5e-4)
     assert _duty(streams, "Q07") / p * 1000 == pytest.approx(41.4, abs=0.05)
     assert _duty(streams, "Q07") * 3600 / 1985.4 / (p / 1000) == pytest.approx(75, abs=0.5)
-    assert (_duty(streams, "P1") + _duty(streams, "P2")) / p * 1000 == pytest.approx(11.8, abs=0.05)
+    assert (_duty(streams, "P1") + _duty(streams, "P2")) / p * 1000 == pytest.approx(14.0, abs=0.05)
     cw = sum(_duty(streams, q) for q in ("Q05", "Q06", "Q08", "Q09", "Q10", "Q12", "Q13")) / p * 1000
-    assert cw == pytest.approx(279, abs=0.5)
-    for text in ("0.212 kg", "1.308 kg", "75 kg", "0.279 kWh"):
+    assert cw == pytest.approx(284, abs=0.5)
+    for text in ("0.212 kg", "1.308 kg", "75 kg", "0.284 kWh", "0.0140 kWh"):
         assert text in _text("process.yaml"), text
-    for text in ("212 kg", "1308 kg", "41.4 kWh", "11.8 kWh", "279 kWh"):
+    for text in ("212 kg", "1308 kg", "41.4 kWh", "14.0 kWh", "284 kWh", "85 g", "57 g"):
         assert text in _text("README.md"), text
 
 
 def test_design_duty_table_matches_the_flowsheet(streams):
     """D-008's table: each stated duty with the flowsheet's value (kW, rounded)."""
-    stated = {"Q03": 7273, "Q04": 6990, "Q11": 3994, "Q05": 3890, "Q01": 5504, "Q02": 1240,
-              "Q06": 7278, "Q07": 2586, "Q08": 2140, "Q09": 2270, "Q10": 1820, "P1": 506, "P2": 233}
+    stated = {"Q03": 7274, "Q04": 6991, "Q11": 3985, "Q05": 3900, "Q01": 5504, "Q02": 1240,
+              "Q06": 7270, "Q07": 2587, "Q08": 2141, "Q09": 2270, "Q10": 2112, "P1": 644, "P2": 233}
     design = _text("DESIGN.md")
     for sid, kw in stated.items():
         assert _duty(streams, sid) == pytest.approx(kw, abs=1.0), sid
         assert f"{kw:,}".replace(",", " ") in design, sid
-    assert _duty(streams, "Q12") + _duty(streams, "Q13") == pytest.approx(46, abs=1.0)
+    assert _duty(streams, "Q12") + _duty(streams, "Q13") == pytest.approx(45, abs=1.0)
     # the loop heat and the process steam together give E-201 its heat
-    assert _duty(streams, "Q04") + _duty(streams, "Q11") == pytest.approx(10984, abs=2.0)
+    assert _duty(streams, "Q04") + _duty(streams, "Q11") == pytest.approx(10975, abs=2.0)
 
 
 def test_the_lci_links_the_library_producers():
-    """D-010: ammonia and nitric acid linked; the two Tier 1 datasets are gone."""
+    """D-010: ammonia and nitric acid linked; the CAN Tier 1 dataset kept with its links."""
     links = _load("lca/mappings.yaml")["exchanges"]
     assert links["feed:NHF"]["dataset"] == {"path": "processes/ammonia-1/lca/dataset.yaml", "product": "product:NH3"}
     assert links["feed:HNF"]["dataset"] == {"path": "processes/nitric-acid-1/lca/dataset.yaml", "product": "product:ACID"}
     for key, link in links.items():
         if "dataset" in link:
             assert (KIT / link["dataset"]["path"]).exists(), key
-    assert not (PROCESS / "lca" / "datasets").exists()
+    # the CAN dataset stays hand-written at Tier 1 beside the generated dataset (D-001)
+    assert sorted(p.name for p in (PROCESS / "lca" / "datasets").iterdir()) == ["calcium-ammonium-nitrate-granulation.yaml"]
+    assert links["feed:ammonia"]["dataset"]["path"] == "processes/ammonia-1/lca/dataset.yaml"
+    assert links["feed:nitric-acid"]["dataset"]["path"] == "processes/nitric-acid-1/lca/dataset.yaml"
+    assert links["feed:limestone"]["use"] == "limestone"
     dataset = _load("lca/dataset.yaml")
     assert any(e["key"] == "product:PRILL" for e in dataset["exchanges"])
     manifest = _load("process.yaml")
     main = [o for o in manifest["chemistry"]["outputs"] if o["role"] == "main-product"]
-    assert [(o["chemical"], o["inventory_key"]) for o in main] == [("ammonium-nitrate/solid", "product:PRILL")]
+    assert sorted((o["chemical"], o["inventory_key"]) for o in main) == [
+        ("ammonium-nitrate/solid", "product:PRILL"),
+        ("calcium-ammonium-nitrate", "product:calcium-ammonium-nitrate"),
+    ]
 
 
 def test_requires_core_1_13_and_is_public():
