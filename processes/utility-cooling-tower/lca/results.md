@@ -75,7 +75,7 @@ It does not check:
 - construction (infrastructure, equipment) not included
 - end of life of the plant not included
 - transport of supplies not included
-- cut off by the study's criteria: cutoff:treatment-chemicals (TODO: the dosing programme is not sourced (it depends on the make-up's quality and the cycles); SRC-1 gives one worked example of sodium hypochlorite dosing (D-008). A gap of the inventory, not a zero, and not cut by the 1 % criterion)
+- cut off by the study's criteria: cutoff:treatment-chemicals (TODO: no full dosing programme is sourced (it depends on the make-up's quality and the cycles). The biocide is bounded by SRC-1 (ICS BREF) Table 3.8, p. 83: recirculating systems use 200 (20-850) kg of active chlorine per MWth per year, about 0.023 (0.002 to 0.097) kg of active chlorine per MWh of heat rejected at 8760 h a year (ASSUMED), against 19.4 kWh of electricity per MWh; the inhibitors and acid have no open figure (D-008). A gap of the inventory, not a zero, and not cut by the 1 % criterion)
 - cut off by the study's criteria: cutoff:make-up-pretreatment (not modelled: depends on the site's raw water (D-004))
 - cut off by the study's criteria: emission-excluded:drift-solids-and-biocide (the dissolved solids and biocide residues the drift carries (0.01 % of the circulation at 3 cycles of the make-up's salts) are not modelled: the make-up's analysis and the treatment programme are not chosen (D-005, D-008))
 - cut off by the study's criteria: emission-excluded:blowdown-effluent (the blowdown's concentrated salts and treatment chemicals are not modelled; it goes to treatment (gap above))

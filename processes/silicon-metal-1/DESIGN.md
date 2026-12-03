@@ -5,7 +5,7 @@ Metallurgical-grade silicon by carbothermic reduction of quartz in a submerged-a
 ChemE-as-Code/process-library#672. A new concept-stage Tier 2 entry: design basis, a BFD/PFD whose
 material balance core solves, the energy balances core cannot do in a script, hazards and a
 preliminary gate-to-gate LCI written from the flowsheet. Out of scope here: P&IDs, layout, HAZOP,
-TEA, datasheets. Coverage rank 151 (new in the afternoon wave of 2026-12-03).
+TEA, datasheets. Coverage rank 149 (new in the afternoon wave of 2026-12-03; set at the batch-8 integration).
 
 Starting point (2026-12-03): library `main` at 13392768 with the core pin v1.13.0. Templates:
 `iron-steel-1` (solids and melts as `phase: solid`, conversion steps, a furnace energy balance in a
@@ -199,10 +199,10 @@ independent: the midpoint), reducing agent (inside, partly independent), microsi
 partly independent: the yield was chosen and then checked), SO2 (inside, partly independent:
 ASSUMED coal sulfur) and total CO2 (out of range, explained). The CO2 of the stack is 5040 kg per
 t of tapped metal (5180 per t of product; 2790 fossil and 2390 biogenic), a third below SRC-1's
-single plant figure of 7500 kg/t (fossil and biogenic, Table 8.18 note 4). The model burns only the
-carbon its charge carries, at the middle of SRC-1 Table 8.7's ranges; the upper ends (1.5 t of
-reducing agent, 2.0 t of woodchips) would carry about 6.6 t CO2/t; the source gives the plant's
-figure without its charge. For the fossil part, SRC-2 quotes the IPCC factor of 5.0 t CO2 per t
+single value of 7500 kg/t (fossil and biogenic, Table 8.18 note 4), which SRC-1 says (p. 830) is
+not representative of the industry. The model burns only the carbon its charge carries, at the
+middle of SRC-1 Table 8.7's ranges; the upper ends (1.5 t of reducing agent, 2.0 t of woodchips)
+would carry about 6.6 t CO2/t; the source gives the figure without its charge. For the fossil part, SRC-2 quotes the IPCC factor of 5.0 t CO2 per t
 MG-Si (all carbon counted fossil); the model's 2.79 t fossil per t is lower by the biogenic carbon
 it chose (D-004). The IPCC chapter itself could not be downloaded (the IPCC site refused, as for
 iron-steel-1) and is not cited as read.
@@ -236,9 +236,10 @@ the metal and its yield-loss fume (no fuel, no exergy without a property package
 rule decides: silicon metal at 3962 USD/t (179.69 US cents per lb, 2023, SRC-4) against
 microsilica at an ASSUMED 400 USD/t gives a price ratio of 9.9, above 5: economic allocation,
 written as shares (silicon 0.9655, microsilica 0.0345). Recorded as `allocation.deviation` because
-the microsilica price is ASSUMED (no authoritative open price; supplier pages range 150-800 USD/t
-and are not cited); the ratio stays above 5 below 790 USD/t, so the rule's choice is robust, the
-share is not. Mass allocation would give the microsilica 26 %.
+the microsilica price is ASSUMED (no authoritative open price; supplier pages suggest roughly
+150-800 USD/t, uncited and also ASSUMED); the ratio stays above 5 for prices up to about 790 USD/t,
+most but not all of that range, and the share itself depends on the price. Mass allocation would
+give the microsilica 26 %.
 **Result** (packaged screening factors, a partial footprint): 2.69 kg CO2-eq per kg after
 allocation, which is the furnace's direct fossil CO2 only; the Atlas build adds the linked
 electricity, oxygen, cooling water and landfill. It is not a carbon footprint (the gaps above).

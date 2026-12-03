@@ -29,10 +29,8 @@ DATASETS = {
     else sorted((KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml"))
     for pid in UTILITIES
 }
-# Tier 2 utilities (concept-stage engineering projects); the chiller's and instrument air's own
-# tests are in tests/test_utility_chiller_air.py
-TIER2 = sorted(pid for pid in UTILITIES if (KIT / "processes" / pid / "plant.yaml").is_file())
-TIER1 = [pid for pid in UTILITIES if pid not in TIER2]
+# All six are Tier 2 concept entries now; the chiller's and instrument air's own tests are in
+# tests/test_utility_chiller_air.py
 DB = "cheme-as-code-atlas-0.1.0"
 WATER_RESOURCE = "831f249e-53f2-49cf-a93c-7cee105f048e"
 # kg exchanges deliberately outside the element balance (generation.balance.outside): the reference
@@ -70,7 +68,7 @@ def test_the_utility_family_is_there() -> None:
     assert all(len(files) == 1 for files in DATASETS.values()), DATASETS
 
 
-@pytest.mark.parametrize("pid", TIER1)
+@pytest.mark.parametrize("pid", UTILITIES)
 def test_every_parameter_has_a_source_and_every_assumption_a_todo(pid: str) -> None:
     for parameter in _load(pid).get("parameters", []):  # a generated (Tier 2) dataset has none
         assert parameter["source"], parameter
@@ -78,7 +76,7 @@ def test_every_parameter_has_a_source_and_every_assumption_a_todo(pid: str) -> N
             assert "TODO" in parameter["source"], parameter
 
 
-@pytest.mark.parametrize("pid", TIER1)
+@pytest.mark.parametrize("pid", UTILITIES)
 def test_the_dataset_loads_in_core_and_its_tier_checks_pass(pid: str) -> None:
     schemas = pytest.importorskip("chemeascode.domains.assessment.lca.schemas")
     estimate = pytest.importorskip("chemeascode.domains.assessment.lca.estimate")

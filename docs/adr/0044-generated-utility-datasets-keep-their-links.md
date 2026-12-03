@@ -64,3 +64,18 @@ carrier from the registry grade, which already states the grade's state.
   water resource).
 - The process-library PR that upgrades utility-steam-ng-boiler and utility-cooling-tower to
   Tier 2 concept entries (#122, #123).
+
+## Note: the other Tier 2 utility form (added at the batch-8 integration, 2026-12-03)
+
+`utility-wwtp` and `utility-flare` (process-library#685) are treatment services whose reference
+flow is a feed (the wastewater taken in, the gas flared). Core 1.13.0's `cheme assess lca` takes
+a product of the flowsheet as its functional unit, so it cannot write their datasets (each
+DESIGN.md, Core limits L-1). Each folder's `scripts/write_dataset.py` writes the dataset from
+the solved flowsheet instead, in the Tier 1 form (`lca/datasets/*.yaml`, every amount a formula
+of the dataset's parameters, the element balance recorded, `generation.tier: 2`), with the Tier 1
+dataset's id, uuid and product key, so their activity codes and the consumers' links did not
+change. `tests/test_utilities.py` (`test_tier2_utility_dataset_is_current_with_its_flowsheet`)
+fails when a dataset and its flowsheet differ, in place of `cheme assess lca --check`. The two
+rules above do not apply to them: their products are wastewater and waste gas counted in kg, not
+steam, and they take no feed from nature. The scripts are to be retired when core can take a
+treatment service (a feed) as the functional unit (a candidate core issue, not opened).

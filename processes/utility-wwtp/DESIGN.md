@@ -141,6 +141,14 @@ from the organics and the biomass, ammonium, nitrate, phosphate, water), each co
 kg of its model substance with the flow's per-unit factor. `--check` fails when the dataset
 and the flowsheet differ; tests/test_utilities.py runs it.
 
+## D-011 Hazards, for the record (2026-12-03)
+Hazards for the record (not designed here; general knowledge, ASSUMED, no source read, TODO a
+sourced hazard review at the next stage): hydrogen sulfide (toxic) and methane (flammable)
+build up wherever wastewater or sludge turns anaerobic, above all in sludge thickening, storage
+and dewatering, and in sumps, wet wells and covered channels; wastewater, sludge and the
+aeration's aerosols carry pathogens (biological exposure); tanks, wet wells and chambers are
+confined spaces whose entry needs gas testing, ventilation and a permit.
+
 ## Before and after, per m3 (1000 kg) of wastewater
 
 | exchange | Tier 1 (main) | Tier 2 (this entry) |

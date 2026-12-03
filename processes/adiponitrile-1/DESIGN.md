@@ -2,7 +2,7 @@
 
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
 Adiponitrile (ADN) by electrohydrodimerisation of acrylonitrile, issue
-ChemE-as-Code/process-library#673, a continuous Tier 2 entry of the library (coverage rank 148).
+ChemE-as-Code/process-library#673, a continuous Tier 2 entry of the library (coverage rank 147, set at the batch-8 integration).
 Concept stage: design basis, balanced BFD/PFD solved by core, the cells' Faraday balance,
 duties, equipment list and a preliminary gate-to-gate LCI. Out of scope here: P&IDs, layout,
 HAZOP, TEA, datasheets.

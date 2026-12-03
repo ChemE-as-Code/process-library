@@ -40,7 +40,7 @@ from Nostvold et al. (2025) and the furnace relations of Voldsund et al. (2026).
 | silicon yield | 0.86 (carbon coverage 0.883) | 0.92 tapped, 0.88 by filter dust in a pilot (Voldsund et al.) |
 | microsilica | 345 kg (98.6 % SiO2) | 300 to 400 kg (BREF Table 8.26) |
 | SO2 | 13.8 kg | 12 to 18 kg (BREF Table 8.18) |
-| CO2 | 5040 kg (46 % biogenic) | 7500 kg fossil and biogenic, one plant (BREF Table 8.18): below, explained |
+| CO2 | 5040 kg (46 % biogenic) | 7500 kg fossil and biogenic, a single value not representative of the industry (BREF Table 8.18; p. 830): below, explained |
 | product | Si 99.27, Fe 0.48, Al 0.20, Ca 0.05 wt% | Al 0.2 and Ca 0.05 % refined targets (Nostvold et al.) |
 | electricity per kg of product | 11.90 kWh | - |
 

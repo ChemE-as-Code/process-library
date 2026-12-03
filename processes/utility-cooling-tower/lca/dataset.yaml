@@ -21,9 +21,11 @@ cutoff:
 - key: cutoff:treatment-chemicals
   title: Cooling water treatment chemicals (biocide such as sodium hypochlorite, scale and corrosion inhibitors,
     acid for pH)
-  reason: 'TODO: the dosing programme is not sourced (it depends on the make-up''s quality and the cycles);
-    SRC-1 gives one worked example of sodium hypochlorite dosing (D-008). A gap of the inventory, not
-    a zero, and not cut by the 1 % criterion'
+  reason: 'TODO: no full dosing programme is sourced (it depends on the make-up''s quality and the cycles).
+    The biocide is bounded by SRC-1 (ICS BREF) Table 3.8, p. 83: recirculating systems use 200 (20-850)
+    kg of active chlorine per MWth per year, about 0.023 (0.002 to 0.097) kg of active chlorine per MWh
+    of heat rejected at 8760 h a year (ASSUMED), against 19.4 kWh of electricity per MWh; the inhibitors
+    and acid have no open figure (D-008). A gap of the inventory, not a zero, and not cut by the 1 % criterion'
   source: D-008
 - key: cutoff:make-up-pretreatment
   title: Raw-water pretreatment of the make-up (clarification, softening)
@@ -66,8 +68,9 @@ system_boundary:
   - blowdown to wastewater treatment
   - circulating pump and tower fan electricity
   excluded:
-  - 'TODO water treatment chemicals (biocide, scale and corrosion inhibitor, acid for pH): the dosing
-    programme is not sourced (D-008)'
+  - 'TODO water treatment chemicals (biocide, scale and corrosion inhibitor, acid for pH): no full dosing
+    programme is sourced; the biocide is bounded by the ICS BREF Table 3.8 at about 0.023 kg of active
+    chlorine per MWh (D-008)'
   - raw-water pretreatment (clarification, softening) of the make-up
   - the dissolved solids and biocide residues carried by drift and blowdown
   - infrastructure (tower, basin, fill)
@@ -292,7 +295,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:bf1b1f1244446692baca6e5de8bbbfe07d390f39f20b0afc93378adf6a1460da
-    lca/lca.yaml: sha256:73c3622c6f38fa9ee58c1068b76bbfb49dc6497c4144924ff2152b8a77ecf9fd
+    lca/lca.yaml: sha256:4b7308dd486f5c62c0b4373c0aad2337b4e68e0b466d515136862164c648c390
     process.yaml: sha256:53d26b119c2b7db928ac3374e6407885e805d1086aa8fde8681851c657168623
     process/flowsheet.yaml: sha256:7b918e8156bc589dadcdbca1fb3d1d0ed2ef4e7981e1ed0a2b5afaf813113099
     process/materials.yaml: sha256:b341bcc913fa665292d033b356aebfe6bea7f3edca667227c5767e66e5b2d109

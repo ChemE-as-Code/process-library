@@ -260,8 +260,8 @@ library fix (L-4). Construction excluded.
 
 ## D-009 Id and family (2026-11-19)
 Decision: the id `demineralised-water-1` in the family `utilities`, not `utility-demin`. The
-library's `utility-*` folders are manifest-only Tier 1 utilities with one hand-written
-parameterised dataset in `lca/datasets/` each, and tests/test_utilities.py,
+library's `utility-*` folders were then manifest-only Tier 1 utilities with one hand-written
+parameterised dataset in `lca/datasets/` each (since 2026-12-03 all six are Tier 2 projects), and tests/test_utilities.py,
 tests/test_export_formats.py and tests/test_lci_brightway.py treat every `utility-*` folder that
 way; this entry is a Tier 2 engineering project with a flowsheet and a generated
 `lca/dataset.yaml`, so it follows the `<coverage id>-<n>` convention of the engineering entries
