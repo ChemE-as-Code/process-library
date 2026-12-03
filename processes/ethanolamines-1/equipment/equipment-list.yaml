@@ -1,0 +1,29 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
+# set yet (basic engineering); the materials named are usual choices, to be confirmed. All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: T-101, type: Vessel, service: "Aqueous ammonia tank: fresh and recycle ammonia, recycle water and make-up water mixed to 87 wt% NH3",
+     notes: "At the recycle ammonia's 1800 kPa(a) and about 321 K (scripts/balance.py); 33.1 t/h through it; the make-up water and the fresh ammonia are set by the two design specifications (D-004); carbon steel for ammonia (stress-corrosion control of ammonia service to be set at basic engineering)."}
+  - {tag: P-101, type: Pump, service: "High-pressure feed pumps of the aqueous ammonia",
+     notes: "33.1 t/h from 1800 to 9200 kPa(a), 172 kW electric (P1, efficiency 0.65 and drive 0.95 ASSUMED, D-008)."}
+  - {tag: P-102, type: Pump, service: "Ethylene oxide feed pumps",
+     notes: "9.79 t/h from 500 to 9200 kPa(a), 44 kW electric (P2, D-008); ethylene oxide pumps sealless (canned or magnetic drive), as is usual for ethylene oxide, to be confirmed (D-009)."}
+  - {tag: R-101, type: TubularReactor, service: "Ethanolamines reactor: liquid-full tube with a cooling-water jacket, ethylene oxide mixed in at one point",
+     notes: "9000 kPa(a), 319 K in and 413 K out, the ethylene oxide converted completely (US 5 545 757 A: 50-120 bar, 110-160 C, peak at most about 150 C, residence time 1-40 min, a cooled tube of 1500 m and 125 mm in its example; SRC-1, D-004); 7.93 MW of reaction heat, of which 5.78 MW heat the feed and 2.15 MW go to cooling water (Q1, cheme process propagate); no catalyst; length and diameter not sized at this stage (no kinetics, L-3)."}
+  - {tag: C-101, type: Column, service: "High-pressure ammonia column with total condenser and reflux drum",
+     notes: "1800 kPa(a) top, liquid ammonia condensed at 318.5 K with cooling water (11.7 MW, Q3, reflux 0.5 ASSUMED), 26.0 t/h recycled; reboiler 6.71 MW of MP steam (Q2); 12 % of the ammonia left in the bottoms, which boil near 443 K (ASSUMED, D-005); the reflux drum's vent (0.05 %) to the site's ammonia scrubber."}
+  - {tag: C-102, type: Column, service: "Low-pressure ammonia stripper",
+     notes: "450 kPa(a) (US 9 120 720 B2: 0.45-0.65 MPa, SRC-2); the rest of the ammonia overhead as vapour with a tenth of the water (dew point 358 K); bottoms about 440 K; reboiler 0.49 MW of MP steam (Q4), D-005."}
+  - {tag: K-101, type: Compressor, service: "Ammonia vapour compressor: the stripper's overhead back to C-101",
+     notes: "4.03 t/h from 450 to 1850 kPa(a), 358 to 526 K, 450 kW electric (P3, isentropic efficiency 0.75 and drive 0.95 ASSUMED, D-005, D-008)."}
+  - {tag: C-103, type: Column, service: "Dewatering column under vacuum",
+     notes: "20 kPa(a) top, water condensed at 334 K (3.64 MW, Q6, reflux 0.3 ASSUMED) and returned to T-101 with 0.46 wt% MEA; bottoms 410 K at 23 kPa(a), crude amines with 0.07 wt% water; reboiler 2.81 MW of MP steam (Q5), D-006."}
+  - {tag: C-201, type: Column, service: "MEA column under vacuum",
+     notes: "5 kPa(a) top (366 K), 7 kPa(a) bottoms (460 K); MEA 99.7 wt% overhead, subcooled to 313 K (2.80 MW to cooling water, Q8, reflux 0.5 ASSUMED); reboiler 2.50 MW of HP steam (Q7); vacuum and pumps of the amine train 240 kW (P4, ASSUMED), D-007."}
+  - {tag: C-202, type: Column, service: "DEA column under vacuum",
+     notes: "0.5 kPa(a) top (395 K), 1.5 kPa(a) bottoms (477 K); DEA 99.5 wt% overhead to heated storage at 333 K (1.74 MW, Q10, reflux 0.8 ASSUMED); reboiler 1.35 MW of HP steam (Q9), D-007."}
+  - {tag: C-203, type: Column, service: "TEA column under vacuum with the heavy-ends residue",
+     notes: "0.2 kPa(a) top (433 K), 0.7 kPa(a) bottoms (462 K); TEA 99.2 wt% overhead to heated storage at 333 K (0.54 MW, Q12, reflux 0.5 ASSUMED); reboiler 0.37 MW of HP steam (Q11); residue 2 % of the TEA to incineration (D-007). A short-path or wiped-film evaporator is the usual alternative for so low a pressure (to be decided at basic engineering)."}

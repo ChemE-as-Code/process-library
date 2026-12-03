@@ -54,6 +54,10 @@
 # compositions (US 7 763 759 B2, US 9 227 909 B2), which give no plant's benzene or nitric acid
 # use per kg; no other open figure was found. The stoichiometric floors (0.6345 kg benzene and
 # 0.5118 kg HNO3 per kg) are limits, not ranges.
+# Ethanolamines (ethanolamines-1, #589): the dataset takes its reactor feed and amine split from
+# US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
+# independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
+# ethanolamines was found, so both KPIs record no_open_reference.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -253,6 +257,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source independent of the dataset with a plant's nitric acid use per kg of nitrobenzene found (searched 2026-12-02 as for nb-specific-benzene). US 7 763 759 B2's 99.07-99.6 % conversion at the reactor outlet and its crude by-products are the dataset's own basis; the stoichiometric floor is 0.5118 kg HNO3/kg."
 
+  ethanolamines-specific-ethylene-oxide:
+    title: Ethylene oxide consumption per kg of ethanolamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ethylene oxide use per kg of ethanolamines found (searched 2026-12-02: Google Patents US 5 545 757 A and US 9 120 720 B2 read, which give the reactor's ratio, conditions and amine split but no consumption per tonne; web search for open plant figures found only student design reports and paywalled cost studies). The value follows from the split by stoichiometry: 0.783 kg/kg at 52.6/33.9/13.5 wt% MEA/DEA/TEA (0.721 kg/kg for pure MEA to 0.886 for pure TEA); that is the dataset's own source, not an independent reference."
+  ethanolamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethanolamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -330,3 +343,9 @@ datasets:
     kpis:
       nb-specific-benzene: {expression: feed:BZF / product:NBP, per: product:NBP}
       nb-specific-nitric-acid: {expression: 0.6 * feed:NAF / product:NBP, per: product:NBP}
+  - process: ethanolamines-1
+    dataset: ethanolamines-mea-dea-tea-from-ethylene-oxide-and-aqueous-ammonia-100-kt-a
+    conditions: {technology: "ethylene oxide with 87 wt% aqueous ammonia at 7.6 mol/mol in a liquid-full tubular reactor, ammonia recovery in a pressure column and a stripper with vapour recompression, vacuum dewatering, vacuum MEA, DEA and TEA columns", basis: "concept balance, the reactor feed and amine split of US 5 545 757 A, ASSUMED separator splits and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+      ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
