@@ -1,36 +1,111 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of polyethylene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written LCI from the Plastics Europe
+# eco-profile's European HDPE averages) to a Tier 2 concept flowsheet of one route, the slurry
+# loop (issue #614); DESIGN.md D-011 lists what changed.
 schema: cheme-as-code/process/v1
 id: polyethylene-1
-title: High-density polyethylene by low-pressure polymerisation of ethylene (European average)
+title: High-density polyethylene by slurry polymerisation in a loop reactor with isobutane diluent (300 kt/a)
 summary: >-
-  Sourced conceptual inventory per tonne of HDPE pellets: utilities and direct emissions from the
-  Plastics Europe eco-profile's gate-to-gate averages of European plants, ethylene from stoichiometry
-  with the sourced losses, 1-butene from the branch count. No flowsheet; not reviewed.
+  Ethylene polymerised with 1-butene and hydrogen on a Ziegler-Natta catalyst in a loop reactor in
+  isobutane; flash, nitrogen purge, diluent and monomer recycle with a lights purge to the flare,
+  extrusion to pellets. Concept stage after the POL BREF, balance solved by core, preliminary LCI.
+description: |
+  Polymer-grade ethylene from ethylene-1 is compressed into a vertical loop reactor in liquid
+  isobutane at 373 K and 4100 kPa(a) (POL BREF: 90-110 degC, 3-4.5 MPa) with a supported
+  titanium catalyst and triethylaluminium; 97 % of the ethylene polymerises per pass (BREF:
+  96-98 %), 1-butene builds in as ethyl branches (1.6 wt% of the polymer) and hydrogen ends the
+  chains (Mn about 20 000 g/mol). The polymerisation heat, 3.8 MJ per kg, goes to the loop's
+  cooling-water jackets. The discharge (about 60 wt% polymer) is flashed at 150 kPa(a) through a
+  steam-traced flash line; the powder is swept with nitrogen in a purge column, melted in an
+  extruder, cut under water and degassed with air in the silos. The flash gas is compressed in two
+  stages and condensed; the condensate returns to the loop through the treaters without
+  distillation (ASSUMED; the POL BREF's loop process distils the compressed flash gas), and a lights
+  column takes the hydrogen, ethylene and ethane out of the uncondensed gas, 35 % of its overhead
+  purged to an elevated flare to hold the ethane and hydrogen. A vent recovery unit returns the
+  hydrocarbons of the purge column's nitrogen.
+
+  The polymer is carried per structural unit (ethylene and 1-butene units) with one chain-end
+  hydrogen per chain, so Mn and the degree of polymerisation follow from the units over the chain
+  ends (DESIGN.md D-005). The material balance is solved by cheme-as-code (core ADRs 0060, 0070):
+  the loop and the flare are conversion steps, the separations component splits; four design
+  specifications set the ethylene for 300 kt/a, the 1-butene for the polymer's butene content,
+  the isobutane make-up for the discharge's solids and the flare air, with one tear (the reactor
+  feed). The loop's duty is core's; the compressors, flash heat, condensers, column, extruder and
+  flare temperature come from a balance script. Per kg of pellets: 0.992 kg ethylene, 16.1 g
+  1-butene, 0.24 g hydrogen, 0.82 g isobutane, 10 g nitrogen, 0.10 kg demineralised water,
+  0.293 kWh electricity (0.179 kWh the extruder line), 0.014 kWh of LP steam, 1.31 kWh to cooling
+  water; 21 g fossil CO2 from the flare, 0.23 g hydrocarbons to air, 2 g polymer waste and
+  0.10 kg of wastewater. See DESIGN.md for every assumption.
 families: [polyolefins]
-keywords: [polyethylene, HDPE, polyolefin, slurry, loop reactor, Ziegler-Natta, ethylene, 1-butene]
-facets: {feedstock_basis: [fossil], product_classes: [polymers], unit_operations: [reaction, polymerisation, extrusion], region: EU}
+keywords: [polyethylene, HDPE, high-density polyethylene, polyolefin, slurry, suspension, loop reactor, isobutane, diluent, Ziegler-Natta, triethylaluminium, ethylene, 1-butene, comonomer, hydrogen, chain transfer, molar mass, flash, purge column, vent recovery, lights column, flare, extrusion, underwater pelletising, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, polymerisation, flash, compression, distillation, extrusion, pelletizing]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The reactor conditions and the
+# ethylene conversion are the sources'; the other conversions, the separators' splits and the
+# efficiencies are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams). cheme process propagate solves the feeds and the recycle with four
+    design specifications (300 kt/a of pellets; 1.6 wt% butene units in the polymer, from the
+    eco-profile's 3 to 5 branches per 1000 C; 59 wt% ethylene units, about 60 wt% polymer, in the
+    reactor discharge, inside the POL BREF's 55 to 65 wt%; 8 mol% O2 in the flare's flue gas,
+    ASSUMED), the conversion steps R101 (loop reactor, 97 % of the ethylene per pass after the
+    BREF; 1-butene, chain transfer and ethylene hydrogenation ASSUMED) and R401 (flare, 98 %
+    combustion efficiency ASSUMED), and seven component separators and a purge split with ASSUMED
+    shares. The loop's duty is core's conversion-step duty on the liquid basis; scripts/balance.py
+    gives the compressors, the flash heat, the condenser, the lights column, the vent recovery, the
+    extruder's motor energy from the polymer's enthalpy rise, the drives and the temperatures core
+    does not derive (thermo 0.6.1; no property package of core covers the slurry or the polymer,
+    L-2). Preliminary gate-to-gate LCI with the ethylene, nitrogen and pellet water linked to their
+    library producers; 1-butene, isobutane and the polymer waste's incineration stay gaps. cheme
+    maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest value
+    of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ethylene"}
-    - {chemical: 1-butene, role: feedstock, inventory_key: "feed:1-butene", note: "comonomer, from the branch count of HDPE (ASSUMED 1-butene)"}
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:hydrogen", note: "chain-transfer agent for molecular-weight control"}
-    - {chemical: isobutane, role: feedstock, inventory_key: "feed:isobutane", note: "diluent make-up; the source does not name the solvent (ASSUMED isobutane)"}
-    - {chemical: air, role: feedstock, note: "combustion air of the flare or thermal oxidiser, free; its O2 is feed:O2"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "ASSUMED equal to the effluent"}
+    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETH", note: "0.992 kg/kg, polymer grade (99.95 mol%); linked to ethylene-1 (lca/mappings.yaml)"}
+    - {chemical: 1-butene, role: feedstock, inventory_key: "feed:C4E", note: "Comonomer, 16.1 g/kg for 1.6 wt% butene units in the polymer; no library producer, a reported gap"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Chain-transfer agent, 0.24 g/kg (Plastics Europe eco-profile); the shared hydrogen background"}
+    - {chemical: isobutane, role: feedstock, inventory_key: "feed:IC4", note: "Diluent make-up, 0.82 g/kg; no library producer, a reported gap"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:N2", note: "Purge column, 10 g/kg once through (ASSUMED); linked to asu-1"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised pellet water make-up, 0.10 kg/kg (ASSUMED); linked to demineralised-water-1"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Silo degassing air and the air the flare flame draws, 0.38 kg/kg, free"}
   outputs:
-    - {chemical: polyethylene, role: main-product, inventory_key: "product:polyethylene", note: "HDPE pellets"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
+    - {chemical: polyethylene, role: main-product, inventory_key: "product:HDPE", note: "HDPE pellets, unimodal (type 1), 1.6 wt% butene units, Mn about 20 000 g/mol, 37.5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "0.10 kg/kg pellet water blowdown"}
+    - {chemical: polyethylene, role: waste, inventory_key: "product:PWASTE", note: "2.0 g/kg polymer lumps, purges and fines to incineration (ASSUMED); its treatment a reported gap"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "21 g/kg fossil CO2 from the flare (the lights purge and the vent recovery's off-gas)"}
+    - {chemical: ethylene, role: emission, inventory_key: "emission:C2H4", note: "0.11 g/kg unburnt in the flare (2 % slip, ASSUMED)"}
+    - {chemical: isobutane, role: emission, inventory_key: "emission:IC4", note: "0.09 g/kg from the silo air and the flare"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "the source's net thermal energy, counted as steam heat delivered (kWh); it may embed a credit for exported heat (deviation in the dataset)"}
-basis: {capacity: "per tonne of HDPE pellets (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.293 kWh/kg: extruder line 0.179, loop pump 0.040, ethylene feed and recycle compressors 0.029 each, silos 0.011, the rest 0.006"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.014 kWh/kg of LP steam heat to the flash line and the lights column reboiler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.31 kWh/kg removed: loop reactor jackets 1.05, pellet water 0.17, recycle condenser 0.09, vent recovery 0.003"}
+basis:
+  capacity: "300 kt/a of HDPE pellets (37.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site next to an ethylene cracker, with a nitrogen supply, a steam header and a flare system, not chosen
 references:
-  - {title: "Plastics Europe (2026) Eco-profile of Polyolefins: High Density Polyethylene (HDPE), Low Density Polyethylene (LDPE), Linear Low Density Polyethylene (LLDPE), Polypropylene (PP). January 2026, LCA practitioner ifeu Heidelberg", url: "https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip"}
-  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007, chapters 3 and 13", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/polyethylene-1, access: public}
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007: section 3.2.3 (HDPE processes, Tables 3.5 and 3.6), section 3.3.3 (Table 3.11, HDPE plant data), Table 3.14 (economic parameters), section 13.2 (Table 13.4, BAT-AELs for HDPE)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"}
+  - {title: "Plastics Europe (2026) Eco-profile of Polyolefins: High Density Polyethylene (HDPE), Low Density Polyethylene (LDPE), Linear Low Density Polyethylene (LLDPE), Polypropylene (PP). January 2026, LCA practitioner ifeu Heidelberg: Table 2 (technologies), Table 4 (wastes), Table 5 (HDPE gate-to-gate polymerisation data of 2011), p. 6 (branching)", url: "https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip"}
+  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13 (HDPE electricity and steam; benchmark reference only)", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
+  - {title: "Wikipedia: Polyethylene (heat of polymerisation after Ostrovskii et al. 1969; formation enthalpy after Splitstone and Johnson 1974) and High-density polyethylene (density, melting point, heat capacity, heat of fusion), accessed 2026-12-03", url: "https://en.wikipedia.org/wiki/Polyethylene"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas and liquid heat capacities, heats of vaporization and vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polyethylene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
