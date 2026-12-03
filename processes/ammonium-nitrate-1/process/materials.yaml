@@ -1,0 +1,88 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo 7664-41-7 7697-37-2 7732-18-5 7727-37-9
+# 7782-44-7 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT formation
+# enthalpies, CRC entropies, heat capacities fitted to thermo's HEOS and TRC ideal-gas
+# correlations), single values with the package named (library ADR 0037; DESIGN.md SRC-6).
+# Ammonium nitrate has no ideal-gas data in chemicals (it decomposes before it boils); no step
+# needs it: every reaction gives its heat_of_reaction (D-004). Its normal boiling point is left
+# out for the same reason.
+#
+# liquid_heat_capacity, kJ/(kmol K), the constants core's liquid-basis duty of the conversion
+# steps uses (ADR 0059) and scripts/balance.py takes over (D-008):
+# - water: thermo 0.6.1 HeatCapacityLiquid at 380 K (HEOS_FIT);
+# - nitric acid: CRC's standard liquid value (chemicals 1.5.2, CRCSTD), at 298.15 K; the acid is
+#   counted as an ideal mixture of HNO3 and water (heat of mixing in the heat of reaction, D-004);
+# - ammonium nitrate: thermo 0.6.1's Dadgostar-Shaw estimate for the liquid at 420 K, an estimate
+#   for the concentrated solution and the melt (L-2);
+# - ammonia is a gas wherever a conversion step meets it (the neutraliser's feed is vaporised,
+#   the scrubbers take it from steam or air): its value is the ideal-gas heat capacity at 330 K
+#   (thermo HeatCapacityGas, HEOS_FIT), so that core's liquid-basis duty counts it as a gas, as
+#   the heat of reaction does (D-004); nitrogen and oxygen (prill tower air) likewise at 320 K.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: NH3
+    name: Ammonia
+    formula: H3N
+    cas: 7664-41-7
+    inchikey: QGZKDVFQNNGYKY-UHFFFAOYSA-N
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    liquid_heat_capacity: 36.46
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [3.90177, -0.00249734, 1.85801e-05, -2.34091e-08, 1.0659e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.04%)"}
+  - id: HNO3
+    name: Nitric acid
+    formula: HNO3
+    cas: 7697-37-2
+    inchikey: GRYLNZFGIOXLOG-UHFFFAOYSA-N
+    molar_mass: 63.013
+    normal_boiling_point: 356.15
+    liquid_heat_capacity: 109.9
+    critical: {Tc: 520, Pc: 6890.1, omega: 0.7144, provenance: given, source: "chemicals 1.5.2: Tc PSRK, Pc PSRK, omega PSRK (estimates)"}
+    ideal_gas: {dHf_298: -134160.0, S_298: 266.9, cp_R: [1.61628, 0.0188397, -6.06555e-06, -1.18329e-08, 8.9615e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.03%)"}
+  - id: AN
+    name: Ammonium nitrate
+    formula: H4N2O3
+    cas: 6484-52-2
+    inchikey: DVARTQFDIMZBAA-UHFFFAOYSA-O
+    molar_mass: 80.043
+    melting_point: 442.85
+    liquid_heat_capacity: 137.12
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 76.10
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    inchikey: IJGRMHOSHXDMSA-UHFFFAOYSA-N
+    molar_mass: 28.013
+    normal_boiling_point: 77.35
+    liquid_heat_capacity: 29.14
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.48948, 0.000431083, -2.87544e-06, 6.40812e-09, -3.67187e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    inchikey: MYMOFIZGZYHOMD-UHFFFAOYSA-N
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    liquid_heat_capacity: 29.49
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.98614, -0.00469774, 1.49109e-05, -1.60893e-08, 6.17144e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+templates:
+  - id: mixture
+    title: Process streams (ammonia, nitric acid, ammonium nitrate, water, air)
+    components: [NH3, HNO3, AN, H2O, N2, O2]
