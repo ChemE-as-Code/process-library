@@ -3,7 +3,8 @@
 Fast and without core: the flowsheet's streams (propagated by core and given by
 scripts/balance.py) are read as YAML and checked against what the folder states:
 
-- the feed is the DOE slate and the lean solvent 3.0 kg per kg of extractor feed;
+- the feed is catalytic-reforming-1's reformate (its stream S29, lumped; #648) and the lean
+  solvent 3.0 kg per kg of extractor feed;
 - the product purities and the per-t figures of process.yaml, README.md and DESIGN.md;
 - the energy per t of benzene, toluene and xylenes (steam, fired heat, pumps);
 - the Tier 1 dataset is gone, the seven consumers link the Tier 2 dataset by its keys and the
@@ -69,15 +70,30 @@ def _btx(streams) -> float:
     return _flow(streams, "S26") + _flow(streams, "S29") + _flow(streams, "S32")
 
 
+def _supplier_reformate() -> dict[str, float]:
+    """catalytic-reforming-1's stream S29 in btx-1's five lumps, mass fractions (D-003)."""
+    root = KIT / "processes" / "catalytic-reforming-1"
+    comps = {c["id"]: c["molar_mass"] for c in _load("process/materials.yaml", root)["components"]}
+    s29 = next(s for s in _load("process/flowsheet.yaml", root)["streams"] if s["id"] == "S29")
+    x = s29["state"]["design"]["composition"]["values"]
+    mass = {k: v * comps[k] for k, v in x.items()}
+    total = sum(mass.values())
+    lumps = {"BZ": ("A6",), "TOL": ("A7",), "XYL": ("A8",), "C9A": ("A9",)}
+    out = {lump: sum(mass[k] for k in keys) / total for lump, keys in lumps.items()}
+    out["NA"] = 1.0 - sum(out.values())
+    return out
+
+
 def test_feed_and_solvent_ratio(streams, materials):
     feed = streams["S1"]["composition"]["values"]
-    assert feed["BZ"] == 0.085 and feed["TOL"] == 0.263 and feed["XYL"] == 0.261
-    assert feed["BZ"] + feed["TOL"] + feed["XYL"] + feed["C9A"] == pytest.approx(0.743)
+    for lump, fraction in _supplier_reformate().items():  # the linked supplier's reformate (#648)
+        assert feed[lump] == pytest.approx(fraction, abs=6e-5), lump
+    assert feed["BZ"] + feed["TOL"] + feed["XYL"] + feed["C9A"] == pytest.approx(0.7578)
     assert _kg(streams, materials, "S12")["SULF"] / _flow(streams, "S2") == pytest.approx(3.0, rel=1e-4)
 
 
 def test_purities(streams, materials):
-    for sid, comp, purity in (("S26", "BZ", 0.9989), ("S29", "TOL", 0.9986), ("S32", "XYL", 0.9988)):
+    for sid, comp, purity in (("S26", "BZ", 0.9986), ("S29", "TOL", 0.9988), ("S32", "XYL", 0.9986)):
         kg = _kg(streams, materials, sid)
         assert kg[comp] / sum(kg.values()) == pytest.approx(purity, abs=5e-5)
     benzene = _kg(streams, materials, "S26")
@@ -86,13 +102,14 @@ def test_purities(streams, materials):
 
 def test_per_tonne_figures(streams, materials):
     btx = _btx(streams)
-    assert btx == pytest.approx(60043, rel=1e-3)
+    assert btx == pytest.approx(47123, rel=1e-3)
+    assert _flow(streams, "S26") == pytest.approx(886, rel=1e-3)  # 0.9 wt% benzene in the reformate
     per_t = lambda kg: kg / btx * 1000.0  # noqa: E731
-    assert per_t(_flow(streams, "S1")) == pytest.approx(1666, abs=1)
-    assert per_t(_flow(streams, "S7")) == pytest.approx(440, abs=1)
-    assert per_t(_flow(streams, "S34")) == pytest.approx(226, abs=1)
-    assert per_t(_flow(streams, "S21")) == pytest.approx(0.031, abs=0.001)
-    assert per_t(_flow(streams, "S16")) == pytest.approx(0.027, abs=0.001)  # BREF 0.003 to 0.05 kg/t
+    assert per_t(_flow(streams, "S1")) == pytest.approx(2122, abs=1)
+    assert per_t(_flow(streams, "S7")) == pytest.approx(528, abs=1)
+    assert per_t(_flow(streams, "S34")) == pytest.approx(594, abs=1)
+    assert per_t(_flow(streams, "S21")) == pytest.approx(0.033, abs=0.001)
+    assert per_t(_flow(streams, "S16")) == pytest.approx(0.029, abs=0.001)  # BREF 0.003 to 0.05 kg/t
     water = _flow(streams, "S24") / _flow(streams, "S10") * 1000.0
     assert water == pytest.approx(0.30, abs=0.005)  # 'a few hundred grams' per t of extract
 
@@ -100,10 +117,10 @@ def test_per_tonne_figures(streams, materials):
 def test_energy_per_tonne(streams):
     btx = _btx(streams)
     steam = sum(_duty(streams, q) for q in ("Q3", "Q5", "Q6", "Q9", "Q12"))
-    assert steam / btx * 1000.0 == pytest.approx(662, abs=1)
-    assert _duty(streams, "Q3") / btx * 1000.0 == pytest.approx(342, abs=1)
-    assert _duty(streams, "Q1") / btx * 1000.0 == pytest.approx(310, abs=1)
-    assert _duty(streams, "P1") / btx * 1000.0 == pytest.approx(3.6, abs=0.05)
+    assert steam / btx * 1000.0 == pytest.approx(681, abs=1)
+    assert _duty(streams, "Q3") / btx * 1000.0 == pytest.approx(344, abs=1)
+    assert _duty(streams, "Q1") / btx * 1000.0 == pytest.approx(394, abs=1)
+    assert _duty(streams, "P1") / btx * 1000.0 == pytest.approx(4.0, abs=0.05)
     bb2 = (steam + _duty(streams, "P1")) / btx * 1000.0
     assert 633 <= bb2 <= 1564  # LVOC BREF Table 4.3, BTX extraction units
 
