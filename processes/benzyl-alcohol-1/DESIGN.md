@@ -380,3 +380,12 @@ its own.
 - A plant's consumptions and the share of continuous against batch production (SRC-9 not read).
 - The reflux ratios and stages of both columns; the alcohol's residual in the brine.
 - The vent's end-of-pipe treatment and the residue's fate (sale or incineration).
+
+## Amendment 2026-12-03: btx-1 upgraded to Tier 2 (process-library#633)
+
+btx-1's hand-written Tier 1 dataset (`lca/datasets/btx-reformate-extraction.yaml`) is replaced
+by the dataset of its concept flowsheet. The toluene link in `lca/mappings.yaml` now names
+`processes/btx-1/lca/dataset.yaml`, `product:TOLUENE`: the same product of the same route, kg for kg,
+still a co-product by mass allocation; its stated grade is 99.86 wt% toluene with traces of benzene, xylenes and non-aromatics, taken as pure here as
+before (btx-1 DESIGN.md D-011). This plant's own study does not read the link; `cheme assess
+lca --check` is current.

@@ -554,7 +554,7 @@ cutoff_exclusions:
   acid-gas-to-sulfur-recovery:
     decision: >-
       H2S in refinery or gas-plant acid gas sent to a Claus sulfur recovery unit (hydrotreating-1
-      output:hydrogen-sulfide, hydrocracking-1 output:H2S). Cut-off at the point of material
+      product:H2S, hydrocracking-1 output:H2S). Cut-off at the point of material
       recovery (docs/system-model.md section 3): the acid gas leaves the treater burden-free, the
       sulfur recovery unit carries the recovery (sulfur-recovery-1 takes it as a free input and
       gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
@@ -646,9 +646,10 @@ allocation:
     method: energy
     rule: physical-energy
     reason: >-
-      Reformate, hydrogen, LPG and fuel gas are fuels and hydrogen, so energy content (LHV) is the
-      physical relationship (hierarchy step 2). LHVs as the dataset gives them: IPCC 2006 defaults,
-      the registry's for hydrogen.
+      Reformate, hydrogen-rich net gas, LPG and off-gas are fuels and hydrogen, so energy content (LHV)
+      is the physical relationship (hierarchy step 2). LHVs as each dataset gives them: the Tier 2
+      dataset's from the formation enthalpies of its flowsheet compositions (lca/lca.yaml), the
+      superseded Tier 1 dataset's IPCC 2006 defaults with the registry's for hydrogen.
   fcc-1:
     method: energy
     rule: physical-energy
@@ -663,6 +664,15 @@ allocation:
       The hydrocracked products, the C1-C2 gas and the unconverted-oil bleed are fuels and fuel
       blendstocks, so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are
       IPCC 2006 defaults per cut, the unsplit product's ASSUMED (jet kerosene), given in the dataset.
+  hydrotreating-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The ULSD, the wild naphtha and the hydrogen-rich off-gas to the fuel gas header are co-produced
+      fuels and fuel feedstocks, so energy content (LHV) is the physical relationship (hierarchy step
+      2). LHVs as the study gives them (lca/lca.yaml): IPCC 2006 defaults for gas/diesel oil and
+      naphtha, the off-gas's from its composition. The H2S goes to a cut-off exclusion, not a
+      co-product (hydrotreating-1 DESIGN.md D-010).
   plastic-pyrolysis-1:
     method: energy
     rule: physical-energy
@@ -854,7 +864,10 @@ pass_through:
     decision: >-
       Atmospheric CO2 removed from the intake air by the TSA and returned unchanged. It is not
       fossil and not a biogenic uptake: no net emission, not exported (never as "Carbon dioxide,
-      fossil").
+      fossil"). Also free and not exported: the CO2 another plant's flue gas carries through a
+      capture plant and that the capture plant does not capture (carbon-capture-1: the 10 % of
+      power-generation-1's stack CO2 left in the depleted gas, which power-generation-1 already
+      counts as its fossil emission, D-011); not this plant's emission, so not counted twice.
   # Declared zeros: components a dataset lists as free emissions at 0 kg to close its component
   # balance (chlor-alkali-1's effluent and vent). Nothing is released, so nothing is exported. The
   # entry is no licence for a release: a non-zero amount must be an emission with its flow.
@@ -923,3 +936,7 @@ pass_through:
     decision: "Declared zero (waste-incineration-1: calcium fluoride leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
   AC:
     decision: "Declared zero (waste-incineration-1: the spent activated carbon leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  HCOOH:
+    decision: "Declared zero (carbon-capture-1: the formate standing for MEA's degradation products stays in the solvent and leaves with the reclaimer waste, at 0 in the depleted flue gas S7, D-006); not exported. A release is an emission with its flow, not free."
+  NAOH:
+    decision: "Declared zero (carbon-capture-1: the reclaimer's NaOH leaves with its waste, at 0 in the depleted flue gas S7, D-006); not exported. A release is an emission with its flow, not free."

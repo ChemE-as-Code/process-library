@@ -1,0 +1,106 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 7727-37-9 7782-44-7 7440-37-1 124-38-9
+# 7732-18-5 141-43-5 7664-41-7 64-18-6 1310-73-2 --fit 298.15,700` (core 1.13.0 with chemicals
+# 1.5.2 and thermo 0.6.1), single values with the package named (library ADR 0037; DESIGN.md
+# SRC-9). Normal boiling points: chemicals (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 320 K for the
+# components of the solvent and the condensates (HEOS_FIT for MEA and water, POLING_CONST for
+# formic acid, WEBBOOK_SHOMATE for sodium hydroxide). N2, O2, Ar, CO2 and NH3 are gases, or
+# dissolved, wherever they are in the plant: their value is the ideal-gas heat capacity at 320 K
+# (thermo HeatCapacityGas), so that core's liquid-basis duty of the degradation step R201 counts
+# them as gases; the CO2 dissolved in the solvent carries its heat of absorption separately in
+# scripts/balance.py (D-008).
+# HCOOH (formic acid) stands for the oxidative degradation products of MEA that the reclaimer
+# removes (heat-stable salts and the hydroxyethyl compounds SRC-3 measured), a lumped
+# representative (D-006).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.35
+    liquid_heat_capacity: 29.14
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.48948, 0.000431083, -2.87544e-06, 6.40812e-09, -3.67187e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    liquid_heat_capacity: 29.49
+    critical: {Tc: 154.581, Pc: 5043, omega: 0.0222, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.98614, -0.00469774, 1.49109e-05, -1.60893e-08, 6.17144e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: AR
+    name: Argon
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.948
+    normal_boiling_point: 87.3
+    liquid_heat_capacity: 20.79
+    critical: {Tc: 150.687, Pc: 4863, omega: -0.00219, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.50001], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.010
+    normal_boiling_point: 194.67
+    liquid_heat_capacity: 38.12
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.04415, 0.0114051, -1.36698e-05, 9.90015e-09, -3.1788e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.31
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: MEA
+    name: Monoethanolamine (2-aminoethanol)
+    formula: C2H7NO
+    cas: 141-43-5
+    molar_mass: 61.083
+    normal_boiling_point: 443.56
+    liquid_heat_capacity: 172.49
+    critical: {Tc: 671.4, Pc: 8125, omega: 0.573, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -210180.0, S_298: 320.74, cp_R: [1.54574, 0.0348429, -1.90992e-05, 4.0171e-09], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-700 K (max deviation 0.00%)"}
+  - id: NH3
+    name: Ammonia (from the oxidative degradation of MEA)
+    formula: NH3
+    cas: 7664-41-7
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    liquid_heat_capacity: 36.16
+    critical: {Tc: 405.56, Pc: 11363.4, omega: 0.256, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -45558.0, S_298: 192.8, cp_R: [3.90177, -0.00249734, 1.85801e-05, -2.34091e-08, 1.0659e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.04%)"}
+  - id: HCOOH
+    name: Formic acid (lumped oxidative degradation products of MEA)
+    formula: CH2O2
+    cas: 64-18-6
+    molar_mass: 46.025
+    normal_boiling_point: 374.15
+    liquid_heat_capacity: 99.17
+    critical: {Tc: 588, Pc: 5810, omega: 0.3222, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -378700.0, S_298: 248.7, cp_R: [2.19706, 0.0105665, 4.49586e-06, -1.09001e-08, 4.53731e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: NAOH
+    name: Sodium hydroxide (reclaimer dose)
+    formula: NaOH
+    cas: 1310-73-2
+    molar_mass: 39.997
+    normal_boiling_point: 1661.15
+    liquid_heat_capacity: 87.63
+templates:
+  - {id: mixture, title: "Process mixture: flue gas, solvent, CO2 and condensates", components: [N2, O2, AR, CO2, H2O, MEA, NH3, HCOOH, NAOH]}
+# property_method is a placeholder until `cheme process props --fill` records the method: no
+# benchmarked package of core covers aqueous MEA with CO2 (an electrolyte system, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

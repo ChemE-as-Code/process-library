@@ -139,7 +139,7 @@ def test_links_of_the_library():
     assert "acid-gas-to-sulfur-recovery" in shared["substitution"]["technosphere"]
     ht = _load("processes/hydrotreating-1/lca/mappings.yaml", KIT)["exchanges"]
     hc = _load("processes/hydrocracking-1/lca/mappings.yaml", KIT)["exchanges"]
-    assert ht["output:hydrogen-sulfide"]["use"] == "acid-gas-to-sulfur-recovery"
+    assert ht["product:H2S"]["use"] == "acid-gas-to-sulfur-recovery"
     assert hc["output:H2S"]["use"] == "acid-gas-to-sulfur-recovery"
     target = {"path": "processes/sulfur-recovery-1/lca/dataset.yaml", "product": "product:SULF"}
     for consumer in ("sulfuric-acid-1", "thionyl-chloride-1"):
