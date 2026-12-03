@@ -1,0 +1,782 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# CO2 capture with 30 wt% aqueous monoethanolamine (MEA) from the flue gas of a natural-gas
+# combined cycle, CO2 compressed to 15.3 MPa and dried (D-001, D-002). The flue gas is the stack
+# gas of power-generation-1 (NETL Case B31A, SRC-1 Exhibit 5-8 stream 4); the solvent's design
+# point is the 2015 MEA baseline of the CO2 Technology Centre Mongstad on natural-gas flue gas
+# (SRC-2 to SRC-4). Where the values come from:
+# - C101 is the direct-contact cooler as one component separator: the gas leaves water-saturated
+#   at 40 degC (D-004);
+# - the absorber with its water wash is three steps of one column, T-201: M201 joins the flue gas
+#   and the lean solvent, R201 is the oxidative degradation of MEA (D-006), S201 the component
+#   split into the depleted gas and the rich solvent (L-1): 90 % of the flue gas's CO2 to the
+#   solvent, the gas water-saturated at 40 degC after the wash, ammonia and a trace of MEA to the
+#   gas at SRC-2's measured shares (D-005, D-006);
+# - C301 is the stripper with its reboiler, overhead condenser and reflux drum as one component
+#   separator: the CO2 leaves as water-saturated gas at 40 degC and 192.3 kPa(a), the overhead
+#   condensate goes to X301, the lean solvent at the bottom (D-005); X301 returns the condensate
+#   to the lean solvent and bleeds the loop's water surplus (design specification);
+# - S302 is the thermal reclaimer, lumped as a separator on the whole lean stream with SRC-4's
+#   NaOH dose; the degradation products, part of the MEA and water leave as its waste (D-006);
+# - K401/E401/V401 are stages 1 to 4 of the six-stage CO2 compressor with their coolers and the
+#   knock-out, D401 the TEG dryer, K402/E402 stages 5 and 6 and the aftercooler (D-007);
+# - one tear, S22 (the lean solvent), and three design specifications (core ADR 0070): the MEA
+#   make-up for SRC-2's rich loading 0.48 mol/mol, the water bleed for 30 wt% MEA in the lean
+#   solvent, the NaOH dose per t of CO2 (SRC-4). The split fractions of the separators and R201's
+#   conversion are derived from the design point by `cheme run scripts/balance.py --design`;
+# - R201's duty Q2 is core's (ADR 0059); the temperatures core does not derive and every other
+#   duty and power come from scripts/balance.py (D-007, D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: CO2 capture with 30 wt% MEA from NGCC flue gas, compression to 15.3 MPa and TEG drying
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: the whole stack gas of power-generation-1 (NETL Case B31A) treated, 90 % of its CO2 captured (D-002, D-003)"
+    default: true
+    capacity: 223.7 t/h CO2 product
+    provenance: assumed
+    source: "D-002: one capture plant for the 727 MW-class NGCC of power-generation-1, 7446 h/a (its 85 % capacity factor)"
+tolerance: {abs: 1.0, rel: 0.005}
+tears:
+  - stream: S22
+    initial: {flow: 3700000, unit: kg/h, basis: mass_fraction, composition: {MEA: 0.30, H2O: 0.66, CO2: 0.04}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  - id: rich-loading
+    vary: {stream: S20, initial: 360}
+    target: {stream: S8, component: CO2, quantity: ratio, basis: mole, per: {stream: S8, component: MEA}, value: 0.48}
+    provenance: given
+    source: "SRC-2 Table 7: rich loading 0.48 mol CO2/mol MEA of the 2015 TCM baseline; the MEA make-up (S20) is what holds the loop's MEA at the circulation this loading needs (D-005, D-006)"
+  - id: lean-mea
+    vary: {node: X301, port: bleed, initial: 0.035}
+    target: {stream: S22, component: MEA, quantity: fraction, basis: mass, value: 0.30}
+    provenance: given
+    source: "SRC-2 Table 12: MEA 30 wt% (including CO2) in the lean solvent; the bleed of the stripper's condensate takes the loop's water surplus (D-005)"
+  - id: naoh-dose
+    vary: {stream: S17, initial: 15}
+    target: {stream: S17, component: NAOH, quantity: ratio, basis: mass, per: {stream: S30, component: CO2}, value: 3.48e-5}
+    provenance: given
+    source: "SRC-4 section 4.3: 4299 mol of Na+ dosed to the reclaimer over the campaign's 4941 t of CO2 captured (section 2.1): 171.9 kg NaOH / 4941 t = 0.0348 kg NaOH per t CO2 (D-006)"
+
+feeds:
+  - {id: FG, title: "Flue gas from the NGCC heat recovery steam generator (power-generation-1 stack gas)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MEAF, title: "MEA make-up (ethanolamines-1, 99.7 wt%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOHF, title: "Caustic soda 50 wt% (reclaimer)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 400 kPa(a) (stripper reboiler)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 400, provenance: assumed, source: "D-005: EBTF's reboiler steam at 4.0 bar (SRC-7 p. 50); SRC-2's pilot used 2.04 barg"}
+      supply_temperature: {value: 416.76, provenance: assumed, source: "saturation at 400 kPa(a) (IAPWS-95, chemicals 1.5.2), D-005"}
+    ports:
+      - {id: c301, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k401, direction: out, kind: energy}
+      - {id: k402, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: CO2P, title: "CO2 to the pipeline (dense phase, 15.3 MPa, 30 degC)", category: product, ports: [{id: in, direction: in}]}
+  - {id: TGAS, title: "Depleted flue gas to the stack (10 % of the CO2, ammonia, a trace of MEA)", category: emission, ports: [{id: in, direction: in}]}
+  - {id: DCCW, title: "Direct-contact cooler condensate to treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Process condensate (water bleed, compressor knock-out, dryer water) to treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: RW, title: "Reclaimer waste (degradation products, MEA, NaOH, water) to hazardous-waste incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: s201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: e303, direction: in, kind: energy}
+      - {id: k401, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+      - {id: k402, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+
+blocks:
+  - id: PRE
+    title: Flue gas pretreatment (direct-contact cooler, blower)
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: cond, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: ABS
+    title: CO2 absorption (absorber with water wash, 30 wt% MEA)
+    class: Absorbing
+    ports:
+      - {id: gas, direction: in}
+      - {id: lean, direction: in}
+      - {id: depleted, direction: out}
+      - {id: rich, direction: out}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: REG
+    title: Solvent regeneration (lean/rich exchanger, stripper, reclaimer, lean cooler)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: rich, direction: in}
+      - {id: mea, direction: in}
+      - {id: naoh, direction: in}
+      - {id: lean, direction: out}
+      - {id: co2, direction: out}
+      - {id: bleed, direction: out}
+      - {id: waste, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: CMP
+    title: CO2 compression and TEG drying
+    class: Compressing
+    ports:
+      - {id: in, direction: in}
+      - {id: bleed, direction: in}
+      - {id: prod, direction: out}
+      - {id: ww, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- pretreatment (D-004)
+  - id: C101
+    block: PRE
+    title: Direct-contact cooler C-101 (flue gas cooled to 40 degC with circulating water)
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        cond: {H2O: 0.1775386}
+      provenance: assumed
+      source: "D-004: the water the flue gas loses when cooled to 313.15 K and leaving saturated at 101.0 kPa(a) (IAPWS-95 vapour pressure), derived by scripts/balance.py --design; every other component to the gas"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: gas, direction: out}
+      - {id: cond, direction: out, delegates: cond}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: K101
+    block: PRE
+    title: Flue gas blower K-101
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: gas}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- absorber T-201 (D-005, D-006)
+  - id: M201
+    block: ABS
+    title: Absorber T-201, gas and solvent contact (flue gas up, lean solvent down)
+    class: Mixing
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: lean, direction: in, delegates: lean}
+      - {id: out, direction: out}
+  - id: R201
+    block: ABS
+    title: Absorber T-201, oxidative degradation of MEA by the flue gas's oxygen
+    class: ReactingChemicals
+    reactions: [DEG]
+    reactor: conversion
+    energy_port: cw
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: S201
+    block: ABS
+    title: Absorber T-201 with water wash (depleted gas to the stack, rich solvent)
+    class: Absorbing
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, AR: 1.0, CO2: 0.06086957, H2O: 0.06583498, NH3: 0.9665727, MEA: 1.524602e-8}
+      provenance: assumed
+      source: "D-005, D-006: 90 % of the flue gas's CO2 to the solvent; the gas water-saturated at 313.15 K and 101.3 kPa(a) after the wash; ammonia split 720 : 24.9 g/h between the depleted gas and the CO2 product (SRC-2 Tables 10 and 11); MEA at SRC-2's 0.0059 mg/Sm3 (dry, Table 10); fractions of the step's inlet derived by scripts/balance.py --design"
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: depleted}
+      - {id: rich, direction: out, delegates: rich}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- regeneration (D-005, D-006)
+  - id: E301R
+    block: REG
+    title: Lean/rich exchanger E-301, rich side (heated by the lean solvent)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in, delegates: rich}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy}
+  - id: C301
+    block: REG
+    title: Stripper C-301 with reboiler, overhead condenser and reflux drum (wet CO2, condensate, lean solvent)
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        gas: {CO2: 0.5833333, H2O: 0.001501332, NH3: 1.0}
+        cond: {H2O: 0.04239477}
+      provenance: assumed
+      source: "D-005: the CO2 between SRC-2's rich and lean loadings (0.48 - 0.20) / 0.48 to the gas; the gas water-saturated at 313.15 K and SRC-2's 0.91 barg overhead; the overhead condensate from the reboiler duty less the heat of desorption and the rich solvent's heating (H2O/CO2 in the overhead vapour); every ammonia overhead, MEA and degradation products to the lean solvent; fractions derived by scripts/balance.py --design"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: co2}
+      - {id: cond, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: X301
+    block: REG
+    title: Reflux return and water bleed (stripper condensate)
+    class: SplittingMaterial
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ret, direction: out}
+      - {id: bleed, direction: out, delegates: bleed}
+  - id: E301L
+    block: REG
+    title: Lean/rich exchanger E-301, lean side
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy}
+  - id: M301
+    block: REG
+    title: Lean solvent and returned condensate
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out}
+  - id: S302
+    block: REG
+    title: Thermal reclaimer S-302 (degradation products, part of the MEA, NaOH and water to the waste)
+    class: Separating
+    recovery:
+      outlets:
+        waste: {HCOOH: 1.0, NAOH: 1.0, MEA: 1.065027e-4, H2O: 2.006345e-4}
+      provenance: assumed
+      source: "D-006: the degradation products and the NaOH dose leave with the waste (lumped on the whole lean stream; SRC-4 removed 93 % of the degradation products per batch, Table 4); MEA so that the rest of SRC-3's 1.6 kg/t loss, 33 %, leaves here; water 1 kg per kg of solids, ASSUMED; fractions derived by scripts/balance.py --design"
+    links: [{target: equipment, ref: S-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: waste, direction: out, delegates: waste}
+      - {id: lean, direction: out}
+  - id: M302
+    block: REG
+    title: Solvent tank (MEA make-up)
+    class: Mixing
+    links: [{target: equipment, ref: TK-302}]
+    ports:
+      - {id: a, direction: in}
+      - {id: mea, direction: in, delegates: mea}
+      - {id: out, direction: out}
+  - id: E303
+    block: REG
+    title: Lean solvent cooler E-303 and lean pump P-303
+    class: Cooling
+    links: [{target: equipment, ref: E-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: lean}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- compression and drying (D-007)
+  - id: K401
+    block: CMP
+    title: CO2 compressor K-401, stages 1 to 4 with intercoolers
+    class: Compressing
+    links: [{target: equipment, ref: K-401}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E401
+    block: CMP
+    title: Stage-4 cooler E-401
+    class: Cooling
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: V401
+    block: CMP
+    title: Knock-out drum V-401
+    class: Separating
+    recovery:
+      outlets:
+        liq: {H2O: 0.9479100}
+      provenance: assumed
+      source: "D-007: the water the CO2 loses when cooled to 313.15 K at the stage-4 pressure (ideal-gas saturation, IAPWS-95 vapour pressure), derived by scripts/balance.py --design; the CO2 and ammonia stay in the gas"
+    links: [{target: equipment, ref: V-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: D401
+    block: CMP
+    title: TEG dehydration D-401 (contactor and regenerator)
+    class: Absorbing
+    recovery:
+      outlets:
+        water: {H2O: 0.8076443}
+      provenance: assumed
+      source: "D-007: water removed to 400 ppm(mol) in the dry CO2, ASSUMED below the 500 ppm of the registry grade carbon-dioxide/dense-153bara-99.95; derived by scripts/balance.py --design"
+    links: [{target: equipment, ref: D-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: water, direction: out}
+  - id: K402
+    block: CMP
+    title: CO2 compressor K-401, stages 5 and 6 with intercooler
+    class: Compressing
+    links: [{target: equipment, ref: K-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E402
+    block: CMP
+    title: CO2 aftercooler E-402
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: M401
+    block: CMP
+    title: Process condensate header (water bleed, knock-out, dryer water)
+    class: Mixing
+    ports:
+      - {id: a, direction: in, delegates: bleed}
+      - {id: b, direction: in}
+      - {id: c, direction: in}
+      - {id: out, direction: out, delegates: ww}
+
+streams:
+  - id: S1
+    title: Flue gas from the HRSG stack (power-generation-1)
+    from: FG.out
+    to: C101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 356.15, provenance: given, source: "SRC-1 Exhibit 5-8 stream 4 (83 degC), power-generation-1's S4"}
+        pressure: {value: 102.0, provenance: given, source: "SRC-1 Exhibit 5-8 stream 4 (14.8 psia), power-generation-1's S4"}
+        phase: {value: vapor, provenance: given, source: "SRC-1 Exhibit 5-8 stream 4"}
+        flow: {value: 3927398.0, basis: mass, provenance: given, source: "SRC-1 Exhibit 5-8 stream 4: 3,927,398 kg/h, the whole stack gas of power-generation-1 (D-002)"}
+        composition: {basis: mole_fraction, values: {N2: 0.7428793, O2: 0.1199556, AR: 0.0088318, CO2: 0.040813, H2O: 0.0875203}, provenance: given, source: "power-generation-1's S4 (complete combustion of SRC-1's natural gas, its scripts/ngcc_balance.py); SRC-1 stream 4: N2 0.7428, O2 0.1200, Ar 0.0089, CO2 0.0408, H2O 0.0875"}
+  - id: S2
+    title: Cooled flue gas to the blower
+    from: C101.gas
+    to: K101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: DCC outlet 40 degC, ASSUMED (SRC-2's pilot gas: 29.8 degC)"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004: water-saturated"}
+        flow: {value: 3888650.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: a5c9303d66353ebb}
+        composition: {basis: mole_fraction, values: {N2: 0.754605, O2: 0.121849, AR: 0.0089712, CO2: 0.0414572, H2O: 0.0731182, MEA: 0.0, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: a5c9303d66353ebb}
+  - id: S3
+    title: DCC condensate
+    from: C101.cond
+    to: DCCW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 38744.8, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: a5c9303d66353ebb}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0, H2O: 1.0, MEA: 0.0, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: a5c9303d66353ebb}
+  - id: S4
+    title: Flue gas to the absorber
+    from: K101.out
+    to: M201.gas
+    template: mixture
+    state:
+      design:
+        temperature: {value: 320.39, provenance: assumed, source: "scripts/balance.py: the blower's discharge, ideal gas, isentropic efficiency 0.85 (D-004)"}
+        pressure: {value: 108.3, provenance: assumed, source: "D-004: absorber and water-wash pressure drop 7 kPa, ASSUMED (EBTF absorber inlet 1.06 bar, SRC-7)"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 3888650.0, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: 55501faf4f505fea}
+        composition: {basis: mole_fraction, values: {N2: 0.754605, O2: 0.121849, AR: 0.0089712, CO2: 0.0414572, H2O: 0.0731182, MEA: 0.0, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: 55501faf4f505fea}
+  - id: S5
+    title: Gas and solvent in the absorber (model stream)
+    from: M201.out
+    to: R201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "D-005: nominal, R201 holds it, so that core's duty of R201 is its heat of reaction; the absorber's energy balance is scripts/balance.py's (Q3)"}
+        pressure: {value: 108.3, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: model stream of the contacted phases"}
+        flow: {value: 7586540.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S4 S22', fingerprint: 0b27d8620cb95fe3}
+        composition: {basis: mole_fraction, values: {N2: 0.351091, O2: 0.056692, AR: 0.00417398, CO2: 0.0316884, H2O: 0.494343, MEA: 0.0620122, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S4 S22', fingerprint: 86bd6f3bb611e0dc}
+  - id: S6
+    title: Gas and solvent after degradation (model stream)
+    from: R201.out
+    to: S201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "D-005: as S5"}
+        pressure: {value: 108.3, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005"}
+        flow: {value: 7586540.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: b0075dfa7f1d4ba7}
+        composition: {basis: mole_fraction, values: {N2: 0.351088, O2: 0.0566715, AR: 0.00417395, CO2: 0.0316882, H2O: 0.494339, MEA: 0.0619983, NH3: 1.3408e-05, HCOOH: 2.6816e-05, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: d0d9301fe0ab61ca}
+  - id: S7
+    title: Depleted flue gas to the stack
+    from: S201.gas
+    to: TGAS.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: water-wash outlet 40 degC, ASSUMED"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-005: water-saturated"}
+        flow: {value: 3656990.0, provenance: calculated, source: 'cheme process propagate: separator S201 from S6', fingerprint: a74860fb8a2ad68e}
+        composition: {basis: mole_fraction, values: {N2: 0.786452, O2: 0.126947, AR: 0.00934983, CO2: 0.0043207, H2O: 0.0729017, MEA: 2.11735e-09, NH3: 2.90305e-05, HCOOH: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S6', fingerprint: a74860fb8a2ad68e}
+  - id: S8
+    title: Rich solvent to the lean/rich exchanger (rich pump)
+    from: S201.rich
+    to: E301R.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 321.15, provenance: assumed, source: "D-005: absorber bottom 48 degC, ASSUMED"}
+        pressure: {value: 500.0, provenance: assumed, source: "D-007: rich pump discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3929550.0, provenance: calculated, source: 'cheme process propagate: separator S201 from S6', fingerprint: a74860fb8a2ad68e}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0537581, H2O: 0.834197, MEA: 0.111995, NH3: 8.09628e-07, HCOOH: 4.84411e-05, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S6', fingerprint: a74860fb8a2ad68e}
+  - id: S9
+    title: Rich solvent to the stripper
+    from: E301R.out
+    to: C301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 384.15, provenance: assumed, source: "D-005: 10 K below the stripper bottom (hot-end approach of E-301, ASSUMED)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: CO2 flashing at the stripper inlet not modelled"}
+        flow: {value: 3929550.0, provenance: calculated, source: 'cheme process propagate: pass-through E301R from S8', fingerprint: c4c392527bcdd88d}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0537581, H2O: 0.834197, MEA: 0.111995, NH3: 8.09628e-07, HCOOH: 4.84411e-05, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301R from S8', fingerprint: c4c392527bcdd88d}
+  - id: S10
+    title: Wet CO2 from the reflux drum to the compressor
+    from: C301.gas
+    to: K401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: condenser outlet 40 degC, ASSUMED"}
+        pressure: {value: 192.3, provenance: given, source: "SRC-2 Table 12: stripper overhead 0.91 barg"}
+        phase: {value: vapor, provenance: assumed, source: "D-005: water-saturated"}
+        flow: {value: 227415.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S9', fingerprint: 7d84183d023eaad8}
+        composition: {basis: mole_fraction, values: {MEA: 0.0, H2O: 0.0384031, CO2: 0.961572, NH3: 2.4826e-05, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S9', fingerprint: 7d84183d023eaad8}
+  - id: S11
+    title: Stripper overhead condensate
+    from: C301.cond
+    to: X301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 192.3, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 103294.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S9', fingerprint: 7d84183d023eaad8}
+        composition: {basis: mole_fraction, values: {MEA: 0.0, H2O: 1.0, CO2: 0.0, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S9', fingerprint: 7d84183d023eaad8}
+  - id: S12
+    title: Lean solvent from the stripper bottom
+    from: C301.bot
+    to: E301L.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 394.15, provenance: given, source: "SRC-2 Table 7: stripper bottom 121.0 degC"}
+        pressure: {value: 196.3, provenance: given, source: "SRC-5 Table 1 caption: stripper bottom pressure about 0.95 barg"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3598840.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S9', fingerprint: 7d84183d023eaad8}
+        composition: {basis: mole_fraction, values: {MEA: 0.120164, H2O: 0.855752, CO2: 0.0240329, NH3: 0.0, HCOOH: 5.19742e-05, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S9', fingerprint: 7d84183d023eaad8}
+  - id: S13
+    title: Lean solvent after the lean/rich exchanger
+    from: E301L.out
+    to: M301.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 328.05, provenance: assumed, source: "scripts/balance.py: E-301's energy balance (D-005)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-007: lean pump P-301"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3598840.0, provenance: calculated, source: 'cheme process propagate: pass-through E301L from S12', fingerprint: b2157b055f530b26}
+        composition: {basis: mole_fraction, values: {MEA: 0.120164, H2O: 0.855752, CO2: 0.0240329, NH3: 0.0, HCOOH: 5.19742e-05, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301L from S12', fingerprint: b2157b055f530b26}
+  - id: S14
+    title: Condensate returned to the solvent (reflux)
+    from: X301.ret
+    to: M301.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005: reflux pump"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 99653.1, provenance: calculated, source: 'cheme process propagate: splitter X301 from S11 S15', fingerprint: 0b47f5d1531e937d}
+        composition: {basis: mole_fraction, values: {MEA: 0.0, H2O: 1.0, CO2: 0.0, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S11', fingerprint: 679186b9c52960ce}
+  - id: S15
+    title: Water bleed
+    from: X301.bleed
+    to: M401.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3640.95, provenance: calculated, source: 'cheme process propagate: splitter X301 from S11', fingerprint: c880283296358289}
+        composition: {basis: mole_fraction, values: {MEA: 0.0, H2O: 1.0, CO2: 0.0, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S11', fingerprint: 679186b9c52960ce}
+  - id: S16
+    title: Lean solvent to the reclaimer
+    from: M301.out
+    to: S302.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 327.58, provenance: assumed, source: "scripts/balance.py: S13 and S14 mixed adiabatically (D-005)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3698490.0, provenance: calculated, source: 'cheme process propagate: mixer M301 from S13 S14', fingerprint: 6e91bf256fbb24e5}
+        composition: {basis: mole_fraction, values: {MEA: 0.11592, H2O: 0.860845, CO2: 0.0231842, NH3: 0.0, HCOOH: 5.01387e-05, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S13 S14', fingerprint: f40a928644568f3c}
+  - id: S17
+    title: Caustic soda 50 wt% to the reclaimer
+    from: NAOHF.out
+    to: S302.naoh
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "SRC-4 section 4.3: NaOH 50 wt%; chlor-alkali-1's product grade"}
+        flow: {value: 15.5733, provenance: calculated, source: 'cheme process propagate: spec naoh-dose (S17 NAOH per S30 CO2 (mass) 3.48e-05)', fingerprint: ee9cd55b573e7a43}
+  - id: S18
+    title: Reclaimer waste
+    from: S302.waste
+    to: RW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 327.58, provenance: assumed, source: "scripts/balance.py: as S16; the reclaimer's own heat not modelled (D-006, L-3)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: a sludge"}
+        flow: {value: 974.756, provenance: calculated, source: 'cheme process propagate: separator S302 from S16 S17', fingerprint: 2c73567a7919c764}
+        composition: {basis: mole_fraction, values: {MEA: 0.0522146, H2O: 0.730475, CO2: 0.0, NH3: 0.0, HCOOH: 0.212054, NAOH: 0.00525649, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S302 from S16 S17', fingerprint: 2c73567a7919c764}
+  - id: S19
+    title: Reclaimed lean solvent to the solvent tank
+    from: S302.lean
+    to: M302.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 327.58, provenance: assumed, source: "scripts/balance.py: as S16 (D-006)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 3697530.0, provenance: calculated, source: 'cheme process propagate: separator S302 from S16 S17', fingerprint: 2c73567a7919c764}
+        composition: {basis: mole_fraction, values: {MEA: 0.115935, H2O: 0.860876, CO2: 0.0231896, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S302 from S16 S17', fingerprint: 2c73567a7919c764}
+  - id: S20
+    title: MEA make-up
+    from: MEAF.out
+    to: M302.mea
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {MEA: 1.0}, provenance: assumed, source: "D-006: ethanolamines-1's MEA (99.7 wt%, 0.13 wt% water) taken as pure"}
+        flow: {value: 358.006, provenance: calculated, source: 'cheme process propagate: spec rich-loading (S8 CO2 per S8 MEA (mole) 0.48)', fingerprint: ee9cd55b573e7a43}
+  - id: S21
+    title: Lean solvent to the lean cooler
+    from: M302.out
+    to: E303.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 327.58, provenance: assumed, source: "scripts/balance.py: S19 and S20 mixed adiabatically (D-005)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3697890.0, provenance: calculated, source: 'cheme process propagate: mixer M302 from S19 S20', fingerprint: 013a267010903585}
+        composition: {basis: mole_fraction, values: {MEA: 0.115968, H2O: 0.860843, CO2: 0.0231887, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M302 from S19 S20', fingerprint: 75a400f584ff73a9}
+  - id: S22
+    title: Lean solvent (30 wt% MEA) to the absorber
+    from: E303.out
+    to: M201.lean
+    template: mixture
+    state:
+      design:
+        temperature: {value: 310.15, provenance: given, source: "SRC-2 Table 12: lean amine 37.0 degC"}
+        pressure: {value: 500.0, provenance: assumed, source: "D-007: lean pump discharge, absorber top"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3697890.0, provenance: calculated, source: 'cheme process propagate: recycle E303 from S21 (tear, broyden)', fingerprint: 99a7060097423098}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0231887, H2O: 0.860843, MEA: 0.115968, NH3: 0.0, HCOOH: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E303 from S21 (tear, broyden)', fingerprint: 99a7060097423098}
+  - id: S23
+    title: CO2 after compressor stage 4
+    from: K401.out
+    to: E401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 379.9, provenance: assumed, source: "scripts/balance.py: stage-4 discharge (CoolProp CO2, isentropic efficiency 0.80, D-007)"}
+        pressure: {value: 3557.3, provenance: assumed, source: "scripts/balance.py: four of six stages at equal pressure ratio (D-007)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 227415.0, provenance: calculated, source: 'cheme process propagate: pass-through K401 from S10', fingerprint: fd25d29b8b021d51}
+        composition: {basis: mole_fraction, values: {MEA: 0.0, H2O: 0.0384031, CO2: 0.961572, NH3: 2.4826e-05, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K401 from S10', fingerprint: fd25d29b8b021d51}
+  - id: S24
+    title: Cooled CO2 with condensed water
+    from: E401.out
+    to: V401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 3557.3, provenance: assumed, source: "scripts/balance.py: as S23 (D-007)"}
+        phase: {value: two-phase, provenance: assumed, source: "D-007"}
+        flow: {value: 227415.0, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S23', fingerprint: 667641030acc1d45}
+        composition: {basis: mole_fraction, values: {MEA: 0.0, H2O: 0.0384031, CO2: 0.961572, NH3: 2.4826e-05, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S23', fingerprint: 667641030acc1d45}
+  - id: S25
+    title: Knock-out water
+    from: V401.liq
+    to: M401.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 3557.3, provenance: assumed, source: "scripts/balance.py: as S23 (D-007)"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 3467.42, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: de3f2079623e90ef}
+        composition: {basis: mole_fraction, values: {CO2: 0.0, H2O: 1.0, NH3: 0.0, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: de3f2079623e90ef}
+  - id: S26
+    title: CO2 to the TEG contactor
+    from: V401.gas
+    to: D401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 3557.3, provenance: assumed, source: "scripts/balance.py: as S23 (D-007)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 223948.0, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: de3f2079623e90ef}
+        composition: {basis: mole_fraction, values: {CO2: 0.997898, H2O: 0.00207599, NH3: 2.57639e-05, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: de3f2079623e90ef}
+  - id: S27
+    title: Water removed by the TEG dryer
+    from: D401.water
+    to: M401.c
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: the TEG regenerator's condensed overhead, ASSUMED"}
+        pressure: {value: 3557.3, provenance: assumed, source: "scripts/balance.py: as S23 (D-007)"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 153.892, provenance: calculated, source: 'cheme process propagate: separator D401 from S26', fingerprint: 22a4baece253a6d5}
+        composition: {basis: mole_fraction, values: {CO2: 0.0, H2O: 1.0, NH3: 0.0, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S26', fingerprint: 22a4baece253a6d5}
+  - id: S28
+    title: Dry CO2 to stages 5 and 6
+    from: D401.gas
+    to: K402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 3557.3, provenance: assumed, source: "scripts/balance.py: as S23 (D-007)"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 223794.0, provenance: calculated, source: 'cheme process propagate: separator D401 from S26', fingerprint: 22a4baece253a6d5}
+        composition: {basis: mole_fraction, values: {CO2: 0.999574, H2O: 0.000399999, NH3: 2.58072e-05, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S26', fingerprint: 22a4baece253a6d5}
+  - id: S29
+    title: CO2 after stage 6
+    from: K402.out
+    to: E402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 371.95, provenance: assumed, source: "scripts/balance.py: stage-6 discharge (CoolProp CO2, isentropic efficiency 0.80, D-007)"}
+        pressure: {value: 15300.0, provenance: given, source: "registry grade carbon-dioxide/dense-153bara-99.95 (NETL, 15.3 MPa); SRC-6 section 5.1.5: 15.3 MPa"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 223794.0, provenance: calculated, source: 'cheme process propagate: pass-through K402 from S28', fingerprint: edae2fadb7dc2d0b}
+        composition: {basis: mole_fraction, values: {CO2: 0.999574, H2O: 0.000399999, NH3: 2.58072e-05, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K402 from S28', fingerprint: edae2fadb7dc2d0b}
+  - id: S30
+    title: CO2 product to the pipeline
+    from: E402.out
+    to: CO2P.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: given, source: "registry grade carbon-dioxide/dense-153bara-99.95: 30 degC"}
+        pressure: {value: 15300.0, provenance: given, source: "registry grade carbon-dioxide/dense-153bara-99.95: 153 bara"}
+        phase: {value: liquid, provenance: given, source: "registry grade: dense phase, a compressed liquid below the critical temperature"}
+        flow: {value: 223794.0, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S29', fingerprint: c0bcc2a7b9684808}
+        composition: {basis: mole_fraction, values: {CO2: 0.999574, H2O: 0.000399999, NH3: 2.58072e-05, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S29', fingerprint: c0bcc2a7b9684808}
+  - id: S31
+    title: Process condensate to treatment
+    from: M401.out
+    to: WW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S15, S25 and S27 mixed (D-007)"}
+        pressure: {value: 150.0, provenance: assumed, source: "D-007: let down"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 7262.26, provenance: calculated, source: 'cheme process propagate: mixer M401 from S15 S25 S27', fingerprint: 0cac755adf25d438}
+        composition: {basis: mole_fraction, values: {H2O: 1.0, CO2: 0.0, NH3: 0.0, MEA: 0.0, HCOOH: 0.0, NAOH: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S15 S25 S27', fingerprint: 49ea254d0f70b14d}
+  # energy streams: Q2 is core's conversion-step duty; the rest from scripts/balance.py (D-007, D-008)
+  - {id: Q1, title: "DCC circulating water cooler", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 75383.1, provenance: assumed, source: "scripts/balance.py: the flue gas cooled from 356.15 to 313.15 K and its water condensed (D-004)"}}}}
+  - {id: P1, title: "Flue gas blower K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 8168.9, provenance: assumed, source: "scripts/balance.py: ideal gas, 101.0 to 108.3 kPa(a), isentropic efficiency 0.85, ASSUMED (D-004)"}}}}
+  - {id: Q2, title: "Absorber: heat of the oxidative degradation", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 422.637, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S5 S6', fingerprint: 63e9361ecbfe4afe}}}}
+  - {id: Q3, title: "Absorber and water-wash cooling (heat of absorption)", kind: energy, from: S201.cw, to: CW.s201, state: {design: {duty: {value: 91878.1, provenance: assumed, source: "scripts/balance.py: the absorber's energy balance: the heat of absorption (-85 kJ/mol, ASSUMED) less the rich solvent's warming to 321.15 K, the gas leaving saturated at 313.15 K (D-005, D-008)"}}}}
+  - {id: Q4, title: "Lean/rich exchanger E-301 (internal)", kind: energy, from: E301L.q, to: E301R.q, state: {design: {duty: {value: 238884.2, provenance: assumed, source: "scripts/balance.py: the rich solvent heated from 321.15 to 384.15 K (D-005)"}}}}
+  - {id: Q5, title: "Stripper reboiler (LP steam)", kind: energy, from: LPS.c301, to: C301.stm, state: {design: {duty: {value: 224998.2, provenance: assumed, source: "scripts/balance.py: SRC-2's specific reboiler duty 3.62 GJ/t times the CO2 product (D-005)"}}}}
+  - {id: Q6, title: "Stripper overhead condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 79025.1, provenance: assumed, source: "scripts/balance.py: the stripper's energy balance with the reboiler duty Q5 (D-005)"}}}}
+  - {id: Q7, title: "Lean solvent cooler E-303", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 65002.1, provenance: assumed, source: "scripts/balance.py: S21 cooled to 310.15 K (D-005)"}}}}
+  - {id: P2, title: "CO2 compressor stages 1 to 4", kind: energy, from: POWER.k401, to: K401.pw, state: {design: {duty: {value: 14518.2, provenance: assumed, source: "scripts/balance.py: four adiabatic stages from 192.3 kPa(a), CoolProp CO2, isentropic efficiency 0.80, ASSUMED (D-007)"}}}}
+  - {id: Q8, title: "Intercoolers after stages 1 to 3", kind: energy, from: K401.cw, to: CW.k401, state: {design: {duty: {value: 11885.3, provenance: assumed, source: "scripts/balance.py: each stage's discharge cooled to 313.15 K, the water kept as vapour to V-401 (D-007)"}}}}
+  - {id: Q9, title: "Stage-4 cooler E-401", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 6980.9, provenance: assumed, source: "scripts/balance.py: S23 cooled to 313.15 K and the knock-out water condensed (D-007)"}}}}
+  - {id: P3, title: "CO2 compressor stages 5 and 6", kind: energy, from: POWER.k402, to: K402.pw, state: {design: {duty: {value: 5140.6, provenance: assumed, source: "scripts/balance.py: two adiabatic stages to 15.3 MPa, CoolProp CO2, isentropic efficiency 0.80, ASSUMED (D-007)"}}}}
+  - {id: Q10, title: "Intercooler after stage 5", kind: energy, from: K402.cw, to: CW.k402, state: {design: {duty: {value: 6904.5, provenance: assumed, source: "scripts/balance.py: the stage-5 discharge cooled to 313.15 K (D-007)"}}}}
+  - {id: Q11, title: "CO2 aftercooler E-402", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 12258.6, provenance: assumed, source: "scripts/balance.py: S29 cooled to 303.15 K, dense phase (D-007)"}}}}
+  - {id: P4, title: "Pumps: lean, rich, DCC and wash water circulation", kind: energy, from: POWER.pumps, to: S201.pw, state: {design: {duty: {value: 2719.4, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.75, ASSUMED: lean and rich solvent 400 kPa each, DCC and wash circulation 300 kPa at a 10 K rise (D-007)"}}}}
+layout: {bfd: {}, pfd: {}}

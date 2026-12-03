@@ -1,0 +1,137 @@
+# Goal and scope of the carbon-capture-1 LCI (the MEA post-combustion design). Schema: `cheme
+# schema lca`. Outputs: `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml,
+# manifest.json, results); never edit those by hand. The folder's hand-written Tier 1 dataset of
+# the high-purity variant (lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml) is not this
+# study's and is not touched by it (D-001).
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the capture
+# plant with its amount per kg of CO2 product, from the design case of process/flowsheet.yaml.
+# Functional unit and multi-functionality (D-011): the product is the captured CO2, conditioned
+# to the pipeline, as the library treats captured CO2 (docs/system-model.md section 2 step 4,
+# section 3; carbon-capture-1's high-purity dataset, direct-air-capture-1). The flue gas is the
+# emission of power-generation-1, which counts its stack gas as emitted: it enters here free
+# (cut-off: no burden of the power plant), and the 10 % of its CO2, the nitrogen, oxygen, argon
+# and water that pass through to the stack stay the power plant's emissions, not this plant's.
+# Only what the capture plant adds to the depleted gas, the ammonia and the MEA, are its own
+# emissions. No capture credit and no storage are in the boundary; whether the CO2 is stored or
+# used is the user's system (ccu_rule cut-off). Whether captured CO2 should instead be a
+# treatment service of the emitter is an open maintainer decision (D-011).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of CO2 captured from the flue gas of a
+  natural-gas combined cycle with 30 wt% aqueous MEA and delivered dense phase at 15.3 MPa, at the
+  concept stage: which raw materials, utilities, wastes and emissions the capture plant
+  exchanges per kg of CO2 product, as the foreground for CCU consumers of the library and for a
+  later CCS study with transport and storage.
+functional_unit: {product: CO2P, amount: 1, unit: kg, source: "1 kg of the CO2 product (99.96 mol% CO2, 400 ppm(mol) water, 15.3 MPa, 30 degC) at the battery limit to the pipeline, stream S30 (D-002, D-007, D-011)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Post-combustion capture with 30 wt% aqueous monoethanolamine: NGCC flue gas (4.08 mol% CO2, NETL Case B31A) cooled in a direct-contact cooler and blown to the absorber with water wash, 90 % of its CO2 absorbed at lean / rich loadings 0.20 / 0.48 mol/mol, lean/rich exchanger, stripper at 0.91 barg and 121 degC with an LP-steam reboiler at 3.62 GJ per t of CO2 (TCM 2015 MEA baseline), thermal reclaimer with NaOH, six-stage CO2 compression to 15.3 MPa with TEG drying; 1.67 Mt/a of CO2 in 7446 h; no heat integration with the power plant"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- the flue gas: the power plant's emission, taken without burden (D-011)
+  - key: feed:FG
+    free: true
+    source: "flowsheet stream S1, power-generation-1's stack gas (NETL Case B31A), 17.55 kg per kg of CO2 product: a waste gas of the power plant, which counts all of it as emitted; cut-off, no burden of the power plant (D-011)"
+  # --- raw materials
+  - key: feed:MEAF
+    missing: "linked to processes/ethanolamines-1 (lca/mappings.yaml): monoethanolamine 99.7 wt%, kg for kg"
+    source: "flowsheet stream S20, the MEA make-up, 1.600 g per kg of CO2 (SRC-3's 1.6 kg/t; design specification on SRC-2's rich loading), D-006"
+  - key: feed:NAOHF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, by mass of the solution"
+    source: "flowsheet stream S17, 0.0696 g of 50 wt% solution per kg of CO2 (SRC-4's 0.0348 kg NaOH per t), D-006"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam from the NGCC's steam cycle (an extraction that lowers its power output, D-010) or a site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream Q5, the stripper reboiler, 1.0056 kWh (3.62 MJ) per kg of CO2 (SRC-2's specific reboiler duty), D-005"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: the NGCC's own power or the grid of the (undecided) site country"
+    source: "flowsheet energy streams P1 (blower, 36.5 Wh/kg), P2 and P3 (CO2 compressor, 87.9 Wh/kg) and P4 (pumps, 12.2 Wh/kg), 0.1365 kWh per kg of CO2 (D-007); cooling-water pumps and fans are in the cooling-water service"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (DCC), Q2 and Q3 (absorber and wash), Q6 (stripper condenser), Q7 (lean cooler), Q8 to Q11 (compressor coolers), 1.565 kWh per kg of CO2 (D-008)"
+  # --- the depleted flue gas to the stack (D-006, D-011)
+  - key: product:TGAS
+    emission: true
+    source: "flowsheet stream S7, the depleted flue gas to the stack"
+  - {key: emission:N2, free: true, source: "the flue gas's nitrogen, passed through: the power plant's emission (D-011)"}
+  - {key: emission:O2, free: true, source: "the flue gas's oxygen, passed through (less the little the degradation takes): the power plant's emission (D-011)"}
+  - {key: emission:AR, free: true, source: "the flue gas's argon, passed through: the power plant's emission (D-011)"}
+  - {key: emission:H2O, free: true, source: "the flue gas's water left after the DCC, passed through: the power plant's emission (D-011)"}
+  - {key: emission:CO2, free: true, source: "the 10 % of the flue gas's CO2 not captured (0.111 kg per kg of product): power-generation-1 counts it in its stack emissions; counting it here too would count it twice (D-011)"}
+  - key: emission:NH3
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "the ammonia of MEA's oxidative degradation leaving with the depleted gas after the water wash, 0.289 g per kg of CO2 (67 % of SRC-3's MEA loss as NH3; SRC-2 measured 720 g/h in the depleted gas against 3325 kg/h of CO2, 0.217 g/kg), D-006"
+  - key: emission:HCOOH
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "zero in S7: the degradation products (lumped as formic acid) stay in the solvent and leave with the reclaimer waste; mapped as the emission it would be, not free (D-006)"
+  - key: emission:NAOH
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "zero in S7: the NaOH leaves with the reclaimer waste; mapped as the emission it would be, not free (D-006)"
+  - key: emission:MEA
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "MEA in the depleted gas at SRC-2's 0.0059 mg/Sm3 (dry), 7.6e-5 g per kg of CO2 (D-006)"
+  # --- wastes
+  - key: product:DCCW
+    treatment: {kind: waste, route: "the flue gas's condensed water from the direct-contact cooler to the site's wastewater treatment; its reuse as cooling-tower make-up is not designed (D-004)"}
+    missing: "linked in the Atlas LCI by the shared wastewater mapping (treatment by mass), a conservative screening link for a clean condensate (D-010)"
+    source: "flowsheet stream S3, 0.173 kg per kg of CO2 (D-004)"
+  - key: product:WW
+    treatment: {kind: waste, route: "the stripper condensate bleed, the compressor knock-out and the TEG regenerator water to the site's wastewater treatment (D-005, D-007)"}
+    missing: "linked in the Atlas LCI by the shared wastewater mapping (treatment by mass), D-010"
+    source: "flowsheet stream S31, 0.0325 kg per kg of CO2 (D-005, D-007)"
+  - key: product:RW
+    treatment: {kind: waste, route: "hazardous-waste incineration of the reclaimer residue (degradation products, MEA, sodium salts, water)"}
+    missing: "not mapped: the shared vocabulary has no hazardous-waste incineration entry with treatment: true (an Atlas gap, D-010); connect to: treatment of hazardous waste, hazardous waste incineration, per kg"
+    source: "flowsheet stream S18, 4.36 g per kg of CO2: formate standing for the degradation products 1.62 g, MEA 0.53 g, NaOH 0.035 g, water 2.18 g (D-006)"
+consumables:
+  - id: teg
+    title: Triethylene glycol make-up of the TEG dryer D-401
+    unit: kg
+    per_year: 1662540
+    source: "0.9977 kg per t of CO2, the make-up of NETL (2023)'s TEG dryer on an ammonia plant's CO2 (DOE/NETL-2023/3907 Exhibit 5-7, 312 gal/d for 55.5 t/h, read in this folder's Tier 1 dataset), transferred to this dryer (ASSUMED, D-007): 0.9977 x 223.794 t/h x 7446 h"
+    missing: "linked to processes/ethylene-glycol-1's product:TEG (lca/mappings.yaml); the spent TEG to disposal is not counted"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of CO2 from the compressor seals and flanges and of MEA from the solvent loop are not estimated at the concept stage (D-010)."}
+  - {id: amine-degradation-products-air, method: effluent, reason: "Nitrosamines, nitramines, aldehydes and other degradation products in the depleted gas after the water wash are not estimated: SRC-3 measured them at the absorber outlet only as concentrations without a mass flow suited to this design (D-006, D-010)."}
+  - {id: solvent-tank-breathing, method: storage-tank, equipment: [TK-302], reason: "The solvent tank's breathing losses of MEA (57 Pa at 25 degC for the pure amine, thermo 0.6.1 HEOS_FIT; far less over the 30 wt% solution) are not estimated at the concept stage; ASSUMED negligible against the absorber's measured emissions (D-010)."}
+  - {id: co2-in-condensates, method: effluent, reason: "CO2 dissolved in the condensates (S3, S31) and in the TEG regenerator's vent is not estimated: the split fractions send all CO2 to the gas (D-005, D-007)."}
+cutoff:
+  - {id: reclaimer-heat, title: "Steam of the thermal reclaimer S-302", unit: kWh, per_year: 0, reason: "Not stated by SRC-4 for a continuous operation and not estimated: the reclaimer is lumped as a separator without energy (L-3). An energy input left out, not a zero (D-010)", source: "D-006, D-010"}
+  - {id: teg-regenerator-heat, title: "Heat of the TEG regenerator of D-401", unit: kWh, per_year: 0, reason: "Not stated by NETL (2023), the dryer's source, and not estimated (L-3); an energy input left out, not a zero (D-007, D-010)", source: "D-007, D-010"}
+  - {id: activated-carbon, title: "Activated carbon of the solvent filter", unit: kg, per_year: 75000, reason: "IPCC (2005) gives 0.03 to 0.06 kg activated carbon per t of CO2 for amine plants (SRC-8 section 3.3.2.1); the mean 0.045 kg/t x 1.666 Mt/a = 75 t/a, 0.045 g per kg of product, 2.4 ppm of the input mass (19.0 of 7.9 million kg/h); cut off with the amount", source: "SRC-8; D-010"}
+  - {id: antifoam-inhibitor, title: "Antifoam and corrosion inhibitor of the solvent", unit: kg, per_year: 0, reason: "SRC-5 ran with an antifoam; neither its dose nor a corrosion inhibitor is stated in the sources read; not estimated (D-010)", source: "SRC-5; D-010"}
+  - {id: solvent-first-fill, title: "First fill of the solvent (MEA and water)", unit: kg, per_year: 0, reason: "The loop's inventory is not designed (no column or tank volumes at concept stage); its MEA would be spread over the plant's life as an initial charge (D-010)", source: "D-010"}
+operation:
+  hours_per_year: 7446
+  life_years: 30
+  source: "design basis operating_hours_per_year 7446, power-generation-1's 85 % capacity factor (D-002); 30 a as power-generation-1's operating period (ASSUMED)"
+carbon_accounting:
+  ccu_rule: cut-off
+  trace_emissions: false
+  content:
+    "feed:FG":
+      biogenic_fraction: 0.0
+      source: "D-011: the CO2 of natural-gas combustion, fossil"
+    "feed:MEAF":
+      biogenic_fraction: 0.0
+      source: "D-011: ethanolamines-1's MEA from fossil ethylene oxide and ammonia"
+  source: >-
+    D-011: the captured CO2 is fossil (natural-gas combustion) and carries this plant's burden
+    (ccu_rule cut-off): a consumer that emits it counts it as fossil, a storage study adds
+    transport and storage. The CO2 not captured stays the power plant's emission (free here).
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals (industrial gases), as direct-air-capture-1
+  modelling: {principle: attributional}
+  geography: {description: "Next to a natural-gas combined cycle (NETL's generic US site), not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #638, unreviewed"

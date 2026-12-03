@@ -1,35 +1,124 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of carbon-capture-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the manifest-only entry (Tier 1: conditioning of an ammonia plant's CO2 stripper
+# vent after NETL 2023, the coverage variant high-purity) to a Tier 2 concept flowsheet of the
+# variant amine-post-combustion (issue #638). The high-purity Tier 1 dataset stays beside the
+# generated one (lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml): it is another
+# variant, and e-methane-1 and salicylic-acid-1 link it (DESIGN.md D-001). The inputs and outputs
+# marked "high-purity dataset (Tier 1)" belong to it.
 schema: cheme-as-code/process/v1
 id: carbon-capture-1
-title: CO2 conditioning of a high-purity source (ammonia CO2 stripper vent), compression and TEG drying
+title: CO2 capture with 30 wt% MEA from natural-gas combined-cycle flue gas, compressed to 15.3 MPa and dried
 summary: >-
-  Sourced conceptual inventory per tonne of dense-phase CO2 at 15.3 MPa: the wet stripper-vent gas of
-  an ammonia plant is compressed, dried with triethylene glycol and cooled, after the US NETL study
-  of industrial capture (2023). No flowsheet; not reviewed.
+  Post-combustion CO2 capture with 30 wt% aqueous monoethanolamine from the flue gas of the
+  library's NGCC (NETL Case B31A): direct-contact cooler, absorber with water wash, stripper with
+  an LP-steam reboiler, thermal reclaimer, six-stage compression to 15.3 MPa with TEG drying.
+  Concept stage on the open 2015 MEA baseline of the CO2 Technology Centre Mongstad, balance
+  solved by core, preliminary LCI. Also holds the Tier 1 dataset of the high-purity variant
+  (conditioning of an ammonia plant's CO2 stripper vent).
+description: |
+  The whole stack gas of power-generation-1 (NETL Case B31A, 3927 t/h with 4.08 mol% CO2 at
+  83 degC) is cooled to 40 degC in a direct-contact cooler, blown to the absorber and washed
+  counter-currently with 30 wt% aqueous MEA; 90 % of its CO2 is absorbed. The rich solvent
+  (loading 0.48 mol CO2/mol MEA) is heated in the lean/rich exchanger and stripped at 0.91 barg
+  and 121 degC; the lean solvent (0.20 mol/mol) returns through the exchanger and the lean cooler
+  at 37 degC. The solvent's design point, its reboiler duty (3.62 GJ per t of CO2), its MEA loss
+  (1.6 kg/t), its ammonia emission and its reclaimer are the measured values of the 2015 MEA
+  campaigns at the CO2 Technology Centre Mongstad (TCM) on natural-gas flue gas (Energy Procedia
+  114, 2017). Oxygen in the flue gas degrades MEA: two thirds of the loss leaves as ammonia with
+  the depleted gas, the degradation products and part of the MEA as reclaimer waste with the
+  NaOH dose. The CO2 leaves the reflux drum water-saturated at 192 kPa(a) and is compressed in
+  six intercooled stages to 15.3 MPa, dried with triethylene glycol after stage 4 to 400 ppm
+  water, and delivered dense phase at 30 degC (the registry grade
+  carbon-dioxide/dense-153bara-99.95).
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the absorber is a
+  mixer, a conversion step (the lumped oxidative degradation MEA + 1.5 O2 -> NH3 + 2 HCOOH) and
+  a component split; the stripper, reclaimer, knock-out and dryer are component splits; three
+  design specifications set the MEA make-up (rich loading 0.48), the condensate bleed (30 wt%
+  MEA in the lean solvent) and the NaOH dose, with one tear (the lean solvent). The duties come
+  from a balance script (energy closure 0.04 % without the pumps' work). Per kg of CO2: 1.6 g
+  MEA, 1.006 kWh (3.62 MJ) LP steam, 0.137 kWh electricity (blower 0.037, compressor 0.088,
+  pumps 0.012), 1.56 kWh to cooling water, 0.29 g NH3 to air, 4.4 g reclaimer waste, 0.21 kg
+  condensates. See DESIGN.md for every assumption.
 families: [carbon-capture]
-keywords: [CO2 capture, CO2 conditioning, CO2 compression, dehydration, triethylene glycol, high-purity CO2, ammonia, CCUS]
-facets: {feedstock_basis: [fossil], product_classes: [industrial-gases], unit_operations: [compression, absorption], region: US}
+keywords: [CO2 capture, carbon capture, post-combustion capture, monoethanolamine, MEA, amine scrubbing, absorber, stripper, reboiler duty, reclaimer, amine degradation, ammonia emission, NGCC, natural-gas combined cycle, CO2 compression, TEG dehydration, CCS, CCUS, CO2 Technology Centre Mongstad, high-purity CO2, ammonia plant]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [industrial-gases]
+  unit_operations: [absorption, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The solvent's design point is a
+# pilot's measured campaign; the column splits, temperatures and efficiencies are assumed
+# (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate:
+    0 errors, 0 warnings; 4 blocks and 20 steps). cheme process propagate solves the loop (tear
+    S22, converged in 3 Broyden iterations) with three design specifications: the MEA make-up
+    for TCM's rich loading 0.48 mol/mol, the condensate bleed for 30 wt% MEA in the lean solvent
+    and the reclaimer's NaOH per t of CO2. The split fractions of the absorber, stripper,
+    reclaimer, knock-out and dryer and the degradation conversion are derived from the sourced
+    design point by scripts/balance.py --design; the degradation heat (0.42 MW) is core's
+    conversion-step duty; the script gives every other duty (reboiler from TCM's measured 3.62
+    GJ/t; CO2 compression on CoolProp's Span-Wagner CO2). Preliminary gate-to-gate LCI: MEA
+    linked to ethanolamines-1, NaOH to chlor-alkali-1, TEG to ethylene-glycol-1, LP steam as
+    heat, electricity, cooling water and the condensates through the shared entries; the
+    reclaimer waste is a gap; the flue gas enters free (the power plant's emission). Not
+    reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:CO2-raw", note: "wet CO2 stripper (regenerator) vent of a natural-gas ammonia plant, 97.09 mol% CO2, 0.16 MPa; zero burden from the source plant (system-model section 2, step 4); fossil carbon"}
-    - {chemical: triethylene-glycol, role: feedstock, inventory_key: "input:TEG", note: "make-up of the TEG dryer, linked to ethylene-glycol-1 (lca/mappings.yaml)"}
-    - {chemical: water, role: feedstock, inventory_key: "resource:water", note: "cooling-tower make-up of the compressor coolers, withdrawn from nature"}
+    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:FG", note: "Flue gas of power-generation-1 (NETL Case B31A stack gas), 17.55 kg per kg of CO2 with 4.08 mol% CO2; the power plant's emission, free in the LCI (D-011)"}
+    - {chemical: ethanolamine, role: feedstock, inventory_key: "feed:MEAF", note: "MEA make-up (ethanolamines-1, 99.7 wt%), 1.6 g per kg of CO2 (TCM 2015)"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% to the reclaimer (chlor-alkali-1), 0.070 g of solution per kg of CO2, counted by mass of the solution"}
+    - {chemical: triethylene-glycol, role: feedstock, inventory_key: "consumable:teg", note: "TEG make-up of the dryer, 1.0 g per kg of CO2 (NETL 2023's dryer, transferred), linked to ethylene-glycol-1"}
+    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:CO2-raw", note: "High-purity dataset (Tier 1): wet CO2 stripper (regenerator) vent of a natural-gas ammonia plant, 97.09 mol% CO2, 0.16 MPa; zero burden from the source plant (system-model section 2, step 4); fossil carbon"}
+    - {chemical: triethylene-glycol, role: feedstock, inventory_key: "input:TEG", note: "High-purity dataset (Tier 1): make-up of the TEG dryer, linked to ethylene-glycol-1 (lca/mappings.yaml)"}
+    - {chemical: water, role: feedstock, inventory_key: "resource:water", note: "High-purity dataset (Tier 1): cooling-tower make-up of the compressor coolers, withdrawn from nature"}
   outputs:
-    - {chemical: carbon-dioxide/dense-153bara-99.95, role: main-product, inventory_key: "product:CO2", note: "dense phase, 15.3 MPa and 30 degC, 99.95 mol% CO2 (500 ppm water), EOR pipeline quality"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:condensate", note: "water knocked out of the raw gas and removed by the dryer"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:blowdown", note: "cooling-tower blowdown (ASSUMED 4 cycles of concentration)"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O-evaporation", note: "cooling-tower evaporation"}
+    - {chemical: carbon-dioxide/dense-153bara-99.95, role: main-product, inventory_key: "product:CO2P", note: "CO2 captured from NGCC flue gas, dense phase at 15.3 MPa and 30 degC, 99.96 mol% (400 ppm(mol) water, 26 ppm(mol) NH3), 223.8 t/h"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:TGAS", note: "Depleted flue gas to the stack, 16.3 kg per kg of CO2: the 10 % of the CO2 not captured and the passing N2, O2, Ar and water stay the power plant's emissions (free); 0.29 g NH3 and 0.08 mg MEA per kg are this plant's"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:DCCW", note: "Direct-contact cooler condensate to treatment, 0.173 kg per kg of CO2"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripper condensate bleed, compressor knock-out and dryer water to treatment, 0.032 kg per kg of CO2"}
+    - {chemical: ethanolamine, role: waste, inventory_key: "product:RW", note: "Reclaimer waste to hazardous-waste incineration, 4.36 g per kg of CO2: degradation products (as formate) 1.62 g, MEA 0.53 g, NaOH 0.035 g, water 2.18 g; a gap in the LCI"}
+    - {chemical: carbon-dioxide/dense-153bara-99.95, role: main-product, inventory_key: "product:CO2", note: "High-purity dataset (Tier 1) co2-conditioning-ammonia-stripper-vent: dense phase, 15.3 MPa and 30 degC, 99.95 mol% CO2 (500 ppm water), EOR pipeline quality"}
+    - {chemical: wastewater, role: waste, inventory_key: "output:condensate", note: "High-purity dataset (Tier 1): water knocked out of the raw gas and removed by the dryer"}
+    - {chemical: wastewater, role: waste, inventory_key: "output:blowdown", note: "High-purity dataset (Tier 1): cooling-tower blowdown (ASSUMED 4 cycles of concentration)"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O-evaporation", note: "High-purity dataset (Tier 1): cooling-tower evaporation"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "reciprocating CO2 compressor, circulating-water pumps and cooling-tower fans"}
-basis: {capacity: "per tonne of conditioned CO2 (the dataset's basis); the source's case is 55.5 t/h"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.006 kWh (3.62 MJ) of LP steam 400 kPa(a) per kg of CO2 for the stripper reboiler (225 MW), TCM's measured specific reboiler duty"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.137 kWh per kg of CO2: flue gas blower 0.037, CO2 compressor 0.088, pumps 0.012"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.56 kWh per kg of CO2 removed by cooling water: DCC, absorber and wash, stripper condenser, lean cooler, compressor coolers"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "High-purity dataset (Tier 1): reciprocating CO2 compressor, circulating-water pumps and cooling-tower fans"}
+basis:
+  capacity: "1.666 Mt/a of CO2 (223.8 t/h in 7446 h), the whole flue gas of power-generation-1 at 90 % capture (DESIGN.md D-002, D-003)"
+  operating_hours_per_year: 7446
+  location: next to a natural-gas combined cycle with a CO2 pipeline, not chosen
 references:
-  - {title: "Hughes, S., Zoelle, A. (2023) Cost of Capturing CO2 from Industrial Sources. National Energy Technology Laboratory, DOE/NETL-2023/3907, section 5.1 (ammonia) and 5.3 (ethanol)", url: "https://www.osti.gov/servlets/purl/2007619"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 3, Chapter 3 Chemical Industry Emissions, section 3.2 (ammonia: CO2 regenerator, CO2 recovered for downstream use, Boxes 3.1 to 3.3)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 5 Carbon Dioxide Transport, Injection and Geological Storage, section 5.3 (capture boundary)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_5_Ch5_CCS.pdf"}
-  - {title: "McCollum, D.L., Ogden, J.M. (2006) Techno-economic models for carbon dioxide compression, transport, and storage. Institute of Transportation Studies, University of California, Davis, UCD-ITS-RR-06-14 (benchmark note and uncertainty spread only: our evaluation of its compression model)", url: "https://itspubs.ucdavis.edu/publication_detail.php?id=1047"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/carbon-capture-1, access: public}
+  - {title: "Schmitt, T. et al. (2022) Cost and Performance Baseline for Fossil Energy Plants Volume 1: Bituminous Coal and Natural Gas to Electricity, Revision 4a. NETL, DOE/NETL-2023/4320, Case B31A, Exhibit 5-8 stream 4 (the flue gas, as power-generation-1)", url: "https://netl.doe.gov/projects/files/CostAndPerformanceBaselineForFossilEnergyPlantsVolume1BituminousCoalAndNaturalGasToElectricity_101422.pdf"}
+  - {title: "Faramarzi, L. et al. (2017) Results from MEA testing at the CO2 Technology Centre Mongstad: Verification of baseline results in 2015. Energy Procedia 114, 1128-1145 (CC BY-NC-ND 4.0; numbers used as facts): Tables 5, 7, 10, 11, 12", doi: 10.1016/j.egypro.2017.03.1271}
+  - {title: "Morken, A.K. et al. (2017) Degradation and emission results of amine plant operations from MEA testing at the CO2 Technology Centre Mongstad. Energy Procedia 114, 1245-1262 (CC BY-NC-ND 4.0): sections 4.1 to 4.5, Table 8", doi: 10.1016/j.egypro.2017.03.1379}
+  - {title: "Flø, N.E. et al. (2017) Results from MEA degradation and reclaiming processes at the CO2 Technology Centre Mongstad. Energy Procedia 114, 1307-1324 (CC BY-NC-ND 4.0): sections 1.2, 2, 4.3, 4.4, 5, Tables 1, 4", doi: 10.1016/j.egypro.2017.03.1899}
+  - {title: "Gjernes, E. et al. (2017) Results from 30 wt% MEA performance testing at the CO2 Technology Centre Mongstad. Energy Procedia 114, 1146-1157 (CC BY-NC-ND 4.0): Tables 1, 4 to 7", doi: 10.1016/j.egypro.2017.03.1276}
+  - {title: "NETL (2013) Cost and Performance Baseline for Fossil Energy Plants Volume 1: Bituminous Coal and Natural Gas to Electricity, Revision 2a, DOE/NETL-2010/1397, Case 14 (NGCC with Econamine FG Plus): six-stage CO2 compressor to 15.3 MPa, reboiler steam, consumables (benchmark only)", url: "https://www.netl.doe.gov/sites/default/files/netl-file/BitBase_FinRep_Rev2.pdf"}
+  - {title: "DECARBit / CESAR (2011) European best practice guidelines for assessment of CO2 capture technologies (EBTF), deliverable D 1.4.3: NGCC with 30 wt% MEA reference case, section 5.3 (benchmark only)", url: "https://www.sintef.no/globalassets/project/decarbit/d-1-4-3_euro_bp_guid_for_ass_co2_cap_tech_280211.pdf"}
+  - {title: "IPCC (2005) Special Report on Carbon Dioxide Capture and Storage, Chapter 3 Capture of CO2, sections 3.3.2.1 to 3.3.2.3 (solvent and chemical consumption, regeneration heat, NGCC capture electricity; benchmark only)", url: "https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_chapter3-1.pdf"}
+  - {title: "Hughes, S., Zoelle, A. (2023) Cost of Capturing CO2 from Industrial Sources. National Energy Technology Laboratory, DOE/NETL-2023/3907, section 5.1 (ammonia) and 5.3 (ethanol): the high-purity dataset and the TEG make-up of this design", url: "https://www.osti.gov/servlets/purl/2007619"}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 3, Chapter 3 Chemical Industry Emissions, section 3.2 (ammonia: CO2 regenerator, CO2 recovered for downstream use, Boxes 3.1 to 3.3); high-purity dataset", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 5 Carbon Dioxide Transport, Injection and Geological Storage, section 5.3 (capture boundary); high-purity dataset", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_5_Ch5_CCS.pdf"}
+  - {title: "McCollum, D.L., Ogden, J.M. (2006) Techno-economic models for carbon dioxide compression, transport, and storage. Institute of Transportation Studies, University of California, Davis, UCD-ITS-RR-06-14 (benchmark note and uncertainty spread of the high-purity dataset only)", url: "https://itspubs.ucdavis.edu/publication_detail.php?id=1047"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT); Bell, I.H. et al.: CoolProp 8.0.0 (MIT), Span-Wagner equation of state of CO2: formation enthalpies, heat capacities, vapour pressures (IAPWS-95), CO2 enthalpies and entropies; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/carbon-capture-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
