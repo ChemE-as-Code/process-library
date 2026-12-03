@@ -228,6 +228,11 @@ FIXTURE_STUB = {
     ("market for nitrogen, liquid", "nitrogen, liquid", "kilogram", "RER"): (0.2, 1),
     ("market for steel, low-alloyed, hot rolled", "steel, low-alloyed, hot rolled", "kilogram", "GLO"): (2.0, 1),
     ("treatment of wastewater, average, wastewater treatment", "wastewater, average", "cubic meter", "RoW"): (0.5, -1),
+    # the Tier 2 chiller's R-134a make-up and compressor oil, the instrument air's desiccant and its landfill
+    ("market for refrigerant R134a", "refrigerant R134a", "kilogram", "GLO"): (10.0, 1),
+    ("market for lubricating oil", "lubricating oil", "kilogram", "RER"): (1.0, 1),
+    ("market for zeolite, powder", "zeolite, powder", "kilogram", "GLO"): (1.0, 1),
+    ("market for inert waste, for final disposal", "inert waste, for final disposal", "kilogram", "RoW"): (0.01, -1),
 }
 
 
@@ -417,6 +422,11 @@ UTILITY_STUB = {
     ("market for water, deionised", "water, deionised", "kilogram", "RoW"): (0.001, 1),
     ("market for natural gas, high pressure", "natural gas, high pressure", "cubic meter", "DE"): (0.3, 1),
     ("treatment of wastewater, average, wastewater treatment", "wastewater, average", "cubic meter", "RoW"): (0.5, -1),
+    # the Tier 2 chiller's R-134a make-up and compressor oil, the instrument air's desiccant and its landfill
+    ("market for refrigerant R134a", "refrigerant R134a", "kilogram", "GLO"): (10.0, 1),
+    ("market for lubricating oil", "lubricating oil", "kilogram", "RER"): (1.0, 1),
+    ("market for zeolite, powder", "zeolite, powder", "kilogram", "GLO"): (1.0, 1),
+    ("market for inert waste, for final disposal", "inert waste, for final disposal", "kilogram", "RoW"): (0.01, -1),
 }
 
 
