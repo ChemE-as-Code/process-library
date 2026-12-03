@@ -45,7 +45,7 @@ flows:
     source: "flowsheet stream S03, 0.7528 kg/kg of 98.5 wt% acid (0.7415 kg H2SO4), the saturator's and the vent scrubber's (D-003, D-007)"
   - key: feed:PWF
     missing: "linked in the Atlas LCI by the shared mapping of process water; connect to: demineralised or decarbonised water at the plant, per kg"
-    source: "flowsheet stream S24, 0.058 kg/kg, the centrifuge wash (D-006)"
+    source: "flowsheet stream S24, 0.058 kg/kg, the centrifuge wash (D-006). Not counted: the make-up water the venturi scrubber's humidification of the exhaust would need, about 24 kg/t more, which the flowsheet does not model (L-3, D-007)"
   - {key: feed:AIR, free: true, source: "ambient air through the fluid-bed dryer and cooler, stream S29: a resource taken from nature without burden; its nitrogen and oxygen leave unchanged in S32"}
   - {key: feed:LEAK, free: true, source: "air leaking into the vacuum system, stream S12, returned unchanged in S22"}
   # --- utilities
@@ -62,7 +62,7 @@ flows:
   - key: product:WW
     treatment: {kind: waste, route: "the surplus process condensate (clean water with about 0.25 g/kg ammonia) to the site's water treatment; reuse as make-up water is the alternative (D-007)"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with a small nitrogen load, per kg (processes/utility-wwtp)"
-    source: "flowsheet stream S20, 0.0459 kg/kg (D-007)"
+    source: "flowsheet stream S20, 0.0459 kg/kg (D-007). The venturi scrubber's humidification of the exhaust (about 70 kg/t) is not modelled (L-3): counted, this surplus would vanish and the plant would import about 24 kg/t of make-up water instead"
   # --- emissions: the cleaned dryer exhaust and vacuum vent, counted by their components
   - {key: product:EXH, emission: true, source: "fluid-bed dryer exhaust after the venturi scrubber, stream S32 (D-006)"}
   - {key: product:VENT, emission: true, source: "vacuum vent after the acid scrubber, stream S22 (D-007)"}

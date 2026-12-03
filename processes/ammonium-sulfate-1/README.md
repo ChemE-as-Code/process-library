@@ -28,7 +28,7 @@ by-product routes; the direct route is the smaller share (DESIGN.md D-001).
 | section | what | source |
 |---|---|---|
 | Ammonia | refrigerated liquid from ammonia-1, vaporised on the crystallizer vapour, 0.1 % excess | ASSUMED excess |
-| Saturator-crystallizer CR-101 | ammonia and acid react in the circulation line at 343 K; the flash at 25.3 kPa(a) evaporates 0.84 t of water per t; no steam | UNIDO chapter VIII (Oslo units, flash at 55 to 58 cm Hg vacuum); heat of reaction 275.1 kJ/mol (CRC) |
+| Saturator-crystallizer CR-101 | ammonia and acid react in the circulation line at 343 K; the flash at 25.3 kPa(a) evaporates 0.84 t of water per t; no steam | UNIDO chapter VIII (Oslo units, flash at 55 to 58 cm Hg; read as vacuum, 24 to 28 kPa(a), our reading); heat of reaction 275.1 kJ/mol (CRC) |
 | Crystallizer model | core's, the liquor saturated at 0.938 kg/kg water; slurry 35 wt% crystals | UNIDO Table 1 solubility |
 | Centrifuge CF-301 | 2 wt% liquid in the cake, water wash 0.05 kg/kg | AP-42: 1 to 2.5 % moisture |
 | Fluid-bed dryer DR-401 | LP steam 53 kWh/t, cooling zone, 59 400 Nm3/h of air | AP-42: fluid beds are steam heated; efficiency ASSUMED |
