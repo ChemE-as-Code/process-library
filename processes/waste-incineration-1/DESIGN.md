@@ -358,10 +358,10 @@ declared exclusions and cut-offs; `cheme assess lca --balance`.
 - **L-1** No fuel given by its ultimate analysis and heating value: core has no property data
   for a lumped solid (no formation enthalpy, no heat capacity) and formulas take integer atom
   counts only, so the waste is C10000H9462O3676N193S30Cl49F4 and the furnace's heat comes from
-  the LHV in scripts/balance.py, not from a conversion duty. Opened core issue (see the PR).
+  the LHV in scripts/balance.py, not from a conversion duty. Opened ChemE-as-Code/core#413.
 - **L-2** No water-steam cycle model: the boiler's water side, the turbine, the condenser and
   the feed pump are pass-through steps whose flows, temperatures and duties come from the
-  script on IAPWS-95 (as power-generation-1's L-2). Opened with L-1's issue.
+  script on IAPWS-95 (as power-generation-1's L-2). Opened ChemE-as-Code/core#414.
 - **L-3** A design specification cannot vary a reaction conversion or a component separator's
   share, nor target a concentration at a reference state (mg/Nm3 dry at 11 % O2): the
   conversions and splits that set the emissions and residues are iterated in the script and
