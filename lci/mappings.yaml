@@ -551,6 +551,14 @@ cutoff_exclusions:
       Spent sulfuric acid (chlor-alkali-1, about 75 wt-% from chlorine drying) sent off site for
       re-use or reconcentration. Cut-off at the point of recycling: it leaves burden-free, the
       user or reconcentrator carries the treatment, and no avoided-acid credit is given.
+  acid-gas-to-sulfur-recovery:
+    decision: >-
+      H2S in refinery or gas-plant acid gas sent to a Claus sulfur recovery unit (hydrotreating-1
+      output:hydrogen-sulfide, hydrocracking-1 output:H2S). Cut-off at the point of material
+      recovery (docs/system-model.md section 3): the acid gas leaves the treater burden-free, the
+      sulfur recovery unit carries the recovery (sulfur-recovery-1 takes it as a free input and
+      gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
+      avoided-sulfur credit is given.
 
 # The substitution variant (--system-model substitution): a separate database,
 # cheme-as-code-atlas-<version>-substitution, never mixed into the default build. It adds the
@@ -571,6 +579,9 @@ substitution:
     spent-sulfuric-acid:
       proxy: spent-sulfuric-acid-credit
       source: Spent acid re-used off site, credited as avoided sulfuric acid. Substitution variant only.
+    acid-gas-to-sulfur-recovery:
+      proxy: acid-gas-sulfur-credit
+      source: Acid gas H2S sent to Claus recovery, credited as avoided sulfur. Substitution variant only.
   proxies:
     steel-scrap-credit:
       name: "steel scrap to recycling, avoided primary steel credit (Atlas screening proxy)"
@@ -596,6 +607,14 @@ substitution:
       inputs:
         - {use: sulfuric-acid, amount: -0.753537, source: "the H2SO4 mass fraction of the spent acid (chlor-alkali-1 dataset composition of product:SPENT); ASSUMED 1:1 displacement of fresh acid, reconcentration not counted (an upper bound of the credit)"}
       source: Avoided burden of the re-used acid; substitution variant only.
+    acid-gas-sulfur-credit:
+      name: "H2S in acid gas to sulfur recovery, avoided sulfur credit (Atlas screening proxy)"
+      reference_product: "hydrogen sulfide, in acid gas, for sulfur recovery"
+      unit: kilogram
+      location: GLO
+      inputs:
+        - {use: sulfur, amount: -0.926725, source: "32.06 / 34.076 kg S per kg H2S (IUPAC 2021 abridged) x 0.985, sulfur-recovery-1's recovery (REF BREF median for catalytic direct oxidation); ASSUMED 1:1 displacement of market sulfur, the recovery's own burden not counted (an upper bound of the credit)"}
+      source: Avoided burden of the recovered sulfur; substitution variant only.
 
 # Multi-functionality in the database (docs/system-model.md, "Multi-functionality"), by
 # "<process-id>" or "<process-id>/<dataset-id>". The study keeps its own choice for its own
@@ -644,6 +663,15 @@ allocation:
       The hydrocracked products, the C1-C2 gas and the unconverted-oil bleed are fuels and fuel
       blendstocks, so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are
       IPCC 2006 defaults per cut, the unsplit product's ASSUMED (jet kerosene), given in the dataset.
+  hydrotreating-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The ULSD, the wild naphtha and the hydrogen-rich off-gas to the fuel gas header are co-produced
+      fuels and fuel feedstocks, so energy content (LHV) is the physical relationship (hierarchy step
+      2). LHVs as the study gives them (lca/lca.yaml): IPCC 2006 defaults for gas/diesel oil and
+      naphtha, the off-gas's from its composition. The H2S goes to a cut-off exclusion, not a
+      co-product (hydrotreating-1 DESIGN.md D-010).
   plastic-pyrolysis-1:
     method: energy
     rule: physical-energy

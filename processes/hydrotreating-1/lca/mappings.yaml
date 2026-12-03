@@ -1,17 +1,22 @@
 # hydrotreating-1's own exchange overrides for the Atlas LCI build (ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. The gas oil feed links the Atlas producer
-# refinery-distillation-1 explicitly. The catalyst, the spent catalyst and the H2S stay reported
-# gaps: the shared vocabulary has no entry for them, and the H2S to sulfur-recovery-1 waits for the
-# cut-off rule of acid gas (burden-free residue or not).
+# refinery-distillation-1 and the make-up hydrogen hydrogen-1 explicitly. The H2S goes to sulfur
+# recovery, the cut-off exclusion acid-gas-to-sulfur-recovery of lci/mappings.yaml
+# (sulfur-recovery-1 DESIGN.md D-010, #623). The catalyst stays a reported gap: the shared
+# vocabulary has no entry for it. Keys are those of the generated dataset (lca/dataset.yaml).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:hydrogen": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1 (SMR with PSA, 99.9 mol% H2), as hydrogen-bromide-1 links it. Chosen over catalytic-reforming-1, whose reformer net gas is impure (its light hydrocarbons are counted as fuel gas, and the gas is counted as pure H2), so another grade; refinery hydrotreaters also take reformer hydrogen, often after purification"}
-  "feed:natural-gas":
+  "feed:H2": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1 (SMR with PSA, 99.9 mol% H2, 2850 kPa(a)), the make-up the flowsheet takes (S22, DESIGN.md D-006). Chosen over catalytic-reforming-1, whose reformer net gas is impure (its light hydrocarbons are counted as fuel gas, and the gas is counted as pure H2), so another grade; refinery hydrotreaters also take reformer hydrogen, often after purification"}
+  "feed:GO": {dataset: {path: processes/refinery-distillation-1/lca/datasets/crude-atmospheric-distillation.yaml, product: "product:gas-oil"}, source: "the Atlas producer refinery-distillation-1, straight-run gas oil (240 to 360 degC) of the crude unit, the grade this feed names; the flowsheet takes its feed sulfur (0.49 wt-%) from the same crude assay, so the link carries one crude"}
+  "feed:FUEL":
     use: natural-gas
     atlas: false
-    source: "Heater fuel, refinery fuel gas taken as pipeline natural gas by mass; its combustion is in the dataset's own emissions. Not hda-1's fuel gas, which shares the slug methane."
-  "feed:steam":
+    source: "Heater fuel, refinery fuel gas taken as pipeline natural gas by mass (methane in the flowsheet); its combustion is in the dataset's own emissions (S45). Not hda-1's fuel gas, which shares the slug methane."
+  "feed:STM":
     use: steam
     atlas: false
-    source: "Steam by mass, pressure not stated by the source: the shared background entry, not one Atlas producer's pressure level (as cumene-1)."
-  "feed:gas-oil": {dataset: {path: processes/refinery-distillation-1/lca/datasets/crude-atmospheric-distillation.yaml, product: "product:gas-oil"}, source: "the Atlas producer refinery-distillation-1, straight-run gas oil (240 to 360 degC) of the crude unit, the grade this feed names; the dataset takes its feed sulfur (0.49 wt-%) from the same crude assay, so the link carries one crude"}
+    source: "Stripping and ejector steam by mass at 1000 kPa(a): the shared background entry, not one Atlas producer's pressure level (as cumene-1)."
+  "product:H2S":
+    use: acid-gas-to-sulfur-recovery
+    atlas: false
+    source: "In the sour gas to amine treatment and sulfur recovery: a residue sent to material recovery, which leaves the treater burden-free under cut-off (docs/system-model.md section 3); sulfur-recovery-1 takes the acid gas as a free input and carries the recovery (its DESIGN.md D-010, #623)."
