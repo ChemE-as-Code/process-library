@@ -49,7 +49,7 @@ The sources are the EFMA/Fertilizers Europe BAT booklet No. 7 (2000) and the EU 
 
 The product has the registry slug `npk-fertilizer`; no library plant consumes it yet. Nitric acid links to `nitric-acid-1`, ammonia to `ammonia-1` and potash to `potassium-chloride-1` (`lca/mappings.yaml`). Phosphate rock, the dolomite filler and the CO2 (ammonia-1 vents its CO2, carbon-capture-1's is dense-phase pipeline CO2) are reported gaps.
 
-The co-products are the AN solution (`ammonium-nitrate/solution`, counted by the mass of the 95 wt% solution) and the lime cake (`calcium-carbonate`). They share the burden by the allocation and never link to the supply of AN or limestone (ADR 0042). They are meant for CAN production, but nothing links them yet: `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`, hand-written at Tier 1) makes its own AN solution and takes limestone. A CAN plant of a nitrophosphate complex taking these co-products is an open input.
+The co-products are the AN solution (`ammonium-nitrate/solution`, counted by the mass of the 95 wt% solution) and the lime cake (`calcium-carbonate`). They share the burden by the allocation and never link to the supply of AN or limestone (ADR 0042). They are meant for CAN production, but nothing links them yet: `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`, hand-written at Tier 1 beside its Tier 2 AN prills) makes its own AN solution and takes limestone. A CAN plant of a nitrophosphate complex taking these co-products is an open input.
 
 ## Not counted yet
 

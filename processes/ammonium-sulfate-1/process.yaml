@@ -1,39 +1,114 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of ammonium-sulfate-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the manifest-only entry (one hand-written Tier 0 dataset, a stoichiometric
+# screening with AP-42 dust) to a Tier 2 concept flowsheet (issue #613); DESIGN.md D-001 records
+# the route decision, D-010 what changed in the LCI.
 schema: cheme-as-code/process/v1
 id: ammonium-sulfate-1
-title: Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid
+title: Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid in a vacuum saturator-crystallizer (150 kt/a)
 summary: >-
-  Tier 0 screening per tonne of crystalline ammonium sulfate from a continuous saturator-crystallizer:
-  stoichiometry with US EPA dryer dust, no crystallizer heat (the heat of reaction evaporates the water,
-  rejected to cooling water by an NBS enthalpy balance), an estimated dryer steam, electricity an ASSUMED
-  analogue from solid ammonium nitrate. No flowsheet; not reviewed.
+  Continuous plant for crystalline fertiliser-grade ammonium sulfate: gaseous ammonia and 98.5 wt%
+  sulfuric acid react in a vacuum saturator-crystallizer whose heat of neutralisation evaporates
+  the water; centrifuge, fluid-bed dryer, screens, scrubbed exhaust and vent. Concept stage after
+  US EPA AP-42 and the UNIDO fertilizer manual, balance solved by core, preliminary LCI.
+description: |
+  Gaseous ammonia and 98.5 wt% sulfuric acid, 2 NH3 + H2SO4 -> (NH4)2SO4, are fed into the
+  circulation line of a vacuum saturator-crystallizer (Oslo type) at 343 K; the flash chamber at
+  25.3 kPa(a) is where the saturated liquor boils (water activity 0.81). The heat of
+  neutralisation, 275.1 kJ/mol to the crystalline salt (CRC formation enthalpies), evaporates 0.84 t
+  of water per t of product, so the crystallizer needs no steam; the vapour vaporises the ammonia
+  feed and is condensed on cooling water, and the condensate returns to the saturator and the
+  scrubbers. The crystallizer is core's model on UNIDO's solubility of ammonium sulfate (0.94 kg per
+  kg of water at 343 K); the slurry (35 wt% crystals) is centrifuged and washed with water, the
+  cake dried in a steam-heated fluid-bed dryer and cooler and screened, the fines redissolved. The
+  dryer exhaust passes a venturi scrubber (US EPA AP-42: 109 kg/t of dust uncontrolled, 0.14 kg/t
+  after a wet scrubber), whose liquor goes back to the saturator; the vacuum vent passes an acid
+  scrubber.
+
+  Most of the world's ammonium sulfate is a by-product (caprolactam, coke-oven gas, methyl
+  methacrylate, acrylonitrile); this entry is the direct route, the one whose purpose is the salt
+  and that links the library's ammonia-1 and sulfuric-acid-1 (DESIGN.md D-001). The caprolactam
+  by-product is in caprolactam-1.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): eight design
+  specifications set the acid for 150 kt/a, the ammonia excess, the vent scrubber's acid and
+  water, the venturi scrubber's water, the centrifuge wash, the surplus condensate (which holds the
+  water the energy balance evaporates) and the fluid-bed air, with one tear (the saturator feed).
+  The heat of neutralisation handed to the crystallizer is core's conversion-step duty, the
+  crystallizer's and the dryer's energy balances are core's models; the other duties come from a
+  balance script whose plant energy balance closes to 0.01 %. Per kg of product (99.88 wt%
+  (NH4)2SO4, 21.2 % N): 0.2575 kg ammonia, 0.753 kg of 98.5 wt% acid, 0.058 kg of wash water, 0.053
+  kWh of LP steam heat (dryer only), 0.028 kWh electricity, 0.46 kWh to cooling water; 0.046 kg of
+  surplus condensate; 0.14 g of dust and 0.5 mg of ammonia to air. See DESIGN.md for every
+  assumption and D-009 for the hazards (ammonia, acid, dust).
 families: [fertilizers]
-keywords: [ammonium sulfate, ammonium sulphate, neutralisation, reaction crystallization, saturator, fertilizer, ammonia, sulfuric acid]
-facets: {feedstock_basis: [fossil, mineral], product_classes: [fertilizers], unit_operations: [reaction, crystallization, centrifugation, drying], region: generic}
+keywords: [ammonium sulfate, ammonium sulphate, (NH4)2SO4, nitrogen fertiliser, sulfur fertiliser, neutralisation, saturator, vacuum crystallizer, Oslo crystallizer, reaction crystallization, centrifuge, fluid-bed dryer, venturi scrubber, ammonia, sulfuric acid, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, mineral]
+  product_classes: [fertilizers]
+  unit_operations: [reaction, crystallization, centrifugation, drying, absorption]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The heats are handbook values; the
+# temperatures, pressures, splits and the dust factors are the sources' or ASSUMED (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 18 steps within tolerance). cheme process propagate solves
+    the feeds with eight design specifications (150 kt/a; 2.002 mol ammonia per mol acid at the
+    reaction zone; 1.05 times the vent's ammonia as acid and a 10 wt% scrubbing acid; a 30 wt%
+    venturi scrubber liquor; 0.05 kg wash water per kg crystals; the evaporated water per kg of
+    product from the energy balance; the fluid-bed air from its heat balance) together with one
+    tear, a conversion step, core's crystallizer, centrifuge and dryer and five component
+    separators. The heat of neutralisation (Q01, 9.85 MW) is core's conversion-step duty and core's
+    crystallizer energy balance spends it on the evaporated water (entered by hand, DESIGN.md L-1);
+    scripts/balance.py gives the other duties on the liquid basis of materials.yaml and closes the
+    plant's energy balance to 0.01 %. No electrolyte model covers the liquor (L-2): solubility from
+    UNIDO's two points, no free acid or pH. Preliminary gate-to-gate LCI: ammonia linked to
+    ammonia-1, sulfuric acid to sulfuric-acid-1, LP steam as heat, electricity, cooling water,
+    process water and the surplus condensate through the shared entries; the dust to air is a gap
+    (no particulate identity). cheme maturity reaches no level (assumed splits); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:ammonia"}
-    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:sulfuric-acid", note: "98.5 wt% acid, counted by mass of the acid; linked to sulfuric-acid-1 (lca/mappings.yaml)"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "make-up to the centrifuge wash, closing the water balance (condensate returned, ASSUMED)"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NHF", note: "Refrigerated liquid ammonia (ammonia-1), 0.2575 kg/kg, vaporised on the crystallizer vapour; 0.1 % excess at the reaction zone, the slip recovered in the condensate and the vent scrubber"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:ACF", note: "Sulfuric acid 98.5 wt% (sulfuric-acid-1), 0.753 kg of acid per kg (0.7415 kg H2SO4), counted by mass of the acid"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PWF", note: "Process water for the centrifuge wash, 0.058 kg/kg"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Fluid-bed drying and cooling air, 4.07 kg/kg (59 400 Nm3/h), returned to atmosphere after the venturi scrubber; free in the LCI"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:LEAK", note: "Air leaking into the vacuum system, 20 kg/h, ASSUMED; free in the LCI"}
   outputs:
-    - {chemical: ammonium-sulfate, role: main-product, inventory_key: "product:ammonium-sulfate"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "the water the dryer evaporates, as vapour to air"}
+    - {chemical: ammonium-sulfate, role: main-product, inventory_key: "product:PROD", note: "Crystalline ammonium sulfate, 99.88 wt% (NH4)2SO4 (21.2 % N) and 0.12 wt% water, 18.75 t/h; no anticaking agent counted"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Surplus process condensate to the site's water treatment, 0.046 kg/kg with about 0.25 g/kg ammonia"}
+    - {chemical: air, role: emission, inventory_key: "product:EXH", note: "Cleaned fluid-bed exhaust: 0.14 g of ammonium sulfate dust and the dryer's 22 g of water vapour per kg of product"}
+    - {chemical: air, role: emission, inventory_key: "product:VENT", note: "Cleaned vacuum vent: the air in-leakage with 0.5 mg of ammonia per kg of product"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "ASSUMED analogue: solid ammonium nitrate, LVIC-AAF BREF Table 9.3 (25 to 60 kWh/t, midpoint)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "dryer only, counted as heat delivered; our estimate with an ASSUMED dryer efficiency"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:cooling-water", note: "heat of reaction rejected in the vapour condenser (kWh), from NBS enthalpies of formation"}
-basis: {capacity: "per tonne of ammonium sulfate (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.0532 kWh/kg of LP steam 700 kPa(a) (about 93 kg/t) for the fluid-bed dryer's air heater; the crystallizer takes no steam"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0279 kWh/kg: fluid-bed and scrubber fans (0.017), the saturator's circulation and other pumps and the vacuum pump, the centrifuge, screens and conveyors"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.464 kWh/kg removed by cooling water in the surface condenser: the heat of neutralisation less what vaporises the ammonia"}
+basis:
+  capacity: "150 kt/a of ammonium sulfate crystals (18.75 t/h in 8000 h, 450 t/d), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside an ammonia plant and a sulfuric acid plant, not chosen
 references:
-  - {title: "US EPA (1993, reformatted 1995) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I, section 8.4 Ammonium Sulfate", url: "https://gaftp.epa.gov/ap42/ch08/s04/final/c08s04_1995.pdf"}
-  - {title: "Pacific Environmental Services for US EPA (1996) Background report, AP-42 section 6.18 (now 8.4), Ammonium Sulfate", url: "https://epa.gov/sites/production/files/2020-09/documents/final_background_document_for_ammonium_sulfate_section_8.4.pdf"}
-  - {title: "UNIDO, fertilizer manual chapter VIII, Ammonium Salts, Nitric Acid, and Nitrates (UNIDO Open Archive document 19836, undated, literature to 1992)", url: "https://downloads.unido.org/ot/48/19/4819811/15001-20000_19836.pdf"}
-  - {title: "GEA Messo PT (2010) Ammonium Sulfate, Fertilizer Industry, brochure 03/2010 (manufacturer literature)", url: "https://www.gea.com/assets/170152"}
-  - {title: "Wagman, D.D. et al. (1982) The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2, Table 14:S p. 2-58 and Table 18:N pp. 2-64 and 2-71", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"}
-  - {title: "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007, Table 9.3 (electricity analogue only)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"}
+  - {title: "US EPA (1993, reformatted 1995) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I, section 8.4 Ammonium Sulfate: routes, process description, dryer types, Table 8.4-1 emission factors", url: "https://gaftp.epa.gov/ap42/ch08/s04/final/c08s04_1995.pdf"}
+  - {title: "Pacific Environmental Services for US EPA (1996) Background report, AP-42 section 6.18 (now 8.4), Ammonium Sulfate: the source tests behind the emission factors", url: "https://epa.gov/sites/production/files/2020-09/documents/final_background_document_for_ammonium_sulfate_section_8.4.pdf"}
+  - {title: "UNIDO, fertilizer manual chapter VIII, Ammonium Salts, Nitric Acid, and Nitrates (UNIDO Open Archive document 19836, undated, literature to 1992): properties of ammonium sulfate, saturator-crystallizers, specifications", url: "https://downloads.unido.org/ot/48/19/4819811/15001-20000_19836.pdf"}
+  - {title: "GEA Messo PT (2010) Ammonium Sulfate, Fertilizer Industry, brochure 03/2010 (manufacturer literature; as the Tier 0 entry read it)", url: "https://www.gea.com/assets/170152"}
+  - {title: "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007: no ammonium sulfate chapter; Table 9.3 (solid AN energy, an analogue only)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"}
   - {title: "US EPA (1980) Standards of Performance for New Stationary Sources; Ammonium Sulfate Manufacture, 45 Fed. Reg. 74846 (40 CFR 60 subpart PP)", url: "https://19january2021snapshot.epa.gov/sites/static/files/2015-07/documents/45fedreg74851.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/ammonium-sulfate-1, access: public}
+  - {title: "Wagman, D.D. et al. (1982) The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2 (as the Tier 0 entry read them: a cross-check of the heat of reaction)", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): CRC formation enthalpies, heat capacities, heats of vaporization, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ammonium-sulfate-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
