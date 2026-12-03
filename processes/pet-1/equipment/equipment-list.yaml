@@ -1,0 +1,41 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives (per hour of the 400 kt/a design case, 50 t/h of chips).
+# Volumes, design pressures, temperatures and materials are not set yet (basic engineering); the
+# melt section is usually stainless steel with HTM jackets, as the open literature reports, to be
+# confirmed. All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: M-101, type: Vessel, service: "Paste mixer: PTA and isophthalic acid powders with fresh and recovered glycol, agitated",
+     notes: "61.5 t/h of paste at 1.15 mol glycol per mol of diacids (D-004); 150 kW agitator (P1, ASSUMED)."}
+  - {tag: R-101, type: Reactor, service: "First esterifier, stirred tank with HTM coils and jacket, its vapour to C-101",
+     notes: "US 4 609 721 A: 245-255 degC, 2-4 atm, to at least 95 % esterified; lumped with R-102 in the flowsheet (R101); residence time of the esterification about 5 h (MIDDEN), not sized (D-004)."}
+  - {tag: R-102, type: Reactor, service: "Second esterifier, stirred tank with HTM heating, its vapour to C-101",
+     notes: "538 K, 110 kPa(a) at the outlet (US 4 609 721 A: 260-275 degC, about 1 atm); with R-101 9.13 MW of heating on the liquid basis (Q1) and 4.20 MW of evaporation (Q2) (D-008)."}
+  - {tag: C-101, type: Column, service: "Process column: rectifier on the esterifiers' vapour, water and acetaldehyde overhead, glycol back to the paste",
+     notes: "9.38 t/h of vapour; condenser 6.71 MW on cooling water (Q3); no reboiler, the esterifiers boil it up; stages and reflux not designed (D-006, L-1)."}
+  - {tag: T-103, type: Tank, service: "Recovered glycol tank (column bottoms and spray condensate) to the paste mixer", notes: "2.03 t/h (D-006)"}
+  - {tag: R-201, type: Reactor, service: "First prepolymeriser, stirred, HTM-heated, under vacuum",
+     notes: "US 4 609 721 A: 270-280 degC at not more than 40 mmHg; lumped with R-202 in the flowsheet (R102) (D-004)."}
+  - {tag: R-202, type: Reactor, service: "Second prepolymeriser, under vacuum",
+     notes: "548 K, 2.0 kPa(a) at the outlet (US 4 609 721 A: 12-15 mmHg, IV 0.25-0.28); with R-201 0.33 MW heating (Q4) and 0.46 MW evaporation (Q5) (D-004, D-008)."}
+  - {tag: R-203, type: Reactor, service: "Finisher: horizontal disc-ring reactor, HTM-jacketed, high vacuum",
+     notes: "557 K, 0.20 kPa(a) (US 4 609 721 A: 283-285 degC, 1-3 mmHg); melt to IV about 0.60 dl/g; 0.26 MW heating (Q6) and 0.09 MW evaporation (Q7); drive in P2 (D-004, D-008)."}
+  - {tag: P-204, type: Pump, service: "Finisher discharge melt pump (gear pump) with the melt filter to the pelletiser", notes: "50.1 t/h; with the prepolymer pump and the reactor drives 0.80 MW (P2, ASSUMED 15 MPa across the melt pumps) (D-008)."}
+  - {tag: E-201, type: HeatExchanger, service: "Glycol spray condensers of the prepolymerisers and the finisher with their hot wells and spray glycol coolers",
+     notes: "2.09 t/h of vapour; 0.80 MW to cooling water (Q9); spray glycol at about 313 K (D-006)."}
+  - {tag: J-201, type: Ejector, service: "Glycol vapour ejectors of the finisher and the prepolymerisers, with after-condensers",
+     notes: "Motive glycol vapour 3 kg per kg of suction vapour (ASSUMED), raised on HTM (Q8, 0.38 MW); after-condensers 0.59 MW (Q10) (D-006)."}
+  - {tag: P-205, type: Pump, service: "Liquid-ring vacuum pumps (last stage) and spray glycol pumps", notes: "0.25 MW (P3, ASSUMED) (D-008)."}
+  - {tag: X-301, type: Pelletizer, service: "Underwater strand pelletiser with the cutter water loop, its cooler and a centrifugal chip dryer",
+     notes: "50 t/h of chips at 333 K; 5.22 MW to cooling water (Q11); 0.35 MW drives (P4, ASSUMED) (D-006)."}
+  - {tag: D-301, type: Vessel, service: "Pre-crystalliser (fluid bed, hot nitrogen at about 458 K)", notes: "MIDDEN: 185 degC, about 1 h (D-006)."}
+  - {tag: D-302, type: Vessel, service: "Crystalliser (hot nitrogen, chips to 483 K)",
+     notes: "MIDDEN: 210-220 degC, about 1 h; with D-301 2.71 MW of MP steam to the nitrogen heaters (Q12); blowers in P5 (D-006, D-008)."}
+  - {tag: R-301, type: Reactor, service: "SSP reactor: vertical moving bed with counter-current nitrogen",
+     notes: "483 K, about 15 h (MIDDEN: 205-215 degC); POL BREF Table 10.2: 20-400 t/d per reactor, so about 1200 t/d is three or more reactors or one of the largest; IV 0.60 to about 0.80 dl/g (D-006)."}
+  - {tag: R-302, type: Reactor, service: "SSP loop gas cleaning: filter, Pt/Pd catalytic oxidiser with air dosing, cooler and molecular-sieve dryer",
+     notes: "POL BREF section 10.2.3.1 (filtration, catalytic oxidation, drying); oxidation heat and make-up gases 0.25 MW to cooling water (Q14) (D-006)."}
+  - {tag: E-301, type: HeatExchanger, service: "Chip cooler (fluid bed or plate cooler) to the silos", notes: "2.89 MW to cooling water (Q13) (D-006)."}
+  - {tag: H-401, type: Furnace, service: "Heat-transfer-medium heater (natural gas) with the HTM circulation and its pumps",
+     notes: "14.8 MW absorbed by the users (Q1, Q2, Q4 to Q8); heater efficiency and the HTM system's heat losses not modelled (the background heat activity holds the combustion) (D-008, D-010)."}

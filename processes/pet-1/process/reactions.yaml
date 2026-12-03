@@ -1,0 +1,109 @@
+# Reactions of pet-1 (DESIGN.md D-004, D-005, D-007). Schema cheme/reactions/v1 (`cheme schema
+# process-reactions`). Model basis: conversion specifications, not kinetics (L-1).
+#
+# The polymer is written per structural unit (materials.yaml): a chain of n units carries one
+# glycol at its hydroxyl ends (EGE), so the number-average degree of polymerisation is the units
+# over EGE. Esterification makes units and water; polycondensation (transesterification of two
+# hydroxyethyl ends) releases a glycol from the ends and so raises the degree of polymerisation;
+# esterification of a remaining acid end with a hydroxyethyl end (ESE) joins chains and releases
+# water. Side reactions: diethylene glycol from two glycols built into the chain (DEG1) and
+# acetaldehyde from the glycol (AAE, in the esterifiers) or from the chain ends (AAP, in the melt).
+# Each conversion is the fraction of its key component's inlet flow, all applied at once (core's
+# conversion step); every reactor step states its own conversions in flowsheet.yaml (D-005), the
+# values below are those of the step named in each source.
+#
+# Heats of reaction on the condensed basis the steps work on, at 298.15 K, negative =
+# exothermic, kJ/kmol of extent. No open value of the esterification heat of terephthalic acid
+# with ethylene glycol was read; each ester bond is taken as the liquid-phase esterification of
+# acetic acid with ethanol, -4.515 kJ/mol from chemicals 1.5.2's formation enthalpies (acetic
+# acid(l) -483.58 ATcT, ethanol(l) -277.03, ethyl acetate(l) -479.3 CRC, water(l) -285.825
+# ATcT), ASSUMED as an analogue; the dissolution of solid terephthalic acid in the melt is not
+# counted (L-3). Ethylene glycol(l) -460.0, diethylene glycol(l) -628.5, acetaldehyde(l) -192.2
+# kJ/mol (chemicals 1.5.2, CRC). Transesterification (an ester for an ester, a bound glycol for a
+# free one) is taken as thermoneutral, ASSUMED. The SSP gas oxidiser R202 works on the ideal-gas
+# basis (materials.yaml ideal_gas, chemicals 1.5.2 ATCT_G formation enthalpies).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ------------------------------------------------- esterification and polycondensation (D-005)
+  - id: ES1
+    title: Direct esterification of terephthalic acid with the glycol to an ethylene terephthalate unit
+    equation: C8H6O4 + C2H6O2 -> C10H8O4 (unit) + 2 H2O
+    stoichiometry: {PTA: -1, EG: -1, PETU: 1, H2O: 2}
+    phase: liquid
+    catalyst: "self-catalysed by the acid ends (no catalyst added before the polycondensation, ASSUMED)"
+    conversion: {key: PTA, value: 0.946, provenance: assumed, source: "D-005: R101; with DEG1 97 % of the terephthalic acid esterified at the esterifiers' outlet (US 4 609 721 A: at least 95 % in the first esterifier, substantially complete after the second)"}
+    heat_of_reaction: {value: -9030, temperature: 298.15, provenance: assumed, source: "two ester bonds at the acetic acid/ethanol analogue, -4.515 kJ/mol each (header, chemicals 1.5.2)"}
+  - id: ES2
+    title: Direct esterification of isophthalic acid with the glycol to an ethylene isophthalate unit
+    equation: C8H6O4 (isophthalic) + C2H6O2 -> C10H8O4 (unit) + 2 H2O
+    stoichiometry: {IPA: -1, EG: -1, PEIU: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: IPA, value: 0.97, provenance: assumed, source: "D-005: R101, as terephthalic acid"}
+    heat_of_reaction: {value: -9030, temperature: 298.15, provenance: assumed, source: "as ES1 (header)"}
+  - id: DEG1
+    title: Diethylene glycol formed from two glycols and built into the chain
+    equation: C8H6O4 + 2 C2H6O2 -> C12H12O5 (unit) + 3 H2O
+    stoichiometry: {PTA: -1, EG: -2, DEGU: 1, H2O: 3}
+    phase: liquid
+    conversion: {key: PTA, value: 0.024, provenance: assumed, source: "D-005: R101; about 1.3 wt% diethylene glycol in the resin, ASSUMED (no open figure read; the POL BREF names DEG among the raw materials of food-packaging PET)"}
+    heat_of_reaction: {value: -3355, temperature: 298.15, provenance: assumed, source: "2 EG(l) -> DEG(l) + H2O(l) +5.675 kJ/mol (chemicals 1.5.2, CRC/ATcT) plus two ester bonds as ES1 (header)"}
+  - id: END
+    title: Glycol bound as hydroxyethyl ester chain ends (oligomer chains form)
+    equation: C2H6O2 -> C2H6O2 (chain end)
+    stoichiometry: {EG: -1, EGE: 1}
+    phase: liquid
+    conversion: {key: EG, value: 0.110, provenance: assumed, source: "D-005: R101; the glycol left bound at the oligomer's hydroxyl ends, a number-average degree of polymerisation of about 7.7 (ASSUMED; US 4 609 721 A: oligomers up to about 6 units after the first esterifier)"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "a pseudo-reaction of the bookkeeping: the glycol bound by an ester bond counted in ES1 (header)"}
+  - id: ESE
+    title: Esterification of a remaining acid end with a hydroxyethyl end
+    equation: C8H6O4 + C2H6O2 (chain end) -> C10H8O4 (unit) + 2 H2O
+    stoichiometry: {PTA: -1, EGE: -1, PETU: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: PTA, value: 0.80, provenance: assumed, source: "D-005: R102, the acid ends left after the esterifiers"}
+    heat_of_reaction: {value: -9030, temperature: 298.15, provenance: assumed, source: "as ES1 (header)"}
+  - id: ESI
+    title: Esterification of a remaining isophthalic acid end with a hydroxyethyl end
+    equation: C8H6O4 (isophthalic) + C2H6O2 (chain end) -> C10H8O4 (unit) + 2 H2O
+    stoichiometry: {IPA: -1, EGE: -1, PEIU: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: IPA, value: 0.80, provenance: assumed, source: "D-005: R102, as ESE"}
+    heat_of_reaction: {value: -9030, temperature: 298.15, provenance: assumed, source: "as ES1 (header)"}
+  - id: PC
+    title: Polycondensation (transesterification of two hydroxyethyl ends, the glycol released)
+    equation: C2H6O2 (chain end) -> C2H6O2
+    stoichiometry: {EGE: -1, EG: 1}
+    phase: liquid
+    catalyst: "antimony (antimony triacetate or trioxide dissolved in glycol), about 250 ppm Sb in the resin, ASSUMED (D-004)"
+    conversion: {key: EGE, value: 0.5475, provenance: assumed, source: "D-005: R102, from a degree of polymerisation of about 7.7 to 30"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "thermoneutral transesterification, ASSUMED (header)"}
+  - id: AAE
+    title: Acetaldehyde from the glycol in the esterifiers
+    equation: C2H6O2 -> C2H4O + H2O
+    stoichiometry: {EG: -1, AA: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: EG, value: 0.000951, provenance: assumed, source: "D-007: R101; about 0.25 kg acetaldehyde per t of resin formed in the esterifiers, ASSUMED (no open figure read), which leaves with the column water"}
+    heat_of_reaction: {value: -18025, temperature: 298.15, provenance: calculated, source: "acetaldehyde(l) + water(l) - ethylene glycol(l), chemicals 1.5.2 (CRC, ATcT)"}
+  - id: AAP
+    title: Acetaldehyde from the hydroxyethyl chain ends in the melt (thermal degradation)
+    equation: C2H6O2 (chain end) -> C2H4O + H2O
+    stoichiometry: {EGE: -1, AA: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: EGE, value: 0.001037, provenance: assumed, source: "D-007: R102; about 0.03 kg acetaldehyde per t of resin, ASSUMED"}
+    heat_of_reaction: {value: -18025, temperature: 298.15, provenance: calculated, source: "as AAE, on the chain-end glycol"}
+  # ------------------------------------------------- SSP nitrogen loop gas cleaning (D-006)
+  - id: OX1
+    title: Catalytic oxidation of glycol vapour in the SSP gas
+    equation: C2H6O2 + 2.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {EG: -1, O2: -2.5, CO2: 2, H2O: 3}
+    phase: vapor
+    catalyst: "Pt/Pd oxidation catalyst of the gas cleaning (POL BREF section 10.2.3.1: catalytic oxidation, drying)"
+    conversion: {key: EG, value: 0.999, provenance: assumed, source: "D-006: R202, ASSUMED"}
+    heat_of_reaction: {value: -1122994, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2 -393.474, water -241.822, ethylene glycol -389.42 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: OX2
+    title: Catalytic oxidation of acetaldehyde in the SSP gas
+    equation: C2H4O + 2.5 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {AA: -1, O2: -2.5, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: AA, value: 0.999, provenance: assumed, source: "D-006: R202, ASSUMED"}
+    heat_of_reaction: {value: -1105222, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, acetaldehyde -165.37 kJ/mol (chemicals 1.5.2, ATCT_G)"}
