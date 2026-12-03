@@ -3,7 +3,7 @@ schema: cheme/plant/v1
 name: "Plastic waste pyrolysis to raw pyrolysis oil"
 # The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
 requires: cheme-as-code>=1.13
-description: ""
+description: "Continuous thermal pyrolysis of sorted mixed polyolefin packaging waste: shredder, flue-gas-heated dryer, melt extruder with a degassing zone, indirectly gas-fired rotary kiln at 748 K, char screw, hot condenser with wax reflux, oil condenser, caustic scrubber, a third of the gas burnt in the kiln furnace with air preheat, the rest exported; 5 t/h of bales, concept stage (issue ChemE-as-Code/process-library#647)"
 units: SI
 stage: concept
 stages:
@@ -19,7 +19,9 @@ stages:
 # project: {number: "24-017", client: "", site: "", revision: A}
 # P&ID sheets, DEXPI 2.0.1 XML. Empty: every pid/*.xml. A sheet not drawn yet is
 # `status: planned` (no file needed); `cheme sheet new P-01` starts it.
-sheets: []
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
 #  - {id: P-01, file: pid/P-01.xml, title: Feed and reaction, status: planned}
 # The block and process flow diagrams are generated from process/flowsheet.yaml by
 # `cheme process build` (skill `process-design`); declare them by kind:
