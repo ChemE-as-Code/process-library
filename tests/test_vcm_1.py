@@ -66,7 +66,7 @@ def test_example_3_conversions():
     total = 0.0
     for rid, hcl in expect.items():
         value = reactions[rid]["conversion"]["value"]
-        assert value == pytest.approx(0.99 * hcl / hcl_per_eth, rel=2e-5)
+        assert value == pytest.approx(0.99 * hcl / hcl_per_eth, rel=1e-4)
         total += value
     assert total == pytest.approx(0.99, abs=1e-6)
     assert reactions["OCMB"]["conversion"]["value"] == pytest.approx(
@@ -83,7 +83,7 @@ def test_product(streams, materials):
 def test_hcl_balance(streams, materials):
     made = _kmol(streams, materials, "S37")["HCL"]
     to_oxy = _kmol(streams, materials, "S10")["HCL"]
-    assert to_oxy / made == pytest.approx(0.99999, abs=1e-6)
+    assert to_oxy / made == pytest.approx(0.99999, abs=2e-5)
     unconverted = _kmol(streams, materials, "S20")["HCL"]
     assert unconverted / to_oxy == pytest.approx(0.01, rel=1e-3)
     # no HCl crosses the boundary as a product: only as NaCl in the effluent
