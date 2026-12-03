@@ -1,33 +1,95 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of hydrogen-iodide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
 schema: cheme-as-code/process/v1
 id: hydrogen-iodide-1
-title: Anhydrous hydrogen iodide by gas-phase catalytic synthesis from hydrogen and iodine
+title: Anhydrous hydrogen iodide from hydrogen and iodine over nickel on alumina (1000 t/a, concept)
 summary: >-
-  Tier 0 screening per tonne of anhydrous HI: stoichiometry H2 + I2 -> 2 HI with the iodine
-  conversion of a continuous 100-hour patent run, unconverted feed lost by the Hischier rule,
-  electricity and heat from core's defaults. No flowsheet; not reviewed.
+  Anhydrous HI from hydrogen and iodine vapour over nickel on alumina at equilibrium (623 K),
+  iodine frozen out and recycled, the loop gas compressed and the HI condensed and distilled,
+  hydrogen recycled with a scrubbed purge. Concept stage, 0.995 kg of iodine flakes and 8.1 g of
+  hydrogen per kg of HI, preliminary gate-to-gate LCI.
+description: |
+  Iodine flakes (iodine-1) are melted at 120 C, where their 0.2 wt% water is driven off, and
+  pumped with the iodine recycled from the traps to a vaporiser, where they evaporate at 170 C
+  into hydrogen (hydrogen-1) and the recycle gas, 2.7 mol H2 per mol I2 (US 11 554 956 B2). The
+  gas is preheated against the reactor effluent and reacts over nickel on alumina in a
+  multitubular reactor at 623 K and 110 kPag: H2 + I2 <=> 2 HI, mildly exothermic and limited by
+  equilibrium (K = 72.9 from the NIST-JANAF tables), so 96.4 % of the iodine reacts per pass. The
+  shell's hot oil carries the reaction heat to the vaporiser. The unreacted iodine is frozen out
+  at 273 K in two alternating trains, melted out and recycled. The loop gas is compressed to
+  1000 kPag in two stages, the HI condensed at 238 K, and the hydrogen-rich gas (9.5 mol% HI)
+  returns to the vaporiser. The liquid HI is distilled at 1300 kPa(a): the dissolved hydrogen to
+  the recycle, the HI overhead as product, the traces of iodine in the bottoms back to the
+  vaporiser. A purge holds the hydrogen's nitrogen at 5 mol% in the loop and is scrubbed with
+  caustic soda.
+
+  cheme process propagate solves the whole material balance: the reactor as an equilibrium
+  reactor on the reaction's own constant, the traps, flash and column as component splits set
+  from sublimation and vapour pressures, one tear (the reactor feed) for every recycle and four
+  design specifications (the iodine for 1000 t/a, the hydrogen for the ratio, the purge for the
+  nitrogen, the caustic for the purge's HI). The duties are hand balances on the streams with
+  property values of the chemicals and thermo packages (scripts/balance.py). See DESIGN.md for
+  every assumption and the comparison with the Tier 0 screening this entry replaces.
 families: [inorganic-chemicals]
-keywords: [hydrogen iodide, anhydrous HI, iodine, hydrogen, gas-phase synthesis, platinum catalyst, nickel catalyst, iodine recycle]
-facets: {feedstock_basis: [mineral, fossil], product_classes: [chemicals], unit_operations: [evaporation, reaction, condensation, distillation], region: generic}
+keywords: [hydrogen iodide, anhydrous HI, iodine, hydrogen, gas-phase synthesis, chemical equilibrium, nickel catalyst, iodine recycle, freeze-out, desublimation, refrigerated condensation, distillation, hydrogen recycle, caustic scrubbing]
+facets:
+  feedstock_basis: [mineral, fossil]
+  product_classes: [chemicals]
+  unit_operations: [evaporation, reaction, condensation, compression, distillation, absorption]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The reactor's equilibrium constant is
+# sourced (NIST-JANAF), the layout and operating ranges from US 11 554 956 B2; the separators'
+# splits, the capacity and the duties' efficiencies are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams: 4 blocks and 19 steps within tolerance; the loop converged at the tear S6 with the
+    design specifications rate, ratio, purge and caustic). R-101 is an equilibrium reactor on the
+    NIST-JANAF constant (ln(Q/K) below 1e-6 in cheme process reactors); the traps, flash and
+    column are component splits whose shares follow sublimation and vapour pressures of thermo
+    0.6.1 (no phase model of core covers HI or iodine, L-2). The duties are hand balances with
+    single property values of chemicals 1.5.2 and thermo 0.6.1 (ADR 0037); R-101's 1.07 kW
+    agrees with core's reactor model. Iodine flakes 0.995 kg per kg HI (stoichiometric 0.992),
+    hydrogen 8.14 g, LP steam 0.092 kWh, MP steam 0.062 kWh, electricity 0.076 kWh. Preliminary
+    gate-to-gate LCI from the flowsheet, all burdens to the HI; iodine, hydrogen and caustic
+    linked to library producers, water, steam and wastewater to shared entries. No open
+    reference for the energy use. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: iodine, role: feedstock, inventory_key: "feed:iodine", note: "solid iodine, melted and vaporised; links to iodine-1"}
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:hydrogen", note: "dry hydrogen gas; links to hydrogen-1"}
+    - {chemical: iodine, role: feedstock, inventory_key: "feed:IOD", note: "Iodine flakes 99.8 wt% I2 (iodine-1), 0.995 kg/kg HI; 99.9 % of the iodine ends in the HI (stoichiometric 0.992 kg I2 per kg)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% from PSA (hydrogen-1), 8.14 g/kg HI; 98.2 % ends in the HI, the rest leaves with the purge"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1) to the purge scrubber, 0.97 g/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water to the purge scrubber, 4.0 g/kg"}
   outputs:
-    - {chemical: hydrogen-iodide, role: main-product, inventory_key: "product:hydrogen-iodide", note: "anhydrous HI gas, not hydriodic acid"}
-    - {chemical: hydrogen, role: emission, inventory_key: "emission:H2", note: "unconverted hydrogen, vented (ASSUMED fate)"}
-    - {chemical: iodine, role: emission, inventory_key: "emission:I2", note: "0.2 % of the iodine fed, Hischier et al. 2005 default"}
-    - {chemical: iodine, role: waste, note: "output:iodine-loss: the rest of the unconverted iodine, 19.3 kg/t, to wastewater treatment (Hischier et al. 2005 default). A dissolved load, not an iodine product, so it carries no inventory_key and is not resolved through the iodine slug; a reported gap (lca/mappings.yaml)"}
+    - {chemical: hydrogen-iodide, role: main-product, inventory_key: "product:HIP", note: "Anhydrous hydrogen iodide, liquefied at 1300 kPa(a) and 313 K, modelled 99.9999 wt% HI; not hydriodic acid (D-002)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "Caustic scrubber liquor, about 20 wt% NaI, 6.0 g/kg, to waste-water treatment; its iodide load is not characterised"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Condensate of the iodine melter's vent (the flakes' water), 2.0 g/kg"}
+    - {chemical: hydrogen, role: emission, inventory_key: "emission:H2", note: "Hydrogen of the scrubbed purge to air, 0.14 g/kg"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "core's Tier 0 default (ASSUMED, dated); the dataset's feed:heat (core's default heat from fossil fuel, 555.6 kWh/t) has no registry slug and links by its factor id heat-natural-gas"}
-basis: {capacity: "per tonne of anhydrous hydrogen iodide (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a) for the iodine melter, the trap melt-out and the column reboiler, 0.092 kWh/kg"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1300 kPa(a) for the iodine vaporiser, 0.062 kWh/kg (the reactor's hot oil covers 12 % of the vaporiser)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Loop gas compressor, refrigeration and pumps, 0.076 kWh/kg"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Coolers, the column's condenser and the refrigeration condenser, 0.208 kWh/kg removed"}
+basis:
+  capacity: "1000 t/a anhydrous HI, 125 kg/h in 8000 h (ASSUMED normalisation basis; DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic chemicals site next to an iodine producer and a hydrogen supply (not chosen)
 references:
-  - {title: "US 8 268 284 B2 (Nippoh Chemicals, priority 2008, granted 2012): System and method for producing iodine compound, Example 1 (Pt on alumina, 350 degC, continuous 100 h)", url: "https://patents.google.com/patent/US8268284B2/en"}
-  - {title: "US 11 554 956 B2 (Honeywell International, priority 2019, granted 2023): Integrated process and catalysts for manufacturing hydrogen iodide from hydrogen and iodine, description and Examples 1 and 2 (Ni on alumina)", url: "https://patents.google.com/patent/US11554956B2/en"}
-  - {title: "Hischier, R. et al. (2005) Establishing life cycle inventories of chemicals based on differing data availability. Int. J. LCA 10:59-67, section 2.3 (loss defaults, as recorded in core's tier defaults)", doi: 10.1065/lca2004.10.181.7}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/hydrogen-iodide-1, access: public}
+  - {title: "US 11 554 956 B2 (Honeywell International, priority 2019, granted 2023): Integrated process and catalysts for manufacturing hydrogen iodide from hydrogen and iodine; the layout (iodine liquefier and vaporiser, heated multitubular reactor, alternating iodine freeze-out trains, hydrogen recovery by compression and flash, HI distillation), the preferred ranges, Examples 1 and 2 (Ni on alumina, Tables 1 and 2)", url: "https://patents.google.com/patent/US11554956B2/en"}
+  - {title: "US 8 268 284 B2 (Nippoh Chemicals, priority 2008, granted 2012): System and method for producing iodine compound, Example 1 (Pt on alumina, 350 degC, continuous 100 h, iodine melted at about 120 degC)", url: "https://patents.google.com/patent/US8268284B2/en"}
+  - {title: "NIST-JANAF Thermochemical Tables (Chase 1998), HI(g), table H-005: log Kf 500-800 K (the reaction's equilibrium constant)", url: "https://janaf.nist.gov/tables/H-005.html"}
+  - {title: "Bell, C.; et al.: chemicals 1.5.2 and thermo 0.6.1 Python packages (ATcT formation enthalpies, heat capacities, heats of fusion and vaporisation, vapour and sublimation pressures of iodine and HI; single values, ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/hydrogen-iodide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

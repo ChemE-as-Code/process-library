@@ -1,0 +1,46 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Phthalimide by continuous reaction of molten phthalic anhydride with ammonia in an ejector and
+# a heated tube, issue ChemE-as-Code/process-library#161. Values marked ASSUMED are engineering
+# choices of this concept study, not client or licensor data; every decision is in DESIGN.md.
+# The capacity is a normalisation basis for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: phthalimide flakes (with the dried phthalimide recovered from the off-gas) to bagging
+  phthalimide_t_per_year: 10000          # ASSUMED (D-002): normalisation basis, no plant size read
+  product_kg_per_h: 1250
+  operating_hours_per_year: 8000         # ASSUMED (D-002), continuous
+feeds:
+  - name: Phthalic anhydride melt (phthalic-anhydride-1)
+    source_of_values: "library process phthalic-anhydride-1 (product PAN: 99.99 wt% melt at 433.15 K, 300 kPa(a)), taken as pure (D-003)"
+    composition: "phthalic anhydride 100 %"
+    conditions: {temperature_K: 433.15, pressure_kPa_a: 300}
+  - name: Liquid ammonia (ammonia-1, refrigerated)
+    source_of_values: "library process ammonia-1 (product NH3: 99.98 mol% at 240.15 K, 110 kPa(a)), taken as pure (D-003)"
+    composition: "ammonia 100 %"
+    conditions: {temperature_K: 240.15, pressure_kPa_a: 110}
+  - name: Demineralised water (cake wash)
+    source_of_values: "ASSUMED 0.10 kg per kg of anhydride, about 0.5 kg per kg of dry cake (D-006)"
+products:
+  - name: Phthalimide flakes
+    purity: "99.8 wt% phthalimide, 0.2 wt% phthalic anhydride (US 4,419,519 Example 2's melt and recovered product, D-005); colour, ash and residual moisture not modelled"
+    delivery: {temperature_K: 329.16, pressure_kPa_a: 101.325, battery_limit: product hopper T-301 (bagging outside the boundary)}
+  - name: Filtrate to wastewater treatment
+    note: "the reaction water, the wash water, the excess ammonia, the unconverted anhydride not in the product and the phthalimide the water dissolves (D-006)"
+  - name: Dryer vapour
+    note: "water vapour of the recovered cake, vented after the dryer's dust filter (D-006)"
+utilities:
+  - {name: Electric power, use: "melt and ammonia pumps, flaker, quench circulation, centrifuge, dryer (allowances, D-008)"}
+  - {name: Hot oil, supply_K: 593.15, return_K: 573.15, use: "the receiver's jacket and the feeds' last 20 K to 533 K; a natural-gas-fired heater (D-008)", note: ASSUMED}
+  - {name: Tempered oil (internal circuit), supply_K: 508.15, return_K: 528.15, use: "the tubes' jacket; preheats the anhydride and the ammonia to 513 K, the rest of the reaction heat to cooling water in its oil cooler (D-008)", note: ASSUMED}
+  - {name: LP steam, pressure_kPa_a: 400, use: "the contact dryer D-201 (D-008)", note: ASSUMED}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the flaker drum, the quench liquor cooler and the tempered-oil cooler (D-008)", note: ASSUMED}
+site:
+  location: ASSUMED generic chemical site with phthalic anhydride and ammonia supply, hot oil and wastewater treatment, not chosen
+  design_ambient_K: 298.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: the continuous ejector and tube process of US 4,419,519 (BASF): anhydride melt and ammonia at about 1 mol per mol, 260 C into the ejector, 265 C in the tube at about 5 bar, the melt separated in a receiver and flaked, the off-gas absorbed in water and its phthalimide recovered (D-001)."
+  - "Conversion 0.99624 of the anhydride, ammonia 1.00349 mol per mol, 80 % of the phthalimide to the melt and 0.2 wt% anhydride in both products: Example 2 of US 4,419,519 (the 100 mm packed tube); its pilot scale stands for the plant, ASSUMED (D-004, D-005)."
+  - "ASSUMED receiver let down to about 120 kPa(a) at 538 K, a pressure at which the phthalimide's vapour pressure makes the patent's 20 % off-gas share plausible (D-005)."
+  - "ASSUMED quench at 313 K, cake 15 wt% water, wash 0.5 kg per kg of dry cake, phthalimide solubility 0.7 g per kg of water (D-006)."
+  - "Duties: R101 from core's conversion step with the heat of reaction of process/reactions.yaml; the others from scripts/balance.py's enthalpy table; 15 kW of heat losses of the hot melt section ASSUMED; the drives' power allowances (D-008); accuracy +/-30 % not demonstrated."

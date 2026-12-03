@@ -399,7 +399,14 @@ def test_benzyl_alcohol_links_benzyl_alcohol_1(fs, comps):
     # same substance and unit as stream S1 and the consumer's exchange
     consumer = next(e for e in _yaml("lca/dataset.yaml")["exchanges"] if e["key"] == "feed:BNOH")
     assert product["unit"] == consumer["unit"] == "kg"
-    assert producer["generation"]["formulas"][link["product"]] == comps["BNOH"]["formula"] == "C7H8O"
+    # the producer's flowsheet dataset (since #154) names the product's main component's formula
+    # in its composition; a hand-written Tier 0 dataset did in generation.formulas
+    if "generation" in producer:
+        formula = producer["generation"]["formulas"][link["product"]]
+    else:
+        main = product["state"]["component"]
+        formula = product["composition"]["formulas"][main]
+    assert formula == comps["BNOH"]["formula"] == "C7H8O"
     feeds = {i["inventory_key"]: i["chemical"] for i in _yaml("process.yaml")["chemistry"]["inputs"]}
     made = {o["inventory_key"]: o["chemical"] for o in yaml.safe_load((KIT / "processes/benzyl-alcohol-1/process.yaml").read_text(encoding="utf-8"))["chemistry"]["outputs"]}
     assert feeds["feed:BNOH"] == made[link["product"]] == "benzyl-alcohol"

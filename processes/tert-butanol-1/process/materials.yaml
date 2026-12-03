@@ -1,0 +1,62 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 75-65-0 115-11-7 106-98-9 7732-18-5
+# --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT and CRC formation
+# enthalpies, CRC, NIST WebBook and Yaws entropies, heat capacities fitted to thermo's TRC
+# ideal-gas correlations, HEOS and IUPAC critical constants), single values with the package
+# named (library ADR 0037; DESIGN.md SRC-6). Normal boiling points: chemicals (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 320 K, the middle of
+# the reactor train's 311-343 K (ZABRANSKY_SPLINE_C for tert-butanol, HEOS_FIT for the others);
+# core uses it for the sensible heat of the conversion step R101 on the liquid basis (DESIGN.md
+# D-008).
+# B1 is 1-butene, which stands for every inert C4 of the raffinate (n-butane, isobutane, the
+# n-butenes), as mtbe-1 models its raffinate (DESIGN.md D-003).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: IB
+    name: Isobutene (2-methylpropene)
+    formula: C4H8
+    cas: 115-11-7
+    molar_mass: 56.106
+    normal_boiling_point: 266.15
+    liquid_heat_capacity: 140.85
+    critical: {Tc: 418.09, Pc: 4009.8, omega: 0.193, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -17600.0, S_298: 293.59, cp_R: [3.38712, 0.0179196, 3.76558e-05, -6.48818e-08, 3.03488e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: B1
+    name: 1-Butene (the inert C4 of the raffinate)
+    formula: C4H8
+    cas: 106-98-9
+    molar_mass: 56.106
+    normal_boiling_point: 266.84
+    liquid_heat_capacity: 136.70
+    critical: {Tc: 419.29, Pc: 4005.1, omega: 0.192, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -30.0, S_298: 307.88, cp_R: [3.05781, 0.0151478, 5.34005e-05, -8.90664e-08, 4.24742e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.31
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: TBA
+    name: tert-Butanol (2-methylpropan-2-ol)
+    formula: C4H10O
+    cas: 75-65-0
+    molar_mass: 74.122
+    normal_boiling_point: 355.45
+    liquid_heat_capacity: 238.77
+    critical: {Tc: 506.2, Pc: 3972, omega: 0.618, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -312500.0, S_298: 326.7, cp_R: [2.24696, 0.0377512, 1.50229e-05, -5.08243e-08, 2.65e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+templates:
+  - {id: mixture, title: "Hydration mixture: C4, water, tert-butanol", components: [IB, B1, H2O, TBA]}
+# property_method is a placeholder: no property package of core covers C4 / water /
+# tert-butanol (a strongly non-ideal liquid with the tert-butanol/water azeotrope and two liquid
+# phases of water and C4), so `props --fill` and `simulate --fill` are not used. The column
+# duties come from scripts/balance.py (DESIGN.md D-008, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

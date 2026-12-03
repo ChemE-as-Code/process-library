@@ -1,0 +1,184 @@
+# Goal and scope of the monoclonal-antibody-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the batch
+# plant per kg of formulated drug substance, from the flowsheet's year averages of the recipe
+# (D-003). Per batch: multiply by 48.27 kg; per kg of antibody: multiply by 23.58 (the drug
+# substance holds 42.4 g of antibody per kg). The notes below quote the amounts per kg of
+# antibody, which is how a biopharmaceutical process is usually compared. Each exchange names the activity it
+# should connect to (`missing:`); the Atlas build links the water for injection, the
+# electricity, the steam, the cooling water and the wastewater through the shared
+# lci/mappings.yaml and the sodium hydroxide, sodium chloride and acetic acid to their library
+# producers through lca/mappings.yaml; the rest is a gap, never zero, and no values from
+# licensed databases.
+#
+# What dominates: water for injection (3082 kg per kg of antibody) and the buffer chemicals
+# dissolved in it, and the single-use consumables (bags, filter capsules, Protein A resin,
+# membranes) listed below per batch. What is missing and probably matters as much: the
+# clean-room HVAC and the generation of the water for injection, both outside this battery
+# limit (D-009, D-012).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of a monoclonal antibody made by CHO fed-batch
+  culture and a Protein A platform purification at the concept stage: which raw materials,
+  utilities, consumables and wastes the single-use batch plant exchanges per kg of antibody, as
+  the foreground for a later cradle-to-gate study. No impact results: the medium, most buffer
+  chemicals, every single-use consumable, the resins and the clean-room services have no
+  background yet (D-012).
+functional_unit: {product: DS, amount: 1, unit: kg, source: "1 kg of formulated bulk drug substance at the plant gate to frozen storage (stream S57: 48.27 kg per batch holding 2.047 kg of antibody, 42.4 g/kg). One kg of antibody is 23.58 kg of drug substance, so every amount per kg of antibody quoted in this file and in DESIGN.md divides by 23.58 into the functional unit (D-002, D-012)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as paracetamol-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Single-use batch plant: seed train of 15 d, four 500 L CHO fed-batch bioreactors in staggered mode (14 d, harvest titre 6.6 g/L), disc-stack centrifuge and depth filtration, Protein A capture in four cycles, low-pH virus inactivation, cation-exchange bind-and-elute and anion-exchange flow-through polishing, 20 nm virus filtration, UF/DF against the formulation buffer and sterile filtration; 48.27 kg of drug substance per batch, 60 batches a year on one downstream train"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # raw materials
+  - key: feed:MEDF
+    missing: "not mapped yet (D-012); connect to: chemically defined cell-culture medium powder (glucose, amino acids, vitamins, salts, trace elements) from its component chemicals and their drying; no library process makes it, and published inventories of cell-culture media are scarce. 7.30 kg per kg of antibody"
+    source: "flowsheet stream S2 (D-004)"
+  - key: feed:WFIF
+    missing: "no background in this study; the Atlas build links it as deionised water through the shared lci/mappings.yaml (D-012), which is an understatement: water for injection is distilled or ultrafiltered from purified water and carries that extra energy (ASSUMED 0.1 kWh/kg of thermal energy would be about 630 kWh per batch, more than this plant's whole electricity; not counted here, an open input). Connect to: water for injection, generated on site from potable water by reverse osmosis and multiple-effect distillation"
+    source: "flowsheet streams S1, S11, S21, S48 (D-004, D-008)"
+  - key: feed:AIRF
+    missing: "not mapped yet (D-012); connect to: compressed air, sterile-filtered, about 0.1 kWh per m3 of compression; 64.6 kg per kg of antibody, a small burden"
+    source: "flowsheet streams S6 and S10 (D-005)"
+  - key: feed:NAOHF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): sodium hydroxide from the membrane cell, diluted on site to 1 M for the pH control and 0.1 M for the regeneration and cleaning buffers"
+    source: "flowsheet streams S12 and S25 (D-005, D-008)"
+  - key: feed:NACLF
+    missing: "linked to processes/chlor-alkali-1's salt input is not possible (it consumes salt, it does not make it); mapped through the shared lci/mappings.yaml if an entry exists, else a gap. Connect to: sodium chloride, pharmacopoeial grade, from solution mining or solar salt with recrystallisation. 14.2 kg per kg of antibody, the largest buffer chemical after the sucrose"
+    source: "flowsheet stream S22 (D-008)"
+  - key: feed:NAPHOSF
+    missing: "not mapped yet (D-012); connect to: sodium dihydrogen phosphate from phosphoric acid (processes/phosphoric-acid-1) and sodium carbonate or hydroxide, crystallised and dried; 2.84 kg per kg of antibody"
+    source: "flowsheet stream S23 (D-008)"
+  - key: feed:ACOHF
+    missing: "linked to processes/acetic-acid-1 (lca/mappings.yaml): glacial acetic acid by methanol carbonylation, for the Protein A elution and the acetate buffers"
+    source: "flowsheet stream S24 (D-008)"
+  - key: feed:TRISF
+    missing: "not mapped yet (D-012); connect to: tromethamine (Tris) from nitromethane and formaldehyde with hydrogenation; 1.33 kg per kg of antibody"
+    source: "flowsheet stream S26 (D-008)"
+  - key: feed:HISF
+    missing: "not mapped yet (D-012); connect to: L-histidine by microbial fermentation of sugar; 0.76 kg per kg of antibody"
+    source: "flowsheet stream S49 (D-008)"
+  - key: feed:SUCF
+    missing: "not mapped yet (D-012); connect to: sucrose, pharmacopoeial grade, from sugar cane or beet; 19.6 kg per kg of antibody, the largest single chemical input by mass after the water"
+    source: "flowsheet stream S50 (D-008)"
+  - key: feed:PS80F
+    missing: "not mapped yet (D-012); connect to: polysorbate 80 by ethoxylation of sorbitan monooleate; 0.05 kg per kg of antibody"
+    source: "flowsheet stream S51 (D-008)"
+  # utilities
+  - key: feed:POWER
+    missing: "no background in this study; the Atlas build links it as medium-voltage electricity of the site's location through the shared lci/mappings.yaml (D-012); connect to: electricity, medium voltage, grid mix of the (undecided) site country. 248 kWh per kg of antibody for the process drives only; the classified rooms' HVAC, the water-for-injection plant and the clean-steam generator are outside this boundary and are the larger demand in published biopharmaceutical assessments (D-009, an open input)"
+    source: "flowsheet energy streams P1 (bioreactor agitators and blowers), P2 (centrifuge and depth-filter pump) and P3 (chromatography, virus-filtration and UF/DF skids and the buffer pumps), D-009"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat. 4.9 kWh per kg of antibody: only the medium's warming; the clean steam of the sterilisation in place is not in the balance (D-009)"
+    source: "flowsheet energy stream Q1 (D-009)"
+  - key: product:CW
+    missing: "no background in this study; the Atlas build links it to the cooling-water proxy per kWh removed through the shared lci/mappings.yaml (D-012); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2 (seed bioreactor jacket) and Q3 (production bioreactor jacket), D-009"
+  # wastes and emissions
+  - key: product:WASTE
+    treatment: {kind: waste, route: "the spent buffers, filtrates and permeates are collected, chemically or thermally inactivated (a GMP requirement for cell-culture-derived effluent) and sent to the site's biological wastewater treatment; no recovery of the salts or the lost antibody (D-010)"}
+    missing: "no background in this study; the Atlas build links it to the wastewater treatment proxy per kg through the shared lci/mappings.yaml (D-012); connect to: treatment of a dilute saline process effluent (about 0.7 wt% dissolved salts and 0.1 wt% organic matter) in an industrial wastewater treatment plant, per kg; the inactivation step's heat or chemicals are not counted (an open input). 3093 kg per kg of antibody"
+    source: "flowsheet streams S35, S37, S41, S44, S47, S54 and S56 (D-010)"
+  - key: product:CELLS
+    treatment: {kind: waste, route: "cell concentrate and the spent depth-filter solids to inactivation and disposal or anaerobic digestion (D-010)"}
+    missing: "not mapped yet (D-012); connect to: treatment of a biological sludge (16 kg per kg of antibody, about 8 wt% dry matter) by inactivation and anaerobic digestion or incineration"
+    source: "flowsheet streams S17 and S19 (D-007, D-010)"
+  - key: product:OFFGAS
+    missing: "not mapped yet (D-012); connect to: the biogenic carbon dioxide of the culture (2.10 kg per kg of antibody, from the medium's sugar, biogenic carbon) vented with the sparged air through the exhaust filters; a biogenic flow, not a fossil emission (D-010)"
+    source: "flowsheet streams S8 and S15 (D-005, D-010)"
+# What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core
+# ADR 0053): the single-use assemblies, the filters and the chromatography media. Masses
+# ASSUMED (no open per-batch figures were read); they are what a single-use plant throws away
+# every batch and the reason its LCI is not the buffers alone (D-012).
+consumables:
+  - id: single-use-bioreactor-bags
+    title: Single-use bioreactor bags and their tubing sets (seed and production bioreactors)
+    unit: kg
+    per_batch: 12.0
+    source: "ASSUMED: a 750 L bag with its impeller, sparger, probes and tubing set at about 10 kg and a 50 L seed bag with its set at about 2 kg, both discarded after one batch (multilayer polyethylene/EVOH film with polycarbonate and silicone parts); no open figure was read (D-012)"
+    missing: "not mapped yet (D-012); connect to: multilayer plastic film and moulded polymer parts (polyethylene, EVOH, polycarbonate, silicone), gamma-irradiated and packaged"
+    disposal:
+      kind: waste
+      route: "inactivated and incinerated as clinical or industrial plastic waste (D-010)"
+      source: "as charged"
+      missing: "not mapped yet (D-012); connect to: incineration of mixed plastic waste with energy recovery, per kg"
+  - id: single-use-mixers-and-bags
+    title: Single-use mixer liners, buffer hold bags and transfer assemblies of the medium, buffer and downstream steps
+    unit: kg
+    per_batch: 25.0
+    source: "ASSUMED: the medium, base, process-buffer and formulation-buffer mixers, the hold bags of the eluates and the drug substance and their transfer sets, about 25 kg of film and tubing per batch; no open figure was read (D-012)"
+    missing: "not mapped yet (D-012); connect to: multilayer plastic film and tubing (polyethylene, EVOH, silicone), gamma-irradiated"
+    disposal:
+      kind: waste
+      route: "inactivated and incinerated (D-010)"
+      source: "as charged"
+      missing: "not mapped yet (D-012); connect to: incineration of mixed plastic waste with energy recovery, per kg"
+  - id: depth-and-sterilising-filters
+    title: Depth-filter capsules and 0.2 um sterilising filters (medium, buffers, harvest, post-hold, drug substance)
+    unit: kg
+    per_batch: 8.0
+    source: "ASSUMED: a 1.9 m2 depth-filter capsule (its area from SRC-1's 250 L/m2 capacity, D-007) and about ten sterilising capsules per batch, with their housings' plastic, at about 8 kg; no open figure was read (D-012)"
+    missing: "not mapped yet (D-012); connect to: filter capsules of cellulose and diatomaceous-earth depth media and PVDF or PES membranes in polypropylene housings"
+    disposal:
+      kind: waste
+      route: "spent filters with their retained cells and solids to inactivation and incineration (D-010)"
+      source: "as charged; the solids they hold are counted in product:CELLS"
+      missing: "not mapped yet (D-012); connect to: incineration of mixed plastic and cellulose waste, per kg"
+  - id: protein-a-resin
+    title: Protein A affinity resin consumed by the capture column
+    unit: kg
+    per_batch: 1.4
+    source: "50 L packed bed over a resin life of 100 cycles (SRC-1 Table 1) at 4 cycles per batch: 2 L per batch, taken as 1.4 kg of drained medium at an ASSUMED 0.7 kg/L (D-007, D-012)"
+    missing: "not mapped yet (D-012); connect to: Protein A chromatography resin (cross-linked agarose or polymethacrylate beads with a recombinant Protein A ligand made by microbial fermentation), per kg of drained medium; the costliest consumable of the process (73 % of the consumables cost in SRC-2's model)"
+    disposal:
+      kind: waste
+      route: "spent resin inactivated and incinerated (D-010)"
+      source: "as charged"
+      missing: "not mapped yet (D-012); connect to: incineration of a wet polymer waste, per kg"
+  - id: polishing-resins
+    title: Cation- and anion-exchange resins consumed by the two polishing columns
+    unit: kg
+    per_batch: 0.53
+    source: "65 L and 10 L packed beds over a resin life of 100 cycles (SRC-1) at one cycle per batch: 0.65 and 0.10 L per batch, taken as 0.53 kg of drained medium at an ASSUMED 0.7 kg/L (D-008, D-012)"
+    missing: "not mapped yet (D-012); connect to: ion-exchange chromatography media (cross-linked agarose or polymethacrylate with sulfonate or quaternary-amine ligands), per kg of drained medium"
+    disposal:
+      kind: waste
+      route: "spent resin inactivated and incinerated (D-010)"
+      source: "as charged"
+      missing: "not mapped yet (D-012); connect to: incineration of a wet polymer waste, per kg"
+  - id: membranes
+    title: Virus filter and UF/DF cassettes (single use)
+    unit: kg
+    per_batch: 3.0
+    source: "ASSUMED: a parvovirus-retentive filter and the 30 kDa UF/DF cassettes with their holders' plastic, about 3 kg per batch, used once (D-008, D-012); no open figure was read"
+    missing: "not mapped yet (D-012); connect to: polyethersulfone or regenerated-cellulose membrane cassettes in polymer housings"
+    disposal:
+      kind: waste
+      route: "inactivated and incinerated (D-010)"
+      source: "as charged"
+      missing: "not mapped yet (D-012); connect to: incineration of mixed plastic waste with energy recovery, per kg"
+operation:
+  hours_per_year: 8040
+  life_years: 15
+  source: "design basis operating_hours_per_year 8040 (SRC-1's 335 operating days); 15 a service life ASSUMED (a single-use facility's hardware is lighter and shorter-lived than a stainless plant's)"
+emission_exclusions:
+  - {id: exhaust-filters, method: storage-tank, equipment: [R-101, R-102A, R-102B, R-102C, R-102D], reason: "The bioreactors' off-gas (sparged air with the culture's carbon dioxide) is in the balance as product:OFFGAS, but its water vapour is not: a saturated off-gas would carry about 0.5 kg of water per batch, and the exhaust filters' heating is not estimated (D-005, D-009)."}
+  - {id: buffer-and-medium-tanks, method: storage-tank, equipment: [T-101, T-102, T-103, T-104], reason: "The medium, base, process-buffer and formulation-buffer mixers breathe air displaced while they are filled and emptied. Their contents are aqueous solutions of salts, sugars and amino acids at ambient temperature with no volatile organic component but the acetic acid of the buffers (about 1.4 g/L, almost all of it as acetate at the buffers' pH), so the vented air carries practically nothing; not estimated (D-010)."}
+  - {id: hvac-and-utilities, method: equipment-leaks, reason: "The classified rooms' HVAC, the water-for-injection plant and the clean-steam generator are site utilities outside this battery limit; their energy and emissions are not estimated here and are, in published biopharmaceutical assessments, larger than the process drives (D-009, D-012). An open input, not a zero."}
+  - {id: cleaning-and-sip, method: equipment-leaks, reason: "Cleaning in place of the stainless hardware and sterilisation in place of the hard piping between batches (clean steam, cleaning chemicals, their rinses) are not in the balance: a single-use plant needs little of either, but it is not none (D-009)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2100"}   # ISIC Rev.4 2100 Manufacture of basic pharmaceutical products and pharmaceutical preparations
+  modelling: {principle: attributional}
+  geography: {description: "Generic single-use biopharmaceutical site with water-for-injection and clean-steam utilities, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #572, unreviewed"

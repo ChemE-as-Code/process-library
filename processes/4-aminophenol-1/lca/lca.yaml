@@ -5,7 +5,7 @@
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the batch
 # plant with its amount per kg of dried 4-aminophenol, from the flowsheet's year averages of the
 # recipe (D-003), every heat flow on an energy stream (D-009). Per batch: multiply by 1209.4 kg.
-# The sulfuric acid, hydrogen, ammonia and nitrogen are linked to the library's producers
+# The nitrobenzene, sulfuric acid, hydrogen, ammonia and nitrogen are linked to the library's producers
 # (lca/mappings.yaml); the other backgrounds are left unmapped (`missing:` with the activity each
 # should connect to): a gap, never zero, and no values from licensed databases.
 schema: cheme/lca/v1
@@ -15,8 +15,8 @@ goal: >-
   hydrogenation of nitrobenzene in dilute sulfuric acid over Pt/C with the Bamberger
   rearrangement in situ, at the concept stage: which raw materials, utilities and wastes the
   batch plant exchanges per kg of dried 4-aminophenol, as the foreground for a later
-  cradle-to-gate study and the feed of paracetamol-1. No impact results: the nitrobenzene and
-  most utilities are not mapped yet (D-012).
+  cradle-to-gate study and the feed of paracetamol-1. No impact results: most utilities are not
+  mapped yet (D-012).
 functional_unit: {product: PAPP, amount: 1, unit: kg, source: "1 kg of dried 4-aminophenol (modelled 99.6 wt%, technical grade for paracetamol) at the plant gate to packing, stream S26 (D-002, D-012)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
 # being mapped free (the schema's gate-to-gate maps every feed free), as paracetamol-1 does.
@@ -46,7 +46,7 @@ allocation:
 flows:
   # raw materials
   - key: feed:NBF
-    missing: "not mapped yet (D-012); no library process exports nitrobenzene (aniline-1 buys it too). Connect to: nitrobenzene by the mixed-acid nitration of benzene (benzene, nitric acid from nitric-acid-1, sulfuric acid reconcentrated), at plant; a library nitrobenzene process would close it"
+    missing: "linked to processes/nitrobenzene-1 (lca/mappings.yaml): nitrobenzene by adiabatic mixed-acid nitration of benzene (D-012)"
     source: "flowsheet stream S2 (D-004)"
   - key: feed:ACIDF
     missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt%"

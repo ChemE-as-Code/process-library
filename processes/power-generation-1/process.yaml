@@ -63,7 +63,7 @@ validation:
     Preliminary gate-to-gate LCI: CO2 from the balance (0.3425 kg/kWh, of which 0.3401 from the
     fuel and 0.0024 the combustion air's CO2, counted as fossil, ASSUMED, D-011; NETL 342 kg/MWh
     net, the air's CO2 included), NOx, CO, SO2 and particulates from NETL's stack rates, CH4 and N2O from AP-42 Section
-    3.1; the natural gas, water and the SCR's ammonia (ammonia-1) linked in the Atlas build. Not
+    3.1; the natural gas, water and the SCR's aqueous ammonia (ammonium-hydroxide-1) linked in the Atlas build. Not
     reviewed. Needs cheme-as-code 1.12.0.
 chemistry:
   inputs:
@@ -71,7 +71,7 @@ chemistry:
     - {chemical: air, role: feedstock, note: "feed:AIR: combustion air, free; 5.28 kg/kWh"}
     - {chemical: water, role: feedstock, note: "feed:RW: raw water make-up to the cooling tower, 0.905 kg/kWh (NETL water balance); no inventory_key: the slug water links deionised water, which this is not"}
     - {chemical: water, role: feedstock, note: "feed:DMW: demineralised condenser make-up, 1.75 g/kWh, linked as deionised water by lca/mappings.yaml"}
-    - {chemical: ammonia, role: reactant, note: "consumable:scr-ammonia: NH3 of the SCR's 19 wt% aqueous ammonia, 0.034 g/kWh, linked to ammonia-1 in lca/mappings.yaml"}
+    - {chemical: ammonium-hydroxide, role: reactant, note: "consumable:scr-ammonia: 25 wt% aqueous ammonia diluted to the SCR's 19 wt% reagent, 0.137 g/kWh (0.034 g/kWh NH3), linked to ammonium-hydroxide-1 in lca/mappings.yaml"}
   outputs:
     - {chemical: electricity/high-voltage, role: main-product, note: "product:ELEC: net electricity at 345 kV, 725.8 MW; no inventory_key (see the header)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "CO2 at the stack, 0.3425 kg/kWh: 0.3401 from the fuel, 0.0024 (0.7 %) the combustion air's CO2 passing through, counted as fossil (ASSUMED, D-011)"}

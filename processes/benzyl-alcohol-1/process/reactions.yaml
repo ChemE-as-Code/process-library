@@ -1,0 +1,45 @@
+# Reactions of benzyl-alcohol-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+#
+# Model basis: conversion specifications, not kinetics. The hydrolysis zone of the reactor
+# column R-101 converts fixed fractions of the benzyl chloride entering it, to benzyl alcohol
+# (HYD) and to dibenzyl ether (ETH). Both fractions come from EP 0 064 486 A1, Table 1, Example 1
+# (SRC-1: sodium carbonate in 10 % molar excess, 145 C, 18 bar, toluene 1 kg per kg of benzyl
+# chloride): conversion 99.90 % of the charged benzyl chloride, dibenzyl ether 0.55 % by weight
+# of the benzyl alcohol produced. With HYD's fraction a and ETH's fraction b of the inlet benzyl
+# chloride, ETH makes b/2 mol of ether per mol of chloride, so
+#   (b/2) * 198.265 = 0.0055 * a * 108.140  ->  b = 0.0060 * a
+#   a + b = 0.9990                          ->  a = 0.993042, b = 0.005958
+# Both are written per mol of benzyl chloride. ETH is the overall stoichiometry of the ether's
+# formation (in the column the alkoxide or the alcohol attacks the chloride, BnOH + BnCl ->
+# Bn2O + HCl, the HCl neutralised by the carbonate); written from the chloride alone, it gives
+# the same elements and the same ether per chloride converted.
+#
+# Heats of reaction, liquid basis with the salts dissolved and the CO2 as gas (it leaves at the
+# degassing), at 298.15 K, from the formation enthalpies packaged in chemicals 1.5.2 (SRC-6):
+# benzyl chloride (l) -32.5 and benzyl alcohol (l) -160.7 kJ/mol (CRC), water (l) -285.825
+# (ATcT), CO2 (g) -393.474 (ATcT); the aqueous ions Na+ -240.1, Cl- -167.2, CO3 2- -677.1 kJ/mol
+# (CRC, Thermodynamic Properties of Aqueous Ions, infinite dilution):
+#   HYD: -160.7 + (-240.1 - 167.2) + 0.5 (-393.474) - [-32.5 + 0.5 (2 (-240.1) - 677.1)
+#        + 0.5 (-285.825)] = -10.67 kJ/mol
+# Dibenzyl ether has no liquid formation enthalpy in the package (only estimates of the gas
+# value); ETH's heat is taken equal to HYD's per mol of chloride, ASSUMED: it is 0.6 % of the
+# extent, under 0.3 kW of the plant. Negative = exothermic, J/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydrolysis of benzyl chloride with aqueous sodium carbonate
+    equation: C6H5CH2Cl + 0.5 Na2CO3 + 0.5 H2O -> C6H5CH2OH + NaCl + 0.5 CO2
+    stoichiometry: {BCL: -1, NA2CO3: -0.5, H2O: -0.5, BNOH: 1, NACL: 1, CO2: 0.5}
+    phase: liquid
+    conversion: {key: BCL, value: 0.993042, provenance: given, source: "EP 0 064 486 A1 (SRC-1), Table 1, Example 1: 99.90 % conversion and 0.55 wt% dibenzyl ether on the alcohol produced; this reaction's share, header arithmetic (D-004)"}
+    heat_of_reaction: {value: -10670, provenance: assumed, source: "D-004: from the formation enthalpies of chemicals 1.5.2 (CRC liquids, ATcT water and CO2, CRC aqueous ions), header; CO2 counted as gas"}
+    sources: ["Rantala, R. K., Hag, G. L. F. (Eka AB) (1982) EP 0 064 486 A1, description and Table 1"]
+  - id: ETH
+    title: Dibenzyl ether formation (overall, per mol of benzyl chloride)
+    equation: C6H5CH2Cl + 0.5 Na2CO3 -> 0.5 (C6H5CH2)2O + NaCl + 0.5 CO2
+    stoichiometry: {BCL: -1, NA2CO3: -0.5, DBE: 0.5, NACL: 1, CO2: 0.5}
+    phase: liquid
+    conversion: {key: BCL, value: 0.005958, provenance: given, source: "EP 0 064 486 A1 (SRC-1), Table 1, Example 1: 0.55 wt% dibenzyl ether on the alcohol produced at 99.90 % conversion, header arithmetic (D-004)"}
+    heat_of_reaction: {value: -10670, provenance: assumed, source: "D-004: taken equal to HYD per mol of benzyl chloride, ASSUMED (no liquid formation enthalpy of dibenzyl ether in chemicals 1.5.2); 0.6 % of the extent"}
+    sources: ["Rantala, R. K., Hag, G. L. F. (Eka AB) (1982) EP 0 064 486 A1, Table 1 (dibenzyl ether 0.35 to 0.55 % with carbonate or bicarbonate, 5.80 % with caustic soda)"]

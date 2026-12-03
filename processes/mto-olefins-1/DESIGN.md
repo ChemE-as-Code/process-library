@@ -244,7 +244,11 @@ excluded (`emission_exclusions` catalyst-fines), not counted as zero: no open ma
 read, and a `consumables:` entry needs one; it is an open item of the inventory.
 Allocation: mass among ethylene, propylene, the C4 cut, the C5+ cut and the tail gas (ethylene
 34.6 %), as ethylene-1; the exported HP steam is outside the allocation and without a burden,
-so the figures are gross. Per kg of any hydrocarbon product (mass allocation): methanol 2.335 kg,
+so the figures are gross. Amended 2026-12-03 (#596): the exported HP steam (product:HPS) is no longer
+mapped to `steam-heat`. A technosphere exchange is a consumption, so that override booked the
+27.5 MWh/h export as steam heat bought in; the Atlas build now refuses an output linked to a
+supply (library ADR 0042). The export is a reported gap, as ethylene-1's and acrylonitrile-1's,
+until its credit or allocation is decided. Per kg of any hydrocarbon product (mass allocation): methanol 2.335 kg,
 electricity 0.236 kWh, MP steam 0.825 kWh, LP steam 1.021 kWh, HP steam exported 0.285 kWh,
 cooling water 2.76 kWh removed, caustic solution 0.222 kg, CO2 0.093 kg (fossil, from the coke),
 reaction water 1.30 kg, spent caustic 0.230 kg. Unallocated per kg of ethylene: CO2 0.268 kg.

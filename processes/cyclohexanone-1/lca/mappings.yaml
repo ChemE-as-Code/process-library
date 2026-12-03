@@ -1,0 +1,17 @@
+# cyclohexanone-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Linked here: the phenol to acetone-1 and the hydrogen to hydrogen-1, both steam levels counted
+# as heat delivered (kWh) and the process water to deionised water. Electricity, cooling water
+# and the effluent are linked by the shared lci/mappings.yaml (its electricity, cooling-water and
+# wastewater proxies). The purge gas and the heavy residue stay gaps; lca/lca.yaml names the
+# activity each should connect to (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:PHF": {dataset: {path: processes/acetone-1/lca/dataset.yaml, product: "product:PHENOL"}, source: "the Atlas producer acetone-1, phenol from the cumene hydroperoxide process (co-product with acetone, allocated there), modelled pure at 333 K as this feed takes it; kg for kg (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), let down into the 400 kPa(a) loop (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised process water added to the phenol (1 wt%) by mass: the shared entry is water, deionised (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 650 kPa(a) to the reboilers of C-201, C-202 (the part R-101's steam does not cover) and C-203 (Q4, Q6, Q8), counted as heat delivered (kWh), D-009"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to C-204's reboiler, the cyclohexanol evaporator and the dehydrogenation reactor (Q10, Q12, Q13), counted as heat delivered (kWh), D-009"}

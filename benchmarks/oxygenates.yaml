@@ -3,7 +3,10 @@
 # selectivity of the patent the dataset takes its own selectivity from, so it tests the plant's
 # losses beside the reactor, not new data; the acetic acid KPI has no open reference), and MTBE
 # (mtbe-1: the isobutene KPI is bound to the industrial and Nijhuis et al.'s conversions that
-# the dataset's source reports beside its own model's; the methanol KPI has no open reference). Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts
+# the dataset's source reports beside its own model's; the methanol KPI has no open reference), and
+# cyclohexanone (cyclohexanone-1: the phenol KPI is bound to the overall yield of the patent whose
+# per-pass figures the dataset takes, so it is partly dependent; the energy KPI is bound to the same
+# patent's net energy, independent of the dataset's own column duties). Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts
 # from the cited source, in our own form.
 #
 # terephthalic-acid-1:
@@ -52,9 +55,10 @@
 # tablet-grade crystals only. The anhydride records no_open_reference.
 #
 # tert-butanol-1:
-# The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the dataset's
-# by-product rate is from another applicant's patent (Nippon Oil, US 4,180,688, Example 4). The selectivity
-# examples are laboratory tests, not plant data. No energy KPI has an open reference.
+# The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the Tier 2
+# dataset (2026-12, issue #155) takes its reactor train from Oxeno's US 7,179,948 B2 and models no
+# by-product, so it sits above the range, with its reason. The selectivity examples are laboratory
+# tests, not plant data. No energy KPI has an open reference.
 #
 # acrylic-acid-1 (#475): the propylene reference is the reactors' yield in two Mitsubishi patents'
 # examples. It is not independent of the dataset, which takes its yields from US 4 873 368 A's
@@ -374,8 +378,10 @@ kpis:
       No open source independent of the dataset's with a benzyl alcohol heat or steam figure was found
       (2026-11-05). Read: US 5,750,801 and CS 216044 B1 (no energy figures), IPCC 2006 Vol. 3 ch. 2
       (process CO2 only), the EU LVOC BREF 2017 (doi:10.2760/77304; no benzyl alcohol section). Not
-      read: Ullmann's chapter on benzyl alcohol (licensed). The dataset's value is EP 0 064 486 A1,
-      Table 3, a pilot figure.
+      read: Ullmann's chapter on benzyl alcohol (licensed). The dataset's value is the concept
+      flowsheet's (reactor column from core's conversion duty, columns at ASSUMED reflux ratios);
+      EP 0 064 486 A1, Table 3, the pilot figure the Tier 0 dataset used, is its cross-check in
+      DESIGN.md, not an independent reference.
   tba-isobutene-selectivity:
     title: Selectivity of the isobutene converted to tert-butanol (molar)
     unit: "%"
@@ -398,22 +404,25 @@ kpis:
     title: Electricity per t of tert-butanol
     unit: kWh/t
     no_open_reference: >-
-      No usable open source with a tert-butanol electricity figure found (2026-11-05). Read: LVOC BREF 2017
+      No usable open source with a tert-butanol electricity figure found (2026-11-05; none in US 7,179,948 B2
+      re-read 2026-12-02). Read: LVOC BREF 2017
       section 2.1.2.1.8 (routes only, "endothermic process", no figure); patents US 7,179,948 B2,
       US 7,002,050 B2, US 7,115,787 B2, US 7,709,690 B2, US 4,180,688 A and US 4,307,257 A (no utility
       figures). Web searches for open simulation studies with reboiler duties found only abstracts
       and theses that could not be read. One abstract was read and not used: a student preliminary design
       (Universitas Muhammadiyah Surakarta, eprints.ums.ac.id/47175, 80 kt/a, bubble reactor) states 321.62 kW
       of electricity, about 32 kWh/t at 330 d/a; its isobutylene use is below stoichiometry and the route
-      differs, so it is not a reference. The dataset's value is core's Tier 0 default, ASSUMED.
+      differs, so it is not a reference. The Tier 2 dataset's value is its pumps' power from its own
+      balance (tert-butanol-1 DESIGN.md D-008); the Tier 0 dataset used core's default.
   tba-specific-heat:
     title: Heat per t of tert-butanol
     unit: kWh/t
     no_open_reference: >-
       No usable open source with a tert-butanol heat or steam figure found (2026-11-05); the same sources as
       for electricity were read. The student design named under electricity states 9388 kg/h of steam,
-      about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The dataset's value
-      is core's Tier 0 default heat from fossil fuel, ASSUMED.
+      about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The Tier 2 dataset's
+      value is the LP steam to its two columns' reboilers from its own balance (tert-butanol-1 DESIGN.md
+      D-008), counted as heat delivered; the Tier 0 dataset used core's default heat from fossil fuel.
   kotbu-specific-potassium:
     title: Potassium metal consumption per kg of potassium tert-butoxide
     unit: kg/kg
@@ -479,6 +488,14 @@ kpis:
     title: Hydrogen consumption (hydrogenation) per kg of 2-ethylhexanol
     unit: kg/kg
     no_open_reference: "No open source with a plant's hydrogen use per kg of 2-ethylhexanol found (searched 2026-11-19 as for eh-specific-propylene; US 4 684 750 A gives the hydrogenation's conditions and LHSV, not its hydrogen per product). The stoichiometric floor is 0.0310 kg/kg (2 x 2.016 / 130.231)."
+  bdo-specific-acetylene:
+    title: Acetylene consumption per kg of 1,4-butanediol (Reppe route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acetylene use per kg of 1,4-butanediol found (searched 2026-12-02: US 4 117 248 A gives the ethynylation's conditions and effluent compositions, not a consumption; US 6 262 317 B1 and US 3 950 441 A the hydrogenation only; Wikipedia, 1,4-Butanediol and Acetylene, the routes without figures). The stoichiometric floor is 0.2889 kg/kg (26.038 / 90.122)."
+  bdo-specific-hydrogen:
+    title: Hydrogen consumption per kg of 1,4-butanediol (butynediol hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 1,4-butanediol found (searched 2026-12-02 as for bdo-specific-acetylene; US 6 262 317 B1 gives the hydrogen-to-butynediol ratio at the reactor inlet, at least 3:1, and the product composition, not the hydrogen per product). The stoichiometric floor is 0.0447 kg/kg (2 x 2.016 / 90.122)."
 
   vam-specific-ethylene:
     title: Ethylene consumption per kg of vinyl acetate (gas-phase acetoxylation)
@@ -638,6 +655,37 @@ kpis:
     title: Acetic anhydride consumption per kg of ibuprofen (BHC route)
     unit: kg/kg
     no_open_reference: "No open source with a plant's acetic anhydride use per kg of ibuprofen found (searched 2026-11-19 as for ibuprofen-specific-isobutylbenzene); US 4 981 995 A Example 1 charges 2 mol per mol of isobutylbenzene in a laboratory batch, the dataset's own source. The stoichiometric floor is 0.495 kg/kg (102.089 / 206.285)."
+
+  chn-specific-phenol:
+    title: Phenol consumption per kg of cyclohexanone (gas-phase phenol hydrogenation)
+    unit: kg/kg
+    references:
+      - id: us10301243-phenol-to-cyclohexanone
+        range: [0.9589, 0.9686]
+        basis: unallocated
+        note: "Cap III's Examples 1 and 2 convert more than 99 % of the fresh phenol to cyclohexanone (claim 12: more than 98 mol% of the phenol charged converted into cyclohexanone). As phenol per kg of cyclohexanone: the stoichiometric 0.9589 kg/kg (94.113 / 98.145) at 100 %, 0.9686 kg/kg at 99 %. A plant-level yield statement, a bound (more than 99 %), not a measured value. Partly dependent on cyclohexanone-1, which takes its per-pass conversion and selectivity from the same examples; the overall yield there follows from its own ASSUMED separator losses."
+        conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 with Na in a shell-and-tube reactor, distillation, cyclohexanol dehydrogenation, about 12.5 t/h", region: NL, year: 2014}
+        source:
+          citation: "Tinge, J.T. et al. (Cap III BV) (2019) Process for the production of cyclohexanone from phenol. US Patent 10,301,243 B2"
+          url: https://patents.google.com/patent/US10301243B2/en
+          locator: "Examples 1 and 2 (fresh phenol converted to cyclohexanone); claim 12"
+          kind: other
+          accessed: "2026-12-02"
+  chn-specific-energy:
+    title: Steam and electricity bought per kg of cyclohexanone (gas-phase phenol hydrogenation with heat recovery from the reactor)
+    unit: kWh/kg
+    references:
+      - id: us10301243-net-energy
+        range: [0.194, 0.444]
+        basis: unallocated
+        note: "The net energy per kg of cyclohexanone of Cap III's Example 1 (catalyst about 1 week old: about 0.7 MJ/kg, about 0.3 kg steam/kg) and Example 2 (the same energy consumers and producers, catalyst about 9 months old: about 1.6 MJ/kg, about 0.7 kg steam/kg), as kWh/kg (/3.6); the plants recover the reactor's heat as steam (more than 80 %). The patent cites a prior-art design (Dimian and Bildea, not read) at about 3.4 MJ/kg (0.944 kWh/kg) and claims less than 3 MJ/kg. The patent's net energy is heat only: every energy consumer and producer in its examples is a steam consumer or producer, the reactor's steam netted; the KPI adds the dataset's electricity (0.022 kWh/kg), small against the range. Independent of cyclohexanone-1, whose duties come from its own balance with ASSUMED reflux ratios."
+        conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 with Na, reaction heat to steam, five-column distillation, cyclohexanol dehydrogenation, about 12.5 t/h", region: NL, year: 2014}
+        source:
+          citation: "Tinge, J.T. et al. (Cap III BV) (2019) Process for the production of cyclohexanone from phenol. US Patent 10,301,243 B2"
+          url: https://patents.google.com/patent/US10301243B2/en
+          locator: "Examples 1 and 2 (net energy and net steam per kg of cyclohexanone); background (prior art); claim 8"
+          kind: other
+          accessed: "2026-12-02"
 datasets:
   - process: terephthalic-acid-1
     dataset: pta-px-air-oxidation
@@ -726,30 +774,31 @@ datasets:
       boc2o-specific-potassium-tert-butoxide: {expression: feed:KOTBU / product:BOC, per: product:BOC}
       boc2o-specific-phosgene: {expression: feed:PHOS / product:BOC, per: product:BOC}
   - process: benzyl-alcohol-1
-    dataset: benzyl-alcohol-continuous-soda-hydrolysis
-    conditions: {technology: "continuous countercurrent column, 10.9 wt% soda solution, toluene as inert solvent, brine extracted", scale: pilot, basis: conceptual inventory}
+    dataset: benzyl-alcohol-by-continuous-hydrolysis-of-benzyl-chloride-with-soda-solution-10-000-t-a
+    conditions: {technology: "continuous countercurrent reactor column, 10.9 wt% soda solution, toluene as inert solvent, brine extracted, two vacuum columns", scale: "concept flowsheet scaled from a pilot example", basis: "concept balance solved by core; conversion and ether formation from EP 0 064 486 A1 Example 1, ASSUMED splits and reflux ratios (DESIGN.md D-004 to D-009)"}
     kpis:
       benzyl-alcohol-yield:
-        expression: product:benzyl-alcohol * 1.170548 / feed:benzyl-chloride
+        expression: product:BA * 1.170548 / feed:BCLF
         reference: cs216044-continuous-soda-cascade
         out_of_range_reason: >-
-          The dataset's countercurrent column with toluene as solvent converts more of the feed and forms
+          The countercurrent column with toluene as solvent converts more of the feed and forms
           less by-product (99.9 % conversion and 0.55 % dibenzyl ether, EP 0 064 486 A1 Table 1) than the
           solvent-free stirred cascade of CS 216044, whose organic layer still holds about 1.2 % benzyl
-          chloride, 7 % dibenzyl ether and 2.7 % benzaldehyde, so its yield (98.2 %) is higher. Which design
-          feature accounts for the gap is not established: CS 216044's Example 4, with chlorobenzene as inert
-          solvent, still gives 95.2 %. 1.170548 is the stoichiometric benzyl chloride per kg of alcohol
-          (126.583 / 108.140).
-      benzyl-alcohol-specific-heat: {expression: feed:steam / product:benzyl-alcohol, per: product:benzyl-alcohol}
+          chloride, 7 % dibenzyl ether and 2.7 % benzaldehyde, so its yield (98.3 % in the flowsheet, the
+          source's 98.2 %) is higher. Which design feature accounts for the gap is not established:
+          CS 216044's Example 4, with chlorobenzene as inert solvent, still gives 95.2 %. 1.170548 is the
+          stoichiometric benzyl chloride per kg of alcohol (126.583 / 108.140).
+      benzyl-alcohol-specific-heat: {expression: feed:MPS / product:BA, per: product:BA}
   - process: tert-butanol-1
-    dataset: tert-butanol-isobutene-hydration
-    conditions: {technology: continuous fixed-bed resin hydration, feed: pure isobutene (ASSUMED), basis: Tier 0 screening}
+    dataset: tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a
+    conditions: {technology: "hydration of the isobutene of a C4 raffinate (45 wt%) in four fixed beds of acidic ion-exchange resin in series at 67 to 38 degC, water between the beds, crude and near-azeotrope recycles as solubiliser, C4 column and tert-butanol column, dry product", basis: "concept balance after US 7,179,948 B2, 80 % conversion and no by-product ASSUMED, column duties on modified UNIFAC (tert-butanol-1 DESIGN.md D-004 to D-008)"}
     kpis:
       tba-isobutene-selectivity:
-        expression: product:tert-butanol * 56.108 / 74.123 / feed:isobutene
+        expression: product:TBAP * 0.99961 * 56.106 / 74.122 / feed:IBC
         reference: us4307257-tba-selectivity
-      tba-specific-electricity: {expression: feed:electricity / product:tert-butanol, per: product:tert-butanol}
-      tba-specific-heat: {expression: feed:heat / product:tert-butanol, per: product:tert-butanol}
+        out_of_range_reason: "The dataset forms no by-product: its reactor train follows US 7,179,948 B2, which reports the olefins' oligomerisation practically suppressed in its homogeneous operation at 38-70 degC, and the only losses are the 140 ppm(wt) of tert-butanol in the raffinate-2, so 99.98 %. Sumitomo's laboratory examples at 70 degC (97.3 to 99.8 %) say some by-product forms; at Nippon Oil's plant-scale dimer rate (6.9 g/kg, US 4,180,688 A, 85-91 degC), which the Tier 0 dataset used, the selectivity would be 99.1 %, inside the range (tert-butanol-1 DESIGN.md D-004). 0.99961 is the product's tert-butanol mass fraction."
+      tba-specific-electricity: {expression: feed:POWER / product:TBAP, per: product:TBAP}
+      tba-specific-heat: {expression: feed:LPS / product:TBAP, per: product:TBAP}
   - process: potassium-tert-butoxide-1
     dataset: potassium-tert-butoxide-from-potassium-and-dry-tert-butanol-by-semi-batch-alcohol-strip-and-vacuum-drying
     conditions: {technology: "molten potassium dosed into dry tert-butanol at 348 K (semi-batch, hydrogen vent through a vent condenser), the alcohol stripped in a batch still and recycled, the solvate vacuum-dried at 433 K, the azeotropic make-up dried on a molecular sieve", basis: "concept balance, the charge ratio after Organic Syntheses, ASSUMED kinetics, losses and work-up (DESIGN.md D-004 to D-008)"}
@@ -847,9 +896,21 @@ datasets:
     kpis:
       eh-specific-propylene: {expression: feed:C3 / product:EHP, per: product:EHP}
       eh-specific-hydrogen: {expression: feed:H2F / product:EHP, per: product:EHP}
+  - process: 1-4-butanediol-1
+    dataset: 1-4-butanediol-by-the-reppe-route-ethynylation-of-formaldehyde-hydrogenation-of-butynediol-distillation-100-kt-a
+    conditions: {technology: "Reppe route: ethynylation of formalin with acetylene over a slurried cuprous acetylide at 368 K and 140 kPa(a), hydrogenation of the butynediol over suspended Raney Ni/Mo at 3000 kPa(a), vacuum evaporation and two columns", basis: "concept balance, the ethynylation's per-pass shares of US 4 117 248 A Example 1 and the hydrogenation's n-butanol of US 6 262 317 B1 Example 5, ASSUMED acetylene excess, splits, purges and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      bdo-specific-acetylene: {expression: feed:ACET / product:BDOP, per: product:BDOP}
+      bdo-specific-hydrogen: {expression: feed:H2F / product:BDOP, per: product:BDOP}
   - process: ibuprofen-1
     dataset: ibuprofen-by-the-bhc-route-hf-acylation-hydrogenation-and-pd-carbonylation-3500-t-a
     conditions: {technology: "BHC route: acylation of isobutylbenzene with acetic anhydride in anhydrous HF (semi-batch, HF recycled), Raney nickel hydrogenation, Pd-catalysed carbonylation with CO in aqueous HCl; water washes, vacuum distillation, crystallisation from hexane; batch, 3500 t/a", region: generic, year: 2026}
     kpis:
       ibuprofen-specific-isobutylbenzene: {expression: feed:IBBF / product:IBU, per: product:IBU}
       ibuprofen-specific-acetic-anhydride: {expression: feed:AC2OF / product:IBU, per: product:IBU}
+  - process: cyclohexanone-1
+    dataset: cyclohexanone-by-gas-phase-hydrogenation-of-phenol-with-cyclohexanol-dehydrogenation-89.8-kt-a
+    conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 (Na) in a steam-raising multitubular reactor, hydrogen loop with purge, lights column and three vacuum columns, cyclohexanol dehydrogenation over CuO/ZnO; 89.8 kt/a", basis: "concept balance, per-pass conversion and selectivity of US 10,301,243 B2's examples, ASSUMED separator splits and reflux ratios (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      chn-specific-phenol: {expression: feed:PHF / product:PROD, per: product:PROD, reference: us10301243-phenol-to-cyclohexanone}
+      chn-specific-energy: {expression: (feed:LPS + feed:HPS + feed:POWER) / product:PROD, per: product:PROD, reference: us10301243-net-energy}

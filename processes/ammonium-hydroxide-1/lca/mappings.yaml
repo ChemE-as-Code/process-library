@@ -1,6 +1,15 @@
-# ammonium-hydroxide-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Water, electricity and cooling water resolve by
-# their registry slugs (water: deionised water background; cooling-water: utility-cooling-tower).
+# ammonium-hydroxide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the refrigerated liquid ammonia to ammonia-1, whose product the flowsheet takes
+# with its dissolved inerts (DESIGN.md D-003), and the demineralised water to deionised water.
+# Electricity and cooling water are linked by the shared lci/mappings.yaml; the vent's methane and
+# ammonia are elementary flows. Changed from the Tier 0 entry: the keys are the flowsheet's
+# (feed:NH3, feed:DMW instead of feed:ammonia, feed:water), the link to ammonia-1 is the same.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ammonia": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, whose product is the refrigerated liquid this dataset assumes as its feed"}
+  "feed:NH3": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1: refrigerated liquid ammonia (its stream S60, 240.15 K, 99.981 mol% NH3), the state this plant takes, by mass (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised make-up water by mass: the shared entry is water, deionised (D-003)"}

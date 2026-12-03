@@ -1,0 +1,58 @@
+# Components and templates of 1-4-butanediol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa
+# (the CRC Handbook values as packaged in `chemicals` 1.5.2; the light gases from the HEOS
+# reference equations packaged there; the acetal's a Joback estimate, ASSUMED).
+#
+# Property sources (DESIGN.md source register SRC-7): every value is a single fact as the
+# `chemicals` 1.5.2 or `thermo` 0.6.1 package gives it, with the package and its method named,
+# not open data (library ADR 0037); no table is copied. The formation enthalpies, heats of
+# vaporization and heat capacities the duties use are in scripts/balance.py with their methods
+# (D-008); liquid_heat_capacity here is the same constant, kJ/(kmol K):
+# - measured values as thermo packages them: water 75.6 and methanol 94.1 (HEOS fits at 350 K),
+#   1-propanol 179.5 and 1-butanol 218.5 (Zabransky fits at 350 K), 1,4-butanediol 200.1 (the
+#   CRC standard-state value at 298.15 K, the only measured one packaged);
+# - thermo packages no measured liquid heat capacity of formaldehyde (dissolved), propargyl
+#   alcohol, 2-butyne-1,4-diol or the acetal: their values are thermo's Dadgostar-Shaw estimates
+#   at 350 K (an estimation method, so ASSUMED).
+# No benchmarked property package of core covers these aqueous liquids (DESIGN.md L-2).
+#
+# Modelling choices (DESIGN.md D-004 to D-007):
+# - HCHO is the formaldehyde of the formalin and of the ethynylation liquor; in water it is
+#   mostly methylene glycol and its oligomers, which are not separate components (its heat of
+#   solution is in scripts/balance.py, D-008).
+# - ACETAL, 2-(4-hydroxybutoxy)tetrahydrofuran, stands for every heavy by-product of the
+#   hydrogenation (the acetal of 4-hydroxybutanal with the product that US 6 262 317 B1 names,
+#   and the other high boilers), ASSUMED: one defined compound with the right element balance.
+# - 2-Methyl-1,4-butanediol, which the residual formaldehyde forms in the hydrogenation, is not
+#   modelled: that formaldehyde is hydrogenated to methanol instead (D-005, L-4).
+# - The copper acetylide and the nickel catalysts are retained in their reactors (filters) and
+#   are not stream components; the buffer of the ethynylation (sodium salts) is not modelled.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: C2H2, name: Acetylene, formula: C2H2, cas: 74-86-2, molar_mass: 26.038, normal_boiling_point: 189.0}
+  - {id: CO2, name: Carbon dioxide (the impurity of the acetylene), formula: CO2, cas: 124-38-9, molar_mass: 44.009, normal_boiling_point: 194.67}
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37}
+  - {id: N2, name: Nitrogen (the inerts of the hydrogen), formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.35}
+  - {id: HCHO, name: Formaldehyde (dissolved), formula: CH2O, cas: 50-00-0, molar_mass: 30.026, normal_boiling_point: 254.05, liquid_heat_capacity: 52.0}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.6}
+  - {id: CH3OH, name: Methanol, formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 94.1}
+  - {id: PA, name: Propargyl alcohol (prop-2-yn-1-ol), formula: C3H4O, cas: 107-19-7, molar_mass: 56.064, normal_boiling_point: 386.15, liquid_heat_capacity: 101.8}
+  - {id: BYD, name: "2-Butyne-1,4-diol", formula: C4H6O2, cas: 110-65-6, molar_mass: 86.090, normal_boiling_point: 511.15, liquid_heat_capacity: 153.8}
+  - {id: BDO, name: "1,4-Butanediol (butane-1,4-diol)", formula: C4H10O2, cas: 110-63-4, molar_mass: 90.122, normal_boiling_point: 502.65, liquid_heat_capacity: 200.1}
+  - {id: NPROH, name: 1-Propanol, formula: C3H8O, cas: 71-23-8, molar_mass: 60.096, normal_boiling_point: 370.19, liquid_heat_capacity: 179.5}
+  - {id: NBUOH, name: 1-Butanol, formula: C4H10O, cas: 71-36-3, molar_mass: 74.123, normal_boiling_point: 390.75, liquid_heat_capacity: 218.5}
+  - {id: ACETAL, name: 2-(4-Hydroxybutoxy)tetrahydrofuran (stands for the heavies), formula: C8H16O3, cas: 64001-06-5, molar_mass: 160.213, normal_boiling_point: 539.5, liquid_heat_capacity: 323.5}
+templates:
+  - id: gas
+    title: Acetylene and hydrogen gases with their inerts and the vapours they carry
+    components: [C2H2, CO2, H2, N2, H2O, HCHO, CH3OH, PA, BYD, BDO, NPROH, NBUOH, ACETAL]
+  - id: liquid
+    title: Aqueous liquors, crude and product (the gases at zero where none is dissolved)
+    components: [HCHO, H2O, CH3OH, PA, BYD, BDO, NPROH, NBUOH, ACETAL, C2H2, CO2, H2, N2]
+# property_method is a placeholder: no benchmarked package of core covers the aqueous
+# formaldehyde, butynediol and butanediol liquids (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

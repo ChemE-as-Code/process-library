@@ -1,0 +1,90 @@
+# Components and templates of cyclohexanone-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8):
+# - ideal_gas: what `cheme chemistry thermo` prints from the `chemicals` 1.5.2 package: dHf_298
+#   from the CRC Handbook's table for phenol, cyclohexanone and cyclohexanol and ATcT for the
+#   light gases and water; S_298 CRC, Yaws or the NIST WebBook as packaged; cp_R the Poling et
+#   al. (5th ed.) polynomials. Single facts with the package named, not open data (library ADR
+#   0037); no table copied.
+# - The heavy by-product CHCH (2-cyclohexylcyclohexanone, the "high boilers, mainly
+#   cyclohexylcyclohexanone" of US 3,305,586 Example 1) has no ideal-gas data in `chemicals`:
+#   its dHf_298, S_298 (from Joback's Gf and the elements' entropies) and cp_R (a cubic fitted
+#   by us to Joback's ideal-gas heat capacity, 298 to 700 K) are Joback group-contribution
+#   estimates from thermo 0.6.1, ASSUMED. It is 0.1 % of the phenol converted, so its heat is
+#   negligible in R101's duty.
+# - normal boiling and melting points: thermo 0.6.1 / chemicals 1.5.2 as packaged (CRC and
+#   the HEOS reference equations); CHCH's from Joback, ASSUMED.
+# - The heats of reaction these data give at 298.15 K (gas): phenol + 2 H2 -> cyclohexanone
+#   -226.1 + 96.4 = -129.7 kJ/mol; phenol + 3 H2 -> cyclohexanol -189.8 kJ/mol; cyclohexanol ->
+#   cyclohexanone + H2 +60.1 kJ/mol. R101's and R301's duties, which `cheme process propagate`
+#   writes on the elements basis, rest on these data (process/reactions.yaml).
+# The liquid heat capacities and heats of vaporization the balance script uses are in
+# scripts/balance.py with their sources (DESIGN.md D-009, SRC-8).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: PHEN
+    name: Phenol
+    formula: C6H6O
+    cas: 108-95-2
+    molar_mass: 94.113
+    normal_boiling_point: 454.95
+    melting_point: 314.15
+    ideal_gas: {dHf_298: -96400.0, S_298: 314.73, cp_R: [2.582, 0.017501, 8.894e-05, -1.4435e-07, 6.317e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 Yaws, cp_R Poling et al. (5th ed.)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.883, 0.003681, -7.72e-06, 6.92e-09, -2.13e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: N2
+    name: Nitrogen (the inert of the hydrogen)
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.36
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7.0e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CHN
+    name: Cyclohexanone
+    formula: C6H10O
+    cas: 108-94-1
+    molar_mass: 98.145
+    normal_boiling_point: 428.55
+    melting_point: 243.12
+    ideal_gas: {dHf_298: -226100.0, S_298: 335.53, cp_R: [4.416, -0.001248, 0.00017367, -2.364e-07, 9.595e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 NIST WebBook, cp_R Poling et al. (5th ed.)"}
+  - id: CHOL
+    name: Cyclohexanol
+    formula: C6H12O
+    cas: 108-93-0
+    molar_mass: 100.161
+    normal_boiling_point: 434.05
+    melting_point: 297.15
+    ideal_gas: {dHf_298: -286200.0, S_298: 353.83, cp_R: [3.239, 0.021585, 0.00010322, -1.4762e-07, 5.885e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 NIST WebBook, cp_R Poling et al. (5th ed.)"}
+  - id: CHCH
+    name: 2-Cyclohexylcyclohexanone (the high boilers)
+    formula: C12H20O
+    cas: 90-42-6
+    molar_mass: 180.291
+    normal_boiling_point: 581.1
+    melting_point: 308.0
+    ideal_gas: {dHf_298: -320070.0, S_298: 483.7, cp_R: [-12.364, 0.146696, -6.57890e-05, 4.5463e-09], temperature_range: [298, 700], provenance: assumed, source: "thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; normal boiling and melting points Joback; ASSUMED"}
+templates:
+  - id: process
+    title: Hydrogenation gas, crude and column streams (phenol, hydrogen, nitrogen, water, cyclohexanone, cyclohexanol, heavies)
+    components: [PHEN, H2, N2, H2O, CHN, CHOL, CHCH]
+# property_method is a placeholder: no benchmarked package of core covers phenol, cyclohexanone
+# and cyclohexanol, as liquids or in the hydrogen loop (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

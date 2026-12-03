@@ -1,0 +1,52 @@
+# Reactions of ethanolamines-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: R101 is a conversion step given by its selectivities (`selectivity:` in
+# process/flowsheet.yaml), not by kinetics. Ethylene oxide reacts completely with the ammonia
+# and, in series, with the amines already formed; the uncatalysed reaction is promoted by the
+# water of the aqueous ammonia (US 5 545 757 A, SRC-1; US 9 120 720 B2, SRC-2).
+#
+# The split: BASF's US 5 545 757 A (SRC-1) states that ammonia and ethylene oxide at a molar
+# ratio of 7.6, with the ethylene oxide added at one point, give an amine mixture of 52.6 wt%
+# MEA, 33.9 wt% DEA and 13.5 wt% TEA. Per 100 kg of amines that is 0.8611 kmol MEA, 0.3224 kmol
+# DEA and 0.0905 kmol TEA, which take 1.7774 kmol of ethylene oxide; the selectivities per kmol
+# of ethylene oxide converted are therefore MEA 0.48446, DEA 0.18140 and TEA 0.05091
+# (scripts/balance.py prints the arithmetic). The extents follow from them: xi(R1) = MEA + DEA +
+# TEA formed, xi(R2) = DEA + TEA, xi(R3) = TEA.
+#
+# Heats of reaction: liquid basis at 298.15 K (liquid ammonia, liquid ethylene oxide, liquid
+# amines), J/mol, negative = exothermic, from the liquid formation enthalpies (DESIGN.md D-008,
+# SRC-4): the ideal-gas formation enthalpies of `chemicals` 1.5.2 (ATcT for ethylene oxide and
+# ammonia, API TDB for MEA, CRC for DEA) less thermo 0.6.1's heats of vaporization at 298.15 K
+# (HEOS fits: ethylene oxide 24.72, ammonia 19.85, MEA 61.55, DEA 84.04 kJ/mol), and TEA's
+# liquid formation enthalpy as packaged from the NIST WebBook (-664.2 kJ/mol):
+#   ethylene oxide -52.68 - 24.72 = -77.40; ammonia -45.56 - 19.85 = -65.41;
+#   MEA -210.18 - 61.55 = -271.73; DEA -397.10 - 84.04 = -481.14; TEA -664.20 kJ/mol
+#   R1 = -271.73 + 77.40 + 65.41 = -128.92; R2 = -481.14 + 271.73 + 77.40 = -132.01;
+#   R3 = -664.20 + 481.14 + 77.40 = -105.66 kJ/mol
+# (the heat of solution of ammonia in the water is not counted: core has no heat of mixing, L-2).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: R1
+    title: Ethylene oxide and ammonia to monoethanolamine
+    equation: C2H4O + NH3 -> HOCH2CH2NH2
+    stoichiometry: {EO: -1, NH3: -1, MEA: 1}
+    phase: liquid
+    catalyst: none; promoted by the water of the aqueous ammonia (SRC-1, SRC-2)
+    heat_of_reaction: {value: -128920, temperature: 298.15, provenance: calculated, source: "header: liquid formation enthalpies from chemicals 1.5.2 and thermo 0.6.1 (DESIGN.md D-008, SRC-4)"}
+    sources: ["US 5 545 757 A (BASF, 1994), description and examples"]
+  - id: R2
+    title: Ethylene oxide and monoethanolamine to diethanolamine (consecutive)
+    equation: C2H4O + HOCH2CH2NH2 -> (HOCH2CH2)2NH
+    stoichiometry: {EO: -1, MEA: -1, DEA: 1}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -132010, temperature: 298.15, provenance: calculated, source: "header: liquid formation enthalpies from chemicals 1.5.2 and thermo 0.6.1 (DESIGN.md D-008, SRC-4)"}
+    sources: ["US 5 545 757 A (BASF, 1994), description and examples"]
+  - id: R3
+    title: Ethylene oxide and diethanolamine to triethanolamine (consecutive)
+    equation: C2H4O + (HOCH2CH2)2NH -> (HOCH2CH2)3N
+    stoichiometry: {EO: -1, DEA: -1, TEA: 1}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -105660, temperature: 298.15, provenance: calculated, source: "header: liquid formation enthalpies from chemicals 1.5.2 and thermo 0.6.1, TEA's liquid value from the NIST WebBook as packaged (DESIGN.md D-008, SRC-4)"}
+    sources: ["US 5 545 757 A (BASF, 1994), description and examples"]

@@ -25,7 +25,8 @@ Run record of this stage (2026-11-19): library branch `process/power-generation-
   VENT, EVAP (emissions); BLOWDOWN (wastewater); AMBIENT (generator and transformer losses).
 - **Normalisation**: per kWh of net electricity. 1 kWh takes 0.1285 kg of natural gas, 6,720 kJ
   on HHV.
-- **Links to other library processes**: the SCR's ammonia from ammonia-1; the blowdown to the
+- **Links to other library processes**: the SCR's aqueous ammonia from ammonium-hydroxide-1
+  (which takes its ammonia from ammonia-1); the blowdown to the
   library's wastewater treatment (utility-wwtp) through the shared `wastewater` mapping. The
   electricity is not offered to other entries as their default supply (process.yaml header).
 
@@ -203,13 +204,16 @@ Decision: a gate-to-gate inventory per kWh of net electricity (`lca/lca.yaml`):
   uncontrolled natural-gas turbines; SRC-1 gives none). Particulates stay a flow-identity gap
   (no size split in either source, as ethylene-1);
 - the SCR's 19 wt% aqueous ammonia (SRC-1 Exhibit 5-19: 3.45 short tons a day at full load) as
-  two consumables: its NH3 (184,493 kg/a, linked to ammonia-1) and its water (786,523 kg/a,
-  deionised water);
+  two consumables: the library's 25 wt% aqueous ammonia that holds its NH3 (737,973 kg/a, with
+  184,493 kg/a NH3, linked to ammonium-hydroxide-1) and the water that dilutes it to 19 wt%
+  (233,044 kg/a, deionised water). Until 2026-12-02 the NH3 was linked to ammonia-1's anhydrous
+  ammonia and the whole 81 % of water to deionised water, which left out the absorption and its
+  cooling; the change is ammonium-hydroxide-1's Tier 2 upgrade (process-library#158);
 - allocation: none (one product).
 The Atlas links (`lca/mappings.yaml`): natural gas by the shared `natural-gas` entry (kg, taken
 as methane, `atlas: false` as utility-steam-ng-boiler and hydrogen-1), the demineralised water and
 the ammonia's water to `water` (deionised), the blowdown to `wastewater` (the library's
-utility-wwtp with prefer_atlas), the ammonia to ammonia-1. The raw water (feed:RW) stays a gap:
+utility-wwtp with prefer_atlas), the aqueous ammonia to ammonium-hydroxide-1. The raw water (feed:RW) stays a gap:
 the shared vocabulary has no raw water entry, and a resource flow is a shared-file decision.
 Excluded and recorded (`emission_exclusions`): the SCR's ammonia slip (SRC-1 gives only the
 10 ppmv design limit at the end of the catalyst's life), start-ups and part load, fugitive gas,

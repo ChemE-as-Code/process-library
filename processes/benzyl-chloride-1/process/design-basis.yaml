@@ -1,0 +1,54 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Benzyl chloride by continuous photochlorination of toluene, issue
+# ChemE-as-Code/process-library#590. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
+# capacity is a per-unit-product normalisation for the inventory, not a claim about a
+# commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: benzyl chloride from the benzyl chloride column's top, cooled to storage
+  product_t_per_d: 90                   # ASSUMED (D-002): 3.75 t/h
+  product_kg_per_h: 3750                # 30 kt/a in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Toluene
+    terminal: TOL
+    source_of_values: "library process btx-1 (product toluene from reformate extraction), taken as pure toluene (its impurities not stated), D-003"
+    composition_wt_percent: {toluene: 100}
+  - name: Dry chlorine gas
+    terminal: CL2
+    source_of_values: "library process chlor-alkali-1 (product CL2: dry chlorine gas, 99.19 wt% Cl2 with 0.81 wt% O2, 400 kPa(a), 40 C), D-003"
+    composition_wt_percent: {chlorine: 99.19, oxygen: 0.81}
+    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "the site's demineralised water for the HCl absorber, set by the acid's 32 wt% (D-006)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Benzyl chloride
+    terminal: BNCLP
+    purity: "benzyl chloride 99.86 wt% (0.11 wt% toluene, 0.03 wt% benzal chloride), calculated from the ASSUMED splits; CN 101219927 A and CN 107473931 A give at least 99.5 % (D-007); stored dry, cool, in nickel, glass-lined or lined tanks, stabilised against metal-catalysed decomposition (D-011)"
+  - name: Hydrochloric acid 32 wt%
+    terminal: HCLAQ
+    use: "co-product: merchant or captive hydrochloric acid (ASSUMED grade, D-006, D-009)"
+  - name: Crude benzal chloride
+    terminal: HEAVY
+    use: "co-product: the benzyl chloride column's bottoms (benzal chloride with benzotrichloride and benzyl chloride) to a benzaldehyde or benzoyl chloride plant (D-009)"
+  - name: Absorber tail gas
+    terminal: VENT
+    use: "the chlorine's oxygen with toluene and an HCl trace to the site's caustic vent scrubber and thermal oxidiser (D-006)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "reboilers of C-201 and C-202 (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: Brine, supply_K: 253.15, return_K: 258.15, use: "vent condenser E-101 (D-005)", note: ASSUMED}
+  - {name: Electric power, use: "mercury immersion lamps of R-101, vacuum and liquid pumps (D-005, D-008)"}
+site:
+  location: ASSUMED generic site with toluene and chlorine supply, a vent scrubber and a thermal oxidiser, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Photochlorination at 363 K (inside the 65-100 C of the HSDB summary, SRC-3) and 115 kPa(a); all the chlorine reacts; chlorination depth 45 : 4.5 : 0.45 of benzyl chloride, benzal chloride and benzotrichloride (CN 107473931 A, read as wt%), D-004, D-005."
+  - "Lamp power scaled on the chlorine from US 3 816 287 A's cascade (five 2 kW lamps for 129 m3/h of chlorine, the volume taken at normal conditions, ASSUMED), D-005."
+  - "ASSUMED separator splits: the vent condenser's gas saturated with toluene at 258 K; 99.95 % of the HCl absorbed; the toluene column 99.9 % of the toluene overhead; the benzyl chloride column 99 % of the benzyl chloride overhead, 0.3 % of the benzal chloride with it (D-005 to D-007)."
+  - "No property package covers the chlorinated toluenes or HCl-water: the duties other than R-101's come from scripts/balance.py on a constant liquid heat capacity basis, the columns at 1.3 times Underwood's minimum reflux, the absorber at the NBS tables' -61.56 kJ/mol heat of solution (D-006 to D-008, L-2)."
