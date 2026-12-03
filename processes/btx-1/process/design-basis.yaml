@@ -8,14 +8,14 @@ schema: cheme/design_basis/v1
 capacity:
   basis: debutanised reformate to the reformate splitter C-101
   feed_t_per_h: 100                     # 800 kt/a of reformate, ASSUMED (D-002)
-  products_t_per_h: 60.04               # benzene 8.46, toluene 26.18, mixed xylenes 25.40 (propagated)
+  products_t_per_h: 47.12               # benzene 0.89, toluene 22.97, mixed xylenes 23.27 (propagated)
   operating_hours_per_year: 8000        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Debutanised C5+ reformate
     terminal: RFF
-    source_of_values: "the typical reformate slate of US DOE (2000) Table 4-1 (the registry's reformate), read as wt% (ASSUMED), with lumped C9+ aromatics and non-aromatics (D-003); from catalytic-reforming-1's CCR in the Atlas"
-    composition_wt_percent: {benzene: 8.5, toluene: 26.3, xylenes: 26.1, C9+ aromatics: 13.4, non-aromatics: 25.7}
+    source_of_values: "the reformate of the library's catalytic-reforming-1 (CCR, its stream S29), the Atlas producer this plant links, converted to mass fractions and lumped into C8 aromatics, C9+ aromatics and non-aromatics (D-003); replaces the US DOE (2000) slate of 8.5 wt% benzene (issue #648)"
+    composition_wt_percent: {benzene: 0.89, toluene: 23.08, xylenes: 23.90, C9+ aromatics: 27.91, non-aromatics: 24.22}
     conditions: {pressure_kPa_a: 700, temperature_K: 313.15}   # ASSUMED
   - name: Sulfolane make-up
     terminal: SLF
@@ -28,16 +28,16 @@ feeds:
 products:
   - name: Benzene
     terminal: BENZENE
-    purity: "99.89 wt% (toluene 0.03 %, non-aromatics 0.08 %), inside the LVOC BREF's 99.8 to 99.95 % (4.2.2.2.2); thiophene, bromine index and colour not modelled"
+    purity: "99.86 wt% (toluene 0.03 %, non-aromatics 0.11 %), inside the LVOC BREF's 99.8 to 99.95 % (4.2.2.2.2); thiophene, bromine index and colour not modelled"
   - name: Toluene
     terminal: TOLUENE
-    purity: "99.86 wt%"
+    purity: "99.88 wt%"
   - name: Mixed xylenes
     terminal: XYLENES
-    purity: "99.88 wt% C8 aromatics (xylenes and ethylbenzene, lumped), 0.10 % toluene"
+    purity: "99.86 wt% C8 aromatics (xylenes and ethylbenzene, lumped), 0.10 % toluene"
   - name: Raffinate
     terminal: RAFFINATE
-    use: "non-aromatics with 2.7 wt% aromatics and about 10 ppm(wt) sulfolane, to gasoline blending or steam cracking (LVOC BREF 4.2.2.2.1)"
+    use: "non-aromatics with 2.6 wt% aromatics and about 9 ppm(wt) sulfolane, to gasoline blending or steam cracking (LVOC BREF 4.2.2.2.1)"
   - name: C9+ aromatics
     terminal: C9ARO
     use: "the splitter's and the xylenes column's bottoms, to gasoline blending or refinery reprocessing (LVOC BREF 4.2.2.3.1)"
@@ -46,7 +46,7 @@ products:
     use: "0.3 kg per t of extract from the benzene column's water boot to the refinery's wastewater treatment (LVOC BREF 4.3.2.2)"
   - name: Solvent regenerator residue
     terminal: SLUDGE
-    use: "0.027 kg per t of benzene, toluene and xylenes, to disposal (LVOC BREF 4.3.6.4)"
+    use: "0.029 kg per t of benzene, toluene and xylenes, to disposal (LVOC BREF 4.3.6.4)"
 utilities:
   - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "extraction section (stripper, recovery column, water stripper, regenerator), clay treater feed heater, reboilers of C-401, C-402 and C-403", note: ASSUMED level}
   - {name: Fired heat, use: "reboiler furnace of the reformate splitter C-101 (bottoms at 478 K)", note: "natural gas, counted as heat absorbed (D-007)"}
