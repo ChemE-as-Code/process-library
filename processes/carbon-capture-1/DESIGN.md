@@ -305,10 +305,9 @@ Searched every `processes/*/lca/mappings.yaml`, `lca.yaml` and dataset for CO2 f
   dataset, dense phase at 15.3 MPa. **Kept**: their decisions chose that source, and the path is
   unchanged, so their LCIs are unchanged and current. The MEA dataset is an alternative supplier
   of the same grade; switching is their maintainers' decision.
-- `e-fuels-1` takes gaseous CO2 at 0.1 MPa and keeps it a gap on purpose; neither dataset is that
-  grade. The MEA design has such a stream (S10, 192 kPa(a) before the compressor) but no dataset
-  for it; a case dataset without compression would be the candidate. Its mappings text is updated
-  to name both datasets.
+- `e-fuels-1` links the vent dataset: its Tier 2 design (process-library#650) takes the dense-phase
+  CO2 and lets it down to 2.9 MPa(a) (its D-003), as e-methane-1 does. Switching it to the MEA
+  dataset is its maintainers' decision, as for the two above.
 - `urea-1` takes the ammonia plant's own raw CO2 at 160 kPa(a); `npk-fertilizers-1` an ammonia
   plant's CO2; `co2-electrolysis-bpm-1` liquid merchant CO2 (another grade). Not linked.
 - methanol: `methanol-1` makes methanol from natural gas without a CO2 feed.
