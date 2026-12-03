@@ -47,7 +47,7 @@ with an ADR in the same pull request.
 | [0006](0006-unallocated-datasets-allocated-at-build.md) | LCI data enters as unallocated datasets; the build allocates per co-product | Accepted, 2026-10-23 |
 | [0007](0007-cut-off-system-model-and-allocation-hierarchy.md) | Attributional cut-off system model, substitution as a separate database, allocation hierarchy | **Proposed**, 2026-10-25 |
 | [0008](0008-brightway-workbook-linked-by-name.md) | Brightway Excel workbook and installer, background linked by name, no licensed data | Accepted, 2026-10-23 |
-| [0009](0009-ci-validates-every-plant-and-the-library.md) | CI validates every engineering project with cheme and builds the library | Accepted, 2026-10-23 |
+| [0009](0009-ci-validates-every-plant-and-the-library.md) | CI validates every engineering project with cheme and builds the library | Accepted, 2026-10-23; extended by 0038 (the per-plant LCA check) |
 | [0010](0010-public-and-preview-builds-fail-closed.md) | Preview and public builds; the public build fails closed | Accepted, 2026-10-23; partly superseded by 0036 (the default status and the separate publishing change) |
 | [0011](0011-benchmark-registry-with-cited-ranges.md) | Benchmark registry of KPIs with cited open reference ranges | Accepted, 2026-10-25 |
 | [0012](0012-versioning-releases-and-dois.md) | Semantic versions; releases drafted by CI, decided by the owner | **Proposed**, 2026-10-25 |
@@ -76,6 +76,7 @@ with an ADR in the same pull request.
 | [0035](0035-batch-processes-on-a-dedicated-train.md) | A batch process folder describes a dedicated train; campaigns on a multipurpose plant are out of scope | **Proposed**, 2026-11-05 |
 | [0036](0036-public-is-the-default-publication-status.md) | Public is the default publication status; the public build stays fail-closed | Accepted, 2026-11-06 |
 | [0037](0037-package-property-values-are-single-facts.md) | Property values an open-source package computes from bundled coefficients (thermo's DIPPR_PERRY_8E, chemicals' CRC tables) are single facts with their source; no tables copied, no open-data claim | Accepted, 2026-11-06 |
+| [0038](0038-ci-checks-each-plants-lca-files.md) | CI fails a plant whose LCA files are not current (`cheme assess lca --check` per plant) | **Proposed**, 2026-11-12 |
 | [0039](0039-estimate-proxies-may-name-library-products.md) | An LCI proxy may name library products with an amount on a checked basis; a dedicated producer takes precedence and every proxied exchange is marked an estimate with a pedigree and DQR penalty | **Proposed**, 2026-11-12 |
 | [0040](0040-functional-unit-named-from-the-main-product-note.md) | The catalog names a functional unit from a main product without an inventory key when its note starts with the key; partly supersedes 0028's label rule | **Proposed**, 2026-11-19 |
 | [0041](0041-benchmark-constants-with-units-and-sources.md) | A benchmark binding may name constants with a unit and a source (a heating value, an enthalpy), used as `const:<name>`; added terms convert to a common unit | **Proposed**, 2026-11-19 |
