@@ -1,0 +1,56 @@
+# Reactions of sulfur-recovery-1. Schema: `cheme schema process-reactions`. Every step that names
+# them is a conversion step (`reactor: conversion`); the conversions are given on the steps of
+# process/flowsheet.yaml (DESIGN.md D-005, D-006). The heats of reaction at 298.15 K follow from
+# the ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2), with sulfur as
+# S8 vapour (D-004); core balances the gas-phase steps on the elements basis from the same data,
+# so the values below are for the reader and the reactor report.
+#
+# Equations after US EPA AP-42 section 8.13 (SRC-2: reactions 1 to 3, the side reactions 4 to 6
+# not modelled, L-4) and Lagas, Borsboom and Berben (1988) (SRC-3: the selective oxidation c).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HC_OX
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1.0, O2: -3.5, CO2: 2.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-005: the hydrocarbons of the acid gas burn completely in the burner flame, ASSUMED (the BREF's flue-gas method, SRC-1 Annex 8.6 B.4, burns them to CO2 and water)"}
+    heat_of_reaction: {value: -1428634.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: 2 x (-393474) + 3 x (-241822) - (-83780) kJ/kmol"}
+  - id: H2S_BURN
+    equation: H2S + 1.5 O2 -> SO2 + H2O
+    stoichiometry: {H2S: -1.0, O2: -1.5, SO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: O2, value: 1.0, provenance: assumed, source: "D-005: the air of the burner is substoichiometric, so all the oxygen left after the hydrocarbons burns H2S (AP-42 8.13 reaction 2: about one third of the H2S)"}
+    heat_of_reaction: {value: -518022.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -296800 - 241822 + 20600 kJ/kmol"}
+  - id: H2S_OX
+    equation: H2S + 1.5 O2 -> SO2 + H2O
+    stoichiometry: {H2S: -1.0, O2: -1.5, SO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: H2S, value: 1.0, provenance: assumed, source: "D-006, D-007: given per step: the selective oxidation's SO2 side reaction 0.05, the incinerator 1.0 (AP-42 8.13: every sulfur compound to SO2)"}
+    heat_of_reaction: {value: -518022.0, provenance: calculated, source: "as H2S_BURN, the same reaction with H2S as its key"}
+  - id: CLAUS
+    equation: 2 H2S + SO2 -> 3/8 S8 + 2 H2O
+    stoichiometry: {H2S: -2.0, SO2: -1.0, S8: 0.375, H2O: 2.0}
+    reversible: true
+    conversion: {key: SO2, value: 0.85, provenance: assumed, source: "D-006: given per step: furnace 0.70, catalytic converters 0.85 each"}
+    heat_of_reaction: {value: -105594.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml, sulfur as S8 vapour: 0.375 x 106800 + 2 x (-241822) + 296800 + 2 x 20600 kJ/kmol of SO2 (AP-42 8.13 reaction 3; exothermic towards S8, endothermic towards S2 at furnace temperature, D-004)"}
+    catalyst: activated alumina (Claus catalyst) in R-201 and R-202
+  - id: SOX
+    equation: H2S + 0.5 O2 -> 1/8 S8 + H2O
+    stoichiometry: {H2S: -1.0, O2: -0.5, S8: 0.125, H2O: 1.0}
+    reversible: false
+    conversion: {key: H2S, value: 0.722, provenance: assumed, source: "D-006: selective oxidation in R-301, a lumped figure set so that the whole chain recovers the REF BREF's median 98.5 %"}
+    heat_of_reaction: {value: -207872.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: 0.125 x 106800 - 241822 + 20600 kJ/kmol (Lagas et al. 1988, reaction c; AP-42 8.13 reaction 1)"}
+    catalyst: iron and chromium oxides on alumina (selective oxidation catalyst, REF BREF 4.23.5.2.2.1)
+  - id: S_OX
+    equation: S8 + 8 O2 -> 8 SO2
+    stoichiometry: {S8: -1.0, O2: -8.0, SO2: 8.0}
+    reversible: false
+    conversion: {key: S8, value: 1.0, provenance: assumed, source: "D-007: any sulfur vapour reaching the incinerator burns to SO2 (AP-42 8.13: every sulfur compound to SO2)"}
+    heat_of_reaction: {value: -2481200.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: 8 x (-296800) - 106800 kJ/kmol"}
+  - id: CH4_OX
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-007: complete combustion of the incinerator fuel, ASSUMED (its CO and hydrocarbons are estimated apart, lca/lca.yaml)"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -393474 + 2 x (-241822) + 74534 kJ/kmol"}

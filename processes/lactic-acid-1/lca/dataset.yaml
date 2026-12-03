@@ -38,7 +38,7 @@ cutoff:
     to 394 K, doubled for the internals, the losses and the vented steam: 2667 kWh per batch x 809.8 batches/a
     (process/recipe.yaml)'
 - key: emission-excluded:ethanol-vents
-  title: storage-tank emissions of R-401, C-401, C-402, C-403, R-402, E-404
+  title: storage-tank emissions of R-401, C-401, C-402, C-403, R-402, E-404A, E-404B
   direction: output
   reason: 'No P&ID yet: the vents of the ethanol-bearing columns, reactors and drums (and the vacuum pumps
     of C-401 and E-404) carry ethanol vapour; to a vent condenser, not estimated at the concept stage
@@ -49,7 +49,8 @@ cutoff:
   reason: The lime slaker gives off steam and lime dust and the acidulation tank holds a hot slurry with
     traces of acetic acid; vented to a scrubber or dust filter, not estimated at the concept stage (D-012).
 - key: emission-excluded:fermenter-vents
-  title: storage-tank emissions of R-201, T-201
+  title: storage-tank emissions of R-201A, R-201B, R-201C, R-201D, R-201E, R-201F, R-201G, R-201H, R-201I,
+    R-201J, R-201K, R-201L, R-201M, R-201N, R-201O, R-201P, T-201
   direction: output
   reason: The fermenters breathe sterile air at filling and harvest; homofermentative lactic acid bacteria
     give off little gas and the model carries none (D-005, limit L-3); not estimated.
@@ -162,7 +163,9 @@ exchanges:
   unit: kg
   link:
     source: flowsheet stream S4 (D-006)
-    missing: 'linked to processes/lime-1 (lca/mappings.yaml): quicklime'
+    missing: 'linked to processes/lime-1 (lca/mappings.yaml): commercial quicklime (93.6 wt% CaO) kg for
+      kg, while this plant counts pure CaO, so its lime burden is understated by about 7 % (1.068 kg of
+      lime per kg of CaO); a factor on the link awaits process-library#631'
   streams:
   - S4
   source: flowsheet stream S4 (D-006)
@@ -597,8 +600,9 @@ provenance:
   plant: Lactic acid by fermentation of glucose (100 000 t/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:bd3cbddd74a57458a9036f7bbbfe8205c8eab8619dba06bdc4fa9d8bf10d605f
-    lca/lca.yaml: sha256:68488a6fa875d7d2451c2e345f121a44b822d02bb066bd186efec885fc2eaa5c
+    equipment/equipment-list.yaml: sha256:d5b98912085d43942172ef374b48e97083985821b0cae54f722684ddd747ddc7
+    estimate/mto.csv: sha256:8411eef18910c6803f2b936ad6bf2b6d96d12360fc9fc2a2effb3144b2392d17
+    lca/lca.yaml: sha256:83126d2ca62a3a653718d87e256d2b2a6bfa46be9734d1d7dc2e2b088f5a6de3
     process.yaml: sha256:e53854f5d2bcb564695647720907e4db26704e601fa289a88d5eb0de5e4e0f37
-    process/flowsheet.yaml: sha256:9a5fa21c9a49c4c8b19409c9087e07f4652b6f5ee0d97de5f8e303e5364d735f
+    process/flowsheet.yaml: sha256:ed15df4565e164bbf288947c2b6d3ed580cae73a8089587a3f0914a851f0bd47
     process/materials.yaml: sha256:0aafe474d61b62e5287816cea52a462b138023362baae60eeaafbbebac9d93cd

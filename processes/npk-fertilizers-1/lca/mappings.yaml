@@ -1,21 +1,25 @@
-# npk-fertilizers-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Ammonia and nitric acid link to the Atlas
-# producers. Phosphate rock, potassium chloride and dolomite stay reported gaps: no background
-# mapping exists for them, and none is guessed here. Compressed air stays a gap for another reason:
-# it is counted in Nm3 at a pressure and dryness the source does not state, while the instrument-air
-# utility (processes/utility-instrument-air) supplies dried air at 8 bar(a) per kg, so the two are not
-# known to match.
+# npk-fertilizers-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>) of lca/dataset.yaml, generated from the flowsheet (DESIGN.md D-012).
+#
+# Linked: the 60 wt% nitric acid to nitric-acid-1, the liquid ammonia to ammonia-1, the potash to
+# potassium-chloride-1, the MP steam as heat, the natural gas (by mass, burnt in the plant's air
+# heater) and the process water to the shared entries. Electricity, cooling water and the effluent
+# are linked by the shared lci/mappings.yaml. Reported gaps, none guessed: phosphate rock and the
+# dolomite filler (no producer, no shared entry), the CO2 (below) and the fertiliser dust to air
+# (no particulate identity). The co-products (AN solution, lime) are not mapped: they share the
+# burden by the study's allocation and never link to a supply (ADR 0042).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ammonia": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid ammonia; the nitrophosphate route is usually integrated with an ammonia plant (BREF LVIC-AAF 7.2.2)"}
-  "feed:nitric-acid": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, 60 wt% acid counted by mass of the acid, as this exchange is (the model acid is 59.985 wt%)"}
-  "feed:steam":
-    use: steam
+  "feed:HNA": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of solution, the strength this plant takes (D-004)"}
+  "feed:NH3L": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia (240 K), kg for kg; evaporated here in the CNTH crystallisers' coils (D-005); the nitrophosphate route is usually integrated with an ammonia plant (LVIC-AAF BREF 7.2.2)"}
+  "feed:KCLF": {dataset: {path: processes/potassium-chloride-1/lca/dataset.yaml, product: "product:KCLP"}, source: "the Atlas producer potassium-chloride-1, dried muriate of potash (99.07 wt% KCl), kg for kg, the composition the flowsheet takes for S50 (D-009)"}
+  "feed:STM": {use: steam-heat, source: "MP steam 900 kPa(a), saturated, to the AN evaporator E-301 (Q05), counted as the heat it delivers (kWh), D-008"}
+  "feed:NG":
+    use: natural-gas
     atlas: false
-    source: "Steam by mass, pressure not stated by the source: the shared background entry, not one Atlas producer's pressure level (as cumene-1)."
-  "feed:natural-gas":
+    source: "Pipeline natural gas by mass, taken as methane, burnt in the spherodiser's air heater H-501 (its CO2 is the stack's emission): the shared background entry; the only Atlas producer of the slug methane is hda-1's fuel gas, which is not natural gas (as styrene-1)."
+  "feed:WAT": {use: water, chemical: water, source: "process make-up water to the sand wash, the scrubbers and the lime wash, by mass (D-004, D-006, D-007, D-010)"}
+  "feed:CO2F":
     atlas: false
-    source: "Pipeline natural gas: the only Atlas producer of the slug methane is hda-1's fuel gas, which is not natural gas (as styrene-1)."
-  "feed:carbon-dioxide":
-    atlas: false
-    source: "CO2 from an ammonia plant's CO2 removal. ammonia-1 vents its CO2 (product:CO2V is an emission) and has no conditioned CO2 product; under the co2-cutoff rule only the conditioning would carry burden. Left a gap until such a dataset exists."
+    source: "CO2 from an ammonia plant's CO2 removal at about 150 kPa(a). ammonia-1 vents its CO2 (product:CO2V is an emission) and has no conditioned CO2 product; carbon-capture-1 delivers dense-phase CO2 at 15.3 MPa, another grade. Under the co2-cutoff rule only the conditioning would carry burden. Left a gap until such a dataset exists."
