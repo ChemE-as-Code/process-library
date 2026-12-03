@@ -1,0 +1,125 @@
+# Goal and scope of the bio-ethylene-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of polymer-grade ethylene from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the ethanol to bioethanol-1 (anhydrous, kg for kg), the caustic soda to
+# chlor-alkali-1, the natural gas by mass, the MP and LP steam as heat; the shared
+# lci/mappings.yaml links electricity, cooling water and the effluent through its entries.
+#
+# Ethylene is the one product: the by-products are fired in the plant's own heater (D-010), so no
+# allocation is needed. Carbon by origin (D-012): the ethanol's carbon is biogenic, the natural
+# gas's fossil; the flowsheet keeps them apart as components (CO2B, CO2), as bioethanol-1 does,
+# so the origin declared on each elementary flow is the physical split.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of polymer-grade bio-ethylene made by
+  dehydrating anhydrous bio-ethanol over gamma-alumina at the concept stage: which raw
+  materials, utilities, wastes and emissions the plant exchanges per kg of ethylene, as the
+  foreground for a cradle-to-gate study with the library's bioethanol-1 (corn dry grind) and as
+  the biogenic ethylene producer a bio-based polyethylene entry would link.
+functional_unit: {product: ETHP, amount: 1, unit: kg, source: "1 kg of polymer-grade ethylene (99.96 mol% ethylene, 0.04 mol% ethane) at the plant gate to storage, liquid at 2400 kPa(a) and 251 K, stream S22 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Ethanol dehydration (Chematur / Halcon SD type, after Arvidsson and Lundin 2011): anhydrous bio-ethanol vaporised, diluted with 1 kg of steam per kg, four adiabatic fixed beds of gamma-alumina in series at 723 K inlet and 1140 kPa(a), reheated in a fired heater, about 99.5 % conversion and 98.8 % of the converted ethanol to ethylene; feed-effluent exchange, quench, two-stage compression to 2800 kPa(a), caustic wash, molecular-sieve drying, C2 splitter and stripper with a -25 degC joint condenser on propylene refrigeration; the process water recycled as dilution steam (MP steam), its purge stripped; the by-products fired with natural gas; 200 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ETF
+    missing: "linked to processes/bioethanol-1 (lca/mappings.yaml): anhydrous fuel ethanol (99.55 wt%, undenatured) from corn by dry grind, kg for kg; connect to: ethanol, without water, 99.7 % in 95 % solution state, from fermentation (or the site's bio-ethanol supplier), per kg"
+    source: "flowsheet stream S1, 1.689 kg of 99.55 wt% ethanol per kg of ethylene (1.682 kg as ethanol), D-003, D-004"
+  - key: feed:NAF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution"
+    source: "flowsheet stream S15, 6.7 g of 50 wt% solution per kg for the CO2 of the reaction gas (D-006)"
+  - key: feed:NG
+    missing: "linked as natural gas by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site's grid, per kg"
+    source: "flowsheet stream S33, 19.7 g per kg (0.27 kWh LHV), the fired heater's fuel beyond the by-products (D-010); its combustion emissions are in the foreground (STACK)"
+  - key: feed:AIR
+    free: true
+    source: "combustion air of the fired heater: ambient air, a resource taken without burden"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (feed pump), P2 (K-201), P3 (K-501 refrigeration, 0.196 kWh/kg) and P4 (pumps), 0.252 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1800 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q1 (ethanol vaporiser), Q14 (dilution steam generator, 1.17 kWh/kg) and Q8 (dryer regeneration), 1.55 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream Q19 (the C2-splitter bottoms vaporiser), 0.002 kWh/kg; the stripper is reboiled on the reactor effluent (E-104), D-008"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q5 (quench, 1.45 kWh/kg), Q6, Q7, Q9, Q13 (refrigerant condenser), Q16 and Q17, 1.97 kWh/kg in all (D-008)"
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the effluent: the stripped process water (the reaction water with about 2 ppm(mol) ethanol), the spent caustic (sodium carbonate, excess hydroxide, acetaldehyde and ethanol) and the dryers' water (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp); the spent caustic may need its own pretreatment (oxidation, neutralisation)"
+    source: "flowsheet stream S32, 0.66 kg/kg (D-007)"
+  # --- emissions (flue gas of F-101)
+  - {key: product:STACK, emission: true, source: "stream S36: the fired heater's flue gas at 433 K to atmosphere, D-010"}
+  - key: emission:CO2B
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "biogenic CO2 of the by-products and the stripper overhead fired in F-101 (carbon from the ethanol), S36 (D-012)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "fossil CO2 from the natural gas fired in F-101, S36 (D-012)"
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "the natural gas's methane slip: zero at complete combustion (CB_CH4 conversion 1, D-010); mapped with its identity so a slip, once estimated, is characterised"
+  - key: emission:CH4B
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
+    source: "the by-product methane's slip: zero at complete combustion (CB_CH4B conversion 1, D-010); mapped with its identity so a slip, once estimated, is characterised"
+  - {key: emission:CO, free: true, source: "carbon monoxide: a component of the flue gas's template, zero in it at complete combustion (D-010); the method has no factor for it, and the furnace's CO is a declared exclusion (furnace-nox-co)"}
+  - {key: emission:ETOH, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:C2H4, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:C2H6, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:C3H6, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:C4H8, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:DEE, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:ACH, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:H2, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:NAOH, free: true, source: "a component of the flue gas's template, zero in it"}
+  - {key: emission:NA2CO3, free: true, source: "a component of the flue gas's template, zero in it"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air returned to the atmosphere"}
+  - {key: emission:H2O, free: true, source: "water vapour of the flue gas"}
+# Emissions not estimated at this stage: declared, never silently 0 (D-011).
+emission_exclusions:
+  - {id: furnace-nox-co, method: combustion, equipment: [F-101], exchange: product:STACK, reason: "NOx, CO, unburnt hydrocarbons and methane slip of the fired heater are not estimated: the firebox burns every fuel completely (conversion 1, D-010); no open source read here gives factors for a by-product gas of this composition", source: "DESIGN.md D-010, D-011"}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene, ethanol and the light by-products from flanges, seals and valves are not estimated at the concept stage (D-011).", source: "DESIGN.md D-011"}
+  - {id: regeneration-vents, method: combustion, equipment: [R-101, A-203], reason: "The coke burn-off of the alumina beds (steam and air) and the dryers' regeneration gas are not in the flowsheet; their CO2 and the light hydrocarbons desorbed are not estimated (D-011).", source: "DESIGN.md D-011"}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the ethanol tanks and the losses of the refrigerated ethylene storage are outside the flowsheet (D-011).", source: "DESIGN.md D-011"}
+# Small or periodic inputs outside the flowsheet's balance, cut off with their amounts (D-011).
+cutoff:
+  - {id: alumina-catalyst, title: "Gamma-alumina (SynDol-type) dehydration catalyst of R-101", unit: kg, per_year: 36000, reason: "About 107 m3 in the four beds (SRC-1's space velocity of 0.5 read as an LHSV, ASSUMED, equipment list) at about 0.67 t/m3 bulk (ASSUMED), replaced every two years (ASSUMED; no open source read here gives its life): about 36 t/a, 0.18 g per kg of ethylene, 0.01 % of the input mass (4.5 of 42 400 kg/h); its manufacture and disposal cut off with the amount", source: "D-011; volume reading, density and life ASSUMED"}
+  - {id: molecular-sieve, title: "3A molecular sieve of the dryers A-203", unit: kg, per_year: 4000, reason: "About 12 t in two beds (ASSUMED), replaced every three years: about 4 t/a, 0.02 g per kg of ethylene; cut off with the amount", source: "D-011; ASSUMED"}
+  - {id: regeneration-energy, title: "Heat and air of the coke burn-off of the alumina beds", unit: kWh, per_year: 0, reason: "Periodic coke burn-off with steam and air (SRC-1: less coke with steam dilution, section 2.2.2.3); frequency and heat not given by any source read here; not counted (D-011)", source: "D-011"}
+  - {id: caustic-wash-water, title: "Water of the caustic tower's wash section", unit: kg, per_year: 0, reason: "The water wash on top of T-202 (SRC-1 section 2.2.5) is not modelled; its water would come from and return to the process water, with no net amount in this balance (D-006)", source: "D-006, D-011"}
+carbon_accounting:
+  trace_emissions: false
+  source: "D-012: CO2B (ethanol carbon) and CO2 (natural gas carbon) are separate components; the declared origin per elementary flow wins over the pool share"
+  content:
+    feed:ETF: {biogenic_fraction: 1.0, source: "bioethanol-1's ethanol, the corn's starch carbon (bioethanol-1 D-012); a market bio-ethanol is biogenic too"}
+    product:ETHP: {biogenic_fraction: 1.0, source: "every carbon atom of the ethylene comes from the ethanol (D-012)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with a bio-ethanol supply, not chosen (GLO); one design case; the process data are Arvidsson and Lundin's (2011) Swedish case study of a Chematur-type plant"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #635, unreviewed"
