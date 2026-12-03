@@ -3,15 +3,15 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
 # exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
 #
-# Linked here: the ammonia to its Atlas producer, the MP and HP steam counted as heat delivered
-# (kWh) and the make-up water to deionised water. Electricity and cooling water are linked by
-# the shared lci/mappings.yaml. The ethylene oxide stays a gap: no library entry exports it
-# (ethylene-glycol-1 is a glycols-only EO/EG plant, DESIGN.md D-003), and no estimate proxy is
-# added in this entry (a shared-vocabulary change of its own PR). The residue's incineration
-# and the vent's scrubbing are gaps too; lca/lca.yaml names the activity each should connect to
-# (DESIGN.md D-010).
+# Linked here: the ethylene oxide and the ammonia to their Atlas producers, the MP and HP steam
+# counted as heat delivered (kWh) and the make-up water to deionised water. Electricity and
+# cooling water are linked by the shared lci/mappings.yaml. The ethylene oxide is
+# ethylene-oxide-1's high-purity product (#670; ethylene-glycol-1 is a glycols-only EO/EG plant
+# and exports none, DESIGN.md D-003). The residue's incineration and the vent's scrubbing are
+# gaps; lca/lca.yaml names the activity each should connect to (DESIGN.md D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:EOF": {dataset: {path: processes/ethylene-oxide-1/lca/dataset.yaml, product: "product:EOP"}, source: "the Atlas producer ethylene-oxide-1, high-purity ethylene oxide (99.998 wt%) by direct oxidation of ethylene with oxygen, the grade this feed takes, kg for kg (D-003, #670)"}
   "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia, the feed this plant takes (D-003)"}
   "feed:DMW": {use: water, source: "demineralised make-up water by mass: the shared entry is water, deionised (D-006)"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the reboilers of C-101, C-102 and C-103, counted as heat delivered (kWh), D-008"}

@@ -42,7 +42,7 @@ EO + NH3 -> MEA, EO + MEA -> DEA, EO + DEA -> TEA. Work-up: the ammonia distille
 pressure and recycled as liquid, the rest stripped at low pressure (SRC-2's stripper pressure)
 and recompressed into the pressure column, the water distilled off under vacuum and recycled,
 and three vacuum columns for MEA, DEA and TEA. The boundary is the plant gate: ethylene oxide
-from outside the library (D-003), ammonia from ammonia-1, demineralised make-up water and
+from ethylene-oxide-1 (D-003, since #670), ammonia from ammonia-1, demineralised make-up water and
 utilities from the site, the column residue and the ammonia vent to the site's treatment.
 
 Rejected:
@@ -70,14 +70,12 @@ that grade is not made here.
 
 ## D-003 Feeds (2026-12-02)
 
-**Ethylene oxide is a boundary feed.** The library's ethylene-glycol-1 is a glycols-only EO/EG
-plant: its ethylene oxide is absorbed in water and hydrated in place, and neither its chemistry
-nor its flowsheet has an ethylene oxide product (SRC-6). Linking to it would need a new product
-stream (a high-purity EO column and its LCI), which is a change of that entry, not of this one;
-it is left unchanged here. The ethylene oxide is therefore an Atlas gap with the activity it
-should connect to named (D-010). No estimate proxy (library ADR 0039) is added in this entry:
-it is a shared-vocabulary change of its own PR, and the proxy would have to say how the EO/EG
-plant's burdens split between EO and glycols. It is high-purity liquid ethylene oxide at 293 K
+**Ethylene oxide.** The library's ethylene-glycol-1 is a glycols-only EO/EG plant: its ethylene
+oxide is absorbed in water and hydrated in place, and neither its chemistry nor its flowsheet has
+an ethylene oxide product (SRC-6). Until 2026-12-03 the ethylene oxide was therefore an Atlas gap.
+Since #670 the library's ethylene-oxide-1 makes high-purity ethylene oxide (99.998 wt%) by direct
+oxidation of ethylene with oxygen over silver, and lca/mappings.yaml links this feed to its
+dataset kg for kg (product EOP), the grade this plant takes (D-010). It is high-purity liquid ethylene oxide at 293 K
 (SRC-1 Example 1), from storage under nitrogen at 500 kPa(a) (ASSUMED); its traces of water and
 aldehydes are not modelled.
 
@@ -289,10 +287,11 @@ the table below. Stoichiometrically TEA needs more ethylene oxide per kg (0.886)
 would be the alternative physical basis (MEA 0.721, DEA 0.838, TEA 0.886 kg EO per kg); it is not
 an option of the library's hierarchy and is left as a sensitivity for the next stage.
 
-In the Atlas LCI (`scripts/build_lci.py`), lca/mappings.yaml links the ammonia to ammonia-1, the
-MP and HP steam as heat and the make-up water to deionised water; the shared lci/mappings.yaml
-links electricity (medium voltage) and cooling water. The Atlas gaps: **the ethylene oxide**
-(D-003: no library producer exports it), the residue's incineration and the vent's scrubbing.
+In the Atlas LCI (`scripts/build_lci.py`), lca/mappings.yaml links the ethylene oxide to
+ethylene-oxide-1 (since #670; before, a gap: D-003), the ammonia to ammonia-1, the MP and HP
+steam as heat and the make-up water to deionised water; the shared lci/mappings.yaml links
+electricity (medium voltage) and cooling water. The Atlas gaps: the residue's incineration and
+the vent's scrubbing.
 process.yaml names the residue's TEA and the vent's ammonia in notes, without an inventory key:
 with the key, the build takes the exchange's substance and links the vent to the ammonia market
 as if it were an input (checked in a build of this change; filed as library issue #596, outputs
@@ -353,7 +352,7 @@ to core, so no core issue is opened for them in this change.
 ## Open inputs
 
 - Open prices of MEA, DEA and TEA for the WBCSD allocation test (D-010).
-- An ethylene oxide producer in the library, or an estimate proxy (D-003).
+- ~~An ethylene oxide producer in the library~~: ethylene-oxide-1 since #670 (D-003).
 - Kinetics with absolute rates for the reactor's size and runaway screening (L-3).
 - An ammonia-water-amine property package for C-101 and the reactor's phase (L-2).
 - By-products: glycols, higher ethoxylates; the heavy-ends rate (D-004, D-007).
