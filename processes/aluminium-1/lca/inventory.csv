@@ -1,0 +1,34 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:ALU,Smelter-grade alumina (from alumina-1),operation,input,material,34546,kg/h,1.96505,kg,assumed,missing: linked to processes/alumina-1 (lca/mappings.yaml): smelter-grade alumina,S1
+feed:ANODE,"Prebaked carbon anodes, net (bought in, D-003)",operation,input,material,7676.88,kg/h,0.436678,kg,assumed,"missing: not mapped yet (D-003, D-010): no anode plant in the library. Connect to: prebaked carbon anode, net (calcined petroleum coke, coal-tar pitch binder at 13-18 %, recycled butts), baked at about 1100 C in gas-fired ring furnaces, per kg; SRC-1 (4.2.2.1) gives 2000-2400 MJ of fuel and 12-18 kg of packing coke per t of anode, and the IPCC Tier 1 prebake factor counts the baking's pitch volatiles and packing coke CO2 (SRC-3, Table 4.10)",S2
+feed:ALF3,Aluminium fluoride (bath make-up),operation,input,material,383.844,kg/h,0.0218339,kg,assumed,"missing: not mapped yet (D-010): no aluminium fluoride producer in the library (hydrogen-fluoride-1 makes its HF). Connect to: aluminium fluoride, dry process from fluorspar HF and aluminium hydroxide, per kg",S3
+feed:AIR,Air drawn into the cell hoods,operation,input,material,2.29785e+06,kg/h,130.707,kg,assumed,free,S4
+feed:AIRC,Air reaching the melt in the holding furnace,operation,input,material,361.673,kg/h,0.0205727,kg,assumed,free,S5
+feed:POWER,"Electric power (AC, high voltage)",operation,input,energy,251438,kWh/h,14.3023,kWh,assumed,"missing: linked to the shared high-voltage electricity entry (lca/mappings.yaml): the potline's rectifiers take power at high voltage; the grid mix of the (undecided) site country is a placeholder, a smelter's contracted or own supply must be linked explicitly before a result is used (D-010)",P1 P3
+feed:FUEL,Fired heat from natural gas (holding furnaces),operation,input,energy,4463.3,kWh/h,0.253882,kWh,assumed,"missing: linked as heat from natural gas (lca/mappings.yaml), per kWh; the background activity carries the burners' combustion emissions",Q3
+product:INGOT,Primary aluminium ingot (unalloyed) to storage,operation,output,material,17580.2,kg/h,1,kg,calculated,coproduct,S25
+product:DROSS,Dross (skimmings) to aluminium recovery,operation,output,material,357.065,kg/h,0.0203106,kg,calculated,free,S22
+product:BATHX,"Bath leaving the cells (excess bath, bath in the spent lining and crust, lumped)",operation,output,material,965.843,kg/h,0.0549392,kg,calculated,"missing: not mapped yet (D-010): no shared entry for spent pot lining or excess bath. Connect to: treatment of spent pot lining (first and second cut, with its bath), per kg, and an excess-bath recovery route",S20
+product:STACK,Scrubbed pot gas to the stack,operation,output,material,2.2752e+06,kg/h,129.418,kg,calculated,emission,S15
+product:ROOF,Uncaptured pot fumes through the roof vents,operation,output,material,46447.4,kg/h,2.64203,kg,calculated,emission,S19
+product:FURNG,Nitrogen of the holding-furnace air (with the furnace flue gas),operation,output,material,277.631,kg/h,0.0157923,kg,calculated,emission,S23
+product:CW,Cooling water return,operation,output,energy,11768.8,kWh/h,0.669433,kWh,assumed,"missing: heat rejected to a recirculating cooling-water system (prefer_atlas: processes/utility-cooling-tower), per kWh removed",Q1 Q5
+product:AMB,"Heat lost to the pot room air, the pot gas and the ambient",operation,output,energy,145604,kWh/h,8.28226,kWh,assumed,free,Q2 Q4
+emission:Al,Al to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in S15, S19 and S23 (process template)",S15 S19 S23
+emission:Al2O3,Al2O3 to the environment,operation,output,emission,12.8144,kg/h,0.00072891,kg,calculated,"missing: not mapped (D-010): alumina dust to air, 0.72 kg per t of tapped metal (0.34 roof, 0.38 stack); no particle size given by the sources, so no particulate elementary flow is chosen. Connect to: particulates (size class to be measured), air",S15 S19 S23
+emission:AlF3,AlF3 to the environment,operation,output,emission,2.51176,kg/h,0.000142875,kg,calculated,"missing: not mapped (D-010): particulate fluoride as AlF3 to air, 0.14 kg per t of tapped metal; no particle size and no fluoride-particle elementary flow chosen. Connect to: particulates and fluoride to air",S15 S19 S23
+emission:C,C to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in S15, S19 and S23 (process template); carbon dust is not modelled (L-1)",S15 S19 S23
+emission:C2F6,C2F6 to the environment,operation,output,emission,0.11584,kg/h,6.58921e-06,kg,calculated,"elementary:air, fossil",S15 S19 S23
+emission:CF4,CF4 to the environment,operation,output,emission,0.957357,kg/h,5.44566e-05,kg,calculated,"elementary:air, fossil",S15 S19 S23
+emission:CO,CO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in the model, all CO is re-oxidised (COOX, as SRC-1 and SRC-3 account it); the CO that escapes is not estimated (L-4)",S15 S19 S23
+emission:CO2,CO2 to the environment,operation,output,emission,27562.2,kg/h,1.5678,kg,calculated,"elementary:air, fossil",S15 S19 S23
+emission:H2O,H2O to the environment,operation,output,emission,203.41,kg/h,0.0115704,kg,calculated,free,S15 S19 S23
+emission:HF,HF to the environment,operation,output,emission,8.58746,kg/h,0.000488473,kg,calculated,"elementary:air, fossil",S15 S19 S23
+emission:LOI,LOI to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in S15, S19 and S23 (process template)",S15 S19 S23
+emission:N2,N2 to the environment,operation,output,emission,1.76419e+06,kg/h,100.351,kg,calculated,free,S15 S19 S23
+emission:Na2O,Na2O to the environment,operation,output,emission,0.0276369,kg/h,1.57205e-06,kg,calculated,"missing: not mapped (D-010): the soda of the alumina dust at the stack, 1.5 g per t; part of the dust",S15 S19 S23
+emission:Na3AlF6,Na3AlF6 to the environment,operation,output,emission,3.75351,kg/h,0.000213508,kg,calculated,"missing: not mapped (D-010): particulate fluoride as cryolite to air, 0.21 kg per t of tapped metal; as AlF3",S15 S19 S23
+emission:O2,O2 to the environment,operation,output,emission,529637,kg/h,30.1269,kg,calculated,free,S15 S19 S23
+emission:S,S to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in S15, S19 and S23 (process template)",S15 S19 S23
+emission:SO2,SO2 to the environment,operation,output,emission,308.605,kg/h,0.0175541,kg,calculated,"elementary:air, fossil",S15 S19 S23
+emission:NOx,NOx to the environment (estimated),operation,output,emission,2.67798,kg/h,0.000152329,kg,estimated,"elementary:air, fossil",emission_estimates.pot-nox product:STACK

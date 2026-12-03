@@ -1,0 +1,551 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Primary aluminium by Hall-Heroult electrolysis in point-feed prebake cells, one potline of 160
+# cells at 350 kA, with dry alumina scrubbing of the pot gas and a casthouse casting unalloyed
+# ingot; about 17.6 t/h of ingot, 154 kt/a (DESIGN.md D-001 to D-009). Where the values come from:
+# - cheme process propagate solves every material stream: the cells, the anode and bath
+#   chemistry, the hood combustion, the scrubber and the holding furnace are conversion reactors
+#   (process/reactions.yaml); the tapping and gas off-take, the bag filter and the dross skimming
+#   are component separators; the rest mixers and splitters. The fluoride loop (pot gas -> dry
+#   scrubber -> fluorinated alumina -> cells) is torn at the secondary alumina S13; two design
+#   specifications set the anode feed (with the alumina, aluminium fluoride and air following at
+#   fixed ratios) for the cell's metal and the bath fume for the particulate fluoride (D-007);
+# - the cells' DC power and heat are core's Faraday balance (process/cells.yaml, cheme process
+#   cell); the rectifier losses, the auxiliaries, the casthouse fuel and the casting heat are hand
+#   balances on the propagated streams (D-008, D-009), every one marked ASSUMED;
+# - the anode plant is outside the boundary: net anodes come in as a feed (D-003).
+schema: cheme/process/v1
+kind: flowsheet
+title: Primary aluminium by Hall-Heroult electrolysis (PFPB, 350 kA), dry scrubbing and casting
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: one potline of 160 PFPB cells at 350 kA and 4.30 V, 17 853 kg/h of liquid metal, cast to unalloyed ingot (D-002)"
+    default: true
+    capacity: 17.6 t/h aluminium ingot
+    provenance: assumed
+    source: "D-002: one potline, its current and cell count chosen inside the BREF's 90-360 kA and SRC-2's 150-180 cells per line; about 154 kt/a of ingot in 8760 h"
+tolerance: {abs: 0.5, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S13
+    initial:
+      flow: 35600
+      basis: mass_fraction
+      composition: {Al2O3: 0.9555, Na2O: 0.0039, LOI: 0.0058, AlF3: 0.0280, Na3AlF6: 0.0068}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-9}}
+specs:
+  - id: rate
+    vary: {stream: S2, initial: 7676.88, with: {S1: 4.5, S3: 0.05, S4: 299.3214, S5: 0.047112}}
+    target: {stream: S9, component: Al, quantity: flow, value: 17853.21}
+    provenance: assumed
+    source: "D-002, D-006: the metal the cells form (cheme process cell EL201: 160 x 350 kA at a current efficiency of 0.95); the followers per kg of net anode: fresh alumina 4.5 (1935 kg/t over 430 kg/t, SRC-1 Table 4.9), AlF3 0.05 (21.5 kg/t), hood air 299.32 (100 000 Nm3/t, SRC-1 4.2.3.2), casthouse air 0.047112 (the oxygen of 10 kg Al2O3 per t of dross oxide, D-009)"
+  - id: fume
+    vary: {node: SP201, port: fume, initial: 0.3}
+    target: {stream: S17, quantity: flow, value: 535.6}
+    provenance: assumed
+    source: "D-007: bath fume and alumina dust into the pot gas, 30 kg per t Al (535.6 kg/h): about 300 mg/Nm3 in 100 000 Nm3/t, the middle of the 150-500 mg/Nm3 of the process gas before abatement (SRC-1, 4.2.3.2.6); its fluoride (bath AlF3 and cryolite) is the particulate fluoride"
+
+feeds:
+  - {id: ALU, title: "Smelter-grade alumina (from alumina-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ANODE, title: "Prebaked carbon anodes, net (bought in, D-003)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALF3, title: Aluminium fluoride (bath make-up), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: Air drawn into the cell hoods, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRC, title: Air reaching the melt in the holding furnace, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power (AC, high voltage)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: rect, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
+  - id: FUEL
+    title: Fired heat from natural gas (holding furnaces)
+    category: utility
+    utility:
+      kind: fired_heat
+      level: natural gas firing
+      supply_temperature: {value: 1373.15, provenance: assumed, source: "D-009: furnace atmosphere above a 960-730 C melt, a concept value"}
+      min_approach: {value: 100, provenance: assumed, source: D-009}
+    ports: [{id: h301, direction: out, kind: energy}]
+products:
+  - {id: INGOT, title: Primary aluminium ingot (unalloyed) to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: DROSS, title: Dross (skimmings) to aluminium recovery, category: by_product, ports: [{id: in, direction: in}]}
+  - {id: BATHX, title: "Bath leaving the cells (excess bath, bath in the spent lining and crust, lumped)", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Scrubbed pot gas to the stack, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: ROOF, title: Uncaptured pot fumes through the roof vents, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: FURNG, title: Nitrogen of the holding-furnace air (with the furnace flue gas), category: off_gas, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: D-008}
+    ports:
+      - {id: t201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+  - id: AMB
+    title: Heat lost to the pot room air, the pot gas and the ambient
+    category: utility
+    utility: {kind: other}
+    ports:
+      - {id: el201, direction: in, kind: energy}
+      - {id: h301, direction: in, kind: energy}
+
+blocks:
+  - id: FTC
+    title: Fume treatment centre (dry alumina scrubbing, bag filters, fans)
+    class: SeparatingByContact
+    ports:
+      - {id: alumina, direction: in}
+      - {id: gas, direction: in}
+      - {id: sec, direction: out}
+      - {id: stack, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: POT
+    title: Potline (rectifiers, cells, hoods and tapping)
+    class: ReactingChemicals
+    ports:
+      - {id: alumina, direction: in}
+      - {id: anode, direction: in}
+      - {id: alf3, direction: in}
+      - {id: air, direction: in}
+      - {id: metal, direction: out}
+      - {id: gas, direction: out}
+      - {id: roof, direction: out}
+      - {id: bath, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+      - {id: heat, direction: out, kind: energy}
+  - id: CST
+    title: Casthouse (holding furnaces, skimming, DC casting)
+    class: ProcessStep
+    ports:
+      - {id: metal, direction: in}
+      - {id: air, direction: in}
+      - {id: ingot, direction: out}
+      - {id: dross, direction: out}
+      - {id: gas, direction: out}
+      - {id: fuel, direction: in, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  # D-007: all fresh alumina passes the dry scrubber, which takes up the HF of the pot gas; the
+  # bag filter returns the fluorinated (secondary) alumina with the captured fume to the cells
+  - id: A301
+    block: FTC
+    title: Dry scrubber reactors (HF on fresh alumina)
+    class: ReactingChemicals
+    reactions: [SCRUB]
+    reactor: conversion
+    links: [{target: equipment, ref: A-301}]
+    ports:
+      - {id: alumina, direction: in, delegates: alumina}
+      - {id: gas, direction: in, delegates: gas}
+      - {id: out, direction: out}
+  - id: F301
+    block: FTC
+    title: Bag filters (secondary alumina to the cells)
+    class: SeparatingMechanically
+    recovery:
+      outlets: {solids: {Al2O3: 0.9998, Na2O: 0.9998, LOI: 1.0, AlF3: 0.998, Na3AlF6: 0.998}}
+      provenance: assumed
+      source: "D-007: the fluoride particles pass the filter at 0.2 %, the low end of the 99.8-99.9 % cleaning efficiency of SRC-1 (4.2.3.2.2); the coarser alumina at 0.02 %, which gives about 4 mg/Nm3 of dust at the stack, inside the 1-20 mg/Nm3 after abatement of SRC-1 (4.2.3.2.6), ASSUMED; the alumina's water stays with it"
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: solids, direction: out, delegates: sec}
+      - {id: gas, direction: out}
+  - id: K301
+    block: FTC
+    title: Exhaust fans and stack (with the smelter's auxiliary power, lumped)
+    class: Compressing
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: stack}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # D-006: the rectifiers and the cells (process/cells.yaml)
+  - id: T201
+    block: POT
+    title: Transformer-rectifiers
+    class: ProcessStep
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: ac, direction: in, kind: energy, delegates: power}
+      - {id: dc, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: EL201
+    block: POT
+    title: Hall-Heroult cells (160 PFPB pots in series)
+    class: ReactingChemicals
+    reactions: [CELL, BACK, PFC4, PFC6]
+    reactor: conversion
+    links: [{target: equipment, ref: EL-201}]
+    ports:
+      - {id: alumina, direction: in, delegates: alumina}
+      - {id: anode, direction: in, delegates: anode}
+      - {id: alf3, direction: in, delegates: alf3}
+      - {id: out, direction: out}
+      - {id: dc, direction: in, kind: energy}
+      - {id: heat, direction: out, kind: energy, delegates: heat}
+  # D-005, D-007: air burn and carboxy reaction of the anode, the anode sulfur, the bath's
+  # hydrolysis to HF and the soda of the alumina to cryolite, with the air drawn into the hoods
+  - id: R201
+    block: POT
+    title: Anode, bath and crust chemistry under the hoods
+    class: ReactingChemicals
+    reactions: [AIRBURN, CARBOXY, SOX, HYD, DEHYD, CRYO]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+  - id: R202
+    block: POT
+    title: CO burnt in the hood space and the duct
+    class: ReactingChemicals
+    reactions: [COOX]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V201
+    block: POT
+    title: Tapping (vacuum siphon) and gas off-take
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        metal: {Al: 1.0}
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, CO: 1.0, SO2: 1.0, HF: 1.0, H2O: 1.0, CF4: 1.0, C2F6: 1.0}
+      provenance: assumed
+      source: "D-004: the metal is tapped, the gases leave through the hoods, the bath (AlF3, cryolite, alumina) stays; metal entrained in the bath and bath in the metal are left out (L-1)"
+    ports:
+      - {id: in, direction: in}
+      - {id: metal, direction: out, delegates: metal}
+      - {id: gas, direction: out}
+      - {id: bath, direction: out}
+  - id: SP201
+    block: POT
+    title: Bath fume into the pot gas, the rest withdrawn
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: fume, direction: out}
+      - {id: out, direction: out, delegates: bath}
+  - id: M202
+    block: POT
+    title: Pot gas with fume and dust
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: fume, direction: in}
+      - {id: out, direction: out}
+  - id: SP202
+    block: POT
+    title: Hood capture (captured to the FTC, the rest to the roof)
+    class: SplittingMaterial
+    # D-007, ASSUMED: 98 % captured, the "> 98 %" of SRC-1 (4.2.3.2.2, and the 98 % on which its
+    # Table 4.12 rests) and the top of the 95-98.5 % hooding efficiency of PFPB cells (4.2.3.2.1)
+    split: {roof: 0.02}
+    ports:
+      - {id: in, direction: in}
+      - {id: roof, direction: out, delegates: roof}
+      - {id: ftc, direction: out, delegates: gas}
+  # D-009: casthouse
+  - id: H301
+    block: CST
+    title: Holding furnaces (gas-fired; the melt oxidised to dross)
+    class: ReactingChemicals
+    reactions: [OXAL]
+    reactor: conversion
+    links: [{target: equipment, ref: H-301}]
+    ports:
+      - {id: metal, direction: in, delegates: metal}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: fuel, direction: in, kind: energy, delegates: fuel}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: D301
+    block: CST
+    title: Skimming of the dross
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        dross: {Al2O3: 1.0, Al: 0.0100532}
+        gas: {N2: 1.0, O2: 1.0}
+      provenance: assumed
+      source: "D-009: 20 kg of dross per t of tapped metal at 50 % metallic aluminium (SRC-1, 4.2.3.4.2: 15-30 kg/t with 30-80 % Al; Table 4.10: 10-50 kg/t), the metal share as a fraction of the melt"
+    ports:
+      - {id: in, direction: in}
+      - {id: dross, direction: out, delegates: dross}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: metal, direction: out}
+  - id: C301
+    block: CST
+    title: Direct-chill casting of ingot
+    class: Cooling
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ingot}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+
+streams:
+  - id: S1
+    title: Fresh alumina
+    from: ALU.out
+    to: A301.alumina
+    template: alumina
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "from the silos (design basis)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {Al2O3: 0.990, Na2O: 0.004, LOI: 0.006, AlF3: 0.0, Na3AlF6: 0.0}, provenance: assumed, source: "D-003: alumina-1's product stream (99.0 % Al2O3, 0.4 % Na2O, 0.6 % water); its other impurities are not counted (L-1)"}
+        flow: {value: 34546.0, provenance: calculated, source: 'cheme process propagate: spec rate (4.5 x S2)', fingerprint: f58143058ef644da}
+  - id: S2
+    title: Net prebaked anodes
+    from: ANODE.out
+    to: EL201.anode
+    template: anode
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis (rodded anodes set cold)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {C: 0.979881, S: 0.020119}, provenance: assumed, source: "D-005: the model anode C130S of the Tier 1 dataset, 2.01 wt% S (SRC-3, Table 4.11 default 2 %), the 0.4 % ash counted as carbon (L-1)"}
+        flow: {value: 7676.88, provenance: calculated, source: 'cheme process propagate: spec rate (S9 Al flow kg/h 17853.2)', fingerprint: f58143058ef644da}
+  - id: S3
+    title: Aluminium fluoride make-up
+    from: ALF3.out
+    to: EL201.alf3
+    template: fluoride
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {AlF3: 1.0}, provenance: assumed, source: "pure AlF3 (D-003)"}
+        flow: {value: 383.844, provenance: calculated, source: 'cheme process propagate: spec rate (0.05 x S2)', fingerprint: f58143058ef644da}
+  - id: S4
+    title: Hood air
+    from: AIR.out
+    to: R201.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "pot room air (design basis)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: assumed, source: "dry air, argon lumped with nitrogen"}
+        flow: {value: 2297850.0, provenance: calculated, source: 'cheme process propagate: spec rate (299.321 x S2)', fingerprint: f58143058ef644da}
+  - id: S5
+    title: Air to the melt (holding furnace)
+    from: AIRC.out
+    to: H301.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: assumed, source: "dry air, argon lumped with nitrogen"}
+        flow: {value: 361.673, provenance: calculated, source: 'cheme process propagate: spec rate (0.047112 x S2)', fingerprint: f58143058ef644da}
+  - id: S6
+    title: Cell contents after electrolysis
+    from: EL201.out
+    to: R201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 1233.15, provenance: assumed, source: "SRC-1, 4.1.3: about 960 C"}
+        flow: {value: 43333.4, provenance: calculated, source: 'cheme process propagate: reactor EL201 from S2 S3 S13', fingerprint: c29082a38b65aeb9}
+        composition: {basis: mole_fraction, values: {C: 0.0785478, S: 0.00364081, AlF3: 0.00882618, Al: 0.500049, Al2O3: 0.00318972, Na2O: 0.0016846, LOI: 0.00869529, Na3AlF6: 0.000601775, N2: 0.0, O2: 0.0, CO2: 0.355298, CO: 0.0394583, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 8.22141e-06, C2F6: 6.34335e-07}, provenance: calculated, source: 'cheme process propagate: reactor EL201 from S2 S3 S13', fingerprint: 9890c2418b986260}
+  - id: S7
+    title: Cell contents with the hood air
+    from: R201.out
+    to: R202.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.778477, O2: 0.205119, Al: 0.00818069, Al2O3: 0.000101648, Na2O: 0.0, LOI: 0.0, AlF3: 2.70921e-05, Na3AlF6: 2.8218e-05, C: 0.0, S: 0.0, CO2: 0.00679749, CO: 0.000945657, SO2: 5.95628e-05, HF: 0.000241668, H2O: 2.1419e-05, CF4: 1.345e-07, C2F6: 1.03776e-08}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S4 S6', fingerprint: 85419ca106afac80}
+        flow: {value: 2341180.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S4 S6', fingerprint: 789ce954edf34fa6}
+  - id: S8
+    title: Pot contents and pot gas after CO burn-out
+    from: R202.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.00818456, Al2O3: 0.000101696, Na2O: 0.0, LOI: 0.0, AlF3: 2.71049e-05, Na3AlF6: 2.82314e-05, C: 0.0, S: 0.0, N2: 0.778846, O2: 0.204743, CO2: 0.00774681, CO: 0.0, SO2: 5.9591e-05, HF: 0.000241782, H2O: 2.14291e-05, CF4: 1.34564e-07, C2F6: 1.03825e-08}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S7', fingerprint: 4d3d68adcf5ab915}
+        flow: {value: 2341180.0, provenance: calculated, source: 'cheme process propagate: reactor R202 from S7', fingerprint: 2c03affb9fb45d02}
+  - id: S9
+    title: Tapped liquid metal
+    from: V201.metal
+    to: H301.metal
+    template: process
+    state:
+      design:
+        temperature: {value: 1233.15, provenance: assumed, source: "SRC-1, 4.1.3: about 960 C"}
+        flow: {value: 17853.2, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 790abf41239e6fed}
+        composition: {basis: mole_fraction, values: {Al: 1.0, Al2O3: 0.0, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 790abf41239e6fed}
+  - id: S10
+    title: Pot gas (gases)
+    from: V201.gas
+    to: M202.gas
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.0, Al2O3: 0.0, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, N2: 0.785397, O2: 0.206465, CO2: 0.00781197, CO: 0.0, SO2: 6.00922e-05, HF: 0.000243816, H2O: 2.16093e-05, CF4: 1.35696e-07, C2F6: 1.04698e-08}, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 790abf41239e6fed}
+        flow: {value: 2321830.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 790abf41239e6fed}
+  - id: S16
+    title: Bath leaving the anode-cathode zone
+    from: V201.bath
+    to: SP201.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.0, Al2O3: 0.647612, Na2O: 0.0, LOI: 0.0, AlF3: 0.172607, Na3AlF6: 0.179781, C: 0.0, S: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 790abf41239e6fed}
+        flow: {value: 1501.44, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 790abf41239e6fed}
+  - id: S17
+    title: Bath fume and dust into the pot gas
+    from: SP201.fume
+    to: M202.fume
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.0, Al2O3: 0.647612, Na2O: 0.0, LOI: 0.0, AlF3: 0.172607, Na3AlF6: 0.179781, C: 0.0, S: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 28150f0d992c70c5}
+        flow: {value: 535.597, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: b2d2ba8fc3027ef3}
+  - id: S20
+    title: Bath withdrawn
+    from: SP201.out
+    to: BATHX.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.0, Al2O3: 0.647612, Na2O: 0.0, LOI: 0.0, AlF3: 0.172607, Na3AlF6: 0.179781, C: 0.0, S: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 28150f0d992c70c5}
+        flow: {value: 965.843, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16 S17', fingerprint: 9c52b4f3444b9a22}
+  - id: S18
+    title: Pot gas with fume and dust
+    from: M202.out
+    to: SP202.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.785353, O2: 0.206453, CO2: 0.00781153, CO: 0.0, SO2: 6.00888e-05, HF: 0.000243802, H2O: 2.16081e-05, CF4: 1.35688e-07, C2F6: 1.04692e-08, AlF3: 9.7497e-06, Na3AlF6: 1.01549e-05, Al2O3: 3.65803e-05, Al: 0.0, Na2O: 0.0, LOI: 0.0, C: 0.0, S: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S10 S17', fingerprint: 2b571e285fe84f24}
+        flow: {value: 2322370.0, provenance: calculated, source: 'cheme process propagate: mixer M202 from S10 S17', fingerprint: 5dd36d15977b5e4f}
+  - id: S19
+    title: Uncaptured pot fumes to the roof
+    from: SP202.roof
+    to: ROOF.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.785353, O2: 0.206453, CO2: 0.00781153, CO: 0.0, SO2: 6.00888e-05, HF: 0.000243802, H2O: 2.16081e-05, CF4: 1.35688e-07, C2F6: 1.04692e-08, AlF3: 9.7497e-06, Na3AlF6: 1.01549e-05, Al2O3: 3.65803e-05, Al: 0.0, Na2O: 0.0, LOI: 0.0, C: 0.0, S: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP202 from S18', fingerprint: 46d11a21d61349af}
+        flow: {value: 46447.4, provenance: calculated, source: 'cheme process propagate: splitter SP202 from S18', fingerprint: 300ba576f83a1a77}
+  - id: S11
+    title: Captured pot gas to the dry scrubbers
+    from: SP202.ftc
+    to: A301.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-007: pot gas diluted by the hood air, about 120 C, ASSUMED"}
+        flow: {value: 2275920.0, provenance: calculated, source: 'cheme process propagate: splitter SP202 from S18 S19', fingerprint: d50047a3ec5539bf}
+        composition: {basis: mole_fraction, values: {N2: 0.785353, O2: 0.206453, CO2: 0.00781153, CO: 0.0, SO2: 6.00888e-05, HF: 0.000243802, H2O: 2.16081e-05, CF4: 1.35688e-07, C2F6: 1.04692e-08, AlF3: 9.7497e-06, Na3AlF6: 1.01549e-05, Al2O3: 3.65803e-05, Al: 0.0, Na2O: 0.0, LOI: 0.0, C: 0.0, S: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP202 from S18', fingerprint: 46d11a21d61349af}
+  - id: S12
+    title: Scrubber outlet (gas with alumina)
+    from: A301.out
+    to: F301.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al2O3: 0.00424662, Na2O: 2.82529e-05, LOI: 0.000145802, AlF3: 9.04599e-05, Na3AlF6: 1.01108e-05, N2: 0.781942, O2: 0.205556, CO2: 0.0077776, CO: 0.0, SO2: 5.98278e-05, HF: 4.85486e-07, H2O: 0.000142643, CF4: 1.35099e-07, C2F6: 1.04237e-08, Al: 0.0, C: 0.0, S: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor A301 from S1 S11', fingerprint: b35ec4aeb9e354f8}
+        flow: {value: 2310470.0, provenance: calculated, source: 'cheme process propagate: reactor A301 from S1 S11', fingerprint: 2bf7d0ca8b26a29c}
+  - id: S13
+    title: Secondary (fluorinated) alumina to the cells
+    from: F301.solids
+    to: EL201.alumina
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.0, Al2O3: 0.93929, Na2O: 0.00624911, LOI: 0.0322557, AlF3: 0.0199724, Na3AlF6: 0.00223232, C: 0.0, S: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F301 from S12 (tear, broyden)', fingerprint: eb70774d88f2e56e}
+        flow: {value: 35272.7, provenance: calculated, source: 'cheme process propagate: recycle F301 from S12 (tear, broyden)', fingerprint: eb70774d88f2e56e}
+  - id: S14
+    title: Filtered gas
+    from: F301.gas
+    to: K301.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.785493, O2: 0.206489, CO2: 0.00781292, CO: 0.0, SO2: 6.00995e-05, HF: 4.8769e-07, H2O: 0.000143291, CF4: 1.35712e-07, C2F6: 1.0471e-08, AlF3: 1.81741e-07, Na3AlF6: 2.03134e-08, Al2O3: 8.53181e-07, Na2O: 5.67624e-09, LOI: 0.0, Al: 0.0, C: 0.0, S: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F301 from S12', fingerprint: 66c49cd6c2304442}
+        flow: {value: 2275200.0, provenance: calculated, source: 'cheme process propagate: separator F301 from S12', fingerprint: 66c49cd6c2304442}
+  - id: S15
+    title: Stack gas
+    from: K301.out
+    to: STACK.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.785493, O2: 0.206489, CO2: 0.00781292, CO: 0.0, SO2: 6.00995e-05, HF: 4.8769e-07, H2O: 0.000143291, CF4: 1.35712e-07, C2F6: 1.0471e-08, AlF3: 1.81741e-07, Na3AlF6: 2.03134e-08, Al2O3: 8.53181e-07, Na2O: 5.67624e-09, LOI: 0.0, Al: 0.0, C: 0.0, S: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S14', fingerprint: 75ebb9476b12fe49}
+        flow: {value: 2275200.0, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S14', fingerprint: 75ebb9476b12fe49}
+  - id: S21
+    title: Melt with dross
+    from: H301.out
+    to: D301.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.0147954, O2: 0.0, Al: 0.98259, Al2O3: 0.00261408, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor H301 from S5 S9', fingerprint: 8604c96173d8cf2a}
+        flow: {value: 18214.9, provenance: calculated, source: 'cheme process propagate: reactor H301 from S5 S9', fingerprint: d71983e5acab2efe}
+  - id: S22
+    title: Dross
+    from: D301.dross
+    to: DROSS.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.790744, Al2O3: 0.209256, N2: 0.0, O2: 0.0, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: a3173676d2589dc4}
+        flow: {value: 357.065, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: a3173676d2589dc4}
+  - id: S23
+    title: Furnace air remainder
+    from: D301.gas
+    to: FURNG.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {Al: 0.0, Al2O3: 0.0, N2: 1.0, O2: 0.0, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: a3173676d2589dc4}
+        flow: {value: 277.631, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: a3173676d2589dc4}
+  - id: S24
+    title: Metal to casting
+    from: D301.metal
+    to: C301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 1003.15, provenance: assumed, source: "D-009: casting temperature about 730 C, ASSUMED"}
+        flow: {value: 17580.2, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: a3173676d2589dc4}
+        composition: {basis: mole_fraction, values: {Al: 1.0, Al2O3: 0.0, N2: 0.0, O2: 0.0, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: a3173676d2589dc4}
+  - id: S25
+    title: Aluminium ingot
+    from: C301.out
+    to: INGOT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-009: ingot cooled to ambient"}
+        flow: {value: 17580.2, provenance: calculated, source: 'cheme process propagate: pass-through C301 from S24', fingerprint: 0873bb437e3e59cd}
+        composition: {basis: mole_fraction, values: {Al: 1.0, Al2O3: 0.0, N2: 0.0, O2: 0.0, Na2O: 0.0, LOI: 0.0, AlF3: 0.0, Na3AlF6: 0.0, C: 0.0, S: 0.0, CO2: 0.0, CO: 0.0, SO2: 0.0, HF: 0.0, H2O: 0.0, CF4: 0.0, C2F6: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through C301 from S24', fingerprint: 0873bb437e3e59cd}
+  - {id: P1, title: AC power to the rectifiers, kind: energy, from: POWER.rect, to: T201.ac, state: {design: {duty: {value: 246974.36, provenance: assumed, source: "D-008: P2 / 0.975, rectifier and transformer efficiency 0.975 ASSUMED"}}}}
+  - {id: P2, title: DC power to the cells, kind: energy, from: T201.dc, to: EL201.dc, state: {design: {duty: {value: 240800.0, provenance: assumed, source: "cheme process cell (process/cells.yaml, EL201): 160 x 350 kA x 4.30 V (D-006)"}}}}
+  - {id: Q1, title: Rectifier losses, kind: energy, from: T201.loss, to: CW.t201, state: {design: {duty: {value: 6174.36, provenance: assumed, source: "D-008: P1 - P2"}}}}
+  - {id: P3, title: "Auxiliary power (FTC fans, alumina and bath handling, compressed air, cranes, casthouse; lumped)", kind: energy, from: POWER.aux, to: K301.power, state: {design: {duty: {value: 4463.30, provenance: assumed, source: "D-008: 250 kWh per t of tapped metal x 17.853 t/h, ASSUMED (the FTC fans alone about 120 kWh/t: 100 000 Nm3/t at about 3.5 kPa and 0.8 efficiency); the total P1 + P3 is 14.08 kWh/kg, inside SRC-1's 13.6-15.7"}}}}
+  - {id: Q2, title: "Cell heat (to the pot room air, the pot gas and the hot metal)", kind: energy, from: EL201.heat, to: AMB.el201, state: {design: {duty: {value: 139793.33, provenance: assumed, source: "cheme process cell (process/cells.yaml, EL201): P - sum(extent dH) at the isothermal 1233.15 K boundary with dH at 298.15 K (D-006, D-008, L-2)"}}}}
+  - {id: Q3, title: Holding furnace firing, kind: energy, from: FUEL.h301, to: H301.fuel, state: {design: {duty: {value: 4463.30, provenance: assumed, source: "D-009: 900 MJ (250 kWh) per t of tapped metal x 17.853 t/h, ASSUMED inside the 300-2500 MJ/t casthouse energy (excluding remelting of cold metal) of SRC-1 (Table 4.10)"}}}}
+  - {id: Q4, title: "Holding furnace losses (flue gas and walls) and the melt cooled to the casting temperature", kind: energy, from: H301.loss, to: AMB.h301, state: {design: {duty: {value: 5810.38, provenance: assumed, source: "D-009: Q3 + the melt cooled from 1233 to 1003 K, 17 853 kg/h x 1.18 kJ/(kg K) x 230 K / 3600 (liquid Al heat capacity ASSUMED); the heat of OXAL (about 0.5 MW) left out"}}}}
+  - {id: Q5, title: Casting and ingot cooling, kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 5594.40, provenance: assumed, source: "D-009: the metal's heat from 960 C liquid to 25 C solid, 0.39 kWh/kg (SRC-2, 5.3), less the 0.0754 kWh/kg given up in the holding furnace, x 17 763 kg/h of metal to casting; to the DC casting water"}}}}
+layout: {bfd: {}, pfd: {}}
