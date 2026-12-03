@@ -1,0 +1,153 @@
+# Goal and scope of the npk-fertilizers-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the plant
+# with its amount per kg of NPK 15-15-15 from the design case of process/flowsheet.yaml. This study
+# links no background, so every feed, utility and waste carries `missing:` with the activity it
+# should connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links
+# the nitric acid to nitric-acid-1, the ammonia to ammonia-1, the potash to potassium-chloride-1,
+# the MP steam as heat, the natural gas and the process water to the shared entries; the shared
+# lci/mappings.yaml links electricity, cooling water and the effluent. Phosphate rock, the dolomite
+# filler and the CO2 stay reported gaps. The three gas outlets are emissions, counted by their
+# components.
+#
+# Three products: the NPK, the 95 wt% AN solution and the lime filter cake from the CNTH
+# conversion. They are co-products of one allocation (D-012): never linked to the supply of their
+# substance (ADR 0042), so the database gives the AN and lime their share of the burden instead of
+# a credit. The washed sand leaves to building use without a burden (a recyclable, cut-off).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of NPK 15-15-15 made by the nitrophosphate (ODDA)
+  route from phosphate rock and nitric acid, with the calcium nitrate converted to ammonium nitrate
+  and lime, at the concept stage: which raw materials, utilities, wastes and emissions the plant
+  exchanges per kg of NPK, as the foreground for a cradle-to-gate study with the library's nitric
+  acid (nitric-acid-1), ammonia (ammonia-1) and potash (potassium-chloride-1), and as the producer
+  of the AN solution and lime a nitrophosphate CAN plant would take.
+functional_unit: {product: NPK, amount: 1, unit: kg, source: "1 kg of NPK 15-15-15 granules (15.00 % N, 15.00 % P2O5, 15.00 % K2O, 1.0 wt% water, no coating) at 308 K to coating and storage, stream S62 (D-002, D-009)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Nitrophosphate (ODDA) route at 50 t/h: Khouribga-type rock digested in 60 wt% nitric acid at 343 K, sand removed, calcium nitrate tetrahydrate crystallised at 278 K by evaporating the plant's liquid ammonia and filtered off with a nitric acid wash (NP solution CaO/P2O5 0.252); NP solution neutralised with ammonia to about pH 5 in three stages, the heat evaporating it to 12 wt% water; potash, AN solution and a dolomite filler mixed in; spherodiser granulation and drying on natural-gas-heated air (593 K), combined scrubber of exhaust and neutraliser vapour; plate bank cooler; CNTH converted with ammonia and CO2 to lime and AN, the AN evaporated to 95 wt% in two effects on MP steam (EFMA BAT booklet No. 7, LVIC-AAF BREF chapter 7)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [NPK, ANS, LIME]
+  source: >-
+    D-012: the NPK, the 95 wt% AN solution and the lime filter cake share the burdens by the mass
+    of their streams (NPK 50.0, AN solution 27.5, lime cake 21.5 t/h: 50.5, 27.8 and 21.7 %).
+  deviation: >-
+    The library hierarchy (docs/system-model.md section 2) asks for subdivision first, then the
+    WBCSD price ratio. Subdivision: the flowsheet separates the conversion (CNTH to lime and AN,
+    its ammonia, CO2, acid and steam) from the NPK finishing (potash, filler, neutralisation,
+    spherodiser gas), but core's LCA makes one dataset per flowsheet, so the shared digestion and
+    crystallisation would still need a split; a subdivided set of datasets is an open input.
+    Price ratio: no sourced prices of the three products were found (the lime cake has no market
+    price as such), so the ratio cannot be computed; it would very likely exceed 5 and call for
+    economic allocation. Mass is the preliminary choice, as in the Tier 0 dataset it replaces. It
+    gives the AN and the lime half of every burden, including the potash, filler and spherodiser
+    gas that serve only the NPK; allocation by nutrient content would give the NPK about 71 %
+    (22.5 t/h of N + P2O5 + K2O against 9.1 t/h of N in the AN solution and none in the lime).
+flows:
+  # --- raw materials
+  - key: feed:ROCK
+    missing: "not mapped yet (D-012); no library process mines or beneficiates phosphate rock. Connect to: phosphate rock, beneficiated, sedimentary (Morocco), about 33 % P2O5, per kg as fed"
+    source: "flowsheet stream S01, 0.450 kg/kg (3.00 t per t of P2O5 in the product, D-003)"
+  - key: feed:HNA
+    missing: "linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate"
+    source: "flowsheet stream S02, 1.151 kg/kg of 60 wt% acid (0.691 kg HNO3): digestion, the CNTH wash (back to the digesters) and the conversion's carbonate neutraliser (D-004 to D-006)"
+  - key: feed:NH3L
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
+    source: "flowsheet stream S22, 0.219 kg/kg: 0.139 to the conversion, 0.080 to the NPK neutraliser, first evaporated in the crystallisers' coils (D-005)"
+  - key: feed:CO2F
+    missing: "not mapped yet (D-012): CO2 from an ammonia plant's CO2 removal; ammonia-1 vents its CO2 (no conditioned CO2 product) and carbon-capture-1 delivers dense-phase CO2 at 15.3 MPa, not this low-pressure gas. Under the co2-cutoff rule only its conditioning would carry a burden. Connect to: carbon dioxide, gaseous, from an ammonia plant's stripper vent, per kg"
+    source: "flowsheet stream S26, 0.154 kg/kg (1.03 t per t P2O5; EFMA booklet No. 7, 2.2.4.1: around 1.0 t, D-006)"
+  - key: feed:KCLF
+    missing: "linked to processes/potassium-chloride-1 (lca/mappings.yaml): potassium chloride (muriate of potash), dried, kg for kg; connect otherwise to: potassium chloride, as K2O, at the plant gate"
+    source: "flowsheet stream S50, 0.240 kg/kg (D-009)"
+  - key: feed:DOLF
+    missing: "not mapped yet (D-012); no library process and no shared entry for dolomite. Connect to: dolomite, crushed and ground, per kg"
+    source: "flowsheet stream S51, 0.084 kg/kg, ASSUMED filler that closes the grade (D-009)"
+  - key: feed:WAT
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water, by mass"
+    source: "flowsheet streams S12, S16, S33 and S57: sand wash, digester scrubber, lime wash, combined scrubber make-up, 0.272 kg/kg (D-004, D-006, D-007, D-010)"
+  - key: feed:NG
+    missing: "linked to the shared natural-gas entry by mass (lca/mappings.yaml): pipeline natural gas taken as methane, burnt in the spherodiser's air heater; its combustion CO2 is in the stack (emission:CO2)"
+    source: "flowsheet stream S54, 7.18 g/kg (0.36 GJ/t, LHV; D-010)"
+  - {key: feed:AIR, free: true, source: "ambient air to the spherodiser's air heater, stream S53: a resource taken from nature without burden; its nitrogen and oxygen leave in the stack"}
+  # --- utilities
+  - key: feed:STM
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 900 kPa(a) saturated, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q05, the AN evaporator E-301, 0.145 kWh/kg (about 257 kg of steam per t, D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-012; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (fans), P2 (drives) and P3 (pumps), 0.031 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-012; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q01, Q02, Q04, Q06, Q07 and Q08: digesters, precooler, conversion, AN condenser, the neutraliser's surplus heat, product cooler, 0.453 kWh/kg (D-008)"
+  # --- by-product (the co-products ANS, stream S40, and LIME, stream S34, are in allocation:)
+  - key: product:SAND
+    treatment: {kind: recyclable, route: "washed quartz sand to building use (EFMA booklet No. 7, 2.2.3 and 8.1.3), leaving burden-free (cut-off, D-012)"}
+    missing: "burden-free under cut-off: a by-product used as building material; under a crediting system model it would displace building sand, which this study does not represent (D-012)"
+    source: "flowsheet stream S13, 9.1 g/kg (D-004)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "sand wash liquor, digester scrubber liquor and AN evaporator condensate to biological treatment (EFMA booklet No. 7, 4.2), with 0.25 kg N, 0.11 kg F and 0.06 kg P2O5 per t of NPK (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-012; connect to: treatment of industrial waste water with its nitrogen, fluoride and phosphate loads, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S19, 0.354 kg/kg (D-007)"
+  # --- emissions: the three gas outlets, counted by their components
+  - {key: product:OG1, emission: true, source: "digester off-gas after its water scrubber, stream S17 (D-007)"}
+  - {key: product:OG2, emission: true, source: "conversion off-gas, stream S30 (D-007)"}
+  - {key: product:STACK, emission: true, source: "spherodiser exhaust and neutraliser vapour after the combined scrubber, stream S60 (D-010)"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the rock's carbonate (20.3 g/kg, digester), the natural gas burnt (19.7 g/kg, stack) and the conversion's excess CO2 (3.2 g/kg): carbon of mineral and fossil origin, counted as fossil (D-012)"}
+  - {key: emission:NO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NOx counted as NO2: 0.2 kg/t from the digestion (EFMA booklet No. 7, 8.1.1 BAT level) and 5.6 kg/h from the NPK unit (AMI Linz, LVIC-AAF BREF Table 7.12), D-007, D-010"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.2 kg/t from the conversion (EFMA 8.1.1 BAT level) and 1.9 kg/h after the combined scrubber (AMI Linz, BREF Table 7.12), D-007, D-010"}
+  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.02 kg F/t from the digestion (EFMA 8.1.1 BAT level) and 0.4 kg/h HF after the combined scrubber (AMI Linz, BREF Table 7.12), D-007, D-010"}
+  - {key: emission:AN, missing: "elementary flow to name later: particulate matter (fertiliser dust) to air; the dust is counted by the product's components and none has a particulate identity in the packaged crosswalk (as ethylene-1's emission:PM)", source: "fertiliser dust after the combined scrubber, 6.6 kg/h in all (AMI Linz 6.7 kg/h, BREF Table 7.12), D-010"}
+  - {key: emission:MAP, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:DCP, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:CAF2, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:KCL, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:NACL, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:DOL, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:GANG, missing: "particulate matter (fertiliser dust) to air, as emission:AN", source: "part of the 6.6 kg/h of dust (D-010)"}
+  - {key: emission:CACO3, free: true, source: "0 in the design case; listed because propagate carries every component of the process template"}
+  - {key: emission:CH4, free: true, source: "0 in the design case: the natural gas burns completely in H-501 (D-010); unburnt methane is not estimated (emission exclusion air-heater-combustion)"}
+  - {key: emission:CN, free: true, source: "0 in the design case; listed because propagate carries every component of the process template"}
+  - {key: emission:CNTH, free: true, source: "0 in the design case; listed because propagate carries every component of the process template"}
+  - {key: emission:FAP, free: true, source: "0 in the design case; listed because propagate carries every component of the process template"}
+  - {key: emission:H3PO4, free: true, source: "0 in the design case; listed because propagate carries every component of the process template"}
+  - {key: emission:HNO3, free: true, source: "0 in the design case: the scrubbers keep the acid mist in their liquors (D-007, D-010); listed because propagate carries every component"}
+  - {key: emission:SIO2, free: true, source: "0 in the design case: all quartz leaves as sand (D-004); listed because propagate carries every component"}
+  - {key: emission:N2, free: true, source: "nitrogen of the spherodiser air, returned unchanged"}
+  - {key: emission:O2, free: true, source: "oxygen of the spherodiser air and of the digester's NOx reaction"}
+  - {key: emission:H2O, free: true, source: "water vapour of the scrubbed spherodiser exhaust"}
+emission_exclusions:
+  - {id: air-heater-combustion, method: combustion, equipment: [H-501], exchange: product:STACK, reason: "The direct-fired air heater's CO2 and water are in the flowsheet (complete combustion of methane, D-010); its thermal NOx, CO and unburnt methane are not estimated separately: AMI Linz's NOx load after the combined scrubber (LVIC-AAF BREF Table 7.12), which the stack carries, includes whatever NOx the heater makes (D-010)."}
+  - {id: acid-units-dust, method: non-routine, reason: "Particulates of the nitrophosphoric acid and conversion units (EFMA booklet No. 7, 8.1.1: 0.2 kg/t NPK as a BAT level) are not in the flowsheet: their source (rock and lime handling) is outside it (D-007)."}
+  - {id: product-handling, method: non-routine, reason: "Dust from coating, storage, screening and bagging of the product (EFMA booklet No. 7, 3.2.7: about 40 000 Nm3/h at 30 mg/Nm3) is outside the flowsheet, which ends at the product cooler (D-010)."}
+  - {id: digester-n2o-and-organics, method: non-routine, reason: "The rock's organic matter is not modelled (it stands in the inert lump): its CO2, any N2O from the reduction of nitric acid and odour (LVIC-AAF BREF 7.4.1) are not estimated (D-007)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: ammonia, nitric acid and NOx from flanges, seals and valves and spillages are not estimated at the concept stage (D-012)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Ammonia and NOx from the vents of acid, NP solution and AN solution tanks are not estimated: the flowsheet has no tanks (D-012)."}
+cutoff:
+  - {id: coating-agent, title: "Anticaking coating of the granules", unit: kg, reason: "EFMA booklet No. 7, 2.2.5.3: the product is coated before storage; the agent and amount are proprietary and not in the flowsheet (D-010)"}
+  - {id: rock-trace-metals, title: "The rock's trace metals (Cd and others) and their fate", unit: kg, reason: "not in the five-mineral rock model (D-003); AMI Linz's effluent reports Cd (LVIC-AAF BREF Table 7.6), the product carries the rest"}
+  - {id: filter-cloths-and-membranes, title: "Belt filter cloths, scrubber packing and demister elements", unit: kg, reason: "not sized at the concept stage; small masses replaced every few years (D-012)"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2012"}   # ISIC Rev.4 2012 Manufacture of fertilizers and nitrogen compounds
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU fertiliser complex with ammonia, nitric acid and CAN plants, not chosen (RER); one design case after AMI Linz's size and the EFMA BAT booklet"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #617, unreviewed"

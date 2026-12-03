@@ -1,0 +1,44 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:ROCK,Phosphate rock (Khouribga model),operation,input,material,22519.3,kg/h,0.227496,kg,assumed,"missing: not mapped yet (D-012); no library process mines or beneficiates phosphate rock. Connect to: phosphate rock, beneficiated, sedimentary (Morocco), about 33 % P2O5, per kg as fed",S01
+feed:HNA,Nitric acid 60 wt%,operation,input,material,57564,kg/h,0.581527,kg,assumed,"missing: linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate",S02
+feed:NH3L,Liquid ammonia (refrigerated),operation,input,material,10963,kg/h,0.110751,kg,assumed,"missing: linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate",S22
+feed:CO2F,CO2 from an ammonia plant,operation,input,material,7713.18,kg/h,0.0779207,kg,assumed,"missing: not mapped yet (D-012): CO2 from an ammonia plant's CO2 removal; ammonia-1 vents its CO2 (no conditioned CO2 product) and carbon-capture-1 delivers dense-phase CO2 at 15.3 MPa, not this low-pressure gas. Under the co2-cutoff rule only its conditioning would carry a burden. Connect to: carbon dioxide, gaseous, from an ammonia plant's stripper vent, per kg",S26
+feed:KCLF,Potassium chloride (muriate of potash),operation,input,material,11984.9,kg/h,0.121075,kg,assumed,"missing: linked to processes/potassium-chloride-1 (lca/mappings.yaml): potassium chloride (muriate of potash), dried, kg for kg; connect otherwise to: potassium chloride, as K2O, at the plant gate",S50
+feed:DOLF,Dolomite filler,operation,input,material,4218.92,kg/h,0.0426207,kg,assumed,"missing: not mapped yet (D-012); no library process and no shared entry for dolomite. Connect to: dolomite, crushed and ground, per kg",S51
+feed:WAT,Process water,operation,input,material,13600,kg/h,0.137391,kg,assumed,"missing: linked to the shared water entry (lca/mappings.yaml): process water, by mass",S12 S16 S33 S57
+feed:NG,Natural gas to the air heater,operation,input,material,359.18,kg/h,0.00362854,kg,assumed,"missing: linked to the shared natural-gas entry by mass (lca/mappings.yaml): pipeline natural gas taken as methane, burnt in the spherodiser's air heater; its combustion CO2 is in the stack (emission:CO2)",S54
+feed:AIR,Ambient air to the spherodiser,operation,input,material,59251.3,kg/h,0.598573,kg,assumed,free,S53
+feed:STM,MP steam 900 kPa(a),operation,input,energy,7248.7,kWh/h,0.0732284,kWh,assumed,"missing: linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 900 kPa(a) saturated, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat",Q05
+feed:POWER,Electric power,operation,input,energy,1533.3,kWh/h,0.0154898,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-012; connect to: electricity, medium voltage, grid mix of the (undecided) site country",P1 P2 P3
+product:NPK,NPK 15-15-15 granules to coating and storage,operation,output,material,50000,kg/h,1,kg,calculated,coproduct,S62
+product:ANS,"Ammonium nitrate solution 95 wt% (co-product, to CAN)",operation,output,material,27471.1,kg/h,0.549422,kg,calculated,coproduct,S40
+product:LIME,"Lime (precipitated CaCO3) filter cake (co-product, to CAN)",operation,output,material,21516.5,kg/h,0.43033,kg,calculated,coproduct,S34
+product:SAND,Washed quartz sand (to building use),operation,output,material,453.54,kg/h,0.00458179,kg,calculated,free,S13
+product:WW,Effluent to biological treatment,operation,output,material,17716.9,kg/h,0.178981,kg,calculated,"missing: linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-012; connect to: treatment of industrial waste water with its nitrogen, fluoride and phosphate loads, per kg (processes/utility-wwtp)",S19
+product:OG1,"Digester off-gas after the scrubber, to atmosphere",operation,output,material,1025.76,kg/h,0.0103625,kg,calculated,emission,S17
+product:OG2,"Conversion off-gas, to atmosphere",operation,output,material,171.225,kg/h,0.00172976,kg,calculated,emission,S30
+product:STACK,"Spherodiser and neutraliser gases after the combined scrubber, to atmosphere",operation,output,material,69818.9,kg/h,0.70533,kg,calculated,emission,S60
+product:CW,Cooling water return,operation,output,energy,22662.3,kWh/h,0.228941,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-012; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q01 Q02 Q04 Q06 Q07 Q08
+emission:AN,AN to the environment,operation,output,emission,2.34739,kg/h,2.3714e-05,kg,calculated,missing: elementary flow to name later: particulate matter (fertiliser dust) to air; the dust is counted by the product's components and none has a particulate identity in the packaged crosswalk (as ethylene-1's emission:PM),S17 S30 S60
+emission:CACO3,CACO3 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:CAF2,CAF2 to the environment,operation,output,emission,0.244436,kg/h,2.46936e-06,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:CH4,CH4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:CN,CN to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:CNTH,CNTH to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:CO2,CO2 to the environment,operation,output,emission,2159.49,kg/h,0.0218158,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S17 S30 S60
+emission:DCP,DCP to the environment,operation,output,emission,0.185675,kg/h,1.87574e-06,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:DOL,DOL to the environment,operation,output,emission,0.562301,kg/h,5.68052e-06,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:FAP,FAP to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:GANG,GANG to the environment,operation,output,emission,0.199437,kg/h,2.01477e-06,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:H2O,H2O to the environment,operation,output,emission,10999.5,kg/h,0.11112,kg,calculated,free,S17 S30 S60
+emission:H3PO4,H3PO4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:HF,HF to the environment,operation,output,emission,1.45302,kg/h,1.46788e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S17 S30 S60
+emission:HNO3,HNO3 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60
+emission:KCL,KCL to the environment,operation,output,emission,1.58244,kg/h,1.59863e-05,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:MAP,MAP to the environment,operation,output,emission,1.46329,kg/h,1.47825e-05,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:N2,N2 to the environment,operation,output,emission,45451.2,kg/h,0.459161,kg,calculated,free,S17 S30 S60
+emission:NACL,NACL to the environment,operation,output,emission,0.013322,kg/h,1.34582e-07,kg,calculated,"missing: particulate matter (fertiliser dust) to air, as emission:AN",S17 S30 S60
+emission:NH3,NH3 to the environment,operation,output,emission,11.9016,kg/h,0.000120233,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S17 S30 S60
+emission:NO2,NO2 to the environment,operation,output,emission,15.5995,kg/h,0.00015759,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S17 S30 S60
+emission:O2,O2 to the environment,operation,output,emission,12370.1,kg/h,0.124966,kg,calculated,free,S17 S30 S60
+emission:SIO2,SIO2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S17 S30 S60

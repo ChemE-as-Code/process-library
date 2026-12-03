@@ -1,42 +1,116 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of npk-fertilizers-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the manifest-only entry (one hand-written Tier 0 dataset, a stoichiometric
+# screening) to a Tier 2 concept flowsheet of the same route (issue #617); the Tier 0 dataset is
+# removed, its sources are kept in DESIGN.md (SRC-1, SRC-2, D-012).
 schema: cheme-as-code/process/v1
 id: npk-fertilizers-1
-title: NPK 15-15-15 by the nitrophosphate (ODDA) route, with CNTH conversion to ammonium nitrate and lime
+title: NPK 15-15-15 by the nitrophosphate (ODDA) route, with CNTH conversion to ammonium nitrate and lime (50 t/h)
 summary: >-
-  Tier 0 screening per tonne of NPK 15-15-15: feeds from the stoichiometry of a model rock and product
-  with the EFMA NP-solution composition, utilities from one EU plant (AMI Linz) and Dutch infoMil
-  figures in the LVIC-AAF BREF, emissions from EFMA BAT levels. Ammonium nitrate and lime are co-products. No flowsheet; not reviewed.
+  Continuous nitrophosphate plant for NPK 15-15-15: rock digested in nitric acid, calcium nitrate
+  crystallised on the ammonia feed's cold and converted to AN solution and lime (co-products),
+  NP solution neutralised and granulated in a spherodiser. Concept stage after the EFMA BAT
+  booklet and the LVIC-AAF BREF, balance solved by core, preliminary LCI.
+description: |
+  Phosphate rock (the Khouribga analysis of the LVIC-AAF BREF written as five minerals) dissolves
+  in 60 wt% nitric acid at 343 K. The off-gas (the rock's CO2, NOx, some HF) is scrubbed with
+  water, and the quartz is separated and washed as sand. The liquor is cooled with cooling water
+  and then, in batch crystallisers run in turn, by evaporating the plant's whole liquid-ammonia
+  feed, to 278 K: calcium nitrate tetrahydrate (CNTH) crystallises and is filtered off on a belt
+  filter with a nitric acid wash, which returns to the digesters. The nitrophosphoric acid that
+  is left has the EFMA booklet's typical composition (CaO/P2O5 0.252, free acid as its 6 % NO3-N).
+  It is neutralised with ammonia to about pH 5 in three stages (ammonium nitrate and calcium
+  fluoride, dicalcium phosphate, monoammonium phosphate); the heat of neutralisation boils the
+  slurry down to 12 wt% water, and the surplus goes to cooling water. Potash, AN solution and a
+  dolomite filler are mixed in, and a spherodiser granulates and dries the slurry on air heated
+  to 593 K by natural gas. Its exhaust and the neutraliser's vapour pass a combined scrubber whose
+  liquor returns to the neutraliser (AMI Linz's arrangement), and a plate bank cooler cools the
+  granules. The CNTH is dissolved and converted with ammonia and CO2 to lime and ammonium nitrate;
+  the excess carbonate is neutralised with nitric acid, the lime filtered and washed, and the AN
+  solution evaporated to 95 wt% in two effects on MP steam. The AN solution and the lime cake are
+  co-products for a CAN plant.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): ten design
+  specifications set the rate, the potash, the filler, the AN returned to the NPK, the nitric acid
+  for the NP solution's free acid, the CNTH wash acid, the conversion's acid, CO2 and ammonia and
+  the neutraliser's free ammonia, with two tears (the wash filtrate and the scrubber liquor).
+  The crystalliser's duty is core's; a balance script gives the other duties, the scrubber's
+  saturation and the spherodiser's air and gas. Per kg of NPK: 0.450 kg rock, 1.151 kg of 60 wt%
+  nitric acid, 0.219 kg ammonia, 0.154 kg CO2, 0.240 kg potash, 0.084 kg dolomite, 7.2 g natural
+  gas, 0.145 kWh of MP steam (257 kg/t), 0.031 kWh electricity, 0.45 kWh to cooling water; 0.549
+  kg of 95 wt% AN solution and 0.430 kg of lime cake as co-products, allocated by mass for now.
+  99.7 % of the rock's P2O5 reaches the NPK. Emissions to air follow EFMA's BAT levels (acid and
+  conversion units) and AMI Linz's combined scrubber (NPK unit). See DESIGN.md for every
+  assumption and D-011 for the hazards (ammonium nitrate in slurries and melts, nitric acid, NOx,
+  HF, the ammonia refrigerant).
 families: [fertilizers]
-keywords: [npk, compound fertiliser, nitrophosphate, odda, phosphate rock, nitric acid, calcium nitrate, cnth, granulation]
-facets: {feedstock_basis: [mineral, fossil], product_classes: [fertilizers], unit_operations: [reaction, crystallization, filtration, granulation, drying], region: EU}
+keywords: [npk, compound fertiliser, nitrophosphate, odda, phosphate rock, nitric acid, calcium nitrate, cnth, crystallisation, ammonium nitrate, lime, calcium carbonate, can, spherodiser, granulation, design specification, recycle]
+facets:
+  feedstock_basis: [mineral, fossil]
+  product_classes: [fertilizers]
+  unit_operations: [reaction, crystallization, filtration, evaporation, granulation, drying, absorption]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. Conversions, yields and splits are
+# set to the sources' compositions and emission levels or ASSUMED (DESIGN.md L-1).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 33 steps within tolerance). cheme process propagate solves
+    the feeds and splits with ten design specifications together with two tears, ten conversion
+    steps, a CNTH crystalliser with an imposed yield, three specified filters with displacement
+    washes and seven component separators; the yield and the water, HF, NOx and ammonia shares
+    are set by hand to the sources' compositions and emission levels (DESIGN.md L-1). No property
+    model covers the nitrate-phosphate liquors with solids (L-2): the reaction heats are those of
+    the pure substances. Preliminary gate-to-gate LCI with three co-products (mass allocation, a
+    recorded deviation): nitric acid linked to nitric-acid-1, ammonia to ammonia-1, potash to
+    potassium-chloride-1; phosphate rock, dolomite and CO2 are reported gaps. Not reviewed.
+    Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: phosphate-rock, role: feedstock, inventory_key: "feed:phosphate-rock", note: "Moroccan sedimentary rock, modelled as fluorapatite, calcite, fluorite and silica (33.6 % P2O5), the model rock of phosphoric-acid-1"}
-    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:nitric-acid", note: "about 60 wt%, counted by mass of the acid; linked to nitric-acid-1 (lca/mappings.yaml)"}
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:ammonia", note: "liquid; linked to ammonia-1 (lca/mappings.yaml)"}
-    - {chemical: potassium-chloride, role: feedstock, inventory_key: "feed:potassium-chloride", note: "muriate of potash, taken as pure KCl (ASSUMED)"}
-    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:carbon-dioxide", note: "from an ammonia plant's CO2 removal, for the CNTH conversion"}
-    - {chemical: dolomite, role: feedstock, inventory_key: "feed:dolomite", note: "ASSUMED filler that closes the grade"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "natural gas for the dryers, taken as pure methane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "combustion air, free; its O2 is feed:O2"}
+    - {chemical: phosphate-rock, role: feedstock, inventory_key: "feed:ROCK", note: "Moroccan (Khouribga) sedimentary rock, 33.4 % P2O5, modelled as fluorapatite, fluorite, calcite, quartz and an inert lump (the five-mineral model of phosphoric-acid-1's flowsheet), 0.450 kg/kg"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:HNA", note: "60 wt% acid (nitric-acid-1), 1.151 kg of solution per kg (0.691 kg HNO3), counted by mass of the solution"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3L", note: "refrigerated liquid ammonia (ammonia-1), 0.219 kg/kg, evaporated in the CNTH crystallisers' coils, then to the conversion and the neutraliser"}
+    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:CO2F", note: "from an ammonia plant's CO2 removal, 0.154 kg/kg, for the CNTH conversion; a reported gap"}
+    - {chemical: potassium-chloride, role: feedstock, inventory_key: "feed:KCLF", note: "muriate of potash (potassium-chloride-1, 99.07 wt% KCl), 0.240 kg/kg"}
+    - {chemical: dolomite, role: feedstock, inventory_key: "feed:DOLF", note: "ASSUMED filler that closes the grade, 0.084 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WAT", note: "process water to the sand wash, the scrubbers and the lime wash, 0.272 kg/kg"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "natural gas taken as methane, 7.2 g/kg, burnt in the spherodiser's air heater"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "air to the spherodiser's air heater, 1.19 kg/kg; free in the LCI"}
   outputs:
-    - {chemical: npk-fertilizer, role: main-product, inventory_key: "product:npk"}
-    - {chemical: ammonium-nitrate/solution, role: co-product, inventory_key: "product:ammonium-nitrate", note: "AN solution from the CNTH conversion, meant for CAN or AN production (not linked yet), counted as NH4NO3"}
-    - {chemical: calcium-carbonate, role: co-product, inventory_key: "product:calcium-carbonate", note: "lime from the CNTH conversion, meant for CAN production (not linked yet)"}
-    - {chemical: silicon-dioxide, role: by-product, inventory_key: "output:sand", note: "washed sand from the digestion liquor, used as building material"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "rock carbonate and fuel"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "the net water, as vapour (ASSUMED)"}
+    - {chemical: npk-fertilizer, role: main-product, inventory_key: "product:NPK", note: "NPK 15-15-15 granules, 1.0 wt% water, uncoated, 50 t/h"}
+    - {chemical: ammonium-nitrate/solution, role: co-product, inventory_key: "product:ANS", note: "AN solution 95 wt% from the CNTH conversion, 0.549 kg/kg (0.522 kg NH4NO3), counted by mass of the solution, meant for CAN (not linked yet)"}
+    - {chemical: calcium-carbonate, role: co-product, inventory_key: "product:LIME", note: "lime filter cake from the CNTH conversion, 0.430 kg/kg (0.343 kg CaCO3, about 19 wt% water), meant for CAN (not linked yet)"}
+    - {chemical: silicon-dioxide, role: by-product, inventory_key: "product:SAND", note: "washed sand to building use, 9.1 g/kg, burden-free (cut-off)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "sand wash liquor, digester scrubber liquor and AN evaporator condensate to biological treatment, 0.354 kg/kg"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "43 g/kg: the rock's carbonate, the natural gas and the conversion's excess CO2"}
+    - {chemical: ammonia, role: emission, inventory_key: "emission:NH3", note: "0.24 g/kg: EFMA's BAT level for the conversion and AMI Linz's combined scrubber"}
+    - {chemical: hydrogen-fluoride, role: emission, inventory_key: "emission:HF", note: "0.03 g/kg: EFMA's BAT level for the digestion and AMI Linz's combined scrubber"}
+    - {chemical: air, role: emission, inventory_key: "product:STACK", note: "spherodiser exhaust and neutraliser vapour after the combined scrubber: 1.9 kg/h NH3, 6.6 kg/h dust, 5.6 kg/h NOx, 0.4 kg/h HF (AMI Linz's loads at 50 t/h)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "by mass; pressure not stated by the source (AN evaporation takes saturated steam up to 9 bar)"}
-    - {chemical: air, role: utility, note: "feed:compressed-air: 38 Nm3/t compressed air (AMI Linz), pressure and dryness not stated, so not linked to utility-instrument-air (8 bar(a), per kg); a reported gap"}
-basis: {capacity: "per tonne of NPK 15-15-15 (the dataset's basis); no plant size (typical plants make about 50 t/h)"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:STM", note: "0.145 kWh/kg of saturated MP steam 900 kPa(a) (257 kg/t) for the AN evaporator"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.031 kWh/kg: fans, drive allowances and pumps; product handling outside"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.453 kWh/kg removed: digesters, precooler, conversion, AN condenser, the neutraliser's surplus heat, product cooler"}
+basis:
+  capacity: "400 kt/a of NPK 15-15-15 (50 t/h in 8000 h, 1200 t/d, AMI Linz's size), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU fertiliser complex with ammonia, nitric acid and CAN plants, not chosen
 references:
-  - {title: "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007, chapters 5 and 7", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"}
-  - {title: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 7 of 8: Production of NPK fertilizers by the nitrophosphate route, 2000 edition (Fertilizers Europe)", url: "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_7_final.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/npk-fertilizers-1, access: public}
+  - {title: "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007, chapter 7 (NPK) and Table 5.2 (rock analyses): process, energy and emission levels of AMI Linz, the spherodiser and the combined scrubber", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"}
+  - {title: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 7 of 8: Production of NPK fertilizers by the nitrophosphate route (Fertilizers Europe): process, NP solution, conversion, achievable emission levels, hazards", url: "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_7_final.pdf"}
+  - {title: "Robie, R. A. and Hemingway, B. S. (1995) Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar, U.S. Geological Survey Bulletin 2131: fluorapatite and dolomite", url: "https://pubs.usgs.gov/bul/2131/report.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (CRC, ATcT), heat capacities, heats of vaporization; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "NIST Chemistry WebBook, SRD 69: water, Antoine equation parameters (Stull 1947), for the combined scrubber's saturation", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/npk-fertilizers-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

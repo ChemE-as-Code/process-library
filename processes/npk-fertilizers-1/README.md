@@ -6,43 +6,51 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. The basis is one tonne of NPK 15-15-15 from phosphate rock digested in nitric acid. Calcium nitrate tetrahydrate (CNTH) is crystallised out and converted with ammonia and CO2 into ammonium nitrate and lime. Both are co-products, meant for CAN production (see Linking).
+A concept-stage (Tier 2) design of a 50 t/h nitrophosphate plant that makes NPK 15-15-15 from phosphate rock and nitric acid. The calcium nitrate that has to leave the acid is converted to ammonium nitrate solution and lime, two co-products for a CAN plant. The flowsheet's material balance is solved by cheme-as-code; a preliminary gate-to-gate LCI is generated from it. Needs cheme-as-code 1.13.0.
 
-## How it is built
+## The process
 
-`lca/datasets/npk-nitrophosphate-odda.yaml` is a hand-written **Tier 0** dataset, a stoichiometric screening. Every amount is the `formula` of its `parameters`. `generation.balance` records the element balance, which closes over 11 elements.
+1. **Digestion (DIG).** Moroccan (Khouribga-type) rock dissolves in 60 wt% nitric acid at 70 degC. The off-gas (the rock's CO2, NOx, a little HF) is scrubbed with water, and the quartz is separated and washed as sand for building use.
+2. **CNTH crystallisation (CRY).** The liquor is cooled with cooling water and then, in batch crystallisers run in turn, by evaporating the plant's liquid ammonia feed, to 5 degC. Calcium nitrate tetrahydrate (CNTH) crystallises and is filtered off on a belt filter with a nitric acid wash, which goes back to the digesters. The nitrophosphoric acid left has the EFMA booklet's typical CaO/P2O5 of 0.25.
+3. **Neutralisation (NEU).** Ammonia neutralises the nitrophosphoric acid to about pH 5 in three stages. The heat boils the slurry down to 12 wt% water; the surplus goes to cooling water.
+4. **Granulation (GRN).** Potash, part of the AN solution and a dolomite filler are mixed in. A spherodiser granulates and dries the slurry on air heated to 320 degC by natural gas. Its exhaust and the neutraliser's vapour pass a combined scrubber, as at AMI Linz, whose liquor returns to the neutraliser. A plate bank cooler cools the granules.
+5. **Conversion (CNV).** The CNTH is dissolved and converted with ammonia and CO2 to lime (CaCO3) and ammonium nitrate. The excess ammonium carbonate is neutralised with nitric acid. The lime is filtered and washed, and the 65 wt% AN solution is evaporated to 95 wt% in two effects on MP steam.
 
-| Item | Source | Standing |
-|---|---|---|
-| Rock | LVIC-AAF BREF Table 5.2 (Moroccan Khouribga: 33.4 % P2O5, 4 % F, 4.5 % CO2, 1.9 % SiO2) | the model rock of `phosphoric-acid-1`: 3 Ca10(PO4)6F2 + 4 CaCO3 + CaF2 + 5 SiO2 (33.6 % P2O5, 4.0 % F); the quartz (1.9 %) leaves as sand, the rest of the silica stands for the minor oxides and stays in the product |
-| NP solution after crystallisation | EFMA BAT booklet No. 7 (2000), section 2.2.3: typical CaO/P2O5 0.25, 6 % NO3-N at 23 % P2O5 | sets how much Ca leaves as CNTH and how much free HNO3 there is |
-| Product | grade 15-15-15, the booklet's reference grade (section 4) | modelled as NH4NO3, NH4H2PO4, CaHPO4, CaF2, KCl, the rock's residual silica and a dolomite filler (ASSUMED); the formula unit gives 15.000 % N, 15.000 % P2O5 and 14.998 % K2O |
-| Feeds: 60 % HNO3, NH3, KCl, CO2 | stoichiometry of digestion, conversion and neutralisation | per t: 1.02 t acid, 0.20 t NH3, 0.24 t KCl, 0.15 t CO2, 0.45 t model rock (2.98 t per t P2O5) |
-| Co-products | conversion CNTH + 2 NH3 + CO2 -> CaCO3 + 2 NH4NO3 + 3 H2O | 0.34 t CaCO3 and 0.42 t NH4NO3 per t, after 0.13 t AN is returned to the NPK |
-| Electricity, steam, natural gas | BREF Table 7.3: AMI Linz and infoMil (2001), nitrophosphate route | midpoints of the two figures: 79.5 kWh, 240 kg steam, 12.4 kg CH4 per t |
-| Compressed air | BREF Table 7.3, AMI Linz | 38 Nm3/t, a gap (no background) |
-| Air emissions | EFMA section 8.1.1 for the acid and conversion units; AMI Linz combined scrubber (BREF Table 7.12) at 50 t/h for the NPK unit | NH3 0.24, NOx 0.31, HF 0.03 and dust 0.33 kg/t |
-| Water emissions | EFMA sections 8.1.2 and 8.2.2 | N 0.38, P2O5 0.06 and F 0.135 kg/t |
-| CO2 to air | rock calcite in the digestion, and the fuel | 54.8 kg/t |
+The sources are the EFMA/Fertilizers Europe BAT booklet No. 7 (2000) and the EU LVIC-AAF BREF (2007), chapter 7 and its rock analyses; AMI Linz, the BREF's nitrophosphate plant of the same size, gives the emission loads of the NPK unit and the energy figures to compare with. Every assumption is in `DESIGN.md`.
 
-The process runs as a continuous plant of typically about 50 t/h, integrated with ammonia, nitric acid and CAN plants (BREF 7.1 and 7.2.2). The CNTH crystallisers are an exception: the booklet describes a battery of batch crystallisers fed in turn, ahead of continuous filtration. Per tonne this makes no difference.
+## Key numbers (per t of NPK 15-15-15)
+
+| | |
+|---|---|
+| rock (33.4 % P2O5) | 450 kg (3.00 t per t P2O5; 99.7 % of its P2O5 reaches the NPK) |
+| nitric acid 60 wt% | 1151 kg (691 kg HNO3) |
+| ammonia | 219 kg |
+| CO2 | 154 kg (1.03 t per t P2O5; EFMA: around 1.0) |
+| potash | 240 kg |
+| dolomite filler (ASSUMED) | 84 kg |
+| MP steam (AN evaporator) | 145 kWh (257 kg; BREF: AMI Linz 170, infoMil 310 kg) |
+| natural gas | 7.2 kg (100 kWh, LHV; BREF: infoMil 116 kWh, AMI Linz 23 Nm3) |
+| electricity | 31 kWh (BREF: infoMil 50, AMI Linz 109) |
+| cooling water | 453 kWh |
+| AN solution 95 wt% (co-product) | 549 kg (522 kg NH4NO3) |
+| lime cake (co-product) | 430 kg (343 kg CaCO3; 2.29 t per t P2O5, EFMA: around 2.2) |
+| to air | CO2 43 kg, NOx 0.31 kg, NH3 0.24 kg, F 0.03 kg, dust 0.13 kg |
 
 ## What is weak
 
-- **The rock is a mineral model**, the same as in `phosphoric-acid-1`. All P is fluorapatite, the excess fluorine is fluorite, all CO2 is calcite, and the rock's minor constituents (Al, Fe, Mg, Na, SO3, organics) are counted as silica. The rock per t of P2O5 (2.98 t) matches the Khouribga analysis (2.99 t) but is below the booklet's about 3.5 t, whose plant takes a leaner rock (`benchmarks/fertilizers.yaml`). P recovery is taken as complete: the nitrophosphate route has no gypsum to lose P to, and the 0.04 % to water is not added.
-- **The dolomite filler (100 kg/t) is ASSUMED.** It stands in for every product component the model leaves out: the potash's NaCl, moisture and coating. The salt speciation is a model as well.
-- **Utilities come from two figures of about 2001 (AMI Linz and Dutch infoMil notes), as reported in the 2007 BREF.** The two values differ by up to about a factor of 2.2 (electricity 109 against 50 kWh/t; natural gas 116 kWh against 23 Nm3). Neither source says whether its figure covers the CNTH conversion and AN evaporation. `valid_until` (2007) has long lapsed.
-- **NOx, HF and the water emissions are outside the element balance.** The feeds are not increased for them. They are below 0.2 % of the N and P fed, but about 0.9 % of the F.
-- All net water is counted as vapour. Cooling water (17 m3/t), process and scrubbing water and the effluent volume are TODO.
-- The emissions are BAT levels (an achievable level, not a measurement) mixed with one plant's measured loads.
-- **Allocation.** The co-products are allocated by mass, as a recorded deviation, because there are no sourced prices. Mass gives the AN and the lime 43 % of every burden, including the potash, the filler, the dryer gas and the granulation that serve only the NPK. Subdivision would remove that, but the sources give the utilities only for the whole complex, so it would need an ASSUMED split of each (TODO). Allocation by nutrient content would give the NPK about 75 % instead of 57 %.
+- **The heats are those of the pure substances.** No property model covers these liquors (nitrates, phosphates, solids). Heats of solution and dilution are left out, and the CNTH heat of crystallisation and CaHPO4's formation enthalpy are assumptions.
+- **Several shares are set by hand** to the sources' compositions and emission levels: the crystalliser's yield, the water of the slurry, granules and AN solution, the HF, NOx and ammonia released. A script prints the value each needs; core cannot yet vary them (core#401, #409, #415).
+- **The emissions are BAT levels and one plant's loads**, not a model of how they form. The rock's organics and iron, which make the NOx, are not modelled, so N to water from the acid units is far below the EFMA level.
+- **The allocation is by mass** (NPK 50.5 %, AN solution 27.8 %, lime 21.7 %), a recorded deviation: no open prices were found, and core makes one dataset per flowsheet, so the conversion cannot yet be subdivided. Mass gives the co-products half of the potash and the spherodiser gas.
+- The spherodiser's air comes from its heat balance and is a quarter of AMI Linz's gas volume; its gas use is below AMI Linz's.
+- The dolomite filler stands for every product component the model leaves out.
 
 ## Linking
 
-The product has the registry slug `npk-fertilizer`. Ammonia links to `ammonia-1` and nitric acid (60 wt%, by mass of acid) to `nitric-acid-1`, both in `lca/mappings.yaml`. Phosphate rock, potassium chloride, dolomite, the CO2 feed and compressed air are reported gaps. Compressed air is counted in Nm3 at a pressure and dryness the source does not state, so it is not linked to `utility-instrument-air` (dried air at 8 bar(a), per kg).
+The product has the registry slug `npk-fertilizer`; no library plant consumes it yet. Nitric acid links to `nitric-acid-1`, ammonia to `ammonia-1` and potash to `potassium-chloride-1` (`lca/mappings.yaml`). Phosphate rock, the dolomite filler and the CO2 (ammonia-1 vents its CO2, carbon-capture-1's is dense-phase pipeline CO2) are reported gaps.
 
-The co-products are the AN solution (`ammonium-nitrate/solution`, counted as NH4NO3 contained) and precipitated `calcium-carbonate`. They are meant for CAN production, but nothing links them yet. `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`) makes its own AN solution and takes background limestone. A CAN dataset for a nitrophosphate complex, taking these co-products, is deferred (TODO).
+The co-products are the AN solution (`ammonium-nitrate/solution`, counted by the mass of the 95 wt% solution) and the lime cake (`calcium-carbonate`). They share the burden by the allocation and never link to the supply of AN or limestone (ADR 0042). They are meant for CAN production, but nothing links them yet: `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`, hand-written at Tier 1) makes its own AN solution and takes limestone. A CAN plant of a nitrophosphate complex taking these co-products is an open input.
 
-## Not counted yet (TODO)
+## Not counted yet
 
-Cooling water, process water and effluent volume, the rock's minor constituents and trace metals, NOx-related HNO3 losses, coating agents, other grades and the mixed-acid route. The full list is in the dataset's `system_boundary.excluded`.
+Coating, product handling and its dust; rock handling; the rock's trace metals; fugitive and tank emissions; the particulates of the acid units; the cooling-water pumps (in the cooling-water proxy). The full list is in `lca/lca.yaml` (cut-off and emission exclusions) and `DESIGN.md` (open inputs).
