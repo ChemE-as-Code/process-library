@@ -123,6 +123,8 @@ products:
       - {id: e205, direction: in, kind: energy}
       - {id: e206, direction: in, kind: energy}
       - {id: e301, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: r301, direction: in, kind: energy}
 
 blocks:
   - id: NEU
@@ -171,6 +173,7 @@ blocks:
       - {id: pstm, direction: out, kind: energy}
       - {id: cw1, direction: out, kind: energy}
       - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
       - {id: pw, direction: in, kind: energy}
   - id: FIN
     title: Prilling (prill tower, scrubber and candle filters, product cooler)
@@ -184,6 +187,7 @@ blocks:
       - {id: exh, direction: out}
       - {id: liq, direction: out}
       - {id: cw, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
       - {id: pw, direction: in, kind: energy}
 
 steps:
@@ -359,6 +363,7 @@ steps:
       - {id: in, direction: in}
       - {id: acid, direction: in, delegates: acid}
       - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
   - id: E206
     block: CND
     title: Condensate cooler E-206 (to the membranes)
@@ -434,6 +439,7 @@ steps:
       - {id: in, direction: in}
       - {id: acid, direction: in, delegates: acid}
       - {id: out, direction: out, delegates: liq}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
   - id: E301
     block: FIN
     title: Prill cooler E-301 (bulk-flow plate cooler on cooling water)
@@ -457,7 +463,7 @@ streams:
         pressure: {value: 700, provenance: assumed, source: "D-003: pumped from storage (110 kPa(a)) to 700 kPa(a), ASSUMED"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: ammonia-1's product taken as pure ammonia"}
-        flow: {value: 13261.9, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 HNO3 (mole) 1.0005)', fingerprint: 0223ad50f60f1428}
+        flow: {value: 13261.9, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 HNO3 (mole) 1.0005)', fingerprint: 3aee70414d106b0a}
   - id: S02
     title: Ammonia gas to the splitter
     from: E101.out
@@ -505,7 +511,7 @@ streams:
         pressure: {value: 700, provenance: assumed, source: "D-003: pumped, ASSUMED"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {HNO3: 0.60, H2O: 0.40}, provenance: assumed, source: "D-003: nitric-acid-1's 60 wt% product"}
-        flow: {value: 81771.7, provenance: calculated, source: 'cheme process propagate: spec rate (S25 t/a 500000)', fingerprint: 0223ad50f60f1428}
+        flow: {value: 81771.7, provenance: calculated, source: 'cheme process propagate: spec rate (S25 t/a 500000)', fingerprint: 3aee70414d106b0a}
   - id: S06
     title: Nitric acid to the preheater
     from: SP102.neu
@@ -711,7 +717,7 @@ streams:
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-007: dry air as nitrogen and oxygen"}
-        flow: {value: 360602.0, provenance: calculated, source: 'cheme process propagate: spec air (S23 N2 per S22 AN (mass) 4.432)', fingerprint: 0223ad50f60f1428}
+        flow: {value: 360602.0, provenance: calculated, source: 'cheme process propagate: spec air (S23 N2 per S22 AN (mass) 4.432)', fingerprint: 3aee70414d106b0a}
   - id: S24
     title: Prills from the tower foot
     from: PT101.prill
@@ -780,8 +786,8 @@ streams:
         temperature: {value: 323.15, provenance: assumed, source: "D-007"}
         pressure: {value: 400, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 668.833, provenance: calculated, source: 'cheme process propagate: recycle R301 from S09 S28 (tear, broyden)', fingerprint: e78f1e0c7dcbcd0e}
-        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 0.00231064, AN: 0.0884793, H2O: 0.90921, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle R301 from S09 S28 (tear, broyden)', fingerprint: e78f1e0c7dcbcd0e}
+        flow: {value: 668.833, provenance: calculated, source: 'cheme process propagate: recycle R301 from S09 S28 (tear, broyden)', fingerprint: 50710fb49fc95e7f}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 0.00231064, AN: 0.0884793, H2O: 0.90921, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle R301 from S09 S28 (tear, broyden)', fingerprint: 50710fb49fc95e7f}
   # ---------------------------------------------------------------- process condensate
   - id: S14
     title: Process condensate
@@ -817,8 +823,8 @@ streams:
         temperature: {value: 366.01, provenance: assumed, source: "scripts/balance.py: as S30 (D-008)"}
         pressure: {value: 300, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 36627.9, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: e78f1e0c7dcbcd0e}
-        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 9.52101e-06, AN: 0.000213363, H2O: 0.999777, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: e78f1e0c7dcbcd0e}
+        flow: {value: 36627.9, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: 50710fb49fc95e7f}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 9.52101e-06, AN: 0.000213363, H2O: 0.999777, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: 50710fb49fc95e7f}
   - id: S36
     title: Cooled condensate to reverse osmosis
     from: E206.out
@@ -883,6 +889,8 @@ streams:
   # the evaporator); the rest from scripts/balance.py (D-008)
   - {id: Q01, title: "E-204 condensing vapour to the ammonia vaporiser E-101", kind: energy, from: E204.nh3, to: E101.q, state: {design: {duty: {value: 5503.9, provenance: assumed, source: "scripts/balance.py: S01 vaporised and superheated to S02"}}}}
   - {id: Q02, title: "E-204 condensing vapour to the acid preheater E-102", kind: energy, from: E204.acid, to: E102.q, state: {design: {duty: {value: 1240.2, provenance: assumed, source: "scripts/balance.py: S06 heated to S07"}}}}
+  - {id: Q12, title: "R-201 neutralisation heat to cooling water", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 9.51418, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S08 S30 S31', fingerprint: 5c552b918c9e096e}}}}
+  - {id: Q13, title: "R-301 neutralisation heat to cooling water", kind: energy, from: R301.cw, to: CW.r301, state: {design: {duty: {value: 36.8037, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S09 S28 S29', fingerprint: 16feb96de07708b2}}}}
   - {id: Q11, title: "E-203 process steam to E-201's first stage", kind: energy, from: E203.evap, to: E201.pstm, state: {design: {duty: {value: 3994.2, provenance: assumed, source: "scripts/balance.py: the heat E-201 needs less the loop's Q04"}}}}
   - {id: Q03, title: "R-101's heat that boils the process steam in D-101", kind: energy, from: R101.boil, to: D101.heat, state: {design: {duty: {value: 7273.4, provenance: assumed, source: "scripts/balance.py: the water and ammonia of S12 vaporised at 453.15 K"}}}}
   - {id: Q04, title: "Neutraliser loop heat to the vacuum evaporator E-201", kind: energy, from: R101.loop, to: E201.loop, state: {design: {duty: {value: 6990.04, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S10 S11', fingerprint: d111584775610a8d}}}}

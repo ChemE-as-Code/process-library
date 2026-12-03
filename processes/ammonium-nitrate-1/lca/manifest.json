@@ -1,0 +1,208 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PRILL",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:773c93aea96191462b94d0f7ac8eba7c97b081178cfa11b58ece6e0d7b90e7ae",
+    "process/materials.yaml": "sha256:fd9710f1a90e88148ede21f88428c7f7243c8e1ac0253b2370add59dfcac1afe",
+    "process/flowsheet.yaml": "sha256:7a013c2e509014715cc34ab3764a8c305d36898569d169b383583916ec6b0c2e",
+    "lca/lca.yaml": "sha256:fbc51946a1d38cc7cf2f6bce6aea4397bd889a124620636a7d42b1bc5a0ee0b7",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:83b83dd2f9ae2962f2ae4f13d82bd80cfc4751c27f555313be1cccda2e1b968e",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.13"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 7,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:NHF": "gap",
+      "feed:HNF": "gap",
+      "feed:AIR": "none",
+      "feed:MPS": "gap",
+      "feed:POWER": "gap",
+      "product:PRILL": "none",
+      "product:WW": "gap",
+      "product:EXH": "none",
+      "product:CW": "gap",
+      "emission:AN": "gap",
+      "emission:H2O": "none",
+      "emission:HNO3": "none",
+      "emission:N2": "none",
+      "emission:NH3": "none",
+      "emission:O2": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.5556,
+    "C": 4.0,
+    "dqr_pef": 2.6389,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 9
+  },
+  "balance": {
+    "dataset": "ammonium-nitrate-fertiliser-grade-prills-by-pressure-neutralisation-of-60-wt-nitric-acid-with-ammonia-500-kt-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 455635.6,
+      "out": 455635.9,
+      "residual": -0.3,
+      "relative": -1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "H": {
+        "in": 6799.944709906,
+        "out": 6799.996979321,
+        "residual": -0.052269415,
+        "relative": -8e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 298423.560410908,
+        "out": 298423.958724082,
+        "residual": -0.398313174,
+        "relative": -1e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 150412.094879186,
+        "out": 150411.944329124,
+        "residual": 0.150550062,
+        "relative": 1e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 2586.2,
+        "electricity": 739.2,
+        "heat rejected": 17445.51788
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:EXH": "counted by its emission:* or resource:* exchanges"
+    },
+    "cutoff": {
+      "cutoff:anticaking-and-coating": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
+      "cutoff:candle-filter-elements": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
+      "cutoff:ro-membranes": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:cooler-and-handling-dust": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:n2o-decomposition": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:neutraliser-vent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:vacuum-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

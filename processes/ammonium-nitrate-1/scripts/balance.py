@@ -14,7 +14,8 @@ script reads the propagated streams and gives what core has no model for:
   is exactly the heat E201 needs to take its feed to 95 wt%; the free variable of the
   neutraliser's heat balance (EFMA Booklet No. 6 section 2.1: the preheat follows from an
   enthalpy balance on the acid's and the solution's concentrations), and its duty Q02;
-- the temperatures of the adiabatic mixers M202 (S15) and M204 (S30, S31: R201 is adiabatic);
+- the temperatures of the adiabatic mixers M202 (S15) and M204 (S30; S31 leaves R201 at its
+  inlet's temperature, its small heat to cooling water: Q12, core's duty);
 - the duties of the ammonia vaporiser (Q01), the process steam condenser's surplus (Q05), the
   vacuum condenser (Q06), the final concentrator (Q07) and its condenser (Q08), the condensate
   cooler (Q09) and the prill cooler (Q10);
@@ -294,18 +295,19 @@ def main() -> None:
           f"{heat_out / 1000:.1f} MJ/kmol ({(heat_in - heat_out) / heat_out * 100:+.1f} %)")
     # the plant's energy closure on the same basis: the heats of the three neutralisations, the
     # MP steam and the feeds' enthalpy against the products' enthalpy and the cooling water; the
-    # duties between steps (Q01 to Q04, Q11) cancel. R201 and R301 are adiabatic and the scrubber's
-    # outlet temperatures are ASSUMED, so they are the residual.
+    # duties between steps (Q01 to Q04, Q11) cancel; R201's and R301's cooling (Q12, Q13) are
+    # core's. The scrubber's outlet temperatures are ASSUMED, so they are the residual.
     released_free_nh3 = (n["S30"].get("NH3", 0.0) + n["S28"].get("NH3", 0.0)) * -dhr / 3600.0
+    q12_13 = sum(energy[q]["state"]["design"]["duty"]["value"] for q in ("Q12", "Q13") if energy[q].get("state"))
     h_s01 = h_liq(n["S01"], temp["S02"], comps) - q01  # liquid ammonia: the gas at S02 less E101's duty
     h_feeds = h_s01 + h_liq(n["S05"], temp["S05"], comps) + h_liq(n["S23"], temp["S23"], comps)
     h_products = (h_solid(n["S25"], temp["S25"], comps) + h_liq(n["S35"], temp["S35"], comps)
                   + h_liq({c: v for c, v in n["S27"].items() if c != "AN"}, temp["S27"], comps)
                   + h_solid({"AN": n["S27"].get("AN", 0.0)}, temp["S27"], comps))
     e_in = released + released_free_nh3 + q07 + h_feeds
-    e_out = q05 + q06 + q08 + q09 + q10 + h_products
+    e_out = q05 + q06 + q08 + q09 + q10 + q12_13 + h_products
     print(f"energy closure: in {e_in:.1f} kW, out {e_out:.1f} kW, difference {(e_in - e_out) / e_in * 100:.2f} % "
-          f"(R201 and R301 release {released_free_nh3:.1f} kW, left in their liquids)")
+          f"(R201 and R301 release {released_free_nh3:.1f} kW; Q12 + Q13 {q12_13:.1f} kW, core)")
 
     target = os.environ.get("BALANCE_OUTPUT")
     if target:

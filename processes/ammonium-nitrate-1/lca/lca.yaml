@@ -1,0 +1,91 @@
+# Goal and scope of the ammonium-nitrate-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of ammonium nitrate prills from the design case of
+# process/flowsheet.yaml. This study links no background, so every feed, utility and waste carries
+# `missing:` with the activity it should connect to, never zero. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the ammonia to ammonia-1, the nitric acid to
+# nitric-acid-1 and the MP steam as heat; the shared lci/mappings.yaml links electricity, cooling
+# water and the effluent through its entries. The cleaned prill tower air is an emission, counted
+# by its components: ammonia and ammonium nitrate dust; air and water vapour are free.
+#
+# The prills are the one product: no co-product, so no allocation (D-001). The two Tier 1
+# datasets this entry had (solid AN and CAN, LVIC-AAF BREF values) are replaced by this dataset
+# (D-001, D-010).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of fertiliser-grade ammonium nitrate prills made
+  by pressure neutralisation of 60 wt% nitric acid with gaseous ammonia, evaporation to a melt and
+  prilling with an abated prill tower, at the concept stage: which raw materials, utilities, wastes
+  and emissions the plant exchanges per kg of prills, as the foreground for a cradle-to-gate study
+  with the library's ammonia (ammonia-1) and nitric acid (nitric-acid-1), and as the ammonium
+  nitrate future fertiliser and explosives entries link.
+functional_unit: {product: PRILL, amount: 1, unit: kg, source: "1 kg of ammonium nitrate prills (99.7 wt% NH4NO3, 34.9 % N, 0.3 wt% water, no additive or coating) at the plant gate to storage, stream S25 (D-001, D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Single-stage pressure neutraliser at 400 kPa(a) and 453 K on gaseous ammonia (0.05 % excess) and 60 wt% nitric acid preheated to 333 K, 76 wt% solution (LVIC-AAF BREF section 9.2.2); its heat and the process steam concentrate the solution to 95 wt% in a two-stage vacuum evaporator; final concentrator on saturated MP steam to a 99.7 wt% melt; ammonia dosed into the melt; prill tower with an acidified wet scrubber and irrigated candle filters (EFMA BAT Booklet No. 6 levels for new plants); prills cooled in a bulk-flow plate cooler; condensates neutralised with nitric acid and cleaned by reverse osmosis, the concentrate back to the evaporator; 500 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:NHF
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
+    source: "flowsheet stream S01, 0.2122 kg/kg (0.2128 kg per kg NH4NO3 in the prills, D-003)"
+  - key: feed:HNF
+    missing: "linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate"
+    source: "flowsheet stream S05, 1.308 kg/kg of 60 wt% acid (0.785 kg HNO3), the neutraliser's and the two neutralisations of free ammonia (D-003, D-006, D-007)"
+  - {key: feed:AIR, free: true, source: "ambient air through the prill tower, stream S23: a resource taken from nature without burden; its nitrogen and oxygen leave unchanged in S27"}
+  # --- utilities
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1200 kPa(a) saturated, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q07, the final concentrator E-202, 0.0414 kWh/kg (about 75 kg of steam per t, D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (prill tower and scrubber fans) and P2 (pumps, the neutraliser loop, reverse osmosis, vacuum pumps), 0.0118 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q05 (process steam surplus), Q06 (vacuum condenser), Q08 (final concentrator condenser), Q09 (condensate cooler) and Q10 (prill cooler), 0.278 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the RO permeate (about 11 mg/kg ammonium nitrate, 2 g N per t of prills), BAT of LVIC-AAF BREF section 9.5; reuse as boiler feed water or nitric acid absorber water is an option (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with its nitrogen load (nitrification and denitrification), per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S35, 0.520 kg/kg (D-006)"
+  # --- emissions: the cleaned prill tower air, counted by its components
+  - {key: product:EXH, emission: true, source: "prill tower air after the acidified scrubber and irrigated candle filters, stream S27 (D-007)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "free ammonia of the melt the scrubber does not take up: 46 g per t, about 10 mg/Nm3 in 280 000 Nm3/h (EFMA BAT Booklet No. 6 section 8.1.1 for new prill towers, D-007)"}
+  - {key: emission:AN, missing: "elementary flow to name later: particulate matter (ammonium nitrate fume and miniprills, mostly below 1 um) to air, high stack; no CAS-based identity in the packaged crosswalk (as ethylene-1's emission:PM)", source: "ammonium nitrate dust and fume after the candle filters: 64 g per t, about 14 mg/Nm3 (EFMA BAT Booklet No. 6 section 8.1.1, D-007)"}
+  - {key: emission:HNO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the acid dosed to the scrubber stays in its liquor (D-007); listed because propagate carries every component of the template"}
+  - {key: emission:N2, free: true, source: "nitrogen of the prill tower air, returned unchanged"}
+  - {key: emission:O2, free: true, source: "oxygen of the prill tower air, returned unchanged"}
+  - {key: emission:H2O, free: true, source: "0 in the design case: the air's humidification in the scrubber is not modelled (L-3); water vapour would be free"}
+emission_exclusions:
+  - {id: n2o-decomposition, method: non-routine, reason: "Nitrous oxide from the thermal decomposition of ammonium nitrate (EFMA Booklet No. 6 section 6.1: up to about 250 degC mainly N2O and water) in the neutraliser at 453 K and the melt at 448 K is not quantified by any open source read here (LVIC-AAF BREF chapter 9 gives no N2O figure for AN plants); not estimated, not claimed zero (D-010)."}
+  - {id: neutraliser-vent, method: non-routine, reason: "A continuous process vent, listed here because the schema has no process-vent method:The inerts that come with the ammonia gas (hydrogen, nitrogen, methane; EFMA section 2.1) and are vented from the neutraliser system with traces of ammonia are not in the flowsheet: ammonia-1's product is taken as pure (D-003, D-010)."}
+  - {id: vacuum-vents, method: non-routine, reason: "Continuous vents, listed here because the schema has no process-vent method:The vacuum pumps' vents of E-201 and E-202 (non-condensables with traces of ammonia) are not estimated; the ammonia of the vapours is ASSUMED to stay in the condensates and is neutralised in R-201 (D-006, D-010)."}
+  - {id: cooler-and-handling-dust, method: non-routine, reason: "Dust from screening, conveying, coating and loading of the prills (AP-42 Table 2.3-1 lists coating 0.02 and bulk loading 0.01 kg/Mg controlled) is outside this flowsheet: the plant ends at the plate cooler, which has no air (D-007, D-010)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: ammonia from flanges, seals and valves and ammonium nitrate losses to drain (EFMA section 2.6: pump seals, washing) are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Ammonia lost from the vents of hot solution tanks (EFMA section 3) is not estimated: the plant has no solution tank in this flowsheet (D-010)."}
+cutoff:
+  - {id: anticaking-and-coating, title: "Anticaking additive in the melt and coating of the prills", unit: kg, reason: "Proprietary, specified by each manufacturer, amounts cannot be generalised (EFMA Booklet No. 6 sections 2.5 and 4.1); not in the flowsheet, so the prills are counted without them; should connect to the additive's manufacture (e.g. magnesium nitrate or aluminium sulfate in the melt, a mineral or amine-wax coating) per kg (D-001, D-010)"}
+  - {id: ro-membranes, title: "Reverse osmosis membrane elements of C-202", unit: kg, reason: "Area and life not sized at the concept stage; replacement every few years of a small mass; cut off without an amount (D-006, D-010)"}
+  - {id: candle-filter-elements, title: "Glass-fibre candle filter elements of S-301", unit: kg, reason: "Not sized; replaced every few years; cut off without an amount (D-007, D-010)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2012"}   # ISIC Rev.4 2012 Manufacture of fertilizers and nitrogen compounds
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside an ammonia and a nitric acid plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #609, unreviewed"

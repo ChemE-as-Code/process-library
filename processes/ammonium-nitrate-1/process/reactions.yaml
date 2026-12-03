@@ -8,8 +8,8 @@
 # - R201 and R301 neutralise the free ammonia that the process condensate and the prill tower
 #   scrubber liquor take up, with nitric acid dosed at 1.05 mol per mol of ammonia: the same
 #   reaction written on the ammonia as key (NEA), converted completely, so the liquids stay
-#   slightly acid (D-006, D-007). They have no energy stream: the heat of a few kg/h of dilute neutralisation is left
-#   in their liquids (adiabatic, D-008).
+#   slightly acid (D-006, D-007). Their small heat (a few tens of kW) goes to cooling water, so
+#   that the liquids keep their temperature; core writes the duty (D-008).
 #
 # Heat of reaction. US 4,645,656 A (Pouilliart and Van Hecke, 1987; DESIGN.md SRC-3) states the
 # heat available from the neutralisation of 54 to 60 wt% nitric acid with gaseous ammonia as about
@@ -40,6 +40,6 @@ reactions:
     stoichiometry: {NH3: -1, HNO3: -1, AN: 1}
     phase: liquid
     conversion: {key: NH3, value: 1.0, provenance: assumed, source: "D-006, D-007: the free ammonia of the condensates (R201) and of the scrubber liquor (R301) neutralised completely by the nitric acid dosed in 5 % excess, ASSUMED"}
-    heat_of_reaction: {value: -104000, temperature: 298.15, provenance: assumed, source: "NEU's value taken over (US 4,645,656 A); for dilute solutions the heat differs, but R201 and R301 are adiabatic and have no duty (D-008)"}
+    heat_of_reaction: {value: -104000, temperature: 298.15, provenance: assumed, source: "NEU's value taken over (US 4,645,656 A); for dilute solutions the heat differs (the ammonia's heat of solution and the neutralisation in water), an estimate for duties of a few tens of kW (D-008)"}
     sources:
       - "EFMA (2000) BAT Booklet No. 6, sections 2.1.2 and 4.3"
