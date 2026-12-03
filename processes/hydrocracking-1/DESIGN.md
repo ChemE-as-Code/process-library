@@ -24,7 +24,7 @@ work, the key figures re-read in the PDF text or page images).
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas (REF BREF), EUR 27140 EN, doi 10.2791/010758 | section 2.13 (p. 79-86: hydrocracking under high hydrogen partial pressure; main feed the heavy vacuum distillate; products LPG, gasoline, jet fuel and diesel, practically sulfur-free; methane and ethane "normally less than 1 %"; single-stage recycle with overall conversion around 97 to 98 % and a bleed of about 2 to 3 % on fresh feed against polyaromatic build-up; first beds for nitrogen and sulfur removal and partial aromatic saturation, then cracking; LP separator vapour to refinery fuel after amine treating; debutaniser, LPG amine wash, a first fractionator and a second at mild vacuum for diesel and the recycled unconverted oil; Figure 2.20 with wash water, HP and LP separators, sour water; Table 2.9 after Meyers 1997: high-pressure hydrocracking 100 to 200 barg, LHSV 0.5 to 2.0, average reactor temperature 340 to 425 degC, hydrogen circulation 650 to 1700 Nm3/m3, conversion 70 to 100 % w/w); section 2.14 and 8.1.3 (a catalytic reformer does not normally make enough hydrogen for a hydrocracker; PSA hydrogen 99.9 to 99.999 % v/v); section 3.13 Table 3.62 p. 192 (hydrocracking VGO with 2 to 3 % S w/w: 260 to 400 Nm3 H2/t; table after Meyers 1997 and VROM 1999); section 3.13.2 p. 195 (Table 3.66 after Sema, Sofres 1991 and VROM 1999: fuel 400 to 1200 MJ/t, electricity 20 to 150 kWh/t, steam produced 30 to 300 kg/t, cooling water 10 to 300 m3/t at 17 K; waste water 50 to 110 l/t with H2S and NH3; catalyst 57.4 t/Mt of feedstock, regenerated off site every one to four years; air emissions named without figures; "hydrocracking is an exothermic process"); Table 5.1 p. 587 (reference oxygen 3 % for liquid and gaseous fuels) | read (JRC PDF, text extracted, tables 3.62 and 3.66 checked on the page images, 2026-12-03); EU publication, reuse authorised with acknowledgement; facts only | D-001, D-002, D-005 to D-012, benchmarks |
+| SRC-1 | Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas (REF BREF), EUR 27140 EN, doi 10.2791/010758 | section 2.13 (p. 79-86: hydrocracking under high hydrogen partial pressure; main feed the heavy vacuum distillate; products LPG, gasoline, jet fuel and diesel, practically sulfur-free; methane and ethane "normally less than 1 %"; single-stage recycle with overall conversion around 97 to 98 % and a bleed of about 2 to 3 % on fresh feed against polyaromatic build-up; first beds for nitrogen and sulfur removal and partial aromatic saturation, then cracking; LP separator vapour to refinery fuel after amine treating; debutaniser, LPG amine wash, a first fractionator and a second at mild vacuum for diesel and the recycled unconverted oil; Figure 2.20 with wash water, HP and LP separators, sour water; Table 2.9 after Meyers 1997: high-pressure hydrocracking 100 to 200 barg, LHSV 0.5 to 2.0, average reactor temperature 340 to 425 degC, hydrogen circulation 650 to 1700 Nm3/m3, conversion 70 to 100 % w/w); section 2.14 and 8.1.3 (a catalytic reformer does not normally make enough hydrogen for a hydrocracker; PSA hydrogen 99.9 to 99.999 % v/v); section 3.13 Table 3.62 p. 192 (hydrocracking VGO with 2 to 3 % S w/w: 260 to 400 Nm3 H2/t; table after Meyers 1997 and VROM 1999); section 3.13.2 p. 195 (Table 3.66 after Sema, Sofres 1991 and VROM 1999: fuel 400 to 1200 MJ/t, electricity 20 to 150 kWh/t, steam produced 30 to 300 kg/t, cooling water 10 to 300 m3/t at 17 K; waste water 50 to 110 l/t with H2S and NH3; catalyst 57.4 t/Mt of feedstock, regenerated off site every one to four years; air emissions named without figures; "hydrocracking is an exothermic process"); section 4.23.5.1 p. 481 (amine treating, per t of H2S removed: 70 to 80 kWh, 1500 to 3000 kg steam, 25 to 35 m3 cooling water at 10 K); section 4.24 p. 543 (sour water stripper: 2 to 3 kWh/t, 100 to 200 kg/t of steam); Table 5.1 p. 587 (reference oxygen 3 % for liquid and gaseous fuels) | read (JRC PDF, text extracted, tables 3.62 and 3.66 checked on the page images, 2026-12-03); EU publication, reuse authorised with acknowledgement; facts only | D-001, D-002, D-005 to D-012, benchmarks |
 | SRC-2 | TotalEnergies, crude oil data sheet Johan Sverdrup (assay 01-Apr-2021, sheet Jul-21) | vacuum distillate 375-565 degC: 30.1 wt% / 28.5 vol% of crude, 931 kg/m3, 1.00 wt% S, 0.17 wt% total N, 517 mg/kg basic N, Conradson carbon 0.5 wt%, aniline point 82 degC, Ni and V 0 mg/kg, pour point 33 degC, UOP K 11.8; no hydrogen or hydrocarbon types; crude TBP vol% at 360 to 580 degC | read (PDF, 2026-12-03); manufacturer literature without guarantee, facts only | D-003, L-1 |
 | SRC-3 | ChemE-as-Code core 1.13.0, `cheme process assay` (ADR 0026) | the 375-565 degC cut (TBP from the crude's vol% points, 931 kg/m3) split into eight pseudocomponents, all refused: normal boiling points 661 to 823 K above 616.5 K, molar masses of cuts 4 to 8 448 to 629 g/mol above 300 | run in a scratch repository, 2026-12-03 | D-003, L-1 |
 | SRC-4 | UOP LLC (Kalnes, Gates), EP 1326948 A1, Hydrocracking process, Example 1 | Table 1: 80/20 straight-run VGO and coker gas oil, SG 0.928, 351 to 565 degC, 3.01 wt% S, 1256 ppm N; Table 2, base case (conventional single-stage hydrocracker): HP separator 16 MPa, LHSV 2.18 (hydrotreating zone), 0.93 (hydrocracking zone), 0.65 overall, combined feed ratio 1.5, H2/fresh feed 1955 m3/m3, conversion per pass 60 %, total conversion 100 % to a 382 degC end point, 3 gas quench points, maximum reactor temperature rise 30/18 degC (HT/HC); Table 3, base case, wt% on fresh feed at start of run: NH3 0.15, H2S 3.20, C1-C4 3.68, light naphtha C5-C6 6.32, heavy naphtha C7-127 degC 10.38, kerosine 127-288 degC 50.16, diesel 288-382 degC 28.72, C4+ 98.20, C5+ 95.58, chemical hydrogen 2.61 wt% (284 m3/m3) | read (Google Patents text, Tables 1 to 3, 2026-12-03); patent, facts only | D-004, D-005, D-006, benchmarks |
@@ -170,8 +170,10 @@ temperatures of D-008.
 No continuous purge: with PSA make-up the light ends leave the loop dissolved in the HP liquid, and
 the recycle gas holds 96.0 mol% H2 (SRC-12's operating unit: 86.3 mol% with 96.5 mol% make-up; a purge
 line for off-normal operation belongs to the P&ID). The two loops are torn at S21 and S3 and
-converge in 3 iterations with the four specs. Recorded: make-up 29.1 kg/t of fresh feed (324 Nm3/t),
-of which 25.1 kg react (279 Nm3/t, 260 Nm3/m3) and 4.0 kg leave dissolved, mostly in the off-gas.
+converge in 3 iterations with the four specs. Recorded: make-up 29.1 kg/t of fresh feed, of
+which 28.7 kg is hydrogen (about 320 Nm3/t) and 0.4 kg the nitrogen of hydrogen-1's product; 25.1 kg of
+the hydrogen react (279 Nm3/t, 260 Nm3/m3) and 3.6 kg leave dissolved with the 0.4 kg of N2, mostly in
+the off-gas.
 The chemical hydrogen lies inside SRC-1 Table 3.62's 260 to 400 Nm3/t (stated for feeds of 2 to 3 %
 S; this feed has 1.00 %) and near SRC-4's 284 m3/m3; it follows from the reactions on the assumed
 feed (D-003, D-004), not from a fit to either.
@@ -233,7 +235,7 @@ Fuel taken as methane (natural gas or refinery fuel gas, ASSUMED; the library ha
 gas producer), 2.5 mol% O2 in the wet flue gas (specs `air-f101` and `air-f102`, about 3 % dry,
 SRC-1 Table 5.1's reference oxygen), flue gas to the stack at 473 K, wall losses 2 % of the fuel's LHV,
 ASSUMED. scripts/balance.py solves the fuels S52 and S55 for Q1 and Q6. Recorded: 17.1 kg CH4 per t of
-fresh feed, 856 MJ LHV, 47.1 kg CO2/t.
+fresh feed, 856 MJ LHV, 47.0 kg CO2/t.
 
 ## D-010 Functional unit and multi-functionality (2026-12-03)
 
@@ -282,7 +284,7 @@ size in lca/lca.yaml, not only here:
 | fuel | 856 MJ | 400 to 1200 MJ | inside; heater-margin-and-losses (start of run, no losses) |
 | electricity | 60.0 kWh | 20 to 150 kWh | inside; other-pumps (HP lean amine, wash water, reflux, product pumps) |
 | steam produced | none | 30 to 300 kg | steam-export: the heat goes to air (518 kWh/t) |
-| steam consumed | 30 kg | not given | vacuum-fractionator (ejector steam), sour-water-stripping, amine-regeneration |
+| steam consumed | 30 kg | not given for the unit | vacuum-fractionator (ejector steam); amine-regeneration, about 12 to 24 kg (26 to 51 MJ) and 0.6 kWh for the 7.96 kg of H2S (REF BREF 4.23.5.1: 1500 to 3000 kg steam and 70 to 80 kWh per t of H2S); sour-water-stripping, about 8.5 to 17 kg (18 to 36 MJ) and 0.2 kWh for the 85 kg of sour water (REF BREF 4.24: 100 to 200 kg steam and 2 to 3 kWh per t); our arithmetic, 2.14 MJ/kg of condensing heat at 140 degC (thermo 0.6.1) |
 | cooling water | 23.4 kWh (1.2 m3 at 17 K) | 10 to 300 m3 at 17 K | below: the model rejects most heat to air; with the air cooling, 541 kWh/t (27 m3/t at 17 K, our arithmetic) |
 | hydrogen, chemical | 279 Nm3 | 260 to 400 Nm3 | inside |
 | sour water | 85 kg | 50 to 110 l | inside (not independent, D-007) |
@@ -299,11 +301,11 @@ largest gap and would lower the products' burden.
 The Tier 1 dataset `hydrocracking-vgo-single-stage-recycle` is removed (the same products, now split;
 its sources stay in the source register: SRC-1 Tables 3.62 and 3.66 and section 3.13.2, SRC-2, SRC-9).
 Per t of fresh feed, Tier 1 (per t of product, converted at 1.017 t of feed per t) to Tier 2:
-chemical hydrogen 29.7 kg (the Table 3.62 midpoint) to 25.1 kg, plus 4.0 kg of make-up lost
+chemical hydrogen 29.7 kg (the Table 3.62 midpoint) to 25.1 kg, plus 3.6 kg of make-up hydrogen lost
 dissolved (Tier 1 counted none); fuel 800 MJ (the Table 3.66 midpoint) to 856 MJ; electricity 85 to
 60 kWh; sour water 80 to 85 kg; C1-C2 gas 10 kg (the 1 % bound) to 5.6 kg in a hydrogen-rich off-gas
 of 13 kg; bleed 25 kg unchanged; H2S 10.9 kg all to sulfur recovery to 8.0 kg by amine and 2.6 kg in
-the sour water; heater CO2 43.9 to 47.1 kg; products unsplit to five cuts; allocation by energy
+the sour water; heater CO2 43.9 to 47.0 kg; products unsplit to five cuts; allocation by energy
 among three to seven products. The Tier 1 feed formula's 12.7 wt% H (ASSUMED) becomes 12.63 wt% from
 the lumps.
 
@@ -383,7 +385,7 @@ with per-product properties, the assay characterisation (to find its limit).
   kinetics for the lumps; the hydrocarbon types and hydrogen of this VGO.
 - Steam generation from the effluent and fractionator heat, and its allocation (cut-off
   steam-export).
-- The amine circulation and regenerator duty per kg of H2S; the HP lean amine pump; the sour water
-  stripper.
+- A design amine circulation and regenerator duty for this unit (the cut-off is sized from the REF
+  BREF's range per t of H2S); the HP lean amine pump; the sour water stripper's own balance.
 - Heater NOx, SO2 and CO per t of feed for hydrocracking from an open source.
 - Product properties beyond sulfur need a pseudocomponent model (L-1).

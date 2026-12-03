@@ -44,7 +44,7 @@ wt-% N), the cut `refinery-distillation-1` makes.
 | heavy / light naphtha | 106 kg / 51 kg |
 | LPG / off-gas | 29 kg / 13 kg (off-gas 85 mol-% H2) |
 | unconverted-oil bleed | 25 kg |
-| make-up hydrogen | 29.1 kg (25.1 kg react, 279 Nm3/t; 4.0 kg leave dissolved) |
+| make-up hydrogen | 28.7 kg H2, about 320 Nm3 (25.1 kg react, 279 Nm3/t; 3.6 kg leave dissolved); the stream is 29.1 kg with hydrogen-1's 0.1 mol-% N2 |
 | H2S to sulfur recovery | 8.0 kg by amine, 2.6 kg in the sour water |
 | sour water | 85 kg |
 | heater fuel | 856 MJ LHV (start of run; REF BREF 400 to 1200 MJ/t) |
