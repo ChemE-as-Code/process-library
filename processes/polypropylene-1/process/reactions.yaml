@@ -1,0 +1,47 @@
+# The reactions of polypropylene-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+#
+# Ziegler-Natta coordination polymerisation of propylene in liquid propylene (bulk), 4th/5th
+# generation MgCl2-supported TiCl4 catalyst with triethylaluminium (TEAL) and an external silane
+# donor (EU POL BREF section 3.2.5.1; DESIGN.md D-001, D-005). Insertion, chain transfer to
+# hydrogen, to monomer and to the aluminium alkyl, and the formation of atactic chains are lumped
+# into two reactions per repeat unit and per chain:
+# - POLY: propylene -> one repeat unit of isotactic polypropylene (materials.yaml, the registry's
+#   polymer rule);
+# - CT: chain transfer to hydrogen, one H2 bound per chain (H-(C3H6)n-H; the H2 goes into the
+#   pseudo-component HEND, materials.yaml). Every chain is ASSUMED to end by transfer to hydrogen
+#   (D-005); the number-average degree of polymerisation is PP / HEND.
+# The conversion of each reaction in each loop is a design input on its step (flowsheet.yaml):
+# POLY from the slurry concentration, CT from the target degree of polymerisation (D-005); no
+# rate law, no molar-mass distribution, no tacticity (L-1).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: POLY
+    equation: n C3H6 (propylene, l) -> (C3H6)n (polypropylene, powder), per kmol of repeat units
+    stoichiometry: {PROP: -1, PP: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: PROP, value: 0.55, provenance: assumed, source: "D-005: about 0.55 of the propylene fed to the two loops per pass, for about 50 wt% polymer in the slurry leaving the second loop (POL BREF 3.2.5.2.1: typically about 40 wt%; Lee et al. 2015, Table 3: 54 wt% in a simulated reference plant); each loop step gives its own per-pass conversion"}
+    heat_of_reaction:
+      # 2009 kJ/kg x 42.081 kg/kmol = 84 541 kJ/kmol of repeat units, released (negative).
+      value: -84541
+      temperature: 298.15
+      provenance: given
+      source: "US 10 487 247 B2 (Dow Global Technologies, 2019), detailed description: about 900 BTU released per pound (2009 kJ/kg) of propylene polymerised, stated for a solution loop process; taken for the liquid monomer to the polymer at 298.15 K (the temperature and state ASSUMED: the source states none), D-005"
+    sources:
+      - "US 10 487 247 B2 (2019), Adhesive composition, Dow Global Technologies LLC: heat of propylene polymerisation"
+      - "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, sections 3.2.5.1 and 3.2.5.2.1"
+  - id: CT
+    equation: "~P-[Ti] + H2 -> ~P-H + H-[Ti]; H-[Ti] + C3H6 -> [Ti]-C3H7: one H2 bound into the ends of each chain"
+    stoichiometry: {H2: -1, HEND: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: H2, value: 0.36, provenance: assumed, source: "D-005: the hydrogen bound per pass for a number-average degree of polymerisation of 1500 (ASSUMED); each loop step gives its own conversion, set by hand from the target and printed back by scripts/balance.py"}
+    heat_of_reaction:
+      # The net change of a chain transfer to hydrogen is the hydrogenation of one double bond.
+      value: -124760
+      temperature: 298.15
+      provenance: given
+      source: "dHf(propane, g) - dHf(propylene, g) = -104 390 - 20 370 kJ/kmol (chemicals 1.5.2, ATCT_G; materials.yaml): the net change is the saturation of one double bond per chain, the gas-phase value taken for the liquid (ASSUMED); 0.08 % of the heat of the loops (D-005)"
+    sources:
+      - "chemicals 1.5.2 (ATcT gas-phase formation enthalpies of propylene and propane)"
