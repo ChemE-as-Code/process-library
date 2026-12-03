@@ -63,7 +63,11 @@ allocation:
     burdens are shared by exergy (sulfur about 88 %, HP steam about 9 %, LP steam about 3 %), the
     library's rule for exported steam in the cut-off build (docs/system-model.md section 2:
     exported steam and heat are allocated by energy or exergy, never credited). The comparison
-    `shares` (1/0/0) is the Tier 1 entry's old choice, all burdens to the sulfur.
+    `shares` (1/0/0) is the Tier 1 entry's old choice, all burdens to the sulfur. The steam's
+    shares are an upper bound: the energy balance has no heat losses and does not subtract the
+    unit's own steam (cutoff heat-losses, pit-steam), so it exports 2.91 t/t against the REF
+    BREF's 1.5 to 2.0 t/t produced. Scaled to the BREF midpoint of 1.75 t/t, the sulfur would
+    carry 92.6 % instead of 88.3 %: its allocated burden here is about 5 % low (DESIGN.md D-010).
   deviation: >-
     Sulfur and steam are not products of one separation, so neither curated physical rule of the
     hierarchy fits exactly, and the WBCSD price ratio does not apply (the steam is counted in kWh).
@@ -136,6 +140,8 @@ cutoff:
   - {id: knock-out-sour-water, title: "Sour water from the acid gas knock-out drum, to the sour water stripper", unit: kg, per_year: 0, reason: "the model's acid gas is saturated vapour without liquid; the REF BREF (Table 4.84) gives 0.02 m3/h for a 20 000 t/a SRU fed with sour water stripper gas, which this unit does not take", source: "D-003, D-011"}
   - {id: boiler-blowdown, title: "Blowdown of the waste heat boiler and the condensers' steam drums", unit: kg, per_year: 0, reason: "the steam is counted as heat above boiler feed water (D-008); blowdown not sourced", source: "D-008, TODO"}
   - {id: pit-steam, title: "Steam of the sulfur pit coils and the line jacketing", unit: kWh, per_year: 0, reason: "not counted: the exported steam is the gross duty of the boiler and condensers less the reheaters (D-008, D-009)", source: "D-008"}
+  - {id: heat-losses, title: "Heat losses of the reaction furnace, the waste heat boiler, the condensers and the converters", unit: kWh, per_year: 0, reason: "not modelled: the energy balance recovers about 6.8 of the about 6.9 GJ/t that the overall Claus reaction releases (AP-42 8.13: about 80 % recoverable), so the exported steam, 2.91 t/t against the REF BREF's 1.5 to 2.0 t/t, and with it the steam's exergy share are upper bounds (allocation above)", source: "D-008, D-010, TODO sourced losses"}
+  - {id: other-electricity, title: "Boiler feed water pumps, sulfur degassing, loading and tracing, an incinerator air fan, instruments and lighting", unit: kWh, per_year: 0, reason: "not modelled: only the two air blowers and the sulfur pump are counted (45.2 kWh/t); the REF BREF's 60 to 75 kWh/t (Table 4.85) suggests about 15 to 30 kWh/t more", source: "D-008, TODO"}
 operation:
   hours_per_year: 8000
   life_years: 25

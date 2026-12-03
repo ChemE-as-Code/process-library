@@ -47,6 +47,23 @@ cutoff:
   reason: 'not counted: the exported steam is the gross duty of the boiler and condensers less the reheaters
     (D-008, D-009)'
   source: D-008
+- key: cutoff:heat-losses
+  title: Heat losses of the reaction furnace, the waste heat boiler, the condensers and the converters
+  amount: 0.0
+  unit: kWh
+  reason: 'not modelled: the energy balance recovers about 6.8 of the about 6.9 GJ/t that the overall
+    Claus reaction releases (AP-42 8.13: about 80 % recoverable), so the exported steam, 2.91 t/t against
+    the REF BREF''s 1.5 to 2.0 t/t, and with it the steam''s exergy share are upper bounds (allocation
+    above)'
+  source: D-008, D-010, TODO sourced losses
+- key: cutoff:other-electricity
+  title: Boiler feed water pumps, sulfur degassing, loading and tracing, an incinerator air fan, instruments
+    and lighting
+  amount: 0.0
+  unit: kWh
+  reason: 'not modelled: only the two air blowers and the sulfur pump are counted (45.2 kWh/t); the REF
+    BREF''s 60 to 75 kWh/t (Table 4.85) suggests about 15 to 30 kWh/t more'
+  source: D-008, TODO
 - key: emission-excluded:cos-cs2
   title: combustion emissions of the plant
   direction: output
@@ -90,7 +107,10 @@ modelling:
     (sulfur about 88 %, HP steam about 9 %, LP steam about 3 %), the library''s rule for exported steam
     in the cut-off build (docs/system-model.md section 2: exported steam and heat are allocated by energy
     or exergy, never credited). The comparison `shares` (1/0/0) is the Tier 1 entry''s old choice, all
-    burdens to the sulfur.'
+    burdens to the sulfur. The steam''s shares are an upper bound: the energy balance has no heat losses
+    and does not subtract the unit''s own steam (cutoff heat-losses, pit-steam), so it exports 2.91 t/t
+    against the REF BREF''s 1.5 to 2.0 t/t produced. Scaled to the BREF midpoint of 1.75 t/t, the sulfur
+    would carry 92.6 % instead of 88.3 %: its allocated burden here is about 5 % low (DESIGN.md D-010).'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #623, unreviewed'
@@ -674,7 +694,11 @@ allocation:
     burdens are shared by exergy (sulfur about 88 %, HP steam about 9 %, LP steam about 3 %), the library''s
     rule for exported steam in the cut-off build (docs/system-model.md section 2: exported steam and heat
     are allocated by energy or exergy, never credited). The comparison `shares` (1/0/0) is the Tier 1
-    entry''s old choice, all burdens to the sulfur.'
+    entry''s old choice, all burdens to the sulfur. The steam''s shares are an upper bound: the energy
+    balance has no heat losses and does not subtract the unit''s own steam (cutoff heat-losses, pit-steam),
+    so it exports 2.91 t/t against the REF BREF''s 1.5 to 2.0 t/t produced. Scaled to the BREF midpoint
+    of 1.75 t/t, the sulfur would carry 92.6 % instead of 88.3 %: its allocated burden here is about 5
+    % low (DESIGN.md D-010).'
   deviation: Sulfur and steam are not products of one separation, so neither curated physical rule of
     the hierarchy fits exactly, and the WBCSD price ratio does not apply (the steam is counted in kWh).
     Exergy is chosen because the library allocates exported steam by energy or exergy and it weighs the
@@ -687,7 +711,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:b7af7a5e96f0068c11ca66038131fbb787d0ef28d0c81e49be87614ea412fa61
-    lca/lca.yaml: sha256:5d304c2e6953b35e01cb65e90b4e79960c026464a2f4dd75b56dc08ce6418250
+    lca/lca.yaml: sha256:04086a54881e5b26e4cbc123ec4be0843848adfe707f0cc6fad047095a08ec55
     process.yaml: sha256:d2edab6181fb7862c519746d379dfe4c8192b80134de648d04a9e53e79bfb6c4
     process/flowsheet.yaml: sha256:da4b824956fa04e6ab5aa3ac132d67ac523d217d420289ef232cbf39bc1b28c4
     process/materials.yaml: sha256:7acecc3fd84ee5ead497354610998b5e265dd6d53ba3dff8ae8e8dcd9e67c07a

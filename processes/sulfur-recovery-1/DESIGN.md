@@ -207,8 +207,17 @@ At concept stage, from the sources' general statements; no HAZOP.
   the converters must stay above the sulfur dew point or the catalyst plugs (SRC-2). A crash
   shutdown freezes sulfur in the beds.
 - **Sulfur pit**: H2S released from the sulfur (200 to 500 ppm by weight dissolved, SRC-1)
-  accumulates in the vapour space: toxic long before it is flammable; a sweep to the incinerator
-  and degassing are needed (not modelled).
+  accumulates in the vapour space. It is toxic long before it is flammable, but without a sweep it
+  can also reach its lower explosive limit (about 4 vol%, general data, not read here): pit fires
+  and explosions are a known SRU hazard. The sweep (to the incinerator) is sized to hold the
+  vapour space well below the LEL, the pit is steam-snuffed, and degassing lowers the H2S release
+  (none of it modelled).
+- **Sulfur fires**: liquid or solid sulfur burns to SO2 (pit, rundown, loading, spills), a toxic
+  release; steam snuffing and fire fighting belong to basic engineering. Liquid sulfur's viscosity
+  rises sharply above about 433 K, so the rundown and the pit are held at about 403 to 428 K in
+  practice (the model's 433 K is its upper end, general data, not read here).
+- **Waste heat boiler**: low water level or a tube failure with the furnace gas on the shell or
+  tube side; the furnace is purged before light-off (burner management, basic engineering).
 - **Spent Claus catalyst** is pyrophoric and is purged with nitrogen before unloading (SRC-1
   Table 4.88).
 - **SO2** in the flue gas at 0.31 mol% before dispersion.
@@ -228,13 +237,18 @@ LP steam. The library's convention decides which are the functions:
   `output:hydrogen-sulfide`, hydrocracking-1 `output:H2S`) go to a new cut-off exclusion
   `acid-gas-to-sulfur-recovery` of lci/mappings.yaml (ADR 0042: an output links only to a
   treatment entry or a cut-off exclusion). The substitution variant credits them with the avoided
-  market sulfur (a screening proxy, an upper bound).
+  market sulfur (a screening proxy, an upper bound). **Maintainer decision: open, applied under
+  docs/system-model.md section 3** (as the precedent `spent-sulfuric-acid`). It changes two other
+  entries' inventories (the refineries' H2S leaves them free) and puts on the sulfur everything
+  the acid gas brings through the unit, including the acid gas's own CO2: 147 of the 317 kg CO2
+  per t of sulfur, about 46 % of the gate-to-gate CO2, which in the refinery's own CO2 balance
+  belongs to the amine units' gas.
 - **Rejected: the SRU as a treatment service** (functional unit 1 kg of H2S treated, a `treatment:
   true` entry the refineries' H2S would link to, and the sulfur leaving it burden-free). It would
   put the recovery's burden on the refinery and give sulfuric acid a free sulfur. The cut-off
   model does that only for treatment without recovery (landfill, wastewater, incineration without
   energy recovery); ADR 0042's treatment entries are such services. A maintainer may still prefer
-  it for refineries' footprints; the decision is recorded here and in the PR.
+  it for refineries' footprints; the decision is recorded here and in the PR (open, above).
 - **Functional unit**: 1 kg of liquid sulfur to storage (S28), as the Tier 1 entry had.
 - **Allocation between the sulfur and the exported steam: exergy.** docs/system-model.md section
   2: exported steam is a co-product, allocated by energy or exergy, never credited in the cut-off
@@ -246,9 +260,15 @@ LP steam. The library's convention decides which are the functions:
   does for its export steam. The Tier 1 entry's shares 1/0 (all to the sulfur) stay as the
   comparison. The steam carries no inventory_key, so the build does not offer this unit as a steam
   producer to the library's steam consumers (as waste-incineration-1).
+- **The steam's shares are an upper bound** (review of #630): the energy balance has no heat
+  losses and does not subtract the unit's own steam (cut-offs `heat-losses`, `pit-steam` of
+  lca/lca.yaml), so it exports 2.91 t/t against the REF BREF's 1.5 to 2.0 t/t produced. Scaled to
+  the BREF midpoint of 1.75 t/t, the shares would be sulfur 92.6 %, steam 7.4 % instead of 88.3 %
+  and 11.7 %: the sulfur's allocated burden here is about 5 % low.
 - **The sulfur** carries `inventory_key: product:SULF` (registry `sulfur`), and sulfuric-acid-1's
   and thionyl-chloride-1's `feed:SULFUR` now link this dataset instead of the background market
-  (their lca/mappings.yaml; their own lca/ files do not change).
+  (their lca/mappings.yaml). Their own lca/ files were regenerated with core 1.13.0 for the
+  updated `missing:` texts (text and input hashes only, no amounts changed).
 
 ## D-011 Preliminary gate-to-gate LCI (2026-12-03)
 

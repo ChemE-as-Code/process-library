@@ -70,7 +70,10 @@ carries the recovery (docs/system-model.md section 3), as `waste-incineration-1`
 free. So the acid gas enters free, the refineries' H2S outputs (`hydrotreating-1`,
 `hydrocracking-1`) go to the cut-off exclusion `acid-gas-to-sulfur-recovery`, and the products
 are 1 kg of liquid sulfur (the functional unit) and the exported steam. The burdens are shared by
-exergy: sulfur 88.3 %, HP steam 8.7 %, LP steam 2.9 % (DESIGN.md D-010). `sulfuric-acid-1` and
+exergy: sulfur 88.3 %, HP steam 8.7 %, LP steam 2.9 % (DESIGN.md D-010). The steam's shares are an
+upper bound: with the BREF's 1.75 t/t of steam instead of the model's 2.91 t/t the sulfur would
+carry 92.6 %, so its burden here is about 5 % low. The acid gas's own CO2 (147 of the 317 kg/t)
+is on the sulfur too. The cut-off placement is an open maintainer decision. `sulfuric-acid-1` and
 `thionyl-chloride-1` take their sulfur from this unit in the Atlas LCI.
 
 ## What is weak
