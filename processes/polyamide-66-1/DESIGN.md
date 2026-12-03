@@ -270,6 +270,11 @@ cooling water (utility-cooling-tower) and the condensate (utility-wwtp) in the A
 of the Atlas build (`build_lci.py --strict`): the nitrogen's disposal with the vents. The diamine
 was a gap until `hexamethylenediamine-1` (adiponitrile hydrogenation, #577) gave it a library
 producer: lca/mappings.yaml links feed:HMDAF to that entry's molten HMDA (2026-12-02).
+When `adipic-acid-1` became a Tier 2 entry (#600: nitric acid oxidation of cyclohexanone from
+cyclohexanone-1, catalytic N2O decomposition in the flowsheet), feed:AAF was relinked from its
+hand-written Tier 1 dataset to its flowsheet dataset (`lca/dataset.yaml`, product:PROD, 99.87 wt%
+adipic acid), kg for kg (2026-12-03). The glutaric and succinic acid it carries (0.13 wt%) are
+not counted as a separate feed here.
 The screening LCA of core (lca/gaps.csv, with the packaged factors only) has no factor for most
 of these exchanges and lists them as missing there. ISIC 2013. No rinses: the autoclave is not washed between batches of one grade (D-013).
 

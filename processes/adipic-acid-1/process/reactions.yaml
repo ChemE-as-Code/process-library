@@ -1,0 +1,83 @@
+# Reactions of adipic-acid-1 (DESIGN.md D-004, D-005, D-007). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics.
+#
+# R101, oxidation of cyclohexanone (the K of KA oil) with 50 to 60 % nitric acid over copper and
+# vanadium at 333 to 353 K and 0.1 to 0.4 MPa (EPA-450/3-91-026, SRC-1, section 3.2.2.3; AP-42
+# 6.2.2, SRC-2: 45 to 55 %). Every mole of the ketone fed is converted (a large excess of acid,
+# 40 mol HNO3 per mol KA, SRC-1). As fractions of the ketone entering:
+#   to adipic acid 0.94 (SRC-1: 92 to 96 % with high-purity KA; the midpoint, ASSUMED),
+#   to glutaric acid 0.04 and to succinic acid 0.02 (the 6 % left; split 2 : 1 by moles after the
+#   mother liquor of US 5,210,297, SRC-3: 23 to 30 wt% glutaric, 10 to 13 wt% succinic acid,
+#   ASSUMED).
+# The reduced nitrogen (D-005): the main reaction is written with N2O as its only nitrogen product,
+# 0.75 mol N2O per mol adipic acid, the electron balance of cyclohexanone + 3 [O] (2 HNO3 give
+# N2O + H2O + 4 [O]); the by-product reactions give NO, which the bleacher strips and the absorber
+# turns back into nitric acid (SRC-1, 4.2.1). N2 formation is not modelled (no open quantity,
+# open input O-2). SRC-1 writes the reactions only as "KA + nitric acid -> adipic acid + NOx +
+# water"; the stoichiometries below are ours, element-balanced.
+# The cyclohexanol that cyclohexanone-1's product carries (510 ppm) is oxidised by the alcohol's
+# own stoichiometry (8 electrons: 1 N2O per adipic acid).
+#
+# R102, NOx absorption: NO oxidised by the air's oxygen and absorbed in water as nitric acid,
+# 95 % of the NO (ASSUMED, D-007).
+#
+# R301, catalytic N2O decomposition: 92.5 % of the N2O fed to it (IPCC 2006 default destruction
+# factor for catalytic destruction, SRC-4; D-008).
+#
+# Heats of reaction at 298.15 K from the standard formation enthalpies of process/materials.yaml
+# (chemicals 1.5.2): liquids and solids in their standard states (the acids as solids, the gases
+# as ideal gases); the heats of solution of the acids and of dilution of nitric acid are not
+# counted (D-009). Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: OXK
+    title: Oxidation of cyclohexanone to adipic acid (N2O as the nitrogen product)
+    equation: 4 C6H10O + 6 HNO3 -> 4 C6H10O4 + 3 N2O + 3 H2O
+    stoichiometry: {CHN: -4, HNO3: -6, AA: 4, N2O: 3, H2O: 3}
+    phase: liquid
+    catalyst: "copper and vanadium dissolved in the nitric acid (EPA-450/3-91-026, AP-42 6.2.2); in the mother liquor of US 5,210,297 0.7 to 0.8 wt% Cu and 0.08 to 0.09 wt% V"
+    conversion: {key: CHN, value: 0.94, provenance: assumed, source: "D-004: EPA-450/3-91-026 section 3.2.2.3, conversion yields of 92 to 96 % with high-purity KA; the midpoint"}
+    heat_of_reaction: {value: -2457553, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): 4 x (-994.3) + 3 x 82.574 + 3 x (-285.825) - 4 x (-271.2) - 6 x (-174.1) kJ/mol, solids and liquids in their standard states, N2O as gas"}
+    sources: ["US EPA (1991) EPA-450/3-91-026, section 3.2.2.3, pp. 3-20 to 3-21", "Wikipedia, Adipic acid (N2O about 1 mol per mol adipic acid through a nitrolic acid)"]
+  - id: OXG
+    title: Over-oxidation of cyclohexanone to glutaric acid and CO2 (NO as the nitrogen product)
+    equation: C6H10O + 4 HNO3 -> C5H8O4 + CO2 + 4 NO + 3 H2O
+    stoichiometry: {CHN: -1, HNO3: -4, GA: 1, CO2: 1, "NO": 4, H2O: 3}
+    phase: liquid
+    conversion: {key: CHN, value: 0.04, provenance: assumed, source: "D-004: two thirds of the 6 % not converted to adipic acid, by the 2 : 1 molar ratio of glutaric to succinic acid in US 5,210,297's mother liquor"}
+    heat_of_reaction: {value: -878993, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): -960.0 - 393.474 + 4 x 91.089 + 3 x (-285.825) + 271.2 + 4 x 174.1 kJ/mol"}
+    sources: ["US 5,210,297 A (BASF, 1991), the mother liquor's composition", "US EPA (1995) AP-42 6.2.3: CO2 and NOx in the oxidation off-gas"]
+  - id: OXS
+    title: Over-oxidation of cyclohexanone to succinic acid and CO2 (NO as the nitrogen product)
+    equation: C6H10O + 6 HNO3 -> C4H6O4 + 2 CO2 + 6 NO + 5 H2O
+    stoichiometry: {CHN: -1, HNO3: -6, SA: 1, CO2: 2, "NO": 6, H2O: 5}
+    phase: liquid
+    conversion: {key: CHN, value: 0.02, provenance: assumed, source: "D-004: one third of the 6 % not converted to adipic acid (US 5,210,297's mother liquor, molar ratio 2 : 1)"}
+    heat_of_reaction: {value: -1294239, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): -940.5 + 2 x (-393.474) + 6 x 91.089 + 5 x (-285.825) + 271.2 + 6 x 174.1 kJ/mol"}
+    sources: ["US 5,210,297 A (BASF, 1991), the mother liquor's composition"]
+  - id: OXL
+    title: Oxidation of cyclohexanol to adipic acid (N2O as the nitrogen product)
+    equation: C6H12O + 2 HNO3 -> C6H10O4 + N2O + 2 H2O
+    stoichiometry: {CHOL: -1, HNO3: -2, AA: 1, N2O: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: CHOL, value: 1.0, provenance: assumed, source: "D-004: the 510 ppm of cyclohexanol in cyclohexanone-1's product, all converted to adipic acid (its by-products are negligible at this content)"}
+    heat_of_reaction: {value: -786976, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): -994.3 + 82.574 + 2 x (-285.825) + 348.2 + 2 x 174.1 kJ/mol"}
+    sources: ["Wikipedia, Adipic acid: the alcohol's reaction with N2O as the by-product"]
+  - id: ABS
+    title: NOx absorption (NO oxidised by air and absorbed in water as nitric acid)
+    equation: 4 NO + 3 O2 + 2 H2O -> 4 HNO3
+    stoichiometry: {"NO": -4, O2: -3, H2O: -2, HNO3: 4}
+    phase: liquid
+    conversion: {key: "NO", value: 0.95, provenance: assumed, source: "D-007: 95 % of the NO recovered as nitric acid in the absorber (ASSUMED; EPA-450/3-91-026 section 4.2: NO and NO2 recovered, the tail gas NOx released when too dilute to recover)"}
+    heat_of_reaction: {value: -489106, temperature: 298.15, provenance: calculated, source: "formation enthalpies at 298.15 K (chemicals 1.5.2): 4 x (-174.1) - 4 x 91.089 - 2 x (-285.825) kJ/mol"}
+    sources: ["US EPA (1991) EPA-450/3-91-026, sections 3.2.2.3 and 4.2.1"]
+  - id: DEC
+    title: Catalytic decomposition of N2O
+    equation: 2 N2O -> 2 N2 + O2
+    stoichiometry: {N2O: -2, N2: 2, O2: 1}
+    phase: vapor
+    catalyst: "metal-oxide N2O decomposition catalyst (Wikipedia, Adipic acid: DuPont/Invista and Rhodia/Solvay convert N2O catalytically); type and life not sourced (O-3)"
+    conversion: {key: N2O, value: 0.925, provenance: given, source: "IPCC 2006, Vol. 3, Ch. 3, Table 3.4: default destruction factor of catalytic destruction 92.5 % (range 90 to 95 %), as recorded in this entry's Tier 1 datasets (D-008)"}
+    heat_of_reaction: {value: -165148, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpy of N2O, 82.574 kJ/mol (chemicals 1.5.2, ATcT): -2 x 82.574"}
+    sources: ["IPCC (2006) 2006 IPCC Guidelines, Vol. 3, Ch. 3, section 3.4, Table 3.4"]

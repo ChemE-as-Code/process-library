@@ -28,8 +28,8 @@ EP 0 064 486 among them, as the line of development). No open source says what s
 today's output is continuous. This entry models the continuous soda process of EP 0 064 486 A1,
 the only open source found with a whole plant's worked example. Benzyl chloride is bought in:
 its side-chain chlorination of toluene is a multi-output process (with benzal chloride,
-benzotrichloride and HCl) that belongs in its own entry, which would also supply
-benzoyl-chloride-1's benzotrichloride (DESIGN.md D-001).
+benzotrichloride and HCl) that belongs in its own entry (DESIGN.md D-001), now
+`benzyl-chloride-1`, which this entry links (D-013).
 
 ## How it is built
 
@@ -72,9 +72,9 @@ salt. DESIGN.md D-011 has the full table.
 
 ## Linking
 
-The product has the registry slug `benzyl-alcohol`, key `product:BA` in `lca/dataset.yaml`. Soda
-ash links to `soda-ash-1`, the toluene make-up to `btx-1` (`lca/mappings.yaml`). Benzyl chloride
-is a reported gap: no library process makes it yet. `benzyl-chloroformate-1` consumes benzyl
+The product has the registry slug `benzyl-alcohol`, key `product:BA` in `lca/dataset.yaml`.
+Benzyl chloride links to `benzyl-chloride-1` (DESIGN.md D-013), soda ash to `soda-ash-1`, the
+toluene make-up to `btx-1` (`lca/mappings.yaml`). `benzyl-chloroformate-1` consumes benzyl
 alcohol and links this entry's product (its `lca/mappings.yaml`).
 
 | path | what |

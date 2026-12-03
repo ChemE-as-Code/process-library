@@ -47,8 +47,8 @@ Headline numbers and their caveats:
   its cyclohexanone from here.
 - R-101's runaway on loss of cooling (an adiabatic rise of about 430 K), hydrogen, phenol and the
   vacuum columns are reasoned in D-008, not screened (L-5).
-- The other route, cyclohexane oxidation to KA oil, is not covered; `adipic-acid-1` keeps it
-  inside its own Tier 1 inventory and buys cyclohexane, which this plant does not make (D-001).
+- The other route, cyclohexane oxidation to KA oil, is not covered; `adipic-acid-1` now takes
+  this plant's cyclohexanone as its KA (#600, D-001).
 
 | path | what |
 |---|---|

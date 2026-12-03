@@ -22,7 +22,7 @@ description: |
   overhead to a decanter and the toluene tank; a vacuum product column gives 99.98 wt% benzyl
   alcohol overhead and a dibenzyl ether residue. Yield 98.3 % of theory on the benzyl chloride
   (the source's 98.2 %). Benzyl chloride is bought in; toluene side-chain chlorination is
-  outside the boundary (DESIGN.md D-001).
+  outside the boundary (DESIGN.md D-001), the library entry benzyl-chloride-1 (D-013).
 
   The material balance is solved by cheme-as-code (core ADRs 0060, 0070): a design
   specification sets the benzyl chloride feed for 10 000 t/a, with the soda ash and process
@@ -62,15 +62,15 @@ validation:
     Preliminary gate-to-gate LCI from the flowsheet; it replaced the Tier 0 dataset. In the
     Atlas build the soda ash is linked to soda-ash-1, the toluene to btx-1, the steam counted as
     heat, process water, electricity, cooling water and the effluent through the shared
-    proxies, the vent's toluene to its biosphere flow (Toluene, air; no GWP factor); the benzyl
-    chloride (no library producer), the chilled water and the residue's incineration are
-    gaps. No thermal screening by core applies to a
+    proxies, the vent's toluene to its biosphere flow (Toluene, air; no GWP factor), the benzyl
+    chloride to benzyl-chloride-1 (DESIGN.md D-013); the chilled water and the residue's
+    incineration are gaps. No thermal screening by core applies to a
     conversion reactor; the hazards are reasoned in DESIGN.md D-012. cheme maturity reaches no
     level (assumed splits); the claim `maturity: concept` is the lowest value of the schema,
     not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: benzyl-chloride, role: feedstock, inventory_key: "feed:BCLF", note: "Purchased benzyl chloride, 1.190 kg/kg (stoichiometric 1.1705; 98.3 % of theory to the product); no library producer yet (a gap)"}
+    - {chemical: benzyl-chloride, role: feedstock, inventory_key: "feed:BCLF", note: "Purchased benzyl chloride, 1.190 kg/kg (stoichiometric 1.1705; 98.3 % of theory to the product); linked to benzyl-chloride-1 in lca/mappings.yaml (DESIGN.md D-013)"}
     - {chemical: sodium-carbonate, role: feedstock, inventory_key: "feed:SODA", note: "Light soda ash (soda-ash-1), 0.548 kg/kg, dissolved to a 10.9 wt% solution, 10 % molar excess"}
     - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water for the soda solution (4.48 kg/kg) and the washing zone (1.48 kg/kg), 5.96 kg/kg"}
     - {chemical: toluene, role: feedstock, inventory_key: "feed:TOLF", note: "Toluene make-up (btx-1), 8.1 g/kg: the inert solvent lost to the brine, the vent and the product"}

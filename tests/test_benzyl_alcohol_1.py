@@ -155,8 +155,10 @@ def test_the_lci_comes_from_the_flowsheet_and_links_as_stated():
     maps = _load("lca/mappings.yaml")["exchanges"]
     assert maps["feed:SODA"]["dataset"]["path"] == "processes/soda-ash-1/lca/dataset.yaml"
     assert maps["feed:TOLF"]["dataset"]["path"] == "processes/btx-1/lca/datasets/btx-reformate-extraction.yaml"
-    assert maps["feed:BCLF"]["atlas"] is False
-    for rel in ("processes/soda-ash-1/lca/dataset.yaml", "processes/btx-1/lca/datasets/btx-reformate-extraction.yaml"):
+    assert maps["feed:BCLF"]["dataset"] == {
+        "path": "processes/benzyl-chloride-1/lca/dataset.yaml", "product": "product:BNCLP"}
+    for rel in ("processes/soda-ash-1/lca/dataset.yaml", "processes/btx-1/lca/datasets/btx-reformate-extraction.yaml",
+                "processes/benzyl-chloride-1/lca/dataset.yaml"):
         assert (KIT / rel).exists()
     manifest_keys = {i["inventory_key"] for group in _load("process.yaml")["chemistry"].values() for i in group}
     assert manifest_keys <= keys
