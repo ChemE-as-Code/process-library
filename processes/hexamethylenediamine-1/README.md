@@ -28,9 +28,9 @@ reactions by their selectivities and six component separators. It writes R-101's
 heats of reaction on the liquid basis: 7.74 MW to cooling water. Needs cheme-as-code 1.13.0.
 DESIGN.md lists the core features used and the core limits hit.
 
-Adiponitrile is a boundary feed: it is bought in (no library entry makes it; butadiene
-hydrocyanation needs hydrogen cyanide, which the library has not as a product). Hydrogen comes
-from `hydrogen-1`, caustic soda from `chlor-alkali-1`; the product feeds `polyamide-66-1`.
+Adiponitrile comes from `adiponitrile-1` (electrohydrodimerisation of acrylonitrile, linked in
+the LCI); hydrogen from `hydrogen-1`, caustic soda from `chlor-alkali-1`; the product feeds
+`polyamide-66-1`.
 
 Headline numbers and their caveats:
 - Per kg of HMDA: 0.946 kg adiponitrile (98.4 % of it ends as product), 0.0727 kg hydrogen,
@@ -48,8 +48,9 @@ Headline numbers and their caveats:
 - The separators' splits, the hydrogen circulation and the reflux ratios are ASSUMED (D-005 to
   D-008); no property package of core covers these liquids, so every duty but R-101's comes from
   `scripts/balance.py` on estimated heat capacities and heats of vaporization (L-1, L-2).
-- The LCI leaves the adiponitrile (most of the footprint), the off-gas's oxidation, the
-  incineration of the cuts and the Raney nickel make-up as gaps (D-010).
+- The LCI links the adiponitrile (most of the footprint) to `adiponitrile-1`, itself
+  preliminary; it leaves the off-gas's oxidation, the incineration of the cuts and the Raney
+  nickel make-up as gaps (D-010).
 
 | path | what |
 |---|---|

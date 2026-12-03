@@ -28,8 +28,8 @@ description: |
   conversion step with selectivities and eight component separators; core writes the reactor's
   duty from the heats of reaction on the liquid basis (ADR 0059). scripts/balance.py gives the
   column duties from shortcut reflux ratios, the circulator's power and the mixers' temperatures.
-  Adiponitrile is a boundary feed: butadiene hydrocyanation (and hydrogen cyanide) is not in the
-  library yet. The high-pressure iron or cobalt route with liquid ammonia is the rejected
+  Adiponitrile comes from adiponitrile-1 (electrohydrodimerisation of acrylonitrile); this
+  entry's flowsheet still treats it as pure adiponitrile at the plant gate. The high-pressure iron or cobalt route with liquid ammonia is the rejected
   alternative (DESIGN.md D-001).
 families: [nitrogen-organics]
 keywords: [hexamethylenediamine, HMDA, HMD, "hexane-1,6-diamine", "1,6-diaminohexane", adiponitrile, ADN, hydrogenation, nitrile hydrogenation, Raney nickel, slurry reactor, gas-lift reactor, caustic, low-pressure process, hexamethyleneimine, "1,2-diaminocyclohexane", DCH, 6-aminocapronitrile, bis(hexamethylene)triamine, BHMT, vacuum distillation, polyamide 66 monomer, nylon 66 monomer]
@@ -59,14 +59,14 @@ validation:
     kg water, 0.65 g Raney nickel; 0.75 kWh MP steam, 1.39 kWh to cooling water, 0.012 kWh power;
     0.046 kg effluent, 13 g of lights and residue to incineration, 2.6 g off-gas. No thermal
     screening (core screens a conversion step with one inlet only; L-3). Preliminary gate-to-gate
-    LCI: hydrogen linked to hydrogen-1, caustic soda to chlor-alkali-1, the steam as heat, the
-    water, power, cooling water and effluent by the shared mappings; the adiponitrile, the
-    off-gas, the lights and residue incineration and the Raney nickel are gaps. cheme maturity
+    LCI: hydrogen linked to hydrogen-1, caustic soda to chlor-alkali-1, adiponitrile to
+    adiponitrile-1, the steam as heat, the water, power, cooling water and effluent by the shared
+    mappings; the off-gas, the lights and residue incineration and the Raney nickel are gaps. cheme maturity
     reaches no level (assumed splits and duties); the claim `maturity: concept` is the lowest
     value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: adiponitrile, role: feedstock, note: "feed:ADNF: adiponitrile bought in (no library producer; butadiene hydrocyanation outside the boundary), 0.946 kg/kg"}
+    - {chemical: adiponitrile, role: feedstock, note: "feed:ADNF: adiponitrile from adiponitrile-1 (electrohydrodimerisation of acrylonitrile), 0.946 kg/kg"}
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% from hydrogen-1 at 2850 kPa(a), 0.0727 kg/kg"}
     - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH50", note: "Caustic soda 50 wt% from chlor-alkali-1, the promoter of the Raney nickel, 0.83 g/kg of solution"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DW", note: "Demineralised water for the caustic solution and the catalyst slurry, 0.042 kg/kg"}
