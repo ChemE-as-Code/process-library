@@ -144,7 +144,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66 | 2 | adipic-acid-1 (T2) |
 | 34 | `acetic-acid` | Acetic acid (methanol carbonylation) | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2) |
 | 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2) |
-| 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | - | 1 | propylene-oxide-1 (T0) |
+| 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | - | 2 | propylene-oxide-1 (T2) |
 | 37 | `butadiene` | Butadiene (C4 extraction) | olefins | n/a, to be sourced | low | - | methyl-tert-butyl-ether, tert-butanol | 0 | butadiene-1 (T1) |
 | 38 | `cumene-phenol` | Cumene, phenol and acetone | oxygenates | n/a, to be sourced | low | - | - | 0 | acetone-1 (T2) |
 | 39 | `carbon-capture` | CO2 capture and conditioning | carbon-capture | n/a, to be sourced | high | high-purity, amine-post-combustion, dac | e-fuels, methanol, urea | 1 | carbon-capture-1 (T1) |

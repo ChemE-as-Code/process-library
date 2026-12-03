@@ -1,5 +1,5 @@
 # Benchmarks of oxygenated intermediates: purified terephthalic acid, adipic acid and propylene
-# oxide, and vinyl acetate (vinyl-acetate-1: the ethylene KPI is bound to the reactor
+# oxide (HPPO), and vinyl acetate (vinyl-acetate-1: the ethylene KPI is bound to the reactor
 # selectivity of the patent the dataset takes its own selectivity from, so it tests the plant's
 # losses beside the reactor, not new data; the acetic acid KPI has no open reference), and MTBE
 # (mtbe-1: the isobutene KPI is bound to the industrial and Nijhuis et al.'s conversions that
@@ -26,13 +26,13 @@
 # figures cover the cyclohexane oxidation too and are discussed in the entry's DESIGN.md (D-009),
 # not bound.
 #
-# propylene-oxide-1:
-# Independence: the chlorine and propylene references (ANL 1980) and the calcium chloride references
-# are not used by the dataset, which takes the feeds and the salt from stoichiometry with the patent's
-# DCP. The effluent is bound to the patent's 43 t, not to the BREF's 40 t that the dataset uses. The
-# DCP and steam KPIs record no_open_reference: their only open figures are the dataset's own sources
-# (the patent's DCP range, the IEA paper's PO steam). The electricity reference (ANL 1980) is not used
-# by the dataset, which takes the IEA paper's Western European PO average.
+# propylene-oxide-1 (HPPO since #604; the chlorohydrin Tier 0 dataset and its KPIs were removed
+# with the route change, DESIGN.md D-001):
+# The H2O2 KPI is bound to the conversion and selectivity of US 7,141,683 B2's example, a sister
+# patent of the same applicants that the dataset does not use (it takes US 6,878,836 B2 Example 4),
+# so the check is partly independent. The steam KPI is bound to the IEA paper's propylene oxide
+# figures (route not named), which the dataset does not use, and so is the electricity KPI (out of
+# range with its reason: the plant's own drives only). The propylene KPI records no_open_reference.
 #
 # Di-tert-butyl dicarbonate (di-tert-butyl-dicarbonate-1, #160; an organic dicarbonate, an
 # oxygenate): no open source gives a plant's specific consumptions. The stoichiometric floors are
@@ -254,104 +254,59 @@ kpis:
           locator: Description and Summary (0.5 to 0.75 kg/kg; prior art 1.6 to 3.5 kg/kg), Examples I and II
           kind: other
           accessed: "2026-12-03"
-  po-chlorohydrin-specific-chlorine:
-    title: Chlorine consumption per t of propylene oxide, chlorohydrin process
+  po-hppo-specific-hydrogen-peroxide:
+    title: Hydrogen peroxide (100 %) per t of propylene oxide, HPPO
     unit: t/t
     references:
-      - id: anl-1980-po-chlorohydrin-chlorine
-        range: [1.59, 1.59]
+      - id: us7141683-hppo-h2o2
+        range: [0.636, 0.685]
         basis: unallocated
-        note: One value, 1.59 lb per lb of PO, recorded as a zero-width range and not widened. The report takes it from Brownstein (1976).
-        conditions: {technology: "chlorohydrin process with lime", region: US, year: 1976}
-        source: &anl
-          citation: "Gaines, L.L. and Shen, S.Y. (1980) Energy and Materials Flows in the Production of Olefins and Their Derivatives. Argonne National Laboratory, ANL/CNSV-9, for the US Department of Energy"
-          url: https://www.osti.gov/servlets/purl/7013430
-          locator: Section 4.3.2.2, Fig. 4.58, p. 154
-          kind: government
-          accessed: "2026-11-05"
-  po-chlorohydrin-specific-propylene:
-    title: Propylene consumption per t of propylene oxide, chlorohydrin process
-    unit: t/t
-    references:
-      - id: anl-1980-po-chlorohydrin-propylene
-        range: [0.94, 0.94]
-        basis: unallocated
-        note: One value, 0.94 lb per lb of PO, recorded as a zero-width range and not widened. The report takes it from Brownstein (1976).
-        conditions: {technology: "chlorohydrin process with lime", region: US, year: 1976}
-        source: *anl
-  po-chlorohydrin-calcium-chloride:
-    title: Calcium chloride in the effluent per t of propylene oxide
-    unit: t/t
-    references:
-      - id: us4560451-po-cacl2
-        range: [2.0, 2.0]
-        basis: unallocated
-        note: "'Typically 2 tons' per ton of PO, a rounded value, recorded as a zero-width range."
-        conditions: {technology: "conventional chlorohydrin process with lime slurry", region: US, year: 1983}
-        source: &patent
-          citation: "Nielsen, K.A. (Union Carbide Corp.) Electrolytic process for the production of alkene oxides. US patent 4,560,451, granted 1985-12-24"
-          url: https://patents.google.com/patent/US4560451A/en
-          locator: Description of the prior art
+        note: "Our reading of the comparative example's tube reactor (TS-1, methanol, 25 bar): 96 % H2O2 conversion at 96 % selectivity at the start, 95 % at 90 % after 500 h; H2O2 per propylene oxide = 34.015 / 58.08 / (selectivity x conversion), the unconverted H2O2 counted as lost: 0.636 to 0.685 t/t. A laboratory reactor, not a plant's consumption."
+        conditions: {technology: "HPPO, fixed-bed tube reactor of TS-1 in methanol, 40 wt% H2O2", region: generic, year: 2002}
+        source:
+          citation: "Degussa AG and Uhde GmbH (2006) Process for the epoxidation of olefins. US Patent 7,141,683 B2 (priority 2002-05-02)"
+          url: https://patents.google.com/patent/US7141683B2/en
+          locator: Comparative example (tube reactor) and Example 1
           kind: other
-          accessed: "2026-11-05"
-      - id: bref-lvoc-po-chloride-salts
-        range: [2.0, 2.0]
-        basis: unallocated
-        note: "'Approximately 2 tonnes of chloride salts' per tonne of PO; the salt is not named, CaCl2 is our reading for the lime process."
-        conditions: {technology: chlorohydrin process, region: EU}
-        source: &bref
-          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
-          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
-          locator: Section 2.1.2.8, p. 29
-          kind: bref
-          accessed: "2026-11-05"
-  po-chlorohydrin-wastewater:
-    title: Waste water per t of propylene oxide, chlorohydrin process
-    unit: t/t
-    references:
-      - id: us4560451-po-wastewater
-        range: [43, 43]
-        basis: unallocated
-        note: "'Typically' 43 tons per ton of PO, carrying the 2 t of calcium chloride; a single value."
-        conditions: {technology: "conventional chlorohydrin process with lime slurry", region: US, year: 1983}
-        source: *patent
-      - id: bref-lvoc-po-wastewater
-        range: [40, 40]
-        basis: unallocated
-        note: "'Approximately 40 tonnes', the dataset's own source, so not an independent check. Table 2.5 (p. 67) puts the 2011 installations in the class above 10 m3/t."
-        conditions: {technology: chlorohydrin process, region: EU}
-        source: *bref
-  po-chlorohydrin-dcp:
-    title: 1,2-Dichloropropane by-product per t of propylene oxide
+          accessed: "2026-12-03"
+  po-hppo-specific-propylene:
+    title: Propylene per t of propylene oxide, HPPO
     unit: t/t
     no_open_reference: >-
-      No open source with a DCP figure independent of the dataset found (2026-11-05). US 4,560,451
-      (description of the prior art) gives 0.1 to 0.2 t per t for the conventional lime process, the
-      dataset's own source, whose midpoint it takes. ANL/CNSV-9 (1980, Fig. 4.58) states no by-product;
-      its chlorine and propylene figures imply about 0.58 t of by-products per t (README), which is a
-      reading, not a stated value. The LVOC BREF 2017 section 2.1.2.8 gives no DCP figure.
-  po-chlorohydrin-specific-steam:
-    title: Steam (as heat) per t of propylene oxide, chlorohydrin process
-    unit: kWh/t
-    no_open_reference: >-
-      No open source with a steam figure for the chlorohydrin process independent of the dataset found
-      (2026-11-05). The IEA information paper (Saygin et al. 2009) gives 18.0 GJ/t as the Western European
-      average for propylene oxide (Table 13, p. 51, route not named) and 14.2 GJ/t at best practice (Table
-      1, p. 15, estimated as 20 % below), that is 3944 to 5000 kWh/t; the dataset takes the average, so
-      binding it would be transcription only. ANL/CNSV-9 (1980, Fig. 4.58) shows no steam input (see
-      po-chlorohydrin-specific-electricity). The sensible heat of the brine, about 2322 kWh/t, is a lower
-      bound by first principles, not a reference. Also read: LVOC BREF 2017 section 2.1.2.8 and US 4,560,451
-      (no energy figures).
-  po-chlorohydrin-specific-electricity:
-    title: Electricity per t of propylene oxide, chlorohydrin process
+      No open source with a plant's or a pilot's propylene use per t of propylene oxide by HPPO found
+      (searched 2026-12-03: US 6,878,836 B2 and US 7,141,683 B2 report selectivities on H2O2, not on
+      propylene; web search for HPPO consumption figures, only licensed reports). The stoichiometric
+      floor is 0.7245 t/t (42.08 / 58.08), a limit, not a range.
+  po-hppo-specific-steam:
+    title: Steam (as heat) per t of propylene oxide, HPPO
     unit: kWh/t
     references:
-      - id: anl-1980-po-chlorohydrin-energy
-        range: [3990, 3990]
+      - id: iea-2009-po-steam
+        range: [3944, 5000]
         basis: unallocated
-        note: "One value, 18,700 Btu per lb of PO, the figure's only process-energy input, labelled electricity, in primary terms at the report's 33 % generating efficiency (section 4.1, p. 71). Converted to delivered electricity: 18,700 x 0.33 Btu/lb x 2.326 kJ/kg per Btu/lb / 3.6 MJ/kWh = about 3,990 kWh/t, rounded. The figure shows no separate steam input although the process is steam-heated and steam-stripped (p. 151), so it may cover all utilities. The report takes it from Brownstein (1976)."
-        conditions: {technology: "chlorohydrin process with lime", region: US, year: 1976}
-        source: *anl
+        note: "The steam for propylene oxide from the best-practice value (14.2 GJ/t, Table 1, estimated 20 % below the average) to the estimated current Western European average (18.0 GJ/t, Table 13), as kWh/t (/3.6 MJ/kWh). The route is not named, so the figures give the order only, not an HPPO range."
+        conditions: {technology: "propylene oxide, route not named", region: Western Europe, year: 2009}
+        source:
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 15, and Table 13, p. 51
+          kind: iea
+          accessed: "2026-11-05"
+  po-hppo-specific-electricity:
+    title: Electricity per t of propylene oxide, HPPO
+    unit: kWh/t
+    references:
+      - id: iea-2009-po-electricity
+        range: [222, 278]
+        basis: unallocated
+        note: "The electricity for propylene oxide from the best-practice value (0.8 GJ/t, Table 1, estimated 20 % below the average) to the estimated current Western European average (1.0 GJ/t, Table 13), as kWh/t (/3.6 MJ/kWh). The route is not named, so the figures give the order only, not an HPPO range."
+        conditions: {technology: "propylene oxide, route not named", region: Western Europe, year: 2009}
+        source:
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 15, and Table 13, p. 51
+          kind: iea
+          accessed: "2026-11-05"
   boc2o-specific-potassium-tert-butoxide:
     title: Potassium tert-butoxide consumption per kg of di-tert-butyl dicarbonate
     unit: kg/kg
@@ -737,36 +692,21 @@ datasets:
       aa-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
       aa-specific-nitric-acid: {expression: feed:HNF * 0.6 / product:PROD, per: product:PROD, reference: us2844626-aa-nitric-acid}
   - process: propylene-oxide-1
-    dataset: propylene-oxide-chlorohydrin-lime
-    conditions: {technology: chlorohydrin with lime, basis: Tier 0 screening}
+    dataset: propylene-oxide-by-hppo-propylene-and-hydrogen-peroxide-over-ts-1-in-methanol-100-kt-a
+    conditions: {technology: "HPPO: propylene and 50 wt% H2O2 over TS-1 in methanol, cooled fixed-bed tube reactor, pre-evaporator, extractive distillation with water, methanol column at reflux 2; 100 kt/a", basis: "concept balance solved by core; conversion and selectivity of US 6,878,836 B2 Example 4, ASSUMED splits inside US 7,141,683 B2's ranges, no heat integration (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
     kpis:
-      po-chlorohydrin-specific-chlorine:
-        expression: feed:chlorine / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: anl-1980-po-chlorohydrin-chlorine
-        out_of_range_reason: "The dataset takes the by-product from US 4,560,451 (0.1 to 0.2 t DCP per t), newer than ANL's 1976 figures, which imply about 0.58 t of by-product per t PO (README)."
-      po-chlorohydrin-specific-propylene:
-        expression: feed:propylene / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: anl-1980-po-chlorohydrin-propylene
-        out_of_range_reason: "As for chlorine: the dataset's DCP of 0.15 t/t is the patent's, ANL's 1976 feeds imply about four times as much by-product."
-      po-chlorohydrin-calcium-chloride:
-        expression: emission:CaCl2 / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: us4560451-po-cacl2
-        out_of_range_reason: "The dataset's 1.91 t/t is the stoichiometric 1 mol CaCl2 per mol PO; the source's 2 t is a rounded typical value."
-      po-chlorohydrin-wastewater:
-        expression: output:wastewater / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: us4560451-po-wastewater
-        out_of_range_reason: "The dataset takes the LVOC BREF's newer 40 t/t (2017); the patent's 43 t of 1983 is the independent single value, 7 % higher."
-      po-chlorohydrin-dcp: {expression: output:dichloropropane / product:propylene-oxide, per: product:propylene-oxide}
-      po-chlorohydrin-specific-steam: {expression: feed:steam / product:propylene-oxide, per: product:propylene-oxide}
-      po-chlorohydrin-specific-electricity:
-        expression: feed:electricity / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: anl-1980-po-chlorohydrin-energy
-        out_of_range_reason: "The dataset takes the IEA's Western European average for propylene oxide (1.0 GJ/t, route not named; ASSUMED to apply). ANL's single figure, read literally as electricity, is about 14 times higher; with no steam input shown beside it although the brine is steam-stripped, it is taken to cover all utilities, so it is not used (README)."
+      po-hppo-specific-hydrogen-peroxide: {expression: feed:HPF * 0.5 / product:POP, per: product:POP, reference: us7141683-hppo-h2o2}
+      po-hppo-specific-propylene: {expression: feed:PRF / product:POP, per: product:POP}
+      po-hppo-specific-electricity:
+        expression: feed:POWER / product:POP
+        per: product:POP
+        reference: iea-2009-po-electricity
+        out_of_range_reason: "The dataset's 58.9 kWh/t is a quarter of the IEA's best-practice figure for propylene oxide (route not named). It counts only the plant's own drives: the C3 gas compressor and nitrogen booster (49.5 kWh/t) and the pumps (9.4 kWh/t). Not in it: the chilled methanol of the vent absorber (no refrigeration modelled, D-007), the nitrogen's compression at asu-1 (in asu-1's dataset), the cooling-water pumps and fans (in the shared cooling-water proxy), and the site's other electric loads; the IEA averages cover other routes too (chlorohydrin with its brine handling, PO/SM and PO/TBA). An open input, not a validation (DESIGN.md D-008)."
+      po-hppo-specific-steam:
+        expression: feed:LPS / product:POP
+        per: product:POP
+        reference: iea-2009-po-steam
+        out_of_range_reason: "The dataset's 5126 kWh/t (18.5 GJ/t) is 2.5 % above the IEA's Western European average for propylene oxide: 73 % of it is the methanol column at reflux 2 with no heat integration (DESIGN.md D-008); a two-pressure methanol column or vapour recompression, as integrated HPPO plants use, would bring it well inside the range. The IEA figures are not route-specific."
   - process: di-tert-butyl-dicarbonate-1
     dataset: di-tert-butyl-dicarbonate-by-semi-batch-carbonation-and-phosgenation-of-potassium-tert-butoxide-in-hexane
     conditions: {technology: "potassium tert-butoxide carbonated with CO2 and phosgenated with DABCO in hexane at 278 K (one semi-batch, CO2 vent through a vent condenser), hexane strip and recycle, water wash of the melt, vacuum distillation from a paraffin heel", basis: "concept balance, ratios after the patents' examples and ASSUMED kinetics, side share, heats of solution and work-up (DESIGN.md D-004 to D-008, D-015)"}
