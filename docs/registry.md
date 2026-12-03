@@ -21,8 +21,9 @@ and takes its molar mass from `oxygen`.
 Grade slugs may contain dots (`gox-30barg-99.5`). Substance slugs may not.
 
 Carbon dioxide has two grades: `carbon-dioxide/liquid`, liquefied merchant CO2, and
-`carbon-dioxide/dense-153bara-99.95`, the dense-phase pipeline CO2 that carbon-capture-1 makes
-(15.3 MPa, 30 degC, 99.95 mol%). The build refuses a link between them, so a consumer of merchant
+`carbon-dioxide/dense-153bara-99.95`, the dense-phase pipeline CO2 that both datasets of
+carbon-capture-1 make (MEA post-combustion capture and high-purity conditioning; 15.3 MPa,
+30 degC, 99.95 mol%). The build refuses a link between them, so a consumer of merchant
 liquid CO2 (co2-electrolysis-bpm-1, graded through `flow_grades`) is not linked to the pipeline
 product.
 
