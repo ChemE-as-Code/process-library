@@ -933,7 +933,7 @@ chemicals:
           temperature: {value: 30, unit: degC}
           note: "dense phase for pipeline transport: above the critical pressure (7.38 MPa) and just below the critical temperature (31.0 degC), so a compressed liquid"
         source: "NETL (2023) Cost of Capturing CO2 from Industrial Sources, DOE/NETL-2023/3907, section 5.1.5, Exhibit 5-3, stream 3 (15.3 MPa, 30 degC, 99.95 mol% CO2); critical point from the NIST Chemistry WebBook, SRD 69"
-        note: "The conditioned pipeline CO2 of carbon-capture-1 (EOR pipeline quality). Not merchant liquid CO2, which a consumer of carbon-dioxide/liquid takes."
+        note: "The conditioned pipeline CO2 of carbon-capture-1, both its datasets (MEA post-combustion capture from NGCC flue gas, and the high-purity conditioning of an ammonia plant's vent; EOR pipeline quality). Not merchant liquid CO2, which a consumer of carbon-dioxide/liquid takes."
       - slug: dense-151bara-97
         name: Carbon dioxide, dense phase, about 97 wt% (95.6 mol%), 151 bara, from oxy-fired calcination
         phase: supercritical
@@ -1004,7 +1004,7 @@ chemicals:
     name: Portland cement clinker
     kind: mixture
     classification: {hs: "2523.10"}
-    note: "Grey Portland cement clinker: calcium silicates and aluminates (alite, belite, aluminate and ferrite phases) with some free lime and MgO, about 65 % CaO (IPCC 2006 Vol. 3, section 2.2.1.2). Composition varies by plant. No composition recorded here: cement-clinker-1 carries its own model formula, with its sources."
+    note: "Grey Portland cement clinker: calcium silicates and aluminates (alite, belite, aluminate and ferrite phases) with some free lime and MgO, about 65 % CaO (IPCC 2006 Vol. 3, section 2.2.1.2). Composition varies by plant. No composition recorded here: cement-clinker-1 carries its clinker as the four phases of the Bogue calculation with free lime, MgO, CaSO4 and the minor constituents, with its sources."
 
   - slug: chilled-water
     name: Chilled water
@@ -1311,7 +1311,7 @@ chemicals:
     name: Diesel (desulfurised gas oil)
     kind: mixture
     synonyms: [ultra-low-sulfur diesel, ULSD, hydrotreated gas oil]
-    note: "Middle-distillate hydrocarbons distilling between 180 and 380 degC (IPCC 2006 Vol. 2, chapter 1, Table 1.1) after hydrodesulfurisation (about 10 mg/kg S); composition by crude and unit. No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures). hydrotreating-1 models it as C470H897 in its own dataset (ASSUMED, not a registry value)."
+    note: "Middle-distillate hydrocarbons distilling between 180 and 380 degC (IPCC 2006 Vol. 2, chapter 1, Table 1.1) after hydrodesulfurisation (about 10 mg/kg S); composition by crude and unit. No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures). hydrotreating-1 models it on defined surrogate components in its own flowsheet (its process/materials.yaml, ASSUMED, not a registry value)."
     properties:
       lhv: {value: 43.0, unit: MJ/kg, range: [41.4, 43.3], source: "IPCC (2006) Guidelines, Vol. 2 Energy, ch. 1, Table 1.2, p. 1.18: default net calorific value of the fuel category 'Gas/Diesel Oil' (95 % interval as range); a category default, not a measured value of the stream"}
 
@@ -1639,7 +1639,7 @@ chemicals:
   - slug: hard-coal
     name: Hard coal
     kind: mixture
-    note: "Bituminous coal or anthracite, here the coal ground and injected at the blast furnace tuyeres (PCI). No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures)."
+    note: "Bituminous coal or anthracite: the coal ground and injected at the blast furnace tuyeres (PCI), and the ground kiln fuel of cement-clinker-1 (each process states its own analysis). No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures)."
 
   - slug: heavy-aromatics
     name: C9+ aromatics (heavy aromatics cut)
@@ -1725,6 +1725,12 @@ chemicals:
       lhv: {value: 119.95, unit: MJ/kg, conditions: "25 °C, product water vapour", source: "derived: standard enthalpy of formation of H2O(g), -241.826 kJ/mol (CODATA Key Values 1989), per 2.016 g/mol"}
       density: {value: 0.08988, unit: kg/m3, conditions: "gas, 0 °C, 1.01325 bar", source: "NIST Chemistry WebBook, SRD 69 (2026 query)"}
       standard_chemical_exergy: {value: 236.09, unit: kJ/mol, source: "Szargut, Morris and Steward (1988), model II"}
+    grades:
+      - slug: reformer-net-gas
+        name: Hydrogen-rich net gas of a catalytic reformer
+        phase: gas
+        state: {note: "after recontacting with the separator liquid, about 2.4 MPa(a) and 40 degC (catalytic-reforming-1)"}
+        note: "The net gas a CCR reformer exports to the refinery hydrogen header: about 90 mol% H2 with methane, ethane, propane and butane (catalytic-reforming-1: 90.7 mol% H2, 36.7 wt% H2, the rest hydrocarbons), counted by the mass of the gas, not of its hydrogen. Not the PSA grade of hydrogen-1; hydrotreaters take it after purification or as is, by site."
 
   - slug: hydrogen-bromide
     name: Hydrogen bromide
@@ -3029,7 +3035,7 @@ chemicals:
   - slug: reformate
     name: Reformate
     kind: mixture
-    note: "Liquid C5+ product of a catalytic naphtha reformer: aromatics (benzene, toluene, xylenes, C9+) with paraffins and naphthenes; a gasoline blend component and the main feed of aromatics plants. Above 70 % v/v aromatics for CCR reformers (REF BREF 2015, section 2.6). The composition is one typical reformate slate of the source, not a specification: the source calls it '% yield' and states no basis, and reading it as wt% is ASSUMED; C9+ aromatics and non-aromatics are by difference. catalytic-reforming-1 uses an ASSUMED pseudo-formula of its own, not this composition."
+    note: "Liquid C5+ product of a catalytic naphtha reformer: aromatics (benzene, toluene, xylenes, C9+) with paraffins and naphthenes; a gasoline blend component and the main feed of aromatics plants. Above 70 % v/v aromatics for CCR reformers (REF BREF 2015, section 2.6). The composition is one typical reformate slate of the source, not a specification: the source calls it '% yield' and states no basis, and reading it as wt% is ASSUMED; C9+ aromatics and non-aromatics are by difference. catalytic-reforming-1 carries its own composition by lumps (75.8 wt% aromatics from its flowsheet), not this slate."
     composition:
       basis: mass
       of: debutanised reformate, one typical slate
@@ -3366,6 +3372,20 @@ chemicals:
     synonyms: [fermentation residue, residual sugar bottoms]
     note: "The non-volatile bottoms left when a fermentation product is distilled off: unconverted sugar with some acid, salts and fines, little or no water; to anaerobic digestion or incineration, not a wastewater (lactic-acid-1). No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures)."
 
+  - slug: sulfolane
+    name: Sulfolane
+    kind: substance
+    formula: C4H8O2S
+    cas: 126-33-0
+    inchikey: HXJUTPCZVOIRIF-UHFFFAOYSA-N
+    pubchem_cid: 31347
+    synonyms: [tetramethylene sulfone, "tetrahydrothiophene 1,1-dioxide"]
+    note: "Aromatics extraction solvent (processes/btx-1, LVOC BREF 2017, 4.2.2.2.1). InChIKey and PubChem CID as the chemicals package (1.5.2) gives them for CAS 126-33-0; no ChEBI id recorded (not checked)."
+    properties:
+      molar_mass: {value: 120.166, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
+      elemental_composition: {value: {C: 0.3998, H: 0.0671, O: 0.2663, S: 0.2668}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+      carbon_content: {value: 0.3998, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+
   - slug: sulfur
     name: Sulfur
     kind: substance
@@ -3501,6 +3521,21 @@ chemicals:
       molar_mass: {value: 322.375, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {C: 0.5961, H: 0.1126, Br: 0.2479, N: 0.0434}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0.5961, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+
+  - slug: tetrachloroethylene
+    name: Tetrachloroethylene
+    kind: substance
+    formula: C2Cl4
+    cas: 127-18-4
+    chebi: "CHEBI:17300"
+    inchikey: CYTYCFOTNPOANT-UHFFFAOYSA-N
+    pubchem_cid: 31373
+    synonyms: [perchloroethylene, PCE, tetrachloroethene]
+    note: "A dry-cleaning and degreasing solvent; in refineries an organic chloriding agent dosed to reforming and isomerisation catalysts (catalytic-reforming-1)."
+    properties:
+      molar_mass: {value: 165.822, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
+      elemental_composition: {value: {C: 0.1449, Cl: 0.8551}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
+      carbon_content: {value: 0.1449, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
 
   - slug: tetrahydrofuran
     name: Tetrahydrofuran

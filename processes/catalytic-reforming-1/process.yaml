@@ -1,41 +1,111 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of catalytic-reforming-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written LCI from REF BREF ranges with a
+# hydrogen balance over pseudo-formulas) to a Tier 2 concept flowsheet (issue #637); DESIGN.md D-011
+# lists what changed. The Tier 1 dataset was removed once btx-1 linked lca/dataset.yaml.
 schema: cheme-as-code/process/v1
 id: catalytic-reforming-1
-title: Catalytic reforming of naphtha with continuous catalyst regeneration (CCR)
+title: Catalytic reforming of naphtha with continuous catalyst regeneration (CCR), 200 t/h of naphtha
 summary: >-
-  Sourced conceptual inventory per tonne of C5+ reformate, with hydrogen, LPG and fuel gas as
-  co-products: utilities from EU REF BREF ranges, a mass and hydrogen balance over pseudo-components
-  with PRELIM's hydrogen contents.
-  No flowsheet; not reviewed.
+  Lumped heavy naphtha reformed over Pt-Sn/alumina in four stacked moving-bed reactors with fired
+  interheaters and continuous catalyst regeneration; reformate with net gas, LPG and off-gas as
+  co-products. Concept stage, balance solved by core, preliminary LCI.
+description: |
+  Hydrotreated heavy naphtha (200 t/h) is carried as twelve lumps, the C6 to C9+ paraffins,
+  naphthenes and aromatics of the reactor-1 inlet of an industrial CCR (Atarianshandiz et al. 2023,
+  supplementary Table S6: 53 mol% paraffins, 29 % naphthenes, 19 % aromatics), each represented by
+  one real compound (n-paraffin, alkylcyclohexane, alkylbenzene). It joins the recycle gas, is
+  vaporised in a welded-plate feed/effluent exchanger and heated to 515 degC in a fired charge
+  heater; four adiabatic radial-flow reactors stacked on one another take 12, 18, 25 and 45 % of
+  the Pt-Sn/alumina catalyst (Hameed 2017), each fed at 515 degC by its own interheater. The
+  catalyst moves down the stack and through a continuous regenerator, where its coke is burnt with
+  air and its chloride restored with tetrachloroethylene; the vent is water-scrubbed. The effluent
+  is cooled to the product separator; part of the gas is recycled by the recycle compressor, the
+  rest (the net gas) compressed to 2.4 MPa(a) and recontacted with the separator liquid, which
+  takes up most of its C3+; the liquid is stabilised in a debutaniser to C5+ reformate, LPG and
+  off-gas.
+
+  The reactions are lumped per carbon number: naphthene dehydrogenation, paraffin
+  dehydrocyclisation and paraffin hydrocracking to C1 to C5 in equal moles (the network of the
+  open CCR model Atarianshandiz et al. tune), plus coke laid down and burnt. Overall conversions
+  are ASSUMED and scaled so that the reformate holds 75 wt% aromatics (US 8,668,824 B2 run 1 at RON
+  100) and 5.5 wt% of the feed is cracked to C3 + C4 (US 11,834,615 B2's examples at 8 bar); their
+  split over the reactors puts the adiabatic outlets 5 to 11 K below the industrial outlet
+  temperatures of Hameed 2017. Core solves the material balance with two design specifications
+  (the reactor-1 hydrogen fraction of the industrial feed; the regeneration air) and the recycle
+  tear; a balance script gives the reactor outlet temperatures, the heater duties and the
+  Peng-Robinson duties core does not calculate. Per t of naphtha: 881 kg of C5+ reformate (75.8 wt%
+  aromatics), 78 kg of net gas (29 kg of H2, 320 Nm3/t, 90.7 mol% H2), 35 kg of LPG, 5 kg of
+  off-gas, 0.28 kg of coke burnt; 1348 MJ of fired heat absorbed, 52.6 kWh of electricity. See
+  DESIGN.md for every assumption.
 families: [refining]
-keywords: [catalytic reforming, CCR, continuous catalyst regeneration, platforming, reformate, naphtha, refinery hydrogen, aromatics]
-facets: {feedstock_basis: [fossil], product_classes: [fuels, chemicals], unit_operations: [reaction, combustion, distillation], region: EU}
+keywords: [catalytic reforming, CCR, continuous catalyst regeneration, platforming, reformate, naphtha, naphtha lumps, PONA, dehydrogenation, dehydrocyclisation, hydrocracking, radial-flow reactor, moving bed, interheater, recontacting, stabiliser, refinery hydrogen, aromatics, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fuels, chemicals]
+  unit_operations: [reaction, combustion, compression, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The feed composition, reactor inlet
+# temperature, catalyst distribution and outlet pressures are the sources'; the conversions, their
+# split over the reactors, the separators' splits and the efficiencies are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 26 steps within tolerance). cheme process propagate solves
+    the four reactors with ASSUMED conversions per lump, the separators by Peng-Robinson flash
+    shares (product separator, recontacting drum) and ASSUMED splits (stabiliser, vent scrubber),
+    and two design specifications with the recycle tear: the net gas split for 0.5707 mol fraction
+    of hydrogen at the first reactor's inlet (SRC-1) and the regeneration air for half its oxygen
+    left in the vent (ASSUMED). R-201's duty is core's conversion-step duty; scripts/balance.py
+    gives the adiabatic reactor outlets and heater duties from the ideal-gas data of the
+    materials, and every duty with a liquid on Peng-Robinson (thermo 0.6.1; core has no
+    pseudo-components in a flowsheet, core#44, L-1). Preliminary gate-to-gate LCI with energy
+    allocation; the naphtha, the chloriding agent and the catalyst stay gaps. cheme maturity
+    reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the
+    schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: naphtha, role: feedstock, inventory_key: "feed:naphtha", note: "hydrotreated heavy naphtha, modelled as C9H20 with PRELIM's 15.7 wt% H (ASSUMED); its supplier is not linked"}
-    - {chemical: air, role: feedstock, note: "regeneration air, free; its O2 is feed:O2"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "scrubber water, ASSUMED equal to the waste water"}
+    - {chemical: naphtha, role: feedstock, inventory_key: "feed:NAP", note: "Hydrotreated heavy naphtha, twelve C6 to C9+ lumps (SRC-1), MW 111, 1.135 kg per kg of reformate; no library producer of this grade, a reported gap. The superseded Tier 1 dataset names it feed:naphtha"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Regeneration air, 6.4 kg per t of naphtha, free; the former Tier 1 dataset counted only its oxygen, feed:O2"}
+    - {chemical: tetrachloroethylene, role: feedstock, inventory_key: "feed:PCE", note: "Chloriding agent, ASSUMED 1.75 g per t of naphtha; no library producer, a reported gap"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:SCW", note: "Regenerator vent scrubber water, 2 kg per t of naphtha (REF BREF range midpoint); feed:water in the former Tier 1 dataset"}
   outputs:
-    - {chemical: reformate, role: main-product, inventory_key: "product:reformate"}
-    - {chemical: hydrogen, role: co-product, inventory_key: "product:hydrogen", note: "net gas counted as pure H2 (ASSUMED)"}
-    - {chemical: liquefied-petroleum-gas, role: co-product, inventory_key: "product:lpg", note: "closes the mass balance"}
-    - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:fuel-gas", note: "C1 and C2 to the refinery fuel system"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "coke burn-off in the regenerator"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater"}
+    - {chemical: reformate, role: main-product, inventory_key: "product:reformate", note: "Stabilised C5+ reformate, 75.8 wt% aromatics (benzene 0.9, toluene 23.1, C8 aromatics 23.9, C9+ aromatics 27.9 wt%), RON about 100 by its aromatics; 176 t/h"}
+    - {chemical: hydrogen/reformer-net-gas, role: co-product, inventory_key: "product:hydrogen", note: "Net gas after recontacting at 2.4 MPa(a): 90.7 mol% H2 with C1 to C4, 78 kg per t of naphtha (29 kg of it H2); energy allocation"}
+    - {chemical: liquefied-petroleum-gas, role: co-product, inventory_key: "product:lpg", note: "Stabiliser distillate, C3 and C4, 35 kg per t of naphtha; energy allocation"}
+    - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:fuel-gas", note: "Stabiliser off-gas (H2, C1, C2) to the refinery fuel gas header, 5 kg per t of naphtha; energy allocation"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Coke burnt off in the regenerator (0.275 kg per t of naphtha as carbon), fossil, about 1.0 kg per t of naphtha; the heaters' combustion belongs to their background heat"}
+    - {chemical: hydrogen-chloride, role: emission, inventory_key: "emission:HCL", note: "The HCl left in the scrubbed regenerator vent (1 %, ASSUMED)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Vent scrubber water with the chloriding agent's HCl, to the refinery's waste water treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:cooling-water", note: "heat rejected, kWh"}
-basis: {capacity: "per tonne of C5+ reformate (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "52.6 kWh per t of naphtha: recycle and net gas compressors (electric drives ASSUMED), pumps, regeneration blowers"}
+    - {chemical: methane, role: utility, inventory_key: "feed:FUEL", note: "1348 MJ per t of naphtha of fired heat absorbed (charge heater, interheaters, stabiliser reboiler); refinery fuel gas in practice, natural-gas heat as the background"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "161 kWh per t of naphtha removed, every cooler on cooling water (ASSUMED; air coolers in practice)"}
+basis:
+  capacity: "200 t/h of hydrotreated heavy naphtha (1.6 Mt/a in 8000 h, about 40 kbbl/d), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic refinery site, not chosen
 references:
-  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN (JRC94879), sections 2.6 and 3.6", doi: 10.2791/010758}
-  - {title: "ExxonMobil Research and Engineering (2014) Rapid cycle reforming process, US Patent 8,668,824 B2, Example (Tables A and B, run 1: standard CCR conditions)", url: "https://patents.google.com/patent/US8668824B2/en"}
-  - {title: "ppPLUS (2025) UOP CCR Platforming, technology #T280 (third-party compilation of Honeywell UOP figures; manufacturer data)", url: "https://portfolio-pplus.com/Technologies/Details/280"}
-  - {title: "Hameed, S.A. (2017) Improving of design parameters of an industrial continuous catalytic reforming reactors. Iraqi Journal of Chemical and Petroleum Engineering 18(2):109-123, Table 1", url: "https://distantreader.org/stacks/journals/ijcpe/ijcpe-207.pdf"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, chapter 1, Table 1.2 (net calorific values)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"}
-  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary, Table 8 (p. 53)", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/catalytic-reforming-1, access: public}
+  - {title: "Atarianshandiz, M., McAuley, K.B., Shahsavand, A. (2023) Modeling and Parameter Tuning for Continuous Catalytic Reforming of Naphtha in an Industrial Reactor System. Processes 11(10):2838 (CC BY 4.0): Table 2 (reactor inlet 515 degC, H2/HC 1.63) and supplementary Tables S3 (reaction network) and S6 (feed composition of the industrial reactor system)", doi: 10.3390/pr11102838}
+  - {title: "Hameed, S.A. (2017) Improving of design parameters of an industrial continuous catalytic reforming reactors. Iraqi Journal of Chemical and Petroleum Engineering 18(2):109-123, Table 1 (four reactors: catalyst distribution, outlet temperatures and pressures; Pt 0.3 and Sn 0.3 wt%)", url: "https://distantreader.org/stacks/journals/ijcpe/ijcpe-207.pdf"}
+  - {title: "ExxonMobil Research and Engineering (2014) Rapid cycle reforming process, US Patent 8,668,824 B2, Example, Tables A and B, run 1 (standard CCR conditions: RON 100, C5+ 87.4 wt%, total aromatics 65.4 wt%, C1+C2 3.18 wt%, H2 1160 SCF/B, overall heat duty 321 MMBTU/H at 67 KBD)", url: "https://patents.google.com/patent/US8668824B2/en"}
+  - {title: "Saudi Arabian Oil Company (2023) Staged catalytic reforming process, US Patent 11,834,615 B2, Tables 1 and 2 (Examples 1 and 2: heavy naphtha at 8 bar, 460 and 520 degC, H2/HC 7, LHSV 1 1/h: C3+C4 yield 5.55 and 5.4 wt%, C5+ 89.09 and 87.2 wt%, C1+C2 1.41 and 2.3 wt%)", url: "https://patents.google.com/patent/US11834615B2/en"}
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN (JRC94879), sections 2.6 and 3.6, Table 3.42", doi: 10.2791/010758}
+  - {title: "ppPLUS (2025) UOP CCR Platforming, technology #T280 (third-party compilation of Honeywell UOP figures; manufacturer data; benchmarks)", url: "https://portfolio-pplus.com/Technologies/Details/280"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas heat capacities, Peng-Robinson with ChemSep interaction parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, chapter 1, Table 1.2 (net calorific values; the former Tier 1 dataset's allocation and a cross-check of the study's LHVs)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"}
+  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary, Table 8 (the former Tier 1 dataset's hydrogen contents)", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/catalytic-reforming-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

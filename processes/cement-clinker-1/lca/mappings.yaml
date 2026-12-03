@@ -1,9 +1,13 @@
-# cement-clinker-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. feed:limestone links through its registry slug
-# (the shared `limestone` entry). feed:clay and feed:petroleum-coke stay reported gaps: the shared
-# vocabulary has no entry for them, and the fuel is counted in kWh, which needs a unit proxy.
+# cement-clinker-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>) of lca/dataset.yaml, written from the flowsheet (DESIGN.md D-010).
+#
+# Linked here: the limestone to the shared limestone entry (as the Tier 1 entry did, and soda-ash-1),
+# the SNCR's ammonia water to the Atlas producer ammonium-hydroxide-1. Electricity is linked by the
+# shared lci/mappings.yaml. The clay and shale, the sand, the iron ore and the coal stay reported
+# gaps: the shared vocabulary has no entry for them (lca/lca.yaml names the activity each should
+# connect to), and no library entry makes them.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "output:ckd":
-    use: inert-waste-landfill
-    source: "Lost cement kiln dust to landfill as a mineral, non-hazardous solid (ASSUMED inert; its alkali content may call for another landfill type). Dust reused in other products would be cut off instead."
+  "feed:LST": {use: limestone, source: "crushed kiln-grade limestone counted 1:1 by mass as quarried, its 6 wt% moisture included (an upper bound of about 6 %, D-010); the shared limestone entry, as the Tier 1 entry and soda-ash-1 link it"}
+  "feed:NH3W": {chemical: ammonium-hydroxide, dataset: {path: processes/ammonium-hydroxide-1/lca/dataset.yaml, product: "product:AQ"}, source: "the Atlas producer ammonium-hydroxide-1, aqueous ammonia at 25.0 wt% NH3, the strength the SNCR takes (CLM BREF 1.4.5.1.7), kg for kg (D-007, D-010)"}

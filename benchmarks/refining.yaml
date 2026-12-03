@@ -23,27 +23,44 @@
 #   and 4.8 kWh/t, 97 to 215 kWh/t and 2.3 kWh/t. The datasets give 155 and 5 kWh/t (atmospheric; DOE
 #   also counts the boiler fuel of the steam, grid losses and desalting) and 169.7 and 3 kWh/t (vacuum).
 #
-# Catalytic reforming (catalytic-reforming-1):
-# - Hydrogen: the dataset takes the REF BREF's CCR figure (350 Nm3/t); UOP's range is a separate source.
-# - C5+ yield: follows from the hydrogen balance over pseudo-formulas with PRELIM's hydrogen contents
-#   (not chosen to fit a yield), so both references are independent checks.
-# - Transcription check by hand, not a reference: REF BREF Table 3.42 p. 171 gives 25 to 50 kWh/t and
-#   1400 to 2900 MJ/t of fuel for all reformer types; the dataset takes the midpoints.
-# - Cross-check by hand: the US DOE bandwidth study (2015, Table 4-2) gives 263 900 Btu/bbl onsite for
-#   US catalytic reforming in 2010; at an ASSUMED 0.75 t/m3 it is about 2 340 MJ/t, against the
-#   dataset's 2 150 MJ/t fuel plus 135 MJ/t electricity.
+# Catalytic reforming (catalytic-reforming-1, Tier 2 since #637; the KPIs are bound to the dataset
+# written from the flowsheet, lca/dataset.yaml):
+# - Hydrogen: the net gas's hydrogen (its H2 mass fraction 0.3674, flowsheet stream S24) per t of
+#   naphtha follows from the lumped conversions; UOP's range is an independent check. The REF BREF's
+#   "around 350 Nm3/t" for CCR (section 2.6) is no longer used by the dataset either (320 Nm3/t).
+# - C5+ yield: follows from the feed composition (SRC-1) and the conversions scaled to the aromatics
+#   of US 8,668,824 B2 run 1 and the C3 + C4 of US 11,834,615 B2 (processes/catalytic-reforming-1
+#   DESIGN.md D-004); the run-1 C5+ yield is not one of the fitted figures, so both references stay
+#   independent checks.
+# - Electricity and fuel: REF BREF Table 3.42 p. 171 gives 25 to 50 kWh/t and 1400 to 2900 MJ/t of
+#   fuel for all reformer types; the Tier 2 dataset no longer takes them, so they are now references.
+#   The fuel KPI compares heat absorbed (the dataset) with fuel fired (the BREF): out of range by
+#   definition when the furnace efficiency is above about 0.96, recorded with its reason.
+# - Cross-check by hand: US 8,668,824 B2 run 1 gives an overall heat duty of 321 MMBTU/H at 67 KBD;
+#   at an ASSUMED 0.75 t/m3 that is about 1020 MJ/t, against the dataset's 1114 MJ/t absorbed in the
+#   charge heater and interheaters. The US DOE bandwidth study (2015, Table 4-2) gives 263 900
+#   Btu/bbl onsite for US catalytic reforming in 2010, about 2 340 MJ/t at the same density.
+# - The superseded Tier 1 dataset (lca/datasets/catalytic-reforming-ccr.yaml) was removed once
+#   btx-1 linked lca/dataset.yaml.
 #
-# Hydrotreating (hydrotreating-1):
-# - Hydrogen: the dataset takes the make-up hydrogen of one operating diesel hydrotreater (Tian et al.
-#   2022), so it is bound to the REF BREF's distillate range, which it no longer uses. Tian's unit stays
-#   as a second reference, not independent.
-# - Heater CO2: bound to the two middle-distillate units of REF BREF Table 3.65, installation figures,
-#   while the dataset burns the midpoint of the Table 3.63 utility range. Same document, though.
-# - Transcription check by hand, not a reference: Table 3.63 p. 192 gives 10 to 20 kWh/t of
-#   electricity for distillates; the dataset takes the midpoint. An independent partial figure: the
-#   three main drives (recycle and make-up hydrogen compressors, feed pump) of the diesel hydrotreater in
-#   Tian et al. (2022, Processes 10:2055, Table 4, actuals) draw 7104 kW over 380.9 t/h of feed, 18.7
-#   kWh/t (our arithmetic), so a whole-unit figure is at least that; the dataset's 15 kWh/t is below it.
+# Hydrotreating (hydrotreating-1, Tier 2 since 2026-12-03):
+# - The dataset is generated from the flowsheet (core's material balance, scripts/balance.py's energy
+#   balance), so the REF BREF's utility ranges (Table 3.63) are now independent checks, not its
+#   source: hydrogen, electricity, fuel and steam are bound to them.
+# - Hydrogen: the make-up follows from the reactions on the surrogate feed and the solution losses
+#   (3.55 kg/t); Tian et al.'s 7.9 kg/t stays as a second reference (a harder, mixed feed).
+# - Heater CO2: bound to the two middle-distillate units of REF BREF Table 3.65.
+# - Cross-check by hand, not a reference: PRELIM v1.0 (Abella et al. 2015, Table 4, after Gary et al.
+#   2007) gives per barrel of hydrotreater feed, for 150 to 400 scf of make-up H2 per barrel, 158 MJ of
+#   fuel, 3.0 kWh and 8.0 lb of steam; its Table 5 gives diesel hydrotreating 0.120 to 0.963 kg of
+#   hydrogen and 34.8 to 158 MJ of fuel gas per barrel. At the feed's 877 kg/m3 (0.1394 t/bbl) these
+#   are about 1133 MJ/t, 21.5 kWh/t and 26 kg/t, and 0.86 to 6.9 kg/t and 250 to 1133 MJ/t. The dataset's
+#   3.55 kg/t of make-up (206 scf/bbl, in the 150 to 400 class) lies inside the hydrogen range; its
+#   174 MJ/t of fuel and 8.5 kWh/t lie below.
+# - Independent partial figure for electricity: the three main drives (recycle and make-up hydrogen
+#   compressors, feed pump) of the diesel hydrotreater in Tian et al. (2022, Processes 10:2055, Table
+#   4, actuals) draw 7104 kW over 380.9 t/h of feed, 18.7 kWh/t (our arithmetic), at 6 to 8 MPa; the
+#   dataset's same three drives draw 7.9 kWh/t at 7 MPa.
 # Searched for an independent per-tonne electricity figure on 2026-11-05: US DOE (1998) Energy and
 # Environmental Profile of the U.S. Petroleum Refining Industry, Table 7-1, and Worrell and Galitsky
 # (2005, LBNL-56183) Table 3 give hydrotreater energy per barrel for all hydrotreaters together
@@ -192,17 +209,29 @@ kpis:
   reforming-specific-electricity:
     title: Electricity per t of reformer feed
     unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.42, 25 to 50 kWh/t, all reformer types) is the dataset's own source. The US DOE
-      bandwidth study (2015) gives onsite energy per barrel only.
+    references:
+      - id: bref-ref-reformer-electricity
+        range: [25, 50]
+        basis: unallocated
+        note: All reformer types (semi-regenerative, cyclic, continuous), per t of feed; sources of 1997 to 2000. Independent of catalytic-reforming-1's Tier 2 dataset, which computes its drives (its Tier 1 dataset took the midpoint).
+        conditions: {technology: "catalytic reforming, all types", region: EU}
+        source: &bref-ref-reformer
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf
+          locator: Section 3.6, Table 3.42, p. 171
+          kind: bref
+          accessed: "2026-11-05"
   reforming-specific-fuel:
     title: Fuel fired per t of reformer feed
     unit: MJ/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.42, 1400 to 2900 MJ/t, all reformer types) is the dataset's own source. The US DOE
-      bandwidth study (2015, Table 4-2) gives onsite energy per barrel only (file comment).
+    references:
+      - id: bref-ref-reformer-fuel
+        range: [1400, 2900]
+        basis: unallocated
+        note: Fuel fired, all reformer types, per t of feed; sources of 1997 to 2000. A dataset that counts heat absorbed compares below it by its furnace efficiency.
+        conditions: {technology: "catalytic reforming, all types", region: EU}
+        source:
+          <<: *bref-ref-reformer
   ht-distillate-hydrogen:
     title: Hydrogen consumption per t of distillate feed hydrotreated
     unit: kg/t
@@ -210,7 +239,7 @@ kpis:
       - id: bref-ref-ht-distillate-hydrogen
         range: [1, 15]
         basis: unallocated
-        note: Per t of feed processed, not per t of product. The same section states 0.3 % H2 on feed for distillate hydrotreating as the typical figure. Independent of hydrotreating-1, whose hydrogen is one operating unit's (Tian et al. 2022).
+        note: Per t of feed processed, not per t of product. The same section states 0.3 % H2 on feed for distillate hydrotreating as the typical figure. Independent of hydrotreating-1, whose make-up hydrogen follows from its reactions and solution losses.
         conditions: {technology: "hydrotreatment of distillates (kerosene to vacuum gas oil); source data Sema/Sofres 1991 and VROM 1999", region: EU}
         source: &bref-ref-ht
           citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
@@ -226,8 +255,9 @@ kpis:
           hydrotreater the paper simulates, 33,443 Nm3/h over 380.9 t/h of total feed (283.2 diesel
           at 1.49 wt-% S, 40.9 naphtha-range and 56.8 t/h of a 2.6 wt-% S stream), product at 40
           mg/kg S. Our conversion: 87.8 Nm3/t at 2.016/22.414 kg/Nm3 (0 degC and 101.325 kPa ASSUMED;
-          purity of the make-up gas not stated) gives 7.9 kg/t feed. Not independent of
-          hydrotreating-1, which takes this value.
+          purity of the make-up gas not stated) gives 7.9 kg/t feed. Since the Tier 2 upgrade
+          (2026-12-03) independent of hydrotreating-1, whose make-up follows from its own balance;
+          the paper's feed is harder (1.49 and 2.6 wt-% S, with cracked stock).
         conditions: {technology: "fixed-bed diesel hydrotreater, 6 to 8 MPa, 318 to 355 degC, mixed feed with cracked and naphtha-range streams, product 40 mg/kg S", region: CN, capacity: "about 3.2 Mt/yr"}
         source:
           citation: "Tian, R., Xu, W., Li, Y., Tian, J., Wu, L. (2022) Energy Consumption Analysis of a Diesel Hydrotreating Unit Using an Aspen Simulation. Processes 10(10), 2055, doi:10.3390/pr10102055 (CC BY 4.0)"
@@ -238,11 +268,33 @@ kpis:
   ht-distillate-electricity:
     title: Electricity per t of distillate feed hydrotreated
     unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.63, 10 to 20 kWh/t) is the dataset's own source. Tian et al. (2022, Table 4) give the
-      three main drives of one unit only, 18.7 kWh/t (file comment); US DOE (1998) and LBNL-56183
-      give per-barrel figures for all hydrotreaters together.
+    references:
+      - id: bref-ref-ht-distillate-electricity
+        range: [10, 20]
+        basis: unallocated
+        note: Per t of distillate processed (Table 3.63, "Distillate processed" row). Independent of hydrotreating-1 since its Tier 2 upgrade (2026-12-03), whose electricity comes from its own drives (scripts/balance.py).
+        conditions: {technology: "hydrotreatment of distillates; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source: *bref-ref-ht
+  ht-distillate-fuel:
+    title: Fuel fired per t of distillate feed hydrotreated
+    unit: MJ/t
+    references:
+      - id: bref-ref-ht-distillate-fuel
+        range: [300, 500]
+        basis: unallocated
+        note: Per t of distillate processed (Table 3.63). The two middle-distillate units of Table 3.65 burn about 275 and 247 MJ/t (fuel over throughput, our arithmetic), below this range.
+        conditions: {technology: "hydrotreatment of distillates; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source: *bref-ref-ht
+  ht-distillate-steam:
+    title: Steam consumed per t of distillate feed hydrotreated
+    unit: kg/t
+    references:
+      - id: bref-ref-ht-distillate-steam
+        range: [60, 150]
+        basis: unallocated
+        note: Per t of distillate processed (Table 3.63, steam consumed; stripping and heating not split, pressure not stated).
+        conditions: {technology: "hydrotreatment of distillates; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source: *bref-ref-ht
   ht-distillate-heater-co2:
     title: Heater CO2 per t of middle distillate feed hydrotreated
     unit: kg/t
@@ -342,35 +394,84 @@ datasets:
         reference: bref-ref-vdu-co2-plant
         out_of_range_reason: "The plant's value is calculated by the source for its own fuel of 512 MJ/t (639.5 GWh/yr over 4.5 Mt/yr, Table 3.78); the dataset burns the REF BREF midpoint of 600 MJ/t at IPCC's refinery gas default of 57.6 kg/GJ, so 34.6 kg/t. The plant's implied factor, about 80 kg/GJ, suggests a liquid fuel; one plant, not a range."
   - process: catalytic-reforming-1
-    dataset: catalytic-reforming-ccr
-    conditions: {technology: CCR, basis: conceptual inventory with pseudo-components}
+    dataset: catalytic-reforming-of-heavy-naphtha-with-continuous-catalyst-regeneration-ccr-200-t-h-of-naphtha
+    conditions: {technology: "CCR, four stacked radial-flow reactors at 515 degC inlet, 0.6 to 0.45 MPa(a), Pt-Sn/alumina; reformate of 75.8 wt% aromatics (RON about 100)", feed: "hydrotreated heavy naphtha, C6 to C9+ lumps of an industrial CCR feed (53/29/19 mol% P/N/A)", basis: "concept balance solved by core; ASSUMED conversions scaled to open yield figures (DESIGN.md D-004)"}
     kpis:
-      reforming-hydrogen-yield: {expression: product:hydrogen / feed:naphtha, reference: uop-ccr-platforming-hydrogen}
+      reforming-hydrogen-yield: {expression: product:hydrogen * 0.3674 / feed:NAP, reference: uop-ccr-platforming-hydrogen}
       reforming-c5-yield:
-        expression: product:reformate / feed:naphtha
+        expression: product:reformate / feed:NAP
         reference: uop-ccr-platforming-c5
         out_of_range_reason: >-
-          0.866, just above UOP's 82 to 86 wt% for RON 100 to 106 and below the patent's 87.4 wt% at
-          RON 100 (us8668824-run1-c5). The yield follows from the hydrogen balance over pseudo-formulas
-          with PRELIM's hydrogen contents of hydrotreated naphtha (15.7 wt%) and reformate (12.3 wt%);
-          it moves by about 9 % per half point of reformate hydrogen (processes/catalytic-reforming-1/README.md).
-      reforming-specific-electricity: {expression: feed:electricity / feed:naphtha}
-      reforming-specific-fuel: {expression: feed:fuel / feed:naphtha}
+          0.881, above UOP's 82 to 86 wt% for RON 100 to 106 and the patent's 87.4 wt% at RON 100
+          (us8668824-run1-c5, simulated at 1300 kPa, H2/HC 4.5). The feed is rich (29 mol% naphthenes,
+          19 mol% aromatics; SRC-1) and only 5.6 wt% of it is cracked to C3 + C4 and 2.5 wt% to C1 + C2,
+          the C3 + C4 tied to US 11,834,615 B2's examples at 8 bar (C5+ 89.09 and 87.2 wt% there); the
+          dataset's yield sits between those two examples (processes/catalytic-reforming-1/DESIGN.md D-004).
+      reforming-specific-electricity:
+        expression: feed:POWER / feed:NAP
+        reference: bref-ref-reformer-electricity
+        out_of_range_reason: >-
+          52.6 kWh/t, just above the REF BREF's 25 to 50 kWh/t for all reformer types (sources of
+          1997 to 2000): both compressors are counted with electric drives (the recycle compressor
+          14.7 and the two-stage net gas compressor to 2.45 MPa(a) for recontacting 35.1 kWh/t);
+          many reformers drive them by steam turbines, and older units recontact at lower pressure or
+          not at all (processes/catalytic-reforming-1/DESIGN.md D-008).
+      reforming-specific-fuel:
+        expression: feed:FUEL / feed:NAP
+        reference: bref-ref-reformer-fuel
+        out_of_range_reason: >-
+          1348 MJ/t of heat absorbed (charge heater and interheaters 1114, stabiliser reboiler 234),
+          just below the REF BREF's 1400 to 2900 MJ/t of fuel fired: the dataset counts the process
+          duty and leaves the furnace efficiency to the linked background heat (lca/lca.yaml
+          system_boundary.excluded); at a fired efficiency of 0.85 to 0.90 the fuel would be about 1500
+          to 1590 MJ/t, inside the range, part of it recovered as convection-section steam that the
+          dataset does not count (processes/catalytic-reforming-1/DESIGN.md D-008).
   - process: hydrotreating-1
-    dataset: gas-oil-hydrodesulfurisation
-    conditions: {technology: "fixed-bed CoMo gas oil HDS to about 10 mg/kg S, straight-run feed 0.49 wt-% S", basis: conceptual inventory, per: t of feed}
+    dataset: gas-oil-hydrodesulfurisation-to-ultra-low-sulfur-diesel-fixed-bed-como-hydrotreater-1.5-mt-a
+    conditions: {technology: "fixed-bed CoMo gas oil HDS to about 10 mg/kg S, straight-run feed 0.49 wt-% S, cold HP separator, steam stripper, 1.5 Mt/a", basis: "concept balance solved by core on surrogate lumps; energy balance by scripts/balance.py, start of run, no heat losses (DESIGN.md D-003 to D-009)", per: t of feed, region: EU, year: 2026}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "chemicals/chemicals.yaml methane lhv (the heater fuel is taken as methane, DESIGN.md D-009)"
     kpis:
-      ht-distillate-hydrogen: {expression: feed:hydrogen / feed:gas-oil, reference: bref-ref-ht-distillate-hydrogen}
-      ht-distillate-electricity: {expression: feed:electricity / feed:gas-oil}
+      ht-distillate-hydrogen: {expression: feed:H2 / feed:GO, reference: bref-ref-ht-distillate-hydrogen}
+      ht-distillate-electricity:
+        expression: feed:POWER / feed:GO
+        reference: bref-ref-ht-distillate-electricity
+        out_of_range_reason: >-
+          8.5 kWh/t counts the charge pump, the recycle and make-up compressors and the air cooler
+          fans only (DESIGN.md D-008). Not in it: the HP lean amine pump of the recycle gas
+          absorber, the wash water, sour water, product and naphtha pumps, instruments and lighting
+          (lca/lca.yaml cut-off hp-lean-amine-pump). The loop's compression ratio (5700 to 7000
+          kPa(a)) is ASSUMED; one operating unit's three main drives draw 18.7 kWh/t at 6 to 8 MPa
+          (file comment).
+      ht-distillate-fuel:
+        expression: feed:FUEL * const:ch4-lhv / feed:GO
+        reference: bref-ref-ht-distillate-fuel
+        out_of_range_reason: >-
+          174 MJ/t is the start-of-run heater duty (573 to 613 K after the feed/effluent exchanger)
+          without heat losses, at an ASSUMED 473 K flue gas (DESIGN.md D-008, D-009). At the end of
+          run (reactor inlet 390 degC) the heater absorbs about 2.5 times as much, 385 MJ/t
+          (scripts/balance.py check), inside the range. The REF BREF's own two middle-distillate
+          units burn about 275 and 247 MJ/t, also below the range. The gap is the lca/lca.yaml
+          cut-off heater-margin-and-losses.
+      ht-distillate-steam:
+        expression: feed:STM / feed:GO
+        reference: bref-ref-ht-distillate-steam
+        out_of_range_reason: >-
+          17 kg/t is the stripping steam (12 kg/t, ASSUMED so that the sour water stays inside the
+          REF BREF's 30 to 55 l/t) and the drier's ejector steam (5 kg/t). Not in it: steam tracing,
+          the amine regenerator and the sour water stripper (shared units), a stripper reboiler
+          (lca/lca.yaml cut-offs other-steam and amine-regeneration).
       ht-distillate-heater-co2:
-        expression: emission:CO2 / feed:gas-oil
+        expression: emission:CO2 / feed:GO
         reference: bref-ref-ht-middle-distillate-co2-units
         out_of_range_reason: >-
-          21.9 kg/t: the dataset burns 400 MJ/t, the midpoint of the Table 3.63 range, as methane
-          (54.9 g CO2/MJ). The two reference units burn about 275 and 247 MJ/t (their fuel over
-          throughput), below that whole range, so their CO2 is lower; the second may repeat the
-          naphtha hydrotreater's row (parameter fuel in
-          processes/hydrotreating-1/lca/datasets/gas-oil-hydrodesulfurisation.yaml).
+          9.6 kg/t: the start-of-run heater burns 174 MJ/t as methane (54.9 g CO2/MJ), less than
+          the two reference units' about 275 and 247 MJ/t (their fuel over throughput); see
+          ht-distillate-fuel. The second unit may repeat the naphtha hydrotreater's row.
   - process: fcc-1
     dataset: fcc-vgo-full-combustion
     conditions: {technology: "FCC, full combustion, gas oil feed of 25 degAPI", basis: conceptual inventory}

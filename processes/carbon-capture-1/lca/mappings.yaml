@@ -1,10 +1,29 @@
-# carbon-capture-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The raw vent gas stays a reported gap: under the
-# co2-cutoff rule it carries no burden of the ammonia plant, but no Atlas dataset gives the CO2 as a
-# co-product yet (ammonia-1 vents it), and a background CO2 would bring a burden of its own.
+# carbon-capture-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of the folder's two
+# datasets: lca/dataset.yaml (MEA post-combustion capture, Tier 2) and
+# lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml (high-purity variant, Tier 1).
+#
+# MEA capture (DESIGN.md D-010): the MEA make-up to ethanolamines-1, the reclaimer's caustic to
+# chlor-alkali-1, the dryer's TEG to ethylene-glycol-1, the LP steam counted as heat delivered
+# (kWh); electricity and cooling water through the shared entries; both condensates to the shared
+# wastewater treatment (without these entries the slug wastewater links them anyway; written out
+# so the reason is recorded). The flue gas is free in the study (the power plant's emission,
+# D-011). The reclaimer waste (product:RW) stays a reported gap: the shared vocabulary has no
+# hazardous-waste incineration entry with treatment: true, and its slug's supply (MEA) is never
+# linked to an output (ADR 0042).
+#
+# High-purity dataset: the raw vent gas stays a reported gap: under the co2-cutoff rule it carries
+# no burden of the ammonia plant, but no Atlas dataset gives the CO2 as a co-product yet (ammonia-1
+# vents it), and a background CO2 would bring a burden of its own.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:MEAF": {dataset: {path: processes/ethanolamines-1/lca/dataset.yaml, product: "product:MEAP"}, source: "the Atlas producer ethanolamines-1, monoethanolamine 99.7 wt% (0.13 wt% water) from its vacuum column, kg for kg; the design takes it as pure MEA (D-006)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, the grade SRC-4 doses, counted by mass of the solution as both count it (D-006)"}
+  "consumable:teg": {dataset: {path: processes/ethylene-glycol-1/lca/dataset.yaml, product: "product:TEG"}, source: "the Atlas producer ethylene-glycol-1, triethylene glycol of 98.3 wt% from its vacuum columns, kg for kg; the dryer's grade is not stated by the source (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 400 kPa(a) to the stripper reboiler (Q5), counted as the heat it delivers (kWh); from the site's steam system, not an extraction of the NGCC's steam cycle (D-010)"}
+  "product:DCCW": {use: wastewater, source: "the direct-contact cooler's condensate (S3) to treatment by mass, a conservative screening link for a clean, slightly acidic condensate whose reuse is not designed (D-004, D-010)"}
+  "product:WW": {use: wastewater, source: "the stripper condensate bleed, the compressor knock-out and the TEG regenerator water (S31) to treatment by mass (D-005, D-007, D-010)"}
   "feed:CO2-raw":
     atlas: false
-    source: "Raw CO2 stripper vent of an ammonia plant, cut before conditioning (docs/system-model.md section 2, step 4): no burden of the source plant. ammonia-1 vents this stream (product:CO2V, counted as emissions), so it is not a co-product to link; link it once a source dataset gives the CO2 as a co-product with a co2-cutoff share of 0."
-  "input:TEG": {dataset: {path: processes/ethylene-glycol-1/lca/dataset.yaml, product: "product:TEG"}, source: "the Atlas producer ethylene-glycol-1, triethylene glycol of 98.3 wt% from its vacuum columns; the dryer's grade is not stated by the source"}
+    source: "High-purity dataset: raw CO2 stripper vent of an ammonia plant, cut before conditioning (docs/system-model.md section 2, step 4): no burden of the source plant. ammonia-1 vents this stream (product:CO2V, counted as emissions), so it is not a co-product to link; link it once a source dataset gives the CO2 as a co-product with a co2-cutoff share of 0."
+  "input:TEG": {dataset: {path: processes/ethylene-glycol-1/lca/dataset.yaml, product: "product:TEG"}, source: "High-purity dataset: the Atlas producer ethylene-glycol-1, triethylene glycol of 98.3 wt% from its vacuum columns; the dryer's grade is not stated by the source"}

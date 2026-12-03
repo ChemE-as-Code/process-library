@@ -1,9 +1,16 @@
-# btx-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The reformate links the Atlas producer
-# catalytic-reforming-1 explicitly: aromatics plants take their reformate from the site's CCR.
-# Clay, spent clay and the solvent-regenerator sludge are reported gaps.
+# btx-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (<kind>:<id>, generated from the flowsheet).
+#
+# Linked here: the reformate to the Atlas producer catalytic-reforming-1 (aromatics plants take
+# their reformate from the site's CCR), the reformate splitter's fired heat to heat from natural
+# gas (absorbed, kWh, as hda-1), the MP steam as heat delivered (kWh) and the make-up water to
+# deionised water. Electricity, cooling water and the drained water are linked by the shared
+# lci/mappings.yaml. The sulfolane make-up, the clay, the spent clay and the regenerator residue
+# are reported gaps (DESIGN.md D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:steam": {use: steam-heat, source: "steam counted as heat delivered (kWh), as hda-1 and ethylbenzene-1 do"}
-  "feed:fuel-heat": {use: heat-natural-gas, source: "the BREF's fuel for fired reboilers, counted as heat from natural gas delivered (kWh), as hda-1 counts its feed heater; the background includes the combustion"}
-  "feed:reformate": {dataset: {path: processes/catalytic-reforming-1/lca/datasets/catalytic-reforming-ccr.yaml, product: "product:reformate"}, source: "the Atlas producer catalytic-reforming-1, stabilised C5+ CCR reformate, the debutanised reformate this feed names; its pseudo-formula composition is not this dataset's typical slate (registry reformate). The link is by mass, so the linked system does not close in carbon: catalytic-reforming-1's C9H15 is 0.877 kg C/kg, this dataset's lumped reformate 0.891 kg C/kg, about 22 kg C (1.5 %) per t of BTX less supplied than consumed (our arithmetic)"}
+  "feed:RFF": {dataset: {path: processes/catalytic-reforming-1/lca/dataset.yaml, product: "product:reformate"}, source: "the Atlas producer catalytic-reforming-1 (its Tier 2 dataset written from the flowsheet), stabilised C5+ CCR reformate, the debutanised reformate this feed names, by mass. Its composition (stream S29: 75.8 wt% aromatics, 0.890 kg C/kg) is not this plant's DOE slate (0.891 kg C/kg, 8.5 wt% benzene against its 0.9 wt%), so the linked system is not closed in carbon by about 0.2 % of the feed's carbon (our arithmetic, D-010)"}
+  "feed:FUEL": {use: heat-natural-gas, source: "the fired reboiler of the reformate splitter C-101, counted as the heat absorbed (kWh), as hda-1 counts its feed heater; refinery fuel gas in practice, heat from natural gas as the background proxy with its combustion inside (D-007, D-010)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the extraction section, the clay treater feed heater and the reboilers of C-401, C-402 and C-403 (Q3, Q5, Q6, Q9, Q12), counted as the heat it delivers (kWh), as hda-1 and ethylbenzene-1 do (D-007)"}
+  "feed:DMW": {use: water, source: "demineralised make-up water by mass: the shared entry is water, deionised (D-004)"}

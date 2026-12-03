@@ -1,0 +1,35 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Sizes, design pressures, temperatures and materials are not
+# set (basic engineering). One train is listed although a capture plant of this size needs
+# several absorbers in parallel (D-002). Carbon steel with stainless steel where the hot lean and
+# rich solvent and the wet CO2 are handled is the usual choice, to be confirmed. All values
+# ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: C-101, type: Column, service: "Direct-contact cooler: flue gas cooled to 40 degC by circulating water, the condensed water bled",
+     notes: "3927 t/h of flue gas from 356 to 313 K at about 101 kPa(a) (D-004); 75.4 MW to cooling water through the circulating-water cooler (Q1); 38.7 t/h of condensate (S3)."}
+  - {tag: K-101, type: Compressor, service: "Flue gas blower (DCC outlet to the absorber)",
+     notes: "3889 t/h from 101.0 to 108.3 kPa(a), 8.17 MW (P1), isentropic efficiency 0.85 (ASSUMED, D-004)."}
+  - {tag: T-201, type: Column, service: "CO2 absorber with water-wash section: 30 wt% MEA counter-current to the flue gas, 90 % of the CO2 absorbed",
+     notes: "Lean solvent 3698 t/h at 310 K (SRC-2's 37 degC), rich solvent 3930 t/h at 321 K; loadings 0.20 / 0.48 mol CO2/mol MEA (SRC-2); depleted gas to the stack at 313 K water-saturated. Absorber and wash cooling 91.9 MW (Q3) and the degradation heat 0.42 MW (Q2). Packing heights not designed (D-005); several trains in parallel at this gas flow."}
+  - {tag: E-301, type: HeatExchanger, service: "Lean/rich solvent exchanger (plate type, ASSUMED)",
+     notes: "239 MW: rich 321 to 384 K, lean 394 to 328 K, 10 K hot-end approach (ASSUMED, D-005)."}
+  - {tag: C-301, type: Column, service: "Stripper with LP steam reboiler, overhead condenser and reflux drum",
+     notes: "Bottom 394 K (SRC-2's 121.0 degC) and 196 kPa(a), overhead 192.3 kPa(a) (SRC-2's 0.91 barg); reboiler 225 MW on LP steam at 400 kPa(a), SRC-2's 3.62 GJ per t of CO2 (Q5); condenser 79.0 MW (Q6); 103 t/h of overhead condensate, of which 3.6 t/h bled (D-005)."}
+  - {tag: S-302, type: Vessel, service: "Thermal reclaimer (semi-continuous, at stripper pressure): degradation products, heat-stable salts and part of the MEA removed with NaOH",
+     notes: "Lumped on the whole lean stream in the model (D-006): 0.97 t/h of waste (S18), NaOH 50 wt% 15.6 kg/h (S17, SRC-4's dose per t CO2). The reclaimer's steam is not modelled (L-3)."}
+  - {tag: TK-302, type: Tank, service: "Solvent storage tank (MEA make-up)",
+     notes: "358 kg/h of MEA make-up (S20), 1.6 kg per t of CO2 (SRC-3)."}
+  - {tag: E-303, type: HeatExchanger, service: "Lean solvent cooler (cooling water) with the lean pump",
+     notes: "3698 t/h from 328 to 310 K, 65.0 MW (Q7)."}
+  - {tag: K-401, type: Compressor, service: "CO2 compressor, six stages with intercoolers (integrally geared, ASSUMED)",
+     notes: "224 t/h from 192.3 kPa(a) to 15.3 MPa at a stage pressure ratio of 2.07, isentropic efficiency 0.80 (ASSUMED, D-007); stages 1 to 4 14.5 MW (P2), stages 5 and 6 5.14 MW (P3); intercoolers 11.9 and 6.9 MW (Q8, Q10). Six stages as SRC-6's NGCC capture case."}
+  - {tag: E-401, type: HeatExchanger, service: "Stage-4 cooler ahead of the knock-out drum and the dryer",
+     notes: "From 380 to 313 K at 3557 kPa(a), 6.98 MW (Q9)."}
+  - {tag: V-401, type: Vessel, service: "Knock-out drum ahead of the TEG contactor",
+     notes: "3.47 t/h of water separated (S25)."}
+  - {tag: DR-401, type: Column, service: "TEG dehydration: contactor at the stage-4 pressure with the TEG regenerator",
+     notes: "Water to 400 ppm(mol) in the CO2 (D-007); TEG make-up 1.0 kg per t of CO2 after NETL (2023), carried as a consumable in lca/lca.yaml; the regenerator's heat is not stated by the source and is not modelled (L-3)."}
+  - {tag: E-402, type: HeatExchanger, service: "CO2 aftercooler (dense phase to the pipeline)",
+     notes: "From 372 to 303 K at 15.3 MPa, 12.3 MW (Q11)."}
