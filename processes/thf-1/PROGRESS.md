@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-02 | lca/mappings.yaml, lca/lca.yaml, DESIGN.md D-011, process.yaml | feed:BDOF linked to the new library producer 1-4-butanediol-1 (product:BDOP, kg for kg); lca outputs rewritten | the butanediol gap closed by issue #579 |
 | 2026-10-28 | PROGRESS.md | Response to 2026-10-28-pfd-lci-review: closed #1, #2, #5, #6, #7, #9; open #3, #4, #8 (below); re-ran cheme check (concept gates pass except layout-plot-plan, out of scope; design-review now stale, as expected), cheme maturity (none, claim-exceeds warning unchanged), cheme process streams (all blocks and steps close), cheme assess lca --coverage (8 gaps, balances closed) | revision after the independent review |
 | 2026-10-28 | process.yaml | CI fix: chemistry.inputs was empty (schema minItems 1, library catalog build error in tests/test_registry.py); the consumed steam (registry slug) moved from utilities to inputs with role utility until the BDO registry entry exists. Catalog build re-run locally: no error. Commit ba2ac43 | PR #213 CI |
 | 2026-10-28 | DESIGN.md D-007, process.yaml | Response #1: D-007 and the process.yaml description state that the LP column duties assume one homogeneous liquid while NRTL predicts two; unverified until a VLLE check (I-04). Commit ba2ac43 | review finding #1 (medium) |
