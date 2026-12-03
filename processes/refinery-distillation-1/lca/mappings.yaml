@@ -1,29 +1,19 @@
 # refinery-distillation-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of the datasets:
-# lca/dataset.yaml (written from the flowsheet, DESIGN.md D-011) and the two superseded Tier 1
-# datasets lca/datasets/*.yaml, kept only while hydrotreating-1, fcc-1 and hydrocracking-1 link
-# them by path (D-014). Crude oil stays a reported gap: the library has no crude production entry.
-# Water, electricity, cooling water and wastewater link through the shared lci/mappings.yaml by
-# their chemical slugs in process.yaml.
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written from the flowsheet, DESIGN.md D-011). The superseded Tier 1 datasets and their keys were
+# removed once hydrotreating-1, fcc-1 and hydrocracking-1 linked lca/dataset.yaml (D-014). Crude oil
+# stays a reported gap: the library has no crude production entry. Water, electricity, cooling water
+# and wastewater link through the shared lci/mappings.yaml by their chemical slugs in process.yaml.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  # --- both: the Tier 2 dataset and the Tier 1 datasets
   "feed:crude-oil":
     atlas: false
     source: "No crude oil production process in the library and no shared background entry yet. Link one once chosen."
   "feed:steam":
     use: steam
     atlas: false
-    source: "Stripping, coil and ejector steam by mass (1000 kPa(a) in the Tier 2 flowsheet, not stated in the Tier 1 sources): the shared background entry, not one Atlas producer's pressure level (as cumene-1 and hydrotreating-1)."
-  # --- the Tier 2 dataset (lca/dataset.yaml)
+    source: "Stripping, coil and ejector steam by mass (1000 kPa(a) in the flowsheet): the shared background entry, not one Atlas producer's pressure level (as cumene-1 and hydrotreating-1)."
   "feed:heater-fuel":
     use: natural-gas
     atlas: false
     source: "Heater fuel of F-101 and F-102, refinery fuel gas or natural gas taken as pipeline natural gas by mass (methane in the flowsheet, D-009); its combustion is in the dataset's own emissions (S37, S40), as hydrotreating-1."
-  # --- the superseded Tier 1 datasets (lca/datasets/*.yaml, D-014)
-  "feed:atmospheric-residue":
-    dataset: {path: processes/refinery-distillation-1/lca/datasets/crude-atmospheric-distillation.yaml, product: "product:atmospheric-residue"}
-    source: "Tier 1 vacuum dataset: the atmospheric unit of this process; both datasets use the same crude assay"
-  "feed:fuel":
-    atlas: false
-    source: "Tier 1 datasets: refinery fuel gas in kWh from the site's own fuel gas system; no Atlas producer and no shared entry. Its combustion emissions are in the dataset, so a background heat activity (heat-natural-gas) would count them twice."

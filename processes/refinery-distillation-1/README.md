@@ -74,10 +74,9 @@ and vacuum residue. Every crude passes through such a unit; this is the route, a
 
 Products carry the registry slugs `liquefied-petroleum-gas`, `naphtha`, `kerosene`, `gas-oil`,
 `vacuum-gas-oil`, `vacuum-residue`, and the feed `crude-oil`; their keys in `lca/dataset.yaml`
-(`product:gas-oil`, `product:vacuum-gas-oil`, ...) are those of the Tier 1 datasets. The Tier 1
-datasets in `lca/datasets/` are superseded and kept only while `hydrotreating-1` (gas oil) and
-`fcc-1` and `hydrocracking-1` (vacuum gas oil) link them by path; each needs its path changed to
-`lca/dataset.yaml` (DESIGN.md D-014). `catalytic-reforming-1` does not take this naphtha: it needs
+(`product:gas-oil`, `product:vacuum-gas-oil`, ...) are those of the Tier 1 datasets, which it
+superseded and which were removed: `hydrotreating-1` (gas oil) and `fcc-1` and `hydrocracking-1`
+(vacuum gas oil) link `lca/dataset.yaml` (DESIGN.md D-014). `catalytic-reforming-1` does not take this naphtha: it needs
 hydrotreated heavy naphtha, another grade. Crude oil is a reported gap.
 
 See `DESIGN.md` for every decision and source.

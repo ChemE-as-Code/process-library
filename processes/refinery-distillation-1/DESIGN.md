@@ -11,7 +11,7 @@ entry of this folder (`process.yaml`, `README.md`, two hand-written datasets: th
 of desalted crude and the vacuum unit per t of atmospheric residue, from the Johan Sverdrup assay's
 TBP yields and the REF BREF's utility midpoints). This change keeps the entry's id, coverage rank
 (12), family, route and crude, adds the flowsheet and the dataset generated from it (D-011), and
-keeps the Tier 1 datasets only while other entries link them by path (D-014). Templates:
+supersedes the Tier 1 datasets, removed once the entries that linked them were relinked (D-014). Templates:
 hydrotreating-1 on PR #645 (the same assay, surrogate lumps, balance-output script, natural-gas
 heaters) and catalytic-reforming-1 on PR #641 (an upgrade that keeps a linked Tier 1 dataset).
 Requires cheme-as-code 1.13 (plant.yaml).
@@ -268,18 +268,14 @@ ethane, Tier 1's refinery gas, now leaves in the LPG (D-007). Fugitive hydrocarb
 g/t in Tier 1, became an exclusion (D-012); the clean-out sludge a cut-off with its amount.
 
 The Tier 1 datasets `lca/datasets/crude-atmospheric-distillation.yaml` and
-`atmospheric-residue-vacuum-distillation.yaml` are superseded but kept unchanged (a header comment
-added): hydrotreating-1 links the first by path (on main and on PR #645), fcc-1 and hydrocracking-1
-the second, and fcc-1 and hydrocracking-1 are upgraded in parallel tonight, so their folders are not
-edited here. Each consumer needs one line changed in its lca/mappings.yaml, the path to
-`processes/refinery-distillation-1/lca/dataset.yaml` with the same product key (`product:gas-oil`,
-`product:vacuum-gas-oil`, unchanged on purpose); the Tier 1 datasets are then removed. Until then the
-Atlas lists both, and the benchmarks are bound to the Tier 2 dataset only. The installer cannot tell
-two datasets of one process with the same products and location apart (ADR 0034), so the Tier 2
-dataset is located GLO (a generic design) while the Tier 1 datasets keep RER; it can become RER once
-they are removed. The Tier 1 fuel key
-`feed:fuel` (refinery gas in kWh) and the Tier 2 `feed:heater-fuel` (natural gas by mass) have
-different keys so that lca/mappings.yaml can link both.
+`atmospheric-residue-vacuum-distillation.yaml` were superseded. hydrotreating-1 linked the first by
+path, fcc-1 and hydrocracking-1 the second; in the batch 5 integration (2026-12-03) each consumer's
+lca/mappings.yaml was pointed to `processes/refinery-distillation-1/lca/dataset.yaml` with the same
+product key (`product:gas-oil`, `product:vacuum-gas-oil`, unchanged on purpose), and the Tier 1
+datasets and their mapping keys (`feed:atmospheric-residue`, `feed:fuel`) were removed. While both
+were kept, the Tier 2 dataset was located GLO, because the installer cannot tell two datasets of one
+process with the same products and location apart (ADR 0034); it is now RER, as the Tier 1 datasets
+were. The benchmarks are bound to the Tier 2 dataset only.
 
 ## D-015 Hazards and operability (2026-12-03)
 

@@ -4,8 +4,8 @@
 # Upgraded from the Tier 1 manifest-only entry (two hand-written inventories, crude and vacuum
 # unit, from one assay's TBP yields and REF BREF utility midpoints) to a Tier 2 concept flowsheet
 # of the same route and the same crude; DESIGN.md D-001 records the route, D-011 the functional
-# unit and allocation, D-014 what changed against the Tier 1 datasets, which stay in lca/datasets/
-# only while hydrotreating-1, fcc-1 and hydrocracking-1 link them.
+# unit and allocation, D-014 what changed against the Tier 1 datasets, removed once hydrotreating-1,
+# fcc-1 and hydrocracking-1 linked lca/dataset.yaml.
 schema: cheme-as-code/process/v1
 id: refinery-distillation-1
 title: Crude oil atmospheric and vacuum distillation (crude and high vacuum units)
@@ -74,7 +74,6 @@ chemistry:
     - {chemical: steam, role: feedstock, inventory_key: "feed:steam", note: "MP steam by mass for stripping, the vacuum coil and the ejectors, 38 kg per t of crude; it leaves in the sour water"}
     - {chemical: methane, role: feedstock, inventory_key: "feed:heater-fuel", note: "fuel of the crude and vacuum heaters, refinery fuel gas or natural gas taken as methane (ASSUMED), 9.8 kg (492 MJ) per t of crude, linked to the shared natural-gas entry"}
     - {chemical: air, role: feedstock, note: "feed:air: combustion air of the heaters, free"}
-    - {chemical: atmospheric-residue, role: feedstock, note: "feed:atmospheric-residue: superseded Tier 1 vacuum dataset only, linked to the Tier 1 crude dataset; in the Tier 2 flowsheet the residue is the internal stream S15"}
   outputs:
     - {chemical: gas-oil, role: main-product, inventory_key: "product:gas-oil", note: "240 to 360 degC, light and heavy, 227 kg per t of crude, 0.49 wt-% S on hydrotreating-1's lumps (the assay's 230 to 375 degC cut). Main product for the catalog label and the functional unit only: every cut is a co-product allocated by energy (D-011)"}
     - {chemical: liquefied-petroleum-gas, role: co-product, inventory_key: "product:lpg", note: "C3 and C4 with the crude's ethane (8 mol-%), 21 kg per t of crude, from the stabiliser"}
@@ -82,8 +81,6 @@ chemistry:
     - {chemical: kerosene, role: co-product, inventory_key: "product:kerosene", note: "180 to 240 degC, 0.05 wt-% S, 82 kg per t of crude"}
     - {chemical: vacuum-gas-oil, role: co-product, inventory_key: "product:vacuum-gas-oil", note: "360 to 560 degC (cut point ASSUMED), light and heavy, 316 kg per t of crude; 1.00 wt-% S and 0.17 wt-% N as the assay's 375 to 565 degC cut, the feed hydrocracking-1 and fcc-1 take"}
     - {chemical: vacuum-residue, role: co-product, inventory_key: "product:vacuum-residue", note: "above 560 degC, 1.84 wt-% S, 209 kg per t of crude"}
-    - {chemical: atmospheric-residue, role: co-product, note: "product:atmospheric-residue: superseded Tier 1 crude dataset only (the vacuum unit's feed); not a product of the Tier 2 flowsheet"}
-    - {chemical: refinery-fuel-gas, role: co-product, note: "product:refinery-gas: superseded Tier 1 crude dataset only (the assay's ethane); the Tier 2 flowsheet has no fuel gas product: its ethane leaves in the LPG (D-007)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "flue gas of both heaters, 27 kg per t of crude"}
     - {chemical: wastewater, role: waste, inventory_key: "product:brine", note: "desalter brine to wastewater treatment, 95 kg per t of crude"}
     - {chemical: wastewater, role: waste, inventory_key: "product:sour-water", note: "reflux drum water and ejector condensate to the sour water stripper, 41 kg per t of crude"}
