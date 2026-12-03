@@ -175,8 +175,10 @@ liquefied petroleum gas and refinery fuel gas entries (its flowsheet carries its
 as lumps by class and carbon number), and fcc-1 the liquefied petroleum gas and refinery fuel gas
 entries (its flowsheet carries them as surrogate components, the C3/C4 cut with its sourced split). The products
 of hydrotreating-1, catalytic-reforming-1, fcc-1 and hydrocracking-1 (`diesel`, `reformate`,
-`fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `hydrocracked-products`, `unconverted-oil`)
-carry the IPCC category NCV their dataset allocates by, in the same form. A typical composition is added, with its source, with the
+`fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `unconverted-oil`) carry the IPCC category NCV their dataset allocates by, in the
+same form; `hydrocracked-products`, the unsplit products of hydrocracking-1's Tier 1 dataset, keeps its
+entry, though the Tier 2 flowsheet splits them into `diesel`, `kerosene`, `naphtha` and
+`liquefied-petroleum-gas`. A typical composition is added, with its source, with the
 first process that needs one. A mixture entry may go in
 without a composition (the schema allows it), but no composition is entered without a source.
 

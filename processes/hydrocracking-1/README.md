@@ -1,4 +1,4 @@
-# Hydrocracking of vacuum gas oil
+# Hydrocracking of vacuum gas oil, single-stage recycle
 
 > **AI-generated research output, not engineering advice.** This design was produced by AI coding
 > agents (Claude Code) under human direction and is checked by automated tools; it has had
@@ -6,82 +6,137 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. The basis is one tonne of hydrocracked products, the LPG-to-diesel range taken as one product. They come from fresh vacuum gas oil (VGO) and hydrogen on a fixed-bed catalyst at high pressure. The unconverted oil is recycled to 97 to 98 % conversion.
+A concept-stage plant: a flowsheet whose material balance is solved by core, an energy balance, an
+equipment list and a preliminary LCI generated from the flowsheet. Vacuum gas oil (VGO) is
+hydrocracked in a single stage with recycle of the unconverted oil to LPG, light and heavy
+naphtha, kerosene and diesel, the hydrocracker service of the EU REF BREF (2015, section 2.13).
+It upgrades the earlier manifest-only entry, whose dataset left the products unsplit
+(DESIGN.md D-013).
 
-## Route
+## The unit
 
-The route is VGO hydrocracking, single stage with recycle. It is the main hydrocracker service the REF BREF describes: vacuum distillate is the main feed (section 2.13, p. 80). The BREF also covers once-through units (80 to 90 % conversion), two-stage units for heavy refractory feeds, mild hydrocracking and residue hydroconversion. None of these is modelled. Hydrocracking is a continuous fixed-bed process. The catalyst is regenerated off site every one to four years (section 3.13.2).
+200 t/h (1.6 Mt/a) of the Johan Sverdrup vacuum distillate (375 to 565 degC, 1.00 wt-% S, 0.17
+wt-% N), the cut `refinery-distillation-1` makes.
+
+- **Reaction.** Fresh VGO, hot recycle oil and treat gas are heated against the reactor effluent
+  (E-101) and in the charge heater F-101 to 370 degC. They react at 17 MPa in a pretreat reactor
+  (NiMo: sulfur and nitrogen removal, aromatic saturation) and a cracking reactor (zeolite), both
+  adiabatic with hydrogen quench.
+- **Heat recovery and separation.** The effluent heats the fractionator feed (E-104), the reactor
+  feed (E-101) and the stripper feed (E-103). It then takes wash water and is cooled in the air
+  cooler E-102 to the cold HP separator at 16 MPa.
+- **Hydrogen loop.** The HP gas loses its H2S in an amine absorber. It returns through the
+  recycle compressor with make-up hydrogen from `hydrogen-1` (three-stage compressor) to the feed
+  and the quenches, at 1500 Nm3 H2 per m3 of fresh feed. There is no purge.
+- **Stripping and fractionation.** The HP liquid flashes to the LP separator and is steam-stripped:
+  off-gas and H2S overhead, sour LPG, sour water. The stripper bottoms are heated in E-104 and the
+  fired heater F-102 and fractionated into light naphtha, heavy naphtha, kerosene and diesel.
+- **Recycle and bleed.** The fractionator bottoms are recycled by a pump, less a bleed of 2.5 % of
+  the fresh feed (the REF BREF's "about 2 to 3 %"). Overall conversion is 97.5 %, per pass 63 %.
+- **Gas treating.** The LP gases and the LPG lose their H2S in an amine absorber and an amine wash.
+
+## Key numbers (per t of fresh VGO)
+
+| | |
+|---|---|
+| diesel (288 to about 380 degC) | 285 kg |
+| kerosene (127 to 288 degC) | 508 kg |
+| heavy / light naphtha | 106 kg / 51 kg |
+| LPG / off-gas | 29 kg / 13 kg (off-gas 85 mol-% H2) |
+| unconverted-oil bleed | 25 kg |
+| make-up hydrogen | 28.7 kg H2, about 320 Nm3 (25.1 kg react, 279 Nm3/t; 3.6 kg leave dissolved); the stream is 29.1 kg with hydrogen-1's 0.1 mol-% N2 |
+| H2S to sulfur recovery | 8.0 kg by amine, 2.6 kg in the sour water |
+| sour water | 85 kg |
+| heater fuel | 856 MJ LHV (start of run; REF BREF 400 to 1200 MJ/t) |
+| electricity | 60 kWh (REF BREF 20 to 150 kWh/t) |
+| steam | 30 kg (stripping) |
+| heat to cooling water / to air | 23 kWh / 518 kWh |
+| heater CO2 | 47 kg |
+
+The yield slate follows UOP's single-stage recycle base case (EP 1326948 A1) at the REF BREF's
+bleed. Kerosene, heavy naphtha, diesel and C1-C4 lie within 0.7 points of it; light naphtha is
+1.3 points below (DESIGN.md D-005).
 
 ## How it is built
 
-`lca/datasets/hydrocracking-vgo-single-stage-recycle.yaml` is a hand-written Tier 1 dataset. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed C, H, O and S balance. The sources are the EU REF BREF (2015) and the IPCC 2006 Guidelines, Vol. 2. Their facts are written in our own form, and `parameters` gives the table or section for each.
-
-Per tonne of fresh feed, from the REF BREF:
-
-| Item | Value used | Source range |
-|---|---|---|
-| Hydrogen, chemical consumption | 330 Nm3/t (29.7 kg) | 260 to 400 Nm3/t, Table 3.62 |
-| Fuel to the heaters | 800 MJ/t | 400 to 1200 MJ/t, Table 3.66 |
-| Electricity | 85 kWh/t | 20 to 150 kWh/t, Table 3.66 |
-| Sour water, and the wash water taken equal to it | 80 kg/t | 50 to 110 l/t, section 3.13.2 |
-| Catalyst | 0.0574 kg/t | 57.4 t/Mt, section 3.13.2 |
-| Unconverted-oil bleed | 2.5 % | 2 to 3 %, section 2.13 |
-| C1-C2 gas | 1 % | "normally less than 1 %", section 2.13 |
-
-Each midpoint is our choice. The source does not recommend one.
-
-Per tonne of product, this gives 1.017 t of VGO, 30.2 kg of hydrogen, 16.3 kg of natural gas and 86 kWh of electricity. The co-products are 10.2 kg of C1-C2 gas and 25.4 kg of bleed. 11.1 kg of H2S goes to sulfur recovery, and 44.6 kg of CO2 comes from the heaters.
-
-- **Element balance.** The feed and products are modelled as surrogate compounds, all ASSUMED:
-  - VGO as C225H395S: 1.0 % S, the sulfur of the linked crude's vacuum gas oil (Johan Sverdrup assay, 375 to 565 degC cut, 1.00 wt%), and 12.7 % H (the assay gives none). The BREF's hydrocracker feeds of Table 3.62 carry 2 to 3 % S, and its hydrogen range is for them; this feed needs about 2 kg/t less hydrogen for its sulfur, well inside the range, so the midpoint is kept;
-  - the product as tetradecane (C14H30);
-  - the bleed as triacontane (C30H62);
-  - the light gas as ethane.
-
-  The carbon balance fixes the feed. All sulfur leaves as H2S. An explicit residual closes the hydrogen.
-- **Fuel.** It is modelled as natural gas taken as methane, with complete combustion. That gives 54.9 t CO2 per TJ. Refinery fuel gas would give 57.6 t/TJ (the IPCC 2006 default), about 5 % more. CH4 and N2O use the IPCC 2006 defaults for gaseous fuels in energy industries (Vol. 2, Table 2.2).
-- **Allocation.** The three products share the burdens by energy content (LHV), the hierarchy's rule for co-produced fuels. The values are IPCC 2006 default NCVs (Vol. 2, Table 1.2):
-  - jet kerosene, 44.1 MJ/kg, for the unsplit product (ASSUMED);
-  - refinery gas, 49.5 MJ/kg, for the light gas;
-  - gas/diesel oil, 43.0 MJ/kg, for the bleed.
-
-  The main product carries about 96 %. The rule is the curated entry `allocation.hydrocracking-1` in `lci/mappings.yaml` (rule physical-energy).
+- **Feed and products on surrogates.** Core takes no pseudocomponents in a flowsheet, and its
+  assay characterisation refuses all of this VGO cut (661 to 823 K; core#44, commented with this
+  case). So the VGO is seven defined lumps: paraffins, naphthenes, mono- and polyaromatics, a
+  sulfide and a thiophenic sulfur lump, and carbazole. The products are eleven lumps by cut
+  (`process/materials.yaml`, D-003).
+- **Material balance by core.** `cheme process propagate` solves two conversion steps with twelve
+  lumped reactions and seven component separators. Two loops are torn (recycle gas, recycle oil),
+  with four design specifications: make-up hydrogen, bleed, and the air of each heater.
+- **Fitted conversions.** The cracking conversions are fitted to the published slate, not
+  predicted by kinetics (D-004, D-005).
+- **Energy balance.** `scripts/balance.py` (Peng-Robinson without kij, thermo 0.6.1 formation
+  enthalpies) gives the temperatures, duties, powers and heater fuels from the propagated streams.
+  It closes within 0.1 MW of about 145 MW of fired and recovered duties (D-008).
+- **LCI.** Generated by `cheme assess lca --write` (`lca/`), with 1 kg of diesel as the functional
+  unit. The seven products share the burdens by energy (LHV): diesel 27.3 %, kerosene 49.9 %,
+  naphthas 15.5 %, LPG 3.0 %, off-gas 1.9 %, bleed 2.4 % (D-010; curated rule `allocation:
+  hydrocracking-1` in `lci/mappings.yaml`).
 
 ## What is weak
 
-- **The product is not split** into LPG, naphtha, kerosene and diesel. No open source read for this entry gives a yield slate:
-  - the REF BREF names the products but gives no split;
-  - an open paper on an Iranian plant shows its yields only in figures (Sadighi et al. 2018, Int. J. Technol. 9:99);
-  - the hydrocracker sections of the PRELIM documentation (University of Calgary, v1.5) name its yield correlations (after Gary et al. 2007) but print no values.
+- **The yields are fitted, not predicted.** They follow one licensor's patent example (a heavier,
+  sulfur-richer feed at 100 % conversion), scaled to this feed and bleed. The hydrocarbon types of
+  the VGO are ASSUMED (the assay gives none), and they set the hydrogen consumption.
+- **Surrogates are not products.** Density, smoke point, cetane and cold flow of the cuts cannot be
+  reported. The diesel and kerosene carry no sulfur in the model, because the heteroatom remainders
+  leave with the bleed.
+- **Reactors are lumped.** Each reactor is one conversion step with one quench. The model has two
+  quench points where UOP's base case has three, so per-bed temperature rises are not computed
+  (L-2).
+- **No steam export.** The REF BREF gives 30 to 300 kg/t of steam produced by hydrocrackers. The
+  model rejects that heat to air, so the products carry the whole fuel burden (cut-off
+  `steam-export`).
+- **Shared units outside.** The amine regenerator, the sour water stripper and the BREF's second
+  (vacuum) fractionator are cut-offs. So are smaller pumps and heater losses.
+- **Heater NOx, SO2 and CO are not counted:** the REF BREF gives no figure for hydrocracking.
+- **Start of run only.** With the pretreat inlet 30 K higher, the charge heater absorbs 1.8 times
+  as much.
 
-  A user who needs diesel or jet fuel alone cannot take it from this dataset.
-- **Hydrogen closes with a small residual, by construction.** With these surrogates and the BREF midpoint, the hydrogen residual (`output:offgas`, to the refinery fuel gas) is 0.57 kg/t. That is a result of the choice of surrogates, not a measured purge. At 260 or 400 Nm3/t, the surrogates would need about 6.5 kg/t less or more hydrogen in the products. The product's hydrogen content (15.2 % for C14H30) is ASSUMED. Make-up hydrogen for solution and purge losses is not in the source and is not counted, so the hydrogen input is a lower view.
-- **The data are old.** The utility figures come from Sema, Sofres 1991 and VROM 1999, and the hydrogen figures from Meyers 1997, all as cited by the BREF. `valid_until` (2004) has long lapsed.
-- **Steam export is left out.** Table 3.66 gives 30 to 300 kg/t of steam produced. Under cut-off it would be a co-product. Its pressure is not stated, so it has no energy content for allocation. Leaving it out loads the products with all the burden.
-- **Cooling water is left out.** The range is 10 to 300 m3/t, too wide for a midpoint to mean much.
-- **No independent benchmark.** The three KPIs in `benchmarks/refining.yaml` (hydrogen, electricity and sour water per t of feed) record `no_open_reference`. The only open per-tonne ranges found are the REF BREF's, which are this dataset's own source, so they are not bound as references. A by-hand comparison with the US DOE refining profile of 1998 is in that file's header: about 17 to 42 kg/t of hydrogen and 870 MJ/t of fuel at an assumed VGO density. Both values agree with the dataset, but both sources cite Meyers 1997.
-- **The ranges are wide.** Uncertainty is `gsd2 = sqrt(high / low)` where the source gives a range (our convention), and ASSUMED elsewhere. Electricity has gsd2 2.7 and fuel 1.7.
+## Heater fuel across the refining entries
+
+The refining entries count heater fuel in three ways, each stated in its `lca/mappings.yaml`:
+
+- `refinery-distillation-1` books refinery gas in kWh, with IPCC's refinery gas factors in the
+  dataset, and leaves the fuel a gap (no producer);
+- `catalytic-reforming-1` and `fcc-1` map the fuel in kWh to the shared natural-gas heat entry,
+  whose combustion is in the background;
+- this entry, `hydrotreating-1` and `sulfur-recovery-1` burn it as methane in the dataset and take
+  natural gas by mass.
+
+A single family rule (one refinery fuel gas entry) is not decided yet.
 
 ## Linking
 
-- The main product has the registry slug `hydrocracked-products`. The feed is `vacuum-gas-oil`. The co-products are `refinery-fuel-gas` (the C1-C2 gas) and `unconverted-oil` (the bleed). All four are mixture entries without a composition.
-- Hydrogen links to `hydrogen-1` (SMR, 99.9 mol%) explicitly. The BREF names a hydrogen plant as the hydrocracker's supplier (section 8.1.3); `catalytic-reforming-1`'s net gas is impure, another grade. Compression to reactor pressure is not counted.
-- Vacuum gas oil links the vacuum unit of `refinery-distillation-1` explicitly; the feed's sulfur is that unit's crude's, so the link carries one crude. The hydrogen residual to fuel gas (`output:offgas`), the catalyst and the spent catalyst are reported mapping gaps (`lca/mappings.yaml`). The H2S goes to sulfur recovery: under the cut-off model it leaves burden-free to the exclusion `acid-gas-to-sulfur-recovery`, and `sulfur-recovery-1` carries the recovery (its DESIGN.md D-010, #623).
-- Heater fuel: this entry, `hydrotreating-1` and `sulfur-recovery-1` burn methane in the dataset and take natural gas by mass; `catalytic-reforming-1` and `fcc-1` map fuel in kWh to natural-gas heat (combustion in the background); `refinery-distillation-1` keeps refinery gas a gap with its combustion in the dataset. No family rule (a refinery fuel gas entry) is decided yet.
+- **Products.** The diesel has the registry slug `diesel` (`product:DSL`) and the bleed
+  `unconverted-oil` (`product:UCO`). Kerosene, naphtha, LPG and off-gas are co-products without an
+  inventory key: their slugs have other Atlas producers of other grades (D-010).
+- **Feeds.** The VGO links the vacuum unit of `refinery-distillation-1` explicitly; the feed
+  sulfur and nitrogen are the same assay's. The make-up hydrogen links `hydrogen-1` (99.9 mol-% PSA
+  hydrogen).
+- **H2S.** It goes to sulfur recovery: under the cut-off model it leaves burden-free to the
+  exclusion `acid-gas-to-sulfur-recovery`, and `sulfur-recovery-1` carries the recovery (its
+  DESIGN.md D-010, #623).
+- **Steam and fuel.** Steam is by mass on the shared background entry; the fuel is natural gas by
+  mass.
+- **Consumers.** No library entry consumes the products yet. The catalyst and the spent catalyst
+  stay reported gaps.
 
-## Not counted yet (TODO)
+## Not counted yet
 
-The following are not counted yet:
-
-- the product split;
-- make-up hydrogen losses;
-- feed nitrogen and the ammonia it forms;
-- H2S and NH3 in the sour water;
-- heater NOx, SOx, CO and particulates;
-- fugitive and vacuum-ejector VOC;
 - steam export;
-- cooling water;
-- catalyst regeneration;
-- hydrogen compression.
+- the amine circulation and its regenerator;
+- sour water stripping;
+- the HP lean amine pump and smaller pumps;
+- the vacuum fractionator;
+- heater losses and the end-of-run duty;
+- heater NOx, SO2 and CO;
+- start-up and sulfiding;
+- fugitive emissions;
+- relief and flaring.
 
-The full list is in the dataset's `system_boundary.excluded`.
+The full list is in `lca/lca.yaml` (`cutoff`, `emission_exclusions`).

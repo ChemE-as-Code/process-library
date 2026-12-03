@@ -1,0 +1,104 @@
+# Reactions of hydrocracking-1. Schema: `cheme schema process-reactions`. The chemistry is written
+# on the surrogate lumps of process/materials.yaml (DESIGN.md D-003 to D-005): in the pretreat
+# reactor R-101 hydrodesulfurisation of the two sulfur lumps, hydrodenitrogenation of the nitrogen
+# lump and partial saturation of the monoaromatics; in the cracking reactor R-102 eight lumped
+# cracking reactions of the four hydrocarbon lumps to the product cuts. Each reaction is an
+# overall, lumped step, not a mechanism. The conversions are per pass on the reactor's inlet
+# (fresh feed and recycle oil) and are given on the steps R101 and R102 of process/flowsheet.yaml;
+# the cracking conversions are fitted so that the plant's yield slate at a 2.5 % bleed matches the
+# design basis (D-005), not predicted by kinetics (L-3). Heats of reaction at 298.15 K from the
+# ideal-gas formation enthalpies of thermo 0.6.1 (chemicals 1.5.2 data; single values, library ADR
+# 0037); scripts/balance.py takes the reactors' heat release from the same data.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HDS_SUL
+    equation: "C20H42S + 2 H2 -> 2 C10H22 + H2S"
+    stoichiometry: {"SUL": -1, "H2": -2, "NC10": 2, "H2S": 1}
+    reversible: false
+    conversion: {key: SUL, value: 0.999, provenance: assumed, source: "D-004: nearly all sulfide sulfur reacts in the pretreat beds, ASSUMED (the products are practically sulfur-free, SRC-1 2.13)"}
+    heat_of_reaction: {value: -212700.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): hydrodesulfurisation of the sulfide lump to two kerosene paraffins (the C-S bonds of sulfides break readily)"}
+    catalyst: NiO-MoO3 on alumina, sulfided (pretreat)
+  - id: HDS_BNT
+    equation: "C16H10S + 12 H2 -> C12H22 + C4H10 + H2S"
+    stoichiometry: {"BNT": -1, "H2": -12, "BCH": 1, "IC4": 1, "H2S": 1}
+    reversible: false
+    conversion: {key: BNT, value: 0.995, provenance: assumed, source: "D-004: 99.5 % per pass of the thiophenic lump in the pretreat beds, ASSUMED; the rest recycles with the unconverted oil or leaves in the bleed"}
+    heat_of_reaction: {value: -778530.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): overall hydrodesulfurisation, ring saturation and opening of the benzonaphthothiophene lump to a kerosene dinaphthene and isobutane (lumped, D-004)"}
+    catalyst: NiO-MoO3 on alumina, sulfided (pretreat)
+  - id: HDN_CBZ
+    equation: "C12H9N + 8 H2 -> C12H22 + NH3"
+    stoichiometry: {"CBZ": -1, "H2": -8, "BCH": 1, "NH3": 1}
+    reversible: false
+    conversion: {key: CBZ, value: 0.995, provenance: assumed, source: "D-004: 99.5 % per pass, ASSUMED so that the organic nitrogen into the cracking beds stays near 10 mg/kg (SRC-6: 10 ppmw or less before a zeolite layer)"}
+    heat_of_reaction: {value: -461958.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): hydrodenitrogenation of carbazole with saturation of both rings to bicyclohexyl and ammonia (lumped)"}
+    catalyst: NiO-MoO3 on alumina, sulfided (pretreat)
+  - id: HYD_MAR
+    equation: "C22H38 + 3 H2 -> C22H44"
+    stoichiometry: {"MAR": -1, "H2": -3, "NAP": 1}
+    reversible: false
+    conversion: {key: MAR, value: 0.7, provenance: assumed, source: "D-004: 70 % of the monoaromatics saturated per pass in the pretreat beds, ASSUMED so that the recycle oil is mostly saturated; with the cracking conversions fitted to the yield slate of D-005"}
+    heat_of_reaction: {value: -198580.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): saturation of the monoaromatic ring to the naphthene of the same skeleton"}
+    catalyst: NiO-MoO3 on alumina, sulfided (pretreat)
+  - id: HC_P1
+    equation: "C28H58 + H2 -> C18H38 + C10H22"
+    stoichiometry: {"PAR": -1, "H2": -1, "NC18": 1, "NC10": 1}
+    reversible: false
+    conversion: {key: PAR, value: 0.44, provenance: assumed, source: "D-005: per-pass conversions of the four cracking reactions of PAR (0.75 together) fitted to the yield slate, ASSUMED"}
+    heat_of_reaction: {value: -41260.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): primary hydrocracking of the paraffin lump to diesel and kerosene"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_P2
+    equation: "C28H58 + 2 H2 -> 2 C10H22 + C8H18"
+    stoichiometry: {"PAR": -1, "H2": -2, "NC10": 2, "NC8": 1}
+    reversible: false
+    conversion: {key: PAR, value: 0.145, provenance: assumed, source: "D-005: as HC_P1"}
+    heat_of_reaction: {value: -84380.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): hydrocracking of the paraffin lump to kerosene and heavy naphtha"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_PG
+    equation: "C28H58 + 4 H2 -> C18H38 + C3H8 + C4H10 + C2H6 + CH4"
+    stoichiometry: {"PAR": -1, "H2": -4, "NC18": 1, "C3H8": 1, "IC4": 1, "C2H6": 1, "CH4": 1}
+    reversible: false
+    conversion: {key: PAR, value: 0.165, provenance: assumed, source: "D-005: as HC_P1; sets the light ends (C1-C2 0.56 wt-% of the fresh feed, below the REF BREF's 'normally less than 1 %', SRC-1 2.13)"}
+    heat_of_reaction: {value: -189824.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): end cracking of the paraffin lump to diesel and light ends (lumped)"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_N1
+    equation: "C22H44 + H2 -> C16H32 + C6H14"
+    stoichiometry: {"NAP": -1, "H2": -1, "DCH": 1, "NC6": 1}
+    reversible: false
+    conversion: {key: NAP, value: 0.26, provenance: assumed, source: "D-005: per-pass conversions of the three cracking reactions of NAP (0.606 together) fitted to the yield slate, ASSUMED"}
+    heat_of_reaction: {value: -43300.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): dealkylation of the naphthene lump to a diesel naphthene and light naphtha"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_N2
+    equation: "C22H44 + 3 H2 -> C7H14 + C8H18 + C3H8 + C4H10"
+    stoichiometry: {"NAP": -1, "H2": -3, "MCH": 1, "NC8": 1, "C3H8": 1, "IC4": 1}
+    reversible: false
+    conversion: {key: NAP, value: 0.016, provenance: assumed, source: "D-005: as HC_N1"}
+    heat_of_reaction: {value: -142180.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): cracking of the naphthene lump to heavy naphtha and LPG"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_N3
+    equation: "C22H44 + H2 -> C12H24 + C10H22"
+    stoichiometry: {"NAP": -1, "H2": -1, "HCH": 1, "NC10": 1}
+    reversible: false
+    conversion: {key: NAP, value: 0.33, provenance: assumed, source: "D-005: as HC_N1"}
+    heat_of_reaction: {value: -43400.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): cracking of the side chain of the naphthene lump to kerosene"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_A
+    equation: "C22H38 + H2 -> C18H30 + C4H10"
+    stoichiometry: {"MAR": -1, "H2": -1, "DDB": 1, "IC4": 1}
+    reversible: false
+    conversion: {key: MAR, value: 0.15, provenance: assumed, source: "D-005: fitted to the yield slate, ASSUMED; leaves some monoaromatics in the diesel"}
+    heat_of_reaction: {value: -52450.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): dealkylation of the monoaromatic lump to a diesel alkylbenzene and isobutane"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: HC_D
+    equation: "C20H28 + 6 H2 -> C12H22 + C8H18"
+    stoichiometry: {"PNA": -1, "H2": -6, "BCH": 1, "NC8": 1}
+    reversible: false
+    conversion: {key: PNA, value: 0.7, provenance: assumed, source: "D-005: 70 % per pass of the polyaromatic lump, fitted to the yield slate, ASSUMED; the rest builds up in the recycle oil, which the bleed limits (SRC-1 2.13)"}
+    heat_of_reaction: {value: -355720.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): saturation and cracking of the di- and polyaromatic lump to a kerosene dinaphthene and heavy naphtha (lumped)"}
+    catalyst: Ni-W or Ni-Mo on zeolite Y with amorphous silica-alumina, sulfided (cracking)
+  - id: COMB
+    equation: "CH4 + 2 O2 -> CO2 + 2 H2O"
+    stoichiometry: {"CH4": -1, "O2": -2, "CO2": 1, "H2O": 2}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-009: complete combustion, ASSUMED"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2): complete combustion of the heater fuel (natural gas taken as methane, D-009)"}
