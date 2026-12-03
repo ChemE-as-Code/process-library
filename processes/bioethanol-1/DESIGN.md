@@ -8,8 +8,8 @@ gate-to-gate LCI. Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.
 
 Starting point (2026-11-19): library `main` with the core pin 0e85885 (cheme-as-code 1.12.0).
 Neighbours: `ethanol-1` makes synthetic ethanol by ethylene hydration (its README says
-fermentation is not designed there); `bio-ethylene-1` buys hydrated bio-ethanol and dehydrates
-it to ethylene. This entry makes the fermentation ethanol under the same registry slug
+fermentation is not designed there); `bio-ethylene-1` dehydrates bio-ethanol to ethylene (since
+2026-12-03 a Tier 2 entry that links this entry's anhydrous ethanol, process-library#635). This entry makes the fermentation ethanol under the same registry slug
 `ethanol`, so a consumer of bio-ethanol can link to it later (D-003). Templates:
 `kraft-pulp-1` (lumped biomass components, biogenic and fossil CO2 apart),
 `oxalyl-chloride-1` (structure and depth). Requires cheme-as-code 1.12 (plant.yaml).
@@ -88,7 +88,7 @@ boundary. The co-product DDGS has the new registry slug `ddgs`, the corn `corn-g
 
 Reason: the denaturant is a blend, not a process step, and a fossil gasoline input in the
 dataset would mix the product's carbon; the anhydrous ethanol is what `bio-ethylene-1` (which
-buys hydrated ethanol, 93 wt%) and other consumers would link to. ASTM or EN fuel-ethanol
+links it since process-library#635) and other consumers would link to. ASTM or EN fuel-ethanol
 specifications were not read (licensed); 99.5 wt% is SRC-2's product, SRC-1 says more than 99 wt%.
 
 ## D-004 Components (2026-11-19)

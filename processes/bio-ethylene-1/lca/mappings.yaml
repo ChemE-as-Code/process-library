@@ -1,20 +1,24 @@
-# bio-ethylene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Ethanol stays a reported gap: the shared
-# vocabulary has no entry, and its Atlas producer would be wrong here. Caustic soda links
-# chlor-alkali-1, per kg of 50 wt% solution.
-# Refrigeration at -25 degC, the unconverted ethanol and the spent caustic have no background
-# entry yet and are reported gaps too.
+# bio-ethylene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the ethanol to bioethanol-1's anhydrous product (kg for kg), the caustic soda to
+# chlor-alkali-1, the natural gas by mass (the shared unit proxy), the MP and LP steam counted as
+# heat delivered (kWh). Electricity, cooling water and the effluent are linked by the shared
+# lci/mappings.yaml.
+#
+# Changed from the Tier 1 entry (D-013): the ethanol, a gap there (bought hydrated, 93 wt%, with
+# no library producer of bio-ethanol), now links bioethanol-1; ethanol-1 stays unlinked because
+# it makes synthetic ethanol from fossil ethylene. The dilution steam, bought there, is raised here
+# from the recycled process water with MP steam (D-007); the -25 degC refrigeration, a gap there,
+# is now the power of K-501 in the electricity; the unconverted ethanol and the spent caustic leave
+# in the effluent (WW) or are fired, so their two gaps are gone.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ethanol":
-    atlas: false
-    source: >-
-      Market bio-ethanol (fermentation ethanol, hydrated), counted as ethanol. ethanol-1 is not the
-      supplier: it makes synthetic ethanol from fossil ethylene. A bioethanol entry is planned on the
-      batch track (coverage.yaml `bioethanol`); link it explicitly once it exists.
-  "feed:caustic-50": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it"}
-  "feed:steam":
-    use: steam
-    atlas: false
-    source: "Superheated steam at 11.4 bar, counted by mass. It goes to the shared background entry, which counts 11 bar(a) saturated steam (so the superheat is not counted), and not to utility-steam-ng-boiler, whose 11 bar(a) steam is below this pressure."
-  "feed:fired-heat": {use: heat-natural-gas, source: "external natural gas to the reactor furnace, counted as the heat absorbed (kWh), as hda-1 counts its feed heater"}
+  "feed:ETF": {dataset: {path: processes/bioethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer bioethanol-1, anhydrous fuel ethanol from corn by dry grind (99.55 wt%, undenatured), the grade this flowsheet's S1 takes, kg for kg (D-003). Not ethanol-1, which makes synthetic ethanol from fossil ethylene"}
+  "feed:NAF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it (D-006)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas by mass, taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas (as kraft-pulp-1 and bioethanol-1)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1800 kPa(a) to the ethanol vaporiser (Q1), the dilution steam generator (Q14) and the dryers' regeneration (Q8), counted as the heat it delivers (kWh), D-008"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the C2-splitter bottoms vaporiser (Q19), counted as the heat it delivers (kWh), D-008"}

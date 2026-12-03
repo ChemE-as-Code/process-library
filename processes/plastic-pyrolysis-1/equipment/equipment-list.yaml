@@ -1,0 +1,31 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
+# No sizes, design pressures, temperatures or materials yet (basic engineering); the duties are in
+# process/flowsheet.yaml. All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: X-101, type: Crusher, service: "Bale breaker and shredder with magnet and eddy-current separator for the coarse metals, flakes to the dryer (X101)",
+     notes: "Shredder dust is combustible: dust extraction and spark detection (D-010)."}
+  - {tag: D-101, type: Dryer, service: "Belt dryer: hot air heated by the flue gas in E-203, the flakes from 5 to 0.5 wt% water (D101)",
+     notes: "Exhaust air to atmosphere through a filter (dust; odour and VOC not modelled, D-004, D-011)."}
+  - {tag: X-102, type: Extruder, service: "Single-screw melt extruder with a degassing zone under slight suction: melting to 573 K, residual water and the HCl of 90 % of the PVC drawn off to the scrubber (X102, V102)",
+     notes: "Nitrogen-purged feed throat; the vent line heat-traced against HCl condensation (D-006, D-010)."}
+  - {tag: R-201, type: Furnace, service: "Rotary kiln, indirectly heated through a refractory-lined heating jacket, 748 K, slight overpressure; char and inerts to the discharge hood (R201, V201)",
+     notes: "Nitrogen-purged rotary seals; wax reflux returned at the feed end (D-004, D-010)."}
+  - {tag: H-201, type: Furnace, service: "Gas burners in the kiln's heating jacket, fired with the scrubbed pyrolysis gas and preheated air (H201)",
+     notes: "Burner management with flame supervision; natural gas for start-up not modelled (D-008, D-010)."}
+  - {tag: E-202, type: HeatExchanger, service: "Combustion air preheater, flue gas to air, air to 573 K (E202, E204)"}
+  - {tag: E-203, type: HeatExchanger, service: "Flue-gas heater of the dryer air (E203)"}
+  - {tag: E-205, type: Conveyor, service: "Water-cooled, nitrogen-blanketed char screw, char and inerts cooled below 333 K, to a closed char bin (E205)",
+     notes: "Char self-heating: inerted bin, temperature and CO monitoring (D-010)."}
+  - {tag: E-301, type: HeatExchanger, service: "Hot condenser (dephlegmator) on the kiln vapour, 748 to 573 K, cooled by tempered water (E301)",
+     notes: "Wax and coke fouling; the cooling medium kept above the wax's pour point (D-005, D-010)."}
+  - {tag: V-301, type: Vessel, service: "Wax knock-out drum, heat-traced (V301)"}
+  - {tag: P-301, type: Pump, service: "Wax reflux pump, heat-traced, to the kiln's feed end (P301)"}
+  - {tag: E-302, type: HeatExchanger, service: "Oil condenser, 573 to 313 K, cooling water (E302)"}
+  - {tag: V-302, type: Vessel, service: "Oil-gas separator with the raw oil to the oil tanks (V302)",
+     notes: "Oil tanks with nitrogen blanket and vapour return (D-010)."}
+  - {tag: C-401, type: Column, service: "Caustic scrubber: packed column on the pyrolysis gas and the extruder vent, NaOH dosed under pH control, bleed of 8 wt% NaCl to wastewater treatment (C401, V401)",
+     notes: "D-007."}
+  - {tag: V-401, type: Vessel, service: "Gas blower and fuel-gas knock-out: the clean gas split to the kiln burners and to export (S401)",
+     notes: "Export to a site fuel-gas network; a flare for start-up, upsets and when export is not possible (D-007, D-010)."}

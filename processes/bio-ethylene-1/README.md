@@ -1,4 +1,4 @@
-# Bio-ethylene by catalytic dehydration of ethanol
+# Bio-ethylene by catalytic dehydration of bio-ethanol
 
 > **AI-generated research output, not engineering advice.** This design was produced by AI coding
 > agents (Claude Code) under human direction and is checked by automated tools; it has had
@@ -6,66 +6,86 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of polymer-grade ethylene, made from bought hydrated bio-ethanol over an alumina catalyst. The reactors are four adiabatic fixed beds in series with interheating and steam dilution, followed by quench, compression, caustic wash, drying and cryogenic purification.
+A concept-stage design of a continuous plant that makes 200 kt/a of polymer-grade ethylene from
+anhydrous bio-ethanol. The ethanol is vaporised, diluted with steam and dehydrated over a
+gamma-alumina catalyst in four adiabatic fixed beds in series, each fed at 450 degC from a fired
+heater. The gas is quenched, compressed, washed with caustic soda for its CO2, dried and
+separated in a C2 splitter and stripper at -25 degC. The material balance is solved by
+cheme-as-code; the LCI is generated from the flowsheet. Design decisions and every assumption:
+[DESIGN.md](DESIGN.md).
 
 ## Route
 
-Ethanol dehydration is the only industrial route to bio-ethylene. Braskem's 200 kt/a plant in Brazil, and the other plants and projects that the IEA-ETSAP and IRENA brief lists (Table 1), all use it. The brief says this process (ethanol-to-ethylene, ETE) has scarcely been used in recent decades, so few open data exist.
+Ethanol dehydration is the route of every bio-ethylene plant in operation (IEA-ETSAP and IRENA
+2013), Braskem's 200 kt/a plant in Brazil the largest. The reaction, C2H5OH -> C2H4 + H2O, takes
+45.3 kJ/mol. The plant follows the open process model of Arvidsson and Lundin (2011, a Chalmers
+MSc thesis) of the Halcon SD design that Chematur offers:
 
-The process is continuous. The source designs a steady-state plant of 23.4 t/h with fixed beds in series (Arvidsson and Lundin 2011, sections 2.2 and 4.1.2), and the brief rates the industrial plants in kt/a. The dataset models the steam-diluted adiabatic design (Halcon SD, offered by Chematur). Isothermal multitubular reactors are not modelled. They are limited to about 370 degC by the heating fluid (source section 2.2.2.2).
+- **Feed**: anhydrous bio-ethanol (99.55 wt%) from the library's `bioethanol-1`, 1.68 t per t of
+  ethylene, pumped, preheated against the reactor effluent and vaporised on MP steam.
+- **Reactors**: 1 kg of dilution steam per kg of ethanol, 450 degC and 11.4 bar into each of four
+  adiabatic beds; about 99.5 % of the ethanol converted, 98.8 % of it to ethylene and the rest to
+  diethyl ether, acetaldehyde, ethane, propylene, butenes, CO, CO2, methane and hydrogen (the
+  source's reaction table, four of its eight stoichiometries balanced here). The effluent leaves
+  the last bed at 428 degC and preheats the feed.
+- **Fired heater**: the feed coil and three interheaters, 13.2 MW absorbed, fired with the plant's
+  by-products (the C2-splitter bottoms, the stripper's lights, the stripped organics) and natural
+  gas.
+- **Quench and compression**: circulating water at the reactor's pressure (the source quenches at
+  atmospheric pressure and recompresses from there); two compressor stages to 2.8 MPa(a).
+- **Caustic wash and drying**: 50 wt% caustic soda for the CO2 (to under 10 vol-ppm), 3A molecular
+  sieves for the water.
+- **Cold section**: C2 splitter and stripper with a joint condenser at -25 degC on propylene
+  refrigeration; product 99.96 mol% ethylene with 0.04 mol% ethane.
+- **Process water**: recycled as dilution steam (an MP-steam generator); its purge, the reaction
+  water, is stripped and goes to biological treatment.
 
-## How it is built
+Rejected: isothermal multitubular reactors (heating fluids stop at about 370 degC), buying fresh
+dilution steam, and venting the stripper's lights.
 
-`lca/datasets/bio-ethylene-ethanol-dehydration.yaml` is a hand-written **Tier 1** dataset. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed C, H, O and Na balance. The process data come from one open process model: Arvidsson and Lundin (2011), a Chalmers MSc thesis that simulates a stand-alone 200 kt/a plant in Aspen Plus after the Chematur design.
+## Key numbers (per t of ethylene)
 
-| Item | How | Source |
-|---|---|---|
-| Ethanol | the simulated flows: 43 875 kg/h of 93 wt% ethanol (the source states wt%, also for its rectifier distillate) for 23 415 kg/h of ethylene, i.e. the source's yield of 0.57 kg/kg: 1.743 t/t, counted as ethanol | Tables 4.2 and 4.4, sections 4.2.5 and 4.3.2.2 |
-| Ethanol not converted | feed minus what the eight reactions convert (99.5 % conversion, 99.1 % ethylene recovery would need only 1.686 t/t): 65 kg/t, to the effluent | sections 3.2.2 and 3.2.7, Table D1 |
-| By-products | selectivities of Table D1. Ethane, propylene, butene, diethyl ether, acetaldehyde and unrecovered ethylene are fired in the furnace. CO, CH4 and H2 are vented. CO2 goes to the caustic wash. | Table D1, sections 2.2.5 and 2.2.7 |
-| Dilution steam | 1:1 by weight with the hydrated feed: 1.87 t/t | section 2.2.1 |
-| Caustic soda | stoichiometric NaOH for the CO2 of the caustic wash, as 50 wt% solution: 6.4 kg/t of solution; its water goes to the effluent | sections 2.2.5 and 3.2.5 |
-| Fired heat | 15.9 MW of external fuel (HHV) at 80 % efficiency: 543 kWh/t absorbed | section 4.2.2, Table 4.6 |
-| Electricity | 4.4 MW: 188 kWh/t | section 4.2, Table 4.4 |
-| Refrigeration | 8.5 MW of cold at -25 degC: 363 kWh/t, not linked | section 4.2.2 |
-| Direct CO2 | carbon of the fired by-products: 63 kg/t, biogenic | calculated |
+| item | value |
+|---|---|
+| bio-ethanol, 99.55 wt% (as ethanol) | 1.689 t (1.682 t) |
+| caustic soda, 50 wt% | 6.7 kg |
+| natural gas | 19.7 kg (0.27 MWh LHV), beside 0.30 MWh of by-products fired |
+| MP steam (dilution steam 1.17, vaporiser 0.37) | 1.55 MWh |
+| electricity (refrigeration 196 kWh) | 252 kWh |
+| cooling water | 1.97 MWh |
+| effluent to treatment | 0.66 t |
+| CO2 from the stack | 54 kg fossil, 72 kg biogenic |
 
-The by-products fired in the furnace come to 21.7 kg/t. The source gives them as 7.5 MW at an HHV of 43.83 MJ/kg, which works out to about 26 kg/t. Its fuel figure includes that credit, so the dataset uses the source's 15.9 MW as given. No IPCC process-emission factor is used. The only direct CO2 is biogenic and comes from the calculated by-products.
+## LCA
+
+The LCI (`lca/`) is a preliminary gate-to-gate inventory per kg of ethylene. The ethanol links
+`bioethanol-1`, the caustic soda `chlor-alkali-1`; natural gas, steam, electricity, cooling water
+and the effluent link shared background entries. The ethylene's carbon is biogenic: the flowsheet
+keeps the ethanol's carbon (CO2B) and the natural gas's (CO2) apart, so the stack's two CO2 flows
+carry their own origin. Not counted: the furnace's NOx and CO, fugitive losses, the catalyst and
+sieve replacement (cut off with their amounts) and the coke burn-off of the beds.
+
+The product has the registry slug `ethylene`, the same as `ethylene-1`'s. The library's ethylene
+consumers (polyethylene-1, vcm-1, acetaldehyde-1, ethanol-1, ethylene-glycol-1, vinyl-acetate-1)
+pin the fossil `ethylene-1`, and ethylbenzene-1 leaves its supplier open; a bio-based polyethylene
+or glycol entry would consume this product. A new ethylene consumer should pin its supplier.
 
 ## What is weak
 
-- **Only a model; no plant data.** All process data come from one simulation study, not from a plant.
-- **The source's yield and its reaction table disagree.** The simulated flows give 1.743 t of ethanol per t (0.57 kg/kg), but the reaction table (98.8 % selectivity, 99.5 % conversion, 99.1 % recovery) would need only 1.686 t/t. The source does not explain the 3.4 % difference. The dataset takes the simulated yield and sends the difference, as ethanol, to the effluent (ASSUMED; part of it may really be ethylene lost in the stripper vent). The value is 1.6 to 2.1 % above Haro et al. (2013) and close to the 1.74 t/t of the IEA-ETSAP and IRENA brief (`benchmarks/bio-based-chemicals.yaml`).
-- **Electricity is low by the refrigeration power.** The 188 kWh/t leaves out the power of the -25 degC refrigeration, because the source assumes a refrigeration medium is available. At a coefficient of performance of 1.7 to 2.5 (ASSUMED; the Carnot limit between -25 and +35 degC is about 4.1), the 363 kWh/t of cold needs 145 to 214 kWh/t of power, which brings the total to 333 to 401 kWh/t, against Haro et al.'s 353 to 397 kWh/t (our arithmetic). The refrigeration duty is its own exchange, but it has no background at -25 degC, so it is a reported gap, as in `phosgene-1` and `thionyl-chloride-1`, and the LCI counts no power for it until it is linked.
-- **The fired heat is a pinch target, so it is a minimum.** It assumes feed-effluent heat exchange; without that exchange the furnace duty is 1.7 times higher.
-- **Several reactions are corrected.** Four of the source's eight reactions do not balance as printed: those to ethane, propylene, butene (printed as butadiene) and CO2. The dataset uses the balanced forms, each marked ASSUMED in `parameters`. The table does not say what basis its selectivities are on. The dataset reads them as fractions of the converted ethanol. They set the by-products, the vent and the caustic, not the ethanol feed.
-- **Steam and effluent are linked.** The dilution steam is taken as fresh, and all of it plus the reaction water goes to treatment. The source notes that the water may be recycled to the reactor, which would cut both. The steam is linked to the shared background by mass at 11 bar(a) saturated, so the extra enthalpy of 11.4 bar superheated steam is not counted.
-- **Old data.** The data are from 2011 and from literature of 1981 to 2010. `valid_until` (reference year + 5) is 2016, so it has already lapsed.
-
-## Carbon
-
-The ethanol feed declares its carbon as 100 % biogenic (`carbon.biogenic_fraction`). That follows from the definition of the route, not from a supplier: the feed is linked to no producer yet. Fired and vented carbon are exported as non-fossil CO2, CH4 and CO.
-
-## Linking
-
-The product has the registry slug `ethylene`, the same as `ethylene-1`'s, and no grade of its own. No Atlas process consumes it yet. The library's polyethylene plant, `polyethylene-1` (a fossil HDPE slurry loop next to a cracker), pins `ethylene-1`; a bio-based polyethylene entry would be this product's consumer. Every current ethylene consumer pins its supplier or sets `atlas: false`. An unpinned consumer added later would get this biogenic ethylene by default, because the build takes the first producer by process id (`bio-ethylene-1` before `ethylene-1`). So a new ethylene consumer should pin its supplier in its own `lca/mappings.yaml`.
-
-The caustic soda links `chlor-alkali-1`, per kg of 50 wt% solution. Four exchanges are reported mapping gaps (`lca/mappings.yaml`):
-
-- **Ethanol.** `ethanol-1` makes synthetic ethanol from fossil ethylene, so it is not the supplier. A bioethanol entry is planned.
-- **Refrigeration** at -25 degC.
-- **Ethanol** in the effluent (unconverted, and the rest of the source's lower yield).
-- **Spent caustic.**
-
-## Not counted yet (TODO)
-
-- Catalyst make-up and regeneration (coke burn-off)
-- Molecular-sieve adsorbent
-- Power of the refrigeration machine
-- Cooling-water make-up and chemicals
-- Furnace NOx and CO
-- Caustic wash water
-- Ethylene lost in the stripper vent
-
-The full list is in the dataset's `system_boundary.excluded`.
-
+- **One model, no plant data.** The reactions, conditions and recovery come from one simulation
+  study; the ethanol use (1.682 t/t) is 1.4 % below another model's (Haro et al. 2013: 1.706 to
+  1.715 t/t), because the source's selectivity is higher. It is also below the source's own
+  simulated yield (0.57 kg of ethylene per kg of ethanol, 1.743 t/t, 3.6 % more), which its
+  reaction table does not reach and which it does not explain; this entry follows the reaction
+  table (DESIGN.md D-004). Ethanol is the dominant cradle-to-gate input.
+- **The bought steam is conservative.** The dilution steam's heat is bought in full as MP steam,
+  the effluent's latent heat goes to cooling water, and no LP-steam export is credited (the
+  source finds about 1.1 MWh/t could be raised).
+- **The steam dilution dominates the energy.** 1 kg of steam per kg of ethanol makes the dilution
+  steam more than half of the plant's heat; it is raised at the reactor's pressure, above the
+  effluent's dew point, so the effluent's heat cannot replace it. A process with less dilution
+  (Haro et al.: 1 mol of water per mol of ethanol) uses far less heat.
+- **The beds are one step.** Per-bed conversions and temperatures are not in the source; the
+  interheaters' total duty is.
+- **Assumed splits** in the quench, knock-out drum, caustic tower and columns; no column model.
+- **Old data**: the source is from 2011, on literature from 1962 to 2010.

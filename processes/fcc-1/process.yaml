@@ -1,44 +1,103 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of fcc-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the ChemE-as-Code
+# files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written inventory from REF BREF midpoints,
+# the yields of a worked correlation example and pseudo-formulas closing the balance) to a Tier 2
+# concept flowsheet of the same route; DESIGN.md D-001 records the route, D-010 the functional
+# unit and multi-functionality, D-013 what changed against the Tier 1 dataset.
 schema: cheme-as-code/process/v1
 id: fcc-1
 title: Fluid catalytic cracking of vacuum gas oil (full-combustion regenerator)
 summary: >-
-  Sourced conceptual inventory per tonne of fresh feed: yields from a worked example of published
-  FCC correlations, utilities and regenerator emissions as midpoints of EU REF BREF ranges, coke-burn
-  CO2 from the coke's carbon, CH4 and N2O from IPCC defaults. Five co-products, unallocated. No
-  flowsheet; not reviewed.
+  FCC of vacuum gas oil (1.00 wt-% S), 2.0 Mt/a: riser, single-stage full-combustion
+  regenerator, waste heat boiler, main fractionator and gas plant; gasoline, C3/C4 cut, dry gas,
+  cycle oils and exported steam. Concept stage: balance solved by core on surrogate lumps with an
+  open worked example's yields, reactor-regenerator heat balance closed, preliminary LCI.
+description: |
+  Vacuum gas oil is cracked on a fluidised zeolite catalyst without hydrogen, the fluid catalytic
+  cracking of the REF BREF (2015, section 2.5) for vacuum distillate feed, which the BREF says runs
+  typically in full combustion. The feed is preheated against the main fractionator's pumparounds
+  and atomised with steam into the riser, where hot regenerated catalyst vaporises and cracks it
+  in seconds at 525 degC. The catalyst drops out of the vapours in the disengager, is steam
+  stripped and burns its coke off with air in a single-stage regenerator at 715 degC. The heat of
+  that burn, carried by the circulating catalyst, is what vaporises the feed and drives the
+  endothermic cracking. The CO-free flue gas raises HP steam in a waste heat boiler. The reactor
+  vapours go to the main fractionator (light cycle oil side draw, slurry bottoms with a steam
+  generator) and its overhead through the wet gas compressor to the gas plant, which makes dry
+  gas, the olefinic C3/C4 cut and stabilised gasoline.
+
+  A vacuum gas oil is a mixture that core cannot carry as pseudocomponents in a flowsheet, so the
+  feed is five defined surrogate lumps (paraffins, naphthenes, mono- and diaromatics and a sulfur
+  lump for the assay's 1.00 wt-% S) and each product cut is a few surrogates. The riser is one
+  conversion step with one lumped reaction that reproduces the product slate of an open worked
+  example of the Gary et al. yield correlations (Jechura 2019) at 72 vol% conversion, with the
+  feed sulfur split between H2S, the liquids and the coke as the REF BREF gives it. The material
+  balance is solved by cheme-as-code (the cracking, the coke burn and an air specification for
+  2.5 mol-% O2 in the flue gas, component splits for the separations); a balance script closes
+  the reactor-regenerator heat balance, which core does not calculate, and gives every duty and
+  power. Per tonne of feed: 471.5 kg of gasoline, 145.9 kg of C3/C4 (33.4 kg propylene), 49.3 kg
+  of dry gas with the H2S, 206.0 kg of LCO, 78.4 kg of HCO and slurry, and 49.0 kg of coke burnt:
+  167 kg of CO2, 1.0 kg of SO2. The burn heats about 6.9 t of circulating catalyst per t of feed
+  and needs only 222 degC of feed preheat, so no fuel is fired; 51 kWh of electricity (mostly the
+  main air blower), 60 kg of steam used and 243 kg of HP steam exported. See DESIGN.md for every
+  assumption.
 families: [refining]
-keywords: [fluid catalytic cracking, FCC, vacuum gas oil, cracked gasoline, LPG, light cycle oil, regenerator, coke burn, zeolite]
-facets: {feedstock_basis: [fossil], product_classes: [fuels], unit_operations: [reaction, distillation, combustion], region: generic}
+keywords: [fluid catalytic cracking, FCC, vacuum gas oil, cracked gasoline, LPG, propylene, light cycle oil, slurry, regenerator, coke burn, full combustion, heat balance, catalyst circulation, zeolite, waste heat boiler]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fuels]
+  unit_operations: [reaction, combustion, distillation, compression, absorption, heat-exchange]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The yields come from a worked example
+# of published correlations, not from a kinetic model of this feed (D-004).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams). cheme process propagate solves the riser (one conversion step with one
+    lumped cracking reaction on surrogate lumps, element-balanced, L-1, L-2), the coke burn, the
+    air specification and four component separators. scripts/balance.py closes the
+    reactor-regenerator heat balance (catalyst circulation and feed preheat) and the process energy
+    balance to 0.1 kW on ideal-gas enthalpies with heats of vaporisation (thermo 0.6.1). Preliminary
+    gate-to-gate LCI with energy allocation between the five products and the exported steam.
+    cheme maturity reaches no level (assumed yields); the claim `maturity: concept` is the lowest
+    value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: vacuum-gas-oil, role: feedstock, inventory_key: "feed:vacuum-gas-oil"}
-    - {chemical: air, role: feedstock, note: "regenerator air, free; the oxygen burnt with the coke is feed:O2"}
+    - {chemical: vacuum-gas-oil, role: feedstock, inventory_key: "feed:VGO", note: "Johan Sverdrup vacuum distillate 375 to 565 degC, 1.00 wt-% S, five surrogate lumps (DESIGN.md D-003); linked to refinery-distillation-1 in lca/mappings.yaml"}
+    - {chemical: steam, role: feedstock, inventory_key: "feed:STM", note: "MP steam by mass: dispersion, catalyst stripping, side strippers, 60 kg/t of feed; it leaves in the sour water"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: regeneration air, 713 kg/t of feed, free"}
   outputs:
-    - {chemical: fcc-gasoline, role: main-product, inventory_key: "product:gasoline"}
-    - {chemical: liquefied-petroleum-gas, role: co-product, inventory_key: "product:lpg", note: "olefinic C3/C4 cut; about 23 wt% propylene, not split off here"}
-    - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:dry-gas", note: "C2 and lighter, with the H2S"}
-    - {chemical: light-cycle-oil, role: co-product, inventory_key: "product:light-cycle-oil"}
-    - {chemical: heavy-cycle-oil, role: co-product, inventory_key: "product:heavy-cycle-oil", note: "main fractionator bottoms (heavy cycle oil and slurry)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "coke burn in the regenerator, the unit's direct CO2"}
-    - {chemical: carbon-monoxide, role: emission, inventory_key: "emission:CO"}
+    - {chemical: fcc-gasoline, role: main-product, inventory_key: "product:GASO", note: "stabilised C5+ gasoline, 471.5 kg/t of feed; the functional unit"}
+    - {chemical: liquefied-petroleum-gas, role: co-product, inventory_key: "product:LPG", note: "olefinic C3/C4 cut, 145.9 kg/t of feed, 22.9 wt-% propylene (its composition is on the exchange); not split into propylene: no C3 splitter in the boundary"}
+    - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:DG", note: "dry gas (H2, C1, C2) with the H2S, 49.3 kg/t of feed, to the refinery's amine unit and fuel gas"}
+    - {chemical: light-cycle-oil, role: co-product, inventory_key: "product:LCO", note: "206.0 kg/t of feed"}
+    - {chemical: heavy-cycle-oil, role: co-product, inventory_key: "product:HCO", note: "main fractionator bottoms (heavy cycle oil and slurry), 78.4 kg/t of feed"}
+    - {chemical: steam, role: co-product, note: "product:STX: HP steam raised in the waste heat boiler and the slurry steam generator and exported, 187 kWh (243 kg) per t of feed, allocated by energy (D-010). No inventory_key on purpose: with one, the build would offer this unit as an Atlas producer of steam"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "coke burn in the regenerator, 167 kg/t of feed, the unit's direct CO2"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2", note: "the coke's sulfur, 1.0 kg/t of feed"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "water vapour of the coke burn"}
-    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2", note: "SOx as SO2"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "sour water"}
-  # emission:NOx, N2O, CH4 and PM are not listed, as in utility-steam-ng-boiler: see the dataset.
+    - {chemical: wastewater, role: waste, inventory_key: "product:SW", note: "sour water, 60 kg/t of feed"}
+  # emission:NOx, CO, CH4 and N2O are estimates per t of feed (lca/lca.yaml), the catalyst fines
+  # an emission exclusion with their amount (D-011).
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "gross, pressure not stated by the source; the steam the unit raises is not credited"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:cooling-water"}
-basis: {capacity: "per tonne of fresh feed (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "51 kWh/t of feed: main air blower, wet gas compressor, charge pump, fans and pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "heat rejected, 107 kWh/t of feed"}
+basis:
+  capacity: "250 t/h of vacuum gas oil (2.0 Mt/a in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, not chosen
 publication: {status: public, license: CC-BY-4.0}
 references:
-  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, sections 2.5 and 3.5, Tables 3.33 to 3.37 and 3.54", doi: 10.2791/010758}
-  - {title: "Jechura, J. (2019) Catalytic Cracking, CBEN 409 Petroleum Refining Processes course notes, Colorado School of Mines, slides 15, 16 and 27", url: "https://people.mines.edu/jjechura/wp-content/uploads/sites/120/2019/02/CBEN409_07_Catalytic_Cracking.pdf"}
-  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary, Table 8 (p. 53)", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, sections 2.5 and 3.5 (Tables 3.33 to 3.37) and Table 3.54", doi: 10.2791/010758}
+  - {title: "Jechura, J. (2019) Fluidized Catalytic Cracking, CBEN 409 Petroleum Refining Processes course notes, Colorado School of Mines (updated 1 July 2019), slides 15, 16 and 23 to 27; © Jechura, no open licence; facts only", url: "https://people.mines.edu/jjechura/wp-content/uploads/sites/120/2019/02/CBEN409_07_Catalytic_Cracking.pdf"}
+  - {title: "TotalEnergies, crude oil data sheet Johan Sverdrup (assay of 1 April 2021, sheet July 2021): properties of the 375-565 degC vacuum distillate; manufacturer literature", url: "https://trading.totalenergies.com/wp-content/uploads/2025/11/JOHAN-SVERDRUP.pdf"}
+  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary: Table 4 note h, Table 5 and Table 8", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 1 (Tables 1.1, 1.2) and ch. 2 (Table 2.2)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): critical constants, vapour pressures, heats of vaporisation, ideal-gas heat capacities and formation enthalpies of the surrogate components, IAPWS-IF97 steam; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/fcc-1, access: public}

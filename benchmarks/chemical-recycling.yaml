@@ -7,6 +7,9 @@
 # but of a different product: liquid fuel after on-site upgrading, US plants, about 2016. The JRC 2026
 # range of company-reported yields is recorded as a second reference; it is not independent of the
 # dataset, which takes its yield from another part of the same report.
+# plastic-pyrolysis-1 Tier 2 (#647): the binding moves to the dataset written from the flowsheet;
+# the yield is now per kg of bales as received (water, PET, PVC and inerts included), 0.656 kg/kg,
+# inside the survey's range (DESIGN.md D-013).
 #
 # bhet-pet-glycolysis-1 (#516): benchmarks must be independent of the dataset (docs/benchmarks.md).
 # The dataset takes its conversion split, its crystallisation yields and its water ratios from
@@ -67,11 +70,11 @@ kpis:
 
 datasets:
   - process: plastic-pyrolysis-1
-    dataset: plastic-pyrolysis-mixed-polyolefins
-    conditions: {technology: "continuous thermal pyrolysis, raw oil not upgraded", feed: "pyrolysis-ready mixed PE/PP, modelled as pure (CH2)n", basis: conceptual inventory}
+    dataset: thermal-pyrolysis-of-sorted-mixed-polyolefin-waste-in-an-extruder-fed-rotary-kiln-to-raw-pyrolysis-oil-5-t-h
+    conditions: {technology: "continuous thermal pyrolysis in an extruder-fed rotary kiln at 748 K, raw oil not upgraded", feed: "sorted mixed PE/PP bales (DKR 323-2 type) with 3 % PET, 1 % PVC, 2 % inerts, 5 % water", basis: "concept flowsheet, balance solved by core (DESIGN.md D-005)"}
     kpis:
-      pyrolysis-oil-yield: {expression: product:plastic-pyrolysis-oil / feed:mixed-polyolefin-waste, reference: benavides-2017-ptf-liquid-yield}
-      pyrolysis-specific-electricity: {expression: feed:electricity / product:plastic-pyrolysis-oil, per: product:plastic-pyrolysis-oil}
+      pyrolysis-oil-yield: {expression: product:OIL / feed:MPO, reference: benavides-2017-ptf-liquid-yield}
+      pyrolysis-specific-electricity: {expression: feed:POWER / product:OIL, per: product:OIL}
   - process: bhet-pet-glycolysis-1
     dataset: bhet-by-batch-glycolysis-of-pet-flake-with-crystallisation-from-water-5000-t-a
     conditions: {technology: "zinc-acetate-catalysed glycolysis of washed PET flake at the glycol's atmospheric reflux, water quench and oligomer recycle, crystallisation and recrystallisation from water, vacuum drying, water and glycol distilled and recycled", basis: "concept balance, ratios from EP 0 723 951 A1 Example 2 and ASSUMED (DESIGN.md D-004 to D-009)"}

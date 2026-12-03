@@ -1,0 +1,68 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Atmospheric and vacuum distillation of crude oil (crude unit and high vacuum unit), the Tier 2
+# upgrade of refinery-distillation-1. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+capacity:
+  basis: crude oil as received (the LCI's functional unit is 1 kg of gas oil; all cuts are co-products)
+  product_t_per_d: 5437                 # gas oil, 226.5 t/h from the balance (S14)
+  product_kg_per_h: 226537
+  feed_t_per_h: 1000                    # 8 Mt/a of crude in 8000 h, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Crude oil
+    terminal: crude-oil
+    source_of_values: "Johan Sverdrup (Norway), TotalEnergies crude oil data sheet, assay of 01-Apr-2021 (SRC-2): 882.8 kg/m3 at 15 degC (28.7 API), 0.81 wt-% S, 0.17 wt-% N, TBP curve and cut properties; 32 surrogate lumps (D-003); water 0.2 wt-% and salt 30 mg/kg as NaCl ASSUMED (the sheet gives neither)"
+    composition_wt_percent: {light ends C2-C4: 2.1, naphtha C5-180 degC: 14.4, kerosene 180-240 degC: 8.2, gas oil 240-360 degC: 22.7, vacuum gas oil 360-560 degC: 31.7, vacuum residue above 560 degC: 20.9}
+    conditions: {pressure_kPa_a: 200, temperature_K: 298.15}   # ASSUMED
+  - name: Desalter wash water
+    terminal: water
+    source_of_values: "8.5 % v/v on crude, the midpoint of the REF BREF's 7 to 10 % v/v for crudes above 875 kg/m3 (SRC-1 Table 3.52) (D-005)"
+  - name: MP steam (stripping, coil and ejectors)
+    terminal: steam
+    source_of_values: "1000 kPa(a), 523 K, ASSUMED; stripping steam per barrel of each fraction as PRELIM assumes it (SRC-4 Table 4 note d); ejector motive steam 1.2 kg/kg of the vacuum column overhead, ASSUMED (D-006, D-008)"
+  - name: Heater fuel
+    terminal: heater-fuel
+    source_of_values: "natural gas taken as methane, ASSUMED (D-009); flows from scripts/balance.py"
+products:
+  - name: Gas oil (light and heavy)
+    terminal: gas-oil
+    purity: "240 to 360 degC TBP cut, 0.49 wt-% S and 130 mg/kg N on hydrotreating-1's lumps (D-003); untreated, to the gas oil hydrotreater"
+  - name: LPG
+    terminal: lpg
+    use: "C3 and C4 with the crude's ethane (8 mol-%) and 2 wt-% pentanes, to LPG treating (D-007)"
+  - name: Stabilised naphtha
+    terminal: naphtha
+    use: "C5 to 180 degC, untreated full range, to the naphtha hydrotreater, splitter and reformer or a steam cracker (D-007)"
+  - name: Kerosene
+    terminal: kerosene
+    use: "180 to 240 degC, 0.05 wt-% S, to kerosene treating or the distillate hydrotreater"
+  - name: Vacuum gas oil
+    terminal: vacuum-gas-oil
+    use: "360 to 560 degC (light and heavy), 1.00 wt-% S, 0.17 wt-% N (SRC-2 375-565 degC cut), to the FCC or the hydrocracker (D-008)"
+  - name: Vacuum residue
+    terminal: vacuum-residue
+    use: "above 560 degC, 1.84 wt-% S (SRC-2 above 565 degC), to a coker, visbreaker, bitumen or fuel oil (D-008)"
+  - name: Desalter brine
+    terminal: brine
+    use: "wash water with the crude's water and salt, to wastewater treatment (D-005)"
+  - name: Sour water
+    terminal: sour-water
+    use: "reflux drum water and ejector condensate, to the sour water stripper (D-007, D-008)"
+utilities:
+  - {name: Electric power, use: "pumps, off-gas compressor, air cooler fans, desalter transformers (electric drives ASSUMED, D-010)"}
+  - {name: MP steam, pressure_kPa_a: 1000, use: "stripping steam of both columns and the side strippers, vacuum coil steam, ejector motive steam, by mass", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 315.15, use: "overhead trim, product trims, stabiliser condenser, off-gas compressor coolers, ejector condensers", note: "17 K rise, the REF BREF's basis (SRC-1 Table 3.77)"}
+  - {name: Air cooling, use: "atmospheric overhead condenser, product and pumparound air coolers"}
+  - {name: Fuel, use: "crude heater F-101 and vacuum heater F-102 (natural gas or refinery fuel gas)"}
+site:
+  location: ASSUMED generic EU refinery, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "The crude is 32 defined surrogate lumps fitted to the assay's yields, sulfur and nitrogen, because core takes no pseudocomponents in a flowsheet (D-003, L-1); ASSUMED type splits and hydrogen targets for the kerosene, vacuum gas oil and residue."
+  - "The assay's TBP yields at the REF BREF's cut points are taken as the plant's yields: sharp cuts, no thermal cracking (D-004)."
+  - "Columns and drums are component splits; the vaporised share at each heater outlet is set by design (distillates plus 3 wt-% overflash in the crude heater, the vacuum gas oil in the vacuum heater), not flashed (D-006, D-008, L-3)."
+  - "Pumparound shares, draw and rundown temperatures, reflux ratios and the 30 K heat recovery approach ASSUMED (D-006 to D-010)."
+  - "Energy balance without heat losses of columns and piping and without exchanger fouling; heater wall losses 2 % of the fuel (D-009, D-010)."

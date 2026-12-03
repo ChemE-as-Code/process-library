@@ -34,7 +34,6 @@ FEED_PREFIXES = ("feed", "input", "consumable")
 #: own review), after which the entry goes from here.
 UNNAMED_REGISTRY_FLOWS = {
     "acrylonitrile-1/feed:CAIR": "air",  # combustion air to the thermal oxidiser
-    "bio-ethylene-1/feed:O2": "air",  # combustion oxygen from ambient air
     "bioethanol-1/consumable:caustic": "sodium-hydroxide",
     "bioethanol-1/consumable:lime": "calcium-oxide",  # quicklime, as its LCA mapping counts it
     "bioethanol-1/consumable:sulfuric-acid": "sulfuric-acid",
@@ -61,7 +60,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "natural-gas-processing-1/feed:AIR": "air",
     "p-toluenesulfonyl-chloride-1/consumable:nitrogen": "nitrogen",
     "p-toluenesulfonyl-chloride-1/consumable:rinse-water": "water",
-    "plastic-pyrolysis-1/feed:O2": "air",  # combustion oxygen from ambient air
     "power-generation-1/consumable:scr-dilution-water": "water",  # the water of the 19 wt% aqueous ammonia
     "propylene-pdh-1/consumable:activated-alumina": "aluminium-oxide",  # activated alumina adsorbent
     "propylene-pdh-1/consumable:dmds": "dimethyl-disulfide",
@@ -108,11 +106,11 @@ NO_REGISTRY_IDENTITY = {
     "ibuprofen-1/consumable:raney-nickel": CATALYST,
     "hexamethylenediamine-1/consumable:raney-nickel": CATALYST,
     "glycerol-1/product:FAL": "the fatty-acid layer to the biodiesel plant, a mixture of no fixed composition",
-    "fcc-1/input:catalyst": CATALYST,
+    "fcc-1/consumable:fcc-catalyst": CATALYST,
     "formaldehyde-1/consumable:ecs-catalyst": CATALYST,
     "formaldehyde-1/consumable:femo-catalyst": CATALYST,
     "formaldehyde-1/consumable:oil-filters": ARTICLE,
-    "hydrocracking-1/input:catalyst": CATALYST,
+    "hydrocracking-1/consumable:hydrocracking-catalyst": CATALYST,
     "hydrogen-peroxide-1/feed:MKS": "the working-solution solvent make-up, a blend of C9 aromatic solvent and diisobutylcarbinol (process.yaml note), not one substance",
     "hydrogen-peroxide-1/consumable:ion-exchange-resin": SORBENT,
     "hydrogen-peroxide-1/consumable:palladium-catalyst-loss": PRECIOUS_METAL_LOSS,
@@ -147,7 +145,8 @@ NO_REGISTRY_IDENTITY = {
     "propylene-pdh-1/consumable:phosphate": "a phosphate, compound not named in the dataset",
     "polypropylene-1/consumable:catalyst-system": "a supported Ziegler-Natta catalyst with triethylaluminium and an alkoxysilane donor, counted together, not one substance",
     "polypropylene-1/consumable:additives": "stabilisers and processing additives (antioxidants, acid scavenger), not named in the source, not one substance",
-    "pvc-1/feed:STOPF": "the short-stop, a hindered-phenol antioxidant as a 30 wt% aqueous dispersion, compound not named in the dataset",
+    "refinery-distillation-1/consumable:demulsifier": "a desalter demulsifier, a surfactant blend whose composition the source does not state, not one substance",
+    "pvc-1/feed:STOPF":"the short-stop, a hindered-phenol antioxidant as a 30 wt% aqueous dispersion, compound not named in the dataset",
     "sodium-chlorate-1/consumable:sodium-dichromate": "sodium dichromate, Na2Cr2O7: the registry's atomic weights have no chromium, so it cannot carry the entry yet (the LCI keeps it a gap)",
     "sodium-cyanide-1/consumable:hcn-stabiliser": "an acid stabiliser, compound not named in the dataset",
     "sodium-cyanide-1/consumable:pt-rh-gauze": CATALYST,

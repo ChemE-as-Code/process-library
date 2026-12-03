@@ -7,21 +7,25 @@
 # sulfuric-acid.yaml does). Figures per barrel are not bound either: turning them into per tonne
 # needs a density, a modelling step (docs/benchmarks.md, Units), so they are cross-checks by hand.
 #
-# Crude and vacuum distillation (refinery-distillation-1):
-# - Bound: CO2 per t against one plant of REF BREF Table 3.78 (loads calculated by the source; the
-#   datasets compute CO2 from the fuel and IPCC's refinery gas default instead).
+# Crude and vacuum distillation (refinery-distillation-1, Tier 2 since #649; the KPIs are bound to
+# the dataset written from the flowsheet, lca/dataset.yaml, which holds both units per t of crude):
+# - Bound: fuel and CO2 per t of crude against the one plant of REF BREF Table 3.78 (TOTAL
+#   Mitteldeutschland), its crude unit and vacuum unit together over its 8.5 Mt/yr of crude: fuel
+#   1138.8 + 639.5 GWh/yr (209.2 kWh/t), CO2 220 927 + 182 252 t/yr (47.4 kg/t). The dataset
+#   computes its fuel from its own energy balance, so the plant is independent of it.
 # - Transcription check by hand, not a reference: REF BREF (Barthe et al. 2015, EUR 27140 EN,
-#   doi:10.2791/010758) Table 3.77 p. 207 gives 400 to 680 MJ/t of fuel and 4 to 6 kWh/t for the
-#   atmospheric unit, 400 to 800 MJ/t and 1.5 to 4.5 kWh/t for the vacuum unit; the datasets take the
-#   midpoints, 150 kWh/t (540 MJ/t) and 5 kWh/t, 166.7 kWh/t (600 MJ/t) and 3 kWh/t.
-# - Cross-check by hand, not a reference: US DOE (2007, Energetics, "Energy and Environmental Profile
-#   of the U.S. Petroleum Refining Industry", Table 2-2 p. 42 and Tables 3-5 and 3-6 p. 53) gives 82 to
-#   186 thousand Btu per barrel of crude for atmospheric distillation (gross, desalting and steam
-#   fuel included) and 2.3 thousand Btu/bbl of electricity, 51 to 113 thousand Btu per barrel of vacuum
-#   feed and 1.2 thousand Btu/bbl of electricity. At the assay's 7.137 bbl/t (crude) and 6.491 bbl/t
-#   (969 kg/m3, residue above 375 degC), both ASSUMED for the US slate, they are about 172 to 389 kWh/t
-#   and 4.8 kWh/t, 97 to 215 kWh/t and 2.3 kWh/t. The datasets give 155 and 5 kWh/t (atmospheric; DOE
-#   also counts the boiler fuel of the steam, grid losses and desalting) and 169.7 and 3 kWh/t (vacuum).
+#   doi:10.2791/010758) Table 3.77 p. 207 gives 400 to 680 MJ/t of fuel, 4 to 6 kWh/t and 25 to 30
+#   kg/t of steam for the atmospheric unit per t of crude, 400 to 800 MJ/t, 1.5 to 4.5 kWh/t and 20
+#   to 60 kg/t for the vacuum unit per t of its feed. The dataset gives 333 MJ/t, 3.1 kWh/t and 19.3
+#   kg/t (crude unit) and 303 MJ, 2.0 kWh and 36.2 kg per t of residue (vacuum unit): the crude unit's
+#   fuel, power and steam and the vacuum unit's fuel are below, each a cut-off with its size in
+#   processes/refinery-distillation-1/lca/lca.yaml (DESIGN.md D-013). Combining the two units' ranges
+#   per t of crude needs the residue yield, a modelling step, so they are not bound.
+# - Cross-check by hand, not a reference: PRELIM v1.0 (Abella et al. 2015, Table 4, after Gary et al.
+#   2007) gives 57 to 67 MJ/bbl of fuel and 0.9 kWh/bbl for atmospheric and 32 to 42 MJ/bbl and 0.3
+#   kWh/bbl for vacuum distillation per barrel of unit feed; at the assay's 7.137 bbl/t of crude and
+#   6.491 bbl/t of residue (969 kg/m3), both ASSUMED, about 407 to 478 MJ/t and 6.4 kWh/t, 208 to 273
+#   MJ/t and 1.9 kWh/t. The superseded Tier 1 datasets were removed (DESIGN.md D-014).
 #
 # Catalytic reforming (catalytic-reforming-1, Tier 2 since #637; the KPIs are bound to the dataset
 # written from the flowsheet, lca/dataset.yaml):
@@ -67,100 +71,89 @@
 # (naphtha to residue), so they are not recorded as ranges. An open-access paper on ULSD units
 # (Sustainability 11:2184, 2019) could not be downloaded.
 #
-# Fluid catalytic cracking (fcc-1):
-# - fcc-specific-co2 is the one independent check: the dataset's CO2 follows from the coke yield of a
-#   worked example of textbook correlations (Jechura 2019) and PRELIM's coke hydrogen, not from the
-#   BREF's CO2 table.
-# - Liquid yield, not bound: the dataset's liquid yield is 1 minus its dry-gas and coke yields
-#   (0.902), taken from the same course notes whose rule of thumb (90 to 93 wt%, slide 15) would be the
-#   reference, so it records no_open_reference.
-# - Transcription check by hand, not a reference: REF BREF Table 3.33 p. 164 gives 8 to 50 kWh/t for
-#   FCC, and Table 3.37 p. 167 particulates of 0.015 to 0.100 kg/t (average 0.040) for 20 EU units;
-#   the dataset takes the midpoint and the average.
-# - Cross-check by hand: US DOE (2007) Table 4-9 states FCC electricity per barrel (12.5 x 10^3
-#   Btu/bbl) and PRELIM v1.0 (note h of its energy table) 6.9 kWh/bbl; at the example's 25 degAPI feed
-#   they would be about 25 and 48 kWh/t.
+# Fluid catalytic cracking (fcc-1, Tier 2 since 2026-12-03):
+# - The dataset is generated from the flowsheet (core's material balance on surrogate lumps,
+#   scripts/balance.py's heat and energy balance), so the REF BREF's utility and CO2 ranges (Tables
+#   3.33 and 3.35) are independent checks, not its source: CO2, electricity, steam produced and
+#   cooling water are bound to them. Steam consumed (60 kg/t) and the catalyst make-up (1.45 kg/t)
+#   are still chosen as Table 3.33 midpoints, so they are not bound.
+# - The CO2 follows from the coke yield of a worked example of textbook correlations (Jechura 2019,
+#   slide 16) and PRELIM's coke hydrogen, not from the BREF's CO2 table.
+# - Liquid yield, not bound: the yields are the worked example's, and the same notes' rule of thumb
+#   (mass liquid yields usually 90 to 93 %, slide 15) would be the reference: no_open_reference.
+# - Fuel is not a KPI: the design case fires none (the REF BREF gives 120 to 2000 MJ/t, Table 3.33);
+#   the gap is the lca/lca.yaml cut-off fired-fuel.
+# - Cross-checks by hand, not references (per barrel or per m3, which needs a density; at the
+#   feed's 931 kg/m3, 0.1480 t/bbl, our arithmetic): PRELIM v1.0 note h of Table 4 (after Gary et al.
+#   2007) gives 6.9 kWh/bbl for the air blower and off-gas compressors (46.6 kWh/t; dataset 47.3 for
+#   the two machines) and an excess of about 30 lb of steam per bbl (92 kg/t; dataset net 183 kg/t);
+#   PRELIM Table 5 gives 2.70 to 7.67 MJ/bbl of electricity (5 to 14 kWh/t) and 0.00 to 105 MJ/bbl of
+#   fuel gas; US DOE (2007) Table 4-9 12.5 x 10^3 Btu/bbl of electricity (25 kWh/t). REF BREF Table
+#   3.34 gives 0.19 to 1.50 kg SO2 and 0.107 to 0.416 kg NOx per m3 of fresh feed (dataset 0.93 kg/m3
+#   of SO2 from its coke sulfur; NOx is the midpoint, the dataset's own figure). Its two example
+#   units (Table 3.35) emit 110 000 and 200 000 Nm3/h of flue gas at 3 % O2 for 1314 and 2350 kt/yr,
+#   about 670 to 750 Nm3/t at 8000 to 8760 h; the dataset gives 546 Nm3/t with less coke (its CO2 167
+#   against their 207 and 212 kg/t).
 #
-# hydrocracking-1:
-# No hydrocracking KPI has a reference range yet. The only open per-tonne ranges found are those of
-# the REF BREF that hydrocracking-1 takes its midpoints from. The KPIs are per t of fresh feed (no
-# `per`), the basis the source states them on.
-# - Transcription check by hand, not a reference: REF BREF Table 3.62 p. 192 gives 260 to 400 Nm3
-#   H2/t of VGO feed (23.4 to 36.0 kg/t at 22.414 Nm3/kmol), Table 3.66 p. 195 gives 20 to 150 kWh/t
-#   and 400 to 1200 MJ/t of fuel, and section 3.13.2 p. 195 gives 50 to 110 l/t of waste water. The
-#   dataset gives 29.7 kg/t, 85 kWh/t, 800 MJ/t and 80 kg/t.
-# - A fuel KPI is not bound: the dataset counts the fuel in kg of methane, and an expression cannot
-#   turn kg into MJ (docs/benchmarks.md).
-# - Cross-check by hand: the US DOE profile of 1998 (Energetics, section 4.1.4 and Table 4-8) gives
-#   1000 to 2500 scf of hydrogen per bbl of feed and about 120 thousand Btu of fuel per bbl. At 911
-#   kg/m3 (the VGO of Sadighi et al. 2018, Int. J. Technol. 9:99, Table 1) they are about 17 to 42 kg/t
-#   of hydrogen and about 870 MJ/t of fuel. Both sources cite Meyers (1997) among others.
+# Hydrocracking (hydrocracking-1, Tier 2 since 2026-12-03):
+# - The dataset is generated from the flowsheet (core's material balance with yields fitted to UOP's
+#   single-stage recycle base case, EP 1326948 A1; scripts/balance.py's energy balance), so the REF
+#   BREF's hydrocracking ranges are now independent checks, not its source: hydrogen (Table 3.62),
+#   fuel and electricity (Table 3.66) are bound to them. The KPIs are per t of fresh feed (no `per`),
+#   the basis the source states them on.
+# - Hydrogen: Table 3.62's 260 to 400 Nm3/t is chemical consumption for feeds of 2 to 3 % S, 23.4 to
+#   36.0 kg/t at 2.016 kg per 22.414 Nm3 (our conversion); the KPI is the make-up stream (29.1 kg/t: 28.7 kg of H2
+#   and 0.4 kg of hydrogen-1's N2), whose hydrogen adds 3.6 kg/t lost dissolved to the 25.1 kg/t
+#   consumed; all lie inside.
+# - Sour water stays without a reference: the wash water was chosen with the BREF's 50 to 110 l/t in
+#   view (DESIGN.md D-007), so the range is not an independent check.
+# - Cross-check by hand, not a reference (per barrel; at the assay's 931 kg/m3, 0.1480 t/bbl, our
+#   arithmetic): US DOE (2007, Energetics, Table 4-10 p. 69, 2005, an average over licensed
+#   technologies including residue hydrocrackers) gives 120.0 thousand Btu/bbl of fuels (855 MJ/t),
+#   38.9 thousand Btu/bbl of electricity (77 kWh/t) and 71.8 thousand Btu/bbl of exported steam, and 2
+#   gal/bbl of sour water (Table 4-4, about 51 l/t). PRELIM v1.0 (Abella et al. 2015, Table 4 p. 31,
+#   after Gary et al. 2007) gives for a gas oil hydrocracker with less than 2000 scf/bbl of make-up
+#   hydrogen 106 MJ of fuel, 8.0 kWh and 50.0 lb of steam per bbl (716 MJ/t, 54 kWh/t, 153 kg/t); the
+#   dataset's make-up is about 1800 scf/bbl. The dataset's 856 MJ/t and 60 kWh/t lie between them; it
+#   exports no steam (lca/lca.yaml cut-off steam-export).
 schema: cheme-as-code/benchmarks/v1
 family: refining
 
 kpis:
-  cdu-heat-and-power:
-    title: Furnace fuel and electricity per t of crude oil, atmospheric unit
+  crude-vacuum-specific-fuel:
+    title: Heater fuel (LHV) per t of crude oil, atmospheric and vacuum units together
     unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF ranges
-      (Table 3.77) are the dataset's own source. US DOE (2007, Table 2-2) states 82 to 186 thousand
-      Btu per barrel; per tonne it needs a crude density, a modelling step (file comment).
-  cdu-specific-fuel:
-    title: Furnace fuel (LHV) per t of crude oil, atmospheric unit
-    unit: kWh/t
-    no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF range (Table 3.77,
-      400 to 680 MJ/t) is the dataset's own source. US DOE (2007) gives fuel and power together per
-      barrel only.
-  cdu-specific-electricity:
-    title: Electricity per t of crude oil, atmospheric unit
-    unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.77, 4 to 6 kWh/t) is the dataset's own source; US DOE (2007, Table 3-5) gives one
-      value per barrel (2.3 thousand Btu/bbl).
-  cdu-specific-co2:
-    title: Direct CO2 per t of crude oil, atmospheric unit
-    unit: kg/t
     references:
-      - id: bref-ref-cdu-co2-plant
-        range: [26, 26]
+      - id: bref-ref-crude-vacuum-fuel-plant
+        range: [209.2, 209.2]
         basis: unallocated
-        note: One EU plant's load (TOTAL Mitteldeutschland, 8.5 Mt/yr, 220 927 t/yr CO2), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened.
-        conditions: {technology: atmospheric crude distillation, region: EU}
+        note: "One EU plant (TOTAL Mitteldeutschland): fuel of its crude unit, 1138.8 GWh/yr, and of its vacuum unit, 639.5 GWh/yr, over its 8 500 000 t/yr of crude (Table 3.78); a zero-width range, not widened. The REF BREF's ranges per unit (Table 3.77) are not combined here (file comment)."
+        conditions: {technology: atmospheric and vacuum crude distillation, region: EU}
         source: &bref-ref
           citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
           url: https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf
           locator: Section 3.19, Table 3.78, p. 208
           kind: bref
-          accessed: "2026-11-05"
-  vdu-heat-and-power:
-    title: Furnace fuel and electricity per t of vacuum feed, vacuum unit
+          accessed: "2026-12-03"
+  crude-vacuum-specific-electricity:
+    title: Electricity per t of crude oil, atmospheric and vacuum units together
     unit: kWh/t
     no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF ranges
-      (Table 3.77) are the dataset's own source. US DOE (2007, Table 2-2) states 51 to 113 thousand
-      Btu per barrel of vacuum feed; per tonne it needs a density, a modelling step (file comment).
-  vdu-specific-electricity:
-    title: Electricity per t of vacuum feed, vacuum unit
-    unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.77, 1.5 to 4.5 kWh/t) is the dataset's own source; US DOE (2007, Table 3-6) gives one
-      value per barrel (1.2 thousand Btu/bbl).
-  vdu-specific-co2:
-    title: Direct CO2 per t of vacuum feed, vacuum unit
+      No open per-tonne range for both units together found (2026-12-03). The REF BREF gives 4 to 6
+      kWh per t of crude for the atmospheric and 1.5 to 4.5 kWh per t of feed for the vacuum unit
+      (Table 3.77); combining them per t of crude needs the residue yield, a modelling step, and
+      PRELIM (Table 4) gives per-barrel figures (file comment).
+  crude-vacuum-specific-co2:
+    title: Direct CO2 per t of crude oil, atmospheric and vacuum units together
     unit: kg/t
     references:
-      - id: bref-ref-vdu-co2-plant
-        range: [41, 41]
+      - id: bref-ref-crude-vacuum-co2-plant
+        range: [47.4, 47.4]
         basis: unallocated
-        note: One EU plant's load (TOTAL Mitteldeutschland, 4.5 Mt/yr of atmospheric residue, 182 252 t/yr CO2), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened.
-        conditions: {technology: vacuum distillation, region: EU}
+        note: "One EU plant's loads (TOTAL Mitteldeutschland, 220 927 t/yr CO2 from the crude unit and 182 252 t/yr from the vacuum unit, over 8 500 000 t/yr of crude), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened."
+        conditions: {technology: atmospheric and vacuum crude distillation, region: EU}
         source:
           <<: *bref-ref
-          locator: Section 3.19, Table 3.78, p. 208
   reforming-hydrogen-yield:
     title: Net hydrogen per t of reformer feed
     unit: kg/t
@@ -329,70 +322,118 @@ kpis:
     title: Liquid products (C3/C4 cut, gasoline, light and heavy cycle oil) per mass of FCC fresh feed
     unit: kg/kg
     no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). Jechura (2019, CBEN 409 course
-      notes, Colorado School of Mines, slide 15) says mass liquid yields are usually 90 to 93 %, but
-      the dataset's dry-gas and coke yields, which fix its liquid yield, come from the worked example
-      of the same notes (slide 16). The REF BREF gives no FCC yield range.
+      No open range independent of the dataset found (2026-11-05, rechecked 2026-12-03). Jechura
+      (2019, CBEN 409 course notes, Colorado School of Mines, slide 15) says mass liquid yields are
+      usually 90 to 93 %, but the dataset's yields come from the worked example of the same notes
+      (slide 16). The REF BREF gives no FCC yield range.
   fcc-specific-electricity:
     title: Electricity per t of FCC fresh feed
     unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.33, 8 to 50 kWh/t for FCC) is the dataset's own source; US DOE (2007, Table 4-9) and
-      PRELIM v1.0 give figures per barrel (file comment).
-  fcc-specific-particulates:
-    title: Particulates from the regenerator per t of FCC fresh feed
+    references:
+      - id: bref-ref-fcc-electricity
+        range: [8, 50]
+        basis: unallocated
+        note: FCC column of the table (RCC 2 to 60). Independent of fcc-1 since its Tier 2 upgrade (2026-12-03), whose electricity comes from its own drives (scripts/balance.py).
+        conditions: {technology: "fluid catalytic cracking units; sources 1997 to 2001", region: EU}
+        source: &bref-ref-fcc-t333
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.5.1, Table 3.33, p. 164
+          kind: bref
+          accessed: "2026-12-03"
+  fcc-steam-produced:
+    title: Steam produced per t of FCC fresh feed
     unit: kg/t
-    no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF's sample of 20 EU FCC
-      units (Table 3.37, 0.015 to 0.100 kg/t, average 0.040) is the dataset's own source.
+    references:
+      - id: bref-ref-fcc-steam-produced
+        range: [40, 60]
+        basis: unallocated
+        note: FCC column, steam produced (RCC 100 to 170); pressure not stated. Independent of fcc-1, whose steam follows from its waste heat boiler and slurry steam generator.
+        conditions: {technology: "fluid catalytic cracking units; sources 1997 to 2001", region: EU}
+        source: *bref-ref-fcc-t333
+  fcc-cooling-water:
+    title: Cooling water circulated per t of FCC fresh feed, at a 17 K rise
+    unit: m3/t
+    references:
+      - id: bref-ref-fcc-cooling-water
+        range: [5, 20]
+        basis: unallocated
+        note: FCC column, cooling water at a 17 K rise. Independent of fcc-1, whose heat to cooling water follows from its coolers and condensers.
+        conditions: {technology: "fluid catalytic cracking units; sources 1997 to 2001", region: EU}
+        source: *bref-ref-fcc-t333
   hc-hydrogen-consumption:
-    title: Hydrogen chemically consumed per t of fresh feed, vacuum gas oil hydrocracking
+    title: Make-up hydrogen per t of fresh feed, vacuum gas oil hydrocracking
     unit: kg/t
-    no_open_reference: >-
-      No open per-mass range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.62, 260 to 400 Nm3/t) is the dataset's own source. Per-barrel figures (US DOE 1998,
-      Energetics, section 4.1.4: 1000 to 2500 scf/bbl) need a feed density to become kg/t, a
-      modelling step. Searched: open reviews and course notes on VGO hydrocracking (only scf/bbl or
-      single pilot-test values, e.g. Peng et al. 2018, Front. Chem. Sci. Eng. 12:867).
+    references:
+      - id: bref-ref-hc-vgo-hydrogen
+        range: [23.4, 36.0]
+        basis: unallocated
+        note: Table 3.62 gives 260 to 400 Nm3/t of chemical hydrogen consumption for hydrocracking vacuum gas oil of 2 to 3 % S w/w (the table cites Meyers 1997 and VROM 1999); converted at 2.016 kg per 22.414 Nm3 (0 degC, 101.325 kPa, our conversion). The make-up stream exceeds chemical consumption by the hydrogen lost dissolved and carries hydrogen-1's 0.1 mol-% N2 (0.4 kg/t). Independent of hydrocracking-1 since its Tier 2 upgrade (2026-12-03), whose hydrogen follows from its reactions on the surrogate feed.
+        conditions: {technology: "hydrocracking of vacuum gas oil, 2 to 3 % S in the feed", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.13, Table 3.62, p. 192
+          kind: bref
+          accessed: "2026-12-03"
   hc-specific-electricity:
     title: Electricity per t of fresh feed, hydrocracking
     unit: kWh/t
-    no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF range (Table 3.66,
-      20 to 150 kWh/t, after Sema, Sofres 1991 and VROM 1999) is the dataset's own source. Read and
-      not usable: US DOE 1998 (Energetics, Table 4-8, per bbl), DOE 2006 Energy Bandwidth (no
-      hydrocracking section), PRELIM v1.5 documentation (no values printed).
+    references:
+      - id: bref-ref-hc-electricity
+        range: [20, 150]
+        basis: unallocated
+        note: Table 3.66, hydrocracking, after Sema, Sofres 1991 and VROM 1999. Independent of hydrocracking-1 since its Tier 2 upgrade (2026-12-03), whose electricity comes from its own drives (scripts/balance.py).
+        conditions: {technology: "hydrocracking; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.13.2, Table 3.66, p. 195
+          kind: bref
+          accessed: "2026-12-03"
+  hc-specific-fuel:
+    title: Fuel fired per t of fresh feed, hydrocracking
+    unit: MJ/t
+    references:
+      - id: bref-ref-hc-fuel
+        range: [400, 1200]
+        basis: unallocated
+        note: Table 3.66, hydrocracking, after Sema, Sofres 1991 and VROM 1999 (heating value basis not stated; compared with the dataset's fuel at its LHV). Independent of hydrocracking-1 since its Tier 2 upgrade (2026-12-03).
+        conditions: {technology: "hydrocracking; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.13.2, Table 3.66, p. 195
+          kind: bref
+          accessed: "2026-12-03"
   hc-sour-water:
     title: Sour water per t of fresh feed, hydrocracking
     unit: kg/t
     no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF range (section
-      3.13.2, 50 to 110 l/t) is the dataset's own source; no other open source read for this entry
-      states a hydrocracker waste-water flow.
+      No independent open range found (2026-12-03). The REF BREF range (section 3.13.2, 50 to 110
+      l/t) guided the wash water the flowsheet assumes (hydrocracking-1 DESIGN.md D-007), so it is
+      not an independent check; US DOE (2007, Table 4-4) gives 2 gal/bbl, per barrel (file comment).
 
 datasets:
   - process: refinery-distillation-1
-    dataset: crude-atmospheric-distillation
-    conditions: {technology: "atmospheric crude distillation, desalting not included", feed: "Johan Sverdrup type crude, 28.7 API", basis: conceptual inventory}
+    dataset: crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a
+    conditions: {technology: "desalting, atmospheric and vacuum distillation, natural-gas-fired heaters, steam ejectors", feed: "Johan Sverdrup crude, 28.7 API", basis: concept flowsheet with energy balance}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "LHV of methane, chemicals/chemicals.yaml; the dataset's heater fuel is natural gas taken as methane (processes/refinery-distillation-1 DESIGN.md D-009)"
     kpis:
-      cdu-heat-and-power: {expression: (feed:fuel + feed:electricity) / feed:crude-oil}
-      cdu-specific-fuel: {expression: feed:fuel / feed:crude-oil}
-      cdu-specific-electricity: {expression: feed:electricity / feed:crude-oil}
-      cdu-specific-co2:
+      crude-vacuum-specific-fuel:
+        expression: feed:heater-fuel * const:ch4-lhv / feed:crude-oil
+        reference: bref-ref-crude-vacuum-fuel-plant
+        out_of_range_reason: "About 137 kWh/t (492 MJ/t), below the one plant's 209 kWh/t: the dataset is a clean design case without heat losses or fouling, with 280 degC of preheat and 2 % heater wall losses; the gap is the cut-off heater-losses-fouling-margin of its lca/lca.yaml (processes/refinery-distillation-1 DESIGN.md D-013)."
+      crude-vacuum-specific-electricity: {expression: feed:electricity / feed:crude-oil}
+      crude-vacuum-specific-co2:
         expression: emission:CO2 / feed:crude-oil
-        reference: bref-ref-cdu-co2-plant
-        out_of_range_reason: "The plant's value is calculated by the source for its own fuel of 482 MJ/t (1138.8 GWh/yr over 8.5 Mt/yr, Table 3.78), an implied 54 kg/GJ; the dataset burns the REF BREF midpoint of 540 MJ/t at IPCC's refinery gas default of 57.6 kg/GJ (the BREF's own hydrogen-rich fuel gas factor is 43 kg/GJ, Table 3.59). Both are about 20 % apart from one plant, not a range."
-  - process: refinery-distillation-1
-    dataset: atmospheric-residue-vacuum-distillation
-    conditions: {technology: "vacuum distillation with steam ejectors", feed: "atmospheric residue above 360 degC of the same crude", basis: conceptual inventory}
-    kpis:
-      vdu-heat-and-power: {expression: (feed:fuel + feed:electricity) / feed:atmospheric-residue}
-      vdu-specific-electricity: {expression: feed:electricity / feed:atmospheric-residue}
-      vdu-specific-co2:
-        expression: emission:CO2 / feed:atmospheric-residue
-        reference: bref-ref-vdu-co2-plant
-        out_of_range_reason: "The plant's value is calculated by the source for its own fuel of 512 MJ/t (639.5 GWh/yr over 4.5 Mt/yr, Table 3.78); the dataset burns the REF BREF midpoint of 600 MJ/t at IPCC's refinery gas default of 57.6 kg/GJ, so 34.6 kg/t. The plant's implied factor, about 80 kg/GJ, suggests a liquid fuel; one plant, not a range."
+        reference: bref-ref-crude-vacuum-co2-plant
+        out_of_range_reason: "About 27 kg/t, below the one plant's 47.4 kg/t: less fuel (the reason on crude-vacuum-specific-fuel) and natural gas at about 55 kg CO2/GJ, while the plant's loads imply about 54 kg/GJ for its crude unit and about 80 kg/GJ for its vacuum unit, which suggests a liquid fuel there (processes/refinery-distillation-1 DESIGN.md D-013)."
   - process: catalytic-reforming-1
     dataset: catalytic-reforming-of-heavy-naphtha-with-continuous-catalyst-regeneration-ccr-200-t-h-of-naphtha
     conditions: {technology: "CCR, four stacked radial-flow reactors at 515 degC inlet, 0.6 to 0.45 MPa(a), Pt-Sn/alumina; reformate of 75.8 wt% aromatics (RON about 100)", feed: "hydrotreated heavy naphtha, C6 to C9+ lumps of an industrial CCR feed (53/29/19 mol% P/N/A)", basis: "concept balance solved by core; ASSUMED conversions scaled to open yield figures (DESIGN.md D-004)"}
@@ -473,17 +514,56 @@ datasets:
           the two reference units' about 275 and 247 MJ/t (their fuel over throughput); see
           ht-distillate-fuel. The second unit may repeat the naphtha hydrotreater's row.
   - process: fcc-1
-    dataset: fcc-vgo-full-combustion
-    conditions: {technology: "FCC, full combustion, gas oil feed of 25 degAPI", basis: conceptual inventory}
+    dataset: fluid-catalytic-cracking-of-vacuum-gas-oil-full-combustion-regenerator-2.0-mt-a
+    conditions: {technology: "FCC of vacuum gas oil (931 kg/m3, 1.00 wt-% S), single-stage full-combustion regenerator, riser 525 degC, regenerator 715 degC, electric main air blower, no expander, 2.0 Mt/a", basis: "concept balance solved by core on surrogate lumps with the yields of a worked correlation example; heat and energy balance by scripts/balance.py (DESIGN.md D-003 to D-008)", per: t of feed, region: EU, year: 2026}
+    constants:
+      hps-heat:
+        value: 0.76879
+        unit: kWh/kg
+        provenance: calculated
+        source: "HP steam at 4200 kPa(a) and 400 degC (3210.9 kJ/kg) less boiler feed water at 105 degC (443.2 kJ/kg), IAPWS-IF97 via thermo 0.6.1: converts the dataset's kWh of exported steam to kg (DESIGN.md D-008)"
+      cw-heat:
+        value: 19.739
+        unit: kWh/m3
+        provenance: calculated
+        source: "1000 kg x 4.18 kJ/(kg K) x 17 K / 3600: the heat one m3 of cooling water takes up at the REF BREF's 17 K rise (Table 3.33); water heat capacity ASSUMED"
     kpis:
-      fcc-specific-co2: {expression: emission:CO2 / feed:vacuum-gas-oil, reference: bref-ref-fcc-co2}
-      fcc-liquid-yield: {expression: (product:lpg + product:gasoline + product:light-cycle-oil + product:heavy-cycle-oil) / feed:vacuum-gas-oil}
-      fcc-specific-electricity: {expression: feed:electricity / feed:vacuum-gas-oil}
-      fcc-specific-particulates: {expression: emission:PM / feed:vacuum-gas-oil}
+      fcc-specific-co2: {expression: emission:CO2 / feed:VGO, reference: bref-ref-fcc-co2}
+      fcc-liquid-yield: {expression: (product:LPG + product:GASO + product:LCO + product:HCO) / feed:VGO}
+      fcc-specific-electricity:
+        expression: feed:POWER / feed:VGO
+        reference: bref-ref-fcc-electricity
+        out_of_range_reason: >-
+          51.0 kWh/t, 2 % above the range: the main air blower (35.8 kWh/t) and the wet gas
+          compressor (11.5 kWh/t) are taken with electric drives and no flue gas expander (DESIGN.md
+          D-008). Units that drive the blower by a steam turbine or a power recovery expander draw
+          far less electricity; PRELIM (after Gary et al.) gives 6.9 kWh/bbl, about 46.6 kWh/t, for
+          the same two machines (file comment).
+      fcc-steam-produced:
+        expression: product:STX / const:hps-heat / feed:VGO
+        reference: bref-ref-fcc-steam-produced
+        out_of_range_reason: >-
+          243 kg/t, four times the range's top: the CO-free flue gas is cooled from 715 to 200 degC
+          in the waste heat boiler with no expander ahead of it (161 kg/t), and the slurry
+          pumparound heat beyond the feed preheat raises steam (82 kg/t), because the coke burn
+          leaves the feed needing only 222 degC of preheat (DESIGN.md D-006, D-008, D-012). An
+          expander, a hotter feed preheat or a higher stack temperature would lower it. PRELIM
+          (after Gary et al.) gives an excess of about 30 lb/bbl (92 kg/t); the dataset's net export
+          is 183 kg/t.
+      fcc-cooling-water:
+        expression: product:CW / const:cw-heat / feed:VGO
+        reference: bref-ref-fcc-cooling-water
   - process: hydrocracking-1
-    dataset: hydrocracking-vgo-single-stage-recycle
-    conditions: {technology: "single-stage recycle, high pressure", feed: "vacuum gas oil, 1.0 % S w/w (surrogate, the linked crude's VGO)", basis: conceptual inventory}
+    dataset: vacuum-gas-oil-hydrocracking-single-stage-with-recycle-of-the-unconverted-oil-1.6-mt-a
+    conditions: {technology: "single-stage VGO hydrocracking with recycle of the unconverted oil, NiMo pretreat and zeolite cracking at 17 MPa, cold HP separator, steam stripper and main fractionator, 2.5 % bleed, 1.6 Mt/a; feed 1.00 wt-% S", basis: "concept balance solved by core on surrogate lumps, yields fitted to UOP's single-stage recycle base case; energy balance by scripts/balance.py, start of run, no heat losses, no steam export (DESIGN.md D-003 to D-009)", per: t of feed, region: EU, year: 2026}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "chemicals/chemicals.yaml methane lhv (the heater fuel is taken as methane, DESIGN.md D-009)"
     kpis:
-      hc-hydrogen-consumption: {expression: feed:hydrogen / feed:vacuum-gas-oil}
-      hc-specific-electricity: {expression: feed:electricity / feed:vacuum-gas-oil}
-      hc-sour-water: {expression: output:wastewater / feed:vacuum-gas-oil}
+      hc-hydrogen-consumption: {expression: feed:H2 / feed:VGO, reference: bref-ref-hc-vgo-hydrogen}
+      hc-specific-electricity: {expression: feed:POWER / feed:VGO, reference: bref-ref-hc-electricity}
+      hc-specific-fuel: {expression: feed:FUEL * const:ch4-lhv / feed:VGO, reference: bref-ref-hc-fuel}
+      hc-sour-water: {expression: product:SW / feed:VGO}

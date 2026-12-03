@@ -1,0 +1,74 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Single-stage hydrocracking of vacuum gas oil with recycle of the unconverted oil, the Tier 2
+# upgrade of hydrocracking-1. Values marked ASSUMED are engineering choices of this concept study,
+# not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+capacity:
+  basis: fresh vacuum gas oil fed to the unit (the LCI's functional unit is 1 kg of diesel)
+  product_t_per_d: 1368                 # diesel, 57.0 t/h from the balance (S40)
+  product_kg_per_h: 56999
+  feed_t_per_h: 200                     # 1.6 Mt/a of VGO in 8000 h, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Vacuum gas oil
+    terminal: VGO
+    source_of_values: "Johan Sverdrup crude, vacuum distillate 375-565 degC: 931 kg/m3 at 15 degC, 1.00 wt-% S, 0.17 wt-% total N (517 mg/kg basic N), UOP K 11.8, Conradson carbon 0.5 wt-%, Ni and V 0 mg/kg (TotalEnergies assay, SRC-2); seven surrogate lumps with 12.63 wt-% H (D-003)"
+    composition_wt_percent: {paraffins (n-octacosane): 22.0, naphthenes (n-hexadecylcyclohexane): 28.0, monoaromatics (n-hexadecylbenzene): 20.0, polyaromatics (1-decylnaphthalene): 19.9, sulfides (di-n-decyl sulfide): 2.94, thiophenic sulfur (benzonaphthothiophene): 5.12, nitrogen (carbazole): 2.03}
+    conditions: {pressure_kPa_a: 400, temperature_K: 393.15}   # ASSUMED
+  - name: Make-up hydrogen
+    terminal: H2
+    source_of_values: "hydrogen-1's PSA product, 99.9 mol-% H2 at 2850 kPa(a) and 313 K (D-006); flow solved for 1500 Nm3 H2 per m3 of fresh feed in the treat gas"
+    composition_mol_percent: {hydrogen: 99.9, nitrogen: 0.1}
+  - name: Wash water
+    terminal: WW
+    source_of_values: "50 kg/t of fresh feed, ASSUMED deaerated (D-007)"
+  - name: MP steam (stripping)
+    terminal: STM
+    source_of_values: "1400 kPa(a), 523 K; 10 kg/t to the stripper and 20 kg/t to the fractionator, ASSUMED (D-007)"
+  - name: Heater fuel
+    terminal: FUEL
+    source_of_values: "natural gas taken as methane, ASSUMED (D-009); flows from scripts/balance.py"
+products:
+  - name: Diesel
+    terminal: DSL
+    purity: "288 to about 380 degC (UOP's base case cut, SRC-4); sulfur and nitrogen below 1 mg/kg in the model (the heteroatom lumps leave with the bleed), 14.5 wt-% H (D-004, D-005)"
+  - name: Kerosene
+    terminal: KERO
+    use: "127 to 288 degC (SRC-4's cut), jet fuel or kerosene blendstock, 508 kg/t of fresh feed (D-005)"
+  - name: Heavy naphtha
+    terminal: HN
+    use: "C7 to 127 degC, to the catalytic reformer's naphtha pool, 106 kg/t (D-005)"
+  - name: Light naphtha
+    terminal: LN
+    use: "C5-C6, to isomerisation or gasoline blending, 51 kg/t (D-005)"
+  - name: LPG
+    terminal: LPG
+    use: "sweet C3-C4 after the amine wash, 29 kg/t (D-005, D-007)"
+  - name: Sweet off-gas
+    terminal: OFFGAS
+    use: "hydrogen-rich LP separator and stripper gas after the LP amine absorber, to the refinery fuel gas header, 13 kg/t (D-007)"
+  - name: Unconverted-oil bleed
+    terminal: UCO
+    use: "2.5 % of the fresh feed, to FCC feed, fuel oil or lube base oil (SRC-1 2.13, D-005)"
+  - name: H2S (acid gas)
+    terminal: H2S
+    use: "taken up by the HP and LP amine absorbers and the LPG amine wash; to the amine regenerator and the Claus unit (sulfur-recovery-1) (D-010)"
+  - name: Sour water
+    terminal: SW
+    use: "wash water and stripping steam condensate with NH3 and H2S to the sour water stripper, 85 kg/t of fresh feed (D-007)"
+utilities:
+  - {name: Electric power, use: "charge and recycle oil pumps P-101 and P-102, recycle and make-up compressors K-101 and K-102, air cooler fans (electric drives ASSUMED, D-008)"}
+  - {name: MP steam, pressure_kPa_a: 1400, use: "stripping steam to C-102 and C-103, by mass", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 315.15, use: "stripper overhead condenser, fractionator trim coolers", note: "17 K rise, the REF BREF's basis for hydrocracking (SRC-1 Table 3.66)"}
+  - {name: Air cooling, use: "reactor effluent air cooler E-102, make-up compressor intercoolers, fractionator condenser, pumparounds and product coolers"}
+  - {name: Fuel, use: "reactor charge heater F-101 and fractionator feed heater F-102 (natural gas or refinery fuel gas)"}
+site:
+  location: ASSUMED generic EU refinery, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "The VGO is seven defined surrogate lumps (four hydrocarbon types, two sulfur lumps, one nitrogen lump) and the products eleven, because core takes no pseudocomponents in a flowsheet and refuses the VGO's characterisation (D-003, L-1); hydrocarbon type split ASSUMED."
+  - "Two conversion steps, pretreat and cracking; the cracking conversions are fitted so that the yield slate at a 2.5 % bleed follows UOP's single-stage recycle base case (EP 1326948 A1), not predicted by kinetics (D-004, D-005, L-2, L-3)."
+  - "Separators as component splits from Peng-Robinson flashes (no kij), the amine contactors as H2S splits, the stripper and the fractionator as assumed splits by cut (D-007, L-4, L-6)."
+  - "Start-of-run energy balance without heat losses; the reactors are adiabatic; no steam generation (D-008, D-012)."

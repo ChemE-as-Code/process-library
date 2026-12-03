@@ -554,7 +554,7 @@ cutoff_exclusions:
   acid-gas-to-sulfur-recovery:
     decision: >-
       H2S in refinery or gas-plant acid gas sent to a Claus sulfur recovery unit (hydrotreating-1
-      product:H2S, hydrocracking-1 output:H2S). Cut-off at the point of material
+      product:H2S, hydrocracking-1 product:H2S). Cut-off at the point of material
       recovery (docs/system-model.md section 3): the acid gas leaves the treater burden-free, the
       sulfur recovery unit carries the recovery (sulfur-recovery-1 takes it as a free input and
       gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
@@ -641,7 +641,8 @@ allocation:
     reason: >-
       The cuts of the crude and vacuum units are co-produced fuels and refinery feedstocks, so
       energy content (LHV) is the physical relationship (hierarchy step 2). The LHVs are IPCC 2006
-      category defaults per cut, given in each dataset (not measured values of these cuts).
+      category defaults per cut (not measured values of these cuts), given in the Tier 2 study
+      (processes/refinery-distillation-1/lca/lca.yaml, DESIGN.md D-011).
   catalytic-reforming-1:
     method: energy
     rule: physical-energy
@@ -654,16 +655,23 @@ allocation:
     method: energy
     rule: physical-energy
     reason: >-
-      Gasoline, LPG, dry gas, light and heavy cycle oil are fuels and fuel blendstocks, so energy
-      content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006 defaults of
-      the matching fuel categories (ASSUMED match), given in the dataset.
+      Gasoline, LPG, dry gas, light and heavy cycle oil are fuels and fuel blendstocks, and the
+      steam the waste heat boiler and the slurry steam generator raise is an exported utility,
+      allocated by energy or exergy and never credited (docs/system-model.md section 2, ADR 0042),
+      so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006
+      defaults of the matching fuel categories (ASSUMED match), the steam by the heat it carries;
+      given in the study (processes/fcc-1/lca/lca.yaml, DESIGN.md D-010). About 49 % to the
+      gasoline and 1.6 % to the steam.
   hydrocracking-1:
     method: energy
     rule: physical-energy
     reason: >-
-      The hydrocracked products, the C1-C2 gas and the unconverted-oil bleed are fuels and fuel
-      blendstocks, so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are
-      IPCC 2006 defaults per cut, the unsplit product's ASSUMED (jet kerosene), given in the dataset.
+      The diesel, kerosene, heavy and light naphtha, LPG, the hydrogen-rich off-gas to the fuel gas
+      header and the unconverted-oil bleed are co-produced fuels and fuel feedstocks, so energy
+      content (LHV) is the physical relationship (hierarchy step 2). LHVs as the study gives them
+      (lca/lca.yaml): IPCC 2006 defaults per cut, the off-gas's from its composition, the bleed's
+      ASSUMED (gas/diesel oil). The off-gas is an exported fuel, a co-product (ADR 0042); the H2S
+      goes to a cut-off exclusion, not a co-product (hydrocracking-1 DESIGN.md D-010).
   hydrotreating-1:
     method: energy
     rule: physical-energy
@@ -679,8 +687,10 @@ allocation:
     reason: >-
       The raw pyrolysis oil and the exported pyrolysis gas are co-produced fuels (the oil also a
       steam-cracker feed after upgrading), so energy content (LHV) is the physical relationship
-      (hierarchy step 2). LHVs are IPCC 2006 category defaults, naphtha for the oil and ethane for
-      the gas (ASSUMED match), given in the dataset; the char is a residue, not a co-product.
+      (hierarchy step 2). LHVs from the flowsheet's compositions (oil 42.0 MJ/kg by the
+      Channiwala-Parikh correlation, gas 46.4 MJ/kg from formation enthalpies), given in the study
+      (processes/plastic-pyrolysis-1/lca/lca.yaml, DESIGN.md D-002): about 77 % to the oil. The
+      char and the scrubber bleed are residues, not co-products.
   propylene-pdh-1:
     method: energy
     rule: physical-energy
@@ -874,6 +884,10 @@ pass_through:
   H2:
     flow: {name: Hydrogen, categories: [air]}
     decision: "Declared zero (chlor-alkali-1: not in the vent S18); a hydrogen release is an emission (biosphere H2), not free."
+  COKE:
+    decision: "Declared zero (fcc-1: the coke on the spent catalyst, pseudo-component C4H3, burns completely in the regenerator; its flue gas template lists it at 0 kg). Not exported. Unburnt coke would leave with the catalyst fines, an emission with its flow, not free."
+  SCK:
+    decision: "Declared zero (fcc-1: the sulfur in the coke burns to SO2 in the regenerator; its flue gas template lists it at 0 kg). Not exported; a release is an emission with its flow, not free."
   Cl2:
     decision: "Declared zero (chlor-alkali-1: the brine is fully dechlorinated in R402); not exported. A chlorine release is an emission with its flow, not free."
   HCl:
@@ -920,6 +934,24 @@ pass_through:
     decision: "Declared zero (bioethanol-1: glucose, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
   GLY:
     decision: "Declared zero (bioethanol-1: glycerol, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  # bio-ethylene-1: components of its one stream template, at 0 in the fired heater's flue gas S36
+  # (complete combustion, D-010 there; NOx, CO and unburnt hydrocarbons are a declared exclusion).
+  # Its zero C2H4 and CO are mapped as elementary flows in its lca.yaml, not here; its zero NAOH
+  # shares carbon-capture-1's entry below.
+  ETOH:
+    decision: "Declared zero (bio-ethylene-1: ethanol, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  C2H6:
+    decision: "Declared zero (bio-ethylene-1: ethane, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  C3H6:
+    decision: "Declared zero (bio-ethylene-1: propylene, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  C4H8:
+    decision: "Declared zero (bio-ethylene-1: butenes, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  DEE:
+    decision: "Declared zero (bio-ethylene-1: diethyl ether, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  ACH:
+    decision: "Declared zero (bio-ethylene-1: acetaldehyde, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  NA2CO3:
+    decision: "Declared zero (bio-ethylene-1: sodium carbonate, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."
   ORGF:
     decision: "Declared zero (waste-incineration-1: the waste's lumped combustible matter of fossil carbon, burnt out in the furnace, a component of the flue-gas template at 0 in the stack gas, D-004); not exported. A release is an emission with its flow, not free."
   ORGB:
@@ -939,4 +971,4 @@ pass_through:
   HCOOH:
     decision: "Declared zero (carbon-capture-1: the formate standing for MEA's degradation products stays in the solvent and leaves with the reclaimer waste, at 0 in the depleted flue gas S7, D-006); not exported. A release is an emission with its flow, not free."
   NAOH:
-    decision: "Declared zero (carbon-capture-1: the reclaimer's NaOH leaves with its waste, at 0 in the depleted flue gas S7, D-006); not exported. A release is an emission with its flow, not free."
+    decision: "Declared zero (carbon-capture-1: the reclaimer's NaOH leaves with its waste, at 0 in the depleted flue gas S7, D-006; bio-ethylene-1: sodium hydroxide, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."

@@ -140,7 +140,8 @@ def test_links_of_the_library():
     ht = _load("processes/hydrotreating-1/lca/mappings.yaml", KIT)["exchanges"]
     hc = _load("processes/hydrocracking-1/lca/mappings.yaml", KIT)["exchanges"]
     assert ht["product:H2S"]["use"] == "acid-gas-to-sulfur-recovery"
-    assert hc["output:H2S"]["use"] == "acid-gas-to-sulfur-recovery"
+    # hydrocracking-1 is Tier 2 since process-library#651: the key is its generated dataset's
+    assert hc["product:H2S"]["use"] == "acid-gas-to-sulfur-recovery"
     target = {"path": "processes/sulfur-recovery-1/lca/dataset.yaml", "product": "product:SULF"}
     for consumer in ("sulfuric-acid-1", "thionyl-chloride-1"):
         assert _load(f"processes/{consumer}/lca/mappings.yaml", KIT)["exchanges"]["feed:SULFUR"]["dataset"] == target

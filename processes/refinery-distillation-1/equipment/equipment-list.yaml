@@ -1,0 +1,40 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties and conditions of the balance (process/flowsheet.yaml, scripts/balance.py).
+# Design pressures, temperatures, materials and sizes are not set yet (basic engineering). A
+# preheat train, a pumparound or a product cooler stands here for a group of exchangers whose
+# network is not designed yet (DESIGN.md D-010). All values ASSUMED unless a source is named.
+schema: cheme/equipment/v1
+equipment:
+  - {tag: P-101, type: Pump, service: "Crude charge pump: crude from the tank farm through the cold preheat train to the desalter",
+     notes: "1000 t/h from 200 to 1600 kPa(a), 70 % efficiency, 662 kW electric with a 95 % motor (P1, D-010)."}
+  - {tag: E-101, type: HeatExchanger, service: "Cold preheat train (exchanger group): crude and wash water against the pumparounds and hot products",
+     notes: "Crude side 298 K to 418 K (145 degC, the desalter temperature), 81.9 MW: 49.0 MW from the atmospheric column (Q5) and 32.9 MW from the vacuum column (Q6); 30 K minimum approach (D-010)."}
+  - {tag: V-101, type: Vessel, service: "Electrostatic desalter with mixing valve (single stage)",
+     notes: "418 K, 1200 kPa(a); 8.5 % v/v wash water (96.3 t/h, SRC-1 Table 3.52), 0.3 wt-% water left in the crude (SRC-1 section 2.9), 95 % of the salt removed (ASSUMED); 95.3 t/h of brine; transformers 112 kW, 0.1125 kWh/t (SRC-1 section 3.9) (P2, D-005)."}
+  - {tag: P-102, type: Pump, service: "Desalted crude booster pump: through the hot preheat train and the crude heater",
+     notes: "1001 t/h from 1200 to 2600 kPa(a), 663 kW electric (P3, D-010)."}
+  - {tag: E-102, type: HeatExchanger, service: "Hot preheat train (exchanger group): desalted crude against the pumparounds and hot products",
+     notes: "Crude side 418 K to 553 K (280 degC), 96.6 MW: 33.1 MW from the atmospheric column (Q3) and 63.6 MW from the vacuum column (Q4); 280 degC is the highest preheat that the sources reach with 30 K approach, rounded down (D-010)."}
+  - {tag: F-101, type: Furnace, service: "Crude heater (fired, natural gas), with transfer line to the flash zone",
+     notes: "553 K to 623 K (350 degC, SRC-1 section 3.19), 50.4 wt-% of the crude vaporised, 83.1 MW absorbed (Q1); 6652 kg/h of fuel as methane, flue gas 473 K, 2.5 mol-% O2 (D-006, D-009)."}
+  - {tag: C-101, type: Column, service: "Atmospheric crude column with top, middle and bottom pumparounds and steam stripping of the residue",
+     notes: "Flash zone 200 kPa(a), top 150 kPa(a) at 377 K (SRC-1 Figure 2.28: 0.5 to 1 barg); 19.3 t/h of stripping steam for the column and side strippers (PRELIM ratios, SRC-4); heat removed 151 MW: overhead condenser 31.5 MW, pumparounds 76.8 MW (20/30/50 % top, middle, bottom), product rundown 43.1 MW; residue at 618 K (D-006)."}
+  - {tag: C-102, type: Column, service: "Kerosene side stripper (steam)", notes: "Draw 463 K; 81.8 t/h of kerosene; steam 6 lb/bbl (SRC-4) (D-006). Part of step C101."}
+  - {tag: C-103, type: Column, service: "Gas oil side stripper (steam)", notes: "Draw 563 K; 226.5 t/h of gas oil; steam 4 and 2 lb/bbl for its light and heavy parts (SRC-4) (D-006). Part of step C101."}
+  - {tag: E-103, type: HeatExchanger, service: "Atmospheric overhead condensers (air cooler with cooling water trim)",
+     notes: "Overhead 377 K to 313 K with reflux 0.5 kg/kg of naphtha (ASSUMED), 31.5 MW; with the product and pumparound air coolers the column rejects 46.8 MW to air (Q8) and 8.6 MW to cooling water (Q9) (D-006, D-010). Part of step C101."}
+  - {tag: V-102, type: Vessel, service: "Atmospheric overhead reflux drum, three-phase with water boot",
+     notes: "313 K, 130 kPa(a): 10.9 t/h off-gas, 153.7 t/h unstabilised naphtha, 22.3 t/h sour water (D-007)."}
+  - {tag: K-101, type: Compressor, service: "Overhead off-gas compressor, two stages with intercooler and after-cooler",
+     notes: "10.9 t/h from 130 to 1150 kPa(a), 75 % isentropic, 403 kW electric (P5); coolers 1.4 MW to cooling water (Q11) (D-007, D-010)."}
+  - {tag: P-104, type: Pump, service: "Unstabilised naphtha pump to the stabiliser", notes: "153.7 t/h to 1150 kPa(a), 89 kW electric (P6, D-010)."}
+  - {tag: C-104, type: Column, service: "Naphtha stabiliser (debutaniser) with feed/bottoms exchanger E-107, reboiler E-108, total condenser E-109 and naphtha cooler E-110",
+     notes: "Top 1050 kPa(a) at 336 K, bottom 1100 kPa(a) at 473 K; reflux 2 kg/kg of LPG (ASSUMED); reboiler 13.8 MW from the bottom pumparound (Q7); condenser and naphtha cooler 13.8 MW to cooling water (Q10); 21.1 t/h LPG, 143.5 t/h naphtha (D-007)."}
+  - {tag: P-103, type: Pump, service: "Atmospheric residue pump to the vacuum heater", notes: "524.9 t/h from 210 to 1200 kPa(a), 224 kW electric (P7, D-010)."}
+  - {tag: F-102, type: Furnace, service: "Vacuum heater (fired, natural gas), with transfer line to the flash zone",
+     notes: "618 K to 673 K (400 degC, SRC-1 section 2.19), 60.3 wt-% of the residue vaporised, 39.7 MW absorbed (Q2); 3178 kg/h of fuel as methane, flue gas 473 K, 2.5 mol-% O2 (D-008, D-009)."}
+  - {tag: C-105, type: Column, service: "Vacuum column (wet) with wash bed, LVGO and HVGO pumparounds and steam stripping",
+     notes: "Flash zone 7 kPa(a) (70 mbar, SRC-1 section 2.19), top 4 kPa(a) at 343 K, residue 628 K (355 degC, SRC-1); 8.6 t/h of stripping and coil steam (PRELIM 15 lb/bbl of residue, SRC-4); heat removed 119.6 MW: pumparounds 62.6 MW (70 % HVGO, 30 % LVGO), product rundown 57.1 MW; 23.1 MW to air (Q12) (D-008, D-010)."}
+  - {tag: J-101, type: Ejector, service: "Vacuum ejectors, three steam-driven stages", notes: "10.4 t/h of motive steam, 1.2 kg per kg of the column overhead (ASSUMED); discharge 110 kPa(a) (D-008)."}
+  - {tag: E-104, type: HeatExchanger, service: "Ejector inter- and after-condensers (surface, cooling water)", notes: "19.0 t/h of steam condensed to 313 K, 13.9 MW (Q14) (D-008)."}

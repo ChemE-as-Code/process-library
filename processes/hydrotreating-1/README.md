@@ -75,12 +75,12 @@ streams` prints them.
 
 ## Heater fuel across the refining entries
 
-The refining entries count heater fuel in three ways, each stated in its `lca/mappings.yaml`:
-`refinery-distillation-1` books refinery gas in kWh with IPCC's refinery gas factors in the
-dataset and leaves the fuel a gap (no producer); `catalytic-reforming-1` and `fcc-1` map the fuel
-in kWh to the shared natural-gas heat entry, whose combustion is in the background; this entry,
-`hydrocracking-1` and `sulfur-recovery-1` burn it as methane in the dataset and take natural gas
-by mass. A single family rule (one refinery fuel gas entry) is not decided yet.
+The refining entries count heater fuel in two ways, each stated in its `lca/mappings.yaml`:
+`catalytic-reforming-1` maps the fuel in kWh to the shared natural-gas heat entry, whose
+combustion is in the background; this entry, `refinery-distillation-1`, `hydrocracking-1` and
+`sulfur-recovery-1` burn it as methane in the dataset and take natural gas by mass. `fcc-1` fires
+no fuel: its regenerator's coke burn carries the heat balance. A single family rule (one refinery
+fuel gas entry) is not decided yet.
 
 ## Linking
 

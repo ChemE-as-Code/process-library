@@ -6,42 +6,72 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. It covers one tonne of fresh gas-oil feed cracked on zeolite catalyst, with the coke burnt off in a single-stage, full-combustion regenerator. The REF BREF says full combustion is typical for vacuum distillate feeds (section 2.5). FCC is a continuous process: the catalyst circulates between riser and regenerator and is regenerated all the time.
+A concept-stage (Tier 2) FCC unit for 2.0 Mt/a of Johan Sverdrup vacuum gas oil (375 to 565 degC,
+1.00 wt% S), with a single-stage regenerator in full combustion, the mode the REF BREF calls typical
+for vacuum distillate feeds (section 2.5). FCC is continuous: the catalyst circulates between riser
+and regenerator and is regenerated all the time.
 
-## How it is built
+## How it works
 
-`lca/datasets/fcc-vgo-full-combustion.yaml` is a hand-written **Tier 1** dataset. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed C, H and O balance. Facts are in our own form, and each one cites its table in `parameters`.
+The feed is preheated against the main fractionator's pumparounds and atomised with steam into the
+riser, where hot regenerated catalyst vaporises it and cracks it at 525 degC. The catalyst is
+separated, steam-stripped and burns its coke off with air in the regenerator at 715 degC. **That
+burn is the unit's heat source**: the circulating catalyst carries it back to the riser, where it
+vaporises the feed and drives the endothermic cracking. The CO-free flue gas raises HP steam in a
+waste heat boiler. The vapours go to the main fractionator (LCO side draw, slurry bottoms with a
+steam generator) and its overhead through the wet gas compressor to the gas plant: dry gas, the
+olefinic C3/C4 cut and stabilised gasoline.
 
-| Item | Source | Standing |
-|---|---|---|
-| Gasoline, C3/C4 cut, dry gas and coke yields | Jechura (2019), CBEN 409 course notes, slide 16. This is a worked example of the Gary et al. zeolite correlations at 72 vol% conversion, with a 25 degAPI feed of Watson K 12.0 | one textbook-correlation case, not plant data |
-| Light and heavy cycle oil | close the C and H balances | 206.96 and 77.34 kg/t, against 206.0 and 78.4 in the example |
-| Hydrogen contents of the lumps | PRELIM v1.0, Table 8: gasoline 14.5, LGO 9.8, HGO 8.0, coke 5.9 wt% | used to pick ASSUMED integer pseudo-formulas |
-| Electricity, fuel, steam, cooling water, catalyst, sour water | REF BREF Table 3.33 and section 3.5.2.2 | midpoints of the FCC ranges (our choice) |
-| CO, NOx, SOx, particulates | REF BREF Tables 3.34, 3.36 and 3.37 | midpoints, and the 20-unit average for particulates |
-| Coke-burn CO2 and water | carbon and hydrogen of the coke (C4H3) | 168.5 kg CO2/t, inside the BREF's 160 to 220 kg/t (`benchmarks/refining.yaml`) |
-| CH4, N2O from the coke burn | IPCC 2006 Vol. 2, Table 2.2 (petroleum coke, which includes catalyst coke by Table 1.1), at the BREF's 38 to 40 MJ/kg coke | defaults |
-| Allocation default | energy, with IPCC 2006 Vol. 2 Table 1.2 NCVs, the curated rule `allocation.fcc-1` in `lci/mappings.yaml` | the inventory stays unallocated |
+| file | what |
+|---|---|
+| `process/flowsheet.yaml`, `process/materials.yaml`, `process/reactions.yaml` | the flowsheet, its surrogate components and reactions; BFD and PFD generated from them |
+| `scripts/yields.py` | derives the feed lumps and the lumped cracking reaction from the sources |
+| `scripts/balance.py` | the reactor-regenerator heat balance and every duty and power (balance-output contract) |
+| `lca/lca.yaml`, `lca/dataset.yaml` | the LCI study and the dataset generated from the flowsheet |
+| `DESIGN.md` | every decision, source and assumption (D-001 to D-015), the core limits L-1 to L-5 |
 
-**The direct CO2 is the coke burn.** The BREF says virtually all of the unit's heat is generated in the regenerator, by burning coke off the catalyst, and that coke is fossil carbon from the feed. The fired fuel of Table 3.33 is counted separately, as purchased heat. The dataset computes the CO2 from the coke's carbon, not from the BREF's CO2 range. The coke yield, 4.9 wt%, sits just below the notes' "normal 5 to 8 %" (slide 27). A residue feed, or a deeper conversion, burns more coke.
+## Key numbers (per t of fresh feed)
+
+| | |
+|---|---|
+| gasoline / C3/C4 (propylene) / dry gas incl. H2S | 471.5 / 145.9 (33.4) / 49.3 kg |
+| LCO / HCO and slurry / coke burnt | 206.0 / 78.4 / 49.0 kg |
+| CO2 / SO2 from the regenerator | 167 / 1.0 kg (REF BREF: 160 to 220 kg CO2/t) |
+| catalyst-to-oil, feed preheat | 6.9 kg/kg, 222 degC (REF BREF: 250 to 425 degC) |
+| fuel / electricity | 0 MJ / 51.0 kWh (REF BREF: 120 to 2000 MJ, 8 to 50 kWh) |
+| steam used / raised and exported | 60 kg / 243 kg (187 kWh) (REF BREF: 30 to 90 / 40 to 60 kg) |
+| cooling water | 107 kWh, 5.4 m3 at 17 K (REF BREF: 5 to 20 m3) |
+
+Allocation by energy over the five products and the exported steam: 48.7 % of the burdens to the
+gasoline, 1.6 % to the steam.
 
 ## What is weak
 
-- **The yields are one worked example.** Product slates move with feed quality, conversion and catalyst. No open plant dataset of FCC yields was found.
-- **The pseudo-formulas are a balance device.** Each lump is a mixture, given one integer formula near the hydrogen content its source reports. The feed's C41H73, at 13.0 wt% H, was chosen so that the closed LCO/HCO split stays within 1.5 % of the example. PRELIM takes 12.5 wt% for a hydrotreated feed. The LCO/HCO split is sensitive to these choices.
-- **Sulfur and nitrogen are not balanced.** SO2 and NOx come from the BREF's emission factors per m3 of feed, converted at the example's specific gravity of 0.9042. The H2S stays inside the dry gas.
-- **Utilities are midpoints of wide ranges.** Fuel is 120 to 2000 MJ/t, counted as natural-gas heat, a proxy for refinery fuel gas. Its midpoint, 1060 MJ/t, is probably high for a full-combustion unit, whose heat comes almost all from the regenerator (the BREF's own statement under the table); the range is given alike for FCC and RCC, and no open feed-heater duty was found. The sour water (75 kg/t) exceeds the steam (60 kg/t); the rest, overhead wash water in practice, has no input in the inventory. The steam is gross: the 40 to 60 kg/t the unit raises and any expander power are not credited (cut-off model).
-- The IPCC N2O default may be low where a platinum CO promoter is used (BREF p. 53).
-- The particulates have no flow identity, because their size split is not stated, so they are a reported gap.
-- Most of the KPIs share their source with the dataset, so they record `no_open_reference`. Only the CO2 check is bound to a range (`benchmarks/refining.yaml`).
-- **Heater fuel is counted differently across the refining entries.** Here and in `catalytic-reforming-1` the fuel is in kWh on the shared natural-gas heat entry, whose combustion is in the background; `hydrotreating-1`, `hydrocracking-1` and `sulfur-recovery-1` burn methane in the dataset, and `refinery-distillation-1` keeps refinery gas a gap with its combustion in the dataset. No family rule (a refinery fuel gas entry) is decided yet, so direct CO2 per t is not comparable across them. The shared entry counts heat absorbed, and the dataset books the fuel fired, so the heat is an upper view.
-- The sources are EU units of 1997 to 2010 and a US textbook basis. `valid_until` is 2015, so it has already lapsed.
-- Uncertainty is `gsd2 = sqrt(high / low)` where the source gives a range (our convention), and ASSUMED values elsewhere.
+- **The yields are one worked example** of published correlations (Jechura 2019, Gary et al.), for
+  a lighter, more paraffinic feed (25 degAPI, Watson K 12.0) than this one (K 11.8). They do not
+  move with conversion, catalyst-to-oil or temperature: the riser is one lumped yield reaction,
+  not a kinetic model. No open plant yield set was found.
+- **Surrogates.** Core takes no pseudocomponents (core#44), so the feed is five defined molecules
+  and each cut a few; their formulas carry the hydrogen and sulfur, not the boiling curves. The
+  feed's 12.5 wt% H, the dry gas composition and the gasoline's olefin share are ASSUMED.
+- **The heat balance needs little preheat.** With the example's 4.9 wt% coke the feed needs only
+  222 degC, below the BREF's 250 to 425 degC, so no fuel is fired; in a real unit the coke make would
+  adjust. The fuel the BREF reports (120 to 2000 MJ/t) is a cut-off in the LCI.
+- **Electricity is just above the BREF range and the steam export far above it**: an electric main
+  air blower without an expander, and full heat recovery from the flue gas and the slurry. A unit
+  with an expander or a steam-driven blower draws less power and raises less steam.
+- **Sulfur**: the REF BREF's split (45 % H2S, 50 % liquids, 5 % coke) gives 1.0 kg SO2/t, inside its
+  emission factors but with more sulfur in the coke than its table of refinery fuels lists. No SOx
+  additive or scrubber. The H2S stays in the dry gas to the refinery's amine unit.
+- NOx, CO, CH4 and N2O are factors per t of feed; the catalyst fines (0.040 kg/t) have no flow
+  identity and stay an emission exclusion; the catalyst and its disposal are gaps.
+- Not reviewed. The sources are EU units of 1997 to 2010 and a US textbook basis.
 
 ## Linking
 
-The products have the registry slugs `fcc-gasoline`, `liquefied-petroleum-gas`, `refinery-fuel-gas`, `light-cycle-oil` and `heavy-cycle-oil`, all mixtures added with this entry. The C3/C4 cut carries its sourced composition on the exchange: about 23 wt% propylene, or 3.3 wt% of the feed. It is not offered as `propylene`, because a propylene recovery unit (C3 splitter) would have to be added first. The feed `vacuum-gas-oil` links the vacuum unit of `refinery-distillation-1` explicitly; the catalyst and the spent catalyst are reported gaps (`lca/mappings.yaml`).
-
-## Not counted yet (TODO)
-
-These are not counted yet: steam and power exported from the waste heat or CO boiler, the sulfur and nitrogen of the products, regenerator hydrocarbons, aldehydes and NH3, the metals, dioxins and PAH in the particulates, sour-water organics, fugitives, feed hydrotreating, and the RCC and partial-combustion variants. The full list is in the dataset's `system_boundary.excluded`.
+The feed links the vacuum gas oil of `refinery-distillation-1` (`lca/mappings.yaml`). The products
+carry the registry slugs `fcc-gasoline`, `liquefied-petroleum-gas`, `refinery-fuel-gas`,
+`light-cycle-oil` and `heavy-cycle-oil`; the C3/C4 cut carries its composition (22.9 wt%
+propylene) on the exchange. No library entry takes these grades: the propylene consumers link
+`propylene-pdh-1` at chemical or polymer grade, which would need a C3 splitter here (DESIGN.md
+D-014). The exported steam is a co-product, not a supply for other entries.

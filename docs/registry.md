@@ -171,11 +171,14 @@ library's natural-gas consumers take it as `methane`. Crude oil and the crude di
 `atmospheric-residue`, `vacuum-gas-oil`, `vacuum-residue`) came with refinery-distillation-1,
 without a composition and with the IPCC 2006 default net calorific value of their fuel category as
 `lhv` (a category default, not a value of the cut). Catalytic-reforming-1 uses the same naphtha,
-liquefied petroleum gas and refinery fuel gas entries, and fcc-1 the liquefied petroleum gas and
-refinery fuel gas entries (fcc-1's dataset uses ASSUMED pseudo-formulas of its own; catalytic-reforming-1's flowsheet carries its feed and products as lumps by class and carbon number). The products
+liquefied petroleum gas and refinery fuel gas entries (its flowsheet carries its feed and products
+as lumps by class and carbon number), and fcc-1 the liquefied petroleum gas and refinery fuel gas
+entries (its flowsheet carries them as surrogate components, the C3/C4 cut with its sourced split). The products
 of hydrotreating-1, catalytic-reforming-1, fcc-1 and hydrocracking-1 (`diesel`, `reformate`,
-`fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `hydrocracked-products`, `unconverted-oil`)
-carry the IPCC category NCV their dataset allocates by, in the same form. A typical composition is added, with its source, with the
+`fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `unconverted-oil`) carry the IPCC category NCV their dataset allocates by, in the
+same form; `hydrocracked-products`, the unsplit products of hydrocracking-1's Tier 1 dataset, keeps its
+entry, though the Tier 2 flowsheet splits them into `diesel`, `kerosene`, `naphtha` and
+`liquefied-petroleum-gas`. A typical composition is added, with its source, with the
 first process that needs one. A mixture entry may go in
 without a composition (the schema allows it), but no composition is entered without a source.
 
@@ -203,8 +206,9 @@ The energy, carbon and waste entries follow the same rule. e-fuels-1 brought
 `fischer-tropsch-fuel`, plastic-pyrolysis-1 brought `mixed-polyolefin-waste`,
 `plastic-pyrolysis-oil`, `plastic-pyrolysis-gas` and `pyrolysis-char`, and waste-incineration-1
 brought `municipal-solid-waste`. All are mixtures without a composition. The pyrolysis oil and
-gas carry the IPCC category NCV their dataset allocates by (naphtha and ethane, an ASSUMED match),
-as the refining products do. The others have no `lhv`. The incinerated waste's ultimate analysis
+gas carry an IPCC category NCV (naphtha and ethane, an ASSUMED match), as the refining products
+do; plastic-pyrolysis-1's Tier 2 dataset allocates by the LHVs of its own modelled oil and gas
+(42.0 and 46.4 MJ/kg) and gives the oil's difference as a `properties_reason`. The others have no `lhv`. The incinerated waste's ultimate analysis
 is in waste-incineration-1's flowsheet (its lumped components, process/materials.yaml, and
 DESIGN.md D-003), not in the registry, because it is one average waste built from separate ranges.
 
