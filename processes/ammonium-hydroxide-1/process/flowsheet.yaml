@@ -1,0 +1,408 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Aqueous ammonia, 25.0 wt% NH3, by absorbing refrigerated liquid ammonia in demineralised
+# water, 20 kt/a (D-001, D-002). Where the values come from:
+# - the ammonia is ammonia-1's product (its stream S60: 240.15 K, 110 kPa(a), with 188 ppm(mol)
+#   of dissolved CH4 and argon); P-101 injects it into the in-line absorber A-101 (M101), where it
+#   flashes and dissolves in the cooled circulating solution under 400 kPa(a); E-101 removes the
+#   heat of solution; half of the cooled solution circulates (X101, ASSUMED), the other half is
+#   the product, let down into the storage tank T-101 at 303.15 K (D-004);
+# - T-101 breathes out its vapour (air, the feed's inerts, NH3 and water in equilibrium with the
+#   product) when it fills and breathes in air when it is emptied into road tankers; the vapour
+#   goes to the vent scrubber C-101, which takes the whole make-up water and returns the
+#   absorbed NH3 to A-101 with it (D-007);
+# - three design specifications (core ADR 0070), solved with the two tears S10 and S14 (ADR
+#   0060): the ammonia feed for 20 kt/a of product, the water for 25.0 wt% NH3 in the product,
+#   and the breathing air per kg of product; `cheme process propagate --fill` writes every flow
+#   and composition but the feeds' given compositions;
+# - the shares of T101 and C101 and the air per kg come from the phase equilibrium in
+#   scripts/balance.py (Tillner-Roth and Friend's equation of state, IAPWS G4-01, for the tank's
+#   vapour; Henry's law and two theoretical stages for the scrubber; D-005, D-007); the
+#   temperatures of S2, S5 to S7, S10, S12 and S13, the duty of E-101 (Q1, from the NBS heats of
+#   solution, D-006) and the pumps' power (W1 to W4, D-008) come from the same script: core has
+#   no heat of solution for a continuous step and no property package for liquid ammonia-water
+#   (DESIGN.md L-1, L-2).
+schema: cheme/process/v1
+kind: flowsheet
+title: Aqueous ammonia (25 wt% NH3) by absorbing liquid ammonia in demineralised water (20 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 20 kt/a of 25.0 wt% aqueous ammonia in 8000 h (D-002)"
+    default: true
+    capacity: 2.5 t/h aqueous ammonia, 25.0 wt% NH3
+    provenance: assumed
+    source: "D-002: 20 kt/a ASSUMED; no open source read here sizes a plant of this kind"
+tolerance: {abs: 0.01, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S10
+    initial: {flow: 2500, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.25, H2O: 0.75}}
+  - stream: S14
+    initial: {flow: 1.6, unit: kg/h, basis: mole_fraction, composition: {NH3: 0.715, H2O: 0.027, CH4: 0.015, AR: 0.017, N2: 0.177, O2: 0.049}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 1.0e-7, rel: 1.0e-9}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 625}
+    target: {stream: S13, quantity: annual, value: 20000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 20 kt/a of aqueous ammonia in 8000 h, ASSUMED"
+  - id: strength
+    vary: {stream: S3, initial: 1875}
+    target: {stream: S13, component: NH3, quantity: fraction, basis: mass, value: 0.25}
+    provenance: assumed
+    source: "D-002: the 25 wt% technical grade, ASSUMED (US 4 752 452's 20 to 30 wt%; the grade the library's consumers take)"
+  - id: breathing
+    vary: {stream: S4, initial: 0.64}
+    target: {stream: S4, quantity: ratio, basis: mass, per: {stream: S13}, value: 0.00025573}
+    provenance: assumed
+    source: "scripts/balance.py: the air T-101 draws in when it is emptied, its displaced volume of vapour at 303.15 K and 102.3 kPa(a) less the bubble pressure's NH3 and water and less the feed's inerts, 0.256 kg per t of product; no vapour return to the tank from the road tankers is credited, ASSUMED (D-007)"
+
+feeds:
+  - {id: NH3, title: "Liquid ammonia, refrigerated, from ammonia-1 (with its dissolved inerts)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air drawn into the storage tank when it is emptied", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: abs, direction: out, kind: energy}
+      - {id: rec, direction: out, kind: energy}
+      - {id: scr, direction: out, kind: energy}
+      - {id: sto, direction: out, kind: energy}
+products:
+  - {id: AQ, title: "Aqueous ammonia, 25.0 wt% NH3, to road tanker loading", category: product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Scrubbed tank vent to atmosphere (air, the feed's methane and argon)", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-004"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-004"}
+    ports:
+      - {id: e101, direction: in, kind: energy}
+
+blocks:
+  - id: ABS
+    title: Absorption (ammonia feed pump, in-line absorber with cooled circulation)
+    class: Absorbing
+    ports:
+      - {id: nh3, direction: in}
+      - {id: liq, direction: in}
+      - {id: prod, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+  - id: STO
+    title: Storage and loading (atmospheric tank, loading pump)
+    class: StoringInTank
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in}
+      - {id: prod, direction: out}
+      - {id: vap, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: SCR
+    title: Vent scrubbing with the make-up water
+    class: Absorbing
+    ports:
+      - {id: wat, direction: in}
+      - {id: gas, direction: in}
+      - {id: vent, direction: out}
+      - {id: liq, direction: out}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- absorption (D-004)
+  - id: P101
+    block: ABS
+    title: Ammonia feed pump P-101 (refrigerated liquid to the absorber's nozzle)
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: nh3}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M101
+    block: ABS
+    title: In-line absorber A-101 (ammonia injected into the circulating solution under pressure)
+    class: Mixing
+    links: [{target: equipment, ref: A-101}]
+    ports:
+      - {id: nh3, direction: in}
+      - {id: liq, direction: in, delegates: liq}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: E101
+    block: ABS
+    title: Absorber cooler E-101 (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: X101
+    block: ABS
+    title: Circulation split (half of the cooled solution back to A-101, the rest to storage)
+    class: SplittingMaterial
+    split: {rec: 0.5}
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: prod, direction: out, delegates: prod}
+  - id: P102
+    block: ABS
+    title: Circulation pump P-102
+    class: Pumping
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  # ---------------------------------------------------------------- storage (D-002, D-007)
+  - id: T101
+    block: STO
+    title: Product storage tank T-101 (breathes its vapour to C-101 when filling, air in when emptied)
+    class: StoringInTank
+    recovery:
+      outlets:
+        vap: {NH3: 0.00218345, H2O: 0.0000286546, CH4: 1.0, AR: 1.0, N2: 1.0, O2: 1.0}
+      provenance: assumed
+      source: "scripts/balance.py: the displaced vapour in equilibrium with the 25 wt% product at 303.15 K and 102.3 kPa(a) (Tillner-Roth and Friend, IAPWS G4-01: bubble pressure 75.90 kPa(a), 96.4 mol% NH3), one tank volume per volume of product; every inert and the air leave with it (D-005, D-007)"
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: liq, direction: out}
+      - {id: vap, direction: out, delegates: vap}
+  - id: P104
+    block: STO
+    title: Loading pump P-104 (to the road tanker bay)
+    class: Pumping
+    links: [{target: equipment, ref: P-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- vent scrubbing (D-007)
+  - id: C101
+    block: SCR
+    title: Vent scrubber C-101 (packed, the whole make-up water from the top)
+    class: Absorbing
+    recovery:
+      outlets:
+        top: {NH3: 6.6368e-8, H2O: 0.0000089885, CH4: 1.0, AR: 1.0, N2: 1.0, O2: 1.0}
+      provenance: assumed
+      source: "scripts/balance.py: two theoretical stages (ASSUMED) of the make-up water against the tank vapour on Henry's law (Sander 2023: 0.59 mol/(m3 Pa) at 298.15 K), absorption factor about 3900 on the carrier gas; the vent saturated with water at 298.15 K; the inerts and air insoluble (D-007)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: wat, direction: in, delegates: wat}
+      - {id: gas, direction: in, delegates: gas}
+      - {id: top, direction: out, delegates: vent}
+      - {id: bot, direction: out}
+  - id: P103
+    block: SCR
+    title: Scrubber liquor pump P-103 (make-up water with the recovered NH3 to A-101)
+    class: Pumping
+    links: [{target: equipment, ref: P-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: liq}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+
+streams:
+  - id: S1
+    title: Liquid ammonia from ammonia-1 (refrigerated)
+    from: NH3.out
+    to: P101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 240.15, provenance: given, source: "ammonia-1 process/flowsheet.yaml S60 (its design basis D-002)"}
+        pressure: {value: 110, provenance: given, source: "ammonia-1 S60"}
+        phase: {value: liquid, provenance: given, source: "ammonia-1 S60, subcooled 7 kPa below its pressure"}
+        composition: {basis: mole_fraction, values: {NH3: 0.99981212, CH4: 0.00009388, AR: 0.000094}, provenance: given, source: "ammonia-1 S60 (cheme process simulate, DWSIM): 99.9812 mol% NH3, 93.9 ppm CH4, 93.6 ppm Ar, 0.4 ppm H2 and 0.04 ppm N2 counted with the argon (D-003)"}
+        flow: {value: 625.193, provenance: calculated, source: 'cheme process propagate: spec rate (S13 t/a 20000)', fingerprint: e136d15e0176f359}
+  - id: S2
+    title: Liquid ammonia to the absorber's nozzle
+    from: P101.out
+    to: M101.nh3
+    template: process
+    state:
+      design:
+        temperature: {value: 240.37, provenance: assumed, source: "scripts/balance.py: S1 warmed by P-101's work"}
+        pressure: {value: 450, provenance: assumed, source: "D-004: 50 kPa above the absorber for the injection nozzle"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 625.193, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 50ae7f80b10402d8}
+        composition: {basis: mole_fraction, values: {NH3: 0.99981212, CH4: 9.388e-05, AR: 9.4e-05}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 50ae7f80b10402d8}
+  - id: S3
+    title: Demineralised water to the vent scrubber's top
+    from: DMW.out
+    to: C101.wat
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: site supply"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: site supply, let down to the scrubber"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: demineralised water"}
+        flow: {value: 1875.02, provenance: calculated, source: 'cheme process propagate: spec strength (S13 NH3 mass fraction 0.25)', fingerprint: e136d15e0176f359}
+  - id: S4
+    title: Air drawn into T-101 when it is emptied
+    from: AIR.out
+    to: T101.air
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.20946, AR: 0.0097}, provenance: given, source: "dry air (U.S. Standard Atmosphere 1976): N2 78.084, O2 20.946, Ar 0.934 mol%, the CO2 and the rare gases counted with the argon (D-007)"}
+        flow: {value: 0.639325, provenance: calculated, source: 'cheme process propagate: spec breathing (S4 per S13 (mass) 0.00025573)', fingerprint: e136d15e0176f359}
+  - id: S5
+    title: Scrubber liquor (make-up water with the recovered NH3)
+    from: C101.bot
+    to: P103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.52, provenance: assumed, source: "scripts/balance.py: the water warmed by the NH3 absorbed and the water condensed"}
+        pressure: {value: 103.3, provenance: assumed, source: "D-007: the scrubber's bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1876.42, provenance: calculated, source: 'cheme process propagate: separator C101 from S3 S14', fingerprint: cdcf9e31813070fb}
+        composition: {basis: mole_fraction, values: {NH3: 0.000770934, H2O: 0.999229, CH4: 0.0, AR: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S3 S14', fingerprint: cdcf9e31813070fb}
+  - id: S6
+    title: Scrubber liquor to the absorber
+    from: P103.out
+    to: M101.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 298.68, provenance: assumed, source: "scripts/balance.py: S5 warmed by P-103's work"}
+        pressure: {value: 450, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 1876.42, provenance: calculated, source: 'cheme process propagate: pass-through P103 from S5', fingerprint: 8c3c67dcded6d658}
+        composition: {basis: mole_fraction, values: {NH3: 0.000770934, H2O: 0.999229, CH4: 0.0, AR: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P103 from S5', fingerprint: 8c3c67dcded6d658}
+  - id: S7
+    title: Absorber outlet to the cooler
+    from: M101.out
+    to: E101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 312.58, provenance: assumed, source: "scripts/balance.py: A-101 adiabatic with the heat of solution (D-006)"}
+        pressure: {value: 400, provenance: assumed, source: "D-004: about 3.5 times the solution's bubble pressure at the absorber's outlet temperature"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: subcooled, the ammonia fully dissolved"}
+        flow: {value: 5003.22, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S6 S10', fingerprint: d6398d2da5069ce0}
+        composition: {basis: mole_fraction, values: {NH3: 0.261082, H2O: 0.738869, CH4: 2.44615e-05, AR: 2.44927e-05, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S6 S10', fingerprint: af8ed832f0c6300f}
+  - id: S8
+    title: Cooled solution
+    from: E101.out
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-004: 5 K above the cooling water's supply"}
+        pressure: {value: 350, provenance: assumed, source: "D-004: E-101's pressure drop 50 kPa"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 5003.22, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S7', fingerprint: e928d492445efcec}
+        composition: {basis: mole_fraction, values: {NH3: 0.261082, H2O: 0.738869, CH4: 2.44615e-05, AR: 2.44927e-05, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S7', fingerprint: e928d492445efcec}
+  - id: S9
+    title: Circulated solution to P-102
+    from: X101.rec
+    to: P102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-004: as S8"}
+        pressure: {value: 350, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 2501.61, provenance: calculated, source: 'cheme process propagate: splitter X101 from S8', fingerprint: 84e3cc6b3adf825f}
+        composition: {basis: mole_fraction, values: {NH3: 0.261082, H2O: 0.738869, CH4: 2.44615e-05, AR: 2.44927e-05, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S8', fingerprint: 7fe58ad57ede82e3}
+  - id: S10
+    title: Circulated solution back to A-101
+    from: P102.out
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 303.2, provenance: assumed, source: "scripts/balance.py: S9 warmed by P-102's work"}
+        pressure: {value: 450, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 2501.61, provenance: calculated, source: 'cheme process propagate: recycle P102 from S9 (tear, broyden)', fingerprint: ae1b792f0e97e7b4}
+        composition: {basis: mole_fraction, values: {NH3: 0.261082, H2O: 0.738869, CH4: 2.44615e-05, AR: 2.44927e-05, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P102 from S9 (tear, broyden)', fingerprint: ae1b792f0e97e7b4}
+  - id: S11
+    title: Product solution let down into T-101
+    from: X101.prod
+    to: T101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-002, D-004: as S8"}
+        pressure: {value: 350, provenance: assumed, source: "D-004: let down at the tank's inlet"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 2501.61, provenance: calculated, source: 'cheme process propagate: splitter X101 from S8 S9', fingerprint: 57cfc1859658cef5}
+        composition: {basis: mole_fraction, values: {NH3: 0.261082, H2O: 0.738869, CH4: 2.44615e-05, AR: 2.44927e-05, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S8', fingerprint: 7fe58ad57ede82e3}
+  - id: S12
+    title: Product from T-101 to the loading pump
+    from: T101.liq
+    to: P104.in
+    template: process
+    state:
+      design:
+        temperature: {value: 302.89, provenance: assumed, source: "scripts/balance.py: T-101 adiabatic, cooled by what its vapour takes off (D-007)"}
+        pressure: {value: 102.3, provenance: assumed, source: "D-007: the tank about 1 kPa above the atmosphere"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 2500.0, provenance: calculated, source: 'cheme process propagate: separator T101 from S4 S11', fingerprint: 9a6f87bf3c0cb099}
+        composition: {basis: mole_fraction, values: {NH3: 0.260679, H2O: 0.739321, CH4: 0.0, AR: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T101 from S4 S11', fingerprint: 9a6f87bf3c0cb099}
+  - id: S13
+    title: Aqueous ammonia, 25.0 wt% NH3, to road tanker loading
+    from: P104.out
+    to: AQ.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.05, provenance: assumed, source: "scripts/balance.py: S12 warmed by P-104's work"}
+        pressure: {value: 400, provenance: assumed, source: "D-008: the loading arm"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        flow: {value: 2500.0, provenance: calculated, source: 'cheme process propagate: pass-through P104 from S12', fingerprint: 8e7345148b32574f}
+        composition: {basis: mole_fraction, values: {NH3: 0.260679, H2O: 0.739321, CH4: 0.0, AR: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P104 from S12', fingerprint: 8e7345148b32574f}
+  - id: S14
+    title: Tank vapour to the vent scrubber (displaced on filling)
+    from: T101.vap
+    to: C101.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-007: the tank's vapour space at the product's temperature"}
+        pressure: {value: 102.3, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 2.25381, provenance: calculated, source: 'cheme process propagate: recycle T101 from S11 S4 (tear, broyden)', fingerprint: ae1b792f0e97e7b4}
+        composition: {basis: mole_fraction, values: {NH3: 0.715366, H2O: 0.0265687, CH4: 0.0306966, AR: 0.0326432, N2: 0.153539, O2: 0.0411867}, provenance: calculated, source: 'cheme process propagate: recycle T101 from S11 S4 (tear, broyden)', fingerprint: ae1b792f0e97e7b4}
+  - id: S15
+    title: Scrubbed vent to atmosphere
+    from: C101.top
+    to: VENT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: at the make-up water's temperature"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 0.849293, provenance: calculated, source: 'cheme process propagate: separator C101 from S3 S14', fingerprint: cdcf9e31813070fb}
+        composition: {basis: mole_fraction, values: {NH3: 1.78219e-07, H2O: 0.0312848, CH4: 0.115228, AR: 0.122535, N2: 0.576348, O2: 0.154605}, provenance: calculated, source: 'cheme process propagate: separator C101 from S3 S14', fingerprint: cdcf9e31813070fb}
+  # energy streams: from scripts/balance.py (D-006, D-008)
+  - {id: Q1, title: "Absorber cooler E-101: the heat of solution net of the refrigerated feed's warming", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 55.27, provenance: assumed, source: "scripts/balance.py: S7 cooled to S8"}}}}
+  - {id: W1, title: "Ammonia feed pump P-101", kind: energy, from: POWER.abs, to: P101.pw, state: {design: {duty: {value: 0.173, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+  - {id: W2, title: "Circulation pump P-102", kind: energy, from: POWER.rec, to: P102.pw, state: {design: {duty: {value: 0.154, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+  - {id: W3, title: "Scrubber liquor pump P-103", kind: energy, from: POWER.scr, to: P103.pw, state: {design: {duty: {value: 0.363, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+  - {id: W4, title: "Loading pump P-104", kind: energy, from: POWER.sto, to: P104.pw, state: {design: {duty: {value: 0.459, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}
