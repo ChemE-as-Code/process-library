@@ -24,6 +24,11 @@ in this work.
 | SRC-5 | EXPOsan 1.5.3 / QSDsan 1.5.3 (open source), exposan/bsm1 ASM2d branch, as processes/wwtp-a2o uses it | the ASM2d influent of the same BSM1 flow (S_PO4 9.01 g P/m3, S_NH4 40.04 g N/m3, the same 381.19 g COD/m3); total phosphorus 12.5256 g P/m3 with QSDsan's default i_P (biomass 0.02, X_S 0.01, X_I 0.01, S_F 0.01 g P/g COD), evaluated in this work | software, run in this work; facts only | D-002, D-008 |
 | SRC-6 | Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021, Pure Appl. Chem. 94:573 | molar masses | as chemicals/chemicals.yaml | materials, dataset |
 
+Not read in this work, and therefore marked ASSUMED where used (D-008): Council Directive
+91/271/EEC (urban waste water treatment), Annex I Table 2, as the origin of the 1 mg P/l limit of
+a plant above 100 000 p.e.; a dosing guideline for the iron-to-phosphorus ratio of simultaneous
+precipitation (e.g. the US EPA design manual for phosphorus removal).
+
 Not read: the EU BREF for common waste water and waste gas treatment (CWW, 2016); a chemical
 site's measured influent. Searched and not found openly: an industrial (chemical-site) defined
 influent with COD, N and P; a sourced electricity of sludge thickening and dewatering per kg of
@@ -62,7 +67,7 @@ Decision: core has no activated-sludge model (L-2), so the flowsheet carries mod
 biomass (active and decayed) as C5H7NO2, reduced nitrogen as NH3, nitrate as HNO3,
 phosphorus as H3PO4. One conversion step R101 (the five tanks with internal recycle) runs six
 lumped reactions (process/reactions.yaml): growth, denitrification, N2O, nitrification,
-methane and oxidation. scripts/balance.py sets their conversions so that the outlet is BSM1's
+methane and oxidation, and a seventh, the phosphorus precipitation (D-008). scripts/balance.py sets their conversions so that the outlet is BSM1's
 steady state: biomass out (X_BH + X_BA + X_P of effluent and underflow) less biomass in;
 biodegradable organics out (S_S + X_S); ammonium and organic nitrogen out (S_NH + S_ND + X_ND);
 nitrate out (S_NO 10.4); the IPCC N2O and CH4 (D-005); denitrified nitrogen closing the
@@ -112,20 +117,41 @@ dewatering, screening and grit removal, primary settling, buildings and odour co
 municipal plant typically uses more per m3 than its biological stage; this dataset is the
 biological stage and clarifier only.
 
-## D-008 No phosphorus removal (2026-12-03)
-Decision: no chemical or biological phosphorus removal (BSM1's MLE): phosphorus leaves only
-with the biomass taken up into the waste sludge (ASM2d's default i_P on BSM1's underflow
-solids, SRC-5): 2.89 of 12.53 g P/m3; the effluent carries 9.64 g P per m3 of influent (9.8 g
-P/m3 of effluent), counted as phosphate to surface water. BSM1 sets no phosphorus limit; a
-discharge to a sensitive water would need precipitation (an iron or aluminium salt), a TODO
-variant. The nitrogen limits of BSM1 are met (Table 9: total N about 14 g/m3 against 18).
+## D-008 Simultaneous phosphorus precipitation with ferric chloride (2026-12-03)
+Decision: ferric chloride (FeCl3) is dosed into the bioreactor R101 (simultaneous
+precipitation, stream S10) so that the effluent carries 1 g total P per m3 of effluent, the EU
+UWWTD limit of a plant above 100 000 p.e. (annual mean; the directive was not read in this
+work, and the size class of BSM1's 18 446 m3/d is not established: both ASSUMED). One lumped
+reaction PREC, 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl, takes all the iron
+dosed at 1.5 mol Fe per mol P precipitated (ASSUMED: simultaneous dosing needs more than the
+stoichiometric 1 mol; no dosing guideline was read); the iron above 1 mol leaves as the
+hydroxide. Phosphorus balance per m3 of influent: 12.53 g P in; 2.89 g P taken up by the biomass
+into the waste sludge (ASM2d's default i_P on BSM1's underflow solids, SRC-5, as before); 8.66 g
+P precipitated; 0.98 g P (1 g P/m3 of effluent) to surface water as phosphate. The dose is 68.0
+g FeCl3 (without water) per m3; the chemical sludge 42.2 g FePO4 and 14.9 g Fe(OH)3, all to
+the waste sludge (ASSUMED: the precipitate settles with the floc; the effluent's suspended
+solids would carry some, not counted); the acid released, 45.9 g HCl, leaves dissolved, 44.9 g
+with the effluent counted as chloride (dissolved solids, the flow lci/mappings.yaml uses for
+salts) and the rest with the sludge's water. The ferric chloride links through `link.factor:
+ferric-chloride` to the background entry of lci/mappings.yaml (iron(III) chloride, without
+water, in 40% solution state; no library process makes it). Not counted: the alkalinity the
+acid consumes and the CO2 it releases from the influent's bicarbonate (L-2: no alkalinity is
+carried), the solution's water (0.1 kg/m3), dosing pumps and storage, and the extra sludge's
+dewatering (D-009).
+Before (2026-12-03, #685): no phosphorus removal, 9.64 g P per m3 of influent (9.8 g P/m3 of
+effluent) to water, which dominated the eutrophication of the dataset's consumers.
+Rejected: biological phosphorus removal (an A2O layout; the library's processes/wwtp-a2o runs
+it in ASM2d), a change of the plant BSM1 defines; an aluminium salt (iron is the more common
+precipitant; either is a variant of the same reaction). The nitrogen limits of BSM1 are met
+(Table 9: total N about 14 g/m3 against 18).
 
 ## D-009 Waste sludge: incineration with energy recovery, cut-off (2026-12-03)
 Decision: the waste activated sludge (385 m3/d at 6394 g SS/m3, 0.137 kg dry solids and 20.9 kg
 of water per m3 of influent) leaves to thickening, dewatering and incineration with energy
 recovery outside the boundary, burden-free under the library's cut-off model
-(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are six free
-outputs (biomass, organics, water, ammonium, nitrate, phosphorus) so that the element balance
+(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are nine free
+outputs (biomass, organics, water, ammonium, nitrate, phosphorus, and the chemical sludge's
+iron phosphate, iron hydroxide and dissolved chloride, D-008) so that the element balance
 closes. The route is ASSUMED: landfill or incineration without recovery would carry a burden
 (TODO the site's route; an Atlas sludge treatment entry does not exist; waste-incineration-1
 is municipal solid waste on a grate). Dewatering's electricity and polymer go with the route.
@@ -135,9 +161,9 @@ Decision: scripts/write_dataset.py writes the dataset from the flowsheet: every 
 formula of parameters (the influent's mass fractions, the reactions' conversions, the
 clarifier's splits, the power E1 to E3, IPCC's effluent factor, molar masses), so the amounts
 equal the flowsheet's per m3 and core's validator re-checks each; the element balance (C, H, N,
-O, P) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
+O, P, Fe, Cl) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
 effluent's constituents are emissions to surface water through their elementary flows (COD
-from the organics and the biomass, ammonium, nitrate, phosphate, water), each counted in the
+from the organics and the biomass, ammonium, nitrate, phosphate, chloride, water), each counted in the
 kg of its model substance with the flow's per-unit factor. `--check` fails when the dataset
 and the flowsheet differ; tests/test_utilities.py runs it.
 
@@ -154,14 +180,16 @@ confined spaces whose entry needs gas testing, ventilation and a permit.
 | exchange | Tier 1 (main) | Tier 2 (this entry) |
 |---|---|---|
 | electricity | 0.391 kWh | 0.236 kWh |
+| ferric chloride (FeCl3 without water) | none | 68.0 g |
 | CO2, fossil | 0.713 kg | 0.210 kg |
 | N2O | not counted | 1.48 g (plant 1.37, effluent 0.11) |
 | CH4 | not counted | 1.52 g |
 | COD to water | 100 g | 46.6 g |
 | nitrogen to water | not counted | 13.7 g N (nitrate 10.2, ammonium and organic 2.5, in biomass 1.0 as COD only) |
-| phosphorus to water | not counted | 9.64 g P (as phosphate) |
+| phosphorus to water | not counted | 0.98 g P (as phosphate; 9.64 g P before the precipitation, D-008) |
+| chloride to water | none | 43.7 g (as dissolved solids) |
 | N2 to air | none | 28.2 g |
-| waste sludge (dry) | 0.27 kg | 0.137 kg (plus 20.9 kg of water) |
+| waste sludge (dry) | 0.27 kg | 0.194 kg: 0.137 biological, 0.057 chemical (FePO4, Fe(OH)3), plus 20.9 kg of water |
 
 ## Core limits
 
