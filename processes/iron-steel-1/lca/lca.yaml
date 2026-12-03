@@ -1,0 +1,227 @@
+# Goal and scope of the iron-steel-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-012, D-013): every exchange of the
+# works with its amount per t of crude steel from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed carries `missing:` with the activity it should connect
+# to, never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the coke and coke breeze to the shared coke entry, the limestone and the
+# natural gas to their shared entries, the oxygen and nitrogen to asu-1 and the quicklime to lime-1.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of crude steel from an integrated works (sinter
+  plant, blast furnace with hot stoves, basic oxygen furnace, secondary metallurgy and continuous
+  casting, the works' power plant on the surplus process gases) at the concept stage: which raw
+  materials, fuels, gases, co-products and emissions the works exchanges per t of crude steel, as
+  the foreground for a cradle-to-gate study of BF-BOF steel and the reference for the DRI and
+  scrap routes of the coverage roadmap.
+functional_unit: {product: STEEL, amount: 1, unit: t, source: "1 t of crude (liquid) steel cast into slabs, stream S35 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Integrated BF-BOF works, 500 t/h of crude steel: strand sintering of hematite fines with limestone and coke breeze (fluxed sinter, CaO/SiO2 1.7); blast furnace with 1051 kg sinter, 346 kg pellets and 174 kg lump ore per t of hot metal, 310 kg coke and 170 kg injected coal per t HM, hot blast at 1200 C enriched with 54.4 kg/t HM of oxygen, top gas cleaning; hot stoves on BF gas; top-blown converter with 190 kg/t scrap, quicklime and oxygen, suppressed combustion and 80 % BOF gas recovery, the rest flared; ladle metallurgy, continuous casting, natural-gas ladle preheating; surplus BF gas and BOF gas burnt in a 35 % (net) boiler and steam turbine plant, which covers the works' electricity and exports the rest; coke and pellets bought (Iron and Steel BREF 2013 data)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [STEEL, ELEC, BFS, BOFS]
+  shares: {STEEL: 0.9195, ELEC: 0.0805, BFS: 0.0, BOFS: 0.0}
+  source: >-
+    D-013: the exported electricity (P5, 162 kWh/t) is a co-product (docs/system-model.md section
+    2: an exported utility is allocated by energy or exergy, never credited in the cut-off
+    build). Its share is its exergy (3.6 MJ/kWh, 582 MJ/t) against the steel's (6652 MJ/t: the
+    iron's Gibbs energy of returning to hematite, 6.66 MJ/kg, from the NASA data), both from
+    scripts/balance.py. The two slags carry no burden.
+  deviation: >-
+    The library hierarchy has no physical relationship that covers steel, electricity and the
+    slags together: the steel has no heating value (so step 2's energy rule does not apply), the
+    electricity is not in kg (so step 3's WBCSD price ratio cannot be formed, and no open prices
+    of the slags are sourced). The exergy share of the electricity follows section 2's rule for an
+    exported utility, applied to the steel through its chemical exergy (our choice). The slags
+    (granulated BF slag sold to cement making, BOF slag to aggregate) get a share of 0, as in the
+    Tier 1 dataset this replaces: mass allocation would give them 25 % of the burden, which is
+    not a physical relationship for a slag, and the steel-to-slag price ratio is far above 5 by
+    any account (ASSUMED, not sourced), which would put nearly all of the burden on the steel.
+    Shares 0 for the slags are the conservative choice for the steel.
+flows:
+  # --- raw materials
+  - key: feed:ORE
+    missing: "no shared or Atlas entry for iron ore; connect to: iron ore fines (sinter feed), about 63 % Fe, at the mine or the port, per kg as received, with its sea transport"
+    source: "flowsheet stream S1, about 0.88 t/t of crude steel as received (D-004)"
+  - key: feed:LUMP
+    missing: "no shared or Atlas entry for iron ore; connect to: lump iron ore, per kg as received"
+    source: "flowsheet stream S10 (D-004)"
+  - key: feed:PEL
+    missing: "no shared or Atlas entry for iron ore pellets; connect to: iron ore pellets (indurated, fluxed), per kg, with the pellet plant's energy and emissions"
+    source: "flowsheet stream S9 (D-004)"
+  - key: feed:LST
+    missing: "linked in the Atlas LCI to the shared limestone entry (crushed, washed), kg for kg with its 2 wt% moisture (lca/mappings.yaml), D-012"
+    source: "flowsheet stream S2, the sinter flux set by the blast furnace slag's basicity (D-005)"
+  - key: feed:BRZ
+    missing: "linked in the Atlas LCI to the shared coke entry by mass (lca/mappings.yaml), D-012; connect to: coke, from a coke oven plant, per kg"
+    source: "flowsheet stream S3, coke breeze 45.3 kg/t sinter (D-005)"
+  - key: feed:COKE
+    missing: "linked in the Atlas LCI to the shared coke entry by mass (lca/mappings.yaml), D-012; the coke ovens are not in this boundary (D-002)"
+    source: "flowsheet stream S11, 310 kg/t of hot metal, dry (D-006)"
+  - key: feed:PCI
+    missing: "no shared or Atlas entry for injection coal (hard coal); connect to: hard coal, low-volatile bituminous, at the works, per kg, with its mining and transport"
+    source: "flowsheet stream S12, 170 kg/t of hot metal (D-006)"
+  - key: feed:SCRAP
+    missing: "steel scrap enters burden-free under the cut-off model apart from its collection and sorting (docs/system-model.md section 3); the sorting background is not chosen (lca/mappings.yaml)"
+    source: "flowsheet stream S26, 190 kg/t (D-008)"
+  - key: feed:LIME
+    missing: "linked in the Atlas LCI to processes/lime-1 (product:quicklime) kg for kg (lca/mappings.yaml), D-012"
+    source: "flowsheet stream S27, lime-1's quicklime, 48.5 kg/t (D-008)"
+  - key: feed:ALLOY
+    missing: "no shared or Atlas entry for ferroalloys; connect to: ferroalloys by alloy (FeMn, FeSi, FeTi ...), per kg"
+    source: "flowsheet stream S34, 17.15 kg/t (D-008)"
+  # --- gases and fuels
+  - key: feed:OXB
+    missing: "linked in the Atlas LCI to processes/asu-1 GOX (lca/mappings.yaml), D-012"
+    source: "flowsheet stream S15, blast oxygen 54.4 kg/t HM (D-006)"
+  - key: feed:OXS
+    missing: "linked in the Atlas LCI to processes/asu-1 GOX (lca/mappings.yaml), D-012"
+    source: "flowsheet stream S28, the converter's lance oxygen (D-008)"
+  - key: feed:GAN
+    missing: "linked in the Atlas LCI to processes/asu-1 GAN (lca/mappings.yaml), D-012"
+    source: "flowsheet stream S29, stirring nitrogen (D-008)"
+  - key: feed:ARG
+    missing: "no shared or Atlas entry for argon (asu-1 has no argon column); connect to: argon, liquid, at the plant, per kg"
+    source: "flowsheet stream S30, stirring argon (D-008)"
+  - key: feed:NGS
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); its combustion is in this inventory"
+    source: "flowsheet stream S4, sinter ignition (D-005)"
+  - key: feed:NGL
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); its combustion is in this inventory"
+    source: "flowsheet stream S42, ladle and tundish preheating (D-008)"
+  - {key: feed:SAIR, free: true, source: "air drawn through the sinter bed, stream S5: taken from nature without burden"}
+  - {key: feed:BAIR, free: true, source: "cold blast, stream S13: taken from nature without burden"}
+  - {key: feed:STAIR, free: true, source: "stove combustion air, stream S23"}
+  - {key: feed:LAIR, free: true, source: "ladle preheater air, stream S43"}
+  - {key: feed:FAIR, free: true, source: "flare air, stream S40"}
+  - {key: feed:PAIR, free: true, source: "boiler combustion air, stream S46"}
+  # --- co-products: ELEC (net exported electricity), BFS and BOFS share the burdens by the
+  # allocation above and need no entry
+  # --- emissions to air: the five stacks
+  - {key: product:STKS, emission: true, source: "sinter strand waste gas after the ESP, stream S8 (D-005)"}
+  - {key: product:STKH, emission: true, source: "hot stove flue gas, stream S24 (D-009)"}
+  - {key: product:STKF, emission: true, source: "BOF gas flare, stream S41 (D-007)"}
+  - {key: product:STKL, emission: true, source: "ladle preheater flue gas, stream S44 (D-008)"}
+  - {key: product:STKP, emission: true, source: "power plant boiler stack, stream S47 (D-010)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of every stack: coke, breeze, injection coal and natural gas burnt, the limestone and lime carbonates calcined (geogenic, reported as fossil as IPCC 2006 Vol. 3 does), D-012"
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "CO of the sinter strand (22.9 kg/t sinter, the BREF midpoint the strand step is set to, D-005); estimates cast-house and bof-plant add the BREF's CO of the cast house and the steel plant"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the stacks (complete combustion in the model); estimate sinter-stack adds the sinter strand's methane"}
+  - {key: emission:H2O, free: true, source: "water vapour of the stacks (moisture, combustion water)"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the stacks"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air and the stirring gas"}
+  - {key: emission:AR, free: true, source: "argon of the air and the stirring argon"}
+  # template components, zero in every stack: the separators send every solid and the metal to
+  # sinter, metal and slag; the process gases burn out (the dust is estimated below)
+  - {key: emission:H2, free: true, source: "zero in every stack: the BF gas's hydrogen burns out in the stoves and the boiler (template completeness)"}
+  - {key: emission:FE2O3, free: true, source: "zero in every stack (template completeness); the stack dust is estimated as PM below"}
+  - {key: emission:FEO, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:FE, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:C, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:SI, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:SIO2, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:AL2O3, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:CAO, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:MGO, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:CACO3, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:MGCO3, free: true, source: "zero in every stack (template completeness)"}
+  # pollutants the flowsheet does not carry (emission_estimates)
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimates sinter-stack, cast-house, hot-stoves and bof-plant (D-012)"}
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimates sinter-stack, cast-house, hot-stoves and bof-plant, as NO2 (D-012)"}
+  - {key: emission:HCl, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate sinter-stack (D-012)"}
+  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimates sinter-stack and bof-plant (D-012)"}
+  - {key: emission:Hg, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate sinter-stack (D-012)"}
+  - {key: emission:H2S, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate cast-house, slag granulation (D-012)"}
+  - {key: emission:NMVOC, missing: "NMVOC has no CAS number: link to the elementary flow 'NMVOC, non-methane volatile organic compounds, unspecified origin, to air, non-urban high stack'", source: "estimate sinter-stack (D-012)"}
+  - {key: emission:PM10, missing: "particulate matter has no CAS number: link to 'particulate matter, < 10 um, to air, non-urban high stack'", source: "estimate sinter-stack (D-012)"}
+  - {key: emission:PM-unspecified, missing: "particulate matter has no CAS number: link to 'particulate matter, unspecified size, to air' (the dust above 10 um of the sinter stack and the dust of the other sources, size not given)", source: "estimates sinter-stack, cast-house, hot-stoves and bof-plant (D-012)"}
+emission_estimates:
+  - id: sinter-stack
+    title: Sinter strand main stack (after the ESP), pollutants the flowsheet does not carry
+    method: combustion
+    stream: S7
+    source: "D-012: the EU sinter plants' stack emissions per t of sinter after abatement (Iron and Steel BREF Table 3.4, 2004): the midpoint of each min-max range (our choice; midpoints of plant ranges are not averages), times the sinter S7"
+    add: true
+    cas: {SO2: "7446-09-5", NOx: "10102-44-0", HCl: "7647-01-0", HF: "7664-39-3", Hg: "7439-97-6"}
+    factors:
+      SO2: {value: 596.6, unit: g/t, source: "BREF Table 3.4: SO2 219.9 to 973.3 g/t sinter"}
+      NOx: {value: 666.65, unit: g/t, source: "BREF Table 3.4: NOx as NO2 302.1 to 1031.2 g/t sinter"}
+      HCl: {value: 424.5, unit: g/t, source: "BREF Table 3.4: HCl 1.4 to 847.6 g/t sinter"}
+      HF: {value: 4.3, unit: g/t, source: "BREF Table 3.4: HF 0.4 to 8.2 g/t sinter"}
+      NMVOC: {value: 131.2, unit: g/t, source: "BREF Table 3.4: NMVOC 1.5 to 260.9 g/t sinter"}
+      CH4: {value: 224.0, unit: g/t, source: "BREF Table 3.4: methane 35.5 to 412.5 g/t sinter"}
+      Hg: {value: 0.10355, unit: g/t, source: "BREF Table 3.4: Hg 0.1 to 207.0 mg/t sinter"}
+      PM10: {value: 121.7, unit: g/t, source: "BREF Table 3.4: PM10 66.30 to 177.13 g/t sinter"}
+      PM-unspecified: {value: 178.3, unit: g/t, source: "BREF Table 3.4: dust 40.7 to 559.4 g/t sinter, midpoint 300.05, less the PM10 midpoint (our arithmetic)"}
+  - id: cast-house
+    title: Blast furnace cast house, charging and slag granulation
+    method: combustion
+    stream: S19
+    source: "D-012: per t of hot metal after abatement (Iron and Steel BREF Tables 6.4, 6.5 and 6.6), midpoints of the ranges (our choice) or the mean the source gives, times the hot metal S19"
+    add: true
+    cas: {SO2: "7446-09-5", NOx: "10102-44-0", H2S: "7783-06-4"}
+    factors:
+      PM-unspecified: {value: 63.2, unit: g/t, source: "BREF Table 6.5 cast house dust 0.42 to 41.95 g/t HM (midpoint 21.2) plus Table 6.4 charging dust 2.7 to 81.4 g/t HM (midpoint 42.05)"}
+      SO2: {value: 131.6, unit: g/t, source: "BREF Table 6.5 cast house SO2 7.34 to 193.8 g/t HM (midpoint 100.6) plus Table 6.6 slag granulation SO2, mean 31 g/t HM"}
+      NOx: {value: 2.08, unit: g/t, source: "BREF Table 6.5 cast house NOx, the single value 2.08 g/t HM"}
+      CO: {value: 28.6, unit: g/t, source: "BREF Table 6.5 cast house CO 21.52 to 35.63 g/t HM"}
+      H2S: {value: 63.0, unit: g/t, source: "BREF Table 6.6 slag granulation H2S, mean 63 g/t HM (range 1 to 300)"}
+  - id: hot-stoves
+    title: Hot stove flue gas
+    method: combustion
+    stream: S24
+    activity: {value: 389954, unit: Nm3, source: "the stove flue gas S24, 389,954 Nm3/h dry (920 Nm3/t HM; BREF p. 309: 400 to 1500 Nm3/t HM), scripts/balance.py arithmetic"}
+    source: "D-012: annual-average concentrations of seven EU installations (Iron and Steel BREF Table 6.9), midpoints (our choice), reference oxygen not stated by the source, applied to the dry flue gas (ASSUMED)"
+    add: true
+    cas: {SO2: "7446-09-5", NOx: "10102-44-0"}
+    factors:
+      NOx: {value: 67, unit: mg/Nm3, source: "BREF Table 6.9: NOx 19 to 115 mg/Nm3, annual averages"}
+      SO2: {value: 79, unit: mg/Nm3, source: "BREF Table 6.9: SOx 4 to 154 mg/Nm3, counted as SO2"}
+      PM-unspecified: {value: 6, unit: mg/Nm3, source: "BREF Table 6.9: dust <0.1 to 12 mg/Nm3"}
+  - id: bof-plant
+    title: BOF steel plant (primary and secondary ventilation after abatement)
+    method: combustion
+    stream: S35
+    source: "D-012: per t of liquid steel after abatement (Iron and Steel BREF Tables 7.3 and 7.4, 2004), midpoints of the ranges (our choice), times the crude steel S35; the bracketed abnormal values are left out"
+    add: true
+    cas: {SO2: "7446-09-5", NOx: "10102-44-0", HF: "7664-39-3"}
+    factors:
+      PM-unspecified: {value: 78.5, unit: g/t, source: "BREF Table 7.3: dust 14 to 143 g/t LS"}
+      NOx: {value: 31.6, unit: g/t, source: "BREF Table 7.3: NOx 8.2 to 55 g/t LS"}
+      CO: {value: 3796.5, unit: g/t, source: "BREF Table 7.3: CO 393 to 7200 g/t LS (the flare and the gas holder of the model burn their CO completely; this is the plant's measured CO after abatement)"}
+      SO2: {value: 8.595, unit: g/t, source: "BREF Table 7.4: SOx 3790 to 13 400 mg/t LS, two installations, counted as SO2"}
+      HF: {value: 0.438, unit: g/t, source: "BREF Table 7.4: HF 116 to 760 mg/t LS, two installations"}
+emission_exclusions:
+  - {id: trace-pollutants, method: combustion, reason: "Heavy metals (As, Cd, Cr, Cu, Mn, Ni, Pb, Tl, V, Zn), PAH, PCDD/F and PCB of the sinter strand, the cast house and the converter are given per t in the Iron and Steel BREF (Tables 3.4, 6.5, 7.3, 7.4) but no flow identity is chosen for them yet; not estimated at the concept stage (D-012). They matter for toxicity categories, not for climate."}
+  - {id: power-plant-and-ladle-stacks, method: combustion, equipment: ["PP*", "LH*"], reason: "NOx, SO2 and dust of the power plant boiler and the ladle preheaters: the BREF gives no per-gas factors for steelworks power plants (its LCP reference is outside this work); not estimated (D-012). The flowsheet carries their CO2."}
+  - {id: diffuse-dust, method: non-routine, reason: "Diffuse and fugitive dust and VOC of stockyards, conveyors, sinter cooling and the BOF shop roof (BREF Tables 3.5, 3.6, 7.7) are not estimated at the concept stage (D-012)."}
+cutoff:
+  - {id: process-residues, title: "BF top gas dust and sludge, BOF dusts and sludge, mill scale, spittings", unit: kg, per_year: 0, reason: "partly recycled to the sinter plant and partly landfilled (BREF Tables 6.2, 7.3: e.g. top gas dust 3.4 to 18 and sludge 2 to 22 kg/t HM); the split is not given and the mass balance does not carry them (L-2); TODO", source: "D-012"}
+  - {id: desulphurisation, title: "Hot metal desulphurisation reagents (CaC2, Mg, lime) and their slag (3 to 40 kg/t LS)", unit: kg, per_year: 0, reason: "the model carries no sulfur (L-2); not quantified (TODO)", source: "D-008, D-012"}
+  - {id: refractories, title: "Refractories of the blast furnace, stoves, converters and ladles", unit: kg, per_year: 0, reason: "BREF Table 6.2: used refractory 0.3 to 5.9 kg/t HM; not quantified here (TODO)", source: "D-012"}
+  - {id: water, title: "Cooling and process water, BF gas scrubbing and casting waste water", unit: kg, per_year: 0, reason: "the BREF's ranges mix once-through and closed systems (Tables 6.1, 7.3); not quantified (TODO)", source: "D-012"}
+  - {id: compressed-air-steam, title: "Compressed air and steam of the works", unit: kg, per_year: 0, reason: "made in the works from the process gases and the power plant (BREF Tables 6.1, 7.3); not modelled apart (D-010)", source: "D-010"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 30 a service life ASSUMED (a blast furnace campaign is shorter, relining not counted)"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2410"}   # ISIC Rev.4 2410 Manufacture of basic iron and steel
+  technology_level: current
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU coastal site, not chosen; EU plant data of the BREF (2004); one design case"}
+  system_model: cutoff

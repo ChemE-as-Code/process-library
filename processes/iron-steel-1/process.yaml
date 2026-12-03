@@ -1,52 +1,51 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest. Schema: schemas/process.schema.json. A concept-stage engineering project
+# (plant.yaml, process/flowsheet.yaml, lca/lca.yaml): the LCI dataset lca/dataset.yaml is written
+# by `cheme assess lca --write` from the flowsheet. See README.md and DESIGN.md.
 schema: cheme-as-code/process/v1
 id: iron-steel-1
 title: Crude steel by the integrated blast furnace and basic oxygen furnace route
 summary: >-
-  Sourced conceptual inventory per tonne of crude steel from an integrated works (coke ovens,
-  sinter plant, blast furnace, BOF): EU Iron and Steel BREF per-tonne data chained, CO2 from an
-  IPCC 2006 Tier 2 carbon balance. Converter heats taken as a time average. No flowsheet; not reviewed.
+  Integrated works, 500 t/h of crude steel: sinter plant, blast furnace (310 kg coke and 170 kg
+  coal per t of hot metal, oxygen-enriched hot blast), basic oxygen furnace with 190 kg/t scrap,
+  BOF gas recovery, casting, and a power plant on the surplus process gases. Core solves the
+  balance; a script closes the stoves, the power plant and the furnace energy balances. Iron and
+  Steel BREF data. Concept stage, not reviewed.
 families: [iron-steel]
-keywords: [steel, crude steel, blast furnace, basic oxygen furnace, BOF, coke oven, sinter, hot metal, integrated steelworks]
-facets: {feedstock_basis: [fossil, mineral, recycled], product_classes: [materials], unit_operations: [reaction, agglomeration, smelting, casting], region: EU}
+keywords: [steel, crude steel, blast furnace, basic oxygen furnace, BOF, sinter, hot metal, hot stoves, pulverised coal injection, BF gas, BOF gas, integrated steelworks]
+facets: {feedstock_basis: [fossil, mineral, recycled], product_classes: [materials], unit_operations: [agglomeration, reaction, smelting, combustion, heat-exchange, casting], region: EU}
 maturity: concept
 validation: {status: unreviewed}
 chemistry:
   inputs:
-    - {chemical: iron-ore, role: feedstock, inventory_key: "feed:iron-ore-fines", note: "sinter feed fines"}
-    - {chemical: iron-ore, role: feedstock, inventory_key: "feed:iron-ore-lump", note: "lump ore to the blast furnace and the converter"}
-    - {chemical: iron-ore-pellets, role: feedstock, inventory_key: "feed:pellets", note: "bought pellets; no pellet plant in the boundary"}
-    - {chemical: coking-coal, role: feedstock, inventory_key: "feed:coking-coal", note: "as received (with its moisture); all coke made on site (ASSUMED)"}
-    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:pci-coal", note: "coal injected at the tuyeres"}
-    - {chemical: heavy-fuel-oil, role: feedstock, inventory_key: "feed:fuel-oil", note: "oil injected at the tuyeres"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "pipeline natural gas, taken as methane (library convention)"}
-    - {chemical: limestone, role: feedstock, inventory_key: "feed:limestone", note: "sinter and blast furnace flux"}
-    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:lime", note: "burnt lime to the sinter plant and the converter"}
-    - {chemical: dolomite, role: feedstock, inventory_key: "feed:dolomite", note: "converter flux"}
-    - {chemical: steel-scrap, role: feedstock, inventory_key: "feed:scrap", note: "converter scrap"}
-    - {chemical: ferroalloys, role: feedstock, inventory_key: "feed:ferroalloys", note: "alloying additions to the converter and secondary metallurgy"}
-    - {chemical: oxygen, role: feedstock, inventory_key: "feed:oxygen", note: "tuyere enrichment and converter blowing"}
-    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:nitrogen", note: "inerting, purging and stirring; released to air"}
-    - {chemical: argon, role: feedstock, inventory_key: "feed:argon", note: "converter stirring; released to air"}
+    - {chemical: iron-ore, role: feedstock, inventory_key: "feed:ORE", note: "hematite sinter feed fines, 63.5 wt% Fe dry, 7 wt% moisture (ASSUMED composition)"}
+    - {chemical: iron-ore, role: feedstock, inventory_key: "feed:LUMP", note: "lump ore to the blast furnace, 180 kg per 1088 kg sinter (BREF Table 6.1)"}
+    - {chemical: iron-ore-pellets, role: feedstock, inventory_key: "feed:PEL", note: "bought fluxed pellets, 66 wt% Fe; no pellet plant in the boundary"}
+    - {chemical: limestone, role: feedstock, inventory_key: "feed:LST", note: "sinter flux, set by the blast furnace slag's CaO/SiO2 of 1.15"}
+    - {chemical: metallurgical-coke, role: feedstock, inventory_key: "feed:COKE", note: "dry coke to the blast furnace, 310 kg/t HM (BREF Table 6.25); bought or from coke ovens outside the boundary"}
+    - {chemical: metallurgical-coke, role: feedstock, inventory_key: "feed:BRZ", note: "coke breeze, the sinter fuel, 45.3 kg/t sinter"}
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:PCI", note: "pulverised injection coal, 170 kg/t HM"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NGS", note: "feed:NGS and feed:NGL: natural gas to the sinter ignition hood and the ladle preheaters, taken as methane (library convention)"}
+    - {chemical: oxygen, role: reactant, inventory_key: "feed:OXB", note: "feed:OXB and feed:OXS: oxygen to the blast and to the converter lance (asu-1)"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:GAN", note: "converter stirring; released to air"}
+    - {chemical: argon, role: feedstock, inventory_key: "feed:ARG", note: "converter stirring and ladle treatment; released to air"}
+    - {chemical: steel-scrap, role: feedstock, inventory_key: "feed:SCRAP", note: "190 kg/t of crude steel (BREF section 7.1.3)"}
+    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:LIME", note: "lime-1's quicklime to the converter, 48.5 kg/t"}
+    - {chemical: ferroalloys, role: feedstock, inventory_key: "feed:ALLOY", note: "alloying in the ladle, carried as iron"}
+    - {chemical: air, role: reactant, inventory_key: "feed:BAIR", note: "feed:BAIR, feed:SAIR, feed:STAIR, feed:PAIR, feed:LAIR, feed:FAIR: cold blast, sinter air and the combustion air of the stoves, boiler, ladle heaters and flare; free in the inventory"}
   outputs:
-    - {chemical: crude-steel, role: main-product, inventory_key: "product:steel", note: "crude steel, cast semis"}
-    - {chemical: blast-furnace-slag, role: by-product, inventory_key: "product:bf-slag", note: "a co-product with a share of 0 (see the dataset's allocation and its deviation)"}
-    - {chemical: steelmaking-slag, role: by-product, inventory_key: "product:bof-slag", note: "a co-product with a share of 0"}
-    - {chemical: coal-tar, role: by-product, inventory_key: "product:coal-tar", note: "a co-product with a share of 0"}
-    - {chemical: benzene, role: by-product, note: "product:crude-benzole: light oil (BTX, crude benzole) from the coke oven gas, a mixture whose carbon the dataset takes as benzene (ASSUMED); a co-product with a share of 0; no inventory_key, since the light oil is not benzene"}
-    - {chemical: sulfur, role: by-product, note: "product:recovered-sulfur: sulfur from coke oven gas desulfurisation, a co-product with a share of 0; no inventory_key, so that it is never taken as an Atlas producer of sulfur"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil CO2 of all carbon burnt at the works, IPCC Tier 2 carbon balance"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater"}
+    - {chemical: crude-steel, role: main-product, inventory_key: "product:STEEL", note: "crude steel cast into slabs, 0.05 wt% C"}
+    - {chemical: blast-furnace-slag, role: by-product, inventory_key: "product:BFS", note: "granulated, sold to cement making; a co-product with a share of 0 (lca/lca.yaml allocation and its deviation)"}
+    - {chemical: steelmaking-slag, role: by-product, inventory_key: "product:BOFS", note: "BOF slag sold as aggregate; a co-product with a share of 0"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "of every stack: sinter, stoves, power plant, flare, ladle heaters; about 1.45 t per t of crude steel inside the boundary"}
+    - {chemical: carbon-monoxide, role: emission, inventory_key: "emission:CO"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "purchased, gross: the works' own generation from process gases is not credited"}
-basis: {capacity: "per tonne of crude steel (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "product:ELEC", note: "net electricity exported by the works' power plant (162 kWh/t), a co-product allocated by exergy; the works buys none"}
+basis: {capacity: "500 t/h of crude steel (4.0 Mt/a at 8000 h/a, ASSUMED); one blast furnace of about 10 kt/d of hot metal"}
 publication: {status: public, license: CC-BY-4.0}
 references:
-  - {title: "Remus, R., Aguado-Monsonet, M.A., Roudier, S., Delgado Sancho, L. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, Tables 3.2, 3.4, 5.2, 6.1 to 6.6, 7.3 and 7.4", doi: 10.2791/97469}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, ch. 4 Metal Industry Emissions, section 4.2 (Equation 4.9, Tables 4.1 to 4.3)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_4_Ch4_Metal_Industry.pdf"}
-  - {title: "Pardo, N., Moya, J.A., Vatopoulos, K. (2012) Prospective Scenarios on Energy Efficiency and CO2 Emissions in the EU Iron & Steel Industry. JRC Report EUR 25543 EN, Table 2 (per-plant direct CO2; context for the CO2 KPI in benchmarks/iron-steel.yaml)", doi: 10.2790/64264}
-# Not listed: feed:sinter-additives and feed:other-iron, which the BREF does not name (Tables 3.2 and
-# 7.3), so they have no registry identity; they are exchanges of the dataset and reported mapping gaps.
+  - {title: "Remus, R., Aguado-Monsonet, M.A., Roudier, S., Delgado Sancho, L. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, chapters 2, 3, 6 and 7 (Tables 2.1, 3.1 to 3.4, 6.1 to 6.9, 6.15, 6.25, 6.26, 7.1, 7.3 to 7.5, 7.11)", doi: 10.2791/97469}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, ch. 4 Metal Industry Emissions, section 4.2 (Tables 4.1 and 4.3; the NCV of coke)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_4_Ch4_Metal_Industry.pdf"}
+  - {title: "worldsteel (2023) Sustainability indicators 2023 report, p. 3: CO2 emissions intensity and energy intensity by production route (2021 and 2022)", url: "https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf"}
+  - {title: "Pardo, N., Moya, J.A., Vatopoulos, K. (2012) Prospective Scenarios on Energy Efficiency and CO2 Emissions in the EU Iron & Steel Industry. JRC Report EUR 25543 EN, Table 2 (per-plant direct CO2; context for benchmarks/iron-steel.yaml)", doi: 10.2790/64264}
+  - {title: "McBride, B. J., Gordon, S., Reno, M. A. (1993) Coefficients for calculating thermodynamic and transport properties of individual species. NASA TM-4513 (the NASA Glenn polynomials Cantera ships)"}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/iron-steel-1, access: public}
