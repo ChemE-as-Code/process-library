@@ -1,0 +1,102 @@
+# Reactions of bio-ethylene-1 (DESIGN.md D-004, D-008). Schema: `cheme schema process-reactions`.
+# Model basis: conversions per reaction on the ethanol of R-101's inlet, as Aspen's RStoic (the
+# basis of the source's own model), not kinetics. The eight dehydration reactions and their
+# selectivities are Arvidsson and Lundin (2011), Appendix D, Table D1 (SRC-1): the selectivities
+# add up to 0.99999, so they are read as the fractions of the converted ethanol that go by each
+# reaction (D-004); each conversion here is the overall conversion of SRC-1 section 3.2.2 (about
+# 99.5 %) times that fraction. Four of the eight do not balance as SRC-1 prints them (ethane,
+# propylene, the C4 and CO2); the balanced forms used are marked ASSUMED (D-004).
+# Heats of reaction: R-101's duty is written by `cheme process propagate` on the elements basis
+# from the ideal-gas data of process/materials.yaml; the values below are those data's at 298.15 K.
+# The combustion reactions of the firebox H-101 burn every fuel completely (conversion 1, D-010);
+# their heats are the ideal-gas data's, and no duty is written for them (scripts/balance.py
+# balances the firebox). NEUT is the caustic wash.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- dehydration (R-101)
+  - id: DEH
+    title: Dehydration of ethanol to ethylene
+    equation: C2H5OH -> C2H4 + H2O
+    stoichiometry: {ETOH: -1, C2H4: 1, H2O: 1}
+    phase: vapor
+    catalyst: gamma-alumina (SynDol-type aluminium oxide), SRC-1 section 2.2.2.1
+    conversion: {key: ETOH, value: 0.98306, provenance: given, source: "SRC-1 Table D1 (selectivity 0.988) times the overall conversion of section 3.2.2 (approximately 99.5 %): 0.995 x 0.988"}
+    heat_of_reaction: {value: 45308, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (ATcT): 52.56 - 241.822 + 234.57 kJ/mol; IEA-ETSAP and IRENA (2013) give a minimum of 1.6 GJ per t of ethylene (45.3 kJ/mol is 1.615 GJ/t)"}
+    sources: ["Arvidsson, M., Lundin, B. (2011) MSc thesis, Chalmers, sections 2.2.2.1 and 3.2.2, Table D1"]
+  - id: DEEF
+    title: Etherification of ethanol to diethyl ether
+    equation: 2 C2H5OH -> (C2H5)2O + H2O
+    stoichiometry: {ETOH: -2, DEE: 1, H2O: 1}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.0005174, provenance: given, source: "SRC-1 Table D1 (selectivity 0.00052) times 0.995"}
+    heat_of_reaction: {value: -24782, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -252.1 - 241.822 + 2 x 234.57 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), section 2.2.2.1 and Table D1"]
+  - id: ACHF
+    title: Dehydrogenation of ethanol to acetaldehyde
+    equation: C2H5OH -> CH3CHO + H2
+    stoichiometry: {ETOH: -1, ACH: 1, H2: 1}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.00199, provenance: given, source: "SRC-1 Table D1 (selectivity 0.002) times 0.995"}
+    heat_of_reaction: {value: 69200, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -165.37 + 234.57 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), section 2.2.2.1 and Table D1"]
+  - id: ETAF
+    title: Hydrogenolysis of ethanol to ethane
+    equation: C2H5OH + H2 -> C2H6 + H2O
+    stoichiometry: {ETOH: -1, H2: -1, C2H6: 1, H2O: 1}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.0026865, provenance: given, source: "SRC-1 Table D1 (selectivity 0.0027) times 0.995; the table prints 2 ethanol + H2 -> 2 ethane + 2 water, which does not balance in hydrogen, so one H2 per ethanol is ASSUMED (D-004)"}
+    heat_of_reaction: {value: -91032, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -83.78 - 241.822 + 234.57 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), Table D1"]
+  - id: PROF
+    title: Ethanol to propylene
+    equation: 3 C2H5OH -> 2 C3H6 + 3 H2O
+    stoichiometry: {ETOH: -3, C3H6: 2, H2O: 3}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.000597, provenance: given, source: "SRC-1 Table D1 (selectivity 0.0006) times 0.995; the table prints one propylene per three ethanol, which does not balance, so two are ASSUMED (D-004)"}
+    heat_of_reaction: {value: 18984, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: 2 x 20.37 - 3 x 241.822 + 3 x 234.57 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), section 2.2.2.1 and Table D1"]
+  - id: BUTF
+    title: Ethanol to the C4 olefins (as 1-butene)
+    equation: 2 C2H5OH -> C4H8 + 2 H2O
+    stoichiometry: {ETOH: -2, C4H8: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.004975, provenance: given, source: "SRC-1 Table D1 (selectivity 0.005) times 0.995; the table names butadiene but prints a stoichiometry that balances only for butene, which its text (section 2.2.2.1) names, so C4H8 is ASSUMED (D-004)"}
+    heat_of_reaction: {value: -14534, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -0.03 - 2 x 241.822 + 2 x 234.57 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), section 2.2.2.1 and Table D1"]
+  - id: COF
+    title: Decomposition of ethanol to CO, methane and hydrogen
+    equation: C2H5OH -> CO + CH4 + H2
+    stoichiometry: {ETOH: -1, CO: 1, CH4B: 1, H2: 1}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.00006965, provenance: given, source: "SRC-1 Table D1 (selectivity 0.00007) times 0.995"}
+    heat_of_reaction: {value: 49511, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -110.525 - 74.534 + 234.57 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), Table D1"]
+  - id: CO2F
+    title: Steam reforming of ethanol to CO2, methane and hydrogen
+    equation: C2H5OH + H2O -> CO2 + CH4 + 2 H2
+    stoichiometry: {ETOH: -1, H2O: -1, CO2B: 1, CH4B: 1, H2: 2}
+    phase: vapor
+    conversion: {key: ETOH, value: 0.0010945, provenance: given, source: "SRC-1 Table D1 (selectivity 0.0011) times 0.995; the table prints one H2, which does not balance, so two are ASSUMED (D-004)"}
+    heat_of_reaction: {value: 8384, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: -393.474 - 74.534 + 234.57 + 241.822 kJ/mol"}
+    sources: ["Arvidsson and Lundin (2011), Table D1"]
+  # ---------------------------------------------------------------- caustic wash (T-202)
+  - id: NEUT
+    title: Absorption of CO2 in caustic soda to sodium carbonate
+    equation: CO2 + 2 NaOH -> Na2CO3 + H2O
+    stoichiometry: {CO2B: -1, NAOH: -2, NA2CO3: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: CO2B, value: 1.0, provenance: assumed, source: "D-006: all the CO2 absorbed, for SRC-1's polymer-grade limit of 10 vol-ppm CO2 (Table 2.3, after Kochar et al. 1981), ASSUMED complete"}
+    sources: ["Arvidsson and Lundin (2011), sections 2.2.5 and 3.2.5"]
+  # ---------------------------------------------------------------- firebox (H-101)
+  - {id: CB_CH4, title: Combustion of the natural gas, equation: CH4 + 2 O2 -> CO2 + 2 H2O, stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}, phase: vapor, conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_CH4B, title: Combustion of the by-product methane, equation: CH4 + 2 O2 -> CO2 + 2 H2O, stoichiometry: {CH4B: -1, O2: -2, CO2B: 1, H2O: 2}, phase: vapor, conversion: {key: CH4B, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_C2H4, title: Combustion of ethylene, equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O, stoichiometry: {C2H4: -1, O2: -3, CO2B: 2, H2O: 2}, phase: vapor, conversion: {key: C2H4, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_C2H6, title: Combustion of ethane, equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O, stoichiometry: {C2H6: -1, O2: -3.5, CO2B: 2, H2O: 3}, phase: vapor, conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_C3H6, title: Combustion of propylene, equation: C3H6 + 4.5 O2 -> 3 CO2 + 3 H2O, stoichiometry: {C3H6: -1, O2: -4.5, CO2B: 3, H2O: 3}, phase: vapor, conversion: {key: C3H6, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_C4H8, title: Combustion of the C4 olefins, equation: C4H8 + 6 O2 -> 4 CO2 + 4 H2O, stoichiometry: {C4H8: -1, O2: -6, CO2B: 4, H2O: 4}, phase: vapor, conversion: {key: C4H8, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_ETOH, title: Combustion of ethanol, equation: C2H5OH + 3 O2 -> 2 CO2 + 3 H2O, stoichiometry: {ETOH: -1, O2: -3, CO2B: 2, H2O: 3}, phase: vapor, conversion: {key: ETOH, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_DEE, title: Combustion of diethyl ether, equation: C4H10O + 6 O2 -> 4 CO2 + 5 H2O, stoichiometry: {DEE: -1, O2: -6, CO2B: 4, H2O: 5}, phase: vapor, conversion: {key: DEE, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_ACH, title: Combustion of acetaldehyde, equation: C2H4O + 2.5 O2 -> 2 CO2 + 2 H2O, stoichiometry: {ACH: -1, O2: -2.5, CO2B: 2, H2O: 2}, phase: vapor, conversion: {key: ACH, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_CO, title: Combustion of carbon monoxide, equation: CO + 0.5 O2 -> CO2, stoichiometry: {CO: -1, O2: -0.5, CO2B: 1}, phase: vapor, conversion: {key: CO, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
+  - {id: CB_H2, title: Combustion of hydrogen, equation: H2 + 0.5 O2 -> H2O, stoichiometry: {H2: -1, O2: -0.5, H2O: 1}, phase: vapor, conversion: {key: H2, value: 1.0, provenance: assumed, source: "D-010: complete combustion, ASSUMED"}}
