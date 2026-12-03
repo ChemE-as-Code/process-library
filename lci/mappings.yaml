@@ -634,9 +634,13 @@ allocation:
     method: energy
     rule: physical-energy
     reason: >-
-      Gasoline, LPG, dry gas, light and heavy cycle oil are fuels and fuel blendstocks, so energy
-      content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006 defaults of
-      the matching fuel categories (ASSUMED match), given in the dataset.
+      Gasoline, LPG, dry gas, light and heavy cycle oil are fuels and fuel blendstocks, and the
+      steam the waste heat boiler and the slurry steam generator raise is an exported utility,
+      allocated by energy or exergy and never credited (docs/system-model.md section 2, ADR 0042),
+      so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006
+      defaults of the matching fuel categories (ASSUMED match), the steam by the heat it carries;
+      given in the study (processes/fcc-1/lca/lca.yaml, DESIGN.md D-010). About 49 % to the
+      gasoline and 1.6 % to the steam.
   hydrocracking-1:
     method: energy
     rule: physical-energy
@@ -842,6 +846,10 @@ pass_through:
   H2:
     flow: {name: Hydrogen, categories: [air]}
     decision: "Declared zero (chlor-alkali-1: not in the vent S18); a hydrogen release is an emission (biosphere H2), not free."
+  COKE:
+    decision: "Declared zero (fcc-1: the coke on the spent catalyst, pseudo-component C4H3, burns completely in the regenerator; its flue gas template lists it at 0 kg). Not exported. Unburnt coke would leave with the catalyst fines, an emission with its flow, not free."
+  SCK:
+    decision: "Declared zero (fcc-1: the sulfur in the coke burns to SO2 in the regenerator; its flue gas template lists it at 0 kg). Not exported; a release is an emission with its flow, not free."
   Cl2:
     decision: "Declared zero (chlor-alkali-1: the brine is fully dechlorinated in R402); not exported. A chlorine release is an emission with its flow, not free."
   HCl:

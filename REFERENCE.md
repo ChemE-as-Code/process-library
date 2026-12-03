@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 128 engineering projects (a `plant.yaml` with a process
-flowsheet), 16 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
+The table lists 150 public process folders: 129 engineering projects (a `plant.yaml` with a process
+flowsheet), 15 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
@@ -93,7 +93,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`ethylbenzene-1`](processes/ethylbenzene-1/) | Ethylbenzene by liquid-phase zeolite alkylation of benzene with ethylene, with transalkylation (400 kt/a, DWSIM-simulated concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ethylene-1`](processes/ethylene-1/) | Ethylene and propylene by ethane steam cracking (1000 kt/a ethylene, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ethylene-glycol-1`](processes/ethylene-glycol-1/) | Ethylene glycol by ethylene oxide hydration (glycols-only EO/EG plant, 1200 t/d MEG) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
-| [`fcc-1`](processes/fcc-1/) | Fluid catalytic cracking of vacuum gas oil, full-combustion regenerator (REF BREF ranges, five co-products) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
+| [`fcc-1`](processes/fcc-1/) | Fluid catalytic cracking of vacuum gas oil, full-combustion regenerator (2.0 Mt/a, concept: lumped yields on surrogate lumps, reactor-regenerator heat balance closed) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`formaldehyde-1`](processes/formaldehyde-1/) | Formaldehyde by methanol oxidation over iron molybdate (Formox type, 20 t/h formalin 50 wt%) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`formic-acid-1`](processes/formic-acid-1/) | Formic acid 85 wt% by methanol carbonylation and methyl formate hydrolysis (50 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`glycerol-1`](processes/glycerol-1/) | Refined glycerol (USP) from biodiesel crude glycerol (10 000 t/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
