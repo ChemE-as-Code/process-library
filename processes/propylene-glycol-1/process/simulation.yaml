@@ -1,0 +1,11 @@
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: no benchmarked property package covers the water-glycol
+# liquids (DESIGN.md D-008, L-2). This file only records which reactor step exchanges no heat
+# with a utility:
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  # adiabatic tubular reactor: the hydration heat warms the liquid from 423 K to the outlet
+  # temperature of scripts/balance.py, and the evaporator's first effect uses that heat (D-005,
+  # D-008)
+  R101: {mode: adiabatic}

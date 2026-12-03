@@ -1,0 +1,71 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 75-56-9 7732-18-5 57-55-6 --fit
+# 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1), single values with the
+# package named (library ADR 0037; DESIGN.md SRC-9). chemicals has no ideal-gas formation
+# enthalpy or entropy for dipropylene and tripropylene glycol (only Joback estimates), so DPG and
+# TPG carry no ideal_gas block; no step needs it (every reaction gives its heat_of_reaction,
+# D-004). DPG's properties are those of 1,1'-oxydi-2-propanol (CAS 110-98-5), the main isomer of
+# the commercial isomer mixture (CAS 25265-71-8); TPG lumps tripropylene glycol and the heavier
+# glycols (D-004).
+# Normal boiling points: chemicals (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 420 K, inside the
+# plant's 298-495 K (HEOS_FIT for propylene oxide and water, ZABRANSKY_SPLINE_C for propylene
+# glycol, DADGOSTAR_SHAW, an estimate, for DPG and TPG). scripts/balance.py integrates the
+# temperature-dependent correlations instead (D-008).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: PO
+    name: Propylene oxide (methyloxirane)
+    formula: C3H6O
+    cas: 75-56-9
+    molar_mass: 58.079
+    normal_boiling_point: 307.27
+    liquid_heat_capacity: 160.23
+    critical: {Tc: 488.11, Pc: 5436.6, omega: 0.249, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -95351.397, S_298: 287.4, cp_R: [2.91862, 0.00727873, 6.90728e-05, -1.10282e-07, 5.28303e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 WEBBOOK, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.05%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 77.45
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+  - id: PG
+    name: Propylene glycol (1,2-propanediol, MPG)
+    formula: C3H8O2
+    cas: 57-55-6
+    molar_mass: 76.094
+    normal_boiling_point: 460.45
+    liquid_heat_capacity: 240.07
+    critical: {Tc: 676, Pc: 5900, omega: 0.5928, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -429800.0, S_298: 314.03, cp_R: [1.08979, 0.0436252, -2.44634e-05, 5.24387e-09], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-700 K (max deviation 0.00%)"}
+  - id: DPG
+    name: Dipropylene glycol (1,1'-oxydi-2-propanol for the isomer mixture)
+    formula: C6H14O3
+    cas: 110-98-5
+    molar_mass: 134.175
+    normal_boiling_point: 506.15
+    liquid_heat_capacity: 305.13
+    critical: {Tc: 705.85, Pc: 3853.1, omega: 0.7193, provenance: given, source: "chemicals 1.5.2 for 110-98-5 (estimates of the package; not used by any step here)"}
+  - id: TPG
+    name: Tripropylene glycol and heavier glycols (lumped)
+    formula: C9H20O4
+    cas: 24800-44-0
+    molar_mass: 192.255
+    normal_boiling_point: 535.15
+    liquid_heat_capacity: 437.54
+    critical: {Tc: 677, Pc: 2540, omega: 1.257, provenance: given, source: "chemicals 1.5.2 for 24800-44-0 (not used by any step here)"}
+templates:
+  - {id: glycol, title: "Hydration mixture: propylene oxide, water, propylene glycol, dipropylene glycol, tripropylene glycol", components: [PO, H2O, PG, DPG, TPG]}
+# property_method is a placeholder: no property package of core covers the water-glycol
+# liquids, so `props --fill` and `simulate --fill` are not used. The bubble points, latent and
+# sensible heats come from scripts/balance.py on modified UNIFAC (Dortmund) and thermo's
+# correlations (DESIGN.md D-008, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

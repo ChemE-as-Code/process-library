@@ -1,0 +1,601 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Propylene glycol (1,2-propanediol, MPG) by non-catalytic hydration of propylene oxide with
+# excess water, with dipropylene glycol (DPG) and tripropylene glycol (TPG) as co-products,
+# 80 kt/a of MPG (D-001, D-002). Where the values come from:
+# - R101 is the adiabatic tubular hydrator as one conversion step: complete conversion of the
+#   propylene oxide and the glycol split of a consecutive-reaction model with one relative rate
+#   (glycol against water, per mole) fitted to EP 2 108 639 A1's comparative example, at 15 mol
+#   water per mol propylene oxide (D-003, D-004);
+# - EV201 is the four-effect evaporator (forward feed) and C201 the vacuum drying column, both
+#   component splits; their water is recycled to the reactor with a 0.5 % bleed (D-005);
+# - C301, C302 and C303 are the vacuum columns for MPG, DPG and TPG, component splits; C303's
+#   bottoms are the heavy-glycol residue to incineration (D-006);
+# - two design specifications (core ADR 0070) solved with one tear, S3 (ADR 0060): the
+#   propylene oxide feed for 80 kt/a of MPG and the make-up water for 15 mol water per mol
+#   propylene oxide at the reactor inlet. `cheme process propagate --fill` writes every flow and
+#   composition but the feeds';
+# - the duties and the temperatures core does not derive (the adiabatic reactor outlet, the
+#   mixing, bubble and dew points, the evaporator on its sourced steam economy, the columns,
+#   coolers and drives) come from scripts/balance.py (D-007, D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Propylene glycol by non-catalytic hydration of propylene oxide (80 kt/a MPG)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 80 kt/a of propylene glycol (MPG) in 8000 h (D-002)"
+    default: true
+    capacity: 10 t/h propylene glycol product
+    provenance: assumed
+    source: "D-002: 80 kt/a of MPG ASSUMED, the order of a single-train glycol unit beside a propylene oxide plant; 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3
+    initial: {flow: 37600, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.9995, PG: 0.0005}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 8600}
+    target: {stream: S16, quantity: annual, value: 80000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 80 kt/a of MPG in 8000 h, ASSUMED"
+  - id: water-ratio
+    vary: {stream: S2, initial: 2750}
+    target: {stream: S4, component: H2O, quantity: ratio, basis: mole, per: {stream: S4, component: PO}, value: 15}
+    provenance: assumed
+    source: "D-003: 15 mol water per mol propylene oxide at the reactor inlet, ASSUMED; the Argonne report ANL/ESD-14/9 (2015) gives 'about 15' for the uncatalysed process, US 2,623,909 A's examples run at 9.7 to 16.1 and EP 2 108 639 A1's comparative example at 16.1 mol/mol"
+
+feeds:
+  - {id: POF, title: "Propylene oxide (from propylene-oxide-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised make-up water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 471.44, provenance: assumed, source: "saturation at 1500 kPa(a) (thermo 0.6.1, IAPWS), D-008"}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+      - {id: ev201, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c301, direction: out, kind: energy}
+      - {id: c302, direction: out, kind: energy}
+      - {id: c303, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pumps, direction: out, kind: energy}
+      - {id: vacuum, direction: out, kind: energy}
+products:
+  - {id: MPGP, title: "Propylene glycol (MPG) to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: DPGP, title: "Dipropylene glycol to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: TPGP, title: "Tripropylene glycol to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Heavy glycols residue to incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Recycle-water bleed to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: ev201, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: c303, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+      - {id: e302, direction: in, kind: energy}
+      - {id: e303, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Hydration (feed mixing, feed pump, feed heater, adiabatic tubular reactor R-101)
+    class: ReactingChemicals
+    ports:
+      - {id: po, direction: in}
+      - {id: wat, direction: in}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: EVP
+    title: Water removal (four-effect evaporator, vacuum drying column, recycle water and bleed)
+    class: Evaporating
+    ports:
+      - {id: in, direction: in}
+      - {id: crude, direction: out}
+      - {id: rec, direction: out}
+      - {id: bleed, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: PUR
+    title: Glycol purification (vacuum columns for MPG, DPG and TPG, product coolers)
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: mpg, direction: out}
+      - {id: dpg, direction: out}
+      - {id: tpg, direction: out}
+      - {id: res, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+      - {id: cw6, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- hydration (D-003, D-004)
+  - id: M101
+    block: RXN
+    title: Reactor feed (propylene oxide, make-up water, recycle water)
+    class: Mixing
+    ports:
+      - {id: po, direction: in, delegates: po}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: P101
+    block: RXN
+    title: Reactor feed pump P-101
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: E101
+    block: RXN
+    title: Feed heater E-101 (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: R101
+    block: RXN
+    title: Hydrator R-101 (adiabatic tubular reactor, no catalyst)
+    class: ReactingChemicals
+    reactions: [HYD1, HYD2, HYD3]
+    reactor: conversion
+    selectivity:
+      key: PO
+      conversion: 1.0
+      products: {PG: 0.892579, DPG: 0.050706, TPG: 0.002003}
+      provenance: assumed
+      source: "D-004: complete conversion of the propylene oxide (US 5,488,184 A's uncatalysed comparison: more than 99 % at 160 degC, 5 mol water per mol), ASSUMED for the design residence time; the split from the consecutive-reaction model of scripts/balance.py at 15 mol water per mol propylene oxide with the relative rate 1.76 (glycol against water, per mole) fitted to EP 2 108 639 A1 Comparative Example 1 (MPG/DPG 10.7 by weight at 16.1 mol/mol, 250 degC); TPG lumps the heavier glycols"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+  # ---------------------------------------------------------------- water removal (D-005)
+  - id: EV201
+    block: EVP
+    title: Four-effect evaporator EV-201 (forward feed, last effect on cooling water)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {H2O: 0.9477, PG: 0.002, PO: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED; 94.77 % of the water evaporated, which leaves about 15 wt% water in the concentrate, and 0.2 % of the propylene glycol carried into the condensate"
+    links: [{target: equipment, ref: EV-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: vap, direction: out}
+      - {id: conc, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C201
+    block: EVP
+    title: Drying column C-201 (vacuum; water overhead, dry glycols at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.997, PG: 0.003}
+      provenance: assumed
+      source: "D-005: ASSUMED split: 99.7 % of the water overhead (the rest leaves with the MPG), 0.3 % of the propylene glycol with it, back to the reactor"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: crude}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M201
+    block: EVP
+    title: Recycle water collection (evaporator condensate and drying column distillate)
+    class: Mixing
+    ports:
+      - {id: ev, direction: in}
+      - {id: dry, direction: in}
+      - {id: out, direction: out}
+  - id: X201
+    block: EVP
+    title: Recycle water bleed (purge of light by-products)
+    class: SplittingMaterial
+    split: {bleed: 0.005, rec: 0.995}
+    ports:
+      - {id: in, direction: in}
+      - {id: bleed, direction: out, delegates: bleed}
+      - {id: rec, direction: out, delegates: rec}
+  # ---------------------------------------------------------------- glycol purification (D-006)
+  - id: C301
+    block: PUR
+    title: MPG column C-301 (vacuum; MPG overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 1.0, PG: 0.9995, DPG: 0.009}
+      provenance: assumed
+      source: "D-006: ASSUMED split for an MPG of about 99.85 wt% (0.06 wt% water, 0.09 wt% DPG), inside the 99.5 % or more of industrial and pharmacopoeia grades (Wikipedia, Propylene glycol); 0.05 % of the MPG to the bottoms"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E301
+    block: PUR
+    title: MPG product cooler E-301
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: mpg}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C302
+    block: PUR
+    title: DPG column C-302 (vacuum; DPG overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PG: 1.0, DPG: 0.999, TPG: 0.01}
+      provenance: assumed
+      source: "D-006: ASSUMED split: 99.9 % of the DPG overhead with every MPG and 1 % of the TPG, for a DPG of about 99.5 wt%"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E302
+    block: PUR
+    title: DPG product cooler E-302
+    class: Cooling
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: dpg}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: C303
+    block: PUR
+    title: TPG column C-303 (vacuum; TPG overhead, heavy glycols residue at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {DPG: 1.0, TPG: 0.95}
+      provenance: assumed
+      source: "D-006: ASSUMED split: 95 % of the TPG lump overhead, 5 % with the heavier glycols to the residue"
+    links: [{target: equipment, ref: C-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  - id: E303
+    block: PUR
+    title: TPG product cooler E-303
+    class: Cooling
+    links: [{target: equipment, ref: E-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: tpg}
+      - {id: cw, direction: out, kind: energy, delegates: cw6}
+
+streams:
+  - id: S1
+    title: Propylene oxide
+    from: POF.out
+    to: M101.po
+    template: glycol
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: liquid from storage under nitrogen"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {PO: 1.0}, provenance: assumed, source: "D-003: propylene-oxide-1's 99.99 wt% product taken as pure (its 50 ppm(wt) methanol and 100 ppm(wt) water left out)"}
+        flow: {value: 8542.89, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 80000)', fingerprint: fbb48b42f2a768d1}
+  - id: S2
+    title: Demineralised make-up water
+    from: DMW.out
+    to: M101.wat
+    template: glycol
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: demineralised water"}
+        flow: {value: 2696.9, provenance: calculated, source: 'cheme process propagate: spec water-ratio (S4 H2O per S4 PO (mole) 15)', fingerprint: fbb48b42f2a768d1}
+  - id: S3
+    title: Recycle water to the reactor
+    from: X201.rec
+    to: M101.rec
+    template: glycol
+    state:
+      design:
+        temperature: {value: 392.15, provenance: assumed, source: "scripts/balance.py: as S12 (the recycle water after the bleed splitter, D-005)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: from the recycle-water tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 37100.6, provenance: calculated, source: 'cheme process propagate: recycle X201 from S12 (tear, broyden)', fingerprint: 5b7ea362bb64609c}
+        composition: {basis: mole_fraction, values: {PO: 1.08323e-15, H2O: 0.999681, PG: 0.000318688, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S12 (tear, broyden)', fingerprint: 5b7ea362bb64609c}
+  - id: S4
+    title: Mixed reactor feed
+    from: M101.out
+    to: P101.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 376.89, provenance: assumed, source: "scripts/balance.py: S1, S2 and S3 mixed adiabatically (D-003)"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 48340.4, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: af8779652e69e443}
+        composition: {basis: mole_fraction, values: {PO: 0.0624826, H2O: 0.937239, PG: 0.00027851, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 94f1f15a31e6e0a9}
+  - id: S5
+    title: Pumped reactor feed to the feed heater
+    from: P101.out
+    to: E101.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 376.89, provenance: assumed, source: "scripts/balance.py: as S4, the pump's heat left out (D-008)"}
+        pressure: {value: 3300, provenance: assumed, source: "D-004: ASSUMED, above the bubble pressure of the reactor's outlet with margin"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 48340.4, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S4', fingerprint: 9d1027969042ceef}
+        composition: {basis: mole_fraction, values: {PO: 0.0624826, H2O: 0.937239, PG: 0.00027851, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S4', fingerprint: 9d1027969042ceef}
+  - id: S6
+    title: Heated reactor feed
+    from: E101.out
+    to: R101.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "D-004: 150 degC at the reactor inlet, ASSUMED so that the outlet reaches about 220 degC, the top of the 200 to 220 degC that Wikipedia gives for the non-catalytic process"}
+        pressure: {value: 3200, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 48340.4, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S5', fingerprint: faef97165727469f}
+        composition: {basis: mole_fraction, values: {PO: 0.0624826, H2O: 0.937239, PG: 0.00027851, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S5', fingerprint: faef97165727469f}
+  - id: S7
+    title: Reactor effluent to the evaporator
+    from: R101.out
+    to: EV201.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 490.62, provenance: assumed, source: "scripts/balance.py: R-101's adiabatic outlet, the heat of the three hydrations on thermo's liquid heat capacities (D-004)"}
+        pressure: {value: 3000, provenance: assumed, source: "D-004: 3.0 MPa(a) at the outlet, inside EP 2 108 639 A1's 1000 to 7000 kPa"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: one liquid phase"}
+        flow: {value: 48340.4, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 2792632d7c7b9786}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.936702, PG: 0.0597847, DPG: 0.0033794, TPG: 0.000133494}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 6b421d846a8cf28f}
+  - id: S8
+    title: Evaporator condensate (recycle water)
+    from: EV201.vap
+    to: M201.ev
+    template: glycol
+    state:
+      design:
+        temperature: {value: 395.39, provenance: assumed, source: "scripts/balance.py: the condensates of the four effects collected at their mean condensing temperature, ASSUMED (D-005)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: the condensates of the effects collected"}
+        flow: {value: 35315.0, provenance: calculated, source: 'cheme process propagate: separator EV201 from S7', fingerprint: e63ba0e17b07194f}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.999865, PG: 0.000134676, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EV201 from S7', fingerprint: e63ba0e17b07194f}
+  - id: S9
+    title: Evaporator concentrate (about 85 wt% glycols) to the drying column
+    from: EV201.conc
+    to: C201.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 355.65, provenance: assumed, source: "scripts/balance.py: the last effect's bubble point at 40 kPa(a) (D-005)"}
+        pressure: {value: 40, provenance: assumed, source: "D-005: the last effect at 40 kPa(a), ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 13025.4, provenance: calculated, source: 'cheme process propagate: separator EV201 from S7', fingerprint: e63ba0e17b07194f}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.436753, PG: 0.531929, DPG: 0.0301281, TPG: 0.00119013}, provenance: calculated, source: 'cheme process propagate: separator EV201 from S7', fingerprint: e63ba0e17b07194f}
+  - id: S10
+    title: Drying column distillate (water)
+    from: C201.top
+    to: M201.dry
+    template: glycol
+    state:
+      design:
+        temperature: {value: 333.27, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-201's 20 kPa(a) top (D-005)"}
+        pressure: {value: 20, provenance: assumed, source: "D-005: C-201's top at 20 kPa(a), ASSUMED, so that the condenser runs on cooling water"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: total condenser"}
+        flow: {value: 1972.01, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: a5fa5c668b936cc9}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.996349, PG: 0.00365136, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: a5fa5c668b936cc9}
+  - id: S11
+    title: Dry crude glycols to the MPG column
+    from: C201.bot
+    to: C301.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 418.59, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-201's 25 kPa(a) (D-005)"}
+        pressure: {value: 25, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 11053.4, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: a5fa5c668b936cc9}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.00232744, PG: 0.942041, DPG: 0.0535171, TPG: 0.00211405}, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: a5fa5c668b936cc9}
+  - id: S12
+    title: Collected recycle water
+    from: M201.out
+    to: X201.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 392.15, provenance: assumed, source: "scripts/balance.py: S8 and S10 mixed adiabatically (D-005)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: pumped to the recycle-water tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 37287.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S10', fingerprint: 7f3b649995ca0f62}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.999681, PG: 0.000318689, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S10', fingerprint: 6f61c07e35271280}
+  - id: S13
+    title: Recycle-water bleed to biological treatment
+    from: X201.bleed
+    to: WW.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 392.15, provenance: assumed, source: "scripts/balance.py: as S12 (D-005)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 186.435, provenance: calculated, source: 'cheme process propagate: splitter X201 from S12', fingerprint: 904142b46bb2dfc3}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.999681, PG: 0.000318689, DPG: 0.0, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S12', fingerprint: 520a04be3a0a3e9d}
+  - id: S14
+    title: MPG (C-301 distillate) to the product cooler
+    from: C301.top
+    to: E301.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 394.83, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-301's 10 kPa(a) top (D-006)"}
+        pressure: {value: 10, provenance: assumed, source: "D-006: C-301's top at 10 kPa(a), as EP 2 108 639 A1's MPG column (10 kPa)"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: total condenser"}
+        flow: {value: 10000.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S11', fingerprint: 13b1dc81e5b1b85d}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.00246452, PG: 0.997025, DPG: 0.000510022, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S11', fingerprint: 13b1dc81e5b1b85d}
+  - id: S15
+    title: MPG column bottoms (DPG, TPG) to the DPG column
+    from: C301.bot
+    to: C302.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 444.43, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-301's 14 kPa(a) (D-006)"}
+        pressure: {value: 14, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1053.36, provenance: calculated, source: 'cheme process propagate: separator C301 from S11', fingerprint: 13b1dc81e5b1b85d}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.00846847, DPG: 0.953523, TPG: 0.0380085}, provenance: calculated, source: 'cheme process propagate: separator C301 from S11', fingerprint: 13b1dc81e5b1b85d}
+  - id: S16
+    title: Propylene glycol (MPG) product to storage
+    from: E301.out
+    to: MPGP.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: cooled on cooling water, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped to storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 10000.0, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S14', fingerprint: ce745a023ff34ff1}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.00246452, PG: 0.997025, DPG: 0.000510022, TPG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S14', fingerprint: ce745a023ff34ff1}
+  - id: S17
+    title: DPG (C-302 distillate) to the product cooler
+    from: C302.top
+    to: E302.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 405.88, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-302's 3 kPa(a) top (D-006)"}
+        pressure: {value: 3, provenance: assumed, source: "D-006: C-302's top at 3 kPa(a), ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: total condenser"}
+        flow: {value: 996.292, provenance: calculated, source: 'cheme process propagate: separator C302 from S15', fingerprint: 1c832fa8cf4a24fa}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.00880831, DPG: 0.990796, TPG: 0.000395338}, provenance: calculated, source: 'cheme process propagate: separator C302 from S15', fingerprint: 1c832fa8cf4a24fa}
+  - id: S18
+    title: DPG column bottoms (TPG, heavies) to the TPG column
+    from: C302.bot
+    to: C303.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 443.94, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-302's 5 kPa(a) (D-006)"}
+        pressure: {value: 5, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 57.0682, provenance: calculated, source: 'cheme process propagate: separator C302 from S15', fingerprint: 1c832fa8cf4a24fa}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.0, DPG: 0.0247142, TPG: 0.975286}, provenance: calculated, source: 'cheme process propagate: separator C302 from S15', fingerprint: 1c832fa8cf4a24fa}
+  - id: S19
+    title: Dipropylene glycol product to storage
+    from: E302.out
+    to: DPGP.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 996.292, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S17', fingerprint: 1a8c5ffb868995e2}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.00880831, DPG: 0.990796, TPG: 0.000395338}, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S17', fingerprint: 1a8c5ffb868995e2}
+  - id: S20
+    title: TPG (C-303 distillate) to the product cooler
+    from: C303.top
+    to: E303.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 405.64, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-303's 1 kPa(a) top (D-006)"}
+        pressure: {value: 1, provenance: assumed, source: "D-006: C-303's top at 1 kPa(a), ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: total condenser"}
+        flow: {value: 54.2644, provenance: calculated, source: 'cheme process propagate: separator C303 from S18', fingerprint: c8189faec6f755ac}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.0, DPG: 0.0259811, TPG: 0.974019}, provenance: calculated, source: 'cheme process propagate: separator C303 from S18', fingerprint: c8189faec6f755ac}
+  - id: S21
+    title: Heavy glycols residue to incineration
+    from: C303.bot
+    to: RES.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 432.16, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-303's 3 kPa(a) (D-006)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped to the residue tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2.80382, provenance: calculated, source: 'cheme process propagate: separator C303 from S18', fingerprint: c8189faec6f755ac}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.0, DPG: 0.0, TPG: 1.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S18', fingerprint: c8189faec6f755ac}
+  - id: S22
+    title: Tripropylene glycol product to storage
+    from: E303.out
+    to: TPGP.in
+    template: glycol
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 54.2644, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S20', fingerprint: 350cf4c2c4737fa6}
+        composition: {basis: mole_fraction, values: {PO: 0.0, H2O: 0.0, PG: 0.0, DPG: 0.0259811, TPG: 0.974019}, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S20', fingerprint: 350cf4c2c4737fa6}
+  # energy streams (scripts/balance.py, D-008)
+  - {id: Q1, title: "Feed heater E-101 (MP steam)", kind: energy, from: MPS.e101, to: E101.stm, state: {design: {duty: {value: 2461.5, provenance: assumed, source: "scripts/balance.py: S5 heated to 423.15 K (D-008)"}}}}
+  - {id: Q2, title: "Evaporator EV-201, steam to the first effect", kind: energy, from: MPS.ev201, to: EV201.stm, state: {design: {duty: {value: 3802.1, provenance: assumed, source: "scripts/balance.py: the water evaporated times its latent heat over the steam economy 3.2 (four effects, after the EU FDM BREF 2019, 2.3.2.2.4), less the reactor effluent's heat above the first effect's boiling point (D-005, D-008)"}}}}
+  - {id: Q3, title: "Evaporator EV-201, last-effect condenser and condensate cooling", kind: energy, from: EV201.cw, to: CW.ev201, state: {design: {duty: {value: 9487.3, provenance: assumed, source: "scripts/balance.py: the evaporator's energy balance closed by its cooling water (D-008)"}}}}
+  - {id: Q4, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 2432.8, provenance: assumed, source: "scripts/balance.py: C-201's energy balance with its condenser Q5 (D-008)"}}}}
+  - {id: Q5, title: "C-201 overhead condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 1918.1, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.5, ASSUMED, condensed at its bubble point (D-005)"}}}}
+  - {id: Q6, title: "C-301 reboiler (MP steam)", kind: energy, from: MPS.c301, to: C301.stm, state: {design: {duty: {value: 4207.4, provenance: assumed, source: "scripts/balance.py: C-301's energy balance with its condenser Q7 (D-008)"}}}}
+  - {id: Q7, title: "C-301 overhead condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 4394.6, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 1.0, ASSUMED, condensed at its bubble point (D-006)"}}}}
+  - {id: Q8, title: "MPG product cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 642.1, provenance: assumed, source: "scripts/balance.py: S14 cooled to S16"}}}}
+  - {id: Q9, title: "C-302 reboiler (MP steam)", kind: energy, from: MPS.c302, to: C302.stm, state: {design: {duty: {value: 237.1, provenance: assumed, source: "scripts/balance.py: C-302's energy balance with its condenser Q10 (D-008)"}}}}
+  - {id: Q10, title: "C-302 overhead condenser", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 261.5, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 1.0, ASSUMED, condensed at its bubble point (D-006)"}}}}
+  - {id: Q11, title: "DPG product cooler E-302", kind: energy, from: E302.cw, to: CW.e302, state: {design: {duty: {value: 53.2, provenance: assumed, source: "scripts/balance.py: S17 cooled to S19"}}}}
+  - {id: Q12, title: "C-303 reboiler (MP steam)", kind: energy, from: MPS.c303, to: C303.stm, state: {design: {duty: {value: 11.8, provenance: assumed, source: "scripts/balance.py: C-303's energy balance with its condenser Q13 (D-008)"}}}}
+  - {id: Q13, title: "C-303 overhead condenser", kind: energy, from: C303.cw, to: CW.c303, state: {design: {duty: {value: 13.1, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 1.0, ASSUMED, condensed at its bubble point (D-006)"}}}}
+  - {id: Q14, title: "TPG product cooler E-303", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 2.9, provenance: assumed, source: "scripts/balance.py: S20 cooled to S22"}}}}
+  - {id: P1, title: "Pumps: reactor feed to 3.3 MPa(a), recycle water, refluxes, products, residue and bleed", kind: energy, from: POWER.pumps, to: P101.pw, state: {design: {duty: {value: 76.0, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED (D-008)"}}}}
+  - {id: P2, title: "Vacuum systems of EV-201's last effect and C-201, C-301, C-302, C-303", kind: energy, from: POWER.vacuum, to: C301.pw, state: {design: {duty: {value: 125.0, provenance: assumed, source: "scripts/balance.py: 25 kW per vacuum system, ASSUMED (no source read; D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

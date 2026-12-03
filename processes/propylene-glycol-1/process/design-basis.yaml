@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Propylene glycol (1,2-propanediol, MPG) by non-catalytic hydration of propylene oxide with
+# excess water; dipropylene and tripropylene glycol as co-products (ChemE-as-Code process
+# library, coverage rank 152). Values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+capacity:
+  basis: propylene glycol from the top of the MPG column C-301, cooled to storage
+  product_t_per_d: 240                  # 10 t/h
+  product_kg_per_h: 10000               # 99.85 wt% MPG; 80 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Propylene oxide
+    terminal: POF
+    source_of_values: "propylene-oxide-1's 99.99 wt% product, taken as pure (D-003); flow solved for 80 kt/a of MPG"
+    composition_wt_percent: {propylene oxide: 100}
+    conditions: {pressure_kPa_a: 300, temperature_K: 298.15}   # ASSUMED, from storage under nitrogen
+  - name: Demineralised make-up water
+    terminal: DMW
+    source_of_values: "the site's demineralised water; flow solved for 15 mol water per mol propylene oxide at the reactor inlet (D-003)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Propylene glycol (MPG)
+    terminal: MPGP
+    purity: "99.85 wt% 1,2-propanediol, 0.09 wt% DPG, 0.06 wt% water (C-301's split, ASSUMED, D-006); industrial and pharmacopoeia grades are typically 99.5 % or more (Wikipedia, Propylene glycol); no commercial specification read"
+  - name: Dipropylene glycol
+    terminal: DPGP
+    purity: "about 99.5 wt% (isomer mixture), with 0.5 wt% MPG (C-302's split, ASSUMED, D-006); a co-product"
+  - name: Tripropylene glycol
+    terminal: TPGP
+    purity: "about 98 wt% (with the heavier glycols lumped) and 2 wt% DPG (C-303's split, ASSUMED, D-006); a co-product"
+  - name: Heavy glycols residue
+    terminal: RES
+    use: "0.28 g per kg of MPG to incineration (5 % of the TPG lump with the heavier glycols, ASSUMED, D-006)"
+  - name: Recycle-water bleed
+    terminal: WW
+    use: "0.5 % of the recycle water (0.019 kg per kg of MPG with 0.13 wt% MPG), ASSUMED, to biological treatment; purges light by-products (D-005)"
+utilities:
+  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "feed heater E-101, the evaporator's first effect and the reboilers (bottoms up to 442 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); the last effect's condenser, the column condensers and the product coolers"}
+  - {name: Electric power, use: "pumps and the vacuum systems (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site beside a propylene oxide plant, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Non-catalytic hydration at 15 mol water per mol propylene oxide (ASSUMED; ANL/ESD-14/9 gives about 15), 423 K inlet, adiabatic, complete conversion (ASSUMED, D-003, D-004)."
+  - "Glycol split from a consecutive-reaction model with one relative rate fitted to EP 2 108 639 A1's comparative example (D-004)."
+  - "Evaporator steam from a steam economy of 3.2 for four effects (EU FDM BREF 2019 figures), the reactor effluent's flash credited (D-005, D-008)."
+  - "Evaporator, drying column and glycol columns as component splits with ASSUMED shares and refluxes; duties from scripts/balance.py on modified UNIFAC bubble points (D-005, D-006, D-008, L-1, L-2)."
+  - "No heat integration beyond the reactor effluent's flash into the first effect (D-008)."
