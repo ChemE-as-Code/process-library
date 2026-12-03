@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 119 engineering projects (a `plant.yaml` with a process
-flowsheet), 25 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
+The table lists 150 public process folders: 122 engineering projects (a `plant.yaml` with a process
+flowsheet), 22 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
@@ -53,7 +53,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`ammonia-1`](processes/ammonia-1/) | Ammonia from natural gas (1500 t/d, steam reforming with air-fed secondary reformer, Haber-Bosch loop) | concept (calculation maturity: not recorded; not reviewed) | yes (DEXPI P&IDs (14), BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonia-cracking-1`](processes/ammonia-cracking-1/) | Hydrogen by catalytic ammonia cracking in a fired tubular cracker with PSA purification, the tail gas the only fuel (200 t/d) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonium-hydroxide-1`](processes/ammonium-hydroxide-1/) | Ammonium hydroxide (aqueous ammonia, 25 wt% NH3) by absorbing liquid ammonia in demineralised water (20 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
-| [`ammonium-nitrate-1`](processes/ammonium-nitrate-1/) | Ammonium nitrate and calcium ammonium nitrate by neutralisation of nitric acid with ammonia (LVIC-AAF BREF values) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and two LCI datasets only) |
+| [`ammonium-nitrate-1`](processes/ammonium-nitrate-1/) | Ammonium nitrate, fertiliser-grade prills, by pressure neutralisation of 60 wt% nitric acid with ammonia, evaporation and an abated prill tower (500 kt/a), and calcium ammonium nitrate (a hand-written Tier 1 dataset, LVIC-AAF BREF values) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI datasets) |
 | [`ammonium-sulfate-1`](processes/ammonium-sulfate-1/) | Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid (saturator-crystallizer, AP-42 dust) | concept (Tier 0 form, stoichiometric screening with some sourced values; not reviewed) | no (manifest and LCI dataset only) |
 | [`aniline-1`](processes/aniline-1/) | Aniline by adiabatic gas-phase hydrogenation of nitrobenzene (25 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`asu-1`](processes/asu-1/) | Cryogenic air separation unit, 500 t/d GOX | screening (calculation maturity: balanced; not independently reviewed) | yes (DEXPI P&IDs, BFD/PFD, 3D layout, MTO, LCA, DWSIM checks) |
@@ -138,7 +138,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`oxalyl-chloride-1`](processes/oxalyl-chloride-1/) | Oxalyl chloride from oxalic acid and PCl5 made in situ in a recycled heel, semi-batches with an HCl/CO/CO2 vent and vent condenser, vacuum strip and batch rectification, POCl3 and hydrochloric acid co-products (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`p-toluenesulfonyl-chloride-1`](processes/p-toluenesulfonyl-chloride-1/) | p-Toluenesulfonyl chloride by semi-batch chlorosulfonation of toluene with an HCl vent, a drown-out quench and precipitation (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`paracetamol-1`](processes/paracetamol-1/) | Paracetamol by semi-batch acetylation of 4-aminophenol with acetic anhydride in aqueous acetic acid, cooling crystallisation, centrifuge, vacuum dryer, half the mother liquor recycled (2000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
-| [`pet-1`](processes/pet-1/) | Polyethylene terephthalate by continuous PTA polycondensation and SSP (POL BREF losses, NAPCOR energy) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
+| [`pet-1`](processes/pet-1/) | Bottle-grade polyethylene terephthalate by continuous PTA esterification, melt polycondensation and SSP (400 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`phosgene-1`](processes/phosgene-1/) | Phosgene from CO and chlorine over activated carbon (17.3 t/h liquid phosgene, captive) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`phosphoric-acid-1`](processes/phosphoric-acid-1/) | Phosphoric acid by the wet dihydrate process (merchant grade; LVIC-AAF BREF and EFMA ranges) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
 | [`phosphorus-oxychloride-1`](processes/phosphorus-oxychloride-1/) | Phosphorus oxychloride from white phosphorus, chlorine and oxygen via PCl3 (4.0 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
