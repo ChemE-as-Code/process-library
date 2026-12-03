@@ -216,7 +216,7 @@ concept entries.
   converged by Wegstein moves by about 6 x that per step (q bounded at -5), so the tear's flow is
   a design value from the script and core iterates the composition only. The losses are lumped
   at one split.
-- **L-5 (resolved by core#428, pin 8150990): core's packaged ipcc2021 method and crosswalk had no
+- **L-5 (resolved by core#428, pin cc94ad8): core's packaged ipcc2021 method and crosswalk had no
   HFC-134a**, so the emission was an uncharacterised gap in the plant's own assessment (the same
   gap as core#421, PFCs). Core#428 adds HFC-134a (GWP100 1530) with CF4 and C2F6.
 - **L-6: one full-load case.** No part-load or seasonal (IPLV) operation.

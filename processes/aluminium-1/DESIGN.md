@@ -352,7 +352,7 @@ emission estimates and exclusions.
   balance; no issue.
 - **L-4** The CO that escapes re-oxidation and the COS are not estimated (a data gap; the sources
   account them as CO2 and SO2). No issue.
-- **L-5** (resolved for the PFCs by core#428, pin 8150990) Core's packaged `ipcc2021` method had
+- **L-5** (resolved for the PFCs by core#428, pin cc94ad8) Core's packaged `ipcc2021` method had
   no CF4 or C2F6, so the climate total left the PFCs out (core#421). It now characterises them;
   HF stays `cheme.lca-elementary-uncharacterised` (not a greenhouse gas).
 - **L-6** A design specification cannot vary a reaction's conversion: the HF generation is set by
