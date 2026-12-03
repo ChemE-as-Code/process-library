@@ -7,9 +7,12 @@
 # COD per g): SUB the biodegradable part (BSM1 S_S + X_S), SI the soluble inert and XI the
 # particulate inert organics. BIO is biomass, active and decayed (X_BH + X_BA + X_P), as
 # C5H7NO2 (1.4144 g COD per g). NH3 carries all reduced nitrogen (ammonium and organic
-# nitrogen), HNO3 the nitrate, H3PO4 all phosphorus. No ions, alkalinity or pH are modelled.
+# nitrogen), HNO3 the nitrate, H3PO4 all phosphorus. No ions or pH are modelled.
 # Phosphorus precipitation (D-008): FECL3 the ferric chloride dosed (counted without water),
 # FEPO4 and FEOH3 the chemical sludge, HCL the acid it releases (in the effluent as chloride).
+# Alkalinity (D-012): ALK the influent's bicarbonate the precipitation consumes, as NaHCO3 (the
+# cation ASSUMED), NACL what it leaves (in the effluent as chloride); the rest of the influent's
+# alkalinity, and what nitrification consumes, is not carried (L-2).
 schema: cheme/process/v1
 kind: materials
 components:
@@ -31,10 +34,12 @@ components:
   - {id: FEPO4, name: "Iron(III) phosphate (chemical sludge)", formula: FePO4, cas: 10045-86-0, molar_mass: 150.815}
   - {id: FEOH3, name: "Iron(III) hydroxide (chemical sludge)", formula: FeH3O3, cas: 1309-33-7, molar_mass: 106.866}
   - {id: HCL, name: "Hydrogen chloride (dissolved, as chloride)", formula: HCl, cas: 7647-01-0, molar_mass: 36.458}
+  - {id: ALK, name: "Bicarbonate alkalinity (as NaHCO3)", formula: NaHCO3, cas: 144-55-8, molar_mass: 84.006}
+  - {id: NACL, name: "Sodium chloride (dissolved, as chloride)", formula: NaCl, cas: 7647-14-5, molar_mass: 58.44}
 templates:
   - id: water
     title: "Wastewater, mixed liquor, effluent, sludge, aeration air and off-gas"
-    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O, FECL3, FEPO4, FEOH3, HCL]
+    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O, FECL3, FEPO4, FEOH3, HCL, ALK, NACL]
 # property_method is a placeholder: dilute water at 20 degC throughout (BSM1's temperature); no
 # enthalpy is needed (no heat duty: the biological heat is not counted, D-003).
 property_method:

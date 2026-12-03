@@ -17,15 +17,15 @@ in this work.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | Alex, J., Benedetti, L., Copp, J., Gernaey, K. V., Jeppsson, U., Nopens, I., Pons, M.-N., Rieger, L., Rosen, C., Steyer, J. P., Vanrolleghem, P., Winkler, S. (2008) Benchmark Simulation Model no. 1 (BSM1), technical report LUTEDX/(TEIE-7229)/1-62, Lund University, https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf | section 2: two anoxic tanks of 1000 m3 and three aerated of 1333 m3, a 10-layer settler of 1500 m2 and 4 m, average dry-weather flow 18 446 m3/d; Table 2: i_XB 0.08, i_XP 0.06 g N/g COD; Table 5 (steady-state influent): S_I 30, S_S 69.50, X_I 51.2, X_S 202.32, X_B,H 28.17 g COD/m3, S_NH 31.56, S_ND 6.95, X_ND 10.59 g N/m3; Table 6: S_O 1.72, 2.43, 0.491 g/m3 in tanks 3 to 5, S_NO 10.4 g N/m3 in tank 5; Table 8 (settler, steady state): Q_e 18 061, Q_r 18 446, Q_w 385 m3/d, underflow X 6394 g SS/m3, discharge S_I 30, S_S 0.889, X_I 4.39, X_S 0.188, X_B,H 9.78, X_B,A 0.573, X_P 1.73 g COD/m3, S_NO 10.4, S_NH 1.73, S_ND 0.688, X_ND 0.0135 g N/m3, X 12.50 g SS/m3; underflow X_I 2247, X_S 96.4, X_B,H 5005, X_B,A 293, X_P 884, X_ND 6.90; Table 9: effluent limits N_tot < 18 g N/m3, COD < 100, S_NH < 4, TSS < 30, BOD5 < 10 g/m3; section 6: aeration energy AE = S_O,sat / (1.8 x 1000) x sum(V_i K_La,i), valid for Degremont DP230 porous disks at 4 m immersion; pumping energy 0.004 Q_a + 0.008 Q_r + 0.05 Q_w kWh/m3; mixing 0.005 kW/m3 of an unaerated tank; Appendix 2 (open loop, dry weather): AE 3341, PE 388.2, ME 240 kWh/d | read; open technical report, facts only | D-002, D-003, D-007 |
+| SRC-1 | Alex, J., Benedetti, L., Copp, J., Gernaey, K. V., Jeppsson, U., Nopens, I., Pons, M.-N., Rieger, L., Rosen, C., Steyer, J. P., Vanrolleghem, P., Winkler, S. (2008) Benchmark Simulation Model no. 1 (BSM1), technical report LUTEDX/(TEIE-7229)/1-62, Lund University, https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf | section 2: two anoxic tanks of 1000 m3 and three aerated of 1333 m3, a 10-layer settler of 1500 m2 and 4 m, average dry-weather flow 18 446 m3/d; Table 2: i_XB 0.08, i_XP 0.06 g N/g COD; Table 5 (steady-state influent): S_I 30, S_S 69.50, X_I 51.2, X_S 202.32, X_B,H 28.17 g COD/m3, S_NH 31.56, S_ND 6.95, X_ND 10.59 g N/m3, S_ALK 7.00 mol/m3; Table 6: S_O 1.72, 2.43, 0.491 g/m3 in tanks 3 to 5, S_NO 10.4 g N/m3 in tank 5; Table 8 (settler, steady state): Q_e 18 061, Q_r 18 446, Q_w 385 m3/d, underflow X 6394 g SS/m3, discharge S_I 30, S_S 0.889, X_I 4.39, X_S 0.188, X_B,H 9.78, X_B,A 0.573, X_P 1.73 g COD/m3, S_NO 10.4, S_NH 1.73, S_ND 0.688, X_ND 0.0135 g N/m3, X 12.50 g SS/m3; underflow X_I 2247, X_S 96.4, X_B,H 5005, X_B,A 293, X_P 884, X_ND 6.90; S_ALK 4.13 mol/m3 in discharge and underflow; Table 9: effluent limits N_tot < 18 g N/m3, COD < 100, S_NH < 4, TSS < 30, BOD5 < 10 g/m3; section 6: aeration energy AE = S_O,sat / (1.8 x 1000) x sum(V_i K_La,i), valid for Degremont DP230 porous disks at 4 m immersion; pumping energy 0.004 Q_a + 0.008 Q_r + 0.05 Q_w kWh/m3; mixing 0.005 kW/m3 of an unaerated tank; Appendix 2 (open loop, dry weather): AE 3341, PE 388.2, ME 240 kWh/d | read; open technical report, facts only | D-002, D-003, D-007, D-012 |
 | SRC-2 | processes/wwtp-mle of this library: inputs/reference-streams.json, the EXPOsan 1.5.3 / QSDsan 1.5.3 ASM1 run of the BSM1 plant (200 days, constant influent) | influent COD 381.19, TN 54.43 g/m3; effluent 18 061 m3/d, COD 47.55, TN 14.02, NH4 1.736 g/m3; WAS 385 m3/d, COD 8556, TSS 6394 g/m3; rerun in this work (same versions): K_La 240, 240, 84 1/d, DO_sat 8 g/m3, oxygen transferred 4634 kg/d (251.1 g/m3), N2 formed 27.52 g N/m3 | library (CC-BY-4.0), its notices kept in that folder | D-002, D-003 (cross-check) |
 | SRC-3 | IPCC 2019 Refinement, Vol. 5 ch. 6, defaults as quoted by the US EPA: Inventory of U.S. Greenhouse Gas Emissions and Sinks 1990-2019 (2021), ch. 9 p. 9-2 (the domestic wastewater N2O update: the emission factor for centralized aerobic systems updated from 0 to 0.016 kg N2O-N/kg N, after the 2019 Refinement), and 1990-2022 (2024), ch. 7 p. 7-51, Eq. 7-47 (Tier 1 factor for wastewater discharged to aquatic environments, 0.005 kg N2O-N/kg N, IPCC 2019) | the IPCC chapter itself was not reachable (HTTP 403 from the IPCC server); the values are as the US EPA, a public-domain source, states them | read (EPA chapters); IPCC not read | D-005 |
 | SRC-4 | US EPA GHG Inventory 2024, ch. 7, footnote 7 (p. 7-26) and footnote 9 (p. 7-34) | B0 0.25 kg CH4/kg COD for industrial wastewater; MCF 0.03 for aerobic domestic treatment (IPCC 2019 Table 6.3); MCF 0 for aerobic industrial systems in the EPA's industrial estimate | read | D-005 |
 | SRC-5 | EXPOsan 1.5.3 / QSDsan 1.5.3 (open source), exposan/bsm1 ASM2d branch, as processes/wwtp-a2o uses it | the ASM2d influent of the same BSM1 flow (S_PO4 9.01 g P/m3, S_NH4 40.04 g N/m3, the same 381.19 g COD/m3); total phosphorus 12.5256 g P/m3 with QSDsan's default i_P (biomass 0.02, X_S 0.01, X_I 0.01, S_F 0.01 g P/g COD), evaluated in this work | software, run in this work; facts only | D-002, D-008 |
 | SRC-6 | Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021, Pure Appl. Chem. 94:573 | molar masses | as chemicals/chemicals.yaml | materials, dataset |
 | SRC-7 | Council Directive 91/271/EEC concerning urban waste water treatment, OJ L 135, 30.5.1991, as amended, read in the legislation.gov.uk rendering of the EU text (https://www.legislation.gov.uk/eudr/1991/271/annex/I) | Article 2(6): 1 p.e. is 60 g BOD5 per day; Annex I Table 2 (discharges to sensitive areas): total P 2 mg/l (10 000 to 100 000 p.e.) or 1 mg/l (above 100 000 p.e.), or at least 80 % reduction, as annual means | EU legislation, reuse with attribution; facts only | D-008 |
-| SRC-8 | Directive (EU) 2024/3019 concerning urban wastewater treatment (recast), OJ L, 12.12.2024, https://eur-lex.europa.eu/eli/dir/2024/3019/oj, read in the LawPlayer rendering of the EU text | Annex I Table 2: total P 0.7 mg/l (10 000 to below 150 000 p.e.) or 87.5 % reduction, 0.5 mg/l (150 000 p.e. and above) or 90 %; Article 7: 150 000 p.e. and above by 31 December 2039, 10 000 p.e. and above in eutrophication-sensitive areas by 31 December 2045, annual means | EU legislation, reuse with attribution; facts only | D-008 |
-| SRC-9 | US EPA (2010) Nutrient Control Design Manual, EPA/600/R-10/100, https://pdhonline.com/courses/c427/600r10100.pdf (a copy of the public-domain EPA report) | ch. 3, p. 3-3: the stoichiometric dose is 1 mol metal per mol P and holds above about 1 mg P/l effluent, higher ratios below; Eq. 3-2 (ferric chloride consumes bicarbonate and releases CO2); p. 3-4: ferric doses above 1.5 to 2.0 mol Fe per mol of the initial soluble P remove 80 to 98 % of it (Smith et al. 2007); p. 3-6: secondary dosing to 0.5 to 1.0 mg P/l at about 2.0 times the stoichiometric dose | US government work, public domain; facts only | D-008 |
+| SRC-8 | Directive (EU) 2024/3019 concerning urban wastewater treatment (recast), OJ L, 12.12.2024, https://eur-lex.europa.eu/eli/dir/2024/3019/oj, read in the LawPlayer rendering of the EU text and again in the EUR-Lex text (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202403019, 2026-12-03, #696) | Annex I Table 2: total P 0.7 mg/l (10 000 to below 150 000 p.e.) or 87.5 % reduction, 0.5 mg/l (150 000 p.e. and above) or 90 %; Article 7(1): 150 000 p.e. and above by 31 December 2039 (30 % by 2033, 70 % by 2036); 7(3): agglomerations of 10 000 p.e. and above discharging to eutrophication-sensitive areas by 31 December 2045 (20, 40, 60 % by 2033, 2036, 2039); Annex I Part C point 4(c): annual means; concentration or reduction applies | EU legislation, reuse with attribution; facts only | D-008 |
+| SRC-9 | US EPA (2010) Nutrient Control Design Manual, EPA/600/R-10/100, August 2010, read in the EPA's own copy (https://19january2025snapshot.epa.gov/sites/default/files/2019-08/documents/nutrient_control_design_manual.pdf, the archived epa.gov page; also https://pdhonline.com/courses/c427/600r10100.pdf) | ch. 3, p. 3-3: the dose is counted as mol metal per mol of the influent's soluble P; the stoichiometric 1 mol per mol is commonly observed above about 1.0 mg P/l effluent, higher ratios below; Eq. 3-2 (WEF and ASCE 2009, charges omitted): one ferric chloride, one H2PO4- and two HCO3- give FePO4, three chloride and two CO2; p. 3-4: ferric doses above 1.5 to 2.0 mol Fe per mol initial soluble P remove 80 to 98 % of the soluble P (Smith et al. 2007), below 0.10 mg/l takes about 6 or 7; p. 3-6: Eq. 3-6, Fe(III) + 3 H2O -> Fe(OH)3 + 3 H+ for the iron beyond the phosphate; metal salt added to the secondary stage for 0.5 to 1.0 mg P/l at a dose in the range of 2.0 (WEF and ASCE 2009) | read (2026-12-03, ch. 3 pp. 3-3 to 3-6); US government work, public domain; facts only | D-008, D-012 |
 
 
 Not read: the EU BREF for common waste water and waste gas treatment (CWW, 2016); a chemical
@@ -98,7 +98,7 @@ methane although parts of a real basin go anaerobic; 0.03 is the 2019 Refinement
 aerobic value. Not counted: CH4 from the effluent in the receiving water (IPCC 2019 has a
 discharge factor; not read, TODO).
 Note: N2O dominates the dataset's climate change result (1.48 g x 273 = 0.40 kg CO2-eq per m3
-with AR6 GWP100, against 0.21 kg of CO2); the IPCC range of the plant factor is wide.
+with AR6 GWP100, against 0.27 kg of CO2: 0.21 of the organics, 0.06 of the alkalinity, D-012); the IPCC range of the plant factor is wide.
 
 ## D-006 Influent lift and pressures (2026-12-03)
 Decision: an influent lift of 5 m at a pump and motor efficiency of 0.6 (ASSUMED; BSM1 has no
@@ -119,39 +119,46 @@ biological stage and clarifier only.
 ## D-008 Simultaneous phosphorus precipitation with ferric chloride (2026-12-03)
 Decision: ferric chloride (FeCl3) is dosed into the bioreactor R101 (simultaneous
 precipitation, stream S10) so that the effluent carries 1 g total P per m3 of effluent, an
-ASSUMED design target. The limits it sits between (read at the review, 2026-12-03): Council
-Directive 91/271/EEC asks a discharge to a sensitive area for 2 mg P/l from a plant of 10 000 to
-100 000 p.e. and 1 mg P/l above 100 000 p.e., as annual means (SRC-7, Annex I Table 2); its
-recast, Directive (EU) 2024/3019, asks for 0.7 mg P/l below 150 000 p.e. (sensitive areas, by
-2045) and 0.5 mg P/l from 150 000 p.e. (by 2039) (SRC-8). BSM1's plant is about 59 500 p.e.: its
+ASSUMED design target. The limits it sits between (read at the review, 2026-12-03, and again in
+the EUR-Lex text of the recast for #696): Council Directive 91/271/EEC asks a discharge to a
+sensitive area for 2 mg P/l from a plant of 10 000 to 100 000 p.e. and 1 mg P/l above 100 000
+p.e., or at least 80 % reduction, as annual means (SRC-7, Annex I Table 2); its recast,
+Directive (EU) 2024/3019, asks for 0.7 mg P/l from 10 000 to below 150 000 p.e. or 87.5 %
+reduction, and 0.5 mg P/l or 90 % from 150 000 p.e., as annual means (Annex I Table 2), of every
+plant of 150 000 p.e. and above by 31 December 2039 and of agglomerations of 10 000 p.e. and
+above discharging to eutrophication-sensitive areas by 31 December 2045 (Article 7(1), (3); the
+concentration or the reduction applies) (SRC-8). BSM1's plant is about 59 500 p.e.: its
 influent BOD5, 0.65 (S_S + X_S + (1 - f_P)(X_BH + X_BA)) on the constant influent (SRC-1 p. 20,
 Table 5), is 193.5 g/m3, 3570 kg/d at 18 446 m3/d, against 60 g BOD5 per p.e. and day (SRC-7,
 Article 2). So 1 g P/m3 is stricter than 91/271/EEC asks of a plant of this size (2 mg/l) and
-looser than the recast (0.7 mg/l); TODO a variant at the recast's 0.7 mg/l. One lumped reaction
-PREC, 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl, takes all the iron dosed at
-1.5 mol Fe per mol P precipitated (ASSUMED); the iron above 1 mol leaves as the hydroxide. The
-US EPA's design manual (SRC-9) puts the stoichiometric 1 mol Fe per mol P at effluents above
-about 1 mg P/l and higher ratios below; ferric doses above 1.5 to 2.0 mol Fe per mol of the
-initial soluble P remove 80 to 98 % of it, and dosing the secondary stage to 0.5 to 1.0 mg P/l
-takes about 2.0. The 1.5 used here is 1.44 mol Fe per mol of the influent's soluble P (S_PO4
-9.01 g P/m3, SRC-5): the low end of that range; at 2.0 mol per mol P precipitated the dose would
-be 90.7 g FeCl3 per m3, a third more. Phosphorus balance per m3 of influent: 12.53 g P in; 2.89 g
+looser than the recast's concentration (0.7 mg/l); it removes 92.2 % of the influent's
+phosphorus (12.53 to 0.98 g P per m3 of influent), more than the recast's 87.5 % reduction for
+this size class, which the recast lets apply instead of the concentration. TODO a variant at the
+recast's 0.7 mg/l. One lumped reaction PREC, 2 FeCl3 + H3PO4 + 3 H2O -> FePO4 + Fe(OH)3 + 6 HCl,
+takes all the iron dosed at 2.0 mol Fe per mol P precipitated; the iron above 1 mol leaves as
+the hydroxide. The ratio is the US EPA design manual's (SRC-9, read for #696): metal salt added
+to the secondary stage for 0.5 to 1.0 mg P/l takes a dose in the range of 2.0 (p. 3-6), and
+ferric doses of 1.5 to 2.0 mol Fe per mol of the influent's soluble P remove 80 to 98 % of it
+(p. 3-4); the stoichiometric 1 mol per mol holds only above about 1 mg P/l (p. 3-3). This plant
+precipitates 96 % of its soluble P (8.66 of S_PO4 9.01 g P/m3, SRC-5), the top of that range, and
+2.0 per mol P precipitated is 1.92 per mol of the soluble P. Before (#689): 1.5, ASSUMED at the low
+end, 68.0 g FeCl3 per m3. Phosphorus balance per m3 of influent: 12.53 g P in; 2.89 g
 P taken up by the biomass into the waste sludge (ASM2d's default i_P on BSM1's underflow solids,
 SRC-5, as before); 8.66 g P precipitated; 0.98 g P (1 g P/m3 of effluent) to surface water as
-phosphate. The dose is 68.0 g FeCl3 (without water) per m3; the chemical sludge 42.2 g FePO4 and
-14.9 g Fe(OH)3, all to the waste sludge (ASSUMED: the precipitate settles with the floc; the
-effluent's suspended solids would carry some, not counted); the acid released, 45.9 g as HCl,
-leaves dissolved: 44.9 g of it with the effluent, counted as 43.7 g of chloride (dissolved
-solids, the flow lci/mappings.yaml uses for salts), and the rest with the sludge's water. The
+phosphate. The dose is 90.7 g FeCl3 (without water) per m3; the chemical sludge 42.2 g FePO4 and
+29.9 g Fe(OH)3, all to the waste sludge (ASSUMED: the precipitate settles with the floc; the
+effluent's suspended solids would carry some, not counted); the acid released, 61.2 g as HCl
+(59.5 g of chloride), is neutralised by the influent's bicarbonate except for the phosphate's
+own proton (D-012) and leaves dissolved: 58.2 g of chloride with the effluent, counted as
+dissolved solids (the flow lci/mappings.yaml uses for salts), and the rest with the sludge's
+water. The
 ferric chloride links through `link.factor: ferric-chloride` to the background entry of
 lci/mappings.yaml (market for iron(III) chloride, without water, in 40% solution state, GLO: the
 name of ecoinvent 3.10 and later, which the library's default background 3.11 uses; 3.9 wrote
-the product "iron (III) chloride"; no library process makes it). Not counted, and stated in the
-dataset's `system_boundary.excluded`: the alkalinity the iron consumes and the CO2 it releases
-from the influent's bicarbonate (L-2: no alkalinity is carried), about 43 g CO2 per m3 by the
-EPA's Eq. 3-2 (SRC-9: 2 mol CO2 per mol FePO4) and, by the same charge balance, 3 per mol
-Fe(OH)3 (calculated here): 3.5 mol per mol P precipitated, a fifth of the 0.210 kg the dataset counts; the solution's water (0.1 kg/m3), dosing pumps and
-storage, and the extra sludge's dewatering (D-009).
+the product "iron (III) chloride"; no library process makes it). The CO2 the iron releases from
+the influent's bicarbonate is counted (D-012). Not counted, and stated in the dataset's
+`system_boundary.excluded`: the solution's water (0.14 kg/m3), dosing pumps and storage, and the
+extra sludge's dewatering (D-009).
 Before (2026-12-03, #685): no phosphorus removal, 9.64 g P per m3 of influent (9.8 g P/m3 of
 effluent) to water, which dominated the eutrophication of the dataset's consumers.
 Rejected: biological phosphorus removal (an A2O layout; the library's processes/wwtp-a2o runs
@@ -159,13 +166,46 @@ it in ASM2d), a change of the plant BSM1 defines; an aluminium salt (iron is the
 precipitant; either is a variant of the same reaction). The nitrogen limits of BSM1 are met
 (Table 9: total N about 14 g/m3 against 18).
 
+## D-012 CO2 from the alkalinity the ferric chloride consumes (2026-12-03, #696)
+Decision: the CO2 the precipitation releases from the influent's bicarbonate is modelled and
+counted, replacing the exclusion of #689 (about 43 g/m3 at 1.5 mol Fe per mol P). The acid of
+the ferric chloride takes bicarbonate, and each HCO3- leaves as CO2 with the aeration: 2 mol per
+mol FePO4 (SRC-9 Eq. 3-2: Fe(III) + H2PO4- + 2 HCO3- -> FePO4 + 2 CO2) and 3 per mol Fe(OH)3
+(SRC-9 Eq. 3-6 with HCO3- + H+ -> CO2 + H2O, the issue's FeCl3 + 3 HCO3- -> Fe(OH)3 + 3 CO2 +
+3 Cl-): at 2.0 mol Fe per mol P (D-008), 5 mol per mol P precipitated, 1.40 mol/m3, 61.5 g
+CO2 per m3. In the model: the influent carries, of BSM1's alkalinity S_ALK 7.00 mol/m3 (SRC-1
+Table 5), only the 1.40 mol/m3 the precipitation consumes, as NaHCO3 (ALK: the cation is
+ASSUMED and changes no CO2; a free input, feed:alkalinity), and reaction ALK, NaHCO3 + HCl ->
+NaCl + CO2 + H2O, takes all of it (process/reactions.yaml). PREC releases 6 mol HCl per mol P
+because the model counts phosphorus as H3PO4; in the water it is H2PO4- (Eq. 3-2), so one of the
+six is the phosphate's own proton, which bicarbonate neutralised before the plant, and stays
+as HCl (chloride). The CO2 leaves with the off-gas S6 (emission:CO2-alkalinity); the salt with
+the effluent, counted by its chloride only (emission:chloride-alkalinity, 35.45/58.44 kg per kg:
+the sodium came in with the influent). The element balance (now with Na) closes.
+Origin: fossil, ASSUMED. A water's bicarbonate is part carbonate rock (half of its carbon when
+CaCO3 dissolves with CO2) and part soil, sewer or urea CO2, which is biogenic; it is counted
+fossil, as the dataset's other CO2 (D-005), the higher of the two readings.
+Check: BSM1 leaves 4.13 mol/m3 of alkalinity without the precipitation (SRC-1 Table 8); the
+precipitation's 1.40 leaves about 2.73 mol/m3 (137 mg/l as CaCO3), still positive; no sourced
+minimum for nitrification was read, so whether a real plant would dose alkalinity is not
+decided here (TODO with a site's influent alkalinity).
+Not counted (stated in system_boundary.excluded, L-2): the CO2 nitrification releases from the
+influent's bicarbonate net of what denitrification returns, BSM1's own 7.00 to 4.13 mol/m3
+(SRC-1 Tables 5 and 8), about 126 g CO2 per m3; in municipal sewage it is largely urea carbon
+(biogenic). TODO: carry the nitrogen's alkalinity too (it changes the nitrogen species of every
+reaction).
+Rejected: neutralising all six HCl (6 mol CO2 per mol P, counts the phosphate's proton that the
+influent's alkalinity had already taken); the issue's 3 mol CO2 per mol Fe for all the iron
+(4.5 per mol P at 1.5 mol Fe per mol P; Eq. 3-2 gives 2, not 3, for the iron that takes the
+phosphate).
+
 ## D-009 Waste sludge: incineration with energy recovery, cut-off (2026-12-03)
 Decision: the waste activated sludge (385 m3/d at 6394 g SS/m3, 0.137 kg dry solids and 20.9 kg
 of water per m3 of influent) leaves to thickening, dewatering and incineration with energy
 recovery outside the boundary, burden-free under the library's cut-off model
-(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are nine free
+(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are ten free
 outputs (biomass, organics, water, ammonium, nitrate, phosphorus, and the chemical sludge's
-iron phosphate, iron hydroxide and dissolved chloride, D-008) so that the element balance
+iron phosphate, iron hydroxide, dissolved chloride and sodium chloride, D-008, D-012) so that the element balance
 closes. The route is ASSUMED: landfill or incineration without recovery would carry a burden
 (TODO the site's route; an Atlas sludge treatment entry does not exist; waste-incineration-1
 is municipal solid waste on a grate). Dewatering's electricity and polymer go with the route.
@@ -175,7 +215,7 @@ Decision: scripts/write_dataset.py writes the dataset from the flowsheet: every 
 formula of parameters (the influent's mass fractions, the reactions' conversions, the
 clarifier's splits, the power E1 to E3, IPCC's effluent factor, molar masses), so the amounts
 equal the flowsheet's per m3 and core's validator re-checks each; the element balance (C, H, N,
-O, P, Fe, Cl) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
+O, P, Fe, Cl, Na) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
 effluent's constituents are emissions to surface water through their elementary flows (COD
 from the organics and the biomass, ammonium, nitrate, phosphate, chloride, water), each counted in the
 kg of its model substance with the flow's per-unit factor. `--check` fails when the dataset
@@ -194,16 +234,16 @@ confined spaces whose entry needs gas testing, ventilation and a permit.
 | exchange | Tier 1 (main) | Tier 2 (this entry) |
 |---|---|---|
 | electricity | 0.391 kWh | 0.236 kWh |
-| ferric chloride (FeCl3 without water) | none | 68.0 g |
-| CO2, fossil | 0.713 kg | 0.210 kg |
+| ferric chloride (FeCl3 without water) | none | 90.7 g (68.0 at 1.5 mol Fe/mol P, #689) |
+| CO2, fossil | 0.713 kg | 0.272 kg (organics 0.210, alkalinity 0.062, D-012) |
 | N2O | not counted | 1.48 g (plant 1.37, effluent 0.11) |
 | CH4 | not counted | 1.52 g |
 | COD to water | 100 g | 46.6 g |
 | nitrogen to water | not counted | 13.7 g N (nitrate 10.2, ammonium and organic 2.5, in biomass 1.0 as COD only) |
 | phosphorus to water | not counted | 0.98 g P (as phosphate; 9.64 g P before the precipitation, D-008) |
-| chloride to water | none | 43.7 g (as dissolved solids) |
+| chloride to water | none | 58.2 g (as dissolved solids) |
 | N2 to air | none | 28.2 g |
-| waste sludge (dry) | 0.27 kg | 0.194 kg: 0.137 biological, 0.057 chemical (FePO4, Fe(OH)3), plus 20.9 kg of water |
+| waste sludge (dry) | 0.27 kg | 0.210 kg: 0.137 biological, 0.072 chemical (FePO4, Fe(OH)3), plus 20.9 kg of water |
 
 ## Core limits
 
@@ -216,6 +256,6 @@ confined spaces whose entry needs gas testing, ventilation and a permit.
   own worker (as wwtp-mle). Workaround: lumped reactions with conversions fitted to BSM1's
   steady state (D-003); the internal recycle and the return sludge are inside R101 and S101,
   counted only in the pumping power; no alkalinity, pH, dissolved oxygen or dissolved N2 is
-  carried, and the sludge's dewatering filtrate is not returned.
+  carried, except the bicarbonate the ferric chloride consumes (D-012), and the sludge's dewatering filtrate is not returned.
 - **L-3** One exchange has one formula and one elementary flow: the effluent biomass's
   nitrogen (about 1 g N/m3) is counted as COD, not also as nitrogen to water.

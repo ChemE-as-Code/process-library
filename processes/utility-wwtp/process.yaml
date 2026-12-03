@@ -10,7 +10,7 @@ id: utility-wwtp
 title: "Wastewater treatment, activated sludge"
 summary: >-
   Utility: activated sludge with pre-denitrification, the IWA BSM1 plant and influent (COD 381,
-  TKN 54, TP 12.5 g/m3), per m3: 0.236 kWh, CO2, N2O and CH4 (IPCC 2019 defaults), the
+  TKN 54, TP 12.5 g/m3), per m3: 0.236 kWh, 90.7 g ferric chloride, CO2, N2O and CH4 (IPCC 2019 defaults), the
   effluent's COD, nitrogen and phosphorus, waste sludge to incineration (cut-off). Concept stage.
 description: |
   The influent is lifted (5 m, ASSUMED) into two anoxic and three aerated tanks (5999 m3) with an
@@ -39,12 +39,13 @@ validation:
     Atlas dataset is the flowsheet per m3 (scripts/write_dataset.py --check). Not reviewed.
 chemistry:
   inputs:
-    - {chemical: wastewater, role: feedstock, note: "the consumers' wastewater, free (feed:water, feed:organics, feed:biomass, feed:nitrogen, feed:phosphorus: its constituents at the BSM1 influent)"}
+    - {chemical: wastewater, role: feedstock, note: "the consumers' wastewater, free (feed:water, feed:organics, feed:biomass, feed:nitrogen, feed:phosphorus, feed:alkalinity: its constituents at the BSM1 influent)"}
     - {chemical: air, role: feedstock, note: "aeration air, free (feed:O2: the oxygen the reactions take)"}
-    - {chemical: ferric-chloride, role: feedstock, inventory_key: "feed:ferric-chloride", note: "the phosphorus precipitant, 68.0 g FeCl3 (without water) per m3 (D-008)"}
+    - {chemical: ferric-chloride, role: feedstock, inventory_key: "feed:ferric-chloride", note: "the phosphorus precipitant, 90.7 g FeCl3 (without water) per m3 at 2.0 mol Fe per mol P (US EPA design manual, D-008)"}
   outputs:
     - {chemical: wastewater, role: main-product, inventory_key: "product:wastewater", note: "the treatment service, per kg (1 m3 = 1000 kg), as the Tier 1 dataset"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil carbon ASSUMED (a chemical site)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2-alkalinity", note: "from the bicarbonate the ferric chloride consumes, 5 mol per mol P (D-012); fossil ASSUMED"}
     - {chemical: nitrous-oxide, role: emission, inventory_key: "emission:N2O", note: "IPCC 2019 default, centralised aerobic plant"}
     - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "IPCC Bo 0.25 x MCF 0.03"}
     - {chemical: nitrogen, role: emission, inventory_key: "emission:N2", note: "from denitrification"}

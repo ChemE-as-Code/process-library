@@ -1,6 +1,6 @@
 # The lumped reactions of utility-wwtp's activated-sludge reactor R101 (DESIGN.md D-003). Schema
 # `cheme schema process-reactions`. They are not kinetics: their conversions (each a share of the
-# reactor's inlet of the key, so all six act on the inlet) are those that turn BSM1's influent
+# reactor's inlet of the key, so all act on the inlet) are those that turn BSM1's influent
 # into BSM1's steady-state effluent and waste sludge (SRC-1 Tables 5 to 8) with the IPCC default
 # N2O and CH4 (SRC-3, SRC-4); scripts/balance.py calculates them. Organics as CH2O, biomass as
 # C5H7NO2 (process/materials.yaml). No heat of reaction is given: the biological heat warms the
@@ -46,7 +46,13 @@ reactions:
     conversion: {key: SUB, value: 0.247711, provenance: assumed, source: "scripts/balance.py: the biodegradable organics removed (BSM1 S_S + X_S in less out, SRC-1 Tables 5 and 8) that the other reactions do not take; D-003"}
   - id: PREC
     title: Simultaneous phosphorus precipitation with ferric chloride (D-008)
-    equation: 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl
-    stoichiometry: {FECL3: -1.5, H3PO4: -1.0, H2O: -1.5, FEPO4: 1.0, FEOH3: 0.5, HCL: 4.5}
+    equation: 2 FeCl3 + H3PO4 + 3 H2O -> FePO4 + Fe(OH)3 + 6 HCl
+    stoichiometry: {FECL3: -2.0, H3PO4: -1.0, H2O: -3.0, FEPO4: 1.0, FEOH3: 1.0, HCL: 6.0}
     reversible: false
-    conversion: {key: FECL3, value: 1.0, provenance: assumed, source: "D-008: all the iron dosed reacts; 1.5 mol Fe per mol P precipitated (ASSUMED), the iron above 1 mol precipitating as the hydroxide; scripts/balance.py sets the dose (stream S10) for the effluent's 1 g P/m3"}
+    conversion: {key: FECL3, value: 1.0, provenance: assumed, source: "D-008: all the iron dosed reacts; 2.0 mol Fe per mol P precipitated, the US EPA's dose for secondary dosing to 0.5 to 1.0 mg P/l (SRC-9 p. 3-6), the iron above 1 mol precipitating as the hydroxide; scripts/balance.py sets the dose (stream S10) for the effluent's 1 g P/m3"}
+  - id: ALK
+    title: Bicarbonate alkalinity neutralising the acid of the precipitation, CO2 released (D-012)
+    equation: NaHCO3 + HCl -> NaCl + CO2 + H2O
+    stoichiometry: {ALK: -1.0, HCL: -1.0, NACL: 1.0, CO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: ALK, value: 1.0, provenance: assumed, source: "D-012: the influent carries only the alkalinity the precipitation consumes (S1), all of it reacts: 2 mol HCO3- per mol FePO4 (SRC-9 Eq. 3-2) and 3 per mol Fe(OH)3 (SRC-9 Eq. 3-6), 5 of PREC's 6 mol HCl per mol P; the sixth stands for the phosphate's own proton (the model's H3PO4 is H2PO4- in the water) and stays as chloride"}

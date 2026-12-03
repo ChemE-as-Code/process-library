@@ -28,7 +28,7 @@ in this work.
 | SRC-4 | de Dardel, F. Ion exchange capacity, https://dardel.info/IX/capacity.html, updated 3 March 2021 | total capacity SAC 1.7 to 2.2 eq/L, SBA 0.9 to 1.4 eq/L; operating capacity SAC 0.6 to 1.7, SBA 0.4 to 0.9 eq/L, about 40 to 60 % of the total | read; personal website, facts only | D-005 (cross-check) |
 | SRC-5 | de Dardel, F. Neutralisation of regenerants, https://dardel.info/IX/processes/neutralisation.html, updated 10 June 2014 | the mixed regeneration waste counts as neutral at pH 6 to 9; when the excess caustic exceeds the excess acid (no degasser), acid is added until the acid equivalents equal or slightly exceed the caustic's | read; personal website, facts only | D-006 |
 | SRC-6 | Cox, J. D., Wagman, D. D. and Medvedev, V. A. (1989) CODATA Key Values for Thermodynamics, Hemisphere; table at https://www.codata.info/resources/databases/key1.html | dHf (298.15 K): H2O(l) -285.830 +/- 0.040, OH-(aq) -230.015 +/- 0.040, H+(aq) 0 kJ/mol | read | reactions.yaml (NEUT) |
-| SRC-7 | processes/hydrogen-chloride-1, chlor-alkali-1, utility-wwtp (this library) | hydrochloric acid 33 wt-% (product:HCLACID); caustic soda 50 wt-% (product:NAOH); utility-wwtp's dataset per m3 (lca/datasets/wwtp-activated-sludge-per-m3.yaml): since 2026-12-03 (Tier 2, IWA BSM1 influent) 0.2105 kg of fossil CO2, 0.236 kWh and 1.48 g of N2O; before (Tier 1, ASSUMED 1 kg COD per m3) 0.7126 kg of fossil CO2 and 0.391 kWh | library, internal | D-005, D-008 |
+| SRC-7 | processes/hydrogen-chloride-1, chlor-alkali-1, utility-wwtp (this library) | hydrochloric acid 33 wt-% (product:HCLACID); caustic soda 50 wt-% (product:NAOH); utility-wwtp's dataset per m3 (lca/datasets/wwtp-activated-sludge-per-m3.yaml): since 2026-12-03 (Tier 2, IWA BSM1 influent; with ferric chloride precipitation and its alkalinity CO2, #689, #696) 0.272 kg of fossil CO2, 0.236 kWh, 90.7 g of ferric chloride and 1.48 g of N2O; before (Tier 1, ASSUMED 1 kg COD per m3) 0.7126 kg of fossil CO2 and 0.391 kWh | library, internal | D-005, D-008 |
 | SRC-8 | core's skill `utility-boiler-feed-water` (cheme-as-code 1.12.0) | grades from clarified to demineralised water; demineralised water is corrosive, so it is stored and pumped in stainless steel or lined material | read; core documentation | D-001, D-010, equipment list |
 | SRC-9 | thermo 0.6.1 with chemicals 1.5.2 (open-source property library, in core's environment): `HeatCapacityLiquid` of water (CAS 7732-18-5) at 298.15 K, method HEOS_FIT | 4.181 kJ/(kg K), used as 4.18 | computed in this work; MIT-licensed library, a single property value with its source (library ADR 0037) | D-007, D-010 |
 
@@ -192,9 +192,11 @@ biological treatment would not remove. In the LCI its water and salt are emissio
 surface water (D-008). Rejected for the LCI: the library's utility-wwtp. Its dataset charges a
 fixed influent per m3 (SRC-7) for organics and nitrogen S18 does not have, and would pass that
 on to every consumer of the market (D-008). Amended 2026-12-03 (utility-wwtp's Tier 2 upgrade,
-the IWA BSM1 influent of 381 g COD and 54 g N per m3): 0.405 x 0.2105 = 0.085 kg of fossil CO2,
-0.405 x 0.236 = 0.095 kWh and 0.405 x 1.48 = 0.60 g of N2O per m3 of product, with the
-nitrate and phosphate of BSM1's effluent; before (Tier 1, an ASSUMED 1 kg COD per m3) 0.29 kg
+the IWA BSM1 influent of 381 g COD and 54 g N per m3, with its ferric chloride phosphorus
+precipitation and the CO2 that releases from the alkalinity, #689, #696): 0.405 x 0.272 = 0.110
+kg of fossil CO2, 0.405 x 0.236 = 0.095 kWh, 0.405 x 90.7 = 36.7 g of ferric chloride and
+0.405 x 1.48 = 0.60 g of N2O per m3 of product, with the nitrate, phosphate and chloride of
+BSM1's effluent; before (Tier 1, an ASSUMED 1 kg COD per m3) 0.29 kg
 of CO2 and 0.16 kWh. The decision stands. Whether the site's
 permit allows the discharge (salinity, suspended solids of the backwash) is an open input.
 
@@ -232,8 +234,9 @@ HCl, the trim's 0.1 % excess, is below cut-off (free). In the Atlas build (lca/m
 the acid links hydrogen-chloride-1's product:HCLACID, the caustic chlor-alkali-1's product:NAOH
 (both kg of solution for kg), the electricity the shared grid entry. The wastewater is not
 linked to utility-wwtp (D-006: a fixed influent's burden for organics and nitrogen it does not
-carry; 0.085 kg of fossil CO2 and 0.095 kWh per m3 of product since utility-wwtp's Tier 2
-upgrade of 2026-12-03, 0.29 kg and 0.16 kWh before). The product is the registry grade water/demineralised, the supplier of the new market
+carry; 0.110 kg of fossil CO2, 0.095 kWh and 36.7 g of ferric chloride per m3 of product since
+utility-wwtp's Tier 2 upgrade and phosphorus precipitation of 2026-12-03, 0.29 kg and 0.16 kWh
+before). The product is the registry grade water/demineralised, the supplier of the new market
 `markets/water.yaml` (an on-site header, 1 km ASSUMED, no losses counted).
 
 Consequence for the library: every input of the registry substance `water` was already read by
