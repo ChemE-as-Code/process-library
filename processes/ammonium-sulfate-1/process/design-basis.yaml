@@ -1,0 +1,64 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Ammonium sulfate, crystalline fertiliser grade, by direct neutralisation of ammonia with
+# sulfuric acid in a vacuum saturator-crystallizer, issue ChemE-as-Code/process-library#613. The
+# process follows US EPA AP-42 section 8.4 and its background report and the UNIDO fertilizer
+# manual chapter VIII (DESIGN.md SRC-1 to SRC-3); values marked ASSUMED are engineering choices of
+# this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: ammonium sulfate crystals from the screens X-401 to storage
+  product_t_per_d: 450                  # 18.75 t/h
+  product_kg_per_h: 18750               # 99.88 wt% (NH4)2SO4, 0.12 wt% water; 150 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Liquid ammonia
+    terminal: NHF
+    source_of_values: "ammonia-1's refrigerated liquid product (240 K), taken as pure ammonia (D-003); flow solved for 2.002 mol ammonia per mol of acid at the saturator's reaction zone"
+    composition_mol_percent: {ammonia: 100}
+    conditions: {pressure_kPa_a: 700, temperature_K: 240.15}   # pumped from storage, ASSUMED
+  - name: Sulfuric acid 98.5 wt%
+    terminal: ACF
+    source_of_values: "sulfuric-acid-1's 98.5 wt% product (313 K, D-003); flow solved for 150 kt/a of product and the vent scrubber's acid"
+    composition_wt_percent: {sulfuric acid: 98.5, water: 1.5}
+    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}   # ASSUMED
+  - name: Process water
+    terminal: PWF
+    source_of_values: "demineralised water for the centrifuge's displacement wash, 0.05 kg per kg of crystals, ASSUMED (D-006)"
+    composition_mol_percent: {water: 100}
+  - name: Fluid-bed air
+    terminal: AIR
+    source_of_values: "ambient air at 298 K, the flow from the fluid bed's heat balance (D-006)"
+    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+  - name: Air in-leakage
+    terminal: LEAK
+    source_of_values: "20 kg/h of air leaking into the vacuum system, ASSUMED (D-007)"
+    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+products:
+  - name: Ammonium sulfate crystals
+    terminal: PROD
+    purity: "99.88 wt% (NH4)2SO4 (21.2 % N, 24.2 % S), 0.12 wt% water, crystals screened free of fines, cooled to 318 K; no anticaking agent counted (D-001, D-006). Fertiliser specifications ask at least 20.5 % N, at most 0.2 % free acid and 0.2 % free water (UNIDO chapter VIII)"
+  - name: Surplus process condensate
+    terminal: WW
+    use: "46 kg per t of product with about 0.25 g/kg ammonia, to the site's water treatment or reuse; it falls to a make-up demand once the venturi scrubber's evaporation is counted (D-007, L-3)"
+  - name: Cleaned dryer exhaust
+    terminal: EXH
+    use: "about 59 000 Nm3/h to atmosphere with 0.14 kg of dust per t of product (US EPA AP-42 Table 8.4-1, fluidized-bed dryer with wet scrubber, D-006)"
+  - name: Cleaned vacuum vent
+    terminal: VENT
+    use: "the air in-leakage with about 0.5 g of ammonia per t of product after the acid scrubber (D-007)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 700, saturation_K: 438.1, use: "the fluid-bed dryer's air heater (drying air to 423 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); the surface condenser E-201 only"}
+  - {name: Electric power, use: "the saturator's circulation pump, feed, slurry, mother-liquor and condensate pumps, vacuum pump, centrifuge, fluid-bed and scrubber fans, screens and conveyors (D-008)"}
+site:
+  location: ASSUMED generic site beside an ammonia plant and a sulfuric acid plant, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "One vacuum saturator-crystallizer (Oslo type) at 343.15 K and 25.3 kPa(a); ammonia and acid react in its circulation line, modelled as a conversion step whose heat (core's duty) the crystallizer's energy balance spends on evaporating water (D-004, D-005)."
+  - "The water evaporated is set by hand from scripts/balance.py's energy balance (spec vapour), and the crystallizer's evaporation share so that the slurry holds about 35 wt% crystals (core cannot target an energy balance, L-1)."
+  - "Solubility of ammonium sulfate linear between UNIDO's 0 and 100 degC values; no free acid, pH or impurities in the liquor (L-2)."
+  - "Dryer dust before and after the venturi scrubber from US EPA AP-42 Table 8.4-1 (fluidized-bed dryer, one caprolactam by-product plant); the dust and the screen fines are redissolved in the saturator (D-006)."
+  - "Ammonia slip 0.1 % of the feed, 20 % of it to the vacuum vent, 99 % of that absorbed in the acid scrubber (D-007)."
+  - "The venturi scrubber's humidification of the exhaust is not modelled (L-3)."
