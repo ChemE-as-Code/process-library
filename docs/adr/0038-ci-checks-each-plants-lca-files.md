@@ -41,6 +41,10 @@ Options considered:
   case other than the one `lca/lca.yaml` studies that has a dataset `lca/datasets/*-<case>.yaml`
   ([0034](0034-design-case-lci-datasets.md), core ADR 0045), the job runs
   `cheme assess lca --check --case <case>`. Today that is co2-electrolysis-bpm-1's `skid-b`.
+  The studied case is `lca.yaml`'s `case:`, else the flowsheet's default case as core picks it
+  (`Flowsheet.default_case`: the case marked `default: true`, else the first).
+- **Both steps run with `shell: bash`** (`bash --noprofile --norc -eo pipefail`), and every
+  pipeline that may find nothing (no `case:` line, no `cases:`) ends in `|| true`.
 - **A failure fails the job** (no `continue-on-error`). The fix is `cheme assess lca --write` in
   the process folder, with the diff read before committing: hashes and the version string only is
   a refresh, a changed result is a design change and is reviewed as one.
@@ -50,9 +54,10 @@ Options considered:
   `lca/scenarios` guard of the scenario step. Today that is wwtp-a2o, wwtp-adm1 and wwtp-mle.
 - `tests/test_workflows.py` (`test_lca_files_checked_per_plant`) checks that the step exists,
   is limited to folders with `lca/lca.yaml`, and does not continue on error;
-  `test_lca_steps_skip_a_plant_without_lca_and_fail_a_stale_one` runs both steps' shell text
-  under `bash -e` (as GitHub runs a `run:` step) with a stub `cheme` that always fails: a plant
-  without `lca/lca.yaml` passes without calling it, a plant with one fails both steps.
+  `test_lca_steps_under_the_ci_shell` runs both steps' shell text under
+  `bash --noprofile --norc -eo pipefail` with a stub `cheme`: a plant without `lca/lca.yaml` is
+  skipped, an `lca.yaml` without `case:` and a flowsheet without `cases:` pass and check the
+  right cases, and a failing check fails both steps.
 
 ## Consequences
 
@@ -86,6 +91,9 @@ Options considered:
   run as CI runs them, pass in all 146 plant folders with a `plant.yaml`; 143 have
   `lca/lca.yaml` and are current, the three wwtp plants without one are skipped, and
   co2-electrolysis-bpm-1 `skid-b` is still the only case dataset (current). No LCA had to be
-  rewritten.
+  rewritten. A first version of the case step failed under `-o pipefail` in the 10 plants whose
+  `lca.yaml` has no `case:` line (its `grep` found nothing); the step now ends such pipelines
+  in `|| true`. Its case parser agrees with core's flowsheet loader (case ids and default
+  case) in all 146 flowsheets.
 - `.github/workflows/validate.yml` (job `validate`, step "LCA files current"),
   `tests/test_workflows.py`, `scripts/publication.py` (`lca_withheld`).
