@@ -230,6 +230,9 @@ reported gaps (D-010).
   Fugitive and vent emissions of benzene are the main air concern (SRC-1); they are not quantified
   here (LCI exclusions) and need closed sampling, vapour recovery or the flare for the column and
   vacuum vents, and sealless or double-sealed pumps in benzene service, at basic engineering.
+  The EU occupational exposure limit for benzene is 0.2 ppm (8 h) under Directive (EU) 2022/431
+  (from the review of #639, the directive's figure not read here), which sets the bar for that
+  containment and for sampling and maintenance practice.
 - **Vacuum columns** (C-203, V-205, C-403): air drawn in through leaks forms a flammable mixture
   in the vacuum system and speeds up sulfolane degradation (SRC-1); the vacuum system's off-gas
   must not be vented to atmosphere untreated. No inerting is claimed here.
@@ -289,14 +292,17 @@ SRC-2, SRC-5) stay here and in process.yaml. Per t of benzene, toluene and xylen
 | raffinate / C9+ aromatics | 438 / 223 kg | 440 / 226 kg |
 | benzene / toluene / xylenes | 140 / 435 / 425 kg | 141 / 436 / 423 kg |
 | electricity | 41.5 kWh (BREF midpoint) | 3.6 kWh pumps (+ 6.7 kWh cut off) |
-| steam | 576.5 kWh (BREF midpoint) | 662 kWh (calculated) |
+| steam | 576.5 kWh (BREF midpoint) | 662 kWh (calculated; 6 % above the BREF's BB2 steam maximum of 622) |
 | fired heat | 512 kWh (BREF fuel midpoint, extraction unit) | 310 kWh (reformate splitter, outside the BREF's BB2) |
 | total, BREF's BB2 boundary | 1130 kWh | 665 kWh (without the splitter) |
 | clay / sludge | 0.377 / 0.0265 kg | 0.377 / 0.027 kg |
 
 The Tier 1 dataset's energy was the BREF's midpoints and so "inside" its range by construction;
 the Tier 2 energy is calculated and lands at the low end of the BREF's total (633 to 1564 kWh/t),
-with no fired heat inside the BB2 boundary, because every reboiler there is on steam.
+with no fired heat inside the BB2 boundary, because every reboiler there is on steam. Taken row by
+row it does not sit inside: its MP steam, 662 kWh/t, is 6 % above the BREF's BB2 steam maximum of
+622 kWh/t (Table 4.3), while it has none of the BB2 fuel row's 149 to 875 kWh/t, which the BREF's
+plants burn in fired reboilers where this design uses steam (and no heat integration, D-007).
 
 ## Method and dependency table
 
@@ -337,7 +343,7 @@ consumable with its disposal.
 | id | input | would change |
 |---|---|---|
 | O-1 | an open, current EU reformate composition by carbon number | the product split, the splitter's duty, the variant with a C7/C8 cut (D-001, D-003) |
-| O-2 | sourced recoveries of a sulfolane liquid-liquid unit | the product split and the raffinate's aromatics (D-004) |
+| O-2 | sourced recoveries of a sulfolane liquid-liquid unit; downside case: GTC Technology's US 6,565,742 (Aromatics separation process and method of retrofitting existing equipment for same, https://patents.google.com/patent/US6565742B1/en) says a prior-art sulfolane design on a BTX-range feed may lose upwards of 15 % or more of the xylenes in the feed to the raffinate, the solvent holding xylenes less than benzene (read via a fetch summary, 2026-12-03), against the 2 % assumed here | the product split and the raffinate's aromatics (D-004) |
 | O-3 | open, dated prices of benzene, toluene, mixed xylenes, raffinate and C9+ aromatics | the WBCSD test and possibly the allocation (D-008) |
 | O-4 | a sulfolane LCI (butadiene and SO2 via sulfolene) | the make-up gap (0.031 kg/t) |
 | O-5 | heat integration (the xylenes column's overhead reboiling other columns, BREF 4.2.2.3.1) | the steam (D-007) |

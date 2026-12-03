@@ -52,7 +52,9 @@ No para-xylene recovery, isomerisation or toluene conversion: mixed xylenes are 
 
 The steam and electricity of the extraction and fractionation, 665 kWh/t, sit at the low end
 of the LVOC BREF's 633 to 1564 kWh/t for BTX extraction units (Table 4.3); the BREF's figures
-do not include the reformate splitter, which is usually a refinery column.
+do not include the reformate splitter, which is usually a refinery column. Row by row, the MP
+steam (662 kWh/t) is 6 % above the BREF's steam maximum of 622 kWh/t, while the design has
+none of the BREF's fuel row (149 to 875 kWh/t): its reboilers are all on steam.
 
 ## How it is built
 
