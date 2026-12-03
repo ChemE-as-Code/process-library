@@ -212,8 +212,16 @@ exchanges:
   amount: 38668.2
   unit: kWh
   link:
-    source: flowsheet energy streams Q1 (ethanol vaporiser), Q14 (dilution steam generator, 1.17 kWh/kg)
-      and Q8 (dryer regeneration), 1.55 kWh/kg (D-008)
+    source: 'flowsheet energy streams Q1 (ethanol vaporiser, 0.37 kWh/kg), Q14 (dilution steam generator,
+      1.17 kWh/kg) and Q8 (dryer regeneration), 1.55 kWh/kg (D-008). Conservative, ASSUMED: the dilution
+      steam''s heat (Q14) is bought in full as MP steam, the process water itself being recycled (no make-up);
+      it must be raised at about 465 K (1400 kPa(a)), and the effluent condenses below about 440 K, so
+      the effluent''s latent heat (the quench Q5, 1.45 kWh/kg) goes to cooling water, and no LP-steam
+      export is credited (Arvidsson and Lundin 2011, section 4.2.2: the 25.1 MW of dilution steam is direct
+      injection that must be produced externally, and about 25.6 MW of LP steam, some 1.1 MWh/t, could
+      be raised from the effluent). With this steam at 90 % boiler efficiency (ASSUMED) the plant''s heat
+      is about 2.0 MWh/t, about 2.8 times Haro et al.''s (2013: 1 mol water per mol ethanol at 0.48 MPa,
+      no steam bought), D-008, D-015'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1800 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
@@ -221,8 +229,16 @@ exchanges:
   - Q1
   - Q8
   - Q14
-  source: flowsheet energy streams Q1 (ethanol vaporiser), Q14 (dilution steam generator, 1.17 kWh/kg)
-    and Q8 (dryer regeneration), 1.55 kWh/kg (D-008)
+  source: 'flowsheet energy streams Q1 (ethanol vaporiser, 0.37 kWh/kg), Q14 (dilution steam generator,
+    1.17 kWh/kg) and Q8 (dryer regeneration), 1.55 kWh/kg (D-008). Conservative, ASSUMED: the dilution
+    steam''s heat (Q14) is bought in full as MP steam, the process water itself being recycled (no make-up);
+    it must be raised at about 465 K (1400 kPa(a)), and the effluent condenses below about 440 K, so the
+    effluent''s latent heat (the quench Q5, 1.45 kWh/kg) goes to cooling water, and no LP-steam export
+    is credited (Arvidsson and Lundin 2011, section 4.2.2: the 25.1 MW of dilution steam is direct injection
+    that must be produced externally, and about 25.6 MW of LP steam, some 1.1 MWh/t, could be raised from
+    the effluent). With this steam at 90 % boiler efficiency (ASSUMED) the plant''s heat is about 2.0
+    MWh/t, about 2.8 times Haro et al.''s (2013: 1 mol water per mol ethanol at 0.48 MPa, no steam bought),
+    D-008, D-015'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -442,11 +458,17 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  free: true
+  link:
+    elementary:
+      subcompartment: non-urban-high-stack
+      origin: biogenic
+    source: zero after complete combustion (template component, D-010), its carbon the ethanol's; an unburnt-hydrocarbon
+      emission, not burden-free (as ethylene-1 maps it)
   cas: 74-85-1
   streams:
   - S36
-  source: a component of the flue gas's template, zero in it (complete combustion, D-010)
+  source: zero after complete combustion (template component, D-010), its carbon the ethanol's; an unburnt-hydrocarbon
+    emission, not burden-free (as ethylene-1 maps it)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -615,12 +637,28 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  free: true
+  link:
+    elementary:
+      subcompartment: non-urban-high-stack
+      origin: biogenic
+    source: 'carbon monoxide of the flue gas: zero after complete combustion (template component, D-010),
+      its carbon the ethanol''s; an incomplete-combustion emission, not burden-free; the furnace''s CO
+      is a declared exclusion (furnace-nox-co)'
   cas: 630-08-0
+  flow:
+  - list: ef-3.1
+  - list: biosphere3
+    uuid: b821ad93-ba6a-4d74-b6ae-ca12cd9563d7
+    name: Carbon monoxide, non-fossil
+    categories:
+    - air
+    - non-urban air or from high stacks
+    unit: kg
   streams:
   - S36
-  source: 'carbon monoxide: a component of the flue gas''s template, zero in it at complete combustion
-    (D-010); the method has no factor for it, and the furnace''s CO is a declared exclusion (furnace-nox-co)'
+  source: 'carbon monoxide of the flue gas: zero after complete combustion (template component, D-010),
+    its carbon the ethanol''s; an incomplete-combustion emission, not burden-free; the furnace''s CO is
+    a declared exclusion (furnace-nox-co)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -908,7 +946,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c53c2fdbda73072a0e68dfc063ad3ea6c11688d2f1c10afed55d40e26e97c045
-    lca/lca.yaml: sha256:3962e4ea1a6c83877f8f172109ea07977256fae651f573e093598545d501807d
+    lca/lca.yaml: sha256:ffa4a20dc83183ea1d2850862db4fe7bd6570cfc64339552e68bd71e8c8460cc
     process.yaml: sha256:d8d53d22f0f596b3fb408dade5b53db8b34f24e52351763574fd63c1c693c604
     process/flowsheet.yaml: sha256:baac6795ae7493f2ed6fe378c3a90a45996f5234e1ac66bcc891a309d466bab4
     process/materials.yaml: sha256:6bfd815b7e558627af4fddd80d74a96ab0633d6f4783114db717b4cdee138d7d

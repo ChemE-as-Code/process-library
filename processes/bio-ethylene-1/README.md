@@ -74,7 +74,13 @@ or glycol entry would consume this product. A new ethylene consumer should pin i
 
 - **One model, no plant data.** The reactions, conditions and recovery come from one simulation
   study; the ethanol use (1.682 t/t) is 1.4 % below another model's (Haro et al. 2013: 1.706 to
-  1.715 t/t), because the source's selectivity is higher.
+  1.715 t/t), because the source's selectivity is higher. It is also below the source's own
+  simulated yield (0.57 kg of ethylene per kg of ethanol, 1.743 t/t, 3.6 % more), which its
+  reaction table does not reach and which it does not explain; this entry follows the reaction
+  table (DESIGN.md D-004). Ethanol is the dominant cradle-to-gate input.
+- **The bought steam is conservative.** The dilution steam's heat is bought in full as MP steam,
+  the effluent's latent heat goes to cooling water, and no LP-steam export is credited (the
+  source finds about 1.1 MWh/t could be raised).
 - **The steam dilution dominates the energy.** 1 kg of steam per kg of ethanol makes the dilution
   steam more than half of the plant's heat; it is raised at the reactor's pressure, above the
   effluent's dew point, so the effluent's heat cannot replace it. A process with less dilution

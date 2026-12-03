@@ -52,7 +52,7 @@ flows:
     source: "flowsheet energy streams P1 (feed pump), P2 (K-201), P3 (K-501 refrigeration, 0.196 kWh/kg) and P4 (pumps), 0.252 kWh/kg (D-008)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1800 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q1 (ethanol vaporiser), Q14 (dilution steam generator, 1.17 kWh/kg) and Q8 (dryer regeneration), 1.55 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q1 (ethanol vaporiser, 0.37 kWh/kg), Q14 (dilution steam generator, 1.17 kWh/kg) and Q8 (dryer regeneration), 1.55 kWh/kg (D-008). Conservative, ASSUMED: the dilution steam's heat (Q14) is bought in full as MP steam, the process water itself being recycled (no make-up); it must be raised at about 465 K (1400 kPa(a)), and the effluent condenses below about 440 K, so the effluent's latent heat (the quench Q5, 1.45 kWh/kg) goes to cooling water, and no LP-steam export is credited (Arvidsson and Lundin 2011, section 4.2.2: the 25.1 MW of dilution steam is direct injection that must be produced externally, and about 25.6 MW of LP steam, some 1.1 MWh/t, could be raised from the effluent). With this steam at 90 % boiler efficiency (ASSUMED) the plant's heat is about 2.0 MWh/t, about 2.8 times Haro et al.'s (2013: 1 mol water per mol ethanol at 0.48 MPa, no steam bought), D-008, D-015"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
     source: "flowsheet energy stream Q19 (the C2-splitter bottoms vaporiser), 0.002 kWh/kg; the stripper is reboiled on the reactor effluent (E-104), D-008"
@@ -78,9 +78,9 @@ flows:
   - key: emission:CH4B
     elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}
     source: "the by-product methane's slip: zero at complete combustion (CB_CH4B conversion 1, D-010); mapped with its identity so a slip, once estimated, is characterised"
-  - {key: emission:CO, free: true, source: "carbon monoxide: a component of the flue gas's template, zero in it at complete combustion (D-010); the method has no factor for it, and the furnace's CO is a declared exclusion (furnace-nox-co)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}, source: "carbon monoxide of the flue gas: zero after complete combustion (template component, D-010), its carbon the ethanol's; an incomplete-combustion emission, not burden-free; the furnace's CO is a declared exclusion (furnace-nox-co)"}
   - {key: emission:ETOH, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
-  - {key: emission:C2H4, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}, source: "zero after complete combustion (template component, D-010), its carbon the ethanol's; an unburnt-hydrocarbon emission, not burden-free (as ethylene-1 maps it)"}
   - {key: emission:C2H6, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
   - {key: emission:C3H6, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}
   - {key: emission:C4H8, free: true, source: "a component of the flue gas's template, zero in it (complete combustion, D-010)"}

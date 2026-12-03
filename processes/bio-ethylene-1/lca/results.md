@@ -67,13 +67,13 @@ Counted as fossil (no biogenic fraction declared): feed:NG.
 | product:WW (output) | operation | 0.664031 kg | calculated | missing: linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp); the spent caustic may need its own pretreatment (oxidation, neutralisation) |
 | product:CW (output) | operation | 1.96525 kWh | assumed | missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed |
 | emission:ACH (output) | operation | 0 kg | calculated | free |
-| emission:C2H4 (output) | operation | 0 kg | calculated | free |
+| emission:C2H4 (output) | operation | 0 kg | calculated | elementary:air/non-urban-high-stack, biogenic |
 | emission:C2H6 (output) | operation | 0 kg | calculated | free |
 | emission:C3H6 (output) | operation | 0 kg | calculated | free |
 | emission:C4H8 (output) | operation | 0 kg | calculated | free |
 | emission:CH4 (output) | operation | 0 kg | calculated | elementary:air/non-urban-high-stack, fossil |
 | emission:CH4B (output) | operation | 0 kg | calculated | elementary:air/non-urban-high-stack, biogenic |
-| emission:CO (output) | operation | 0 kg | calculated | free |
+| emission:CO (output) | operation | 0 kg | calculated | elementary:air/non-urban-high-stack, biogenic |
 | emission:CO2 (output) | operation | 0.0539751 kg | calculated | elementary:air/non-urban-high-stack, fossil |
 | emission:CO2B (output) | operation | 0.0717823 kg | calculated | elementary:air/non-urban-high-stack, biogenic |
 | emission:DEE (output) | operation | 0 kg | calculated | free |
@@ -86,7 +86,7 @@ Counted as fossil (no biogenic fraction declared): feed:NG.
 | emission:O2 (output) | operation | 0.0238663 kg | calculated | free |
 
 Co-products are listed with what is made alongside one functional unit.
-Without burden (free): feed:AIR, emission:ACH, emission:C2H4, emission:C2H6, emission:C3H6, emission:C4H8, emission:CO, emission:DEE, emission:ETOH, emission:H2, emission:H2O, emission:N2, emission:NA2CO3, emission:NAOH, emission:O2.
+Without burden (free): feed:AIR, emission:ACH, emission:C2H6, emission:C3H6, emission:C4H8, emission:DEE, emission:ETOH, emission:H2, emission:H2O, emission:N2, emission:NA2CO3, emission:NAOH, emission:O2.
 
 ## Gaps (baseline)
 
@@ -102,6 +102,15 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | feed:POWER | 0.252469 kWh | declared missing: no background available (linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country) |
 | climate-change | product:WW | 0.664031 kg | declared missing: no background available (linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp); the spent caustic may need its own pretreatment (oxidation, neutralisation)) |
 | climate-change | product:CW | 1.96525 kWh | declared missing: no background available (linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed) |
+
+## Outside the methods (baseline)
+
+Elementary flows a method does not list contribute nothing to that category by the method's definition; they are no gaps.
+
+| category | flow | quantity | method |
+|---|---|---|---|
+| climate-change | emission:C2H4 | 0 kg | ipcc2021-gwp100: CAS 74-85-1, air, biogenic |
+| climate-change | emission:CO | 0 kg | ipcc2021-gwp100: CAS 630-08-0, air, biogenic |
 
 ## Boundary check
 

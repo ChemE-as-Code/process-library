@@ -270,8 +270,13 @@ here: it would make a co-product that needs an allocation, for no user inside th
   admits air into beds that held hydrocarbons: they must be purged with steam (or nitrogen)
   before air is admitted, and the burn-off temperature limited (not modelled, D-011).
 - **Caustic soda** 50 wt%: corrosive; the spent caustic with acetaldehyde condensation products.
-- **Cold section** at 243 to 253 K: materials for low temperature; the propylene refrigerant
-  inventory is flammable.
+- **Cold section** at 243 to 253 K in operation, but the minimum design metal temperature is set
+  by autorefrigeration: liquid ethylene (the product at 2400 kPa(a) and 251 K) or the liquid
+  propylene refrigerant that is depressurised on a leak or blowdown cools to its atmospheric
+  boiling point (about 169 K for ethylene, about 226 K for propylene; thermo 0.6.1), so brittle
+  fracture of carbon steel is the hazard: low-temperature carbon steel or stainless steel for the
+  C2 section and its blowdown lines, the material chosen for the depressurised temperature. The
+  propylene refrigerant inventory is flammable.
 - **Quench and process water** carry ethanol and acetaldehyde: the stripper keeps them out of
   the effluent.
 No HAZOP at this stage.
