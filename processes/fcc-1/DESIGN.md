@@ -73,9 +73,9 @@ The assay gives no hydrogen content. 12.5 wt% H is ASSUMED, PRELIM's figure for 
 feed (SRC-4 Table 8; an untreated cut has somewhat less, so this is an upper view; hydrocracking-1
 assumes 12.7 wt% for the same linked cut). The hydrocarbon lumps are split paraffin = naphthene and
 monoaromatics : diaromatics = 5 : 3 (ASSUMED) with the saturate share fitted to that hydrogen:
-62.4 wt% saturates. scripts/yields.py derives the split. When refinery-distillation-1 defines its
-own vacuum gas oil surrogates (its upgrade runs in parallel), the feed lumps should be re-fitted
-to them (open input).
+62.4 wt% saturates. scripts/yields.py derives the split. refinery-distillation-1 now carries the
+vacuum gas oil on lumps of its own (its DESIGN.md D-003, #656); re-fitting the feed lumps to them is
+an open input (the two entries link by mass, so the difference changes no link).
 
 ## D-004 Yields: one lumped cracking reaction (2026-12-03)
 
