@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 120 engineering projects (a `plant.yaml` with a process
-flowsheet), 24 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
+The table lists 150 public process folders: 121 engineering projects (a `plant.yaml` with a process
+flowsheet), 23 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
@@ -138,7 +138,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`oxalyl-chloride-1`](processes/oxalyl-chloride-1/) | Oxalyl chloride from oxalic acid and PCl5 made in situ in a recycled heel, semi-batches with an HCl/CO/CO2 vent and vent condenser, vacuum strip and batch rectification, POCl3 and hydrochloric acid co-products (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`p-toluenesulfonyl-chloride-1`](processes/p-toluenesulfonyl-chloride-1/) | p-Toluenesulfonyl chloride by semi-batch chlorosulfonation of toluene with an HCl vent, a drown-out quench and precipitation (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`paracetamol-1`](processes/paracetamol-1/) | Paracetamol by semi-batch acetylation of 4-aminophenol with acetic anhydride in aqueous acetic acid, cooling crystallisation, centrifuge, vacuum dryer, half the mother liquor recycled (2000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
-| [`pet-1`](processes/pet-1/) | Polyethylene terephthalate by continuous PTA polycondensation and SSP (POL BREF losses, NAPCOR energy) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
+| [`pet-1`](processes/pet-1/) | Bottle-grade polyethylene terephthalate by continuous PTA esterification, melt polycondensation and SSP (400 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`phosgene-1`](processes/phosgene-1/) | Phosgene from CO and chlorine over activated carbon (17.3 t/h liquid phosgene, captive) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`phosphoric-acid-1`](processes/phosphoric-acid-1/) | Phosphoric acid by the wet dihydrate process (merchant grade; LVIC-AAF BREF and EFMA ranges) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
 | [`phosphorus-oxychloride-1`](processes/phosphorus-oxychloride-1/) | Phosphorus oxychloride from white phosphorus, chlorine and oxygen via PCl3 (4.0 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
