@@ -123,7 +123,7 @@ def test_stated_consumptions_follow_from_the_streams(streams, comps):
 
 def test_lci_links_the_library_producers():
     mappings = _load("lca/mappings.yaml")["exchanges"]
-    assert mappings["feed:C3F"]["dataset"]["path"] == "processes/propylene-pdh-1/lca/datasets/propylene-propane-dehydrogenation.yaml"
+    assert mappings["feed:C3F"]["dataset"]["path"] == "processes/propylene-pdh-1/lca/dataset.yaml"
     assert mappings["feed:H2F"]["dataset"]["path"] == "processes/hydrogen-1/lca/dataset.yaml"
     assert mappings["feed:NIT"]["dataset"]["product"] == "product:GANP"
     for m in mappings.values():
