@@ -1,0 +1,153 @@
+# Goal and scope of the vcm-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of vinyl chloride from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the activity
+# it should connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the ethylene, the chlorine, the oxygen and the
+# caustic soda to their library producers (ethylene-1, chlor-alkali-1, asu-1), the natural gas to
+# the shared natural-gas entry, and the shared lci/mappings.yaml links electricity, cooling water
+# and the effluent's treatment through its proxies.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of vinyl chloride monomer made by the balanced EDC
+  process (high-temperature direct chlorination, oxygen-based fixed-bed oxychlorination with the
+  cracker's HCl, EDC purification, thermal EDC cracking, HCl and VCM columns, vent and residue
+  incineration with caustic scrubbing) at the concept stage: which raw materials, utilities,
+  wastes and emissions the plant exchanges per kg of VCM, as the foreground for a cradle-to-gate
+  study with the library's ethylene, chlorine, oxygen and caustic soda, and for the library's PVC.
+functional_unit: {product: VCMP, amount: 1, unit: kg, source: "1 kg of vinyl chloride monomer (modelled 99.997 wt%) at the plant gate to storage, stream S40 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Balanced EDC/VCM unit, 300 kt/a in 8000 h: direct chlorination of ethylene in boiling EDC with FeCl3 at 393 K (HTC), its heat used in the heavy-ends column; oxychlorination of ethylene with the cracker's HCl and pipeline oxygen in a multitubular fixed bed of CuCl2/KCl on alumina at 423-503 K and 0.76-0.42 MPa(a) with an ethylene recycle gas (US 6 180 841 B1 Example 3), MP steam raised for the columns; quench, condensation to 253 K, wastewater neutralisation and stripping; light-ends/drying and heavy-ends columns; EDC cracked 55 % per pass at 773 K and 2.3 MPa(a) in a natural-gas-fired furnace; HCl column with refrigerated condenser, VCM column, unconverted EDC recycled; the vents and the light and heavy residues incinerated at 1373 K, the flue gas's HCl neutralised with caustic soda"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ETH
+    missing: "linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene from steam cracking"
+    source: "flowsheet streams S1 (direct chlorination) and S11 (oxychlorination), 0.467 kg/kg (D-003, D-004)"
+  - key: feed:CL2
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): dry chlorine gas from membrane electrolysis"
+    source: "flowsheet stream S2, 0.600 kg/kg of chlorine gas (99.19 wt% Cl2), D-003, D-004"
+  - key: feed:OXY
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): GOX from cryogenic air separation"
+    source: "flowsheet stream S12, 0.131 kg/kg (D-003, D-004)"
+  - key: feed:NAOH
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%"
+    source: "flowsheet streams S23 (quench water) and S55 (incinerator flue gas), 0.065 kg/kg of 50 wt% solution (D-010)"
+  - key: feed:NG
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site, per kg"
+    source: "flowsheet streams S44 (cracking furnace, from the absorbed duty Q9 + Q10, scripts/balance.py) and S51 (incinerator support fuel, ASSUMED), 0.0756 kg/kg (D-008, D-010)"
+  - {key: feed:AIR, free: true, source: "combustion air of the furnace and the incinerator, streams S45 and S52: taken from nature without burden"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (recycle-gas compressor), P2 and P3 (refrigeration), P4 (pumps), 0.111 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q11 to Q20 (condensers, coolers, the quenches, the refrigeration's heat, R-101's rest), D-008"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the pretreated effluent: the stripped oxychlorination water, the light-ends column's water and the incinerator scrubber's brine, with about 0.046 kg NaCl per kg VCM and traces of chloral and EDC (D-010)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its salt and organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S60, 0.212 kg/kg (D-010)"
+  # --- emissions to air (both stacks)
+  - {key: product:STK1, emission: true, source: "cracking furnace flue gas S46 to atmosphere (LVOC BREF 11.2.2.4), D-008"}
+  - {key: product:STK2, emission: true, source: "incinerator flue gas S57 to atmosphere after the caustic scrubber, D-010"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the natural gas burnt in F-401 and X-501 and of the incinerated vents and residues (fossil ethylene), streams S46 and S57 (D-008, D-010)"
+  - {key: emission:H2O, free: true, source: "combustion water vapour of both stacks"}
+  - {key: emission:O2, free: true, source: "excess oxygen of both stacks"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air and the oxygen's inerts"}
+  - key: emission:HCL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks: the caustic scrubber R-501 takes all the incinerator's HCl in the model (its residual emission is not estimated, emission_exclusions incinerator-residuals, D-010)"
+  - key: emission:CL2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks: no Cl2 forms in the model's incinerator (D-010)"
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (complete combustion in the model); the furnace's CH4 slip is estimated separately (emission_estimates furnace-combustion)"
+  - key: emission:C2H4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (complete combustion in the incinerator, D-010)"
+  - key: emission:C2H6
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (D-010)"
+  - key: emission:EDC
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (complete destruction in the incinerator); fugitive EDC is excluded with its order of magnitude (emission_exclusions fugitive-losses, D-011)"
+  - key: emission:VCM
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks; fugitive VCM is excluded with its order of magnitude (emission_exclusions fugitive-losses, D-011)"
+  - key: emission:TCE
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (D-010)"
+  - key: emission:ETCL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (D-010)"
+  - key: emission:CHLR
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (D-010)"
+  - key: emission:CLP
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the stacks (D-010)"
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "combustion estimate of F-401, as NO2 (emission_estimates furnace-combustion, D-011)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "combustion estimate of F-401 (emission_estimates furnace-combustion, D-011)"}
+  - {key: emission:NAOH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in S46 and S57 (template completeness): a zero-amount exchange, no emission (as titanium-dioxide-1)"}
+  - {key: emission:NACL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in S46 and S57 (template completeness): a zero-amount exchange, no emission (as titanium-dioxide-1)"}
+emission_estimates:
+  - id: furnace-combustion
+    title: Cracking furnace firebox (F-401)
+    method: combustion
+    equipment: [F-401]
+    stream: S44
+    lhv: {value: 50.03, unit: MJ/kg, source: "methane's LHV from the ideal-gas formation enthalpies of process/materials.yaml (802.6 kJ/mol), D-008"}
+    source: "D-011: the LVOC BREF's median flue-gas concentrations of EDC cracker furnaces converted with our dry flue gas of methane at 3 % O2, 278.5 Nm3/GJ (complete combustion of methane in air, our calculation); the IPCC 2006 methane factor for EDC/VCM plants"
+    add: true
+    cas: {NOx: "10102-44-0", CO: "630-08-0"}
+    factors:
+      NOx: {value: 19.5, unit: g/GJ, source: "LVOC BREF 2017 (JRC109279) section 11.3.1.1, Table 11.2: NOx in the cracker flue gas, median 70 mg/Nm3 (range 30-181, dry, 3 % O2), x 278.5 Nm3/GJ, D-011"}
+      CO: {value: 2.23, unit: g/GJ, source: "LVOC BREF 2017 Table 11.2: CO median 8 mg/Nm3 (range 0.3-396), x 278.5 Nm3/GJ, D-011"}
+      CH4: {value: 5.0, unit: g/GJ, source: "IPCC (2006) Guidelines Vol. 3 ch. 3, section 3.9.2, p. 3.77: 5 g CH4 per GJ of natural gas burnt in the EDC/VCM plant, D-011"}
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive EDC and VCM from flanges, seals and valves are not estimated by component count at the concept stage. Their order of magnitude: the LVOC BREF (Table 11.7) reports medians of 8 g EDC and 7 g VCM per t of VCM (ranges 0.01-93 g/t), D-011."}
+  - {id: storage-breathing, method: storage-tank, reason: "The EDC tanks (nitrogen-blanketed) and the VCM spheres vent to the incinerator (LVOC BREF 11.2.2.7); their breathing is not estimated (D-011)."}
+  - {id: incinerator-residuals, method: combustion, equipment: [X-501], reason: "The incinerator's residual HCl, Cl2, NOx, CO, VOC and PCDD/F after the scrubber: the LVOC BREF (Table 11.4) gives concentrations of the shared vent treatment but no flows; the model's scrubber takes all HCl and the incinerator burns every organic completely (D-010, D-011)."}
+  - {id: effluent-pollutants, method: effluent, reason: "The pretreated effluent's EDC, VCM, copper, COD and PCDD/F (LVOC BREF Tables 11.8 and 11.9) go with product:WW to the shared biological treatment; the model's effluent carries 1.6 g/kg of chloral and traces of EDC, not characterised (D-010, D-011)."}
+consumables:
+  - id: oxychlorination-catalyst
+    title: CuCl2/KCl on alumina, replacement of R-201's fixed-bed charge
+    unit: kg
+    per_year: 27300
+    missing: "no Atlas or shared entry for a copper chloride catalyst on alumina; connect to: copper(II) chloride on activated alumina, per kg"
+    source: "D-011: the LVOC BREF (11.3.6) reports 12-170 g of spent oxychlorination catalyst per t of VCM; the midpoint, 91 g/t x 300 kt/a, taken as the make-up (ASSUMED); for a fixed bed it is the periodic replacement of the charge"
+    disposal: {kind: waste, route: "hazardous waste: spent copper catalyst with adsorbed PCDD/F, to a hazardous-waste treatment or metal recovery (LVOC BREF 11.3.6)", hazardous: true, missing: "no Atlas treatment entry for hazardous spent catalyst", source: "D-011: the spent charge leaves as it came in"}
+cutoff:
+  - {id: ferric-chloride, title: "FeCl3 catalyst of the direct chlorination", unit: kg, per_year: 0, reason: "named by the LVOC BREF (11.3.3) but not quantified; the catalyst stays in the HTC reactor (BREF 11.2.2.1), its make-up is small; no amount sourced", source: "D-011, TODO a sourced make-up"}
+  - {id: cracker-coke, title: "Coke from EDC cracking and decoking, to hazardous waste", unit: kg, per_year: 45000, reason: "the LVOC BREF (11.3.6) gives 100-200 g/t in total; the midpoint 0.15 kg/t x 300 kt/a, 0.003 % of the input mass; its treatment is not modelled", source: "D-011"}
+  - {id: pretreatment-sludge, title: "Sludge of the wastewater pretreatment", unit: kg, per_year: 325500, reason: "the LVOC BREF (11.3.6) gives 0.07-2.1 kg/t; the midpoint 1.085 kg/t x 300 kt/a, 0.06 % of the input mass; its treatment is not modelled", source: "D-011"}
+  - {id: hydrogenation-and-nitrogen, title: "Hydrogen for acetylene hydrogenation in the HCl, nitrogen for inerting", unit: kg, per_year: 0, reason: "named by the LVOC BREF (11.3.3) but not quantified; acetylene is not modelled (D-004), nitrogen inerting is not quantified", source: "D-011"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with ethylene, chlorine, oxygen and caustic supply by pipeline, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #603, unreviewed"
