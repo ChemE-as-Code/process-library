@@ -171,8 +171,9 @@ library's natural-gas consumers take it as `methane`. Crude oil and the crude di
 `atmospheric-residue`, `vacuum-gas-oil`, `vacuum-residue`) came with refinery-distillation-1,
 without a composition and with the IPCC 2006 default net calorific value of their fuel category as
 `lhv` (a category default, not a value of the cut). Catalytic-reforming-1 uses the same naphtha,
-liquefied petroleum gas and refinery fuel gas entries, and fcc-1 the liquefied petroleum gas and
-refinery fuel gas entries (fcc-1's dataset uses ASSUMED pseudo-formulas of its own; catalytic-reforming-1's flowsheet carries its feed and products as lumps by class and carbon number). The products
+liquefied petroleum gas and refinery fuel gas entries (its flowsheet carries its feed and products
+as lumps by class and carbon number), and fcc-1 the liquefied petroleum gas and refinery fuel gas
+entries (its flowsheet carries them as surrogate components, the C3/C4 cut with its sourced split). The products
 of hydrotreating-1, catalytic-reforming-1, fcc-1 and hydrocracking-1 (`diesel`, `reformate`,
 `fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `hydrocracked-products`, `unconverted-oil`)
 carry the IPCC category NCV their dataset allocates by, in the same form. A typical composition is added, with its source, with the

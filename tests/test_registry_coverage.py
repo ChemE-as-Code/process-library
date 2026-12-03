@@ -106,7 +106,7 @@ NO_REGISTRY_IDENTITY = {
     "ibuprofen-1/consumable:raney-nickel": CATALYST,
     "hexamethylenediamine-1/consumable:raney-nickel": CATALYST,
     "glycerol-1/product:FAL": "the fatty-acid layer to the biodiesel plant, a mixture of no fixed composition",
-    "fcc-1/input:catalyst": CATALYST,
+    "fcc-1/consumable:fcc-catalyst": CATALYST,
     "formaldehyde-1/consumable:ecs-catalyst": CATALYST,
     "formaldehyde-1/consumable:femo-catalyst": CATALYST,
     "formaldehyde-1/consumable:oil-filters": ARTICLE,
