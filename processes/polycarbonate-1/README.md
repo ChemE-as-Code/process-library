@@ -40,7 +40,7 @@ Headline numbers and their caveats:
   6.05 kg demineralised water, 13 g of dichloromethane make-up (the modelled losses only); 0.745 kWh
   of LP steam, 0.158 kWh of HTM heat, 0.201 kWh electricity, 1.27 kWh to cooling water.
 - 7.19 kg of wastewater per kg, with 0.53 kg NaCl (the brine at 9.4 wt% NaCl before the wash
-  waters join, US 8 106 144 B2: 5 to 10 wt%) and about 17 ppm bisphenol A and phenol; the brine is
+  waters join, US 8 106 144 B2: 5 to 10 wt%, typically 6 to 10) and about 17 ppm bisphenol A and phenol; the brine is
   not recycled to a chlor-alkali electrolysis, as integrated plants do (D-006).
 - The conversions, the end-group split, every separation and the drives are ASSUMED; the chain
   length is set by the chain terminator's ratio, which core cannot target (L-1, core#410).

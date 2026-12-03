@@ -3,7 +3,7 @@
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
 Bisphenol A polycarbonate (PC) by continuous interfacial phosgenation in dichloromethane, issue
 ChemE-as-Code/process-library#669, a new continuous Tier 2 entry of the library (coverage rank
-149). Concept stage: design basis, balanced BFD/PFD solved by core, duties, equipment list and a
+150). Concept stage: design basis, balanced BFD/PFD solved by core, duties, equipment list and a
 preliminary gate-to-gate LCI. Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.
 
 Starting point (2026-12-03): library main at 13392768 (after #667; core pin v1.13.0). Templates:
@@ -26,7 +26,7 @@ in this work. Values marked [derived] are our arithmetic on the source's numbers
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | US 8 106 144 B2, Bayer MaterialScience (2012): Process for the preparation of polycarbonate, https://patents.google.com/patent/US8106144B2/en | description: NaOH as 10 to 55 wt% solution; triethylamine or ethylpiperidine as catalyst, 0.0001 to 0.1 mol per mol of bisphenol; dichloromethane or its mixtures with chlorobenzene; first stage below 40 degC at pH 11.0 to 12.0, second stage below 50 degC, 3 to 30 min; 5 to 60 wt% (20 to 45 preferred) polycarbonate in solution after the reaction; the wash liquid with 0.5 to 1.0 wt% HCl or H3PO4, washed at least twice, preferably five times; reaction wastewater with 5 to 10 wt% NaCl and 0.3 to 1.5 wt% sodium carbonates. Example 1a: 24 000 kg/h of solution with 15 wt% bisphenol A and 2.1 mol NaOH per mol, 1848 kg/h phosgene in 20 400 kg/h of 50/50 dichloromethane/chlorobenzene, a pump loop at 36 degC circulating 260 m3/h, then 1050 kg/h of 32 % caustic and 134 kg/h p-tert-butylphenol, after 10 min 18 kg/h N-ethylpiperidine, phase separation, centrifugal washing, evaporation, degassing extruder; the wastewater after HCl and activated carbon 9.0 wt% NaCl and below 2 ppm bisphenol A and phenols | read (Google Patents text, 2026-12-03); patent, facts only | D-004 to D-007 |
+| SRC-1 | US 8 106 144 B2, Bayer MaterialScience (2012): Process for the preparation of polycarbonate, https://patents.google.com/patent/US8106144B2/en | description: NaOH as 10 to 55 wt% solution; triethylamine or ethylpiperidine as catalyst, 0.0001 to 0.1 mol per mol of bisphenol; dichloromethane or its mixtures with chlorobenzene; first stage below 40 degC at pH 11.0 to 12.0, second stage below 50 degC, 3 to 30 min; 5 to 60 wt% (20 to 45 preferred) polycarbonate in solution after the reaction; the wash liquid with 0.5 to 1.0 wt% HCl or H3PO4, washed at least twice, preferably five times; the stripped wastewater with 5 to 10 wt% NaCl and 0.3 to 1.5 wt% sodium carbonates (background), and elsewhere "typically" 6 to 10 wt% NaCl in the solutions of polycarbonate production, up to 10 wt% for the reaction wastewater, about 6 wt% with the wash water joined. Example 1a (its feeds also verbatim in US 6 613 868 B2, example 1): 24 000 kg/h of solution with 15 wt% bisphenol A and 2.1 mol NaOH per mol, 1848 kg/h phosgene in 20 400 kg/h of 50/50 dichloromethane/chlorobenzene, a pump loop at 36 degC circulating 260 m3/h, then 1050 kg/h of 32 % caustic and 134 kg/h p-tert-butylphenol, after 10 min 18 kg/h N-ethylpiperidine, phase separation, centrifugal washing, evaporation, degassing extruder; the wastewater after HCl and activated carbon 9.0 wt% NaCl and below 2 ppm bisphenol A and phenols | read (Google Patents text, 2026-12-03); patent, facts only | D-004 to D-007 |
 | SRC-2 | US 6 613 868 B2, Bayer AG (2003): Process for producing polycarbonates, https://patents.google.com/patent/US6613868B2/en | claims and description: pump loop below 60 degC, then tubular reactors; phosgene 1.12/1 to 1.22/1 of the theoretical amount; untreated wastewater phenolics below 100 (preferably below 20) ppm; N-ethylpiperidine or triethylamine; pH 9 to 14. Examples 1 to 3 (15 wt% bisphenol A, 2.1 mol NaOH per mol, loop at 36 to 38 degC): bisphenol A and phenols in the separator's aqueous phase 10, 20 and 15 ppm; water in the organic phase 0.25, 0.21 and 0.19 %; phenolic OH in the granules 85, 70 and 80 ppm; relative solution viscosity 1.195 to 1.197 | read (Google Patents text, examples 1 to 4, 2026-12-03); patent, facts only | D-004 to D-006 |
 | SRC-3 | US 9 828 464 B2, Bayer/Covestro: Process for producing polycarbonate, https://patents.google.com/patent/US9828464B2/en | description: 10 to 20 wt% polycarbonate in the organic phase after the reaction; washed to below 100 ppb sodium; flash pre-evaporation to about 65 % polycarbonate; products below 0.5 ppm dichloromethane (the detection limit); example 1: a downpipe evaporator heated at 330 degC | read (Google Patents text, 2026-12-03); patent, facts only | D-006, D-007 |
 | SRC-4 | US 5 043 203 A, General Electric (1991), https://patents.google.com/patent/US5043203A/en | 15 to 50 degC; 0.05 to 2 mol tertiary amine per 100 mol bisphenol, pH 9 to 12; example 1: 4.5 mol% phenol, triethylamine to 0.5 mol% of the bisphenol A, Mw 21 800 to 23 000 | read (Google Patents text, 2026-12-03); patent, facts only | D-004, D-005 |
@@ -158,7 +158,8 @@ phenol the ends are 97 % phenyl). The element balance closes exactly with these 
   hand for **80 ppm phenolic OH** (4.7 mmol/kg) in the pellets, SRC-2's example 3 (70 to 85 ppm
   in its examples).
 - R102, the catalysed residence reactors (SRC-1: 3 to 30 min after the catalyst): HYD hydrolyses
-  all phosgene left (12.8 % of the phosgene fed) to carbonate and chloride. The real process
+  all phosgene left (11.2 % of the phosgene fed, 0.128 mol per mol of bisphenol A) to carbonate
+  and chloride. The real process
   hydrolyses most excess phosgene already in the loop; the two steps split the bookkeeping, not
   the equipment (L-4).
 - The result, printed by `scripts/balance.py`: **DP 43.4** bisphenol A units per chain, **Mn
@@ -182,8 +183,8 @@ polycarbonate reaction's heat was read; SRC-5 says it is lower than the hydrolys
 - **Phase separator** V101: the organic phase keeps 0.25 wt% water with its salts (SRC-2 examples:
   0.19 to 0.26 %); the unreacted bisphenol A and phenol go with the brine as phenolates; the brine
   keeps 1.0 wt% dichloromethane (SRC-11: 17.5 g/L in water at 25 degC, 15.8 at 30 degC; less in
-  brine, ASSUMED). The brine has **9.4 wt% NaCl and 0.95 wt% Na2CO3**, inside SRC-1's 5 to 10 and
-  0.3 to 1.5 wt% and next to its example's 9.0 wt% NaCl.
+  brine, ASSUMED). The brine has **9.4 wt% NaCl and 0.95 wt% Na2CO3**, inside SRC-1's 5 to 10 (and its
+  "typically" 6 to 10) and 0.3 to 1.5 wt% and next to its example's 9.0 wt% NaCl.
 - **Acid wash** M201/R201/V201: about 10 % of the organic phase as wash liquid with 0.6 wt% HCl
   (SRC-1: 0.5 to 1.0 wt%; the 10 % ASSUMED), from 33 wt% acid and demineralised water; the
   entrained caustic and carbonate are neutralised (NEU1, NEU2, the CO2 to the vent through the
@@ -231,8 +232,10 @@ polycarbonate reaction's heat was read; SRC-5 says it is lower than the hydrolys
 - **Solvent make-up**: the losses the flowsheet carries (vent 3.4 g/t, stripped brine about
   7 g/t, pellets 0.5 g/t) come to 11 g/t; the solved make-up is 12.8 g/t, the difference
   (0.02 kg/h) inside the six-digit rounding of the 71 t/h recycle the flowsheet stores. Fugitive losses, tank breathing, start-up, cleaning and
-  the spent carbon are not estimated (dataset `system_boundary.excluded`); the real make-up is
-  certainly larger, no open figure was read.
+  the spent carbon are not estimated (dataset `system_boundary.excluded`, and the `fugitive-losses`
+  emission exclusion and the `brine-tank-breathing` one for the brine tank T-401). The real make-up is larger by one or more
+  orders of magnitude: plausibly 0.1 to several kg per t of pellets, ASSUMED order of magnitude (no
+  open figure was read), against the 0.013 kg/t counted.
 
 ## D-008 Heat and power: every energy flow (2026-12-03)
 
@@ -378,7 +381,7 @@ are updated in this change.
 - **L-4: the reactions of a conversion step act on its inlet at once.** A reaction that should
   take what another leaves (the excess phosgene after the polymer reaction; the acid after the
   caustic is neutralised) needs a second step (R102) or a hand fraction (NEU3) that is only right
-  for the converged flows. **New core issue** (sequential reactions in a conversion step).
+  for the converged flows. Core issue core#425 (sequential reactions in a conversion step, open).
 - **L-5: no column or evaporator model.** The stripper and the evaporators are component splits;
   their duties come from the script, and the pre-evaporator's split is set by hand for 65 wt%
   polymer (a spec varying a recovery would set it). Existing core#400 and core#401 (commented).

@@ -2,7 +2,7 @@
 
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
 Propylene glycol (1,2-propanediol, MPG) by non-catalytic hydration of propylene oxide, a new
-continuous Tier 2 entry of the library at coverage rank 152, issue
+continuous Tier 2 entry of the library at coverage rank 151, issue
 ChemE-as-Code/process-library#678. Concept stage: design basis,
 balanced BFD/PFD solved by core, duties, equipment list and a preliminary gate-to-gate LCI.
 Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.

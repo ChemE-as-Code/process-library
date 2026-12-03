@@ -42,8 +42,17 @@ cutoff:
 - key: emission-excluded:fugitive-losses
   title: equipment-leaks emissions of the plant
   direction: output
-  reason: 'No P&ID yet: fugitive losses of dichloromethane and phosgene from seals, flanges and sampling,
-    and tank breathing, are not estimated at the concept stage (D-009, D-010).'
+  reason: 'No P&ID yet: fugitive losses of dichloromethane and phosgene from seals, flanges and sampling
+    are not estimated at the concept stage (D-007, D-009, D-010). With the tank breathing below, the dichloromethane
+    they add is ASSUMED order of magnitude, no open figure read: plausibly 0.1 to several kg per t of
+    pellets for an interfacial plant, against the 0.013 kg/t counted (dataset system_boundary.excluded).'
+- key: emission-excluded:brine-tank-breathing
+  title: storage-tank emissions of T-401
+  direction: output
+  reason: The brine tank T-401 holds the brine, the wash waters and the decanter water with about 1 wt%
+    dichloromethane before the stripper; its breathing and filling losses (to the vent recovery or to
+    air) are not estimated at the concept stage, no P&ID yet; counted in the dichloromethane gap of the
+    fugitive-losses exclusion (D-007, D-010).
 - key: emission-excluded:phosgene-vent
   title: storage-tank emissions of R-101, R-103
   direction: output
@@ -74,14 +83,16 @@ system_boundary:
   excluded:
   - 'Heat integration and heat losses: the LP steam (2.68 GJ/t) and HTM heat (0.57 GJ/t) are the process
     duties without heat recovery between the solvent condensers and the pre-evaporator and without the
-    losses of the steam and HTM systems; together 3.25 GJ/t, about half of the PBL/TNO MIDDEN report''s
-    5.45 to 6.65 GJ/t of steam for a plant isolating the polymer by steam precipitation (with 1.25 to
-    1.40 GJ/t of heat losses), D-008.'
+    losses of the steam and HTM systems; together 3.25 GJ/t, about 60 % of the bottom of the PBL/TNO MIDDEN
+    report''s 5.45 to 6.65 GJ/t of steam for a plant isolating the polymer by steam precipitation (with
+    1.25 to 1.40 GJ/t of heat losses), D-008.'
   - 'Site utilities'' own power and refrigeration beyond the vent condenser''s 50 kW: the electricity
     counted, 201 kWh/t of process drives (0.10 kWh/kg ASSUMED for the extruder), is about twice the MIDDEN
     report''s 0.33 to 0.40 GJ/t (92 to 111 kWh/t) for a powder plant without an extruder (D-008).'
   - 'Solvent losses beyond the vent, the stripped brine and the pellets (fugitives, tank breathing, start-up,
-    cleaning, spent carbon): the dichloromethane make-up counts the modelled losses only (D-007, D-010).'
+    cleaning, spent carbon): the dichloromethane make-up counts the modelled losses only, 0.013 kg/t;
+    the real make-up is ASSUMED order of magnitude, no open figure read: plausibly 0.1 to several kg per
+    t of pellets for an interfacial plant, not estimated (D-007, D-010).'
   - 'Reuse of wash water and recycling of the brine to a chlor-alkali electrolysis: the brine goes to
     wastewater treatment, so the demineralised water (6.05 kg/kg) and the wastewater (7.19 kg/kg) are
     those of a once-through plant (D-006).'
@@ -236,10 +247,12 @@ exchanges:
     missing: 'not mapped (an Atlas gap, D-010): no library process makes dichloromethane and the shared
       vocabulary has no entry; connect to: dichloromethane by methane or methyl chloride chlorination,
       per kg'
-    notes: The make-up replaces only the losses the flowsheet carries (3.4 g/t to air after the carbon
+    notes: 'The make-up replaces only the losses the flowsheet carries (3.4 g/t to air after the carbon
       adsorbers, about 1 ppm in the stripped brine, 0.5 ppm in the pellets). Fugitive losses, tank breathing
       and the solvent lost at start-up, cleaning and with the spent carbon are not estimated (dataset
-      system_boundary.excluded, D-010).
+      system_boundary.excluded, D-007, D-010); with them the make-up is ASSUMED order of magnitude, no
+      open figure read: plausibly 0.1 to several kg per t of pellets for an interfacial plant, against
+      the 0.013 kg/t counted.'
   streams:
   - S8
   source: 'flowsheet stream S8, 0.013 g/kg: the make-up of the modelled losses only (vent, stripped brine,
@@ -849,8 +862,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:14ae3fa540fd5c5f24d89822ed2189f2e735cb444946e3f08b51c0f7d15de8fd
-    lca/lca.yaml: sha256:b7272023f51b383f14f664824144c205d8e35d3fd268d8bd2af2ec3e778773e6
-    process.yaml: sha256:3d5a90066980932e4c954f6dfa1ac5ac8116a44b602b7c827f784ac174589e78
+    lca/lca.yaml: sha256:1ae32837c5d3a4e9bd473f013552c604fb02cd307d3c6d90dde3546a5c8b464e
+    process.yaml: sha256:6890ef9ae8546d0f4f537694eeff69ae4431192ad688008c53c859092418cd6b
     process/flowsheet.yaml: sha256:05578b189f3c4c3bab6dfe96ff3886efd009eced2f255dab2b60880cf833e283
     process/materials.yaml: sha256:dcb502e4ee6335831103f2f9227f39b4e44a4836924824d7dbb5e353f8eedd48
     process/simulation.yaml: sha256:561c768606e227bb35ea0ad2d236345a3becc62eab8a7c16c1a7379819f74d50
