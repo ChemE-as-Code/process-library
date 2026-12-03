@@ -1,0 +1,58 @@
+# Benchmarks of wastewater treatment (family `wastewater-treatment`). Schema:
+# schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
+# source, in our own form.
+#
+# utility-wwtp (Tier 2): both KPIs are the effluent limits of the IWA Benchmark Simulation Model
+# no. 1 (BSM1) technical report, whose plant and influent the dataset models
+# (processes/utility-wwtp/DESIGN.md D-002, D-003): a check that the dataset's lumped model meets
+# the limits its own reference plant is judged by, not an independent validation. A limit is an
+# upper bound, recorded as a range from zero. No KPI on electricity per m3 yet: the dataset's
+# 0.236 kWh/m3 follows BSM1's energy conventions (D-007), and no independent open range for
+# activated-sludge plants has been read and checked here (TODO).
+schema: cheme-as-code/benchmarks/v1
+family: wastewater-treatment
+
+kpis:
+  wwtp-effluent-cod:
+    title: Total COD in the treated effluent, per kg of effluent water
+    unit: g/kg
+    references:
+      - id: bsm1-2008-effluent-cod-limit
+        range: [0, 0.1]
+        basis: unallocated
+        note: "BSM1 Table 9, effluent quality limit: total COD below 100 g/m3; 100 g/m3 = 0.1 g/kg at 1000 kg/m3. A limit, not a range of plants: the low end is zero."
+        conditions: {technology: "activated sludge with pre-denitrification (BSM1 plant), effluent limits used to judge control strategies", region: "generic (IWA benchmark)", year: 2008}
+        source: &bsm1
+          citation: "Alex, J., Benedetti, L., Copp, J., Gernaey, K. V., Jeppsson, U., Nopens, I., Pons, M.-N., Rieger, L., Rosen, C., Steyer, J. P., Vanrolleghem, P., Winkler, S. (2008) Benchmark Simulation Model no. 1 (BSM1), technical report LUTEDX/(TEIE-7229)/1-62, Lund University"
+          url: https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf
+          locator: "Table 9"
+          kind: other
+          accessed: "2026-12-03"
+  wwtp-effluent-total-nitrogen:
+    title: Ammonium and nitrate nitrogen in the treated effluent, per kg of effluent water
+    unit: g/kg
+    references:
+      - id: bsm1-2008-effluent-ntot-limit
+        range: [0, 0.018]
+        basis: unallocated
+        note: "BSM1 Table 9, effluent quality limit: total nitrogen below 18 g N/m3; 18 g/m3 = 0.018 g/kg at 1000 kg/m3. A limit, not a range of plants: the low end is zero."
+        conditions: {technology: "activated sludge with pre-denitrification (BSM1 plant), effluent limits used to judge control strategies", region: "generic (IWA benchmark)", year: 2008}
+        source:
+          <<: *bsm1
+
+datasets:
+  - process: utility-wwtp
+    dataset: wwtp-activated-sludge-per-m3
+    conditions: {technology: "activated sludge with pre-denitrification (MLE), the BSM1 plant at its constant influent (COD 381, TKN 54 g/m3)", basis: "concept flowsheet: lumped reactions fitted to BSM1's steady state (DESIGN.md D-002, D-003)"}
+    kpis:
+      wwtp-effluent-cod:
+        # dissolved and particulate COD, including the effluent's biomass (L-3), per kg of effluent water
+        expression: (emission:COD + emission:COD-biomass) / emission:H2O
+        per: product:wastewater
+        reference: bsm1-2008-effluent-cod-limit
+      wwtp-effluent-total-nitrogen:
+        # N in NH4+ (14.007 / 18.038) and NO3- (14.007 / 62.004), IUPAC 2021 atomic weights; the
+        # effluent biomass's organic N (about 1 g N/m3) is counted as COD only (L-3), so not here
+        expression: (emission:NH4 * 14.007 / 18.038 + emission:NO3 * 14.007 / 62.004) / emission:H2O
+        per: product:wastewater
+        reference: bsm1-2008-effluent-ntot-limit
