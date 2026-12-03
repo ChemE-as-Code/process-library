@@ -9,11 +9,12 @@
 # have no open reference independent of that report.
 #
 # butadiene-1:
-# The dataset takes its energy from the IEA paper (Saygin et al. 2009); the references are Neelis
-# et al. (2007), a separate study with its own process datasets for Western Europe in 2000, though
-# Patel co-authored both. It gives one value each, recorded as a zero-width range and not widened,
-# so the dataset's values are explained, not inside. The IEA best-practice values are a second
-# reference of the same source as the dataset and are not bound.
+# Since #615 the dataset is the Tier 2 flowsheet's (NMP extractive distillation, duties from the
+# entry's balance script and one patent's conventional solvent loop), independent of every
+# reference here. The energy references are Neelis et al. (2007), one value each for Western
+# Europe in 2000, recorded as a zero-width range and not widened; the IEA best-practice values
+# (Saygin et al. 2009) are recorded beside them. The recovery references are BASF's lower bound
+# for its NMP process and the conventional yield of US 7 994 378 B2.
 schema: cheme-as-code/benchmarks/v1
 family: olefins
 
@@ -91,9 +92,34 @@ kpis:
       - id: iea-2009-bd-steam-bpt
         range: [1861.1, 1861.1]
         basis: unallocated
-        note: "Best practice technology, 6.7 GJ/t of steam as final energy (converted at 3.6 MJ/kWh), one value. Same paper as the dataset's average of 7.3 GJ/t, so not an independent check."
+        note: "Best practice technology, 6.7 GJ/t of steam as final energy (converted at 3.6 MJ/kWh), one value; the same paper's estimated Western European average is 7.3 GJ/t (Table 13)."
         conditions: {technology: "butadiene by C4 separation, best practice", region: global}
         source: *iea
+  bd-recovery:
+    title: 1,3-Butadiene product per butadiene in the crude C4 by C4 extraction
+    unit: kg/kg
+    references:
+      - id: basf-bd-extraction-yield
+        range: [0.98, 1.0]
+        basis: unallocated
+        note: "The licensor states a yield above 98 % for its NMP process; recorded as the range from that bound to 1. Manufacturer literature, used because no BREF or peer-reviewed open source with a recovery was read."
+        conditions: {technology: "extractive distillation with NMP (BASF)", region: global}
+        source:
+          citation: "BASF SE, Butadiene extraction technology (manufacturer web page)"
+          url: https://www.basf.com/cn/en/products/chemicals/Intermediates/solutions/butadiene-extraction
+          kind: manufacturer
+          accessed: "2026-11-05"
+      - id: us7994378-conventional-bd-yield
+        range: [0.97, 0.97]
+        basis: unallocated
+        note: "About 97 % butadiene yield in conventional extraction, one value, recorded as a zero-width range and not widened; the patent's example is a DMF process and it says the invention applies to NMP processes too."
+        conditions: {technology: "conventional butadiene extraction (DMF example)", region: China}
+        source:
+          citation: "US 7,994,378 B2 (2011) Process of butadiene-1,3 extraction (Wang, M., Zhao, D., Wang, M.)"
+          url: https://patents.google.com/patent/US7994378B2/en
+          locator: background and summary (conventional yield; butadiene in the vinylacetylene and methylacetylene off-gases)
+          kind: other
+          accessed: "2026-12-03"
   mto-methanol-per-light-olefins:
     title: Methanol per kg of ethylene and propylene by methanol-to-olefins
     unit: kg/kg
@@ -135,16 +161,27 @@ datasets:
       pdh-specific-electricity: {expression: feed:electricity / product:propylene, per: product:propylene}
       pdh-direct-co2: {expression: emission:CO2 / product:propylene, per: product:propylene}
   - process: butadiene-1
-    dataset: butadiene-c4-extractive-distillation
-    conditions: {technology: "extractive distillation of crude C4, solvent not stated", region: Western Europe, basis: conceptual inventory}
+    dataset: 1-3-butadiene-by-extractive-distillation-of-a-crude-c4-cut-with-aqueous-nmp-100-kt-a
+    conditions: {technology: "extractive distillation of a naphtha-cracker crude C4 with NMP (8.3 wt% water), recycle-gas compressor, lean-solvent heat recovery", basis: "concept flowsheet, 100 kt/a"}
+    constants:
+      bd-in-crude:
+        value: 0.393
+        unit: kg/kg
+        provenance: sourced
+        source: "US EPA (1996) EPA-454/R-96-008, Table 4-3: 1,3-butadiene in the typical naphtha-cracker C4 cut, the composition of feed:CC4 (process/flowsheet.yaml S1)"
     kpis:
       bd-specific-electricity:
-        expression: feed:electricity / product:butadiene
-        per: product:butadiene
+        expression: feed:POWER / product:BDP
+        per: product:BDP
         reference: neelis-2007-bd-electricity
-        out_of_range_reason: "The dataset takes the IEA's estimated Western European average (0.7 GJ/t, Saygin et al. 2009, Table 13), a later estimate from another data source (Schyns 2006) than Neelis et al.'s 0.90 GJ/t for 2000; 22 % lower, within the 10 to 30 % uncertainty Neelis et al. state."
+        out_of_range_reason: "76 kWh/t, 69 % below Neelis et al.'s 250 kWh/t for Western Europe in 2000: the flowsheet counts the recycle-gas compressor (at US 9 744 475 B2's specific power) and its own pumps only; the cooling water's pumps and fans sit in the shared cooling-water proxy, and buildings, tracing, the flare and the solvent regeneration are not modelled (butadiene-1 DESIGN.md D-008, D-013). Below the IEA best practice (139 kWh/t) as well."
       bd-specific-steam:
-        expression: feed:steam / product:butadiene
-        per: product:butadiene
+        expression: ( feed:LPS + feed:MPS ) / product:BDP
+        per: product:BDP
         reference: neelis-2007-bd-steam
-        out_of_range_reason: "The dataset takes the IEA's estimated Western European average (7.3 GJ/t, Saygin et al. 2009, Table 13), from another data source than Neelis et al.'s 6.43 GJ/t for 2000; 14 % higher, within the 10 to 30 % uncertainty Neelis et al. state."
+        out_of_range_reason: "1150 kWh/t (4.14 GJ/t), 36 % below Neelis et al.'s 6.43 GJ/t and below the IEA best practice (6.7 GJ/t): the degasser's steam is scaled per kg of solvent from one patent's conventional design (US 9 744 475 B2) at an ASSUMED 10 kg of solvent per kg of feed, the rectifier reboiler, the butadiene column reboiler and the feed vaporiser run on the lean solvent's heat, and the regeneration, tracing and losses are not modelled; steam scales nearly with the solvent ratio (butadiene-1 DESIGN.md D-005, D-008, D-013)."
+      bd-recovery:
+        expression: product:BDP / ( feed:CC4 * const:bd-in-crude )
+        per: product:BDP
+        reference: basf-bd-extraction-yield
+        out_of_range_reason: "0.961 (0.960 on the butadiene in the product alone), below BASF's above 98 % and US 7 994 378 B2's conventional 97 %: EPA's typical cut holds 0.65 wt% propyne, four times BASF's example feed, and the propyne column overhead carries 65 kg of butadiene per 35 kg of propyne (US 7 994 378 B2's off-gas), 3.1 % of the butadiene; the raffinate (0.3 wt%, the patent's upper bound), the acetylene off-gas and the final bottoms take 0.9 % more (butadiene-1 DESIGN.md D-007, D-013)."
