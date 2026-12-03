@@ -155,9 +155,12 @@ CO2-eq. This closes the Tier 1 dataset's known gap ("refrigerant losses are not 
 
 `cheme assess lca --write` derives `lca/dataset.yaml` from the flowsheet and `lca/lca.yaml`. To
 keep every consumer link unchanged:
-- **Same product key, unit and basis:** `product:cold`, kWh, functional unit 1000 kWh; the
-  dataset is per hour of operation of the 1000 kW design, so its reference amount is the same
-  1000 kWh. The registry slug `chilled-water` and the carrier (cold, 6 degC) are kept.
+- **Same product key, unit and functional unit:** `product:cold`, kWh, functional unit 1000 kWh
+  (`lca/lca.yaml`). The dataset's `basis` changed: the generated dataset is per "1 h of operation"
+  (core's fixed basis), not per "1000 kWh of cold delivered" as the Tier 1 dataset; one hour of the
+  1000 kW design delivers exactly 1000 kWh, so its reference amount is unchanged, and the build
+  normalises per kWh either way. The registry slug `chilled-water` and the carrier (cold, 6 degC)
+  are kept.
 - **Same dataset id and uuid:** the flowsheet's title ("Chiller: chilled water 6C") makes the id
   `chiller-chilled-water-6c` (core derives the dataset id from the title), and `lca.yaml` keeps
   the uuid `e4c7c18b-...`; the Atlas activity code `utility-chiller:chiller-chilled-water-6c:product:cold`
@@ -169,8 +172,9 @@ keep every consumer link unchanged:
 
 Per 1000 kWh of cold (Tier 1 -> Tier 2): electricity 276.2 -> 203.8 kWh (compressor 186.4, pump
 17.3); heat to cooling water 1276.2 -> 1203.8 kWh; R-134a make-up 0 -> 1.727 g and HFC-134a to air
-0 -> 1.727 g; compressor oil 1.25 g (consumable, `lube-oil`, used oil to re-refining, burden-free
-under cut-off).
+0 -> 1.727 g; compressor oil 1.25 g (consumable, `lube-oil`: about 20 kg of oil in the compressor
+and its separator, half of it replaced a year at service, 10 kg/a over the 8000 MWh of cold a
+year, all ASSUMED; used oil to re-refining, burden-free under cut-off).
 
 Links in the Atlas build: electricity to the shared grid entry; heat rejected to
 `utility-cooling-tower` (registry `cooling-water`); the R-134a make-up to the new shared entry
@@ -180,9 +184,11 @@ licensed background yet); HFC-134a to air by the new biosphere identity `R134A` 
 water a year, ASSUMED), infrastructure. In the plant's own assessment the inputs are gaps and the
 HFC-134a has no factor in core's packaged method (L-5).
 
-**Consumers.** No library plant links this dataset today: 31 exchanges of 29 plants output heat to
-`chilled-water` (`product:CHW`, `product:BRINE`, ...), but the shared mappings have no treatment
-entry for chilled water, so they are reported gaps, and several of them are brines below 6 degC
+**Consumers.** No library plant links this dataset today: 32 exchanges of 30 plants name
+`chilled-water` for an output of heat (`product:CHW`, `product:BRINE`, ...). chlor-alkali-1's
+`product:CHW` is mapped free (its chiller's power is in its auxiliary power); the other 31, of 29
+plants, are reported gaps because the shared mappings have no treatment entry for chilled water,
+and several of them are brines below 6 degC
 that this level would refuse. Linking them needs a shared decision (a treatment entry for
 `chilled-water` and colder levels), not this entry.
 

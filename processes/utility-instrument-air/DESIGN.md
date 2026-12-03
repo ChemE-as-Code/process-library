@@ -112,9 +112,11 @@ scripts/balance.py (V101: all gases, 36.50 % of the water to the air; D101: 85 %
 ## D-008 Preliminary gate-to-gate LCI and the link to the Tier 1 dataset (2026-12-03)
 
 `cheme assess lca --write` derives `lca/dataset.yaml` from the flowsheet and `lca/lca.yaml`.
-- **Same product key, unit and basis:** `product:instrument-air`, kg, functional unit 1 kg; the
-  generated dataset is per hour of operation (1292.36 kg of product), so the amounts per kg are
-  the dataset's amounts over that. Registry slug `instrument-air` and the state (gas, 8 bar(a),
+- **Same product key, unit and functional unit:** `product:instrument-air`, kg, functional unit
+  1 kg (`lca/lca.yaml`). The dataset's `basis` changed: the generated dataset is per "1 h of
+  operation" (core's fixed basis, 1292.36 kg of product), not per "1 kg of dry instrument air" as
+  the Tier 1 dataset; the build normalises per kg, so the amounts per kg are the dataset's amounts
+  over 1292.36. Registry slug `instrument-air` and the state (gas, 8 bar(a),
   30 degC) are kept.
 - **Same dataset id and uuid:** the flowsheet's title ("Instrument air, 8bara, dried") makes the
   id `instrument-air-8bara-dried`, and `lca.yaml` keeps the uuid `3be6516b-...`; the Atlas

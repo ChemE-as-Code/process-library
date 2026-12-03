@@ -31,7 +31,7 @@ afterfilter; 1000 Nm3/h.
 - `lca/lca.yaml` -> `lca/dataset.yaml` (`cheme assess lca --write`): the preliminary
   gate-to-gate LCI. It keeps the Tier 1 dataset's id (`instrument-air-8bara-dried`), uuid,
   product key (`product:instrument-air`), unit (kg) and functional unit (1 kg), so the Atlas
-  activity code is unchanged. The hand-written Tier 1 dataset is removed.
+  activity code is unchanged; the dataset's basis is now core's "1 h of operation". The hand-written Tier 1 dataset is removed.
 - `DESIGN.md`: the decisions (oil-free compressor, heatless dryer), the sources and the core limits.
 
 ## Linking

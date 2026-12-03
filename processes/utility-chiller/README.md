@@ -31,8 +31,9 @@ cooling water at 25/35 degC (`utility-cooling-tower`), 1000 kW of cold.
   (250 kg charge, 5 %/a leakage, 0.5 % at installation and 10 % at end of life over 20 a).
 - `lca/lca.yaml` -> `lca/dataset.yaml` (`cheme assess lca --write`): the preliminary
   gate-to-gate LCI. It keeps the Tier 1 dataset's id (`chiller-chilled-water-6c`), uuid, product
-  key (`product:cold`), unit (kWh) and 1000 kWh basis (one hour of the 1000 kW design), so the Atlas
-  activity code is unchanged. The hand-written Tier 1 dataset is removed.
+  key (`product:cold`), unit (kWh) and 1000 kWh functional unit, so the Atlas activity code is
+  unchanged; the dataset's basis is now core's "1 h of operation" (one hour of the 1000 kW design
+  is 1000 kWh). The hand-written Tier 1 dataset is removed.
 - `DESIGN.md`: the decisions (refrigerant choice, water-cooled condenser, efficiency, losses), the
   sources and the core limits.
 
@@ -45,9 +46,9 @@ the condenser heat `utility-cooling-tower`, the R-134a make-up the shared entry
 `1-1-1-2-tetrafluoroethane` (refrigerant R134a), the oil the shared `lube-oil`, and the HFC-134a
 lost is an emission to air (biosphere identity `R134A`).
 
-No library plant links it today: the plants that cool on chilled water or brine report it as an
-output of heat to `chilled-water`, which has no treatment entry in the shared mappings, so those
-are gaps (DESIGN.md D-008).
+No library plant links it today: 32 exchanges of 30 plants name `chilled-water` for an output of
+heat; chlor-alkali-1's is mapped free, the other 31 are gaps because `chilled-water` has no
+treatment entry in the shared mappings (DESIGN.md D-008).
 
 ## Operating range
 
