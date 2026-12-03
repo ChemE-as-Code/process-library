@@ -1,0 +1,119 @@
+# Goal and scope of the phosphoric-acid-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
+# kg of merchant-grade acid (54 % P2O5), from the flowsheet's design case. The backgrounds are left
+# unmapped (`missing:` with the activity each should connect to), except where lca/mappings.yaml
+# links a library producer or a shared entry: a gap, never zero, and no values from licensed
+# databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of merchant-grade wet-process phosphoric acid
+  (54 % P2O5) made from phosphate rock and sulfuric acid by the dihydrate process, at the concept
+  stage: which raw materials, utilities, co-products, wastes and emissions the plant exchanges per
+  kg of acid, as the foreground for a later cradle-to-gate study of phosphate fertilisers and
+  phosphate salts.
+functional_unit: {product: MGA, amount: 1, unit: kg, source: "1 kg of merchant-grade acid, stream S33: 54.0 % P2O5 (74.56 wt% H3PO4, 3.9 % H2SO4, 1.3 % H2SiF6, water), at the plant gate to storage (D-002, D-011); 1.852 kg per kg P2O5"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as other entries do.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous wet dihydrate plant, 1000 t/d P2O5: model Moroccan rock (33.4 % P2O5) ground in a ball mill and attacked with 98.5 % sulfuric acid and return acid at 75 C, 28 % P2O5 liquor, vacuum flash cooling, tilting-pan or belt vacuum filtration with two counter-current washes, phosphogypsum to a lined stack with a closed water loop, single-effect forced-circulation vacuum evaporation on LP steam to 54 % P2O5, fluorine recovered from the evaporator vapour as 20 % fluosilicic acid, the reactor off-gas scrubbed with water (LVIC-AAF BREF 2007 chapter 5; EFMA BAT booklet 4, 2000)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: none
+  source: >-
+    D-011: all burdens to the merchant acid. The fluosilicic acid (46.6 kg H2SiF6 per t P2O5, as
+    a 20 % solution) leaves burden-free under the cut-off as a by-product others may use (BREF
+    5.4.7: aluminium fluoride, fluorosilicates, HF), the library's treatment of the same
+    by-product in hydrogen-fluoride-1 (its D-011).
+  deviation: >-
+    The library hierarchy would allocate a sold co-product by the WBCSD rule (docs/system-model.md
+    section 2): no prices are sourced, and a mass allocation on the solution as sold (233 kg per t
+    P2O5, mostly water) would move about 11 % of the burden to it, which no source supports; on the
+    contained H2SiF6 it would be about 2.5 %. All burden to the acid is the conservative bound for
+    the acid.
+flows:
+  # raw materials
+  - key: feed:ROCK
+    missing: "not mapped yet (D-011): no library producer and no shared entry for phosphate rock. Connect to: phosphate rock, beneficiated, sedimentary (about 33 % P2O5), from mining and flotation, dried, with sea transport to an EU port, per kg as delivered"
+    source: "flowsheet stream S1, set by the design specification rate (D-002, D-003)"
+  - key: feed:ACID
+    missing: "linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt%"
+    source: "flowsheet stream S3, set by the design specification for 2.0 wt% free acid in the filter acid (D-004)"
+  - key: feed:WW
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water"
+    source: "flowsheet stream S20, set by the design specification for 28 % P2O5 filter acid (D-004)"
+  - key: feed:SW
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water (recycled pond water in a closed-loop plant, counted as fresh, conservatively)"
+    source: "flowsheet stream S22, 0.02 kg per kg rock (D-007, ASSUMED)"
+  - key: feed:FW
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water"
+    source: "flowsheet stream S37, set by the design specification for 20 wt% fluosilicic acid (D-007)"
+  # utilities
+  - key: feed:POWER
+    missing: "not mapped yet in this folder (D-011; the Atlas build links it through the shared lci/mappings.yaml electricity entry): electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (ball mill) and P2 (the rest), 180 kWh per t P2O5 (EFMA booklet 4, 4.1), D-008"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml), per kWh of condensing heat"
+    source: "flowsheet energy stream Q2, the evaporator heater, 1.84 t of 300 kPa(a) steam per t P2O5 (scripts/balance.py, D-008)"
+  - key: product:CW
+    missing: "heat rejected to a recirculating cooling-water system (prefer_atlas: processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (flash cooler condenser), Q3 (evaporator condenser) and Q4 (product cooler), D-008"
+  # co-products, wastes and emissions
+  - key: product:FSA
+    free: true
+    source: "flowsheet stream S38, 20 wt% fluosilicic acid, a by-product that leaves burden-free under the cut-off (BREF 5.4.7; allocation above, D-011)"
+  - key: product:PG
+    treatment: {kind: waste, route: "phosphogypsum cake (25 % moisture) to a lined stack on land with seepage collection and a closed water loop, the EU practice (BREF 5.4.13; EFMA booklet 4, 2.5.2 and 8.1.3); its run-off needs treatment for years after closure"}
+    missing: "not mapped yet (D-010): no shared entry for a phosphogypsum stack, and an inert landfill would be a guess (the gypsum is acidic and carries P2O5, fluoride, Cd and radionuclides). Connect to: phosphogypsum stack disposal, per kg wet cake, with liner, run-off and leachate treatment and the stack's long-term emissions"
+    source: "flowsheet stream S21 (D-004, D-010)"
+  - key: product:POND
+    treatment: {kind: waste, route: "condensates of the barometric condensers and the off-gas scrubber liquor (with 12.4 % of the rock's fluorine) to the stack's pond water, recycled to the plant in a closed loop; the surplus evaporates from the ponds (EFMA booklet 4, 4.3.2, 8.1.2)"}
+    missing: "not mapped yet (D-010): part of the stack and pond system (product:PG); no shared entry. Connect to: the same phosphogypsum stack and pond water system, per kg"
+    source: "flowsheet streams S24, S25 and S40 (D-007, D-010)"
+  - key: product:STACK
+    emission: true
+    source: "flowsheet stream S23: the reactor off-gas after the water scrubber (D-007)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "CO2 of the rock's carbonate released on acidulation (A2), 140 kg per t P2O5, in the scrubbed off-gas S23; geogenic, counted as fossil (IPCC 2006 Vol. 3, 2.1, SRC-5), D-011"
+  - key: emission:HF
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "fluoride of the scrubbed off-gas S23, 40 g F per t P2O5 as HF, EFMA's achievable level for new plants (booklet 4, 8.1.1), D-007"
+  # The off-gas S23 shares the process template (materials.yaml), so every other component is
+  # listed with 0 kg: none of them leaves to air in the model (D-007, D-011).
+  - {key: emission:SIF4, missing: "not a flow: 0 kg in S23 (the off-gas fluorine is written as HF, D-006)", source: "flowsheet stream S23"}
+  - {key: emission:H2O, missing: "not a flow: 0 kg in S23 (the water vapour of the off-gas is left out, D-007)", source: "flowsheet stream S23"}
+  - {key: emission:FAP, missing: "not a flow: 0 kg in S23 (process template); rock dust is a cut-off below", source: "flowsheet stream S23"}
+  - {key: emission:CAF2, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:CACO3, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:SIO2, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:GANG, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:GYP, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:DCPD, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:H3PO4, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:H2SO4, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+  - {key: emission:H2SIF6, missing: "not a flow: 0 kg in S23 (process template)", source: "flowsheet stream S23"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+cutoff:
+  - {id: rock-dust, title: "Phosphate rock dust from unloading, handling and grinding", direction: output, unit: kg, per_year: 50000, cas: 1306-05-4, reason: "not modelled: no dust filter in the flowsheet; ASSUMED order of magnitude 150 g per t P2O5 (EFMA booklet 4, 8.2.1 gives 150 mg/Nm3 for existing and 50 mg/Nm3 for new plants, without a gas volume) x 333 kt/a P2O5 (L-2)", source: "D-011"}
+  - {id: stack-fluoride, title: "Fluoride to air from the gypsum stack and the cooling ponds", direction: output, unit: kg, per_year: 0, cas: 7664-39-3, reason: "not estimated: site-specific and not established experimentally (AP-42 Table 8.9-1, notes d and e); EFMA booklet 4 (8.1.1) finds no detectable effect from stacks normally", source: "D-011"}
+  - {id: rock-trace-elements, title: "Cadmium, other heavy metals and radionuclides of the rock (to the acid, the gypsum and the pond water)", direction: output, unit: kg, per_year: 0, reason: "not in the model rock; Khouribga carries about 15 ppm Cd and 185 ppm U3O8 (BREF Table 5.3); they divide between the product acid and the phosphogypsum by rock and process (EFMA booklet 4, 4.3.3), not modelled (L-2)", source: "D-010, D-011"}
+dataset:
+  version: 1.0.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU coastal fertiliser site with a sulfuric acid plant and land for a phosphogypsum stack, not chosen (GLO); one design case; rock modelled on the Moroccan (Khouribga) analysis, the EU's main supply"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #612, unreviewed"
