@@ -111,10 +111,11 @@ datasets:
     kpis:
       btx-extraction-total-energy:
         # MP steam (extraction, clay treater heater, B/T/X reboilers) and pump power; the
-        # reformate splitter's fired heat (feed:FUEL, 310 kWh/t) is outside the BREF's BB2
+        # reformate splitter's fired heat (feed:FUEL, 394 kWh/t since #648) is outside the BREF's BB2;
+        # on catalytic-reforming-1's reformate (#648) the expression gives 685 kWh/t (665 on the DOE slate)
         expression: (feed:POWER + feed:MPS) / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-energy
       btx-extraction-electricity:
         expression: feed:POWER / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-electricity
-        out_of_range_reason: "The flowsheet counts the pumps only (3.6 kWh/t); air coolers, vacuum pumps, instrument air and the reboiler furnace's fans are an lca.yaml cut-off of about 400 kW (6.7 kWh/t, ASSUMED), which would bring it to about 10 kWh/t, still just below the BREF's 11 to 72 (btx-1 D-007, D-010)."
+        out_of_range_reason: "The flowsheet counts the pumps only (4.0 kWh/t on catalytic-reforming-1's reformate, #648); air coolers, vacuum pumps, instrument air and the reboiler furnace's fans are an lca.yaml cut-off of about 400 kW (8.5 kWh/t, ASSUMED), which would bring it to about 12.5 kWh/t, at the low end of the BREF's 11 to 72 (btx-1 D-007, D-010)."

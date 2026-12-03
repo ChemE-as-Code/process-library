@@ -85,13 +85,12 @@ components:
     ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [3.29621, 0.00115759, -2.3324e-06, 2.10906e-09, -5.98313e-13], temperature_range: [298.15, 1500], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1500 K (max deviation 0.50%), as the library's other hydrogen entries"}
 templates:
   - {id: metal, title: Potassium, components: [K]}
-  - {id: alcohol, title: "tert-Butanol, the make-up's water and what the recycle carries", components: [TBA, H2O]}
+  - {id: alcohol, title: "tert-Butanol with the make-up's trace of water", components: [TBA, H2O]}
   - {id: water, title: Water, components: [H2O]}
   # R101 and the still write every component of their charge into their outlets, the
   # non-volatile ones at 0: the process template carries them all.
   - {id: process, title: "Reaction mass, solution, residue and product", components: [K, TBA, KOTBU, KOH, H2O, H2]}
   - {id: offgas, title: "Hydrogen with tert-butanol vapour", components: [H2, TBA, H2O]}
-  - {id: regen, title: "Molecular sieve regeneration condensate", components: [H2O, TBA]}
 # No benchmarked property package covers the alkoxide solution (cheme process props
 # --coverage): the liquid data above are the semi-batch's and the still's; the duties of R101,
 # its vent condenser and the still are the models' (core ADRs 0059, 0061, 0062), the dryer's

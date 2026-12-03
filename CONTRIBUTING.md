@@ -126,7 +126,12 @@ a cross-check instead): the checker reports it as `duplicate`, which fails the j
   ([ADR 0034](docs/adr/0034-design-case-lci-datasets.md)).
 - **Overrides for this process's exchanges** go in its own `lca/mappings.yaml`, not in the shared
   file: `use` an existing technosphere entry, a `chemical` slug, a `dataset` (an Atlas producer),
-  `atlas: false`, a `properties_reason`.
+  `atlas: false`, a `properties_reason`. A `dataset` links kg for kg; when the exchange counts one
+  component of the producer's product (pure CaO of a commercial quicklime), add `content:
+  {component, fraction}` with the component's key and mass fraction in the product's stated
+  composition: the build checks both and links 1/fraction kg of the product per kg counted
+  ([ADR 0043](docs/adr/0043-a-dataset-link-may-count-a-component.md)). Never hand-scale a link
+  by another route.
 - **Shared vocabulary** gets its own PR in `lci/mappings.yaml`: a new technosphere entry,
   biosphere identity, proxy or pass-through decision.
 - **Gaps.** An exchange without a mapping is a gap, in a public process too: the strict build

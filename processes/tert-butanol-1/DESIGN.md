@@ -25,7 +25,7 @@ in this work.
 | SRC-2 | US 4 180 688 A, Nippon Oil Co. (1979): Method for continuously producing tert-butyl alcohol, https://patents.google.com/patent/US4180688A/en | Examples 3, 4, 6, 7: 15 m3 shell-and-tube reactors of sulfonated styrene-divinylbenzene resin, 85 to 91 degC, 20 kg/cm2 G, a butadiene-free steam-cracker C4 with 46.4 wt% isobutylene and water in two liquid phases, no solvent; conversion about 61 % (Ex. 3) and 67 % (Ex. 6) in one reactor; per two reactors in series 2.48 t/h tert-butanol with 17.05 kg/h dimer and 49 kg/h sec-butanol (Ex. 4), 1.90 t/h with 11.4 and 25.4 kg/h (Ex. 7) | read (Google Patents, via a fetch summary, 2026-12-02; the Tier 0 entry read Examples 1 to 7) | D-001, D-004 (upper bound only) |
 | SRC-3 | US 4 307 257 A, Sumitomo Chemical (1981): Process for production of tertiary butyl alcohol | Examples 1 to 4, Table 2: selectivity 97.3 to 99.8 % at 70 degC with a homogeneous TBA/water/C4 feed | read by the Tier 0 entry (2026-11-05), not re-read; benchmark only | benchmarks |
 | SRC-4 | Falcke, H. et al. (2017) LVOC BREF, EUR 28882 EN, doi 10.2760/77304, section 2.1.2.1.8 | the three routes to tert-butanol (direct hydration, sulfuric acid, PO/TBA co-product); no figures | read by the Tier 0 entry, not re-read | D-001 |
-| SRC-5 | processes/butadiene-1, isobutene-1, mtbe-1, propylene-oxide-1, potassium-tert-butoxide-1 (this library) | butadiene-1's raffinate-1 co-product (mass allocation, a crude C4 of about 29 wt% isobutene); isobutene-1 makes high-purity isobutene by cracking MTBE; mtbe-1's subdivision of the raffinate; propylene-oxide-1 is the HPPO route since #604, before that chlorohydrin (neither makes TBA); potassium-tert-butoxide-1 takes tert-butanol of the azeotrope grade (11.76 wt% water, which it records from US 5 053 560 A, not read here) and dries it | library, internal | D-001, D-003, D-007, D-010 |
+| SRC-5 | processes/butadiene-1, isobutene-1, mtbe-1, propylene-oxide-1, potassium-tert-butoxide-1 (this library) | butadiene-1's raffinate-1 co-product (mass allocation, a crude C4 of about 29 wt% isobutene); isobutene-1 makes high-purity isobutene by cracking MTBE; mtbe-1's subdivision of the raffinate; propylene-oxide-1 is the HPPO route since #604, before that chlorohydrin (neither makes TBA); potassium-tert-butoxide-1 took tert-butanol of the azeotrope grade (11.76 wt% water, which it records from US 5 053 560 A, not read here) and dried it, until 2026-12-03; since then it buys this product as delivered (its D-018, issue #587) | library, internal | D-001, D-003, D-007, D-010 |
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid heat capacities (HeatCapacityLiquid: ZABRANSKY_SPLINE_C for tert-butanol, HEOS_FIT for water, isobutene and 1-butene; at 320 K 238.8, 75.3, 140.9 and 136.7 kJ/(kmol K)); heats of vaporization (EnthalpyVaporization: DIPPR_PERRY_8E for tert-butanol, 46.88 kJ/mol at 298.15 K; HEOS_FIT for the others); vapour pressures (VaporPressure); liquid densities (VolumeLiquid: 1-butene 571, water 993, tert-butanol 767 kg/m3 at 313 K); tert-butanol's melting point 298.35 K (chemicals Tm); modified UNIFAC (Dortmund) groups and the DOUFIP2016 interaction parameters for the bubble points and the tert-butanol/water binary (its azeotrope at about 12.5 wt% water at 101 kPa against the 11.76 wt% of SRC-5's source: an estimate) | open-source packages queried 2026-12-02; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, CRC, NIST WebBook, Yaws, the TRC tables, Zabransky et al., the HEOS correlations, Perry's Chemical Engineers' Handbook 8th ed. drawing on DIPPR 801, the Dortmund UNIFAC parameter tables) were not read here | materials, reactions, scripts/balance.py, D-006 to D-008 |
 | SRC-7 | Ullmann's Encyclopedia, Butanols; Velo, Puigjaner and Recasens (1988) and other kinetic and equilibrium papers on the liquid-phase hydration | - | not read (licensed or not found open); named in #155 | route lead only |
 
@@ -68,10 +68,11 @@ it meets a given grade is open. The product leaves C-201's bottoms at 363 K and 
 313 K into heated, insulated storage: tert-butanol melts at 298.35 K (SRC-6), so the product
 cooler runs on tempered water (D-009) and the tank and lines are kept above the melting point.
 
-The azeotrope grade with water (about 12 wt% water) that `potassium-tert-butoxide-1` takes
+The azeotrope grade with water (about 12 wt% water) that `potassium-tert-butoxide-1` took
 (SRC-5) is not a second product: the plant could sell part of C-201's distillate as such, but
-then the LCI would need an allocation between two grades. Its consumer links this dry product
-on the alcohol contained, an upper bound for it (D-010).
+then the LCI would need an allocation between two grades. Since 2026-12-03 that consumer buys
+this dry product as delivered, kg for kg, and dries nothing itself (its D-018, issue #587;
+D-010).
 
 ## D-003 Feeds and the raffinate's three parts (2026-12-02)
 
@@ -288,18 +289,20 @@ What changed against the Tier 0 dataset (per kg of tert-butanol):
 | product | tert-butanol contained | dry tert-butanol, 99.96 wt% | C-201 dries it (D-007) |
 
 Kept from the Tier 0 entry: the route, the id and slug, its sources (SRC-2 to SRC-4), the link
-from potassium-tert-butoxide-1 (now to `lca/dataset.yaml`, product `product:TBAP`, kg for kg
-on the alcohol contained).
+from potassium-tert-butoxide-1 (now to `lca/dataset.yaml`, product `product:TBAP`, kg for kg;
+on the alcohol contained until 2026-12-03, since then of this product as delivered).
 
-That consumer dries its azeotrope grade itself, so the drying is counted twice there, an upper
-bound also recorded in its D-012. The size: C-101's crude (2.9 wt% water) is already drier than
+Until 2026-12-03 that consumer dried its azeotrope grade itself, so the drying was counted twice
+there, an upper bound also recorded in its D-012. The size: C-101's crude (2.9 wt% water) is already drier than
 the azeotrope grade (11.76 wt%), so the whole of C-201 is drying the azeotrope grade would not
 need: its reboiler, 0.506 kWh of LP steam per kg of tert-butanol, is 0.37 kWh per kg of
 potassium tert-butoxide at its 0.734 kg/kg, with about 0.42 kWh to cooling water (C-201's
 condenser). Its own sieve unit adds 0.22 kWh of steam and 0.15 kWh of electricity per kg. The
-0.37 kWh is about 24 % on top of the consumer's own steam (1.55 kWh/kg). Issue #587 proposes
+0.37 kWh is about 24 % on top of the consumer's own steam (1.55 kWh/kg). Issue #587 proposed
 either an azeotrope-grade product here or a dry feed there, dropping its sieve unit and water
-feed.
+feed. Resolved 2026-12-03 by the second (potassium-tert-butoxide-1 D-018): the consumer buys
+this dry product as delivered, its sieve unit and water feed are gone, and the drying is counted
+once, here in C-201; nothing in this entry changes.
 
 ## Method and dependency table
 

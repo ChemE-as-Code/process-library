@@ -28,8 +28,8 @@ the part of the document).
 | SRC-6 | US6150569A, Huels AG (C. H. Hamann, J. Helling, P. Schmittinger), priority 1998, granted 2000: Process for preparing alkali metal alkoxides, in particular potassium tert-butoxide, by microheterogeneous catalysis, https://patents.google.com/patent/US6150569 | potassium amalgam with tert-butanol over Mo2C or WC at reflux; prior art: higher alcohols react with the alkali metals above the metal's melting point, and KOtBu only in an unsatisfactory space-time yield even in an autoclave at 140 C and 7 bar; examples give 7-14 % solutions with 1.4-1.6 % KOH | read; patent, facts only | D-001 |
 | SRC-7 | Wikipedia, Potassium tert-butoxide, https://en.wikipedia.org/wiki/Potassium_tert-butoxide | made from dry tert-butanol and potassium metal, the solid by evaporating the solution and heating it, purified by sublimation; molar mass 112.213; melting point 256 C (529 K); sublimes at 220 C at 1 mmHg and 140 C at 0.01 hPa; the solvate [tBuOK.tBuOH] and the tetramer; H228, H252 (self-heating in large quantities), H314 | read; CC BY-SA, facts only | D-001, D-008, D-011 |
 | SRC-8 | Wikipedia, Potassium, https://en.wikipedia.org/wiki/Potassium; Wikipedia, Hydrogen safety, https://en.wikipedia.org/wiki/Hydrogen_safety | potassium: melting point 336.7 K, liquid density 0.828 g/cm3 at it, reacts vigorously with water and the heat ignites the hydrogen, handled air-free, made by reducing KCl with sodium (dominant since the 1950s) or by electrolysis of KOH; hydrogen: flammable at 4-75 vol% at atmospheric pressure, detonable at 18.3-59 vol% in air, minimum ignition energy 0.02 mJ | read; CC BY-SA, facts only | D-004, D-011, D-012 |
-| SRC-9 | Property data of core's environment and the NIST WebBook: the NIST Chemistry WebBook, SRD 69 (https://webbook.nist.gov; tert-butanol C75650: Antoine constants of Brown, Fock et al. 1969 and Beynon and McKetta 1963, heats of vaporization 39.07 kJ/mol at 355.5 K (Majer and Svoboda), 40.0 at 349 K, 37.2 at 368 K, normal boiling point 355.5 K, fusion 298.3 K; water C7732185 Antoine constants of Stull 1947); the `chemicals` 1.5.2 and `thermo` 0.6.1 packages (MIT, the versions core pins): CRC Handbook tables as packaged in `chemicals` (KOH's formation enthalpy -424.6 kJ/mol, solid heat capacity 68.9 and density 2.044 g/cm3; potassium's solid heat capacity 29.6, its heat of fusion 2.27 kJ/mol and melting point 336.65 K; tert-butanol's -359.2 and water's -285.8 kJ/mol as liquids, their heat capacities 218.6 and 75.3; the printed handbook not read), the NIST WebBook values packaged there (NaOCH3 -374.4 kJ/mol), thermo's ZABRANSKY_SPLINE_C (tert-butanol's liquid heat capacity 229.1, 246.4, 257.0, 265.5 kJ/(kmol K) at 308, 331, 348, 365 K: Zabransky et al.'s evaluated data), TRCIG (tert-butanol's ideal-gas heat capacity 129.9-151.5 kJ/(kmol K) at 353-433 K), WEBBOOK_SHOMATE (molten potassium 32.03 kJ/(kmol K)), CRC_INORG_L (molten potassium 824 kg/m3 at 353 K), and DIPPR_PERRY_8E for tert-butanol's liquid molar volume (0.1023 m3/kmol at 348 K), whose coefficients thermo takes from Perry's Chemical Engineers' Handbook, 8th ed., drawing on DIPPR 801 (not read here; a single fact with this source, not open data, library ADR 0037); CoolProp's IAPWS water (steam saturation 412.0 K at 350 kPa(a) and 453.0 K at 1000 kPa(a), water's heat of vaporization 41.58 kJ/mol at 353 K) | per component in `process/materials.yaml`, `process/reactions.yaml`, the flowsheet's hand duties and `scripts/makeup_drying.py` | NIST WebBook pages read (2026-11-06); open-source packages queried; single values, facts only | materials, D-005, D-007, D-009 |
-| SRC-10 | processes/tert-butanol-1, asu-1 (this library) | tert-butanol by direct hydration of isobutene; until 2026-12 a Tier 0 dataset per kg of tert-butanol contained, the drying past the azeotrope left out, since then a Tier 2 concept flowsheet whose product is dry tert-butanol (99.96 wt%, its DESIGN.md D-002, D-010); gaseous nitrogen | library, internal | D-004, D-012 |
+| SRC-9 | Property data of core's environment and the NIST WebBook: the NIST Chemistry WebBook, SRD 69 (https://webbook.nist.gov; tert-butanol C75650: Antoine constants of Brown, Fock et al. 1969 and Beynon and McKetta 1963, heats of vaporization 39.07 kJ/mol at 355.5 K (Majer and Svoboda), 40.0 at 349 K, 37.2 at 368 K, normal boiling point 355.5 K, fusion 298.3 K; water C7732185 Antoine constants of Stull 1947); the `chemicals` 1.5.2 and `thermo` 0.6.1 packages (MIT, the versions core pins): CRC Handbook tables as packaged in `chemicals` (KOH's formation enthalpy -424.6 kJ/mol, solid heat capacity 68.9 and density 2.044 g/cm3; potassium's solid heat capacity 29.6, its heat of fusion 2.27 kJ/mol and melting point 336.65 K; tert-butanol's -359.2 and water's -285.8 kJ/mol as liquids, their heat capacities 218.6 and 75.3; the printed handbook not read), the NIST WebBook values packaged there (NaOCH3 -374.4 kJ/mol), thermo's ZABRANSKY_SPLINE_C (tert-butanol's liquid heat capacity 229.1, 246.4, 257.0, 265.5 kJ/(kmol K) at 308, 331, 348, 365 K: Zabransky et al.'s evaluated data), TRCIG (tert-butanol's ideal-gas heat capacity 129.9-151.5 kJ/(kmol K) at 353-433 K), WEBBOOK_SHOMATE (molten potassium 32.03 kJ/(kmol K)), CRC_INORG_L (molten potassium 824 kg/m3 at 353 K), and DIPPR_PERRY_8E for tert-butanol's liquid molar volume (0.1023 m3/kmol at 348 K), whose coefficients thermo takes from Perry's Chemical Engineers' Handbook, 8th ed., drawing on DIPPR 801 (not read here; a single fact with this source, not open data, library ADR 0037); CoolProp's IAPWS water (steam saturation 412.0 K at 350 kPa(a) and 453.0 K at 1000 kPa(a), water's heat of vaporization 41.58 kJ/mol at 353 K) | per component in `process/materials.yaml`, `process/reactions.yaml`, the flowsheet's hand duties (and, until D-018, the sieve unit's balance script) | NIST WebBook pages read (2026-11-06); open-source packages queried; single values, facts only | materials, D-005, D-007, D-009 |
+| SRC-10 | processes/tert-butanol-1, asu-1 (this library) | tert-butanol by direct hydration of isobutene; until 2026-12 a Tier 0 dataset per kg of tert-butanol contained, the drying past the azeotrope left out, since then a Tier 2 concept flowsheet whose product is dry tert-butanol (99.96 wt%, 0.04 wt% water: its stream S12, its DESIGN.md D-002, D-007, D-010); gaseous nitrogen | library, internal | D-004, D-012, D-018 |
 | SRC-11 | Stoessel, F. (2008) Thermal Safety of Chemical Processes, Wiley-VCH, doi:10.1002/9783527621606 | accumulation, MTSR and the criticality classes of a semi-batch (method, implemented in core ADRs 0050, 0058) | method reference, no data taken | D-011 |
 | SRC-12 | Ullmann's Encyclopedia of Industrial Chemistry, Alkoxides (and Potassium) | - | not read (licensed) | nothing taken |
 | SRC-13 | Wikipedia, Potassium, https://en.wikipedia.org/wiki/Potassium (read again 2026-11-19); Wikipedia, tert-Butyl alcohol, https://en.wikipedia.org/wiki/Tert-Butyl_alcohol | Potassium, Properties: unreactive toward nitrogen and saturated hydrocarbons such as mineral oil or kerosene; air-free techniques for handling it; tert-butyl alcohol, infobox: melting point 298 to 299 K, boiling point 355 to 356 K, flash point 11 C (284 K), autoignition temperature 480 C, explosive limits 2.4-8.0 % | read 2026-11-19; CC BY-SA, facts only | D-016, D-017 |
@@ -54,13 +54,12 @@ dedicated train (D-013):
 - DR-101: the solvate paste vacuum-dried at 433 K to the alcohol-free powder, cooled to 313 K and
   discharged under nitrogen;
 - T-201: the stripped and the dried-off alcohol recycled to the next charge, 0.5 % purged;
-- T-101, A-001: the make-up, tert-butanol of the azeotrope grade, dried on a vapour-phase 3A
-  molecular sieve (D-004).
-Boundary feeds: potassium metal, the azeotrope grade's tert-butanol (tert-butanol-1) and its
-water, electricity, LP and MP steam, nitrogen (per batch); returns: the tempered-water loop's
-heat to the site's cooling water (D-009); outputs: the
-dried alkoxide, the vent gas to the flare, the alcohol purge to incineration, the sieve's
-regeneration condensate to wastewater treatment.
+- T-101: the make-up, dry tert-butanol from tert-butanol-1, held at 308 K under nitrogen and
+  charged as delivered (D-004; until 2026-12-03 the azeotrope grade, dried on a molecular sieve
+  A-001, D-018).
+Boundary feeds: potassium metal, dry tert-butanol (tert-butanol-1), electricity, LP and MP steam,
+nitrogen (per batch); returns: the tempered-water loop's heat to the site's cooling water (D-009);
+outputs: the dried alkoxide, the vent gas to the flare, the alcohol purge to incineration.
 Reason: the issue names this route; it is the one the open sources describe (SRC-7, SRC-1 and
 SRC-2 at laboratory scale, SRC-4 as the prior art of its own route), and the one that makes the
 alkoxide free of KOH and water save for what the make-up brings. It is the dosed, gas-evolving,
@@ -81,9 +80,11 @@ Links: tert-butanol from tert-butanol-1 (kg of alcohol contained), nitrogen from
 library process makes potassium metal (or the sodium its thermal route needs).
 
 ## D-002 Capacity, product and operating hours (2026-11-06)
+Amended 2026-12-03 (D-018): with the dry make-up the same potassium makes 1001.4 t/a (nominal 1000
+t/a kept) and the product holds less KOH; the values below are the current ones.
 Decision: 1000 t/a dried potassium tert-butoxide, 7920 h/a (330 days of 24 h), ASSUMED. Modelled
-product: 99.47 wt% KOtBu, 0.23 wt% KOH (the make-up's water), 0.30 wt% tert-butanol (the
-dryer's residual, D-008), 3.5 ppm(wt) of unreacted potassium. **The 99.47 wt% is an upper bound,
+product: 99.61 wt% KOtBu, 0.09 wt% KOH (the make-up's water), 0.30 wt% tert-butanol (the
+dryer's residual, D-008), 3.5 ppm(wt) of unreacted potassium. **The 99.61 wt% is an upper bound,
 not a specification**: the metal's sodium (giving sodium tert-butoxide), moisture and CO2 picked up
 in handling and packing, and any decomposition in the dryer are not modelled, and no open product
 specification was read. The commercial grade's specification is an open input.
@@ -92,19 +93,19 @@ Reason: no open market figure was found; the alkoxide is a fine-chemical base, l
 and does not depend on the scale; the batch size does (D-003).
 
 ## D-003 Batch basis, recipe and vessels (2026-11-06)
-Decision: one batch makes 831.6 kg of dried alkoxide (stream S15); the recipe
+Decision: one batch makes 832.75 kg of dried alkoxide (stream S15; 831.6 kg before D-018); the recipe
 (`process/recipe.yaml`) has three unit procedures:
 - REACT on R-101, one vessel over E101 and R101 (`units`, core ADR 0057): nitrogen purge 0.5 h,
   charge 1.0 h, warm 316.87 -> 348.15 K 0.343 h (from the jacket, with the vessel's metal, core
   ADR 0063), dose 3.0 h and post-reaction 0.743 h to 0.99999 conversion of the potassium (both
   from R101's model), transfer 1.0 h: 6.586 h;
-- STRIP on C-101: receive 1.0 h (R-101's transfer), distil 1.317 h (ST101's boil-up), transfer
-  the paste 1.0 h: 3.317 h;
-- DRY on DR-101 over D101 and E103: receive 1.0 h, dry 3.037 h (D101's drying rate on 15 m2),
+- STRIP on C-101: receive 1.0 h (R-101's transfer), distil 1.316 h (ST101's boil-up), transfer
+  the paste 1.0 h: 3.316 h;
+- DRY on DR-101 over D101 and E103: receive 1.0 h, dry 3.036 h (D101's drying rate on 15 m2),
   cool 1.5 h, discharge 0.5 h: 6.036 h.
 R-101 is the bottleneck: cycle 6.586 h, 1202 batches in 7920 h; one batch takes 13.94 h from the
-purge to the dryer's discharge. The flowsheet's flows are the recipe's year averages: 831.6 kg x
-1202.4 / 7920 h = 126.26 kg/h of S15 (no `cheme.recipe-basis` finding); the batch size was found
+purge to the dryer's discharge. The flowsheet's flows are the recipe's year averages: 832.75 kg x
+1202.5 / 7920 h = 126.44 kg/h of S15 (the flowsheet's 126.438, no `cheme.recipe-basis` finding); the batch size was found
 by fixed-point iteration (the warm-up time depends on the vessel, so on the batch: L-7).
 Dosing time: 3 h. R-101's jacket (stainless steel, U 400 W/(m2 K) ASSUMED, 15.7 m2 wetted at the
 charge, tempered water 303/313 K at its log-mean equivalent 308.36 K, D-009) removes 249.2 kW against the
@@ -124,31 +125,28 @@ Decision:
 - Potassium: technical metal, 43.9613 kg/h (1.12439 kmol/h), taken as pure (its sodium and oxide
   not modelled); melted in V-102 on a closed thermal-oil circuit to 353.15 K, 16.5 K above its
   melting point, and pressed into R-101 with nitrogen.
-- The charge: 8.60 kmol of tert-butanol per kmol of potassium dosed (S9 717.22 kg/h, 8.6046 on
+- The charge: 8.60 kmol of tert-butanol per kmol of potassium dosed (S9 717.16 kg/h, 8.6044 on
   the propagated streams), the ratio of SRC-1 (45 mL, 35 g, 0.47 mol for 0.055 g-atom) and enough
-  to keep the alkoxide dissolved at the end: 16.6 wt% KOtBu at 348 K (S10), within the 10-18 wt% SRC-4
+  to keep the alkoxide dissolved at the end: 16.7 wt% KOtBu at 348 K (S10), within the 10-18 wt% SRC-4
   runs its boiling solution at (ASSUMED to hold at 348 K, L-2). SRC-2's 5 mol per mol gives a thick
   suspension (its Note 1), which the one-phase model cannot carry.
-- The make-up: the azeotrope grade, 92.7064 kg/h of tert-butanol (S3) with its 11.76 wt% water
-  (S4, 12.3553 kg/h; SRC-5), set so that R-101's charge holds the ratio above, from the
-  recycle's steady state (D-007).
-- **The drying past the azeotrope (A-001).** tert-butanol-1 counts the alcohol contained and
-  leaves out the drying past the azeotrope (SRC-10), while the metal needs a dry alcohol (SRC-1,
-  SRC-4: absolutely dry). Each kg of water left in the charge costs 2.17 kg of potassium as KOH
-  and releases hydrogen. The make-up is therefore dried here, in a vapour-phase 3A molecular-sieve
-  unit with an electrically heated nitrogen regeneration loop (ASSUMED design; the technique of
-  ethanol dehydration, not sourced for tert-butanol), to 0.1 wt% water (ASSUMED; SRC-4's alcohol
-  is below 0.1 %, preferably 0.05 %), 1 % of the make-up's alcohol going to the regeneration
-  condensate (ASSUMED). Core has no adsorption model, so the unit is a specified split with its
-  duties from `scripts/makeup_drying.py` (L-4, library ADR 0027): the evaporator 28.14 kW of LP
-  steam, the product condenser 31.44 kW and the regeneration condenser 15.09 kW of cooling water,
-  the regeneration heater and blower 19.40 kW of electricity (an ASSUMED heat of adsorption of 3.6
-  MJ per kg of water, times 1.5 for the bed and the gas). The dried make-up's 0.1 wt% water is
-  then 0.0919 kg/h (0.1 wt% of S6's 91.87 kg/h; 0.00510 kmol/h, the KOH of S10), which takes 0.45 %
-  of the potassium to KOH.
+- The make-up (amended 2026-12-03, D-018): tert-butanol-1's dry tert-butanol, 99.96 wt% with
+  0.04 wt% water (its product stream S12, SRC-10), 92.0453 kg/h (S3), held in T-101 and charged
+  as delivered, set so that R-101's charge holds the ratio above, from the recycle's steady state
+  (D-007).
+- **The make-up's water.** The metal needs a dry alcohol (SRC-1, SRC-4: absolutely dry; SRC-4
+  prefers its alcohol below 0.1 wt% water, and its Examples 1 and 2 use 0.05 wt%). Each kg of water left in the charge costs
+  2.17 kg of potassium as KOH and releases hydrogen. tert-butanol-1 dries its product in its own
+  column C-201 to 0.04 wt%, drier than the 0.1 wt% (ASSUMED) this plant's sieve unit dried to,
+  so it needs no drying here (D-018). Its water is then 0.0357 kg/h (0.0388 wt% of S3's
+  92.05 kg/h; 0.00198 kmol/h, the KOH of S10), which takes 0.18 % of the potassium to KOH.
+Superseded (2026-11-06 to 2026-12-03, D-018): the make-up was the azeotrope grade (11.76 wt%
+water, SRC-5) as the alcohol contained (S3) and its water (S4, feed:TBAW), dried here on a
+vapour-phase 3A molecular sieve A-001 (a specified split with its duties from a balance script,
+L-4) to 0.1 wt% water, 1 % of its alcohol going to the regeneration condensate.
 Rejected: drying with sodium as in SRC-1 (a second metal, and a sodium alkoxide in the product);
-buying an anhydrous grade (no library producer: the drying would be a gap); feeding the azeotrope
-to R-101 (each kg of the azeotrope would take 0.26 kg of potassium to KOH).
+feeding the azeotrope to R-101 (each kg of the azeotrope would take 0.26 kg of potassium to KOH);
+drying the dry grade a second time on site (D-018).
 
 ## D-005 Reaction models, kinetics and heats (2026-11-06)
 Decision (`process/reactions.yaml`):
@@ -171,7 +169,8 @@ Decision (`process/reactions.yaml`):
 Result (`cheme process reactors`): 1.11928 kmol/h of KTBA and 0.00510 kmol/h of WAT, the potassium
 converted to 0.99999 after a 0.743 h post-reaction; the model's duty 24.51 kW year average (the
 reactions' 42.17 kW less the vent vapour's 14.16 kW of evaporative cooling, less the condensate's
-3.54 kW warmed back, the dose 0.05 kW) on Q2; the yield is 99.55 % on potassium.
+3.54 kW warmed back, the dose 0.05 kW) on Q2; the yield is 99.82 % on potassium (99.55 % with the
+sieve-dried make-up before D-018).
 
 ## D-006 The vent, its vapour and condenser (2026-11-06)
 Amended 2026-11-19: E-104 is on R-101's own hydrocarbon heat-transfer loop at the same 303/313 K
@@ -193,7 +192,7 @@ point and the condensate could freeze on the tubes and block R-101's vent (D-011
 therefore on the tempered-water loop, supply 303.15 K, return 313.15 K (D-009): the wall cannot be
 colder than 303.15 K, about 5 K above the freezing point, and the gas leaves 5 K above the supply
 (the loop's minimum approach). The alcohol it lets pass, 4.72 kg/h, is the largest loss of
-the alcohol (5.1 % of the make-up; 5.7 % with the dryer's bleed, D-008). A second, colder stage
+the alcohol (5.1 % of the make-up; 5.8 % with the dryer's bleed, D-008). A second, colder stage
 with defrosting, or a scrubber of the vent gas, would recover most of it: a variant (open input).
 Normal peak: 0.3817 mol/s past E-104 at the end of the dosing (34.75 m3/h at 308 K); before E-104,
 in R-101's vent line, the 0.3428 mol/s of hydrogen carry their 0.656 vapour share (core): 0.997
@@ -207,20 +206,20 @@ ASSUMED: the solvation and the precipitation of the solvate are not modelled, L-
 constant boil-up of 400 kW (LP steam on its jacket and coil), the charge heated to its bubble
 point and the vessel's metal in the duty (`still.heat_up`, `metal_heat_capacity`, core ADR
 0063), until tert-butanol is 50 mol% of the residue, the 1:1 solvate (SRC-3, SRC-7). Core gives:
-the still from 358.65 to 374.25 K, 1.317 h of boil-up, 3597 kg of alcohol a batch (S12, 546.1
-kg/h), the residue 1378 kg a batch (S13, 209.2 kg/h); the reboiler 90.12 kW year average (79.96
-boil-up, 6.85 the charge's heat-up, 3.30 the metal) on Q4 and the condenser 79.96 kW on Q5 (core
+the still from 358.65 to 374.25 K, 1.316 h of boil-up, 3595 kg of alcohol a batch (S12, 545.9
+kg/h), the residue 1379 kg a batch (S13, 209.4 kg/h); the reboiler 90.08 kW year average (79.92
+boil-up, 6.85 the charge's heat-up, 3.30 the metal) on Q4 and the condenser 79.92 kW on Q5 (core
 ADRs 0059, 0061). The heat of vaporization is one value per component (39.07 kJ/mol, its normal
 boiling point's), within 5 % of the values at 349 and 368 K (SRC-9). The distillate leaves the
 total condenser at the alcohol's boiling point, 355.45 K (not subcooled).
 Recycle: the distillate and the dryer's condensate (S18) mix in T-201 at 349.25 K (M201, adiabatic
 on the components' liquid heat capacities), are cooled to 318.15 K in E-202 (18.82 kW, Q13) and
-return to R-101's charge (S19, 625.4 kg/h); 0.5 % is purged to incineration (S22, ASSUMED, to keep
+return to R-101's charge (S19, 625.1 kg/h); 0.5 % is purged to incineration (S22, ASSUMED, to keep
 the loop's trace impurities from building up: isobutene, di-tert-butyl ether or the make-up's own
 traces, none modelled). The loop is torn at S19 and converged by core (Wegstein, core ADR 0060);
 its gain is 0.995, so the recycle's steady state is (1 - purge)/purge = 199 times sensitive to the
 make-up's surplus: the make-up S3 is set by hand to hold the charge ratio (L-8). The charge S8 is
-the mix of the dried make-up (308.15 K) and the recycle (318.15 K): 316.87 K.
+the mix of the dry make-up (308.15 K) and the recycle (318.15 K): 316.87 K.
 
 ## D-008 Drying and product (2026-11-06)
 Decision: the solvate paste is dried in the vacuum paddle dryer DR-101 at 433.15 K (core ADR 0057)
@@ -237,28 +236,30 @@ Dryer energy (ASSUMED): the paste 2.2 kJ/(kg K) (60 wt% alkoxide at 1.34, 40 wt%
 kJ/mol, 270 kJ/kg, to break the solvate's hydrogen bond; no open value), 80 % efficiency; DR-101's
 metal, about 4 t of steel at 0.5 kJ/(kg K) = 2000 kJ/K, reheated each batch from the 313.15 K it
 was cooled to, while core heats the vessel from the paste's inlet temperature (374.25 K), so 2000 x
-120 / 58.9 = 4075 kJ/K is entered (L-5). Core's dryer gives 45.11 kW year average (sensible
-27111.5, evaporation 66371.1, vessel 36441.9 kJ/h, at 80 %) on Q6 (45.1127 kW, copied from `cheme
+120 / 58.9 = 4075 kJ/K is entered (L-5). Core's dryer gives 45.12 kW year average (sensible
+27134.3, evaporation 66371, vessel 36442.3 kJ/h, at 80 %) on Q6 (45.1207 kW, copied from `cheme
 process crystallizers` at its precision), 1070 MJ a batch, and 82.96 kg/h of vapour, 546.4 kg a
-batch; the drying 3.037 h at an ASSUMED 12 kg/(m2 h) on 15 m2 (2.7 kW/m2 at 800
+batch; the drying 3.036 h at an ASSUMED 12 kg/(m2 h) on 15 m2 (2.7 kW/m2 at 800
 kJ/kg, less than n-bromosuccinimide-1's 5 kg/(m2 h) of water at 333 K, 3.3 kW/m2).
 The vapour is compressed by a dry screw vacuum pump and condensed at atmospheric pressure at
 308.15 K in E-201 (Q8, 21.02 kW: 19.18 kW for the vapour desuperheated, condensed and cooled,
 1.845 kW the pump's work). The nitrogen bleed (10 Nm3 a batch, 0.446 kmol, D-012) leaves E-201
 saturated with the alcohol at 308 K (10.32 kPa, 0.1134 kmol per kmol of nitrogen): 0.0506 kmol,
 3.75 kg a batch, 0.6864 % of the 546.4 kg of vapour (SP201's split), to the flare.
-The product is cooled in DR-101 to 313.15 K before discharge (E103, Q7 15.77 kW: the product's
-20346 kJ/h and the metal's 240 MJ a batch) and packed under nitrogen.
+The product is cooled in DR-101 to 313.15 K before discharge (E103, Q7 15.78 kW: the product's
+20377 kJ/h and the metal's 240 MJ a batch) and packed under nitrogen.
 
 ## D-009 Utilities and heat (2026-11-06)
 Amended 2026-11-19 (D-016): R-101's jacket and E-104 are on their own closed loop of a
 saturated-hydrocarbon heat-transfer fluid at the same 303/313 K, not on the tempered water; the
 model's CW stands for both loops (both end in the site's cooling water), so the table is unchanged.
+Amended 2026-12-03 (D-018): the sieve unit's Q10, Q11, Q12 and P4 are gone with it; the table and
+the totals below are the current ones.
 Decision: LP steam 350 kPa(a) (412.0 K), MP steam 1000 kPa(a) (453.0 K), tempered water 303/313 K
 on a closed loop cooled by the site's cooling water 298/308 K, electricity (ASSUMED design basis).
 Every cooling duty is on the tempered water (the flowsheet's CW): R-101's jacket and its vent
 condenser E-104, C-101's condenser, DR-101's jacket (product cooling) and the dryer's vapour
-condenser E-201, the recycle cooler E-202 and the sieve's condensers. tert-butanol freezes at
+condenser E-201 and the recycle cooler E-202. tert-butanol freezes at
 298.3 K, and a condenser's tube wall runs close to its coolant's temperature (D-006): the site's
 cooling water, at 298 K and below in winter, would let the alcohol freeze on the walls. The loop's
 supply is held at 303.15 K, and never below 303 K in tert-butanol service, by a three-way valve
@@ -269,22 +270,21 @@ flowsheet:
 
 | stream | what | kW | from |
 |---|---|---|---|
-| Q1 | R-101's charge warmed 316.87 -> 348.15 K, with its metal | 25.57 | cheme process recipe (heat operation) |
+| Q1 | R-101's charge warmed 316.87 -> 348.15 K, with its metal | 25.56 | cheme process recipe (heat operation) |
 | Q2 | the heat of reaction less the vent vapour's cooling | 24.51 | R101's model |
 | Q3 | R-101's vent condenser E-104 | 17.38 | R101's model |
-| Q4 | the still's reboiler (boil-up, heat-up, metal) | 90.12 | ST101's model |
-| Q5 | the still's condenser | 79.96 | ST101's model |
-| Q6 | the paddle dryer | 45.11 | D101's dryer model |
-| Q7 | the product and DR-101's metal cooled to 313 K | 15.77 | hand |
+| Q4 | the still's reboiler (boil-up, heat-up, metal) | 90.08 | ST101's model |
+| Q5 | the still's condenser | 79.92 | ST101's model |
+| Q6 | the paddle dryer | 45.12 | D101's dryer model |
+| Q7 | the product and DR-101's metal cooled to 313 K | 15.78 | hand |
 | Q8 | the dryer's vapour condenser E-201 with the vacuum pump's heat | 21.02 | hand |
 | Q9 | potassium melted to 353 K | 1.23 | hand |
-| Q10, Q11, Q12 | the sieve's evaporator, product and regeneration condensers | 28.14, 31.44, 15.09 | scripts/makeup_drying.py |
 | Q13 | the recycle cooler E-202 | 18.82 | hand |
 | Q14 | tank and line heating (T-101, T-201, V-102, the alcohol's lines), ASSUMED | 5.0 | hand |
-| P1..P4 | agitators of R-101 (10.17) and C-101 (2.77), DR-101's drive and vacuum pump (8.72), the sieve's regeneration heater and blower (19.40) | 41.06 | hand, script |
+| P1..P3 | agitators of R-101 (10.17) and C-101 (2.77), DR-101's drive and vacuum pump (8.72) | 21.66 | hand |
 
-Per kg of product: LP steam 1.188 kWh, MP steam 0.357 kWh, cooling water 1.774 kWh removed (through
-the tempered-water loop), electricity 0.325 kWh. Recorded exclusions: the tempered-water loop's
+Per kg of product: LP steam 0.964 kWh, MP steam 0.357 kWh, cooling water 1.403 kWh removed (through
+the tempered-water loop), electricity 0.171 kWh (before D-018: 1.188, 0.357, 1.774 and 0.325). Recorded exclusions: the tempered-water loop's
 circulation pump (sized on the peak, about 50 m3/h with C-101's condenser at its 400 kW boil-up,
 about 5 kW, up to 0.04 kWh/kg if it runs at full speed the year round; ASSUMED, not designed); the
 agitators' power ends as heat in the content (about
@@ -298,9 +298,8 @@ warmed on steam before any metal or alkoxide is in it.
 - Vent gas to the flare (S23, 6.43 kg/h): hydrogen 1.133 kg/h, tert-butanol 5.29 kg/h (R-101's
   vent and the dryer's bleed), with the nitrogen of D-012.
 - Alcohol purge (S22, 3.14 kg/h) to the incineration of non-halogenated solvent waste.
-- Sieve regeneration condensate (S7, 13.19 kg/h, 7.0 wt% tert-butanol) to biological wastewater
-  treatment.
-No aqueous waste from the reaction: the plant is kept dry (D-011).
+No aqueous waste: the plant is kept dry (D-011), and since D-018 the sieve unit's regeneration
+condensate (13.19 kg/h of water with 7.0 wt% tert-butanol to wastewater treatment) is gone with it.
 
 ## D-011 Thermal screening, the rate sensitivity and the hazards (2026-11-06)
 Amended 2026-11-19 on core 1.12.0: the largest gas release over the batch is not at the end of the
@@ -364,12 +363,12 @@ alarming and tripping the dosing; the dosing tripped on high R-101 pressure and 
 differential pressure across E-104 and the vent line, as well as on the low hydrogen flow; R-101's
 emergency relief sized for a blocked vent as well (the hydrogen of the metal already dosed, at most
 0.114 kmol after a trip at the design rate and more at k/10 and k/100, with the alcohol's vapour),
-on a relief path that does not pass E-104. C-101's condenser, E-201 and A-001's product condenser
-condense nearly pure alcohol on the same loop; a frozen one blocks the still's, the dryer's or the
-sieve's vapour path, with less consequence (no metal in them), and their relief is set in basic
+on a relief path that does not pass E-104. C-101's condenser and E-201 (and, until D-018, A-001's
+product condenser) condense nearly pure alcohol on the same loop; a frozen one blocks the still's
+or the dryer's vapour path, with less consequence (no metal in them), and their relief is set in basic
 engineering. **Water and potassium** (SRC-1, SRC-8): water reacts vigorously with
 the metal and the heat ignites the hydrogen; with the alkoxide it gives KOH and tert-butanol. The
-paths: the make-up's water (dried to 0.1 wt%, D-004), the tempered water of R-101's jacket, of E-104
+paths: the make-up's water (dried to 0.1 wt% then; the dry grade's 0.04 wt% since D-018, D-004; a wet or wrong-grade delivery held at T-101's unloading by the water check of D-018), the tempered water of R-101's jacket, of E-104
 (whose condensate runs back into R-101) and of the condensers, rinse water (none: every vessel is
 kept dry), and air moisture. V-102 is heated by a closed thermal-oil circuit; R-101's jacket and
 E-104 on tempered water are a leak path: the loop is closed, so basic engineering can fill it with a
@@ -381,14 +380,18 @@ dries, cools and discharges under nitrogen. Screening values only, not a reactio
 assessment.
 
 ## D-012 Preliminary gate-to-gate LCI (2026-11-06)
+Amended 2026-12-03 (D-018): the make-up is tert-butanol-1's dry product, linked kg for kg of the
+same product; `feed:TBAW`, the sieve unit and its regeneration condensate are gone. The decision
+and the numbers below are the current ones; the update of 2026-12-02 is kept as the record of the
+double count D-018 removes.
 Decision: `cheme assess lca --write` per kg of dried alkoxide from the flowsheet's year averages;
-the make-up's tert-butanol linked to tert-butanol-1 (`lca/mappings.yaml`) kg for kg on the alcohol
-contained, the basis of its product and of the exchange `feed:TBAF` (S3); the azeotrope's water
-`feed:TBAW` (S4) its own exchange, a gap; the drying past the azeotrope this plant's sieve unit,
-its steam, electricity and cooling water counted (D-004); the nitrogen consumable linked to asu-1,
+the make-up linked to tert-butanol-1 (`lca/mappings.yaml`) kg for kg of its product, dry
+tert-butanol with its 0.04 wt% water, the exchange `feed:TBAF` (S3), whose drying is that plant's
+(D-004, D-018); the nitrogen consumable linked to asu-1,
 the steam counted as heat (kWh); every other background a gap with the activity it should connect
 to.
-Update (2026-12-02, tert-butanol-1's Tier 2 entry, issue #155): tert-butanol-1's product is now
+Update (2026-12-02, tert-butanol-1's Tier 2 entry, issue #155; resolved by D-018 on 2026-12-03,
+issue #587): tert-butanol-1's product is now
 dry tert-butanol (`product:TBAP`, `lca/dataset.yaml`), linked kg for kg on the alcohol contained.
 Its plant dries the alcohol in its own column, so this plant's sieve drying counts a drying a
 second time: the link is an upper bound for the azeotrope grade, kept until a producer of the
@@ -405,22 +408,21 @@ tert-butanol-1 or a dry feed here, dropping A-001 and feed:TBAW.
 - **Hydrogen**: flared with the alcohol it carries (product:FLARE, a waste treatment), no credit
   and no allocation: the plant has one product (D-001). processes/utility-flare is for
   methane-rich gas only and is not linked.
-- Wastes: the purge to incineration, the regeneration condensate to wastewater treatment: gaps
-  with their routes.
+- Wastes: the purge to incineration, a gap with its route.
 Per batch, not in the flowsheet (core ADR 0053, library ADR 0035): nitrogen 95.7 kg (76.5 Nm3:
 R-101's purge 30, C-101's blanket 10, DR-101's bleed 10 and vacuum breaks 6.3, V-102's pressing 2,
 the vent header's purge 13.2 over the cycle, the tanks 5, ASSUMED), 0.115 kg per kg, to the flare.
 No rinse: the vessels are kept dry (D-011).
-Per kg of product: potassium 0.348 kg, tert-butanol (contained) 0.734 kg, the azeotrope's water
-0.098 kg, nitrogen 0.115 kg, electricity 0.325 kWh, LP steam 1.188 kWh, MP steam 0.357 kWh,
-cooling water 1.774 kWh removed; vent gas to the flare 0.051 kg, purge 0.025 kg, regeneration
-condensate 0.104 kg. Not counted: the flare's own emissions (about 0.10 kg of fossil CO2 from the
+Per kg of product: potassium 0.348 kg, dry tert-butanol 0.728 kg, nitrogen 0.115 kg,
+electricity 0.171 kWh, LP steam 0.964 kWh, MP steam 0.357 kWh, cooling water 1.403 kWh removed;
+vent gas to the flare 0.051 kg, purge 0.025 kg. Not counted: the flare's own emissions (about 0.10 kg of fossil CO2 from the
 0.042 kg of alcohol per kg), the tanks' breathing, the alkoxide's sublimate (emission_exclusions).
-The yield on the tert-butanol bought is 89.5 % (1.11926 kmol of alkoxide for 1.25071 kmol of
-alcohol): 5.7 % to the flare, 3.4 % purged, 1.0 % to the regeneration, 0.4 % in the product.
+The yield on the tert-butanol bought is 90.4 % (1.12239 kmol of alkoxide for 1.24131 kmol of
+alcohol): 5.8 % to the flare, 3.4 % purged, 0.4 % in the product (89.5 % before D-018, with 1.0 %
+to the sieve's regeneration).
 
 ## D-013 Dedicated train (2026-11-06)
-Decision: V-102, R-101, C-101, DR-101, A-001 and the tanks make only potassium tert-butoxide,
+Decision: V-102, R-101, C-101, DR-101 and the tanks make only potassium tert-butoxide,
 batch after batch: 1202 batches in 7920 h on a dedicated train (ASSUMED, library ADR 0035).
 Reason: one product per process folder (library ADR 0002); a share of a multipurpose train cannot
 be checked without the other products' campaigns. Out of scope, so not LCI gaps: changeover
@@ -436,6 +438,13 @@ grade's impurities that entry leaves out (its D-004), so the link counts this en
 kg of powder, not per kg of KOtBu contained (0.53 % apart).
 
 ## D-015 Re-screening on core 1.12.0: the vent capacity and the accumulation limit (2026-11-19)
+Amended 2026-12-03 (D-018): with the dry make-up (less water reacting early in the dosing) core
+1.13.0 gives the largest release over the batch as 179.4 m3/h at 0.424 h (0.448 of the 400
+m3/h); accumulation, MTSR, MTT and the release at the MTSR (133.4 m3/h, 38.36 m3/h of hydrogen)
+are unchanged at the precision quoted. The sensitivity table below was rerun on scratch copies
+of the dry-make-up flowsheet (core 1.13.0, both rate constants divided, review of PR #665): the
+rows move by at most 0.4 m3/h, early in the dosing, and at k/100 by 3.4 m3/h; none of the limits
+derived from it (11.3 %, about 13.5 %, k/5 at 1.05 times the vent) changes.
 Issue ChemE-as-Code/process-library#427 (this entry's row). Library `main` at c241d8d7 pins core
 0e85885 (1.12.0); `cheme process reactor-hazards --json` rerun on the entry as it stands, and on
 scratch copies (not committed) with both rate constants divided as in D-011.
@@ -458,15 +467,15 @@ solute; MTT 355.45 K throughout):
 
 | case | accumulation | MTSR | largest release over the batch | to 400 m3/h | boil-up at the bubble point |
 |---|---|---|---|---|---|
-| k (design) | 3.09 % | 350.1 K | 179.2 m3/h at 0.458 h | 0.448 | - |
-| k/1.5 | 4.63 % | 351.1 K | 211.1 m3/h at 0.615 h | 0.528 | - |
-| k/2 | 6.17 % | 352.1 K | 254.7 m3/h at 0.788 h | 0.637 | - |
-| k/3 | 9.26 % | 354.1 K | 355.2 m3/h at 1.85 h (heat-limited) | 0.888 | - |
+| k (design) | 3.09 % | 350.1 K | 179.4 m3/h at 0.424 h | 0.448 | - |
+| k/1.5 | 4.63 % | 351.1 K | 211.4 m3/h at 0.604 h | 0.529 | - |
+| k/2 | 6.17 % | 352.1 K | 255.3 m3/h at 0.759 h | 0.638 | - |
+| k/3 | 9.26 % | 354.1 K | 355.2 m3/h at 1.86 h (heat-limited) | 0.888 | - |
 | k/4 | 12.3 % | 356.0 K | 387.4 m3/h at 3 h (heat-limited) | 0.969 | - (vapour share 0.905) |
 | k/5 | 15.4 % | 358.0 K | 418.6 m3/h at 3 h (heat-limited) | 1.05 | - (vapour share 0.977) |
-| k/7 | 21.4 % | 361.7 K | 482.3 m3/h at 3 h (boils) | 1.21 | 371.1 m3/h of vapour at 358.6 K, 136.9 kW |
-| k/10 | 29.6 % | 366.9 K | 571.4 m3/h at 3 h (boils) | 1.43 | 359.5 m3/h at 358.5 K, 132.6 kW |
-| k/100 | 85.1 % | 399.9 K | 527.6 m3/h at 3 h (boils) | 1.32 | 102.4 m3/h at 358.3 K, 37.79 kW |
+| k/7 | 21.4 % | 361.7 K | 482.4 m3/h at 3 h (boils) | 1.21 | 371.2 m3/h of vapour at 358.6 K, 136.9 kW |
+| k/10 | 29.6 % | 366.9 K | 571.9 m3/h at 3 h (boils) | 1.43 | 359.6 m3/h at 358.5 K, 132.7 kW |
+| k/100 | 85.3 % | 400.0 K | 531.0 m3/h at 3 h (boils) | 1.33 | 102.6 m3/h at 358.3 K, 37.88 kW |
 
 The MTSR rises 0.643 K per % of potassium accumulated in every case (1.99 K at 3.09 %, 5.95 K at
 9.26 %, 7.85 K at 12.3 %: the content's heat capacity at the end of the dosing), so the MTSR
@@ -506,7 +515,7 @@ Beyond the limit the MTSR is above the MTT. At k/4 and k/5 (12.3 and 15.4 %) the
 still below its Raoult bubble point (358.6 K): the release is the hydrogen with the alcohol's
 vapour that the reactions' heat evaporates (vapour shares 0.905 and 0.977), heat-limited, up to
 1.05 times the vent at k/5. From k/7 on (21.4 % and more) the content boils: the boil-up at its
-bubble point, 359.5 to 371.1 m3/h of vapour from about 135 kW of reaction heat with the hydrogen
+bubble point, 359.6 to 371.2 m3/h of vapour from about 135 kW of reaction heat with the hydrogen
 on top, is the tempered reaction's load; core gives no two-phase relief load (L-10), so R-101's emergency relief stays open
 (calorimetry: the dispersion's rate and its accumulation decide which column of this table holds).
 Open, with what it gates: reaction calorimetry of the dispersed metal in the alcohol at 348 K (heat
@@ -525,7 +534,7 @@ supply at 303.15 K (return 313.15 K), and a heater on LP steam for the warm-up. 
 higher pressure than the steam and the cooling water in its heater and cooler (ASSUMED rule), so
 a leak there carries fluid into water and not water into the loop. No water or steam enters R-101's
 jacket or E-104. The tempered-water loop U-301 keeps C-101's condenser, DR-101's jacket, E-201,
-E-202 and the sieve's condensers: none holds metal (R101 leaves 1.2e-6 mole fraction of potassium,
+and E-202 (and, until D-018, the sieve's condensers): none holds metal (R101 leaves 1.2e-6 mole fraction of potassium,
 the conversion 0.99999 before the transfer), and water there makes KOH and tert-butanol, a quality
 loss.
 Reasons: it removes the water from the metal's vessel rather than detecting its leak; potassium is
@@ -589,6 +598,71 @@ header and the flare knock-out), the flare's capacity for 400 m3/h of hydrogen-l
 cooling failure, R-101's design pressure, the relief for the blocked vent and the oxygen analyser
 and trips' reliability (LOPA).
 
+## D-018 Dry tert-butanol bought as delivered, the sieve unit A-001 dropped (2026-12-03)
+Issue ChemE-as-Code/process-library#587 (from the review of tert-butanol-1's PR #585, finding S1):
+the drying of the tert-butanol was counted twice. Since 2026-12-02 tert-butanol-1 makes dry
+tert-butanol (99.96 wt%, 0.04 wt% water, `product:TBAP`) in its column C-201. This plant took the
+alcohol of the azeotrope grade (11.76 wt% water) kg for kg from that dry product, kept the
+azeotrope's water as a separate feed `feed:TBAW` (a gap), and dried it again in its own sieve unit
+A-001: C-201's drying upstream (0.37 kWh of LP steam per kg of KOtBu) and A-001's here (0.22 kWh of
+steam and 0.15 kWh of electricity per kg) were both in the LCI (D-012, update of 2026-12-02).
+Decision (the issue's option 2, the smaller change): the make-up is tert-butanol-1's dry product,
+charged as delivered.
+- S3 is tert-butanol-1's product S12 with its composition (0.1596 mol% water, 0.0388 wt%),
+  92.0453 kg/h, set by hand as before so that R-101's charge S9 holds 8.60 kmol of tert-butanol per
+  kmol of potassium (8.6044 on the propagated streams, L-8). T-101 holds it at 308 K under dry
+  nitrogen; in the flowsheet T101 is a pass-through that takes the tank and line heating Q14.
+- Removed: A-001 (equipment list, flowsheet step A001), its streams S4, S5, S7, its energy streams
+  Q10, Q11, Q12 and P4, the feed `feed:TBAW`, the wastewater product `product:WW` and the balance
+  script `scripts/makeup_drying.py` (L-4 moot).
+- The LCI links `feed:TBAF` kg for kg of the same product (no longer the alcohol contained of
+  another grade), so the drying is counted once, upstream in C-201.
+- The potassium S1 is kept (1.12439 kmol/h, 289.5 kg a batch), so the batch's metal, hydrogen,
+  vent and thermal screening stay as they were: R101's Q2 and Q3 within 0.01 %, accumulation
+  3.09 %, MTSR 350.1 K, the release at the MTSR 133.4 m3/h; only the largest release over the
+  batch moves from 179.2 m3/h at 0.458 h to 179.4 m3/h at 0.424 h (less water reacting early in the
+  dosing; 0.448 of the vent either way, D-015). The 0.0561 kg/h less water takes 0.00312 kmol/h
+  less potassium to KOH (WAT 0.00198 instead of 0.00510 kmol/h), which makes alkoxide instead:
+  S15 rises from 126.262 to 126.438 kg/h, 1001.4 t/a against the nominal 1000 t/a (D-002), a batch
+  of 832.75 kg (was 831.6) at the same 6.586 h cycle (D-003).
+Reasons: the metal needs a dry alcohol anyway (SRC-1, SRC-4: absolutely dry), and tert-butanol-1's
+0.04 wt% water is already below the 0.1 wt% the sieve dried to, so a second drying buys nothing;
+the dry feed removes a whole package unit (evaporator, beds, regeneration loop, two condensers),
+a wastewater stream and two gaps (`feed:TBAW`, `product:WW`); and it needs no change in
+tert-butanol-1.
+Rejected: the issue's option 1, an azeotrope-grade product of tert-butanol-1 (part of C-201's
+distillate sold, or the crude blended to the azeotrope): a second product with an allocation
+between the grades, or a design case of its own (library ADR 0034), for a grade this plant would
+only dry again; keeping A-001 as a polishing guard bed on the dry grade: nothing to remove at
+0.04 wt%; rescaling the potassium to hold 126.262 kg/h exactly: it would move every per-batch
+hazard figure by 0.14 % for no change in the per-kg LCI.
+Consequences per kg of KOtBu (before -> after): LP steam 1.188 -> 0.964 kWh (Q10, the sieve's
+evaporator, -0.225), MP steam 0.357 -> 0.357 kWh, so steam 1.546 -> 1.321 kWh; electricity 0.325
+-> 0.171 kWh (P4, the regeneration heater and blower, -0.154); cooling water removed 1.774 ->
+1.403 kWh (Q11, Q12, -0.371); tert-butanol 0.734 kg contained in the azeotrope grade -> 0.728 kg
+of the dry grade (no 1 % to the regeneration); water 0.098 kg (`feed:TBAW`) -> none; regeneration
+condensate 0.104 kg -> none. The product: 99.47 -> 99.61 wt% KOtBu, KOH 0.23 -> 0.09 wt%; the yield
+on potassium 99.55 -> 99.82 %, on the tert-butanol bought 89.5 -> 90.4 %. Upstream the drying stays
+in the linked dataset once: C-201's 0.506 kWh of LP steam per kg of tert-butanol, 0.37 kWh per kg
+of KOtBu at 0.728 kg/kg.
+Assumes: the dry grade reaches R-101 with its 0.04 wt% water (closed transfer, T-101 under dry
+nitrogen); each kg of water that does costs 2.17 kg of potassium as KOH (D-004). tert-butanol-1's
+composition is copied, not linked: a change of its C-201 split needs S3 here updated by hand.
+**A wet or wrong-grade delivery** (review of PR #665): A-001 was also the plant's only barrier
+against water in the make-up. About 606 kg of make-up goes into each batch (S3 over the 6.586 h
+cycle); the azeotrope grade delivered by mistake would bring about 71 kg (3.96 kmol) of water into
+R-101's charge, which would take about 53 % of the batch's 7.41 kmol of potassium to KOH, about
+222 kg of solid KOH in the reactor. The hydrogen per batch stays the same (1/2 H2 per K either
+way) and the heat per mol is similar (WAT -138.8 against KTBA -135 kJ/mol, D-005), but the batch
+is off-spec, with solids in R-101, R-101's transfer and C-101. Decision: every delivery of dry
+tert-butanol is checked for water before it is transferred to T-101 (Karl Fischer titration of
+a sample, or an on-line moisture analyser on the unloading line), and the transfer is held, the
+unloading valve kept shut, above 0.1 wt% water (ASSUMED limit: the sieve's former outlet and
+SRC-4's preferred maximum). The check is a permissive on the transfer to T-101, not a trip of
+the dosing. `control/` holds no interlocks or instruments yet (concept stage, no P&ID), so the
+permissive is recorded here, in D-011 and in T-101's equipment-list notes for basic engineering,
+which sets its analyser, its reliability, and whether R-101's charge needs a second check.
+
 ## Core features used (cheme-as-code 1.10.0)
 
 | feature | where | ADR |
@@ -631,8 +705,9 @@ count; crystallizers: the solvate's precipitation is not modelled (L-2).
 - L-3: a still asks a vapour pressure of every component its inlet's composition lists, even at
   0: R101 writes its vented hydrogen into the liquid outlet as 0, so H2 is listed under the
   still's `nonvolatile` to pass (ST101's comment).
-- L-4: no adsorption model: the molecular-sieve dehydration A001 is a specified split with its
-  duties from a balance script (scripts/makeup_drying.py, library ADR 0027).
+- L-4: no adsorption model: the molecular-sieve dehydration A001 was a specified split with its
+  duties from a balance script (scripts/makeup_drying.py, library ADR 0027). Moot since D-018:
+  the unit and the script are gone.
 - L-5: the dryer heats its vessel's metal from the wet cake's inlet temperature. When the same
   recipe vessel cools the product before discharge (E103), the metal starts the next batch from
   that cooled temperature: the dryer's `vessel_heat_capacity` is scaled by hand (D-008). The
@@ -653,7 +728,7 @@ count; crystallizers: the solvate's precipitation is not modelled (L-2).
   chosen by hand (D-006, D-009). Core could compare a utility's supply temperature with the
   freezing point of what condenses on it (a vent condenser, a still's condenser). Closed by core
   1.12.0 (ADR 0071): `melting_point` on tert-butanol, checked by `cheme.process-condenser-freezing`
-  (D-016); the cooler blocks E-201, E-202 and the sieve's condensers are still not checked by it.
+  (D-016); the cooler blocks E-201 and E-202 are still not checked by it.
 - L-10: when the content boils at the MTSR, core gives the non-condensables only and flags it; it
   has no tempered (boiling) reaction model or relief load for a two-phase relief study (D-011).
   Core 1.12.0 (ADR 0069) gives the boil-up at the content's bubble point (the tempered reaction's
@@ -676,7 +751,6 @@ count; crystallizers: the solvate's precipitation is not modelled (L-2).
 | alcohol strip ST101 | done in cheme, ideal liquid ASSUMED | D-007 |
 | drying: outlets, duty Q6, drying time | done in cheme, moisture and rate ASSUMED | D-008 |
 | alcohol recycle | done in cheme (tear S19) | D-007 |
-| make-up dehydration A001 | balance script, ASSUMED | D-004, L-4 |
 | batch recipe, cycle time, basis check, vessels, jacket, vent load | done in cheme | D-003 |
 | feeds for 1000 t/a, the other duties (Q1, Q7, Q8, Q9, Q13, Q14) | hand (ratios scaled; arithmetic in the sources) | D-004, D-009, L-7, L-8 |
 | per-batch nitrogen | done in cheme, amount ASSUMED | D-012 |
@@ -687,8 +761,9 @@ Kinetics, the heat of reaction and the gas release (calorimetry of the dispersed
 alcohol), TD24 of the solution, the solvate and the dry product; R-101's emergency relief (D-011);
 the alkoxide's solubility in tert-butanol against temperature and the solvate's behaviour in the
 still and the dryer (its binding heat, the temperature it gives up its alcohol); the drying rate
-and residual alcohol from trials; the sieve unit's design (vendor data: residual water,
-regeneration energy, alcohol loss); a colder second vent stage or a vent scrubber for the alcohol
+and residual alcohol from trials; the dry tert-butanol's specification as bought and the water check of
+each delivery that gates its transfer to T-101 (Karl Fischer or an on-line analyser, the
+ASSUMED 0.1 wt% hold limit, its reliability; storage under dry nitrogen, D-018); a colder second vent stage or a vent scrubber for the alcohol
 (D-006); the tempered-water loop's supply limit against the condensers' wall temperatures (E-104's
 gas-side coefficient, a thermal design), its control and its pump (D-009, D-011); R-101's relief
 for a blocked vent (D-011, D-017: R-101's design pressure, the hydrogen of up to 0.420 kmol of
