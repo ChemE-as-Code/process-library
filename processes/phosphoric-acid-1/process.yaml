@@ -1,36 +1,104 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of phosphoric-acid-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here. Upgraded in
+# place from the Tier 1 manifest-only entry (issue #612): the flowsheet's LCI replaces the
+# hand-written Tier 1 dataset, which is removed (DESIGN.md D-012 compares the two).
 schema: cheme-as-code/process/v1
 id: phosphoric-acid-1
 title: Phosphoric acid by the wet dihydrate process (merchant grade, from phosphate rock and sulfuric acid)
 summary: >-
-  Sourced conceptual inventory per tonne of merchant-grade acid (54 % P2O5): rock, sulfuric acid and
-  phosphogypsum from the stoichiometry of a model Moroccan rock with the BREF's dihydrate P2O5
-  efficiency; power, steam, water and fluosilicic acid from EFMA ranges. No flowsheet; not reviewed.
+  Wet dihydrate process, 1000 t/d P2O5: model Moroccan rock ground and attacked with sulfuric acid
+  and return acid at 75 C, vacuum flash cooling, vacuum filtration with two counter-current washes,
+  phosphogypsum to a stack, vacuum evaporation of the 28 % P2O5 filter acid to 54 % merchant acid
+  on LP steam, fluorine recovered as fluosilicic acid. Concept stage, balance solved by core,
+  preliminary LCI.
+description: |
+  The rock is a defined mixture of minerals fitted to the Khouribga (Morocco) analysis of the
+  LVIC-AAF BREF: fluorapatite for its 33.4 % P2O5, fluorite for the rest of its 4.0 % F, calcite for
+  its 4.5 % CO2, quartz for its 1.9 % SiO2 and an inert lump for the other 6.7 % of gangue. It is
+  ground in a ball mill and attacked in agitated tanks with sulfuric-acid-1's 98.5 % acid and the
+  return acid at 75 C and 28 % P2O5, where the calcium sulfate crystallises as the dihydrate. 96 % of
+  the apatite reacts to phosphoric acid, 3 % of its P2O5 co-crystallises with the gypsum and 1 %
+  stays unattacked; the carbonate's CO2 leaves with the off-gas, which a water scrubber cleans to
+  40 g F per t P2O5. A vacuum flash cooler removes the reaction heat (2.4 GJ per t P2O5) by
+  evaporating 0.88 t of water per t P2O5. The slurry is filtered on a vacuum filter with two
+  counter-current washes: 5.4 t of wash water per t P2O5 hold the filter acid at 28 % P2O5, and the
+  cake, 5.0 t of dry phosphogypsum per t P2O5 with 0.83 % P2O5, goes to a lined stack with a closed
+  water loop. The P2O5 efficiency is 96.0 %. A forced-circulation vacuum evaporator on 300 kPa(a)
+  steam concentrates the filter acid to 54 % P2O5; 70 % of its fluosilicic acid leaves as SiF4 and
+  HF with the vapour, and one scrubbing stage recovers 84.5 % of that fluorine as 20 % fluosilicic
+  acid. The fluorine divides as EFMA's typical dihydrate distribution: 15 % to the acid, 43 % to the
+  gypsum, 30 % to the fluosilicic acid and 12 % to the pond water.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070, 0076): six design
+  specifications (the rate, the free acid, the filter acid's strength, the slurry's solids, the
+  product's strength, the fluosilicic acid's strength) with two recycles. The energy balance comes
+  from scripts/balance.py. Per t of P2O5: 3.12 t rock, 2.66 t H2SO4, 1.84 t steam, 180 kWh, 5.4 t
+  process water, 1.79 MWh to cooling water, 140 kg CO2, 46.6 kg H2SiF6 as a co-product. The LCI is
+  per kg of merchant acid (0.54 kg P2O5). See DESIGN.md for every assumption.
 families: [phosphoric-acid]
-keywords: [phosphoric acid, wet process, dihydrate, phosphate rock, sulfuric acid, phosphogypsum, fluosilicic acid, merchant grade acid, P2O5]
-facets: {feedstock_basis: [mineral], product_classes: [chemicals, fertilizers], unit_operations: [reaction, crystallization, filtration, evaporation, absorption], region: EU}
+keywords: [phosphoric acid, wet process, dihydrate, phosphate rock, fluorapatite, sulfuric acid, phosphogypsum, gypsum stack, fluosilicic acid, merchant grade acid, P2O5, flash cooler, vacuum filter, counter-current washing, vacuum evaporation, fluorine recovery, design specification, recycle]
+facets:
+  feedstock_basis: [mineral]
+  product_classes: [chemicals, fertilizers]
+  unit_operations: [grinding, reaction, crystallization, filtration, evaporation, absorption]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. Capacity, the P2O5 loss splits, the
+# filter's cake liquid and wash efficiency, the free acid and the slurry solids are assumed; the
+# conditions, the fluorine distribution and the scrubber recovery come from the BREF and EFMA.
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 24 steps within tolerance). cheme process propagate
+    solves six design specifications (1000 t/d P2O5; 2.0 wt% free H2SO4 and 28 % P2O5 in the filter
+    acid; 30 wt% gypsum in the slurry to the filter; 54 % P2O5 in the product; 20 wt% fluosilicic
+    acid) with two tear streams (the return acid S4, the second wash filtrate S19), the conversion
+    steps of the attack (A1, A1C, A2), the fluorine reactions (F1, F2), the evaporator's SiF4 release
+    and the fluorine scrubber, three specified cake filters with displacement washes (core ADR
+    0076) and five component separators with ASSUMED splits. scripts/balance.py gives the flash
+    cooler's evaporation from the attack's energy balance (formation enthalpies of Robie and
+    Hemingway 1995 and chemicals 1.5.2, constant heat capacities; heats of solution left out), the
+    evaporator's steam, the condensers' and the cooler's duties and the power. P2O5 efficiency
+    96.0 % (BREF 94-96 %), 5.0 t dry phosphogypsum per t P2O5 (BREF 4-5), 1.84 t steam (EFMA
+    0.5-2.2), fluosilicic acid 46.6 kg/t (EFMA 20-30, explained). Preliminary gate-to-gate LCI;
+    in the Atlas build the sulfuric acid is linked to sulfuric-acid-1, water, steam, electricity
+    and cooling water through the shared entries; the phosphate rock and the phosphogypsum stack
+    with its pond water are the gaps. cheme maturity reaches no level (assumed splits); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.13.
 chemistry:
   inputs:
-    - {chemical: phosphate-rock, role: feedstock, inventory_key: "feed:phosphate-rock", note: "modelled on the Moroccan (Khouribga) analysis of the LVIC-AAF BREF, 33.6 % P2O5"}
-    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:sulfuric-acid", note: "98.5 wt%, counted by mass of the acid as sulfuric-acid-1 makes it"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "process water, scrubber water not included"}
+    - {chemical: phosphate-rock, role: feedstock, inventory_key: "feed:ROCK", note: "Sedimentary rock modelled on the Khouribga analysis (33.4 % P2O5, 4.0 % F, 4.5 % CO2), dry, 1.684 kg/kg (3.12 t per t P2O5)"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:ACID", note: "98.5 wt% acid of sulfuric-acid-1, 1.460 kg/kg (2.66 t H2SO4 per t P2O5)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WW", note: "process water to the gypsum wash, 2.92 kg/kg (5.4 t per t P2O5); the scrubbers' water is feed:SW and feed:FW"}
   outputs:
-    - {chemical: phosphoric-acid, role: main-product, inventory_key: "product:phosphoric-acid", note: "merchant-grade acid, 53.97 wt% P2O5, counted by mass of the solution"}
-    - {chemical: fluosilicic-acid, role: by-product, inventory_key: "product:fluosilicic-acid", note: "counted as 100 % H2SiF6; sold as 20 to 25 % solution"}
-    - {chemical: phosphogypsum, role: waste, inventory_key: "output:phosphogypsum", note: "the calcium sulfate dihydrate; P2O5 loss, fluoride and gangue are separate outputs to the same stack"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "ASSUMED closing term of the water balance"}
+    - {chemical: phosphoric-acid, role: main-product, inventory_key: "product:MGA", note: "merchant-grade acid, 54.0 % P2O5 (74.56 wt% H3PO4, 3.9 % H2SO4, 1.3 % H2SiF6), counted by mass of the solution"}
+    - {chemical: fluosilicic-acid, role: by-product, inventory_key: "product:FSA", note: "20 wt% H2SiF6, 0.126 kg/kg of solution (46.6 kg H2SiF6 per t P2O5); leaves burden-free (DESIGN.md D-011)"}
+    - {chemical: phosphogypsum, role: waste, inventory_key: "product:PG", note: "filter cake with 25 % moisture to the stack, 3.58 kg/kg (5.0 t dry per t P2O5); its stack treatment is a reported gap (D-010)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "the rock's carbonate, 0.0758 kg/kg (140 kg per t P2O5)"}
+    - {chemical: hydrogen-fluoride, role: emission, inventory_key: "emission:HF", note: "fluoride of the scrubbed off-gas, 40 g F per t P2O5"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:POND", note: "condensates and scrubber liquor to the stack's pond water (closed loop), 1.42 kg/kg"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "by mass, for acid concentration; pressure not stated by the source"}
-basis: {capacity: "per tonne of merchant-grade acid (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0972 kWh/kg (180 kWh per t P2O5, the ball mill 16.5 kWh per t rock)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 300 kPa(a) to the evaporator, 0.598 kWh/kg of condensing heat (1.84 t steam per t P2O5)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.968 kWh/kg removed: the barometric condensers of the flash cooler and the evaporator, the product cooler"}
+basis:
+  capacity: "1000 t/d P2O5 as merchant acid (77.2 t/h of 54 % acid in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU coastal fertiliser site with a sulfuric acid plant and land for a phosphogypsum stack (not chosen)
 publication: {status: public, license: CC-BY-4.0}
 references:
   - {title: "European Commission, JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), chapter 5", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"}
   - {title: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 4: Production of Phosphoric Acid (Fertilizers Europe)", url: "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_4_final.pdf"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, chapter 2 (Mineral Industry Emissions), section 2.1 and Table 2.1", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf"}
   - {title: "US EPA (1993, reformatted 1995) AP-42, Fifth Edition, Volume I, section 8.9 Phosphoric Acid", url: "https://www.epa.gov/sites/default/files/2020-09/documents/8.9_phosphoric_acid.pdf"}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, chapter 2 (Mineral Industry Emissions), section 2.1", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf"}
+  - {title: "Robie, R. A. and Hemingway, B. S. (1995) Thermodynamic properties of minerals and related substances at 298.15 K and 1 bar pressure and at higher temperatures. U.S. Geological Survey Bulletin 2131 (fluorapatite, gypsum, fluorite, calcite, quartz)", url: "https://pubs.usgs.gov/bul/2131/report.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 (MIT): formation enthalpies (CRC, ATcT) and heat capacities (CRC, Perry's); single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Bell, I. H. et al.: CoolProp 8.0.0 (MIT), IAPWS-95 water properties", url: "https://github.com/CoolProp/CoolProp"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/phosphoric-acid-1, access: public}

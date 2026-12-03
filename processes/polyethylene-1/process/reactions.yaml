@@ -1,0 +1,86 @@
+# Reactions of polyethylene-1 (DESIGN.md D-004, D-005, D-008). Schema cheme/reactions/v1
+# (`cheme schema process-reactions`). Model basis: conversion specifications, not kinetics (L-1).
+#
+# The polymer is written per structural unit (materials.yaml): ethylene units PEU, 1-butene units
+# PBU and one chain-end hydrogen HEND per chain ended by hydrogen. Polymerisation (POL) and
+# copolymerisation (COP) build units; chain transfer to hydrogen (CT) ends a chain and starts the
+# next one on the same titanium site, so each mole of hydrogen taken up is one chain; on the
+# Ziegler-Natta catalyst part of the hydrogen also hydrogenates ethylene to ethane (HYD). Each
+# conversion is the fraction of its key component's inlet flow, all applied at once (core's
+# conversion step); the loop reactor states its own conversions in flowsheet.yaml (D-005).
+#
+# Heats of reaction at 298.15 K, negative = exothermic, kJ/kmol of extent. The loop is a liquid
+# conversion step, but ethylene and hydrogen are above their critical temperatures and enter as
+# gases that dissolve in the diluent; the heats are written from the gaseous monomer to the
+# semicrystalline polymer, so that the heat of solution of the ethylene is inside the
+# polymerisation heat (L-3). The flare R401 works on the ideal-gas basis (materials.yaml
+# ideal_gas, chemicals 1.5.2 ATCT_G formation enthalpies).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ------------------------------------------------- loop reactor (D-004, D-005)
+  - id: POL
+    title: Polymerisation of ethylene to an ethylene unit
+    equation: C2H4 -> C2H4 (unit)
+    stoichiometry: {C2H4: -1, PEU: 1}
+    phase: liquid
+    catalyst: "supported titanium (Ziegler-Natta) catalyst with triethylaluminium as cocatalyst, ASSUMED (POL BREF section 3.2.3: a loop in isobutane with a Ziegler catalyst makes type 1 HDPE)"
+    conversion: {key: C2H4, value: 0.97, provenance: given, source: "POL BREF section 3.2.3.1.2: 96 to 98 % of the ethylene polymerised in the loop reactor; the midpoint"}
+    heat_of_reaction: {value: -107600, temperature: 298.15, provenance: given, source: "Ostrovskii et al. (1969), Doklady Chemistry 184: -25.71 +/- 0.59 kcal/mol, -107.6 +/- 2.5 kJ/mol per ethylene polymerised (as quoted by Wikipedia, Polyethylene, accessed 2026-12-03); cross-check: Splitstone and Johnson (1974, J. Res. NBS 78A) give the formation enthalpy of linear polyethylene as -28 to -29 kJ/mol per CH2, with ethylene(g) at +52.56 kJ/mol (chemicals 1.5.2, ATCT_G) -108.6 to -110.6 kJ/mol"}
+  - id: COP
+    title: Copolymerisation of 1-butene to a butene unit (an ethyl branch)
+    equation: C4H8 -> C4H8 (unit)
+    stoichiometry: {C4H8: -1, PBU: 1}
+    phase: liquid
+    conversion: {key: C4H8, value: 0.25, provenance: assumed, source: "D-005: ASSUMED per pass; 1-butene enters a Ziegler-Natta chain far more slowly than ethylene, the rest is recycled with the diluent (POL BREF section 3.2.3.1.2: the diluent and the comonomer recycled)"}
+    heat_of_reaction: {value: -107600, temperature: 298.15, provenance: assumed, source: "taken as POL per double bond polymerised, ASSUMED analogue (no open value read); 1-butene is about 1 % of the units, so the error is small"}
+  - id: CT
+    title: Chain transfer to hydrogen (the chain ended, one H2 taken up per chain)
+    equation: H2 -> H2 (chain end)
+    stoichiometry: {H2: -1, HEND: 1}
+    phase: liquid
+    conversion: {key: H2, value: 0.21, provenance: assumed, source: "D-005: ASSUMED per pass, set so that Mn is about 20 000 g/mol (printed by scripts/balance.py); hydrogen controls the molecular weight (POL BREF section 3.2.3)"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "ASSUMED negligible: about 50 mol per t of polymer against 35 kmol of ethylene polymerised (below 0.2 % of the reaction heat even at an ethylene-hydrogenation heat)"}
+  - id: HYD
+    title: Hydrogenation of ethylene to ethane on the catalyst
+    equation: C2H4 + H2 -> C2H6
+    stoichiometry: {C2H4: -1, H2: -1, C2H6: 1}
+    phase: liquid
+    conversion: {key: C2H4, value: 0.0003, provenance: assumed, source: "D-005: ASSUMED, about 0.3 kg of ethane per t of polymer (no open figure read)"}
+    heat_of_reaction: {value: -136340, temperature: 298.15, provenance: calculated, source: "ideal gas: ethane -83.78, ethylene +52.56 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  # ------------------------------------------------- flare (D-007)
+  - id: FH2
+    title: Combustion of hydrogen in the flare
+    equation: H2 + 0.5 O2 -> H2O
+    stoichiometry: {H2: -1, O2: -0.5, H2O: 1}
+    phase: vapor
+    conversion: {key: H2, value: 0.98, provenance: assumed, source: "D-007: 98 % combustion efficiency of an elevated flare, ASSUMED (the value commonly used for well-operated flares, e.g. US EPA AP-42 section 13.5)"}
+    heat_of_reaction: {value: -241822, temperature: 298.15, provenance: calculated, source: "ideal gas: water -241.822 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC2
+    title: Combustion of ethylene in the flare
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -1323152, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2 -393.474, water -241.822, ethylene +52.56 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC2A
+    title: Combustion of ethane in the flare
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    phase: vapor
+    conversion: {key: C2H6, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -1428634, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, ethane -83.78 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC4
+    title: Combustion of 1-butene in the flare
+    equation: C4H8 + 6 O2 -> 4 CO2 + 4 H2O
+    stoichiometry: {C4H8: -1, O2: -6, CO2: 4, H2O: 4}
+    phase: vapor
+    conversion: {key: C4H8, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -2541154, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, 1-butene -0.03 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FIC4
+    title: Combustion of isobutane in the flare
+    equation: C4H10 + 6.5 O2 -> 4 CO2 + 5 H2O
+    stoichiometry: {IC4: -1, O2: -6.5, CO2: 4, H2O: 5}
+    phase: vapor
+    conversion: {key: IC4, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -2647646, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, isobutane -135.36 kJ/mol (chemicals 1.5.2, ATCT_G)"}

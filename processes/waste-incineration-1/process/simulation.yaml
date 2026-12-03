@@ -1,0 +1,15 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers the lumped waste, the ash and the salts
+# (DESIGN.md L-1, L-2).
+# This file only records the energy mode of four steps (D-004, D-006, D-007): the furnace F101 and
+# the SNCR zone R102 are adiabatic (their heat leaves with the flue gas, which the boiler H101
+# cools); the lime slaker R302 and the spray absorber R301 are adiabatic (the slaking and
+# neutralisation heats stay in the gas and the slurry, which the absorber's evaporating water
+# cools; scripts/balance.py leaves them out).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  F101: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  R302: {mode: adiabatic}
+  R301: {mode: adiabatic}

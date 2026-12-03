@@ -1,38 +1,116 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of polypropylene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (the gate-to-gate data of three US plants, bulk
+# loop and gas phase, ACC/Franklin 2021) to a Tier 2 concept flowsheet of the bulk loop
+# homopolymer process (issue #616); DESIGN.md D-001 records the route, D-011 what changed in the
+# LCI.
 schema: cheme-as-code/process/v1
 id: polypropylene-1
-title: Polypropylene by Ziegler-Natta polymerisation of propylene, bulk loop and gas phase
+title: Polypropylene homopolymer by bulk polymerisation of propylene in loop reactors (400 kt/a)
 summary: >-
-  Sourced conceptual inventory per tonne of polypropylene resin: the published gate-to-gate data of
-  three US plants (2015-2016, two-thirds bulk loop, one-third gas phase), natural gas combustion by
-  stoichiometry. No flowsheet; not reviewed.
+  Continuous Spheripol-type plant: propylene polymerised in liquid propylene on a Ziegler-Natta
+  catalyst with TEAL and an external donor in two loop reactors, hydrogen for the melt flow rate,
+  flash degassing with monomer recovery and recycle, steaming, drying, extrusion and pelletising.
+  Concept stage after the EU POL BREF and open plant descriptions, balance solved by core,
+  preliminary LCI.
+description: |
+  Propylene polymerises in liquid propylene (bulk) on a 4th/5th-generation Ziegler-Natta catalyst
+  (TiCl4 on MgCl2 with an internal donor), triethylaluminium and an external silane donor, in two
+  loop reactors in series at 343 K and about 4 MPa (EU POL BREF section 3.2.5.2.1: about 70 C,
+  4 MPa, about 40 wt% polymer, one to two hours per reactor). Hydrogen sets the molar mass by
+  chain transfer. The slurry, about 50 wt% polymer, is let down through a steam-heated flash line
+  to a high-pressure flash at 1.8 MPa, whose propylene condenses on cooling water and returns to
+  the loops, and a low-pressure flash, whose gas a compressor sends back. Propane, 0.5 mol% of the
+  fresh propylene, builds up in the recycle to 9.5 wt% of the reactor feed and is purged with
+  2.6 % of the recycle back to the propylene producer. The powder is steamed (catalyst
+  deactivation and the last hydrocarbons), dried with hot nitrogen, melted in an extruder and
+  pelletised under water. Homopolymer only: the gas-phase reactor that makes impact copolymers is
+  not part of this design (DESIGN.md D-001).
+
+  The polymer is carried per repeat unit (C3H6, the registry's polymer rule) with a second
+  pseudo-component for the hydrogen bound in the chain ends, so that the number-average degree of
+  polymerisation (1500, Mn about 63 kg/mol, ASSUMED) and the hydrogen it consumes are part of the
+  balance. The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the loops are
+  conversion steps, the flashes, steamer, dryer and extruder component splits; three design
+  specifications set the fresh propylene for 400 kt/a, the hydrogen for 40 ppm(wt) and the purge
+  for 9.5 wt% propane in the reactor feed, with one tear (the recycle). The loops' 26.3 MW is
+  core's conversion-step duty on the liquid basis with 2009 kJ/kg of polymer; the flash, condenser,
+  compressor, steamer, dryer and pelletiser duties come from a balance script on thermo's
+  heat capacities, heats of vaporization and vapour pressures and the NIST heat capacities of
+  polypropylene. Per t of pellets: 1028 kg propylene (26 kg of it back to the producer with the
+  purge), 33 g hydrogen, 64 kg live steam, 20 kg nitrogen in the dryer, 229 kWh electricity
+  (160 kWh the extruder), 78 kWh LP steam heat, 798 kWh to cooling water. See DESIGN.md for every
+  assumption.
 families: [polyolefins]
-keywords: [polypropylene, PP, polyolefin, Ziegler-Natta, Spheripol, bulk polymerisation, loop reactor, gas phase, Unipol, propylene]
-facets: {feedstock_basis: [fossil], product_classes: [polymers], unit_operations: [reaction, compression, extrusion], region: US}
+keywords: [polypropylene, PP, homopolymer, isotactic, polyolefin, Ziegler-Natta, TEAL, external donor, Spheripol, bulk polymerisation, loop reactor, liquid propylene, hydrogen, melt flow rate, flash, monomer recovery, steamer, extrusion, pelletising, propylene, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, compression, extrusion]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The conversions, recoveries, steam
+# and nitrogen ratios and electric drives are assumed inside open ranges (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 17 steps within tolerance). cheme process propagate
+    solves the feeds with three design specifications (400 kt/a; 40 ppm(wt) hydrogen and 9.5
+    wt% propane in the reactor feed, after the reference plant of Lee et al. 2015) together with
+    one tear, the conversion steps R101 and R102 (polymerisation and chain transfer to hydrogen)
+    and seven component separators with ASSUMED recoveries. The loops' heat removal (26.3 MW) is
+    core's conversion-step duty on 2009 kJ/kg (US 10 487 247 B2); scripts/balance.py gives the
+    other duties and the drives and prints the degree of polymerisation of each loop (1500) and
+    the checks of the steamer's heat balance and of the extruder's melting heat. Preliminary
+    gate-to-gate LCI: propylene linked to propylene-pdh-1, hydrogen to hydrogen-1, nitrogen to
+    asu-1, steam by mass and as heat, electricity, cooling water and the condensate through the
+    shared entries; the vent to the thermal oxidiser, the catalyst system and the additives are
+    gaps. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the
+    lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: propylene, role: feedstock, inventory_key: "feed:propylene"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "natural gas burnt for process energy, taken as pure methane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "combustion air, free; its O2 is feed:O2"}
-  # emission:NOX, CO, N2O, NH3, PM2.5 and NMVOC are not listed: the registry has no slug for them
-  # (as utility-steam-ng-boiler). See the dataset's exchanges.
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:C3F", note: "Polymer-grade propylene (propylene-pdh-1), 99.5 mol% with propane, 1.028 kg/kg: 1.000 kg to the polymer, 0.026 kg back to the producer with the purge, 0.003 kg to the vent"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen (hydrogen-1), the chain transfer agent, 33 mg/kg: 32 mg bound in the chain ends"}
+    - {chemical: steam, role: feedstock, inventory_key: "feed:STM", note: "Live LP steam to the steamer, 0.064 kg/kg: deactivates the catalyst and strips the last hydrocarbons"}
+    - {chemical: nitrogen/gan-8barg-10ppm, role: utility, inventory_key: "feed:NIT", note: "Nitrogen (asu-1) purged through the powder dryer, 0.020 kg/kg"}
+    - {chemical: nitrogen/gan-8barg-10ppm, role: utility, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for conveying, blanketing and purges, 0.044 kg/kg, an LCI consumable: with the dryer's, the US plants' 64 kg/t (ACC/Franklin 2021)"}
   outputs:
-    - {chemical: polypropylene, role: main-product, inventory_key: "product:polypropylene"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
+    - {chemical: polypropylene, role: main-product, inventory_key: "product:PELLETS", note: "Isotactic polypropylene homopolymer pellets, 50 t/h, about 0.04 wt% water; additives (0.3 wt%) a consumable, not in the flowsheet"}
+    - {chemical: propylene, role: by-product, inventory_key: "product:C3RET", note: "Propane-rich C3 purge (82 mol% propylene, 18 mol% propane), 0.026 kg/kg, back to the propylene producer's C3 splitter; burden-free under cut-off"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Steamer condensate to wastewater treatment, 0.028 kg/kg"}
+  # The finishing vent (product:VENT, 0.058 kg/kg: 20 g nitrogen, 35 g water vapour and 2.8 g of
+  # propylene and propane, to the regenerative thermal oxidiser) is not listed: the registry has
+  # no slug for a mixed vent gas; it is a gap of the LCI (DESIGN.md D-010).
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "grid and cogeneration electricity of the source, both supplied as grid (ASSUMED)"}
-    - {chemical: nitrogen/gan-8barg-10ppm, role: utility, inventory_key: "feed:nitrogen", note: "purge and inerting nitrogen, 64 kg/t; the source states no grade, so the gaseous site grade (the Atlas GAN market, not liquid nitrogen) is ASSUMED"}
-basis: {capacity: "per tonne of polypropylene resin (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.229 kWh/kg: the extruder (0.160), pelletising, conveying and blending (0.027), the loops' axial pumps (0.021), the dryer and powder conveying (0.012), the propylene pumps and the recycle compressor (0.009)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.078 kWh/kg of LP steam 450 kPa(a): the flash line (3.26 MW) and the dryer's nitrogen heater (0.63 MW)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.798 kWh/kg removed by cooling water: the loops' jackets (26.3 MW), the recycle condenser (4.8 MW), the pelletiser's water loop (7.6 MW), the steamer condenser and K-201's coolers"}
+basis:
+  capacity: "400 kt/a of polypropylene homopolymer (50 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site integrated with a propylene producer (propane dehydrogenation), not chosen
 references:
-  - {title: "Franklin Associates, a Division of Eastern Research Group (2021) Cradle-to-gate life cycle analysis of polypropylene (PP) resin, final report for the American Chemistry Council Plastics Division, Table 12", url: "https://www.americanchemistry.com/content/download/8063/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Polypropylene-PP-Resin.pdf"}
-  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), sections 3.2.5, 3.3.3 and 3.3.5", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"}
-  - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), August 2007, sections 3.1.2, 3.2.5 (catalyst generations, suspension and gas-phase PP processes, the Spheripol process, Table 3.8), 3.3.3 (Table 3.11, HDPE plants) and 3.3.5 (PP compared with PE)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf"}
+  - {title: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1, sections 3.1 (a Spheripol homopolymer unit of 472 500 t/a, its process sections, utilities and recoveries) and 4.1 (Table 4.1, inputs of the PP unit per t of PP)", url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"}
+  - {title: "Lee, J.C., Kofi, O.S., Kim, S.H., Hong, S.U., Oh, M. (2015) Polypropylene production simulation with CAPE-OPEN interfacing of PRO/II and gPROMS. Journal of Engineering Science and Technology, Special Issue SOMCHE 2014 & RSCE 2014, 48-61, Tables 2 and 3 (reactor feed, flash, steamer and dryer streams of a simulated reference plant)", url: "https://www.colan.org/wp-content/uploads/2014/10/SOMCHE_2014_2_2015_048_061.pdf"}
+  - {title: "Manuyko, G. et al. (2022) Modelling of propylene polymerization in a loop reactor on the titanium-magnesium catalyst taking into account the transformation of active centers. Processes 10, 2705 (CC BY 4.0), section 1 (two loop reactors, axial pump, 5 to 7 m/s, steam deactivation)", doi: 10.3390/pr10122705}
+  - {title: "US 10 487 247 B2 (2019) Adhesive composition, Dow Global Technologies LLC: about 900 BTU released per pound (2009 kJ/kg; 900 BTU/lb is 2093 kJ/kg) of propylene polymerised", url: "https://patents.google.com/patent/US10487247B2/en"}
+  - {title: "US 11 180 587 B2 (2021) Polymerization of propylene, Chevron Phillips Chemical: a current space-time yield of about 0.273 t of polypropylene per h and m3 of loop reactor (check of the loop volume)", url: "https://patents.google.com/patent/US11180587B2/en"}
+  - {title: "Gaur, U., Wunderlich, B. (1981) Heat capacity and other thermodynamic properties of linear macromolecules. IV. Polypropylene. J. Phys. Chem. Ref. Data 10, 1051 (heat capacities of crystalline, amorphous and molten PP, heat of fusion, densities)", doi: 10.1063/1.555650}
+  - {title: "Franklin Associates, a Division of Eastern Research Group (2021) Cradle-to-gate life cycle analysis of polypropylene (PP) resin, final report for the American Chemistry Council Plastics Division, Table 12 (the Tier 1 entry's source; benchmark and nitrogen here)", url: "https://www.americanchemistry.com/content/download/8063/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Polypropylene-PP-Resin.pdf"}
   - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13 (benchmark reference only)", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
   - {title: "Plastics Europe (2026) Eco-profile of Polyolefins: High Density Polyethylene (HDPE), Low Density Polyethylene (LDPE), Linear Low Density Polyethylene (LLDPE), Polypropylene (PP). January 2026, LCA practitioner ifeu Heidelberg, Table 5 (benchmark reference only)", url: "https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/polypropylene-1, access: public}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas data, liquid heat capacities, heats of vaporization, vapour pressures, liquid volumes; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polypropylene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

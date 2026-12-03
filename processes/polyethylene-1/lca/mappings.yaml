@@ -1,10 +1,23 @@
 # polyethylene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. 1-butene and the isobutane diluent stay reported
-# gaps: the shared vocabulary has no entry and no Atlas process makes them.
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
+# Linked here: the ethylene, the nitrogen and the pellet water to their Atlas producers, the
+# hydrogen to the shared background, the LP steam to the shared steam heat. Electricity, cooling
+# water and the wastewater link through the shared lci/mappings.yaml by their chemical slugs in
+# process.yaml. 1-butene and the isobutane diluent stay reported gaps: no Atlas process makes
+# them and the shared vocabulary has no entry; so does the polymer waste's incineration.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:hydrogen":
+  "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene (99.95 mol%) by ethane steam cracking, kg for kg, the feed this flowsheet's S1 takes (its composition and pressure, D-003), as acetaldehyde-1, ethanol-1 and ethylene-glycol-1 link it. The other producer of the slug, bio-ethylene-1, makes biogenic ethylene from bio-ethanol, which a fossil HDPE plant next to a cracker does not use, so ethylene-1 is chosen rather than left open as in ethylbenzene-1"}
+  "feed:H2F":
     atlas: false
-    source: "The supplier is not decided: several Atlas processes make the slug (hydrogen-1 by SMR with PSA as its main product; chlor-alkali-1, catalytic-reforming-1 and hda-1 as a co-product). The shared background entry until one is linked explicitly."
-  "feed:ethylene": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, fossil polymer-grade ethylene from a steam cracker, as acetaldehyde-1, ethanol-1 and ethylene-glycol-1 link it. The other producer of the slug, bio-ethylene-1, makes biogenic ethylene from bio-ethanol, which the fossil-fed European plants of this dataset (the eco-profile takes their ethylene from steam crackers) do not use, so ethylene-1 is chosen rather than left open as in ethylbenzene-1. ethylene-1 cracks ethane, while these plants are mostly fed by naphtha crackers: a technology difference, not a grade difference"}
-  "feed:steam": {use: steam-heat, source: "the source's net thermal energy, counted as steam heat delivered (kWh), as ethylbenzene-1 counts its steam"}
+    source: "The supplier is not decided: several Atlas processes make the slug (hydrogen-1 by SMR with PSA as its main product; chlor-alkali-1, catalytic-reforming-1 and hda-1 as a co-product). The shared background entry until one is linked explicitly (D-010)."
+  "feed:N2": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), kg for kg, the purge column's nitrogen (D-006)"}
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, the pellet water make-up (D-006), as pet-1 links its cutter water"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the flash-line heaters and the lights column reboiler (Q2, Q4), counted as the heat it delivers (kWh), D-008"}
+  "feed:C4E":
+    atlas: false
+    source: "No Atlas producer of 1-butene and no shared vocabulary entry; a reported gap (D-010). Link one explicitly once it exists."
+  "feed:IC4":
+    atlas: false
+    source: "No Atlas producer of isobutane and no shared vocabulary entry; a reported gap (D-010). Link one explicitly once it exists."

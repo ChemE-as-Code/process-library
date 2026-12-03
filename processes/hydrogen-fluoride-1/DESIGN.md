@@ -36,7 +36,7 @@ Recorded and rejected:
   strong sulfuric acid. It uses a by-product instead of fluorspar, but the BREF gives it 5 to 6
   times the direct energy of the fluorspar route and 28-30 t of sulfuric acid per t of HF to
   recycle to a phosphoric acid plant; it only makes sense on an integrated phosphate site, which
-  the library does not have (phosphoric-acid-1 is a manifest-only entry).
+  the library does not have (phosphoric-acid-1 makes fluosilicic acid as a stand-alone plant, #612).
 - *Pre-reactor (kneader) or spar calcination before the kiln* (SRC-1, Tables 6.3 and 6.9): they
   raise a given kiln's capacity. The patent's indirect spar preheating with zoned firing reaches
   2.8 m2 of kiln shell per t/d of HF (157 m2 for 55.3 t/d, D-006) without either (R-101 in the equipment list); the variants
