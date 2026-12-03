@@ -4,7 +4,7 @@
 #
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-012): every exchange of the batch
 # plant with its amount per kg of dried potassium tert-butoxide, from the flowsheet's year
-# averages of the recipe (D-003). Per batch: multiply by 831.6 kg. The backgrounds are left
+# averages of the recipe (D-003). Per batch: multiply by 832.75 kg. The backgrounds are left
 # unmapped (`missing:` with the activity each should connect to), except where lca/mappings.yaml
 # links a library producer: a gap, never zero, and no values from licensed databases. The
 # hydrogen and the tert-butanol vapour it carries go to the site flare (product:FLARE, a waste
@@ -16,18 +16,17 @@ goal: >-
   Preliminary gate-to-gate life cycle inventory of potassium tert-butoxide made from molten
   potassium and an excess of dry tert-butanol in a semi-batch, the hydrogen flared, the excess
   alcohol stripped in a batch still and recycled, the solvate dried to the alcohol-free powder
-  under vacuum, and the make-up tert-butanol dried past its azeotrope with water on a molecular
-  sieve, at the concept stage: which raw materials, utilities and wastes the batch plant
+  under vacuum, the make-up bought as dry tert-butanol (D-018), at the concept stage: which raw materials, utilities and wastes the batch plant
   exchanges per kg of dried potassium tert-butoxide, as the foreground for a later
   cradle-to-gate study. No impact results: most backgrounds are not mapped yet (D-012).
-functional_unit: {product: KOTBU, amount: 1, unit: kg, source: "1 kg of dried potassium tert-butoxide powder (modelled 99.47 wt% KOtBu, 0.23 wt% KOH and 0.30 wt% tert-butanol, an upper bound on the assay: the metal's sodium, moisture picked up in handling and the alkoxide's decomposition are not modelled, D-002) at the plant gate to packing under nitrogen, stream S15 (D-002, D-012)"}
+functional_unit: {product: KOTBU, amount: 1, unit: kg, source: "1 kg of dried potassium tert-butoxide powder (modelled 99.61 wt% KOtBu, 0.09 wt% KOH and 0.30 wt% tert-butanol, an upper bound on the assay: the metal's sodium, moisture picked up in handling and the alkoxide's decomposition are not modelled, D-002) at the plant gate to packing under nitrogen, stream S15 (D-002, D-012)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
 # being mapped free (the schema's gate-to-gate maps every feed free), as n-bromosuccinimide-1 does.
 boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Batch plant: molten potassium dosed over 3 h into 8.6 mol of dry tert-butanol per mol at 348 K (semi-batch), the hydrogen vented as it forms through a vent condenser at 308 K to the flare; the alkoxide solution stripped at atmospheric pressure in a batch still down to the 1:1 solvate and the paste vacuum-dried at 433 K in a paddle dryer on MP steam; the alcohol recycled (0.5 % purged); the make-up, tert-butanol of the azeotrope grade, dried on a vapour-phase 3A molecular sieve; 831.6 kg per batch, 1202 batches a year on a dedicated train"
+technology: "Batch plant: molten potassium dosed over 3 h into 8.6 mol of dry tert-butanol per mol at 348 K (semi-batch), the hydrogen vented as it forms through a vent condenser at 308 K to the flare; the alkoxide solution stripped at atmospheric pressure in a batch still down to the 1:1 solvate and the paste vacuum-dried at 433 K in a paddle dryer on MP steam; the alcohol recycled (0.5 % purged); the make-up dry tert-butanol (99.96 wt%) charged as delivered; 832.75 kg per batch, 1202 batches a year on a dedicated train"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 flows:
   # raw materials
@@ -35,24 +34,21 @@ flows:
     missing: "not mapped yet (D-012); connect to: potassium metal, technical grade, made by reducing molten potassium chloride with sodium (Wikipedia, Potassium: the thermal method, dominant since the 1950s) or by the electrolysis of KOH; no library process makes it, and the library has no sodium-metal producer either; the stoichiometric proxy of the thermal route, 1.907 kg KCl and 0.588 kg sodium per kg (Na + KCl -> NaCl + K), is recorded here and in DESIGN.md D-012, not linked (CONTRIBUTING, 'Gaps')"
     source: "flowsheet stream S1 (D-004)"
   - key: feed:TBAF
-    missing: "linked to processes/tert-butanol-1 (lca/mappings.yaml), kg of tert-butanol contained for kg: its product is tert-butanol counted as the substance in an aqueous product up to the azeotrope; the water of the azeotrope grade is feed:TBAW and the drying past it is modelled here (A-001, D-004)"
-    source: "flowsheet stream S3, the tert-butanol the azeotrope grade contains (D-004)"
-  - key: feed:TBAW
-    missing: "not mapped yet (D-012); connect to: the water of the azeotrope grade (11.76 wt%) delivered with tert-butanol-1's alcohol, which counts the alcohol contained and leaves out its water and the work-up to the azeotrope; process water from the site water treatment as the nearest activity"
-    source: "flowsheet stream S4 (D-004)"
+    missing: "linked to processes/tert-butanol-1 (lca/mappings.yaml), kg for kg of its product, dry tert-butanol (99.96 wt%, 0.04 wt% water), charged as delivered: the drying is counted once, in that plant's column (D-004, D-018)"
+    source: "flowsheet stream S3, the dry tert-butanol as delivered, its water included (D-004, D-018)"
   # utilities
   - key: feed:POWER
     missing: "not mapped yet (D-012); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1 (R-101 agitator), P2 (C-101 agitator), P3 (DR-101's paddle drive and vacuum pump) and P4 (the sieve's regeneration heater and blower), D-009"
+    source: "flowsheet energy streams P1 (R-101 agitator), P2 (C-101 agitator), and P3 (DR-101's paddle drive and vacuum pump), D-009"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 350 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q1 (R-101's charge warmed), Q4 (the still's reboiler), Q9 (potassium melting), Q10 (the sieve's evaporator) and Q14 (tank and line heating), D-009"
+    source: "flowsheet energy streams Q1 (R-101's charge warmed), Q4 (the still's reboiler), Q9 (potassium melting) and Q14 (tank and line heating), D-009"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy stream Q6 (the paddle dryer DR-101), D-008, D-009"
   - key: product:CW
     missing: "not mapped yet (D-012); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q2 (the heat of reaction, R101's model), Q3 (R-101's vent condenser, R101's model), Q5 (the still's condenser, ST101's model), Q7 (product cooling), Q8 (the dryer's vapour condenser with the vacuum pump's heat), Q11 and Q12 (the sieve's product and regeneration condensers) and Q13 (the recycle cooler), D-009"
+    source: "flowsheet energy streams Q2 (the heat of reaction, R101's model), Q3 (R-101's vent condenser, R101's model), Q5 (the still's condenser, ST101's model), Q7 (product cooling), Q8 (the dryer's vapour condenser with the vacuum pump's heat) and Q13 (the recycle cooler), D-009"
   # wastes
   - key: product:FLARE
     treatment: {kind: waste, route: "the site flare: hydrogen with the tert-butanol vapour it carries past the vent condensers and the dryer's nitrogen bleed, burnt to water and CO2 (D-006, D-010, D-012)"}
@@ -62,10 +58,6 @@ flows:
     treatment: {kind: waste, route: "incineration of a non-halogenated solvent waste (the 0.5 % purge of the recovered tert-butanol) (D-010)"}
     missing: "not mapped yet (D-012); connect to: incineration of a non-halogenated liquid organic waste, per kg"
     source: "flowsheet stream S22 (D-007, D-010)"
-  - key: product:WW
-    treatment: {kind: waste, route: "site wastewater treatment of the sieve's regeneration condensate (water with about 7 wt% tert-butanol), biological treatment (D-004, D-010)"}
-    missing: "not mapped yet (D-012); connect to: treatment of a process effluent with a readily degradable alcohol in an industrial wastewater treatment plant (e.g. processes/utility-wwtp), per kg"
-    source: "flowsheet stream S7 (D-004, D-010)"
 # What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core
 # ADR 0053), converted with the recipe's batches per year (process/recipe.yaml): the nitrogen
 # that inerts R-101, blankets C-101 and the tanks, presses the molten potassium into R-101,

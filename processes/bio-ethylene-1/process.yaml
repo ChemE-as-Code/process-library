@@ -1,32 +1,108 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of bio-ethylene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written dataset after one open process model,
+# with no flowsheet and an unlinked ethanol feed) to a Tier 2 concept flowsheet of the same route
+# (issue #635); DESIGN.md D-013 records what changed in the LCI.
 schema: cheme-as-code/process/v1
 id: bio-ethylene-1
-title: Bio-ethylene by catalytic dehydration of ethanol (adiabatic fixed beds, steam dilution)
+title: Bio-ethylene by dehydration of bio-ethanol over alumina, four adiabatic beds with steam dilution (200 kt/a)
 summary: >-
-  Sourced conceptual inventory per tonne of polymer-grade ethylene from bought bio-ethanol: the
-  ethanol feed from a published simulation's yield, by-products from the stoichiometry of its eight
-  reactions, utilities from the same study. No flowsheet; not reviewed.
+  Continuous ethanol-to-ethylene plant: anhydrous bio-ethanol (bioethanol-1) vaporised, diluted
+  with steam and dehydrated over gamma-alumina in four adiabatic beds reheated in a fired heater;
+  quench, compression, caustic wash, drying, C2 splitter and stripper to polymer grade. Concept
+  stage after an open process model, balance solved by core, preliminary LCI with the biogenic
+  carbon traced.
+description: |
+  Ethanol is dehydrated to ethylene and water, C2H5OH -> C2H4 + H2O (+45.3 kJ/mol), over a
+  SynDol-type gamma-alumina catalyst. The plant follows the open process model of Arvidsson and
+  Lundin (2011, a Chalmers MSc thesis) of the Halcon SD design that Chematur offers: four
+  adiabatic fixed beds in series, each fed at 450 degC, 11.4 bar at the inlet, steam injected 1:1
+  by weight, the effluent of each bed reheated in a furnace. Their reaction table gives 99.5 %
+  conversion with 98.8 % of the converted ethanol to ethylene and the rest to diethyl ether,
+  acetaldehyde, ethane, propylene, butenes, CO, CO2, methane and hydrogen. The effluent preheats
+  the feed and the liquid ethanol, is quenched with circulating water at the reactor's pressure,
+  compressed to 2.8 MPa(a) in two stages, washed with caustic soda for its CO2, dried on 3A
+  molecular sieves and separated in a C2 splitter and stripper with a joint condenser at -25 degC
+  on propylene refrigeration. The quench water is recycled as dilution steam (an MP-steam
+  generator); its purge, the reaction water, is stripped of its organics and goes to treatment.
+  The C2-splitter bottoms, the stripper's lights and the stripped organics are fired in the
+  heater with natural gas.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the reactor, the caustic
+  tower and the firebox are conversion steps, the columns, drums and dryers component splits;
+  four design specifications set the ethanol for 200 kt/a, the purge that gives 1 kg of dilution
+  steam per kg of ethanol, the caustic and the combustion air, with one tear (the dilution steam).
+  The reactor's interheating (10.35 MW) is core's conversion-step duty on the elements basis; the
+  other duties and the natural gas come from a balance script, which closes the plant's energy
+  balance to 0.4 %. The effluent heats the feed (E-102), the liquid ethanol (E-103) and the
+  stripper's reboiler (E-104). Per kg of ethylene: 1.689 kg of 99.55 wt% ethanol (1.682 kg as
+  ethanol), 6.7 g of 50 wt% caustic soda, 19.7 g of natural gas (0.27 kWh LHV, with 0.30 kWh of
+  by-products fired), 1.55 kWh MP steam (1.17 kWh of it the dilution steam), 0.002 kWh LP steam,
+  0.252 kWh electricity (0.196 kWh the refrigeration), 1.97 kWh to cooling water, 0.66 kg of
+  effluent; 54 g of fossil and 72 g of biogenic CO2 from the stack. See DESIGN.md for every
+  assumption.
 families: [bio-based-chemicals]
-keywords: [bio-ethylene, ethylene, ethanol dehydration, bioethanol, alumina, adiabatic reactor, green polyethylene]
-facets: {feedstock_basis: [biogenic, fossil, electricity], product_classes: [chemicals], unit_operations: [reaction, compression, absorption, adsorption, cryogenic-distillation], region: generic}
+keywords: [bio-ethylene, ethylene, ethene, green polyethylene, ethanol dehydration, bio-ethanol, alumina, SynDol, adiabatic reactor, steam dilution, fired heater, quench, caustic wash, molecular sieve, C2 splitter, refrigeration, biogenic carbon]
+facets:
+  feedstock_basis: [biogenic]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, absorption, adsorption, cryogenic-distillation, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The conversions are an open process
+# model's; the separator splits, the refrigeration and the heat integration are assumed
+# (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 28 steps within tolerance). cheme process propagate
+    solves the feeds with four design specifications (200 kt/a; 1 kg of dilution steam per kg of
+    ethanol after Arvidsson and Lundin 2011; 2.1 mol NaOH per mol CO2; 2.5 mol% O2 in the flue
+    gas) together with one tear, the conversion steps R101 (their Table D1 and 99.5 % conversion),
+    R202 and H101, and six component separators with ASSUMED splits. R101's interheating (10.35 MW)
+    is core's conversion-step duty; scripts/balance.py gives the other duties, the compressor
+    and refrigeration powers and the natural gas (ideal-gas data with thermo 0.6.1's liquid heat
+    capacities and heats of vaporization; no property package of core covers these streams, L-2)
+    and closes the plant's energy balance within 0.43 %. Preliminary gate-to-gate LCI: ethanol
+    linked to bioethanol-1, caustic to chlor-alkali-1, natural gas by mass, MP and LP steam as
+    heat, electricity, cooling water and the effluent through the shared entries; biogenic and
+    fossil CO2 apart. cheme maturity reaches no level (assumed splits); the claim `maturity:
+    concept` is the lowest value of the schema, not an evidenced level. Not reviewed. Needs
+    cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ethanol", note: "bought hydrated bio-ethanol (93 wt% in the source), counted as ethanol; not linked to ethanol-1, which makes synthetic ethanol from ethylene"}
-    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:caustic-50", note: "caustic wash of the CO2, 50 wt% solution counted per kg of solution; linked to chlor-alkali-1 (lca/mappings.yaml)"}
+    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ETF", note: "Anhydrous bio-ethanol (bioethanol-1, 99.55 wt%, undenatured), 1.689 kg/kg (1.682 kg as ethanol); biogenic carbon"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAF", note: "Caustic soda 50 wt% (chlor-alkali-1) for the caustic tower, 6.7 g of solution per kg"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas to the fired heater, taken as methane, 19.7 g/kg (0.27 kWh LHV)"}
+    - {chemical: air, role: reactant, inventory_key: "feed:AIR", note: "Combustion air of the fired heater, 0.79 kg/kg"}
   outputs:
-    - {chemical: ethylene, role: main-product, inventory_key: "product:ethylene", note: "polymer grade, 99.95 vol%"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater"}
+    - {chemical: ethylene, role: main-product, inventory_key: "product:ETHP", note: "Polymer-grade ethylene, 99.96 mol% (0.04 mol% ethane), liquid at 2400 kPa(a) and 251 K, 25.0 t/h; biogenic carbon"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Effluent to biological treatment, 0.66 kg/kg: the stripped reaction water, the spent caustic (sodium carbonate) and the dryers' water"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "Flue gas of the fired heater, 0.84 kg/kg: 54 g fossil CO2 (natural gas) and 72 g biogenic CO2 (the fired by-products) per kg"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "superheated at 11.4 bar, injected into the reactor feed 1:1 by weight; counted by mass"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "simulated process units and cooling-water supply; refrigeration power not included"}
-basis: {capacity: "per tonne of ethylene (the dataset's basis); the source's plant makes 200 kt/a"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "1.55 kWh/kg of MP steam 1800 kPa(a): the dilution steam generator (29.2 MW), the ethanol vaporiser (9.3 MW) and the dryers' regeneration"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.002 kWh/kg of LP steam 450 kPa(a): the C2-splitter bottoms vaporiser (the stripper is reboiled on the reactor effluent)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.252 kWh/kg: the propylene refrigeration (4.9 MW), the product gas compressor (1.2 MW) and the pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.97 kWh/kg removed by cooling water, 1.45 kWh/kg of it the quench"}
+basis:
+  capacity: "200 kt/a of polymer-grade ethylene (25 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with a bio-ethanol supply, not chosen
 references:
-  - {title: "Arvidsson, M., Lundin, B. (2011) Process integration study of a biorefinery producing ethylene from lignocellulosic feedstock for a chemical cluster. MSc thesis, Chalmers University of Technology", url: "https://odr.chalmers.se/handle/20.500.12380/140886"}
-  - {title: "Haro, P., Ollero, P., Trippe, F. (2013) Technoeconomic assessment of potential processes for bio-ethylene production. Fuel Processing Technology 114:35-48 (accepted manuscript, idus.us.es)", doi: 10.1016/j.fuproc.2013.03.024}
-  - {title: "IEA-ETSAP and IRENA (2013) Production of Bio-ethylene. Technology Brief I13", url: "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2013/IRENA-ETSAP-Tech-Brief-I13-Production_of_Bio-ethylene.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/bio-ethylene-1, access: public}
+  - {title: "Arvidsson, M., Lundin, B. (2011) Process integration study of a biorefinery producing ethylene from lignocellulosic feedstock for a chemical cluster. MSc thesis, Chalmers University of Technology: stand-alone ethanol dehydration plant (sections 2.2 and 3.2, Tables 4.2 and 4.4, section 4.2.2, Appendix D Table D1)", url: "https://odr.chalmers.se/handle/20.500.12380/140886"}
+  - {title: "Haro, P., Ollero, P., Trippe, F. (2013) Technoeconomic assessment of potential processes for bio-ethylene production. Fuel Processing Technology 114:35-48 (accepted manuscript, idus.us.es): Table 4 (dehydration reactor conditions and carbon selectivities) and Table 10 (benchmark only)", doi: 10.1016/j.fuproc.2013.03.024}
+  - {title: "IEA-ETSAP and IRENA (2013) Production of Bio-ethylene. Technology Brief I13: process and technology status, plants (benchmark and route)", url: "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2013/IRENA-ETSAP-Tech-Brief-I13-Production_of_Bio-ethylene.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies, heat capacities, heats of vaporization, vapour pressures, liquid densities; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/bio-ethylene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

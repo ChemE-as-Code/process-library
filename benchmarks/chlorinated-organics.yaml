@@ -2,14 +2,17 @@
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
-# vcm-1:
-# Independence: the oxygen and residue KPIs come from the dataset's own document (LVOC BREF 2017),
-# but neither value is transcribed: both are calculated from the chlorine and ethylene figures by
-# stoichiometry, so they test the model's closure, not new plant data. The ethylene and CO2 KPIs are
-# bound to IPCC 2006 defaults, which average the plant data of the earlier (2003) LVOC BREF: a
-# different data collection, though not a fully independent one. The EU ETS benchmark is the most
-# independent figure (verified 2016-2017 emissions of EU installations), but it is the mean of the
-# 10 % best plants, not a range, so it is recorded and not bound.
+# vcm-1 (Tier 2 since #603, its dataset written from the flowsheet):
+# Independence: the dataset takes no consumption from the LVOC BREF any more. Its ethylene, oxygen
+# and chlorine follow from the oxychlorination patent's selectivities (US 6 180 841 B1), the
+# ASSUMED direct-chlorination by-products, splits and purge, and the chlorine balance, so the
+# BREF's plant figures check the flowsheet. The CO2 KPI keeps IPCC 2006's default, which averages
+# the plant data of the earlier (2003) LVOC BREF: a different data collection, though not a fully
+# independent one. The EU ETS benchmark is the most independent figure (verified 2016-2017
+# emissions of EU installations), but it is the mean of the 10 % best plants, not a range, so it is
+# recorded and not bound. The residue KPI is not bound any more: the light and heavy residues are
+# incinerated inside the boundary and are no exchange of the dataset (33.0 kg/t of them, inside the
+# BREF's 20-62, vcm-1 DESIGN.md D-004).
 #
 # Benzyl chloroformate (benzyl-chloroformate-1, #153): no open source gives a plant's specific
 # consumptions. The stoichiometric floors are 0.634 kg benzyl alcohol and 0.580 kg phosgene per
@@ -66,11 +69,29 @@
 # chloride yield; the dataset's phase split is calibrated to it, so binding it would only check
 # the calibration.
 #
+# Benzyl chloride (benzyl-chloride-1, #590): PubChem's HSDB summary gives an overall yield on
+# toluene above 90 % with the toluene recycled, a bound on the toluene use (0.728 to 0.809
+# kg/kg). No open source gives the chlorine use per kg; its stoichiometric floor is 0.560 kg/kg.
+#
 # Iodomethane (iodomethane-1, #163; in this family as the halogenated organics, as benzyl
 # bromide: the taxonomy has no iodine family): CN 114195616 B, the dataset's basis, states yields
 # of 95-96 % but not on which feed, so no specific consumption follows from it. The
 # stoichiometric floors are 0.894 kg iodine and 0.226 kg methanol per kg (6 CH3OH + 2 P + 3 I2 ->
 # 6 CH3I + 2 H3PO3); they are limits, not ranges.
+#
+# Oxalyl chloride (oxalyl-chloride-1, #144): US 4 341 720 A, the dataset's basis, states yields
+# of 62 to 91 % of theory on the acid as oxalyl chloride in the crude distillate of its
+# laboratory Examples 1 to 17, which bound the acid's use; the dataset's selectivity is calibrated to the crude of its Examples 19 and 20,
+# so the reference is not independent. No open source gives a PCl3 use per kg beyond one
+# laboratory charge; the stoichiometric floor is 2.164 kg/kg.
+#
+# Methylchlorosilanes (methylchlorosilanes-1, #522; with the chlorinated organics as a chlorinated
+# organosilicon made from methyl chloride): no open source read gives a plant's specific
+# consumptions. The stoichiometric floors are 0.218 kg silicon and 0.782 kg methyl chloride per
+# kg of Me2SiCl2 (Si + 2 CH3Cl -> (CH3)2SiCl2); they are limits, not ranges. The open ranges of
+# the silicon conversion (90 to 98 %) and the product distribution (Wikipedia, Direct process)
+# are the dataset's own basis (DESIGN.md D-004), so a range derived from them would only check
+# the arithmetic; they are not bound here.
 schema: cheme-as-code/benchmarks/v1
 family: chlorinated-organics
 
@@ -93,7 +114,7 @@ kpis:
       - id: bref-lvoc-vcm-ethylene
         range: [0.46, 0.47]
         basis: unallocated
-        note: The dataset's own source for its ethylene (it takes the midpoint), so binding it would be transcription only.
+        note: The Tier 1 dataset's own source for its ethylene (it took the midpoint); the Tier 2 dataset calculates its ethylene from the flowsheet, so the range now checks it.
         conditions: {technology: "balanced EDC/VCM unit (the table is headed for air-based oxychlorination but gives both air and oxygen figures)", region: EU}
         source: &bref-vcm
           citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
@@ -109,6 +130,16 @@ kpis:
         range: [0.13, 0.14]
         basis: unallocated
         note: Our reading is that the oxygen figure belongs to oxygen-based oxychlorination and the 0.73 kg/kg air figure of the same table to air-based units; the source does not say so explicitly.
+        conditions: {technology: balanced EDC/VCM unit, region: EU}
+        source: *bref-vcm
+  vcm-specific-chlorine:
+    title: Chlorine (Cl2) consumption per t of VCM
+    unit: kg/kg
+    references:
+      - id: bref-lvoc-vcm-chlorine
+        range: [0.59, 0.59]
+        basis: unallocated
+        note: One value of the source, recorded as a zero-width range and not widened; the stoichiometric floor is 0.567 kg/kg.
         conditions: {technology: balanced EDC/VCM unit, region: EU}
         source: *bref-vcm
   vcm-specific-residues:
@@ -237,23 +268,77 @@ kpis:
     title: Methanol consumption per kg of iodomethane (red phosphorus route)
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of iodomethane found (searched as for mei-specific-iodine): CN 114195616 B gives the charges of its examples, which the dataset takes as its ratio, so they are no independent reference. Only the stoichiometric floor, 0.226 kg/kg, is known."
+  oxcl-specific-oxalic-acid:
+    title: Oxalic acid (anhydrous) consumption per kg of oxalyl chloride (PCl5 route)
+    unit: kg/kg
+    references:
+      - id: us4341720-yields-oxa
+        range: [0.7795, 1.1442]
+        basis: unallocated
+        note: "The oxalyl chloride in the crude distillate (mixed with mostly POCl3) of the patent's Examples 1 to 17, 62 to 91 % of theory on the acid, with PCl5 in POCl3 and an amine or amide catalyst ((COOH)2 -> (COCl)2, 90.034 / 126.92 = 0.7094 kg/kg at 100 %, divided by 0.91 and 0.62); the 2,4-dimethylpyridine Examples 8 and 9 give 85 and 91 %. Examples 19 and 20 (PCl5 made in situ, the residue re-used) give 85.0 % in the crude (2052 g at 21.9 wt%) and 84.2 % isolated (445 g from 375 g of acid, 0.843 kg/kg). Laboratory examples; not independent of oxalyl-chloride-1, which takes its ratios and its selectivity from the same patent."
+        conditions: {technology: "oxalic acid with PCl5 in POCl3 and a tertiary amine, pyridine or carboxamide catalyst, 40-80 C at 0.15-0.5 bar, the product distilled off and rectified; laboratory batch and one continuous example", region: DE, year: 1982}
+        source:
+          citation: "Vogel, A.; Steffan, G.; Mannes, K.; Trescher, V. (Bayer AG) (1982) Process for the preparation of oxalyl chloride. US Patent 4,341,720 A"
+          url: https://patents.google.com/patent/US4341720A/en
+          locator: "Description (yields of Examples 1 to 17) and Examples 19 and 20"
+          kind: other
+          accessed: "2026-11-12"
+  oxcl-specific-pcl3:
+    title: Phosphorus trichloride consumption per kg of oxalyl chloride (PCl5 made in situ)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's PCl3 use per kg of oxalyl chloride found (searched 2026-11-12: Google Patents US 4 341 720 A read, whose Example 20 adds 1025 g of PCl3 to the previous batch's residue for 445 g of product, 2.30 kg/kg, one laboratory value with the heel not at steady state; US 4 390 708 A and US 2 816 141 A use other routes). Only the stoichiometric floor, 2.164 kg/kg at 2 mol per mol, is known."
+  mscl-specific-thionyl-chloride:
+    title: Thionyl chloride consumption per kg of methanesulfonyl chloride (methanesulfonic acid route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's or a pilot's thionyl chloride use per kg of methanesulfonyl chloride found (searched 2026-11-12/13: Organic Syntheses, Coll. Vol. 4, 571, the dataset's basis, read: 238 g of thionyl chloride for 122-143 g of product, about 1.7-2.0 kg/kg in the laboratory without recovering the excess, so no independent reference; EP 0 010 162 B1 read, another route; web search for production consumption figures gave no plant data). Only the stoichiometric floor, 1.039 kg/kg, is known."
+  mscl-specific-methanesulfonic-acid:
+    title: Methanesulfonic acid consumption per kg of methanesulfonyl chloride
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's methanesulfonic acid use per kg of methanesulfonyl chloride found (searched as for mscl-specific-thionyl-chloride): Organic Syntheses' 71-83 % yield on a 95 % acid in the laboratory is the dataset's own source, not an independent reference. Only the stoichiometric floor, 0.839 kg/kg, is known."
+  dmdcs-specific-silicon:
+    title: Silicon consumption per kg of dimethyldichlorosilane (direct process)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's silicon use per kg of Me2SiCl2 found (searched 2026-11-19: US 4 500 724 A, US 2017/0305939 A1, Wikipedia's Direct process and Dimethyldichlorosilane pages read; a web search for direct-process consumption figures gave no plant data). The open silicon conversion (90 to 98 %) and product distribution are the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.218 kg/kg, is known."
+  dmdcs-specific-methyl-chloride:
+    title: Methyl chloride consumption per kg of dimethyldichlorosilane (direct process)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's methyl chloride use per kg of Me2SiCl2 found (searched as for dmdcs-specific-silicon). Only the stoichiometric floor, 0.782 kg/kg, is known."
+  bncl-specific-toluene:
+    title: Toluene consumption per kg of benzyl chloride (side-chain chlorination)
+    unit: kg/kg
+    references:
+      - id: hsdb-bncl-yield-toluene
+        range: [0.7279, 0.8088]
+        basis: unallocated
+        note: "The source states an overall yield on toluene of more than 90 % once the toluene is recycled and the over-chlorinated products are distilled off: 92.141 / 126.583 = 0.7279 kg/kg at 100 % (the stoichiometric floor), 0.8088 at 90 %. A bound, not a measured range: a yield above 90 % lies inside it. Independent of benzyl-chloride-1, whose yield follows from CN 107473931 A's chlorination depth and its column splits."
+        conditions: {technology: "thermal or photochemical chlorination of toluene at 65-100 C, to no more than about 50 % toluene conversion, toluene recycled, batch or continuous"}
+        source:
+          citation: "National Library of Medicine, PubChem Compound Summary CID 7503, Benzyl chloride: Hazardous Substances Data Bank, Methods of Manufacturing"
+          url: https://pubchem.ncbi.nlm.nih.gov/compound/7503
+          locator: "Use and Manufacturing, Methods of Manufacturing"
+          kind: government
+          accessed: "2026-12-02"
+  bncl-specific-chlorine:
+    title: Chlorine consumption per kg of benzyl chloride (side-chain chlorination)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's chlorine use per kg of benzyl chloride found (searched 2026-12-02: Google Patents CN 107473931 A, CN 101219927 A, US 3 816 287 A and EP 0 612 707 B1 read, none states a chlorine consumption per product; PubChem CID 7503 (HSDB) gives the yield on toluene only). CN 107473931 A's chlorination depth is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.560 kg/kg, is known."
 datasets:
   - process: vcm-1
-    dataset: vcm-balanced-oxygen
-    conditions: {technology: "balanced process, oxygen-based oxychlorination, thermal EDC cracking", basis: conceptual inventory}
+    dataset: vinyl-chloride-monomer-by-the-balanced-edc-process-oxygen-based-oxychlorination-300-kt-a
+    conditions: {technology: "balanced process: HTC direct chlorination, oxygen-based fixed-bed oxychlorination, thermal EDC cracking, residues incinerated with caustic scrubbing", basis: "concept balance solved by core (vcm-1 DESIGN.md D-004 to D-010)"}
     kpis:
-      vcm-specific-ethylene:
-        expression: feed:ethylene / product:vinyl-chloride
-        per: product:vinyl-chloride
-        reference: ipcc-2006-vcm-balanced-ethylene
-        out_of_range_reason: "The dataset takes the midpoint of the 2017 BREF's 0.46 to 0.47 kg/kg (newer EU plants, two thirds with oxygen-based oxychlorination, which the BREF says raises the yield); the IPCC default rests on the 2003 BREF data."
-      vcm-specific-oxygen: {expression: feed:oxygen / product:vinyl-chloride, per: product:vinyl-chloride, reference: bref-lvoc-vcm-oxygen}
-      vcm-specific-residues: {expression: output:residues / product:vinyl-chloride, per: product:vinyl-chloride, reference: bref-lvoc-vcm-residues}
+      vcm-specific-ethylene: {expression: feed:ETH / product:VCMP, per: product:VCMP, reference: bref-lvoc-vcm-ethylene}
+      vcm-specific-oxygen: {expression: feed:OXY * 0.996401 / product:VCMP, per: product:VCMP, reference: bref-lvoc-vcm-oxygen}
+      vcm-specific-chlorine:
+        expression: feed:CL2 * 0.9918815 / product:VCMP
+        per: product:VCMP
+        reference: bref-lvoc-vcm-chlorine
+        out_of_range_reason: "0.595 kg Cl2/kg (the chlorine gas's 99.19 wt% Cl2), 0.9 % above the source's single value: the model neutralises the HCl of the incinerated vents and residues (21.7 kg Cl/t) and of the oxychlorination water (5.8 kg Cl/t) with caustic; many plants recover the incinerator's HCl to oxychlorination (LVOC BREF 11.2.2.6), which would give about 0.573 (vcm-1 DESIGN.md D-010)."
       vcm-direct-co2:
-        expression: emission:CO2 / product:vinyl-chloride
-        per: product:vinyl-chloride
+        expression: emission:CO2 / product:VCMP
+        per: product:VCMP
         reference: ipcc-2006-vcm-balanced-co2
-        out_of_range_reason: "The dataset burns the 2017 BREF's fuel midpoint (3.8 GJ/t) and only the ethylene left unconverted; the IPCC default averages older plants (2003 BREF data) and includes support fuel of the waste-gas incinerators, which is not counted separately here (see the dataset's parameter fuel). Nor is the CO2 of incinerating the dataset's 28.5 kg/t of residues (about 19 kg/t as 1,1,2-trichloroethane, 0.214 kmol x 2 x 44.009): the residues are an output to treatment that no Atlas entry takes yet (a mapping gap), so that CO2 belongs to the unlinked treatment. The value lies between it and the EU ETS mean of the 10 % best plants (0.171 t/t, which also counts steam and hydrogen fuel), recorded beside it."
+        out_of_range_reason: "0.264 t/t from the two stacks (furnace 0.197, incinerator with its vents, residues and support fuel 0.067): the furnace burns 3.58 GJ/t at 90.8 % on the LHV and the oxygen-based oxychlorinator burns only 0.13 % of its ethylene (US 6 180 841 B1), where the IPCC default averages older plants (2003 LVOC BREF data); it lies between the default and the EU ETS mean of the 10 % best plants (0.171 t/t, which also counts steam and hydrogen fuel), recorded beside it (vcm-1 DESIGN.md D-008, D-013)."
   - process: benzyl-chloroformate-1
     dataset: benzyl-chloroformate-by-semi-batch-phosgenation-of-benzyl-alcohol-1000-t-a
     conditions: {technology: "phosgenation of neat benzyl alcohol with phosgene gas at 278 K and 50 kPa(a), semi-batch, degassed, not distilled, caustic off-gas scrubber", basis: "concept balance, ratios from the patent's Ex. 3 and ASSUMED kinetics (DESIGN.md D-004, D-005)"}
@@ -304,3 +389,28 @@ datasets:
     kpis:
       mei-specific-iodine: {expression: feed:IOD / product:MEI, per: product:MEI}
       mei-specific-methanol: {expression: feed:MEOH / product:MEI, per: product:MEI}
+
+  - process: oxalyl-chloride-1
+    dataset: oxalyl-chloride-from-oxalic-acid-and-phosphorus-pentachloride-made-in-situ-batch-reaction-with-gas-evolution-and-batch-distillation-500-t-a
+    conditions: {technology: "PCl3 chlorinated to PCl5 in a recycled heel at 333 K, anhydrous oxalic acid in POCl3 dosed at 333 K and 101 kPa(a), gases vented through a chilled-water condenser to a water absorber, the crude stripped at 15 kPa(a) and rectified through a packed column on the still", basis: "concept balance, the patent's Examples 19 and 20 ratios, the selectivity calibrated to their crude, ASSUMED kinetics, still ends, column stages and reflux (DESIGN.md D-004 to D-008)"}
+    kpis:
+      oxcl-specific-oxalic-acid: {expression: feed:OXAF / product:OXCLP, per: product:OXCLP, reference: us4341720-yields-oxa}
+      oxcl-specific-pcl3: {expression: feed:PCL3F / product:OXCLP, per: product:OXCLP}
+  - process: methanesulfonyl-chloride-1
+    dataset: methanesulfonyl-chloride-by-semi-batch-reaction-of-methanesulfonic-acid-with-thionyl-chloride-and-batch-vacuum-distillation-1000-t-a
+    conditions: {technology: "thionyl chloride dosed into methanesulfonic acid at 368 K (semi-batch, 4/3 mol per mol), SO2 and HCl to a caustic scrubber, batch vacuum distillation at 4 kPa(a) through an 8-stage column, the forerun's thionyl chloride recycled (a tenth purged)", basis: "concept balance, the Organic Syntheses procedure's ratio, times and temperature, ASSUMED kinetics, still ends and column (DESIGN.md D-004 to D-008)"}
+    kpis:
+      mscl-specific-thionyl-chloride: {expression: feed:SOCL2 / product:MSCL, per: product:MSCL}
+      mscl-specific-methanesulfonic-acid: {expression: feed:MSA / product:MSCL, per: product:MSCL}
+  - process: methylchlorosilanes-1
+    dataset: methylchlorosilanes-by-the-direct-process-silicon-and-methyl-chloride-over-copper-in-a-fluidised-bed-with-crude-silane-distillation-60-kt-a-me2sicl2
+    conditions: {technology: "direct process: ground silicon with methyl chloride over a copper catalyst in a fluidised bed at 573 K and 400 kPa(a), methyl chloride recovered at 800 kPa(a) with a brine-cooled vent condenser and recycled, crude distilled in three columns", basis: "concept balance, ASSUMED conversions and crude distribution inside the open ranges (MeHSiCl2 below one of them) (DESIGN.md D-003, D-004, D-007, D-008)"}
+    kpis:
+      dmdcs-specific-silicon: {expression: feed:SIF / product:DMDCSP, per: product:DMDCSP}
+      dmdcs-specific-methyl-chloride: {expression: feed:MECLF / product:DMDCSP, per: product:DMDCSP}
+  - process: benzyl-chloride-1
+    dataset: benzyl-chloride-by-continuous-photochlorination-of-toluene-30-kt-a
+    conditions: {technology: "continuous photochlorination of toluene at 363 K to 45 wt% benzyl chloride in the crude (CN 107473931 A), HCl absorbed to 32 wt% acid, toluene stripped under vacuum and recycled, benzyl chloride distilled at 5 kPa(a) from the crude benzal chloride", basis: "concept balance, the source's chlorination depth, ASSUMED column splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      bncl-specific-toluene: {expression: feed:TOL / product:BNCLP, per: product:BNCLP, reference: hsdb-bncl-yield-toluene}
+      bncl-specific-chlorine: {expression: feed:CL2 / product:BNCLP, per: product:BNCLP}

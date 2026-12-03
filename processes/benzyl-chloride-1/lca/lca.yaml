@@ -1,0 +1,102 @@
+# Goal and scope of the benzyl-chloride-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of benzyl chloride from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the toluene to btx-1, the chlorine to
+# chlor-alkali-1, the LP steam as heat and the absorber water to deionised water; the shared
+# lci/mappings.yaml links electricity and cooling water through its proxies; the brine
+# refrigeration and the tail gas's treatment stay gaps.
+#
+# Three outputs leave with a use: the benzyl chloride (the reference product), the crude benzal
+# chloride (heavies) and the 32 wt% hydrochloric acid. D-009 decides: both are co-products, the
+# allocation below.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of benzyl chloride made by continuous
+  photochemical side-chain chlorination of toluene at a low chlorination depth, with HCl
+  absorption to 32 wt% hydrochloric acid, toluene recycle and vacuum distillation from the crude
+  benzal chloride, at the concept stage: which raw materials, utilities, wastes and co-products
+  the plant exchanges per kg of benzyl chloride, as the foreground for a cradle-to-gate study with
+  the library's toluene and chlorine.
+functional_unit: {product: BNCLP, amount: 1, unit: kg, source: "1 kg of benzyl chloride (modelled 99.86 wt%) at the plant gate to storage, stream S12 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous photochlorination of toluene with dry chlorine at 363 K and 115 kPa(a) in a cascade of glass-lined stirred photochlorinators with mercury immersion lamps, to 45 wt% benzyl chloride in the crude (CN 107473931 A); HCl off-gas through reflux and brine vent condensers to a falling-film absorber making 32 wt% hydrochloric acid; toluene stripped at 15 kPa(a) and recycled, benzyl chloride distilled overhead at 5 kPa(a) from the crude benzal chloride; 30 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [BNCLP, HEAVY, HCLAQ]
+  shares: {BNCLP: 0.8923, HEAVY: 0.1077, HCLAQ: 0.0}
+  source: >-
+    D-009 (agent proposal, for the LCA practitioner to confirm): the benzyl chloride (S12,
+    3755.4 kg/h) and the crude benzal chloride (S13, 453.4 kg/h: 83 wt% benzal chloride, 8 wt%
+    each benzotrichloride and benzyl chloride, sold to benzaldehyde and benzoyl chloride makers)
+    share the burdens by mass, 3755.4 / 4208.8 = 0.8923 and 0.1077; the 32 wt% hydrochloric
+    acid (S8, 1.068 kg per kg of benzyl chloride) takes none.
+  deviation: >-
+    The library hierarchy (docs/system-model.md) has no physical relationship here: the three
+    leave one chlorination and two separations, but the acid carries no energy content and no
+    property package covers HCl-water for an exergy. The WBCSD rule (step 3) would compare
+    prices: merchant hydrochloric acid is priced well over five times below a chlorinated
+    toluene per kg, so it gives economic allocation, under which the acid's share is a few per
+    cent. No prices are sourced at the concept stage (the registry holds none), so the acid is
+    given 0, as benzoyl-chloride-1 gives its acid (conservative for the organic products), and
+    the two organic co-products, whose prices per kg are of the same order, share by mass, which
+    is what the WBCSD rule gives for a price ratio below 5. Revisit once open prices are in the
+    registry.
+flows:
+  # --- raw materials
+  - key: feed:TOL
+    missing: "linked to processes/btx-1 (lca/mappings.yaml): toluene from the solvent extraction of catalytic reformate"
+    source: "flowsheet stream S1, 0.800 kg/kg (D-003); 90.8 % of it ends in the product, the rest in the heavies and the tail gas"
+  - key: feed:CL2
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): dry chlorine gas 400 kPa(a) from membrane electrolysis"
+    source: "flowsheet stream S2, 0.670 kg/kg with its 0.81 wt% oxygen (D-003, D-004)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S7, the absorber water for 32 wt% acid, 0.726 kg/kg (D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (the photochlorinators' mercury lamps) and P2 (vacuum and liquid pumps), 0.025 kWh/kg (D-005, D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q4 and Q6, the two column reboilers, 0.335 kWh/kg (D-007, D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (R-101, from cheme process propagate), Q3 (the absorber), Q5 and Q7 (the column condensers and the product cooler), 0.839 kWh/kg (D-008)"
+  - key: product:BRINE
+    missing: "not mapped (an Atlas gap: the shared vocabulary has no refrigeration entry), D-010; connect to: refrigeration at 253 K by a site brine chiller, per kWh of heat removed (its electricity at a coefficient of performance of about 2)"
+    source: "flowsheet energy stream Q2, the vent condenser E-101, 0.011 kWh/kg (D-005, D-008)"
+  # --- wastes to treatment
+  - key: product:VENT
+    treatment: {kind: waste, route: "the absorber's tail gas (66 wt% oxygen, 32 wt% toluene, 2 wt% HCl; 8.3 g per kg of benzyl chloride) to the site's caustic vent scrubber and thermal oxidiser, which takes the HCl and burns the toluene (D-006)"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: thermal oxidation of a chlorinated vent gas with caustic scrubbing, per kg, with the CO2 of its toluene"
+    source: "flowsheet stream S9, 0.0083 kg/kg (D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of toluene, benzyl chloride, chlorine and HCl from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: vacuum-vents, method: storage-tank, equipment: [C-201, C-202], reason: "The vacuum pumps' exhaust (air in-leakage with toluene and benzyl chloride traces and dissolved HCl) goes to the site vent scrubber; not estimated at the concept stage (D-007, D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the toluene, crude, benzyl chloride, benzal chloride and acid tanks (nitrogen-blanketed, vented to the vent scrubber, ASSUMED) is not estimated (D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with toluene and chlorine supply, a vent scrubber and a thermal oxidiser, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #590, unreviewed"

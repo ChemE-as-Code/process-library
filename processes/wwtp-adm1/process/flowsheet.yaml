@@ -1,0 +1,47 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: BSM2 anaerobic sludge digester
+cases:
+  - id: baseline
+    default: true
+    provenance: given
+    source: inputs/baseline.json
+    description: Constant ADM1 feed and stored digester initial state from the IWA BSM2 R2019b release.
+feeds:
+  - id: INF
+    title: Sludge feed after ASM to ADM conversion
+    category: wastewater
+    ports:
+      - {id: out, direction: out}
+products:
+  - id: GAS
+    title: Wet biogas
+    category: by_product
+    ports:
+      - {id: in, direction: in}
+  - id: LIQ
+    title: Liquid digestate
+    category: wastewater
+    ports:
+      - {id: in, direction: in}
+blocks:
+  - id: DIGESTION
+    title: Anaerobic digestion
+    class: ProcessStep
+    ports:
+      - {id: feed, direction: in}
+      - {id: gas, direction: out}
+      - {id: liquid, direction: out}
+steps:
+  - id: AD1
+    title: ADM1 stirred digester
+    block: DIGESTION
+    class: ProcessStep
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liquid, direction: out, delegates: liquid}
+streams:
+  - {id: SLUDGE_FEED, title: Sludge feed, from: INF.out, to: AD1.feed, template: sludge}
+  - {id: BIOGAS, title: Wet biogas at 35 °C and 1.013 bar, from: AD1.gas, to: GAS.in, template: biogas}
+  - {id: DIGESTATE, title: Liquid digestate, from: AD1.liquid, to: LIQ.in, template: sludge}

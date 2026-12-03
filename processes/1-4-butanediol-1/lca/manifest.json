@@ -1,0 +1,183 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg BDOP",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:e1db99628bef1c48ba660767ea8b953b385e9ba3484c81dc60fd865bddc2bb05",
+    "process/materials.yaml": "sha256:cb30d9a7387d082a896816e81119a6a06e03b0a346a50ca6a66fc105b577ae2d",
+    "process/flowsheet.yaml": "sha256:39077bb188e6710639bb69cd4ae5533c4e775246e331079963a9a17d2c55c7b1",
+    "lca/lca.yaml": "sha256:3bef522f34e40ef92990455965a8bf4099877f2982ce0f37208593521bed1370",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:4a7ed37e2347e6e36097736e27f671627037f4573507142fd2f336460e7e63bf",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.13"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 10,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:ACET": "gap",
+      "feed:FORM": "gap",
+      "feed:H2F": "gap",
+      "feed:MPS": "gap",
+      "feed:POWER": "gap",
+      "product:BDOP": "none",
+      "product:PURGEA": "gap",
+      "product:PURGEH": "gap",
+      "product:WW": "gap",
+      "product:HEAVY": "gap",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.6,
+    "C": 4.0,
+    "dqr_pef": 2.65,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 10
+  },
+  "balance": {
+    "dataset": "1-4-butanediol-by-the-reppe-route-ethynylation-of-formaldehyde-hydrogenation-of-butynediol-distillation-100-kt-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 21938.947,
+      "out": 21938.9173,
+      "residual": 0.0297,
+      "relative": 1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 7045.763884232,
+        "out": 7045.753899524,
+        "residual": 0.009984708,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 2466.339551541,
+        "out": 2466.335853469,
+        "residual": 0.003698072,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 8.431229353,
+        "out": 8.431217552,
+        "residual": 1.18e-05,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 12418.412313547,
+        "out": 12418.396329455,
+        "residual": 0.015984093,
+        "relative": 1e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 7045.763884232,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 6667.320779265,
+        "outputs": 378.433120259
+      },
+      "declared_outputs": {},
+      "in": 7045.763884232,
+      "out": 7045.753899524,
+      "residual": 0.009984708,
+      "relative": 1e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 7312.7,
+        "electricity": 1143.4,
+        "heat rejected": 24257.1
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:vacuum-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

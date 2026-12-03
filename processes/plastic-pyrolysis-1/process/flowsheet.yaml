@@ -1,0 +1,722 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# One line of a plastic waste pyrolysis plant: sorted mixed polyolefin bales are shredded, dried
+# with flue-gas heat, melted in an extruder with a degassing zone (moisture and most of the PVC's
+# HCl), and cracked at 748 K in an indirectly fired rotary kiln; the char leaves the kiln's
+# discharge end through a water-cooled screw; the vapours pass a hot condenser whose wax returns
+# to the kiln and a water-cooled condenser that gives the raw oil; the non-condensable gas is
+# washed with caustic and a third of it heats the kiln, the rest is exported (DESIGN.md D-001,
+# D-002).
+# Where the values come from:
+# - the feeds: the bale composition of D-003 at the ASSUMED capacity, the nitrogen ASSUMED, the
+#   caustic and its water scripts/balance.py's from the chlorine balance (D-007);
+# - the combustion air: core's design specification `air` (core ADR 0070) for 3 mol% O2 in the
+#   flue gas (ASSUMED, D-008);
+# - every other flow and composition: `cheme process propagate --fill` through the conversion
+#   steps X102, R201, C401 and H201 (process/reactions.yaml), the component separators D101,
+#   V102, V201, V301, V302 and V401 (`recovery:`), the mixer M401, the splitter S401 (its fuel
+#   share scripts/balance.py's) and the wax reflux loop (tear S9);
+# - the energy streams and the flue-gas temperatures: scripts/balance.py (balance-output
+#   contract, library ADR 0027), because core has no property data for the polymers and the
+#   lumps (L-2);
+# - other temperatures and pressures: ASSUMED design values (D-004 to D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Thermal pyrolysis of sorted mixed polyolefin waste in an extruder-fed rotary kiln to raw pyrolysis oil (5 t/h)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 5 t/h of sorted mixed polyolefin bales as received (40 kt/a in 8000 h), kiln at 748 K, the gas surplus exported (D-002)"
+    default: true
+    capacity: 5 t/h mixed polyolefin waste bales
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, a size of the larger plants operating, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S9
+    initial: {flow: 1850, unit: kg/h, basis: mass_fraction, composition: {WAX: 1.0}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 0.001, rel: 1.0e-6}}
+specs:
+  - id: air
+    vary: {stream: S28, initial: 7886}
+    target: {stream: S30, component: O2, quantity: fraction, basis: mole, value: 0.03}
+    provenance: assumed
+    source: "D-008: 3 mol% O2 in the wet flue gas of the kiln's gas burners (ASSUMED); scripts/balance.py solves the same target"
+
+feeds:
+  - {id: MPO, title: "Sorted mixed polyolefin packaging waste, bales (DKR 323-2 type), burden-free under cut-off", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: N2, title: "Nitrogen for inerting (feed hopper, extruder throat, kiln seals, char screw)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOH, title: "Caustic soda, 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PW, title: Process water to the scrubber, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: Combustion air, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electricity from the grid
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: shred, direction: out, kind: energy}
+      - {id: extr, direction: out, kind: energy}
+      - {id: other, direction: out, kind: energy}
+products:
+  - {id: OIL, title: "Raw pyrolysis oil to storage (not upgraded)", category: product, ports: [{id: in, direction: in}]}
+  - {id: GASX, title: "Pyrolysis gas exported (the surplus not burnt in the kiln furnace)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: CHAR, title: "Char with the inerts, to disposal", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: BRINE, title: "Scrubber bleed (NaCl brine), to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Flue gas of the kiln furnace to the stack, category: emission, ports: [{id: in, direction: in}]}
+  - {id: DRYV, title: "Dryer exhaust (the feed's moisture as vapour) to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water (heat rejected)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-009: 25/35 degC cooling water"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "D-009"}
+    ports:
+      - {id: hot, direction: in, kind: energy}
+      - {id: cold, direction: in, kind: energy}
+      - {id: char, direction: in, kind: energy}
+  - id: AMBIENT
+    title: Heat lost to the surroundings (furnace casing, kiln)
+    category: utility
+    utility: {kind: other}
+    ports:
+      - {id: furnace, direction: in, kind: energy}
+      - {id: kiln, direction: in, kind: energy}
+
+blocks:
+  - id: PRE
+    title: Pretreatment (shredder and dryer)
+    class: ProcessStep
+    ports:
+      - {id: bales, direction: in}
+      - {id: flakes, direction: out}
+      - {id: vapour, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: heat, direction: in, kind: energy}
+  - id: EXT
+    title: Melt extruder with degassing zone
+    class: Extruding
+    ports:
+      - {id: flakes, direction: in}
+      - {id: melt, direction: out}
+      - {id: vent, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: PYR
+    title: Rotary kiln with its gas-fired furnace, air preheater, char discharge and condensation train
+    class: ReactingChemicals
+    ports:
+      - {id: melt, direction: in}
+      - {id: n2, direction: in}
+      - {id: air, direction: in}
+      - {id: fuel, direction: in}
+      - {id: char, direction: out}
+      - {id: oil, direction: out}
+      - {id: gas, direction: out}
+      - {id: flue, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: dryheat, direction: out, kind: energy}
+      - {id: cw_hot, direction: out, kind: energy}
+      - {id: cw_cold, direction: out, kind: energy}
+      - {id: cw_char, direction: out, kind: energy}
+      - {id: loss_furnace, direction: out, kind: energy}
+      - {id: loss_kiln, direction: out, kind: energy}
+  - id: GAS
+    title: Gas cleaning (caustic scrubber) and fuel-gas splitter
+    class: Separating
+    ports:
+      - {id: vent, direction: in}
+      - {id: gas, direction: in}
+      - {id: naoh, direction: in}
+      - {id: water, direction: in}
+      - {id: brine, direction: out}
+      - {id: fuel, direction: out}
+      - {id: export, direction: out}
+
+steps:
+  # ---- PRE (D-004)
+  - id: X101
+    block: PRE
+    title: Bale breaker and shredder
+    class: Crushing
+    links: [{target: equipment, ref: X-101}]
+    ports:
+      - {id: in, direction: in, delegates: bales}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: D101
+    block: PRE
+    title: Belt dryer (hot air heated by the flue gas)
+    class: Drying
+    recovery:
+      outlets:
+        vapour: {H2O: 0.904522613}
+      provenance: assumed
+      source: "scripts/balance.py: the flakes dried from 5 wt% to 0.5 wt% water (ASSUMED, D-004)"
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out, delegates: vapour}
+      - {id: out, direction: out, delegates: flakes}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+  # ---- EXT (D-006)
+  - id: X102
+    block: EXT
+    title: Single-screw melt extruder (melting to 573 K, dehydrochlorination in the degassing zone)
+    class: ReactingChemicals
+    reactions: [DHC]
+    reactor: conversion
+    links: [{target: equipment, ref: X-102}]
+    ports:
+      - {id: in, direction: in, delegates: flakes}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: V102
+    block: EXT
+    title: Degassing vent (water vapour and HCl drawn off the melt)
+    class: Separating
+    recovery:
+      outlets:
+        vent: {H2O: 1.0, HCL: 1.0}
+      provenance: assumed
+      source: "D-006: the vent takes the residual water and the HCl split off in the extruder (ASSUMED complete)"
+    links: [{target: equipment, ref: X-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: melt, direction: out, delegates: melt}
+  # ---- PYR (D-004 to D-008)
+  - id: R201
+    block: PYR
+    title: Rotary kiln, indirectly heated, 748 K (pyrolysis)
+    class: ReactingChemicals
+    reactions: [CRACK_PE, WAX_PE, CRACK_PP, WAX_PP, CRACK_WAX, PET_PYR, DHC_KILN, OCL, PVCR_CHAR]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: melt, direction: in, delegates: melt}
+      - {id: n2, direction: in, delegates: n2}
+      - {id: wax, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: loss, direction: out, kind: energy, delegates: loss_kiln}
+  - id: V201
+    block: PYR
+    title: Kiln discharge hood (char and inerts drop out of the vapour)
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        char: {CHR: 1.0, ASH: 1.0}
+      provenance: assumed
+      source: "D-006: the char and the inerts leave the kiln's discharge end, the vapour overhead (ASSUMED complete; entrained fines to the hot condenser not modelled)"
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: char, direction: out}
+      - {id: vapour, direction: out}
+  - id: E205
+    block: PYR
+    title: Water-cooled char screw (nitrogen-blanketed)
+    class: Cooling
+    links: [{target: equipment, ref: E-205}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: char}
+      - {id: cw, direction: out, kind: energy, delegates: cw_char}
+  - id: E301
+    block: PYR
+    title: Hot condenser (dephlegmator), vapour to 573 K
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw_hot}
+  - id: V301
+    block: PYR
+    title: Wax knock-out drum
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        wax: {WAX: 1.0}
+      provenance: assumed
+      source: "D-005: the wax condenses at 573 K, the oil and the gas pass (ASSUMED sharp split; the oil's heavy end and the wax overlap in reality)"
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wax, direction: out}
+      - {id: vapour, direction: out}
+  - id: E302
+    block: PYR
+    title: Oil condenser, vapour to 313 K
+    class: Cooling
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw_cold}
+  - id: V302
+    block: PYR
+    title: Oil-gas separator
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        oil: {OIL: 1.0, BZA: 1.0, OCL: 1.0}
+      provenance: assumed
+      source: "D-005: the oil lump, the benzoic acid and the organic chlorides condense at 313 K, the C1-C3 gas, CO2, HCl and N2 do not (ASSUMED sharp split; the C4-C5 and the gas dissolved in the oil not modelled, L-2)"
+    links: [{target: equipment, ref: V-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: oil, direction: out, delegates: oil}
+      - {id: gas, direction: out, delegates: gas}
+  - id: E204
+    block: PYR
+    title: Combustion air preheater, air side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: H201
+    block: PYR
+    title: Kiln furnace (gas burners in the heating jacket around the kiln)
+    class: HeatingInFurnace
+    reactions: [COMB_H2, COMB_CH4, COMB_C2H4, COMB_C2H6, COMB_C3H6, COMB_C3H8]
+    reactor: conversion
+    links: [{target: equipment, ref: H-201}]
+    ports:
+      - {id: fuel, direction: in, delegates: fuel}
+      - {id: air, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy, delegates: loss_furnace}
+  - id: E202
+    block: PYR
+    title: Combustion air preheater, flue-gas side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E203
+    block: PYR
+    title: Flue-gas heater of the dryer air
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: flue}
+      - {id: heat, direction: out, kind: energy, delegates: dryheat}
+  - id: U901
+    block: PYR
+    title: "Other electrical loads: kiln drive, conveyors, pumps, fans, scrubber, char screw"
+    class: ProcessStep
+    ports:
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # ---- GAS (D-007)
+  - id: M401
+    block: GAS
+    title: Gas and extruder vent to the scrubber
+    class: Mixing
+    ports:
+      - {id: vent, direction: in, delegates: vent}
+      - {id: gas, direction: in, delegates: gas}
+      - {id: out, direction: out}
+  - id: C401
+    block: GAS
+    title: Caustic scrubber (pH-controlled NaOH, packed column)
+    class: Absorbing
+    reactions: [NEUT]
+    reactor: conversion
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+  - id: V401
+    block: GAS
+    title: Scrubber sump (bleed) and clean gas
+    class: Separating
+    recovery:
+      outlets:
+        brine: {H2O: 1.0, NAOH: 1.0, NACL: 1.0}
+      provenance: assumed
+      source: "D-007: the water, the salt and the excess caustic leave in the bleed, the gas dry (ASSUMED; its water saturation not modelled)"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: brine, direction: out, delegates: brine}
+      - {id: gas, direction: out}
+  - id: S401
+    block: GAS
+    title: Fuel-gas splitter (to the kiln burners, the rest exported)
+    class: SplittingMaterial
+    split: {fuel: 0.328919469}
+    links: [{target: equipment, ref: V-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: fuel, direction: out, delegates: fuel}
+      - {id: export, direction: out, delegates: export}
+
+streams:
+  - id: S1
+    title: Mixed polyolefin bales to the bale breaker
+    from: MPO.out
+    to: X101.in
+    template: waste
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 5000.0, basis: mass, provenance: assumed, source: "D-002: 5 t/h of bales as received (40 kt/a in 8000 h)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.05, PEU: 0.635, PPU: 0.255, PET: 0.03, PVC: 0.01, ASH: 0.02}, provenance: assumed, source: "D-003: polyolefins 93.7 wt% of the dry matter (DKR 323-2: purity >= 90 wt%), PE:PP 2.5:1 (Petrik et al. 2024: 42-45 % PE, 17-18 % PP in DKR-350), PET 3 wt% (DKR 323-2: < 5 wt%), PVC 1 wt% (ASSUMED; JRC 2026: tolerated up to about 2 wt%), inerts 2 wt% and water 5 wt% (ASSUMED)"}
+  - id: S2
+    title: Shredded flakes to the dryer
+    from: X101.out
+    to: D101.in
+    template: waste
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 5000.0, basis: mass, provenance: assumed, source: "D-004: = S1, the shredder cuts the bales to flakes without changing their mass (fines and dust not modelled; core's propagate does not pass a Crushing step through)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.05, PEU: 0.635, PPU: 0.255, PET: 0.03, PVC: 0.01, ASH: 0.02}, provenance: assumed, source: "D-004: = S1"}
+  - id: S3
+    title: Dryer exhaust (water vapour; the drying air not counted)
+    from: D101.vapour
+    to: DRYV.in
+    template: waste
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 226.131, provenance: calculated, source: 'cheme process propagate: separator D101 from S2', fingerprint: db28e86e95ffda83}
+        composition: {basis: mole_fraction, values: {H2O: 1.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, ASH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S2', fingerprint: db28e86e95ffda83}
+  - id: S4
+    title: Dried flakes to the extruder
+    from: D101.out
+    to: X102.in
+    template: waste
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 4773.87, provenance: calculated, source: 'cheme process propagate: separator D101 from S2', fingerprint: db28e86e95ffda83}
+        composition: {basis: mole_fraction, values: {H2O: 0.00894989, PEU: 0.76447, PPU: 0.204661, PET: 0.00527251, PVC: 0.00540417, ASH: 0.0112424}, provenance: calculated, source: 'cheme process propagate: separator D101 from S2', fingerprint: db28e86e95ffda83}
+  - id: S5
+    title: Melt with the degassing vapours
+    from: X102.out
+    to: V102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-006: extruder outlet"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 4773.87, provenance: calculated, source: 'cheme process propagate: reactor X102 from S4', fingerprint: 047e085a7c66df2a}
+        composition: {basis: mole_fraction, values: {H2O: 0.00890657, PEU: 0.76077, PPU: 0.20367, PET: 0.00524699, PVC: 0.000537801, ASH: 0.011188, HCL: 0.00484021, PVCR: 0.00484021}, provenance: calculated, source: 'cheme process propagate: reactor X102 from S4', fingerprint: 036cb5fdffeb28c9}
+  - id: S6
+    title: Extruder vent (water vapour and HCl) to the scrubber
+    from: V102.vent
+    to: M401.vent
+    template: process
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-006: vented under slight suction"}
+        flow: {value: 50.1208, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: e0c5b4a340bed2af}
+        composition: {basis: mole_fraction, values: {H2O: 0.647902, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.352098, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: e0c5b4a340bed2af}
+  - id: S7
+    title: Melt to the kiln inlet
+    from: V102.melt
+    to: R201.melt
+    template: process
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-006: extruder discharge"}
+        flow: {value: 4723.75, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: e0c5b4a340bed2af}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.771374, PPU: 0.206509, PET: 0.00532013, PVC: 0.000545297, PVCR: 0.00490768, ASH: 0.0113439, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: e0c5b4a340bed2af}
+  - id: S8
+    title: Inerting nitrogen (hopper, extruder throat, kiln seals, char screw)
+    from: N2.out
+    to: R201.n2
+    template: nitrogen
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 600.0, provenance: assumed, source: "D-006"}
+        flow: {value: 50.0, basis: mass, provenance: assumed, source: "D-006: 10 kg per t of bales (ASSUMED), all ending in the pyrolysis gas"}
+        composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006"}
+  - id: S9
+    title: "Wax reflux to the kiln (heat-traced reflux pump P-301; its power in the other loads Q3)"
+    from: V301.wax
+    to: R201.wax
+    template: process
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 102.0, provenance: assumed, source: "D-005"}
+        flow: {value: 1854.17, provenance: calculated, source: 'cheme process propagate: recycle V301 from S14 (tear, broyden)', fingerprint: 11be4c0fce11006a}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 1.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V301 from S14 (tear, broyden)', fingerprint: 11be4c0fce11006a}
+  - id: S10
+    title: Kiln outlet (vapour with the char)
+    from: R201.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 748.15, provenance: assumed, source: "D-004: 475 degC"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-004: kiln at a slight overpressure against air ingress"}
+        flow: {value: 6627.92, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S8 S9', fingerprint: e02096a6b56a74ab}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.018584, OIL: 0.16197, WAX: 0.0491988, BZA: 0.00871562, OCL: 0.000178665, CHR: 0.0345831, H2: 0.243872, CH4: 0.132826, C2H4: 0.118767, C2H6: 0.0253949, C3H6: 0.156429, C3H8: 0.0201221, CO2: 0.00871562, HCL: 0.00071466, N2: 0.019929, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S8 S9', fingerprint: 8d769965c76e1723}
+  - id: S11
+    title: Hot char and inerts to the char screw
+    from: V201.char
+    to: E205.in
+    template: process
+    state:
+      design:
+        temperature: {value: 748.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-006"}
+        flow: {value: 137.2, provenance: calculated, source: 'cheme process propagate: separator V201 from S10', fingerprint: 37ea19f5f6778e58}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.349539, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.650461, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S10', fingerprint: 37ea19f5f6778e58}
+  - id: S12
+    title: Cooled char to the char bin
+    from: E205.out
+    to: CHAR.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-006: below 60 degC before contact with air (self-heating)"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 137.2, provenance: calculated, source: 'cheme process propagate: pass-through E205 from S11', fingerprint: 9e6eef7929e5ae89}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.349539, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.650461, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E205 from S11', fingerprint: 9e6eef7929e5ae89}
+  - id: S13
+    title: Pyrolysis vapour to the hot condenser
+    from: V201.vapour
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 748.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 102.5, provenance: assumed, source: "D-005"}
+        flow: {value: 6490.72, provenance: calculated, source: 'cheme process propagate: separator V201 from S10', fingerprint: 37ea19f5f6778e58}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.171065, WAX: 0.0519614, BZA: 0.00920502, OCL: 0.000188697, CHR: 0.0, H2: 0.257566, CH4: 0.140284, C2H4: 0.125436, C2H6: 0.0268209, C3H6: 0.165213, C3H8: 0.021252, CO2: 0.00920502, HCL: 0.00075479, N2: 0.0210481, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S10', fingerprint: 37ea19f5f6778e58}
+  - id: S14
+    title: Vapour and condensed wax
+    from: E301.out
+    to: V301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 102.0, provenance: assumed, source: "D-005"}
+        flow: {value: 6490.72, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S13', fingerprint: b2b79a3c9a4aeda2}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.171065, WAX: 0.0519614, BZA: 0.00920502, OCL: 0.000188697, CHR: 0.0, H2: 0.257566, CH4: 0.140284, C2H4: 0.125436, C2H6: 0.0268209, C3H6: 0.165213, C3H8: 0.021252, CO2: 0.00920502, HCL: 0.00075479, N2: 0.0210481, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S13', fingerprint: b2b79a3c9a4aeda2}
+  - id: S16
+    title: Vapour to the oil condenser
+    from: V301.vapour
+    to: E302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 102.0, provenance: assumed, source: "D-005"}
+        flow: {value: 4636.56, provenance: calculated, source: 'cheme process propagate: separator V301 from S14', fingerprint: 9200679454a454f5}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.180441, WAX: 0.0, BZA: 0.00970954, OCL: 0.000199039, CHR: 0.0, H2: 0.271683, CH4: 0.147973, C2H4: 0.132311, C2H6: 0.0282909, C3H6: 0.174268, C3H8: 0.0224168, CO2: 0.00970954, HCL: 0.00079616, N2: 0.0222017, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S14', fingerprint: 9200679454a454f5}
+  - id: S17
+    title: Condensed oil and gas
+    from: E302.out
+    to: V302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.5, provenance: assumed, source: "D-005"}
+        flow: {value: 4636.56, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S16', fingerprint: 93ad1c0bae0d7d24}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.180441, WAX: 0.0, BZA: 0.00970954, OCL: 0.000199039, CHR: 0.0, H2: 0.271683, CH4: 0.147973, C2H4: 0.132311, C2H6: 0.0282909, C3H6: 0.174268, C3H8: 0.0224168, CO2: 0.00970954, HCL: 0.00079616, N2: 0.0222017, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S16', fingerprint: 93ad1c0bae0d7d24}
+  - id: S18
+    title: Raw pyrolysis oil to storage
+    from: V302.oil
+    to: OIL.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.5, provenance: assumed, source: "D-005"}
+        flow: {value: 3279.21, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: 2dbe5abd0aff72ad}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.947945, WAX: 0.0, BZA: 0.051009, OCL: 0.00104565, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: 2dbe5abd0aff72ad}
+  - id: S19
+    title: Non-condensable gas to the scrubber
+    from: V302.gas
+    to: M401.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.5, provenance: assumed, source: "D-005"}
+        flow: {value: 1357.35, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: 2dbe5abd0aff72ad}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.335556, CH4: 0.182762, C2H4: 0.163418, C2H6: 0.0349421, C3H6: 0.215239, C3H8: 0.027687, CO2: 0.0119923, HCL: 0.000983338, N2: 0.0274214, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: 2dbe5abd0aff72ad}
+  - id: S20
+    title: Gas and vent to the scrubber
+    from: M401.out
+    to: C401.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        flow: {value: 1407.47, provenance: calculated, source: 'cheme process propagate: mixer M401 from S6 S19', fingerprint: 291727bf38c1933b}
+        composition: {basis: mole_fraction, values: {H2O: 0.0197364, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.325334, CH4: 0.177195, C2H4: 0.15844, C2H6: 0.0338777, C3H6: 0.208682, C3H8: 0.0268436, CO2: 0.011627, HCL: 0.011679, N2: 0.0265861, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S6 S19', fingerprint: b3dbf7495e79754b}
+  - id: S21
+    title: Caustic soda 50 wt% to the scrubber
+    from: NAOH.out
+    to: C401.naoh
+    template: caustic
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-007"}
+        flow: {value: 63.974, basis: mass, provenance: assumed, source: "scripts/balance.py: 1.02 mol NaOH per mol HCl in (pH-controlled dosing, ASSUMED), D-007"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "D-007: the grade of chlor-alkali-1's product NAOH (50 wt%)"}
+  - id: S22
+    title: Process water to the scrubber
+    from: PW.out
+    to: C401.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-007"}
+        flow: {value: 455.777, basis: mass, provenance: assumed, source: "scripts/balance.py: the make-up that keeps the bleed at 8 wt% NaCl (ASSUMED), D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
+  - id: S23
+    title: Scrubber outlet (gas and liquor)
+    from: C401.out
+    to: V401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-007"}
+        flow: {value: 1927.22, provenance: calculated, source: 'cheme process propagate: reactor C401 from S20 S21 S22', fingerprint: e6bd645c16dde0d0}
+        composition: {basis: mole_fraction, values: {H2O: 0.307169, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.229882, CH4: 0.125207, C2H4: 0.111954, C2H6: 0.0239381, C3H6: 0.147455, C3H8: 0.0189678, CO2: 0.00821567, HCL: 8.25242e-06, N2: 0.0187858, O2: 0.0, AR: 0.0, NAOH: 0.000173335, NACL: 0.00824417}, provenance: calculated, source: 'cheme process propagate: reactor C401 from S20 S21 S22', fingerprint: 13db2cccab5665ee}
+  - id: S24
+    title: Scrubber bleed to wastewater treatment
+    from: V401.brine
+    to: BRINE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        flow: {value: 572.177, provenance: calculated, source: 'cheme process propagate: separator V401 from S23', fingerprint: bfcc35d44b8c072b}
+        composition: {basis: mole_fraction, values: {H2O: 0.973327, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0, HCL: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, NAOH: 0.000549247, NACL: 0.0261233}, provenance: calculated, source: 'cheme process propagate: separator V401 from S23', fingerprint: bfcc35d44b8c072b}
+  - id: S25
+    title: Clean pyrolysis gas to the splitter
+    from: V401.gas
+    to: S401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 120.0, provenance: assumed, source: "D-007: after the gas blower"}
+        flow: {value: 1355.04, provenance: calculated, source: 'cheme process propagate: separator V401 from S23', fingerprint: bfcc35d44b8c072b}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.335882, CH4: 0.182941, C2H4: 0.163577, C2H6: 0.0349761, C3H6: 0.215447, C3H8: 0.0277139, CO2: 0.012004, HCL: 1.20577e-05, N2: 0.027448, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S23', fingerprint: bfcc35d44b8c072b}
+  - id: S26
+    title: Fuel gas to the kiln burners
+    from: S401.fuel
+    to: H201.fuel
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 120.0, provenance: assumed, source: "D-008"}
+        flow: {value: 445.699, provenance: calculated, source: 'cheme process propagate: splitter S401 from S25', fingerprint: e3316d094b62479d}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.335882, CH4: 0.182941, C2H4: 0.163577, C2H6: 0.0349761, C3H6: 0.215447, C3H8: 0.0277139, CO2: 0.012004, HCL: 1.20577e-05, N2: 0.027448, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S401 from S25', fingerprint: 7cf332df6eaeab92}
+  - id: S27
+    title: Pyrolysis gas exported
+    from: S401.export
+    to: GASX.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 120.0, provenance: assumed, source: "D-007"}
+        flow: {value: 909.341, provenance: calculated, source: 'cheme process propagate: splitter S401 from S25 S26', fingerprint: b21d7a3d9186e487}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.335882, CH4: 0.182941, C2H4: 0.163577, C2H6: 0.0349761, C3H6: 0.215447, C3H8: 0.0277139, CO2: 0.012004, HCL: 1.20577e-05, N2: 0.027448, O2: 0.0, AR: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S401 from S25', fingerprint: 7cf332df6eaeab92}
+  - id: S28
+    title: Combustion air to the preheater
+    from: AIR.out
+    to: E204.in
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 104.0, provenance: assumed, source: "D-008: air fan discharge"}
+        composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.009684}, provenance: given, source: "dry air, chemicals/chemicals.yaml air (U.S. Standard Atmosphere 1976); humidity not counted (D-008)"}
+        flow: {value: 7885.63, provenance: calculated, source: 'cheme process propagate: spec air (S30 O2 mole fraction 0.03)', fingerprint: 83140cfa74e96125}
+  - id: S29
+    title: Preheated combustion air to the burners
+    from: E204.out
+    to: H201.air
+    template: air
+    state:
+      design:
+        temperature: {value: 573.15, provenance: assumed, source: "D-008: air preheated to 573 K (ASSUMED)"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-008"}
+        composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.009684}, provenance: calculated, source: 'cheme process propagate: pass-through E204 from S28', fingerprint: 8cac5f00de93fe08}
+        flow: {value: 7885.63, provenance: calculated, source: 'cheme process propagate: pass-through E204 from S28', fingerprint: 8cac5f00de93fe08}
+  - id: S30
+    title: Flue gas leaving the kiln's heating jacket
+    from: H201.out
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 873.15, provenance: assumed, source: "D-008: 125 K above the kiln (ASSUMED)"}
+        pressure: {value: 101.0, provenance: assumed, source: "D-008"}
+        flow: {value: 8331.33, provenance: calculated, source: 'cheme process propagate: reactor H201 from S26 S29', fingerprint: 6a824962bd3bbabe}
+        composition: {basis: mole_fraction, values: {H2O: 0.137888, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0963615, HCL: 8.79204e-07, N2: 0.72676, O2: 0.0300009, AR: 0.00898848, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor H201 from S26 S29', fingerprint: a5ff78caba100a01}
+  - id: S31
+    title: Flue gas after the air preheater
+    from: E202.out
+    to: E203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 651.35, provenance: assumed, source: "scripts/balance.py: S30 less the air preheat Q6 (thermo 0.6.1 ideal gas), D-008"}
+        pressure: {value: 100.5, provenance: assumed, source: "D-008"}
+        flow: {value: 8331.33, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S30', fingerprint: cbfbcc8b136320b9}
+        composition: {basis: mole_fraction, values: {H2O: 0.137888, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0963615, HCL: 8.79204e-07, N2: 0.72676, O2: 0.0300009, AR: 0.00898848, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S30', fingerprint: cbfbcc8b136320b9}
+  - id: S32
+    title: Flue gas to the stack
+    from: E203.out
+    to: STACK.in
+    template: process
+    state:
+      design:
+        temperature: {value: 564.28, provenance: assumed, source: "scripts/balance.py: S31 less the dryer heat Q7, D-008"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-008: ID fan to the stack"}
+        flow: {value: 8331.33, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S31', fingerprint: dda21e6c1fc43000}
+        composition: {basis: mole_fraction, values: {H2O: 0.137888, PEU: 0.0, PPU: 0.0, PET: 0.0, PVC: 0.0, PVCR: 0.0, ASH: 0.0, OIL: 0.0, WAX: 0.0, BZA: 0.0, OCL: 0.0, CHR: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, CO2: 0.0963615, HCL: 8.79204e-07, N2: 0.72676, O2: 0.0300009, AR: 0.00898848, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S31', fingerprint: dda21e6c1fc43000}
+  - {id: Q1, title: Shredder power, kind: energy, from: POWER.shred, to: X101.power, state: {design: {duty: {value: 385.0, provenance: assumed, source: "scripts/balance.py: 0.077 kWh per kg of waste processed, shredding (Petrik et al. 2024, Life cycle inventory, Pre-treatment), D-009"}}}}
+  - {id: Q2, title: Extruder drive, kind: energy, from: POWER.extr, to: X102.power, state: {design: {duty: {value: 1235.2, provenance: assumed, source: "scripts/balance.py: the dry feed's enthalpy rise from 298 to 573 K (polyethylene-1's heat capacities and heat of fusion, ASSUMED) over a 93 % drive (ASSUMED), D-006, D-009"}}}}
+  - {id: Q3, title: Other electrical loads, kind: energy, from: POWER.other, to: U901.power, state: {design: {duty: {value: 100.0, provenance: assumed, source: "scripts/balance.py: 20 kWh per t of bales (ASSUMED), D-009"}}}}
+  - {id: Q4, title: Kiln heat from the furnace, kind: energy, from: H201.heat, to: R201.heat, state: {design: {duty: {value: 4714.4, provenance: assumed, source: "scripts/balance.py: 10 % of the dry feed's LHV (JRC 2026 Annex A.5, reporting Netsch et al. 2024), less the extruder's melt heat, plus the wax reflux's re-evaporation (D-008)"}}}}
+  - {id: Q5, title: Furnace casing loss, kind: energy, from: H201.loss, to: AMBIENT.furnace, state: {design: {duty: {value: 114.8, provenance: assumed, source: "scripts/balance.py: 2 % of the heat fired (ASSUMED), D-008"}}}}
+  - {id: Q6, title: Combustion air preheat, kind: energy, from: E202.heat, to: E204.heat, state: {design: {duty: {value: 614.6, provenance: assumed, source: "scripts/balance.py: S28 from 298 to 573 K (thermo 0.6.1 ideal gas), D-008"}}}}
+  - {id: Q7, title: Dryer heat from the flue gas, kind: energy, from: E203.heat, to: D101.heat, state: {design: {duty: {value: 231.8, provenance: assumed, source: "scripts/balance.py: the water evaporated (2442 kJ/kg plus the vapour to 373 K) over a 70 % dryer efficiency (ASSUMED), D-004"}}}}
+  - {id: Q8, title: Hot condenser duty, kind: energy, from: E301.cw, to: CW.hot, state: {design: {duty: {value: 1054.9, provenance: assumed, source: "scripts/balance.py: the vapour from 748 to 573 K and the wax condensed (n-triacontane as surrogate, thermo 0.6.1), D-005"}}}}
+  - {id: Q9, title: Oil condenser duty, kind: energy, from: E302.cw, to: CW.cold, state: {design: {duty: {value: 1088.7, provenance: assumed, source: "scripts/balance.py: the vapour from 573 to 313 K and the oil condensed (n-hexadecane as surrogate, thermo 0.6.1), D-005"}}}}
+  - {id: Q10, title: Char screw cooling, kind: energy, from: E205.cw, to: CW.char, state: {design: {duty: {value: 15.8, provenance: assumed, source: "scripts/balance.py: char and inerts from 748 to 333 K at 1.0 kJ/(kg K) (ASSUMED), D-006"}}}}
+  - {id: Q11, title: Kiln losses, kind: energy, from: R201.loss, to: AMBIENT.kiln, state: {design: {duty: {value: 2807.7, provenance: assumed, source: "scripts/balance.py: the kiln duty and the melt heat less the plastic's physical demand (the products' LHV over the feed's, the vent and the condensers): the gap between the practical 10 % and the theoretical demand (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

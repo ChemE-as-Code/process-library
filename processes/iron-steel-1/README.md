@@ -6,39 +6,64 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of crude steel (liquid steel cast into semis) from an integrated works: coke ovens, sinter plant, blast furnace and basic oxygen furnace (BOF) steel plant with continuous casting.
+A concept-stage design of an integrated steelworks, 500 t/h of crude steel (4.0 Mt/a): sinter
+plant, blast furnace with hot stoves, pulverised coal injection and oxygen-enriched blast, basic
+oxygen furnace (BOF) with scrap and BOF gas recovery, secondary metallurgy and continuous casting,
+and a power plant that burns the surplus process gases. Coke and pellets are bought. The rates are
+EU averages and ranges of the Iron and Steel BREF (EUR 25521 EN, 2013). Issue #659.
 
 ## How it is built
 
-`lca/datasets/iron-steel-bf-bof-integrated.yaml` is a hand-written Tier 1 dataset: every amount is the `formula` of its `parameters`. The parameters are facts of two open sources, each with its table:
+- `process/flowsheet.yaml`: core (`cheme process propagate`) solves the material balance: 23
+  design specifications set the ore, pellets, coke, coal, blast, oxygen, flux, scrap, lime and
+  gases to sourced rates and to the hot metal's 4.5 % carbon; conversion steps carry the sinter
+  strand, the raceway, the shaft, the bosh, the converter and the combustions
+  (`process/reactions.yaml`).
+- `scripts/balance.py`: what core has no model for: the heat of the hot blast and the BF gas
+  the stoves burn, the power plant's output and the works' own use, the energy checks of the
+  blast furnace, the converter and the sinter strand (NASA data via Cantera), the carbon balance
+  and the allocation shares.
+- `lca/`: the gate-to-gate LCI written from the flowsheet by `cheme assess lca --write`.
+- `DESIGN.md`: every decision with its source (D-001 to D-016), the core limits (L-1 to L-5).
 
-- the EU Iron and Steel BREF (Remus et al. 2013, EUR 25521 EN, doi:10.2791/97469): the per-tonne input and output tables of the sinter plant (Tables 3.2, 3.4), coke ovens (Table 5.2), blast furnace (Tables 6.1 to 6.6) and BOF plant (Tables 7.3, 7.4), for EU plants in 2004 and 2005;
-- the IPCC 2006 Guidelines, Vol. 3, ch. 4: the Tier 2 carbon contents (Table 4.3) for the CO2, the Tier 1 CH4 factors (Table 4.2) and the coke heating value.
+## Key numbers (per t of crude steel unless stated)
 
-The plants are chained per t of liquid steel: 859.5 kg hot metal per t (BOF table), 1088 kg sinter and 359 kg coke per t hot metal (BF weighted averages), the sinter's solid fuel taken as coke breeze. That gives 935 kg sinter and 351 kg coke per t of steel, hence 451 kg of dry coking coal (Table 5.2 counts it dry), or 510 kg as received at the BREF's 8 to 15 % coal moisture (midpoint 11.5 %, section 5.2.2.2). The dataset counts the coal as received, the basis of the IPCC carbon content (ASSUMED reading, see `c_cc`). Weighted averages are used where the BREF gives them (blast furnace, sinter inputs) and the midpoints of its ranges elsewhere. Midpoints are our choice, the source does not recommend them.
-
-**CO2** is a carbon balance over the whole works, IPCC Tier 2 style (Equation 4.9 with the coke plant added). The carbon in is that of the coking coal, injected coal and oil, natural gas, limestone, dolomite and scrap. Subtracted are the carbon in the steel, the tar and light oil, and the CO and CH4 emitted. Every process gas is taken as burnt at the works, the IPCC Tier 1 assumption, so its CO2 is counted here. The result is 1802 kg CO2 per t. No open source gives a works-level figure with this boundary, so the CO2 KPI records `no_open_reference` (`benchmarks/iron-steel.yaml`). For context only: the IPCC Tier 1 BOF factor is 1460 kg/t (world data of 2003), but it covers the blast furnace and converter only, and the IPCC adds coke and sinter with factors of their own. With those added at this dataset's coke and sinter per t, the Tier 1 sum is about 1840 kg/t. The per-plant direct CO2 of Pardo, Moya and Vatopoulos (2012, JRC EUR 25543 EN, doi:10.2790/64264, Table 2) comes to about 1690 kg/t; it leaves out the CO2 of the works' power plants. Both are our arithmetic, not ranges of the sources.
-
-**Operation.** Oxygen steelmaking is a batch process: each charge of hot metal is blown until it reaches the grade (BREF section 7.3.8, p. 411). The coke ovens are also charged and pushed oven by oven. The sinter strand and the blast furnace run continuously, and the BREF data are yearly means per tonne. The dataset is therefore a time average of the integrated works, not a model of one heat.
+| | model | open reference |
+|---|---|---|
+| coke + injected coal | 310 + 170 = 480 kg/t HM | EU 2002: 453 to 514, EU-15 average 486 kg/t HM (BREF 6.2.2.4) |
+| hot metal, scrap | 848 kg, 190 kg | 788 to 931 kg; usually approximately 190 kg (BREF Table 7.3, 7.1.3) |
+| top gas | 1464 Nm3/t HM dry, CO 22.9 / CO2 23.5 / H2 3.5 / N2 49.6 + Ar 0.6 vol%, 3.27 MJ/Nm3 | 1200 to 2000 Nm3/t HM, 20 to 28 / 17 to 25 / 1 to 5 / N2 50 to 55 %, 2.7 to 4.0 MJ/Nm3 (BREF 6.1.3); the N2 is inside only when counted with the Ar |
+| BF slag | 241 kg/t HM | 150.0 to 346.6 kg/t HM (BREF Table 6.2) |
+| BOF gas recovered | 586 MJ | 350 to 700 MJ (BREF Table 7.3) |
+| converter oxygen | 47.8 Nm3 | 49.5 to 70 m3 (BREF Table 7.3): 3.4 % below |
+| BOF slag | 73 kg | 85 to 165 kg (BREF Table 7.3): below |
+| electricity | 290 kWh made, 128.5 used, 162 exported | - |
+| direct CO2 | 1454 kg (sinter 163, stoves 461, power plant 781, flare 28, ladle heaters 21) | no open figure for this boundary; worldsteel BF-BOF 2.33 t/t (global, scopes 1, 2 and some 3) |
 
 ## What is weak
 
-- **Exported energy is not counted.** The works makes more process gas than its four plants use. The surplus goes to the site power plant, stoves and rolling mills, and BF top-gas turbines and BOF waste-heat boilers make power and steam. None of this is quantified as an output, and none is credited. The purchased electricity, 143 kWh/t, is the sum of the four plants' consumption (gross), while the gases' CO2 is all counted. Both make this an upper view for steel.
-- **By-products carry no burden.** BF slag (243 kg/t), steelmaking slags (159 kg/t), coal tar, light oil and sulfur are co-products of the dataset with a share of 0 (`allocation: method: shares`), so all burdens fall on the steel. This is a deviation from docs/system-model.md section 2, recorded in the dataset's `allocation.deviation`, so the build reports rule `deviation`: no open prices exist for the WBCSD price ratio, and mass allocation would give the steel only about 70 %. The same text records the double count of the works' own power (gross grid electricity, while the CO2 of the gases that make it is counted).
-- **No independent check.** None of the three KPIs in `benchmarks/iron-steel.yaml` tests the dataset: the CO2 and the electricity have no open reference with this boundary, and the scrap reference is the BREF range whose midpoint the dataset takes. The dataset is unvalidated.
-- **The coke oven data are indicative.** The coke oven inputs and emissions are midpoints of BREF Table 5.2, which the source says (p. 225) is not meant for proper calculations such as benchmarking: it mixes existing and new plants with very wide ranges, and it covers stack and quenching emissions only, not diffuse and fugitive ones.
-- **The coking coal carbon rests on a basis reading.** The IPCC carbon content (0.73 kg C/kg) is taken to be per kg of coal as received, so the BREF's dry coal is turned into coal as received with the source's coal moisture. Counted dry, as before this review, the CO2 would be 157 kg/t lower.
-- **Element balance.** Ores, coals, fluxes, slags and steel are mixtures without a formula in the registry, so `generation.balance` closes only for nitrogen and argon. Those are the inert gases fed and released to air. It says nothing about iron, carbon or calcium, and core warns for the mass outside it (`cheme.lci-mass-outside-balance`). The carbon is balanced in the CO2 formula instead.
-- **Emissions are incomplete.** Heavy metals, PAH, PCDD/F and PCB are given per tonne in the BREF but are not exchanges yet, since no flow identity has been chosen. Hot stove and power plant stack emissions are left out (the BREF gives only concentrations), as are diffuse dust and fugitive VOC. Process residues are left out too: dusts, sludges and mill scale are partly recycled to the sinter plant, and the split is not given.
-- **Assumed choices.** The flux mixes count as limestone. The converter dolomite counts as raw. All scrap carries the IPCC scrap-iron carbon content. All coke is made on site. Sulfur recovery is chosen among the BREF's three desulfurisation routes. Oxygen and nitrogen volumes are read as Nm3. The blast furnace oxygen in kg (54.4 kg/t HM) and the 43 m3/t HM row of the same table (61.4 kg) are taken as one flow; they differ by 13 %.
-- Midpoints of min-max ranges across plants are not averages. Some ranges span more than a factor of ten (CO and dust of the sinter strand, CO of the converter).
-- The data are EU plants of 2004 and 2005. `valid_until` is the reference year + 5, 2009, so it has already lapsed.
-- Uncertainty: `gsd2 = sqrt(high / low)` where the source gives a range (our convention, capped at 3 for ranges that start near zero), ASSUMED values elsewhere.
+- **Solids and melts are a stretch for core.** The blast furnace is three conversion steps in
+  series; the share of indirect reduction, the hot metal's silicon, the slags' FeO and the sinter
+  strand's CO are set by hand to targets (L-4). The energy balances are in the script, not in core
+  (L-1); the furnace's 558 MJ/t HM of heat losses is a check, not a prediction.
+- **Component basis.** No Mn, P, S, alkalis or zinc; the sinter is all hematite; no dusts and
+  sludges; ferroalloys counted as iron (L-2). This is why the converter's oxygen and slag lie below
+  the BREF's ranges; the BF slag's Al2O3 is above and its MgO below the BREF's typical analysis.
+- **Compositions are ASSUMED.** Ore, pellets and injection coal are typical analyses, not a
+  sourced burden.
+- **Allocation is a deviation.** The exported electricity carries 8.05 % of the burdens by exergy
+  (the steel's exergy is its iron's Gibbs energy of oxidation, our choice); the slags carry none
+  (no open prices; D-013).
+- **Gaps.** No background for ore, pellets, injection coal, ferroalloys and argon; the coke comes
+  from the shared coke background (the coke ovens are outside the boundary). Heavy metals, PAH,
+  PCDD/F and PCB, the power plant's NOx and SO2, diffuse dust and the process residues are not
+  counted (declared in lca/lca.yaml).
+- **Midpoints.** Many rates are midpoints of BREF min-max ranges across EU plants of 2004, which
+  are not averages.
 
 ## Linking
 
-The product has the registry slug `crude-steel`, not `steel`. That keeps it apart from fabricated steel, such as the sections `asu-1` builds with. Oxygen and nitrogen link the Atlas producer `asu-1` (GOX and GAN) explicitly, burnt lime links `lime-1`, and natural gas links the shared background (`lca/mappings.yaml`). Ores, pellets, coals, oil, dolomite, scrap, ferroalloys, sinter additives, other iron-bearing material and argon are reported mapping gaps: their backgrounds are not chosen yet. The by-products are co-products with a share of 0, so they are not exported as activities. The lime is linked kg for kg, while the BREF's lime is commercial burnt lime and lime-1 counts pure CaO, so the lime burden is overstated by the lime's impurities (about 5 % at the IPCC default of 95 % CaO).
-
-## Not counted yet (TODO)
-
-Exported process gas, power and steam; hot stove and power plant stack emissions; heavy metals, PAH, PCDD/F and PCB; diffuse and fugitive emissions; recycled and landfilled residues; water intake and the BF, BOF and casting waste water; other BF injectants; ammonia from the coke oven gas; the pellet plant; hot rolling. The full list is in the dataset's `system_boundary.excluded`.
+Oxygen and nitrogen link the Atlas producer asu-1 (GOX, GAN), quicklime links lime-1, coke and
+coke breeze the shared coke entry, limestone and natural gas their shared entries
+(`lca/mappings.yaml`). No library plant consumes crude steel yet; the product keeps its registry
+slug `crude-steel`, apart from fabricated steel (`steel-sections`).

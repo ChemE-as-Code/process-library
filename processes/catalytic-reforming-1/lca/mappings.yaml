@@ -1,10 +1,37 @@
 # catalytic-reforming-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Naphtha stays a reported gap: the shared
-# vocabulary has no entry, and refinery-distillation-1's naphtha is another grade (see below); a
-# naphtha hydrotreater entry would supply it. The catalyst and its spent output are gaps too.
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written from the flowsheet, DESIGN.md D-010).
+# Linked here: the fired heat to the shared natural-gas heat entry, the scrubber water as process
+# water. Electricity, cooling water and waste water link through the shared lci/mappings.yaml by
+# their chemical slugs in process.yaml. The naphtha stays a reported gap: refinery-distillation-1's
+# naphtha is another grade (untreated full range) and the library has no naphtha hydrotreater; the
+# chloriding agent and the catalyst have no library producer either.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:fuel": {use: heat-natural-gas, source: "Fuel fired in the charge heater and interheaters, counted as heat (kWh), as hda-1 counts its feed heater; refinery fuel gas in practice, natural-gas heat as the background proxy (combustion emissions inside it)"}
-  "feed:naphtha":
+  "feed:FUEL": {use: heat-natural-gas, source: "Charge heater, interheaters and stabiliser reboiler, heat absorbed in kWh (Q2 to Q5, Q8), as hda-1 counts its feed heater; refinery fuel gas in practice, natural-gas heat as the background proxy, its combustion inside it (D-008, D-010)"}
+  "feed:SCW": {chemical: water, source: "Regenerator vent scrubber water by mass, the shared process water entry (D-007)"}
+  "feed:NAP":
     atlas: false
-    source: "Hydrotreated heavy naphtha. refinery-distillation-1 makes unstabilised, untreated full-range naphtha (C5 to 180 degC), another grade; the library has no naphtha hydrotreater or splitter. Link one explicitly once it exists."
+    source: "Hydrotreated heavy naphtha (C6+ lumps, D-003). refinery-distillation-1 makes stabilised but untreated full-range naphtha (C5 to 180 degC), another grade; the library has no naphtha hydrotreater or splitter. Link one explicitly once it exists."
+  "feed:PCE":
+    atlas: false
+    source: "Tetrachloroethylene, the chloriding agent (ASSUMED dose, D-007): no Atlas producer and no shared vocabulary entry; a reported gap."
+  "product:hydrogen":
+    properties_reason: >-
+      The net gas is 90.7 mol% H2 with C1 to C4 (36.7 wt% H2, 63.3 wt% hydrocarbons, D-006), not pure hydrogen:
+      its LHV is the study's 73 640 kJ/kg (lca/lca.yaml), not hydrogen's 119 950 kJ/kg, and its
+      mass is the gas, not its hydrogen content. It takes the registry grade
+      hydrogen/reformer-net-gas.
+  "product:fuel-gas":
+    properties_reason: >-
+      The stabiliser off-gas is 54 mol% H2, 35 % ethane, 7 % methane and 4 % propane (D-006): its LHV
+      is the study's 53 060 kJ/kg (lca/lca.yaml), not the IPCC refinery gas default of 49.5 MJ/kg.
+  "product:lpg":
+    properties_reason: >-
+      The LPG is 38 mol% propane and 60 % butane with 1.5 % pentane (D-006): its LHV is the study's
+      45 910 kJ/kg on the gas basis (lca/lca.yaml), not the IPCC default of 47.3 MJ/kg.
+  "product:reformate":
+    properties_reason: >-
+      The reformate's composition is this flowsheet's (75.8 wt% aromatics, D-004), not the
+      registry's typical slate: its LHV is the study's 42 130 kJ/kg on the gas basis
+      (lca/lca.yaml), not the IPCC motor gasoline default of 44.3 MJ/kg.

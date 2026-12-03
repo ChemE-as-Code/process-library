@@ -1,0 +1,29 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering); materials named are usual choices, to be confirmed. All values ASSUMED
+# unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: K-101, type: LiquidRingCompressor, service: "Acetylene compressor: fresh acetylene and the cycle gas from 115 to 150 kPa(a), water-sealed",
+     notes: "6.5 t/h of gas (about 226 kmol/h of acetylene, 12 of CO2), 110 kW (P1: isothermal efficiency 0.45, drive 0.95, ASSUMED). A liquid-ring machine keeps the acetylene wet and near isothermal; at the design point the discharge, about 139 kPa of acetylene at 150 kPa(a), is at the 1.4 bar acetylene partial pressure (absolute) limit and below 200 kPa(a); liquid head and start-up open (D-009). No copper or copper alloys in acetylene service (D-009)."}
+  - {tag: R-101, type: StirredTankReactor, service: "Ethynylation reactors: three back-mixed stirred stages in series with the cuprous acetylide catalyst slurried in the aqueous formaldehyde, 368 K, 140 kPa(a), internal cooling coils",
+     notes: "As US 4 117 248 A (SRC-1): complex cuprous acetylide (5-35 wt% Cu, 2-3 wt% Bi) on magnesium silicate, 5-15 wt% of the reactor contents, 80-110 C, acetylene partial pressure below 2 atm (here about 0.65 atm, Example 1's 9.7 psi); about 2 % of the catalyst replaced per day. 20.2 t/h of liquid feed. Heat 4.31 MW to cooling water (Q1); agitators and the filters' slurry pumps 300 kW (P2, ASSUMED). Volume not sized (no open rate read, D-004). Stainless steel (to be confirmed)."}
+  - {tag: V-101, type: Vessel, service: "Catalyst filter-concentrator and gas separator after R-101, with the off-gas condenser E-101",
+     notes: "The catalyst is held back by rotating filter plates and returned to R-101 as slurry (SRC-1). The off-gas (acetylene, CO2 and the water it carries) is cooled to 313 K, its water returned; 1.02 MW to cooling water with K-101's seal-water cooler (Q2)."}
+  - {tag: C-101, type: Column, service: "Formaldehyde and propargyl alcohol stripper: overhead back to R-101, butynediol solution from the bottom",
+     notes: "Top 120 kPa(a), bottom 388 K at 130 kPa(a); 80 % of the formaldehyde, 95 % of the propargyl alcohol, 90 % of the methanol and 15 % of the water overhead (ASSUMED split, D-004). Reboiler 2.46 MW on R-201's LP steam (Q3), condenser 2.25 MW (Q4)."}
+  - {tag: P-201, type: Pump, service: "Hydrogenation feed pump: the butynediol solution from 130 to 3100 kPa(a)", notes: "21.2 t/h; counted with R-201's circulation pump in P4."}
+  - {tag: K-201, type: Compressor, service: "Hydrogen cycle-gas compressor: fresh hydrogen and the cycle gas from 2850 to 3100 kPa(a)",
+     notes: "1.6 t/h (about 580 kmol/h), 51 kW (P3: isentropic efficiency 0.75, drive 0.95, ASSUMED); 2 % of the cycle gas purged to the fuel gas (X201, ASSUMED, D-005)."}
+  - {tag: R-201, type: TubularReactor, service: "Hydrogenation reactor: packed tube with suspended Raney nickel/molybdenum, liquid circulated upflow through a steam-raising cooler, 3000 kPa(a), 418-424 K",
+     notes: "As US 6 262 317 B1 Example 5 (SRC-2): liquid continuous, hydrogen dispersed, kLa about 0.25 1/s, 30 bar, 145-151 C, space-time yield about 0.25 kg/(l h), so about 50 m3 for 12.5 t/h of butanediol (ASSUMED scale-up of the example's value); liquid circulation 200 times the feed (the patent's preferred ratio), pump 532 kW with P-201 (P4). Heat 9.70 MW: LP steam at 300 kPa(a) for C-101 (Q3) and EV-301 (Q5), the rest to the trim cooler (Q6, 3.33 MW). Stainless steel (to be confirmed)."}
+  - {tag: V-201, type: Vessel, service: "Catalyst filter and high-pressure separator after R-201, with the cycle-gas cooler E-201",
+     notes: "As SRC-2's Example 5, a filter in the separator holds the suspended catalyst back. The cycle gas is cooled from 421 to 313 K (0.26 MW, Q7)."}
+  - {tag: EV-301, type: Evaporator, service: "Vacuum evaporator with a short rectifying section: 85 % of the water and the light alcohols at 50 kPa(a)",
+     notes: "Heated by R-201's LP steam (3.91 MW, Q5); the concentrate leaves at its bubble point, 383.6 K; the vapour condensed at about 354 K (5.14 MW, Q8, D-006). Its vacuum pump in P5."}
+  - {tag: C-301, type: Column, service: "Dewatering and light-ends column, 20 kPa(a) top",
+     notes: "The rest of the water and the methanol, propanol and butanol overhead, the crude butanediol from the bottom at 460.6 K (25 kPa(a)); reflux 1 (ASSUMED); reboiler 2.27 MW on MP steam (Q9), condenser 1.76 MW (Q10). Its vacuum pump in P5."}
+  - {tag: C-302, type: Column, service: "Butanediol column, 5 kPa(a) top: 1,4-butanediol overhead, the heavies as residue",
+     notes: "Distillate at 421.3 K, bottoms at 435.9 K (8 kPa(a)); reflux 1 (ASSUMED; Underwood's minimum about 0.4 at a relative volatility of about 3.4 to the acetal, thermo's vapour pressures, D-007); reboiler 5.05 MW on MP steam (Q11), condenser 5.35 MW (Q12). Its vacuum pump in P5."}
+  - {tag: E-302, type: HeatExchanger, service: "Product cooler", notes: "The distillate from 421.3 to 313 K, 0.83 MW (Q13); the product kept above its 293 K melting point."}

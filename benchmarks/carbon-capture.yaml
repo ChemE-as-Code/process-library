@@ -1,8 +1,13 @@
-# Benchmarks of CO2 capture and conditioning: for now the conditioning of a high-purity source.
+# Benchmarks of CO2 capture and conditioning: post-combustion capture with 30 wt% MEA, the
+# conditioning of a high-purity source and the direct air capture of CO2 with a liquid solvent.
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
-# Neither KPI has an open reference that states a value independent of the dataset, so both record
+# MEA capture (carbon-capture-1's generated dataset): the reboiler heat, the MEA make-up and the
+# reclaimer's NaOH are bound to IPCC (2005)'s ranges, which are independent of the dataset's
+# source (the 2015 TCM campaigns); the electricity has no open range for this scope.
+#
+# High-purity conditioning: neither KPI has an open reference that states a value independent of the dataset, so both record
 # no_open_reference. The values read are kept in the notes: our own evaluation of the McCollum and
 # Ogden compression model (a modelling step, not a stated figure, docs/benchmarks.md) and NETL's
 # two cases (the dataset's own source).
@@ -10,6 +15,78 @@ schema: cheme-as-code/benchmarks/v1
 family: carbon-capture
 
 kpis:
+  mea-specific-reboiler-heat:
+    title: Regeneration (reboiler) heat per t of CO2 captured with an aqueous amine (post-combustion)
+    unit: GJ/t
+    references:
+      - id: ipcc-2005-amine-regeneration-heat
+        range: [2.7, 3.3]
+        basis: unallocated
+        note: >-
+          "Values for the heat requirement for the leading absorption technologies are between 2.7
+          and 3.3 GJ/tCO2, depending on the solvent process" (section 3.3.2.3, p. 117). The same
+          chapter gives 3.7 MJ/kg for Fluor's MEA process at natural-gas plants against 2.7 for
+          MHI's KS-1 (Figure 3.6, note c), so its range is that of the improved solvents of 2005,
+          not of 30 wt% MEA.
+        conditions: {technology: "leading amine absorption processes (KS-1 to Fluor Econamine FG+), coal and gas flue gas", year: 2005}
+        source:
+          citation: "IPCC (2005) Special Report on Carbon Dioxide Capture and Storage, Chapter 3 Capture of CO2 (Thambimuthu, K., Soltanieh, M., Abanades, J.C. et al.), Cambridge University Press"
+          url: https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_chapter3-1.pdf
+          locator: "section 3.3.2.3, p. 117; Figure 3.6 note c, p. 118"
+          kind: other
+          accessed: "2026-12-03"
+  mea-specific-solvent-makeup:
+    title: Amine solvent make-up per t of CO2 captured (post-combustion)
+    unit: kg/t
+    references:
+      - id: ipcc-2005-solvent-consumption
+        range: [0.2, 1.6]
+        basis: unallocated
+        note: >-
+          "Typical values for the solvent consumption are between 0.2 and 1.6 kg/tCO2", KS-1 at the
+          low end and Econamine (MEA based) at the high end (section 3.3.2.1, p. 116); section
+          3.3.2.2 gives "around 1.6 kg of MEA/tCO2 separated" for MEA.
+        conditions: {technology: "commercial amine processes (KS-1, Econamine FG+)", year: 2005}
+        source:
+          citation: "IPCC (2005) Special Report on Carbon Dioxide Capture and Storage, Chapter 3 Capture of CO2, Cambridge University Press"
+          url: https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_chapter3-1.pdf
+          locator: "sections 3.3.2.1 and 3.3.2.2, pp. 116-117"
+          kind: other
+          accessed: "2026-12-03"
+  mea-specific-naoh:
+    title: NaOH for amine reclaiming per t of CO2 captured
+    unit: kg/t
+    references:
+      - id: ipcc-2005-reclaimer-naoh
+        range: [0.03, 0.13]
+        basis: unallocated
+        note: >-
+          Chemicals to reclaim the amine from its heat-stable salts, "typically 0.03-0.13 kg
+          NaOH/tCO2" (section 3.3.2.1, p. 116), counted as NaOH.
+        conditions: {technology: "commercial amine processes with reclaiming", year: 2005}
+        source:
+          citation: "IPCC (2005) Special Report on Carbon Dioxide Capture and Storage, Chapter 3 Capture of CO2, Cambridge University Press"
+          url: https://www.ipcc.ch/site/assets/uploads/2018/03/srccs_chapter3-1.pdf
+          locator: "section 3.3.2.1, p. 116"
+          kind: other
+          accessed: "2026-12-03"
+  mea-specific-electricity:
+    title: Electricity per t of CO2 captured from flue gas and compressed to pipeline pressure (amine)
+    unit: kWh/t
+    no_open_reference: >-
+      No open range found (2026-12-03) for the plant's own electricity including CO2 compression to
+      about 15 MPa. Read: IPCC (2005) SRCCS ch. 3, section 3.3.2.3, p. 117: 0.21 to 0.33 GJ/t (58 to
+      92 kWh/t) for post-combustion capture at NGCC, with compression to 110 bar given apart as
+      "around 0.4 GJ/tCO2" (a single value); their sum is our combination, not a stated range, and
+      the scope of the 0.21 to 0.33 (whether it carries cooling-water pumps and fans) is not stated.
+      Single values of designs, divided by us: NETL (2013) Rev 2a, DOE/NETL-2010/1397, Case 14,
+      Exhibit 5-18: CO2 compression 15,200 kWe and amine auxiliaries 9,600 kWe over 182,203 kg/h
+      of CO2 to 15.27 MPa (136.1 kWh/t, both units' figures as printed, the division ours); EBTF
+      (2011) D 1.4.3 gives a CO2 compressor of 22.6 MW (Table 5.3.4.1) and 0.34 MJ/kg (wet) from
+      0.15 to 11.0 MPa as its guideline (section 2.10.3), not per-tonne figures of this scope. The dataset's
+      136.5 kWh/t carries the blower (36.5), the compressor (87.9) and the solvent and circulation
+      pumps (12.2); the cooling-water pumps and tower fans are in its cooling-water exchange
+      (1.56 kWh of heat per kg), not in this figure.
   co2-conditioning-specific-electricity:
     title: Electricity per t of CO2 compressed (and dried) to pipeline pressure
     unit: kWh/t
@@ -38,7 +115,46 @@ kpis:
       water), IPCC SRCCS (2005) ch. 3; a web search for open make-up water figures of CO2 compression
       intercooling found none stated per t of CO2.
 
+  dac-specific-electricity:
+    title: Electricity per t of CO2 captured from the air (liquid-solvent direct air capture)
+    unit: kWh/t
+    no_open_reference: >-
+      No open range independent of the dataset found (2026-11-20). Read: Keith et al. (2018) Joule
+      2, 1573, Table 2, scenario C (gas-fired calciner, grid power, 15 MPa): 366 kWh/t, with the
+      oxygen plant's power and the slaker's power credit; it is the dataset's own source and a
+      single value. NETL (2022) DOE/NETL-2021/2864, Exhibit 5-2, Case 1: 65.1 MW of auxiliaries
+      for 909 225 t/a captured from the air at 85 % (122.1 t/h), 533 kWh/t divided by us, for a
+      different configuration (on-site NGCC, a flue-gas absorber, the air separation unit's main
+      air compressor included); a single value of a re-evaluation of the same process, so not a
+      range. A web search on 2026-11-20 for open reviews stating the electricity of liquid-solvent
+      DAC per t of CO2 found reviews with wide ranges over all DAC types (e.g. Frontiers in
+      Sustainability 2023, doi:10.3389/frsus.2023.1167713, not read in full) and no range for
+      this configuration.
+  dac-natural-gas:
+    title: Natural gas (LHV) per t of CO2 captured from the air (liquid-solvent direct air capture, gas-fired calciner)
+    unit: GJ/t
+    no_open_reference: >-
+      No open range independent of the dataset found (2026-11-20). Read: Keith et al. (2018) Joule
+      2, 1573, p. 1580 and Table 2: 5.25 GJ per t of CO2 for the calcination (scenario C) and
+      8.81 GJ/t with an on-site gas turbine (scenario A), the dataset's own source and single
+      values. NETL (2022) DOE/NETL-2021/2864, Exhibit 5-2: 15 981 kg/h of natural gas to the
+      calciner for 909 225 t/a from the air and 187 131 t/a of flue gas CO2 on the same liquor;
+      its heating value was not read, so no per-t figure is derived. The web search of
+      2026-11-20 (see dac-specific-electricity) found no range for a gas-fired oxy calciner.
+
 datasets:
+  - process: carbon-capture-1
+    dataset: co2-capture-with-30-wt-mea-from-ngcc-flue-gas-compression-to-15.3-mpa-and-teg-drying
+    conditions: {technology: "30 wt% aqueous MEA, absorber with water wash, stripper at 0.91 barg and 121 degC, thermal reclaimer, six-stage compression with TEG drying", feed: "NGCC flue gas, 4.08 mol% CO2 (NETL Case B31A)", capture: "90 %", delivery: "15.3 MPa, 30 degC, 99.96 mol% CO2", basis: "concept balance on the TCM 2015 MEA baseline (DESIGN.md D-003 to D-008)", year: 2026}
+    kpis:
+      mea-specific-reboiler-heat:
+        expression: feed:LPS / product:CO2P
+        per: product:CO2P
+        reference: ipcc-2005-amine-regeneration-heat
+        out_of_range_reason: "3.62 GJ/t is the reboiler heat TCM measured for 30 wt% MEA on natural-gas flue gas (Faramarzi et al. 2017, Table 7, at 83.4 % capture; carbon-capture-1 D-005), above the IPCC range, which is that of the improved solvents of 2005 (KS-1 at 2.7); the same IPCC chapter gives 3.7 MJ/kg for MEA at natural-gas plants (Figure 3.6, note c), and EBTF's simulated NGCC reference gives 3.95 GJ/t at 90.46 % capture (Table 5.3.3). The dataset applies the measured value at 90 % capture without a correction, which is optimistic (D-005)."
+      mea-specific-solvent-makeup: {expression: feed:MEAF / product:CO2P, per: product:CO2P, reference: ipcc-2005-solvent-consumption}
+      mea-specific-naoh: {expression: feed:NAOHF * 0.5 / product:CO2P, per: product:CO2P, reference: ipcc-2005-reclaimer-naoh}
+      mea-specific-electricity: {expression: feed:POWER / product:CO2P, per: product:CO2P}
   - process: carbon-capture-1
     dataset: co2-conditioning-ammonia-stripper-vent
     conditions: {feed: "ammonia stripper vent, 97.09 mol% CO2, 0.16 MPa, 21 degC", delivery: "15.3 MPa, 30 degC, 99.95 mol% CO2", basis: conceptual inventory}
@@ -47,3 +163,15 @@ datasets:
         expression: feed:electricity / product:CO2
         per: product:CO2
       co2-conditioning-cooling-water-makeup: {expression: resource:water / product:CO2, per: product:CO2}
+  - process: direct-air-capture-1
+    dataset: carbon-dioxide-by-direct-air-capture-koh-solvent-and-calcium-loop-1.17-mt-a-15-mpa
+    conditions: {technology: "aqueous KOH contactors, pellet reactor, steam slaker, oxy-fired calciner on natural gas (Keith et al. 2018 scenario C)", delivery: "15.1 MPa, 97.0 wt% CO2", air: "20 C, 64 % RH", basis: conceptual inventory}
+    constants:
+      ch4-lhv:
+        value: 50.0
+        unit: MJ/kg
+        provenance: sourced
+        source: "Keith, D. W. et al. (2018) Joule 2, 1573, Fig. 2: 670 GJ/h (LHV) for 13.4 t/h of CH4; the calciner gas is modelled as methane at this value (processes/direct-air-capture-1/DESIGN.md D-007)"
+    kpis:
+      dac-specific-electricity: {expression: feed:POWER / (resource:CO2 - emission:CO2), per: product:CO2P}
+      dac-natural-gas: {expression: feed:NG * const:ch4-lhv / (resource:CO2 - emission:CO2), per: product:CO2P}

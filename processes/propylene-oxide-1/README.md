@@ -1,4 +1,4 @@
-# Propylene oxide by the chlorohydrin process with lime
+# Propylene oxide by the HPPO route
 
 > **AI-generated research output, not engineering advice.** This design was produced by AI coding
 > agents (Claude Code) under human direction and is checked by automated tools; it has had
@@ -6,37 +6,69 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-This folder holds a manifest and an LCI dataset only. There is no flowsheet and no simulation. The basis is one tonne of propylene oxide (PO). Propylene and chlorine react in water to form propylene chlorohydrin and HCl. Milk of lime then turns the chlorohydrin into PO and neutralises the acid to calcium chloride. PO is steam-stripped from the brine and distilled. The plant runs continuously: propylene, chlorine and water are fed to the hypochlorination tower, whose temperature is held by controlling the feed flows, and the chlorohydrin solution is drawn off the top to the saponifier (ANL/CNSV-9, p. 150 to 151).
+A concept-stage continuous plant for 100 kt/a of propylene oxide (PO) from propylene and
+hydrogen peroxide over titanium silicalite (TS-1) in methanol: the HPPO route, after the
+Degussa/Uhde patents US 6,878,836 B2 (reactor) and US 7,141,683 B2 (work-up). The flowsheet's
+material balance is solved by cheme-as-code, the energy flows come from core and a balance
+script, and the LCI is generated from the flowsheet. Needs cheme-as-code 1.13.0.
+
+Until December 2026 this folder held a Tier 0 screening of the chlorohydrin route with lime.
+The route changed with the upgrade (DESIGN.md D-001): HPPO is the newer route, makes no
+co-product and has a library producer for every feed. The chlorohydrin dataset is in the git
+history.
+
+## The process
+
+- **Reaction (R-101).** Propylene, 50 wt% hydrogen peroxide and methanol (1.85 mol propylene per
+  mol H2O2, 57 wt% methanol) flow down a cooled multitubular bed of TS-1 at 2.5 MPa and 308 to
+  323 K. 95.8 % of the H2O2 reacts, 90 % of it to PO (US 6,878,836 B2 Example 4); methanol and
+  water open some PO to methoxypropanols and propylene glycol, and the rest of the converted H2O2
+  is taken to decompose to oxygen (ASSUMED). The reactor rejects 13.5 MW.
+- **Pre-separation (C-101, K-101, D-102).** A pre-evaporator at 300 kPa(a) sends the propylene
+  and oxygen to a compressor and condenser, which return the propylene to the reactor; the oxygen
+  is vented with nitrogen (8 mol% oxygen) to the flare. Its condensate is crude PO in methanol,
+  its bottoms methanol, water, the by-products and the unreacted H2O2.
+- **PO purification (C-102).** Extractive distillation with water gives 99.99 wt% PO.
+- **Methanol recovery (R-301, C-301).** The H2O2 left in the bottoms is decomposed; the methanol
+  column (2 bar, reflux 2) returns 97 wt% methanol to the reactor and sends water with the glycol
+  ethers and glycol to biological treatment.
+
+## Key numbers, per kg of propylene oxide
+
+| | |
+|---|---|
+| propylene | 0.750 kg (propylene-pdh-1) |
+| hydrogen peroxide 50 wt% | 1.358 kg (0.679 kg H2O2; hydrogen-peroxide-1) |
+| methanol make-up | 0.0196 kg (methanol-1) |
+| nitrogen, extraction water | 0.357 kg (asu-1), 0.272 kg |
+| LP steam | 5.13 kWh (3.74 kWh of it the methanol column; no heat integration) |
+| electricity | 0.0589 kWh |
+| cooling water | 6.33 kWh removed |
+| effluent | 1.36 kg (2.4 wt% methoxypropanols, 0.9 wt% propylene glycol, 0.6 wt% methanol) |
+| vent | 0.397 kg (90 wt% nitrogen, 9 wt% oxygen, 1.0 wt% propylene) |
 
 ## How it is built
 
-`lca/datasets/propylene-oxide-chlorohydrin-lime.yaml` is a hand-written **Tier 0** dataset, a stoichiometric screening. Tier 1 would need electricity and heat sourced for this process. The only open figures found are the IEA's averages for all Western European propylene oxide, whose route is not named, so the dataset stays at Tier 0. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed element balance (C, H, O, Cl, Ca).
-
-| Item | Source | Standing |
-|---|---|---|
-| Propylene, chlorine | stoichiometry, plus 1,2-dichloropropane (DCP) at 0.15 t/t, the midpoint of the 0.1 to 0.2 t/t in US 4,560,451 (1985) | 0.780 t propylene and 1.315 t chlorine per t |
-| Lime | ANL/CNSV-9 (1980), Fig. 4.58: 1.09 lb per lb PO, from 1976 data | read as quicklime (ASSUMED); 1.13 times the stoichiometric need, and the excess is an output |
-| Effluent | LVOC BREF (2017), section 2.1.2.8: about 40 t/t | US 4,560,451 gives 43 t |
-| Calcium chloride | stoichiometry, 1 mol per mol PO: 1.91 t/t | both sources give about 2 t |
-| Electricity | IEA information paper (Saygin et al. 2009), Table 13: Western European average for propylene oxide, route not named | 1.0 GJ/t, 278 kWh/t (applying it to this route is ASSUMED) |
-| Steam | the same table | 18.0 GJ/t, 5000 kWh/t (ASSUMED to apply; heating the 40 t of brine from the tower's 50 °C to 100 °C alone takes 8.4 GJ/t) |
-
-The LVOC BREF covers the chlorohydrin process in outline only, and says it is not considered further. It names the large effluent and salt load, and the electricity used to make the chlorine upstream. Table 2.5 puts the effluent before biological treatment in its highest classes for COD (above 10 kg/t) and AOX (above 100 g/t). Those are lower bounds, so they are TODO items and are not entered as values.
+| path | what |
+|---|---|
+| `process/flowsheet.yaml`, `process/materials.yaml`, `process/reactions.yaml` | the flowsheet with six design specifications and two recycles; `cheme process propagate` solves it, `cheme process build` draws the BFD and PFD |
+| `scripts/balance.py` | the column, condenser, compressor and pump duties and the temperatures core does not derive (modified UNIFAC), with cross-checks of the reactor duty and the plant's energy closure |
+| `lca/lca.yaml`, `lca/mappings.yaml` | the preliminary gate-to-gate LCI and its links; `cheme assess lca --write` writes `lca/dataset.yaml` |
+| `DESIGN.md` | every decision, source and assumption (D-001 to D-010), the core limits (L-1 to L-5) and the open inputs |
+| `equipment/equipment-list.yaml` | the items of the PFD with their duties |
 
 ## What is weak
 
-- **The energy is not specific to this route.** The electricity and steam are the IEA's estimated current averages for Western European propylene oxide (Table 13, "industrial sources"), 1.0 and 18.0 GJ/t. The paper does not name the route, and the LVOC BREF (section 2.1.2.8) names co-production with styrene, the chlorohydrin process (in one Member State) and epoxidation with hydrogen peroxide, so applying the figures here is ASSUMED. The steam is about twice the sensible heat of the brine alone (8.4 GJ/t), which leaves room for PO distillation and losses; US 4,560,451 calls the energy for complete stripping of the brine very large. ANL (1980), Fig. 4.58, gives one process-energy input of 18,700 Btu per lb PO and labels it electricity. That is about 43 MJ per kg of primary energy at the report's 33 % generating efficiency (p. 71), or about 3,990 kWh/t delivered if read literally. The same figure shows no steam input, although the text describes steam heating and stripping (p. 151), and other figures in the report show steam separately. So the value is taken to cover all utilities and is not used. It is recorded as the electricity KPI (out of range, explained). Read as all utilities in primary terms, it is about twice the IEA averages in primary terms (22 GJ/t at the paper's 90 % steam and 40 % power efficiencies).
-- **The feeds mix sources from different eras.** ANL's 1976 figures, 0.94 t propylene and 1.59 t chlorine per t, imply about 0.58 t of by-product. The dataset uses the patent's lower 0.1 to 0.2 t/t DCP. Its lime figure still comes from ANL. The KPIs show both readings (`benchmarks/oxygenates.yaml`).
-- Dichloro-diisopropyl ether is counted as DCP. The fate of the DCP (sale or incineration) is not stated, so it stays an output with no allocation.
-- Calcium chloride is modelled as passing biological treatment unchanged. It goes to surface water as dissolved solids, the same flow that chlor-alkali-1's NaCl uses.
-- Reading "lime" as CaO is an assumption. Read as Ca(OH)2, it would fall short of the 1 mol per mol PO that the chlorohydrin and the HCl need.
-- The reference year is 1985, so `valid_until` (1990) has long lapsed. Sources: US 1976 to 1985 and EU 2017.
-- Uncertainty: `gsd2 = sqrt(high / low)` where the sources give a range (our convention), ASSUMED values elsewhere.
+- The reactor is one patent example's conversion and selectivity; the fate of 7 % of the H2O2
+  (oxygen or hydroperoxides) is assumed, and with it the vent's nitrogen.
+- Every column is a component split with assumed shares and refluxes inside the patents'
+  ranges; the steam is an upper estimate because no heat is integrated.
+- The H2O2 left after the reactor is decomposed instead of hydrogenated as in the patent.
+- The vent to the flare is an LCI gap; the catalyst, the pH ammonia and fugitive losses are cut
+  off or not estimated.
 
 ## Linking
 
-The product has the registry slug `propylene-oxide`. Chlorine links to `chlor-alkali-1` (`lca/mappings.yaml`). Propylene is a reported mapping gap because its supplier is not chosen; `ethylene-1` and `propylene-pdh-1` are candidates. Lime links `lime-1` explicitly. The lime residue has no shared entry, so it is a gap too.
-
-## Not counted yet (TODO)
-
-COD and AOX of the effluent, the vent purge and its caustic scrubber, fugitive emissions to air, the ether as a separate by-product, energy figures for this route itself, and the caustic (cell-liquor) variant with brine recycle. The full list is in the dataset's `system_boundary.excluded`.
+Propylene links `propylene-pdh-1`, hydrogen peroxide `hydrogen-peroxide-1` (the same 50 wt%
+grade), methanol `methanol-1` and nitrogen `asu-1` (`lca/mappings.yaml`). No library plant
+consumes propylene oxide yet.

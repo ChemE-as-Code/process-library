@@ -1,0 +1,73 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Crude steel by the integrated blast furnace and basic oxygen furnace route, issue
+# ChemE-as-Code/process-library#659. The rates are EU averages and ranges of the Iron and Steel BREF
+# (Remus et al. 2013, EUR 25521 EN, SRC-1). Values marked ASSUMED are engineering choices of this
+# concept study, not owner or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: crude (liquid) steel cast into slabs at the continuous caster
+  product_kg_per_h: 500000             # ASSUMED normalisation basis (D-002)
+  product_t_per_d: 12000
+  operating_hours_per_year: 8000       # ASSUMED (D-002): 4.0 Mt/a
+  turndown_percent: null               # not set at this stage
+feeds:
+  - name: Iron ore fines (sinter feed)
+    terminal: ORE
+    source_of_values: "ASSUMED typical hematite sinter feed (D-004)"
+    composition_wt_percent_dry: {Fe2O3: 90.8, SiO2: 5.2, Al2O3: 2.0, CaO: 0.2, MgO: 0.2, combined_water: 1.6}
+    moisture_wt_percent: 7               # ASSUMED
+  - name: Lump iron ore
+    terminal: LUMP
+    source_of_values: "the fines' dry composition, 3 wt% moisture, ASSUMED (D-004); rate 180 kg/t HM per 1088 kg sinter (SRC-1 Table 6.1)"
+  - name: Iron ore pellets (bought)
+    terminal: PEL
+    source_of_values: "ASSUMED typical fluxed blast furnace pellets (D-004); rate 358 kg/t HM per 1088 kg sinter (SRC-1 Table 6.1)"
+    composition_wt_percent_dry: {Fe2O3: 94.36, SiO2: 2.5, Al2O3: 0.6, CaO: 2.0, MgO: 0.54}
+    moisture_wt_percent: 1               # ASSUMED
+  - name: Limestone (sinter flux)
+    terminal: LST
+    source_of_values: "lime-1's EU limestone (CLM BREF Table 6.29); rate set by the blast furnace slag's CaO/SiO2 1.15 (SRC-1 Table 6.15, D-005)"
+  - name: Metallurgical coke and coke breeze, dry
+    terminal: COKE
+    source_of_values: "C 88.0 and ash 12.0 wt% (SRC-1 Table 3.1 ranges, D-004); 310 kg/t HM (SRC-1 Table 6.25), breeze 45.3 kg/t sinter (SRC-1 Table 3.2)"
+  - name: Pulverised injection coal
+    terminal: PCI
+    source_of_values: "ASSUMED analysis C 80.0, H 4.5, O 5.0, N 1.5, moisture 1.0, ash 8.0 wt% (D-004); 170 kg/t HM inside SRC-1 Table 6.25's 150 to 180"
+  - name: Oxygen (blast enrichment and converter lance)
+    terminal: OXB
+    source_of_values: "air separation (asu-1); 54.4 kg/t HM to the blast (SRC-1 Table 6.1); the lance oxygen from the converter balance (D-008)"
+  - name: Steel scrap
+    terminal: SCRAP
+    source_of_values: "approximately 190 kg/t LS (SRC-1 section 7.1.3); 0.2 wt% C ASSUMED"
+  - name: Quicklime
+    terminal: LIME
+    source_of_values: "lime-1's quicklime; 48.5 kg/t LS, midpoint of SRC-1 Table 7.3 (our choice)"
+  - name: Natural gas
+    terminal: NGL
+    source_of_values: "sinter ignition 67.0 MJ/t sinter (SRC-1 Table 3.2), ladle preheating 387 MJ/t LS (midpoint of SRC-1 Table 7.3, our choice)"
+  - name: Ferroalloys, stirring nitrogen and argon
+    terminal: ALLOY
+    source_of_values: "midpoints of SRC-1 Table 7.3 (our choice)"
+products:
+  - name: Crude steel (slabs)
+    terminal: STEEL
+    specification: "liquid steel with 0.05 wt% C at tapping (ASSUMED), alloyed in the ladle and cast; tramp and alloying elements not carried"
+    conditions: {temperature_K: 298.15}
+  - name: Granulated blast furnace slag (to cement making)
+    terminal: BFS
+    specification: "CaO/SiO2 1.15 (SRC-1 Table 6.15)"
+  - name: BOF slag (aggregate)
+    terminal: BOFS
+    specification: "about 22 wt% FeO (ASSUMED from SRC-1 Table 7.11's LD examples)"
+utilities:
+  - {name: Electricity, terminal: ELEC, note: "made by the works' power plant from the surplus process gases (35 % net, ASSUMED); the works' own use (SRC-1 Tables 3.2, 6.1, 7.3) is covered and the rest exported (D-010)"}
+site:
+  location: generic EU coastal site (not chosen); ambient 25 C, 101.3 kPa (ASSUMED)
+assumptions:
+  - "ASSUMED: coke and pellets bought; the coke ovens and the pellet plant are outside the boundary (D-002)"
+  - "ASSUMED: all iron of the burden is hematite; the sinter's FeO, Mn, P and S of the metal, and the dusts and sludges are not carried (L-2)"
+  - "ASSUMED: hot metal 4.5 wt% C (the BREF says approximately 4 %), 0.5 wt% Si; steel tapped with 0.05 wt% C (D-006, D-008)"
+  - "ASSUMED: hot blast 1200 C, hot stoves 80 % efficient on unenriched BF gas (D-009)"
+  - "ASSUMED: 80 % of the BOF gas recovered, the rest (start and end of each blow) flared (D-007)"
+  - "ASSUMED: the surplus BF gas and the recovered BOF gas burnt in a 35 % net boiler and steam turbine plant (D-010)"
+  - "ASSUMED: the BOF heats, the blast furnace casts and the stove cycles averaged over the year (D-003)"

@@ -1,0 +1,43 @@
+# Components and templates of phosphoric-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol from the formula with
+# the IUPAC 2021 abridged standard atomic weights (Ca 40.078, P 30.974, O 15.999, F 18.998,
+# S 32.06, H 1.008, Si 28.085, C 12.011).
+#
+# The rock is a defined mixture of minerals (DESIGN.md D-003): fluorapatite for all its P2O5,
+# fluorite for the rest of its fluorine, calcite for its CO2, quartz for its SiO2 and one inert
+# lump for the other gangue (Al, Fe, Mg, Na, K oxides, SO3, organics), written as SiO2 so that the
+# element balances close; it never reacts. The solids are separate components with phase: solid
+# (core ADR 0025). The acid liquors are neutral species in water (H3PO4, H2SO4, H2SiF6, HF), an
+# inventory basis and not a speciation (DESIGN.md L-2).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: FAP, name: "Fluorapatite (the rock's phosphate mineral)", formula: Ca5P3O12F, cas: 1306-05-4, molar_mass: 504.298, phase: solid}
+  - {id: CAF2, name: "Calcium fluoride (the rock's excess fluorine; fluoride precipitated with the gypsum)", formula: CaF2, cas: 7789-75-5, molar_mass: 78.074, phase: solid}
+  - {id: CACO3, name: "Calcium carbonate (the rock's carbonate, as calcite)", formula: CaCO3, cas: 471-34-1, molar_mass: 100.086, phase: solid}
+  - {id: SIO2, name: "Silica (the rock's quartz, reactive to fluosilicic acid)", formula: SiO2, cas: 14808-60-7, molar_mass: 60.083, phase: solid}
+  - {id: GANG, name: "Other gangue of the rock (Al, Fe, Mg, Na, K oxides, SO3, organics), inert, written as SiO2", formula: SiO2, molar_mass: 60.083, phase: solid}
+  - {id: GYP, name: "Calcium sulfate dihydrate (phosphogypsum)", formula: CaH4O6S, cas: 10101-41-4, molar_mass: 172.164, phase: solid}
+  - {id: DCPD, name: "Dicalcium phosphate dihydrate (P2O5 co-crystallised with the gypsum)", formula: CaH5O6P, cas: 7789-77-7, molar_mass: 172.086, phase: solid}
+  - {id: H3PO4, name: Phosphoric acid (dissolved), formula: H3PO4, cas: 7664-38-2, molar_mass: 97.994}
+  - {id: H2SO4, name: Sulfuric acid, formula: H2SO4, cas: 7664-93-9, molar_mass: 98.072}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015}
+  - {id: H2SIF6, name: Fluosilicic acid (dissolved), formula: H2SiF6, cas: 16961-83-4, molar_mass: 144.089}
+  - {id: HF, name: Hydrogen fluoride, formula: HF, cas: 7664-39-3, molar_mass: 20.006}
+  - {id: SIF4, name: Silicon tetrafluoride, formula: SiF4, cas: 7783-61-1, molar_mass: 104.077}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+templates:
+  - {id: rock, title: "Phosphate rock (model of the Khouribga analysis)", components: [FAP, CAF2, CACO3, SIO2, GANG]}
+  - {id: acid, title: Sulfuric acid 98.5 wt%, components: [H2SO4, H2O]}
+  - {id: water, title: Process water, components: [H2O]}
+  # propagate writes every component that meets a stream through the loops (as zero where it is
+  # absent), so the process streams share one template
+  - id: process
+    title: "Process streams: slurry, filtrates, cake, acid, vapours, fluosilicic acid, off-gas"
+    components: [FAP, CAF2, CACO3, SIO2, GANG, GYP, DCPD, H3PO4, H2SO4, H2O, H2SIF6, HF, SIF4, CO2]
+# No property package covers these streams (core's packages are gas mixtures; the slurry is a
+# concentrated electrolyte with solids, L-2): the separators are component splits and specified
+# filters, the duties come from scripts/balance.py (DESIGN.md D-008).
+property_method:
+  adapter: thermo
+  status: placeholder

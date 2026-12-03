@@ -1,0 +1,20 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:IOD,Iodine flakes 99.8 wt% (iodine-1),operation,input,material,124.392,kg/h,0.995136,kg,assumed,"missing: linked to processes/iodine-1 (lca/mappings.yaml): iodine flakes 99.8 wt% I2, per kg of flakes",S1
+feed:H2F,"Hydrogen 99.9 mol% (hydrogen-1, PSA)",operation,input,material,1.0171,kg/h,0.0081368,kg,assumed,"missing: linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% from PSA, per kg of gas",S5
+feed:NAOH,Caustic soda 50 wt% (chlor-alkali-1),operation,input,material,0.120894,kg/h,0.000967152,kg,assumed,missing: linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%,S25
+feed:PW,Process water for the caustic scrubber,operation,input,material,0.505337,kg/h,0.0040427,kg,assumed,missing: linked to the shared water entry (lca/mappings.yaml): process water,S26
+feed:LPS,LP steam 450 kPa(a),operation,input,energy,11.526,kWh/h,0.092208,kWh,assumed,"missing: linked as heat from steam (lca/mappings.yaml), per kWh of condensing heat",Q1 Q8 Q11
+feed:MPS,MP steam 1300 kPa(a),operation,input,energy,7.744,kWh/h,0.061952,kWh,assumed,"missing: linked as heat from steam (lca/mappings.yaml), per kWh of condensing heat",Q3
+feed:POWER,Electric power,operation,input,energy,9.51,kWh/h,0.07608,kWh,assumed,"missing: not mapped yet in this folder (the Atlas build links it through the shared lci/mappings.yaml electricity entry): electricity, medium voltage, grid mix of the (undecided) site country",P1 P2 P3 P4
+product:HIP,Anhydrous hydrogen iodide (liquefied) to storage,operation,output,material,125,kg/h,1,kg,calculated,coproduct,S20
+product:WW,Condensate of the iodine melter's vent to waste-water treatment,operation,output,material,0.248913,kg/h,0.0019913,kg,calculated,"missing: linked to the shared wastewater entry (lca/mappings.yaml), per kg",S4
+product:EFF,Caustic scrubber liquor (sodium iodide) to waste-water treatment,operation,output,material,0.755101,kg/h,0.00604081,kg,calculated,"missing: linked to the shared wastewater entry (lca/mappings.yaml), per kg; its iodide load is not characterised",S28
+product:VENT,"Scrubbed purge gas to atmosphere (hydrogen, nitrogen)",operation,output,material,0.031001,kg/h,0.000248008,kg,calculated,emission,S29
+product:CW,Cooling water return,operation,output,energy,25.972,kWh/h,0.207776,kWh,assumed,"missing: heat rejected to a recirculating cooling-water system (prefer_atlas: processes/utility-cooling-tower), per kWh removed",Q2 Q6 Q9 Q12 Q13
+emission:H2,H2 to the environment,operation,output,emission,0.0170476,kg/h,0.000136381,kg,calculated,"elementary:air, fossil",S29
+emission:H2O,H2O to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S29
+emission:HI,HI to the environment,operation,output,emission,0,kg/h,0,kg,calculated,missing: not a flow: 0 kg in S29; the 0.01 % of the purge's HI the scrubber does not neutralise stays dissolved in the liquor (D-008),S29
+emission:I2,I2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"missing: not a flow: 0 kg in S29 (the iodine stays in the liquids, D-007)",S29
+emission:N2,N2 to the environment,operation,output,emission,0.0139534,kg/h,0.000111627,kg,calculated,free,S29
+emission:NaI,NaI to the environment,operation,output,emission,0,kg/h,0,kg,calculated,missing: not a flow: 0 kg in S29 (scrub template),S29
+emission:NaOH,NaOH to the environment,operation,output,emission,0,kg/h,0,kg,calculated,missing: not a flow: 0 kg in S29 (scrub template),S29

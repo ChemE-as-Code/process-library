@@ -1,0 +1,97 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 71-43-2 108-88-3 108-38-3 95-63-6
+# 142-82-5 126-33-0 7732-18-5 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo
+# 0.6.1), single values with the package and method named (library ADR 0037; DESIGN.md SRC-6).
+# chemicals 1.5.2 has no ideal-gas formation enthalpy or entropy for sulfolane, so SULF carries
+# no ideal_gas block; no step here reacts, so none needs it.
+# Normal boiling points: chemicals 1.5.2 (HEOS; CRC_ORG for 1,2,4-trimethylbenzene and sulfolane).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 350 K, about the
+# extraction temperature (HEOS_FIT; DADGOSTAR_SHAW, an estimate, for 1,2,4-trimethylbenzene;
+# ZABRANSKY_SPLINE_C for sulfolane). scripts/balance.py integrates thermo's temperature-dependent
+# heat capacities instead; these constants are for core's checks only.
+#
+# Lumped components (DESIGN.md D-003): the source reformate slate gives benzene, toluene, xylenes
+# (with ethylbenzene), total aromatics and nothing else, so
+# - XYL is the C8 aromatics cut (o-, m-, p-xylene and ethylbenzene) with the properties of
+#   m-xylene, the largest isomer in a C8 aromatics cut (the registry's slug xylenes, 41 wt%);
+#   all four are C8H10, so the element balance is exact;
+# - C9A is the C9+ aromatics with the properties of 1,2,4-trimethylbenzene (ASSUMED);
+# - NA is the non-aromatics (C5 to C9 paraffins and naphthenes) with the properties of n-heptane
+#   (C7H16, ASSUMED, as the Tier 1 dataset did). All of it is taken lighter than the xylenes in
+#   the splitter and lighter than benzene's heavy key nowhere: see D-003 for what this lump hides.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: BZ
+    name: Benzene
+    formula: C6H6
+    cas: 71-43-2
+    molar_mass: 78.112
+    normal_boiling_point: 353.22
+    liquid_heat_capacity: 148.00
+    critical: {Tc: 562.02, Pc: 4907.28, omega: 0.211, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 83180.0, S_298: 269.2, cp_R: [-1.33748, 0.0239977, 8.84974e-05, -1.74545e-07, 9.28851e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.16%)"}
+  - id: TOL
+    name: Toluene
+    formula: C7H8
+    cas: 108-88-3
+    molar_mass: 92.138
+    normal_boiling_point: 383.75
+    liquid_heat_capacity: 173.04
+    critical: {Tc: 591.75, Pc: 4126.3, omega: 0.2657, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 50410.0, S_298: 321.08, cp_R: [0.368346, 0.0274745, 8.21956e-05, -1.49927e-07, 7.3707e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.06%)"}
+  - id: XYL
+    name: Mixed xylenes (C8 aromatics with ethylbenzene, as m-xylene)
+    formula: C8H10
+    cas: 108-38-3
+    molar_mass: 106.165
+    normal_boiling_point: 412.21
+    liquid_heat_capacity: 200.25
+    critical: {Tc: 616.89, Pc: 3534.6, omega: 0.326, provenance: given, source: "chemicals 1.5.2 for m-xylene: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 17300.0, S_298: 358.2, cp_R: [-4.1118, 0.072249, -1.40461e-05, -5.29183e-08, 3.8822e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2 for m-xylene: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.12%)"}
+  - id: C9A
+    name: C9+ aromatics (as 1,2,4-trimethylbenzene)
+    formula: C9H12
+    cas: 95-63-6
+    molar_mass: 120.192
+    normal_boiling_point: 442.55
+    liquid_heat_capacity: 247.86
+    critical: {Tc: 649.1, Pc: 3232, omega: 0.3771, provenance: given, source: "chemicals 1.5.2 for 1,2,4-trimethylbenzene: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -13800.0, S_298: 395.76, cp_R: [4.13628, 0.0233942, 0.000131752, -2.10351e-07, 9.78949e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2 for 1,2,4-trimethylbenzene: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: NA
+    name: Non-aromatics (paraffins and naphthenes, as n-heptane)
+    formula: C7H16
+    cas: 142-82-5
+    molar_mass: 100.202
+    normal_boiling_point: 371.55
+    liquid_heat_capacity: 246.56
+    critical: {Tc: 540.2, Pc: 2735.73, omega: 0.349, provenance: given, source: "chemicals 1.5.2 for n-heptane: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -187340.0, S_298: 428.23, cp_R: [9.78354, -0.00648526, 0.000215703, -3.13775e-07, 1.45156e-10], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2 for n-heptane: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.06%)"}
+  - id: SULF
+    name: Sulfolane (tetrahydrothiophene 1,1-dioxide), the extraction solvent
+    formula: C4H8O2S
+    cas: 126-33-0
+    molar_mass: 120.17
+    normal_boiling_point: 559.15
+    liquid_heat_capacity: 194.81
+    critical: {Tc: 855.0, Pc: 5029.77, omega: 0.3463, provenance: given, source: "chemicals 1.5.2: Tc PSRK, Pc PSRK, omega PSRK"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.56
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+templates:
+  - {id: mixture, title: "Reformate, extract, raffinate and solvent: benzene, toluene, xylenes, C9+ aromatics, non-aromatics, sulfolane, water", components: [BZ, TOL, XYL, C9A, NA, SULF, H2O]}
+# property_method is a placeholder: no property package of core covers aromatics with sulfolane
+# and water, so `props --fill` and `simulate --fill` are not used. Column temperatures and duties
+# come from scripts/balance.py (Raoult's law with thermo's vapour pressures for the hydrocarbon
+# columns, D-007, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

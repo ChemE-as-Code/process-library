@@ -13,13 +13,13 @@
 # - DR-101, a vacuum paddle dryer, takes the paste during C-101's transfer: its drying time from
 #   D101's drying rate on its heated area (core ADR 0057), then the product is cooled in it
 #   (E103).
-# Every other duration is ASSUMED (D-003). The sieve unit A-001, the recycle tank T-201 and the
+# Every other duration is ASSUMED (D-003). The make-up tank T-101, the recycle tank T-201 and the
 # vent condenser run continuously or with R-101 and are no batch units. `cheme process recipe
 # --svg build/gantt.svg` draws one batch.
 schema: cheme/recipe/v1
 kind: recipe
 title: Potassium tert-butoxide from molten potassium and dry tert-butanol
-batch_size: {value: 831.6, unit: kg, stream: S15, provenance: assumed, source: "one batch of dried potassium tert-butoxide: 1000 t/a over the 1202 batches the 6.586 h cycle allows, 126.263 kg/h x 6.586 h (D-002, D-003)"}
+batch_size: {value: 832.75, unit: kg, stream: S15, provenance: assumed, source: "one batch of dried potassium tert-butoxide: 1001.4 t/a over the 1202.5 batches the 6.586 h cycle allows, 126.438 kg/h x 6.586 h (D-002, D-003; 831.6 kg before the make-up became dry tert-butanol, D-004)"}
 hours_per_year: {value: 7920, provenance: assumed, source: "330 days of 24 h (D-002)"}
 unit_procedures:
   - id: REACT
@@ -29,7 +29,7 @@ unit_procedures:
       fill_fraction: 0.8
       aspect_ratio: 1.2
       metal_heat_capacity: 3000
-      jacket: {u: 400, coolant_temperature: 308.36, heating_temperature: 412.0, provenance: assumed, source: "stainless-steel vessel, U 400 W/(m2 K) ASSUMED (D-003, D-009); tempered water enters the jacket at 303.15 K and leaves at 313.15 K (design basis: the closed loop held above tert-butanol's freezing point, 298.3 K, so that no alcohol freezes on the jacket's wall, wetted or above the liquid, D-006), so the reaction mass at 348.15 K sees a log-mean driving force of (45 - 35) / ln(45/35) = 39.79 K: core takes the coolant temperature as constant, so the equivalent 348.15 - 39.79 = 308.36 K is entered, not the supply temperature; warming on LP steam at 412.0 K (the alcohol charge holds no potassium or alkoxide yet)"}
+      jacket: {u: 400, coolant_temperature: 308.36, heating_temperature: 412.0, provenance: assumed, source: "stainless-steel vessel, U 400 W/(m2 K) ASSUMED (D-003, D-009); tempered water enters the jacket at 303.15 K and leaves at 313.15 K (design basis: the closed loop held above tert-butanol's freezing point, 298.3 K, so that no alcohol freezes on the jacket's wall, wetted or above the liquid, D-006), so the reaction mass at 348.15 K sees a log-mean driving force of (45 - 35) / ln(45/35) = 39.79 K: core takes the coolant temperature as constant, so the equivalent 348.15 - 39.79 = 308.36 K is entered, not the supply temperature; warming on LP steam at 412.0 K (the alcohol charge holds no potassium or alkoxide yet). D-016 moves the jacket to a hydrocarbon heat-transfer fluid at the same 303/313 K, warmed on LP steam: U and the heating temperature stay at these values until the fluid and the jacket's thermal design give them (U 250 and 398 K would make the cycle 6.913 h, D-016)"}
       provenance: assumed
       source: "usual fill and proportions of a stainless-steel stirred vessel; its metal about 6 t of steel at 0.5 kJ/(kg K), 3000 kJ/K, ASSUMED (D-003)"
     operations:

@@ -1,0 +1,792 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Adipic acid by nitric acid oxidation of cyclohexanone over copper and vanadium (DESIGN.md
+# D-001): cyclohexanone from cyclohexanone-1 (the KA source, D-002) is oxidised in a large
+# circulating stream of nitric acid mother liquor; the NOx are stripped with air and absorbed back
+# to nitric acid; the absorber's tail gas (about 39 mol% N2O) goes through a catalytic N2O
+# decomposition unit; the bleached liquor is freed of water by vacuum distillation and cooled to
+# crystallise adipic acid; the mother liquor is recycled with a purge from which the nitric acid
+# is recovered and the dibasic acids leave; the crude crystals are recrystallised from water and
+# dried (EPA-450/3-91-026 section 3.2.2.3, AP-42 6.2.2, US 5,210,297).
+# Where the values come from:
+# - feeds, temperatures, pressures and the separators' fractions: design choices (design basis,
+#   DESIGN.md D-003 to D-010, ASSUMED) on the sourced conditions where a source gives one;
+# - the feed flows S01 (with S03, S10 and S28 following it), S02 and the purge split of X201:
+#   design specifications (`specs:`, core ADR 0070), solved with the tears S05 and S29;
+# - C201's water and K201's adipic acid fractions are set by hand so that the mother liquor holds
+#   the composition of US 5,210,297 (D-006; a spec cannot vary a recovery, L-1);
+# - R101, R102 and R301 are conversion steps calculated by `cheme process propagate --fill` from
+#   process/reactions.yaml, which also writes the duties Q1 and Q2 (liquid basis) and Q3 (the
+#   ideal-gas elements basis) (core ADR 0059);
+# - every other duty and power, and the outlet temperatures of the adiabatic mixers and the air
+#   compressor: scripts/balance.py (D-009; no property package of core covers these liquors).
+schema: cheme/process/v1
+kind: flowsheet
+title: Adipic acid by nitric acid oxidation of cyclohexanone with catalytic N2O decomposition (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 12.5 t/h adipic acid (100 kt/a at 8000 h/a), cyclohexanone from cyclohexanone-1, catalytic N2O decomposition at the IPCC default destruction and utilisation (D-003, D-008)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S05
+    initial: {flow: 749000.0, unit: kg/h, basis: mass_fraction, composition: {CHN: 0.0121, HNO3: 0.3104, H2O: 0.2149, AA: 0.0959, GA: 0.2534, SA: 0.1133}}
+  - stream: S29
+    initial: {flow: 6900.0, unit: kg/h, basis: mass_fraction, composition: {HNO3: 0.046, H2O: 0.85, AA: 0.048, GA: 0.039, SA: 0.017}}
+convergence: {method: wegstein, max_iterations: 3000, tolerance: {abs: 1.0e-4, rel: 1.0e-7}}
+specs:
+  - id: SP-RATE
+    vary: {stream: S01, initial: 9060.0, with: {S03: 0.36, S10: 0.17, S28: 0.85}}
+    target: {stream: S33, component: AA, quantity: flow, value: 12500.0}
+    provenance: assumed
+    source: "D-003: 12.5 t/h of adipic acid, 100 kt/a at 8000 h/a (ASSUMED); the process air (0.36 kg/kg, about 3 mol% O2 left in the absorber's tail gas), the absorber water (0.17 kg/kg) and the dissolving water (0.85 kg/kg) follow the cyclohexanone at fixed ratios (D-007, D-010)"
+  - id: SP-NIT
+    vary: {stream: S02, initial: 14050.0}
+    target: {stream: S05, component: HNO3, quantity: ratio, per: {stream: S05, component: CHN}, basis: mole, value: 40.0}
+    provenance: given
+    source: "D-004: EPA-450/3-91-026 section 3.2.2.3: the heat of reaction is dissipated by a high ratio (40:1) of nitric acid to KA; read as moles of HNO3 per mole of KA (ASSUMED reading)"
+  - id: SP-PUR
+    vary: {node: X201, port: purge, initial: 0.0025}
+    target: {stream: S25, component: GA, quantity: fraction, basis: mass, value: 0.265}
+    provenance: given
+    source: "D-006: the purge holds the glutaric acid of the mother liquor at 26.5 wt%, the middle of US 5,210,297's 23 to 30 wt%"
+
+feeds:
+  - {id: KAF, title: "Cyclohexanone (cyclohexanone-1, 99.95 wt%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HNF, title: "Weak nitric acid 60 wt% (nitric-acid-1), make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Process air (bleaching and NO oxidation)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PWA, title: "Process water to the NOx absorber", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water to the dissolver", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: "LP steam 450 kPa(a)"
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "D-009: one LP header for the reboilers, the dissolver and the dryer"}
+      supply_temperature: {value: 421.0, provenance: assumed, source: "saturation at 450 kPa(a), IAPWS-97 (chemicals 1.5.2), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports: [{id: c201, direction: out, kind: energy}, {id: c202, direction: out, kind: energy}, {id: m401, direction: out, kind: energy}, {id: d401, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: k201, direction: out, kind: energy}, {id: d401, direction: out, kind: energy}]
+products:
+  - {id: PROD, title: "Adipic acid, dried crystals, to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Water column condensate (weak acid) to effluent treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: DBA, title: "Dibasic acid residue (glutaric, succinic, adipic acid) to recovery or incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Treated tail gas to the stack", category: emission, ports: [{id: in, direction: in}]}
+  - {id: DRV, title: "Dryer vent (water vapour, traces of nitric acid)", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: r102, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: k201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: k401, direction: in, kind: energy}
+
+blocks:
+  - id: OXI
+    title: Nitric acid oxidation, bleaching and NOx absorption
+    class: ReactingChemicals
+    ports:
+      - {id: kaf, direction: in}
+      - {id: hnf, direction: in}
+      - {id: air, direction: in}
+      - {id: pwa, direction: in}
+      - {id: mlr, direction: in}
+      - {id: rov, direction: in}
+      - {id: ml2, direction: in}
+      - {id: liq, direction: out}
+      - {id: tail, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: ABT
+    title: Catalytic N2O decomposition
+    class: ReactingChemicals
+    ports:
+      - {id: tail, direction: in}
+      - {id: stack, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: CRY
+    title: Water removal, crystallisation and mother liquor
+    class: Crystallizing
+    ports:
+      - {id: liq, direction: in}
+      - {id: heat, direction: in, kind: energy}
+      - {id: lps1, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: ww, direction: out}
+      - {id: cake, direction: out}
+      - {id: mlr, direction: out}
+      - {id: rov, direction: out}
+      - {id: dba, direction: out}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: PUR
+    title: Recrystallisation and drying
+    class: Crystallizing
+    ports:
+      - {id: cake, direction: in}
+      - {id: dmw, direction: in}
+      - {id: lps1, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: ml2, direction: out}
+      - {id: prod, direction: out}
+      - {id: vent, direction: out}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  # ---- OXI (D-004, D-005, D-007)
+  - id: M101
+    block: OXI
+    title: Reactor feed (cyclohexanone into the circulating mother liquor and acids)
+    class: Mixing
+    ports:
+      - {id: kaf, direction: in, delegates: kaf}
+      - {id: hnf, direction: in, delegates: hnf}
+      - {id: mlr, direction: in, delegates: mlr}
+      - {id: acid, direction: in}
+      - {id: rov, direction: in, delegates: rov}
+      - {id: ml2, direction: in, delegates: ml2}
+      - {id: out, direction: out}
+  # D-004: oxidation reactors in series, 60 to 80 C and 0.1 to 0.4 MPa (EPA-450/3-91-026); the
+  # liquor heats from about 315 to 348 K, the rest of the heat goes to cooling water (Q1)
+  - id: R101
+    block: OXI
+    title: Oxidation reactors (nitric acid, Cu/V)
+    class: ReactingChemicals
+    reactions: [OXK, OXG, OXS, OXL]
+    reactor: conversion
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: K101
+    block: OXI
+    title: Process air compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # D-007: the dissolved NOx, N2O and CO2 stripped with air (EPA-450/3-91-026 section 3.2.2.3)
+  - id: C101
+    block: OXI
+    title: Bleacher (NOx stripping with air)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {N2O: 1.0, "NO": 1.0, CO2: 1.0, N2: 1.0, O2: 1.0}
+      provenance: assumed
+      source: "D-007: every gas stripped from the liquor; no nitric acid or water in the gas (the vapour is taken back by the absorber, ASSUMED)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: liq}
+  # D-007: NO oxidised by the air's oxygen and absorbed in water (EPA-450/3-91-026 section 4.2.1)
+  - id: R102
+    block: OXI
+    title: NOx absorber (NO to nitric acid)
+    class: ReactingChemicals
+    reactions: [ABS]
+    reactor: conversion
+    energy_port: cw
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: wat, direction: in, delegates: pwa}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: D102
+    block: OXI
+    title: Absorber acid and tail gas
+    class: Separating
+    recovery:
+      outlets:
+        acid: {HNO3: 1.0, H2O: 1.0}
+      provenance: assumed
+      source: "D-007: the weak acid leaves at the absorber's bottom, the gases at its top; water vapour and acid mist in the tail gas not modelled (ASSUMED)"
+    ports:
+      - {id: in, direction: in}
+      - {id: acid, direction: out}
+      - {id: gas, direction: out, delegates: tail}
+  # ---- ABT (D-008)
+  # The yearly average of an abatement unit that runs 89 % of the time (IPCC 2006's default
+  # utilisation): 11 % of the tail gas bypasses R301
+  - id: X301
+    block: ABT
+    title: Abatement availability (bypass in the yearly average)
+    class: SplittingMaterial
+    split: {byp: 0.11}
+    ports:
+      - {id: in, direction: in, delegates: tail}
+      - {id: byp, direction: out}
+      - {id: rx, direction: out}
+  - id: R301
+    block: ABT
+    title: Catalytic N2O decomposition reactor with waste-heat recovery
+    class: ReactingChemicals
+    reactions: [DEC]
+    reactor: conversion
+    energy_port: heat
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy, delegates: heat}
+  - id: M301
+    block: ABT
+    title: Stack
+    class: Mixing
+    links: [{target: equipment, ref: S-301}]
+    ports:
+      - {id: rx, direction: in}
+      - {id: byp, direction: in}
+      - {id: out, direction: out, delegates: stack}
+  # ---- CRY (D-006)
+  # Vacuum distillation of the bleached liquor: water overhead below the HNO3-water azeotrope
+  # (68.8 wt%, EPA-450/3-91-026 section 3.1.4); the water fraction set by hand (L-1)
+  - id: C201
+    block: CRY
+    title: Water column (vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.0977, HNO3: 0.0005}
+      provenance: assumed
+      source: "D-006: the water fraction set by hand so that the mother liquor holds 60 wt% HNO3 on its acid and water (US 5,210,297: 30 to 36 wt% HNO3, 15 to 21 wt% water; EPA: 50 to 60 % acid); 0.05 % of the acid overhead (ASSUMED, a rectified water distillate below the azeotrope)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: liq}
+      - {id: top, direction: out, delegates: ww}
+      - {id: bot, direction: out}
+      - {id: rx, direction: in, kind: energy, delegates: heat}
+      - {id: stm, direction: in, kind: energy, delegates: lps1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  # Cooling crystalliser and centrifuge: the adipic acid fraction set by hand so that the mother
+  # liquor holds 10 wt% adipic acid (US 5,210,297: 9 to 11 wt%), L-1
+  - id: K201
+    block: CRY
+    title: Crystalliser and centrifuge (crude adipic acid)
+    class: Crystallizing
+    recovery:
+      outlets:
+        cake: {AA: 0.1497, CHN: 0.0015, CHOL: 0.0015, HNO3: 0.0015, H2O: 0.0015, GA: 0.0015, SA: 0.0015}
+      provenance: assumed
+      source: "D-006: the crystallised adipic acid set by hand for 10 wt% adipic acid in the mother liquor (US 5,210,297: 9 to 11 wt%); the cake holds 0.15 % of the mother liquor, about 6 wt% of the cake (ASSUMED)"
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: ml, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: X201
+    block: CRY
+    title: Mother liquor purge
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out}
+      - {id: rec, direction: out, delegates: mlr}
+  # US 5,210,297 step a: nitric acid and water distilled off under vacuum up to 130 C, leaving a
+  # dicarboxylic acid melt with 0.2 wt% free nitric acid and 2.8 wt% nitrate
+  - id: C202
+    block: CRY
+    title: Purge evaporator (nitric acid recovery)
+    class: Evaporating
+    recovery:
+      outlets:
+        top: {H2O: 1.0, HNO3: 0.96}
+      provenance: assumed
+      source: "D-006: US 5,210,297 step a (100 to 150 mbar, to 130 C); 96 % of the acid overhead so that the melt keeps about 3 wt% nitric acid and nitrate, as the patent's Example 1 feed (ASSUMED)"
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: rov}
+      - {id: bot, direction: out, delegates: dba}
+      - {id: stm, direction: in, kind: energy, delegates: lps2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  # ---- PUR (D-010)
+  - id: M401
+    block: PUR
+    title: Dissolver (crude crystals in hot water)
+    class: Mixing
+    links: [{target: equipment, ref: V-401}]
+    ports:
+      - {id: cake, direction: in, delegates: cake}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: lps1}
+  - id: K401
+    block: PUR
+    title: Recrystalliser and centrifuge
+    class: Crystallizing
+    recovery:
+      outlets:
+        cake: {AA: 0.95, CHN: 0.02, CHOL: 0.02, HNO3: 0.02, H2O: 0.02, GA: 0.02, SA: 0.02}
+      provenance: assumed
+      source: "D-010: 95 % of the adipic acid crystallised on cooling to 303 K, leaving about 3 wt% in the liquor (24 g/L at 25 C, Wikipedia); 2 % of the liquor with the cake (ASSUMED)"
+    links: [{target: equipment, ref: K-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out}
+      - {id: ml, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: X401
+    block: PUR
+    title: Second mother liquor (recycle to the dissolver, rest to the oxidation)
+    class: SplittingMaterial
+    split: {rec: 0.5}
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: ret, direction: out, delegates: ml2}
+  - id: D401
+    block: PUR
+    title: Dryer and cooler
+    class: Drying
+    recovery:
+      outlets:
+        vap: {H2O: 1.0, HNO3: 1.0}
+      provenance: assumed
+      source: "D-010: the cake's water and nitric acid evaporated in the dryer (ASSUMED); the dibasic acids stay in the product"
+    links: [{target: equipment, ref: D-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: vap, direction: out, delegates: vent}
+      - {id: stm, direction: in, kind: energy, delegates: lps2}
+      - {id: power, direction: in, kind: energy, delegates: power}
+
+streams:
+  # ---- OXI
+  - id: S01
+    title: Cyclohexanone (cyclohexanone-1)
+    from: KAF.out
+    to: M101.kaf
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: "cyclohexanone-1's product S19 (300 kPa(a)), pumped, D-002"}
+        temperature: {value: 313.15, provenance: assumed, source: "cyclohexanone-1's product S19, D-002"}
+        composition: {basis: mass_fraction, values: {CHN: 0.99949, CHOL: 0.00051}, provenance: assumed, source: "D-002: cyclohexanone-1's product S19, 99.95 wt% cyclohexanone with 510 ppm(wt) cyclohexanol"}
+        phase: {value: liquid, provenance: assumed, source: D-002}
+        flow: {value: 9060.88, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (S33 AA flow kg/h 12500)', fingerprint: 4978496c33fcc1a7}
+  - id: S02
+    title: Nitric acid make-up (nitric-acid-1, 60 wt%)
+    from: HNF.out
+    to: M101.hnf
+    template: process
+    state:
+      design:
+        pressure: {value: 500, provenance: assumed, source: "nitric-acid-1's product S31 (500 kPa(a)), D-002"}
+        temperature: {value: 313.15, provenance: assumed, source: "nitric-acid-1's product, cooled, D-002"}
+        composition: {basis: mass_fraction, values: {HNO3: 0.6, H2O: 0.4}, provenance: assumed, source: "D-002: nitric-acid-1's weak acid, 60 wt%"}
+        phase: {value: liquid, provenance: assumed, source: D-002}
+        flow: {value: 14054.3, provenance: calculated, source: 'cheme process propagate: spec SP-NIT (S05 HNO3 per S05 CHN (mole) 40)', fingerprint: 4978496c33fcc1a7}
+  - id: S03
+    title: Process air
+    from: AIR.out
+    to: K101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ambient, D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "ambient, D-007"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, argon counted as nitrogen (ASSUMED), D-007"}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 3261.92, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.36 x S01)', fingerprint: 4978496c33fcc1a7}
+  - id: S04
+    title: Compressed air to the bleacher
+    from: K101.out
+    to: C101.air
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: "D-007: above the bleacher's 290 kPa(a)"}
+        temperature: {value: 456.82, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 3261.92, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S03', fingerprint: 565b494582ccd50a}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S03', fingerprint: 565b494582ccd50a}
+  - id: S05
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: "D-004: inside 0.1 to 0.4 MPa (EPA-450/3-91-026)"}
+        temperature: {value: 312.95, provenance: assumed, source: "scripts/balance.py: M101's adiabatic mixing"}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 749860.0, provenance: calculated, source: 'cheme process propagate: recycle M101 from S01 S02 S12 S23 S26 S34 (tear, broyden)', fingerprint: 41cac414e33a9ef1}
+        composition: {basis: mole_fraction, values: {CHN: 0.00600468, CHOL: 3.00228e-06, HNO3: 0.240187, H2O: 0.581236, AA: 0.0325117, GA: 0.0933714, SA: 0.0466857, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S01 S02 S12 S23 S26 S34 (tear, broyden)', fingerprint: 41cac414e33a9ef1}
+  - id: S06
+    title: Oxidation reactor effluent
+    from: R101.out
+    to: C101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-004: inside 0.1 to 0.4 MPa (EPA-450/3-91-026)"}
+        temperature: {value: 343.15, provenance: assumed, source: "D-004: 70 C at the last reactor's outlet, inside 60 to 80 C (EPA-450/3-91-026) and below the runaway threshold of 150 C (AP-42 6.2.2)"}
+        phase: {value: two-phase, provenance: assumed, source: "D-004: the liquor with its dissolved and entrained gases"}
+        flow: {value: 749860.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S05', fingerprint: 84784ae7783eed15}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.229619, H2O: 0.58574, AA: 0.0380904, GA: 0.093443, SA: 0.0467215, N2O: 0.00422867, 'NO': 0.00167828, CO2: 0.000479509, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S05', fingerprint: 577ed8fb9805410f}
+  - id: S07
+    title: Bleacher gas to the absorber
+    from: C101.gas
+    to: R102.gas
+    template: process
+    state:
+      design:
+        pressure: {value: 290, provenance: assumed, source: D-007}
+        temperature: {value: 345.0, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 7227.36, provenance: calculated, source: 'cheme process propagate: separator C101 from S04 S06', fingerprint: 9b15402b5f926d94}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.307973, 'NO': 0.122229, CO2: 0.0349225, N2: 0.422552, O2: 0.112324}, provenance: calculated, source: 'cheme process propagate: separator C101 from S04 S06', fingerprint: 9b15402b5f926d94}
+  - id: S08
+    title: Bleached liquor to the water column
+    from: C101.liq
+    to: C201.in
+    template: process
+    state:
+      design:
+        pressure: {value: 290, provenance: assumed, source: D-007}
+        temperature: {value: 345.0, provenance: assumed, source: "D-007: cooled slightly by the air"}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 745895.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S04 S06', fingerprint: 9b15402b5f926d94}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.231095, H2O: 0.589505, AA: 0.0383352, GA: 0.0940436, SA: 0.0470218, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S04 S06', fingerprint: 9b15402b5f926d94}
+  - id: S10
+    title: Process water to the absorber
+    from: PWA.out
+    to: R102.wat
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: D-007}
+        temperature: {value: 298.15, provenance: assumed, source: D-007}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 1540.35, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.17 x S01)', fingerprint: 4978496c33fcc1a7}
+  - id: S11
+    title: Absorber outlet
+    from: R102.out
+    to: D102.in
+    template: process
+    state:
+      design:
+        pressure: {value: 270, provenance: assumed, source: D-007}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: absorber cooled with cooling water (low temperature favours absorption, EPA-450/3-91-026 section 4.2.2)"}
+        phase: {value: two-phase, provenance: assumed, source: D-007}
+        flow: {value: 8767.71, provenance: calculated, source: 'cheme process propagate: reactor R102 from S07 S10', fingerprint: e1bdc8e810517f1e}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0922046, H2O: 0.275091, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.24455, 'NO': 0.00485287, CO2: 0.0277306, N2: 0.335533, O2: 0.0200388}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S07 S10', fingerprint: e83e2817a576591c}
+  - id: S12
+    title: Absorber acid to the reactor feed
+    from: D102.acid
+    to: M101.acid
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: "pumped, D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 2865.94, provenance: calculated, source: 'cheme process propagate: separator D102 from S11', fingerprint: 234320a3a8a2faf3}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.251036, H2O: 0.748964, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S11', fingerprint: 234320a3a8a2faf3}
+  - id: S13
+    title: Absorber tail gas
+    from: D102.gas
+    to: X301.in
+    template: process
+    state:
+      design:
+        pressure: {value: 270, provenance: assumed, source: D-007}
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 5901.77, provenance: calculated, source: 'cheme process propagate: separator D102 from S11', fingerprint: 234320a3a8a2faf3}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.386515, 'NO': 0.00767003, CO2: 0.0438286, N2: 0.530315, O2: 0.0316716}, provenance: calculated, source: 'cheme process propagate: separator D102 from S11', fingerprint: 234320a3a8a2faf3}
+  # ---- ABT
+  - id: S14
+    title: Tail gas bypassing the abatement (yearly average)
+    from: X301.byp
+    to: M301.byp
+    template: process
+    state:
+      design:
+        pressure: {value: 250, provenance: assumed, source: D-008}
+        temperature: {value: 313.15, provenance: assumed, source: D-008}
+        phase: {value: vapor, provenance: assumed, source: D-008}
+        flow: {value: 649.195, provenance: calculated, source: 'cheme process propagate: splitter X301 from S13', fingerprint: b6f81e880ae08112}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.386515, 'NO': 0.00767003, CO2: 0.0438286, N2: 0.530315, O2: 0.0316716}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S13', fingerprint: 0f58a88dac3547ac}
+  - id: S15
+    title: Tail gas to the decomposition reactor
+    from: X301.rx
+    to: R301.in
+    template: process
+    state:
+      design:
+        pressure: {value: 260, provenance: assumed, source: D-008}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: preheated against the reactor effluent inside R-301's system"}
+        phase: {value: vapor, provenance: assumed, source: D-008}
+        flow: {value: 5252.58, provenance: calculated, source: 'cheme process propagate: splitter X301 from S13 S14', fingerprint: 6ceab8691ad2d23e}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.386515, 'NO': 0.00767003, CO2: 0.0438286, N2: 0.530315, O2: 0.0316716}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S13', fingerprint: 0f58a88dac3547ac}
+  - id: S16
+    title: Decomposed gas after the waste-heat boiler
+    from: R301.out
+    to: M301.rx
+    template: process
+    state:
+      design:
+        pressure: {value: 240, provenance: assumed, source: D-008}
+        temperature: {value: 473.15, provenance: assumed, source: "D-008: after the feed-effluent exchanger and the waste-heat boiler (ASSUMED)"}
+        phase: {value: vapor, provenance: assumed, source: D-008}
+        flow: {value: 5252.58, provenance: calculated, source: 'cheme process propagate: reactor R301 from S15', fingerprint: 6fe975f9b0474526}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.0245924, 'NO': 0.00650684, CO2: 0.0371818, N2: 0.753197, O2: 0.178522}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S15', fingerprint: 6c6bf88ae6ebbee3}
+  - id: S17
+    title: Treated tail gas to the stack
+    from: M301.out
+    to: STACK.in
+    template: process
+    state:
+      design:
+        pressure: {value: 110, provenance: assumed, source: D-008}
+        temperature: {value: 456.15, provenance: assumed, source: "scripts/balance.py: M301's adiabatic mixing"}
+        phase: {value: vapor, provenance: assumed, source: D-008}
+        flow: {value: 5901.77, provenance: calculated, source: 'cheme process propagate: mixer M301 from S14 S16', fingerprint: 45fda56540d2f45e}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.0589391, 'NO': 0.00661723, CO2: 0.0378126, N2: 0.732045, O2: 0.164586}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S14 S16', fingerprint: 480eb096c58e4aeb}
+  # ---- CRY
+  - id: S20
+    title: Water column condensate to effluent treatment
+    from: C201.top
+    to: WW.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 318.15, provenance: assumed, source: "D-006: condensed at the column's top, 10 kPa(a) (ASSUMED)"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 15982.8, provenance: calculated, source: 'cheme process propagate: separator C201 from S08', fingerprint: 6054d4741d7f58db}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0020022, H2O: 0.997998, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S08', fingerprint: 6054d4741d7f58db}
+  - id: S21
+    title: Concentrated liquor to the crystalliser
+    from: C201.bot
+    to: K201.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 350.15, provenance: assumed, source: "D-006: the column's bottoms (ASSUMED)"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 729912.0, provenance: calculated, source: 'cheme process propagate: separator C201 from S08', fingerprint: 6054d4741d7f58db}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.245126, H2O: 0.564487, AA: 0.040683, GA: 0.0998032, SA: 0.0499016, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S08', fingerprint: 6054d4741d7f58db}
+  - id: S22
+    title: Crude adipic acid cake
+    from: K201.cake
+    to: M401.cake
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        temperature: {value: 313.15, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: "D-006: a wet solid, counted on the liquid basis (L-2)"}
+        flow: {value: 13795.3, provenance: calculated, source: 'cheme process propagate: separator K201 from S21', fingerprint: 69476e1c49810f7f}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0488349, H2O: 0.112459, AA: 0.808881, GA: 0.0198832, SA: 0.00994159, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator K201 from S21', fingerprint: 69476e1c49810f7f}
+  - id: S25
+    title: Mother liquor
+    from: K201.ml
+    to: X201.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: crystallised by cooling to 40 C (ASSUMED)"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 716117.0, provenance: calculated, source: 'cheme process propagate: separator K201 from S21', fingerprint: 69476e1c49810f7f}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.246615, H2O: 0.567916, AA: 0.0348552, GA: 0.100409, SA: 0.0502047, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator K201 from S21', fingerprint: 69476e1c49810f7f}
+  - id: S23
+    title: Mother liquor recycle to the reactor feed
+    from: X201.rec
+    to: M101.mlr
+    template: process
+    state:
+      design:
+        pressure: {value: 450, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 714319.0, provenance: calculated, source: 'cheme process propagate: splitter X201 from S25 S24', fingerprint: 517e9c2161ce6500}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.246615, H2O: 0.567916, AA: 0.0348552, GA: 0.100409, SA: 0.0502047, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S25', fingerprint: ba1bd4e8c75728be}
+  - id: S24
+    title: Mother liquor purge
+    from: X201.purge
+    to: C202.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        temperature: {value: 313.15, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 1798.03, provenance: calculated, source: 'cheme process propagate: splitter X201 from S25', fingerprint: 968ac4a6958bc39d}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.246615, H2O: 0.567916, AA: 0.0348552, GA: 0.100409, SA: 0.0502047, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S25', fingerprint: ba1bd4e8c75728be}
+  - id: S26
+    title: Recovered nitric acid to the reactor feed
+    from: C202.top
+    to: M101.rov
+    template: process
+    state:
+      design:
+        pressure: {value: 450, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensed and cooled"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 903.323, provenance: calculated, source: 'cheme process propagate: separator C202 from S24', fingerprint: 742dbea29c0fd27f}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.294222, H2O: 0.705778, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S24', fingerprint: 742dbea29c0fd27f}
+  - id: S27
+    title: Dibasic acid melt
+    from: C202.bot
+    to: DBA.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        temperature: {value: 403.15, provenance: given, source: "US 5,210,297 step a: distilled up to 130 C"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 894.707, provenance: calculated, source: 'cheme process propagate: separator C202 from S24', fingerprint: 742dbea29c0fd27f}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0505013, H2O: 0.0, AA: 0.178439, GA: 0.514039, SA: 0.25702, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S24', fingerprint: 742dbea29c0fd27f}
+  # ---- PUR
+  - id: S28
+    title: Demineralised water to the dissolver
+    from: DMW.out
+    to: M401.dmw
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: D-010}
+        temperature: {value: 298.15, provenance: assumed, source: D-010}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-010}
+        phase: {value: liquid, provenance: assumed, source: D-010}
+        flow: {value: 7701.75, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.85 x S01)', fingerprint: 4978496c33fcc1a7}
+  - id: S29
+    title: Second mother liquor recycled to the dissolver
+    from: X401.rec
+    to: M401.rec
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: D-010}
+        temperature: {value: 303.15, provenance: assumed, source: D-010}
+        phase: {value: liquid, provenance: assumed, source: D-010}
+        flow: {value: 8657.09, provenance: calculated, source: 'cheme process propagate: recycle X401 from S32 (tear, broyden)', fingerprint: 41cac414e33a9ef1}
+        composition: {basis: mole_fraction, values: {CHN: 2.10327e-20, CHOL: 0.0, HNO3: 0.0117617, H2O: 0.975856, AA: 0.00519918, GA: 0.0047888, SA: 0.0023944, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X401 from S32 (tear, broyden)', fingerprint: 41cac414e33a9ef1}
+  - id: S30
+    title: Adipic acid solution to the recrystalliser
+    from: M401.out
+    to: K401.in
+    template: process
+    state:
+      design:
+        pressure: {value: 200, provenance: assumed, source: D-010}
+        temperature: {value: 363.15, provenance: assumed, source: "D-010: dissolved at 90 C (ASSUMED; solubility 1600 g/L at 100 C, Wikipedia)"}
+        phase: {value: liquid, provenance: assumed, source: D-010}
+        flow: {value: 30154.1, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S29', fingerprint: 7553faf299440140}
+        composition: {basis: mole_fraction, values: {CHN: 9.39726e-21, CHOL: 0.0, HNO3: 0.0107246, H2O: 0.889807, AA: 0.0929184, GA: 0.00436654, SA: 0.00218327, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S29', fingerprint: a3ba513a53a73065}
+  - id: S31
+    title: Purified wet cake to the dryer
+    from: K401.cake
+    to: D401.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-010}
+        temperature: {value: 303.15, provenance: assumed, source: D-010}
+        phase: {value: liquid, provenance: assumed, source: "D-010: a wet solid, counted on the liquid basis (L-2)"}
+        flow: {value: 12839.9, provenance: calculated, source: 'cheme process propagate: separator K401 from S30', fingerprint: 1ecd1ae2054a2123}
+        composition: {basis: mole_fraction, values: {CHN: 1.76617e-21, CHOL: 0.0, HNO3: 0.00201563, H2O: 0.167235, AA: 0.829519, GA: 0.000820669, SA: 0.000410335, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator K401 from S30', fingerprint: 1ecd1ae2054a2123}
+  - id: S32
+    title: Second mother liquor
+    from: K401.ml
+    to: X401.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-010}
+        temperature: {value: 303.15, provenance: assumed, source: "D-010: recrystallised at 30 C (ASSUMED)"}
+        phase: {value: liquid, provenance: assumed, source: D-010}
+        flow: {value: 17314.2, provenance: calculated, source: 'cheme process propagate: separator K401 from S30', fingerprint: 1ecd1ae2054a2123}
+        composition: {basis: mole_fraction, values: {CHN: 1.0306e-20, CHOL: 0.0, HNO3: 0.0117617, H2O: 0.975856, AA: 0.00519919, GA: 0.00478881, SA: 0.0023944, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator K401 from S30', fingerprint: 1ecd1ae2054a2123}
+  - id: S34
+    title: Second mother liquor to the oxidation
+    from: X401.ret
+    to: M101.ml2
+    template: process
+    state:
+      design:
+        pressure: {value: 450, provenance: assumed, source: "pumped, D-010"}
+        temperature: {value: 303.15, provenance: assumed, source: D-010}
+        phase: {value: liquid, provenance: assumed, source: D-010}
+        flow: {value: 8657.1, provenance: calculated, source: 'cheme process propagate: splitter X401 from S32 S29', fingerprint: d1d1de743b3c6084}
+        composition: {basis: mole_fraction, values: {CHN: 1.0306e-20, CHOL: 0.0, HNO3: 0.0117617, H2O: 0.975856, AA: 0.00519919, GA: 0.00478881, SA: 0.0023944, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X401 from S32', fingerprint: d8cfa1015b75d16e}
+  - id: S33
+    title: Adipic acid product
+    from: D401.prod
+    to: PROD.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-010}
+        temperature: {value: 313.15, provenance: assumed, source: "D-010: dried and cooled"}
+        phase: {value: liquid, provenance: assumed, source: "D-010: crystals, counted on the liquid basis (L-2)"}
+        flow: {value: 12516.2, provenance: calculated, source: 'cheme process propagate: separator D401 from S31', fingerprint: ebcdc47499edb0d4}
+        composition: {basis: mole_fraction, values: {CHN: 2.12599e-21, CHOL: 0.0, HNO3: 0.0, H2O: 0.0, AA: 0.998518, GA: 0.000987865, SA: 0.000493933, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S31', fingerprint: ebcdc47499edb0d4}
+  - id: S35
+    title: Dryer vent
+    from: D401.vap
+    to: DRV.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: D-010}
+        temperature: {value: 353.15, provenance: assumed, source: D-010}
+        phase: {value: vapor, provenance: assumed, source: D-010}
+        flow: {value: 323.747, provenance: calculated, source: 'cheme process propagate: separator D401 from S31', fingerprint: ebcdc47499edb0d4}
+        composition: {basis: mole_fraction, values: {CHN: 0.0, CHOL: 0.0, HNO3: 0.0119091, H2O: 0.988091, AA: 0.0, GA: 0.0, SA: 0.0, N2O: 0.0, 'NO': 0.0, CO2: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S31', fingerprint: ebcdc47499edb0d4}
+  # ---- energy streams: Q1 to Q3 written by propagate (the conversion duties, core ADR 0059);
+  # the rest from scripts/balance.py (D-009)
+  - {id: Q1, title: "Oxidation reactors to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 1982.8, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S05 S06', fingerprint: 2862640abeb250ea}}}}
+  - {id: Q2, title: "NOx absorber to cooling water", kind: energy, from: R102.cw, to: CW.r102, state: {design: {duty: {value: 866.265, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S07 S10 S11', fingerprint: 30d67adaf00d7150}}}}
+  - {id: Q3, title: "N2O decomposition heat (waste-heat boiler steam) to the water column's reboiler", kind: energy, from: R301.heat, to: C201.rx, state: {design: {duty: {value: 991.139, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S15 S16', fingerprint: 02558cb8eda53dbd}}}}
+  - {id: Q4, title: "LP steam to the water column's reboiler", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 16738.5, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q5, title: "Water column condenser to cooling water", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 15868.3, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q6, title: "Crystalliser K-201 to cooling water", kind: energy, from: K201.cw, to: CW.k201, state: {design: {duty: {value: 17818.9, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q7, title: "LP steam to the purge evaporator", kind: energy, from: LPS.c202, to: C202.stm, state: {design: {duty: {value: 396.2, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q8, title: "Purge evaporator condenser to cooling water", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 355.8, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q9, title: "LP steam to the dissolver", kind: energy, from: LPS.m401, to: M401.stm, state: {design: {duty: {value: 2305.0, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q10, title: "Recrystalliser K-401 to cooling water", kind: energy, from: K401.cw, to: CW.k401, state: {design: {duty: {value: 2301.2, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q11, title: "LP steam to the dryer", kind: energy, from: LPS.d401, to: D401.stm, state: {design: {duty: {value: 414.8, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P1, title: "Process air compressor K-101", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 154.2, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P2, title: "Liquor pumps and centrifuges", kind: energy, from: POWER.k201, to: K201.power, state: {design: {duty: {value: 254.3, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P3, title: "Dryer fans and solids handling", kind: energy, from: POWER.d401, to: D401.power, state: {design: {duty: {value: 63.2, provenance: assumed, source: "scripts/balance.py"}}}}
+layout: {bfd: {}, pfd: {}}

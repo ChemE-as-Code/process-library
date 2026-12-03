@@ -1,0 +1,46 @@
+# Reactions of hydrogen-iodide-1 (DESIGN.md section 3, D-005, D-008). Schema `cheme schema
+# process-reactions`. Heat of reaction in kJ/kmol per extent as written.
+#
+# HI_SYN is equilibrium-limited at the reactor's temperature: R-101 is an equilibrium reactor on the
+# reaction's own constant, a fit of the NIST-JANAF formation data of HI(g) (SRC-4). No rate law is
+# used: the reactor is sized at the contact time of US 11 554 956 B2's most preferred range, eight
+# times the laboratory runs that came within 1 % of equilibrium (D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HI_SYN
+    title: Hydrogen iodide synthesis from hydrogen and iodine vapour over nickel on alumina
+    equation: H2 + I2(g) <=> 2 HI
+    stoichiometry: {H2: -1.0, I2: -1.0, HI: 2.0}
+    phase: vapor
+    reversible: true
+    catalyst: NI_AL2O3
+    equilibrium_constant:
+      basis: partial_pressure
+      a: 1.9664
+      b: 1447.19
+      temperature_range: [500, 800]
+      provenance: given
+      source: >-
+        SRC-4: NIST-JANAF Thermochemical Tables, HI(g) (table H-005, 1961, at 1 bar): log Kf of
+        1/2 H2 + 1/2 I2(g) -> HI is 1.054, 0.953, 0.877 and 0.818 at 500, 600, 700 and 800 K
+        (iodine's reference state is the gas above its boiling point, 457.7 K), so ln K = 2 ln(10)
+        log Kf for the reaction as written; least-squares fit ln K = a + b/T, within 0.011 in ln K
+        of the four points; K = 72.9 at 623.15 K. Core's ideal-gas data of process/materials.yaml
+        (ATcT/CRC/Poling) give K 3 to 5 % lower over 500-800 K (70.4 at 623.15 K), D-005.
+        Delta n = 0, so K does not depend on the pressure basis
+      uncertainty: {distribution: normal, cv: 0.05}
+    heat_of_reaction:
+      value: -9477.0
+      provenance: given
+      source: "ATcT gas formation enthalpies via cheme chemistry thermo (chemicals 1.5.2): 2 x dHf(HI, g) 26.47 less dHf(I2, g) 62.417 kJ/mol at 298.15 K, the data of process/materials.yaml; NIST-JANAF (SRC-4) gives -9.70 kJ/mol with dHf(HI, g) 26.359. At 623 K the ideal-gas data give -11.83 kJ/mol"
+    sources:
+      - "https://janaf.nist.gov/tables/H-005.html"
+      - "https://patents.google.com/patent/US11554956B2/en"
+      - "https://patents.google.com/patent/US8268284B2/en"
+  - id: NEU
+    title: Hydrogen iodide of the loop purge neutralised with caustic soda
+    equation: HI + NaOH -> NaI + H2O
+    stoichiometry: {HI: -1.0, NaOH: -1.0, NaI: 1.0, H2O: 1.0}
+    phase: liquid
+    conversion: {key: HI, value: 0.9999, provenance: assumed, source: "D-008: a packed caustic scrubber on the purge gas, 1.5 mol NaOH per mol HI; a strong acid gas in excess caustic, ASSUMED 99.99 % absorbed (no open figure for HI read)"}

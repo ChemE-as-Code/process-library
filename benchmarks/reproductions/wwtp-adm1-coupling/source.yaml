@@ -1,0 +1,41 @@
+benchmark: wwtp-adm1-coupling
+scope: Reproduce the downstream digester response from locally generated waste-sludge histories.
+library_revision:
+  mle_waterline: f8ebabfdc13f910f992d616c13f63eb769d31fe5
+  a2o_waterline: bcd4d39861dd6dd10026f66d667e876b2901ce59
+  coupled_replay_base: 8696f6d63aa3cfea895b4096a702e9a34fdaa11d
+public_forcing:
+  mle_release:
+    url: https://github.com/wwtmodels/Benchmark-Simulation-Models/releases/tag/BSM1_vR2019b
+    locator: BSM1_R2019b/raininfluent.mat, public text record for the day-14 endpoint
+    rain_terminal_source: https://iwa-mia.org/wp-content/uploads/2019/04/Inf_rain_2006.txt
+    generated_rain_input_sha256: 9e3958cdbbf947efb9ea299237a9ca1784d031ed3314102c2e3aead9382c1b44
+  mle_dry:
+    url: https://iwa-mia.org/wp-content/uploads/2019/04/Inf_dry_2006.txt
+    sha256: 2a3776651012d004835870dde73857acec36202efb86ba69f589d6b4fb7601e0
+  a2o_release:
+    url: https://github.com/wwtmodels/Activated-Sludge-Models/releases/tag/v1
+    dry:
+      locator: ASM2d/dryinfluent.mat
+      sha256: cdafafce4741809668415f69307ea44e2bfb7ce4995cc7e4a0f09e045d86de11
+    rain:
+      locator: ASM2d/raininfluent.mat
+      sha256: 47ad366be01e9c153e25dc253f72c7653753e85b84d52482cfd6b92e19cae14c
+  digestion_seed:
+    url: https://github.com/wwtmodels/Benchmark-Simulation-Models/releases/tag/BSM2_vR2019b
+    locator: BSM2 operating conditions and ADM1 parameters. Archived steady warm-ups start from a locally replayed BSM2-Python day-245 state.
+  redistribution: Bundled fixtures contain generated plant states, never the upstream archives, forcing files, or model code.
+upstream_protocol:
+  mle: 150 days constant, 14 days dry warm-up, followed by either 14-day forcing from the shared state. Ten soluble layers.
+  a2o: 200 days constant, 14 days dry warm-up, followed by either 14-day forcing from the shared state. Ten soluble and component-resolved solids layers. For the paired rain replay, off-event concentration export roundoff below 1e-5 was aligned to dry.
+  digester: Archived 500-day mean dry-feed stabilization for each process and bicarbonate case. Each dry/rain pair reuses its own saved state.
+generated_fixtures:
+  format: NumPy compressed NPZ, numeric arrays and Unicode identifiers, no pickle.
+  contents: Quarter-hour day, dry and rain WAS states, measured-basis coefficients and native ADM1 initial states.
+  was_state_units: mg/L on the QSDsan component measurement basis, last column m3/d.
+  digester_state_units: Native QSDsan order, liquid kg/m3 on the component basis, headspace kmol/m3, final hydraulic state slot m3/d.
+  licence: CC BY 4.0 (generated process data, see LICENSE-DATA at the repository root).
+  digests: fixture-digests.json
+literature:
+  asm_adm: https://doi.org/10.1016/j.watres.2009.01.012
+  phosphorus_extension: https://doi.org/10.1016/j.watres.2016.03.012

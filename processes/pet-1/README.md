@@ -1,4 +1,4 @@
-# Polyethylene terephthalate by continuous PTA polycondensation and SSP
+# Bottle-grade polyethylene terephthalate by continuous PTA polycondensation and SSP
 
 > **AI-generated research output, not engineering advice.** This design was produced by AI coding
 > agents (Claude Code) under human direction and is checked by automated tools; it has had
@@ -6,42 +6,94 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of bottle-grade PET resin, made from purified terephthalic acid (PTA) and ethylene glycol (MEG). The plant esterifies the two continuously, polycondenses the melt, cuts chips and then raises the viscosity by continuous solid-state polycondensation (SSP).
+A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineering lists as
+YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
+checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
-## Route
+A continuous plant for bottle-grade PET resin from purified terephthalic acid (PTA) and
+monoethylene glycol (MEG), the route the POL BREF (2007, chapter 10), US 4 609 721 A and the
+PBL/TNO MIDDEN report on the Dutch bottle-grade PET industry describe. PTA with 2.6 wt%
+isophthalic acid is pasted with glycol (1.15 mol per mol of diacids) and esterified in two
+esterifiers to 538 K at about 1 atm; a process column takes the reaction water overhead and
+returns the glycol. Two prepolymerisers (548 K, 2.0 kPa(a)) and a disc-ring finisher (557 K,
+0.20 kPa(a)) with an antimony catalyst raise the chains from about 8 to about 101 units (IV about
+0.60 dl/g); spray condensers behind glycol vapour ejectors recover the glycol for the paste. The
+melt is cut under water, the chips crystallised in hot nitrogen and solid-state polycondensed at
+483 K to about 157 units (IV about 0.80 dl/g), the nitrogen loop cleaned by catalytic oxidation.
 
-PTA-based continuous polycondensation is the main industrial route. The POL BREF (2007, section 10.2) describes it next to two others. The continuous DMT route releases methanol. The batch DMT process (DMT-BPU) runs in batch autoclaves. NAPCOR 2020 counts only PTA-based plants, because PET from DMT is a small share in North America. Its plants use melt phase with SSP, melt-to-resin (MTR, which reaches bottle-grade viscosity in the melt), or Integrex (integrated with PTA making). Every step of the modelled route is continuous: the BREF's continuous SSP reactors handle 20 to 400 t/d each, while batch SSP tumblers manage 1 to 4 kt/a.
+The polymer is carried per structural unit with one chain-end glycol per hydroxyl-ended chain and
+the unesterified acid as acid-ended chains, so the degree of polymerisation counts every chain
+end, Mn = 2 / ([OH] + [COOH]) (DESIGN.md D-005). `cheme process
+propagate` solves the whole material balance: three design specifications (`specs:`, core ADR
+0070) set the PTA for 400 kt/a, the fresh glycol for the paste ratio and the gas cleaning's air,
+with one tear stream (ADR 0060), five conversion steps and nine component separators
+(`recovery:`). Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and the core
+limits hit.
 
-## How it is built
+Headline numbers and their caveats:
+- 400 kt/a of chips (50 t/h, ASSUMED): IV about 0.80 dl/g (157 units, Mn about 30 400 g/mol from
+  48 mmol/kg hydroxyl and 17 mmol/kg carboxyl ends), about 1.3 wt% diethylene glycol, about
+  1 ppm acetaldehyde.
+- Per kg of PET: 0.836 kg PTA, 22.4 g isophthalic acid (859 g of diacids, inside the POL BREF's
+  825 to 870 g and next to NAPCOR's 860 g), 0.332 kg glycol (BREF 320 to 355 g), 50 g
+  demineralised water, 2.0 g nitrogen; 0.357 kWh of HTM heat, 0.054 kWh of MP steam, 0.072 kWh
+  electricity, 0.388 kWh to cooling water.
+- The degrees of polymerisation (7.7, 30, 101 and 157 units after the esterifiers,
+  prepolymerisers, finisher and SSP, every chain end counted) are ASSUMED from the sources'
+  intrinsic viscosities; the conversions that reach them are calculated by hand, because core has
+  no polymer component (L-1, core#410).
+- The process heat (1.48 GJ/t of HTM heat and steam) is about 56 % and the electricity about a
+  third of the MIDDEN report's estimate for one site (2.21 GJ fuel, 0.43 GJ steam, 0.72 GJ
+  electricity per t): the flowsheet counts only the process duties, absorbed, without the HTM
+  system's heat losses or the site utilities' own power; the heater's efficiency is in the linked
+  background heat. The LCI dataset states what is left out (`system_boundary.excluded`, D-008).
+- 1.2 g of fossil CO2 per kg from the gas cleaning, 0.040 g acetaldehyde to air; 0.239 kg of
+  wastewater per kg (process column water, vacuum condensate, cutter blowdown).
+- Every separation is a component split with ASSUMED shares; core has no continuous column model,
+  no property package for the melt, no solid phase, and counts a reactor's vapour as liquid
+  (L-2 to L-5).
+- Upgraded from a Tier 1 entry (a hand-written LCI from the POL BREF's losses and NAPCOR's US
+  energy): the feeds agree within 2 %, the energy is now the flowsheet's (DESIGN.md D-011).
+- The LCI links the PTA (`terephthalic-acid-1`), the glycol (`ethylene-glycol-1`), the cutter
+  water (`demineralised-water-1`) and the nitrogen (`asu-1`). Isophthalic acid is a gap: no
+  library process makes it. No library plant consumes this resin yet (`bhet-pet-glycolysis-1`
+  takes post-consumer flake).
 
-`lca/datasets/pet-pta-continuous-ssp.yaml` is a hand-written Tier 1 dataset. Every amount is the `formula` of its `parameters`, and `generation.balance` records the closed element balance. Two open sources are used, and their facts are restated in our own words. Each parameter cites its table.
+| path | what |
+|---|---|
+| `plant.yaml` | name, stage, sheets |
+| `pid/` | P&ID sheets (DEXPI 2.0.1 XML); none yet |
+| `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
+| `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml`, `process/simulation.yaml` | components (the polymer per structural unit with its chain-end glycol), blocks, steps, streams, design specifications, the tear and the reactions: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
+| `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
+| `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
+| `checks/checks.yaml` | engineering-step gates |
+| `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
+| `scripts/balance.py` | the duties, powers and temperatures core does not calculate, and the degree of polymerisation check (D-005, D-008) |
+| `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
-| Item | Source | Standing |
-|---|---|---|
-| PTA, isophthalic acid, MEG | stoichiometry of the repeat unit C10H8O4, with the BREF's polymer waste, effluent COD and air losses; isophthalic share from NAPCOR | calculated |
-| Electricity, natural gas, water consumed | NAPCOR 2020, Table 36 (seven US plants, 2015) | industry average, several technologies |
-| Polymer waste, other and hazardous waste, COD, acetaldehyde and glycol to air, catalyst, stabiliser | POL BREF Tables 10.4 and 10.5 | ranges of EU plants (midpoints) or upper bounds |
-| CO2 and water of the heaters | complete combustion of the gas, taken as methane | calculated |
+## How this repository works
 
-The feeds come out at 0.873 t of diacids (850 kg PTA, 23 kg isophthalic acid) and 0.334 t of MEG per t. The MEG is inside the BREF's 0.32 to 0.355 t/t. The diacids are just above its 0.825 to 0.87 t/t, because the polymer waste is taken at the midpoint of a very wide range (`benchmarks/polymers.yaml`). NAPCOR reports 0.860 t of diacids and 0.345 t of glycol per t.
+- **This repository holds your plant**: drawings, lists, decisions. It does not hold the tools.
+- **The tools come from [`cheme-as-code`](https://github.com/ChemE-as-Code/core)**, installed once on
+  your computer (`uv tool install git+https://github.com/ChemE-as-Code/core.git`). Every check,
+  drawing and generated file is made by the `cheme` command, so you need it to work here.
+- **Licences.** This folder is part of the ChemE-as-Code process library. Its data and designs are
+  under CC BY 4.0 (`LICENSE-DATA`, unless `process.yaml` states otherwise); its skills and scripts
+  are under AGPL-3.0-or-later (`LICENSE`), like the ChemE-as-Code tools. It is public
+  (`publication` in `process.yaml`: public, CC-BY-4.0).
+- **The skills in `.claude/skills/` are not in git.** They come with cheme-as-code: run
+  `cheme skills update` once in this folder after cloning, so that Claude Code finds them here.
 
-## What is weak
+## Working here
 
-- **Two sources from different places and times.** The energy and water are US plants of 2015. The losses and emissions are EU plants from about 2004. `valid_until` (2020) has lapsed.
-- **Homopolymer model.** Diethylene glycol units, toners and other additives are left out. Isophthalic acid is counted with the terephthalic acid, since it has the same formula.
-- **Polymer waste** is the midpoint of 0.14 to 18 kg/t, a 128-fold range (gsd2 11.3).
-- **Effluent organics**: all of the BREF's COD before treatment is read as ethylene glycol (ASSUMED). Steam-ejector condensate is not counted, so the wastewater is only the reaction water.
-- **Natural gas** is converted from volume to mass at an ASSUMED 15.56 °C (60 °F) and 101.325 kPa, as pure methane, the same reading as for the same consultant's PP report in `polypropylene-1`. The library's natural-gas proxy converts the mass back at 0 °C, so the background sees 5.6 % less gas volume than NAPCOR states. Heater NOx and CO are not in either source.
-- Acetaldehyde, glycol to air and hazardous waste are the BREF's upper bounds for EU plants. They are not conservative: NAPCOR's US plants report about five times the glycol to air (0.049 kg/t) and about ten times the hazardous waste (4.8 g/t), while its acetaldehyde (0.010 kg/t) is below the bound. NAPCOR's total solid waste (about 1.9 kg/t) is well below the BREF midpoints used here (about 13 kg/t of polymer and other waste). The "other waste" has no composition. It is outside the element balance, and the feeds do not supply its mass.
-- The gas use is not stated by NAPCOR. Firing it in the heat-transfer-medium heaters is our reading (ASSUMED).
-- **The heat may be low.** The IEA paper (Saygin et al. 2009) gives PET 4.1 GJ/t of fuel at best practice (Table 1, after Boustead 2008) and 4.9 GJ/t as the Western European average; the dataset's 42.0 kg of natural gas is 2.1 GJ/t, about half of the best practice. Its electricity, 0.7 to 0.8 GJ/t (194 to 222 kWh/t), is bound as a KPI: the dataset's 230 kWh/t is 4 % above it (`benchmarks/polymers.yaml`, explained). The heat cannot be bound, because the gas is counted in kg.
-- The total energy cannot be checked independently against the BREF, which gives only total energy per step. The dataset's 2930 MJ/t is inside the melt-phase range alone, and slightly below the sum of the lowest melt-phase and SSP values (about 2990 MJ/t). The BREF's single figure for TPA-based high-viscosity PET for food packaging, the grade nearest to bottle resin, is 18500 MJ/t, about six times higher, with no reason given.
-- The antimony catalyst and the phosphorus stabiliser are named in the BREF's DMT section. Their use in the TPA process is our reading.
-
-## Linking
-
-The product has the registry slug `polyethylene-terephthalate` (new, with `terephthalic-acid` and `isophthalic-acid`). MEG links explicitly to `ethylene-glycol-1` (`lca/mappings.yaml`). PTA links explicitly to `terephthalic-acid-1`. Isophthalic acid is a reported mapping gap: no Atlas process makes it, and the shared vocabulary has no entry for it. Natural gas is not linked inside the Atlas, the same as in `styrene-1`.
-
-## Not counted yet (TODO)
-
-Nitrogen for SSP and blanketing, diethylene glycol and additives, VOC other than acetaldehyde and glycol, HTM losses, heater NOx and CO, NAPCOR's coal and minor fuels, ejector condensate, metals in the effluent, and the fate of the consumed water. The full list is in the dataset's `system_boundary.excluded`.
+```sh
+cheme validate                  # after every change
+cheme check                     # engineering-step gates (--write only at sign-off)
+cheme process build             # BFD and PFD from process/*.yaml
+cheme process streams           # stream table with provenance, block balances
+cheme process propagate --fill  # the feeds, the recycle, the splits, the reactors' duties
+cheme run scripts/balance.py    # the other duties and temperatures, the DP check; then propagate again
+cheme process reactors          # the reactors' extents and duties
+cheme assess lca --write        # the preliminary LCI
+```

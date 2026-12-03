@@ -2,13 +2,15 @@
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
-# Which checks are independent of sulfur-recovery-1's dataset:
-# - sulfur recovery: bound to US EPA AP-42, which the dataset does not use for its recovery (the
-#   recovery comes from the REF BREF, recorded here as a second reference).
+# Which checks are independent of sulfur-recovery-1's dataset (Tier 2 since #623, from its
+# flowsheet):
+# - sulfur recovery: bound to US EPA AP-42. The flowsheet's selective oxidation is set so that
+#   the chain lands on the REF BREF's median for its category, which is recorded as a second,
+#   not independent, reference.
+# - electricity, steam and fuel: bound to the REF BREF's utilities of a 20 000 t/yr SRU. The
+#   Tier 1 dataset took its midpoints from that table; the Tier 2 dataset derives all three from
+#   its own energy balance, so the table is now an independent check.
 # - NOx: bound to the REF BREF's site example, while the dataset's NOx is AP-42's factor.
-# - electricity and steam: no_open_reference. The only open figures found are the BREF table the
-#   dataset takes its midpoints from, which would only check the transcription (review of
-#   2026-11-05).
 schema: cheme-as-code/benchmarks/v1
 family: sulfuric-acid
 
@@ -34,45 +36,80 @@ kpis:
           url: https://www.epa.gov/sites/default/files/2020-09/documents/8.13_sulfur_recovery.pdf
           locator: Section 8.13.3, p. 8.13-2, and Table 8.13-1, p. 8.13-3
           kind: government
-          accessed: "2026-11-05"
+          accessed: "2026-12-03"
       - id: bref-ref-catalytic-direct-oxidation
         range: [95.5, 99.3]
         basis: unallocated
         note: >-
           Observed range of 26 daily-average data sets (median 98.5 %, typical 98 to 99 %). The
-          dataset takes its recovery, the median, from this table, so this reference is not an
-          independent check. The BAT-AEPL (Table 5.17, p. 625, monthly average) is 99.5 to above
-          99.9 % for a new unit and at least 98.5 % for an existing one.
+          dataset's selective oxidation is set so that the chain recovers this median, so this
+          reference is not an independent check. The BAT-AEPL (Table 5.17, p. 625, monthly
+          average) is 99.5 to above 99.9 % for a new unit and at least 98.5 % for an existing one.
         conditions: {technology: "Claus with a catalytic direct oxidation tail gas unit, daily averages of the whole SRU and TGTU", region: EU, year: 2008}
         source:
           citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
           url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
           locator: Section 4.23.5.2.2, Table 4.89, p. 491
           kind: bref
-          accessed: "2026-11-05"
+          accessed: "2026-12-03"
   sru-specific-electricity:
     title: Electricity per t of sulfur recovered
     unit: kWh/t
-    no_open_reference: >-
-      No open source independent of the dataset found (2026-11-05). The only open figure read is
-      the REF BREF's 60 to 75 kWh/t for a 20 000 t/yr SRU (section 4.23.5.2.1, Table 4.85, p. 485),
-      and the dataset takes its midpoint from that table, so binding it would only check the
-      transcription. Read without a usable figure: US EPA AP-42 section 8.13 (no utilities), the
-      REF BREF Table 3.88 site example (fuel only). Not readable: the JEAS Claus/THIOPAQ
-      comparison doi:10.1186/s44147-023-00356-9 (download blocked; a search result shows only a
-      plant-level 0.8 MW without the sulfur throughput).
+    references:
+      - id: bref-ref-sru-utilities-electricity
+        range: [60, 75]
+        basis: unallocated
+        note: >-
+          Typical utilities of a 20 000 t/yr SRU, read as per t of sulfur; the source does not say
+          which consumers are included or which tail gas unit the SRU has.
+        conditions: {technology: "refinery SRU, 20 000 t/yr, configuration not stated", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 4.23.5.2.1, Table 4.85, p. 485
+          kind: bref
+          accessed: "2026-12-03"
   sru-steam-export:
     title: Steam produced per t of sulfur recovered
     unit: t/t
-    no_open_reference: >-
-      No open source independent of the dataset found (2026-11-05). The REF BREF's 1500 to 2000
-      kg/t (section 4.23.5.2.1, Table 4.85, p. 485) is the dataset's own source. AP-42 section
-      8.13.2 (p. 8.13-1) says only that the waste heat boiler raises high- to medium-pressure
-      steam and that about 80 % of the heat released could be recovered, with no amount per t.
-      As a plausibility check only (not a range): the overall Claus reaction releases about 6.9
-      GJ per t of sulfur (H2S(g) + 1/2 O2 to S + H2O(g), standard enthalpies of formation), so 80 %
-      of it raises at most roughly 2.4 t of steam per t (about 2.3 GJ per t of steam from boiler
-      feed water), a rough upper bound that the dataset's 1.75 t/t stays below.
+    description: >-
+      Steam raised by the waste heat boiler and the sulfur condensers per t of sulfur. The
+      dataset counts the steam as heat above boiler feed water (kWh); the binding converts it to
+      steam at each level's enthalpy rise.
+    references:
+      - id: bref-ref-sru-utilities-steam
+        range: [1.5, 2.0]
+        basis: unallocated
+        note: >-
+          1500 to 2000 kg of steam produced per t (typical utilities of a 20 000 t/yr SRU); no
+          pressure, no statement whether the SRU's own steam use is subtracted. AP-42 (section
+          8.13.2, p. 8.13-1) says about 80 % of the heat released could be recovered as useful
+          energy, without an amount per t.
+        conditions: {technology: "refinery SRU, 20 000 t/yr, configuration not stated", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 4.23.5.2.1, Table 4.85, p. 485
+          kind: bref
+          accessed: "2026-12-03"
+  sru-specific-fuel:
+    title: Fuel per t of sulfur recovered (LHV)
+    unit: MJ/t
+    references:
+      - id: bref-ref-sru-utilities-fuel
+        range: [1000, 1600]
+        basis: unallocated
+        note: >-
+          Typical utilities of a 20 000 t/yr SRU; the source does not say which users the fuel
+          covers. The same BREF (Annex 8.6, B.4.3) calls a fuel gas to acid gas mass ratio of 4 %
+          in the incinerator a typical average value.
+        conditions: {technology: "refinery SRU, 20 000 t/yr, configuration not stated", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 4.23.5.2.1, Table 4.85, p. 485
+          kind: bref
+          accessed: "2026-12-03"
   sru-specific-nox:
     title: NOx (as NO2) to air per t of sulfur recovered
     unit: kg/t
@@ -94,13 +131,32 @@ kpis:
 
 datasets:
   - process: sulfur-recovery-1
-    dataset: sulfur-claus-catalytic-oxidation-tgtu
-    conditions: {technology: "modified Claus with a catalytic direct oxidation tail gas unit and incinerator", feed: H2S only, basis: conceptual inventory}
+    dataset: sulfur-recovery-by-the-modified-claus-process-with-a-selective-oxidation-tail-gas-stage-100-t-d-sulfur
+    conditions: {technology: "modified Claus, two catalytic Claus stages with excess H2S and a SuperClaus-type selective oxidation stage, thermal incinerator at 973 K; 100 t/d", feed: "refinery amine acid gas, 90 % H2S, 9.5 % CO2, 0.5 % hydrocarbons (dry), water-saturated", basis: "concept balance solved by core; stage conversions set to sourced recoveries, energy balance closed by scripts/balance.py (DESIGN.md D-005 to D-008)", region: EU, year: 2026}
+    constants:
+      s-in-acid-gas:
+        value: 0.799811
+        unit: kg/kg
+        provenance: calculated
+        source: "kg of S per kg of the acid gas S1: 0.849203 mol H2S per mol x 32.065 g/mol of S (the S8 of process/materials.yaml over 8) over the gas's molar mass 34.0452 g/mol (process/materials.yaml)"
+      hp-steam-heat:
+        value: 0.654009
+        unit: kWh/kg
+        provenance: calculated
+        source: "enthalpy rise of saturated steam at 4500 kPa(a) from boiler feed water at 378.15 K, 2354.4 kJ/kg (IAPWS-95, CoolProp 8.0.0), the state of product:HPS (DESIGN.md D-008)"
+      lp-steam-heat:
+        value: 0.639686
+        unit: kWh/kg
+        provenance: calculated
+        source: "as hp-steam-heat, saturated steam at 450 kPa(a), 2302.9 kJ/kg, the state of product:LPS"
+      ch4-lhv:
+        value: 50.028
+        unit: MJ/kg
+        provenance: calculated
+        source: "methane's LHV from the ideal-gas formation enthalpies of process/materials.yaml, 802.584 kJ/mol over 16.043 g/mol (the incinerator's natural gas is taken as methane)"
     kpis:
       sru-sulfur-recovery:
-        # S in the feed: the H2S times 32.06 / 34.076 = 0.940838, the sulfur mass fraction of H2S
-        # (IUPAC 2021 abridged atomic weights, as chemicals/chemicals.yaml hydrogen-sulfide).
-        expression: product:sulfur / (feed:hydrogen-sulfide * 0.940838)
+        expression: product:SULF / (feed:AG * const:s-in-acid-gas)
         reference: ap42-claus-with-tail-gas-treatment
         out_of_range_reason: >-
           The dataset models the largest tail gas category of the BREF's measurements, catalytic
@@ -111,11 +167,41 @@ datasets:
           catalytic direct oxidation. AP-42 itself gives 98 to 99 % for the processes that extend
           the Claus reaction (p. 8.13-4), and the BREF's own range for the modelled category (95.5
           to 99.3 %) contains the value.
-      sru-specific-electricity: {expression: feed:electricity / product:sulfur, per: product:sulfur}
-      sru-steam-export: {expression: product:steam / product:sulfur, per: product:sulfur}
+      sru-specific-electricity:
+        expression: feed:POWER / product:SULF
+        per: product:SULF
+        reference: bref-ref-sru-utilities-electricity
+        out_of_range_reason: >-
+          The dataset's 45 kWh/t counts only the combustion air blower (43 kWh/t at 75 %
+          isentropic efficiency to 175 kPa(a)), the oxidation air blower and the sulfur pump. Not
+          in it: the boiler feed water pumps of the waste heat boiler and condensers, an
+          incinerator air fan (natural draught assumed), the sulfur degassing, loading and
+          tracing, instruments and lighting (DESIGN.md D-008). An open input, not a validation.
+      sru-steam-export:
+        expression: (product:HPS / const:hp-steam-heat + product:LPS / const:lp-steam-heat) / product:SULF
+        per: product:SULF
+        reference: bref-ref-sru-utilities-steam
+        out_of_range_reason: >-
+          The dataset's 2.91 t/t (1.95 t of HP and 0.95 t of LP steam exported; 3.16 t raised
+          before the reheaters take 0.26 t) is above the BREF's 1.5 to 2.0 t/t because the
+          energy balance has no heat losses, every condenser raises 450 kPa(a) steam, and the
+          steam for the sulfur pit, the line jacketing and the degassing is not subtracted
+          (DESIGN.md D-008). The overall Claus reaction releases about 6.9 GJ per t of sulfur
+          (H2S(g) + 1/2 O2 to S + H2O(g)); the dataset recovers about 6.8 GJ of it as steam,
+          against the about 80 % AP-42 says could be recovered.
+      sru-specific-fuel:
+        expression: feed:FG * const:ch4-lhv / product:SULF
+        per: product:SULF
+        reference: bref-ref-sru-utilities-fuel
+        out_of_range_reason: >-
+          The dataset's 2.8 GJ/t is all incinerator fuel, set by its 973 K and 2 mol% O2
+          (ASSUMED, above AP-42's 650 degC minimum, DESIGN.md D-007), with no heat recovery from
+          the flue gas. It is 4.45 % of the acid gas by mass, close to the 4 % the same BREF calls
+          typical (Annex 8.6, B.4.3). A thermal incinerator at 923 K, a catalytic incinerator or a
+          flue gas heat recovery would bring it towards the Table 4.85 range.
       sru-specific-nox:
-        expression: emission:NOX / product:sulfur
-        per: product:sulfur
+        expression: emission:NOx / product:SULF
+        per: product:SULF
         reference: bref-ref-sru-nox-site
         out_of_range_reason: >-
           The dataset's NOx is AP-42's average of US incinerator source tests (0.11 kg/t, Table

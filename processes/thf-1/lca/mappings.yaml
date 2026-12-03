@@ -3,11 +3,12 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
-# None yet, on purpose (DESIGN.md D-011): thf-1's preliminary gate-to-gate LCI
-# leaves every background unmapped, so the build reports 8 gaps (lci/gaps.json) and exports them
-# unlinked. What each exchange should connect to later (also in lca/lca.yaml `missing:`):
-#   feed:BDOF    1,4-butanediol, market for (route to be chosen); needs a registry slug and a
-#                technosphere entry in the shared file first
+# The exchanges and their links (DESIGN.md D-011; lca/lca.yaml `missing:` names each one's
+# background). Linked below: the two steams as heat, electricity, cooling water and the
+# wastewater (mapping step of 2026-11-01) and the butanediol to 1-4-butanediol-1 (issue #579).
+# Still gaps in the Atlas build (lci/gaps.json): feed:PTSAF and product:BLEED.
+#   feed:BDOF    1,4-butanediol: linked to the Atlas producer 1-4-butanediol-1 since issue #579
+#                (below; DESIGN.md D-011)
 #   feed:PTSAF   p-toluenesulfonic acid (or a declared proxy); needs a registry slug and entry
 #   feed:POWER   electricity, medium voltage, site grid: `use: electricity` once the site is set
 #   feed:MPS     steam 1000 kPa(a), counted as heat delivered in kWh: `use: steam-heat` (as hda-1)
@@ -26,3 +27,5 @@ exchanges:
   "feed:POWER": {use: electricity, source: "the library default: the design states no supply voltage"}
   "product:CW": {chemical: cooling-water, source: "heat rejected to cooling water (kWh)"}
   "product:WW": {chemical: wastewater, source: "process water with about 80 ppm(wt) THF to treatment, by mass"}
+  # Linked 2026-12-02 (issue #579): the library's butanediol producer.
+  "feed:BDOF": {dataset: {path: processes/1-4-butanediol-1/lca/dataset.yaml, product: "product:BDOP"}, source: "the Atlas producer 1-4-butanediol-1, 1,4-butanediol by the Reppe route (acetylene and formaldehyde, butynediol hydrogenation), modelled 99.95 wt%, kg for kg: this plant takes pure butanediol (D-003), the 0.05 wt% heavies counted as butanediol (DESIGN.md D-011)"}

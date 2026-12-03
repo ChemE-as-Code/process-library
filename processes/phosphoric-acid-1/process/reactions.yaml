@@ -1,0 +1,56 @@
+# Reactions of phosphoric-acid-1 (DESIGN.md D-004 to D-007). Schema: `cheme schema
+# process-reactions`. The chemistry is the wet process's as the LVIC-AAF BREF (2007, 5.2.2) and the
+# EFMA BAT booklet No. 4 (2000, 2.2 and 2.4) give it (SRC-1, SRC-2), written here for the model
+# rock's minerals and balanced here. Conversions are design assumptions of conversion reactors, set
+# so that the P2O5 losses and the fluorine distribution follow the sources (D-005, D-006); none is
+# predicted (L-1). Heats of reaction where an open formation enthalpy exists for every species
+# (D-008, SRC-6, SRC-7): the minerals from Robie and Hemingway (1995), the liquids from the
+# chemicals 1.5.2 package; scripts/balance.py uses them for the flash cooler.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: A1
+    title: Fluorapatite attacked by sulfuric acid to phosphoric acid and gypsum (dihydrate)
+    equation: Ca5(PO4)3F(s) + 5 H2SO4 + 10 H2O -> 3 H3PO4 + 5 CaSO4.2H2O(s) + HF
+    stoichiometry: {FAP: -1, H2SO4: -5, H2O: -10, H3PO4: 3, GYP: 5, HF: 1}
+    phase: mixed
+    conversion: {key: FAP, value: 0.96, provenance: assumed, source: "D-005: 96 % of the apatite to acid; with A1C (3 %) the rest, 1 %, leaves unattacked with the gypsum (ASSUMED); the BREF puts the DH losses mostly in co-crystallisation (SRC-1, 5.4.1)"}
+    heat_of_reaction: {value: -432280, provenance: assumed, source: "D-008: formation enthalpies fluorapatite -6872.0 and gypsum -2023.0 kJ/mol (SRC-7, Robie and Hemingway 1995), H2SO4(l) -814.0, H3PO4(l) -1271.7 (chemicals 1.5.2, CRC), H2O(l) -285.825, HF(l) -302.43 (chemicals 1.5.2, ATcT) (SRC-6); the acids as pure liquids, their heats of solution in the liquor left out (L-2)"}
+  - id: A1C
+    title: Part of the apatite's P2O5 co-crystallised with the gypsum (as dicalcium phosphate dihydrate)
+    equation: Ca5(PO4)3F(s) + 2 H2SO4 + 10 H2O -> 3 CaHPO4.2H2O(s) + 2 CaSO4.2H2O(s) + HF
+    stoichiometry: {FAP: -1, H2SO4: -2, H2O: -10, DCPD: 3, GYP: 2, HF: 1}
+    phase: mixed
+    conversion: {key: FAP, value: 0.03, provenance: assumed, source: "D-005: 3 % of the P2O5 lost to the gypsum lattice, the main DH loss (SRC-1, 5.4.1: losses mostly as co-crystallisation; SRC-2, 2.3.1: 4-6 % P2O5 losses, most of them co-crystallised); HPO4 in the gypsum lattice written as CaHPO4.2H2O (ASSUMED compound)"}
+  - id: A2
+    title: The rock's carbonate attacked to gypsum and CO2
+    equation: CaCO3(s) + H2SO4 + H2O -> CaSO4.2H2O(s) + CO2(g)
+    stoichiometry: {CACO3: -1, H2SO4: -1, H2O: -1, GYP: 1, CO2: 1}
+    phase: mixed
+    conversion: {key: CACO3, value: 1.0, provenance: assumed, source: "D-005: complete in the acid slurry; all the carbonate's CO2 leaves with the reactor off-gas (IPCC 2006 Vol. 3, 2.1, SRC-5)"}
+    heat_of_reaction: {value: -109251, provenance: assumed, source: "D-008: formation enthalpies calcite -1207.4 and gypsum -2023.0 kJ/mol (SRC-7), CO2(g) -393.474 (chemicals 1.5.2, ATcT), H2SO4(l) -814.0, H2O(l) -285.825 (SRC-6)"}
+  - id: F1
+    title: Hydrogen fluoride with the rock's silica to fluosilicic acid
+    equation: 6 HF + SiO2(s) -> H2SiF6 + 2 H2O
+    stoichiometry: {HF: -6, SIO2: -1, H2SIF6: 1, H2O: 2}
+    phase: mixed
+    conversion: {key: HF, value: 0.678, provenance: assumed, source: "D-006: the HF of the attack that stays in the acid; with F2 and the free HF set so that the fluorine divides as EFMA's typical DH distribution (SRC-2, 2.4: acid 15, phosphogypsum 43, reactor off-gas 5, flash cooler vapour 2, concentrator vapour 35 %); the reaction chain HF -> SiF4 -> H2SiF6 of SRC-2, 2.4 written as one step"}
+  - id: F2
+    title: Fluoride precipitated with the gypsum (as calcium fluoride)
+    equation: 2 HF + CaSO4.2H2O(s) -> CaF2(s) + H2SO4 + 2 H2O
+    stoichiometry: {HF: -2, GYP: -1, CAF2: 1, H2SO4: 1, H2O: 2}
+    phase: mixed
+    conversion: {key: HF, value: 0.227, provenance: assumed, source: "D-006: with the rock's fluorite (25.5 % of its F) and the unattacked apatite (0.7 %), 43 % of the F in the phosphogypsum (SRC-2, 2.4); fluosilicates and fluoroaluminates in practice (SRC-1, 5.2.2.6), written as CaF2 (ASSUMED compound)"}
+    heat_of_reaction: {value: 14210, provenance: assumed, source: "D-008: formation enthalpies fluorite -1228.0 and gypsum -2023.0 kJ/mol (SRC-7), H2SO4(l) -814.0, H2O(l) -285.825, HF(l) -302.43 (SRC-6)"}
+  - id: DEC
+    title: Fluosilicic acid decomposed in the evaporator to volatile SiF4 and HF
+    equation: H2SiF6 -> SiF4(g) + 2 HF(g)
+    stoichiometry: {H2SIF6: -1, SIF4: 1, HF: 2}
+    phase: mixed
+    conversion: {key: H2SIF6, value: 0.70, provenance: assumed, source: "D-006: concentrator vapour 35 % and acid 15 % of the rock's F (SRC-2, 2.4), so 35/50 of the fluorine that reaches the evaporator leaves with its vapour; the decomposition as SRC-2, 2.4 and SRC-1, 5.4.7 write it"}
+  - id: FSA
+    title: SiF4 and HF absorbed to fluosilicic acid in the evaporator's fluorine scrubber
+    equation: SiF4 + 2 HF -> H2SiF6
+    stoichiometry: {SIF4: -1, HF: -2, H2SIF6: 1}
+    phase: mixed
+    conversion: {key: SIF4, value: 0.845, provenance: assumed, source: "D-007: one scrubbing stage on the evaporator vapour under vacuum recovers about 83-86 % of the fluorine (SRC-2, 2.4.1); the middle, 84.5 %"}

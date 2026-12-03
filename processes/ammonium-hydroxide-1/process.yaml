@@ -1,32 +1,99 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of ammonium-hydroxide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 0 manifest-only entry (a hand-written dilution dataset) to a Tier 2
+# concept flowsheet (issue #158); DESIGN.md D-010 lists what changed.
 schema: cheme-as-code/process/v1
 id: ammonium-hydroxide-1
-title: Ammonium hydroxide (aqueous ammonia, 25 wt% NH3) by continuous dilution of liquid ammonia in water
+title: Ammonium hydroxide (aqueous ammonia, 25 wt% NH3) by absorbing liquid ammonia in demineralised water (20 kt/a)
 summary: >-
-  Tier 0 screening per tonne of 25 wt% aqueous ammonia: feeds from the product's strength, heat
-  rejected to cooling water from published heats of solution, pump electricity ASSUMED. No
-  flowsheet; not reviewed.
+  A continuous plant: refrigerated liquid ammonia from ammonia-1 is injected into a cooled
+  circulating solution under pressure, where it flashes and dissolves; a cooler removes the heat
+  of solution; the 25 wt% product is stored in a low-pressure tank whose vapour is scrubbed with
+  the make-up water. Concept stage, balance solved by core, preliminary LCI.
+description: |
+  Aqueous ammonia ("ammonium hydroxide") is a solution of ammonia in water, here at 25.0 wt%
+  NH3, the technical grade: it boils at 37 degC at atmospheric pressure, so it can be kept in a
+  low-pressure tank, while the 28 to 30 wt% reagent grade boils at 28 to 31 degC and needs a
+  pressure vessel in a warm climate (Tillner-Roth and Friend's equation of state, IAPWS G4-01,
+  checked against ICSC 0215). Refrigerated liquid ammonia (240 K, ammonia-1's product with its
+  dissolved methane and argon) is pumped into an in-line absorber, a nozzle and static mixer
+  in a circulating solution under 400 kPa(a), as US 4 752 452 mixes liquid ammonia and water
+  under pressure; the solution stays subcooled, so the ammonia dissolves completely. A plate
+  cooler on cooling water takes the solution from 312.6 to 303.15 K; half of it circulates, the
+  other half is the product. The storage tank breathes its vapour (71 mol% NH3 at 303 K) to a
+  packed scrubber that takes the whole make-up water, which returns the ammonia to the
+  absorber; the vent carries the breathing air and the feed's methane.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): three design
+  specifications set the ammonia for 20 kt/a, the water for 25.0 wt% NH3 and the breathing air
+  per kg of product, with two tears. The tank's and the scrubber's shares come from the phase
+  equilibrium (Tillner-Roth and Friend in teqp; Henry's law), the cooler's duty from the NBS
+  heats of solution (Wagman et al. 1982) and the feed's enthalpy (Gao et al. 2020), both in a
+  balance script, since core has no heat of solution for a continuous step and no property
+  package for liquid ammonia-water. Per t of product: 0.2501 t ammonia, 0.7500 t demineralised
+  water, 22.1 kWh to cooling water, 0.46 kWh electricity, 22.1 g of methane and about 0.04 mg of
+  ammonia to air. See DESIGN.md for every assumption.
 families: [ammonia]
-keywords: [ammonium hydroxide, aqueous ammonia, aqua ammonia, ammonia solution, ammonia water, dilution, heat of solution]
-facets: {feedstock_basis: [fossil, water], product_classes: [chemicals, fertilizers], unit_operations: [mixing, heat-exchange], region: generic}
+keywords: [ammonium hydroxide, aqueous ammonia, aqua ammonia, ammonia solution, ammonia water, absorption, heat of solution, vapour pressure, vent scrubber, Tillner-Roth, IAPWS, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, water]
+  product_classes: [chemicals, fertilizers]
+  unit_operations: [absorption, mixing, heat-exchange]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The phase equilibrium and the heats
+# are sourced; the capacity, the circulation, the pressures, the scrubber's stages and the pump
+# efficiencies are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 9 steps within tolerance). cheme process propagate
+    solves the ammonia, the water and the breathing air with three design specifications (20
+    kt/a; 25.0 wt% NH3; 0.256 kg of air per t of product) together with two tears, the
+    circulation split and two component separators whose shares come from the phase
+    equilibrium in scripts/balance.py. Phase equilibrium: Tillner-Roth and Friend (1998, IAPWS
+    G4-01) in teqp 0.23.2 (scripts/vle_basis.py), within 3 % of ICSC 0215's vapour pressure at
+    20 degC and 1 K of its boiling points of the 25 and 32 wt% solutions. Heat of solution: the
+    NBS tables' rows at 1, 2 and 5 mol water through a three-parameter fit (its limit within
+    0.2 kJ/mol of the NBS infinite-dilution value); the equation of state gives 4 % more. E-101's
+    duty (55.3 kW) and the pumps from the script. Preliminary gate-to-gate LCI: ammonia linked
+    to ammonia-1, water to deionised water, electricity and cooling water through the shared
+    proxies, the vent's methane and ammonia as emissions. Not reviewed. Needs cheme-as-code
+    1.13.0.
 chemistry:
   inputs:
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:ammonia", note: "refrigerated liquid anhydrous ammonia at its normal boiling point; linked to ammonia-1 (lca/mappings.yaml)"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "demineralised water (ASSUMED for a technical grade)"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3", note: "Refrigerated liquid ammonia from ammonia-1 (240.15 K, 99.981 mol% NH3 with 188 ppm(mol) CH4 and argon), 0.2501 kg per kg; linked to ammonia-1 (lca/mappings.yaml)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water, 0.7500 kg per kg, all of it through the vent scrubber"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Ambient air the storage tank draws in as it is emptied, 0.26 g per kg; free, it leaves with the vent"}
   outputs:
-    - {chemical: ammonium-hydroxide, role: main-product, inventory_key: "product:ammonium-hydroxide", note: "aqueous ammonia, 25 wt% NH3, 25 degC; a solution, not a pure NH4OH fluid"}
+    - {chemical: ammonium-hydroxide, role: main-product, inventory_key: "product:AQ", note: "Aqueous ammonia, 25.0 wt% NH3, 303 K, 2.5 t/h; a solution of NH3 in water, not a pure NH4OH fluid"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "Methane dissolved in ammonia-1's product, released in the storage tank and passing the scrubber to air, 22.1 g per t of product; the scrubbed vent (product:VENT, 0.34 g per kg) is otherwise breathing air and argon"}
+    - {chemical: ammonia, role: emission, inventory_key: "emission:NH3", note: "Ammonia left in the scrubbed vent, about 0.04 mg per t of product (two theoretical stages of the whole make-up water); loading and fugitive losses are not estimated (lca/lca.yaml emission_exclusions)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "pumps only, ASSUMED hydraulic estimate"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:cooling-water", note: "net heat of solution rejected (kWh), from thermochemical data"}
-basis: {capacity: "per tonne of 25 wt% aqueous ammonia (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.46 kWh per t: four pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "22.1 kWh per t removed in the absorber cooler E-101 (55.3 kW): the heat of solution net of what the refrigerated feed takes up"}
+basis:
+  capacity: "20 kt/a of 25.0 wt% aqueous ammonia (2.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site next to an ammonia plant's refrigerated storage, not chosen
 references:
   - {title: "Harbolt, B.A., Murata, P.L. (Union Oil Company of California) US Patent 4,752,452: Aqueous ammonia process and mixing apparatus therefor, granted 1988-06-21", url: "https://patents.google.com/patent/US4752452A/en"}
   - {title: "Wagman, D.D. et al. (1982) The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2, Table 18:N, p. 2-64", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"}
+  - {title: "Tillner-Roth, R., Friend, D.G. (1998) A Helmholtz free energy formulation of the thermodynamic properties of the mixture {water + ammonia}. J. Phys. Chem. Ref. Data 27, 63-96; adopted as IAPWS G4-01 (2001); evaluated with teqp 0.23.2 (I. H. Bell et al., NIST licence)", url: "https://www.iapws.org/relguide/nh3h2o.pdf"}
   - {title: "Gao, K., Wu, J., Bell, I.H., Lemmon, E.W. (2020) Thermodynamic properties of ammonia for temperatures from the melting line to 725 K and pressures to 1000 MPa. J. Phys. Chem. Ref. Data (equation of state as evaluated with CoolProp 8.0.0)", url: "http://www.coolprop.org/fluid_properties/fluids/Ammonia.html"}
+  - {title: "ILO and WHO, International Chemical Safety Card ICSC 0215: Ammonia solution (10-35 %), May 2018", url: "https://inchem.org/documents/icsc/icsc/eics0215.htm"}
+  - {title: "Sander, R. (2023) Compilation of Henry's law constants (version 5.0.0) for water as solvent. Atmos. Chem. Phys. 23, 10901-12440 (ammonia: Burkholder et al. 2019)", doi: 10.5194/acp-23-10901-2023}
   - {title: "ATSDR (2004) Toxicological Profile for Ammonia, U.S. Department of Health and Human Services, chapter 4 (Tables 4-1 and 4-2)", url: "https://www.atsdr.cdc.gov/toxprofiles/tp126.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/ammonium-hydroxide-1, access: public}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ammonium-hydroxide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

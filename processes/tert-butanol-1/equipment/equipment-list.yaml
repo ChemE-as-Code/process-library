@@ -1,0 +1,25 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering); carbon steel is the usual choice for the C4 and
+# tert-butanol service, with stainless steel where the acidic resin's leachate (traces of
+# sulfonic acid) reaches, to be confirmed. All values ASSUMED unless a source is named
+# (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: Reactor, service: "First hydration reactor: fixed bed of strongly acidic ion-exchange resin with its product circulation and circulation cooler (the reactor train R-101 to R-104 is the flowsheet's step R101)",
+     notes: "Raffinate-1 (26.3 t/h, 45 wt% isobutene) with the crude recycle (6.8 t/h) and the near-azeotrope recycle (4.3 t/h) as solubiliser, the first bed's feed about 28 wt% tert-butanol; 67 to 70 degC with part of its product circulated through a cooler (circulation 2 to 3.5 times the fresh feed), as US 7 179 948 B2 describes the first of four reactors (SRC-1, D-005). Pressure 1400 kPa(a), 2 to 4 bar above the mixture's vapour pressure (SRC-1). Resin volume not sized: the patent gives a space velocity range (LHSV 0.3 to 10 1/h with circulation) but no plant figure; about 15 to 60 m3 for the train at LHSV 1 to 3 1/h on the train's total feed (58 m3/h), ASSUMED, D-005."}
+  - {tag: R-102, type: Reactor, service: "Second hydration reactor (fixed bed of acidic resin, water fed at its inlet)",
+     notes: "53 to 56 degC (SRC-1's four-reactor plant), single pass; an intercooler and the water injection ahead of it; part of the train R101 (D-005)."}
+  - {tag: R-103, type: Reactor, service: "Third hydration reactor (fixed bed of acidic resin, water fed at its inlet)",
+     notes: "42 to 46 degC (SRC-1), single pass; intercooler and water injection ahead of it (D-005)."}
+  - {tag: R-104, type: Reactor, service: "Fourth hydration reactor (fixed bed of acidic resin, water fed at its inlet)",
+     notes: "38 to 42 degC (SRC-1), single pass; its effluent (40.4 t/h, 1.7 wt% water, D-005) to C-101. The train converts 80 % of the isobutene (ASSUMED, the middle of SRC-1's preferred 70 to 90 %) and removes 1.59 MW of reaction heat to cooling water (Q1, core's conversion-step duty); at 38 to 42 degC the last coolers have a small approach to cooling water at 298-308 K (D-008)."}
+  - {tag: C-101, type: Column, service: "C4 column: raffinate-2 overhead, crude tert-butanol with water at the bottom",
+     notes: "Top 600 kPa(a) and 323.3 K (total condenser on cooling water, 3.09 MW, Q3), bottom 620 kPa(a) and 411.2 K (LP steam reboiler, 5.50 MW, Q2), reflux ratio 1.0 (ASSUMED, D-006); every C4 overhead, the raffinate-2 holding about 410 ppm(wt) water and 140 ppm(wt) tert-butanol; stages not counted (no column model in core, L-1)."}
+  - {tag: E-101, type: HeatExchanger, service: "Crude recycle cooler (cooling water)",
+     notes: "6.8 t/h of crude tert-butanol (97 wt%) from 411 to 323 K ahead of R-101, 0.59 MW (Q7); a feed/bottoms exchanger with C-101's feed is the obvious heat recovery (open, D-008)."}
+  - {tag: C-201, type: Column, service: "tert-Butanol column: near-azeotrope (89 wt% tert-butanol) overhead back to the reactors, dry tert-butanol at the bottom",
+     notes: "Top 120 kPa(a) and 357.3 K, bottom 135 kPa(a) and 363.0 K (LP steam reboiler, 6.32 MW, Q4); the feed (16.8 t/h, 2.9 wt% water) flashes to a third vapour at the feed stage; reflux ratio 7.3, 1.3 times the minimum of 5.6 from the binary's pinch at the feed (modified UNIFAC, D-007); condenser 7.18 MW (Q5). The product holds 0.04 wt% water."}
+  - {tag: E-201, type: HeatExchanger, service: "Product cooler (tempered water)",
+     notes: "12.5 t/h of dry tert-butanol from 363 to 313 K, 0.58 MW (Q6), on a closed tempered-water loop at 303/313 K so that no tube wall runs below tert-butanol's melting point (298.35 K, chemicals 1.5.2, D-009); the product is kept above it in heated, insulated storage (D-002)."}

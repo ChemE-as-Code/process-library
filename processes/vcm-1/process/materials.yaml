@@ -1,0 +1,154 @@
+# Components and templates of vcm-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021 conventional atomic weights
+# applied to the formula, as the `chemicals` package gives them), normal_boiling_point in K at
+# 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6): ideal_gas as `cheme chemistry thermo`
+# prints it from the `chemicals` 1.5.2 package: dHf_298 ATcT where the package has it (CRC for
+# 1,1,2-trichloroethane and chloral, TRC for chloroprene), S_298 CRC (Yaws for chloral and
+# chloroprene), cp_R the Poling et al. (5th ed.) polynomials, or a polynomial fitted by core to
+# thermo 0.6.1's TRCIG (vinyl chloride, 1,1,2-trichloroethane, chloroprene) or Joback (chloral)
+# ideal-gas heat capacity. Normal boiling points as thermo 0.6.1 gives them. Single facts with the
+# package named (library ADR 0037), not open data; no table copied.
+#
+# The ideal-gas formation enthalpies give the heats of reaction at 298.15 K: direct chlorination
+# -182.7 kJ/mol (the LVOC BREF states -180), oxychlorination -240.1 (BREF -239), EDC cracking +60.0
+# (BREF +71; DESIGN.md D-005 discusses the gap: ATcT's vinyl chloride, 22.1 kJ/mol, is lower than
+# the older compilations' 35 to 37). R-101's, R-201's and R-401's duties, which `cheme process
+# propagate` writes on the elements basis, rest on these data.
+#
+# Model compounds (DESIGN.md D-004): 1,1,2-trichloroethane stands for all heavy chlorinated
+# by-products of direct chlorination and oxychlorination (the source lumps them as "impurities"),
+# chloroprene for the cracker's by-products (acetylene, chloroprene, methyl chloride, benzene,
+# 1,1-dichloroethane are not modelled one by one), chloroethane for the light ends of
+# oxychlorination. Argon stands for the inerts of the oxygen. Ethane is the impurity of the
+# ethylene. Sodium hydroxide and sodium chloride appear only dissolved in the neutralisers and the
+# effluent, with no gas data (no duty is written for those steps).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: C2H4
+    name: Ethylene
+    formula: C2H4
+    cas: 74-85-1
+    molar_mass: 28.053
+    normal_boiling_point: 169.38
+    ideal_gas: {dHf_298: 52560.0, S_298: 219.3, cp_R: [4.221, -0.008782, 5.795e-05, -6.729e-08, 2.511e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: C2H6
+    name: Ethane (impurity of the ethylene)
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.069
+    normal_boiling_point: 184.57
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [4.178, -0.004427, 5.66e-05, -6.651e-08, 2.487e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CL2
+    name: Chlorine
+    formula: Cl2
+    cas: 7782-50-5
+    molar_mass: 70.906
+    normal_boiling_point: 239.12
+    ideal_gas: {dHf_298: 0.0, S_298: 223.1, cp_R: [3.056, 0.0053708, -8.098e-06, 5.693e-09, -1.5256e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: HCL
+    name: Hydrogen chloride
+    formula: HCl
+    cas: 7647-01-0
+    molar_mass: 36.461
+    normal_boiling_point: 188.17
+    ideal_gas: {dHf_298: -92173.0, S_298: 186.9, cp_R: [3.827, -0.002936, 8.79e-06, -1.031e-08, 4.39e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6.0e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: AR
+    name: Argon (with the other inerts of the oxygen)
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.948
+    normal_boiling_point: 87.30
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.5], provenance: given, source: "chemicals 1.5.2: S_298 CRC; monatomic ideal gas cp = 2.5 R"}
+  - id: N2
+    name: Nitrogen (combustion air)
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.36
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7.0e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.010
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CH4
+    name: Methane (natural gas, ASSUMED pure)
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.042
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: EDC
+    name: 1,2-Dichloroethane (EDC)
+    formula: C2H4Cl2
+    cas: 107-06-2
+    molar_mass: 98.959
+    normal_boiling_point: 356.65
+    ideal_gas: {dHf_298: -130090.0, S_298: 308.4, cp_R: [2.99, 0.023197, -4.04e-06, -1.133e-08, 6.17e-12], temperature_range: [298, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: VCM
+    name: Vinyl chloride
+    formula: C2H3Cl
+    cas: 75-01-4
+    molar_mass: 62.498
+    normal_boiling_point: 259.44
+    ideal_gas: {dHf_298: 22100.0, S_298: 264.0, cp_R: [0.405908, 0.0262134, -2.30916e-05, 1.04382e-08, -1.71682e-12], temperature_range: [298.15, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC; cp_R fitted by core to thermo 0.6.1 TRCIG, 298.15-1000 K (within 0.23 %)"}
+  - id: TCE
+    name: 1,1,2-Trichloroethane (model compound of the heavy ends)
+    formula: C2H3Cl3
+    cas: 79-00-5
+    molar_mass: 133.40
+    normal_boiling_point: 386.15
+    ideal_gas: {dHf_298: -151300.0, S_298: 337.2, cp_R: [0.517059, 0.0432746, -4.16321e-05, 1.93012e-08, -3.26202e-12], temperature_range: [298.15, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC; cp_R fitted by core to thermo 0.6.1 TRCIG, 298.15-1000 K (within 0.12 %)"}
+  - id: ETCL
+    name: Chloroethane (ethyl chloride, light end of oxychlorination)
+    formula: C2H5Cl
+    cas: 75-00-3
+    molar_mass: 64.514
+    normal_boiling_point: 285.45
+    ideal_gas: {dHf_298: -111240.0, S_298: 276.0, cp_R: [3.029, 0.009885, 2.967e-05, -4.55e-08, 1.871e-11], temperature_range: [200, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CHLR
+    name: Chloral (trichloroacetaldehyde, by-product of oxychlorination)
+    formula: C2HCl3O
+    cas: 75-87-6
+    molar_mass: 147.39
+    normal_boiling_point: 371.15
+    ideal_gas: {dHf_298: -196600.0, S_298: 349.67, cp_R: [3.20766, 0.0378257, -3.74047e-05, 1.31578e-08], temperature_range: [298.15, 1000], provenance: assumed, source: "chemicals 1.5.2: dHf_298 CRC, S_298 Yaws; cp_R fitted by core to thermo 0.6.1's Joback estimate (a group-contribution estimate, hence assumed)"}
+  - id: CLP
+    name: Chloroprene (2-chloro-1,3-butadiene, model compound of the cracking by-products)
+    formula: C4H5Cl
+    cas: 126-99-8
+    molar_mass: 88.535
+    normal_boiling_point: 332.15
+    ideal_gas: {dHf_298: -18900.0, S_298: 313.29, cp_R: [-1.63922, 0.0588977, -6.50433e-05, 3.89547e-08, -9.52968e-12], temperature_range: [298.15, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 TRC, S_298 Yaws; cp_R fitted by core to thermo 0.6.1 TRCIG, 298.15-1000 K (within 0.25 %)"}
+  - {id: NAOH, name: Sodium hydroxide (dissolved), formula: NaOH, cas: 1310-73-2, molar_mass: 39.997}
+  - {id: NACL, name: Sodium chloride (dissolved), formula: NaCl, cas: 7647-14-5, molar_mass: 58.443}
+templates:
+  - id: process
+    title: Process streams (feeds, reactor gases, chlorinated organics, HCl, water, flue gases; the salts at zero)
+    components: [C2H4, C2H6, CL2, HCL, O2, AR, N2, CO2, H2O, CH4, EDC, VCM, TCE, ETCL, CHLR, CLP, NAOH, NACL]
+  - id: aqueous
+    title: Aqueous streams with caustic and salt (neutralisers, brine, effluent)
+    components: [H2O, HCL, NAOH, NACL, EDC, VCM, TCE, ETCL, CHLR, CLP, C2H4, C2H6, CL2, O2, AR, N2, CO2, CH4]
+# property_method is a placeholder: no benchmarked package of core covers the chlorinated
+# hydrocarbons with HCl and water (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

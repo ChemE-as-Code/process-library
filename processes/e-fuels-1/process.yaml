@@ -1,30 +1,112 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of e-fuels-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
 schema: cheme-as-code/process/v1
 id: e-fuels-1
-title: Fischer-Tropsch e-fuel from CO2 and hydrogen by reverse water-gas shift and cobalt FT synthesis
+title: Fischer-Tropsch e-kerosene, e-diesel and naphtha from CO2 and electrolytic hydrogen (RWGS, cobalt FT, hydrocracking)
 summary: >-
-  Sourced conceptual inventory per tonne of blended FT liquid fuel from H2 and captured CO2: feeds,
-  product and utility power from one open process simulation (König et al. 2015), burner flue gas
-  and water from the element balance. Electrolysis and capture are outside. No flowsheet; not reviewed.
+  Power-to-liquid after the DLR concept of König et al. (2015): pipeline CO2 and electrolytic
+  hydrogen to a fired RWGS reformer at 900 C, cobalt slurry Fischer-Tropsch (ASF alpha 0.85) with
+  tail-gas recycle, wax hydrocracking and fractionation. Concept stage, balance solved by core;
+  61.8 MW of fuels from 100 MW of hydrogen; preliminary LCI, the hydrogen an open gap.
+description: |
+  100 MW (LHV) of electrolytic hydrogen (3001 kg/h at 3.0 MPa, König et al. 2015's capacity) and
+  23.0 t/h of CO2, let down from carbon-capture-1's 15.3 MPa pipeline with FT steam, are mixed with
+  the external tail-gas recycle, the hydrocracker off-gas and 5 mol% steam, preheated to 873 K
+  and fed to the nickel-catalyst tubes of a reformer fired with the plant's own fuel gas. The
+  recycled C2+ go to methane in the inlet zone, then the reverse water-gas shift and methane
+  reforming reach their ideal-gas equilibrium at 1173 K (core's equilibrium model): 70 % of the
+  CO2 in the tubes is converted and 5.1 mol% methane is left. After a feed-effluent exchanger, a
+  heat-recovery train and a trim cooler the reaction water is knocked out at 303 K. The syngas is
+  mixed with the internal recycle to 50 mol% H2 + CO at H2/CO = 2.1 (two design specifications:
+  the CO2 feed and the internal recycle) and reacts in a cobalt slurry bubble column at 498 K and
+  2.5 MPa: 40 % of the CO per pass to n-alkane lumps of an Anderson-Schulz-Flory distribution with
+  alpha 0.85 and 12 wt% methane (Albrecht et al. 2017), 22.9 MW of reaction heat to steam. The
+  wax is withdrawn and hydrocracked with 1.5 wt% hydrogen at 550 K and 5.0 MPa to the yields of
+  Rojas-Michaga et al. (2022), the overhead is cooled against the FT feed and separated at 313 K
+  into tail gas, light oil and FT water. 3.2 % of the tail gas is purged, with the fractionator's
+  light ends, to the reformer furnace (set so that its bridgewall stays about 110 K above the tube
+  outlet with a stack at 428 K); 89.4 % returns to the FT reactor and the rest to the reformer.
+  A fractionator splits the oils into 3060 kg/h of kerosene (C8-C16), 911 kg/h of diesel (C17-C20)
+  and 1017 kg/h of naphtha (C5-C7) and returns its wax bottoms to the hydrocracker. 67.0 % of the
+  CO2's carbon ends in the fuels (König et al.: 73.7 %), and the fuels carry 61.5 % of the
+  hydrogen's LHV (66.8 %); the rest of the carbon leaves as fossil CO2 with the flue gas. The
+  plant uses 1.12 MW of electricity (mainly the recycle compressor) and rejects its surplus heat
+  to cooling water at a generic site without a steam user. The products share the burdens by
+  energy (LHV): kerosene 61 %, diesel 18 %, naphtha 21 %. The screening carbon footprint, 1.57 kg
+  CO2-eq per kg of kerosene, is the furnace's CO2 and the plant's electricity only: the
+  hydrogen, 1.62 MJ (LHV) per MJ of fuel, is an open gap. See
+  DESIGN.md for every assumption.
 families: [synthetic-fuels]
-keywords: [e-fuels, power-to-liquid, Fischer-Tropsch, reverse water-gas shift, RWGS, synthetic kerosene, CO2 utilisation, hydrogen]
-facets: {feedstock_basis: [fossil, electricity], product_classes: [fuels], unit_operations: [compression, reaction, hydrocracking, distillation], region: generic}
+keywords: [e-fuels, e-kerosene, e-diesel, power-to-liquid, PtL, Fischer-Tropsch, reverse water-gas shift, RWGS, cobalt catalyst, slurry bubble column, ASF distribution, hydrocracking, synthetic paraffinic kerosene, sustainable aviation fuel, CO2 utilisation, CCU, electrolytic hydrogen]
+facets:
+  feedstock_basis: [electricity, fossil]
+  product_classes: [fuels]
+  unit_operations: [reaction, compression, heat-exchange, condensation, hydrocracking, distillation]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The reformer equilibrium and the
+# material balance are core's; the FT distribution, the hydrocracker yields and the separators'
+# splits are sourced or derived assumptions (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass and element balances (cheme validate, cheme process streams):
+    3 blocks and 37 steps. Calculated by cheme process propagate: five design specifications and
+    four tears (S24, S25, S35, S50, Broyden), the C2+ hydrogenolysis R101A (conversion), the RWGS
+    reformer R101 (ideal-gas equilibrium of RWGS and methane reforming at 1173.15 K), the FT
+    reactor R201 (selectivity model, 40 % of the CO), the hydrocracker R301 (conversion), the
+    furnace H101 (complete combustion), the component separators and the duties of the conversion
+    steps (Q0, Q2, Q11, Q13). scripts/balance.py gives the separators' split fractions (ideal flash,
+    Raoult's law, water immiscible), every other duty and power, the mixer, compressor and stack
+    temperatures and the plant's key figures; 36 values cited, 0 not ok
+    (scripts/check_balance_scripts.py). Against König et al. (2015): 23.0 against 22.9 t/h of
+    CO2, 4.99 against 5.5 t/h of fuels, carbon conversion 67.0 against 73.7 %, FT recycle ratio
+    5.41 against 5.44. Not modelled: FT kinetics and olefins and oxygenates, a column model of
+    the fractionator, coking, start-up, the catalysts' make-up. Preliminary gate-to-gate LCI:
+    hydrogen an open gap, CO2 linked to carbon-capture-1 and demineralised water to
+    demineralised-water-1 in the Atlas build, electricity to the shared entry; energy allocation
+    between the three fuel cuts. cheme maturity reaches no level (assumed separations); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: hydrogen, role: feedstock, note: "feed:H2: 3.01 t/h per 5.5 t/h fuel at 2.5 MPa; electrolytic hydrogen, supplier not chosen (lca/mappings.yaml)"}
-    - {chemical: carbon-dioxide, role: feedstock, note: "feed:CO2: 22.9 t/h per 5.5 t/h fuel at 0.1 MPa; captured CO2, taken as from a fossil point source (ASSUMED), supplier not chosen"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2", note: "Dry electrolytic hydrogen at 3.0 MPa(a) to the synthesis, 3001.25 kg/h (100 MW LHV), 0.981 kg per kg of kerosene before allocation; supplier not chosen, an open gap: no library electrolysis entry (hydrogen-1 is SMR), lca/mappings.yaml"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2HC", note: "The same electrolytic hydrogen to the hydrocracker, 15.8 kg/h (an open gap as feed:H2)"}
+    - {chemical: carbon-dioxide/dense-153bara-99.95, role: feedstock, inventory_key: "feed:CO2", note: "Dense-phase CO2, 99.95 mol% with 500 ppm water, 15.3 MPa, from carbon-capture-1 (linked in lca/mappings.yaml), 23.0 t/h; captured CO2 of fossil carbon (an ammonia plant's stripper vent)"}
+    - {chemical: water/demineralised, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the reformer's process steam, 2.31 t/h, from demineralised-water-1 (linked in lca/mappings.yaml)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the reformer furnace, 31.9 t/h, free"}
   outputs:
-    - {chemical: fischer-tropsch-fuel, role: main-product, inventory_key: "product:fischer-tropsch-fuel"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "reaction water, closes the source's mass balance"}
+    - {chemical: kerosene, role: main-product, inventory_key: "product:KERO", note: "e-Kerosene, the C8-C16 cut (n-undecane lump), 3060 kg/h, 44.5 MJ/kg LHV; synthetic paraffinic kerosene before isomerisation, additives and certification"}
+    - {chemical: diesel, role: co-product, inventory_key: "product:DIES", note: "e-Diesel, the C17-C20 cut (n-octadecane lump), 911 kg/h; energy allocation"}
+    - {chemical: naphtha, role: co-product, inventory_key: "product:NAPH", note: "Naphtha, the C5-C7 cut (n-hexane lump), 1017 kg/h; energy allocation"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water of the reformer knock-out and the FT separator, 18.6 t/h, to treatment (its oxygenates not modelled)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:FLUE", note: "Flue gas of the reformer furnace: 7.61 t/h of fossil CO2, the carbon of the loop purge and light ends (D-008)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "plant utilities only; the electrolyser's power is in the hydrogen"}
-basis: {capacity: "per tonne of FT liquid fuel (the dataset's basis); the source plant: 100 MW (LHV) of H2, 5.5 t/h fuel"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "1.12 MW (recycle compressor 1.06 MW), 0.224 kWh per kg of products, scripts/balance.py with ASSUMED efficiencies (D-009)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Heat rejected to cooling water, 48.4 MW, including the FT and reformer surplus heat that a site with a steam user would recover (D-009)"}
+basis:
+  capacity: "100 MW (LHV) of hydrogen to the synthesis, 3001.25 kg/h, after König et al. (2015); 4.99 t/h of fuels (61.8 MW LHV), 39.9 kt/a in 8000 h, DESIGN.md D-002"
+  operating_hours_per_year: 8000
+  location: generic site in Germany at a dense-phase CO2 pipeline, next to an electrolysis plant with hydrogen storage (not chosen)
 references:
-  - {title: "König, D.H., Baucks, N., Dietrich, R.-U., Wörner, A. (2015) Simulation and evaluation of a process concept for the generation of synthetic fuel from CO2 and H2. Energy 91:833-841 (accepted manuscript in DLR elib, https://elib.dlr.de/98357/)", doi: 10.1016/j.energy.2015.08.099}
+  - {title: "König, D.H., Baucks, N., Dietrich, R.-U., Wörner, A. (2015) Simulation and evaluation of a process concept for the generation of synthetic fuel from CO2 and H2. Energy 91:833-841 (accepted manuscript in DLR elib, https://elib.dlr.de/98357/): the process concept, RWGS at 900 C and 2.5 MPa with 5 mol% steam, FT at 225 C, recycles, hydrocracker at 6 MPa and 350 C, results", doi: 10.1016/j.energy.2015.08.099}
+  - {title: "Albrecht, F.G., König, D.H., Baucks, N., Dietrich, R.-U. (2017) A standardized methodology for the techno-economic evaluation of alternative fuels - A case study. Fuel 194:511-526 (accepted manuscript in DLR elib, https://elib.dlr.de/109190/): FT model with alpha 0.85, 12 wt% methane, 40 % CO per pass, 50 % reactants in the FT feed; PtL X-to-liquid efficiency 50.6 % and carbon conversion 98 % (Table 7)", doi: 10.1016/j.fuel.2016.12.003}
+  - {title: "Rojas Michaga, M.F., Michailos, S., Akram, M., Cardozo, E., Hughes, K.J., Ingham, D., Pourkashanian, M. (2022) Bioenergy with carbon capture and storage (BECCS) potential in jet fuel production from forestry residues: a combined techno-economic and life cycle assessment approach. Energy Convers. Manag. 255:115346 (CC BY; White Rose eprint 230536): FT wax hydrocracking at 50 bar and 277 C, 1.5 % hydrogen, product yields", doi: 10.1016/j.enconman.2022.115346}
+  - {title: "Rojas-Michaga, M.F., Michailos, S., Cardozo, E., Akram, M., Hughes, K.J., Ingham, D., Pourkashanian, M. (2023) Sustainable aviation fuel (SAF) production through power-to-liquid (PtL): A combined techno-economic and life cycle assessment. Energy Convers. Manag. 292:117427 (CC BY; White Rose eprint 232615): cut definitions; carbon conversion 88.0 %", doi: 10.1016/j.enconman.2023.117427}
+  - {title: "Concawe (2022) E-Fuels: A techno-economic assessment of European domestic production and imports towards 2050, report no. 17/22 (https://www.concawe.eu/wp-content/uploads/Rpt_22-17.pdf): FT e-diesel mass and energy balance (Table 8), e-fuel efficiencies; benchmarks only"}
   - {title: "Zang, G., Sun, P., Elgowainy, A., Bafana, A., Wang, M. (2021) Life cycle analysis of electrofuels: Fischer-Tropsch fuel production from hydrogen and corn ethanol byproduct CO2. Environ. Sci. Technol. 55:3888-3897 (DOE public-access copy, OSTI 1807679); benchmarks only", doi: 10.1021/acs.est.0c05893}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/e-fuels-1, access: public}
+  - {title: "Swanson, R.M., Satrio, J.A., Brown, R.C., Platon, A., Hsu, D.D. (2010) Techno-economic analysis of biofuels production based on gasification, NREL/TP-6A20-46587: cobalt FT at H2/CO slightly above 2.1 (p. 28); a cross-check only"}
+  - {title: "Span, R.; Wagner, W. (1996) A new equation of state for carbon dioxide ..., J. Phys. Chem. Ref. Data 25, 1509 (CO2 let-down, as implemented in CoolProp 8.0.0)", doi: 10.1063/1.555991}
+  - {title: "Wagner, W.; Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance, J. Phys. Chem. Ref. Data 31, 387 (water vapour pressure in chemicals 1.5.2, steam in CoolProp 8.0.0)", doi: 10.1063/1.1461829}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/e-fuels-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

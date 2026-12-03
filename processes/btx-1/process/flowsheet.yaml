@@ -1,0 +1,820 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Benzene, toluene and mixed xylenes from debutanised catalytic reformate by sulfolane
+# liquid-liquid extraction (D-001), 100 t/h of reformate (D-002). The sequence is the one the
+# LVOC BREF (2017) describes for joint recovery of benzene, toluene and mixed xylenes
+# (4.2.2.2, 4.2.2.3.1): reformate splitter, sulfolane extraction with solvent recovery, clay
+# treatment, benzene, toluene and xylenes columns. Where the values come from:
+# - the feed is the reformate of the library's catalytic-reforming-1 (its stream S29, 0.9 wt%
+#   benzene), the Atlas producer this plant links, with lumped components (materials.yaml, D-003);
+# - C101 is the reformate splitter (C8/C9 cut), E201 the extractor with its extractive stripper
+#   (stripper overhead returned inside), W202 the raffinate water wash, C203 the vacuum solvent
+#   recovery column, V205 the solvent regenerator on a slipstream, R301 the clay treaters,
+#   C401, C402 and C403 the benzene, toluene and xylenes columns; every separator is a specified
+#   split (`recovery:`), ASSUMED for the purities and recoveries of D-004 and D-005;
+# - the extractor's conditions and the solvent recovery column's vacuum follow the example of
+#   US 4,058,454 (UOP, aqueous sulfolane) and the solvent ratio US 5,176,821 (UOP) Table I
+#   (D-004);
+# - two design specifications (core ADR 0070) solved with one tear, S12 (lean solvent, ADR 0060):
+#   the sulfolane make-up for 3.0 kg of lean solvent per kg of extractor feed, and the water
+#   make-up for 300 ppm(wt) of water in the extract (the "few hundred grams" per tonne the BREF
+#   says is drained at the benzene column). `cheme process propagate --fill` writes every flow
+#   and composition but the reformate's;
+# - every duty and the temperatures core does not derive come from scripts/balance.py (D-007).
+schema: cheme/process/v1
+kind: flowsheet
+title: Benzene, toluene and mixed xylenes from reformate by sulfolane extraction (100 t/h reformate)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 t/h of debutanised reformate, 8000 h/a (D-002)"
+    default: true
+    capacity: 100 t/h reformate feed
+    provenance: assumed
+    source: "D-002: 100 t/h (800 kt/a) of reformate ASSUMED, the output of one large CCR reformer; 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S12
+    initial: {flow: 260000, unit: kg/h, basis: mass_fraction, composition: {SULF: 1.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-7}}
+specs:
+  - id: solvent
+    vary: {stream: S21, initial: 2.0}
+    target: {stream: S12, component: SULF, quantity: ratio, basis: mass, per: {stream: S2}, value: 3.0}
+    provenance: assumed
+    source: "D-004: 3.0 kg of lean solvent per kg of extractor feed, the solvent/feed ratio (wt/wt) of US 5,176,821 Table I; the make-up S21 replaces what the raffinate and the regenerator residue take, and so sets the circulating inventory"
+  - id: water
+    vary: {stream: S20, initial: 20.0}
+    target: {stream: S10, component: H2O, quantity: fraction, basis: mass, value: 0.0003}
+    provenance: assumed
+    source: "D-004: 300 ppm(wt) of water in the extract, our reading of the LVOC BREF 4.3.2.2's 'a few hundred grams' of water per tonne of extract drained from the benzene column's water boot; the make-up S20 replaces it"
+
+feeds:
+  - {id: RFF, title: "Debutanised C5+ reformate (catalytic-reforming-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water make-up to the solvent and water loops", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SLF, title: "Sulfolane make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: FUEL
+    title: Fired heat from natural gas (reboiler furnace of C-101)
+    category: utility
+    utility:
+      kind: fired_heat
+      level: natural gas firing
+      supply_temperature: {value: 1100, provenance: assumed, source: "D-007: flue gas leaving the radiant section of a fired reboiler, a concept value"}
+    ports: [{id: c101, direction: out, kind: energy}]
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a) (IAPWS-IF97), D-007"}
+    ports:
+      - {id: c203, direction: out, kind: energy}
+      - {id: e301, direction: out, kind: energy}
+      - {id: c401, direction: out, kind: energy}
+      - {id: c402, direction: out, kind: energy}
+      - {id: c403, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: pumps, direction: out, kind: energy}]
+products:
+  - {id: BENZENE, title: "Benzene to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: TOLUENE, title: "Toluene to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: XYLENES, title: "Mixed xylenes to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RAFFINATE, title: "Raffinate (non-aromatics) to gasoline blending or the steam cracker", category: product, ports: [{id: in, direction: in}]}
+  - {id: C9ARO, title: "C9+ aromatics to gasoline blending", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Water drained from the benzene column's water boot to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: SLUDGE, title: "Solvent regenerator residue (sludge) to disposal", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-007"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+      - {id: c402, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+      - {id: c403, direction: in, kind: energy}
+      - {id: e403, direction: in, kind: energy}
+      - {id: e501, direction: in, kind: energy}
+
+blocks:
+  - id: SPL
+    title: Reformate splitter (C6-C8 heart cut overhead, C9+ aromatics at the bottom)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: cut, direction: out}
+      - {id: bot, direction: out}
+      - {id: fh, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: EXT
+    title: Sulfolane extraction (extractor and stripper, raffinate wash, solvent recovery, regenerator)
+    class: SeparatingByContact
+    ports:
+      - {id: cut, direction: in}
+      - {id: dmw, direction: in}
+      - {id: slf, direction: in}
+      - {id: raf, direction: out}
+      - {id: ext, direction: out}
+      - {id: sludge, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: CLT
+    title: Clay treatment of the extract (feed heater, two clay treaters)
+    class: Adsorbing
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+  - id: FRC
+    title: Fractionation (benzene, toluene and xylenes columns, rundown coolers)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: c9, direction: in}
+      - {id: bz, direction: out}
+      - {id: tol, direction: out}
+      - {id: xyl, direction: out}
+      - {id: heavy, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+      - {id: cw6, direction: out, kind: energy}
+      - {id: cw7, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- reformate splitter (D-005)
+  - id: C101
+    block: SPL
+    title: Reformate splitter C-101 (C6-C8 overhead to the extraction, C9+ aromatics at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BZ: 1.0, TOL: 1.0, NA: 1.0, XYL: 0.998, C9A: 0.02}
+      provenance: assumed
+      source: "D-005: ASSUMED split for a C8/C9 cut: every lighter component overhead, 0.2 % of the xylenes to the bottoms and 2 % of the C9+ aromatics overhead; the LVOC BREF 4.2.2.3.1 names a C6-C8 cut from the reformate splitter when benzene, toluene and mixed xylenes are all extracted"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out, delegates: cut}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: fh, direction: in, kind: energy, delegates: fh}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- extraction (D-004)
+  - id: M201
+    block: EXT
+    title: Extractor feed (heart cut, lean solvent, water and sulfolane make-up)
+    class: Mixing
+    ports:
+      - {id: cut, direction: in, delegates: cut}
+      - {id: lean, direction: in}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: slf, direction: in, delegates: slf}
+      - {id: out, direction: out}
+  - id: E201
+    block: EXT
+    title: Extractor E-201 with the extractive stripper C-202 (raffinate overhead, rich solvent to solvent recovery)
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        raf: {NA: 0.9998, BZ: 0.005, TOL: 0.005, XYL: 0.02, C9A: 0.10, SULF: 2.0e-5}
+      provenance: assumed
+      source: "D-004: ASSUMED split. 99.5 % of the benzene and toluene, 98 % of the xylenes and 90 % of the C9+ aromatics to the extract (the Tier 1 dataset's recoveries, kept; the BREF 4.2.2.2.1 says only that the raffinate is very low in aromatics); 0.02 % of the non-aromatics to the extract, set for the benzene purity of a reformate with 0.9 wt% benzene (D-004, D-005); 20 ppm of the circulating sulfolane dissolved in the raffinate; the stripper's overhead returns to the extractor inside this step (BREF 4.2.2.2.1)"
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: raf, direction: out}
+      - {id: rich, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: W202
+    block: EXT
+    title: Raffinate wash column W-202 (water wash of the dissolved sulfolane, water loop inside)
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        raf: {NA: 1.0, BZ: 1.0, TOL: 1.0, XYL: 1.0, C9A: 1.0, SULF: 0.05}
+      provenance: assumed
+      source: "D-004: ASSUMED; 95 % of the dissolved sulfolane washed out and returned through the water stripper to the recovery column (BREF 4.2.2.2.1); the wash-water circuit is closed and not modelled (L-3)"
+    links: [{target: equipment, ref: W-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: raf, direction: out, delegates: raf}
+      - {id: slf, direction: out}
+  - id: M203
+    block: EXT
+    title: Rich solvent and the sulfolane recovered from the wash water
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out}
+  - id: C203
+    block: EXT
+    title: Solvent recovery column C-203 under vacuum (extract overhead, lean solvent at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BZ: 1.0, TOL: 1.0, XYL: 1.0, C9A: 1.0, NA: 1.0, H2O: 1.0}
+      provenance: assumed
+      source: "D-004: ASSUMED; every hydrocarbon and the water of the make-up overhead, no sulfolane in the extract; the recovery column runs under vacuum to keep the solvent cool (BREF 4.2.2.2.1; US 4,058,454: 283 mmHg top, 450 mmHg and 337 degF at the bottom)"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: ext}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: SP204
+    block: EXT
+    title: Slipstream of the lean solvent to the regenerator
+    class: SplittingMaterial
+    split: {reg: 0.01}
+    ports:
+      - {id: in, direction: in}
+      - {id: reg, direction: out}
+      - {id: main, direction: out}
+  - id: V205
+    block: EXT
+    title: Solvent regenerator V-205 under vacuum (sulfolane vaporised back, residue to disposal)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {SULF: 0.99938}
+      provenance: assumed
+      source: "D-006: ASSUMED; a 1 % slipstream (BREF 4.2.2.2.1: 'a small slipstream') of which 0.062 % stays as residue, chosen so that the residue is about the midpoint of the LVOC BREF 4.3.6.4's 0.003 to 0.05 kg per t of product; the residue is counted as sulfolane"
+    links: [{target: equipment, ref: V-205}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: res, direction: out, delegates: sludge}
+  - id: M205
+    block: EXT
+    title: Lean solvent and the regenerated sulfolane, back to the extractor
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out}
+  # ---------------------------------------------------------------- clay treatment (D-005)
+  - id: E301
+    block: CLT
+    title: Clay treater feed heater E-301 (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: R301
+    block: CLT
+    title: Clay treaters R-301 A/B (one in service, one being reloaded)
+    class: Filtering
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+  # ---------------------------------------------------------------- fractionation (D-005)
+  - id: C401
+    block: FRC
+    title: Benzene column C-401 (benzene overhead with the water boot, toluene and heavier at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BZ: 0.9995, TOL: 1.0e-5, NA: 0.2, H2O: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split for benzene of about 99.9 wt% (BREF 4.2.2.2.2: 99.8 to 99.95 %); 0.001 % of the toluene and 20 % of the non-aromatics slip ASSUMED overhead (the lump n-heptane boils between benzene and toluene; in catalytic-reforming-1's reformate the C6 and lighter non-aromatics are 17 % of the non-aromatics, D-003); every water to the distillate receiver"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: D401
+    block: FRC
+    title: Benzene column distillate receiver D-401 with water boot
+    class: SeparatingByGravity
+    recovery:
+      outlets:
+        water: {H2O: 1.0}
+      provenance: assumed
+      source: "D-005: the water of the extract settles in the boot and is drained (BREF 4.2.2.2.2, 4.3.2.2); its dissolved benzene and sulfolane degradation products are not modelled"
+    links: [{target: equipment, ref: D-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: water, direction: out, delegates: ww}
+      - {id: bz, direction: out}
+  - id: E401
+    block: FRC
+    title: Benzene rundown cooler E-401
+    class: Cooling
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: bz}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C402
+    block: FRC
+    title: Toluene column C-402 (toluene overhead, xylenes and heavier at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BZ: 1.0, NA: 1.0, TOL: 0.999, XYL: 0.001}
+      provenance: assumed
+      source: "D-005: ASSUMED split; 0.1 % of the toluene to the bottoms and 0.1 % of the xylenes overhead (BREF 4.2.2.2.2: the column meets both the xylenes-in-toluene and the toluene-in-xylenes specifications)"
+    links: [{target: equipment, ref: C-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E402
+    block: FRC
+    title: Toluene rundown cooler E-402
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: tol}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: C403
+    block: FRC
+    title: Xylenes column C-403 under vacuum (mixed xylenes overhead, heavy aromatics at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TOL: 1.0, XYL: 0.995, C9A: 0.02}
+      provenance: assumed
+      source: "D-005: ASSUMED split; 0.5 % of the xylenes and 98 % of the C9+ aromatics in the bottoms (BREF 4.2.2.2.2: an additional xylenes column gives on-specification mixed xylenes as distillate and a small heavy bottoms of C9+ aromatics and clay-treatment by-products)"
+    links: [{target: equipment, ref: C-403}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  - id: E403
+    block: FRC
+    title: Mixed xylenes rundown cooler E-403
+    class: Cooling
+    links: [{target: equipment, ref: E-403}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: xyl}
+      - {id: cw, direction: out, kind: energy, delegates: cw6}
+  - id: M501
+    block: FRC
+    title: C9+ aromatics from the splitter and the xylenes column joined
+    class: Mixing
+    ports:
+      - {id: a, direction: in, delegates: c9}
+      - {id: b, direction: in}
+      - {id: out, direction: out}
+  - id: E501
+    block: FRC
+    title: C9+ aromatics rundown cooler E-501
+    class: Cooling
+    links: [{target: equipment, ref: E-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: heavy}
+      - {id: cw, direction: out, kind: energy, delegates: cw7}
+
+streams:
+  - id: S1
+    title: Debutanised reformate
+    from: RFF.out
+    to: C101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-002: from the reformer's stabiliser via rundown, ASSUMED"}
+        pressure: {value: 700, provenance: assumed, source: "D-002"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {BZ: 0.0089, TOL: 0.2308, XYL: 0.239, C9A: 0.2791, NA: 0.2422, SULF: 0.0, H2O: 0.0}, provenance: given, source: "processes/catalytic-reforming-1 process/flowsheet.yaml, stream S29 (stabilised C5+ reformate, propagated by core, fingerprint 57c76667a4fb2ac1), converted from mole to mass fractions and lumped (D-003): benzene A6 0.89 %, toluene A7 23.08 %, C8 aromatics A8 23.90 %, C9+ aromatics A9 27.91 %, non-aromatics (C4 to C9 paraffins and naphthenes) 24.22 % by difference; 0.889 kg C/kg as lumped against S29's 0.890"}
+        flow: {value: 100000.0, provenance: assumed, source: "D-002: 100 t/h, ASSUMED"}
+  - id: S2
+    title: C6-C8 heart cut to the extractor
+    from: C101.top
+    to: M201.cut
+    template: mixture
+    state:
+      design:
+        temperature: {value: 358.15, provenance: assumed, source: "D-004: cooled in C-101's condenser to the extractor's 85 degC, the bottom temperature of US 4,058,454's extractor (183 degF)"}
+        pressure: {value: 900, provenance: assumed, source: "D-004: pumped to the extractor bottom (US 4,058,454: 115 psig)"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 72600.4, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: 8ee2f43c023a58e9}
+        composition: {basis: mole_fraction, values: {BZ: 0.015546, TOL: 0.341778, XYL: 0.306545, C9A: 0.00633667, NA: 0.329795, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: 8ee2f43c023a58e9}
+  - id: S3
+    title: C9+ aromatics from the splitter bottoms
+    from: C101.bot
+    to: M501.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 477.91, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 230 kPa(a) (D-007)"}
+        pressure: {value: 230, provenance: assumed, source: "D-005: C-101 at 200 kPa(a) top, 230 bottom, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 27399.6, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: 8ee2f43c023a58e9}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.00197459, C9A: 0.998025, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: 8ee2f43c023a58e9}
+  - id: S4
+    title: Extractor feed with the lean solvent
+    from: M201.out
+    to: E201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 358.15, provenance: assumed, source: "D-004: the extractor at 85 to 99 degC (US 4,058,454)"}
+        pressure: {value: 900, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: two liquid phases in the extractor"}
+        flow: {value: 290417.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S12 S20 S21', fingerprint: 078454805968b875}
+        composition: {basis: mole_fraction, values: {BZ: 0.00447492, TOL: 0.0983809, XYL: 0.0882391, C9A: 0.00182401, NA: 0.0949316, SULF: 0.711837, H2O: 0.000312282}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S12 S20 S21', fingerprint: 8f5e47f6906c3547}
+  - id: S5
+    title: Raffinate from the extractor to the wash column
+    from: E201.raf
+    to: W202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 372.15, provenance: assumed, source: "D-004: the extractor's top, 210 degF in US 4,058,454"}
+        pressure: {value: 620, provenance: assumed, source: "D-004: US 4,058,454: 75 psig at the extractor top"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 24872.2, provenance: calculated, source: 'cheme process propagate: separator E201 from S4', fingerprint: 7962b9dd59037ae5}
+        composition: {basis: mole_fraction, values: {BZ: 0.000229746, TOL: 0.00505096, XYL: 0.0181211, C9A: 0.00187292, NA: 0.974579, SULF: 0.000146185, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E201 from S4', fingerprint: 7962b9dd59037ae5}
+  - id: S6
+    title: Rich solvent from the extractive stripper to solvent recovery
+    from: E201.rich
+    to: M203.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 441.15, provenance: assumed, source: "D-004: the stripper bottoms, 335 degF in US 4,058,454"}
+        pressure: {value: 220, provenance: assumed, source: "D-004: US 4,058,454: 18 psig at the stripper bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 265545.0, provenance: calculated, source: 'cheme process propagate: separator E201 from S4', fingerprint: 7962b9dd59037ae5}
+        composition: {basis: mole_fraction, values: {BZ: 0.00493296, TOL: 0.108451, XYL: 0.0958046, C9A: 0.00181873, NA: 2.10349e-05, SULF: 0.788626, H2O: 0.000345976}, provenance: calculated, source: 'cheme process propagate: separator E201 from S4', fingerprint: 7962b9dd59037ae5}
+  - id: S7
+    title: Washed raffinate to storage
+    from: W202.raf
+    to: RAFFINATE.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 310.93, provenance: assumed, source: "D-004: the wash column at 100 degF (US 4,058,454), cooled by exchange inside the extraction section"}
+        pressure: {value: 515, provenance: assumed, source: "D-004: US 4,058,454: 60 psig"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 24868.1, provenance: calculated, source: 'cheme process propagate: separator W202 from S5', fingerprint: e392c9ce8146a0e0}
+        composition: {basis: mole_fraction, values: {BZ: 0.000229778, TOL: 0.00505166, XYL: 0.0181236, C9A: 0.00187318, NA: 0.974714, SULF: 7.31027e-06, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator W202 from S5', fingerprint: e392c9ce8146a0e0}
+  - id: S8
+    title: Sulfolane recovered from the wash water (via the water stripper)
+    from: W202.slf
+    to: M203.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 394.26, provenance: assumed, source: "D-004: the water stripper bottoms, 250 degF in US 4,058,454"}
+        pressure: {value: 150, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 4.13824, provenance: calculated, source: 'cheme process propagate: separator W202 from S5', fingerprint: e392c9ce8146a0e0}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator W202 from S5', fingerprint: e392c9ce8146a0e0}
+  - id: S9
+    title: Rich solvent to the recovery column
+    from: M203.out
+    to: C203.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 441.15, provenance: assumed, source: "D-004: as S6"}
+        pressure: {value: 150, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 265549.0, provenance: calculated, source: 'cheme process propagate: mixer M203 from S6 S8', fingerprint: 02741c42e90cd15f}
+        composition: {basis: mole_fraction, values: {BZ: 0.00493288, TOL: 0.108449, XYL: 0.0958031, C9A: 0.0018187, NA: 2.10346e-05, SULF: 0.788629, H2O: 0.000345971}, provenance: calculated, source: 'cheme process propagate: mixer M203 from S6 S8', fingerprint: e8295a4a510ce8ee}
+  - id: S10
+    title: Aromatics extract (recovery column distillate)
+    from: C203.top
+    to: E301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 336.15, provenance: assumed, source: "D-004: the recovery column's top, 145 degF in US 4,058,454"}
+        pressure: {value: 1500, provenance: assumed, source: "D-005: pumped from the 38 kPa(a) receiver to the clay treaters"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 47746.8, provenance: calculated, source: 'cheme process propagate: separator C203 from S9', fingerprint: 0973a92666a17d73}
+        composition: {basis: mole_fraction, values: {BZ: 0.0233376, TOL: 0.513075, XYL: 0.453247, C9A: 0.00860432, NA: 9.95152e-05, SULF: 0.0, H2O: 0.0016368}, provenance: calculated, source: 'cheme process propagate: separator C203 from S9', fingerprint: 0973a92666a17d73}
+  - id: S11
+    title: Lean solvent from the recovery column bottoms
+    from: C203.bot
+    to: SP204.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 442.59, provenance: assumed, source: "D-004: the recovery column's bottom, 337 degF in US 4,058,454"}
+        pressure: {value: 60, provenance: assumed, source: "D-004: US 4,058,454: 450 mmHg absolute at the bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 217802.0, provenance: calculated, source: 'cheme process propagate: separator C203 from S9', fingerprint: 0973a92666a17d73}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S9', fingerprint: 0973a92666a17d73}
+  - id: S12
+    title: Lean solvent to the extractor
+    from: M205.out
+    to: M201.lean
+    template: mixture
+    state:
+      design:
+        temperature: {value: 358.15, provenance: assumed, source: "D-004: cooled by exchange with the rich solvent and the water stripper and trimmed to the extractor's temperature (inside the extraction section's duties, D-007)"}
+        pressure: {value: 900, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 217801.0, provenance: calculated, source: 'cheme process propagate: recycle M205 from S14 S15 (tear, broyden)', fingerprint: d9184aa65b8bcbfb}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M205 from S14 S15 (tear, broyden)', fingerprint: d9184aa65b8bcbfb}
+  - id: S13
+    title: Lean solvent slipstream to the regenerator
+    from: SP204.reg
+    to: V205.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 442.59, provenance: assumed, source: "D-006: as S11"}
+        pressure: {value: 60, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2178.02, provenance: calculated, source: 'cheme process propagate: splitter SP204 from S11', fingerprint: da1ae95036358f02}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP204 from S11', fingerprint: 106ed6f0514c4be6}
+  - id: S14
+    title: Lean solvent main stream
+    from: SP204.main
+    to: M205.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 442.59, provenance: assumed, source: "D-004: as S11"}
+        pressure: {value: 60, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 215624.0, provenance: calculated, source: 'cheme process propagate: splitter SP204 from S11 S13', fingerprint: 0185fa86f1152b7b}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP204 from S11', fingerprint: 106ed6f0514c4be6}
+  - id: S15
+    title: Regenerated sulfolane
+    from: V205.vap
+    to: M205.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 450.0, provenance: assumed, source: "D-006: the regenerator's top, 350 degF in US 4,058,454 (rounded)"}
+        pressure: {value: 69, provenance: assumed, source: "D-006: US 4,058,454: 520 mmHg absolute"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 2176.67, provenance: calculated, source: 'cheme process propagate: separator V205 from S13', fingerprint: e9082e392d170817}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V205 from S13', fingerprint: e9082e392d170817}
+  - id: S16
+    title: Regenerator residue (sludge) to disposal
+    from: V205.res
+    to: SLUDGE.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: unloaded cold, every 2 to 10 weeks (BREF 4.3.6.4); the year average is shown"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: a paste of solvent, gums and solids, counted as sulfolane"}
+        flow: {value: 1.35037, provenance: calculated, source: 'cheme process propagate: separator V205 from S13', fingerprint: e9082e392d170817}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V205 from S13', fingerprint: e9082e392d170817}
+  - id: S18
+    title: Heated extract to the clay treaters
+    from: E301.out
+    to: R301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 448.15, provenance: assumed, source: "D-005: 175 degC, ASSUMED; the BREF 4.2.2.2.1 says only 'mild conditions'"}
+        pressure: {value: 1450, provenance: assumed, source: "D-005: held liquid"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 47746.8, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S10', fingerprint: b3d1a6c2c6fe0df9}
+        composition: {basis: mole_fraction, values: {BZ: 0.0233376, TOL: 0.513075, XYL: 0.453247, C9A: 0.00860432, NA: 9.95152e-05, SULF: 0.0, H2O: 0.0016368}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S10', fingerprint: b3d1a6c2c6fe0df9}
+  - id: S19
+    title: Clay-treated extract to the benzene column
+    from: R301.out
+    to: C401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 448.15, provenance: assumed, source: "D-005: as S18; let down into C-401"}
+        pressure: {value: 1400, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 47746.8, provenance: calculated, source: 'cheme process propagate: pass-through R301 from S18', fingerprint: 590e2f836029569c}
+        composition: {basis: mole_fraction, values: {BZ: 0.0233376, TOL: 0.513075, XYL: 0.453247, C9A: 0.00860432, NA: 9.95152e-05, SULF: 0.0, H2O: 0.0016368}, provenance: calculated, source: 'cheme process propagate: pass-through R301 from S18', fingerprint: 590e2f836029569c}
+  - id: S20
+    title: Demineralised water make-up
+    from: DMW.out
+    to: M201.dmw
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 900, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004: demineralised water taken as pure"}
+        flow: {value: 14.3241, provenance: calculated, source: 'cheme process propagate: spec water (S10 H2O mass fraction 0.0003)', fingerprint: 62af958d3ea929a8}
+  - id: S21
+    title: Sulfolane make-up
+    from: SLF.out
+    to: M201.slf
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: from a heated drum (sulfolane melts at 27 degC, chemicals 1.5.2)"}
+        pressure: {value: 900, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {SULF: 1.0}, provenance: assumed, source: "D-004: commercial sulfolane taken as pure"}
+        flow: {value: 1.56818, provenance: calculated, source: 'cheme process propagate: spec solvent (S12 SULF per S2 (mass) 3)', fingerprint: 62af958d3ea929a8}
+  - id: S22
+    title: Benzene column distillate with water to the receiver
+    from: C401.top
+    to: D401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 361.55, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-401's 130 kPa(a) top (D-007)"}
+        pressure: {value: 130, provenance: assumed, source: "D-005: ASSUMED, so that the condenser runs on cooling water"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: total condenser"}
+        flow: {value: 900.628, provenance: calculated, source: 'cheme process propagate: separator C401 from S19', fingerprint: c4a1411798869e09}
+        composition: {basis: mole_fraction, values: {BZ: 0.933494, TOL: 0.00020533, XYL: 0.0, C9A: 0.0, NA: 0.000796511, SULF: 0.0, H2O: 0.0655041}, provenance: calculated, source: 'cheme process propagate: separator C401 from S19', fingerprint: c4a1411798869e09}
+  - id: S23
+    title: Benzene column bottoms to the toluene column
+    from: C401.bot
+    to: C402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 412.28, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 160 kPa(a) (D-007)"}
+        pressure: {value: 160, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 46846.2, provenance: calculated, source: 'cheme process propagate: separator C401 from S19', fingerprint: c4a1411798869e09}
+        composition: {basis: mole_fraction, values: {BZ: 1.19678e-05, TOL: 0.526219, XYL: 0.464863, C9A: 0.00882483, NA: 8.16525e-05, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S19', fingerprint: c4a1411798869e09}
+  - id: S24
+    title: Water drained from the benzene column's water boot
+    from: D401.water
+    to: WW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 361.55, provenance: assumed, source: "scripts/balance.py: as S22 (D-007)"}
+        pressure: {value: 130, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 14.3241, provenance: calculated, source: 'cheme process propagate: separator D401 from S22', fingerprint: 8247b37dedbfd6fd}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S22', fingerprint: 8247b37dedbfd6fd}
+  - id: S25
+    title: Benzene to the rundown cooler
+    from: D401.bz
+    to: E401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 361.55, provenance: assumed, source: "scripts/balance.py: as S22 (D-007)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 886.304, provenance: calculated, source: 'cheme process propagate: separator D401 from S22', fingerprint: 8247b37dedbfd6fd}
+        composition: {basis: mole_fraction, values: {BZ: 0.998928, TOL: 0.000219723, XYL: 0.0, C9A: 0.0, NA: 0.000852343, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S22', fingerprint: 8247b37dedbfd6fd}
+  - id: S26
+    title: Benzene product to storage
+    from: E401.out
+    to: BENZENE.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC, ASSUMED (benzene freezes at 5.5 degC)"}
+        pressure: {value: 350, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 886.304, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S25', fingerprint: 422b83eaac10ae67}
+        composition: {basis: mole_fraction, values: {BZ: 0.998928, TOL: 0.000219723, XYL: 0.0, C9A: 0.0, NA: 0.000852343, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S25', fingerprint: 422b83eaac10ae67}
+  - id: S27
+    title: Toluene distillate to the rundown cooler
+    from: C402.top
+    to: E402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 389.83, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-402's 120 kPa(a) top (D-007)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: total condenser"}
+        flow: {value: 22969.1, provenance: calculated, source: 'cheme process propagate: separator C402 from S23', fingerprint: 460f9e444d3d633c}
+        composition: {basis: mole_fraction, values: {BZ: 2.27416e-05, TOL: 0.998939, XYL: 0.000883348, C9A: 0.0, NA: 0.000155159, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C402 from S23', fingerprint: 460f9e444d3d633c}
+  - id: S28
+    title: Toluene column bottoms to the xylenes column
+    from: C402.bot
+    to: C403.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 427.83, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 150 kPa(a) (D-007)"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 23877.1, provenance: calculated, source: 'cheme process propagate: separator C402 from S23', fingerprint: 460f9e444d3d633c}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.00111075, XYL: 0.980262, C9A: 0.0186276, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C402 from S23', fingerprint: 460f9e444d3d633c}
+  - id: S29
+    title: Toluene product to storage
+    from: E402.out
+    to: TOLUENE.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC, ASSUMED"}
+        pressure: {value: 350, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 22969.1, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S27', fingerprint: a925eb8d4ee54e14}
+        composition: {basis: mole_fraction, values: {BZ: 2.27416e-05, TOL: 0.998939, XYL: 0.000883348, C9A: 0.0, NA: 0.000155159, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S27', fingerprint: a925eb8d4ee54e14}
+  - id: S30
+    title: Mixed xylenes distillate to the rundown cooler
+    from: C403.top
+    to: E403.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 393.67, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-403's 60 kPa(a) top (D-007)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: total condenser"}
+        flow: {value: 23268.0, provenance: calculated, source: 'cheme process propagate: separator C403 from S28', fingerprint: 41ee2dd762fb7d64}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.00113708, XYL: 0.998482, C9A: 0.000381383, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C403 from S28', fingerprint: 41ee2dd762fb7d64}
+  - id: S31
+    title: Xylenes column bottoms (heavy aromatics)
+    from: C403.bot
+    to: M501.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 424.98, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 80 kPa(a) (D-007)"}
+        pressure: {value: 230, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 609.087, provenance: calculated, source: 'cheme process propagate: separator C403 from S28', fingerprint: 41ee2dd762fb7d64}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.211662, C9A: 0.788338, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C403 from S28', fingerprint: 41ee2dd762fb7d64}
+  - id: S32
+    title: Mixed xylenes product to storage
+    from: E403.out
+    to: XYLENES.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC, ASSUMED"}
+        pressure: {value: 350, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 23268.0, provenance: calculated, source: 'cheme process propagate: pass-through E403 from S30', fingerprint: dbef9725ef966841}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.00113708, XYL: 0.998482, C9A: 0.000381383, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E403 from S30', fingerprint: dbef9725ef966841}
+  - id: S33
+    title: C9+ aromatics joined to the rundown cooler
+    from: M501.out
+    to: E501.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 476.8, provenance: assumed, source: "scripts/balance.py: S3 and S31 mixed adiabatically (D-007)"}
+        pressure: {value: 230, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 28008.7, provenance: calculated, source: 'cheme process propagate: mixer M501 from S3 S31', fingerprint: ea35bb0d13a7efad}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.00664639, C9A: 0.993354, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S3 S31', fingerprint: 57607506992c32f4}
+  - id: S34
+    title: C9+ aromatics product to storage
+    from: E501.out
+    to: C9ARO.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC, ASSUMED"}
+        pressure: {value: 350, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 28008.7, provenance: calculated, source: 'cheme process propagate: pass-through E501 from S33', fingerprint: 394a911b9f242474}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.00664639, C9A: 0.993354, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E501 from S33', fingerprint: 394a911b9f242474}
+  # energy streams: every duty from scripts/balance.py (D-007)
+  - {id: Q1, title: "C-101 reboiler furnace (fired heat)", kind: energy, from: FUEL.c101, to: C101.fh, state: {design: {duty: {value: 18547.7, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q2"}}}}
+  - {id: Q2, title: "C-101 overhead condenser and heart-cut cooler", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 13939.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.78 (1.3 x the Underwood minimum, D-007), condensed and cooled to S2"}}}}
+  - {id: Q3, title: "Extraction section heat (stripper, recovery column, water stripper, regenerator reboilers; MP steam)", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 16227.0, provenance: assumed, source: "scripts/balance.py: 526 Btu per lb of extract, US 5,176,821's conventional scheme (D-007)"}}}}
+  - {id: Q4, title: "Extraction section heat rejected (condensers, lean solvent and raffinate trim coolers)", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 17683.2, provenance: assumed, source: "scripts/balance.py: the extraction section's energy balance with Q3 and P1"}}}}
+  - {id: Q5, title: "Clay treater feed heater E-301 (MP steam)", kind: energy, from: MPS.e301, to: E301.stm, state: {design: {duty: {value: 3035.5, provenance: assumed, source: "scripts/balance.py: S10 heated to S18"}}}}
+  - {id: Q6, title: "C-401 reboiler (MP steam)", kind: energy, from: MPS.c401, to: C401.stm, state: {design: {duty: {value: 1729.1, provenance: assumed, source: "scripts/balance.py: C-401's energy balance with its condenser Q7"}}}}
+  - {id: Q7, title: "C-401 overhead condenser", kind: energy, from: C401.cw, to: CW.c401, state: {design: {duty: {value: 2797.2, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 28.3 (1.3 x the Underwood minimum, D-007)"}}}}
+  - {id: Q8, title: "Benzene rundown cooler E-401", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 22.1, provenance: assumed, source: "scripts/balance.py: S25 cooled to S26"}}}}
+  - {id: Q9, title: "C-402 reboiler (MP steam)", kind: energy, from: MPS.c402, to: C402.stm, state: {design: {duty: {value: 7146.2, provenance: assumed, source: "scripts/balance.py: C-402's energy balance with its condenser Q10"}}}}
+  - {id: Q10, title: "C-402 overhead condenser", kind: energy, from: C402.cw, to: CW.c402, state: {design: {duty: {value: 7220.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 2.17 (1.3 x the Underwood minimum, D-007)"}}}}
+  - {id: Q11, title: "Toluene rundown cooler E-402", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 922.2, provenance: assumed, source: "scripts/balance.py: S27 cooled to S29"}}}}
+  - {id: Q12, title: "C-403 reboiler (MP steam)", kind: energy, from: MPS.c403, to: C403.stm, state: {design: {duty: {value: 3961.0, provenance: assumed, source: "scripts/balance.py: C-403's energy balance with its condenser Q13"}}}}
+  - {id: Q13, title: "C-403 overhead condenser", kind: energy, from: C403.cw, to: CW.c403, state: {design: {duty: {value: 4428.3, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.95 (1.3 x the Underwood minimum, D-007)"}}}}
+  - {id: Q14, title: "Mixed xylenes rundown cooler E-403", kind: energy, from: E403.cw, to: CW.e403, state: {design: {duty: {value: 988.8, provenance: assumed, source: "scripts/balance.py: S30 cooled to S32"}}}}
+  - {id: Q15, title: "C9+ aromatics rundown cooler E-501", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 2811.7, provenance: assumed, source: "scripts/balance.py: S33 cooled to S34"}}}}
+  - {id: P1, title: "Pumps: feed, heart cut, lean solvent circulation, extract, refluxes, products", kind: energy, from: POWER.pumps, to: E201.pw, state: {design: {duty: {value: 187.9, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

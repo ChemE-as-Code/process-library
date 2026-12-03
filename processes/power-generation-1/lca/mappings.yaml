@@ -1,0 +1,10 @@
+# power-generation-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>). Natural gas as utility-steam-ng-boiler and hydrogen-1 link it (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NG": {use: natural-gas, atlas: false, source: "pipeline natural gas at 2.96 MPa (93.1 mol% methane), counted by mass and taken as methane by the shared natural-gas-kg proxy; not hda-1's fuel gas, which shares the slug methane (D-011)"}
+  "feed:DMW": {use: water, source: "demineralised condenser make-up, made on site by RO and electro-deionisation in SRC-1 (D-008); the library has no demineralised water dataset yet"}
+  "consumable:scr-ammonia": {chemical: ammonium-hydroxide, dataset: {path: processes/ammonium-hydroxide-1/lca/dataset.yaml, product: "product:AQ"}, source: "the Atlas producer ammonium-hydroxide-1, aqueous ammonia at 25.0 wt% NH3 by absorbing ammonia-1's liquid ammonia in demineralised water (Tier 2 concept flowsheet), kg for kg; the SCR's 19 wt% reagent is it diluted with the next consumable's water (D-011). Before: ammonia-1's anhydrous ammonia for the NH3 contained, which left out the absorption and its cooling"}
+  "consumable:scr-dilution-water": {use: water, source: "the water diluting the 25 wt% aqueous ammonia to the SCR's 19 wt%, taken as deionised water (D-011)"}
+  "product:BLOWDOWN": {use: wastewater, source: "cooling tower blowdown to treatment, kg (1 m3 = 1000 kg in the shared proxy); with prefer_atlas the library's utility-wwtp (D-009)"}

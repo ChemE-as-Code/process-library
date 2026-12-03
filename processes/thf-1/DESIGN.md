@@ -195,12 +195,18 @@ power (about 25 kW, D-008).
 Reason: the run's scope (issue #126, ADR 0022: an unmapped exchange of an internal process is a
 reported gap); no licensed values are used.
 Note 2026-11-01: the owner has since marked all 50 processes public, so this one is no longer internal.
+Note 2026-12-02 (issue #579): `feed:BDOF` is now linked in the Atlas LCI to the library's
+butanediol producer, processes/1-4-butanediol-1 (Reppe route: acetylene and formaldehyde to
+butynediol, hydrogenation, vacuum distillation), kg for kg through `lca/mappings.yaml`. Grade:
+this plant takes pure BDO (D-003); that entry's product is modelled 99.95 wt% BDO with 0.05 wt%
+heavies and 50 ppm water, counted here as BDO (a 0.05 % overstatement, accepted at the concept
+stage). The other gaps stay; the core study (`cheme assess lca`) still links no background.
 
 ## LCI summary (lca/inventory.csv, per kg THF)
 
 | exchange | amount | provenance | stream | background it should link to |
 |---|---|---|---|---|
-| feed:BDOF 1,4-butanediol | 1.26739 kg | assumed (script) | S1 | BDO, market for (route to be chosen) |
+| feed:BDOF 1,4-butanediol | 1.26739 kg | assumed (script) | S1 | linked to 1-4-butanediol-1 in the Atlas LCI (since #579) |
 | feed:PTSAF p-toluenesulfonic acid | 0.000377 kg | assumed | S2 | p-TSA or a declared proxy |
 | feed:POWER electricity | 0.000979 kWh | assumed | Q1, Q2 | electricity, medium voltage, site grid |
 | feed:MPS MP steam 1000 kPa(a) | 0.8539 kWh (3.074 MJ) | assumed | Q3, Q8 | steam in chemical industry (utility-steam-ng-boiler) |
@@ -261,7 +267,8 @@ unsourced).
 
 ## Open inputs
 
-- I-01 BDO feed: specification, impurities, supplier route (fossil or bio-based), delivery state.
+- I-01 BDO feed: specification, impurities, delivery state; the supplier route is the Reppe route of
+  1-4-butanediol-1 in the Atlas LCI (since #579), other routes (fossil or bio-based) open.
 - I-02 THF selectivity and heavies formation rate, and the heavies level the reactor tolerates:
   plant or patent data with numbers (the Ullmann chapter is the next source to read).
 - I-03 Kinetics of the p-TSA catalysed dehydration at 120-180 C to size R-101 (residence time,

@@ -1,0 +1,94 @@
+# Goal and scope of the phthalimide-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of phthalimide, from the balanced flowsheet. It replaces the Tier 0
+# dataset lca/datasets/phthalimide-pa-ammonia-continuous.yaml (removed; its figures stay the
+# cross-check in DESIGN.md D-012). The anhydride and the ammonia are linked to their library
+# producers (phthalic-anhydride-1, ammonia-1), the hot oil counted as heat from natural gas and
+# the LP steam as heat (lca/mappings.yaml); water, power, cooling water and the filtrate are
+# linked by the shared lci/mappings.yaml in the library's Atlas build. In core's screening every
+# background stays unmapped (`missing:` with the activity it should connect to): a gap, never
+# zero, and no values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of phthalimide made continuously from molten
+  phthalic anhydride and ammonia in an ejector and a heated tube (BASF's process of US
+  4,419,519), with the melt flaked and the phthalimide carried off with the reaction water
+  recovered by a water quench, centrifuge and dryer, at the concept stage: which raw materials,
+  utilities and wastes the plant exchanges per kg of phthalimide, as the foreground of a
+  cradle-to-gate study. No impact results: the backgrounds are linked only in the library's
+  Atlas build (D-011).
+functional_unit: {product: PIP, amount: 1, unit: kg, source: "1 kg of phthalimide flakes (modelled 99.8 wt% phthalimide, 0.2 wt% phthalic anhydride) at the plant gate to bagging, stream S19 (D-002, D-005, D-011)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as oxalyl-chloride-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous: phthalic anhydride melt heated to 533 K and ammonia evaporated and superheated to 533 K, mixed at 1.0035 mol per mol in an ejector at 495 kPa(a) and reacted in two jacketed tubes of 100 mm and 10 m at 538 K (US 4,419,519, Example 2: 99.62 % conversion); the reaction heat taken by a tempered-oil circuit that preheats both feeds to 513 K, hot oil for the last 20 K and the receiver; receiver near atmospheric pressure, 80 % of the phthalimide as melt to a drum flaker, the rest with the steam to a water quench, centrifuge with cake wash and contact dryer; 10 000 t/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:PA
+    missing: "linked to processes/phthalic-anhydride-1 (lca/mappings.yaml): phthalic anhydride melt from o-xylene oxidation, the state this feed takes"
+    source: "flowsheet stream S1, 1.0086 kg/kg (D-003, D-004)"
+  - key: feed:NH3
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, the state this feed takes"
+    source: "flowsheet stream S4, 0.1164 kg/kg (D-003, D-004)"
+  - key: feed:DMW
+    missing: "background: demineralised water from the site water treatment, per kg; the shared entry `water` links it in the library's Atlas build (D-011)"
+    source: "flowsheet stream S14, the centrifuge's cake wash, 0.101 kg/kg (ASSUMED, D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "background: electricity, medium voltage, grid mix of the (undecided) site country, per kWh; the shared entry `electricity` links it (D-011)"
+    source: "flowsheet energy streams P1 to P6 (pumps, flaker, quench circulation, centrifuge, dryer), 0.0204 kWh/kg, ASSUMED allowances (D-008)"
+  - key: feed:HOIL
+    missing: "linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired hot-oil heater, per kWh absorbed by the oil (its efficiency and combustion in the background)"
+    source: "flowsheet energy streams Q4 (the receiver and the melt section's losses), Q9 and Q10 (the feeds' trim heat from 513 to 533 K), 0.0506 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 400 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream Q8, the contact dryer, 0.0276 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "background: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed; the shared entry `cooling-water` links it (D-011)"
+    source: "flowsheet energy streams Q1 (the tempered-oil cooler: the tubes' reaction heat not used to preheat the feeds, core's conversion duty of R101 less Q2 and Q3), Q6 (quench liquor cooler) and Q7 (flaker), 0.267 kWh/kg (D-008)"
+  # --- waste to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "site biological wastewater treatment with nitrification of the filtrate: water with 0.44 wt% ammonia (as ammonium salts), 0.94 wt% phthalic anhydride (as phthalic acid and its ammonium salts) and 0.07 wt% dissolved phthalimide: 0.84, 1.79 and 0.13 kg per t of product (D-006, D-010)"}
+    missing: "background: treatment of an industrial wastewater with its organic and nitrogen load, per kg; the shared entry `wastewater` links it by mass, without the load (D-011)"
+    source: "flowsheet stream S15, 0.191 kg/kg (D-006)"
+  # --- emissions
+  - key: product:VENT
+    emission: true
+    source: "flowsheet stream S17: the dryer's water vapour vented after its dust filter (D-006)"
+  - {key: emission:H2O, free: true, source: "water vapour of the dried cake, returned to the atmosphere (D-006)"}
+  # The vent's template lists the plant's other components at zero (D201 sends only water to it):
+  - key: emission:NH3
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "zero in the model: the cake's ammonia stays in the filtrate (D-006)"
+  - key: emission:PA
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "zero in the model: the dryer's filter holds the dust back (D-006, D-010)"
+  - key: emission:PI
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "zero in the model: the dryer's filter holds the dust back (D-006, D-010)"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: quench-vent, method: storage-tank, equipment: [C-201, T-301], reason: "The quench's vent and the product hopper breathe to atmosphere through a dust filter; the patent reports 0.2 to 0.4 wt% ammonia in the off-gas before it is absorbed (US 4,419,519, Examples 1 and 2), all of which the model sends to the filtrate; the vent's ammonia and phthalimide dust are not quantified (no open figure read, D-010)."}
+  - {id: hot-oil-heater, method: equipment-leaks, reason: "The hot-oil heater's combustion emissions are in the background heat activity (feed:HOIL as heat from natural gas, D-008)."}
+  - {id: flake-dust, method: equipment-leaks, equipment: [X-101, D-201, T-301], reason: "Phthalimide dust of the flaker, the dryer and bagging held back by filters, not estimated (D-010)."}
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with phthalic anhydride and ammonia supply, hot oil and a biological wastewater treatment, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #161, unreviewed"

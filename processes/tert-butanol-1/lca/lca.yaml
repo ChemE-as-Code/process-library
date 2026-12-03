@@ -1,0 +1,89 @@
+# Goal and scope of the tert-butanol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of dry tert-butanol from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the raffinate's converted isobutene to butadiene-1's raffinate-1, the
+# LP steam as heat and the process water to deionised water; the shared lci/mappings.yaml links
+# electricity and cooling water through its proxies.
+#
+# Subdivision of the C4 raffinate (D-010), as mtbe-1 does: the reactors take only part of the
+# raffinate's isobutene; its inert C4 and the isobutene that passes the reactors go back to the
+# supplier as raffinate-2. The flowsheet books the one raffinate stream as three terminals: the
+# isobutene converted (feed:IBC), which carries the raffinate's burden per kg, the isobutene
+# passing (feed:IBU) and the inert C4 (feed:C4I), which are outside the system like the
+# raffinate-2 they return as (product:RAF2). tert-Butanol is the one product and needs no
+# allocation.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of dry tert-butanol made by the direct hydration
+  of the isobutene of a C4 raffinate with water over a strongly acidic ion-exchange resin in four
+  fixed-bed reactors, with a C4 column and a tert-butanol column, at the concept stage: which raw
+  materials, utilities and wastes the plant exchanges per kg of tert-butanol, as the foreground
+  for a cradle-to-gate study with the library's C4 raffinate, and as the producer the library's
+  tert-butanol consumers link.
+functional_unit: {product: TBAP, amount: 1, unit: kg, source: "1 kg of dry tert-butanol (99.96 wt%, 0.04 wt% water) at the plant gate to heated storage, stream S12 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Direct hydration of the isobutene of a C4 raffinate (45 wt% isobutene, the inert C4 as 1-butene) with water on a strongly acidic ion-exchange resin in four fixed beds in series at 67-70, 53-56, 42-46 and 38-42 degC and 1400 kPa(a), water fed between the beds, the C4 column's crude tert-butanol and the tert-butanol column's near-azeotrope recycled as solubiliser (US 7 179 948 B2); 80 % of the isobutene converted, no by-product; C4 column at 600 kPa(a) with raffinate-2 overhead, tert-butanol column near atmospheric pressure with the dry product at its bottom; about 100 kt/a in 8000 h; no heat integration"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:IBC
+    missing: "linked to processes/butadiene-1 (lca/mappings.yaml): the isobutene of the raffinate-1 the reactors convert, by mass, per kg of raffinate-1 (that dataset allocates by mass, so every kg of its raffinate carries the same burden)"
+    source: "flowsheet stream S1, the raffinate's isobutene converted to tert-butanol, 0.757 kg/kg (D-003, D-004, D-010)"
+  - key: feed:IBU
+    free: true
+    source: "flowsheet stream S2: the raffinate's isobutene that passes the reactors, 0.189 kg/kg; it leaves in the raffinate-2 (S8) back to the supplier, outside the system by subdivision (D-010)"
+  - key: feed:C4I
+    free: true
+    source: "flowsheet stream S3: the raffinate's inert C4, 1.156 kg/kg; all of it leaves in the raffinate-2 (S8), outside the system by subdivision (D-010)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S5, the process water fed between the reactors, 0.244 kg/kg: the water of reaction (0.243 kg/kg) and what leaves with the raffinate-2 and the product (D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 and P2, the pumps, 0.0033 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-201's reboiler), 0.945 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (the reactors' coolers), Q3 and Q5 (the condensers) and Q7 (the crude recycle cooler), 0.997 kWh/kg (D-008)"
+  - key: product:TW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy): the tempered-water loop rejects its heat to the site's cooling water; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy stream Q6, the product cooler E-201 on tempered water at 303/313 K, 0.047 kWh/kg (D-008, D-009)"
+  # --- outputs outside the system
+  - key: product:RAF2
+    free: true
+    source: "flowsheet stream S8: the raffinate-2 (85.9 wt% inert C4, 14.1 wt% isobutene, about 400 ppm(wt) water and 140 ppm(wt) tert-butanol) back to the C4 supplier; outside the system as the inert C4 and passing isobutene it comes from (D-010). The tert-butanol and water in it are charged to the product through feed:IBC and feed:DMW (conservative)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of C4 and tert-butanol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The heated tert-butanol product tank's and the raffinate spheres' losses (blanketed and pressurised, ASSUMED) are not estimated (D-010)."}
+  - {id: column-vents, method: flare, reason: "C-201's condenser vent and the reactor relief go to the site flare header (ASSUMED); no continuous vent is in the balance and the flare is not estimated (D-009, D-010)."}
+cutoff:
+  - {id: resin-replacement, title: "Acidic ion-exchange resin of the reactors R-101 to R-104", unit: kg, per_year: 15000, reason: "About 30 m3 of resin in the four beds (an LHSV of 2 1/h on the train's 58 m3/h, ASSUMED inside US 7 179 948 B2's 0.4 to 3 1/h for a single pass) at about 0.5 t/m3 bulk (ASSUMED), replaced every year (ASSUMED: no open source read here gives its life): about 15 t/a, 0.15 g per kg of product, 64 ppm of the input mass (1.9 of 29 327 kg/h); its manufacture and the spent resin's disposal cut off with the amount", source: "D-010; the volume and life ASSUMED"}
+  - {id: resin-rinse-water, title: "Water for rinsing and conditioning fresh resin", unit: kg, per_year: 150000, reason: "About 5 bed volumes of water per yearly resin change (ASSUMED) on the 30 m3 of resin, about 150 t/a, 1.5 g per kg of product, 0.064 % of the input mass (18.8 of 29 327 kg/h); the rinse water and its treatment are cut off with the amount", source: "D-010, ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a C4 supplier (steam cracker with butadiene extraction), not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #155, unreviewed"

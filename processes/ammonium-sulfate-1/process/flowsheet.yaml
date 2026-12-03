@@ -1,0 +1,883 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Ammonium sulfate, crystalline fertiliser grade, 150 kt/a, by direct neutralisation (the
+# synthetic route, D-001, D-002): gaseous ammonia and 98.5 wt% sulfuric acid react in the
+# circulating liquor of a vacuum saturator-crystallizer; the heat of neutralisation evaporates
+# water, which supersaturates the liquor; the crystal slurry is centrifuged and washed, the cake
+# dried in a steam-heated fluid-bed dryer with a cooling zone and screened; the dryer exhaust is
+# cleaned in a venturi scrubber and the vacuum vent in an acid scrubber, both liquors returned to
+# the saturator (US EPA AP-42 section 8.4 and its background report, UNIDO fertilizer manual
+# chapter VIII; DESIGN.md SRC-1 to SRC-4). Where the values come from:
+# - R101 is the saturator's reaction zone as one conversion step (the acid fully neutralised,
+#   ammonia 0.1 % in excess, the recycled dust and fines dissolved, D-003, D-004); its heat is
+#   core's conversion-step duty (ADR 0059) on Q01, which the crystallizer CR101 takes as the heat
+#   that evaporates water (D-005, D-008);
+# - CR101 is core's crystallizer model: an evaporative crystallizer at 343.15 K on UNIDO's
+#   solubility of ammonium sulfate in water, its energy balance compared with Q01 by `cheme
+#   process crystallizers`; the evaporated water is the design specification `vapour`, the
+#   value from scripts/balance.py's energy balance (L-1);
+# - CF301 is core's centrifuge (solid separation with a displacement wash), DR401 core's dryer;
+#   D401 (the fluid bed's gas and solids), S201 and S401 (the scrubbers), D101, D201 and X401 are
+#   component separators;
+# - eight design specifications (ADR 0070) solved with one tear, the saturator feed S06 (ADR
+#   0060). `cheme process propagate --fill` writes every flow and composition but the feeds' fixed
+#   compositions; the duties core does not derive come from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid in a vacuum saturator-crystallizer (150 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  normal_conditions: {temperature: 273.15, pressure: 101.325, basis: ideal_gas}
+cases:
+  - id: design
+    description: "Design case: 150 kt/a of crystalline ammonium sulfate in 8000 h (D-002)"
+    default: true
+    capacity: 18.75 t/h ammonium sulfate crystals
+    provenance: assumed
+    source: "D-002: 150 kt/a ASSUMED, inside the dryer throughputs of the plants tested for AP-42 (6.6 to 26.5 t/h, converted from 7.3 to 29.2 short tons per hour); 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S06
+    initial: {flow: 82000, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.058, H2SO4: 0.165, AS: 0.24, AS_s: 0.034, H2O: 0.503}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S03, initial: 14200}
+    target: {stream: S34, quantity: annual, value: 150000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 150 kt/a of crystalline ammonium sulfate in 8000 h, ASSUMED"
+  - id: ammonia
+    vary: {stream: S01, initial: 4850}
+    target: {stream: S06, component: NH3, quantity: ratio, basis: mole, per: {stream: S06, component: H2SO4}, value: 2.002}
+    provenance: assumed
+    source: "D-003: ammonia 0.1 % in excess of the 2 mol per mol of acid at the reaction zone, ASSUMED: the excess is the slip of unabsorbed ammonia that leaves with the flash vapour (D-007); the liquor itself is held slightly acid in practice (UNIDO chapter VIII: pH 3.0 to 3.5, 1.0 to 1.5 g/l free acid), which the model does not represent (L-2)"
+  - id: vent-acid
+    vary: {node: SP101, port: vent, initial: 0.0001}
+    target: {stream: S05, component: H2SO4, quantity: ratio, basis: mole, per: {stream: S15, component: NH3}, value: 0.525}
+    provenance: assumed
+    source: "D-007: sulfuric acid to the vent scrubber at 1.05 times the 0.5 mol per mol of the ammonia in the vacuum vent, ASSUMED"
+  - id: vent-water
+    vary: {node: SP201, port: vent, initial: 0.0001}
+    target: {stream: S21, component: H2SO4, quantity: fraction, basis: mass, value: 0.10}
+    provenance: assumed
+    source: "D-007: the vent scrubber irrigated with about 10 wt% acid, the acid diluted with condensate, ASSUMED"
+  - id: scrub-water
+    vary: {node: SP201, port: scr, initial: 0.3}
+    target: {stream: S33, component: AS_s, quantity: fraction, basis: mass, value: 0.30}
+    provenance: assumed
+    source: "D-006: condensate to the dryer's venturi scrubber for a 30 wt% ammonium sulfate liquor (below the 41 wt% of a saturated solution at 298 K, UNIDO chapter VIII Table 1), ASSUMED; AP-42 8.4.3: wet scrubbers use process streams as the scrubbing liquid so that the dust is recycled"
+  - id: wash
+    vary: {stream: S24, initial: 1000}
+    target: {stream: S24, quantity: ratio, basis: mass, per: {stream: S25, component: AS_s}, value: 0.05}
+    provenance: assumed
+    source: "D-006: 0.05 kg of process water per kg of crystals as the centrifuge's displacement wash, ASSUMED; UNIDO chapter VIII: the crystals are washed with water in the centrifuge"
+  - id: vapour
+    vary: {node: SP201, port: ww, initial: 0.05}
+    target: {stream: S10, component: H2O, quantity: ratio, basis: mass, per: {stream: S34, component: AS_s}, value: 0.8364}
+    provenance: assumed
+    source: "D-005, D-008: the water the crystallizer evaporates per kg of product, from scripts/balance.py's energy balance of the saturator (the heat of reaction less the feeds' sensible heat and the heat of crystallization over the latent heat at 343.15 K), entered by hand (L-1); the surplus condensate is the variable that holds it"
+  - id: air
+    vary: {stream: S29, initial: 30000}
+    target: {stream: S29, component: N2, quantity: ratio, basis: mass, per: {stream: S34, component: AS_s}, value: 3.130}
+    provenance: assumed
+    source: "D-006: the fluid bed's air, drying air heated to 423.15 K on the dryer's steam plus cooling air for the cooling zone, from scripts/balance.py's heat balance, entered by hand (L-1)"
+
+feeds:
+  - {id: NHF, title: "Liquid ammonia (refrigerated)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACF, title: "Sulfuric acid 98.5 wt%", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PWF, title: "Process water to the centrifuge wash", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air to the fluid-bed dryer and cooler", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LEAK, title: "Air leaking into the vacuum system", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 700 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 700, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 438.1, provenance: assumed, source: "saturation at 700 kPa(a) (thermo 0.6.1, IAPWS), D-008"}
+    ports:
+      - {id: dr401, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: sat, direction: out, kind: energy}
+      - {id: cf, direction: out, kind: energy}
+      - {id: dry, direction: out, kind: energy}
+products:
+  - {id: PROD, title: "Ammonium sulfate crystals to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Surplus process condensate to the site's water treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: EXH, title: "Fluid-bed dryer exhaust after the venturi scrubber, to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Vacuum vent after the acid scrubber, to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: e201, direction: in, kind: energy}
+
+blocks:
+  - id: SAT
+    title: Neutralisation (ammonia vaporiser, reaction zone in the saturator's circulation line)
+    class: ReactingChemicals
+    ports:
+      - {id: nhf, direction: in}
+      - {id: acf, direction: in}
+      - {id: cnd, direction: in}
+      - {id: vliq, direction: in}
+      - {id: ml, direction: in}
+      - {id: sliq, direction: in}
+      - {id: fines, direction: in}
+      - {id: liq, direction: out}
+      - {id: slip, direction: out}
+      - {id: avent, direction: out}
+      - {id: hnh3, direction: in, kind: energy}
+      - {id: heat, direction: out, kind: energy}
+  - id: CRY
+    title: Crystallization (vacuum saturator-crystallizer, evaporative on the heat of neutralisation)
+    class: Crystallizing
+    ports:
+      - {id: liq, direction: in}
+      - {id: slurry, direction: out}
+      - {id: vap, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: CND
+    title: Vapour condensing and vacuum vent (surface condenser, vent scrubber, condensate distribution)
+    class: Separating
+    ports:
+      - {id: vap, direction: in}
+      - {id: slip, direction: in}
+      - {id: leak, direction: in}
+      - {id: acid, direction: in}
+      - {id: cnd, direction: out}
+      - {id: vliq, direction: out}
+      - {id: scr, direction: out}
+      - {id: ww, direction: out}
+      - {id: vent, direction: out}
+      - {id: hnh3, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: SEP
+    title: Centrifuging (pusher centrifuge with water wash)
+    class: Filtering
+    ports:
+      - {id: slurry, direction: in}
+      - {id: wash, direction: in}
+      - {id: cake, direction: out}
+      - {id: ml, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: DRY
+    title: Drying and screening (steam-heated fluid-bed dryer and cooler, venturi scrubber, screens)
+    class: Drying
+    ports:
+      - {id: cake, direction: in}
+      - {id: air, direction: in}
+      - {id: scr, direction: in}
+      - {id: prod, direction: out}
+      - {id: fines, direction: out}
+      - {id: sliq, direction: out}
+      - {id: exh, direction: out}
+      - {id: steam, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- saturator-crystallizer (D-003 to D-005)
+  - id: E101
+    block: SAT
+    title: Ammonia vaporiser and superheater E-101 (on the crystallizer vapour)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in, delegates: nhf}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: hnh3}
+  - id: SP101
+    block: SAT
+    title: Sulfuric acid to the saturator and to the vent scrubber
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in, delegates: acf}
+      - {id: sat, direction: out}
+      - {id: vent, direction: out, delegates: avent}
+  - id: M101
+    block: SAT
+    title: Saturator feed (ammonia gas, acid, condensate, mother liquor, scrubber liquors, fines)
+    class: Mixing
+    ports:
+      - {id: nh3, direction: in}
+      - {id: acid, direction: in}
+      - {id: cnd, direction: in, delegates: cnd}
+      - {id: vliq, direction: in, delegates: vliq}
+      - {id: ml, direction: in, delegates: ml}
+      - {id: sliq, direction: in, delegates: sliq}
+      - {id: fines, direction: in, delegates: fines}
+      - {id: out, direction: out}
+  - id: R101
+    block: SAT
+    title: Saturator reaction zone R-101 (ammonia and acid into the circulating liquor, 343 K)
+    class: ReactingChemicals
+    reactions: [NEU, DIS]
+    reactor: conversion
+    energy_port: heat
+    links: [{target: equipment, ref: CR-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy, delegates: heat}
+  - id: D101
+    block: SAT
+    title: Ammonia slip (unabsorbed ammonia to the flash vapour)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {NH3: 1.0}
+      provenance: assumed
+      source: "D-007: the ammonia fed in excess of the acid passes the liquor unabsorbed and leaves with the flash vapour, ASSUMED; a model device: in the plant it is the same vessel as CR-101"
+    links: [{target: equipment, ref: CR-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: slip}
+      - {id: liq, direction: out, delegates: liq}
+  - id: CR101
+    block: CRY
+    title: Vacuum saturator-crystallizer CR-101 (flash chamber 25 kPa(a), 343 K, Oslo type)
+    class: Crystallizing
+    energy_port: heat
+    links: [{target: equipment, ref: CR-101}, {target: equipment, ref: P-101}]
+    crystallizer:
+      solute: AS
+      solvent: H2O
+      crystal: AS_s
+      basis: solubility
+      temperature: 343.15
+      solubility:
+        unit: kg/kg_solvent
+        points: [[273.15, 0.706], [373.15, 1.038]]
+        provenance: given
+        source: "UNIDO chapter VIII Table 1: 70.6 g per 100 g of water at 0 degC and 103.8 at 100 degC, interpolated linearly (core) to 0.938 kg/kg at 343.15 K (48.4 wt%)"
+      evaporation: {solvent_fraction: 0.43, provenance: assumed, source: "D-005: the share of the crystallizer feed's water evaporated, which with the vapour set by the energy balance (spec vapour) fixes the mother-liquor circulation: chosen so that the slurry to the centrifuge holds about 35 wt% crystals, ASSUMED (scripts/balance.py prints it); entered by hand (L-1)"}
+      energy:
+        heat_capacity: 2.70
+        heat_of_crystallization: -48.5
+        latent_heat: 2333.1
+        provenance: given
+        source: "UNIDO chapter VIII Table 1: specific heat of the saturated solution 0.67 cal/(g K) at 20 degC and 0.63 at 100 degC (2.70 kJ/(kg K) at 70 degC, linear), heat of crystallization 11.6 kcal/kg (48.5 kJ/kg, released; printed as cal/kg, our reading); the latent heat of water at 343.15 K, 2333.1 kJ/kg (thermo 0.6.1 HEOS_FIT); the feed comes in at the crystallizer's temperature (D-005)"
+      outlets: {slurry: slurry, vapour: vap}
+    ports:
+      - {id: in, direction: in, delegates: liq}
+      - {id: slurry, direction: out, delegates: slurry}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- vapour, condensate and vent (D-007)
+  - id: M201
+    block: CND
+    title: Crystallizer vapour with the ammonia slip and the air in-leakage
+    class: Mixing
+    ports:
+      - {id: vap, direction: in, delegates: vap}
+      - {id: slip, direction: in, delegates: slip}
+      - {id: leak, direction: in, delegates: leak}
+      - {id: out, direction: out}
+  - id: E201
+    block: CND
+    title: Surface condenser E-201 (vaporises the ammonia, rest on cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: nh3, direction: out, kind: energy, delegates: hnh3}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: D201
+    block: CND
+    title: Condensate and non-condensables (condenser hotwell; vacuum pump P-201)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, NH3: 0.20, H2O: 0.00025}
+      provenance: assumed
+      source: "D-007: the air and 20 % of the ammonia slip to the vacuum pump, ASSUMED (the rest dissolves in the condensate); the water vapour that saturates the non-condensables at 313 K and 25 kPa(a), about 0.025 % of the condensate, ASSUMED round"
+    links: [{target: equipment, ref: D-201}, {target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: S201
+    block: CND
+    title: Vent scrubber S-201 (dilute sulfuric acid, packed)
+    class: Absorbing
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, NH3: 0.01}
+      provenance: assumed
+      source: "D-007: 99 % of the vent's ammonia absorbed into the acid (a packed column with acid in excess), ASSUMED; the air leaves, its water vapour condensed in the vacuum pump's ring liquid and the scrubber (ASSUMED)"
+    links: [{target: equipment, ref: S-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: vent}
+      - {id: abs, direction: out}
+  - id: M202
+    block: CND
+    title: Vent scrubber liquor (absorbed ammonia, acid and condensate)
+    class: Mixing
+    ports:
+      - {id: abs, direction: in}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: cnd, direction: in}
+      - {id: out, direction: out, delegates: vliq}
+  - id: SP201
+    block: CND
+    title: Condensate distribution (saturator, vent scrubber, dryer scrubber, surplus)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: sat, direction: out, delegates: cnd}
+      - {id: vent, direction: out}
+      - {id: scr, direction: out, delegates: scr}
+      - {id: ww, direction: out, delegates: ww}
+  # ---------------------------------------------------------------- centrifuging (D-006)
+  - id: CF301
+    block: SEP
+    title: Pusher centrifuge CF-301 (water wash)
+    class: Filtering
+    links: [{target: equipment, ref: CF-301}]
+    solid_separation:
+      solid_recovery: 0.995
+      cake_liquid: {value: 0.02, basis: mass_fraction}
+      outlets: {cake: cake, filtrate: ml}
+      provenance: assumed
+      source: "D-006: 99.5 % of the crystals to the cake, the fines through the screen to the mother liquor, ASSUMED; a cake of 2 wt% liquid, mostly wash water (1.9 wt% water), inside the 1 to 2.5 % moisture after the centrifuge of AP-42 8.4.2"
+      wash: {port: wash, efficiency: 0.8, provenance: assumed, source: "D-006: displacement wash efficiency 0.8 per unit wash ratio, ASSUMED; the wash ratio from the design specification wash"}
+    ports:
+      - {id: in, direction: in, delegates: slurry}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: ml, direction: out, delegates: ml}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- drying, scrubbing and screening (D-006)
+  - id: DR401
+    block: DRY
+    title: Fluid-bed dryer DR-401, drying zone (steam-heated air)
+    class: Drying
+    links: [{target: equipment, ref: DR-401}]
+    dryer:
+      volatiles: [H2O]
+      residual_moisture: {value: 0.001, basis: mass_fraction, provenance: assumed, source: "D-006: 0.1 wt% water in the dried crystals, ASSUMED, below the 0.2 % free water of the usual specification (UNIDO chapter VIII)"}
+      temperature: 373.15
+      energy:
+        heat_capacity: 1.48
+        latent_heat: {H2O: 2256.4}
+        efficiency: 0.55
+        inlet_temperature: 341.73
+        port: heat
+        provenance: assumed
+        source: "D-006: wet-cake heat capacity 1.48 kJ/(kg K) from the crystals' 1.419 (CRC solid, chemicals 1.5.2) and 1.9 wt% water; latent heat of water at 373.15 K, 2256.4 kJ/kg (thermo 0.6.1); 55 % of the steam's heat to the cake, the rest leaves with the exhaust air, ASSUMED; the cake at 341.15 K from the centrifuge (scripts/balance.py), the bed at 373.15 K, ASSUMED"
+      outlets: {product: prod, vapour: vap}
+    ports:
+      - {id: in, direction: in, delegates: cake}
+      - {id: prod, direction: out}
+      - {id: vap, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam}
+  - id: D401
+    block: DRY
+    title: Fluid-bed dryer DR-401, cooling zone and gas disengagement (dust to the exhaust)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, AS_s: 0.0938}
+      provenance: assumed
+      source: "D-006: all the air leaves at the top with 109 kg of dust per t of product, the uncontrolled particulate factor of a fluidized-bed dryer, US EPA AP-42 Table 8.4-1 (one caprolactam by-product plant, rating C); the share of the bed's crystals from scripts/balance.py, entered by hand (L-1)"
+    links: [{target: equipment, ref: DR-401}]
+    ports:
+      - {id: solid, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: gas, direction: out}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: S401
+    block: DRY
+    title: Venturi scrubber S-401 (dryer exhaust)
+    class: Separating
+    recovery:
+      outlets:
+        out: {N2: 1.0, O2: 1.0, H2O: 1.0, AS_s: 0.001284}
+      provenance: assumed
+      source: "D-006: 0.14 kg of dust per t of product leaves, US EPA AP-42 Table 8.4-1 (fluidized-bed dryer with wet scrubber, rating C), of the 109 kg/t entering; the dryer's vapour leaves with the air; the scrubber's own humidification of the air is not modelled (L-3)"
+    links: [{target: equipment, ref: S-401}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: vap, direction: in}
+      - {id: out, direction: out, delegates: exh}
+      - {id: dust, direction: out}
+  - id: M401
+    block: DRY
+    title: Venturi scrubber liquor (dust in condensate)
+    class: Mixing
+    ports:
+      - {id: dust, direction: in}
+      - {id: wat, direction: in, delegates: scr}
+      - {id: out, direction: out, delegates: sliq}
+  - id: X401
+    block: DRY
+    title: Product screens X-401 (fines back to the saturator)
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        fines: {AS_s: 0.05}
+      provenance: assumed
+      source: "D-006: 5 % of the crystals as undersize, redissolved in the saturator (UNIDO chapter VIII: fines screened, redissolved and returned to the crystallizer), ASSUMED"
+    links: [{target: equipment, ref: X-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: fines, direction: out, delegates: fines}
+
+streams:
+  # ---------------------------------------------------------------- saturator-crystallizer
+  - id: S01
+    title: Liquid ammonia from storage
+    from: NHF.out
+    to: E101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 240.15, provenance: assumed, source: "D-003: ammonia-1's refrigerated liquid product (240.15 K)"}
+        pressure: {value: 700, provenance: assumed, source: "D-003: pumped from storage (110 kPa(a)) to 700 kPa(a), ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: ammonia-1's product taken as pure ammonia"}
+        flow: {value: 4828.51, provenance: calculated, source: 'cheme process propagate: spec ammonia (S06 NH3 per S06 H2SO4 (mole) 2.002)', fingerprint: bc2ffc8b5cfcd242}
+  - id: S02
+    title: Ammonia gas to the saturator
+    from: E101.out
+    to: M101.nh3
+    template: mixture
+    state:
+      design:
+        temperature: {value: 320.15, provenance: assumed, source: "D-003: vaporised at about 287 K (saturation at 700 kPa(a)) and superheated to 47 degC on the condensing vapour, ASSUMED"}
+        pressure: {value: 650, provenance: assumed, source: "D-003"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S01', fingerprint: 6e099fff10268c46}
+        flow: {value: 4828.51, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S01', fingerprint: 6e099fff10268c46}
+  - id: S03
+    title: Sulfuric acid 98.5 wt% from storage
+    from: ACF.out
+    to: SP101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: sulfuric-acid-1's product (313.15 K)"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: pumped, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "D-003: sulfuric-acid-1's 98.5 wt% product"}
+        flow: {value: 14114.3, provenance: calculated, source: 'cheme process propagate: spec rate (S34 t/a 150000)', fingerprint: bc2ffc8b5cfcd242}
+  - id: S04
+    title: Sulfuric acid to the saturator
+    from: SP101.sat
+    to: M101.acid
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 400, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S03', fingerprint: 8771ebbd212ecfdc}
+        flow: {value: 14111.3, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S03 S05', fingerprint: ecebe8766fec974e}
+  - id: S05
+    title: Sulfuric acid to the vent scrubber
+    from: SP101.vent
+    to: M202.acid
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 400, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S03', fingerprint: 8771ebbd212ecfdc}
+        flow: {value: 2.964, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S03', fingerprint: 54e26d606bf31794}
+  - id: S06
+    title: Saturator feed to the reaction zone
+    from: M101.out
+    to: R101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 329.17, provenance: assumed, source: "scripts/balance.py: the saturator's inlets mixed on the liquid basis without reaction, the one temperature core's duty of R101 takes for its feed (D-008)"}
+        pressure: {value: 150, provenance: assumed, source: "D-005: the circulation line below the flash chamber, ASSUMED"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: ammonia gas, liquor and dissolving crystals"}
+        flow: {value: 77765.1, provenance: calculated, source: 'cheme process propagate: recycle M101 from S02 S04 S17 S21 S26 S33 S36 (tear, broyden)', fingerprint: a7ba8daec433fc15}
+        composition: {basis: mole_fraction, values: {NH3: 0.108384, H2SO4: 0.054138, AS: 0.0562938, AS_s: 0.00905324, H2O: 0.772131, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S02 S04 S17 S21 S26 S33 S36 (tear, broyden)', fingerprint: a7ba8daec433fc15}
+  - id: S07
+    title: Liquor from the reaction zone
+    from: R101.out
+    to: D101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-005: the crystallizer's temperature; the heat of reaction leaves as Q01 to the flash (D-008)"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: liquor with the ammonia slip"}
+        flow: {value: 77765.1, provenance: calculated, source: 'cheme process propagate: reactor R101 from S06', fingerprint: fc9d3436fb69b81e}
+        composition: {basis: mole_fraction, values: {NH3: 0.000121114, H2SO4: 0.0, AS: 0.133993, AS_s: 0.0, H2O: 0.865886, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S06', fingerprint: a796d256f401ea0b}
+  - id: S08
+    title: Ammonia slip to the flash vapour
+    from: D101.gas
+    to: M201.slip
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 25.3, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 4.81599, provenance: calculated, source: 'cheme process propagate: separator D101 from S07', fingerprint: 875c55c5cc6c3e3d}
+        composition: {basis: mole_fraction, values: {NH3: 1.0, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S07', fingerprint: 875c55c5cc6c3e3d}
+  - id: S09
+    title: Liquor to the crystallizer
+    from: D101.liq
+    to: CR101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 77760.3, provenance: calculated, source: 'cheme process propagate: separator D101 from S07', fingerprint: 875c55c5cc6c3e3d}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.134009, AS_s: 0.0, H2O: 0.865991, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S07', fingerprint: 875c55c5cc6c3e3d}
+  - id: S10
+    title: Crystallizer vapour
+    from: CR101.vap
+    to: M201.vap
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-005: leaves at the liquor's temperature, about 5 K superheated over water at 25.3 kPa(a)"}
+        pressure: {value: 25.3, provenance: assumed, source: "D-005: the pressure at which the saturated liquor boils at 343.15 K: water activity 0.811, UNIDO chapter VIII Table 1's critical relative humidity, times water's 31.2 kPa (thermo 0.6.1); inside UNIDO's flash chamber at 55 to 58 cm Hg vacuum (24 to 28 kPa(a), our reading)"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 15660.9, provenance: calculated, source: 'cheme process propagate: crystallizer CR101 from S09', fingerprint: 21e730c4f48831fe}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: crystallizer CR101 from S09', fingerprint: 21e730c4f48831fe}
+  - id: S11
+    title: Crystal slurry to the centrifuge
+    from: CR101.slurry
+    to: CF301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 200, provenance: assumed, source: "D-006: pumped, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: crystals in saturated liquor"}
+        flow: {value: 62099.4, provenance: calculated, source: 'cheme process propagate: crystallizer CR101 from S09', fingerprint: 21e730c4f48831fe}
+        composition: {basis: mole_fraction, values: {AS: 0.100618, H2O: 0.786482, AS_s: 0.1129}, provenance: calculated, source: 'cheme process propagate: crystallizer CR101 from S09', fingerprint: 21e730c4f48831fe}
+  # ---------------------------------------------------------------- vapour, condensate and vent
+  - id: S12
+    title: Air leaking into the vacuum system
+    from: LEAK.out
+    to: M201.leak
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-007: dry air as nitrogen and oxygen"}
+        flow: {value: 20.0, provenance: assumed, source: "D-007: 20 kg/h of air leaking into the flash chamber, condenser and vacuum lines, ASSUMED"}
+  - id: S13
+    title: Vapour to the surface condenser
+    from: M201.out
+    to: E201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.0, provenance: assumed, source: "D-007: the vapour with the slip and the in-leakage, about the vapour's temperature"}
+        pressure: {value: 25.3, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 15685.7, provenance: calculated, source: 'cheme process propagate: mixer M201 from S08 S10 S12', fingerprint: 94d508f87277e07c}
+        composition: {basis: mole_fraction, values: {NH3: 0.000324919, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.998879, N2: 0.000629275, O2: 0.000167276}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S08 S10 S12', fingerprint: 5d22064cb928d324}
+  - id: S14
+    title: Condensate and non-condensables from the condenser
+    from: E201.out
+    to: D201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and subcooled to 313.15 K on cooling water at 298 to 308 K, ASSUMED"}
+        pressure: {value: 24.0, provenance: assumed, source: "D-007"}
+        phase: {value: two-phase, provenance: assumed, source: "D-007"}
+        flow: {value: 15685.7, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S13', fingerprint: 621e576e2054bebb}
+        composition: {basis: mole_fraction, values: {NH3: 0.000324919, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.998879, N2: 0.000629275, O2: 0.000167276}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S13', fingerprint: 621e576e2054bebb}
+  - id: S15
+    title: Non-condensables to the vent scrubber
+    from: D201.gas
+    to: S201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 105, provenance: assumed, source: "D-007: from the vacuum pump, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 24.8784, provenance: calculated, source: 'cheme process propagate: separator D201 from S14', fingerprint: 8e82b0f24c41976d}
+        composition: {basis: mole_fraction, values: {NH3: 0.0584779, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.224719, N2: 0.566274, O2: 0.150529}, provenance: calculated, source: 'cheme process propagate: separator D201 from S14', fingerprint: 8e82b0f24c41976d}
+  - id: S16
+    title: Process condensate
+    from: D201.liq
+    to: SP201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped from the hotwell, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 15660.8, provenance: calculated, source: 'cheme process propagate: separator D201 from S14', fingerprint: 8e82b0f24c41976d}
+        composition: {basis: mole_fraction, values: {NH3: 0.000260224, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.99974, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S14', fingerprint: 8e82b0f24c41976d}
+  - id: S17
+    title: Condensate back to the saturator
+    from: SP201.sat
+    to: M101.cnd
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 10025.6, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16 S18 S19 S20', fingerprint: ab643ff8ff958776}
+        composition: {basis: mole_fraction, values: {NH3: 0.000260224, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.99974, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 18b825f8d43b9902}
+  - id: S18
+    title: Condensate to the vent scrubber
+    from: SP201.vent
+    to: M202.cnd
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 21.3602, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 82ea077b75e4bf35}
+        composition: {basis: mole_fraction, values: {NH3: 0.000260224, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.99974, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 18b825f8d43b9902}
+  - id: S19
+    title: Condensate to the dryer scrubber
+    from: SP201.scr
+    to: M401.wat
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 4754.18, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 82ea077b75e4bf35}
+        composition: {basis: mole_fraction, values: {NH3: 0.000260224, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.99974, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 18b825f8d43b9902}
+  - id: S20
+    title: Surplus condensate to the site's water treatment
+    from: SP201.ww
+    to: WW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 859.707, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 82ea077b75e4bf35}
+        composition: {basis: mole_fraction, values: {NH3: 0.000260224, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.99974, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S16', fingerprint: 18b825f8d43b9902}
+  - id: S21
+    title: Vent scrubber liquor to the saturator
+    from: M202.out
+    to: M101.vliq
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: the acid, the condensate and the absorbed ammonia mixed (D-007)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 29.193, provenance: calculated, source: 'cheme process propagate: mixer M202 from S05 S18 S23', fingerprint: f85c66dc70c535bd}
+        composition: {basis: mole_fraction, values: {NH3: 0.0377522, H2SO4: 0.0199613, AS: 0.0, AS_s: 0.0, H2O: 0.942287, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S05 S18 S23', fingerprint: 043dcffb44b4f4a7}
+  - id: S22
+    title: Cleaned vacuum vent to atmosphere
+    from: S201.gas
+    to: VENT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 20.0096, provenance: calculated, source: 'cheme process propagate: separator S201 from S15', fingerprint: cc7487012f17a63a}
+        composition: {basis: mole_fraction, values: {NH3: 0.00081515, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.0, N2: 0.789356, O2: 0.209829}, provenance: calculated, source: 'cheme process propagate: separator S201 from S15', fingerprint: cc7487012f17a63a}
+  - id: S23
+    title: Ammonia absorbed in the vent scrubber
+    from: S201.abs
+    to: M202.abs
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: taken up by the liquor"}
+        flow: {value: 4.86879, provenance: calculated, source: 'cheme process propagate: separator S201 from S15', fingerprint: cc7487012f17a63a}
+        composition: {basis: mole_fraction, values: {NH3: 0.20485, H2SO4: 0.0, AS: 0.0, AS_s: 0.0, H2O: 0.79515, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S201 from S15', fingerprint: cc7487012f17a63a}
+  # ---------------------------------------------------------------- centrifuging
+  - id: S24
+    title: Process water to the centrifuge wash
+    from: PWF.out
+    to: CF301.wash
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised process water"}
+        flow: {value: 1087.48, provenance: calculated, source: 'cheme process propagate: spec wash (S24 per S25 AS_s (mass) 0.05)', fingerprint: bc2ffc8b5cfcd242}
+  - id: S25
+    title: Washed cake to the dryer
+    from: CF301.cake
+    to: DR401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 341.73, provenance: assumed, source: "scripts/balance.py: the slurry and the wash water mixed, D-006"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 22193.4, provenance: calculated, source: 'cheme process propagate: solid-separation CF301 from S11 S24', fingerprint: 527c9e71d560b4e0}
+        composition: {basis: mole_fraction, values: {AS_s: 0.870716, NH3: 0.0, H2SO4: 0.0, AS: 0.000166779, H2O: 0.129117, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation CF301 from S11 S24', fingerprint: 527c9e71d560b4e0}
+  - id: S26
+    title: Mother liquor and washings back to the saturator
+    from: CF301.ml
+    to: M101.ml
+    template: mixture
+    state:
+      design:
+        temperature: {value: 341.73, provenance: assumed, source: "scripts/balance.py: the slurry and the wash water mixed, D-006"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 40993.5, provenance: calculated, source: 'cheme process propagate: solid-separation CF301 from S11 S24', fingerprint: 527c9e71d560b4e0}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.110281, AS_s: 0.000618844, H2O: 0.8891, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation CF301 from S11 S24', fingerprint: 527c9e71d560b4e0}
+  # ---------------------------------------------------------------- drying, scrubbing and screening
+  - id: S27
+    title: Dried crystals to the cooling zone
+    from: DR401.prod
+    to: D401.solid
+    template: mixture
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 21775.5, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S25', fingerprint: 78d185e6be7f13fe}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.00019011, AS_s: 0.992521, H2O: 0.00728882, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S25', fingerprint: 78d185e6be7f13fe}
+  - id: S28
+    title: Dryer vapour
+    from: DR401.vap
+    to: S401.vap
+    template: mixture
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 417.925, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S25', fingerprint: 78d185e6be7f13fe}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S25', fingerprint: 78d185e6be7f13fe}
+  - id: S29
+    title: Fluid-bed air (drying and cooling)
+    from: AIR.out
+    to: D401.air
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: design ambient; the drying share heated to 423.15 K in the dryer's steam air heater (Q04)"}
+        pressure: {value: 104, provenance: assumed, source: "D-006: from the fan, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-006: dry air as nitrogen and oxygen"}
+        flow: {value: 76401.9, provenance: calculated, source: 'cheme process propagate: spec air (S29 N2 per S34 AS_s (mass) 3.13)', fingerprint: bc2ffc8b5cfcd242}
+  - id: S30
+    title: Dryer exhaust with dust to the venturi scrubber
+    from: D401.gas
+    to: S401.gas
+    template: mixture
+    state:
+      design:
+        temperature: {value: 340.22, provenance: assumed, source: "scripts/balance.py: the fluid bed's air heat balance (what the drying air keeps after the cake, and the cooling zone's heat), D-006"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 78442.0, provenance: calculated, source: 'cheme process propagate: separator D401 from S27 S29', fingerprint: a3c120356be595fb}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.0, AS_s: 0.00579612, H2O: 0.0, N2: 0.785421, O2: 0.208783}, provenance: calculated, source: 'cheme process propagate: separator D401 from S27 S29', fingerprint: a3c120356be595fb}
+  - id: S31
+    title: Cooled crystals to the screens
+    from: D401.out
+    to: X401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-006: cooled to 45 degC in the cooling zone with ambient air, ASSUMED"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 19735.4, provenance: calculated, source: 'cheme process propagate: separator D401 from S27 S29', fingerprint: a3c120356be595fb}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.000209626, AS_s: 0.991753, H2O: 0.00803706, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S27 S29', fingerprint: a3c120356be595fb}
+  - id: S32
+    title: Cleaned dryer exhaust to atmosphere
+    from: S401.out
+    to: EXH.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 340.92, provenance: assumed, source: "scripts/balance.py: the exhaust and the dryer vapour mixed; the scrubber's humidification is not modelled (L-3)"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 76822.4, provenance: calculated, source: 'cheme process propagate: separator S401 from S28 S30', fingerprint: 9010ba82aff907d1}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.0, AS_s: 7.42054e-06, H2O: 0.00868392, N2: 0.783134, O2: 0.208175}, provenance: calculated, source: 'cheme process propagate: separator S401 from S28 S30', fingerprint: 9010ba82aff907d1}
+  - id: S33
+    title: Venturi scrubber liquor to the saturator
+    from: M401.out
+    to: M101.sliq
+    template: mixture
+    state:
+      design:
+        temperature: {value: 316.58, provenance: assumed, source: "scripts/balance.py: the condensate and the dust mixed (D-006)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: the dust taken up in condensate (counted as crystals until the saturator, D-004)"}
+        flow: {value: 6791.67, provenance: calculated, source: 'cheme process propagate: mixer M401 from S19 S35', fingerprint: e734c651276d300b}
+        composition: {basis: mole_fraction, values: {NH3: 0.000245859, H2SO4: 0.0, AS: 0.0, AS_s: 0.0552017, H2O: 0.944552, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S19 S35', fingerprint: 040786b451272d8d}
+  - id: S35
+    title: Dust caught in the venturi scrubber
+    from: S401.dust
+    to: M401.dust
+    template: mixture
+    state:
+      design:
+        temperature: {value: 340.22, provenance: assumed, source: "scripts/balance.py: at the exhaust's temperature (D-006)"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 2037.49, provenance: calculated, source: 'cheme process propagate: separator S401 from S28 S30', fingerprint: 9010ba82aff907d1}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.0, AS_s: 1.0, H2O: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S401 from S28 S30', fingerprint: 9010ba82aff907d1}
+  - id: S34
+    title: Ammonium sulfate crystals to storage
+    from: X401.prod
+    to: PROD.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 18749.9, provenance: calculated, source: 'cheme process propagate: separator X401 from S31', fingerprint: 1243f773791eb4e0}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.000220563, AS_s: 0.991323, H2O: 0.0084564, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X401 from S31', fingerprint: 1243f773791eb4e0}
+  - id: S36
+    title: Screen fines back to the saturator
+    from: X401.fines
+    to: M101.fines
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        flow: {value: 985.473, provenance: calculated, source: 'cheme process propagate: separator X401 from S31', fingerprint: 1243f773791eb4e0}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, H2SO4: 0.0, AS: 0.0, AS_s: 1.0, H2O: 0.0, N2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X401 from S31', fingerprint: 1243f773791eb4e0}
+  # energy streams: Q01 is core's conversion-step duty of R101 (the saturator's heat to the
+  # flash); Q04 is compared with core's dryer model; the rest from scripts/balance.py (D-008)
+  - {id: Q01, title: "Heat of neutralisation to the flash (the circulating liquor's superheat)", kind: energy, from: R101.heat, to: CR101.heat, state: {design: {duty: {value: 9854.32, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S06 S07', fingerprint: 5005499852c9d9fe}}}}
+  - {id: Q02, title: "E-201 condensing vapour to the ammonia vaporiser E-101", kind: energy, from: E201.nh3, to: E101.q, state: {design: {duty: {value: 2003.9, provenance: assumed, source: "scripts/balance.py: S01 vaporised and superheated to S02"}}}}
+  - {id: Q03, title: "E-201 surface condenser to cooling water", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 8692.6, provenance: assumed, source: "scripts/balance.py: S13 condensed to S14, less Q02"}}}}
+  - {id: Q04, title: "LP steam to the fluid-bed dryer's air heater", kind: energy, from: LPS.dr401, to: DR401.heat, state: {design: {duty: {value: 997.5, provenance: assumed, source: "cheme process crystallizers (DR401, core's dryer model): the cake heated from 341.76 to 373.15 K and its water evaporated over the dryer's efficiency of 0.55 (D-006)"}}}}
+  - {id: P1, title: "Saturator circulation pump, feed, mother-liquor and condensate pumps, vacuum pump", kind: energy, from: POWER.sat, to: CR101.pw, state: {design: {duty: {value: 101.6, provenance: assumed, source: "scripts/balance.py: the circulation line's liquor (Q01 at a 3 K rise) against 50 kPa, the feed, slurry, mother-liquor, condensate and scrubber-liquor pumps, the vacuum pump"}}}}
+  - {id: P2, title: "Pusher centrifuge", kind: energy, from: POWER.cf, to: CF301.pw, state: {design: {duty: {value: 66.6, provenance: assumed, source: "scripts/balance.py: 3 kWh per t of cake, ASSUMED"}}}}
+  - {id: P3, title: "Fluid-bed and scrubber fans, screens and conveyors", kind: energy, from: POWER.dry, to: D401.pw, state: {design: {duty: {value: 355.6, provenance: assumed, source: "scripts/balance.py: the exhaust's volume against 11 kPa (bed and distributor, venturi scrubber, ducts) over the fan efficiency, and 1.5 kWh per t of product for screens and conveyors, ASSUMED"}}}}

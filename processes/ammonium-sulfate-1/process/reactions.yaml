@@ -1,0 +1,45 @@
+# Reactions of ammonium-sulfate-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: a conversion specification, not kinetics. Gaseous ammonia and strong sulfuric acid
+# react fast and completely in the saturator's circulating liquor (UNIDO fertilizer manual chapter
+# VIII, Production Details; US EPA AP-42 section 8.4.2: anhydrous ammonia and sulfuric acid
+# combined in a reactor). Two reactions in the saturator's reaction zone R101:
+# - NEU: the acid is the key and is converted completely; the ammonia is fed 0.1 % in excess of
+#   the stoichiometric 2 mol per mol (D-003); the excess is the ammonia slip that leaves with the
+#   flash vapour (D-005, D-007);
+# - DIS: the dust the dryer scrubber returns and the screen fines are dissolved in the liquor and
+#   crystallise again (D-006).
+#
+# Heats of reaction, negative = exothermic, kJ/kmol of extent, at 298.15 K:
+# - to crystalline ammonium sulfate: 2 NH3(g) + H2SO4(l) -> (NH4)2SO4(s), from CRC's formation
+#   enthalpies as chemicals 1.5.2 gives them (NH3 gas -45.9, H2SO4 liquid -814.0, (NH4)2SO4 solid
+#   -1180.9 kJ/mol): -275.1 kJ/mol. Cross-checks: the NBS tables (Wagman et al. 1982, as the Tier 0
+#   entry read them) give -274.6, UNIDO chapter VIII -67 710 cal/mol (-283.3 kJ/mol), 3 % more;
+# - the salt is formed dissolved in the saturated liquor and crystallises in the crystallizer, whose
+#   energy balance takes the heat of crystallization (UNIDO chapter VIII Table 1: 11.6 per kg in a
+#   42 % solution, printed as cal/kg and read as kcal/kg, 48.5 kJ/kg = 6.41 kJ/mol; DESIGN.md D-004).
+#   NEU is therefore written to dissolved AS with -275.1 + 6.41 = -268.7 kJ/mol, and DIS, the
+#   reverse of crystallization, with +6.41 kJ/mol. NBS's heat of solution at infinite dilution
+#   (+6.57 kJ/mol) is the same size.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NEU
+    title: Neutralisation of sulfuric acid with gaseous ammonia to ammonium sulfate (dissolved in the saturated liquor)
+    equation: 2 NH3 + H2SO4 -> (NH4)2SO4
+    stoichiometry: {NH3: -2, H2SO4: -1, AS: 1}
+    phase: liquid
+    conversion: {key: H2SO4, value: 1.0, provenance: given, source: "UNIDO chapter VIII (Production Details: ammonia and acid react in the slurry recycle line) and AP-42 8.4.2: the acid fully neutralised in the saturator, ammonia in a 0.1 % excess (D-003, D-004)"}
+    heat_of_reaction: {value: -268700, temperature: 298.15, provenance: calculated, source: "CRC formation enthalpies via chemicals 1.5.2 (NH3 gas -45.9, H2SO4 liquid -814.0, (NH4)2SO4 solid -1180.9 kJ/mol): -275.1 kJ/mol to the solid, plus the heat of solution into the saturated liquor, +6.41 kJ/mol (UNIDO chapter VIII Table 1 heat of crystallization 48.5 kJ/kg, our reading of its unit), D-004"}
+    sources:
+      - "UNIDO fertilizer manual chapter VIII, Ammonium Salts, Nitric Acid, and Nitrates (UNIDO Open Archive document 19836)"
+      - "US EPA (1993, reformatted 1995) AP-42 section 8.4, Ammonium Sulfate"
+      - "chemicals 1.5.2 (CRC formation enthalpies)"
+  - id: DIS
+    title: Dissolution of recycled ammonium sulfate dust and fines in the saturator liquor
+    equation: (NH4)2SO4(s) -> (NH4)2SO4(aq)
+    stoichiometry: {AS_s: -1, AS: 1}
+    phase: liquid
+    conversion: {key: AS_s, value: 1.0, provenance: assumed, source: "D-006: the dryer scrubber's dust and the screen fines are redissolved in the unsaturated feed liquor before the crystallizer (UNIDO chapter VIII: fines redissolved and returned to the crystallizer; AP-42 8.4.3: the scrubber liquor recycled), ASSUMED complete"}
+    heat_of_reaction: {value: 6410, temperature: 298.15, provenance: given, source: "UNIDO chapter VIII Table 1: heat of crystallization 11.6 kcal/kg in a 42 % solution (printed as cal/kg; our reading), reversed: +48.5 kJ/kg = +6.41 kJ/mol"}
+    sources:
+      - "UNIDO fertilizer manual chapter VIII, Table 1"

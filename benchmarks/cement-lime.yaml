@@ -1,24 +1,27 @@
 # Benchmarks of cement clinker and lime. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
-# cement-clinker-1, independence: the thermal energy, process CO2 and raw meal references are from the CSI/ECRA
-# papers, which the dataset uses for its electricity only. The gross CO2 reference is the CLM BREF,
-# whose fuel energy the dataset takes, so it is not independent of the fuel CO2. No electricity KPI
-# has an independent reference.
+# cement-clinker-1 (Tier 2, flowsheet), independence: the fuel energy is the kiln system's own energy
+# balance (scripts/balance.py) with the exit temperatures, air volumes and coal of the CEMCAP D3.2
+# reference kiln, so the CEMCAP references (fuel energy, gross CO2, raw meal factor) are its basis
+# plant, a consistency check and not independent. The CSI/ECRA ranges and single values and the CLM
+# BREF ranges are independent of the balance (the dataset takes only its electricity from CSI/ECRA).
+# No electricity KPI has an independent reference.
 #
-# lime-1:
-# What is and is not an independent check of lime-1 (only the process CO2 is independent, and the
-# dataset lies outside it, explained):
-# - Total CO2 (CLM BREF Table 2.25) is computed by the source from its own process factor and the
-#   combustion CO2 of the kiln types; the dataset's combustion CO2 comes from the heat range of the
-#   same document (Table 2.23), so the two agree partly by construction. The fuel is natural gas in
-#   the dataset, while the source's PFRK range spans all fuels.
+# lime-1 (Tier 2 since #618: flowsheet solved by core, fuel from core's kiln energy balance):
+# What is and is not an independent check of lime-1:
+# - Fuel heat (CLM BREF Table 2.23) is now a check: the dataset's fuel is calculated by the kiln's
+#   energy balance (process/furnaces.yaml), not taken from the range; the range itself is the
+#   EU-27 spread of PFRKs on all fuels.
+# - Total CO2 (CLM BREF Table 2.25) is the source's process factor per t of CaO plus the combustion
+#   CO2 of the kiln types; the dataset's product is commercial quicklime (93.6 wt% CaO), so it lies
+#   below the range per t of product and inside it per t of CaO (see the out_of_range_reason).
 # - Process CO2 (IPCC 2006) is independent of the BREF numbers but rests on the same
-#   stoichiometry; it differs from the dataset by the CaO content of the product and the
-#   by-product lime (see the out_of_range_reason).
-# - Limestone and electricity share their source with the dataset (transcription and stoichiometry).
-# A fuel heat KPI (the source's 3.2 to 4.2 GJ/t, Table 2.23) is not bound: the fuel is in kg, and an
-# expression cannot turn kg into GJ (docs/benchmarks.md). By hand it is 3.7 GJ/t, the midpoint.
+#   stoichiometry; it differs from the dataset by the CaO content, the by-product lime and the
+#   stone's MgCO3 (see the out_of_range_reason).
+# - Limestone is now from a sourced stone composition and the calcination degree, not stoichiometry
+#   on pure CaCO3; the BREF range spans all kilns and products. Electricity shares its source with
+#   the dataset (the kiln's 30 kWh/t is the range's midpoint, plus an ASSUMED 3 kWh/t for crushing).
 schema: cheme-as-code/benchmarks/v1
 family: cement-lime
 
@@ -41,7 +44,7 @@ kpis:
       - id: bref-clm-table-1-18
         range: [3000, 4000]
         basis: unallocated
-        note: Not independent of the dataset, whose fuel energy is the midpoint of this range. The source writes the upper end as "<4 000".
+        note: The source writes the upper end as "<4 000"; it names start-ups, shutdowns and raw material properties as the reasons for the spread of annual averages (section 1.3.3.1).
         conditions: {technology: "dry process, multistage (three to six) cyclone preheaters and precalcining kilns", region: EU}
         source: &bref-clm
           citation: "Schorcht, F. et al. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN, doi:10.2788/12850"
@@ -49,6 +52,17 @@ kpis:
           locator: Section 1.3.3.1, Table 1.18, p. 47
           kind: bref
           accessed: "2026-11-05"
+      - id: cemcap-d32-reference-kiln-fuel
+        range: [3026, 3026]
+        basis: unallocated
+        note: "The reference kiln's fuel energy input, 65,160 kJ/s to the calciner (Table 3.5) plus 39,895 kJ/s to the main burner (Table 3.7), for 125,000 kg/h of clinker (Table 3.8): our arithmetic, zero-width and not widened. Its coal flows (8,700 and 5,290 kg/h) at the LHV of Table 3.3 (27,150 kJ/kg) give 3,039 MJ/t. Not independent: cement-clinker-1 takes this kiln's temperatures, air volumes and coal."
+        conditions: {technology: "dry kiln, five cyclone stages, in-line calciner with tertiary air, grate cooler, 3000 t/d, 100 % coal, VDZ process model (BAT case)"}
+        source: &cemcap
+          citation: "Anantharaman, R. et al. (2018) CEMCAP framework for comparative techno-economic analysis of CO2 capture from cement plants, D3.2, revision 2. SINTEF Energy Research, Zenodo, doi:10.5281/zenodo.1257112 (CC BY-SA 4.0)"
+          url: https://zenodo.org/records/1257112
+          locator: Tables 3.5, 3.7 and 3.8, pp. 10, 14, 15
+          kind: other
+          accessed: "2026-12-03"
   clinker-process-co2:
     title: Calcination CO2 per t of clinker
     unit: kg/t
@@ -68,7 +82,7 @@ kpis:
       - id: bref-clm-co2
         range: [900, 1000]
         basis: unallocated
-        note: The source relates the range to about 3500 to 5000 MJ/t of fuel and says it depends on the fuel type. It shares the BREF with the dataset's fuel energy.
+        note: The source relates the range to about 3500 to 5000 MJ/t of fuel and says it depends on the fuel type.
         conditions: {technology: grey clinker, region: EU}
         source:
           <<: *bref-clm
@@ -81,6 +95,14 @@ kpis:
         source:
           <<: *csi-ecra
           locator: Annex II, p. 168
+      - id: cemcap-d32-reference-kiln-co2
+        range: [850, 850]
+        basis: unallocated
+        note: "One value, the reference kiln's specific CO2 emissions (100 % coal), zero-width and not widened. Not independent: cement-clinker-1 is built on this kiln."
+        conditions: {technology: "dry kiln, five cyclone stages, in-line calciner, 3000 t/d, 100 % coal"}
+        source:
+          <<: *cemcap
+          locator: Table 3.1, p. 5
   clinker-raw-meal:
     title: Raw meal (dry) per t of clinker
     unit: t/t
@@ -101,6 +123,14 @@ kpis:
         source:
           <<: *bref-clm
           locator: Section 1.3.2, Table 1.15, p. 45
+      - id: cemcap-d32-raw-meal
+        range: [1.6, 1.6]
+        basis: unallocated
+        note: "One value, the reference kiln's raw meal/clinker factor, zero-width and not widened; the source does not say whether it counts the meal's 1 wt% moisture. Not independent: cement-clinker-1's raw meal is this kiln's."
+        conditions: {technology: "dry kiln, five cyclone stages, in-line calciner, 3000 t/d"}
+        source:
+          <<: *cemcap
+          locator: Section 3.1 and Table 3.1, p. 5
   clinker-electricity:
     title: Electricity of raw meal preparation and the kiln line per t of clinker
     unit: kWh/t
@@ -146,7 +176,7 @@ kpis:
       - id: bref-clm-lime-limestone
         range: [1.4, 2.2]
         basis: unallocated
-        note: All kiln types and products; the source names product type, stone purity, degree of calcination and dust losses as the reasons for the spread. Not independent of the dataset, whose limestone is stoichiometric.
+        note: All kiln types and products; the source names product type, stone purity, degree of calcination and dust losses as the reasons for the spread. Not fully independent of the dataset, as the dataset's limestone follows from a stone analysis of the same source (Table 6.29) and an ASSUMED calcination degree.
         conditions: {technology: all lime kilns, product: saleable quicklime, region: EU}
         source:
           citation: "Schorcht, F. et al. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN, doi:10.2788/12850"
@@ -169,38 +199,83 @@ kpis:
           locator: Section 2.3.2.1, Table 2.23, p. 223
           kind: bref
           accessed: "2026-11-05"
+  lime-fuel-energy:
+    title: Kiln fuel heat (net calorific value) per t of quicklime
+    unit: MJ/t
+    references:
+      - id: bref-clm-lime-heat-pfrk
+        range: [3200, 4200]
+        basis: unallocated
+        note: The typical heat use of parallel flow regenerative kilns in the EU-27 for lime and dolime, all fuels; the source names grain size, stone moisture, fuel, residual CO2 and hard burning as what moves it (section 2.3.2.1).
+        conditions: {technology: parallel flow regenerative kiln, product: lime and dolime, region: EU}
+        source:
+          citation: "Schorcht, F. et al. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN, doi:10.2788/12850"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf
+          locator: Section 2.3.2.1, Table 2.23, p. 223
+          kind: bref
+          accessed: "2026-12-03"
 
 datasets:
   - process: cement-clinker-1
-    dataset: cement-clinker-dry-kiln-precalciner
-    conditions: {technology: "dry kiln, cyclone preheater and precalciner", fuel: 100 % petroleum coke (ASSUMED), basis: conceptual inventory}
+    dataset: grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d
+    conditions: {technology: "dry kiln, five cyclone stages, in-line calciner with tertiary air, grate cooler, 3000 t/d, 100 % coal, SNCR", basis: "concept balance solved by core with the kiln system's energy balance (cement-clinker-1 DESIGN.md D-004 to D-008)"}
+    constants:
+      coal-lhv:
+        value: 27.15
+        unit: MJ/kg
+        provenance: sourced
+        source: "CEMCAP D3.2 Table 3.3: coal, calorific value (LHV) 27,150 kJ/kg, the fuel of feed:COAL"
+      raw-dry:
+        value: 0.94
+        unit: kg/kg
+        provenance: assumed
+        source: "cement-clinker-1 D-003: the raw materials are counted as quarried with 6 wt% moisture (CEMCAP D3.2 section 3.2.1); 0.94 of their mass is dry"
     kpis:
-      clinker-fuel-energy: {expression: feed:petroleum-coke / product:clinker, per: product:clinker, reference: csi-ecra-2017-five-stage}
+      clinker-fuel-energy: {expression: feed:COAL * const:coal-lhv / product:CLK, per: product:CLK, reference: csi-ecra-2017-five-stage}
       clinker-process-co2:
-        expression: emission:CO2 / product:clinker
-        per: product:clinker
+        expression: emission:CO2 / product:CLK
+        per: product:CLK
         reference: csi-ecra-2017-reference-plant-process-co2
-        out_of_range_reason: "The dataset uses the IPCC default clinker (65 % CaO, all from CaCO3, CKD factor 1.02), which gives 520 kg/t, and supplies its 2 % MgO as an oxide in the clay, not as a carbonate (dataset system_boundary.excluded); MgO from MgCO3 would add about 22 kg/t (543 kg/t). The reference is a reported world average whose CaO and MgO contents and CKD the source does not state. IPCC gives 0.53 t/t for 67 % CaO before the CKD correction, about 0.54 with it (Vol. 3, p. 2.12)."
+        out_of_range_reason: "530 kg/t, 1.1 % below the world-average reference plant's 536: the CEMCAP raw meal's CaO and MgO from carbonates with no cement kiln dust leaving (all dust returned, D-006); the clinker holds 66.2 % CaO, of which 0.3 % comes from the coal ash. The reference's CaO content and dust losses are not stated (cement-clinker-1 DESIGN.md D-004)."
       clinker-gross-co2:
-        expression: (emission:CO2 + emission:CO2-fuel) / product:clinker
-        per: product:clinker
+        expression: (emission:CO2 + emission:CO2F) / product:CLK
+        per: product:CLK
         reference: bref-clm-co2
-        out_of_range_reason: "The dataset's fuel energy (3500 MJ/t) is at the lower end of the 3500 to 5000 MJ/t the BREF relates its range to, and its calcination CO2 is the IPCC default; at 3500 MJ/t of petroleum coke the fuel adds 341 kg/t. The world-average reference plant of CSI/ECRA (842 kg/t, with some biomass) lies below the dataset's 862 kg/t."
+        out_of_range_reason: "823 kg/t (calcination 530, coal 290, the raw meal's organic carbon 2.3): below the BREF's 900 to 1000, which it relates to about 3500 to 5000 MJ/t of fuel; this kiln burns 3119 MJ/t of coal at 93.1 kg CO2/GJ. It is 3.2 % below the CEMCAP reference kiln's 850 kg/t and 2.3 % below the CSI/ECRA world-average plant's 842 (cement-clinker-1 DESIGN.md D-008, D-010)."
       clinker-raw-meal:
-        expression: (feed:limestone + feed:clay) / product:clinker
-        per: product:clinker
+        expression: (feed:LST + feed:CLY + feed:SND + feed:IRO) * const:raw-dry / product:CLK
+        per: product:CLK
         reference: csi-ecra-2017-raw-meal
-        out_of_range_reason: "The model raw meal holds only the clinker's oxides and the CaCO3 they need (1.54 t/t). Its MgO comes as an oxide in the clay, not as MgCO3, which leaves out about 22 kg/t of CO2 bound in the meal (1.56 t/t with it); the combined water of clay minerals, organic carbon, sulfur and other volatiles are not modelled either (dataset system_boundary.excluded)."
-      clinker-electricity: {expression: feed:electricity / product:clinker, per: product:clinker}
+        out_of_range_reason: "1.51 t/t of dry raw materials, 2.5 % below the reference plant's 1.55: the clay's combined water is not carried (L-2), no kiln dust leaves the kiln (D-006), and the coal ash (18 kg/t) replaces raw meal in the clinker. The CEMCAP reference kiln's 1.6, recorded beside it, may count the meal's moisture and the dust (cement-clinker-1 DESIGN.md D-003)."
+      clinker-electricity: {expression: feed:POWER / product:CLK, per: product:CLK}
   - process: lime-1
-    dataset: quicklime-pfrk-natural-gas
-    conditions: {technology: natural-gas-fired PFRK, product: quicklime counted as pure CaO, basis: conceptual inventory}
+    dataset: quicklime-by-calcination-of-limestone-in-a-natural-gas-fired-parallel-flow-regenerative-kiln-500-t-d
+    conditions: {technology: "natural-gas-fired PFRK, 500 t/d, 98 % calcination", product: "screened quicklime, 93.6 wt% CaO, 1.5 wt% residual CO2", basis: "concept balance solved by core, fuel from core's kiln energy balance (lime-1 DESIGN.md D-004 to D-010)"}
+    constants:
+      ng-lhv:
+        value: 50.025
+        unit: MJ/kg
+        provenance: calculated
+        source: "the LHV of methane as core's furnace model calculates it from the NASA Glenn data (lime-1 scripts/balance.py and process/furnaces.yaml, D-007); the dataset's natural gas is methane"
     kpis:
-      lime-total-co2: {expression: (emission:CO2-calcination + emission:CO2-combustion) / product:quicklime, per: product:quicklime, reference: bref-clm-lime-co2-pfrk}
+      lime-fuel-energy:
+        expression: feed:FUEL * const:ng-lhv / product:quicklime
+        per: product:quicklime
+        reference: bref-clm-lime-heat-pfrk
+      lime-total-co2:
+        expression: (emission:CO2P + emission:CO2F) / product:quicklime
+        per: product:quicklime
+        reference: bref-clm-lime-co2-pfrk
+        out_of_range_reason: "0.973 t/t, 0.014 below the range: the source's 0.785 t/t process CO2 is per t of CaO (Table 2.25, footnote 2), while the dataset's product is commercial quicklime with 93.6 wt% CaO; per t of the CaO in the product the total is 1.040 t/t, inside the range. The fuel CO2, 0.198 t/t of product (0.192 per t of the kiln's lime), is just below the source's 0.202-0.425, which spans all fuels; this kiln burns natural gas only."
       lime-process-co2:
-        expression: emission:CO2-calcination / product:quicklime
+        expression: emission:CO2P / product:quicklime
         per: product:quicklime
         reference: ipcc-2006-high-calcium-lime-ef
-        out_of_range_reason: "0.809 t/t: the dataset counts its product as pure CaO (0.785 t/t, the stoichiometric ratio of the same IPCC table, where the default assumes 95 % CaO) and also calcines the 3 % by-product lime (CLM BREF section 2.3.4), which the IPCC Tier 1 factor leaves out. The KPI is unallocated: under the dataset's mass allocation the quicklime carries 0.785 t/t."
-      lime-specific-limestone: {expression: feed:limestone / product:quicklime, per: product:quicklime, reference: bref-clm-lime-limestone}
-      lime-kiln-electricity: {expression: feed:electricity / product:quicklime, per: product:quicklime, reference: bref-clm-lime-electricity-pfrk}
+        out_of_range_reason: "0.775 t/t: the IPCC default is 0.785 t/t times 95 % CaO, fully calcined, no lime kiln dust. The dataset's product has 93.6 % CaO (0.785 x 0.936 = 0.735), the kiln also calcines the 3 % by-product lime (CLM BREF section 2.3.4, x 1.031: 0.757) and the stone's 1.9 % MgCO3 adds 0.018 t/t. The KPI is unallocated: under the dataset's mass allocation the quicklime carries 97 %, 0.752 t/t."
+      lime-specific-limestone: {expression: feed:STONE / product:quicklime, per: product:quicklime, reference: bref-clm-lime-limestone}
+      # feed:POWER includes the crusher and screen (3 kWh per t of run-of-kiln lime, ASSUMED); the kiln
+      # alone is 30.9 kWh per t of quicklime
+      lime-kiln-electricity:
+        expression: feed:POWER / product:quicklime
+        per: product:quicklime
+        reference: bref-clm-lime-electricity-pfrk

@@ -2,30 +2,74 @@
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
-# Independence: none of the three KPIs tests iron-steel-1. The CO2 and the electricity have no open
-# reference with the dataset's boundary (no_open_reference, with the context the sources do give),
-# and the scrap reference is the BREF range whose midpoint the dataset takes: transcription only,
-# not a check. The dataset is unvalidated (its README says so).
+# Independence (iron-steel-1 DESIGN.md D-014): the reducing agent rate and the scrap charge are
+# design inputs taken from the BREF (transcription checks, not tests). The blast furnace slag rate,
+# the converter's oxygen and the converter slag rate are results of the balance (the burden
+# compositions, the slag basicity, the metal's carbon and silicon), so they test the model. The
+# direct CO2 has no open reference with the entry's boundary.
 schema: cheme-as-code/benchmarks/v1
 family: iron-steel
 
 kpis:
-  bf-bof-direct-co2:
-    title: Direct fossil CO2 per t of crude steel, integrated BF-BOF works (coke ovens, sinter, BF, BOF; all process gas burnt at the works)
+  bf-reducing-agent:
+    title: Reducing agents (coke and injectants) per t of hot metal, blast furnace
     unit: kg/t
-    no_open_reference: >-
-      No open source with a works-level figure for this boundary found (2026-11-05). Read: IPCC
-      2006 Vol. 3 ch. 4 (Table 4.1, p. 4.25) gives a Tier 1 factor of 1.46 t CO2/t for BOF
-      steelmaking with blast furnace iron making (world data of 2003, expert consensus), but it
-      leaves out the coke ovens and the sinter plant, which the Tier 1 method adds with factors of
-      their own (0.56 t/t coke, Equation 4.1; 0.20 t/t sinter, Equation 4.7); Pardo, Moya and
-      Vatopoulos (2012), JRC EUR 25543 EN, doi:10.2790/64264, Table 2, p. 13, give direct CO2 per
-      plant (coke 0.794, sinter 0.200, BF 1.219, BOS 0.181 t/t), and their route figures (Figure
-      19, about 1.8 t/t for the best integrated performers) leave out the works' power plants; the
-      Iron and Steel BREF (EUR 25521 EN) gives no works-level CO2 per t. For context only (our
-      arithmetic, not a range of any source): the IPCC Tier 1 factors at this dataset's 935 kg
-      sinter and 351 kg coke per t give about 1840 kg/t, and Pardo et al.'s per-plant values at
-      the same ratios about 1690 kg/t (without the power plants).
+    references:
+      - id: bref-is-reducing-agent-2002
+        range: [453, 514]
+        basis: unallocated
+        note: "Average reducing agent demand of EU countries in 2002, EU-15 average 486 kg/t HM. Not independent of iron-steel-1, whose coke (310 kg/t HM, BREF Table 6.25 typical) and coal (170 kg/t HM, inside the table's 150 to 180) are chosen from the same source."
+        conditions: {technology: blast furnace with tuyere injection, region: EU, year: 2002}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Section 6.2.2.4, p. 315
+          kind: bref
+          accessed: "2026-12-03"
+  bf-slag-rate:
+    title: Blast furnace slag per t of hot metal
+    unit: kg/t
+    references:
+      - id: bref-is-bf-slag-2004
+        range: [150.0, 346.6]
+        basis: unallocated
+        note: "Minimum and maximum of 18 EU installations in 2004 (the text on p. 315 says the slag generally lies in the range of 175 to 350 kg/t HM)."
+        conditions: {technology: blast furnace, region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 6.2, p. 305
+          kind: bref
+          accessed: "2026-12-03"
+  bof-oxygen:
+    title: Oxygen blown in the converter per t of liquid steel
+    unit: kg/t
+    references:
+      - id: bref-is-bof-oxygen-2004
+        range: [70.7, 100.0]
+        basis: unallocated
+        note: "The source gives 49.5 to 70 m3/t LS; converted at 1.429 kg/Nm3, the density of oxygen at 0 C and 101.325 kPa, reading the m3 as Nm3 (ASSUMED, the source does not say)."
+        conditions: {technology: basic oxygen steelmaking, region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Section 7.2.1, Table 7.3, p. 369
+          kind: bref
+          accessed: "2026-12-03"
+  bof-slag-rate:
+    title: BOF (converter) slag per t of liquid steel
+    unit: kg/t
+    references:
+      - id: bref-is-bof-slag-2004
+        range: [85, 165]
+        basis: unallocated
+        conditions: {technology: basic oxygen steelmaking, region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Section 7.2.1, Table 7.3, p. 369
+          kind: bref
+          accessed: "2026-12-03"
   bf-bof-scrap-charge:
     title: Scrap charged to the converter per t of liquid steel
     unit: kg/t
@@ -33,7 +77,7 @@ kpis:
       - id: bref-is-bof-scrap
         range: [101, 340]
         basis: unallocated
-        note: Not independent of the dataset, which takes the midpoint of this range.
+        note: Not independent of iron-steel-1, which takes the BREF's "usually approximately 190 kg/t LS" (section 7.1.3).
         conditions: {technology: basic oxygen steelmaking, region: EU, year: 2004}
         source:
           citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
@@ -41,23 +85,44 @@ kpis:
           locator: Section 7.2.1, Table 7.3, p. 369
           kind: bref
           accessed: "2026-11-05"
-  bf-bof-purchased-electricity:
-    title: Purchased electricity per t of crude steel, integrated BF-BOF route
-    unit: kWh/t
+  bf-bof-direct-co2:
+    title: Direct fossil CO2 per t of crude steel inside an integrated works without its coke ovens (sinter plant, blast furnace and stoves, BOF, process-gas power plant)
+    unit: kg/t
     no_open_reference: >-
-      No open source with a site-level electricity figure per t of crude steel for integrated
-      works found (2026-11-05). Read: the Iron and Steel BREF (EUR 25521 EN) gives electricity per
-      plant only (Tables 3.2, 5.2, 6.1, 7.3), which the dataset sums, and its section 7.2.2.4
-      estimate for the converter alone; Pardo, Moya and Vatopoulos (2012), JRC EUR 25543 EN,
-      Table 2, gives direct and primary energy per plant, not electricity; IPCC 2006 Vol. 3 ch. 4
-      gives none. The dataset's value is gross: the works' own generation from process gases is
-      not credited.
+      No open source with a figure for this boundary found (2026-12-03). Read: worldsteel's
+      Sustainability indicators 2023 report (p. 3) gives 2.33 t CO2 per t of crude steel cast for
+      the BF-BOF route in 2021 and 2022, a single global production-weighted value whose
+      methodology covers scopes 1, 2 and some scope 3 (p. 7), so it includes the coke ovens,
+      mining and purchased inputs; IPCC 2006 Vol. 3 ch. 4 (Table 4.1) gives a Tier 1 factor of
+      1.46 t CO2/t for BOF steelmaking with blast furnace iron making (world data of 2003),
+      without the coke ovens and the sinter plant (0.56 t/t coke and 0.20 t/t sinter, Equations
+      4.1 and 4.7); Pardo, Moya and Vatopoulos (2012), JRC EUR 25543 EN, Table 2, give direct CO2
+      per plant (coke 0.794, sinter 0.200, BF 1.219, BOS 0.181 t/t). For context only (our
+      arithmetic, iron-steel-1 DESIGN.md D-014): the IPCC Tier 1 factors at the entry's coke and
+      sinter add about 0.17 and 0.18 t/t, and none of these figures is a range.
 
 datasets:
   - process: iron-steel-1
-    dataset: iron-steel-bf-bof-integrated
-    conditions: {technology: "coke ovens, sinter, blast furnace, BOF; every process gas burnt at the works", basis: conceptual inventory, region: EU, year: 2004}
+    dataset: crude-steel-integrated-works-sinter-plant-blast-furnace-basic-oxygen-furnace-process-gas-power-plant-500-t-h-of-liquid-steel
+    conditions: {technology: "sinter plant, blast furnace with PCI, BOF with 80 % gas recovery, process-gas power plant; coke and pellets bought", basis: concept design (flowsheet), region: EU, year: 2004}
+    constants:
+      hm-per-ls:
+        value: 0.847509
+        unit: t/t
+        provenance: calculated
+        source: "processes/iron-steel-1/process/flowsheet.yaml: hot metal S19 (423,755 kg/h) per crude steel S35 (500,001 kg/h), cheme process propagate"
     kpis:
-      bf-bof-direct-co2: {expression: emission:CO2 / product:steel, per: product:steel}
-      bf-bof-scrap-charge: {expression: feed:scrap / product:steel, per: product:steel, reference: bref-is-bof-scrap}
-      bf-bof-purchased-electricity: {expression: feed:electricity / product:steel, per: product:steel}
+      bf-reducing-agent: {expression: (feed:COKE + feed:PCI) / product:STEEL / const:hm-per-ls, per: product:STEEL, reference: bref-is-reducing-agent-2002}
+      bf-slag-rate: {expression: product:BFS / product:STEEL / const:hm-per-ls, per: product:STEEL, reference: bref-is-bf-slag-2004}
+      bof-oxygen:
+        expression: feed:OXS / product:STEEL
+        per: product:STEEL
+        reference: bref-is-bof-oxygen-2004
+        out_of_range_reason: "D-008 in processes/iron-steel-1/DESIGN.md: the model oxidises only the metal's carbon, silicon and the slag's iron; the hot metal's Mn and P, the iron lost to dust and the oxygen of the bath are not carried (L-2), and its hot metal has 0.5 % Si, so the blown oxygen (47.8 Nm3/t) is 3.4 % below the range's lower end of 49.5 m3/t"
+      bof-slag-rate:
+        expression: product:BOFS / product:STEEL
+        per: product:STEEL
+        reference: bref-is-bof-slag-2004
+        out_of_range_reason: "D-008 in processes/iron-steel-1/DESIGN.md: the slag carries only the lime, the silica of 0.5 % Si hot metal and 22 % FeO; no MnO, P2O5, dolomite or refractory MgO (L-2), so it is 73 kg/t against the range's 85"
+      bf-bof-scrap-charge: {expression: feed:SCRAP / product:STEEL, per: product:STEEL, reference: bref-is-bof-scrap}
+      bf-bof-direct-co2: {expression: emission:CO2 / product:STEEL, per: product:STEEL}

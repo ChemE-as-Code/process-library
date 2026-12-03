@@ -1,18 +1,22 @@
-# Benchmarks of olefins: propane dehydrogenation and butadiene by C4 extraction. Schema:
+# Benchmarks of olefins: propane dehydrogenation, butadiene by C4 extraction and
+# methanol-to-olefins. Schema:
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
 # propylene-pdh-1:
-# The yield reference is the licensor's general figure, independent of the design report the
-# dataset takes its numbers from, but of the same technology family. Electricity and direct CO2
-# have no open reference independent of that report.
+# The dataset is generated from the entry's concept flowsheet (Tier 2, issue #624), so the one open
+# design inventory (the Ceyhan PDH-PP project's LCA report, ESIA Annex S) is now a reference
+# independent of it: its two propane figures bound the yield and its PDH-unit electricity the
+# electricity KPI. The licensor's general yield (0.85) stays a second yield reference, not bound:
+# the dataset's 0.842 is 0.008 below it (DESIGN.md D-013). Direct CO2 has no open reference.
 #
 # butadiene-1:
-# The dataset takes its energy from the IEA paper (Saygin et al. 2009); the references are Neelis
-# et al. (2007), a separate study with its own process datasets for Western Europe in 2000, though
-# Patel co-authored both. It gives one value each, recorded as a zero-width range and not widened,
-# so the dataset's values are explained, not inside. The IEA best-practice values are a second
-# reference of the same source as the dataset and are not bound.
+# Since #615 the dataset is the Tier 2 flowsheet's (NMP extractive distillation, duties from the
+# entry's balance script and one patent's conventional solvent loop), independent of every
+# reference here. The energy references are Neelis et al. (2007), one value each for Western
+# Europe in 2000, recorded as a zero-width range and not widened; the IEA best-practice values
+# (Saygin et al. 2009) are recorded beside them. The recovery references are BASF's lower bound
+# for its NMP process and the conventional yield of US 7 994 378 B2.
 schema: cheme-as-code/benchmarks/v1
 family: olefins
 
@@ -32,16 +36,43 @@ kpis:
           locator: p. 3
           kind: manufacturer
           accessed: "2026-11-05"
+      - id: ceyhan-2022-pdh-yield
+        range: [0.8216, 0.8630]
+        basis: unallocated
+        note: >-
+          The design's two propane figures converted to a yield on propylene with its own production
+          rates (section 3.1 prints "59,981 t/h" of propylene and "59,062.5 t/h" of polypropylene, read as kg/h, a unit misprint): 1236 kg propane per
+          t of polypropylene (Table 4.1) gives 0.8216 kg/kg, 556,000 t/a of propane over about 8000 h
+          (section 3.1) gives 0.8630 kg/kg. One preliminary design, not plant data.
+        conditions: {technology: "propane dehydrogenation, moving bed with continuous catalyst regeneration (Oleflex), PDH-PP complex, Turkey", year: 2022}
+        source:
+          citation: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1"
+          url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+          locator: section 3.1 (pp. 11-12) and Table 4.1 (p. 15)
+          kind: other
+          accessed: "2026-12-03"
   pdh-specific-electricity:
     title: Electricity per t of propylene
     unit: kWh/t
-    no_open_reference: >-
-      No open source independent of the dataset's own found (2026-11-05). Read: LVOC BREF sections
-      2.2.7 and 3.2.1 (PDH named, no data); JRC (Boulamanti and Moya 2017, EUR 28471 EN, no PDH
-      figures); Ren, Patel and Blok 2006 (Energy 31:425, open copy: PDH named in a figure, no PDH figure found in the text); Honeywell
-      UOP 2019 white paper (no utility figures). The dataset's value is the Ceyhan design report's
-      (ESIA Annex S, Table 4.1). A Honeywell UOP slide deck of 2024 with energy figures is marked
-      confidential and was not used. A Lummus Catofin technical sheet could not be retrieved (HTTP 404).
+    references:
+      - id: ceyhan-2022-pdh-electricity
+        range: [846.8, 846.8]
+        basis: unallocated
+        note: >-
+          The PDH unit's electricity of one preliminary design, 0.860 MWh per t of polypropylene (Table
+          4.1), converted to propylene with the design's production rates (x 59,062.5 / 59,981);
+          one value, recorded as a zero-width range and not widened. The utilities and off-sites
+          shared with the polypropylene plant (0.269 MWh/t PP) are not in it. No second open source
+          with a PDH unit's electricity was found (LVOC BREF sections 2.2.7 and 3.2.1 name PDH
+          without data; the Honeywell UOP 2019 white paper and 2017 datasheet give no utility
+          figures; searched 2026-11-05 and 2026-12-03).
+        conditions: {technology: "propane dehydrogenation, moving bed with continuous catalyst regeneration (Oleflex), PDH-PP complex, Turkey", year: 2022}
+        source:
+          citation: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1"
+          url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+          locator: Table 4.1 (p. 15) and section 3.1 (pp. 11-12)
+          kind: other
+          accessed: "2026-12-03"
   pdh-direct-co2:
     title: Direct CO2 per t of propylene
     unit: kg/t
@@ -49,8 +80,9 @@ kpis:
       No open source read with a direct CO2 figure (2026-11-05). A process study in J. Clean. Prod.
       (2022) appeared only in a search-engine summary and was not read, so its figure is not
       recorded. The design report the dataset uses lists no direct emission from burning its own fuel
-      gas in its GWP breakdown (ESIA Annex S, Table 6.2). The dataset's value follows from its carbon balance with the net gas
-      burnt on site.
+      gas in its GWP breakdown (ESIA Annex S, Table 6.2). The dataset's value (419 kg/t, unallocated) is
+      the flowsheet's combustion of the PSA tail gas and the deethaniser off-gas in the fired heaters
+      and of the coke in the regenerator; the hydrogen is exported, not burnt.
   bd-specific-electricity:
     title: Electricity per t of butadiene by C4 extraction
     unit: kWh/t
@@ -90,32 +122,99 @@ kpis:
       - id: iea-2009-bd-steam-bpt
         range: [1861.1, 1861.1]
         basis: unallocated
-        note: "Best practice technology, 6.7 GJ/t of steam as final energy (converted at 3.6 MJ/kWh), one value. Same paper as the dataset's average of 7.3 GJ/t, so not an independent check."
+        note: "Best practice technology, 6.7 GJ/t of steam as final energy (converted at 3.6 MJ/kWh), one value; the same paper's estimated Western European average is 7.3 GJ/t (Table 13)."
         conditions: {technology: "butadiene by C4 separation, best practice", region: global}
         source: *iea
+  bd-recovery:
+    title: 1,3-Butadiene product per butadiene in the crude C4 by C4 extraction
+    unit: kg/kg
+    references:
+      - id: basf-bd-extraction-yield
+        range: [0.98, 1.0]
+        basis: unallocated
+        note: "The licensor states a yield above 98 % for its NMP process; recorded as the range from that bound to 1. Manufacturer literature, used because no BREF or peer-reviewed open source with a recovery was read."
+        conditions: {technology: "extractive distillation with NMP (BASF)", region: global}
+        source:
+          citation: "BASF SE, Butadiene extraction technology (manufacturer web page)"
+          url: https://www.basf.com/cn/en/products/chemicals/Intermediates/solutions/butadiene-extraction
+          kind: manufacturer
+          accessed: "2026-11-05"
+      - id: us7994378-conventional-bd-yield
+        range: [0.97, 0.97]
+        basis: unallocated
+        note: "About 97 % butadiene yield in conventional extraction, one value, recorded as a zero-width range and not widened; the patent's example is a DMF process and it says the invention applies to NMP processes too."
+        conditions: {technology: "conventional butadiene extraction (DMF example)", region: China}
+        source:
+          citation: "US 7,994,378 B2 (2011) Process of butadiene-1,3 extraction (Wang, M., Zhao, D., Wang, M.)"
+          url: https://patents.google.com/patent/US7994378B2/en
+          locator: background and summary (conventional yield; butadiene in the vinylacetylene and methylacetylene off-gases)
+          kind: other
+          accessed: "2026-12-03"
+  mto-methanol-per-light-olefins:
+    title: Methanol per kg of ethylene and propylene by methanol-to-olefins
+    unit: kg/kg
+    references:
+      - id: ye-2021-dmto-methanol-per-olefins
+        range: [2.85, 2.97]
+        basis: unallocated
+        note: "Two commercial DMTO units, one value each: about 2.97 t of methanol per t of ethylene and propylene in a 72 h performance test of the first unit (Shenhua Baotou), 2.85 t/t in a later unit (Baofeng Ningxia phase II) with a newer catalyst; recorded as the range between them. DMTO is another licensor's fluidised-bed MTO than the UOP example whose yields the dataset takes (US 7 138 557 B2, Table 1); independent of the dataset's source. Not retracted (Crossref has no update for the DOI; checked 2026-11-19)."
+        conditions: {technology: "DMTO fluidised-bed methanol-to-olefins on SAPO-34, commercial units", capacity: "1800 kt/a methanol (first unit)", region: China, year: 2021}
+        source:
+          citation: "Ye, M., Tian, P., Liu, Z. (2021) DMTO: A Sustainable Methanol-to-Olefins Technology. Engineering 7(1):17-21, doi:10.1016/j.eng.2020.12.001"
+          url: https://doi.org/10.1016/j.eng.2020.12.001
+          locator: "section 2 (2.97 t/t, 72 h performance test) and section 5.1 (2.85 t/t, Baofeng Ningxia phase II)"
+          kind: peer-reviewed
+          accessed: "2026-11-19"
+  mto-direct-co2:
+    title: Direct CO2 (regenerator coke burn) per t of ethylene by methanol-to-olefins
+    unit: kg/t
+    no_open_reference: >-
+      No open source read with a regenerator CO2 or a coke yield of a commercial unit
+      (2026-11-19); the dataset's value follows from the coke of US 7 138 557 B2's Table 1
+      (2.85 % of the methanol's carbon) burnt completely.
 
 datasets:
+  - process: mto-olefins-1
+    dataset: ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol
+    conditions: {technology: "fluidised-bed MTO on SAPO-34 with continuous regeneration, oxygenates recycled", basis: "concept flowsheet, yields of one patent example"}
+    kpis:
+      mto-methanol-per-light-olefins: {expression: feed:MEOH / ( product:ETHYLENE + product:PROPYLENE ), reference: ye-2021-dmto-methanol-per-olefins}
+      mto-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}
   - process: propylene-pdh-1
-    dataset: propylene-propane-dehydrogenation
-    conditions: {technology: "moving bed with continuous catalyst regeneration (Oleflex type), net gas burnt on site", basis: conceptual inventory from one 2022 design}
+    dataset: propylene-by-catalytic-propane-dehydrogenation-moving-bed-with-continuous-catalyst-regeneration-480-kt-a
+    conditions: {technology: "moving bed with continuous catalyst regeneration (Oleflex type), PSA hydrogen exported, fuel gas fired and its surplus heat exported as steam", basis: "concept flowsheet, balance solved by core; equilibrium-limited dehydrogenation, ASSUMED side reactions and splits"}
     kpis:
       pdh-propylene-yield:
         expression: product:propylene / feed:propane
-        reference: uop-2019-oleflex-yield
-        out_of_range_reason: "The dataset's propane is the midpoint of the two figures of one 2022 design report (Ceyhan ESIA Annex S, Table 4.1 and section 3.1: a yield of 0.822 to 0.863 kg/kg), which bracket the licensor's general 0.85."
-      pdh-specific-electricity: {expression: feed:electricity / product:propylene, per: product:propylene}
+        reference: ceyhan-2022-pdh-yield
+      pdh-specific-electricity:
+        expression: feed:POWER / product:propylene
+        per: product:propylene
+        reference: ceyhan-2022-pdh-electricity
+        out_of_range_reason: "755 kWh/t, 11 % below the design's 847: the concept counts the effluent compressor, the cold box's refrigeration, the splitter's heat pump and the small drives (DESIGN.md D-010), but not the PDH unit's share of cooling-water pumping and fans (in the shared cooling-water proxy), the feed treatment, the nitrogen and instrument air, the buildings and lighting; the refrigeration and heat-pump powers rest on ASSUMED efficiencies."
       pdh-direct-co2: {expression: emission:CO2 / product:propylene, per: product:propylene}
   - process: butadiene-1
-    dataset: butadiene-c4-extractive-distillation
-    conditions: {technology: "extractive distillation of crude C4, solvent not stated", region: Western Europe, basis: conceptual inventory}
+    dataset: 1-3-butadiene-by-extractive-distillation-of-a-crude-c4-cut-with-aqueous-nmp-100-kt-a
+    conditions: {technology: "extractive distillation of a naphtha-cracker crude C4 with NMP (8.3 wt% water), recycle-gas compressor, lean-solvent heat recovery", basis: "concept flowsheet, 100 kt/a"}
+    constants:
+      bd-in-crude:
+        value: 0.393
+        unit: kg/kg
+        provenance: sourced
+        source: "US EPA (1996) EPA-454/R-96-008, Table 4-3: 1,3-butadiene in the typical naphtha-cracker C4 cut, the composition of feed:CC4 (process/flowsheet.yaml S1)"
     kpis:
       bd-specific-electricity:
-        expression: feed:electricity / product:butadiene
-        per: product:butadiene
+        expression: feed:POWER / product:BDP
+        per: product:BDP
         reference: neelis-2007-bd-electricity
-        out_of_range_reason: "The dataset takes the IEA's estimated Western European average (0.7 GJ/t, Saygin et al. 2009, Table 13), a later estimate from another data source (Schyns 2006) than Neelis et al.'s 0.90 GJ/t for 2000; 22 % lower, within the 10 to 30 % uncertainty Neelis et al. state."
+        out_of_range_reason: "101 kWh/t, 60 % below Neelis et al.'s 250 kWh/t for Western Europe in 2000 and 27 % below the IEA best practice (139 kWh/t): a lower bound, stated in the dataset's system_boundary.excluded. The flowsheet counts the recycle-gas compressor (at US 9 744 475 B2's specific power) and its own pumps only; the cooling water's pumps and fans sit in the shared cooling-water proxy, and buildings, tracing, the flare and the solvent regeneration are not modelled (butadiene-1 DESIGN.md D-008, D-013)."
       bd-specific-steam:
-        expression: feed:steam / product:butadiene
-        per: product:butadiene
+        expression: ( feed:LPS + feed:MPS ) / product:BDP
+        per: product:BDP
         reference: neelis-2007-bd-steam
-        out_of_range_reason: "The dataset takes the IEA's estimated Western European average (7.3 GJ/t, Saygin et al. 2009, Table 13), from another data source than Neelis et al.'s 6.43 GJ/t for 2000; 14 % higher, within the 10 to 30 % uncertainty Neelis et al. state."
+        out_of_range_reason: "1487 kWh/t (5.35 GJ/t), 17 % below Neelis et al.'s 6.43 GJ/t and 20 % below the IEA best practice (6.7 GJ/t): a lower bound, stated in the dataset's system_boundary.excluded. The degasser's steam is scaled per kg of solvent from one patent's conventional design (US 9 744 475 B2) at an ASSUMED 13.3 kg of solvent per kg of feed (US 6 337 429 B1's example on a like basis); the rectifier reboiler, the butadiene column reboiler and the feed vaporiser run on the lean solvent's heat (on steam, the rectifier reboiler alone would add 5.22 GJ/t, about 10.6 GJ/t in all); the regeneration, tracing and losses are not modelled (butadiene-1 DESIGN.md D-005, D-008, D-013)."
+      bd-recovery:
+        expression: product:BDP / ( feed:CC4 * const:bd-in-crude )
+        per: product:BDP
+        reference: basf-bd-extraction-yield
+        out_of_range_reason: "0.961 (0.960 on the butadiene in the product alone), below BASF's above 98 % and US 7 994 378 B2's conventional 97 %: EPA's typical cut holds 0.65 wt% propyne, four times BASF's example feed, and the propyne column overhead carries 65 kg of butadiene per 35 kg of propyne (US 7 994 378 B2's off-gas), 3.1 % of the butadiene; the raffinate (0.3 wt%, the patent's upper bound), the acetylene off-gas and the final bottoms take 0.9 % more (butadiene-1 DESIGN.md D-007, D-013)."

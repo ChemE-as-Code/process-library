@@ -1,0 +1,123 @@
+# Goal and scope of the btx-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, results.csv, results.md, gaps.csv, dataset.yaml, manifest.json);
+# never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008): every exchange of the plant
+# with its amount per kg of benzene from the design case of process/flowsheet.yaml, with toluene,
+# mixed xylenes, raffinate and C9+ aromatics as co-products. This study links no background, so
+# every feed, utility and waste carries `missing:` with the activity it should connect to, never
+# zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the reformate to
+# catalytic-reforming-1, the fired heat to heat from natural gas, the MP steam as heat and the
+# make-up water to deionised water; the shared lci/mappings.yaml links electricity, cooling water
+# and the drained water. The sulfolane make-up, the clay and the regenerator residue stay gaps.
+#
+# It replaces the Tier 1 dataset lca/datasets/btx-reformate-extraction.yaml (LVOC BREF utility
+# midpoints with the DOE slate), removed in the same change; its sources are kept in DESIGN.md
+# (D-012).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of benzene, toluene and mixed xylenes recovered
+  from catalytic reformate by sulfolane liquid-liquid extraction at the concept stage: which raw
+  materials, utilities and wastes the plant exchanges per kg of benzene and its co-products, as
+  the foreground for cradle-to-gate studies with the library's reformer, and as the producer the
+  library's toluene and benzene consumers link.
+functional_unit: {product: BENZENE, amount: 1, unit: kg, source: "1 kg of benzene (99.86 wt%) at the plant gate to storage, stream S26; toluene, mixed xylenes, raffinate and C9+ aromatics are co-products (D-008)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+location: RER   # EU technology of the LVOC BREF; generic site, country not chosen
+year: 2026
+technology: "reformate splitter (C8/C9 cut, fired reboiler); sulfolane liquid-liquid extraction (3.0 kg lean solvent per kg feed) with extractive stripper, raffinate water wash, vacuum solvent recovery and a regenerator on a 1 % slipstream; clay treatment at 448 K; benzene, toluene and xylenes columns at 1.3 x the minimum reflux; 100 t/h of catalytic-reforming-1's reformate (0.9 wt% benzene), 47 t/h of benzene, toluene and mixed xylenes; no heat integration"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  # method: mass is the default and is left unset on purpose, as acetone-1 and styrene-1: core
+  # does not write a default method into lca/dataset.yaml, and scripts/build_lci.py would flag an
+  # explicit 'mass' here as differing from the dataset's None.
+  coproducts: [BENZENE, TOLUENE, XYLENES, RAFFINATE, C9ARO]
+  source: >-
+    D-008: mass allocation among the five hydrocarbon products of one splitter, one extraction and
+    one fractionation train. No subdivision: the extraction and its utilities serve benzene,
+    toluene and xylenes together, and the raffinate and the C9+ aromatics are what the separation
+    leaves (they are not wastes: both are sold as gasoline components or cracker feed, LVOC BREF
+    4.2.2.2.1, 4.2.2.3.1). Exergy (hierarchy step 2a) is not the relationship: all five leave as
+    liquids at 313 K. Energy content (step 2b) is not either: only the raffinate and the C9+
+    aromatics are fuels; benzene, toluene and xylenes are chemical feedstocks.
+  deviation: >-
+    D-008: the hierarchy's step 3 asks for the WBCSD price ratio of the co-products, and no open,
+    dated prices of benzene, toluene, mixed xylenes, raffinate and C9+ aromatics were sourced (the
+    registry has none), so the ratio is not computed. Mass is the preliminary choice for five
+    liquid hydrocarbon streams of one separation, to be re-tested once prices are sourced. As a
+    sensitivity, energy (LHV) would shift the burden towards the raffinate: its lump n-heptane has
+    about 11 % more LHV per kg than benzene (44.9 against 40.6 MJ/kg, from formation enthalpies,
+    chemicals 1.5.2; our arithmetic).
+flows:
+  # --- raw materials
+  - key: feed:RFF
+    missing: "linked to processes/catalytic-reforming-1 (lca/mappings.yaml): stabilised C5+ CCR reformate of its Tier 2 dataset, by mass; this plant's feed is that reformate's composition (its stream S29, D-003, D-010)"
+    source: "flowsheet stream S1, debutanised reformate, 100 t/h: 2.122 kg per kg of benzene, toluene and xylenes together (D-002, D-003)"
+  - key: feed:SLF
+    missing: "not mapped (an Atlas gap, D-010): no library producer and no shared entry for sulfolane; connect to: sulfolane from butadiene and SO2 via sulfolene hydrogenation, per kg"
+    source: "flowsheet stream S21, the sulfolane make-up, 1.6 kg/h (0.033 kg per t of benzene, toluene and xylenes): what the washed raffinate and the regenerator residue take (D-004, D-006)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S20, 14 kg/h, the water drained at the benzene column's boot (D-004)"
+  # --- utilities
+  - key: feed:FUEL
+    missing: "linked as heat from natural gas, counted as the heat absorbed (lca/mappings.yaml, as hda-1); connect to: heat from natural gas (or refinery fuel gas) in an industrial furnace, per MJ absorbed, with its combustion emissions"
+    source: "flowsheet energy stream Q1, the fired reboiler of the reformate splitter C-101, 18.5 MW absorbed (D-007)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q3 (extraction section, 16.2 MW), Q5 (clay treater feed heater), Q6, Q9 and Q12 (reboilers of C-401, C-402, C-403), 32.1 MW in all (D-007)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy stream P1, the pumps, 188 kW; other electrical consumers are a cut-off below (D-007)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2, Q4, Q7, Q8, Q10, Q11, Q13, Q14 and Q15, the condensers, the extraction section's coolers and the rundown coolers (D-007)"
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "the refinery's biological wastewater treatment; the drained water may hold benzene and sulfolane degradation products (LVOC BREF 4.3.2.2), not quantified"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load"
+    source: "flowsheet stream S24, 14 kg/h (D-004)"
+  - key: product:SLUDGE
+    treatment: {kind: waste, route: "external disposal or incineration of the regenerator residue (gums, solvent degradation products, scale, some solvent; LVOC BREF 4.3.6.4)"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: hazardous-waste incineration of a sulfur-bearing organic sludge, per kg"
+    source: "flowsheet stream S16, 1.35 kg/h, counted as sulfolane (D-006)"
+consumables:
+  - id: clay
+    title: Clay for the clay treaters R-301 A/B
+    unit: kg
+    per_year: 142000
+    source: "LVOC BREF Table 4.5: spent clay of BTX extraction units (BB2) 0.104 to 0.65 kg per t of product; the midpoint 0.377 kg per t of benzene, toluene and xylenes x 47.12 t/h x 8000 h = 142 t/a, fresh clay taken equal to the spent clay (D-006)"
+    missing: "not mapped (an Atlas gap, D-010); connect to: bentonite or attapulgite clay, acid-activated, per kg"
+    disposal:
+      kind: waste
+      route: "spent clay with heavy hydrocarbons, steamed out and sent to external disposal or incineration (LVOC BREF 4.3.6.3)"
+      source: "the spent clay, its mass as charged (D-006)"
+      missing: "not mapped (an Atlas gap, D-010); connect to: incineration or landfill of spent clay with hydrocarbons, per kg"
+cutoff:
+  - {id: other-power, title: "Electrical consumers besides the process pumps", unit: kWh, per_year: 3200000, reason: "air coolers, vacuum pumps if any, instrument air, lighting, the reboiler furnace's fans: not sized at the concept stage; about 400 kW x 8000 h/a ASSUMED, which brings the electricity to about 12.5 kWh per t of benzene, toluene and xylenes against the modelled 4.0 kWh/t of pumps and the LVOC BREF's 11 to 72 kWh/t for BTX extraction units (Table 4.3). Cut off with its amount (D-007, D-009)", source: "D-007, D-009; ASSUMED"}
+  - {id: ejector-steam, title: "Motive steam of the vacuum ejectors (C-203, V-205, C-403)", unit: kWh, per_year: 4800000, reason: "not sized; about 600 kW of steam x 8000 h/a ASSUMED (about 13 kWh per t of benzene, toluene and xylenes); US 5,176,821's extraction heat (Q3) may already hold part of it, it does not say. Its condensate goes to wastewater treatment (LVOC BREF 4.3.2.2). Cut off with its amount (D-007)", source: "D-007; ASSUMED"}
+  - {id: clay-steaming, title: "Steaming-out of the spent clay before unloading", unit: kg, per_year: 0, reason: "a few steamings a year (clay life months to years, LVOC BREF 4.3.6.3), the condensate to wastewater treatment; not quantified in the source (D-006)", source: "D-006"}
+emission_exclusions:
+  - {id: fugitive-voc, method: equipment-leaks, reason: "No P&ID yet: fugitive benzene, toluene, xylenes and other VOC from flanges, seals and valves are not estimated at the concept stage; the LVOC BREF 4.3.1.2 stresses benzene, a CMR substance (D-009)."}
+  - {id: vent-voc, method: flare, reason: "Column overhead vents, the vacuum system vents and the clay treater filling and emptying (LVOC BREF 4.3.1.2) go to the site's vapour recovery or flare, ASSUMED; not quantified (D-009)."}
+  - {id: sulfolane-so2, method: flare, reason: "SO2 from sulfolane degradation (LVOC BREF 4.3.1.2) in the vacuum system vents is not quantified in the source (D-009)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The product and intermediate tanks are outside the boundary (D-002)."}
+  - {id: effluent-organics, method: effluent, reason: "The drained water and the ejector and clay steaming condensates carry BTX and sulfolane (LVOC BREF 4.3.2.2), not quantified (D-009)."}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED"
+dataset:
+  version: 0.3.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals, as the Tier 1 dataset and the family aromatics
+  modelling: {principle: attributional}
+  geography: {description: "Generic refinery or petrochemical site with a CCR reformer, not chosen; EU technology (LVOC BREF); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issues #633 and #648 (feed of catalytic-reforming-1), unreviewed"

@@ -1,35 +1,107 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of propylene-oxide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 0 manifest-only entry (chlorohydrin route with lime, stoichiometry and
+# the IEA's PO energy averages) to a Tier 2 concept flowsheet of the HPPO route (issue #604);
+# DESIGN.md D-001 records the change of route, D-010 what changed in the LCI.
 schema: cheme-as-code/process/v1
 id: propylene-oxide-1
-title: Propylene oxide by the chlorohydrin process with lime
+title: Propylene oxide by the HPPO route, propylene and hydrogen peroxide over titanium silicalite in methanol (100 kt/a)
 summary: >-
-  Tier 0 screening per tonne of propylene oxide: stoichiometry with a patent's dichloropropane range,
-  older US lime use, the LVOC BREF's effluent, and the IEA's Western European electricity and steam
-  averages for propylene oxide (route not named). No flowsheet; not reviewed.
+  Continuous HPPO plant: propylene epoxidised with 50 wt% hydrogen peroxide over TS-1 in methanol
+  in a cooled tube reactor; pre-evaporator with propylene recycle, extractive distillation with
+  water, methanol column. Concept stage after the Degussa/Uhde patents, balance solved by core,
+  preliminary LCI.
+description: |
+  Propylene and hydrogen peroxide react to propylene oxide and water, C3H6 + H2O2 -> C3H6O + H2O,
+  over titanium silicalite TS-1 in methanol. The plant follows the Degussa/Uhde (now Evonik and
+  thyssenkrupp Uhde) patents: US 6,878,836 B2 for the reactor (a cooled fixed-bed tube reactor at
+  2.5 MPa, coolant 41 to 50 degC; Example 4: 95.8 % of the H2O2 converted, 90 % of it to
+  propylene oxide, methoxypropanols 2.1 mol% and propylene glycol 0.9 mol% of the propylene
+  oxide) and US 7,141,683 B2 for the work-up (pre-evaporator, propylene recovery, extractive
+  distillation with water, methanol column at 2 bar and reflux 2). The reactor feed holds 1.85 mol
+  propylene per mol H2O2 and 57 wt% methanol (US 7,141,683 B2's example feed); the H2O2 converted
+  to none of the reported products, 7 % of the feed, is assumed to decompose to oxygen, which
+  leaves with the recovered propylene. Nitrogen enters with the compressed propylene gas ahead of
+  its condenser and absorber, so that the gas, which grows richer in oxygen as the propylene
+  condenses, stays below the limiting oxygen concentration (8 mol% oxygen at the vent); the vent
+  goes to the flare. The H2O2 left after the reactor is decomposed before the
+  methanol column (the patent hydrogenates it).
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the reactor and the
+  decomposer are conversion steps, the columns and drums component splits; six design
+  specifications set the H2O2 for 100 kt/a, the fresh propylene, the methanol make-up, the
+  extraction water and the dilution nitrogen, with two tears (the propylene and methanol
+  recycles). The reactor's 13.5 MW is core's conversion-step duty on the liquid basis; the column
+  duties come from a balance script on modified UNIFAC bubble points. Per kg of propylene oxide:
+  0.750 kg propylene, 1.358 kg of 50 wt% hydrogen peroxide (0.679 kg H2O2), 0.020 kg methanol,
+  0.27 kg extraction water, 0.36 kg nitrogen, 5.13 kWh LP steam (3.74 kWh of it the methanol
+  column, no heat integration), 0.059 kWh electricity, 6.33 kWh to cooling water; 1.36 kg of
+  effluent with 3.3 wt% glycol ethers and glycol, 0.40 kg of vent gas. See DESIGN.md for every
+  assumption.
 families: [oxygenates]
-keywords: [propylene oxide, methyloxirane, chlorohydrin, hypochlorination, saponification, lime, calcium chloride, dichloropropane]
-facets: {feedstock_basis: [fossil, mineral], product_classes: [chemicals], unit_operations: [reaction, stripping, distillation], region: generic}
+keywords: [propylene oxide, methyloxirane, "1,2-epoxypropane", PO, HPPO, hydrogen peroxide, propylene, propene, epoxidation, titanium silicalite, TS-1, methanol, methoxypropanol, propylene glycol, extractive distillation, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The reactor's conversion and
+# by-products are a patent example's; the column splits, refluxes, pressures and the vent
+# dilution are assumed (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 4 blocks and 14 steps within tolerance). cheme process propagate
+    solves the feeds with six design specifications (100 kt/a; 1.85 mol propylene per mol H2O2
+    and 57 wt% methanol at the reactor after US 7,141,683 B2's example feed; 15 wt% water in
+    the extractive distillation's bottoms; 8 mol% oxygen in both vents) together with two tears,
+    the conversion steps R101 (US 6,878,836 B2 Example 4) and R301 and five component separators
+    with ASSUMED splits inside US 7,141,683 B2's ranges. R101's heat removal (13.5 MW) is core's
+    conversion-step duty on the liquid heat of reaction (-225.3 kJ/mol for the epoxidation);
+    scripts/balance.py gives the column duties (modified UNIFAC bubble points, liquid heat
+    capacities, heats of vaporization; thermo 0.6.1; no property package of core covers these
+    liquids, L-2) and reproduces Q1 within 0.1 %. Preliminary gate-to-gate LCI: propylene linked
+    to propylene-pdh-1, hydrogen peroxide to hydrogen-peroxide-1, methanol to methanol-1,
+    nitrogen to asu-1, LP steam as heat, extraction water as deionised water, electricity,
+    cooling water and the effluent through the shared entries; the vent to the flare is a gap.
+    cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the
+    lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: propylene, role: feedstock, inventory_key: "feed:propylene"}
-    - {chemical: chlorine, role: feedstock, inventory_key: "feed:chlorine", note: "linked to chlor-alkali-1 (lca/mappings.yaml)"}
-    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:lime", note: "quicklime, slaked to milk of lime on site; reading the source's lime as CaO is ASSUMED"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "ASSUMED: closes the water balance with the effluent"}
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:PRF", note: "Polymer-grade propylene (propylene-pdh-1), 0.750 kg/kg: 0.724 kg to propylene oxide, 0.022 kg to the by-products, 0.004 kg to the vent"}
+    - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "feed:HPF", note: "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1), 1.358 kg of solution per kg (0.679 kg H2O2), counted by mass of the solution"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEF", note: "Methanol make-up (methanol-1), 0.0196 kg/kg: the solvent's losses to the methoxypropanols, the effluent and the product"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water, the extractant of C-102, 0.272 kg/kg"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:NIT", note: "Nitrogen (asu-1) that dilutes the oxygen vents to 8 mol% oxygen, 0.357 kg/kg"}
   outputs:
-    - {chemical: propylene-oxide, role: main-product, inventory_key: "product:propylene-oxide"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "about 40 t/t; its calcium chloride is emission:CaCl2, the 1,2-dichloropropane by-product is output:dichloropropane"}
+    - {chemical: propylene-oxide, role: main-product, inventory_key: "product:POP", note: "Propylene oxide 99.99 wt% (about 50 ppm(wt) methanol and 100 ppm(wt) water), 12.5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent to biological treatment, 1.360 kg/kg with 2.4 wt% methoxypropanols, 0.9 wt% propylene glycol and 0.6 wt% methanol"}
+    - {chemical: oxygen, role: waste, inventory_key: "product:VENT", note: "Vent gas to the flare, 0.397 kg/kg: the oxygen of the H2O2 decomposition (9 wt%) diluted with nitrogen (90 wt%), with 1.0 wt% propylene"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "IEA 2009 Western European average for propylene oxide, route not named (ASSUMED to apply)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "counted as heat delivered; IEA 2009 Western European average for propylene oxide, route not named (ASSUMED to apply)"}
-basis: {capacity: "per tonne of propylene oxide (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "5.13 kWh/kg of LP steam 450 kPa(a) for the reboilers of C-101 (11.5 MW), C-102 (5.8 MW) and C-301 (46.7 MW)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0589 kWh/kg: the C3 gas compressor, the nitrogen booster and the pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "6.33 kWh/kg removed by cooling water: the reactor (13.5 MW through a tempered-water loop), the condensers, D-102, R-301 and the coolers"}
+basis:
+  capacity: "100 kt/a of propylene oxide (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site integrated with a hydrogen peroxide plant and a propylene supply, not chosen
 references:
-  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.8 and Table 2.5", doi: 10.2760/77304}
-  - {title: "Gaines, L.L. and Shen, S.Y. (1980) Energy and Materials Flows in the Production of Olefins and Their Derivatives. Argonne National Laboratory, ANL/CNSV-9 (US DOE), section 4.3.2.2 and Fig. 4.58", url: "https://www.osti.gov/servlets/purl/7013430"}
-  - {title: "Nielsen, K.A. (Union Carbide Corp.) Electrolytic process for the production of alkene oxides. US patent 4,560,451 (1985), description of the prior art", url: "https://patents.google.com/patent/US4560451A/en"}
-  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/propylene-oxide-1, access: public}
+  - {title: "US 6,878,836 B2 (2005) Process for the epoxidation of propene (Degussa AG and Uhde GmbH): fixed-bed tube reactor of titanium silicalite with methanol, 2.5 MPa, coolant 41 to 50 degC, feed of 43 wt% propene, 43 wt% methanol and 8.4 wt% H2O2, Examples 1 to 4 (conversion, selectivity, methoxypropanols, propylene glycol), catalyst regeneration with methanol, work-up sequence", url: "https://patents.google.com/patent/US6878836B2/en"}
+  - {title: "US 7,141,683 B2 (2006) Process for the epoxidation of olefins (Degussa AG and Uhde GmbH): pre-evaporator (at most 5 stages, 1.5 to 8 bar, compositions of feed, overhead and bottoms), C3 stripper, extractive distillation with water (25 to 100 stages, reflux 1 to 4), methanol column of the example (35 stages, reflux 2, 2 bar), hydrogenation of the solvent bottoms, example feed of 21.5 wt% propene, 57 wt% methanol and 9.4 wt% H2O2", url: "https://patents.google.com/patent/US7141683B2/en"}
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.8 (the routes to propylene oxide)", doi: 10.2760/77304}
+  - {title: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Tables 1 and 13 (propylene oxide energy, route not named; benchmark only)", url: "https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas and liquid formation enthalpies, heat capacities, heats of vaporization, vapour pressures, liquid volumes, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/propylene-oxide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
