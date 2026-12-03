@@ -1,0 +1,69 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Waste incineration with energy recovery, issue ChemE-as-Code/process-library#595 (upgrade of the
+# Tier 1 entry). Values marked ASSUMED are engineering choices of this concept study, not owner,
+# licensor or vendor data; every decision is in DESIGN.md. The capacity is a normalisation basis
+# for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: mixed municipal solid waste as received, incinerated on one grate line
+  feed_t_per_h: 20                      # ASSUMED (D-002)
+  feed_kt_per_a: 160                    # 20 t/h in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  thermal_input_MW: 50.0                # 20 t/h x 9 GJ/t (WI BREF Table 2.10 average LHV)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Mixed municipal solid waste
+    terminal: MSW
+    source_of_values: "WI BREF (2019) Table 1.6 (German municipal waste, ranges; the midpoints), Table 2.10 (LHV 9 GJ/t), section 3.2.1 (fossil share of the CO2); D-003"
+    composition_wt_percent: {water: 27.5, combustible_fossil: 18.35, combustible_biogenic: 25.87, mineral: 28.27}
+    note: "dry waste: C 37.78 % (closed on the LHV, ASSUMED), H 3 %, O 18.5 %, N 0.85 %, S 0.3 %, Cl 0.55 %, F 0.0225 %, the rest mineral matter"
+  - name: Natural gas (support burners)
+    terminal: NG
+    source_of_values: "WI BREF section 3.7.2.3: 4.5 to 20 m3/t (Austrian plants); the midpoint 12.25 Nm3/t, taken as methane (ASSUMED), D-004"
+  - name: Ammonia water 25 wt%
+    terminal: NH3W
+    source_of_values: "WI BREF section 3.7.2.2: 2 to 2.5 kg/t typical, 25 % NH3; the midpoint 2.25 kg/t; library process ammonium-hydroxide-1 (product AQ, 25.0 wt%), D-006"
+  - name: Quicklime
+    terminal: CAO
+    source_of_values: "WI BREF section 4.5.3.2, Table 4.23: 7 to 10 kg/t for semi-wet FGC; the midpoint 8.5 kg/t; library process lime-1, D-007"
+  - name: Activated carbon
+    terminal: AC
+    source_of_values: "WI BREF section 4.5.5.5: 0.5 to 3 kg/t typical for MSWIs; the midpoint 1.75 kg/t, D-007"
+  - name: Process water
+    terminal: PW
+    source_of_values: "scripts/balance.py: the spray absorber's evaporative cooling (473 to 413 K, ASSUMED) and the slaking water, D-007"
+products:
+  - name: Net electricity
+    terminal: ELEC
+    use: "to the grid: the generator's output less the plant's own use, 107 kWh/t (WI BREF Table 3.37 average), D-009"
+  - name: Net heat to district heating
+    terminal: DH
+    use: "the turbine's exhaust at 170 kPa(a) (WI BREF Table 8.4) condensing in the district-heating condenser, less the own heat use of 163 kWh/t (CEWEP Energy Report III, CHP plants), D-009"
+  - name: Cleaned flue gas
+    terminal: STACK
+    use: "to the stack at the BAT-AEL midpoints for existing plants (WI BREF BAT conclusions, Tables 5.3 to 5.8), D-005 to D-007"
+  - name: Bottom ash
+    terminal: BA
+    use: "to bottom-ash treatment (metal recovery, aggregate or landfill), counted dry, D-007"
+  - name: Boiler ash
+    terminal: BOA
+    use: "to disposal, 30 kg/t (WI BREF Table 3.13 midpoint), D-007"
+  - name: FGC residue
+    terminal: FGCR
+    use: "to hazardous-waste disposal, 37.5 kg/t (WI BREF Table 4.23 midpoint), D-007"
+utilities:
+  - {name: Live steam raised in the boiler, pressure_kPa_a: 4000, temperature_K: 673.15, use: "back-pressure turbine X-201", note: "ASSUMED (D-009)"}
+  - {name: Exhaust steam to the district-heating condenser, pressure_kPa_a: 170, use: "district heating and the plant's own heat users", note: "WI BREF Table 8.4 (D-009)"}
+  - {name: Electric power, use: "from the plant's own generator: feed pump, ID fan, fans, drives, FGC (D-009)"}
+site:
+  location: ASSUMED generic EU site with a district-heating network that takes the full exhaust heat at the design case
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "ASSUMED: one line of 20 t/h, 8000 h/a (D-002)"
+  - "ASSUMED: the carbon of the dry waste closed on the 9 GJ/t LHV; the S, Cl, F and N follow the carbon in both lumps (D-003)"
+  - "ASSUMED: complete burnout; all S, Cl and F to the gas; dry ambient air at 298.15 K, not preheated; 7 mol% O2 at the boiler inlet (D-004)"
+  - "ASSUMED: half of the SNCR ammonia not slipping reduces NOx (D-006)"
+  - "ASSUMED: boiler exit 473 K, absorber outlet 413 K, bottom ash leaves the grate at 773 K, wall loss 1 % (D-007, D-008)"
+  - "ASSUMED: steam 4.0 MPa(a) / 673 K, turbine 78 % isentropic, generator 97.5 %, feed pump 70 %, ID fan 75 % and 5.5 kPa (D-008, D-009)"
+  - "ASSUMED: full district-heating load at the design case: all exhaust to the condenser (D-009)"

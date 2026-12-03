@@ -1,0 +1,577 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# One line of a mixed-MSW incinerator with energy recovery: moving grate, SNCR with 25 wt%
+# ammonia water, heat recovery boiler (4.0 MPa(a), 673 K), back-pressure turbine to a
+# district-heating condenser at 170 kPa(a), semi-wet flue-gas cleaning (quicklime slaked to a
+# slurry, spray absorber, activated carbon, bag filter), 20 t/h of waste (DESIGN.md D-001, D-002).
+# Where the values come from:
+# - the feeds: the WI BREF's midpoints per t of waste (waste composition, support gas, ammonia
+#   water, quicklime, activated carbon; D-003 to D-007), given at the ASSUMED capacity;
+# - the combustion air: core's design specification `air` (core ADR 0070) for 7 mol% O2 at the
+#   boiler inlet (ASSUMED, D-004);
+# - every other flow and composition of the gas path: `cheme process propagate --fill` through
+#   the conversion steps F101, R102, R302 and R301 (process/reactions.yaml) and the component
+#   separators V101, V102 and F301 (`recovery:`); the conversions and splits that set the
+#   emissions and the residues are scripts/balance.py's (D-005 to D-007);
+# - the spray water S21, the temperatures of the gas path, the water-steam cycle and every
+#   energy stream: scripts/balance.py (balance-output contract, library ADR 0027), because core
+#   has no property data for the lumped waste and no boiler, turbine or condenser model (L-1, L-2);
+# - pressures: ASSUMED design values (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Incineration of mixed municipal solid waste on a moving grate with heat-oriented CHP (20 t/h)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 20 t/h of mixed municipal solid waste at 9 GJ/t (160 kt/a in 8000 h), full district-heating load, every turbine exhaust to the district-heating condenser (D-002, D-009)"
+    default: true
+    capacity: 20 t/h mixed municipal solid waste
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, one line of a typical size, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+specs:
+  - id: air
+    vary: {stream: S2, initial: 112000}
+    target: {stream: S8, component: O2, quantity: fraction, basis: mole, value: 0.07}
+    provenance: assumed
+    source: "D-004: 7 mol% O2 in the wet flue gas at the boiler inlet (about 8.5 % dry), ASSUMED excess air of a grate furnace; scripts/balance.py solves the same target"
+
+feeds:
+  - {id: MSW, title: "Mixed municipal solid waste, as received (bunker and crane)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air, primary and secondary (forced-draught fans)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Natural gas to the support burners (start-up, shutdown, temperature support; year average)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3W, title: "Ammonia water, 25 wt% NH3 (ammonium-hydroxide-1), for SNCR", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CAO, title: Quicklime (lime-1), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PW, title: "Process water: slaking and the lime slurry sprayed into the absorber", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AC, title: "Activated carbon, powdered, injected upstream of the bag filter", category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - id: ELEC
+    title: Net electricity to the grid (generation less own use)
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: in, direction: in, kind: energy}]
+  - id: DH
+    title: "Net heat to district heating: 170 kPa(a) exhaust steam condensing in the district-heating condenser"
+    category: utility
+    utility:
+      kind: steam
+      level: "LP, 1.7 bar(a)"
+      pressure: {value: 170.0, provenance: given, source: "WI BREF Annex 8.2.2, Table 8.4 (the example plant's back pressure)"}
+      supply_temperature: {value: 388.3, provenance: assumed, source: "saturation at 170 kPa(a), IAPWS-95 (CoolProp 8.0.0), D-009"}
+    ports: [{id: in, direction: in, kind: energy}]
+  - {id: STACK, title: Cleaned flue gas to the stack, category: emission, ports: [{id: in, direction: in}]}
+  - {id: BA, title: "Bottom ash (dry), to bottom-ash treatment", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: BOA, title: "Boiler ash, to disposal", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: FGCR, title: "FGC residue (fly ash, salts, excess lime, spent carbon), to hazardous-waste disposal", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: AMBIENT
+    title: Wall and generator losses to the surroundings
+    category: utility
+    utility: {kind: other}
+    ports:
+      - {id: wall, direction: in, kind: energy}
+      - {id: gen, direction: in, kind: energy}
+
+blocks:
+  - id: FUR
+    title: Grate furnace with SNCR
+    class: ReactingChemicals
+    ports:
+      - {id: waste, direction: in}
+      - {id: air, direction: in}
+      - {id: ng, direction: in}
+      - {id: nh3w, direction: in}
+      - {id: ash, direction: out}
+      - {id: gas, direction: out}
+  - id: BLR
+    title: Heat recovery boiler
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: gas_in, direction: in}
+      - {id: gas_out, direction: out}
+      - {id: ash, direction: out}
+      - {id: bfw, direction: in}
+      - {id: steam, direction: out}
+      - {id: loss, direction: out, kind: energy}
+  - id: FGT
+    title: Semi-wet flue-gas cleaning (lime slaker, spray absorber, carbon injection, bag filter, ID fan)
+    class: Separating
+    ports:
+      - {id: gas, direction: in}
+      - {id: cao, direction: in}
+      - {id: water, direction: in}
+      - {id: ac, direction: in}
+      - {id: residue, direction: out}
+      - {id: stack, direction: out}
+      - {id: fan, direction: in, kind: energy}
+  - id: STC
+    title: Back-pressure turbine generator, district-heating condenser and feed pump
+    class: DrivingByTurbine
+    ports:
+      - {id: steam, direction: in}
+      - {id: bfw, direction: out}
+      - {id: power, direction: out, kind: energy}
+      - {id: gen_loss, direction: out, kind: energy}
+      - {id: dh, direction: out, kind: energy}
+      - {id: pump, direction: in, kind: energy}
+  - id: EL
+    title: Electrical bus and the plant's own use
+    class: ProcessStep
+    ports:
+      - {id: gen, direction: in, kind: energy}
+      - {id: pump, direction: out, kind: energy}
+      - {id: fan, direction: out, kind: energy}
+      - {id: net, direction: out, kind: energy}
+
+steps:
+  # ---- FUR: grate, secondary combustion zone (adiabatic, its heat leaves with the gas), the
+  # bottom-ash discharger, the SNCR injection in the upper furnace (D-004 to D-006)
+  - id: F101
+    block: FUR
+    title: Moving grate and secondary combustion zone
+    class: ReactingChemicals
+    reactions: [COMB_ORGF, COMB_ORGB, COMB_CH4, PIC_CO, PIC_VOC, NOX, N2O]
+    reactor: conversion
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: waste, direction: in, delegates: waste}
+      - {id: air, direction: in, delegates: air}
+      - {id: ng, direction: in, delegates: ng}
+      - {id: out, direction: out}
+  - id: V101
+    block: FUR
+    title: Bottom-ash discharger (wet quench) and grate siftings
+    class: Separating
+    recovery:
+      outlets:
+        ash: {ASH: 0.828983213}
+      provenance: assumed
+      source: "scripts/balance.py: the waste's mineral matter less the boiler ash, the fly ash and the stack dust (D-007); the bottom ash is counted dry, its quench water and unburnt carbon not (D-004)"
+    links: [{target: equipment, ref: Z-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ash, direction: out, delegates: ash}
+      - {id: gas, direction: out}
+  - id: R102
+    block: FUR
+    title: SNCR (ammonia water injected into the upper furnace)
+    class: ReactingChemicals
+    reactions: [SNCR, NH3_OX]
+    reactor: conversion
+    links: [{target: equipment, ref: R-102}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: nh3w, direction: in, delegates: nh3w}
+      - {id: out, direction: out, delegates: gas}
+  # ---- BLR: membrane-wall passes, evaporator, superheaters and economiser (D-008)
+  - id: H101
+    block: BLR
+    title: Boiler, flue-gas side (radiant passes, superheaters, evaporator, economiser)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-101}]
+    ports:
+      - {id: in, direction: in, delegates: gas_in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: H102
+    block: BLR
+    title: Boiler, water-steam side (economiser, drum, evaporator, superheaters)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-101}]
+    ports:
+      - {id: bfw, direction: in, delegates: bfw}
+      - {id: steam, direction: out, delegates: steam}
+      - {id: heat, direction: in, kind: energy}
+  - id: V102
+    block: BLR
+    title: Boiler ash hoppers
+    class: Separating
+    recovery:
+      outlets:
+        ash: {ASH: 0.620448101}
+      provenance: assumed
+      source: "scripts/balance.py: 30 kg/t of boiler ash, the midpoint of 20 to 40 kg/t (WI BREF section 3.4.1, Table 3.13), D-007"
+    links: [{target: equipment, ref: H-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ash, direction: out, delegates: ash}
+      - {id: gas, direction: out, delegates: gas_out}
+  # ---- FGT (D-007)
+  - id: R302
+    block: FGT
+    title: Lime slaker and slurry tank
+    class: ReactingChemicals
+    reactions: [SLAKE]
+    reactor: conversion
+    links: [{target: equipment, ref: R-302}]
+    ports:
+      - {id: cao, direction: in, delegates: cao}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+  - id: R301
+    block: FGT
+    title: Spray absorber (lime slurry atomised into the flue gas, the water evaporated)
+    class: ReactingChemicals
+    reactions: [NEUT_HCL, NEUT_SO2, NEUT_HF]
+    reactor: conversion
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: slurry, direction: in}
+      - {id: ac, direction: in, delegates: ac}
+      - {id: out, direction: out}
+  - id: F301
+    block: FGT
+    title: Bag filter (with the filter cake's further absorption)
+    class: Separating
+    recovery:
+      outlets:
+        residue: {ASH: 0.998932051, CACL2: 1.0, CASO4: 1.0, CAF2: 1.0, CAOH2: 1.0, AC: 1.0}
+      provenance: assumed
+      source: "scripts/balance.py: dust at the BAT-AEL midpoint 3.5 mg/Nm3 (< 2 to 5, daily average; WI BREF Table 5.3), the solids otherwise retained (D-007)"
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: residue, direction: out, delegates: residue}
+      - {id: gas, direction: out}
+  - id: K301
+    block: FGT
+    title: Induced-draught fan
+    class: Compressing
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: stack}
+      - {id: power, direction: in, kind: energy, delegates: fan}
+  # ---- STC (D-009)
+  - id: X201
+    block: STC
+    title: Back-pressure steam turbine with generator
+    class: DrivingByTurbine
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: steam, direction: in, delegates: steam}
+      - {id: exhaust, direction: out}
+      - {id: power, direction: out, kind: energy, delegates: power}
+      - {id: loss, direction: out, kind: energy, delegates: gen_loss}
+  - id: E201
+    block: STC
+    title: District-heating condenser (exhaust steam to condensate) and the plant's own heat users
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: dh, direction: out, kind: energy, delegates: dh}
+      - {id: own, direction: out, kind: energy}
+  - id: U902
+    block: STC
+    title: "Own heat use: deaeration, air and building heating, tracing (from the exhaust header)"
+    class: ProcessStep
+    ports:
+      - {id: heat, direction: in, kind: energy}
+  - id: P201
+    block: STC
+    title: Boiler feed pump
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: bfw}
+      - {id: power, direction: in, kind: energy, delegates: pump}
+  # ---- EL (D-009)
+  - id: T901
+    block: EL
+    title: Generator bus, step-up transformer and auxiliary distribution
+    class: ProcessStep
+    links: [{target: equipment, ref: T-901}]
+    ports:
+      - {id: gen, direction: in, kind: energy, delegates: gen}
+      - {id: pump, direction: out, kind: energy, delegates: pump}
+      - {id: fan, direction: out, kind: energy, delegates: fan}
+      - {id: loads, direction: out, kind: energy}
+      - {id: net, direction: out, kind: energy, delegates: net}
+  - id: U901
+    block: EL
+    title: "Other electrical loads: forced-draught fans, crane, grate and ash drives, FGC, pumps, building"
+    class: ProcessStep
+    ports:
+      - {id: power, direction: in, kind: energy}
+
+streams:
+  # ---- feeds (D-002 to D-007)
+  - id: S1
+    title: Mixed municipal solid waste to the feed hopper
+    from: MSW.out
+    to: F101.waste
+    template: waste
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-008: the waste at the reference temperature of its LHV"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 20000.0, basis: mass, provenance: assumed, source: "D-002: 20 t/h, one line (160 kt/a in 8000 h)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.275, ORGF: 0.1835407, ORGB: 0.2587260, ASH: 0.2827333}, provenance: given, source: "D-003: the ultimate analysis of German municipal waste at the midpoints of WI BREF Table 1.6 (water 15-40 %; H, O, N, S, Cl, F of the dry waste), the carbon 37.78 % of the dry waste closed on the 9 GJ/t LHV (Table 2.10) by the Channiwala and Parikh (2002) correlation, 41.5 % of it fossil (section 3.2.1); the mineral matter by difference"}
+  - id: S2
+    title: Combustion air
+    from: AIR.out
+    to: F101.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: ambient, not preheated (ASSUMED)"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-008: forced-draught fan discharge under the grate"}
+        composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.009684}, provenance: given, source: "dry air, chemicals/chemicals.yaml air (U.S. Standard Atmosphere 1976); argon with the other trace gases, CO2 and humidity not counted (D-004)"}
+        flow: {value: 112141.0, provenance: calculated, source: 'cheme process propagate: spec air (S8 O2 mole fraction 0.07)', fingerprint: 9f2a07d52b09824b}
+  - id: S3
+    title: Natural gas to the support burners
+    from: NG.out
+    to: F101.ng
+    template: fuel
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-004: burner supply"}
+        flow: {value: 175.7875, basis: mass, provenance: given, source: "D-004: 12.25 Nm3/t, the midpoint of 4.5 to 20 m3/t (WI BREF section 3.7.2.3, Austrian plants), x 0.7175 kg/Nm3 methane x 20 t/h; a year average (start-up, shutdown, support), not a full-load rate"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-004: natural gas taken as methane"}
+  - id: S4
+    title: Ammonia water to the SNCR injectors
+    from: NH3W.out
+    to: R102.nh3w
+    template: ammonia-water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 500.0, provenance: assumed, source: "D-006: injection pump discharge"}
+        flow: {value: 45.0, basis: mass, provenance: given, source: "D-006: 2.25 kg/t of ammonia water, the midpoint of the typical 2 to 2.5 kg/t (WI BREF section 3.7.2.2), x 20 t/h"}
+        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: given, source: "D-006: 25 % NH3 (WI BREF section 3.7.2.2), the grade of ammonium-hydroxide-1's product (25.0 wt%)"}
+  - id: S20
+    title: Quicklime to the slaker
+    from: CAO.out
+    to: R302.cao
+    template: lime
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        flow: {value: 170.0, basis: mass, provenance: given, source: "D-007: 8.5 kg/t, the midpoint of 7 to 10 kg/t for semi-wet FGC (WI BREF section 4.5.3.2, Table 4.23), x 20 t/h"}
+        composition: {basis: mass_fraction, values: {CAO: 1.0}, provenance: assumed, source: "D-007: counted as CaO, as lime-1's product"}
+  - id: S21
+    title: Process water to the slaker (slaking and slurry water)
+    from: PW.out
+    to: R302.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-007"}
+        flow: {value: 3179.5, basis: mass, provenance: assumed, source: "scripts/balance.py: the water the spray absorber evaporates to cool the gas from 473 to 413 K, plus the slaking water (D-007)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
+  - id: S24
+    title: Activated carbon to the absorber
+    from: AC.out
+    to: R301.ac
+    template: carbon
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-007: pneumatic injection"}
+        flow: {value: 35.0, basis: mass, provenance: given, source: "D-007: 1.75 kg/t, the midpoint of 0.5 to 3 kg/t typical for MSWIs (WI BREF section 4.5.5.5), x 20 t/h"}
+        composition: {basis: mass_fraction, values: {AC: 1.0}, provenance: assumed, source: "D-007: counted as carbon"}
+  # ---- furnace and SNCR
+  - id: S5
+    title: Combustion products with the waste's mineral matter, leaving the secondary combustion zone
+    from: F101.out
+    to: V101.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 1477.6, provenance: assumed, source: "scripts/balance.py: adiabatic temperature of the gas with all the mineral matter (D-008); the membrane walls take heat from here on (counted in the boiler)"}
+        pressure: {value: 100.9, provenance: assumed, source: "D-008: furnace at slight negative pressure"}
+        flow: {value: 132317.0, provenance: calculated, source: 'cheme process propagate: reactor F101 from S1 S2 S3', fingerprint: a366355e582aed60}
+        composition: {basis: mole_fraction, values: {H2O: 0.120776, ORGF: 0.0, ORGB: 0.0, ASH: 0.0210086, N2: 0.675768, O2: 0.0688586, AR: 0.00836953, CH4: 7.51364e-05, CO2: 0.0445819, SO2: 0.000305432, HCL: 0.000498872, HF: 4.07242e-05, CO2B: 0.0595592, CO: 2.67762e-05, NMVOC: 4.50977e-06, NO2: 0.00012183, N2O: 5.07178e-06}, provenance: calculated, source: 'cheme process propagate: reactor F101 from S1 S2 S3', fingerprint: d07ff9bb942574eb}
+  - id: S6
+    title: Bottom ash (dry) to the discharger and out
+    from: V101.ash
+    to: BA.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 773.15, provenance: assumed, source: "D-008: bottom ash leaving the grate into the quench (ASSUMED); its heat is lost"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 4687.63, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 71187270119ed2c3}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0, CO2B: 0.0, H2O: 0.0, CO: 0.0, CH4: 0.0, NMVOC: 0.0, NO2: 0.0, N2O: 0.0, NH3: 0.0, HCL: 0.0, SO2: 0.0, HF: 0.0, ASH: 1.0, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 71187270119ed2c3}
+  - id: S7
+    title: Flue gas with fly ash to the SNCR zone
+    from: V101.gas
+    to: R102.gas
+    template: flue
+    state:
+      design:
+        temperature: {value: 1500.4, provenance: assumed, source: "scripts/balance.py: the gas's adiabatic temperature after the bottom ash has left at 773 K (D-008)"}
+        pressure: {value: 100.9, provenance: assumed, source: "D-008"}
+        flow: {value: 127629.0, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 71187270119ed2c3}
+        composition: {basis: mole_fraction, values: {N2: 0.687745, O2: 0.0700791, AR: 0.00851787, CO2: 0.0453721, CO2B: 0.0606148, H2O: 0.122917, CO: 2.72508e-05, CH4: 7.64681e-05, NMVOC: 4.5897e-06, NO2: 0.000123989, N2O: 5.16167e-06, NH3: 0.0, HCL: 0.000507714, SO2: 0.000310846, HF: 4.1446e-05, ASH: 0.0036565, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 71187270119ed2c3}
+  - id: S8
+    title: Flue gas to the boiler passes
+    from: R102.out
+    to: H101.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 1500.3, provenance: assumed, source: "scripts/balance.py: after the ammonia water's evaporation and the SNCR reactions (D-006, D-008)"}
+        pressure: {value: 100.8, provenance: assumed, source: "D-008"}
+        flow: {value: 127674.0, provenance: calculated, source: 'cheme process propagate: reactor R102 from S4 S7', fingerprint: 7238efb188f12b84}
+        composition: {basis: mole_fraction, values: {NH3: 1.26903e-05, H2O: 0.123469, N2: 0.687405, O2: 0.0699997, AR: 0.00851239, CO2: 0.0453429, CO2B: 0.0605758, CO: 2.72333e-05, CH4: 7.64189e-05, NMVOC: 4.58675e-06, NO2: 5.52691e-05, N2O: 5.15835e-06, HCL: 0.000507387, SO2: 0.000310646, HF: 4.14193e-05, ASH: 0.00365415, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S4 S7', fingerprint: 424ae2fb72ad515d}
+  # ---- boiler
+  - id: S9
+    title: Flue gas at the boiler exit
+    from: H101.out
+    to: V102.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-008: boiler exit at 473 K (ASSUMED), above the acid dew point and in the window of a semi-wet absorber"}
+        pressure: {value: 100.0, provenance: assumed, source: "D-008"}
+        flow: {value: 127674.0, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S8', fingerprint: 057d0d17559f621d}
+        composition: {basis: mole_fraction, values: {NH3: 1.26903e-05, H2O: 0.123469, N2: 0.687405, O2: 0.0699997, AR: 0.00851239, CO2: 0.0453429, CO2B: 0.0605758, CO: 2.72333e-05, CH4: 7.64189e-05, NMVOC: 4.58675e-06, NO2: 5.52691e-05, N2O: 5.15835e-06, HCL: 0.000507387, SO2: 0.000310646, HF: 4.14193e-05, ASH: 0.00365415, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S8', fingerprint: 057d0d17559f621d}
+  - id: S10
+    title: Boiler ash
+    from: V102.ash
+    to: BOA.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-008: at the boiler exit temperature"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 599.999, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: 9adc6e33bcc6655a}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0, CO2B: 0.0, H2O: 0.0, CO: 0.0, CH4: 0.0, NMVOC: 0.0, NO2: 0.0, N2O: 0.0, NH3: 0.0, HCL: 0.0, SO2: 0.0, HF: 0.0, ASH: 1.0, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: 9adc6e33bcc6655a}
+  - id: S11
+    title: Flue gas to the spray absorber
+    from: V102.gas
+    to: R301.gas
+    template: flue
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 100.0, provenance: assumed, source: "D-008"}
+        flow: {value: 127074.0, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: 9adc6e33bcc6655a}
+        composition: {basis: mole_fraction, values: {N2: 0.688967, O2: 0.0701588, AR: 0.00853174, CO2: 0.0454459, CO2B: 0.0607135, H2O: 0.12375, CO: 2.72952e-05, CH4: 7.65926e-05, NMVOC: 4.59717e-06, NO2: 5.53947e-05, N2O: 5.17007e-06, NH3: 1.27191e-05, HCL: 0.00050854, SO2: 0.000311352, HF: 4.15134e-05, ASH: 0.00139009, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S9', fingerprint: 9adc6e33bcc6655a}
+  # ---- flue-gas cleaning
+  - id: S22
+    title: Lime slurry to the spray absorber's atomiser
+    from: R302.out
+    to: R301.slurry
+    template: slurry
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: the slaking heat left out (ASSUMED)"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-007"}
+        flow: {value: 3349.5, provenance: calculated, source: 'cheme process propagate: reactor R302 from S20 S21', fingerprint: 268f3bc2e7596104}
+        composition: {basis: mole_fraction, values: {CAO: 0.0, H2O: 0.982823, CAOH2: 0.0171767}, provenance: calculated, source: 'cheme process propagate: reactor R302 from S20 S21', fingerprint: 5be198557e9275a4}
+  - id: S23
+    title: Flue gas with the spent sorbent, the carbon and the fly ash to the bag filter
+    from: R301.out
+    to: F301.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-007: spray absorber outlet at 413 K (ASSUMED), the water fully evaporated"}
+        pressure: {value: 99.0, provenance: assumed, source: "D-008"}
+        flow: {value: 130458.0, provenance: calculated, source: 'cheme process propagate: reactor R301 from S24 S11 S22', fingerprint: bfbc229649276824}
+        composition: {basis: mole_fraction, values: {AC: 0.000637167, N2: 0.66204, O2: 0.0672715, AR: 0.00819829, CO2: 0.0436697, CO2B: 0.0583406, H2O: 0.157656, CO: 2.62284e-05, CH4: 7.35991e-05, NMVOC: 4.4175e-06, NO2: 5.32297e-05, N2O: 4.96801e-06, NH3: 1.2222e-05, HCL: 3.35846e-06, SO2: 8.60149e-06, HF: 1.22406e-06, ASH: 0.00133576, ORGF: 0.0, ORGB: 0.0, CAO: 0.0, CAOH2: 0.000110303, CACL2: 0.000242653, CASO4: 0.000290582, CAF2: 1.93334e-05}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S24 S11 S22', fingerprint: 4a0cddd7db197cf5}
+  - id: S25
+    title: Cleaned flue gas to the ID fan
+    from: F301.gas
+    to: K301.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "scripts/balance.py: D-007"}
+        pressure: {value: 97.5, provenance: assumed, source: "D-008: after the bag filter"}
+        flow: {value: 129708.0, provenance: calculated, source: 'cheme process propagate: separator F301 from S23', fingerprint: d36474e0000c5efb}
+        composition: {basis: mole_fraction, values: {N2: 0.663789, O2: 0.0674492, AR: 0.00821995, CO2: 0.0437851, CO2B: 0.0584947, H2O: 0.158072, CO: 2.62977e-05, CH4: 7.37935e-05, NMVOC: 4.42917e-06, NO2: 5.33703e-05, N2O: 4.98113e-06, NH3: 1.22543e-05, HCL: 3.36733e-06, SO2: 8.62421e-06, HF: 1.22729e-06, ASH: 1.43029e-06, ORGF: 0.0, ORGB: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0, CAO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F301 from S23', fingerprint: d36474e0000c5efb}
+  - id: S26
+    title: FGC residue (fly ash, salts, excess lime, spent carbon)
+    from: F301.residue
+    to: FGCR.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-007: at the filter's temperature"}
+        pressure: {value: 101.3, provenance: assumed, source: "atmospheric"}
+        flow: {value: 749.996, provenance: calculated, source: 'cheme process propagate: separator F301 from S23', fingerprint: d36474e0000c5efb}
+        composition: {basis: mole_fraction, values: {N2: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0, CO2B: 0.0, H2O: 0.0, CO: 0.0, CH4: 0.0, NMVOC: 0.0, NO2: 0.0, N2O: 0.0, NH3: 0.0, HCL: 0.0, SO2: 0.0, HF: 0.0, ASH: 0.506509, ORGF: 0.0, ORGB: 0.0, CAOH2: 0.0418707, CACL2: 0.0921104, CASO4: 0.110304, CAF2: 0.0073389, AC: 0.241867, CAO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F301 from S23', fingerprint: d36474e0000c5efb}
+  - id: S27
+    title: Cleaned flue gas to the stack
+    from: K301.out
+    to: STACK.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 419.32, provenance: assumed, source: "scripts/balance.py: the fan's work as heat (D-008)"}
+        pressure: {value: 103.0, provenance: assumed, source: "D-008: fan discharge to the stack (5.5 kPa rise, ASSUMED)"}
+        flow: {value: 129708.0, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S25', fingerprint: 8bf657a2102827bd}
+        composition: {basis: mole_fraction, values: {N2: 0.663789, O2: 0.0674492, AR: 0.00821995, CO2: 0.0437851, CO2B: 0.0584947, H2O: 0.158072, CO: 2.62977e-05, CH4: 7.37935e-05, NMVOC: 4.42917e-06, NO2: 5.33703e-05, N2O: 4.98113e-06, NH3: 1.22543e-05, HCL: 3.36733e-06, SO2: 8.62421e-06, HF: 1.22729e-06, ASH: 1.43029e-06, ORGF: 0.0, ORGB: 0.0, CAOH2: 0.0, CACL2: 0.0, CASO4: 0.0, CAF2: 0.0, AC: 0.0, CAO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S25', fingerprint: 8bf657a2102827bd}
+  # ---- water-steam cycle (D-009)
+  - id: S30
+    title: Live steam to the turbine
+    from: H102.steam
+    to: X201.steam
+    template: water
+    state:
+      design:
+        temperature: {value: 673.15, provenance: assumed, source: "D-009: 673 K (ASSUMED, a moderate steam temperature because of the superheaters' chloride corrosion)"}
+        pressure: {value: 4000.0, provenance: assumed, source: "D-009: 4.0 MPa(a) (ASSUMED)"}
+        flow: {value: 58859.1, basis: mass, provenance: assumed, source: "scripts/balance.py: the boiler duty Q1 over the enthalpy rise from the feed water (IAPWS-95), D-009"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "steam"}
+  - id: S31
+    title: Turbine exhaust steam to the district-heating condenser
+    from: X201.exhaust
+    to: E201.in
+    template: water
+    state:
+      design:
+        temperature: {value: 388.3, provenance: assumed, source: "scripts/balance.py: expansion to 170 kPa(a) at 78 % isentropic efficiency (ASSUMED), vapour quality 0.995 (D-009)"}
+        pressure: {value: 170.0, provenance: given, source: "WI BREF Annex 8.2.2, Table 8.4 (the example plant's 1.7 bar(a) back pressure), D-009"}
+        flow: {value: 58859.1, basis: mass, provenance: assumed, source: "scripts/balance.py: = S30 (no extraction, D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "steam"}
+  - id: S32
+    title: Condensate from the district-heating condenser
+    from: E201.out
+    to: P201.in
+    template: water
+    state:
+      design:
+        temperature: {value: 388.3, provenance: assumed, source: "scripts/balance.py: saturated at 170 kPa(a), not subcooled (D-009)"}
+        pressure: {value: 170.0, provenance: assumed, source: "D-009"}
+        flow: {value: 58859.1, basis: mass, provenance: assumed, source: "scripts/balance.py: = S31; blowdown and make-up not counted (D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "condensate"}
+  - id: S33
+    title: Boiler feed water
+    from: P201.out
+    to: H102.bfw
+    template: water
+    state:
+      design:
+        temperature: {value: 388.92, provenance: assumed, source: "scripts/balance.py: S32 pumped to 4.5 MPa(a) (D-009)"}
+        pressure: {value: 4500.0, provenance: assumed, source: "D-009: feed pump discharge (ASSUMED)"}
+        flow: {value: 58859.1, basis: mass, provenance: assumed, source: "scripts/balance.py: = S32 (D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "feed water"}
+  # ---- energy streams (D-008, D-009)
+  - {id: Q1, title: Boiler duty to the water-steam side, kind: energy, from: H101.heat, to: H102.heat, state: {design: {duty: {value: 44561.9, provenance: assumed, source: "scripts/balance.py: the gas's enthalpy from S8 to S9 less the wall loss Q2 (D-008)"}}}}
+  - {id: Q2, title: Furnace and boiler wall loss, kind: energy, from: H101.loss, to: AMBIENT.wall, state: {design: {duty: {value: 523.5, provenance: assumed, source: "scripts/balance.py: 1 % of the heat input (ASSUMED, D-008)"}}}}
+  - {id: Q3, title: Generator output, kind: energy, from: X201.power, to: T901.gen, state: {design: {duty: {value: 8390.4, provenance: assumed, source: "scripts/balance.py: S30 expanded to 170 kPa(a) at 78 % isentropic efficiency, generator 97.5 % (ASSUMED, D-009)"}}}}
+  - {id: Q4, title: Generator loss, kind: energy, from: X201.loss, to: AMBIENT.gen, state: {design: {duty: {value: 215.1, provenance: assumed, source: "scripts/balance.py: 2.5 % of the shaft power (D-009)"}}}}
+  - {id: Q5, title: Net heat to district heating, kind: energy, from: E201.dh, to: DH.in, state: {design: {duty: {value: 32789.7, provenance: assumed, source: "scripts/balance.py: the exhaust's condensation S31 to S32 less the own heat use Q6 (D-009)"}}}}
+  - {id: Q6, title: Own heat use from the exhaust header, kind: energy, from: E201.own, to: U902.heat, state: {design: {duty: {value: 3260.0, provenance: assumed, source: "scripts/balance.py: 163 kWh/t x 20 t/h, the weighted mean self-used heat of 184 CHP plants (CEWEP Energy Report III, Annex A), D-009"}}}}
+  - {id: Q7, title: Boiler feed pump power, kind: energy, from: T901.pump, to: P201.power, state: {design: {duty: {value: 106.8, provenance: assumed, source: "scripts/balance.py: S32 from 170 to 4500 kPa(a), 70 % pump and motor (ASSUMED, D-009)"}}}}
+  - {id: Q8, title: ID fan power, kind: energy, from: T901.fan, to: K301.power, state: {design: {duty: {value: 327.4, provenance: assumed, source: "scripts/balance.py: S25's volume at 413 K and 97.5 kPa(a), 5.5 kPa rise, 75 % fan and motor (ASSUMED, D-008)"}}}}
+  - {id: Q9, title: Other electrical loads, kind: energy, from: T901.loads, to: U901.power, state: {design: {duty: {value: 1705.8, provenance: assumed, source: "scripts/balance.py: 107 kWh/t x 20 t/h, the average own electricity use of MSW plants (WI BREF section 3.5.3, Table 3.37), less Q7 and Q8 (D-009)"}}}}
+  - {id: Q10, title: Net electricity export, kind: energy, from: T901.net, to: ELEC.in, state: {design: {duty: {value: 6250.4, provenance: assumed, source: "scripts/balance.py: Q3 less the own use of 107 kWh/t (Q7 + Q8 + Q9), D-009"}}}}
+layout: {bfd: {}, pfd: {}}

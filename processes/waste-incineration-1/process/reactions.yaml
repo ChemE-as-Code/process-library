@@ -1,0 +1,113 @@
+# Reactions of waste-incineration-1 (DESIGN.md D-004 to D-007). Schema: `cheme schema
+# process-reactions`. Model basis: conversions per step, not kinetics; no duty is written by core
+# for these steps (the furnace is adiabatic, the boiler's heat and every other energy stream come
+# from scripts/balance.py, L-2).
+#
+# - The waste's combustible matter (ORGF, ORGB) burns out completely (IPCC 2006 oxidation factor
+#   1 for MSW incineration, D-004): carbon to CO2, hydrogen to water, the S, Cl and F to SO2, HCl
+#   and HF (all of them to the gas, ASSUMED, D-007), the nitrogen to N2.
+# - The minor products of incomplete combustion and the nitrogen oxides are written as small
+#   conversions so that the cleaned flue gas leaves at the WI BREF's BAT-AEL midpoints (CO, TVOC,
+#   NOx, NH3) and the IPCC defaults (CH4, N2O): the conversions are scripts/balance.py's, which
+#   iterates them with the flue-gas volume (D-005, D-006). They are bookkeeping, not mechanisms:
+#   CO, CH4 and TVOC take their carbon from the support gas (fossil, as the Tier 1 entry counted
+#   them, ASSUMED), NOx and N2O their nitrogen from the N2 at the furnace inlet (fuel and thermal
+#   NOx are not told apart).
+# - The acid gases are neutralised by the slaked lime in the spray absorber at the conversions
+#   that leave the BAT-AEL midpoints at the stack (D-007).
+# Stoichiometry of the lumps per kmol of C10000H9462O3676N193S30Cl49F4: O2 (2 x 10000 + 4704.5 +
+# 2 x 30 - 3676) / 2 = 10544.25; H2O (9462 - 49 - 4) / 2 = 4704.5; N2 193 / 2 = 96.5.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- furnace F-101 (step F101)
+  - id: COMB_ORGF
+    title: Combustion of the waste's combustible matter of fossil carbon
+    equation: C10000H9462O3676N193S30Cl49F4 + 10544.25 O2 -> 10000 CO2 + 4704.5 H2O + 96.5 N2 + 30 SO2 + 49 HCl + 4 HF
+    stoichiometry: {ORGF: -1, O2: -10544.25, CO2: 10000, H2O: 4704.5, N2: 96.5, SO2: 30, HCL: 49, HF: 4}
+    phase: vapor
+    conversion: {key: ORGF, value: 1.0, provenance: given, source: "complete burnout: IPCC (2006) Vol. 5, ch. 5, Table 5.2, oxidation factor 100 % for MSW incineration (D-004); the unburnt carbon of the bottom ash is not counted (D-004)"}
+    sources: ["IPCC (2006) Guidelines for National GHG Inventories, Vol. 5 Waste, ch. 5, Table 5.2"]
+  - id: COMB_ORGB
+    title: Combustion of the waste's combustible matter of biogenic carbon
+    equation: C10000H9462O3676N193S30Cl49F4 + 10544.25 O2 -> 10000 CO2 + 4704.5 H2O + 96.5 N2 + 30 SO2 + 49 HCl + 4 HF
+    stoichiometry: {ORGB: -1, O2: -10544.25, CO2B: 10000, H2O: 4704.5, N2: 96.5, SO2: 30, HCL: 49, HF: 4}
+    phase: vapor
+    conversion: {key: ORGB, value: 1.0, provenance: given, source: "complete burnout: IPCC (2006) Vol. 5, ch. 5, Table 5.2, oxidation factor 100 % for MSW incineration (D-004)"}
+    sources: ["IPCC (2006) Guidelines for National GHG Inventories, Vol. 5 Waste, ch. 5, Table 5.2"]
+  - id: COMB_CH4
+    title: Combustion of the support burners' natural gas (as methane)
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 0.9528024914, provenance: assumed, source: "scripts/balance.py: the rest of the methane after PIC_CO, PIC_VOC and the unburnt methane of the IPCC default (D-005)"}
+  - id: PIC_CO
+    title: Carbon left as CO (incomplete combustion), written against the support gas
+    equation: CH4 + 1.5 O2 -> CO + 2 H2O
+    stoichiometry: {CH4: -1, O2: -1.5, CO: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 0.01094725104, provenance: assumed, source: "scripts/balance.py: CO at the BAT-AEL midpoint 30 mg/Nm3 (10 to 50, daily average; WI BREF Table 5.6) of the cleaned flue gas, dry at 11 % O2 (D-005)"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.6"]
+  - id: PIC_VOC
+    title: Carbon left as volatile organic compounds (TVOC as C3H6), written against the support gas
+    equation: 3 CH4 + 1.5 O2 -> C3H6 + 3 H2O
+    stoichiometry: {CH4: -3, O2: -1.5, NMVOC: 1, H2O: 3}
+    phase: vapor
+    conversion: {key: CH4, value: 0.005531349765, provenance: assumed, source: "scripts/balance.py: TVOC at the BAT-AEL midpoint 6.5 mg C/Nm3 (< 3 to 10, daily average; WI BREF Table 5.7), dry at 11 % O2 (D-005)"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.7"]
+  - id: NOX
+    title: Nitrogen oxides formed in the furnace (fuel and thermal NOx, as NO2)
+    equation: N2 + 2 O2 -> 2 NO2
+    stoichiometry: {N2: -1, O2: -2, NO2: 2}
+    phase: vapor
+    conversion: {key: N2, value: 9.026419013e-05, provenance: assumed, source: "scripts/balance.py: the raw NOx that SNCR brings to the BAT-AEL midpoint 100 mg/Nm3 as NO2 (50 to 150, existing plant, daily average; WI BREF Table 5.6) with the reducing share of the ammonia (D-006); 224 mg/Nm3 before SNCR"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.6"]
+  - id: N2O
+    title: Dinitrogen monoxide formed in the furnace
+    equation: N2 + 0.5 O2 -> N2O
+    stoichiometry: {N2: -1, O2: -0.5, N2O: 1}
+    phase: vapor
+    conversion: {key: N2, value: 7.515398485e-06, provenance: assumed, source: "scripts/balance.py: 50 g N2O per t of wet waste, the IPCC (2006) Vol. 5, ch. 5, Table 5.6 default for continuous MSW incineration (D-005)"}
+    sources: ["IPCC (2006) Guidelines for National GHG Inventories, Vol. 5 Waste, ch. 5, Table 5.6"]
+  # ---------------------------------------------------------------- SNCR (step R102)
+  - id: SNCR
+    title: Selective non-catalytic reduction of NOx by ammonia (NOx counted as NO2)
+    equation: 4 NH3 + 4 NO2 -> 4 N2 + 6 H2O + O2
+    stoichiometry: {NH3: -4, NO2: -4, N2: 4, H2O: 6, O2: 1}
+    phase: vapor
+    conversion: {key: NH3, value: 0.457690709, provenance: assumed, source: "scripts/balance.py: half of the ammonia not slipping reduces NOx (ASSUMED, D-006); the overall reaction 4 NO + 4 NH3 + O2 -> 4 N2 + 6 H2O written with the NOx as NO2, one NH3 per NOx"}
+  - id: NH3_OX
+    title: Oxidation of the excess ammonia in the SNCR zone
+    equation: 4 NH3 + 3 O2 -> 2 N2 + 6 H2O
+    stoichiometry: {NH3: -4, O2: -3, N2: 2, H2O: 6}
+    phase: vapor
+    conversion: {key: NH3, value: 0.457690709, provenance: assumed, source: "scripts/balance.py: the other half of the ammonia not slipping (ASSUMED, D-006); the slip, 8.5 mg/Nm3, is the BAT-AEL midpoint for an existing plant with SNCR without wet abatement (2 to 15, WI BREF Table 5.6 and its footnote 3)"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.6"]
+  # ---------------------------------------------------------------- lime slaker R-302 and spray absorber R-301
+  - id: SLAKE
+    title: Slaking of quicklime
+    equation: CaO + H2O -> Ca(OH)2
+    stoichiometry: {CAO: -1, H2O: -1, CAOH2: 1}
+    phase: liquid
+    conversion: {key: CAO, value: 1.0, provenance: assumed, source: "complete slaking in the slaker (D-007)"}
+  - id: NEUT_HCL
+    title: Neutralisation of HCl by slaked lime
+    equation: Ca(OH)2 + 2 HCl -> CaCl2 + 2 H2O
+    stoichiometry: {CAOH2: -1, HCL: -2, CACL2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: HCL, value: 0.993127264, provenance: assumed, source: "scripts/balance.py: HCl at the BAT-AEL midpoint 5 mg/Nm3 (< 2 to 8, existing plant, daily average; WI BREF Table 5.5) at the stack (D-007)"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.5"]
+  - id: NEUT_SO2
+    title: Absorption of SO2 by slaked lime, oxidised to sulfate
+    equation: Ca(OH)2 + SO2 + 0.5 O2 -> CaSO4 + H2O
+    stoichiometry: {CAOH2: -1, SO2: -1, O2: -0.5, CASO4: 1, H2O: 1}
+    phase: vapor
+    conversion: {key: SO2, value: 0.971250093, provenance: assumed, source: "scripts/balance.py: SO2 at the BAT-AEL midpoint 22.5 mg/Nm3 (5 to 40, existing plant, daily average; WI BREF Table 5.5) at the stack; the residue's sulfite counted as sulfate (ASSUMED, D-007)"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.5"]
+  - id: NEUT_HF
+    title: Neutralisation of HF by slaked lime
+    equation: Ca(OH)2 + 2 HF -> CaF2 + 2 H2O
+    stoichiometry: {CAOH2: -1, HF: -2, CAF2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: HF, value: 0.969314847, provenance: assumed, source: "scripts/balance.py: HF at the BAT-AEL upper bound < 1 mg/Nm3 (WI BREF Table 5.5; the bound used, ASSUMED) at the stack (D-007)"}
+    sources: ["Neuwahl et al. (2019) WI BREF, EUR 29971 EN, BAT conclusions, Table 5.5"]
