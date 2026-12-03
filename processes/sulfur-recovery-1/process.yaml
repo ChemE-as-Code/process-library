@@ -1,36 +1,106 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of sulfur-recovery-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written inventory from REF BREF ranges and
+# AP-42 factors, H2S feed only) to a Tier 2 concept flowsheet of the same route (issue #623);
+# DESIGN.md D-001 records the route, D-010 the functional unit and multi-functionality, D-012 what
+# changed against the Tier 1 dataset.
 schema: cheme-as-code/process/v1
 id: sulfur-recovery-1
-title: Sulfur recovery from acid gas by the modified Claus process with a catalytic oxidation tail gas unit
+title: Sulfur recovery from refinery acid gas by the modified Claus process with a selective oxidation tail gas stage (100 t/d)
 summary: >-
-  Sourced conceptual inventory per tonne of liquid sulfur from refinery acid gas: recovery, fuel,
-  electricity, steam and cooling water from the EU REF BREF, incinerator NOx, CO and hydrocarbons
-  from US EPA AP-42. Steam exported as a co-product. No flowsheet; not reviewed.
+  Continuous sulfur recovery unit on refinery amine acid gas: reaction furnace with waste heat
+  boiler, two catalytic Claus stages and a SuperClaus-type selective oxidation stage, thermal
+  incinerator; 98.5 % recovery, HP and LP steam exported. Concept stage, balance solved by core,
+  preliminary LCI.
+description: |
+  Hydrogen sulfide from the refinery's amine regenerators is turned into liquid sulfur by the
+  modified Claus process: in the reaction furnace about one third of the H2S burns to SO2 (2 H2S
+  + 3 O2 -> 2 SO2 + 2 H2O), and the rest reacts with it to sulfur (2 H2S + SO2 -> 3 S + 2 H2O),
+  first in the gas phase of the furnace and then over activated alumina in two catalytic stages,
+  each with a reheater, a converter and a sulfur condenser (US EPA AP-42 section 8.13). The Claus
+  section runs with excess H2S, so that its tail gas carries about 1.5 vol% H2S and little SO2;
+  air is added and a selective oxidation catalyst of the SuperClaus type turns most of the H2S
+  directly into sulfur (Lagas, Borsboom and Berben 1988; REF BREF 2015 section 4.23.5.2.2). What
+  is left is burnt to SO2 in a thermal incinerator on natural gas at 973 K and leaves by the
+  stack. The acid gas is the REF BREF's typical refinery acid gas (90 % H2S, 9.5 % CO2, 0.5 %
+  hydrocarbons, dry), saturated with water; the unit makes 100 t/d of sulfur.
+
+  The material balance is solved by cheme-as-code (core ADR 0070): the furnace, the converters,
+  the oxidation reactor and the incinerator are conversion steps, the condensers component
+  splits; four design specifications set the acid gas for 100 t/d, the furnace air for 1.5 vol%
+  H2S in the Claus tail gas, the oxidation air and the incinerator air. The stage recoveries land
+  on the sources: 67.1 % in the thermal stage (65 to 70 %, AP-42), 95.2 % after the two Claus
+  stages and 98.5 % overall (the REF BREF's median for this tail gas category). The waste heat
+  boiler's net steam is core's conversion duty on the elements basis; the condensers, reheaters,
+  adiabatic temperatures and the incinerator's fuel come from a balance script that closes the
+  plant's energy balance. Per tonne of sulfur: 1.27 t of acid gas (1.079 t H2S), 3.74 t of air,
+  56.5 kg of natural gas, 45 kWh of electricity; exported 1278 kWh of HP steam (1.95 t at 4500
+  kPa(a)) and 610 kWh of LP steam (0.95 t at 450 kPa(a)); 30.4 kg SO2 and 317 kg CO2 (the acid
+  gas's own CO2 included) to air. The acid gas enters burden-free (cut-off at material recovery)
+  and the burdens are shared between the sulfur and the steam by exergy. See DESIGN.md for every
+  assumption.
 families: [sulfuric-acid]
-keywords: [sulfur recovery, SRU, Claus process, modified Claus, tail gas treatment, SuperClaus, acid gas, hydrogen sulfide, incinerator, SO2 emissions]
-facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [combustion, reaction, condensation, heat-exchange], region: EU}
+keywords: [sulfur recovery, SRU, Claus process, modified Claus, SuperClaus, selective oxidation, tail gas treatment, acid gas, hydrogen sulfide, amine regenerator, reaction furnace, waste heat boiler, incinerator, SO2 emissions, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [combustion, reaction, condensation, heat-exchange]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The stage conversions are set to
+# sourced recoveries, not predicted by an equilibrium or kinetic model (DESIGN.md D-006).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 19 steps within tolerance). cheme process propagate solves
+    the feeds with four design specifications (100 t/d of sulfur; 1.5 mol% H2S after the second
+    Claus stage, inside SUPERCLAUS-99's 0.8 to 3.0 vol%; 1 mol O2 per mol H2S at the oxidation
+    reactor; 2 mol% O2 in the flue gas), the conversion steps of the furnace (lumped as three
+    steps, L-2), the two Claus converters, the oxidation reactor and the incinerator, and four
+    condensers. The waste heat boiler's net HP steam (5.32 MW) is core's conversion duty on the
+    elements basis from the ideal-gas data of process/materials.yaml; scripts/balance.py gives the
+    condenser and reheater duties (liquid sulfur from thermo 0.6.1, L-3), the adiabatic outlet
+    temperatures and the incinerator's fuel, reproduces core's duty and closes the plant's energy
+    balance within 0.1 kW. Preliminary gate-to-gate LCI: the acid gas free (cut-off at material
+    recovery, D-010), natural gas and electricity through the shared entries, NOx, CO and
+    hydrocarbons of the incinerator from AP-42 factors, exergy allocation between the sulfur and
+    the exported steam. cheme maturity reaches no level (assumed conversions); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
+    Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: hydrogen-sulfide, role: feedstock, inventory_key: "feed:hydrogen-sulfide", note: "H2S of the amine acid gas; the other acid gas components are left out (dataset system_boundary)"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "fuel of the line burners and the incinerator, natural gas taken as methane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "Claus furnace and incinerator air, free; its O2 is feed:O2"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:boiler-feed-water", note: "boiler feed water, ASSUMED equal to the steam raised"}
+    - {chemical: hydrogen-sulfide, role: feedstock, note: "feed:AG: acid gas from the refinery's amine regenerators, 1.269 kg/kg of sulfur (1.079 kg H2S, 0.147 kg CO2, 0.005 kg hydrocarbons as ethane, 0.039 kg water), free: cut-off at the point of material recovery (DESIGN.md D-010); no inventory_key, the acid gas is not a supply"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: furnace, oxidation and incinerator air, 3.74 kg/kg, free"}
+    - {chemical: methane, role: feedstock, note: "feed:FG: natural gas to the incinerator, taken as methane, 0.0565 kg/kg (2.83 MJ/kg LHV), linked to the shared natural-gas entry in lca/mappings.yaml (no inventory_key, as vcm-1)"}
   outputs:
-    - {chemical: sulfur, role: main-product, note: "product:sulfur: liquid sulfur to the pit, dissolved H2S counted as sulfur. No inventory_key on purpose: with one, the LCI build would link the sulfur feeds of sulfuric-acid-1 and thionyl-chloride-1 to this plant gate (no sulfur market yet, and the H2S feed is still a gap), a change those processes decide in their own lca/mappings.yaml"}
-    - {chemical: steam, role: co-product, note: "product:steam: steam produced, 1.75 t/t, all taken as exported (ASSUMED), pressure not stated by the source; all burdens to the sulfur (dataset allocation)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fuel combustion; acid gas CO2 left out"}
-    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2", note: "sulfur not recovered, burnt to SO2 in the incinerator"}
+    - {chemical: sulfur, role: main-product, inventory_key: "product:SULF", note: "Liquid sulfur to storage, 4.167 t/h (100 t/d) at 433 K; its dissolved H2S and the degassing are not modelled"}
+    - {chemical: steam, role: co-product, note: "product:HPS: HP steam 4500 kPa(a) saturated, net export of the waste heat boiler after the reheaters, 1.278 kWh/kg of sulfur above boiler feed water (1.95 kg); allocated by exergy (D-010). No inventory_key on purpose: with one, the build would offer this unit as the Atlas producer of steam to every steam consumer (as waste-incineration-1); the steam is a by-product of the recovery, not a supply"}
+    - {chemical: steam, role: co-product, note: "product:LPS: LP steam 450 kPa(a) saturated from the four sulfur condensers, 0.610 kWh/kg (0.95 kg); allocated by exergy (D-010); no inventory_key, as product:HPS"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2", note: "the 1.5 % of the sulfur not recovered, burnt to SO2 in the incinerator, 30.4 kg/t"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "317 kg/t: the incinerator fuel's (155 kg), the acid gas's own CO2 (147 kg) and its hydrocarbons' (15.5 kg)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:heat-rejected", note: "counted as heat rejected (kWh) at the source's 10 K rise"}
-basis: {capacity: "per tonne of sulfur (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.045 kWh/kg: the combustion and oxidation air blowers and the sulfur pump"}
+basis:
+  capacity: "100 t/d of liquid sulfur (4.167 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, not chosen
 references:
-  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN (JRC94879), sections 3.23.2, 4.23.5.2 and 5.17", doi: 10.2791/010758}
-  - {title: "US EPA (2015) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I, chapter 8.13 Sulfur Recovery (revision 4/15)", url: "https://www.epa.gov/sites/default/files/2020-09/documents/8.13_sulfur_recovery.pdf"}
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN (JRC94879): sections 3.23.2, 4.23.5.2 (Tables 4.82 to 4.92) and Annex 8.6 B.4 (acid gas composition, fuel gas to acid gas ratio)", doi: 10.2791/010758}
+  - {title: "US EPA (2015) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I, chapter 8.13 Sulfur Recovery (revision 4/15): reactions, furnace and converter temperatures, stage recoveries, incinerator temperature, Tables 8.13-1 and 8.13-2", url: "https://www.epa.gov/sites/default/files/2020-09/documents/8.13_sulfur_recovery.pdf"}
+  - {title: "Lagas, J.A., Borsboom, J., Berben, P.H. (1988) The SUPERCLAUS Process. Proceedings of the 38th Annual Laurance Reid Gas Conditioning Conference, Norman, Oklahoma, pp. 41-59: excess-H2S operation (0.8 to 3.0 vol% H2S after the second reactor), selective oxidation, thermal stage 65 to 70 %, reheat to 200 to 250 degC, condensers at about 160 degC", url: "https://www.ou.edu/content/dam/pacs/laurance-reid/documents/resources-docs/11_the_superclaus_process_for_sulfur_recovery_by_lagas_borsboom_and_berban.pdf"}
+  - {title: "Szargut, J., Morris, D.R., Steward, F.R. (1988) Exergy Analysis of Thermal, Chemical, and Metallurgical Processes. Hemisphere, New York: standard chemical exergy of sulfur (allocation)"}
   - {title: "U.S. Geological Survey (2024) Mineral Commodity Summaries 2024, Sulfur, pp. 172-173 (sources of recovered sulfur; route dominance)", url: "https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-sulfur.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/sulfur-recovery-1, access: public}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies, entropies and heat capacities, liquid and solid sulfur heat capacities and heat of fusion; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sulfur-recovery-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
