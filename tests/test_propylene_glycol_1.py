@@ -1,4 +1,4 @@
-"""propylene-glycol-1 (coverage rank 152): the folder's stated numbers against its own flowsheet.
+"""propylene-glycol-1 (coverage rank 151): the folder's stated numbers against its own flowsheet.
 
 Fast and without core: the flowsheet's streams (propagated by core, the duties and temperatures
 given by scripts/balance.py) are read as YAML, and the statements the folder makes in DESIGN.md,
@@ -154,7 +154,7 @@ def test_registries_coverage_and_benchmarks():
     assert {"propylene-glycol", "dipropylene-glycol", "tripropylene-glycol"} <= chems
     cov = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))["entries"]
     entry = next(e for e in cov if e["id"] == "propylene-glycol")
-    assert entry["rank"] == 152 and entry["covered_by"][0]["process"] == "propylene-glycol-1"
+    assert entry["rank"] == 151 and entry["covered_by"][0]["process"] == "propylene-glycol-1"
     po = next(e for e in cov if e["id"] == "propylene-oxide")
     assert "propylene-glycol" in po["feeds"]
     bench = (KIT / "benchmarks" / "oxygenates.yaml").read_text(encoding="utf-8")
