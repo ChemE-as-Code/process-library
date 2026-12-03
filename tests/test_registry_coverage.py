@@ -67,8 +67,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "sodium-cyanide-1/consumable:phosphate-makeup": "phosphoric-acid",
     "titanium-dioxide-1/consumable:scouring-salt": "sodium-chloride",  # rock salt
     "titanium-dioxide-1/consumable:scouring-sand": "silicon-dioxide",  # silica sand
-    "utility-flare/feed:O2": "air",  # combustion oxygen from ambient air
-    "utility-wwtp/feed:O2": "air",  # oxygen of the aeration air
 }
 
 CATALYST = "a catalyst charge or make-up (active metal or oxide on a support), not one substance"
@@ -76,7 +74,6 @@ PRECIOUS_METAL_LOSS = "precious metal lost from a catalyst or gauze, counted as 
 SORBENT = "a sorbent or ion-exchange material of no single identity (zeolite molecular sieve, resin)"
 ARTICLE = "an article or maintenance material (membrane, electrode, filter, lubricant), not a chemical"
 FUEL_RESIDUE = "a residue or off-gas of no fixed composition sent to fuel; no registry entry"
-CONSUMER_STREAM = "a component of the consumer's stream the utility treats (wastewater, flare gas), not a supply"
 
 #: Feeds and products without a registry identity, each with the reason.
 NO_REGISTRY_IDENTITY = {
@@ -161,9 +158,6 @@ NO_REGISTRY_IDENTITY = {
     "terephthalic-acid-1/consumable:oxidiser-catalyst": CATALYST,
     "titanium-dioxide-1/consumable:still-oil": "a mineral oil of no fixed composition",
     "utility-chiller/consumable:lube-oil": "a polyolester refrigeration compressor oil of no fixed composition",
-    "utility-wwtp/feed:nitrogen": CONSUMER_STREAM,
-    "utility-wwtp/feed:organics": CONSUMER_STREAM,
-    "utility-wwtp/feed:water": CONSUMER_STREAM,
     "vcm-1/consumable:oxychlorination-catalyst": CATALYST,
 }
 

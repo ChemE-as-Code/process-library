@@ -41,8 +41,13 @@ WATER_RESOURCE = "831f249e-53f2-49cf-a93c-7cee105f048e"
 OUTSIDE_BY_DESIGN = {
     "utility-flare": {"product:flare-gas"},
     "utility-instrument-air": {"product:instrument-air"},
-    "utility-wwtp": {"product:wastewater", "emission:COD"},
+    # utility-wwtp (Tier 2): COD is now counted through the effluent's organics (CH2O, C5H7NO2);
+    # the N2O formed from the effluent's nitrogen in the receiving water is outside, because IPCC
+    # counts that nitrogen as discharged too (its DESIGN.md D-005)
+    "utility-wwtp": {"product:wastewater", "emission:COD", "emission:N2O-effluent"},
 }
+# Tier 2 utilities: the dataset is written from the solved flowsheet by scripts/write_dataset.py
+TIER2_WRITTEN = ("utility-flare", "utility-wwtp")
 
 
 def _load(pid: str) -> dict:
@@ -143,22 +148,53 @@ def test_cooling_tower_water_balance_and_latent_heat() -> None:
     assert product["carrier"] == {**product["carrier"], "kind": "cold", "temperature": 25.0}
 
 
-def test_wwtp_cod_and_carbon_balances() -> None:
+def test_wwtp_cod_nitrogen_and_oxygen_balances() -> None:
+    # COD in = COD out (effluent, sludge, CH4) + O2 for carbon; N in = N out; against BSM1's steady state
     data = _load("utility-wwtp")
     a, p = _amounts(data), _params(data)
-    removed = p["cod_in"] * p["removal"]
-    biomass_cod = a["output:sludge"] * p["cod_bio"]
-    assert a["feed:O2"] + biomass_cod == pytest.approx(removed)  # COD removed = O2 used + COD of biomass grown
-    assert a["emission:COD"] == pytest.approx(p["cod_in"] - removed)
-    carbon_in = a["feed:organics"] * 12.011 / 30.026
-    carbon_out = a["emission:CO2"] * 12.011 / 44.009 + a["output:sludge"] * 5 * 12.011 / 113.116
-    assert carbon_in == pytest.approx(carbon_out)
+    cod_org, cod_bio = 31.998 / 30.026, 5 * 31.998 / 113.116
+    cod_in = a["feed:organics"] * cod_org + a["feed:biomass"] * cod_bio
+    assert cod_in == pytest.approx(381.19e-3, rel=1e-4)  # BSM1 Table 5, kg per m3
+    cod_out = (a["emission:COD"] + a["output:sludge-organics"]) * cod_org + (a["emission:COD-biomass"] + a["output:sludge"]) * cod_bio
+    cod_ch4 = a["emission:CH4"] * 2 * 31.998 / 16.043
+    no3_n = (a["emission:NO3"] + a["output:sludge-nitrate"]) * 14.007 / 63.012
+    n2o_n, n2_n = a["emission:N2O"] * 28.014 / 44.013, a["emission:N2"]
+    n_in = a["feed:nitrogen"] * 14.007 / 17.031 + a["feed:biomass"] * 14.007 / 113.116
+    assert n_in == pytest.approx(54.4256e-3, rel=1e-4)  # BSM1 TKN with i_XB 0.08, i_XP 0.06
+    n_out = (no3_n + n2_n + n2o_n + (a["emission:NH4"] + a["output:sludge-nitrogen"]) * 14.007 / 17.031
+             + (a["emission:COD-biomass"] + a["output:sludge"]) * 14.007 / 113.116)
+    assert n_out == pytest.approx(n_in)
+    assert cod_out < cod_in and cod_ch4 > 0
+    assert a["emission:COD"] * cod_org + a["emission:COD-biomass"] * cod_bio == pytest.approx(46.56e-3, rel=0.01)  # BSM1 Table 8 x Qe/Q0
+    assert n2o_n == pytest.approx(0.016 * 54.4256e-3, rel=1e-4)  # IPCC 2019 default on the influent TKN
+    assert no3_n == pytest.approx(10.4e-3, rel=1e-4)  # BSM1 S_NO
+    assert 0.98 < a["feed:O2"] / 0.2511 < 1.0  # BSM1's own oxygen transfer, 251.1 g/m3 (wwtp-mle rerun)
+    assert a["feed:electricity"] == pytest.approx(0.2356, rel=1e-3)
+    assert a["product:wastewater"] == 1000.0
 
 
 def test_flare_stoichiometry() -> None:
     a, p = _amounts(_load("utility-flare")), _params(_load("utility-flare"))
-    assert a["emission:CH4"] == pytest.approx(a["feed:gas"] * (1 - p["eta"]))
-    assert a["emission:CO2"] == pytest.approx(a["feed:gas"] * p["eta"] * 44.009 / 16.043)
+    ch4_in = a["feed:gas"] + a["feed:natural-gas"]
+    assert a["emission:CH4"] == pytest.approx(ch4_in * 0.02, rel=1e-4)  # AP-42: at least 98 % destruction
+    assert a["emission:CO2"] / 44.009 + a["emission:CO"] / 28.010 == pytest.approx(ch4_in * 0.98 / 16.043, rel=1e-6)
+    btu, lb = 1.05505585, 0.45359237  # kJ per Btu, kg per lb
+    assert a["emission:CO"] / ch4_in == pytest.approx(0.31 * lb / (1e6 * btu) * 50008.9, rel=1e-4)  # AP-42 Table 13.5-2, LHV
+    assert a["emission:NOx"] / ch4_in == pytest.approx(0.068 * lb / (1e6 * btu) * 55494.6, rel=1e-3)  # AP-42 Table 13.5-1, HHV
+    assert a["feed:natural-gas"] == pytest.approx(p["ng"] / p["wg"])
+
+
+@pytest.mark.parametrize("pid", TIER2_WRITTEN)
+def test_tier2_utility_dataset_is_current_with_its_flowsheet(pid: str) -> None:
+    pytest.importorskip("chemeascode.domains.assessment.lca.schemas")
+    import importlib.util
+
+    script = KIT / "processes" / pid / "scripts" / "write_dataset.py"
+    spec = importlib.util.spec_from_file_location(f"write_dataset_{pid.replace('-', '_')}", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    written = yaml.safe_load(module.OUT.read_text(encoding="utf-8"))
+    assert written == module.build(), f"{pid}: rerun `cheme run scripts/write_dataset.py` in the process folder"
 
 
 # --- the export --------------------------------------------------------------------------------

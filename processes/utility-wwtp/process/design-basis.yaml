@@ -1,0 +1,37 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# A library utility: the Atlas's wastewater treatment service, per kg (1 m3 = 1000 kg) of
+# wastewater. The plant is the IWA Benchmark Simulation Model no. 1 (BSM1, SRC-1) at its
+# constant influent. Values marked ASSUMED are engineering choices of this concept study; every
+# decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: wastewater treated, the reference flow of the LCI dataset (1 m3 = 1000 kg)
+  wastewater_m3_per_day: 18446              # BSM1 constant influent (SRC-1 Table 5), D-002
+  operating_hours_per_year: 8760            # continuous
+feeds:
+  - name: Wastewater from the consumers (influent)
+    terminal: WW
+    source_of_values: "SRC-1 Table 5 (BSM1 constant influent: COD 381.19 g/m3, of which 271.82 biodegradable, TKN 54.43 g N/m3, no nitrate) and SRC-5 (EXPOsan 1.5.3's ASM2d influent: total phosphorus 12.53 g P/m3); 20 degC; a municipal-strength defined influent ASSUMED to stand for a chemical site's biologically treatable wastewater (D-002)"
+    composition: "COD 381 g/m3, TKN 54.4 g N/m3, TP 12.5 g P/m3, in lumped components (process/materials.yaml)"
+  - name: Ambient air for aeration
+    terminal: AIR
+    source_of_values: "the oxygen the reactions take over an ASSUMED transfer efficiency of 0.15 (D-004); free"
+products:
+  - name: Treated effluent to surface water
+    terminal: EFF
+    purity: "BSM1's steady state (SRC-1 Table 8): COD 47.6 g/m3, total N about 14 g N/m3 (nitrate 10.4, ammonium 1.73), SS 12.5 g/m3; total P about 9.6 g P/m3 (no P removal, D-008); inside BSM1's effluent limits (N 18, COD 100, NH4 4, SS 30 g/m3, SRC-1 Table 9) except for phosphorus, which BSM1 does not limit"
+  - name: Waste activated sludge
+    terminal: SLUDGE
+    note: "385 m3/d at 6394 g SS/m3 (SRC-1 Table 8), 0.134 kg dry solids per m3 of influent; to thickening, dewatering and incineration with energy recovery outside the boundary (ASSUMED route, D-009)"
+  - name: Aeration off-gas
+    terminal: OFFGAS
+    note: "spent air with CO2, N2, N2O (IPCC 2019 default, 0.016 kg N2O-N/kg N) and CH4 (Bo 0.25 kg CH4/kg COD, MCF 0.03), D-005"
+utilities:
+  - {name: Electricity, note: "0.236 kWh per m3: aeration 0.179, recycle pumps and mixers 0.034, influent lift 0.023 (D-007); no sludge treatment"}
+site:
+  location: generic (not chosen); a chemical site's biological treatment plant discharging to surface water
+assumptions:
+  - "The BSM1 influent (municipal strength, COD 381 g/m3) stands for the consumers' wastewater, ASSUMED (D-002): a consumer whose wastewater carries much more COD or nitrogen is under-counted, one with almost none (blowdown) over-counted."
+  - "Influent lift 5 m at an efficiency of 0.6, ASSUMED (D-006)."
+  - "Oxygen transfer efficiency 0.15 for the air flow, ASSUMED (D-004): the air is free and changes no burden."
+  - "Organic carbon fossil (a chemical site), ASSUMED (D-005)."
