@@ -1,7 +1,12 @@
-# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC and batch polyamide 66. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66 and interfacial polycarbonate. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent these are:
+# - The polycarbonate heat, electricity and process water (polycarbonate-1) are the flowsheet's
+#   duties, ASSUMED drives and the source-set dissolver concentration, none fitted to the ranges;
+#   all three fall outside them for stated reasons (a different isolation than the MIDDEN plant's
+#   steam precipitation; the extruder; no brine or wash-water recycling against a European average
+#   of both routes).
 # - The PET diacids and glycol (pet-1) follow from the flowsheet's stoichiometry, the ASSUMED
 #   diethylene glycol units and chain ends, and the glycol the process column and vacuum system lose
 #   (ASSUMED splits); nothing is fitted to the BREF's ranges, and both fall inside them (0.858 and
@@ -158,6 +163,56 @@ kpis:
         note: "Table 9.8's total energy of the batch PA66 process (APME data), 3300 to 7700 MJ/t, the range due to speciality products and reactors; Table 9.3 gives 5050 to 7250 MJ/t for the batch process. The source does not say how it adds fuel and power."
         conditions: {technology: "batch autoclave polycondensation of AH salt solution", region: EU, year: 2004}
         source: *bref-pol-2006-pa
+  pc-specific-heat:
+    title: Process heat (steam and heat-transfer medium) per t of bisphenol A polycarbonate
+    unit: GJ/t
+    references:
+      - id: midden-2021-pc-steam
+        range: [5.45, 6.65]
+        basis: unallocated
+        note: "Table 6's steam for 1 t of polycarbonate powder at one Dutch interfacial plant, which isolates the polymer by steam precipitation (steam jets at 7 to 15 bar) and dries the wet powder; the same table gives 1.25 to 1.40 GJ/t of heat losses (calculated) and 0.33 to 0.40 GJ/t of electricity. Compounding to pellets is a separate plant in the source. A plant that evaporates the solvent and devolatilises in an extruder, as polycarbonate-1, is a different isolation."
+        conditions: {technology: "interfacial polycondensation in dichloromethane, brine recycled to the chlorine plant, steam precipitation and drying to powder", region: NL, year: 2020}
+        source: &midden-pc
+          citation: "Mooij, A. and Muller, J. (2021) Decarbonisation options for the Dutch polycarbonate industry. PBL Netherlands Environmental Assessment Agency and TNO, MIDDEN report, PBL publication 4580"
+          url: https://publications.tno.nl/publication/34638351/9BGZWk/mooij-2021-decarbonisation.pdf
+          locator: "section 2.2.4, Table 6, p. 19"
+          kind: government
+          accessed: "2026-12-03"
+  pc-specific-electricity:
+    title: Electricity per t of bisphenol A polycarbonate
+    unit: kWh/t
+    references:
+      - id: midden-2021-pc-electricity
+        range: [91.7, 111.1]
+        basis: unallocated
+        note: "Table 6's 0.33 to 0.40 GJ/t of electricity for 1 t of polycarbonate powder (calculated by the source from the site's data), converted by us at 3.6 MJ/kWh; a powder plant with steam precipitation, without the extruder that makes pellets (the source's compounding plants are separate)."
+        conditions: {technology: "interfacial polycondensation in dichloromethane, steam precipitation and drying to powder", region: NL, year: 2020}
+        source: *midden-pc
+  pc-specific-process-water:
+    title: Process water per t of bisphenol A polycarbonate
+    unit: t/t
+    references:
+      - id: plasticseurope-2019-pc-process-water
+        range: [2.45, 2.45]
+        basis: unallocated
+        note: "Table 2's weighted average process water of the European polycarbonate plants (gate to gate), 2.45 kg per kg (2.18 deionised, 0.27 relooped), beside 3.50 kg of steam water and 146.52 kg of cooling water; one value, not a range. The plants are of both routes (interfacial and melt transesterification, five plants of three producers) and the source does not split them; a melt plant uses little process water."
+        conditions: {technology: "European average of the interfacial and melt routes, 100 % of EU production volume", region: EU, year: 2016}
+        source:
+          citation: "Plastics Europe (2019) Eco-profiles and Environmental Product Declarations of the European Plastics Manufacturers: Polycarbonate (PC), prepared by thinkstep"
+          url: https://web.archive.org/web/2023/https://legacy.plasticseurope.org/application/files/5515/5180/2405/Polycarbonate_March_2019.zip
+          locator: "Table 2, p. 14"
+          kind: other
+          accessed: "2026-12-03"
+  pc-specific-bisphenol-a:
+    title: Bisphenol A per t of polycarbonate
+    unit: t/t
+    no_open_reference: >-
+      No open source with a measured bisphenol A consumption per t of polycarbonate found
+      (2026-12-03). Read: the Plastics Europe eco-profile of PC (2019), which publishes resource-level
+      flows only; the PBL/TNO MIDDEN report (2021), whose mass flows are withheld as confidential;
+      the Bayer/Covestro patents US 6 613 868 B2 and US 8 106 144 B2 (example feeds without a product
+      rate). The stoichiometric need is 0.898 t per t of repeat units; polycarbonate-1's 0.881 t/t
+      is lower because 1.8 wt% of its product is phenyl carbonate chain ends.
 
 datasets:
   - process: pet-1
@@ -192,6 +247,26 @@ datasets:
         expression: (feed:POWER + feed:HOTOIL + feed:LPS) / product:PA66
         per: product:PA66
         reference: bref-pol-pa66-batch-energy
+  - process: polycarbonate-1
+    dataset: bisphenol-a-polycarbonate-by-continuous-interfacial-phosgenation-in-dichloromethane-100-kt-a
+    conditions: {technology: "continuous interfacial phosgenation of bisphenol A (15 wt% in caustic soda, 1.15 mol phosgene per mol, 4.5 mol% phenol) in dichloromethane, acid and water washes, pre-evaporation, strand evaporator and devolatilising extruder to pellets; brine to treatment; 100 kt/a", basis: "concept flowsheet (core propagate with a balance script for the evaporators, condensers, stripper, extruder and drives), ASSUMED conversions, splits and powers (polycarbonate-1 DESIGN.md D-004 to D-008)"}
+    kpis:
+      pc-specific-heat:
+        expression: (feed:LPS + feed:HTM) / product:PC
+        per: product:PC
+        reference: midden-2021-pc-steam
+        out_of_range_reason: "3.25 GJ/t (LP steam 2.68: pre-evaporator 2.12, brine stripper 0.56; HTM 0.57 to the strand evaporator), about 60 % of the bottom of the MIDDEN report's 5.45 to 6.65 GJ/t. Different isolation: the source's plant precipitates the polymer with steam jets and dries a wet powder, which this flowsheet replaces by evaporation and a devolatilising extruder driven by electricity (0.10 kWh/kg, ASSUMED); and the heat here is the process duties absorbed, without the steam and HTM systems' losses (the source counts 1.25 to 1.40 GJ/t of heat losses separately) and without heat integration either way (polycarbonate-1 DESIGN.md D-008; the dataset's system_boundary.excluded says so)."
+      pc-specific-electricity:
+        expression: feed:POWER / product:PC
+        per: product:PC
+        reference: midden-2021-pc-electricity
+        out_of_range_reason: "201 kWh/t, about twice the range: 100 kWh/t of it is the devolatilising extruder (ASSUMED 0.10 kWh/kg), which the source's powder plant does not have (its pellets are made in separate compounding plants); the rest, 101 kWh/t of loop pump, agitators, wash centrifuges (42 kWh/t, ASSUMED 1.5 kWh/m3 for five passes), pelletiser, vacuum pumps and pumps, falls inside it (polycarbonate-1 DESIGN.md D-008)."
+      pc-specific-process-water:
+        expression: feed:DMW / product:PC
+        per: product:PC
+        reference: plasticseurope-2019-pc-process-water
+        out_of_range_reason: "6.05 t/t against the European average of 2.45: the flowsheet dissolves the bisphenol A at 15 wt% in caustic (US 8 106 144 B2), which alone takes 4.35 t of water per t, and reuses no wash water and recycles no brine; the eco-profile's average includes the melt plants, which need little process water, and interfacial plants that recycle their brine to electrolysis (polycarbonate-1 DESIGN.md D-006)."
+      pc-specific-bisphenol-a: {expression: feed:BPA / product:PC, per: product:PC}
   - process: polystyrene-1
     dataset: general-purpose-polystyrene-by-continuous-bulk-polymerisation-100-kt-a-concept
     conditions: {technology: "continuous bulk polymerisation initiated by heat (stirred prepolymeriser and tower reactors), two-stage vacuum devolatilisation, underwater pelletising; no mineral oil or additives in the product", basis: concept flowsheet (core propagate with an independent balance script)}

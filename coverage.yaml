@@ -48,6 +48,7 @@ sources:
   spasojevic-2018: "Spasojevic, Markovic, Trisovic and Spasojevic (2018) J. Electrochem. Soc. 165, E8-E19, doi:10.1149/2.0291802jes (introduction: world sodium chlorate production 3.6 Mt in 2015)"
   wikipedia-direct-process: "Wikipedia, Direct process (read 2026-11-19): about 1.4 Mt/a of dimethyldichlorosilane produced"
   wikipedia-1-4-butanediol: "Wikipedia, 1,4-Butanediol (read 2026-12-02): worldwide production of about one million tonnes per year; almost half dehydrated to tetrahydrofuran"
+  wikipedia-polycarbonate: "Wikipedia, Polycarbonate (read 2026-12-03): approximately one billion kilograms produced annually (no year given); the main material made from bisphenol A and phosgene, diphenyl carbonate an alternative route"
 
 entries:
   # --- 1-10 ----------------------------------------------------------------------------------
@@ -181,7 +182,7 @@ entries:
       - {id: membrane, title: Membrane cell, market_mix: true}
       - {id: diaphragm, title: Diaphragm cell, market_mix: true}
       - {id: mercury, title: Mercury cell (phased out in the EU), note: legacy}
-    feeds: [vcm, propylene-oxide, mdi-tdi, hydrogen]
+    feeds: [vcm, propylene-oxide, mdi-tdi, hydrogen, polycarbonate]
     open_sources: [bref-cak, euro-chlor]
     tier: 2
     covered_by: [{process: chlor-alkali-1, tier: 2, note: "membrane variant, 100 kt/a Cl2; concept, unreviewed"}]
@@ -578,7 +579,7 @@ entries:
     family: oxygenates
     volume: {band: "n/a"}
     relevance: {ghg: low}
-    feeds: []
+    feeds: [bisphenol-a, polycarbonate]
     open_sources: [bref-lvoc]
     tier: 0
     covered_by: [{process: acetone-1, tier: 2, note: "cumene hydroperoxide route, phenol and acetone; cumene bought in (no benzene alkylation step); concept, unreviewed; cumene itself is in cumene-1 (concept plant, simulated flowsheet), which makes no phenol so does not cover this entry"}]
@@ -1063,6 +1064,7 @@ entries:
     family: chlorinated-organics
     volume: {band: "n/a"}
     relevance: {ghg: n/a}
+    feeds: [polycarbonate]
     tier: 2
     covered_by: [{process: phosgene-1, tier: 2, note: "CO and chlorine over activated carbon, captive; concept, unreviewed"}]
     note: "Rank provisional: appended with its covering folder, not yet ranked on the criteria."
@@ -1744,6 +1746,7 @@ entries:
     variants:
       - {id: resin-adduct, title: Promoted sulfonated resin with adduct crystallization and phenol stripping, market_mix: true}
       - {id: hcl-catalysed, title: Hydrochloric acid catalyst with vacuum dehydrochlorination}
+    feeds: [polycarbonate]
     tier: 2
     covered_by: [{process: bisphenol-a-1, tier: 2, note: "resin-adduct variant: phenol and acetone at 10 mol/mol over a mercaptoamine-promoted sulfonated resin in three adiabatic beds (US 4 391 997 A), the effluent crystallised without distillation as the 1:1 adduct by vacuum-evaporative cooling (US 5 723 688 A, US 4 950 806 A; core's crystallizer with its energy balance), phenol displacement wash, melting and vacuum phenol stripping, mother liquor isomerised and recycled at a tear with three design specifications, purge to a phenol-recovery still; 70 kt/a; phenol and acetone from acetone-1; concept, unreviewed"}]
     note: >-
@@ -1751,8 +1754,8 @@ entries:
       as 127, the next free rank on main (main ended at 126), and renumbered 133 on merge behind
       the entries of the wave that landed first (127 to 132), as the ranks must stay contiguous
       (tests/test_registry.py). The first library consumer of
-      acetone-1's phenol and acetone together; a feed for polycarbonate and epoxy resins later.
-      Issue #510.
+      acetone-1's phenol and acetone together; polycarbonate-1 takes its bisphenol A (issue
+      #669), epoxy resins not yet. Issue #510.
   - rank: 134
     id: e-methane
     title: e-Methane (synthetic natural gas) from hydrogen and CO2
@@ -1962,3 +1965,21 @@ entries:
       entry 145), so it merges after them and is renumbered to the next free rank if one of
       them does not land first, as the ranks must stay contiguous (tests/test_registry.py).
       Issue #590. Feeds benzyl-alcohol-1's benzyl chloride gap.
+  - rank: 149
+    id: polycarbonate
+    title: Bisphenol A polycarbonate
+    chemical: polycarbonate
+    family: polymers
+    volume: {band: "1-10", source: wikipedia-polycarbonate, note: "about 1 Mt/a, the lower edge of the band; the source gives no year"}
+    relevance: {ghg: n/a, note: "the Plastics Europe eco-profile (2019) gives 3.40 kg CO2 eq per kg cradle to gate, bisphenol A about 61 % of it"}
+    variants:
+      - {id: interfacial, title: Interfacial phosgenation of bisphenol A in dichloromethane with caustic soda, market_mix: true}
+      - {id: melt-transesterification, title: Melt transesterification of bisphenol A with diphenyl carbonate (phosgene-free with diphenyl carbonate from dimethyl or ethylene carbonate), market_mix: true}
+    tier: 2
+    covered_by: [{process: polycarbonate-1, tier: 2, note: "interfacial variant: bisphenol A at 15 wt% in caustic soda (2.1 mol NaOH per mol), 1.15 mol phosgene per mol and 4.5 mol% phenol in dichloromethane in a pump loop and tubular reactor at 309 K, triethylamine residence reactors (US 6 613 868 B2, US 8 106 144 B2), acid and water washes in centrifuges, pre-evaporation to 65 wt%, strand evaporator and devolatilising extruder (US 9 828 464 B2), solvent recycled at a tear, brine neutralised and steam-stripped (to treatment, not recycled to electrolysis); three design specifications, two tears; about 43 units per chain counting every chain end, Mn about 11 200 g/mol; 100 kt/a; bisphenol A, phosgene, caustic soda, phenol and hydrochloric acid from library producers, dichloromethane a gap; melt variant not covered (no diphenyl carbonate producer); concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria. Main
+      ended at 146 when this PR was opened; the entries of the same wave hold 147 to 152 and this
+      one 149, so the ranks are contiguous once 147 and 148 merge (tests/test_registry.py checks
+      it), and it is renumbered on merge if the order changes. Issue #669. The first library
+      consumer of bisphenol-a-1 and a captive consumer of phosgene-1.

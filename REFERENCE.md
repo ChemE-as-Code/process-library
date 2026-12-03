@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 144 engineering projects (a `plant.yaml` with a process
+The table lists 151 public process folders: 145 engineering projects (a `plant.yaml` with a process
 flowsheet) and 6 library utilities (manifest and LCI dataset only); no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
@@ -147,6 +147,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`phthalimide-1`](processes/phthalimide-1/) | Phthalimide by continuous reaction of molten phthalic anhydride with ammonia in an ejector and jacketed tubes, receiver, drum flaker and off-gas quench with centrifuge and dryer (10 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`plastic-pyrolysis-1`](processes/plastic-pyrolysis-1/) | Raw pyrolysis oil by continuous thermal pyrolysis of sorted mixed polyolefin waste: shredder, dryer, degassing extruder, gas-fired rotary kiln at 475 degC, wax reflux, caustic HCl scrubber (5 t/h of bales) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polyamide-66-1`](processes/polyamide-66-1/) | Polyamide 66 by batch melt polycondensation of AH salt in an autoclave: salt dissolver with the diamine dosed into the acid, concentration, polycondensation with the steam bled off, depressurisation and finishing, strand pelletising (8000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
+| [`polycarbonate-1`](processes/polycarbonate-1/) | Bisphenol A polycarbonate by continuous interfacial phosgenation in dichloromethane (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polyethylene-1`](processes/polyethylene-1/) | High-density polyethylene by slurry polymerisation in a loop reactor with isobutane diluent (300 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polypropylene-1`](processes/polypropylene-1/) | Polypropylene homopolymer by bulk polymerisation of propylene in loop reactors (400 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polystyrene-1`](processes/polystyrene-1/) | General-purpose polystyrene by continuous bulk polymerisation of styrene: stirred prepolymeriser boiling under vacuum, tower reactors, two-stage vacuum devolatilisation with monomer recycle and purge, underwater pelletising (100 kt/a, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

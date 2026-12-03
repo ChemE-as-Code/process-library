@@ -56,7 +56,9 @@ Rejected:
 - The DTB crystallizer with acetone and water as solvents of SRC-3: an advanced variant; its
   sizes are used for scale only (D-005, D-007).
 Links to other library processes: phenol and acetone from acetone-1 (cumene hydroperoxide
-route, SRC-8). No library process consumes bisphenol A yet (polycarbonate, epoxy resins).
+route, SRC-8). Consumer: polycarbonate-1 (interfacial polycarbonate, issue #669) links its
+bisphenol A feed to this process's `product:BPAP`, taking it as pure flakes; no library process
+makes epoxy resins yet.
 
 ## D-002 Capacity and operating hours (2026-11-19)
 Decision: 70 000 t/a of bisphenol A in 8000 h, 8750 kg/h, held by the design specification
