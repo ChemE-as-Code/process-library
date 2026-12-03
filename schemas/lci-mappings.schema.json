@@ -113,12 +113,17 @@
       "additionalProperties": false,
       "minProperties": 1,
       "not": {"required": ["use", "dataset"]},
+      "dependentRequired": {"content": ["dataset"]},
       "properties": {
         "use": {"$ref": "#/$defs/id"},
         "chemical": {"$ref": "#/$defs/id"},
         "dataset": {
           "$ref": "#/$defs/dataset_ref",
           "description": "Link this exchange to this Atlas dataset's product, chosen by a curator, as a dataset's own link.dataset does. An input with no background entry can link an Atlas producer this way. Not together with `use`."
+        },
+        "content": {
+          "$ref": "#/$defs/content",
+          "description": "ADR 0043: the exchange counts one component of the linked product, which is a mixture (a consumer counts pure CaO, the producer sells quicklime with 93.6 wt% CaO): the component as the product's composition names it and its mass fraction there. The build checks the fraction against the product's stated composition (within 0.0001; a component it does not state, or a product without a composition, is refused), checks that the exchange's own stated composition, if any, is that component alone, and links 1/fraction kg of the product per kg the exchange counts. Only with `dataset`, on an input in kilogram."
         },
         "atlas": {"type": "boolean", "description": "false: the exchange is never linked inside the Atlas (prefer_atlas), only to its background mapping, e.g. while the process has not decided which Atlas utility serves it."},
         "properties_reason": {"type": "string", "minLength": 10, "description": "Why a product's allocation property (exergy, energy) may differ from the chemicals registry's (build_lci.py property_checks)."},
@@ -168,14 +173,8 @@
               "dataset": {"$ref": "#/$defs/dataset_ref", "description": "A library product (ADR 0039): this Atlas dataset's product, linked inside the Atlas database. Only in a proxy with a `basis`."},
               "amount": {"type": "number", "description": "Per unit of the proxy, in the unit of the input's activity or product."},
               "content": {
-                "description": "The part of the input that counts on the basis, when the input is a mixture (e.g. HCl in a 33 wt-% acid counted by the solution): its component and mass fraction. Only on a library product (`dataset`), whose stated composition the build checks the fraction against; a background entry (`use`) states no composition, so a content on it is refused.",
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["component", "fraction"],
-                "properties": {
-                  "component": {"type": "string", "minLength": 1},
-                  "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
-                }
+                "$ref": "#/$defs/content",
+                "description": "The part of the input that counts on the basis, when the input is a mixture (e.g. HCl in a 33 wt-% acid counted by the solution): its component and mass fraction. Only on a library product (`dataset`), whose stated composition the build checks the fraction against; a background entry (`use`) states no composition, so a content on it is refused."
               },
               "source": {"type": "string", "minLength": 3}
             }
@@ -189,6 +188,16 @@
         {"if": {"properties": {"basis": {"const": "non-mass"}}, "required": ["basis"]}, "then": {"required": ["basis_reason"]}},
         {"if": {"not": {"required": ["basis"]}}, "then": {"properties": {"inputs": {"items": {"not": {"anyOf": [{"required": ["dataset"]}, {"required": ["content"]}]}}}}}}
       ]
+    },
+    "content": {
+      "description": "One component of a library product that is a mixture: its key in the product's stated composition (`composition.fractions` of the product exchange) and its mass fraction there (ADR 0039 for a proxy input, ADR 0043 for an exchange override).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "fraction"],
+      "properties": {
+        "component": {"type": "string", "minLength": 1},
+        "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
     },
     "dataset_ref": {
       "type": "object",

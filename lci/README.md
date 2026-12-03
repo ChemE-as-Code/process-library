@@ -203,6 +203,17 @@ hold), `atlas: false` or a `properties_reason`. The build merges them; the same 
 the dataset exchange's own `link` (a Brightway activity, biosphere flow or another Atlas
 dataset), else its chemical slug, else its `link.factor` id, in `technosphere:`.
 
+**A component of an Atlas product** (ADR 0043). A `dataset` override links kg for kg. When the
+exchange counts one component of a product that is a mixture (a plant counts pure CaO, lime-1
+sells quicklime with 93.6 wt% CaO), the override adds `content: {component, fraction}`: the
+component as the product's composition names it and its mass fraction there. The build checks
+the fraction against the composition the product exchange states (within 0.0001; a component it
+does not state, or a product without a composition, is refused), checks that the consumer's own
+stated composition, if any, is that component alone, and exports 1/fraction kg of the product per
+kg the exchange counts, with the column `atlas content` (and `datapackage.json` `atlas.content`)
+saying so. An error otherwise, in every build. The factor acts in this build only: the
+consumer's own `lca/dataset.yaml` (core) keeps its amount of the component.
+
 A missing mapping (no technosphere mapping, or an emission or resource without a biosphere
 identity) is a **gap**, for every process and in every build, `--public` and `--strict` included
 (ADR 0022, ADR 0026). The process's LCI is still built and marked **preliminary**: the exchange

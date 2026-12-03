@@ -1,7 +1,8 @@
 # lactic-acid-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
-# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+# exchange's `chemical` slug, a `dataset` (an Atlas producer, with a `content` when the exchange
+# counts one component of that product, ADR 0043), `atlas: false`, or a `properties_reason`.
 #
 # Linked here (DESIGN.md D-011): the quicklime to lime-1, the sulfuric acid to sulfuric-acid-1,
 # the ethanol to bioethanol-1, and the LP and MP steam counted as heat delivered (kWh), as
@@ -14,7 +15,7 @@
 # to (CONTRIBUTING, "Gaps").
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:LIMEF": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1 (Tier 2, EU natural-gas PFRK), kg for kg: this exchange counts pure CaO, lime-1's product is commercial quicklime with 93.6 wt% CaO (its stream S9), so the lime burden is understated by about 7 % (1/0.936); a mapping cannot carry a CaO-content factor yet, process-library#631 (lime-1 DESIGN.md D-014) (D-006)"}
+  "feed:LIMEF": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, content: {component: CAO, fraction: 0.936117}, source: "the Atlas producer lime-1 (Tier 2, EU natural-gas PFRK), at its CaO content: this exchange counts pure CaO, lime-1's product is commercial quicklime with 93.6 wt% CaO (its stream S9; CAO 0.936117 in its dataset's composition), so the build links 1/0.936117 = 1.068 kg of quicklime per kg of CaO (`content`, ADR 0043, process-library#631; lime-1 DESIGN.md D-014) (D-006)"}
   "feed:ACIDF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, kg for kg of the 93 wt% acid this feed takes: conservative by about 5.9 % (0.985/0.93 = 1.059), D-007"}
   "feed:ETOHF": {dataset: {path: processes/bioethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer bioethanol-1, anhydrous ethanol 99.55 wt%, the grade this make-up takes (D-008)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the evaporator, the esterifier, the ethanol column, the hydrolysis, the stripper and the concentrator (Q4, Q6, Q9, Q11, Q12, Q14) and the medium's steriliser (Q17), counted as heat delivered (kWh), D-005, D-009"}
