@@ -26,6 +26,12 @@
 #   3. the chemical slug of the exchange (process.yaml `inventory_key`, or the key's id when it
 #      is a registry slug) in `technosphere:`;
 #   4. the exchange's `link.factor` id (a lca/factors.yaml id) in `technosphere:`.
+# Direction (ADR 0042, #596): a technosphere exchange is a consumption, so an OUTPUT (a waste, a
+# vent, exported steam) links only to an entry marked `treatment: true` (wastewater treatment,
+# heat rejected to cooling water, landfill) or to a cut-off exclusion, never to a supply. An
+# override `use:` or `link.factor` naming a supply for an output is an error; an output whose
+# inventory key's chemical maps to a supply is a reported gap (the key names the substance, not
+# where it goes).
 # Emissions and resources (emission:<component>, resource:<component>) are linked to the
 # biosphere by, in this order: the biosphere3 UUID of the exchange's `flow:` identity (core's
 # elementary-flow crosswalk; an entry of `biosphere:` keyed by that UUID may correct the name and
@@ -64,6 +70,7 @@ technosphere:
       registry grade electricity/high-voltage. The country is the site's.
   cooling-water:
     proxy: cooling-water
+    treatment: true
     source: >-
       Datasets count cooling water as heat rejected (kWh). ecoinvent has no activity per kWh of
       heat rejected, so a screening proxy (below) expresses it as the electricity of pumps and fans.
@@ -105,11 +112,13 @@ technosphere:
     source: Natural gas from the site's high-pressure grid; used by the natural-gas-kg proxy only.
   wastewater:
     proxy: wastewater-kg
+    treatment: true
     source: >-
       Wastewater to treatment counted by mass (kg, 1 m3 = 1000 kg); the background counts it per
       m3. With prefer_atlas a consumer links processes/utility-wwtp instead.
   wastewater-treatment:
     activity: {name: "treatment of wastewater, average, wastewater treatment", reference_product: "wastewater, average", unit: cubic meter, location: RoW}
+    treatment: true
     source: >-
       Average municipal-type wastewater treatment (a treatment activity, production -1); used by
       the wastewater-kg proxy only.
@@ -304,6 +313,7 @@ technosphere:
       counted by mass of the alloy. Precious metal catalysts are never cut (docs/system-model.md).
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
+    treatment: true
     source: >-
       Landfill of a mineral, non-hazardous solid waste (a treatment activity, production -1):
       chlor-alkali-1's brine filtration sludge (CaCO3, Mg(OH)2, insolubles, entrained brine).

@@ -10,3 +10,7 @@ exchanges:
   # name a wrong Atlas producer (natural gas is not hda-1's fuel gas, which is also `methane`).
   "feed:NG": {use: natural-gas, atlas: false, source: "natural gas feedstock, high pressure, per kg (taken as methane); not hda-1's fuel gas, which shares the slug methane"}
   "feed:NGF": {use: natural-gas, atlas: false, source: "the same supply as feed:NG; its combustion is in the dataset's own emissions, so the supply only (no heat activity)"}
+  # The boiler blowdown is an output: it links to the shared wastewater treatment entry, as
+  # power-generation-1's blowdown does. Without this override its inventory key's slug `water`
+  # booked the 1.9 t/h of blowdown as deionised water bought in (#596, library ADR 0042).
+  "product:BD": {use: wastewater, chemical: wastewater, source: "boiler blowdown S34 to treatment, kg (1 m3 = 1000 kg in the shared proxy); with prefer_atlas the library's utility-wwtp (D-013)"}
