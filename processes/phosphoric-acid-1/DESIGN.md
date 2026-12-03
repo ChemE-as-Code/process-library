@@ -256,8 +256,9 @@ conservatively; here it is the pond water's, part of the same stack system.
 - **Emissions**: the rock's carbonate CO2 (140 kg per t P2O5, IPCC's acid-induced release, SRC-5;
   geogenic, counted as fossil) and the stack's 40 g F per t P2O5 as HF. HF has no identity in
   core's crosswalk; the shared `lci/mappings.yaml` `biosphere: HF` entry (ecoinvent elementary
-  flows 3.9, Hydrogen fluoride, air, the identity aluminium-1 carries inline), added with this
-  entry, links it in the Atlas build. The other components of the off-gas's template are 0.
+  flows 3.9, Hydrogen fluoride, air, the identity aluminium-1's Tier 1 dataset carried inline),
+  added with this entry, links it in the Atlas build; aluminium-1's Tier 2 design (#661) uses the
+  same entry. The other components of the off-gas's template are 0.
 - **Cut-offs and exclusions**: the steam for the heat of concentration and the boiling point
   elevation's superheat in the evaporator (an ASSUMED 0.05-0.1 t of steam per t P2O5, L-2), so
   that the lower estimate of feed:LPS travels with the dataset; rock dust (an ASSUMED 150 g per t
