@@ -1,0 +1,57 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Polymer-grade propylene by catalytic dehydrogenation of propane in moving-bed reactors with
+# continuous catalyst regeneration (the Oleflex type, described from open sources only), issue
+# ChemE-as-Code/process-library#624. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+capacity:
+  basis: propylene from the top of the C3 splitter C-402, pumped to storage
+  product_t_per_d: 1440                 # 60 t/h
+  product_kg_per_h: 60000               # 99.6 mol% propylene; 480 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Propane (C3 LPG)
+    terminal: propane
+    source_of_values: "taken as pure propane (D-003); flow solved for 480 kt/a of propylene; no library producer of propane (a reported gap of the LCI)"
+    composition_mol_percent: {propane: 100}
+    conditions: {pressure_kPa_a: 600, temperature_K: 298.15}   # ASSUMED liquid from storage
+  - name: Combustion air
+    terminal: AIR
+    source_of_values: "flow solved for 3 mol% oxygen in the heaters' wet flue gas (D-007)"
+    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+  - name: Regeneration air
+    terminal: RAIR
+    source_of_values: "flow solved for 2 mol% oxygen in the regenerator's vent (D-006)"
+    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+products:
+  - name: Propylene, polymer grade
+    terminal: propylene
+    purity: "99.6 mol% propylene, 0.39 mol% propane, about 50 ppm(mol) C2s (C-401 and C-402 splits, ASSUMED, D-009); no commercial specification read"
+  - name: Hydrogen
+    terminal: H2
+    use: "PSA product at 1150 kPa(a), exported; counted as pure hydrogen (D-008); a co-product, allocated by energy content (D-011)"
+  - name: HP steam
+    terminal: HPS
+    use: "raised in the heaters' convection sections from the fuel gas's surplus heat, exported (D-007); a co-product, allocated by energy (D-011)"
+  - name: Flue gas
+    terminal: FLUE
+    use: "the fired heaters' stacks (D-007)"
+  - name: Regenerator vent gas
+    terminal: RVENT
+    use: "the coke burn's gas after its cooler and scrubber (D-006)"
+utilities:
+  - {name: HP steam (export), pressure_kPa_a: 4200, use: "raised in the convection sections; part condenses in the deethaniser's reboiler", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-010): effluent cooler, compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler"}
+  - {name: Electric power, use: "effluent compressor K-201, the cold box's refrigeration, the splitter's heat pump compressor K-402, pumps, fans and the regeneration blower (electric drives ASSUMED, D-010)"}
+site:
+  location: ASSUMED generic site with a propane supply (an LPG terminal or a gas plant), not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Four radial-flow moving-bed reactors of platinum-tin on alumina with a charge heater and three interheaters, lumped into two steps: the side reactions as conversions (ASSUMED) and the dehydrogenation as core's ideal-gas equilibrium at the last bed's outlet, 873.15 K and 150 kPa(a), with an approach of -10 K (D-004, D-005)."
+  - "Hydrogen to hydrocarbon 0.40 mol/mol at the reactor inlet, the reduced ratio of US 10,843,984 B2 (D-005)."
+  - "Cold box, PSA, deethaniser and C3 splitter as component splits with ASSUMED shares; their duties and machine powers from scripts/balance.py on Raoult's law and ideal-gas enthalpies (D-008 to D-010, L-1, L-2)."
+  - "All of the PSA tail gas and the deethaniser off-gas fired in the heaters; the heat they do not need for the reactor train raises HP steam that is exported (D-007)."
+  - "Coke make 0.05 % of the propane entering the train, burnt to CO2 in the regenerator; the chloride and sulfur chemistry of the catalyst is outside the balance (D-006, D-012)."
+  - "Electric drives for every machine; no heat integration beyond the combined feed exchanger and the splitter's heat pump (D-010)."
