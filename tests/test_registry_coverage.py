@@ -43,7 +43,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "copper-i-chloride-1/consumable:nitrogen": "nitrogen",
     "copper-i-chloride-1/consumable:rinse-water": "water",
     "cumene-1/product:LPG": "propane",  # propane (LPG) to sale or fuel, a co-product
-    "e-fuels-1/feed:O2": "air",  # combustion oxygen from ambient air
     "ethanol-1/consumable:caustic-soda": "sodium-hydroxide",
     "ethanol-1/consumable:phosphoric-acid": "phosphoric-acid",
     "glycerol-1/feed:ACF": "activated-carbon",  # its water note still says "no registry entry yet"
