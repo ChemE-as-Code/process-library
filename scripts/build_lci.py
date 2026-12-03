@@ -1145,6 +1145,9 @@ class Linker:
             return "skip", f"{exchange['key']} (free: {exchange.get('source') or 'no burden'})"
         if exchange["type"] == "output" and not link and str(exchange.get("source", "")).startswith(RELEASED):
             return "skip", f"{exchange['key']} (released to the environment: counted by its emission:* exchanges)"
+        if exchange["type"] == "input" and not link and not override and str(exchange.get("source", "")).startswith(TAKEN):
+            # ADR 0044: core counts an input taken from nature by its resource:* exchanges
+            return "skip", f"{exchange['key']} (taken from nature: counted by its resource:* exchanges)"
 
         if override.get("use"):
             if not self.known(override["use"]):
@@ -1545,6 +1548,24 @@ def design_case(dataset: Dataset) -> str | None:
     return str(case) if case else None
 
 
+def grade_carrier(chemical: str | None, grade: str | None, graded: dict | None) -> dict | None:
+    """The carrier of a steam product counted in kg whose dataset states none, from its registry
+    grade's state (ADR 0044): core writes a carrier only for an energy terminal, so a Tier 2
+    steam producer (utility-steam-ng-boiler) would otherwise lose its operating range. Only
+    steam with a grade pressure in bar(a); None for anything else."""
+    if chemical != "steam" or not graded:
+        return None
+    state = graded.get("state") or {}
+    pressure, temperature = state.get("pressure") or {}, state.get("temperature") or {}
+    if pressure.get("unit") not in ("bara", "bar(a)") or pressure.get("value") is None:
+        return None
+    carrier = {"kind": "steam", "pressure": float(pressure["value"])}
+    if temperature.get("unit") == "degC" and temperature.get("value") is not None:
+        carrier["temperature"] = float(temperature["value"])
+    carrier["source"] = f"registry grade steam/{grade} (chemicals/chemicals.yaml): the dataset's product states no carrier (ADR 0044)"
+    return carrier
+
+
 def _product_rows(process: Process, dataset: Dataset, products: reg.Registry, all_products: bool = False) -> list[dict]:
     """One row per allocated product (with *all_products*, also those with a share of 0, for the
     multi-output formats). Its reference product is the registry grade's name when the flow has
@@ -1579,7 +1600,7 @@ def _product_rows(process: Process, dataset: Dataset, products: reg.Registry, al
                 "chemical": chemical,
                 "grade": grade,
                 "state": _state_text(exchange.get("state")),
-                "carrier": exchange.get("carrier"),
+                "carrier": exchange.get("carrier") or grade_carrier(chemical, grade, graded),
                 "deprecated": bool(dataset.data.get("superseded_by")),
                 # a design case's own dataset (ADR 0034): never the default Atlas link of its product
                 "design_case": case,

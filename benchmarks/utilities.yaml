@@ -1,0 +1,73 @@
+# Benchmarks of the library utilities of the family `utilities`: for now the evaporative cooling
+# tower (utility-cooling-tower, #123). Schema: schemas/benchmarks.schema.json; rules:
+# docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
+#
+# How independent they are: the reference is the EU BREF on industrial cooling systems (2001).
+# The dataset takes its drift limit, cycles of concentration, pumping pressure and efficiency and
+# the fans' year-average power from the same document (processes/utility-cooling-tower/DESIGN.md
+# D-004 to D-006), so the electricity KPI checks the dataset's arithmetic against the BREF's own
+# total rather than an independent plant; the evaporation and make-up come from the dataset's
+# heat and water balance at its ASSUMED design ambient, which the BREF does not set.
+schema: cheme-as-code/benchmarks/v1
+family: utilities
+
+kpis:
+  cooling-tower-electricity:
+    title: Pump and fan electricity per kWh of heat rejected, open wet cooling tower
+    unit: kWh/kWh
+    references:
+      - id: ics-bref-2001-table-3-2
+        range: [0.018, 0.022]
+        basis: unallocated
+        note: "BREF Table 3.2, open wet cooling tower: pumps 15 (13-17) kWe/MWth and fans 5 kWe/MWth (fans running 4 summer months at 15 kWe/MWth, section 3.2.2), direct total 20 kWe/MWth; the range is the pumps' 13 to 17 plus the fans' 5, per kWh rejected. The BREF calls the table an example whose data are not exact (section 3.2.2)."
+        conditions: {technology: "open recirculating wet cooling tower, mechanical draught, against a once-through system at 100 m3/h per MWth", region: "EU (Dutch data)", year: 2001}
+        source: &icsbref
+          citation: "European Commission (2001) Integrated Pollution Prevention and Control, Reference Document on the application of Best Available Techniques to Industrial Cooling Systems, December 2001"
+          url: https://aida.ineris.fr/sites/aida/files/documents-bref/cvs_bref_1201.pdf
+          locator: "Section 3.2.2, pp. 68-69, Table 3.2"
+          kind: bref
+          accessed: "2026-12-03"
+  cooling-tower-make-up:
+    title: Make-up water per kWh of heat rejected, open wet cooling tower
+    unit: kg/kWh
+    references:
+      - id: ics-bref-2001-table-3-3
+        range: [2.0, 2.0]
+        basis: unallocated
+        note: "BREF Table 3.3: average water use of an open wet cooling tower 2 m3/h per MWth, at a 10 K cooling range and 2 to 4 cycles of concentration; 2 m3/h per MWth = 2.0 kg/kWh at 1000 kg/m3. One value, not widened."
+        conditions: {technology: "open wet cooling tower, 10 K range, 2 to 4 cycles", region: "EU", year: 2001}
+        source:
+          <<: *icsbref
+          locator: "Section 3.3, p. 72, Table 3.3"
+  cooling-tower-evaporation:
+    title: Water evaporated per kWh of heat rejected, open wet cooling tower
+    unit: kg/kWh
+    references:
+      - id: ics-bref-2001-evaporation
+        range: [1.3, 1.55]
+        basis: unallocated
+        note: "Low end: the BREF's worked example of a 152 MWth open recirculating system (Annex XI.3.1), an evaporation rate of 1.3 m3/h per MWth. High end: the BREF's rule that evaporation is 1.8 % of the circulation per 10 K of cooling (Annex V), at its 86 m3/h per MWth for a 10 K rise (p. 77): 1.55 m3/h per MWth, all of the heat leaving as latent heat. At 1000 kg/m3."
+        conditions: {technology: "open recirculating wet cooling tower, 10 K range", region: "EU", year: 2001}
+        source:
+          <<: *icsbref
+          locator: "Annex XI.3.1, p. 255; Annex V, p. 192; p. 77 (86 m3/h per MWth at a 10 K rise)"
+
+datasets:
+  - process: utility-cooling-tower
+    dataset: cooling-tower-evaporative-25-35
+    conditions: {technology: "mechanical-draught wet cooling tower, 25/35 degC, 3 cycles, drift 0.01 %", region: "generic, design ambient 20 degC and 60 % RH"}
+    kpis:
+      cooling-tower-electricity:
+        expression: feed:POWER / product:heat-rejected
+        per: product:heat-rejected
+        reference: ics-bref-2001-table-3-2
+      cooling-tower-make-up:
+        expression: resource:H2O / product:heat-rejected
+        per: product:heat-rejected
+        reference: ics-bref-2001-table-3-3
+        out_of_range_reason: "D-003 and D-004 in processes/utility-cooling-tower/DESIGN.md: 1.79 kg/kWh at 3 cycles is 11 % below the BREF's single average of 2 m3/h per MWth; the dataset's evaporation is lower than all-latent cooling because 22 % of the heat leaves as the air's sensible heat at the ASSUMED design ambient (20 degC, 60 % RH, air leaving saturated at 30 degC)"
+      cooling-tower-evaporation:
+        expression: product:EVAP / product:heat-rejected
+        per: product:heat-rejected
+        reference: ics-bref-2001-evaporation
+        out_of_range_reason: "D-003 in processes/utility-cooling-tower/DESIGN.md: 1.19 kg/kWh, 8 % below the BREF's worked example (1.3) at the ASSUMED design ambient, where 78 % of the heat leaves as latent heat; a warmer or more humid design day raises it toward the all-latent 1.55"
