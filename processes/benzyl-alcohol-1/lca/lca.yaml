@@ -8,11 +8,11 @@
 # hydrolysis.yaml, removed), whose facts stay the cross-check in DESIGN.md D-011. This study
 # links no background, so every feed, utility and waste carries `missing:` with the activity it
 # should connect to, never zero, and no values from licensed databases. In the Atlas LCI
-# (scripts/build_lci.py) lca/mappings.yaml links the soda ash to soda-ash-1, the toluene make-up
-# to btx-1 and the MP steam as heat; the shared lci/mappings.yaml links electricity, cooling
-# water, process water and the effluent's treatment through its proxies, and the vent's toluene
-# to its shared biosphere identity (Toluene, air); there the benzyl chloride (no library
-# producer), the chilled water and the residue's incineration stay gaps. The vent's zero
+# (scripts/build_lci.py) lca/mappings.yaml links the benzyl chloride to benzyl-chloride-1
+# (DESIGN.md D-013), the soda ash to soda-ash-1, the toluene make-up to btx-1 and the MP steam as
+# heat; the shared lci/mappings.yaml links electricity, cooling water, process water and the
+# effluent's treatment through its proxies, and the vent's toluene to its shared biosphere
+# identity (Toluene, air); there the chilled water and the residue's incineration stay gaps. The vent's zero
 # template components are declared not a flow.
 schema: cheme/lca/v1
 kind: lca
@@ -21,8 +21,8 @@ goal: >-
   continuous countercurrent hydrolysis of benzyl chloride with aqueous sodium carbonate, toluene
   as inert solvent, and two vacuum columns, at the concept stage: which raw materials, utilities,
   wastes and emissions the plant exchanges per kg of benzyl alcohol, as the foreground for a
-  cradle-to-gate study with the library's soda ash and toluene and a benzyl chloride producer
-  still to come.
+  cradle-to-gate study with the library's benzyl chloride (benzyl-chloride-1), soda ash and
+  toluene.
 functional_unit: {product: BA, amount: 1, unit: kg, source: "1 kg of reagent-grade benzyl alcohol (modelled 99.98 wt%) at the plant gate to storage, stream S23 (D-002, D-008)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
 # instead of being mapped free (the schema's gate-to-gate maps every feed free).
@@ -36,7 +36,7 @@ system_model: cutoff
 flows:
   # --- raw materials
   - key: feed:BCLF
-    missing: "no library process makes it (an Atlas gap, D-001, D-010); connect to: benzyl chloride by side-chain chlorination of toluene (toluene from btx-1, chlorine from chlor-alkali-1), with its HCl and benzal chloride co-products allocated"
+    missing: "linked to processes/benzyl-chloride-1 (lca/mappings.yaml): benzyl chloride by continuous photochlorination of toluene, its benzal chloride co-product allocated by mass (D-013)"
     source: "flowsheet stream S1, 1.190 kg/kg (D-003, D-004)"
   - key: feed:SODA
     missing: "linked to processes/soda-ash-1 (lca/mappings.yaml): light soda ash by the Solvay process"
