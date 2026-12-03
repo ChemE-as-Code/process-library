@@ -41,7 +41,7 @@ The process runs as a continuous plant of typically about 50 t/h, integrated wit
 
 The product has the registry slug `npk-fertilizer`. Ammonia links to `ammonia-1` and nitric acid (60 wt%, by mass of acid) to `nitric-acid-1`, both in `lca/mappings.yaml`. Phosphate rock, potassium chloride, dolomite, the CO2 feed and compressed air are reported gaps. Compressed air is counted in Nm3 at a pressure and dryness the source does not state, so it is not linked to `utility-instrument-air` (dried air at 8 bar(a), per kg).
 
-The co-products are the AN solution (`ammonium-nitrate/solution`, counted as NH4NO3 contained) and precipitated `calcium-carbonate`. They are meant for CAN production, but nothing links them yet. `ammonium-nitrate-1`'s CAN dataset (`calcium-ammonium-nitrate-granulation`) makes its own AN solution and takes background limestone. A CAN dataset for a nitrophosphate complex, taking these co-products, is deferred (TODO).
+The co-products are the AN solution (`ammonium-nitrate/solution`, counted as NH4NO3 contained) and precipitated `calcium-carbonate`. They are meant for CAN production, but nothing links them yet. `ammonium-nitrate-1` makes AN prills from its own neutraliser and has no CAN dataset since its Tier 2 upgrade (#609). A CAN entry for a nitrophosphate complex, taking these co-products, is deferred (TODO).
 
 ## Not counted yet (TODO)
 
