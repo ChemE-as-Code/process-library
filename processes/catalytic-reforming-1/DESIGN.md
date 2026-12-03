@@ -198,6 +198,10 @@ gap is in the LCI's `system_boundary.excluded` (lca/lca.yaml) and in the benchma
 - Substances: the reformate holds 0.9 wt% benzene (a carcinogen, IARC group 1) and 76 wt%
   aromatics; tetrachloroethylene is toxic (IARC group 2A) and handled closed; LPG and off-gas are
   extremely flammable.
+- Green oil: the chloride on the catalyst and the HCl carried into the reactor effluent, net gas and
+  LPG make chlorinated oligomers ("green oil") that foul and plug the chloride treaters, coolers and
+  the stabiliser overhead and make spent adsorbents and drains a chlorinated organic waste; handled
+  closed and sent for treatment as hazardous waste (not modelled, D-007).
 No HAZOP at this stage.
 
 ## D-010 Preliminary gate-to-gate LCI (2026-12-03)
