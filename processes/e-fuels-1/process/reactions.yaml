@@ -1,0 +1,167 @@
+# Reactions of e-fuels-1. Schema: `cheme schema process-reactions`. DESIGN.md D-004 to D-007.
+# Heats of reaction: standard formation enthalpies at 298.15 K of process/materials.yaml, every
+# species as ideal gas (water as vapour).
+#
+# - RWGS reformer R-101 (D-004): the reverse water-gas shift and methane steam reforming at their
+#   ideal-gas equilibrium at the outlet, as König et al. (2015, section 3.2) model it with a Gibbs
+#   reactor; the C2+ hydrocarbons of the recycles are taken to methane by hydrogenolysis in the
+#   same tubes (their equilibrium lies entirely on the methane side at 1173 K), after which methane
+#   reforms to its equilibrium. Coking (Bosch, Boudouard) is not modelled: the 5 mol% steam of the
+#   source suppresses it (L-3).
+# - FT reactor R-201 (D-005): one reaction per n-alkane lump, n CO + (2n+1) H2 -> CnH2n+2 + n H2O
+#   (the stoichiometry König et al. 2015 eq. 8 and Concawe 17/22 p. 11 give); the step's
+#   `selectivity:` sets how the converted CO divides between them.
+# - Hydrocracker R-301 (D-006): one lumped reaction of the wax lump to the product lumps at the
+#   mass yields of Rojas-Michaga et al. (2022), the coefficients solved for the C and H balance.
+# - Furnace H-101 (D-008): complete combustion of every fuel-gas component.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # --- RWGS reformer (equilibrium)
+  - id: RWGS
+    equation: CO2 + H2 <=> CO + H2O
+    stoichiometry: {CO2: -1.0, H2: -1.0, CO: 1.0, H2O: 1.0}
+    reversible: true
+    heat_of_reaction: {value: 41127.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml); König et al. 2015 eq. 2 give 41.2 kJ/mol"}
+    sources: ["König, D.H., Baucks, N., Dietrich, R.-U., Wörner, A. (2015) Energy 91:833-841, section 3.2, eq. 2: the reverse water-gas shift in a reformer with nickel catalyst tubes at 900 C"]
+  - id: SMR
+    equation: CH4 + H2O <=> CO + 3 H2
+    stoichiometry: {CH4: -1.0, H2O: -1.0, CO: 1.0, H2: 3.0}
+    reversible: true
+    heat_of_reaction: {value: 205831.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml); the reverse of König et al. 2015 eq. 4 (methanation, -206.2 kJ/mol; 205.8 here)"}
+    sources: ["König et al. (2015), section 3.2, eqs. 3 and 4: methanation and Sabatier as side reactions of the RWGS, here as their reverse, steam reforming of the recycled methane; together with RWGS they span eqs. 2 to 4"]
+  - id: HGL2
+    equation: C2H6 + H2 <=> 2 CH4
+    stoichiometry: {C2H6: -1.0, H2: -1.0, CH4: 2.0}
+    reversible: true
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-004: complete at 1173 K, where the equilibrium lies entirely on the methane side (ASSUMED complete; equivalent to König et al. 2015's Gibbs reactor for these species)"}
+    heat_of_reaction: {value: -65288.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["König et al. (2015), section 3.2: the recycle to the RWGS carries C2H6, C3H8 and C4H10, which the source's Gibbs reactor converts; here written as hydrogenolysis to methane (an equivalent path to the same equilibrium, ASSUMED, D-004)"]
+  - id: HGL3
+    equation: C3H8 + 2 H2 <=> 3 CH4
+    stoichiometry: {C3H8: -1.0, H2: -2.0, CH4: 3.0}
+    reversible: true
+    conversion: {key: C3H8, value: 1.0, provenance: assumed, source: "D-004: complete at 1173 K, where the equilibrium lies entirely on the methane side (ASSUMED complete; equivalent to König et al. 2015's Gibbs reactor for these species)"}
+    heat_of_reaction: {value: -119212.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as HGL2"]
+  - id: HGL4
+    equation: C4H10 + 3 H2 <=> 4 CH4
+    stoichiometry: {C4H10: -1.0, H2: -3.0, CH4: 4.0}
+    reversible: true
+    conversion: {key: C4H10, value: 1.0, provenance: assumed, source: "D-004: complete at 1173 K, where the equilibrium lies entirely on the methane side (ASSUMED complete; equivalent to König et al. 2015's Gibbs reactor for these species)"}
+    heat_of_reaction: {value: -172286.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as HGL2"]
+  - id: HGL6
+    equation: C6H14 + 5 H2 <=> 6 CH4
+    stoichiometry: {C6H14: -1.0, H2: -5.0, CH4: 6.0}
+    reversible: true
+    conversion: {key: C6H14, value: 1.0, provenance: assumed, source: "D-004: complete at 1173 K, where the equilibrium lies entirely on the methane side (ASSUMED complete; equivalent to König et al. 2015's Gibbs reactor for these species)"}
+    heat_of_reaction: {value: -280264.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as HGL2: the naphtha lump that the cold separator leaves in the recycle gas"]
+  # --- Fischer-Tropsch (selectivity model on CO, D-005)
+  - id: FT1
+    equation: CO + 3 H2 -> CH4 + H2O
+    stoichiometry: {CO: -1.0, H2: -3.0, CH4: 1.0, H2O: 1.0}
+    reversible: false
+    heat_of_reaction: {value: -205831.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["König et al. (2015), section 3.3, eq. 8; Concawe report 17/22 (2022), p. 11: n CO + (2n+1) H2 -> CnH2n+2 + n H2O"]
+  - id: FT2
+    equation: 2 CO + 5 H2 -> C2H6 + 2 H2O
+    stoichiometry: {CO: -2.0, H2: -5.0, C2H6: 1.0, H2O: 2.0}
+    reversible: false
+    heat_of_reaction: {value: -346374.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  - id: FT3
+    equation: 3 CO + 7 H2 -> C3H8 + 3 H2O
+    stoichiometry: {CO: -3.0, H2: -7.0, C3H8: 1.0, H2O: 3.0}
+    reversible: false
+    heat_of_reaction: {value: -498281.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  - id: FT4
+    equation: 4 CO + 9 H2 -> C4H10 + 4 H2O
+    stoichiometry: {CO: -4.0, H2: -9.0, C4H10: 1.0, H2O: 4.0}
+    reversible: false
+    heat_of_reaction: {value: -651038.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  - id: FT6
+    equation: 6 CO + 13 H2 -> C6H14 + 6 H2O
+    stoichiometry: {CO: -6.0, H2: -13.0, C6H14: 1.0, H2O: 6.0}
+    reversible: false
+    heat_of_reaction: {value: -954722.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  - id: FT11
+    equation: 11 CO + 23 H2 -> C11H24 + 11 H2O
+    stoichiometry: {CO: -11.0, H2: -23.0, C11H24: 1.0, H2O: 11.0}
+    reversible: false
+    heat_of_reaction: {value: -1715067.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  - id: FT18
+    equation: 18 CO + 37 H2 -> C18H38 + 18 H2O
+    stoichiometry: {CO: -18.0, H2: -37.0, C18H38: 1.0, H2O: 18.0}
+    reversible: false
+    heat_of_reaction: {value: -2777946.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  - id: FT27
+    equation: 27 CO + 55 H2 -> C27H56 + 27 H2O
+    stoichiometry: {CO: -27.0, H2: -55.0, C27H56: 1.0, H2O: 27.0}
+    reversible: false
+    heat_of_reaction: {value: -4147119.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["as FT1"]
+  # --- wax hydrocracking (D-006)
+  - id: HCK
+    equation: C27H56 + 1.787267 H2 -> 0.668990 C6H14 + 1.229418 C11H24 + 0.453059 C18H38 + 0.435800 C3H8
+    stoichiometry: {C27H56: -1.0, H2: -1.787267, C6H14: 0.668990, C11H24: 1.229418, C18H38: 0.453059, C3H8: 0.4358}
+    reversible: false
+    conversion: {key: C27H56, value: 1.0, provenance: given, source: "Rojas-Michaga et al. (2022) section 2 (hydrocracker): complete conversion of the waxes at mild conditions (D-006)"}
+    heat_of_reaction: {value: -75839.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["Rojas Michaga, M.F., Michailos, S., Akram, M., Cardozo, E., Hughes, K.J., Ingham, D., Pourkashanian, M. (2022) Energy Convers. Manag. 255:115346 (CC BY), section 2 (the hydrocracker of their FT wax from forestry residues): product distribution 50 % jet fuel, 30 % diesel, 15 % gasoline and 5 % light gases by mass; the coefficients are ours, solved for those yields on the lumps of process/materials.yaml with the light gases as propane (ASSUMED) and closed on C and H"]
+  # --- furnace H-101 (complete combustion, D-008)
+  - id: COMB_H2
+    equation: H2 + 0.5 O2 -> H2O
+    stoichiometry: {H2: -1.0, O2: -0.5, H2O: 1.0}
+    reversible: false
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -241822.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]
+  - id: COMB_CO
+    equation: CO + 0.5 O2 -> CO2
+    stoichiometry: {CO: -1.0, O2: -0.5, CO2: 1.0}
+    reversible: false
+    conversion: {key: CO, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -282949.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]
+  - id: COMB_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -802584.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]
+  - id: COMB_C2H6
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1.0, O2: -3.5, CO2: 2.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -1428634.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]
+  - id: COMB_C3H8
+    equation: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+    stoichiometry: {C3H8: -1.0, O2: -5.0, CO2: 3.0, H2O: 4.0}
+    reversible: false
+    conversion: {key: C3H8, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -2043320.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]
+  - id: COMB_C4H10
+    equation: C4H10 + 6.5 O2 -> 4 CO2 + 5 H2O
+    stoichiometry: {C4H10: -1.0, O2: -6.5, CO2: 4.0, H2O: 5.0}
+    reversible: false
+    conversion: {key: C4H10, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -2657156.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]
+  - id: COMB_C6H14
+    equation: C6H14 + 9.5 O2 -> 6 CO2 + 7 H2O
+    stoichiometry: {C6H14: -1.0, O2: -9.5, CO2: 6.0, H2O: 7.0}
+    reversible: false
+    conversion: {key: C6H14, value: 1.0, provenance: assumed, source: "complete combustion with excess air (D-008), ASSUMED"}
+    heat_of_reaction: {value: -3886658.0, provenance: given, source: "standard formation enthalpies, 298.15 K (process/materials.yaml)"}
+    sources: ["stoichiometry"]

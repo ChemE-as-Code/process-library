@@ -1,0 +1,53 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Fischer-Tropsch e-fuels (e-kerosene, e-diesel, naphtha) from CO2 and electrolytic hydrogen,
+# after the DLR power-to-liquid concept of König et al. (2015), issue
+# ChemE-as-Code/process-library#650. Values marked ASSUMED are engineering choices of this concept
+# study, not client or vendor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: König et al. (2015) section 2, the capacity of their plant, 100 MW (LHV) of hydrogen to the synthesis
+  hydrogen_to_synthesis_kg_per_h: 3001.25     # 100 MW at the registry's 119.95 MJ/kg
+  hydrogen_to_hydrocracker_kg_per_h: 15.8     # from the flowsheet (S29, spec hc-h2)
+  co2_kg_per_h: 23044                         # from the flowsheet (S1, spec co2)
+  kerosene_kg_per_h: 3060                     # from the flowsheet (S41)
+  diesel_kg_per_h: 911                        # from the flowsheet (S42)
+  naphtha_kg_per_h: 1017                      # from the flowsheet (S40)
+  fuels_MW_LHV: 61.8                          # scripts/balance.py
+  operating_hours_per_year: 8000              # ASSUMED full-load equivalent with hydrogen storage upstream
+feeds:
+  - name: Electrolytic hydrogen
+    source_of_values: "König et al. (2015) section 4.1: PEM electrolysis at the plant's pressure; the electrolyser and any hydrogen storage are outside the boundary"
+    composition: "dry hydrogen (ASSUMED: the electrolysis plant's own dryer and deoxidiser)"
+    conditions: {temperature_K: 313.15, pressure_kPa_a: 3000}   # ASSUMED
+  - name: Carbon dioxide from a dense-phase pipeline (carbon-capture-1)
+    source_of_values: "carbon-capture-1 product: 99.95 mol% CO2 with 500 ppm water, 15.3 MPa and 30 C; free of sulfur, which the nickel and cobalt catalysts need"
+    conditions: {temperature_K: 303.15, pressure_kPa_a: 15300}
+  - name: Demineralised water for the reformer's process steam
+    source_of_values: "demineralised-water-1 product (D-004)"
+    conditions: {temperature_K: 298.15, pressure_kPa_a: 3200}   # ASSUMED
+products:
+  - name: e-Kerosene (C8-C16 cut)
+    purity: "the n-undecane lump that stands for the C8-C16 cut of the model (D-005, D-007); synthetic paraffinic kerosene before isomerisation, additives and certification, outside the boundary"
+    delivery: {temperature_K: 313.15, pressure_kPa_a: 300, battery_limit: "product rundown to storage"}   # ASSUMED
+  - name: e-Diesel (C17-C20 cut), co-product
+    delivery: {temperature_K: 313.15, pressure_kPa_a: 300}   # ASSUMED
+  - name: Naphtha (C5-C7 cut), co-product
+    delivery: {temperature_K: 313.15, pressure_kPa_a: 300}   # ASSUMED
+  - name: Reaction water
+    note: "reformer knock-out and FT water, 18.6 t/h, to the site's wastewater treatment (D-004, D-005)"
+utilities:
+  - {name: Electric power, use: "recycle compressor, hydrocracker hydrogen compressor, wax pumps and the combustion air fan, 1.12 MW with ASSUMED efficiencies (D-009)"}
+  - {name: Cooling water, use: "trim coolers, the FT reaction heat not used in the plant, the hydrocracker and fractionator (D-009)", note: "supply 298.15 K, return 308.15 K, ASSUMED"}
+  - {name: Fuel gas, use: "the reformer furnace, fired with the loop purge and the fractionator's light ends only (D-008)", note: "internal, no import"}
+  - {name: FT steam, use: "the CO2 let-down heater; the rest condensed (no heat user at the generic site, D-009)", note: "internal, no export"}
+site:
+  location: ASSUMED generic site in Germany at a dense-phase CO2 pipeline, next to an electrolysis plant with hydrogen storage; not chosen
+  design_ambient_K: 288.15             # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Process concept of König et al. (2015): RWGS reformer at 900 C and the process pressure, fired with the plant's own fuel gas, 5 mol% steam in its feed, knock-out at 30 C, cobalt low-temperature FT at 225 C and 2.5 MPa with internal and external tail-gas recycle, wax hydrocracking (D-001, D-004 to D-006)."
+  - "FT product distribution ASSUMED as in Albrecht et al. (2017): ASF alpha 0.85, 12 wt% methane, 40 % CO conversion per pass, 50 mol% reactants in the FT feed (D-005)."
+  - "Hydrocracking at 277 C and 5.0 MPa with the yields of Rojas-Michaga et al. (2022), complete wax conversion, unconverted wax recycled from the fractionator bottoms (D-006)."
+  - "H2/CO = 2.1 in the FT feed (ASSUMED, D-003); the loop purge set so that the fuel gas holds the furnace's bridgewall about 110 K above the tube outlet with a stack at about 428 K (D-008)."
+  - "The FT and reformer surplus heat is rejected to cooling water: no heat or power export at the generic site (D-009)."
+  - "All flows are design-point averages over 8000 h; duties and powers concept estimates; accuracy +/-30 % not demonstrated."
