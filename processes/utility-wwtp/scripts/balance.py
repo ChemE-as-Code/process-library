@@ -1,0 +1,162 @@
+"""Design balance of utility-wwtp: an activated-sludge plant with pre-denitrification (MLE).
+
+Run with `cheme run scripts/balance.py` in the process folder. It prints the design case and,
+with the environment variable BALANCE_OUTPUT set, writes every value process/flowsheet.yaml
+cites from it (library ADR 0027, contract balance-output/1).
+
+The plant is the IWA Benchmark Simulation Model no. 1 (BSM1, SRC-1): its constant influent,
+its five-tank MLE layout and its steady state (SRC-1 Tables 5 to 8), which the library's own
+processes/wwtp-mle reproduces with EXPOsan/QSDsan (its inputs/reference-streams.json). Core
+has no activated-sludge model, so this script turns BSM1's steady state into what the
+flowsheet carries (DESIGN.md D-003, L-2): lumped components (organics as CH2O, biomass as
+C5H7NO2, ammonia, nitric acid, phosphoric acid), the conversions of six lumped reactions that
+reproduce BSM1's effluent and waste sludge, the IPCC default N2O and CH4 (SRC-3, SRC-4), the
+clarifier's splits, the aeration air and the electricity of BSM1's energy conventions
+(SRC-1 section 6). Every input is sourced (SRC-n, DESIGN.md) or ASSUMED.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+# --- molar masses, g/mol (IUPAC 2021 standard atomic weights; as process/materials.yaml) ----
+M = {"H2O": 18.015, "CH2O": 30.026, "C5H7NO2": 113.116, "NH3": 17.031, "HNO3": 63.012, "H3PO4": 97.994,
+     "O2": 31.998, "N2": 28.014, "AR": 39.948, "CO2": 44.009, "CH4": 16.043, "N2O": 44.013, "N": 14.007, "P": 30.974}
+COD_ORG = M["O2"] / M["CH2O"]          # g COD per g CH2O (CH2O + O2 -> CO2 + H2O)
+COD_BIO = 5 * M["O2"] / M["C5H7NO2"]   # g COD per g C5H7NO2 (C5H7NO2 + 5 O2 -> 5 CO2 + NH3 + 2 H2O)
+N_BIO = M["N"] / M["C5H7NO2"]          # g N per g C5H7NO2
+
+# --- BSM1 (SRC-1): plant, constant influent and steady state, g/m3 unless stated ---------------
+Q_IN, Q_EFF, Q_WAS = 18446.0, 18061.0, 385.0          # m3/d (Tables 5 and 8)
+Q_A, Q_R = 55338.0, 18446.0                          # internal recycle and RAS, m3/d (section 2)
+V_ANOX, V_AER = (1000.0, 1000.0), (1333.0, 1333.0, 1333.0)
+KLA = (240.0, 240.0, 84.0)                           # 1/d, aerated tanks 3 to 5 (section 2)
+SO_SAT = 8.0                                         # g O2/m3 (section 2)
+SO = (1.72, 2.43, 0.491)                             # g O2/m3 in tanks 3 to 5 (Table 6)
+INF = {"SI": 30.0, "SS": 69.5, "XI": 51.2, "XS": 202.32, "XBH": 28.17, "SNH": 31.56, "SND": 6.95, "XND": 10.59}  # Table 5
+EFF = {"SI": 30.0, "SS": 0.889, "XI": 4.39, "XS": 0.188, "XBH": 9.78, "XBA": 0.573, "XP": 1.73,
+       "SNO": 10.4, "SNH": 1.73, "SND": 0.688, "XND": 0.0135}   # Table 8, discharge
+WAS = {"SI": 30.0, "SS": 0.889, "XI": 2247.0, "XS": 96.4, "XBH": 5005.0, "XBA": 293.0, "XP": 884.0,
+       "SNO": 10.4, "SNH": 1.73, "SND": 0.688, "XND": 6.90}      # Table 8, underflow
+I_XB, I_XP = 0.08, 0.06                              # g N/g COD of biomass and of particulate products, BSM1 Table 2 (influent TKN)
+# influent phosphorus: EXPOsan 1.5.3's ASM2d translation of the same influent (S_PO4 9.01 g P/m3
+# and ASM2d's default i_P of the particulates), total 12.5256 g P/m3 (SRC-5, D-002)
+TP_IN = 12.5256
+I_P_BIO, I_P_INERT = 0.02, 0.01                      # g P/g COD: ASM2d defaults in QSDsan 1.5.3 (SRC-5)
+
+# --- IPCC defaults (SRC-3, SRC-4) ------------------------------------------------------------
+EF_N2O_PLANT = 0.016     # kg N2O-N per kg N in the influent, centralised aerobic plant (IPCC 2019, SRC-3)
+B0 = 0.25                # kg CH4 per kg COD (IPCC 2019 industrial default, SRC-4)
+MCF = 0.03               # centralised aerobic treatment (IPCC 2019 Table 6.3, SRC-4), D-005
+
+# --- energy (SRC-1 section 6 and ASSUMED) ----------------------------------------------------
+OTE = 0.15               # oxygen transfer efficiency of the diffusers in process water, ASSUMED (D-004): sets the air only (free)
+AIR = {"O2": 0.20946, "N2": 0.78084, "AR": 0.00934}  # mole fractions of dry air, ASSUMED
+HEAD, ETA_PUMP, G = 5.0, 0.6, 9.80665                # influent lift (m) and pump efficiency, ASSUMED (D-006); g, CGPM 1901
+RHO = 1000.0             # kg/m3: the LCI convention (1 m3 = 1000 kg), as the Tier 1 dataset
+
+
+def design() -> dict:
+    r: dict = {}
+    q_in = Q_IN / 24.0                               # m3/h
+    r["q_in"] = q_in
+    fe, fw = Q_EFF / Q_IN, Q_WAS / Q_IN              # m3 effluent and waste sludge per m3 influent
+    r["fe"], r["fw"] = fe, fw
+    # influent per m3, g, in the flowsheet's components
+    tkn = INF["SNH"] + INF["SND"] + INF["XND"] + I_XB * INF["XBH"] + I_XP * INF["XI"]
+    inf = {
+        "SUB": (INF["SS"] + INF["XS"]) / COD_ORG,
+        "SI": INF["SI"] / COD_ORG,
+        "XI": INF["XI"] / COD_ORG,
+        "BIO": INF["XBH"] / COD_BIO,
+    }
+    inf["NH3"] = (tkn - inf["BIO"] * N_BIO) * M["NH3"] / M["N"]
+    inf["H3PO4"] = TP_IN * M["H3PO4"] / M["P"]
+    inf["H2O"] = RHO * 1000 - sum(inf.values())      # g: the rest of 1000 kg
+    r["inf"], r["tkn"], r["cod_in"] = inf, tkn, sum(INF[k] for k in ("SI", "SS", "XI", "XS", "XBH"))
+    # out per m3 influent, g: BSM1 effluent and underflow
+    bio_cod = lambda s: s["XBH"] + s["XBA"] + s["XP"]  # noqa: E731
+    out_bio = (fe * bio_cod(EFF) + fw * bio_cod(WAS)) / COD_BIO
+    out_sub = (fe * (EFF["SS"] + EFF["XS"]) + fw * (WAS["SS"] + WAS["XS"])) / COD_ORG
+    nh3_n = fe * (EFF["SNH"] + EFF["SND"] + EFF["XND"]) + fw * (WAS["SNH"] + WAS["SND"] + WAS["XND"])
+    no3_n = fe * EFF["SNO"] + fw * WAS["SNO"]
+    cod_was = fw * sum(WAS[k] for k in ("SI", "SS", "XI", "XS", "XBH", "XBA", "XP"))
+    r["cod_was"] = cod_was
+    # reaction extents, mol per m3 influent
+    n2o_n = EF_N2O_PLANT * tkn
+    n2_n = tkn - out_bio * N_BIO - no3_n - nh3_n - n2o_n
+    ext = {
+        "GROW": (out_bio - inf["BIO"]) / M["C5H7NO2"],     # 5 CH2O + NH3 -> C5H7NO2 + 3 H2O
+        "DEN": n2_n / M["N2"] / 2,                          # 5 CH2O + 4 HNO3 -> 2 N2 + 5 CO2 + 7 H2O
+        "NDEN": n2o_n / M["N2"] / 2,                        # 4 CH2O + 4 HNO3 -> 2 N2O + 4 CO2 + 6 H2O
+        "NIT": (no3_n + n2_n + n2o_n) / M["N"],             # NH3 + 2 O2 -> HNO3 + H2O
+        "METH": B0 * MCF * (r["cod_in"] - cod_was) / M["CH4"],  # 2 CH2O -> CH4 + CO2
+    }
+    sub_in = inf["SUB"] / M["CH2O"]
+    sub_used = sub_in - out_sub / M["CH2O"]
+    ext["OX"] = sub_used - 5 * ext["GROW"] - 5 * ext["DEN"] - 4 * ext["NDEN"] - 2 * ext["METH"]  # CH2O + O2 -> CO2 + H2O
+    r["ext"] = ext
+    # conversion = the share of the key's inlet a reaction consumes: |coefficient| x extent / inlet
+    nu_sub = {"GROW": 5, "DEN": 5, "NDEN": 4, "METH": 2, "OX": 1}
+    r["x"] = {k: nu_sub[k] * v / sub_in for k, v in ext.items() if k != "NIT"}
+    r["x"]["NIT"] = ext["NIT"] / (inf["NH3"] / M["NH3"])
+    r["o2"] = (ext["OX"] + 2 * ext["NIT"]) * M["O2"]          # g O2 per m3 transferred
+    r["n2o_n"], r["n2_n"], r["no3_n"], r["nh3_n"] = n2o_n, n2_n, no3_n, nh3_n
+    # clarifier: fraction of each component to the waste sludge
+    p_was = fw * (I_P_BIO * (WAS["XBH"] + WAS["XBA"]) + I_P_INERT * (WAS["XP"] + WAS["XI"] + WAS["XS"]))
+    r["p_was"] = p_was
+    r["split_was"] = {
+        "BIO": fw * bio_cod(WAS) / (fe * bio_cod(EFF) + fw * bio_cod(WAS)),
+        "XI": fw * WAS["XI"] / (fe * EFF["XI"] + fw * WAS["XI"]),
+        "SUB": fw * (WAS["SS"] + WAS["XS"]) / (fe * (EFF["SS"] + EFF["XS"]) + fw * (WAS["SS"] + WAS["XS"])),
+        "SI": fw, "NH3": fw, "HNO3": fw, "H2O": fw,
+        "H3PO4": p_was / TP_IN,
+    }
+    # aeration: BSM1's aeration energy (SRC-1 section 6: valid for Degremont DP230 porous disks at
+    # 4 m immersion) per kg O2 its steady state transfers gives the field efficiency
+    otr_bsm1 = sum(k * v * (SO_SAT - so) for k, v, so in zip(KLA, V_AER, SO)) / 1000      # kg O2/d
+    ae_bsm1 = SO_SAT / (1.8 * 1000) * sum(v * k for v, k in zip(V_AER, KLA))              # kWh/d
+    r["otr_bsm1_per_m3"] = otr_bsm1 / Q_IN * 1000                                        # g/m3
+    r["sae_field"] = otr_bsm1 / ae_bsm1                                                   # kg O2/kWh
+    r["e_aer"] = r["o2"] / 1000 / r["sae_field"]                                         # kWh/m3
+    r["e_pump"] = (0.004 * Q_A + 0.008 * Q_R + 0.05 * Q_WAS) / Q_IN                       # kWh/m3 (SRC-1 PE)
+    r["e_mix"] = 24 * 0.005 * sum(V_ANOX) / Q_IN                                          # kWh/m3 (SRC-1 ME)
+    r["e_lift"] = RHO * G * HEAD / ETA_PUMP / 3.6e6                                       # kWh/m3
+    r["e_total"] = r["e_aer"] + r["e_pump"] + r["e_mix"] + r["e_lift"]
+    o2_air = r["o2"] / OTE
+    air_kmol = o2_air / M["O2"] / AIR["O2"]
+    air_mass = {c: air_kmol * x * M[c] for c, x in AIR.items()}
+    r["air"] = sum(air_mass.values())                                                    # g per m3
+    r["air_frac"] = {c: m / r["air"] for c, m in air_mass.items()}
+    return r
+
+
+def write_balance_output(cases):
+    """With BALANCE_OUTPUT set, write the values the flowsheet cites from this script as JSON
+    (the library's balance-output contract, ADR 0027)."""
+    target = os.environ.get("BALANCE_OUTPUT")
+    if target:
+        doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}", "cases": cases}
+        Path(target).write_text(json.dumps(doc, indent=1, default=float), encoding="utf-8")
+
+
+def main() -> None:
+    r = design()
+    for k, v in r.items():
+        print(f"{k:>16}: {({a: float(f'{b:.6g}') for a, b in v.items()} if isinstance(v, dict) else f'{v:.6g}')}")
+    q = r["q_in"]
+    inf_kg = q * RHO                                   # kg/h of wastewater
+    w = lambda x: float(f"{x:.6g}")  # noqa: E731
+    write_balance_output({"design": {
+        "S1": {"flow": round(inf_kg, 1), "composition": {c: w(g / 1000 / RHO) for c, g in r["inf"].items()}},
+        "S3": {"flow": round(r["air"] / 1000 * q, 1), "composition": {c: w(x) for c, x in r["air_frac"].items()}},
+        "E1": {"duty": round(r["e_lift"] * q, 3)},
+        "E2": {"duty": round(r["e_aer"] * q, 3)},
+        "E3": {"duty": round((r["e_pump"] + r["e_mix"]) * q, 3)},
+    }})
+
+
+if __name__ == "__main__":
+    main()
