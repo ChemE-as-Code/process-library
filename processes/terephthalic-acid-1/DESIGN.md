@@ -22,9 +22,9 @@ in this work.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | CN 105001073 A, CNPC and China Kunlun Contracting and Engineering Corp. (2015): PTA production method with low energy consumption, low material consumption and low refuse discharge, https://patents.google.com/patent/CN105001073A/en | background on conventional 1.2 Mt/a plants: p-xylene about 650 to 662 kg/t (midpoint 656), acetic acid 35 to 43 kg/t (39), demineralised water about 2.6 t/t, steam 0.7 to 1.0 t/t at an unstated pressure, cobalt 0.04 and manganese 0.03 kg/t lost to the residue, acetic acid 2 to 3 kg/t to the residue and 0.6 to 1.8 kg/t to the effluent, about 3.0 t/t of sewage | read by the Tier 0 entry in Google's machine translation (2026-11-05), not re-read; patent, facts only | D-003 to D-005, D-010, benchmarks |
+| SRC-1 | CN 105001073 A, CNPC and China Kunlun Contracting and Engineering Corp. (2015): PTA production method with low energy consumption, low material consumption and low refuse discharge, https://patents.google.com/patent/CN105001073A/en | background on conventional 1.2 Mt/a plants: p-xylene 655 to 657 kg/t (midpoint 656), acetic acid 38 to 40 kg/t (39), demineralised water 2.2 to 3.0 t/t (midpoint 2.6), steam 0.7 to 1.0 t/t at an unstated pressure; with the oxidation residue 0.5 to 1.0 kg/t acetic acid, 0.01 kg/t cobalt and 0.02 kg/t manganese, with the converted residue about 2 to 3 kg/t p-xylene, 0.03 kg/t cobalt and 0.03 kg/t manganese; 2 to 3 t/t of refined wastewater with 300 to 600 ppm acetic acid (0.6 to 1.8 kg/t, derived). Worked example: 650 kg p-xylene and 35 kg acetic acid per t for the invention against 655 and 38 (and 0.04 kg cobalt) for a conventional plant on the same site | read in Google's machine translation by the Tier 0 entry (2026-11-05) and re-read 2026-12-03; patent, facts only | D-003 to D-005, D-010, benchmarks |
 | SRC-2 | US EPA (1983, reformatted 1995) AP-42, 5th ed., section 6.11 Terephthalic Acid, https://www.epa.gov/sites/default/files/2020-10/documents/c06s11.pdf | the Mid-Century process: p-xylene, acetic acid, Mn or Co acetate and sodium bromide with recovered acid fed to the reactor, air compressed to about 2000 kPa, about 200 degC held by the boiling pressure; off-gas to a high-pressure water absorber; flash crystallisers, solid/liquid separators, dryers with inert gas; mother liquor to a residue still, the overhead to an azeotrope still with n-propyl acetate; methyl acetate formed in significant amounts and burnt as fuel; purification by hydrogenation over palladium at about 232 degC and recrystallisation from water; Table 6.11-1 uncontrolled vent factors (reactor vent 15 g VOC and 17 g CO per kg; crystallisation, separation and drying 1.9; distillation 1.1; product transfer 1.8 g VOC, 2 g CO and 0.7 g particulate per kg), thermal oxidation more than 99 % of VOC and CO | read (the PDF's text, 2026-12-03); US government work | D-001, D-004, D-005, D-007, D-010 |
-| SRC-3 | US 5 961 942 A (1999): Effluent gas treatment, https://patents.google.com/patent/US5961942A/en | the typical off-gas of an aromatic-acid oxidation after the high-pressure absorber: 94.5 % N2, 3.0 % O2, 0.45 % CO, 1.35 % CO2, 0.5 % water, 0.2 % organics (acetic acid, methyl acetate, methanol, benzene, toluene, p-xylene, methyl bromide), about 50 ppm methyl bromide; at 5 to 25 (typically 10 to 16) bara and about 40 degC; preheated to 250 to 400 (about 300) degC; combusted over Pt and/or Pd (space velocity 5000 to 20000 1/h preferred) with methyl acetate as preferred combustion assistant to about 400 degC or more (typically 480 degC); methyl bromide substantially completely to HBr and Br2; the expander after the combustor, its outlet about 1.2 bara and 140 to 200 degC; desuperheating and scrubbing after it (HBr in HBr solution, Br2 in alkaline or reducing solutions) to below 4 ppm v/v bromine | read (Google Patents, via a fetch summary, 2026-12-03); patent, facts only | D-004, D-007 |
+| SRC-3 | US 5 961 942 A (1999): Effluent gas treatment, https://patents.google.com/patent/US5961942A/en | the typical effluent gas of an aromatic-acid oxidation plant, at about 40 degC and 10 to 16 bara (taken here as the gas after the high-pressure absorber; the patent does not say so): 94.5 % N2, 3.0 % O2, 0.45 % CO, 1.35 % CO2, 0.5 % water, 0.2 % organics (acetic acid, methyl acetate, methanol, benzene, toluene, p-xylene, methyl bromide), about 50 ppm methyl bromide; at 5 to 25 (typically 10 to 16) bara and about 40 degC; preheated to 250 to 400 (about 300) degC; combusted over Pt and/or Pd (space velocity 5000 to 20000 1/h preferred) with methyl acetate as preferred combustion assistant to about 400 degC or more (typically 480 degC); methyl bromide substantially completely to HBr and Br2; the expander after the combustor, its outlet about 1.2 bara and 140 to 200 degC; desuperheating and scrubbing after it (HBr in HBr solution, Br2 in alkaline or reducing solutions) to below 4 ppm v/v bromine | read (Google Patents, via a fetch summary, 2026-12-03); patent, facts only | D-004, D-007 |
 | SRC-4 | US 3 584 039 A, Standard Oil (1971): Purification of crude terephthalic acid, https://patents.google.com/patent/US3584039A/en | hydrogenation of the crude acid in water (at least about 10 wt%) over a Group VIII noble metal on carbon, 0.3 to 1.0 wt% Pd preferred; 200 degC to water's critical temperature, 240 to 280 degC preferred; pressure above the solution's vapour pressure, H2 partial pressure 10 to 150 psi; 1 to 5 mol hydrogen excess over the need of 4-carboxybenzaldehyde and the colour bodies; percolation feeds of 1900 to 6600 ppm 4-carboxybenzaldehyde to 10 to 16 ppm in the product, space velocity 34.5 to 81 lb of solution per hour and ft3 of bed; severe hydrogenation gives p-toluic acid; crystallisation by flashing, the crystals separated at 50 to 150, advantageously 80 to 150 degC; fibre grade at most 25 ppm 4-carboxybenzaldehyde | read (Google Patents, via a fetch summary of the first 100 000 characters, 2026-12-03; some numbers garbled in the OCR); patent, facts only | D-006 |
 | SRC-5 | US 5 723 656 A, Amoco (1998): Process for preparing aromatic carboxylic acids with efficient energy recovery, https://patents.google.com/patent/US5723656A/en | oxidation at 120 to 240 (FIG. 1: 170 to 210) degC and 0 to 35 (typically 10 to 20) kg/cm2 gauge; cobalt 0.2 to 10 mga per gmol p-xylene, manganese 0.2 to 10 per mga cobalt, bromine 0.2 to 1.5 per mga of cobalt and manganese; residence 30 to 120 min preferred; 0.5 to 8 vol% O2 in the exhaust; a high-pressure water-removal column on the reactor overhead (at least 30 theoretical plates, overhead below 0.5 wt% acetic acid); catalytic oxidation of the off-gas, an aqueous scrubber for bromine and HBr, a preheater to 200 to 235 degC and an expander driving the air compressor and a generator, at least about 0.3 kWh per lb of acid recovered; hydrogenation at 275 to 300 degC preferred (FIG. 1: 260 to 290), 900 to 1200 psig, H2 partial pressure 30 to 200 psig, Pd on carbon | read (Google Patents, via a fetch summary, 2026-12-03; no examples read); patent, facts only | D-001, D-004, D-006, D-007 |
 | SRC-6 | Tran, A. and West, K.J. (2021) Decarbonisation options for the Dutch bottle-grade PET industry, PBL and TNO (MIDDEN) 4617 | section 2.3: bubble column at 175 to 225 degC and 15 to 30 bar, PX to PTA 98.3 % (98.9 % with post-oxidation), the Indorama Rotterdam plant Eastman-based with post-oxidation; Table 3: 0.346 GJ electricity and 0.981 GJ steam per t PTA; Table 4: acetic acid burning 23.1 kt CO2 in 2016; a waste-gas expander among the site's utilities | read (the PDF's text, 2026-12-03) | D-001, D-008 cross-checks, benchmarks |
@@ -90,7 +90,7 @@ at 353 K.
   not modelled (L-3).
 - Air with argon counted as nitrogen (21/79 mol%).
 - Demineralised water to the absorber (0.15 kg/kg p-xylene, ASSUMED) and to the purification
-  (2.6 t/t PTA, SRC-1).
+  (2.6 t/t PTA, the midpoint of SRC-1's 2.2 to 3.0 t/t for conventional plants).
 - Hydrogen of hydrogen-1 (99.9 mol%) as pure, boosted to 8500 kPa(a) (booster not modelled).
 - Caustic soda 50 wt% of chlor-alkali-1 for the scrubber, about 1.2 times the HBr formed.
 
@@ -103,15 +103,15 @@ and chosen so that the plant reproduces the sourced figures:
 
 | reaction | key, conversion | what it sets | sourced check |
 |---|---|---|---|
-| OX1 to TA | PX 0.9730 | with OX2 to OX4, 99.85 % of the p-xylene converted in a pass | 655.2 kg p-xylene per t PTA against SRC-1's 650 to 662 (656) |
+| OX1 to TA | PX 0.9730 | with OX2 to OX4, 99.85 % of the p-xylene converted in a pass | 655.2 kg p-xylene per t PTA, inside SRC-1's 655 to 657 kg/t for conventional plants (midpoint 656) |
 | OX2 to 4-CBA | PX 0.0040 | 3258 ppm 4-CBA in the crude acid | inside SRC-4's 1900 to 6600 ppm |
 | OX3 to p-toluic acid | PX 0.0045 | 602 ppm p-toluic acid in the crude acid; the rest in the mother liquor | - |
 | OX4 p-xylene burnt | PX 0.0170 | 11.1 kg p-xylene per t burnt to CO2 | Tier 0's carbon balance: 39 kg CO2/t from p-xylene (here 37.0) |
 | OX5 recycled p-toluic acid | PT 0.70 | the mother liquor's p-toluic acid oxidised on | - |
 | OX6 recycled 4-CBA | CBA 0.50 | the mother liquor's 4-CBA oxidised on | - |
-| AC1, AC2 acetic acid to CO2, CO | HAC 0.0068, 0.0066 | 35.8 kg acetic acid burnt in the reactor per t; 14.1 kg CO and 61.8 kg CO2 | CO:CO2 after the absorber 0.36 against SRC-3's 0.33; CO against SRC-2's 17 g/kg uncontrolled; make-up 40.3 kg/t against SRC-1's 35 to 43 |
+| AC1, AC2 acetic acid to CO2, CO | HAC 0.0065, 0.0063 | 34.4 kg acetic acid burnt in the reactor per t; 13.5 kg CO and 60.8 kg CO2 | make-up 39.0 kg/t, the midpoint of SRC-1's 38 to 40 kg/t for conventional plants; CO:CO2 after the absorber 0.35 against SRC-3's 0.33; CO against SRC-2's 17 g/kg uncontrolled |
 | AC3 methyl acetate | HAC 0.0021 | 3.0 kg methyl acetate per t | SRC-2: formed in significant amounts (no figure) |
-| AC4 methyl bromide | HBR 0.13 | 44 ppm methyl bromide after the absorber | SRC-3: about 50 ppm |
+| AC4 methyl bromide | HBR 0.13 | 45 ppm methyl bromide after the absorber | SRC-3: about 50 ppm in the oxidation effluent gas |
 
 The 4-carboxybenzaldehyde's formation enthalpy is not in the packages: -517.9 kJ/mol for the
 solid is ESTIMATED as terephthalic acid's plus the difference between benzaldehyde and benzoic
@@ -119,7 +119,11 @@ acid (CRC values, SRC-9). It enters OX2, OX6 and HY1 only; an error of 50 kJ/mol
 heat by 0.1 %. AC4's stoichiometry is a lumped oxidative decarboxylation, ASSUMED. The solvent
 ratio (3.5 kg acetic acid per kg p-xylene in the liquid feed) and the HBr (800 ppm(wt)) are
 ASSUMED design specifications: SRC-5 gives the catalyst as atom ratios, not concentrations.
-The air is set for 3.0 mol% O2 after the absorber (SRC-3; inside SRC-5's 0.5 to 8 %).
+The air is set for 3.0 mol% O2 after the absorber (SRC-3's typical effluent gas, which this
+design takes as the gas after the absorber; inside SRC-5's 0.5 to 8 %). The first version of
+this entry tuned AC1 and AC2 to 40.3 kg/t of acetic acid against a misquoted range; after
+re-reading SRC-1 they were lowered so that the make-up lands on its 38 to 40 kg/t (review of
+the branch, 2026-12-03).
 
 ## D-005 Crude acid recovery and solvent recovery (2026-12-03)
 
@@ -137,8 +141,12 @@ The air is set for 3.0 mol% O2 after the absorber (SRC-3; inside SRC-5's 0.5 to 
 - **Mother liquor (X201).** 95 % back to the reactor with the catalyst and the intermediates,
   5 % to the residue still (ASSUMED; no open figure read).
 - **Residue still (E202).** Recovers the purge's water, methyl acetate and 97 % of its acetic
-  acid; the residue (3.1 kg/t, with 2.7 kg acetic acid, inside SRC-1's 2 to 3 kg/t) goes to
-  incineration and catalyst recovery.
+  acid (ASSUMED); the residue (3.1 kg/t) goes to incineration and catalyst recovery. Its 2.7 kg
+  of acetic acid is above SRC-1's 0.5 to 1.0 kg/t with the oxidation residue (a conventional
+  plant's thin-film evaporator recovers more), and its 0.34 kg of aromatic acids is below
+  SRC-1's 2 to 3 kg/t of p-xylene lost with the converted residue: the model puts more of the
+  p-xylene loss into the burn (OX4) and the purification mother liquor. The total consumptions,
+  which the conversions are tuned to, agree with SRC-1 either way.
 - **High-pressure absorber (A101).** Water (0.15 kg/kg p-xylene, ASSUMED) takes back 97 % of the
   off-gas's acetic acid (ASSUMED), 20 % of its methyl acetate and 80 % of its p-xylene; the gas
   leaves with 0.5 mol% water (SRC-3).
@@ -150,7 +158,8 @@ The air is set for 3.0 mol% O2 after the absorber (SRC-3; inside SRC-5's 0.5 to 
 
 ## D-006 Purification (2026-12-03)
 
-- **Slurry.** The crude acid in 2.6 t of water per t PTA (SRC-1), 27.8 wt% (SRC-4: at least
+- **Slurry.** The crude acid in 2.6 t of water per t PTA (the midpoint of SRC-1's 2.2 to 3.0 t/t
+  of demineralised water for a whole conventional plant), 27.8 wt% (SRC-4: at least
   10 %). The water is first heated to 401 K by the mother liquor (E-402).
 - **Preheat and reactor.** Five flash crystallisers from 558 to 423 K in equal steps preheat
   the slurry stage by stage, each up to 10 K below its own temperature (ASSUMED), to 521 K
@@ -171,8 +180,9 @@ The air is set for 3.0 mol% O2 after the absorber (SRC-3; inside SRC-5's 0.5 to 
 
 ## D-007 Off-gas treatment and energy recovery (2026-12-03)
 
-After SRC-3: the absorber's gas (11 365 kmol/h at 1900 kPa(a) and 313 K) is preheated by the
-reactor's LP steam to 413 K (Q8) and by hot oil (Q9) to 599.6 K, the temperature at which the
+After SRC-3, whose typical effluent gas (about 40 degC, 10 to 16 bara) is taken as the gas
+after the absorber: the absorber's gas (11 339 kmol/h at 1900 kPa(a) and 313 K) is preheated by
+the reactor's LP steam to 413 K (Q8) and by hot oil (Q9) to 601.7 K, the temperature at which the
 adiabatic Pt/Pd oxidiser (R102) leaves at 673 K (SRC-3: about 400 degC or more; its combustion
 assistant, methyl acetate, is the plant's own here). R102 oxidises 99 % of the CO, methyl
 acetate, methyl bromide, acetic acid and p-xylene (ASSUMED; SRC-2: thermal oxidation more than
@@ -187,9 +197,9 @@ composition are the script's copy of its inlet (L-4).
 
 The reactor's heat leaves by boiling the solvent; the overhead condensers raise LP steam at
 500 kPa(a) (425 K). Core's conversion-step duty of R101 on the condensed basis (the aromatic
-acids as solids at their solid heat capacity, L-3) is 278.7 MW, 8.03 GJ/t. The plant's own LP
-users take 90.3 MW (Q4, Q6, Q7, Q8, Q14) through energy streams from R101, so core writes the
-rest, 188.4 MW, on Q1, the LP steam exported (as phthalic-anhydride-1 nets its salt-bath steam).
+acids as solids at their solid heat capacity, L-3) is 278.2 MW, 8.01 GJ/t. The plant's own LP
+users take 90.1 MW (Q4, Q6, Q7, Q8, Q14) through energy streams from R101, so core writes the
+rest, 188.2 MW, on Q1, the LP steam exported (as phthalic-anhydride-1 nets its salt-bath steam).
 The air compressor (three intercooled stages at 0.82, ASSUMED) and the expander share a shaft;
 the motor gives the difference (P1). Hot oil from a natural-gas-fired heater (603/573 K) takes
 the off-gas above 413 K and the purification's final heat. Scripts/balance.py gives everything
@@ -200,36 +210,36 @@ the vapour that carries its water overhead (ASSUMED).
 
 | stream | kW | MJ/t PTA | what |
 |---|---|---|---|
-| Q1 | 188421.0 | 5427 | LP steam exported (core, R101 net) |
-| Q2 | 16081.6 | 463 | trim condensers (cooling water) |
-| Q3 | 23270.2 | 670 | crude acid crystallisers' flash (cooling water) |
-| Q4 | 66446.3 | 1914 | C-301 reboiler (own LP steam) |
-| Q5 | 77122.7 | 2221 | C-301 condenser (cooling water) |
-| Q6 | 1860.1 | 54 | residue still (own LP steam) |
-| Q7 | 4901.1 | 141 | crude acid dryer (own LP steam) |
-| Q8 | 9291.1 | 268 | off-gas preheat to 413 K (own LP steam) |
-| Q9 | 17651.0 | 508 | off-gas preheat to 599.6 K (hot oil) |
-| W1 | 28632.8 | 825 | expander to the air compressor |
-| P1 | 13006.3 | 375 | air compressor motor (41 639 kW compressor less W1) |
-| P2 | 1352.3 | 39 | pumps and drives, oxidation (1000 kW allowance, ASSUMED) |
+| Q1 | 188174.0 | 5419 | LP steam exported (core, R101 net) |
+| Q2 | 16045.3 | 462 | trim condensers (cooling water) |
+| Q3 | 23271.9 | 670 | crude acid crystallisers' flash (cooling water) |
+| Q4 | 66276.7 | 1909 | C-301 reboiler (own LP steam) |
+| Q5 | 76934.3 | 2216 | C-301 condenser (cooling water) |
+| Q6 | 1858.7 | 54 | residue still (own LP steam) |
+| Q7 | 4897.2 | 141 | crude acid dryer (own LP steam) |
+| Q8 | 9269.5 | 267 | off-gas preheat to 413 K (own LP steam) |
+| Q9 | 17815.5 | 513 | off-gas preheat to 601.7 K (hot oil) |
+| W1 | 28569.7 | 823 | expander to the air compressor |
+| P1 | 12995.4 | 374 | air compressor motor (41 565 kW compressor less W1) |
+| P2 | 1352.2 | 39 | pumps and drives, oxidation (1000 kW allowance, ASSUMED) |
 | P3 | 2618.4 | 75 | pumps and drives, purification (1000 kW allowance, ASSUMED) |
-| Q11 | 52707.8 | 1518 | purification flash vapour to the slurry preheaters |
+| Q11 | 52707.9 | 1518 | purification flash vapour to the slurry preheaters |
 | Q12 | 16150.7 | 465 | hydrogenation final heater (hot oil; core, R401) |
 | Q13 | 6261.3 | 180 | purification flash to cooling water |
-| Q14 | 7770.0 | 224 | PTA dryer (own LP steam) |
+| Q14 | 7769.9 | 224 | PTA dryer (own LP steam) |
 | Q15 | 40088.7 | 1155 | mother liquor to demineralised water (E-402) |
 
-Per t of PTA the plant buys 0.489 GJ (136 kWh) of electricity and 0.973 GJ of hot-oil heat,
-rejects 3.53 GJ to cooling water and exports 5.43 GJ of LP steam. Cross-checks:
+Per t of PTA the plant buys 0.489 GJ (136 kWh) of electricity and 0.978 GJ of hot-oil heat,
+rejects 3.53 GJ to cooling water and exports 5.42 GJ of LP steam. Cross-checks:
 - SRC-6's Eastman-based plant uses 0.346 GJ electricity and 0.981 GJ steam per t; its site has
-  a waste-gas expander. Our electricity is higher (the air compressor's motor takes 0.375 GJ),
+  a waste-gas expander. Our electricity is higher (the air compressor's motor takes 0.374 GJ),
   our steam need is covered by the reactor.
 - SRC-1's conventional plants buy 0.7 to 1.0 t steam per t. Here the reactor's steam covers
   the plant's LP users (2.6 GJ/t); the purification's heat is hot oil.
 - SRC-5's at least 0.3 kWh per lb of acid recovered (about 660 kWh/t) is not met by the
   expander alone (229 kWh/t); the patent's figure likely counts its high-pressure column's
   energy too (not read).
-- A condensing turbine on the exported LP steam (5.43 GJ/t at, say, 15 % to shaft power,
+- A condensing turbine on the exported LP steam (5.42 GJ/t at, say, 15 % to shaft power,
   ASSUMED) would give about 230 kWh/t, more than the motor's 104 kWh/t: the usual drive of the
   air compressor in such plants. Not modelled; the export is allocated nothing (D-010), so the
   PTA's footprint is conservative.
@@ -242,7 +252,7 @@ rejects 3.53 GJ to cooling water and exports 5.43 GJ of LP steam. Cross-checks:
   with air; the off-gas O2 is held at 3 % after the absorber (SRC-3), below the limiting
   oxygen concentration of acetic acid and p-xylene vapours (about 8 to 10 %, not read here,
   to be sourced). Oxygen analysers on the off-gas with an air trip are the first safeguard.
-- **Thermal.** The reaction heat is large (1363 kJ/mol p-xylene, 279 MW); it is taken by boiling
+- **Thermal.** The reaction heat is large (1363 kJ/mol p-xylene, 278 MW); it is taken by boiling
   the solvent at the reactor's pressure, a tempered system; the air feed limits the rate, so
   little oxidant accumulates. Core's screening cannot run on R101 (several inlets, core#398);
   R102's adiabatic rise is 51 K (core).
@@ -266,12 +276,17 @@ on their upgrades.
   hot oil as heat from natural gas; electricity, cooling water and both wastewaters through the
   shared vocabulary.
 - **Gaps:** p-xylene (no library producer; btx-1 exports mixed xylenes); the residue's
-  incineration; the cobalt and manganese acetates (0.169 and 0.134 kg/t, from SRC-1's metal
+  incineration; the cobalt and manganese acetates (0.169 and 0.223 kg/t, from SRC-1's metal
   losses); the Pd/C (about 50 t of 0.5 wt% Pd every 2 years, ASSUMED) and the Pt/Pd monolith
   (ASSUMED) catalysts, never cut for their metals; the template components declared not a flow.
-- **Allocation:** PTA 1, LP steam export 0 (shares; deviation recorded in lca.yaml), as
-  phthalic-anhydride-1 and maleic-anhydride-1 do.
-- **Emissions to air:** 89.6 g fossil CO2, 0.14 g CO, 3.8 mg methyl bromide, 23 mg methyl
+- **Allocation:** PTA 1, LP steam export 0 (shares; deviation recorded in lca.yaml), a
+  deliberate conservative choice as phthalic-anhydride-1 and maleic-anhydride-1 make for steam
+  raised from reaction heat. The steam is a co-product output, never booked as bought in (ADR
+  0042); the general treatment of exported steam is the maintainer's pending decision (ADR 0042,
+  Consequences). Exergy allocation is computable (formation data and standard element exergies,
+  as aniline-1 and acrylic-acid-1 do): with PTA at about 20 MJ/kg and the 5.42 GJ/t of LP steam
+  at about 1.6 MJ per kg PTA, it would move about 7 % of the burden to the steam.
+- **Emissions to air:** 87.6 g fossil CO2, 0.13 g CO, 3.8 mg methyl bromide, 23 mg methyl
   acetate, 8 mg acetic acid, 1 mg p-xylene and 0.18 g hydrogen per kg PTA. Methyl bromide has
   a GWP in IPCC AR6 that core's packaged factors lack: a gap of about 0.01 g CO2-eq, not a
   total.
@@ -291,15 +306,15 @@ Per t of PTA:
 | exchange | Tier 0 (hand-written) | Tier 2 (flowsheet) |
 |---|---|---|
 | p-xylene | 656 kg (SRC-1 midpoint) | 655.2 kg |
-| acetic acid | 39 kg | 40.3 kg |
+| acetic acid | 39 kg | 39.0 kg |
 | promoter | not counted | 0.91 kg hydrobromic acid 48 wt% |
-| cobalt, manganese | 0.04, 0.03 kg as metals | 0.169, 0.134 kg as acetate tetrahydrates (consumables) |
+| cobalt, manganese | 0.04, 0.03 kg as metals | 0.169, 0.223 kg as acetate tetrahydrates (0.04, 0.05 kg as metals; consumables) |
 | hydrogen | not counted | 0.265 kg |
 | demineralised water | 2.6 t | 2.70 t (2.60 purification, 0.10 absorber) |
 | electricity | 96 kWh (SRC-6) | 136 kWh |
-| steam / heat | 722 kWh steam (IEA best practice) | 270 kWh hot oil; no steam bought, 1507 kWh LP steam exported |
-| CO2 to air | 95 kg (carbon balance) | 89.6 kg |
-| CO, VOC | AP-42 less 99 % | from the flowsheet (0.14 kg CO) |
+| steam / heat | 722 kWh steam (IEA best practice) | 272 kWh hot oil; no steam bought, 1505 kWh LP steam exported |
+| CO2 to air | 95 kg (carbon balance) | 87.6 kg |
+| CO, VOC | AP-42 less 99 % | from the flowsheet (0.13 kg CO) |
 | wastewater | 2.85 t | 2.79 t (0.34 oxidation, 2.45 purification) |
 | residue | 4.8 kg p-xylene as p-toluic acid | 3.1 kg (2.7 acetic acid) |
 

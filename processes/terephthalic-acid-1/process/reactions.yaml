@@ -7,9 +7,10 @@
 # at once (core's conversion step): OX1 to OX4 on the fresh p-xylene, OX5 and OX6 on the
 # p-toluic acid and 4-carboxybenzaldehyde the mother-liquor recycle brings back, AC1 to AC3 on
 # the acetic acid of the reactor feed (the solvent), AC4 on the promoter. The values are
-# ASSUMED and chosen so that the plant reproduces the sourced figures: 655 kg p-xylene and 40 kg
-# acetic acid per t of PTA (CN 105001073 A, conventional plants), the off-gas composition after
-# the high-pressure absorber of US 5 961 942 A (3.0 % O2, CO:CO2 about 1:3, about 50 ppm methyl
+# ASSUMED and chosen so that the plant reproduces the sourced figures: 655 kg p-xylene and 39 kg
+# acetic acid per t of PTA (CN 105001073 A, conventional plants: 655 to 657 and 38 to 40 kg/t),
+# the typical oxidation effluent gas of US 5 961 942 A at about 40 degC and 10 to 16 bara, taken
+# as the gas after the high-pressure absorber (3.0 % O2, CO:CO2 about 1:3, about 50 ppm methyl
 # bromide), about 3000 ppm 4-carboxybenzaldehyde in the crude acid (inside the 1900 to 6600 ppm
 # of the feeds of US 3 584 039 A). See DESIGN.md D-004 for each.
 #
@@ -39,7 +40,7 @@ reactions:
     stoichiometry: {PX: -1, O2: -3, TA: 1, H2O: 2}
     phase: liquid
     catalyst: "cobalt and manganese acetates with a bromide promoter in acetic acid (AP-42 6.11; US 5 723 656 A)"
-    conversion: {key: PX, value: 0.9730, provenance: assumed, source: "D-004: the share of the fresh p-xylene oxidised to terephthalic acid in one pass, ASSUMED; with OX2 to OX4 the pass converts 99.85 % of the p-xylene, and with the recycled intermediates (OX5, OX6) the plant uses 655 kg p-xylene per t of PTA, CN 105001073 A's conventional plants (SRC-1)"}
+    conversion: {key: PX, value: 0.9730, provenance: assumed, source: "D-004: the share of the fresh p-xylene oxidised to terephthalic acid in one pass, ASSUMED; with OX2 to OX4 the pass converts 99.85 % of the p-xylene, and with the recycled intermediates (OX5, OX6) the plant uses 655 kg p-xylene per t of PTA, inside CN 105001073 A's 655 to 657 kg/t for conventional plants (SRC-1)"}
     heat_of_reaction: {value: -1363350, temperature: 298.15, provenance: calculated, source: "condensed basis: terephthalic acid(s) -816.1, water(l) -285.825, p-xylene(l) -24.4 kJ/mol (chemicals 1.5.2: CRC, ATcT); header"}
   - id: OX2
     title: p-Xylene to 4-carboxybenzaldehyde (incomplete oxidation)
@@ -81,14 +82,14 @@ reactions:
     equation: C2H4O2 + 2 O2 -> 2 CO2 + 2 H2O
     stoichiometry: {HAC: -1, O2: -2, CO2: 2, H2O: 2}
     phase: liquid
-    conversion: {key: HAC, value: 0.0068, provenance: assumed, source: "D-004: ASSUMED; with AC2 to AC4 the reactor burns about 34 kg acetic acid per t of PTA, the rest of CN 105001073 A's 35 to 43 kg/t (SRC-1) going to the residue, the effluent and the vent; split between CO and CO2 after US 5 961 942 A's off-gas (0.45 % CO, 1.35 % CO2)"}
+    conversion: {key: HAC, value: 0.0065, provenance: assumed, source: "D-004: ASSUMED; with AC2 to AC4 the reactor burns about 34.5 kg acetic acid per t of PTA, so that the make-up is 39 kg/t, the midpoint of CN 105001073 A's 38 to 40 kg/t for conventional plants (SRC-1), the rest going to the residue, the effluent and the vent; split between CO and CO2 after US 5 961 942 A's effluent gas (0.45 % CO, 1.35 % CO2)"}
     heat_of_reaction: {value: -875018, temperature: 298.15, provenance: calculated, source: "condensed basis: acetic acid(l) -483.58 (ATcT), CO2(g), water(l); chemicals 1.5.2"}
   - id: AC2
     title: Oxidation of the acetic acid solvent to CO
     equation: C2H4O2 + O2 -> 2 CO + 2 H2O
     stoichiometry: {HAC: -1, O2: -1, CO: 2, H2O: 2}
     phase: liquid
-    conversion: {key: HAC, value: 0.0066, provenance: assumed, source: "D-004: ASSUMED with AC1; about 14 kg CO per t of PTA in the reactor off-gas, against AP-42 6.11's 17 kg/t uncontrolled at the reactor vent (SRC-2)"}
+    conversion: {key: HAC, value: 0.0063, provenance: assumed, source: "D-004: ASSUMED with AC1; about 13.5 kg CO per t of PTA in the reactor off-gas, against AP-42 6.11's 17 kg/t uncontrolled at the reactor vent (SRC-2)"}
     heat_of_reaction: {value: -309120, temperature: 298.15, provenance: calculated, source: "condensed basis: CO(g) -110.525, water(l), acetic acid(l); chemicals 1.5.2"}
   - id: AC3
     title: Methyl acetate from the acetic acid solvent
@@ -102,7 +103,7 @@ reactions:
     equation: C2H4O2 + HBr + 0.5 O2 -> CH3Br + CO2 + H2O
     stoichiometry: {HAC: -1, HBR: -1, O2: -0.5, MB: 1, CO2: 1, H2O: 1}
     phase: liquid
-    conversion: {key: HBR, value: 0.13, provenance: assumed, source: "D-004: ASSUMED so that the off-gas after the absorber holds about 45 ppm methyl bromide, US 5 961 942 A's typical 50 ppm (SRC-3); the stoichiometry is a lumped oxidative decarboxylation, ASSUMED"}
+    conversion: {key: HBR, value: 0.13, provenance: assumed, source: "D-004: ASSUMED so that the off-gas after the absorber holds about 45 ppm methyl bromide, against US 5 961 942 A's typical 50 ppm in the oxidation effluent gas (SRC-3); the stoichiometry is a lumped oxidative decarboxylation, ASSUMED"}
     heat_of_reaction: {value: -196249, temperature: 298.15, provenance: calculated, source: "methyl bromide(g) -36.38, HBr(g) -35.85 (ATcT), CO2(g), water(l), acetic acid(l); chemicals 1.5.2"}
   # ------------------------------------------------------------------ catalytic oxidiser, R102 (D-007)
   - id: CT1

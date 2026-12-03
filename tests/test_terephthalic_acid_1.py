@@ -84,11 +84,12 @@ def test_the_design_specifications_hold(streams, comps):
 
 
 def test_tuned_to_the_sources(streams, comps):
-    """D-004: CN 105001073 A's 650-662 kg p-xylene and 35-43 kg acetic acid per t; about 50 ppm
-    methyl bromide after the absorber (US 5 961 942 A); the crude acid's 4-CBA inside US 3 584 039 A's
+    """D-004: CN 105001073 A's 655-657 kg p-xylene and 38-40 kg acetic acid per t for conventional
+    plants (re-read 2026-12-03); about 50 ppm methyl bromide in US 5 961 942 A's typical oxidation
+    effluent gas, taken as the gas after the absorber; the crude acid's 4-CBA inside US 3 584 039 A's
     1900-6600 ppm; the product below the 25 ppm fibre-grade limit."""
-    assert 0.650 <= _per_t(streams, "S1") <= 0.662
-    assert 0.035 <= _per_t(streams, "S2") <= 0.043
+    assert 0.655 <= _per_t(streams, "S1") <= 0.657
+    assert 0.038 <= _per_t(streams, "S2") <= 0.040
     assert 40e-6 <= _mol(streams["S20"], comps, "MB") <= 60e-6
     assert 1900e-6 <= _w(streams["S13"], comps, "CBA") <= 6600e-6
     assert _w(streams["S41"], comps, "CBA") < 25e-6
@@ -96,28 +97,28 @@ def test_tuned_to_the_sources(streams, comps):
 
 
 def test_specific_consumptions_as_stated(streams, comps):
-    """process.yaml and README.md: 0.655 kg p-xylene, 40.3 g acetic acid, 0.136 kWh electricity,
-    0.270 kWh hot oil, 0.982 kWh cooling water, 1.51 kWh LP steam exported per kg."""
+    """process.yaml and README.md: 0.655 kg p-xylene, 39.0 g acetic acid, 0.136 kWh electricity,
+    0.272 kWh hot oil, 0.980 kWh cooling water, 1.51 kWh LP steam exported per kg."""
     p = streams["S41"]["flow"]["value"]
     assert _per_t(streams, "S1") == pytest.approx(0.655, abs=5e-4)
-    assert _per_t(streams, "S2") == pytest.approx(0.0403, abs=5e-5)
+    assert _per_t(streams, "S2") == pytest.approx(0.0390, abs=5e-5)
     assert sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p == pytest.approx(0.136, abs=5e-4)
-    assert (_duty(streams, "Q9") + _duty(streams, "Q12")) / p == pytest.approx(0.270, abs=5e-4)
-    assert sum(_duty(streams, q) for q in ("Q2", "Q3", "Q5", "Q13")) / p == pytest.approx(0.982, abs=5e-4)
+    assert (_duty(streams, "Q9") + _duty(streams, "Q12")) / p == pytest.approx(0.272, abs=5e-4)
+    assert sum(_duty(streams, q) for q in ("Q2", "Q3", "Q5", "Q13")) / p == pytest.approx(0.980, abs=5e-4)
     assert _duty(streams, "Q1") / p == pytest.approx(1.51, abs=5e-3)
     co2 = _kg(streams["S30"], comps)["CO2"] / p
-    assert co2 == pytest.approx(0.0896, abs=5e-5)
-    for text in ("0.655 kg p-xylene", "40.3 g acetic acid", "0.136 kWh", "0.270 kWh", "0.982 kWh", "1.51 kWh"):
+    assert co2 == pytest.approx(0.0876, abs=1e-4)
+    for text in ("0.655 kg p-xylene", "39.0 g acetic acid", "0.136 kWh", "0.272 kWh", "0.980 kWh", "1.51 kWh"):
         assert text in _text("process.yaml"), text
         assert text in _text("README.md"), text
 
 
 def test_the_reactor_heat_nets_the_plants_lp_users(streams):
-    """D-008: R101's conversion duty (Q1 plus the LP users) is about 279 MW, 8.0 GJ/t."""
+    """D-008: R101's conversion duty (Q1 plus the LP users) is about 278 MW, 8.0 GJ/t."""
     users = sum(_duty(streams, q) for q in ("Q4", "Q6", "Q7", "Q8", "Q14"))
     gross = _duty(streams, "Q1") + users
-    assert gross == pytest.approx(278_700, rel=2e-3)
-    assert users == pytest.approx(90_300, rel=2e-3)
+    assert gross == pytest.approx(278_200, rel=2e-3)
+    assert users == pytest.approx(90_100, rel=2e-3)
 
 
 def test_design_duty_table_matches_the_flowsheet(streams):

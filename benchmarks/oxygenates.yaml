@@ -12,8 +12,9 @@
 # terephthalic-acid-1:
 # The bound references are independent of the dataset's numbers: the Tier 2 flowsheet (#599) tunes
 # its conversions to patent CN105001073A's p-xylene and acetic acid, and its energy is its own
-# balance, not the MIDDEN report's or the IEA's. The acetic acid sits at the low end of LBNL's
-# range; the yield and the energy sit outside theirs, each with a reason. The IEA's PTA figures are
+# balance, not the MIDDEN report's or the IEA's. All three sit outside their ranges, each with a
+# reason: the acetic acid just below LBNL's (the patent's conventional plants use 38 to 40 kg/t),
+# the yield and the energy further off. The IEA's PTA figures are
 # recorded beside the energy KPI and not bound.
 #
 # adipic-acid-1:
@@ -716,11 +717,12 @@ datasets:
         expression: feed:HAC / product:PTA
         per: product:PTA
         reference: lbnl-pta-acetic-acid
+        out_of_range_reason: "0.0390 t/t: the flowsheet's acetic acid burn is tuned to the midpoint of patent CN105001073A's 38 to 40 kg/t for conventional 1.2 Mt/a plants of about 2015, just below the low end of LBNL's older literature range (its 0.04 t/t lower bound)."
       pta-specific-energy:
         expression: (feed:POWER + feed:HOT) / product:PTA
         per: product:PTA
         reference: lbnl-pta-energy
-        out_of_range_reason: "1.46 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008)."
+        out_of_range_reason: "1.47 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008)."
   - process: adipic-acid-1
     dataset: adipic-acid-by-nitric-acid-oxidation-of-cyclohexanone-with-catalytic-n2o-decomposition-100-kt-a
     conditions: {technology: "nitric acid oxidation of cyclohexanone (from cyclohexanone-1) over Cu/V, NOx absorption, catalytic N2O decomposition at the IPCC default destruction and availability, crystallisation and recrystallisation; 100 kt/a", basis: "concept balance, EPA's yield and 40:1 acid ratio, US 5,210,297's mother liquor, ASSUMED separator splits (DESIGN.md D-004 to D-010)", region: generic, year: 2026}

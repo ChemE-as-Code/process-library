@@ -33,9 +33,9 @@ description: |
   make-up (3.5 kg per kg p-xylene in the reactor feed), the hydrobromic acid make-up (800 ppm
   HBr) and the air (3.0 mol% O2 after the absorber), with two tears. The oxidation's and the
   hydrogenation heater's duties are core's conversion-step duties; the rest comes from a balance
-  script. Per kg of PTA: 0.655 kg p-xylene, 40.3 g acetic acid, 0.91 g hydrobromic acid 48 wt%,
-  0.265 g hydrogen, 2.70 kg demineralised water, 0.136 kWh electricity, 0.270 kWh hot-oil heat,
-  0.982 kWh to cooling water, and 1.51 kWh of LP steam exported; 89.6 g fossil CO2 to air and
+  script. Per kg of PTA: 0.655 kg p-xylene, 39.0 g acetic acid, 0.91 g hydrobromic acid 48 wt%,
+  0.265 g hydrogen, 2.70 kg demineralised water, 0.136 kWh electricity, 0.272 kWh hot-oil heat,
+  0.980 kWh to cooling water, and 1.51 kWh of LP steam exported; 87.6 g fossil CO2 to air and
   2.79 kg of wastewater. See DESIGN.md for every assumption.
 families: [oxygenates]
 keywords: [terephthalic acid, PTA, purified terephthalic acid, p-xylene, para-xylene, air oxidation, acetic acid, cobalt, manganese, bromide, Amoco, Mid-Century, hydropurification, hydrogenation, palladium on carbon, 4-carboxybenzaldehyde, p-toluic acid, crystallisation, catalytic oxidation, methyl bromide, expander, PET, design specification, recycle]
@@ -55,10 +55,11 @@ validation:
     cheme process streams: 5 blocks and 25 steps within tolerance). cheme process propagate
     solves the feeds and the two recycles (mother liquor, recovered acetic acid) with four design
     specifications (1000 kt/a of PTA; 3.5 kg acetic acid per kg p-xylene and 800 ppm HBr in the
-    reactor feed; 3.0 mol% O2 in the off-gas after the absorber, US 5 961 942 A), the conversion
-    steps R101 (ten reactions with ASSUMED conversions that reproduce CN 105001073 A's 655 kg
-    p-xylene and 40 kg acetic acid per t), R102, R103 and R401, and ten component separators
-    with ASSUMED splits. R101's heat (279 MW) is core's conversion-step duty on the condensed
+    reactor feed; 3.0 mol% O2 in the off-gas after the absorber, after US 5 961 942 A's typical
+    effluent gas), the conversion steps R101 (ten reactions with ASSUMED conversions that land on
+    CN 105001073 A's 655 to 657 kg p-xylene and 38 to 40 kg acetic acid per t for conventional
+    plants), R102, R103 and R401, and ten component separators with ASSUMED splits. R101's heat
+    (278 MW) is core's conversion-step duty on the condensed
     basis, net of the plant's LP users (Q1, the LP steam exported); R401's hot-oil heater is
     core's too; scripts/balance.py gives the other duties (the compressor and expander on ideal
     gas, the heteroazeotropic dehydration column on thermo's vapour pressures, the flash
@@ -72,7 +73,7 @@ validation:
 chemistry:
   inputs:
     - {chemical: p-xylene, role: feedstock, inventory_key: "feed:PX", note: "0.655 kg/kg; no library producer (btx-1 makes mixed xylenes), a reported gap"}
-    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HAC", note: "Solvent make-up, 40.3 g/kg; linked to acetic-acid-1 (lca/mappings.yaml)"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HAC", note: "Solvent make-up, 39.0 g/kg; linked to acetic-acid-1 (lca/mappings.yaml)"}
     - {chemical: hydrogen-bromide, role: reactant, inventory_key: "feed:HBRA", note: "Bromide promoter make-up as hydrobromic acid 48 wt%, 0.91 g/kg of acid; linked to hydrogen-bromide-1. The cobalt and manganese acetates are consumables of lca/lca.yaml"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 3.13 kg/kg, free; 0.730 kg/kg O2"}
     - {chemical: water, role: feedstock, inventory_key: "feed:SCW", note: "Demineralised scrub water of the high-pressure absorber, 0.098 kg/kg"}
@@ -81,14 +82,14 @@ chemistry:
     - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% for the off-gas scrubber, 0.39 g/kg; linked to chlor-alkali-1"}
   outputs:
     - {chemical: terephthalic-acid, role: main-product, inventory_key: "product:PTA", note: "Purified terephthalic acid, 99.99 wt% (about 5 ppm 4-carboxybenzaldehyde, 70 ppm p-toluic acid), 125 t/h"}
-    - {chemical: steam, role: co-product, inventory_key: "product:LPX", note: "LP steam 500 kPa(a) raised in the reactor's overhead condensers beyond the plant's own users, 1.51 kWh/kg (5.43 GJ/t); no burden allocated (DESIGN.md D-010)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "89.6 g/kg fossil CO2 from the p-xylene and acetic acid burnt in the reactor and the catalytic oxidiser"}
+    - {chemical: steam, role: co-product, inventory_key: "product:LPX", note: "LP steam 500 kPa(a) raised in the reactor's overhead condensers beyond the plant's own users, 1.51 kWh/kg (5.42 GJ/t); no burden allocated (DESIGN.md D-010)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "87.6 g/kg fossil CO2 from the p-xylene and acetic acid burnt in the reactor and the catalytic oxidiser"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WWO", note: "0.340 kg/kg: the dehydration column's water (0.3 wt% acetic acid) and the scrubber blowdown"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WWP", note: "2.45 kg/kg: the purification mother liquor with p-toluic and terephthalic acid"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.136 kWh/kg: the air compressor's motor beside the expander (0.104), pumps and drives"}
-    - {chemical: methane, role: utility, inventory_key: "feed:HOT", note: "0.270 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the off-gas preheat above 413 K and the hydrogenation feed's final heater"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.982 kWh/kg removed: the trim condensers, the crude acid crystallisers' flash, the dehydration column's condenser, the purification crystallisers' remaining flash"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOT", note: "0.272 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the off-gas preheat above 413 K and the hydrogenation feed's final heater"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.980 kWh/kg removed: the trim condensers, the crude acid crystallisers' flash, the dehydration column's condenser, the purification crystallisers' remaining flash"}
 basis:
   capacity: "1000 kt/a of PTA (125 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000
@@ -96,9 +97,9 @@ basis:
 references:
   - {title: "US EPA (1983, reformatted 1995) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., section 6.11 Terephthalic Acid: the Mid-Century oxidation at about 200 degC and 2000 kPa, crystallisation, drying, residue still, azeotropic still with n-propyl acetate, hydrogenation over palladium; Table 6.11-1 vent factors", url: "https://www.epa.gov/sites/default/files/2020-10/documents/c06s11.pdf"}
   - {title: "US 5,723,656 A (1998) Process for preparing aromatic carboxylic acids with efficient energy recovery (Amoco): oxidation conditions, catalyst ratios, the off-gas catalytic oxidation, scrubber, preheater and expander, the hydrogenation conditions", url: "https://patents.google.com/patent/US5723656A/en"}
-  - {title: "US 5,961,942 A (1999) Effluent gas treatment: the typical oxidation off-gas after the high-pressure absorber (3.0 % O2, 0.45 % CO, 1.35 % CO2, about 50 ppm methyl bromide), Pt/Pd catalytic combustion, the expander after the combustor, bromine scrubbing", url: "https://patents.google.com/patent/US5961942A/en"}
+  - {title: "US 5,961,942 A (1999) Effluent gas treatment: the typical oxidation effluent gas at about 40 degC and 10 to 16 bara (3.0 % O2, 0.45 % CO, 1.35 % CO2, about 50 ppm methyl bromide), Pt/Pd catalytic combustion, the expander after the combustor, bromine scrubbing", url: "https://patents.google.com/patent/US5961942A/en"}
   - {title: "US 3,584,039 A (1971) Purification of crude terephthalic acid (Standard Oil): hydrogenation in water over Pd on carbon at 240 to 280 degC, 4-carboxybenzaldehyde from 1900-6600 ppm to 10-16 ppm, crystallisation and separation at 80 to 150 degC", url: "https://patents.google.com/patent/US3584039A/en"}
-  - {title: "CNPC and China Kunlun Contracting and Engineering Corp. (2015) PTA production method with low energy consumption, low material consumption and low refuse discharge. Patent CN105001073A: conventional plants' p-xylene, acetic acid, water and catalyst consumption (read by the Tier 0 entry, machine translation)", url: "https://patents.google.com/patent/CN105001073A/en"}
+  - {title: "CNPC and China Kunlun Contracting and Engineering Corp. (2015) PTA production method with low energy consumption, low material consumption and low refuse discharge. Patent CN105001073A: conventional plants' p-xylene (655 to 657 kg/t), acetic acid (38 to 40 kg/t), demineralised water (2.2 to 3.0 t/t) and catalyst losses (machine translation, re-read 2026-12-03)", url: "https://patents.google.com/patent/CN105001073A/en"}
   - {title: "Tran, A. and West, K.J. (2021) Decarbonisation options for the Dutch bottle-grade PET industry. PBL Netherlands Environmental Assessment Agency and TNO (MIDDEN), PBL publication 4617, section 2.3 and Table 3", url: "https://www.pbl.nl/en/publications/decarbonisation-options-for-the-dutch-bottle-grade-pet-industry"}
   - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.2.3.8 (routes only)", doi: 10.2760/77304}
   - {title: "Karali, N., Khanna, N., Shah, N. (2024) Climate Impact of Primary Plastic Production. Lawrence Berkeley National Laboratory, LBNL-2001585 (benchmarks)", url: "https://eta-publications.lbl.gov/sites/default/files/climate_and_plastic_report_final.pdf"}

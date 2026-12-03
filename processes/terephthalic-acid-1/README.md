@@ -31,15 +31,16 @@ features used and the core limits hit.
 Headline numbers and their caveats:
 - 1000 kt/a of PTA (125 t/h, ASSUMED), 99.99 wt% with about 5 ppm 4-carboxybenzaldehyde and
   70 ppm p-toluic acid.
-- Per kg of PTA: 0.655 kg p-xylene, 40.3 g acetic acid, 0.91 g hydrobromic acid 48 wt%,
+- Per kg of PTA: 0.655 kg p-xylene, 39.0 g acetic acid, 0.91 g hydrobromic acid 48 wt%,
   0.265 g hydrogen, 0.39 g caustic soda 50 wt%, 2.70 kg demineralised water; 0.136 kWh
-  electricity, 0.270 kWh hot-oil heat, 0.982 kWh to cooling water; 1.51 kWh of LP steam
+  electricity, 0.272 kWh hot-oil heat, 0.980 kWh to cooling water; 1.51 kWh of LP steam
   exported. The p-xylene and acetic acid are tuned to a patent's figures for conventional
-  plants (CN 105001073 A): the reactor's conversions are ASSUMED to reproduce them.
-- The oxidation releases 279 MW (8.0 GJ/t, core's conversion-step duty). The plant uses 2.6 GJ/t
+  plants (CN 105001073 A: 655 to 657 kg and 38 to 40 kg per t): the reactor's conversions are
+  ASSUMED to reproduce them.
+- The oxidation releases 278 MW (8.0 GJ/t, core's conversion-step duty). The plant uses 2.6 GJ/t
   of that as LP steam (mainly the dehydration column's 1.9 GJ/t) and exports 5.4 GJ/t, which
   carries no burden. The expander gives the air compressor 0.82 of its 1.20 GJ/t of shaft power.
-- 89.6 g of fossil CO2 per kg from the p-xylene and acetic acid burnt; 2.79 kg of wastewater per
+- 87.6 g of fossil CO2 per kg from the p-xylene and acetic acid burnt; 2.79 kg of wastewater per
   kg (0.34 from the oxidation side, 2.45 the purification mother liquor).
 - Every separation is a component split with ASSUMED shares; core has no continuous column model,
   no property package for these liquids, no solid phase and no heats of solution (L-1 to L-3).

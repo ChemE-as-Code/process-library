@@ -41,11 +41,14 @@ allocation:
     netted against the reactor's condensers in the flowsheet (Q1 is the net export), so it is
     neither bought nor exported.
   deviation: >-
-    The library hierarchy allocates exported steam by energy or exergy (docs/system-model.md). An
-    energy allocation on the steam's counting basis (kWh of heat above boiler feed water) would put
-    a large share on low-value LP steam that a site may not be able to use; no exergy of the
-    solid PTA is available from core (no property package, L-2). Shares 1/0 are the conservative
-    choice until a substitution study credits the export (5.43 GJ per t of PTA, D-008).
+    The library hierarchy allocates exported steam by energy or exergy (docs/system-model.md).
+    Shares 1/0 are a deliberate conservative choice that follows phthalic-anhydride-1 and
+    maleic-anhydride-1 for steam raised from reaction heat; the steam is a co-product output and
+    never booked as bought in (ADR 0042), and the general treatment of exported steam is left to
+    the maintainer's pending decision (ADR 0042, Consequences). Exergy allocation, computable
+    from formation data and standard element exergies as aniline-1 and acrylic-acid-1 do (PTA
+    about 20 MJ/kg; the 5.42 GJ/t of LP steam at 500 kPa(a) about 1.6 MJ per kg PTA), would
+    move about 7 % of the burden to the steam (D-010).
   substitution:
     LPX: {missing: "not mapped yet (D-010); should connect to the avoided LP steam 500 kPa(a) from a natural-gas boiler (processes/utility-steam-ng-boiler), per kWh of heat above boiler feed water", source: "flowsheet energy stream Q1 (core's conversion-step duty of R101 less the plant's own LP users), D-008"}
 flows:
@@ -55,7 +58,7 @@ flows:
     source: "flowsheet stream S1, 0.6552 kg/kg (D-003, D-004)"
   - key: feed:HAC
     missing: "linked in the Atlas LCI to processes/acetic-acid-1 (lca/mappings.yaml); connect to: glacial acetic acid by methanol carbonylation, per kg"
-    source: "flowsheet stream S2, the solvent make-up, 0.0403 kg/kg (D-005)"
+    source: "flowsheet stream S2, the solvent make-up, 0.0390 kg/kg (D-005)"
   - key: feed:HBRA
     missing: "linked in the Atlas LCI to processes/hydrogen-bromide-1 (lca/mappings.yaml), hydrobromic acid 48 wt% per kg of acid; connect to: hydrobromic acid 48 wt%, per kg"
     source: "flowsheet stream S3, the promoter make-up, 0.91 g/kg of 48 wt% acid (D-004)"
@@ -78,10 +81,10 @@ flows:
     source: "flowsheet energy streams P1 (the air compressor's motor beside the expander), P2 and P3 (pumps and drives), 0.136 kWh/kg (D-008)"
   - key: feed:HOT
     missing: "linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired hot-oil heater, per kWh absorbed"
-    source: "flowsheet energy streams Q9 (off-gas preheat above 413 K) and Q12 (the hydrogenation feed's final heater, core's conversion-step duty), 0.270 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q9 (off-gas preheat above 413 K) and Q12 (the hydrogenation feed's final heater, core's conversion-step duty), 0.272 kWh/kg (D-008)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q2, Q3, Q5 and Q13, 0.982 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q2, Q3, Q5 and Q13, 0.980 kWh/kg (D-008)"
   # Exported LP steam (Q1) is a co-product: allocation above (D-010)
   # --- wastes
   - key: product:RES
@@ -134,13 +137,13 @@ consumables:
     unit: t
     per_year: 169
     missing: "no background chosen (D-010): cobalt(II) acetate tetrahydrate, per kg"
-    source: "0.04 kg of cobalt per t of PTA lost to the residue (CN 105001073 A, read by the Tier 0 entry, SRC-1) as the make-up, ASSUMED; 23.66 wt% Co in the tetrahydrate: 0.169 kg/t x 1 000 000 t/a"
+    source: "0.04 kg of cobalt per t of PTA lost in a conventional plant (CN 105001073 A, SRC-1: 0.01 kg/t with the oxidation residue and 0.03 kg/t with the residue after conversion; its conventional example 0.04 kg/t) as the make-up, ASSUMED; 23.66 wt% Co in the tetrahydrate: 0.169 kg/t x 1 000 000 t/a"
   - id: manganese-acetate
     title: "Manganese(II) acetate tetrahydrate, catalyst make-up"
     unit: t
-    per_year: 134
+    per_year: 223
     missing: "no background chosen (D-010): manganese(II) acetate tetrahydrate, per kg"
-    source: "0.03 kg of manganese per t of PTA lost to the residue (CN 105001073 A, SRC-1) as the make-up, ASSUMED; 22.42 wt% Mn in the tetrahydrate: 0.134 kg/t x 1 000 000 t/a"
+    source: "0.05 kg of manganese per t of PTA lost in a conventional plant (CN 105001073 A, SRC-1: 0.02 plus 0.03 kg/t with the two residues, as for cobalt) as the make-up, ASSUMED; 22.42 wt% Mn in the tetrahydrate: 0.223 kg/t x 1 000 000 t/a"
   - id: hydrogenation-catalyst
     title: "Palladium on carbon granules (0.5 wt% Pd), hydrogenation reactor R-401"
     unit: t
