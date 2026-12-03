@@ -62,8 +62,8 @@ oil as one cut each); a fuel gas vent on the stabiliser (D-007).
 ## D-003 Crude: Johan Sverdrup on 32 surrogate lumps (2026-12-03)
 
 The crude is the TotalEnergies assay of Johan Sverdrup (SRC-2), the crude of the Tier 1 entry and of
-hydrotreating-1 (PR #645). An Equinor assay of the same crude exists; it was not used, so that the
-chain stays on one source.
+hydrotreating-1 (PR #645) and fcc-1 (PR #646), so that the refinery chain stays on one source; the
+producer's own assays (Equinor) were not looked up.
 
 Core cannot carry the crude as pseudocomponents in a flowsheet (SRC-3, L-1), so it is 32 defined
 surrogate lumps (process/materials.yaml), computed by scripts/balance.py from the facts of SRC-2:
@@ -274,7 +274,10 @@ the second, and fcc-1 and hydrocracking-1 are upgraded in parallel tonight, so t
 edited here. Each consumer needs one line changed in its lca/mappings.yaml, the path to
 `processes/refinery-distillation-1/lca/dataset.yaml` with the same product key (`product:gas-oil`,
 `product:vacuum-gas-oil`, unchanged on purpose); the Tier 1 datasets are then removed. Until then the
-Atlas lists both, and the benchmarks are bound to the Tier 2 dataset only. The Tier 1 fuel key
+Atlas lists both, and the benchmarks are bound to the Tier 2 dataset only. The installer cannot tell
+two datasets of one process with the same products and location apart (ADR 0034), so the Tier 2
+dataset is located GLO (a generic design) while the Tier 1 datasets keep RER; it can become RER once
+they are removed. The Tier 1 fuel key
 `feed:fuel` (refinery gas in kWh) and the Tier 2 `feed:heater-fuel` (natural gas by mass) have
 different keys so that lca/mappings.yaml can link both.
 
