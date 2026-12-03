@@ -1,0 +1,37 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the sources and hand balances give (DESIGN.md D-004 to D-009). Design pressures,
+# temperatures and materials are not set yet (basic engineering); the materials named are those
+# the sources name, to be confirmed. All values ASSUMED unless a source is named.
+schema: cheme/equipment/v1
+equipment:
+  - {tag: M-101, type: Vessel, service: "Iodine melter with vent condenser (flakes and the traps' iodine melted, the flakes' water driven off)",
+     notes: "124.4 kg/h of flakes and 4.7 kg/h of trap iodine melted at 120 C with LP steam (Q1 2.94 kW); the vent condenser returns the iodine vapour and takes 0.25 kg/h of water to the drain (D-006). Nitrogen blanket (not in the balance)."}
+  - {tag: P-102, type: CentrifugalPump, service: "Molten iodine pump to the vaporiser",
+     notes: "129 kg/h of liquid iodine at 120 C, about 3960 kg/m3; heat-traced (D-006). US 11 554 956 B2 names a pump or an inert-gas pressurised liquefier."}
+  - {tag: V-101, type: Vessel, service: "Iodine vaporiser: molten iodine and the column bottoms evaporated into the hydrogen",
+     notes: "Gas out at 443 K and 230 kPa(a), 24.9 mol% I2 (iodine at 81 % of its vapour pressure, 70.3 kPa); 8.82 kW, of which 1.07 kW from R-101's hot-oil loop and 7.74 kW MP steam (D-004, D-009)."}
+  - {tag: E-101, type: HeatExchanger, service: "Feed/effluent exchanger",
+     notes: "Feed 443 to 593 K against the effluent 623 to 465 K, 2.67 kW (D-009). Nickel alloy, as the reactor (SRC-1: stainless steel or nickel alloys)."}
+  - {tag: R-101, type: Reactor, service: "HI reactor: multitubular fixed bed of nickel on alumina in a hot-oil shell",
+     notes: "593 K in, 623 K out at equilibrium, 210 kPa(a); about 0.82 m3 of catalyst for a contact time of 60 s at the outlet (SRC-1: most preferred 60-80 s), 0.8 t at an ASSUMED bulk density of 1000 kg/m3; 1.07 kW of reaction heat to V-101 by the hot-oil loop (D-005, D-009)."}
+  - {tag: E-102, type: HeatExchanger, service: "Effluent cooler",
+     notes: "465 to 363 K on cooling water, 1.70 kW; kept above the iodine frost point, about 350 K (D-006)."}
+  - {tag: X-101, type: Vessel, service: "Iodine freeze-out traps, two trains (one collecting at 273 K, one melted out)",
+     notes: "4.66 kg/h of iodine desublimed on brine-cooled surfaces (Q7 1.80 kW), melted out with LP steam (Q8 0.12 kW) and drained to M-101 (SRC-1; D-006)."}
+  - {tag: K-101, type: Compressor, service: "Loop gas compressor, two stages with intercooling",
+     notes: "142 kg/h (2.02 kmol/h) from 190 to 1110 kPa(a), 3.82 kW, isentropic efficiency 0.75 ASSUMED; dry HI service (D-007, D-009)."}
+  - {tag: E-103, type: HeatExchanger, service: "Compressor intercooler and aftercooler",
+     notes: "To 308 K on cooling water, 3.06 kW in total (D-009)."}
+  - {tag: E-104, type: HeatExchanger, service: "Refrigerated HI condenser",
+     notes: "308 to 238 K, 6.70 kW of refrigeration from U-101 (D-007)."}
+  - {tag: V-102, type: Vessel, service: "HI flash drum",
+     notes: "238 K, 1090 kPa(a); 126.6 kg/h of liquid HI, 15.7 kg/h of hydrogen-rich gas (9.5 mol% HI) to the recycle (D-007)."}
+  - {tag: P-101, type: CentrifugalPump, service: "Crude HI pump to the column",
+     notes: "126.6 kg/h of liquid HI at 238 K, 1090 to 1350 kPa(a) (D-007)."}
+  - {tag: C-101, type: Column, service: "HI column: lights vented to the recycle, liquid HI overhead, iodine in the bottoms",
+     notes: "1300 kPa(a), reflux ratio 0.5 ASSUMED; reboiler 8.47 kW (LP steam), partial condenser 6.85 kW at 313 K on cooling water; 0.5 % of the HI with the iodine in the bottoms to V-101 (D-007, D-009)."}
+  - {tag: U-101, type: Package, service: "Refrigeration package (brine for X-101, refrigerant for E-104)",
+     notes: "8.50 kW of cold; 5.68 kW of power at half the Carnot COP (2.63 at 263 K, 1.34 at 228 K, condensing at 313 K), 14.2 kW to cooling water; ASSUMED (D-009)."}
+  - {tag: C-401, type: Column, service: "Caustic scrubber on the loop purge",
+     notes: "0.16 kg/h of purge gas (0.13 kg/h HI) with 1.5 mol NaOH per mol HI; liquor about 20 wt% NaI to waste-water treatment; hydrogen and nitrogen to atmosphere (D-008)."}

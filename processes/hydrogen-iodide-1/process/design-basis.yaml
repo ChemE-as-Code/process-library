@@ -1,0 +1,41 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Anhydrous hydrogen iodide from hydrogen and iodine over nickel on alumina, a continuous plant,
+# issue ChemE-as-Code/process-library#149. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: anhydrous hydrogen iodide (liquefied, modelled 99.9999 wt% HI) to storage at the battery limit
+  hi_kg_per_h: 125.0                     # given by the design specification rate (D-002)
+  hi_t_per_year: 1000                    # ASSUMED (D-002): a normalisation basis, not a market claim
+  operating_hours_per_year: 8000         # ASSUMED (D-002): continuous operation
+feeds:
+  - name: Iodine flakes (iodine-1)
+    source_of_values: "calculated (D-002, D-003): set by the design specification for 1000 t/a of HI; 0.995 kg of flakes per kg HI"
+    composition: "I2 99.8 wt%, water 0.2 wt% (iodine-1's product)"
+    conditions: {temperature_K: 313.15, pressure_kPa_a: 101.325}
+  - name: Hydrogen (hydrogen-1, PSA)
+    source_of_values: "calculated (D-004): set by the design specification for 2.7 mol H2 per mol I2 at the reactor inlet; 8.14 g of gas per kg HI"
+    composition: "H2 99.9 mol%, N2 0.1 mol% (hydrogen-1's product)"
+    conditions: {temperature_K: 313.15, pressure_kPa_a: 2850}
+  - name: Caustic soda 50 wt% (chlor-alkali-1) and process water, for the purge scrubber
+    source_of_values: "calculated (D-008): 1.5 mol NaOH per mol HI purged, ASSUMED; water for about 20 wt% NaI"
+products:
+  - name: Anhydrous hydrogen iodide
+    purity: "modelled 99.9999 wt% HI, 0.09 ppm(wt) I2, no water (the flakes' water is driven off in the melter; US 11 554 956 B2 asks for HI below 500 ppm water, preferably below 10)"
+    delivery: {temperature_K: 313.15, pressure_kPa_a: 1300, battery_limit: "liquefied HI to pressure storage and cylinder filling (outside the boundary)"}
+  - name: Wastewater and vent
+    note: "melter condensate 2.0 g per kg HI; caustic scrubber liquor 6.0 g per kg HI (20 wt% NaI); scrubbed purge gas 0.25 g per kg HI (hydrogen and nitrogen) to atmosphere (D-008)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 450, use: "iodine melter 2.94 kW, trap melt-out 0.12 kW, column reboiler 8.47 kW (92 kWh per t HI)", note: ASSUMED}
+  - {name: MP steam, pressure_kPa_a: 1300, use: "iodine vaporiser 7.74 kW (62 kWh per t HI), the rest of V-101's 8.82 kW from R-101's hot-oil loop", note: ASSUMED}
+  - {name: Electric power, use: "loop gas compressor 3.82 kW, refrigeration 5.68 kW, pumps 0.01 kW (76 kWh per t HI)", note: ASSUMED}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "effluent cooler, compressor coolers, column condenser, refrigeration condenser, melter vent condenser: 26.0 kW", note: ASSUMED}
+site:
+  location: ASSUMED generic chemicals site next to an iodine producer and a hydrogen supply, not chosen
+  design_ambient_K: 298.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: H2 + I2 -> 2 HI over nickel on alumina with iodine freeze-out and recycle, hydrogen recovery by compression and refrigerated flash, HI distillation, as US 11 554 956 B2 lays it out (D-001)."
+  - "Reactor at equilibrium at 623 K on the NIST-JANAF constant (K = 72.9), ASSUMED reached at the patent's most preferred 60 s contact time; the patent's runs at 7-9 s reached 93-99 % of equilibrium; 96.4 % of the iodine fed converted per pass (D-005)."
+  - "Separators are component splits set from vapour and sublimation pressures (thermo 0.6.1); no HI-I2-H2 phase model (L-2), ASSUMED."
+  - "All flows are concept estimates; accuracy +/-30 % not demonstrated."

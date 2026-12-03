@@ -24,9 +24,11 @@
 # sources read (US 3 030 178 A, US 3 121 609 A, US 4 582 579 A, CN 1 696 062 A) give no yield on
 # copper; US 4 582 579 A's example (about 120 g CuCl from 48.2 g CuO and 38.3 g Cu in HCl) is a
 # different, evaporative route.
-# Hydrogen iodide (hydrogen-iodide-1, #149): the dataset's efficiency is from US 8 268 284 B2, so
-# that patent's figure is recorded but not bound; the KPI is bound to the per-pass conversions of
-# another applicant's patent (US 11 554 956 B2). Electricity and heat have no open reference.
+# Hydrogen iodide (hydrogen-iodide-1, #149): the flowsheet dataset's iodine efficiency follows from
+# its equilibrium reactor and its iodine recycle; the KPI stays bound to the per-pass conversions of
+# US 11 554 956 B2 (the design's source), so it is out of range by construction (a plant with
+# recycle against single passes) and says why. US 8 268 284 B2's continuous run is recorded, not
+# bound. Electricity and heat have no open reference.
 # tert-Butyldimethylsilyl chloride (tert-butyldimethylsilyl-chloride-1, #147; the taxonomy has no
 # organosilicon family, inorganic-chemicals is the nearest): no open source gives a plant's
 # specific consumptions. The one open yield, 78 % isolated on the halide of US 5 068 386 A,
@@ -137,22 +139,24 @@ kpis:
           kind: other
           accessed: "2026-11-05"
   hydrogen-iodide-specific-electricity:
-    title: Electricity per t of hydrogen iodide
-    unit: kWh/t
+    title: Electricity per kg of hydrogen iodide
+    unit: kWh/kg
     no_open_reference: >-
       No open source with an electricity figure for HI production found (2026-11-05). Read:
       US 8 268 284 B2 and US 11 554 956 B2 (process descriptions and examples, no utility data).
       Not read: Ullmann's chapter Iodine and Iodine Compounds (doi:10.1002/14356007.a14_381.pub2,
-      licensed). No EU BREF was checked for HI. The dataset's value is core's Tier 0 default,
-      ASSUMED.
+      licensed). No EU BREF was checked for HI. The dataset's value (2026-12-02) is the
+      flowsheet's loop compressor, pumps and refrigeration (scripts/balance.py), ASSUMED
+      efficiencies.
   hydrogen-iodide-specific-heat:
-    title: Heat per t of hydrogen iodide
-    unit: kWh/t
+    title: Heat (steam) per kg of hydrogen iodide
+    unit: kWh/kg
     no_open_reference: >-
       No open source with a heat figure for HI production found (2026-11-05); the same sources
       were read as for electricity and give operating temperatures (iodine melted at about 120
       degC, vaporised at 150 to 170 degC, reactor at 300 to 350 degC) but no duty. The dataset's
-      value is core's Tier 0 default, ASSUMED.
+      value (2026-12-02) is the flowsheet's LP and MP steam from hand balances on those
+      temperatures (scripts/balance.py).
   tbscl-specific-tert-butyl-chloride:
     title: tert-Butyl chloride consumption per kg of tert-butyldimethylsilyl chloride
     unit: kg/kg
@@ -345,15 +349,15 @@ datasets:
       cucl-specific-copper: {expression: feed:CU / product:CUCL, per: product:CUCL}
       cucl-specific-chlorine: {expression: feed:CL2 / product:CUCL, per: product:CUCL}
   - process: hydrogen-iodide-1
-    dataset: hydrogen-iodide-catalytic-gas-phase
-    conditions: {technology: "gas-phase H2 + I2 over a supported metal catalyst", basis: "Tier 0 screening, once-through efficiency"}
+    dataset: anhydrous-hydrogen-iodide-from-hydrogen-and-iodine-over-nickel-on-alumina-1000-t-a
+    conditions: {technology: "gas-phase H2 + I2 over Ni on alumina at equilibrium (623 K), iodine freeze-out and recycle, hydrogen recycle with a purge, HI condensed and distilled", basis: "concept balance by core, the NIST-JANAF equilibrium constant, ASSUMED vapour-pressure splits (DESIGN.md D-005 to D-008)"}
     kpis:
       hydrogen-iodide-iodine-efficiency:
-        expression: product:hydrogen-iodide * 253.8 / ( 2 * 127.908 ) / feed:iodine
+        expression: product:HIP * 253.80 / ( 2 * 127.908 ) / ( feed:IOD * 0.998 )
         reference: us11554956-ni-alumina-per-pass
-        out_of_range_reason: "The dataset's efficiency is the platinum-catalyst result of US 8 268 284 B2 (97.9 % after 100 h), which is above the per-pass conversions of the nickel catalysts in US 11 554 956 B2; both are single-pass laboratory figures, and neither includes the iodine recycle of a plant."
-      hydrogen-iodide-specific-electricity: {expression: feed:electricity / product:hydrogen-iodide, per: product:hydrogen-iodide}
-      hydrogen-iodide-specific-heat: {expression: feed:heat / product:hydrogen-iodide, per: product:hydrogen-iodide}
+        out_of_range_reason: "The plant recycles the iodine the reactor leaves (freeze-out traps and the column bottoms), so 99.9 % of the iodine fed ends in the HI; the reference is the per-pass conversion of laboratory runs (the patent's 'HI conversion', read as the iodine converted). The model's own per pass, 96.4 % at equilibrium at 623 K, lies just above the best run (95.8 % at 623 K) because the plant's contact time is the patent's most preferred 60 s, eight times the runs' (D-005)."
+      hydrogen-iodide-specific-electricity: {expression: feed:POWER / product:HIP, per: product:HIP}
+      hydrogen-iodide-specific-heat: {expression: ( feed:LPS + feed:MPS ) / product:HIP, per: product:HIP}
   - process: tert-butyldimethylsilyl-chloride-1
     dataset: tert-butyldimethylsilyl-chloride-by-a-batch-grignard-route-with-filtration-solvent-recovery-and-batch-rectification
     conditions: {technology: "tert-butylmagnesium chloride from magnesium and tert-butyl chloride in THF/n-hexane (semi-batch, C4 gases vented), dosed into dichlorodimethylsilane with sodium thiocyanate, filter-dryer, batch rectification with the solvent and excess silane recycled, flaking", basis: "concept balance, the catalyst and charge ratios of US 5 068 386 A, ASSUMED kinetics and selectivity (DESIGN.md D-004, D-005)"}
