@@ -61,7 +61,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "natural-gas-processing-1/feed:AIR": "air",
     "p-toluenesulfonyl-chloride-1/consumable:nitrogen": "nitrogen",
     "p-toluenesulfonyl-chloride-1/consumable:rinse-water": "water",
-    "plastic-pyrolysis-1/feed:O2": "air",  # combustion oxygen from ambient air
     "power-generation-1/consumable:scr-dilution-water": "water",  # the water of the 19 wt% aqueous ammonia
     "propylene-pdh-1/consumable:activated-alumina": "aluminium-oxide",  # activated alumina adsorbent
     "propylene-pdh-1/consumable:dmds": "dimethyl-disulfide",
