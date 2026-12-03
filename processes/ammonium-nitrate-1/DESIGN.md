@@ -207,7 +207,7 @@ the heat of fusion and the solid heat capacity (SRC-6).
 
 The rest of R-101's heat warms the feeds to 453 K. The plant's energy balance closes to 0.04 %
 (scripts/balance.py). Per t of prills: MP steam 41.4 kWh (75 kg), electricity 11.8 kWh, cooling
-water 278 kWh. No heat leaves as steam export. Cooling water: 25/35 degC (ASSUMED).
+water 279 kWh. No heat leaves as steam export. Cooling water: 25/35 degC (ASSUMED).
 
 ## D-009 Hazards and safeguards (concept level) (2026-12-03)
 

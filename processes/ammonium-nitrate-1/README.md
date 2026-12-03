@@ -49,7 +49,7 @@ the energy balance to 0.04 %. The 104 MJ/kmol reproduces the BREF's pipe reactor
 | nitric acid 60 wt% | 1308 kg (787 kg HNO3 per t NH4NO3; BREF: 789) |
 | MP steam | 41.4 kWh (75 kg; EFMA: 0 to 50 kg/t) |
 | electricity | 11.8 kWh (EFMA, new solid AN plant: 25 to 60 kWh/t; screening, conveying and coating not in this flowsheet) |
-| cooling water | 278 kWh |
+| cooling water | 279 kWh |
 | effluent to treatment | 0.52 t, 2 g N (EFMA, new plants: at most 0.2 kg N/t) |
 | AN dust to air | 64 g, 14 mg/Nm3 (EFMA: 15 mg/Nm3, at most 0.5 kg/t in total) |
 | ammonia to air | 44 g, 10 mg/Nm3 (EFMA: 10 mg/Nm3, at most 0.2 kg/t in total) |
