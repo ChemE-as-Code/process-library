@@ -139,7 +139,7 @@ Results per t of hot metal, against SRC-1:
 | blast | 965 Nm3 at 24.1 % O2 | - |
 | hot metal | Fe 95.0, C 4.50, Si 0.50 wt% | C approximately 4 % (p. 11) |
 | slag | 241 kg: CaO 42.5, SiO2 37.0, Al2O3 17.1, MgO 2.9, FeO 0.52 % | 150.0 to 346.6 kg (Table 6.2): inside; Al2O3 above and MgO below Table 6.15's 9 to 14 and 7 to 11 % (no MgO flux carried, the coke ash's alumina) |
-| top gas, dry | 1464 Nm3: CO 22.9, CO2 23.5, H2 3.5, N2 + Ar 50.2 vol% | 1200 to 2000 Nm3; CO 20 to 28, CO2 17 to 25, H2 1 to 5, N2 50 to 55 % (6.1.3, Table 6.7): all inside |
+| top gas, dry | 1464 Nm3: CO 22.9, CO2 23.5, H2 3.5, N2 49.6 + Ar 0.6 = 50.2 vol% | 1200 to 2000 Nm3; CO 20 to 28, CO2 17 to 25, H2 1 to 5, N2 50 to 55 % (6.1.3, Table 6.7): inside, the N2 only when counted with the Ar (N2 alone 49.6 %, just below) |
 | BF gas LHV | 3.27 MJ/Nm3, 4785 MJ/t HM | 2.7 to 4.0 MJ/Nm3; 3377 to 6061 MJ/t HM (Table 6.2): inside |
 | eta-CO (CO2/(CO + CO2)) | 0.506 | 43.5 for one Austrian furnace (6.3.12.3), context only |
 
@@ -250,7 +250,8 @@ exergy is used: the Gibbs energy its iron releases on returning to hematite (Fe 
 Fe2O3, 371.7 kJ/mol at 298.15 K from the NASA data, 6.66 MJ/kg Fe; the reference species' own
 exergies of a few kJ/mol neglected), 6652 MJ/t of steel, against 3.6 MJ/kWh x 162 kWh = 582 MJ.
 Shares: steel 0.9195, electricity 0.0805 (scripts/balance.py). The slags get 0, as in the Tier 1
-dataset: no open prices for the WBCSD rule, mass allocation would load them with 25 %, which is no
+dataset: no open prices for the WBCSD rule, mass allocation would load them with about 22 % (276.6
+kg of slag in 1276.6 kg of steel and slags, 21.7 %), which is no
 physical relationship for a slag. Recorded as `allocation.deviation` in lca/lca.yaml: the build
 reports rule `deviation`. With shares 1/0 (no allocation) the CO2 per t of steel is 1454 kg,
 with the shares 1337 kg.
@@ -300,6 +301,16 @@ vcm-1 did the same). Its sources stay: SRC-1, SRC-3, SRC-4 here and in process.y
   maintenance, and breathing apparatus for entry. A gas holder or main must not take in air:
   BOF gas is collected only above a set CO and below a set O2 content, the rest is flared (SRC-1
   Table 7.5 note), and mains are purged with inert gas before admitting gas.
+- **Blast furnace top bleeders.** On a furnace upset (a slip or hanging burden, a gas cleaning
+  or top pressure control failure) the bleeder valves at the furnace top open to protect the
+  shell and release raw, CO-laden and dusty top gas to the atmosphere at height; semi-clean gas
+  is also vented on upsets of the gas cleaning. Both are toxic and flammable releases: the bleeder
+  setting and the events that open them, CO monitoring of the top platforms and the area below,
+  and the dust and CO emitted per event belong to the next stage (not in the LCI, a non-routine
+  emission).
+- **Water into the hearth.** Leaking tuyeres, coolers or staves put water into the furnace and
+  onto hot metal and slag: steam explosions and hydrogen; cooling-water leak detection and
+  isolation of the failed element.
 - **Explosions of process gas.** CO and H2 with air: burner management on stoves, boiler and
   flare (flame supervision, purge before ignition); the electrostatic precipitators of the BOF
   gas and the sinter waste gas need CO-related trips.

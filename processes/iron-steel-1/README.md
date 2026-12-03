@@ -32,7 +32,7 @@ EU averages and ranges of the Iron and Steel BREF (EUR 25521 EN, 2013). Issue #6
 |---|---|---|
 | coke + injected coal | 310 + 170 = 480 kg/t HM | EU 2002: 453 to 514, EU-15 average 486 kg/t HM (BREF 6.2.2.4) |
 | hot metal, scrap | 848 kg, 190 kg | 788 to 931 kg; usually approximately 190 kg (BREF Table 7.3, 7.1.3) |
-| top gas | 1464 Nm3/t HM dry, CO 22.9 / CO2 23.5 / H2 3.5 vol%, 3.27 MJ/Nm3 | 1200 to 2000 Nm3/t HM, 20 to 28 / 17 to 25 / 1 to 5 %, 2.7 to 4.0 MJ/Nm3 (BREF 6.1.3) |
+| top gas | 1464 Nm3/t HM dry, CO 22.9 / CO2 23.5 / H2 3.5 / N2 49.6 + Ar 0.6 vol%, 3.27 MJ/Nm3 | 1200 to 2000 Nm3/t HM, 20 to 28 / 17 to 25 / 1 to 5 / N2 50 to 55 %, 2.7 to 4.0 MJ/Nm3 (BREF 6.1.3); the N2 is inside only when counted with the Ar |
 | BF slag | 241 kg/t HM | 150.0 to 346.6 kg/t HM (BREF Table 6.2) |
 | BOF gas recovered | 586 MJ | 350 to 700 MJ (BREF Table 7.3) |
 | converter oxygen | 47.8 Nm3 | 49.5 to 70 m3 (BREF Table 7.3): 3.4 % below |

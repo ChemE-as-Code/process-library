@@ -44,7 +44,8 @@ allocation:
     of the slags are sourced). The exergy share of the electricity follows section 2's rule for an
     exported utility, applied to the steel through its chemical exergy (our choice). The slags
     (granulated BF slag sold to cement making, BOF slag to aggregate) get a share of 0, as in the
-    Tier 1 dataset this replaces: mass allocation would give them 25 % of the burden, which is
+    Tier 1 dataset this replaces: mass allocation would give them about 22 % of the burden (276.6 kg of
+    slag in 1276.6 kg of steel and slags), which is
     not a physical relationship for a slag, and the steel-to-slag price ratio is far above 5 by
     any account (ASSUMED, not sourced), which would put nearly all of the burden on the steel.
     Shares 0 for the slags are the conservative choice for the steel.
@@ -57,7 +58,7 @@ flows:
     missing: "no shared or Atlas entry for iron ore; connect to: lump iron ore, per kg as received"
     source: "flowsheet stream S10 (D-004)"
   - key: feed:PEL
-    missing: "no shared or Atlas entry for iron ore pellets; connect to: iron ore pellets (indurated, fluxed), per kg, with the pellet plant's energy and emissions"
+    missing: "no shared or Atlas entry for iron ore pellets; connect to: iron ore pellets (indurated, fluxed), per kg, with the pellet plant's energy and emissions. Size of the gap, order of magnitude: the induration alone at the IPCC 2006 Vol. 3 Table 4.1 Tier 1 factor of 0.03 t CO2/t pellet (read for the Tier 1 entry, not re-read) is about 9 kg CO2 per t of crude steel at 293 kg/t; mining, concentration and sea transport come on top (D-014)"
     source: "flowsheet stream S9 (D-004)"
   - key: feed:LST
     missing: "linked in the Atlas LCI to the shared limestone entry (crushed, washed), kg for kg with its 2 wt% moisture (lca/mappings.yaml), D-012"
@@ -69,7 +70,7 @@ flows:
     missing: "linked in the Atlas LCI to the shared coke entry by mass (lca/mappings.yaml), D-012; the coke ovens are not in this boundary (D-002)"
     source: "flowsheet stream S11, 310 kg/t of hot metal, dry (D-006)"
   - key: feed:PCI
-    missing: "no shared or Atlas entry for injection coal (hard coal); connect to: hard coal, low-volatile bituminous, at the works, per kg, with its mining and transport"
+    missing: "no shared or Atlas entry for injection coal (hard coal); connect to: hard coal, low-volatile bituminous, at the works, per kg, with its mining and transport. Size of the gap, order of magnitude only: tens of kg CO2-eq per t of crude steel at 144 kg coal/t (mining methane, mining energy, sea transport; ASSUMED, no open per-kg figure sourced in this work); its combustion CO2 is in this inventory"
     source: "flowsheet stream S12, 170 kg/t of hot metal (D-006)"
   - key: feed:SCRAP
     missing: "steel scrap enters burden-free under the cut-off model apart from its collection and sorting (docs/system-model.md section 3); the sorting background is not chosen (lca/mappings.yaml)"
@@ -78,7 +79,7 @@ flows:
     missing: "linked in the Atlas LCI to processes/lime-1 (product:quicklime) kg for kg (lca/mappings.yaml), D-012"
     source: "flowsheet stream S27, lime-1's quicklime, 48.5 kg/t (D-008)"
   - key: feed:ALLOY
-    missing: "no shared or Atlas entry for ferroalloys; connect to: ferroalloys by alloy (FeMn, FeSi, FeTi ...), per kg"
+    missing: "no shared or Atlas entry for ferroalloys; connect to: ferroalloys by alloy (FeMn, FeSi, FeTi ...), per kg. Size of the gap, order of magnitude: tens of kg CO2 per t of crude steel at 17.2 kg/t, from the direct CO2 of ferroalloy smelting of roughly 1.3 to 4 t CO2/t alloy (the IPCC 2006 Vol. 3 ch. 4 Tier 1 range from ferromanganese to ferrosilicon, recalled and not re-read: ASSUMED), without the smelters' electricity, which can be larger"
     source: "flowsheet stream S34, 17.15 kg/t (D-008)"
   # --- gases and fuels
   - key: feed:OXB
@@ -125,17 +126,19 @@ flows:
   # template components, zero in every stack: the separators send every solid and the metal to
   # sinter, metal and slag; the process gases burn out (the dust is estimated below)
   - {key: emission:H2, free: true, source: "zero in every stack: the BF gas's hydrogen burns out in the stoves and the boiler (template completeness)"}
-  - {key: emission:FE2O3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness): a zero-amount exchange; the stack dust is estimated as PM below"}
-  - {key: emission:FEO, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:FE, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:C, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:SI, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:SIO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:AL2O3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:CAO, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:MGO, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:CACO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
-  - {key: emission:MGCO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in every stack (template completeness)"}
+  # declared zero: free here and in lci/mappings.yaml pass_through (as waste-incineration-1's
+  # quicklime), so that no zero-amount exchange becomes an Atlas gap
+  - {key: emission:FE2O3, free: true, source: "zero in every stack (template completeness); the stack dust is estimated as PM below"}
+  - {key: emission:FEO, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:FE, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:C, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:SI, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:SIO2, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:AL2O3, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:CAO, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:MGO, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:CACO3, free: true, source: "zero in every stack (template completeness)"}
+  - {key: emission:MGCO3, free: true, source: "zero in every stack (template completeness)"}
   # pollutants the flowsheet does not carry (emission_estimates)
   - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimates sinter-stack, cast-house, hot-stoves and bof-plant (D-012)"}
   - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimates sinter-stack, cast-house, hot-stoves and bof-plant, as NO2 (D-012)"}
@@ -205,6 +208,7 @@ emission_estimates:
 emission_exclusions:
   - {id: trace-pollutants, method: combustion, reason: "Heavy metals (As, Cd, Cr, Cu, Mn, Ni, Pb, Tl, V, Zn), PAH, PCDD/F and PCB of the sinter strand, the cast house and the converter are given per t in the Iron and Steel BREF (Tables 3.4, 6.5, 7.3, 7.4) but no flow identity is chosen for them yet; not estimated at the concept stage (D-012). They matter for toxicity categories, not for climate."}
   - {id: power-plant-and-ladle-stacks, method: combustion, equipment: ["PP*", "LH*"], reason: "NOx, SO2 and dust of the power plant boiler and the ladle preheaters: the BREF gives no per-gas factors for steelworks power plants (its LCP reference is outside this work); not estimated (D-012). The flowsheet carries their CO2."}
+  - {id: top-bleeders, method: non-routine, equipment: ["BF*"], reason: "Raw top gas (CO, dust) released by the blast furnace top bleeders and semi-clean gas vented on upsets of the gas cleaning: event emissions with no open per-t figure sourced here; not estimated at the concept stage (D-016)."}
   - {id: diffuse-dust, method: non-routine, reason: "Diffuse and fugitive dust and VOC of stockyards, conveyors, sinter cooling and the BOF shop roof (BREF Tables 3.5, 3.6, 7.7) are not estimated at the concept stage (D-012)."}
 cutoff:
   - {id: process-residues, title: "BF top gas dust and sludge, BOF dusts and sludge, mill scale, spittings", unit: kg, per_year: 0, reason: "partly recycled to the sinter plant and partly landfilled (BREF Tables 6.2, 7.3: e.g. top gas dust 3.4 to 18 and sludge 2 to 22 kg/t HM); the split is not given and the mass balance does not carry them (L-2); TODO", source: "D-012"}
