@@ -1,0 +1,41 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:MSW,"Mixed municipal solid waste, as received (bunker and crane)",operation,input,material,20000,kg/h,1.44268,kg,assumed,free,S1
+feed:AIR,"Combustion air, primary and secondary (forced-draught fans)",operation,input,material,112141,kg/h,8.08919,kg,calculated,free,S2
+feed:NG,"Natural gas to the support burners (start-up, shutdown, temperature support; year average)",operation,input,material,175.787,kg/h,0.0126803,kg,assumed,"missing: linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the plant, per kg (taken as methane)",S3
+feed:NH3W,"Ammonia water, 25 wt% NH3 (ammonium-hydroxide-1), for SNCR",operation,input,material,45,kg/h,0.00324603,kg,given,"missing: linked in the Atlas LCI to processes/ammonium-hydroxide-1 product:AQ, 25.0 wt% aqueous ammonia, kg for kg of solution (lca/mappings.yaml, issue #595)",S4
+feed:CAO,Quicklime (lime-1),operation,input,material,170,kg/h,0.0122628,kg,assumed,"missing: linked in the Atlas LCI to processes/lime-1 quicklime (lca/mappings.yaml), counted as CaO",S20
+feed:PW,Process water: slaking and the lime slurry sprayed into the absorber,operation,input,material,3179.5,kg/h,0.22935,kg,assumed,"missing: linked in the Atlas LCI to the shared water entry (lca/mappings.yaml); connect to: process water (tap or treated surface water), per kg",S21
+feed:AC,"Activated carbon, powdered, injected upstream of the bag filter",operation,input,material,35,kg/h,0.00252469,kg,assumed,"missing: not linked (a reported gap): powdered activated carbon (from coal or lignite, steam-activated), per kg; no library producer and no shared entry yet",S24
+product:ELEC,Net electricity to the grid (generation less own use),operation,output,energy,6250.4,kWh/h,1,kWh,assumed,coproduct,Q10
+product:DH,Net heat to district heating: 170 kPa(a) exhaust steam condensing in the district-heating condenser,operation,output,energy,32789.7,kWh/h,5.24602,kWh,assumed,coproduct,Q5
+product:STACK,Cleaned flue gas to the stack,operation,output,material,129708,kg/h,9.35637,kg,calculated,emission,S27
+product:BA,"Bottom ash (dry), to bottom-ash treatment",operation,output,material,4687.63,kg/h,0.338138,kg,calculated,"missing: not linked (a reported gap): treatment of MSWI bottom ash, per kg dry; no shared treatment entry yet (D-011)",S6
+product:BOA,"Boiler ash, to disposal",operation,output,material,599.999,kg/h,0.0432804,kg,calculated,"missing: not linked (a reported gap): disposal of MSWI boiler ash, per kg; no shared treatment entry yet (D-011)",S10
+product:FGCR,"FGC residue (fly ash, salts, excess lime, spent carbon), to hazardous-waste disposal",operation,output,material,749.996,kg/h,0.0541003,kg,calculated,"missing: not linked (a reported gap): disposal of MSWI FGC residue (fly ash, CaCl2, CaSO4, excess lime, spent carbon), hazardous, per kg; no shared treatment entry yet (D-011)",S26
+product:AMBIENT,Wall and generator losses to the surroundings,operation,output,energy,738.6,kWh/h,0.0532782,kWh,assumed,free,Q2 Q4
+emission:AC,AC to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:AR,AR to the environment,operation,output,emission,1497.79,kg/h,0.108042,kg,calculated,free,S27
+emission:ASH,ASH to the environment,operation,output,emission,0.39198,kg/h,2.82751e-05,kg,calculated,"missing: dust (the lumped mineral matter) has no CAS number: the elementary flow to name is particulate matter to air, high stack (PM2.5 after a bag filter, ASSUMED size); a reported gap until the shared biosphere list has it (D-011)",S27
+emission:CACL2,CACL2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:CAF2,CAF2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:CAO,CAO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:CAOH2,CAOH2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:CASO4,CASO4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:CH4,CH4 to the environment,operation,output,emission,5.39997,kg/h,0.000389522,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:CO,CO to the environment,operation,output,emission,3.35984,kg/h,0.000242359,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:CO2,CO2 to the environment,operation,output,emission,8789.33,kg/h,0.63401,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:CO2B,CO2B to the environment,operation,output,emission,11742.1,kg/h,0.847006,kg,calculated,"elementary:air/non-urban-high-stack, biogenic",S27
+emission:H2O,H2O to the environment,operation,output,emission,12989,kg/h,0.936953,kg,calculated,free,S27
+emission:HCL,HCL to the environment,operation,output,emission,0.559972,kg/h,4.03931e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:HF,HF to the environment,operation,output,emission,0.111994,kg/h,8.0786e-06,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:N2,N2 to the environment,operation,output,emission,84819,kg/h,6.11834,kg,calculated,free,S27
+emission:N2O,N2O to the environment,operation,output,emission,0.999993,kg/h,7.21335e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:NH3,NH3 to the environment,operation,output,emission,0.951956,kg/h,6.86684e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:NMVOC,NMVOC to the environment,operation,output,emission,0.850152,kg/h,6.13249e-05,kg,calculated,"missing: a lumped VOC has no CAS number: the elementary flow 'NMVOC, non-methane volatile organic compounds, to air' (crosswalk id nmvoc); the Atlas build links the component NMVOC by the shared lci/mappings.yaml biosphere entry",S27
+emission:NO2,NO2 to the environment,operation,output,emission,11.1993,kg/h,0.000807854,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:O2,O2 to the environment,operation,output,emission,9844.36,kg/h,0.710114,kg,calculated,free,S27
+emission:ORGB,ORGB to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:ORGF,ORGF to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S27
+emission:SO2,SO2 to the environment,operation,output,emission,2.51989,kg/h,0.00018177,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27
+emission:Hg,Hg to the environment (estimated),operation,output,emission,0.00139994,kg/h,1.00983e-07,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.stack-traces
+emission:PCDD-F,PCDD-F to the environment (estimated),operation,output,emission,3.91983e-09,kg/h,2.82753e-13,kg,estimated,"missing: PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011)",emission_estimates.stack-traces
