@@ -97,25 +97,28 @@ flows:
   - {key: emission:N2, free: true, source: "atmospheric nitrogen of the combustion air and the inerting nitrogen burnt with the fuel gas"}
   - {key: emission:O2, free: true, source: "excess oxygen of the combustion air"}
   - {key: emission:AR, free: true, source: "argon of the combustion air"}
-  # declared zeros: components of the vents' templates that the flowsheet leaves at 0 kg
+  # declared zeros: components of the vents' templates that the flowsheet leaves at 0 kg. Those
+  # with a CAS number are elementary (a release would be that flow); the lumps carry `missing:`
+  # (a declared zero, not a release), as npk-fertilizers-1 does; H2 and ASH are curated
+  # pass-throughs of the shared lci/mappings.yaml.
   - {key: emission:H2, free: true, source: "declared zero: burnt completely in H201 (D-008)"}
-  - {key: emission:C2H4, free: true, source: "declared zero: burnt completely in H201 (D-008)"}
-  - {key: emission:C2H6, free: true, source: "declared zero: burnt completely in H201 (D-008)"}
-  - {key: emission:C3H6, free: true, source: "declared zero: burnt completely in H201 (D-008)"}
-  - {key: emission:C3H8, free: true, source: "declared zero: burnt completely in H201 (D-008)"}
-  - {key: emission:PEU, free: true, source: "declared zero: a template component of the vents (the dryer's exhaust and the flue gas)"}
-  - {key: emission:PPU, free: true, source: "declared zero: a template component of the vents"}
-  - {key: emission:PET, free: true, source: "declared zero: a template component of the vents"}
-  - {key: emission:PVC, free: true, source: "declared zero: a template component of the vents"}
-  - {key: emission:PVCR, free: true, source: "declared zero: a template component of the flue gas"}
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008); unburnt hydrocarbons not estimated (emission exclusion nox-co-pm)"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008)"}
+  - {key: emission:C3H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008)"}
+  - {key: emission:C3H8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008)"}
+  - {key: emission:BZA, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: condensed in the oil (D-005); listed because propagate carries every component of the process template"}
+  - {key: emission:NAOH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: stays in the scrubber bleed (D-007); listed because propagate carries every component"}
+  - {key: emission:NACL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: stays in the scrubber bleed (D-007); listed because propagate carries every component"}
+  - {key: emission:PEU, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the dryer exhaust's and the flue gas's templates carry the polymers (D-005)"}
+  - {key: emission:PPU, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the vents' templates carry the polymers (D-005)"}
+  - {key: emission:PET, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the vents' templates carry the polymers (D-006)"}
+  - {key: emission:PVC, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the vents' templates carry the polymers (D-006)"}
+  - {key: emission:PVCR, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because propagate carries every component of the process template (D-006)"}
   - {key: emission:ASH, free: true, source: "declared zero: a template component of the vents (dust of the dryer and the shredder not modelled, an emission exclusion)"}
-  - {key: emission:OIL, free: true, source: "declared zero: a template component of the flue gas"}
-  - {key: emission:WAX, free: true, source: "declared zero: a template component of the flue gas"}
-  - {key: emission:BZA, free: true, source: "declared zero: a template component of the flue gas"}
-  - {key: emission:OCL, free: true, source: "declared zero: a template component of the flue gas"}
-  - {key: emission:CHR, free: true, source: "declared zero: a template component of the flue gas"}
-  - {key: emission:NAOH, free: true, source: "declared zero: a template component of the flue gas"}
-  - {key: emission:NACL, free: true, source: "declared zero: a template component of the flue gas"}
+  - {key: emission:OIL, missing: "0 in the design case (a declared zero, not a release; oil vapour would be NMVOC); no elementary flow named", source: "listed because propagate carries every component of the process template (D-005)"}
+  - {key: emission:WAX, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because propagate carries every component of the process template (D-005)"}
+  - {key: emission:OCL, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because propagate carries every component of the process template (D-006)"}
+  - {key: emission:CHR, missing: "0 in the design case (a declared zero, not a release; char dust would be particulate matter); no elementary flow named", source: "listed because propagate carries every component of the process template (D-006)"}
 emission_estimates:
   - id: furnace-combustion
     title: Kiln furnace (H-201), CH4 and N2O of the fuel gas burnt

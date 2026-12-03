@@ -80,7 +80,7 @@ per kg of dry feed, 1.525 kg of bales per kg of oil.
 (docs/system-model.md section 3) lets material sent to recycling leave its producer without
 burden and makes the recycler carry the treatment, without credit for avoided primary material.
 The bales therefore enter free (`feed:MPO`, `free: true`), as waste-incineration-1 (D-002, merged
-tonight) takes its waste and sulfur-recovery-1 (PR #630, open) its acid gas. The cut-off point
+tonight) takes its waste and sulfur-recovery-1 (D-010, merged tonight) its acid gas. The cut-off point
 is put at the **sorted bale at the plant gate**: collection, transport and sorting to the DKR
 323-2 fraction (SRC-1 Annex A.3: about 65 % yield from mixed plastic waste, 20-50 EUR/t) stay
 with the waste system, and everything from the bale on (shredding, drying, the plant) is this
@@ -305,7 +305,11 @@ energy allocation, D-002).
 - **Gap:** the char's treatment (landfill or incineration not decided; no shared treatment
   entry).
 - **Emissions:** CO2 (fossil), HCl, CH4 and N2O (estimate) to air, high stack; water, N2, O2, Ar
-  free; the template's other components declared zeros.
+  free; the template's other components at 0 kg, as elementary flows where they have a CAS
+  number and as `missing:` lumps otherwise (as npk-fertilizers-1), so the strict build lists
+  them as gaps of 0 kg rather than needing new shared pass-through decisions.
+- **The oil's LHV** (42.0 MJ/kg) differs from the registry's 44.5 MJ/kg (an IPCC naphtha
+  default): lca/mappings.yaml gives the `properties_reason`.
 - **Excluded, declared:** NOx, CO and particulates of the furnace; dust, odour and VOC of the
   shredder and the dryer; fugitives; flaring; the bleed's organics; natural gas for start-up;
   collection and sorting (cut-off); upgrading. The energy is not far below the open figures
