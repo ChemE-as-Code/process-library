@@ -19,7 +19,7 @@ feeds:
     conditions: {pressure_kPa_a: 700, temperature_K: 303.15}   # ASSUMED liquid from pressure storage
   - name: NMP make-up
     terminal: NMPM
-    source_of_values: "solved so that the lean solvent stays at 10 kg per kg of crude C4 (D-005): the NMP leaving with the products; regeneration losses not counted"
+    source_of_values: "solved so that the lean solvent stays at 13.3 kg per kg of crude C4 (D-005): the NMP leaving with the products; regeneration losses not counted"
     composition_wt_percent: {N-methyl-2-pyrrolidone: 100}
   - name: Demineralised water to the acetylene wash
     terminal: DMW
@@ -38,7 +38,7 @@ products:
     use: "the butenes (48.5 wt% isobutene) and butanes of the crude C4 with 0.30 wt% butadiene, about 340 ppm(wt) water and 2.5 ppm(wt) NMP, to the C4 consumers (mtbe-1, tert-butanol-1); a co-product (D-004, D-011)"
   - name: C4 acetylenes to the fuel system
     terminal: C4AC
-    use: "the water-washed C4 acetylenes with butadiene, diluted with raffinate-1 to 20 mol% vinylacetylene; burnt in the site's fuel system (D-006, D-011)"
+    use: "the C4 acetylenes with butadiene, diluted with raffinate-1 ahead of their water wash to 17 mol% vinylacetylene (27 kPa partial pressure, 24 mol% acetylenes); burnt in the site's fuel system (D-006, D-009, D-011)"
   - name: Propyne column overhead to the fuel system
     terminal: C3L
     use: "propyne (35 wt%) with butadiene (64 wt%) and the crude's water, about 41 mol% propyne (D-007, D-009)"
@@ -46,7 +46,7 @@ products:
     terminal: HVY
     use: "2-butyne, 1,2-butadiene, cis-2-butene and 25 wt% butadiene (D-007)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 500, saturation_K: 425.0, use: "degasser feed heater, propyne column reboiler", note: ASSUMED level}
+  - {name: LP steam, pressure_kPa_a: 500, saturation_K: 425.0, use: "degasser feed heating, propyne column reboiler", note: ASSUMED level}
   - {name: MP steam, pressure_kPa_a: 1100, saturation_K: 457.2, use: "degasser reboiler (bottoms 423 K)", note: ASSUMED level}
   - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); condensers, the degasser's top cooler, the acetylene wash, the solvent trim cooler"}
   - {name: Electric power, use: "recycle-gas compressor K-101 and the pumps (electric drives ASSUMED, D-008)"}
@@ -56,6 +56,7 @@ site:
   design_ambient_K: 288.15
 assumptions:
   - "BASF's NMP arrangement: main washer and rectifier, after-washer, degasser with a C4 acetylenes side draw and a recycle-gas compressor, propyne column and butadiene column (US 7 226 527 B2's prior-art description, US 6 337 429 B1's example; D-001). The extractive columns are component splits with ASSUMED shares (D-004 to D-006, L-1)."
-  - "The solvent is NMP with 8.3 wt% water at 10 kg per kg of crude C4, ASSUMED inside BASF's 5:1 to 20:1 (D-005)."
+  - "The solvent is NMP with 8.3 wt% water at 13.3 kg per kg of crude C4 in total, 11 kg in the main washer: US 6 337 429 B1's example on a like basis, ASSUMED to carry over (D-005)."
+  - "The C4 acetylenes side draw is diluted with raffinate-1 ahead of its water wash, to 17 mol% vinylacetylene in the washed gas (D-006, D-009)."
   - "The degasser's steam and the compressor are scaled per kg of solvent and of recycle gas from US 9 744 475 B2's conventional design; the other duties come from scripts/balance.py's energy balances with ASSUMED refluxes (D-008, L-2)."
   - "The three C3/C4 residues go to the site's fuel system, ASSUMED: flaring and return to the cracker are the alternatives the sources name (D-006, D-011)."

@@ -16,13 +16,15 @@ arrangement BASF's patents describe. The crude C4 is vaporised on the lean solve
 absorbed in a main washer, whose overhead is raffinate-1 (the butenes and butanes). A rectifier
 and after-washer give crude butadiene overhead. A degasser at 170 kPa(a) and 423 K strips the
 solvent; its gas returns to the rectifier through a recycle compressor, and a side draw takes the
-C4 acetylenes out, washed with water and diluted with raffinate-1 for the fuel system. A propyne
+C4 acetylenes out, diluted with raffinate-1 ahead of a water wash and sent to the fuel system,
+with the vinylacetylene at 17 mol% and 27 kPa partial pressure, inside the safe-handling limits of
+the patents it follows with a stated margin (D-006, D-009). A propyne
 column (700 kPa(a)) and a butadiene column (420 kPa(a)) finish the product, which gets 100 mg/kg
 of the inhibitor TBC.
 
 `cheme process propagate` solves the whole material balance: five design specifications
-(`specs:`, core ADR 0070) set the crude C4 for 100 kt/a, the NMP make-up for 10 kg of solvent per
-kg of feed, the water make-up for 8.3 wt% water, the TBC and the acetylene dilution, together with
+(`specs:`, core ADR 0070) set the crude C4 for 100 kt/a, the NMP make-up for 13.3 kg of solvent
+per kg of feed, the water make-up for 8.3 wt% water, the TBC and the acetylene dilution, together with
 two tears (the lean solvent and the recycle gas, ADR 0060) and six component separators
 (`recovery:`). Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and the core
 limits hit.
@@ -30,27 +32,30 @@ limits hit.
 Headline numbers and their caveats:
 - 100 kt/a of butadiene (12.5 t/h, ASSUMED), 99.89 wt%, meeting the 99.6 wt% of BASF's example
   specification; the feed is US EPA (1996)'s typical cut (39.3 wt% butadiene).
-- Per t of butadiene: 2.647 t of crude C4, 1.575 t of raffinate-1 (48.5 wt% isobutene, 0.30 wt%
-  butadiene), 72.5 kg of C3/C4 residues to the fuel system; 4.14 GJ of steam (3.26 GJ MP, 0.88 GJ
-  LP), 76.4 kWh of electricity (0.85 MW for the recycle compressor), 1.195 MWh to cooling water.
+- Per t of butadiene: 2.647 t of crude C4, 1.573 t of raffinate-1 (48.5 wt% isobutene, 0.30 wt%
+  butadiene), 74.9 kg of C3/C4 residues to the fuel system; 5.35 GJ of steam (4.34 GJ MP, 1.01 GJ
+  LP), 101.1 kWh of electricity (1.13 MW for the recycle compressor), 1.553 MWh to cooling water.
 - 96.0 % of the feed's butadiene reaches the product, below BASF's "above 98 %": this cut holds
   0.65 wt% propyne, and the propyne column's overhead carries 65 kg of butadiene per 35 kg of
   propyne (3.1 % of the butadiene), the off-gas US 7 994 378 B2 describes, at about 41 mol%
   propyne under BASF's 50 vol% safety limit (D-007).
-- The steam is 36 % below Neelis et al.'s 6.43 GJ/t (Western Europe, 2000) and below the IEA's
-  best practice (6.7 GJ/t): the degasser's steam is scaled per kg of solvent from one patent's
-  conventional design, at an ASSUMED solvent ratio, and the lean solvent heats the rectifier, the
-  butadiene column and the feed vaporiser (D-005, D-008, D-013). The steam scales nearly with the
-  solvent ratio.
+- The steam and electricity are lower bounds. The steam is 17 % below Neelis et al.'s 6.43 GJ/t
+  (Western Europe, 2000) and 20 % below the IEA's best practice (6.7 GJ/t); the electricity is
+  below both too. The degasser's steam is scaled per kg of solvent from one patent's conventional
+  design at an ASSUMED solvent ratio, and the lean solvent heats the rectifier (18.1 MW), the
+  butadiene column and the feed vaporiser; on steam, the rectifier reboiler alone would add
+  5.2 GJ/t. Regeneration, tracing, losses and the site utilities' power are not counted. The LCI
+  dataset's system boundary states these gaps (D-008, D-013).
 - The extractive columns are component splits with ASSUMED shares; core has no column model and
   no property package for C4 in aqueous NMP (L-1, L-2). The plant's energy balance closes within
-  0.6 % on the script's enthalpy basis.
+  0.7 % on the script's enthalpy basis.
 - Upgraded from a Tier 1 hand-written inventory (the same EPA cut, BASF's 98 % recovery bound,
-  the IEA's 7.3 GJ/t steam and 0.7 GJ/t electricity): crude C4 per t is 1.9 % and raffinate 2.5 % higher,
-  the residues 72.5 kg instead of 59 kg, the steam 43 % and the electricity 61 % lower (D-012).
+  the IEA's 7.3 GJ/t steam and 0.7 GJ/t electricity): crude C4 per t is 1.9 % and raffinate 2.3 % higher,
+  the residues 74.9 kg instead of 59 kg, the steam 27 % and the electricity 48 % lower (D-012).
 - The LCI allocates by mass among the butadiene, the raffinate-1 and the three residues (D-011;
-  energy allocation gives the same shares within 1 %). The crude C4 links `ethylene-1`'s C4 cut;
-  `mtbe-1` and `tert-butanol-1` link this raffinate-1 (D-010).
+  energy allocation gives the same shares within 1 %). The crude C4 links `ethylene-1`'s C4 cut
+  (an ethane cracker's cut standing in for the naphtha cracker's, by mass, D-010); `mtbe-1` and
+  `tert-butanol-1` link this raffinate-1 (D-010).
 
 | path | what |
 |---|---|

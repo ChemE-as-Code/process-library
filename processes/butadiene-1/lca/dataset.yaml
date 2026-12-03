@@ -13,11 +13,11 @@ location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: 'Extractive distillation of a naphtha-cracker crude C4 cut (US EPA 1996''s typical cut, 39.3
-  wt% butadiene) with NMP containing 8.3 wt% water, 10 kg of solvent per kg of feed: main washer and rectifier
-  with raffinate-1 overhead, after-washer with crude butadiene overhead, degasser at 170 kPa(a) and 423
-  K with a recycle-gas compressor and a water-washed C4 acetylenes side draw, propyne column at 700 kPa(a)
-  and butadiene column at 420 kPa(a); the lean solvent heats the rectifier reboiler, the butadiene column
-  reboiler and the feed vaporiser; 100 kt/a in 8000 h; TBC 100 mg/kg'
+  wt% butadiene) with NMP containing 8.3 wt% water, 13.3 kg of solvent per kg of feed: main washer and
+  rectifier with raffinate-1 overhead, after-washer with crude butadiene overhead, degasser at 170 kPa(a)
+  and 423 K with a recycle-gas compressor and a C4 acetylenes side draw diluted with raffinate-1 and water-washed,
+  propyne column at 700 kPa(a) and butadiene column at 420 kPa(a); the lean solvent heats the rectifier
+  reboiler, the butadiene column reboiler and the feed vaporiser; 100 kt/a in 8000 h; TBC 100 mg/kg'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:nmp-regeneration
@@ -72,6 +72,34 @@ time:
 valid_until: 2031
 system_model: cutoff
 technology_level: current
+system_boundary:
+  included:
+  - crude C4 vaporisation, main washer and rectifier, after-washer, degasser with the recycle-gas compressor,
+    the acetylenes side draw's dilution and water wash, the lean solvent's heat recovery and trim cooling
+  - propyne column, butadiene column and TBC dosing
+  - the process duties of LP and MP steam and cooling water, and the process drives (compressor and pumps)
+  excluded:
+  - 'The steam is a lower bound. The balance gives 1487 kWh/t (5.35 GJ/t) of steam, 300 kWh/t below Neelis
+    et al.''s 6.43 GJ/t for Western Europe in 2000 and 375 kWh/t below the IEA best practice''s 6.70 GJ/t.
+    Left out: the solvent regeneration (a slipstream evaporated off its polymers), steam tracing of the
+    solvent and C4 lines, heat losses of the columns and exchangers, and start-up. Two assumptions drive
+    the figure: the solvent circulation (13.3 kg per kg of feed, US 6 337 429 B1''s example on a like
+    basis; the degasser''s steam scales with it) and reading the 150 degC heating medium of US 9 744 475
+    B2''s conventional rectifier reboiler as the lean solvent. If that reboiler runs on steam, QX1 (18.1
+    MW) adds 5.22 GJ/t, about 10.6 GJ/t in all (D-008, D-013).'
+  - 'The electricity is a lower bound. The balance gives 101 kWh/t, 149 kWh/t below Neelis et al.''s 250
+    kWh/t and 38 kWh/t below the IEA best practice''s 139 kWh/t: only the recycle-gas compressor (at US
+    9 744 475 B2''s specific power) and the process pumps are counted; the site utilities'' own power
+    (buildings, lighting, instrument air, tracing, the flare system, the solvent regeneration) is not,
+    and the cooling water''s pumps and fans are in the linked cooling-water service (D-008, D-013).'
+  - Heats of mixing and of solution in the solvent beyond the hydrocarbons' heats of vaporization (L-2).
+  - The flare purge and the flaring of upsets, the solvent regeneration's NMP loss and residue, solvent-side
+    inhibitors, fugitive and vent emissions (cutoff and emission_exclusions, D-005, D-010).
+  cutoff: the NMP regeneration and the solvent-side inhibitors are cut off without an amount (no open
+    figure); no flow is cut off by mass
+  infrastructure: excluded
+  catalysts: excluded
+  non_routine: excluded
 production_volume:
   amount: 100000000.0
   unit: kg/a
@@ -143,17 +171,17 @@ exchanges:
 - key: feed:NMPM
   title: NMP make-up
   type: input
-  amount: 0.063067
+  amount: 0.0831696
   unit: kg
   link:
-    source: flowsheet stream S21, the NMP make-up equal to the NMP leaving with the products, 5 g per
+    source: flowsheet stream S21, the NMP make-up equal to the NMP leaving with the products, 7 g per
       t of butadiene; the regeneration's losses are not counted (cutoff nmp-regeneration, D-005)
     missing: 'not mapped (an Atlas gap): no library entry makes N-methyl-2-pyrrolidone and the shared
       vocabulary has no proxy; connect to: N-methyl-2-pyrrolidone from gamma-butyrolactone and methylamine,
       per kg'
   streams:
   - S21
-  source: flowsheet stream S21, the NMP make-up equal to the NMP leaving with the products, 5 g per t
+  source: flowsheet stream S21, the NMP make-up equal to the NMP leaving with the products, 7 g per t
     of butadiene; the regeneration's losses are not counted (cutoff nmp-regeneration, D-005)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -168,16 +196,16 @@ exchanges:
 - key: feed:DMW
   title: Demineralised water (acetylene wash, solvent water make-up)
   type: input
-  amount: 13.54
+  amount: 15.425
   unit: kg
   link:
-    source: flowsheet stream S12, the acetylene wash water that makes up the solvent's water, 1.08 g/kg
+    source: flowsheet stream S12, the acetylene wash water that makes up the solvent's water, 1.23 g/kg
       (D-006)
     missing: 'linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised
       water from the site''s water treatment, per kg'
   streams:
   - S12
-  source: flowsheet stream S12, the acetylene wash water that makes up the solvent's water, 1.08 g/kg
+  source: flowsheet stream S12, the acetylene wash water that makes up the solvent's water, 1.23 g/kg
     (D-006)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -216,18 +244,22 @@ exchanges:
 - key: feed:LPS
   title: LP steam 500 kPa(a)
   type: input
-  amount: 3042.7
+  amount: 3516.8
   unit: kWh
   link:
-    source: flowsheet energy streams Q3 (degasser feed heater) and Q8 (propyne column reboiler), 0.2434
+    source: flowsheet energy streams Q3 (degasser feed heating) and Q8 (propyne column reboiler), 0.2813
       kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
+    notes: 'With feed:MPS a lower bound: 5.35 GJ/t of steam against Neelis et al.''s 6.43 and the IEA
+      best practice''s 6.70 GJ/t (300 and 375 kWh/t more); the rectifier reboiler (QX1, 18.1 MW) is booked
+      on the lean solvent''s heat, and on steam it would add 5.22 GJ/t (10.6 GJ/t in all); regeneration,
+      tracing and heat losses are not counted (dataset system_boundary.excluded, D-008, D-013).'
   streams:
   - Q3
   - Q8
-  source: flowsheet energy streams Q3 (degasser feed heater) and Q8 (propyne column reboiler), 0.2434
+  source: flowsheet energy streams Q3 (degasser feed heating) and Q8 (propyne column reboiler), 0.2813
     kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -242,16 +274,19 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1100 kPa(a)
   type: input
-  amount: 11326.8
+  amount: 15064.7
   unit: kWh
   link:
-    source: flowsheet energy stream Q4 (degasser reboiler), 0.9061 kWh/kg (D-008)
+    source: flowsheet energy stream Q4 (degasser reboiler), 1.2052 kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1100 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
+    notes: Scaled per kg of solvent from one patent's conventional degasser (US 9 744 475 B2) at an ASSUMED
+      13.3 kg of solvent per kg of feed; with feed:LPS a lower bound of the plant's steam, 300 to 375
+      kWh/t below the open references (feed:LPS, dataset system_boundary.excluded, D-008, D-013).
   streams:
   - Q4
-  source: flowsheet energy stream Q4 (degasser reboiler), 0.9061 kWh/kg (D-008)
+  source: flowsheet energy stream Q4 (degasser reboiler), 1.2052 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -265,17 +300,22 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 954.6
+  amount: 1264.1000000000001
   unit: kWh
   link:
-    source: flowsheet energy streams P1 (recycle-gas compressor), P2 and P3 (pumps), 0.0764 kWh/kg (D-008)
+    source: flowsheet energy streams P1 (recycle-gas compressor), P2 and P3 (pumps), 0.1011 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
+    notes: 'A lower bound: the recycle compressor and the process pumps only, 101 kWh/t against Neelis
+      et al.''s 250 kWh/t and the IEA best practice''s 139 kWh/t (149 and 38 kWh/t more); the site utilities''
+      own power (buildings, tracing, instrument air, the flare) is not in it, and the cooling water''s
+      pumps and fans sit in the linked cooling-water service (dataset system_boundary.excluded, D-008,
+      D-013).'
   streams:
   - P1
   - P2
   - P3
-  source: flowsheet energy streams P1 (recycle-gas compressor), P2 and P3 (pumps), 0.0764 kWh/kg (D-008)
+  source: flowsheet energy streams P1 (recycle-gas compressor), P2 and P3 (pumps), 0.1011 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -304,11 +344,11 @@ exchanges:
     component: BD
   composition:
     fractions:
-      BD: 0.998921925
+      BD: 0.998921932
       IB: 5.3729e-05
       B1: 2.795e-05
       T2B: 1.3895e-05
-      C2B: 0.000821017
+      C2B: 0.000821011
       NB: 8.999e-06
       IBA: 1.7786e-05
       MA: 8.602e-06
@@ -316,7 +356,7 @@ exchanges:
       EA: 1.059e-06
       BD12: 2.1174e-05
       DMA: 2.117e-06
-      TBC: 0.000100001
+      TBC: 0.0001
     formulas:
       BD: C4H6
       IB: C4H8
@@ -335,7 +375,7 @@ exchanges:
 - key: product:RAF1
   title: Raffinate-1 (butenes and butanes) to the C4 consumers
   type: product
-  amount: 19692.6
+  amount: 19664.9
   unit: kg
   provenance: calculated
   streams:
@@ -348,21 +388,21 @@ exchanges:
     phase: liquid
     pressure: 10.0
     temperature: 38.94
-    purity: 0.484961
+    purity: 0.484962
     basis: mole
     component: IB
   composition:
     fractions:
-      BD: 0.00302189
-      IB: 0.48472589
-      B1: 0.160454174
-      T2B: 0.125360196
-      C2B: 0.076836132
-      NB: 0.113662232
-      IBA: 0.026734175
-      PD: 0.008859397
-      NMP: 2.529e-06
-      H2O: 0.000343385
+      BD: 0.003021896
+      IB: 0.484726238
+      B1: 0.160454958
+      T2B: 0.125360027
+      C2B: 0.076836228
+      NB: 0.113662079
+      IBA: 0.026734139
+      PD: 0.008859385
+      NMP: 2.523e-06
+      H2O: 0.000342528
     formulas:
       BD: C4H6
       IB: C4H8
@@ -378,7 +418,7 @@ exchanges:
 - key: product:C4AC
   title: C4 acetylenes, diluted with raffinate-1, to the fuel system
   type: product
-  amount: 182.81
+  amount: 212.362
   unit: kg
   provenance: calculated
   streams:
@@ -389,25 +429,25 @@ exchanges:
   basic_uncertainty: 1.05
   state:
     phase: gas
-    pressure: 1.5
+    pressure: 1.6
     temperature: 40.0
-    purity: 0.253575
+    purity: 0.275418
     basis: mole
     component: IB
   composition:
     fractions:
-      BD: 0.169819382
-      IB: 0.263778433
-      B1: 0.087316148
-      T2B: 0.068218725
-      C2B: 0.041812795
-      NB: 0.061852904
-      IBA: 0.014548249
-      PD: 0.00482112
-      VA: 0.193100241
-      EA: 0.086867475
-      NMP: 7.2537e-05
-      H2O: 0.007791989
+      BD: 0.146525384
+      IB: 0.290155303
+      B1: 0.096047349
+      T2B: 0.075039751
+      C2B: 0.045993774
+      NB: 0.068037458
+      IBA: 0.016002882
+      PD: 0.005303175
+      VA: 0.16623009
+      EA: 0.074779673
+      NMP: 0.00015802
+      H2O: 0.015727141
     formulas:
       BD: C4H6
       IB: C4H8
@@ -425,7 +465,7 @@ exchanges:
 - key: product:C3L
   title: Propyne column overhead (propyne with butadiene) to the fuel system
   type: product
-  amount: 619.256
+  amount: 619.257
   unit: kg
   provenance: calculated
   streams:
@@ -438,14 +478,14 @@ exchanges:
     phase: gas
     pressure: 7.0
     temperature: 48.87
-    purity: 0.565728
+    purity: 0.565738
     basis: mole
     component: BD
   composition:
     fractions:
-      BD: 0.644264734
-      MA: 0.347090512
-      H2O: 0.008644753
+      BD: 0.64426894
+      MA: 0.347092548
+      H2O: 0.008638512
     formulas:
       BD: C4H6
       MA: C3H4
@@ -472,12 +512,12 @@ exchanges:
     component: DMA
   composition:
     fractions:
-      BD: 0.249449475
-      C2B: 0.229515373
+      BD: 0.249450471
+      C2B: 0.229514348
       VA: 0.010254923
-      EA: 0.006215109
-      BD12: 0.251141091
-      DMA: 0.25342403
+      EA: 0.006215129
+      BD12: 0.251141096
+      DMA: 0.253424034
     formulas:
       BD: C4H6
       C2B: C4H8
@@ -489,11 +529,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 14937.500000000002
+  amount: 19417.5
   unit: kWh
   link:
     source: flowsheet energy streams Q1, Q2, Q5, Q6, Q7, Q9, Q10 (condensers, the degasser's top cooler,
-      the acetylene wash, the solvent trim cooler), 1.351 kWh/kg (D-008)
+      the acetylene wash, the solvent trim cooler), 1.553 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -506,7 +546,7 @@ exchanges:
   - Q9
   - Q10
   source: flowsheet energy streams Q1, Q2, Q5, Q6, Q7, Q9, Q10 (condensers, the degasser's top cooler,
-    the acetylene wash, the solvent trim cooler), 1.351 kWh/kg (D-008)
+    the acetylene wash, the solvent trim cooler), 1.553 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -530,15 +570,15 @@ allocation:
   deviation: 'D-011: the WBCSD price-ratio test cannot be applied at the concept stage because no co-product
     prices are set; and the residues, as exported fuels, would take an energy (LHV) allocation (docs/system-model.md
     section 2), which here gives the same shares within 1 % (LHV 44.5 MJ/kg butadiene, 45.2 raffinate-1,
-    44.7 to 45.1 the residues; chemicals 1.5.2), so mass is kept for every product, to be re-tested once
+    44.4 to 45.1 the residues; chemicals 1.5.2), so mass is kept for every product, to be re-tested once
     prices exist.'
 provenance:
   generator: cheme assess lca
   plant: 1,3-Butadiene by extractive distillation of a crude C4 cut with aqueous NMP (100 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:6d4f8f26e626ef4d592c12755adb3bdfe59d46a6e3f78b6b8cbdcfe7903ef6c4
-    lca/lca.yaml: sha256:f47ca9d9d6cb7177e83227ef41626fa13f8f1e9cc549685326e6b8b5900660e6
-    process.yaml: sha256:149e012e08d280aaad5cf240f2534eff648e2215346c0d321a0a1b161cdcddbf
-    process/flowsheet.yaml: sha256:dbfb165d547e78c6ff93066bc728cbe5ed1fa7bf131e20703f3d5087b57f9782
+    equipment/equipment-list.yaml: sha256:2cbbb983383cff189c6c7c1d046106be559ff6c365d4879d355f01a904b031ef
+    lca/lca.yaml: sha256:332e73369f2635096b5e07067314483fd3f47840e56155dcec64da6ce1ad009d
+    process.yaml: sha256:59c1292d7c725d56f3aaa8b63ae9066d1da2ba0f56b9e70daeaa26149b6f9dc1
+    process/flowsheet.yaml: sha256:f3c5701527edf1030935213a65b8bab874f77ecfb0221d4e9e26f38869fba87c
     process/materials.yaml: sha256:eda65d9b9fe476fa3405461e517d2fa7278dbd713e25fde0f09f9cb6922ff2d3

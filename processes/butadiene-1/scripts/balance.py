@@ -52,7 +52,9 @@ NONHC = ("NMP", "H2O", "TBC")
 # lean solvent of 311 433 kg/h; the recycle compressor 799.2 kW on 31 256 kg/h (D-005, D-008)
 REF_SOLVENT = 311433.0
 REF_RECTIFIER_REBOILER = 9.588  # rich solvent 76 -> 120 degC, heated by the 150 degC lean solvent
-REF_DEGASSER_FEED_HEATER = 1.163  # LP steam (ASSUMED medium)
+# the "degasser inlet flash" row of Table 1 (22 101 kg/h, 120 -> 104.5 degC): the conventional
+# design names no feed heater; booked as the degasser's feed heating on LP steam (ASSUMED medium)
+REF_DEGASSER_FEED_HEATER = 1.163
 REF_DEGASSER_REBOILER = 9.168  # MP steam
 REF_COMPRESSOR_KW = 799.2
 REF_COMPRESSOR_FLOW = 31256.0
@@ -263,9 +265,11 @@ def main() -> None:
     q9 = hvap_mix(n_reflux, t25)
     q8 = q9 + h_vap(n["S25"], t25) + h_liq(n["S26"], t26) - h_liq(n["S7"], temp["S7"])
 
-    # --- C-104: the side draw (vapour, 383 K) and the wash water in, washed gas and water out
-    q6 = (h_vap(n["S11"], temp["S11"]) + h_liq(n["S12"], temp["S12"]) - h_vap(n["S13"], temp["S13"])
-          - h_liq(n["S15"], temp["S15"]))
+    # --- M-103 and C-104 together (the mixer adiabatic): the side draw (vapour, 383 K), the
+    # diluting raffinate (liquid, flashing into it) and the wash water in; the washed, diluted gas
+    # and the wash water out
+    q6 = (h_vap(n["S11"], temp["S11"]) + h_liq(n["S5"], t3) + h_liq(n["S12"], temp["S12"])
+          - h_vap(n["S14"], temp["S14"]) - h_liq(n["S15"], temp["S15"]))
 
     p1_check = sum(n["S9"].values()) / 3600.0 * cp * (t10_check - temp["S9"])
 
@@ -313,7 +317,7 @@ def main() -> None:
     h_prods = (h_liq(n["S4"], t3) + h_vap(n["S14"], temp["S14"]) + h_vap(n["S25"], t25) + h_liq(n["S29"], t27)
                + h_liq(n["S30"], t30))
     print(f"plant energy balance: steam + power + feeds {steam + power + h_feeds:.0f} kW, cooling water + products "
-          f"{cw + h_prods:.0f} kW (the mixing of S5 into S13 and the make-ups' small enthalpies are not counted)")
+          f"{cw + h_prods:.0f} kW (the make-ups' small enthalpies are not counted)")
 
     target = os.environ.get("BALANCE_OUTPUT")
     if target:

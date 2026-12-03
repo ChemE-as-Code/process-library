@@ -174,12 +174,12 @@ datasets:
         expression: feed:POWER / product:BDP
         per: product:BDP
         reference: neelis-2007-bd-electricity
-        out_of_range_reason: "76 kWh/t, 69 % below Neelis et al.'s 250 kWh/t for Western Europe in 2000: the flowsheet counts the recycle-gas compressor (at US 9 744 475 B2's specific power) and its own pumps only; the cooling water's pumps and fans sit in the shared cooling-water proxy, and buildings, tracing, the flare and the solvent regeneration are not modelled (butadiene-1 DESIGN.md D-008, D-013). Below the IEA best practice (139 kWh/t) as well."
+        out_of_range_reason: "101 kWh/t, 60 % below Neelis et al.'s 250 kWh/t for Western Europe in 2000 and 27 % below the IEA best practice (139 kWh/t): a lower bound, stated in the dataset's system_boundary.excluded. The flowsheet counts the recycle-gas compressor (at US 9 744 475 B2's specific power) and its own pumps only; the cooling water's pumps and fans sit in the shared cooling-water proxy, and buildings, tracing, the flare and the solvent regeneration are not modelled (butadiene-1 DESIGN.md D-008, D-013)."
       bd-specific-steam:
         expression: ( feed:LPS + feed:MPS ) / product:BDP
         per: product:BDP
         reference: neelis-2007-bd-steam
-        out_of_range_reason: "1150 kWh/t (4.14 GJ/t), 36 % below Neelis et al.'s 6.43 GJ/t and below the IEA best practice (6.7 GJ/t): the degasser's steam is scaled per kg of solvent from one patent's conventional design (US 9 744 475 B2) at an ASSUMED 10 kg of solvent per kg of feed, the rectifier reboiler, the butadiene column reboiler and the feed vaporiser run on the lean solvent's heat, and the regeneration, tracing and losses are not modelled; steam scales nearly with the solvent ratio (butadiene-1 DESIGN.md D-005, D-008, D-013)."
+        out_of_range_reason: "1487 kWh/t (5.35 GJ/t), 17 % below Neelis et al.'s 6.43 GJ/t and 20 % below the IEA best practice (6.7 GJ/t): a lower bound, stated in the dataset's system_boundary.excluded. The degasser's steam is scaled per kg of solvent from one patent's conventional design (US 9 744 475 B2) at an ASSUMED 13.3 kg of solvent per kg of feed (US 6 337 429 B1's example on a like basis); the rectifier reboiler, the butadiene column reboiler and the feed vaporiser run on the lean solvent's heat (on steam, the rectifier reboiler alone would add 5.22 GJ/t, about 10.6 GJ/t in all); the regeneration, tracing and losses are not modelled (butadiene-1 DESIGN.md D-005, D-008, D-013)."
       bd-recovery:
         expression: product:BDP / ( feed:CC4 * const:bd-in-crude )
         per: product:BDP

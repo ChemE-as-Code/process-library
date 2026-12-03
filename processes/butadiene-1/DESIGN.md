@@ -25,8 +25,8 @@ in this work.
 | SRC-2 | US 7 226 527 B2, BASF (priority 2001, granted 2007): Method for recovering crude 1,3-butadiene by extractive distillation from a C4 cut, https://patents.google.com/patent/US7226527B2/en | prior art (DE-A 27 24 365): three columns, the main scrubber (C4 vapour against NMP, butenes and butanes overhead), the countercurrent column (its upper part strips the butenes back, the butadiene-rich vapour with the C3 acetylenes, 1,2-butadiene, cis-2-butene and C5 drawn off at its transition to the after-scrubber, its lower part partly degasses the NMP), the after-scrubber (NMP holds the C4 acetylenes back, crude butadiene overhead), the degasser (fully degassed NMP at the bottom, its gas compressed back to the countercurrent column, the C4 acetylenes as a side draw through a small water scrub with partial condensation on cooling water to limit solvent losses); typical C4 ranges (butadiene 30-60, vinylacetylene 0.1-3, ethylacetylene 0.1-2 wt%); NMP with 7 to 10, particularly 8.3 wt% water; crude butadiene at least 80 wt% butadiene | read (Google Patents, via fetch summaries, 2026-12-03); patent, facts only | D-001, D-004 to D-006 |
 | SRC-3 | US 6 337 429 B1, BASF (priority 1998, granted 2002): Method for separating a C4-hydrocarbon mixture, https://patents.google.com/patent/US6337429B1/en | example: NMP with about 8.3 wt% water at 38 degC; 165 000 kg/h of solvent to the first extraction zone for 15 000 kg/h of C4 feed (with 40.0 wt% butadiene, 0.15 propyne, 0.75 vinylacetylene); solvent ratio 5:1 to 20:1 in that zone (description); the first extraction column at 4.5 bar and 41.5 degC on plate 1; desorption at 1.52 bar, bottom limit 150 degC; the washed gaseous product about 160 ppm(wt) NMP after a 2-plate water wash; column 160 (crude butadiene, propyne overhead) 46 plates, 7 bar, 46.6 degC, hydrocarbon back-flow 6130 kg/h, 761 kW, propyne in its top held below 50 vol% for safety; column 170 (final) 45 plates, 4.2 bar, 39.3 degC, back-flow 11 197 kg/h, 1671 kW, its bottoms preset at 25 wt% butadiene; product specification at least 99.6 wt% butadiene, 10 ppm propyne, 50 ppm 1,2-butadiene, below 5 ppm C4 acetylenes; lean solvent passes heat exchangers on its way back (one of them 1671 kW, the final column's energy) | read (Google Patents, via fetch summaries, 2026-12-03); patent, facts only. It separates four fractions (butanes, butenes, butadiene, acetylenes), more than this plant | D-004, D-005, D-007, D-008 |
 | SRC-4 | US 7 132 038 B2, BASF (granted 2006): Method and device for the distillation of crude 1,3-butadiene, https://patents.google.com/patent/US7132038B2/en | example: 11 027 kg/h of crude butadiene (99.44 wt% butadiene, 0.27 cis-2-butene, 0.14 1,2-butadiene, 800 ppm propyne, 49 ppm 1-butyne, 82 ppm C4 acetylene, 49 ppm isobutene, 28 ppm n-butene, 17 ppm isobutane, 13 ppm trans-2-butene, 9 ppm n-butane, 48 ppm C5, 405 ppm water) to one dividing-wall column at 5.5 bar, heating power 4778 kW; the conventional two-column work-up: propyne overhead at about 7 bar, 1,2-butadiene and C5 at the bottom at about 4.5 bar; the dividing wall claims 16 % lower energy cost | read (Google Patents, via a fetch summary, 2026-12-03); patent, facts only | D-004, D-007, D-008 |
-| SRC-5 | US 9 744 475 B2, Lummus Technology (priority 2012, granted 2017): Butadiene extraction process, https://patents.google.com/patent/US9744475B2/en | NMP with 0 to 20, preferably 8 to 8.5 wt% water among the solvents; conventional design (FIG. 1, Table 1): rectifier reboiler 9.588 x 10^6 kcal/h heating the rectifier bottoms from 76 to 120 degC with a 150 degC heating medium, degasser feed heater 1.163 and degasser reboiler 9.168 x 10^6 kcal/h, degasser at about 0.7 kg/cm2 gauge with about 105 degC at the top and 149-150 degC at the bottom, lean solvent 311 433 kg/h, rich solvent dissolved gas 68 783 kg/h, recycle compressor (screw or centrifugal) 31 256 kg/h at a ratio of 3.42 and 799.2 kW, about 58 % of the dissolved gas degassed in the rectifier step; vinylacetylene below 20 mol% in a degasser at high temperature; degasser reboiler on MP steam, the invention's degasser feed heater on LP steam at 150 degC | read (Google Patents, via fetch summaries, 2026-12-03); patent, facts only. The heating medium of the conventional rectifier reboiler is not named: read here as the lean solvent from the degasser at 150 degC (the invention heats it with the lean solvent at 120 degC) | D-005, D-008, D-009 |
-| SRC-6 | US 7 994 378 B2 (Wang, Zhao, Wang; granted 2011): Process of butadiene-1,3 extraction, https://patents.google.com/patent/US7994378B2/en | conventional extraction (DMF example; the invention said to apply to NMP and acetonitrile too): the vinylacetylene off-gas about 50 % vinylacetylene and 30 % butadiene, diluted with butane and butylene for safety, mostly flared; the methylacetylene off-gas about 35 % propyne and 65 % butadiene; butadiene in the butane/butylene at most 0.3 %; overall butadiene yield about 97 % | read (Google Patents, via a fetch summary, 2026-12-03); patent, facts only; the basis of the percentages (mass or mole) is not stated: read as mass, ASSUMED | D-004, D-006, D-007, benchmarks |
+| SRC-5 | US 9 744 475 B2, Lummus Technology (priority 2012, granted 2017): Butadiene extraction process, https://patents.google.com/patent/US9744475B2/en | NMP with 0 to 20, preferably 8 to 8.5 wt% water among the solvents; conventional design (FIG. 1, Table 1): rectifier reboiler 9.588 x 10^6 kcal/h heating the rectifier bottoms from 76 to 120 degC with a 150 degC heating medium, the "degasser inlet flash" row 1.163 (22 101 kg/h, 120 to 104.5 degC; the conventional design names no feed heater) and degasser reboiler 9.168 x 10^6 kcal/h, 19.919 in all, the rectifier reboiler the largest part, degasser at about 0.7 kg/cm2 gauge with about 105 degC at the top and 149-150 degC at the bottom, lean solvent 311 433 kg/h, rich solvent dissolved gas 68 783 kg/h, recycle compressor (screw or centrifugal) 31 256 kg/h at a ratio of 3.42 and 799.2 kW, about 58 % of the dissolved gas degassed in the rectifier step; vinylacetylene below 20 mol% in a degasser at high temperature; degasser reboiler on MP steam, the invention's degasser feed heater on LP steam at 150 degC | read (Google Patents, via fetch summaries, 2026-12-03); patent, facts only. The heating medium of the conventional rectifier reboiler is not named: read here as the lean solvent from the degasser at 150 degC (the invention heats it with the lean solvent at 120 degC) | D-005, D-008, D-009 |
+| SRC-6 | US 7 994 378 B2 (Wang, Zhao, Wang; granted 2011): Process of butadiene-1,3 extraction, https://patents.google.com/patent/US7994378B2/en | conventional extraction (DMF example; the invention said to apply to NMP and acetonitrile too): the vinylacetylene off-gas about 50 % vinylacetylene and 30 % butadiene, diluted with butane and butylene for safety, mostly flared, its safe operation below 50 % concentration and under 0.075 MPa partial pressure; the methylacetylene off-gas about 35 % propyne and 65 % butadiene; butadiene in the butane/butylene at most 0.3 %; overall butadiene yield about 97 % | read (Google Patents, via a fetch summary, 2026-12-03); patent, facts only; the basis of the percentages (mass or mole) is not stated: read as mass, ASSUMED | D-004, D-006, D-007, benchmarks |
 | SRC-7 | US 7 393 992 B2, BASF (granted 2008): Method for working up crude 1,3-butadiene, https://patents.google.com/patent/US7393992B2/en | acetylenes diluted (there with 1,3-butadiene) to below 30 mol%, generally sufficient against spontaneous decomposition | read (Google Patents, via a fetch summary, 2026-12-03); patent, facts only | D-006, D-009 |
 | SRC-8 | US 4 237 330 A / EP 0 007 571 B1, BASF (1980): butadiene from a C4 stream containing oxygen | NMP with particular advantage as the selective solvent, two extractive distillation zones in series; oxygen in the feed causes polymer fouling and is stripped ahead of the extraction; polymerisation inhibitors such as sodium nitrite may be added | read (Google Patents, EP 0 007 571 B1, via a fetch summary, 2026-12-03); patent, facts only | D-005, D-009 |
 | SRC-9 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid and ideal-gas heat capacities, heats of vaporization, vapour pressures and saturated liquid volumes (HeatCapacityLiquid, HeatCapacityGas, EnthalpyVaporization, VaporPressure, VolumeLiquid) in scripts/balance.py; steam saturation (IAPWS-95); lower heating values from the formation enthalpies (chemicals.combustion, D-011) | open-source packages queried 2026-12-03; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, CRC, API TDB, Yaws, the TRC tables, DIPPR 801 by way of Perry's, IAPWS) were not read here | materials, scripts/balance.py, D-008, D-011 |
@@ -88,21 +88,21 @@ shares are ASSUMED so that the products carry the compositions the sources repor
 - **E-101** vaporises the crude C4 at 500 kPa(a) to its dew point (318.3 K) on the lean
   solvent's heat (D-008), as SRC-3 and SRC-2 feed it as vapour.
 - **C101, main washer with the rectifier's upper part.** Top 450 kPa(a) (SRC-3's first
-  extraction column: 4.5 bar and 41.5 degC on plate 1), 82.5 % of the lean solvent at the top
-  (D-005). Overhead (raffinate-1): all the butanes, the butenes and propadiene except traces;
+  extraction column: 4.5 bar and 41.5 degC on plate 1), 82.5 % of the lean solvent at the top,
+  11 kg per kg of feed (D-005). Overhead (raffinate-1): all the butanes, the butenes and propadiene except traces;
   0.30 wt% butadiene, the upper bound of SRC-6 for the butane/butylene stream (0.46 % of the
   feed's butadiene); about 340 ppm(wt) water and 2.5 ppm NMP (ASSUMED). Into the solvent: the
   butadiene, all the propyne, C4 acetylenes, 1,2-butadiene and 2-butyne, 2.2 % of the
   cis-2-butene and traces of the other C4, so that the crude butadiene carries them in SRC-4's
   proportions. Propadiene goes overhead (ASSUMED: SRC-4's crude butadiene lists none). The
   raffinate is condensed at 312.1 K on cooling water at a reflux of 0.25 (ASSUMED); C-101's
-  bottoms leave at 317.9 K from its energy balance.
+  bottoms leave at 316.3 K from its energy balance.
 - **C102, rectifier with the after-washer.** It takes the rich solvent, 17.5 % of the lean
   solvent at the after-washer's top (D-005) and the degasser's gas (D-005). Overhead, the crude
   butadiene: 97.6 wt% butadiene, 1.6 % propyne, 0.26 % cis-2-butene, 0.20 % each 1,2-butadiene
   and 2-butyne, 405 ppm water (SRC-4's value), 3 % of the vinylacetylene and 4 % of the
   ethylacetylene (SRC-4: 82 ppm C4 acetylene, 49 ppm 1-butyne). The butadiene share per pass
-  (0.280) sets the gas recycled through K-101 at 0.100 kg per kg of solvent, SRC-5's
+  (0.226) sets the gas recycled through K-101 at 0.100 kg per kg of solvent, SRC-5's
   conventional ratio (31 256 on 311 433 kg/h): set by hand, a design specification cannot vary a
   recovery share (L-3). Top 500 kPa(a), crude condensed at 317.5 K at a reflux of 0.25
   (ASSUMED); the loaded solvent leaves at 393.15 K (SRC-5: the rectifier bottoms heated to
@@ -110,45 +110,55 @@ shares are ASSUMED so that the products carry the compositions the sources repor
 
 ## D-005 Solvent loop and degasser (2026-12-03)
 
-- **Solvent.** NMP with 8.3 wt% water (SRC-2, SRC-3), 10 kg of lean solvent per kg of crude C4
-  (330.8 t/h), ASSUMED inside SRC-3's 5:1 to 20:1 for its first extraction zone and near its
-  example's 11:1; SRC-5's conventional design circulates 311 433 kg/h, the same order for a plant
-  of unstated size. The after-washer takes 17.5 % of it (ASSUMED, SRC-3's 35 000 of 200 000 kg/h
-  to its acetylene washing zone). The design specification `solvent` holds the ratio by the NMP
-  make-up; `water` holds the 8.3 wt% by the acetylene wash water (D-006). The make-up equals the
-  NMP leaving with the products: 0.06 kg/h (5 g per t of butadiene), in the raffinate (2.5 ppm)
-  and the washed acetylenes (156 ppm). Not counted: the regeneration of a solvent slipstream
+- **Solvent.** NMP with 8.3 wt% water (SRC-2, SRC-3), 13.3 kg of lean solvent per kg of crude
+  C4 in total (440.0 t/h): SRC-3's example on a like basis, 165 000 kg/h to its first extraction
+  zone and 35 000 kg/h to its acetylene washing zone on 15 000 kg/h of C4 (200 000 / 15 000 =
+  13.3), ASSUMED to carry over to this plant. The after-washer takes the same 17.5 %, so the main
+  washer runs at 11:1, the example's first zone and inside the patent's 5:1 to 20:1 for that
+  zone. (The first version of this entry took 10:1 in total, which put the main washer at
+  8.25:1 and compared it with the example's first zone alone; on a like basis it was a quarter
+  short, and its steam (4.14 GJ/t) 23 % below this version's; review of PR #625.) SRC-5's conventional design circulates
+  311 433 kg/h, the same order for a plant of unstated size. The design specification `solvent`
+  holds the ratio by the NMP make-up; `water` holds the 8.3 wt% by the acetylene wash water
+  (D-006). The make-up equals the NMP leaving with the products: 0.08 kg/h (7 g per t of
+  butadiene), in the raffinate (2.5 ppm) and the washed acetylenes (158 ppm). Not counted: the regeneration of a solvent slipstream
   (polymers and degraded NMP, no open figure read; BASF claims only a relative saving, SRC-11)
   and solvent-side inhibitors such as sodium nitrite (SRC-8): both declared cut-offs without an
   amount (lca/lca.yaml).
 - **Degasser C103.** 170 kPa(a) (0.7 kg/cm2 gauge), about 378 K at the top and 423 K at the
   bottom, SRC-5's conventional design; SRC-3's desorption column runs at 1.52 bar with 150 degC
   as its bottom limit. Every hydrocarbon leaves the solvent (the lean solvent's residual
-  hydrocarbon, 0.08 wt% in SRC-3, is not modelled). The top gas (butadiene, 33.2 t/h) is cooled
+  hydrocarbon, 0.08 wt% in SRC-3, is not modelled). The top gas (butadiene, 45.0 t/h) is cooled
   to 313 K, its water condensed back into the degasser (Q5), and compressed by K-101 to
   580 kPa(a) (ratio 3.42, SRC-5) into the rectifier's bottom. The C4 acetylenes leave in the side
   draw (D-006).
 - **The two tears** are the lean solvent S22 and the recycle gas S10; with the specifications
-  they converge in 6 Broyden iterations to below 1e-10 kg/h. The loop has no purge: the NMP
+  they converge in a few Broyden iterations to below 1e-9 kg/h. The loop has no purge: the NMP
   leaves only with the products, so the circulation is fixed by the specification `solvent`, not
   by the make-up (plain substitution would not settle it).
 
-## D-006 C4 acetylenes: side draw, water wash and dilution (2026-12-03)
+## D-006 C4 acetylenes: side draw, dilution and water wash (2026-12-03, amended 2026-12-03)
 
 The vinylacetylene and ethylacetylene leave the degasser in a side draw, as SRC-2 describes
 (the hydrogenation of SRC-1's generalized unit is not modelled). Its composition follows SRC-6's
 conventional off-gas: 30 kg of butadiene per 50 kg of acetylenes (0.24 % of the feed's
 butadiene), with about 1 kg of water vapour and 0.05 kg of NMP per kg of hydrocarbon (ASSUMED).
+
+**The diluent goes in ahead of the wash** (amended after the review of PR #625). Raffinate-1
+(X102, 0.64 % of it, 127 kg/h) joins the side draw in M103, upstream of C-104, so that no
+concentrated acetylenes gas forms when C-104's partial condenser takes the water vapour out. The
+design specification `dilution` sets the washed gas (S14) at 17 mol% vinylacetylene, 24 mol% C4
+acetylenes with the ethylacetylene; the limits and margins are in D-009. In the first version
+the raffinate joined after the wash, and the washed gas held 42 mol% vinylacetylene and 60 mol%
+acetylenes (67 kPa vinylacetylene at C-104's 160 kPa(a)) before its dilution. SRC-6 names
+butanes and butylene as the usual diluent; SRC-7 dilutes with butadiene.
+
 C-104, a small water wash with a partial condenser on cooling water (SRC-2), returns the water and
-NMP to the solvent; the washed gas holds 1.4 kg/h of water (its saturation at 313 K and 160 kPa(a))
-and 156 ppm(wt) NMP, about SRC-3's 160 ppm after its comparable wash. Its demineralised water,
-13.5 kg/h, is the plant's whole water make-up (the water leaving with the raffinate, the crude
-and the washed gas). The washed gas is diluted with raffinate-1 (X102, 0.50 % of it, 99 kg/h)
-to 20 mol% vinylacetylene, about 29 mol% C4 acetylenes with the ethylacetylene (design
-specification `dilution`): below the 30 mol% acetylenes SRC-7 calls generally sufficient, and
-at SRC-5's 20 mol% for vinylacetylene. SRC-6 names butanes and butylene as the usual diluent;
-SRC-7 dilutes with butadiene. The diluted stream (C4AC, 14.6 g per kg of butadiene) goes to the
-site's fuel system, ASSUMED: SRC-6 says most such off-gas is flared, and SRC-1's plants send
+NMP to the solvent; every hydrocarbon goes overhead; the washed gas holds 3.3 kg/h of water (its
+saturation at 313 K and 160 kPa(a)) and 158 ppm(wt) NMP, about SRC-3's 160 ppm after its
+comparable wash. Its demineralised water, 15.4 kg/h, is the plant's whole water make-up (the
+water leaving with the raffinate, the crude and the washed gas). The washed, diluted stream
+(C4AC, 17.0 g per kg of butadiene) goes to the site's fuel system, ASSUMED: SRC-6 says most such off-gas is flared, and SRC-1's plants send
 alkyne residues to flares, some with fuel gas recovery. Burnt as a fuel it is a co-product
 (D-011); flared, it would be a waste to a flare, which has no treatment entry yet.
 
@@ -172,7 +182,9 @@ alkyne residues to flares, some with fuel gas recovery. Burnt as a fuel it is a 
 - **Recovery.** 96.0 % of the feed's butadiene reaches the product: 3.07 % leaves with the
   propyne, 0.46 % with the raffinate, 0.24 % with the acetylenes and 0.20 % with the heavies.
   BASF states above 98 % (SRC-11), SRC-6 about 97 % for conventional plants. With SRC-3's
-  example feed (0.15 wt% propyne) the propyne loss would be about a quarter of this.
+  example feed (0.15 wt% propyne) the propyne loss would be about a quarter of this; running
+  C-201's overhead closer to SRC-3's 50 vol% propyne would cut it to about 2.2 %, with less
+  safety margin; the raffinate's 0.3 wt% is SRC-6's upper bound.
 - **TBC.** 100 mg per kg of product (design specification `inhibitor`), ASSUMED inside the 50 to
   250 mg/kg commonly added (SRC-12, ASTM D1157); booked as pure TBC, its carrier solution not
   modelled.
@@ -184,25 +196,30 @@ L-2), so every duty comes from `scripts/balance.py` (balance-output contract, li
 Two duties and the compressor are taken per kg from SRC-5's conventional design, the rest from
 energy balances:
 
-- **The degasser's steam** (Q3 on LP, Q4 on MP steam) is SRC-5's conventional degasser feed
-  heater (1.163 x 10^6 kcal/h) and reboiler (9.168 x 10^6 kcal/h) per kg of lean solvent (this
-  plant's 330.8 t/h against 311 433 kg/h). The script's own estimate of the solvent's heat-up from
-  393 to 423 K and the hydrocarbons' desorption is 9.79 MW against these 12.76 MW; the difference
-  is the water boiled up and condensed back in the top cooler (Q5, from the degasser's balance).
-  Whether the conventional feed heater runs on steam is not stated (ASSUMED LP steam, as the
-  invention's).
-- **The rectifier reboiler** (QX1) closes C-102's energy balance: 13.80 MW, 16.5 % above SRC-5's
-  conventional rectifier reboiler per kg of solvent (11.85 MW). It is heated by the lean solvent
-  (E-104), as SRC-5's conventional design heats it with a medium at 150 degC (read as the lean
-  solvent from the degasser bottoms, SRC-5's note in the register).
+- **The degasser's steam** (Q3 on LP, Q4 on MP steam) is SRC-5's conventional "degasser inlet
+  flash" (1.163 x 10^6 kcal/h; the conventional design names no feed heater, so this row is booked
+  as the degasser's feed heating) and degasser reboiler (9.168 x 10^6 kcal/h) per kg of lean
+  solvent (this plant's 440.0 t/h against 311 433 kg/h). The conventional design's three heating
+  rows total 19.919 x 10^6 kcal/h, of which the rectifier reboiler takes 9.588: how that reboiler
+  is heated is the dominant energy assumption (next point). The script's own estimate of the
+  solvent's heat-up from 393 to 423 K and the hydrocarbons' desorption is 13.01 MW against these
+  16.98 MW; the difference is the water boiled up and condensed back in the top cooler (Q5, from
+  the degasser's balance). Whether the inlet flash runs on steam is not stated (ASSUMED LP steam,
+  as the invention's degasser feed heater).
+- **The rectifier reboiler** (QX1) closes C-102's energy balance: 18.12 MW, 15.0 % above SRC-5's
+  conventional rectifier reboiler per kg of solvent (15.76 MW). It is heated by the lean solvent
+  (E-104), reading SRC-5's "150 degC heating medium" of the conventional rectifier reboiler as the
+  lean solvent from the degasser bottoms (SRC-5's note in the register). That reading is not
+  stated in the patent; if the reboiler runs on steam, it adds 5.22 GJ/t, about 10.6 GJ/t of
+  steam in all (D-013).
 - **The lean solvent's heat** then drives C-202's reboiler (E-105) and the crude C4 vaporiser
   (E-106), as SRC-3's lean solvent passes heat exchangers on its way back, one with the final
   column's duty; the trim cooler E-107 takes it to 311.15 K (38 degC, SRC-3). Its temperatures:
-  423.15, 357.24, 339.24, 320.31, 311.15 K; the cold ends have 11.5 K (C-202's bottoms at 327.7 K)
-  and about 10 K (the C4 starting to boil near 312 K) of approach.
+  423.15, 358.14, 344.67, 330.63, 311.15 K; the cold ends have 17 K (C-202's bottoms at 327.7 K)
+  and about 19 K (the C4 starting to boil near 312 K) of approach.
 - **The compressor K-101** at SRC-5's conventional specific power (799.2 kW on 31 256 kg/h);
   its power goes into the gas (discharge 368.9 K); an ideal-gas compression at SRC-5's ratio 3.42
-  and an efficiency of 0.76 gives 764 kW, 10 % less.
+  and an efficiency of 0.76 gives 1017 kW, 10 % less.
 - **The purification columns** at SRC-3's refluxes: C-201 1 kg of reflux per kg of feed (6130
   kg/h on about 6 t/h of crude), C-202 a reflux ratio of 1.9 (11 197 kg/h on about 5.9 t/h of
   product; our arithmetic); condensers from the heats of vaporization, reboilers from the
@@ -212,30 +229,30 @@ energy balances:
 
 | stream | duty, kW | basis |
 |---|---|---|
-| QX1 | 13801.8 | C-102's rectifier reboiler from its energy balance, heated by the lean solvent (E-104) |
+| QX1 | 18120.4 | C-102's rectifier reboiler from its energy balance, heated by the lean solvent (E-104) |
 | QX2 | 3548.3 | C-202's reboiler from its balance with its condenser, heated by the lean solvent (E-105) |
 | QX3 | 3619.3 | E-101: the crude C4 from 303.15 K to vapour at 318.3 K, heated by the lean solvent (E-106) |
 | Q1 | 2396.3 | C-101's condenser: the raffinate at reflux 0.25 (ASSUMED) |
 | Q2 | 1672.8 | C-102's condenser: the crude butadiene at reflux 0.25 (ASSUMED) |
-| Q3 | 1436.9 | degasser feed heater, LP steam (SRC-5 per kg of solvent) |
-| Q4 | 11326.8 | degasser reboiler, MP steam (SRC-5 per kg of solvent) |
-| Q5 | 3970.7 | degasser top cooler: the degasser's energy balance |
-| Q6 | 60.3 | C-104's partial condenser: its energy balance |
-| Q7 | 1709.7 | E-107: the lean solvent from 320.3 to 311.15 K |
+| Q3 | 1911.0 | degasser feed heating, LP steam (SRC-5's degasser inlet flash per kg of solvent) |
+| Q4 | 15064.7 | degasser reboiler, MP steam (SRC-5 per kg of solvent) |
+| Q5 | 5296.1 | degasser top cooler: the degasser's energy balance |
+| Q6 | 44.8 | C-104's partial condenser: the energy balance of M-103 and C-104 |
+| Q7 | 4879.8 | E-107: the lean solvent from 330.6 to 311.15 K |
 | Q8 | 1605.8 | C-201's reboiler, LP steam, from its balance with its condenser |
 | Q9 | 1403.7 | C-201's condenser: 1 kg of reflux per kg of feed |
 | Q10 | 3724.0 | C-202's condenser: reflux 1.9 |
-| P1 | 848.1 | K-101 (SRC-5's specific power) |
-| P2 | 87.0 | lean and rich solvent and wash water pumps, efficiency 0.65 (ASSUMED) |
-| P3 | 19.5 | raffinate, crude, reflux and product pumps, efficiency 0.65 (ASSUMED) |
+| P1 | 1129.9 | K-101 (SRC-5's specific power) |
+| P2 | 114.8 | lean and rich solvent and wash water pumps, efficiency 0.65 (ASSUMED) |
+| P3 | 19.4 | raffinate, crude, reflux and product pumps, efficiency 0.65 (ASSUMED) |
 
 Enthalpy basis: every component as liquid at 298.15 K is zero; liquids with thermo's liquid heat
 capacity, vapours with their heat of vaporization at 298.15 K and the ideal-gas heat capacity;
 a hydrocarbon dissolved in the solvent is a vapour less that heat of vaporization (the heat of
 desorption taken equal to it, ASSUMED); no heats of mixing. Bubble and dew points by Raoult's law
-for the hydrocarbons. On this basis the plant's energy balance closes within 0.6 % (15 432 kW in,
-15 335 kW out). Per kg of butadiene: 0.906 kWh MP steam and 0.243 kWh LP steam (4.14 GJ/t),
-0.0764 kWh electricity, 1.195 kWh to cooling water.
+for the hydrocarbons. On this basis the plant's energy balance closes within 0.7 % (19 954 kW in,
+19 819 kW out). Per kg of butadiene: 1.205 kWh MP steam and 0.281 kWh LP steam (5.35 GJ/t),
+0.1011 kWh electricity, 1.553 kWh to cooling water. These are lower bounds (D-013).
 
 ## D-009 Hazards and operability (2026-12-03)
 
@@ -248,12 +265,25 @@ for the hydrocarbons. On this basis the plant's energy balance closes within 0.6
   the reboilers are the places to inspect; the dimer (4-vinylcyclohexene) forms faster at higher
   degasser temperatures (SRC-5). The product is inhibited; its storage temperature is an open
   point, since it leaves the condenser at 312 K.
-- **Acetylenes.** Vinylacetylene can decompose spontaneously: SRC-5 keeps it below 20 mol% in a
-  hot degasser, SRC-7 dilutes acetylenes below 30 mol%. Here the washed side draw holds about
-  42 mol% vinylacetylene before its dilution (60 mol% C4 acetylenes, at 160 kPa(a) and 313 K;
-  in the degasser it is diluted by water vapour): it needs the next stage's check against a
-  decomposition limit, or more diluent earlier; the diluted stream is 20 mol% (D-006). Propyne at the
-  propyne column's top is held at about 41 mol%, under SRC-3's 50 vol% (D-007).
+- **Acetylenes** (amended after the review of PR #625). Vinylacetylene can decompose
+  spontaneously. The sourced limits: SRC-6 calls the vinylacetylene off-gas safe below 50 % and
+  below 0.075 MPa partial pressure; SRC-7 calls a dilution of acetylenes to below 30 mol%
+  generally sufficient; SRC-5 keeps vinylacetylene below 20 mol% in a hot degasser. The
+  design meets all three with a margin, at every point of the acetylenes' path:
+  - in the degasser's side draw S11 (175 kPa(a), 383 K, with its water vapour) about 11 mol%
+    vinylacetylene and 16 mol% acetylenes, 20 kPa vinylacetylene: 26 % of SRC-6's 75 kPa;
+  - after the raffinate joins it (S13, ahead of the wash) 8 mol% and 12 mol%;
+  - in the washed gas S14, where the partial condenser has taken the water out, 17 mol%
+    vinylacetylene and 24 mol% acetylenes at C-104's 160 kPa(a): 27 kPa, 36 % of SRC-6's
+    0.075 MPa, 6 points under SRC-7's 30 mol% and 3 under SRC-5's 20 mol%. C-104's pressure
+    (ASSUMED 160 kPa(a)) may rise to about 440 kPa(a) before S14's vinylacetylene reaches
+    0.075 MPa; the next stage keeps C-104 and the line to the fuel header below that, with the
+    design specification `dilution` (S14 at 17 mol%) as the basis of the raffinate's flow
+    control.
+  The first version diluted after the wash, where the washed gas held 42 mol% vinylacetylene
+  and 60 mol% acetylenes (67 kPa, 89 % of SRC-6's limit): the reviewer's finding B3, now
+  designed out (D-006). Propyne at the propyne column's top is held at about 41 mol%, under
+  SRC-3's 50 vol% (D-007).
 - **Flammability and toxicity.** Butadiene: LEL 2.0 %, UEL 12.0 %, a potential occupational
   carcinogen (SRC-12); the C4 and C3 streams are liquefied flammable gases. Relief on fire and
   on loss of condenser cooling (up to 4 MW per condenser) and on loss of the lean solvent's
@@ -294,12 +324,12 @@ declared too, and the solvent regeneration and inhibitors are cut off without an
 ## D-011 Allocation (2026-12-03)
 
 Five products leave one separation of the crude C4: the butadiene (37.8 % of the product mass),
-the raffinate-1 (59.5 %), the diluted acetylenes (0.6 %), the propyne overhead (1.9 %) and the
+the raffinate-1 (59.4 %), the diluted acetylenes (0.6 %), the propyne overhead (1.9 %) and the
 heavies (0.3 %). Mass allocation among all five, the Tier 1 entry's method and ethylene-1's for
 its hydrocarbon products (its D-016). The hierarchy of docs/system-model.md: the price-ratio test
 cannot run without prices (a recorded deviation), and the three residues are exported fuels,
 which take an energy (LHV) allocation; by LHV (chemicals 1.5.2: 44.5 MJ/kg butadiene, 45.2
-raffinate-1, 44.7 to 45.1 the residues) the butadiene's share is 37.45 % against 37.77 % by mass,
+raffinate-1, 44.4 to 45.1 the residues) the butadiene's share is 37.45 % against 37.76 % by mass,
 less than 1 % apart, so mass is kept for all of them (ADR 0042: none of these outputs is linked).
 The raffinate-1 thus carries the same burden per kg as the butadiene, as its consumers assume.
 
@@ -311,33 +341,44 @@ sources stay here: SRC-1, SRC-10, SRC-11, and in process.yaml). Per t of butadie
 | exchange | Tier 1 (sourced conceptual inventory) | Tier 2 (this flowsheet) | why |
 |---|---|---|---|
 | crude C4 | 2596 kg (EPA cut, recovery 0.98, the licensor's bound) | 2647 kg (the same cut, recovery 0.960) | the losses computed (D-007) |
-| raffinate-1 | 1537 kg (butenes and butanes, no butadiene) | 1575 kg (with 0.30 wt% butadiene) | SRC-6's bound (D-004) |
-| residues to fuel | 59 kg, one purge | 72.5 kg: acetylenes 14.6, propyne overhead 49.5, heavies 8.3 | D-006, D-007 |
-| steam | 7.3 GJ (IEA Western European average) | 4.14 GJ (MP 3.26, LP 0.88) | D-008 |
-| electricity | 194 kWh (IEA, 0.7 GJ) | 76.4 kWh | D-008 |
-| cooling water | not counted | 1195 kWh | D-008 |
-| NMP, water, TBC | not counted | 5 g, 1.1 kg, 100 g | D-005 to D-007 |
+| raffinate-1 | 1537 kg (butenes and butanes, no butadiene) | 1573 kg (with 0.30 wt% butadiene) | SRC-6's bound (D-004) |
+| residues to fuel | 59 kg, one purge | 74.9 kg: acetylenes (with their diluting raffinate) 17.0, propyne overhead 49.5, heavies 8.3 | D-006, D-007 |
+| steam | 7.3 GJ (IEA Western European average) | 5.35 GJ (MP 4.34, LP 1.01), a lower bound | D-008, D-013 |
+| electricity | 194 kWh (IEA, 0.7 GJ) | 101.1 kWh, a lower bound | D-008, D-013 |
+| cooling water | not counted | 1553 kWh | D-008 |
+| NMP, water, TBC | not counted | 7 g, 1.2 kg, 100 g | D-005 to D-007 |
 | butadiene to air | 0.48 kg (EPA 1984 vents and wastewater) | declared exclusion | D-010 |
 | allocation | mass, three products | mass, five products | D-011 |
 | crude C4 link | a gap | ethylene-1's C4 cut by mass | D-010 |
 
 ## D-013 Benchmarks (2026-12-03)
 
-benchmarks/olefins.yaml binds the new dataset: electricity (76 kWh/t) and steam (1150 kWh/t,
-4.14 GJ/t) against Neelis et al. (SRC-10, 250 kWh/t and 6.43 GJ/t), both explained: below the
-reference and below the IEA's best practice, for the reasons of D-008 (one design's solvent-loop
-steam per kg of solvent at an ASSUMED ratio, the lean solvent's heat used three times, no
-regeneration, tracing or losses; the cooling water's power in its own proxy). A new KPI, the
-recovery (product per butadiene fed, 0.961), against BASF's above 98 % and SRC-6's 97 %,
-explained by the propyne loss (D-007). Steam scales nearly with the solvent ratio: at SRC-3's
-11:1 the degasser's steam would be 10 % higher.
+benchmarks/olefins.yaml binds the new dataset: electricity (101 kWh/t) and steam (1487 kWh/t,
+5.35 GJ/t) against Neelis et al. (SRC-10, 250 kWh/t and 6.43 GJ/t), both explained: the steam
+17 % below Neelis et al. and 20 % below the IEA's best practice (6.70 GJ/t), the electricity
+60 % and 27 % below them. Both are lower bounds, and the LCI says so in its dataset's
+`system_boundary.excluded` and in notes on feed:LPS, feed:MPS and feed:POWER (amended after
+the review of PR #625, as pet-1 does):
+
+- the gap: steam 300 kWh/t below Neelis et al. and 375 kWh/t below the IEA's best practice;
+  electricity 149 and 38 kWh/t below them;
+- what the balance leaves out: the solvent regeneration, steam tracing, heat losses, start-up,
+  the flare purge and the site utilities' own power (the cooling water's pumps and fans are in
+  its linked service);
+- the two assumptions that drive the steam: the solvent circulation (13.3 kg per kg of feed;
+  the degasser's steam scales with it per kg of solvent, D-005) and reading SRC-5's 150 degC
+  heating medium of the conventional rectifier reboiler as the lean solvent (D-008). On steam,
+  that reboiler (QX1, 18.1 MW) adds 5.22 GJ/t, about 10.6 GJ/t in all, above both references.
+
+A new KPI, the recovery (product per butadiene fed, 0.961), against BASF's above 98 % and
+SRC-6's 97 %, explained by the propyne loss (D-007).
 
 ## Method and dependency table
 
 | value | from | changes when |
 |---|---|---|
 | S1, S12, S21, S28, X102's fraction and every flow and composition but the feeds' | propagate: specs, separators, tears | the splits, the targets, the feed composition |
-| C102's butadiene share (0.280), C103's side-draw share, C201's and C202's butadiene shares | chosen by hand for the recycle ratio, the off-gas compositions and 25 wt% in the bottoms (L-3) | the feed, the solvent ratio |
+| C102's butadiene share (0.226), C103's side-draw share, C201's and C202's butadiene shares | chosen by hand for the recycle ratio, the off-gas compositions and 25 wt% in the bottoms (L-3) | the feed, the solvent ratio |
 | QX1 to QX3, Q1 to Q10, P1 to P3, the temperatures of S2 to S7, S10, S17 to S19, S25 to S30 | scripts/balance.py | any stream (rerun the script after propagate, then propagate again) |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
 
@@ -364,13 +405,14 @@ explained by the propyne loss (D-007). Steam scales nearly with the solvent rati
   shares are set by hand for the recycle ratio, the off-gas compositions and the bottoms'
   butadiene (core#401, commented with this case).
 - **L-4** `cheme process energy` cannot evaluate a block's energy balance without stream
-  enthalpies (no property package, L-2); the script checks the plant's balance instead (0.6 %).
+  enthalpies (no property package, L-2); the script checks the plant's balance instead (0.7 %).
 
 ## Open inputs
 
 - An open design of the NMP process with its solvent ratio and duties (SRC-15 not read); the
   heating medium of SRC-5's rectifier reboiler; the regeneration's NMP loss.
 - The refluxes of C-201 and C-202 (D-008: probably low against SRC-4's dividing-wall column).
-- The side draw's vinylacetylene before dilution against a decomposition limit (D-009).
+- C-104's operating pressure and the line to the fuel header: below about 440 kPa(a) for the
+  washed gas to stay under SRC-6's 0.075 MPa vinylacetylene (D-009).
 - The residues' destination (fuel, flare or back to the cracker) and with it their LCI role.
 - A naphtha cracker entry for the crude C4 (D-010); product storage temperature (D-009).
