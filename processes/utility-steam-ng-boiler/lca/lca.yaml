@@ -1,0 +1,121 @@
+# Goal and scope of the utility-steam-ng-boiler LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv, dataset.yaml,
+# manifest.json); never edit those by hand. Decisions: DESIGN.md D-008.
+#
+# Preliminary gate-to-gate inventory per tonne of saturated MP steam exported (the library
+# utility's basis since process-library#45): every exchange of the balanced flowsheet and the
+# combustion emissions the flowsheet does not carry (EPA AP-42 Section 1.4, as the Tier 1
+# dataset). The backgrounds are linked in the Atlas build by process.yaml's inventory keys and
+# lca/mappings.yaml (natural gas by mass as methane, demineralised water, grid electricity,
+# wastewater treatment); here they are `missing:` with what to connect.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of saturated steam at 1100 kPa(a) (the library's
+  MP steam, steam/mp-11bara) from a natural-gas fired packaged shell boiler with a deaerator on
+  demineralised make-up and no condensate return, at the concept stage: the foreground
+  exchanges per tonne of steam exported, the library utility that consumers of MP steam link in
+  the Atlas build. No impact results in the plant's own assessment: its backgrounds are linked
+  in the Atlas build only (D-008).
+functional_unit: {product: steam, amount: 1, unit: t, source: "1 t of saturated steam at 1100 kPa(a) exported to the site header, stream S7 (D-002, D-008), the basis of the Tier 1 dataset it replaces"}
+# cradle-to-gate so that the purchased inputs remain open gaps instead of being mapped free (the
+# schema's gate-to-gate maps every feed free), as demineralised-water-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Natural-gas fired packaged shell boiler below 100 MMBtu/h heat input (17.4 MW LHV, 20 t/h exported), forced-draught burner without NOx control at 15 % excess air (3.0 % O2 dry), no economiser (stack 220 degC), boiler efficiency 87 % on the fuel's LHV (the EU harmonised reference value for natural-gas steam boilers from 2016); deaerator at 120 kPa(a) on demineralised make-up at 15 degC, no condensate return, continuous blowdown 4 % of feedwater to wastewater treatment; 8000 h/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # raw materials
+  - key: feed:DMW
+    missing: "linked in the Atlas build by process.yaml (registry water): demineralised water, with prefer_atlas the Atlas market of water/demineralised (processes/demineralised-water-1), else the background's deionised water"
+    source: "S1: demineralised make-up, 1.069 t per t of steam exported (D-004, D-005)"
+  - key: feed:NG
+    missing: "linked in the Atlas build by lca/mappings.yaml (shared natural-gas entry, by mass as methane, atlas: false): pipeline natural gas, high pressure, at the plant (production, processing, transmission). Its combustion is in this dataset (STACK and the combustion estimate)"
+    source: "S12: 62.44 kg per t of steam exported (D-003, D-006)"
+  - {key: feed:AIR, free: true, source: "S10: ambient combustion air, a resource taken without burden"}
+  # utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas build by process.yaml (registry electricity): the shared grid entry, medium voltage, the site's country"
+    source: "energy streams Q3 (feed pump) and Q4 (forced-draught fan), 1.759 kWh per t of steam (D-007)"
+  # outputs to the environment
+  - {key: product:STACK, emission: true, source: "S13: flue gas through the boiler stack (D-006)"}
+  - {key: product:VENT, emission: true, source: "S3: deaerator vent, steam to atmosphere (D-004)"}
+  - {key: emission:CO2, elementary: {compartment: air, origin: fossil}, source: "S13: the fuel's carbon, complete combustion (D-006); the carbon of the estimated CO, CH4 and PM below is not taken out of it, so the CO2 is counted about 0.15 % high (D-008)"}
+  - {key: emission:H2O, elementary: {compartment: air, flow: water-to-air}, source: "S13 combustion water and S3 vent steam, water vapour to air, as the Tier 1 dataset counted it; the water taken is counted at feed:DMW"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 of the combustion air returned"}
+  - {key: emission:O2, free: true, source: "excess O2 of the combustion air returned (3.0 mol% dry in the flue gas)"}
+  - {key: emission:AR, free: true, source: "argon (with the air's CO2 and traces lumped in it, D-006) of the combustion air returned"}
+  - {key: emission:CH4, elementary: {compartment: air, origin: fossil}, source: "0 kg in the flowsheet after complete combustion (D-006); the unburnt methane is the combustion estimate below (add: true)"}
+  - {key: emission:NOx, elementary: {compartment: air}, source: "combustion estimate, as NO2 (D-008)"}
+  - {key: emission:CO, elementary: {compartment: air, origin: fossil}, source: "combustion estimate (D-008)"}
+  - {key: emission:N2O, elementary: {compartment: air}, source: "combustion estimate (D-008)"}
+  - {key: emission:PM2.5, missing: "particulate matter has no CAS number, so core cannot name its elementary flow (L-3): linked in the Atlas build by the shared biosphere entry PM2.5 (lci/mappings.yaml) to 'Particulate Matter, < 2.5 um' to air, as the Tier 1 dataset linked it", source: "combustion estimate: AP-42 takes all natural-gas combustion PM to be below 1 um (SRC-5 Table 1.4-2 footnote c), so PM2.5 (D-008)"}
+  # wastes
+  - key: product:BD
+    treatment: {kind: waste, route: wastewater-treatment}
+    missing: "linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp"
+    source: "S9: continuous blowdown, 49.6 kg per t of steam (D-005)"
+  # losses: heat to the surroundings
+  - {key: product:AMBIENT, free: true, source: "Q2: shell loss, heat to the surroundings, no burden (D-003)"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis (D-002): 8000 h/a at the design load and a 25 a life, ASSUMED"
+# Emissions the flowsheet does not carry (D-008). Activity: the fuel's HHV input, S12 1248.78
+# kg/h x 55.49 MJ/kg (methane, chemicals/chemicals.yaml) = 69.2948 GJ/h. AP-42 factors are per
+# 10^6 scf at 1020 Btu/scf HHV: lb/10^6 scf x 453.59237 g/lb / (1020 x 10^6 Btu x 1.05505585e-6
+# GJ/Btu) = 0.421493 g/GJ per lb/10^6 scf.
+emission_estimates:
+  - id: boiler-combustion
+    title: Burner and furnace of the packaged boiler (B-101), small boiler, uncontrolled
+    method: combustion
+    equipment: [B-101]
+    add: true
+    activity: {value: 69.2948, unit: GJ, source: "fuel input on HHV per hour: S12 1248.78 kg/h x 55.49 MJ/kg (methane HHV, chemicals/chemicals.yaml)"}
+    factors:
+      NOx: {value: 42.1493, unit: g/GJ, source: "US EPA AP-42 Section 1.4 (April 2026) Table 1.4-1: small boilers below 100 MMBtu/h, uncontrolled, NOx 100 lb/10^6 scf as NO2 (rating B) x 0.421493 (SRC-5, D-008)"}
+      CO: {value: 35.4054, unit: g/GJ, source: "SRC-5 Table 1.4-1: small boilers, uncontrolled, CO 84 lb/10^6 scf (rating B) x 0.421493"}
+      CH4: {value: 0.9694, unit: g/GJ, source: "SRC-5 Table 1.4-2: CH4 2.3 lb/10^6 scf (rating B) x 0.421493"}
+      N2O: {value: 0.9273, unit: g/GJ, source: "SRC-5 Table 1.4-2: N2O uncontrolled 2.2 lb/10^6 scf (rating E) x 0.421493"}
+      PM2.5: {value: 3.2033, unit: g/GJ, source: "SRC-5 Table 1.4-2: PM total (filterable and condensable) 7.6 lb/10^6 scf (rating D) x 0.421493"}
+    cas: {N2O: 10024-97-2, NOx: 10102-44-0, CO: 630-08-0}
+    elementary: {compartment: air}
+    source: >-
+      D-008: the five factors the Tier 1 dataset used, read in the April 2026 edition of AP-42
+      Section 1.4 (same values and ratings in the July 1998 and October 2026 editions). The
+      boiler, 17.4 MW LHV (19.2 MW HHV, 65.7 MMBtu/h), is in the small-boiler class below 100
+      MMBtu/h; no NOx control is modelled (low-NOx burners would halve the NOx factor by the same
+      table). SO2 is not estimated: the fuel is taken as methane without sulfur (D-006, a
+      system-boundary exclusion below).
+emission_exclusions:
+  - {id: so2-and-trace-species, method: combustion, equipment: [B-101], reason: "SO2 from the odorant and the gas's sulfur, non-methane organics and metals of combustion: AP-42 Section 1.4 lists factors, not taken up because the fuel is taken as methane (D-006); TODO with a sourced pipeline-gas composition", source: "D-008"}
+  - {id: start-up, method: non-routine, equipment: [B-101], reason: "start-ups, purges, part load and boiler wash-outs are not modelled: design load only (D-002)", source: "D-002"}
+  - {id: gas-leaks, method: equipment-leaks, equipment: [B-101], reason: "fugitive natural gas of the burner train is not estimated at the concept stage; the pipeline's own losses belong to the natural gas background", source: "D-008"}
+  - {id: blowdown-effluent, method: effluent, exchange: product:BD, reason: "the blowdown's dissolved solids and boiler water treatment chemicals (phosphate or polymer, oxygen scavenger, amines) are not modelled: their dosing is not sourced; it goes to treatment (gap above)", source: "D-005"}
+  - {id: vent-gases, method: non-routine, equipment: [D-101], reason: "the O2, N2 and CO2 the deaerator strips from the make-up (mg per kg) leave with the vent; atmospheric gases, not counted", source: "D-004"}
+dataset:
+  version: 0.3.0
+  uuid: 32a4d48f-f0ee-5f32-890c-0046c2026a41
+  classification: {isic: "3530"}
+  geography: {description: "Generic site at 15 degC ambient, country not chosen: no site data. Electricity, natural gas and water link to the site's background (install location)"}
+  system_model: cutoff
+  technology_level: current
+  modelling: {principle: attributional}
+  system_boundary:
+    included:
+      - fuel and its combustion CO2 and water
+      - NOx, CO, CH4 slip, N2O and particulates of combustion (EPA AP-42 Section 1.4)
+      - demineralised make-up, deaerator vent and continuous blowdown
+      - feed pump and forced-draught fan electricity
+    excluded:
+      - "TODO boiler water chemicals (oxygen scavenger, phosphate or polymer, amines): dosing not sourced (D-005)"
+      - "TODO SO2, non-methane organics and metals of combustion (D-008)"
+      - "condensate return: every kg of steam is made from make-up water (a site that returns condensate needs a variant, D-001)"
+      - "infrastructure (boiler, stack, buildings), water treatment of the make-up beyond the demineralised water supplied"
+    cutoff: "none applied; the excluded flows are not quantified (TODO), not cut by the 1 % criteria"
+    infrastructure: excluded
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, utility-steam-ng-boiler concept design (agent run, unreviewed)"

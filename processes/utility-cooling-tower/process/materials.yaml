@@ -1,0 +1,15 @@
+# Components and templates of utility-cooling-tower. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# Water only: the circulating water's dissolved solids, treatment chemicals and the humid air are
+# not in the flowsheet (D-003, D-004); core has no property package for water or humid air (L-1),
+# so scripts/balance.py evaluates them (IAPWS-95 and ASHRAE RP-1485 through CoolProp 8.0.0).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+templates:
+  - {id: water, title: "Water (circulating water, make-up, evaporation, drift, blowdown)", components: [H2O]}
+# property_method is a placeholder: no benchmarked package of core covers water (L-1).
+property_method:
+  adapter: thermo
+  status: placeholder

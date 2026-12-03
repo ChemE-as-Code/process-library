@@ -1,0 +1,10 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:MU,Raw-water make-up from the site's surface water intake,operation,input,material,17883.6,kg/h,1788.36,kg,assumed,resource,S4
+feed:USERS,Heat from the users' coolers (process heat taken up by the cooling water),operation,input,energy,10000,kWh/h,1000,kWh,given,free,Q0
+feed:POWER,Electricity from the site grid (medium voltage),operation,input,energy,193.97,kWh/h,19.397,kWh,assumed,"missing: linked in the Atlas build by process.yaml (registry electricity): the shared grid entry, medium voltage, the site's country",Q3 Q4
+product:heat-rejected,"Heat rejected for the users, cooling water 25/35 degC (the service)",operation,output,energy,10000,kWh/h,1000,kWh,given,coproduct,Q1
+product:EVAP,Evaporation to atmosphere,operation,output,material,11922.4,kg/h,1192.24,kg,assumed,emission,S5
+product:DRIFT,Drift (droplets) to atmosphere,operation,output,material,86.133,kg/h,8.6133,kg,assumed,emission,S6
+product:BD,Blowdown to the site wastewater treatment,operation,output,material,5875.05,kg/h,587.505,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp",S7
+emission:H2O,H2O to the environment,operation,output,emission,12008.5,kg/h,1200.85,kg,assumed,"elementary:air, fossil, water-to-air",S5 S6
+resource:H2O,H2O from nature,operation,output,resource,17883.6,kg/h,1788.36,kg,assumed,"elementary:resource/in-water, fossil, water-unspecified-natural-origin",S4

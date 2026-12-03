@@ -1,0 +1,85 @@
+# Goal and scope of the utility-cooling-tower LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv, dataset.yaml,
+# manifest.json); never edit those by hand. Decisions: DESIGN.md D-007, D-008.
+#
+# Preliminary gate-to-gate inventory per MWh of heat rejected for the users at 25/35 degC (the
+# library utility's basis since process-library#45): the raw-water make-up as a water resource,
+# the evaporation and drift to air, the blowdown to treatment and the pump and fan electricity.
+# The water treatment chemicals (biocide, scale and corrosion inhibitors, acid) are not
+# sourced: a cut-off listed below, not a zero (D-008).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of heat rejection from site cooling water (25
+  degC supply, 35 degC return) in an open recirculating system with a mechanical-draught wet
+  cooling tower, at the concept stage: the foreground exchanges per MWh of heat taken from the
+  users, the library utility that consumers' cooling water duties link in the Atlas build. No
+  impact results in the plant's own assessment: its backgrounds are linked in the Atlas build
+  only (D-008).
+functional_unit: {product: heat-rejected, amount: 1, unit: MWh, source: "1 MWh of heat taken from the users at 25/35 degC and rejected, energy stream Q1 (D-007), the basis of the Tier 1 dataset it replaces"}
+# cradle-to-gate so that the purchased inputs remain open gaps instead of being mapped free, as
+# demineralised-water-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Open recirculating cooling water system, 25 degC supply and 35 degC return (10 K range), mechanical-draught wet cooling tower with film fill and drift eliminators (drift below 0.01 % of the circulation), 3 cycles of concentration, circulating pumps at 450 kPa, fans at the year-average 5 kWe/MWth of the EU BREF; design ambient 20 degC and 60 % relative humidity; 10 MW, 8000 h/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # the service's object: the users' heat (D-007)
+  - {key: feed:USERS, free: true, source: "Q0: the heat taken from the users, the object of the service (the reference product product:heat-rejected is the same heat): no burden"}
+  # raw water from nature: a water resource (D-004)
+  - key: feed:MU
+    resource: true
+    source: "S4: raw surface water withdrawn as make-up, 1.788 kg per kWh rejected (D-004)"
+  - key: resource:H2O
+    elementary: {compartment: resource, subcompartment: in-water, flow: water-unspecified-natural-origin}
+    source: "the make-up's water, of unspecified natural origin, as the Tier 1 dataset (the site's intake is not chosen, D-004)"
+  # utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas build by process.yaml (registry electricity): the shared grid entry, medium voltage, the site's country"
+    source: "energy streams Q3 (circulating pumps) and Q4 (tower fans), 19.40 kWh per MWh (D-006)"
+  # outputs to the environment
+  - {key: product:EVAP, emission: true, source: "S5: water vapour to air (D-003)"}
+  - {key: product:DRIFT, emission: true, source: "S6: droplets of circulating water to air (D-005)"}
+  - {key: emission:H2O, elementary: {compartment: air, flow: water-to-air}, source: "S5 evaporation and S6 drift, water to air, as the Tier 1 dataset counted them"}
+  # wastes
+  - key: product:BD
+    treatment: {kind: waste, route: wastewater-treatment}
+    missing: "linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp"
+    source: "S7: blowdown, 0.588 kg per kWh rejected (D-004)"
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis (D-002): 8000 h/a at the design duty and a 25 a life, ASSUMED"
+emission_exclusions:
+  - {id: drift-solids-and-biocide, method: effluent, exchange: product:DRIFT, reason: "the dissolved solids and biocide residues the drift carries (0.01 % of the circulation at 3 cycles of the make-up's salts) are not modelled: the make-up's analysis and the treatment programme are not chosen (D-005, D-008)", source: "D-008"}
+  - {id: blowdown-effluent, method: effluent, exchange: product:BD, reason: "the blowdown's concentrated salts and treatment chemicals are not modelled; it goes to treatment (gap above)", source: "D-004, D-008"}
+  - {id: start-up, method: non-routine, equipment: [CT-101], reason: "start-ups, shock dosing, cleaning and climate-driven part load are not modelled: one design ambient (D-003)", source: "D-003"}
+cutoff:
+  - {id: treatment-chemicals, title: "Cooling water treatment chemicals (biocide such as sodium hypochlorite, scale and corrosion inhibitors, acid for pH)", direction: input, reason: "TODO: the dosing programme is not sourced (it depends on the make-up's quality and the cycles); SRC-1 gives one worked example of sodium hypochlorite dosing (D-008). A gap of the inventory, not a zero, and not cut by the 1 % criterion", source: "D-008"}
+  - {id: make-up-pretreatment, title: "Raw-water pretreatment of the make-up (clarification, softening)", direction: input, reason: "not modelled: depends on the site's raw water (D-004)", source: "D-004"}
+dataset:
+  version: 0.2.0
+  uuid: 307fe45e-d6c5-5d7c-9600-3b2de11edc11
+  classification: {isic: "3600"}
+  geography: {description: "Generic site at one design ambient (20 degC, 60 % relative humidity), country not chosen; evaporation per kWh changes with the climate. Electricity and the wastewater treatment link to the site's background (install location)"}
+  system_model: cutoff
+  technology_level: current
+  modelling: {principle: attributional}
+  system_boundary:
+    included:
+      - make-up water as a water resource
+      - evaporation and drift to air
+      - blowdown to wastewater treatment
+      - circulating pump and tower fan electricity
+    excluded:
+      - "TODO water treatment chemicals (biocide, scale and corrosion inhibitor, acid for pH): the dosing programme is not sourced (D-008)"
+      - raw-water pretreatment (clarification, softening) of the make-up
+      - the dissolved solids and biocide residues carried by drift and blowdown
+      - infrastructure (tower, basin, fill)
+    cutoff: "none applied by the 1 % criteria; the excluded flows are not quantified (TODO)"
+    infrastructure: excluded
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, utility-cooling-tower concept design (agent run, unreviewed)"
