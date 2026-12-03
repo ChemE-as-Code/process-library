@@ -242,7 +242,9 @@ conservatively; here it is the pond water's, part of the same stack system.
   shared water entry; the LP steam as heat delivered (kWh) to the shared steam-heat entry.
   Electricity and the heat to cooling water link through the shared entries in the Atlas build.
 - **Gaps**: the phosphate rock (no library producer, no shared entry), the phosphogypsum stack and
-  the pond water (D-010).
+  the pond water (D-010). The pond water is named `phosphogypsum` in lca/mappings.yaml: through its
+  manifest chemical `wastewater` it would otherwise link the shared wastewater treatment
+  (activated sludge), which is not its fate (review of #622).
 - **Fluosilicic acid**: a co-product sold for aluminium fluoride and fluorides (SRC-1, 5.4.7). It
   leaves burden-free under the cut-off (`free: true`, allocation none), the library's treatment of
   the same by-product in hydrogen-fluoride-1. Recorded as a deviation from the hierarchy (no
@@ -252,10 +254,14 @@ conservatively; here it is the pond water's, part of the same stack system.
   0 share, and linking to it would make the steam burden-free; an integrated site's real benefit
   is a sensitivity for a later study.
 - **Emissions**: the rock's carbonate CO2 (140 kg per t P2O5, IPCC's acid-induced release, SRC-5;
-  geogenic, counted as fossil) and the stack's 40 g F per t P2O5 as HF. The other components of
-  the off-gas's template are 0.
-- **Cut-offs and exclusions**: rock dust (an ASSUMED 150 g per t P2O5, the order of SRC-2's dust
-  limits without a gas volume); fluoride from the stack and ponds (not established, SRC-3); the
+  geogenic, counted as fossil) and the stack's 40 g F per t P2O5 as HF. HF has no identity in
+  core's crosswalk; the shared `lci/mappings.yaml` `biosphere: HF` entry (ecoinvent elementary
+  flows 3.9, Hydrogen fluoride, air, the identity aluminium-1 carries inline), added with this
+  entry, links it in the Atlas build. The other components of the off-gas's template are 0.
+- **Cut-offs and exclusions**: the steam for the heat of concentration and the boiling point
+  elevation's superheat in the evaporator (an ASSUMED 0.05-0.1 t of steam per t P2O5, L-2), so
+  that the lower estimate of feed:LPS travels with the dataset; rock dust (an ASSUMED 150 g per t
+  P2O5, the order of SRC-2's dust limits without a gas volume); fluoride from the stack and ponds (not established, SRC-3); the
   rock's cadmium, other metals and radionuclides (not in the model rock); the scrubbers' and
   condensers' non-condensables; infrastructure.
 

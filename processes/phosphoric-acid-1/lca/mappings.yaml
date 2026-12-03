@@ -7,11 +7,13 @@
 # Linked here (DESIGN.md D-011): the sulfuric acid to sulfuric-acid-1, the three process waters to
 # the shared water entry and the LP steam as heat delivered (kWh). The phosphate rock, the
 # phosphogypsum stack and its pond water stay reported gaps: the shared vocabulary has no entry for
-# them, and none is guessed (CONTRIBUTING, "Gaps").
+# them, and none is guessed (CONTRIBUTING, "Gaps"); the pond water is named phosphogypsum here so
+# that it does not link the shared wastewater treatment through its manifest chemical (D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:ACID": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, 98.5 wt% acid from sulfur burning, per kg of acid as this exchange counts it (D-004); many sites integrate both plants"}
   "feed:WW": {use: water, chemical: water, source: "process water to the gypsum wash (D-004)"}
   "feed:SW": {use: water, chemical: water, source: "process water to the reactor off-gas scrubber (D-007)"}
   "feed:FW": {use: water, chemical: water, source: "process water, the make-up of the fluosilicic acid (D-007)"}
+  "product:POND": {chemical: phosphogypsum, source: "the stack's pond water, recycled in a closed loop, not an effluent to a treatment plant (D-010): a reported gap with the phosphogypsum stack (its manifest chemical wastewater would otherwise link an activated-sludge treatment)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 300 kPa(a) to the evaporator heater (Q2), counted as heat delivered (kWh), D-008. A site with a sulfuric acid plant uses its exhaust steam (EFMA booklet 4, 4.1); that integration is not linked (sulfuric-acid-1 exports HP steam at a 0 share, D-011)"}
