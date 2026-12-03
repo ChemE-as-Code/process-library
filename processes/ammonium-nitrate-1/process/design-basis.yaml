@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Ammonium nitrate, fertiliser grade, high-density prills, by pressure neutralisation of 60 wt%
+# nitric acid with gaseous ammonia, issue ChemE-as-Code/process-library#609. The process follows
+# the EU LVIC-AAF BREF (2007) chapter 9 and EFMA BAT Booklet No. 6 (2000), with the heat of
+# reaction from US 4,645,656 A (DESIGN.md SRC-1 to SRC-4); values marked ASSUMED are engineering
+# choices of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: ammonium nitrate prills from the prill cooler E-301 to storage
+  product_t_per_d: 1500                 # 62.5 t/h
+  product_kg_per_h: 62500               # 99.7 wt% NH4NO3; 500 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Liquid ammonia
+    terminal: NHF
+    source_of_values: "ammonia-1's refrigerated liquid product (240 K), taken as pure ammonia (D-003); flow solved for 1.0005 mol ammonia per mol nitric acid at the neutraliser and the melt's ammonia dosing"
+    composition_mol_percent: {ammonia: 100}
+    conditions: {pressure_kPa_a: 700, temperature_K: 240.15}   # pumped from storage, ASSUMED
+  - name: Nitric acid 60 wt%
+    terminal: HNF
+    source_of_values: "nitric-acid-1's 60 wt% product (313 K, D-003); flow solved for 500 kt/a of prills and the two acid dosings of the free ammonia"
+    composition_wt_percent: {nitric acid: 60, water: 40}
+    conditions: {pressure_kPa_a: 700, temperature_K: 313.15}   # ASSUMED
+  - name: Prill tower air
+    terminal: AIR
+    source_of_values: "ambient air at 298 K, the flow from the prill tower's heat balance (D-007)"
+    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+products:
+  - name: Ammonium nitrate prills
+    terminal: PRILL
+    purity: "99.7 wt% NH4NO3 (34.9 % N), 0.3 wt% water, high-density prills from a 99.7 wt% melt, cooled to 313 K; no stabiliser or coating counted (D-001, D-007). EU fertiliser grades are 33.5 to 34.5 % N with additives (LVIC-AAF BREF section 9.1)"
+  - name: Process condensate (RO permeate)
+    terminal: WW
+    use: "0.52 t per t of prills with about 10 mg/kg ammonium nitrate to biological treatment (BAT, LVIC-AAF BREF section 9.5); reuse as boiler feed or nitric acid absorber water is an option (D-006)"
+  - name: Cleaned prill tower air
+    terminal: EXH
+    use: "280 000 Nm3/h to atmosphere with about 14 mg/Nm3 ammonium nitrate and 10 mg/Nm3 ammonia (EFMA BAT levels for new plants, D-007)"
+utilities:
+  - {name: MP steam, pressure_kPa_a: 1200, saturation_K: 461.1, use: "final concentrator E-202 (saturated steam, so that the melt cannot be overheated: LVIC-AAF BREF section 9.2.3)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); the condensers E-203, E-204 and E-205, the condensate cooler E-206 and the prill cooler E-301"}
+  - {name: Electric power, use: "prill tower and scrubber fans, pumps, the neutraliser loop's circulation, reverse osmosis, vacuum pumps (D-008)"}
+site:
+  location: ASSUMED generic site beside an ammonia plant and a nitric acid plant, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "One single-stage pressure neutraliser at 400 kPa(a) and 453 K holding the solution at 76 wt% (the LVIC-AAF BREF's example), modelled as a conversion step with the heat of reaction of US 4,645,656 A (104 MJ/kmol) and a separator (D-004, D-005)."
+  - "The water splits of the neutraliser's separator and the two evaporators are set by hand to the concentrations 76, 95 and 99.7 wt% (core cannot vary a recovery, L-1)."
+  - "The heat of the neutraliser goes to the process steam (Q03) and to the vacuum evaporator through the loop (Q04); the process steam heats the evaporator's first stage (Q11); the evaporator vapour vaporises the ammonia and preheats the acid to 333 K (D-008)."
+  - "Prill tower dust and ammonia before abatement from US EPA AP-42 and the melt's ammonia dosing; the scrubber and candle filters reach the EFMA levels for new plants (D-007)."
+  - "No solid phase and no crystal transitions in the models; heats of solution and dilution only inside the heat of reaction (L-2)."

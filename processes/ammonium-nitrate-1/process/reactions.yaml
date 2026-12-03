@@ -1,0 +1,45 @@
+# Reactions of ammonium-nitrate-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: a conversion specification, not kinetics. Gaseous ammonia and aqueous nitric acid
+# react fast and completely (LVIC-AAF BREF section 9.2.1: "highly exothermic and proceeds
+# rapidly"; EFMA Booklet No. 6 section 4.1: virtually stoichiometric). One reaction, written
+# twice (on the acid and on the ammonia as key) and used in three steps:
+# - R101, the pressure neutraliser: the nitric acid is the key and is converted completely; the
+#   ammonia is fed in a slight excess (D-003), which keeps the solution alkaline;
+# - R201 and R301 neutralise the free ammonia that the process condensate and the prill tower
+#   scrubber liquor take up, with nitric acid dosed at 1.05 mol per mol of ammonia: the same
+#   reaction written on the ammonia as key (NEA), converted completely, so the liquids stay
+#   slightly acid (D-006, D-007). They have no energy stream: the heat of a few kg/h of dilute neutralisation is left
+#   in their liquids (adiabatic, D-008).
+#
+# Heat of reaction. US 4,645,656 A (Pouilliart and Van Hecke, 1987; DESIGN.md SRC-3) states the
+# heat available from the neutralisation of 54 to 60 wt% nitric acid with gaseous ammonia as about
+# 104 MJ per kmol. It is taken as the heat of the reaction from gaseous ammonia and the acid in
+# its aqueous solution to ammonium nitrate in the concentrated solution the neutraliser makes, at
+# 298.15 K (our reading: the patent gives no reference states, D-004). It is smaller than the
+# 145.6 MJ/kmol of the formation enthalpies (NH3 gas -45.558, ATcT; HNO3 liquid -174.1, CRC;
+# NH4NO3 solid -365.6 kJ/mol, CRC; chemicals 1.5.2) because the acid's heat of dilution and the
+# heat of solution and fusion of the salt are inside it. scripts/balance.py checks it against the
+# BREF's pipe reactor (63 % acid preheated to 60 degC gives a 97 % solution without evaporation;
+# D-004). Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NEU
+    title: Neutralisation of nitric acid with ammonia to ammonium nitrate
+    equation: NH3 + HNO3 -> NH4NO3
+    stoichiometry: {NH3: -1, HNO3: -1, AN: 1}
+    phase: liquid
+    conversion: {key: HNO3, value: 1.0, provenance: given, source: "LVIC-AAF BREF section 9.2.1 (rapid, highly exothermic) and EFMA Booklet No. 6 section 4.1 (virtually stoichiometric consumption): the acid fully neutralised in R101 with the ammonia in slight excess (D-003, D-004)"}
+    heat_of_reaction: {value: -104000, temperature: 298.15, provenance: given, source: "US 4,645,656 A: about 104 MJ/kmol for 54 to 60 wt% nitric acid and gaseous ammonia; taken at 298.15 K with ammonia as a gas, the acid in its aqueous solution and the salt in the concentrated solution (our reading, D-004)"}
+    sources:
+      - "US 4,645,656 A (Pouilliart and Van Hecke, 1987) Process and apparatus for the production of ammonium nitrate"
+      - "European Commission JRC (2007) LVIC-AAF BREF, section 9.2"
+  - id: NEA
+    title: Neutralisation of free ammonia with nitric acid (condensate and scrubber liquor)
+    equation: NH3 + HNO3 -> NH4NO3
+    stoichiometry: {NH3: -1, HNO3: -1, AN: 1}
+    phase: liquid
+    conversion: {key: NH3, value: 1.0, provenance: assumed, source: "D-006, D-007: the free ammonia of the condensates (R201) and of the scrubber liquor (R301) neutralised completely by the nitric acid dosed in 5 % excess, ASSUMED"}
+    heat_of_reaction: {value: -104000, temperature: 298.15, provenance: assumed, source: "NEU's value taken over (US 4,645,656 A); for dilute solutions the heat differs, but R201 and R301 are adiabatic and have no duty (D-008)"}
+    sources:
+      - "EFMA (2000) BAT Booklet No. 6, sections 2.1.2 and 4.3"
