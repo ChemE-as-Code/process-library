@@ -23,7 +23,7 @@
 # study for the abated emission); the dataset's generation follows from its own stoichiometry, its
 # abatement from the IPCC defaults. The energy KPIs record no_open_reference: the IEA paper's
 # figures cover the cyclohexane oxidation too and are discussed in the entry's DESIGN.md (D-009),
-# not bound. No open source with a nitric acid consumption per t was found.
+# not bound.
 #
 # propylene-oxide-1:
 # Independence: the chlorine and propylene references (ANL 1980) and the calcium chloride references
@@ -162,7 +162,7 @@ kpis:
       - id: ipcc-2006-aa-n2o-generation
         range: [270, 330]
         basis: unallocated
-        note: The default of 300 kg/t with its stated +/- 10 %, which covers feeds from pure ketone to pure alcohol. The datasets take the 300 kg/t from this source, so it is not an independent check.
+        note: The default of 300 kg/t with its stated +/- 10 %, which the GHG Protocol adipic acid tool (v2.0, 2007, p. 1) attributes to the ketone to alcohol ratio of the KA; a plant KA feed, not a pure ketone. The Tier 1 datasets took the 300 kg/t from this source; the Tier 2 dataset (2026-12-03) does not.
         conditions: {technology: "nitric acid oxidation of cyclohexanone and cyclohexanol; generation factor, before any abatement", region: global, year: 2006}
         source:
           citation: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 3 Industrial Processes and Product Use, Chapter 3 Chemical Industry Emissions"
@@ -234,11 +234,25 @@ kpis:
   aa-specific-nitric-acid:
     title: Nitric acid (100 % HNO3) consumption per t of adipic acid
     unit: kg/t
-    no_open_reference: >-
-      No open source with a nitric acid consumption per t of adipic acid found (2026-11-05), in the
-      same documents as aa-specific-cyclohexane. The Tier 2 dataset's make-up (2026-12-03) is the
-      nitrogen of its N2O, the NOx not absorbed and the acid lost to the effluent, the dryer and the
-      dibasic acid melt; N2 formation is not modelled, so it is a lower bound.
+    references:
+      - id: us2844626-aa-nitric-acid
+        range: [500, 750]
+        basis: unallocated
+        note: >-
+          The patent's stated consumption of its own process, 0.5 to 0.75 kg of 100 % HNO3 per kg
+          of adipic acid (its examples about 0.50 with cyclohexanol and 0.60 with a KA-type oil),
+          against 1.6 to 3.5 kg/kg it gives for the prior art. A 1950s process that feeds oxygen
+          to the oxidation to regenerate the nitrogen oxides, so a loose comparison for a modern
+          plant; the examples' feed figures are not fully consistent. Independent of the Tier 2
+          dataset, whose make-up follows from its own stoichiometry (stoichiometric floor for a
+          ketone feed 647 kg/t; N2 formation not modelled, so a lower bound).
+        conditions: {technology: "nitric acid oxidation of cyclohexanol or KA with oxygen regeneration of the NOx (Cu or V catalyst)", region: US, year: 1958}
+        source:
+          citation: "Kamlet, J. (The Goodyear Tire & Rubber Company) (1958) US 2,844,626 A: Process for the manufacture of adipic acid, filed 1955-05-27"
+          url: https://patents.google.com/patent/US2844626A/en
+          locator: Description and Summary (0.5 to 0.75 kg/kg; prior art 1.6 to 3.5 kg/kg), Examples I and II
+          kind: other
+          accessed: "2026-12-03"
   po-chlorohydrin-specific-chlorine:
     title: Chlorine consumption per t of propylene oxide, chlorohydrin process
     unit: t/t
@@ -720,7 +734,7 @@ datasets:
       aa-n2o-emission-abated: {expression: emission:N2O / product:PROD, per: product:PROD, reference: ecofys-2009-de-aa-co2eq}
       aa-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
       aa-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
-      aa-specific-nitric-acid: {expression: feed:HNF * 0.6 / product:PROD, per: product:PROD}
+      aa-specific-nitric-acid: {expression: feed:HNF * 0.6 / product:PROD, per: product:PROD, reference: us2844626-aa-nitric-acid}
   - process: propylene-oxide-1
     dataset: propylene-oxide-chlorohydrin-lime
     conditions: {technology: chlorohydrin with lime, basis: Tier 0 screening}

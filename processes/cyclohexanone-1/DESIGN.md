@@ -240,7 +240,7 @@ life or loss rate; SRC-3 ran five months without replenishment, SRC-2 regenerate
 O-3).
 Linked downstream: caprolactam-1's cyclohexanone feed (feed:CHNF) now links to this entry's
 product:PROD (its lca/mappings.yaml, lca.yaml, process.yaml, README.md and D-012 updated in the
-same change). adipic-acid-1 is not linked (D-001: it buys cyclohexane).
+same change). adipic-acid-1 links its feed:KAF to product:PROD (#600, see D-001's update).
 
 ## Method and dependency table
 
