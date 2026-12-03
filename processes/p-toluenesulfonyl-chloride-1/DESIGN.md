@@ -946,3 +946,12 @@ content and its assay, D-002); the heat of dilution of the 50 wt% caustic (D-009
 vent and liquor in the quench, in operation and at a cooling failure (the screened Q101 release
 counts the ASSUMED 10 %, all of it would be up to 141 m3/h, D-011, D-014); the product specification (assay, o-TsCl, TsOH, acidity, water);
 acid and HCl recovery (D-010); a TEA (`operation.batch: {recipe: true}`).
+
+## Amendment 2026-12-03: btx-1 upgraded to Tier 2 (process-library#633)
+
+btx-1's hand-written Tier 1 dataset (`lca/datasets/btx-reformate-extraction.yaml`) is replaced
+by the dataset of its concept flowsheet. The toluene link in `lca/mappings.yaml` now names
+`processes/btx-1/lca/dataset.yaml`, `product:TOLUENE`: the same product of the same route, kg for kg,
+still a co-product by mass allocation; its stated grade is 99.86 wt% toluene with traces of benzene, xylenes and non-aromatics, taken as pure here as
+before (btx-1 DESIGN.md D-011). This plant's own study does not read the link; `cheme assess
+lca --check` is current.

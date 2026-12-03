@@ -339,3 +339,12 @@ they are (rewriting their datasets is their own change).
 - A stripper on the acidic effluent; heat recovery from the crude and the product to the feeds.
 - A treatment entry for the alkaline wash water (thermal pressure decomposition), to replace the
   generic wastewater proxy (D-011); a NOx waste-gas treatment mapping for the off-gas.
+
+## Amendment 2026-12-03: btx-1 upgraded to Tier 2 (process-library#633)
+
+btx-1's hand-written Tier 1 dataset (`lca/datasets/btx-reformate-extraction.yaml`) is replaced
+by the dataset of its concept flowsheet. The benzene link in `lca/mappings.yaml` now names
+`processes/btx-1/lca/dataset.yaml`, `product:BENZENE`: the same product of the same route, kg for kg,
+still a co-product by mass allocation; its stated grade is 99.89 wt% benzene, inside the LVOC BREF's 99.8 to 99.95 %, taken as pure here as
+before (btx-1 DESIGN.md D-011). This plant's own study does not read the link; `cheme assess
+lca --check` is current.

@@ -77,8 +77,8 @@ decomposition as merchant benzyl chloride is (the stabiliser not modelled, D-011
 
 ## D-003 Feeds (2026-12-02)
 
-- Toluene from btx-1 (reformate extraction), taken as pure toluene: btx-1's dataset gives no
-  impurity. Sulfur compounds and water would inhibit or corrode; a toluene drier is a
+- Toluene from btx-1 (reformate extraction), taken as pure toluene: btx-1's Tier 1 dataset gave no
+  impurity; its Tier 2 dataset (2026-12-03) gives 99.86 wt% with benzene, xylenes and non-aromatics. Sulfur compounds and water would inhibit or corrode; a toluene drier is a
   basic-engineering item.
 - Dry chlorine gas from chlor-alkali-1 (stream S42): 99.19 wt% chlorine, 0.81 wt% oxygen, 400
   kPa(a), 313 K. The oxygen passes through the chlorinators (it inhibits the radical chain, which
@@ -339,3 +339,12 @@ with a curated allocation, the balance-output contract of the library (ADR 0027)
   the allocation (D-009).
 - Photochlorination kinetics or a pilot with calorimetry and lamp power (D-004, D-005, L-3).
 - The basis (wt% or GC area) of SRC-2's chlorination depth.
+
+## Amendment 2026-12-03: btx-1 upgraded to Tier 2 (process-library#633)
+
+btx-1's hand-written Tier 1 dataset (`lca/datasets/btx-reformate-extraction.yaml`) is replaced
+by the dataset of its concept flowsheet. The toluene link in `lca/mappings.yaml` now names
+`processes/btx-1/lca/dataset.yaml`, `product:TOLUENE`: the same product of the same route, kg for kg,
+still a co-product by mass allocation; its stated grade is 99.86 wt% toluene with traces of benzene, xylenes and non-aromatics, taken as pure here as
+before (btx-1 DESIGN.md D-011). This plant's own study does not read the link; `cheme assess
+lca --check` is current.
