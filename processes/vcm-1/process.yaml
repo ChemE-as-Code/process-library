@@ -1,38 +1,104 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of vcm-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here. Upgraded in
+# place from the Tier 1 manifest-only entry (issue #603): the flowsheet's LCI replaces the
+# hand-written Tier 1 dataset, which is removed (DESIGN.md D-012 compares the two).
 schema: cheme-as-code/process/v1
 id: vcm-1
-title: Vinyl chloride monomer by the balanced EDC process (direct chlorination and oxygen-based oxychlorination)
+title: Vinyl chloride monomer by the balanced EDC process, oxygen-based oxychlorination (300 kt/a)
 summary: >-
-  Sourced conceptual inventory per tonne of VCM: ethylene, chlorine, fuel, steam and power from EU
-  LVOC BREF ranges, oxygen and residues from stoichiometry, vent CO2 and combustion CH4 from IPCC
-  2006. No flowsheet; not reviewed.
+  Balanced EDC/VCM unit: high-temperature direct chlorination and oxygen-based fixed-bed
+  oxychlorination of ethylene with the cracker's HCl recycled, EDC purification, thermal EDC
+  cracking in a natural-gas-fired furnace, HCl and VCM columns, vents and residues incinerated
+  with caustic scrubbing. Concept stage, 300 kt/a, balance solved by core, preliminary LCI.
+description: |
+  Ethylene from ethylene-1 is chlorinated with chlor-alkali-1's chlorine in boiling EDC with
+  FeCl3 at 393 K (high-temperature direct chlorination, HTC): 99.4 % of the chlorine to EDC and
+  0.3 % to 1,1,2-trichloroethane. A second ethylene stream is oxychlorinated with the HCl of the
+  cracker and asu-1's oxygen over CuCl2/KCl on alumina in a multitubular fixed bed cooled by
+  boiling water, with the feed, conversion and selectivities of US 6 180 841 B1 Example 3: 2.863
+  mol ethylene per mol HCl and 5.73 mol% oxygen at the inlet, 99.0 % of the HCl converted, 99.12 %
+  of the ethylene to EDC and the rest to CO2, chloroethane, chloral and heavy chlorinated
+  by-products. The effluent is quenched, condensed to 253 K and decanted; the gas is recycled at 80
+  mol% ethylene with a small purge; the acidic water is neutralised and stripped. Light-ends and
+  heavy-ends columns purify the EDC of both reactors with the unconverted EDC from the cracker; 55 %
+  of it is cracked per pass at 773 K and 2.3 MPa(a), 99 % to VCM and HCl. The HCl column returns all
+  the HCl to the oxychlorinator, so the unit buys no HCl and sells no EDC: a balanced unit. The
+  VCM column gives 99.997 wt% VCM. The DC vent, the purge and the light and heavy residues (33
+  kg/t) are burnt at 1373 K and the flue gas's HCl neutralised with caustic soda.
+
+  The material balance is solved by cheme-as-code (core ADRs 0059, 0060, 0070): eight design
+  specifications with three recycles (HCl, recycle gas, unconverted EDC). The oxychlorinator's 17.3
+  MW of MP steam and the direct chlorinator's heat serve every column, so no steam is imported;
+  the furnace absorbs 33.9 MW. Per kg of VCM: 0.467 kg ethylene, 0.600 kg chlorine gas (0.595 kg
+  Cl2), 0.130 kg oxygen, 0.0756 kg natural gas (3.78 MJ), 0.065 kg of 50 wt% caustic, 0.111 kWh
+  electricity, 2.03 kWh to cooling water, 0.264 kg CO2 from the stacks. See DESIGN.md for every
+  assumption.
 families: [chlorinated-organics]
-keywords: [vinyl chloride, VCM, EDC, "1,2-dichloroethane", direct chlorination, oxychlorination, EDC cracking, balanced process, PVC]
-facets: {feedstock_basis: [fossil], product_classes: [chemicals], unit_operations: [reaction, distillation, pyrolysis], region: EU}
+keywords: [vinyl chloride, VCM, EDC, "1,2-dichloroethane", ethylene dichloride, direct chlorination, high-temperature chlorination, HTC, oxychlorination, oxygen-based, fixed bed, copper chloride, recycle gas, EDC cracking, pyrolysis, cracking furnace, HCl column, VCM column, balanced process, chlorine balance, incineration, caustic scrubber, PVC, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression, absorption, stripping, combustion, incineration]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the refluxes, the cracking conversion and the furnace's loss are assumed; the oxychlorination
+# feed, conversion and selectivities from the patent's Example 3 (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 25 steps within tolerance). cheme process propagate
+    solves eight design specifications (300 kt/a of VCM with the DC ethylene following the
+    chlorine at 1.005 mol per mol; the oxychlorination inlet's 2.863 mol ethylene per mol HCl and
+    5.73 mol% oxygen and the recycle gas's 80 mol% ethylene, from US 6 180 841 B1 Example 3; the
+    caustic for the two neutralisers; the air of the furnace and the incinerator) with three tear
+    streams (HCl S10, recycle gas S13, unconverted EDC S43), the conversion steps R101
+    (selectivity on chlorine), R201 and R401 (conversions per reaction, core limit L-1), the
+    combustion and neutralisation steps and nine component separators with ASSUMED splits.
+    Propagate writes the conversion duties of R101, R201 and R401 on the elements basis from the
+    ideal-gas data (chemicals 1.5.2: ATcT and CRC formation enthalpies; the direct chlorination's
+    and oxychlorination's within 1.5 % of the LVOC BREF's, the cracking's +60 against the BREF's
+    +71 kJ/mol, DESIGN.md D-005); scripts/balance.py gives every other duty and power, the
+    furnace's fuel from its energy balance and the mixers' temperatures on an ideal-gas and
+    constant-liquid-heat-capacity basis (thermo 0.6.1), the column duties on ASSUMED refluxes.
+    The HCl balance closes (all the cracker's HCl to oxychlorination, 1 % of it neutralised) and
+    the chlorine use, 0.595 kg Cl2/kg, is within 0.9 % of the BREF's 0.59. Preliminary
+    gate-to-gate LCI; in the Atlas build ethylene, chlorine, oxygen and caustic are linked to
+    ethylene-1, chlor-alkali-1 and asu-1, natural gas, electricity, cooling water and the
+    effluent through the shared entries; the oxychlorination catalyst and its disposal are the
+    gaps. cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the
+    lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.
 chemistry:
   inputs:
-    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ethylene", note: "linked to ethylene-1 (lca/mappings.yaml)"}
-    - {chemical: chlorine, role: feedstock, inventory_key: "feed:chlorine", note: "linked to chlor-alkali-1 (lca/mappings.yaml); EDC/VCM units are usually integrated with chlorine production"}
-    - {chemical: oxygen, role: feedstock, inventory_key: "feed:oxygen", note: "oxygen-based oxychlorination; linked to asu-1 GOX (lca/mappings.yaml)"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "natural gas to the EDC cracker furnaces, taken as pure methane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "combustion air of the furnaces and the vent treatment, free; its O2 is feed:O2"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "ASSUMED: the effluent less the water formed by oxychlorination"}
+    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETH", note: "Polymer-grade ethylene (ethylene-1) to both reactors, 0.467 kg/kg (stoichiometry 0.449); 51 % to direct chlorination"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Dry chlorine gas (chlor-alkali-1, 0.81 wt% O2), 0.600 kg/kg of gas, 0.595 kg Cl2 (stoichiometry 0.567); the rest leaves as NaCl from the neutralised HCl"}
+    - {chemical: oxygen, role: feedstock, inventory_key: "feed:OXY", note: "GOX (asu-1) to oxychlorination, 0.131 kg/kg"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.065 kg/kg: neutralises the oxychlorination water's and the incinerator's HCl"}
+    - {chemical: methane, role: utility, inventory_key: "feed:NG", note: "Natural gas taken as methane, 0.0756 kg/kg: the cracking furnace (3.58 MJ/kg) and the incinerator's support fuel"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the furnace and the incinerator, free"}
   outputs:
-    - {chemical: vinyl-chloride, role: main-product, inventory_key: "product:vinyl-chloride"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater"}
+    - {chemical: vinyl-chloride, role: main-product, inventory_key: "product:VCMP", note: "Vinyl chloride monomer, modelled 99.997 wt% (15 ppm chloroprene, 13 ppm EDC, 6 ppm HCl), liquid at 600 kPa(a) to storage"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.264 kg/kg from the two stacks: the furnace 0.197, the incinerator (vents, residues, support fuel) 0.067"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Pretreated effluent to biological treatment, 0.212 kg/kg with 0.045 kg NaCl and 0.8 g chloral"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "counted as heat delivered, gross of heat recovery"}
-basis: {capacity: "per tonne of vinyl chloride monomer (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.111 kWh/kg: recycle-gas compressor, refrigeration of the oxychlorination condensers and the HCl column, pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.03 kWh/kg removed: the cracked-gas quench, the condensers, the coolers, the incinerator's quench; no steam is imported (the reaction heats serve the columns)"}
+basis:
+  capacity: "300 kt/a vinyl chloride monomer (37.5 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with ethylene, chlorine, oxygen and caustic supply by pipeline (not chosen)
 publication: {status: public, license: CC-BY-4.0}
 references:
-  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), chapter 11", doi: 10.2760/77304}
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), chapter 11 (process steps and conditions, consumptions, emissions, residues)", doi: 10.2760/77304}
+  - {title: "EVC Technology AG (priority 1994) US 6 180 841 B1: Single stage fixed bed oxychlorination of ethylene (oxygen-based with ethylene recycle; Example 3: feed, conversions and selectivities)", url: "https://patents.google.com/patent/US6180841B1/en"}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, chapter 3 Chemical Industry Emissions, section 3.9 (Tables 3.17 to 3.19)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf"}
   - {title: "Commission Implementing Regulation (EU) 2021/447 of 12 March 2021, Annex (EU ETS product benchmark for VCM), with the definition in Annex I of Delegated Regulation (EU) 2019/331", url: "https://eur-lex.europa.eu/eli/reg_impl/2021/447/oj"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: vinyl chloride and ethylene dichloride (explosive limits, carcinogen designation, exposure limits)", url: "https://www.cdc.gov/niosh/npg/npgd0658.html"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC), heat capacities, heats of vaporization, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/vcm-1, access: public}

@@ -1,0 +1,66 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Vinyl chloride monomer by the balanced EDC process, issue ChemE-as-Code/process-library#603.
+# Values marked ASSUMED are engineering choices of this concept study, not owner, licensor or
+# vendor data; every decision is in DESIGN.md. The capacity is a per-unit-product normalisation
+# for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: vinyl chloride monomer from the VCM column's overhead, liquid at 600 kPa(a) to storage
+  product_t_per_d: 900                  # ASSUMED (D-002): 37.5 t/h
+  product_kg_per_h: 37500               # 300 kt/a in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Ethylene (pipeline, polymer grade)
+    terminal: ETH
+    source_of_values: "library process ethylene-1 (product ETHYLENE: C2H4 >= 99.95 mol%, ethane the impurity), D-003"
+    composition_mol_percent: {C2H4: 99.95, C2H6: 0.05}
+    conditions: {pressure_kPa_a: 2000, temperature_K: 298.15}   # ASSUMED pipeline delivery, let down to each section
+  - name: Chlorine (dry gas)
+    terminal: CL2
+    source_of_values: "library process chlor-alkali-1 (product CL2, stream S42: 99.19 wt% Cl2, 0.81 wt% O2, 400 kPa(a), 313 K), D-003"
+    composition_wt_percent: {Cl2: 99.19, O2: 0.81}
+    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}
+  - name: Oxygen (pipeline GOX)
+    terminal: OXY
+    source_of_values: "library process asu-1 (product GOXP: 99.71 mol% O2 at 31 bar(a)), the rest counted as argon, D-003"
+    composition_mol_percent: {O2: 99.71, Ar: 0.29}
+    conditions: {pressure_kPa_a: 800, temperature_K: 298.15}    # ASSUMED, let down from the pipeline
+  - name: Natural gas (fuel)
+    terminal: NG
+    source_of_values: "the site's pipeline natural gas, taken as methane (ASSUMED, D-008)"
+    composition_mol_percent: {CH4: 100}
+  - name: Caustic soda 50 wt%
+    terminal: NAOH
+    source_of_values: "library process chlor-alkali-1 (product NAOH, 50 wt%), D-003, D-010"
+    composition_wt_percent: {NaOH: 50, water: 50}
+products:
+  - name: Vinyl chloride monomer
+    terminal: VCMP
+    purity: "VCM 99.998 wt% (calculated from the ASSUMED column splits, D-007); its HCl traces (about 6 ppm) neutralised before storage, not modelled"
+  - name: Cracking furnace flue gas
+    terminal: STK1
+    use: "to atmosphere (LVOC BREF 11.2.2.4: the flue gases are released directly), D-008"
+  - name: Incinerator flue gas
+    terminal: STK2
+    use: "to atmosphere after the caustic scrubber, D-010"
+  - name: Pretreated effluent
+    terminal: WW
+    use: "the stripped oxychlorination water with its salt, the light-ends column's water and the scrubber brine, to the site's biological treatment (LVOC BREF 11.2.2.7), D-010"
+utilities:
+  - {name: MP steam raised in the oxychlorination reactor R-201, pressure_kPa_a: 1800, use: "feed preheater E-201, light-ends column C-301, wastewater stripper C-202, HCl column C-401, VCM column C-402, the rest to the heavy-ends column C-302 (internal, D-008)", note: "ASSUMED level, saturation below the 483 K jacket of US 6 180 841 B1 Example 3"}
+  - {name: Heat of the direct chlorination reactor R-101, use: "the heavy-ends column C-302's reboiler (HTC, LVOC BREF 11.2.2.1), the rest to its condenser on cooling water (D-008)"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: Refrigeration, use: "oxychlorination condensers to 253 K and the HCl column's condenser at about 241 K, electric compression at an ASSUMED COP of 2.0 and 1.8 (D-008)"}
+  - {name: Electric power, use: "recycle-gas compressor, refrigeration, pumps (D-008)"}
+site:
+  location: ASSUMED generic site with ethylene, chlorine, oxygen and caustic supply by pipeline, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Direct chlorination: HTC at 393 K and 250 kPa(a), 1.005 mol ethylene per mol chlorine, all chlorine converted, 0.3 % to 1,1,2-trichloroethane (ASSUMED inside the LVOC BREF's 'less than 1 %'), D-004."
+  - "Oxychlorination: the feed, conversion and selectivities of US 6 180 841 B1 Example 3 (2.863 mol ethylene per mol HCl, 5.73 mol% O2 at the inlet, 99.0 % HCl conversion, 99.12 % EDC selectivity on ethylene), the recycle gas held at 80 mol% ethylene by the purge, D-004, D-006."
+  - "EDC cracking: 55 % per pass at 773 K and 2.3-2.8 MPa, 99 % to VCM (ASSUMED inside the BREF's 50-65 % and 95-99 %), the by-products as chloroprene, D-005."
+  - "Every separator split is ASSUMED (D-006, D-007); the column duties rest on ASSUMED reflux ratios and boil-ups; the furnace on an ASSUMED 2 % casing loss and 453 K stack, D-008."
+  - "The vents and the light and heavy residues are incinerated at 1373 K and the HCl neutralised with caustic (ASSUMED; many plants recover it as HCl, D-010)."
+  - "No property package covers these mixtures: the duties other than R-101's, R-201's and R-401's conversion duties come from scripts/balance.py on an ideal-gas and constant-liquid-heat-capacity basis, ASSUMED (D-008, L-2)."

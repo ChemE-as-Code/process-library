@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 118 engineering projects (a `plant.yaml` with a process
-flowsheet), 26 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
+The table lists 150 public process folders: 119 engineering projects (a `plant.yaml` with a process
+flowsheet), 25 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
@@ -181,7 +181,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`utility-instrument-air`](processes/utility-instrument-air/) | Instrument air, dried, 8 bar(a) (library utility) | concept (Tier 1 form, design parameters ASSUMED; not reviewed) | no (manifest and LCI dataset only) |
 | [`utility-steam-ng-boiler`](processes/utility-steam-ng-boiler/) | Steam, saturated 11 bar(a), natural-gas boiler (library utility) | concept (Tier 1 form, design parameters ASSUMED, combustion emissions from EPA AP-42; not reviewed) | no (manifest and LCI dataset only) |
 | [`utility-wwtp`](processes/utility-wwtp/) | Wastewater treatment, activated sludge (library utility) | concept (Tier 1 form, design parameters ASSUMED; not reviewed) | no (manifest and LCI dataset only) |
-| [`vcm-1`](processes/vcm-1/) | Vinyl chloride monomer by the balanced EDC process, oxygen-based oxychlorination (LVOC BREF ranges, IPCC factors) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
+| [`vcm-1`](processes/vcm-1/) | Vinyl chloride monomer by the balanced EDC process: HTC direct chlorination, oxygen-based fixed-bed oxychlorination with HCl recycle, EDC purification, thermal cracking, HCl and VCM columns, vent and residue incineration (300 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`vinyl-acetate-1`](processes/vinyl-acetate-1/) | Vinyl acetate monomer by gas-phase acetoxylation of ethylene over Pd/Au, acetic acid cycle-gas scrubbing, CO2 removal, recycle gas and azeotropic and dewatering columns (200 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`waste-incineration-1`](processes/waste-incineration-1/) | Waste incineration with energy recovery (mixed MSW, moving grate, heat-oriented CHP; WI BREF ranges) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
 | [`wwtp-a2o`](processes/wwtp-a2o/) | A2/O wastewater waterline with direct QSDsan simulation (ASM2d, software example) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, QSDsan simulation, no LCI dataset) |
