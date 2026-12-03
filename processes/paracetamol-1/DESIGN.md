@@ -298,17 +298,15 @@ No criticality class without a TD24 of the decomposition (calorimetry). Findings
 `lca/lca.yaml`, written by `cheme assess lca --write`: every exchange per kg of dried product
 from the flowsheet's year averages, the activated carbon, sodium hydrosulfite and sodium sulfite
 as per-batch consumables with their disposal (D-008). Linked in the Atlas build
-(`scripts/build_lci.py`): the acetic anhydride to acetic-anhydride-1 and the LP steam as heat
-(`lca/mappings.yaml`); the process and wash water, the electricity, the cooling water, the
+(`scripts/build_lci.py`): the 4-aminophenol to 4-aminophenol-1 (whose nitrobenzene comes from
+nitrobenzene-1; both added after this entry, process-library#578), the acetic anhydride to
+acetic-anhydride-1 and the LP steam as heat (`lca/mappings.yaml`); the process and wash water, the electricity, the cooling water, the
 wastewater (the shared per-kg proxy) and the sodium sulfite through the shared
-`lci/mappings.yaml`. Gaps, as the build reports them: the 4-aminophenol (no library producer of
-it or of nitrobenzene), the chilled water, the carbon and its incineration, the hydrosulfite,
+`lci/mappings.yaml`. Gaps, as the build reports them: the chilled water, the carbon and its incineration, the hydrosulfite,
 and the two salts' disposal. This study's own `cheme assess lca` has no background at all
-(`lca/gaps.csv`). The aminophenol's recorded proxy (not linked): the hydrogenation of nitrobenzene in
-sulfuric acid (SRC-2), C6H5NO2 + 2 H2 -> C6H7NO + H2O, 1.128 kg nitrobenzene and 0.0369 kg hydrogen
-per kg of aminophenol at the stoichiometry (registry molar masses), without the acid, its
-neutralisation, the purification and the yield; a shared estimate proxy (library ADR 0039) needs a
-nitrobenzene producer in the library first. No impact results.
+(`lca/gaps.csv`). The stoichiometric proxy recorded here before (the hydrogenation of
+nitrobenzene in sulfuric acid, SRC-2: 1.128 kg nitrobenzene and 0.0369 kg hydrogen per kg of
+aminophenol) is superseded by the link to the library producer. No impact results.
 
 ## D-013 Dedicated train (2026-11-19)
 

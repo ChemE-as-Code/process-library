@@ -250,6 +250,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 139 | `methylchlorosilanes` | Methylchlorosilanes (direct process; dimethyldichlorosilane) | chlorinated-organics | 1-10 (wikipedia-direct-process) | n/a | - | tert-butyldimethylsilyl-chloride | 2 | methylchlorosilanes-1 (T2) |
 | 140 | `hexamethylenediamine` | Hexamethylenediamine (adiponitrile hydrogenation) | nitrogen-organics | n/a, to be sourced | n/a | - | polyamide-66 | 2 | hexamethylenediamine-1 (T2) |
 | 141 | `cyclohexanone` | Cyclohexanone (phenol hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | caprolactam | 2 | cyclohexanone-1 (T2) |
+| 142 | `nitrobenzene` | Nitrobenzene (mixed-acid nitration of benzene) | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, 4-aminophenol | 2 | nitrobenzene-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
