@@ -1,0 +1,32 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the conditions and duties the balance and the sources give. Design pressures, temperatures,
+# stage counts and materials are not set yet (basic engineering); carbon steel is the usual
+# choice for C4 hydrocarbons in aqueous NMP, to be confirmed. All values ASSUMED unless a source
+# is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: E-101, type: HeatExchanger, service: "Crude C4 vaporiser, heated by the lean solvent (E-106 is its hot side)",
+     notes: "33.1 t/h of crude C4 from 303 K to vapour at its dew point (318.3 K at 500 kPa(a)), 3.62 MW (QX3); the lean solvent from 349.2 to 330.6 K. US 6 337 429 B1 vaporises its C4 feed in an exchanger on the lean solvent's path (D-004, D-008)."}
+  - {tag: C-101, type: Column, service: "Main washer with the rectifier's upper part: raffinate-1 overhead, the butadiene and acetylenes into the solvent",
+     notes: "Top 450 kPa(a) (US 6 337 429 B1: 4.5 bar and 41.5 degC on plate 1 of its first extraction column), lean solvent (82.5 % of 330.8 t/h at 311 K) at the top, the C4 vapour at the feed stage; raffinate-1 condensed at 312.1 K on cooling water at reflux 0.25 (ASSUMED), 2.40 MW (Q1). A component split (D-004, L-1); stages not counted."}
+  - {tag: C-102, type: Column, service: "Rectifier with the after-washer: crude butadiene overhead, loaded solvent to the degasser; reboiler heated by the lean solvent (E-104)",
+     notes: "Top 500 kPa(a), bottom 580 kPa(a); the after-washer takes 17.5 % of the lean solvent (the share of US 6 337 429 B1's acetylene washing zone, D-005) to hold the C4 acetylenes back; the degasser gas enters its bottom from K-101; reboiler 11.85 MW from the lean solvent, the rich solvent from 349 to 393 K (US 9 744 475 B2's conventional design, QX1); crude butadiene (13.2 t/h, 97.6 wt%) condensed at 317.5 K, 1.67 MW (Q2)."}
+  - {tag: C-103, type: Column, service: "Degasser: lean solvent at the bottom, butadiene gas overhead to K-101, C4 acetylenes side draw",
+     notes: "170 kPa(a), top about 378 K, bottom 423 K (0.7 kg/cm2 gauge, about 105 and 150 degC in US 9 744 475 B2's conventional design, D-005); feed heater on LP steam 1.44 MW (Q3), reboiler on MP steam 11.33 MW (Q4), top cooler on cooling water 3.97 MW (Q5) condensing the water boiled up and returning it. Vinylacetylene kept below 20 mol% (US 9 744 475 B2, D-009)."}
+  - {tag: K-101, type: Compressor, service: "Recycle-gas compressor: degasser gas back to the rectifier",
+     notes: "33.2 t/h of butadiene gas from 160 to 580 kPa(a) (ratio 3.42), 0.85 MW at the specific power of US 9 744 475 B2's conventional screw or centrifugal compressor (799.2 kW on 31 256 kg/h, P1); discharge about 367 K (ideal gas, efficiency 0.76). Hot butadiene gas: dimer formation and popcorn polymer are the compressor's fouling risk (D-009)."}
+  - {tag: C-104, type: Column, service: "Acetylene water wash with partial condenser: C4 acetylenes side draw washed of NMP",
+     notes: "160 kPa(a), 313 K on cooling water (0.06 MW, Q6); the washed gas holds about 160 ppm(wt) NMP (as US 6 337 429 B1's comparable wash); the wash water (1.08 kg per t of butadiene, the plant's water make-up) returns with the NMP to the solvent (US 7 226 527 B2 describes this small scrub, D-006)."}
+  - {tag: E-104, type: HeatExchanger, service: "Lean solvent, hot side of C-102's rectifier reboiler",
+     notes: "330.8 t/h of lean solvent from 423.2 to 367.0 K, 11.85 MW (QX1)."}
+  - {tag: E-105, type: HeatExchanger, service: "Lean solvent, hot side of C-202's reboiler",
+     notes: "From 367.0 to 349.2 K, 3.55 MW (QX2); C-202's bottoms boil at 327.7 K, so the cold end has 21 K of approach (D-008)."}
+  - {tag: E-106, type: HeatExchanger, service: "Lean solvent, hot side of the crude C4 vaporiser E-101",
+     notes: "From 349.2 to 330.6 K, 3.62 MW (QX3)."}
+  - {tag: E-107, type: HeatExchanger, service: "Lean solvent trim cooler (cooling water)",
+     notes: "From 330.6 to 311.15 K (38 degC, the solvent temperature of US 6 337 429 B1), 3.67 MW (Q7)."}
+  - {tag: C-201, type: Column, service: "Propyne column: propyne, water and some butadiene overhead to the fuel system",
+     notes: "700 kPa(a) (US 6 337 429 B1's column 160: 7 bar, 46.6 degC on plate 1, 46 theoretical plates), top dew point 322.0 K, bottom 332.6 K; reflux 1 kg per kg of feed (13.2 t/h, the example's back-flow on about 6 t/h of crude, D-007); LP steam reboiler 1.61 MW (Q8), partial condenser 1.40 MW (Q9). Propyne overhead held at about 41 mol%, below the 50 vol% the example keeps for safety (D-009)."}
+  - {tag: C-202, type: Column, service: "Butadiene column: pure butadiene overhead, cis-2-butene, 1,2-butadiene and 2-butyne at the bottom",
+     notes: "420 kPa(a) (US 6 337 429 B1's column 170: 4.2 bar, 39.3 degC on plate 1, 45 theoretical plates), top 311.8 K, bottom 327.7 K; reflux 1.9 (the example's back-flow on its product, D-007); condenser 3.72 MW (Q10), reboiler 3.55 MW from the lean solvent (QX2). Bottoms 25 wt% butadiene, as the example presets."}

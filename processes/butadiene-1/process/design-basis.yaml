@@ -1,0 +1,61 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# 1,3-Butadiene by extractive distillation of a steam cracker's crude C4 cut with aqueous NMP,
+# issue ChemE-as-Code/process-library#615. The arrangement follows BASF's NMP process as its
+# patents describe it (DESIGN.md SRC-2 to SRC-4), the solvent loop's heat and the compressor the
+# conventional design of US 9 744 475 B2 (SRC-5); values marked ASSUMED are engineering choices
+# of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: 1,3-butadiene from the top of the butadiene column C-202, with TBC, to pressure storage
+  product_t_per_d: 300                  # 12.5 t/h
+  product_kg_per_h: 12500               # 99.89 wt% 1,3-butadiene; 100 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Crude C4 cut of a naphtha steam cracker
+    terminal: CC4
+    source_of_values: "US EPA (1996) EPA-454/R-96-008, Table 4-3: a typical C4 co-product of naphtha cracking (D-003); flow solved for 100 kt/a of butadiene"
+    composition_wt_percent: {1,3-butadiene: 39.30, isobutene: 29.0, 1-butene: 9.6, trans-2-butene: 7.5, cis-2-butene: 4.7, n-butane: 6.8, isobutane: 1.6, propadiene: 0.53, propyne: 0.65, vinylacetylene: 0.11, 1,2-butadiene: 0.08, ethylacetylene: 0.05, 2-butyne: 0.08}
+    conditions: {pressure_kPa_a: 700, temperature_K: 303.15}   # ASSUMED liquid from pressure storage
+  - name: NMP make-up
+    terminal: NMPM
+    source_of_values: "solved so that the lean solvent stays at 10 kg per kg of crude C4 (D-005): the NMP leaving with the products; regeneration losses not counted"
+    composition_wt_percent: {N-methyl-2-pyrrolidone: 100}
+  - name: Demineralised water to the acetylene wash
+    terminal: DMW
+    source_of_values: "solved so that the lean solvent holds 8.3 wt% water (US 6 337 429 B1, US 7 226 527 B2; D-005, D-006)"
+    composition_wt_percent: {water: 100}
+  - name: 4-tert-Butylcatechol (TBC)
+    terminal: TBCF
+    source_of_values: "100 mg per kg of product, ASSUMED inside the 50 to 250 mg/kg of ASTM D1157-23 (D-007)"
+    composition_wt_percent: {4-tert-butylcatechol: 100}
+products:
+  - name: 1,3-Butadiene
+    terminal: BDP
+    purity: "99.89 wt% 1,3-butadiene (0.08 wt% cis-2-butene, 21 ppm 1,2-butadiene, 9 ppm propyne, 3 ppm C4 acetylenes) with 100 mg/kg TBC; meets the 99.6 wt% minimum of US 6 337 429 B1's specification (D-007)"
+  - name: Raffinate-1
+    terminal: RAF1
+    use: "the butenes (48.5 wt% isobutene) and butanes of the crude C4 with 0.30 wt% butadiene, about 340 ppm(wt) water and 2.5 ppm(wt) NMP, to the C4 consumers (mtbe-1, tert-butanol-1); a co-product (D-004, D-011)"
+  - name: C4 acetylenes to the fuel system
+    terminal: C4AC
+    use: "the water-washed C4 acetylenes with butadiene, diluted with raffinate-1 to 20 mol% vinylacetylene; burnt in the site's fuel system (D-006, D-011)"
+  - name: Propyne column overhead to the fuel system
+    terminal: C3L
+    use: "propyne (35 wt%) with butadiene (64 wt%) and the crude's water, about 41 mol% propyne (D-007, D-009)"
+  - name: Butadiene column bottoms to the fuel system
+    terminal: HVY
+    use: "2-butyne, 1,2-butadiene, cis-2-butene and 25 wt% butadiene (D-007)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 500, saturation_K: 425.0, use: "degasser feed heater, propyne column reboiler", note: ASSUMED level}
+  - {name: MP steam, pressure_kPa_a: 1100, saturation_K: 457.2, use: "degasser reboiler (bottoms 423 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); condensers, the degasser's top cooler, the acetylene wash, the solvent trim cooler"}
+  - {name: Electric power, use: "recycle-gas compressor K-101 and the pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site beside a naphtha steam cracker that supplies the crude C4 and takes the residues into its fuel system, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "BASF's NMP arrangement: main washer and rectifier, after-washer, degasser with a C4 acetylenes side draw and a recycle-gas compressor, propyne column and butadiene column (US 7 226 527 B2's prior-art description, US 6 337 429 B1's example; D-001). The extractive columns are component splits with ASSUMED shares (D-004 to D-006, L-1)."
+  - "The solvent is NMP with 8.3 wt% water at 10 kg per kg of crude C4, ASSUMED inside BASF's 5:1 to 20:1 (D-005)."
+  - "The degasser's steam and the compressor are scaled per kg of solvent and of recycle gas from US 9 744 475 B2's conventional design; the other duties come from scripts/balance.py's energy balances with ASSUMED refluxes (D-008, L-2)."
+  - "The three C3/C4 residues go to the site's fuel system, ASSUMED: flaring and return to the cracker are the alternatives the sources name (D-006, D-011)."
