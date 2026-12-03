@@ -3,8 +3,8 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, links an
 # Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
-# Linked here (DESIGN.md D-003, D-011): the CO2 to carbon-capture-1's dense-phase product (the
-# high-purity dataset on main; PR #642 keeps it at the same path beside its MEA dataset), the
+# Linked here (DESIGN.md D-003, D-011): the CO2 to carbon-capture-1's dense-phase product (its
+# high-purity vent dataset; its MEA dataset of the same grade is the alternative), the
 # demineralised water to demineralised-water-1, the electricity to the library default, the
 # reaction water to the shared wastewater entry by mass. Both hydrogen feeds stay reported gaps on
 # purpose: no library process makes electrolytic hydrogen, and the shared `hydrogen` entry and
@@ -23,7 +23,7 @@ exchanges:
     source: >-
       Electrolytic hydrogen to the hydrocracker, the same supply as feed:H2 (D-003, D-006): a gap
       for the same reason.
-  "feed:CO2": {dataset: {path: processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml, product: "product:CO2"}, source: "the Atlas producer carbon-capture-1, dense-phase CO2 99.95 mol% at 15.3 MPa (grade carbon-dioxide/dense-153bara-99.95), let down to 2.9 MPa(a) in E-100 with FT steam (D-003); kg for kg, its 500 ppm water counted with the CO2. Its MEA post-combustion dataset (PR #642, same grade) would be the alternative once merged: the CO2 supplier is the consumer's choice"}
+  "feed:CO2": {dataset: {path: processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml, product: "product:CO2"}, source: "the Atlas producer carbon-capture-1, dense-phase CO2 99.95 mol% at 15.3 MPa (grade carbon-dioxide/dense-153bara-99.95), let down to 2.9 MPa(a) in E-100 with FT steam (D-003); kg for kg, its 500 ppm water counted with the CO2. Its MEA post-combustion dataset (same grade, lca/dataset.yaml of that folder) is the alternative: the CO2 supplier is the consumer's choice"}
   "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, for the reformer's process steam (D-004)"}
   "feed:POWER": {use: electricity, source: "the library default (medium voltage, the site country's grid): the recycle and hydrogen compressors, the pumps and the air fan (W1 to W5, D-009)"}
   "product:WW": {use: wastewater, source: "reaction water (reformer knock-out and FT water) to treatment by mass, as the shared unit proxy converts it (1 m3 = 1000 kg), D-004, D-005; its oxygenates not counted (emission exclusion ft-water-oxygenates)"}

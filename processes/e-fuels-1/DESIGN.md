@@ -41,8 +41,8 @@ Environ. Sci.), not reachable.
 - **Petroleum pseudo-components**: core has none (core#44); the ASF product is carried as one real
   n-alkane per cut (D-005, L-2).
 - **Library producers**: hydrogen-1 (SMR with PSA) and chlor-alkali-1 (by-product) make hydrogen;
-  none makes it by water electrolysis. carbon-capture-1 makes dense-phase CO2 (15.3 MPa); on main
-  its high-purity dataset, in open PR #642 also an MEA dataset of the same grade.
+  none makes it by water electrolysis. carbon-capture-1 makes dense-phase CO2 (15.3 MPa) in two
+  datasets of the same grade: its MEA post-combustion plant and the high-purity vent dataset.
   demineralised-water-1 makes demineralised water. No library entry consumes kerosene, diesel or
   naphtha from this route (`processes/*/lca/mappings.yaml` searched).
 
@@ -97,11 +97,10 @@ Decision:
   SRC-7 gives as "slightly above 2.1" for cobalt).
 
 Reason: pipeline CO2 needs no CO2 compressor (SRC-1 compresses from 0.1 MPa); letting it down to
-the loop pressure costs only heat, which the FT steam supplies. PR #642 (open) turns
-carbon-capture-1 into an MEA post-combustion plant with the same product grade and keeps the
-high-purity dataset at its path, so this link holds whether #642 merges or not; which of the two
-supplies an e-fuel plant is the consumer's choice, and the vent dataset is the one that exists on
-main. The Tier 1 entry kept the CO2 a gap because it took gas at 0.1 MPa; this design takes the
+the loop pressure costs only heat, which the FT steam supplies. carbon-capture-1 delivers the same
+grade from its MEA post-combustion plant and from the high-purity vent dataset; the vent dataset
+is linked, as e-methane-1 and salicylic-acid-1 do, and switching to the MEA dataset is a
+consumer's choice (it carries about 3.6 GJ/t more steam). The Tier 1 entry kept the CO2 a gap because it took gas at 0.1 MPa; this design takes the
 pipeline product instead.
 
 Rejected:
@@ -346,6 +345,15 @@ decision, D-013); system expansion with credits (substitution variant only).
   fuel gas (30 mol% CO2) needs burner management with flame monitoring.
 - **Dense CO2.** The 15.3 MPa supply and the let-down: a cold, heavier-than-air release that
   displaces oxygen; relief on the low-pressure side for a failed-open let-down valve.
+- **Wax handling.** FT wax (the C21+ lump) solidifies below roughly 320-370 K: the wax withdrawal,
+  the filters, P-301, P-302, the hydrocracker feed and the fractionator bottoms need trace heating
+  and insulation, and a heating failure or a cold start plugs lines and filters (blocked outlets,
+  overpressure on restart). Draining and flushing with a light oil before shutdown, and keeping the
+  slurry suspended (catalyst settling) are procedures for basic engineering.
+- **High-temperature hydrogen attack.** Hydrogen at 550 K and 5.0-5.3 MPa in the hydrocracker,
+  and the hydrogen-rich reformer feed and effluent at up to 1173 K and 2.7-2.9 MPa, are in the
+  range where carbon steels suffer high-temperature hydrogen attack: materials by API RP 941
+  (Nelson curves) in basic engineering, not carbon steel by default.
 - **Products.** Naphtha (flash point below ambient) and kerosene are flammable liquids; storage
   under the usual hydrocarbon rules.
 
