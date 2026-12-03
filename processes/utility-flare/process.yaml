@@ -1,27 +1,61 @@
 # Process Atlas manifest of a library utility (process-library#45). Schema:
-# schemas/process.schema.json. A manifest-only process: its LCI dataset is lca/datasets/*.yaml,
-# written from parameters with sources or ASSUMED (see README.md). Tier 1 form, so
-# maturity stays at concept (core's cheme.lci-tier-maturity).
+# schemas/process.schema.json. An engineering project at the concept stage: process/flowsheet.yaml
+# (solved by cheme process propagate) and its Atlas LCI dataset
+# lca/datasets/flare-methane-per-kg.yaml, written from the flowsheet by scripts/write_dataset.py
+# (DESIGN.md L-1: a treatment service's reference flow is a feed, which core's study LCI cannot
+# take as its functional unit). The product key, unit and basis are the Tier 1 dataset's
+# (product:flare-gas, kg, per kg of gas flared).
 schema: cheme-as-code/process/v1
 id: utility-flare
 title: "Flaring of methane-rich waste gas"
 summary: >-
-  Utility dataset: combustion of waste gas (taken as methane) in an elevated flare, per kg flared: CO2 and water of the burnt fraction and the unburnt methane at an ASSUMED combustion efficiency.
+  Utility: a non-assisted elevated flare for methane-rich waste gas (taken as methane) at a
+  routine flow of 500 kg/h, per kg flared: purge and pilot natural gas (0.96 %), CO2 and water of
+  the burnt gas, 2 % unburnt methane (98 % destruction), CO and NOx at the EPA AP-42 section 13.5
+  factors; no soot (non-smoking). Concept stage.
+description: |
+  Waste gas from the site's flare header, swept by natural-gas purge, passes a knock-out drum and
+  liquid seal to a 12 in non-assisted tip with two pilots, sized for 2000 kg/h at below 80 % of
+  60 ft/s (EPA Air Pollution Control Cost Manual). Methane burns without smoke, so no steam or air
+  assist. The tip is a conversion step whose conversions reproduce AP-42's 98 % destruction
+  efficiency and its CO and NOx factors; its heat release is the heat of reaction at 25 degC.
+  Purge (0.04 ft/s over the tip) and pilot gas (70 scf/h per pilot) are the Cost Manual's design
+  rules. Methane-rich gas only: another gas needs its own composition. See DESIGN.md.
 families: [waste-treatment]
-keywords: [utility, flare, waste gas, combustion, methane]
-facets: {unit_operations: [combustion], region: generic}
+keywords: [utility, flare, waste gas, combustion, methane, pilot gas, purge gas, AP-42]
+facets:
+  feedstock_basis: [fossil]
+  unit_operations: [combustion]
+  region: generic
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept flowsheet with closed mass and element balances (cheme validate, cheme process
+    propagate --check). The purge, pilot gas, tip size and conversions come from
+    scripts/balance.py on EPA AP-42 13.5 and the EPA Cost Manual; the Atlas dataset is the
+    flowsheet per kg (scripts/write_dataset.py --check). Not reviewed.
 chemistry:
   inputs:
-    - {chemical: flare-gas, role: feedstock, note: "the consumer's waste gas, free (feed:gas)"}
-    - {chemical: air, role: feedstock, note: "combustion air, free"}
+    - {chemical: flare-gas, role: feedstock, note: "the consumer's waste gas, free (feed:gas), taken as methane"}
+    - {chemical: methane, role: utility, note: "feed:natural-gas: purge and pilot natural gas taken as methane, 0.0096 kg per kg flared, linked by mass to the shared natural-gas entry (no inventory_key, as utility-steam-ng-boiler)"}
+    - {chemical: air, role: feedstock, note: "entrained air, free (feed:O2, feed:N2)"}
   outputs:
-    - {chemical: flare-gas, role: main-product, inventory_key: "product:flare-gas", note: "the flaring service, per kg"}
+    - {chemical: flare-gas, role: main-product, inventory_key: "product:flare-gas", note: "the flaring service, per kg, as the Tier 1 dataset"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
-    - {chemical: methane, role: emission, inventory_key: "emission:CH4"}
-basis: {capacity: "per unit of the utility delivered (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "unburnt, 2 % of the methane fed"}
+    - {chemical: carbon-monoxide, role: emission, inventory_key: "emission:CO", note: "AP-42 Table 13.5-2"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O"}
+basis:
+  capacity: "500 kg/h of methane-rich waste gas at the routine flow (tip sized for 2000 kg/h); the LCI is per kg"
+  operating_hours_per_year: 8760
+  location: generic (not chosen)
 references:
+  - {title: "US EPA (2018) AP-42, Compilation of Air Emissions Factors, 5th ed., Vol. I, section 13.5 Industrial Flares (February 2018)", url: "https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf"}
+  - {title: "US EPA (2019) EPA Air Pollution Control Cost Manual, Section 3.2 VOC Destruction Controls, Chapter 1 Flares, 7th ed. (August 2019)", url: "https://www.epa.gov/sites/default/files/2019-08/documents/flarescostmanualchapter7thedition_august2019vff.pdf"}
+  - {title: "Cox, J. D., Wagman, D. D. and Medvedev, V. A. (1989) CODATA Key Values for Thermodynamics, Hemisphere", url: "https://www.codata.info/resources/databases/key1.html"}
   - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
+maintainers:
+  - {name: Artur Schweidtmann}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-flare, access: public}
+publication: {status: public, license: CC-BY-4.0}

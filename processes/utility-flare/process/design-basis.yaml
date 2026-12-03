@@ -1,0 +1,38 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# A library utility: the Atlas's flaring service for methane-rich waste gas, per kg of gas flared.
+# Values marked ASSUMED are engineering choices of this concept study, not client or vendor data;
+# every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: methane-rich waste gas flared at the routine flow, the reference flow of the LCI dataset (1 kg of gas flared)
+  waste_gas_routine_kg_per_h: 500          # ASSUMED (D-002): inside AP-42's 450-900 kg/h of normal process blowdowns
+  waste_gas_tip_sizing_kg_per_h: 2000      # ASSUMED (D-002): the largest routine flow; emergency relief is not this flare's design case
+  availability_hours_per_year: 8760        # the pilots and the purge run whenever the flare can receive gas (SRC-2 eq. 1.8, 1.9)
+feeds:
+  - name: Waste gas from the site's flare header
+    terminal: WG
+    source_of_values: "ASSUMED (D-002): methane-rich gas, taken as pure methane, dry, at 25 degC and about 10 kPa above atmospheric"
+    composition: "CH4 100 wt-%"
+  - name: Natural gas for purge (sweep)
+    terminal: NGPU
+    source_of_values: "SRC-2 (EPA Air Pollution Control Cost Manual, section 3.2 chapter 1): purge 0.04 ft/s over the tip's area (D-003); natural gas taken as methane"
+  - name: Natural gas for the pilots
+    terminal: NGPI
+    source_of_values: "SRC-2: 70 scf/h per pilot, two pilots for a 12 in tip (D-003); natural gas taken as methane"
+  - name: Ambient air entrained by the flame
+    terminal: AIR
+    source_of_values: "ASSUMED (D-004): twice the stoichiometric air; free, it changes no burden"
+products:
+  - name: Flue gas to the atmosphere
+    terminal: FLUE
+    note: "98 % of the methane destroyed (SRC-1); CO and NOx at the AP-42 section 13.5 factors; smokeless (soot 0 for a non-smoking flare, SRC-1 Table 13.5-1)"
+utilities:
+  - {name: Natural gas, note: "purge and pilots, 4.78 kg/h, 0.96 % of the routine waste gas (D-003)"}
+  - {name: Electricity, note: "ignition panel and pilot monitoring only, not counted (D-007)"}
+site:
+  location: generic (not chosen); a chemical site with a natural-gas supply and room for an elevated flare's radiation radius
+assumptions:
+  - "Waste gas taken as pure methane (D-002): other gases need their own composition (carbon, hydrogen, heating value)."
+  - "Routine flow 500 kg/h for the per-kg share of purge and pilot gas, ASSUMED (D-002); at 50 kg/h the share would be ten times larger."
+  - "Non-assisted tip: methane burns without smoke (SRC-1), so no steam or air assist (D-004)."
+  - "All streams at 25 degC so that the heat release is the heat of reaction at its reference (D-006)."

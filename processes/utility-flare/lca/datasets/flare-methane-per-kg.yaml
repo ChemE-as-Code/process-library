@@ -1,35 +1,39 @@
-# Utility dataset of the process library (process-library#45), Tier 1 form.
-# Every amount is the `formula` of its `parameters`; core's lci_dataset validator re-checks each.
-# Physical properties and stoichiometry have their source; design parameters are ASSUMED with a
-# TODO to source them. Property parameters were evaluated with CoolProp 8.0.0. Change a
-# parameter and the amounts of its formulas together (core and tests/test_utilities.py check them).
+# Atlas LCI dataset of utility-flare, written by scripts/write_dataset.py from the design case of
+# process/flowsheet.yaml (DESIGN.md L-1). Never edit by hand: change the flowsheet or the script
+# and rerun `cheme run scripts/write_dataset.py`; `--check` compares.
 schema: cheme/lci_dataset/v2
 kind: lci_dataset
 id: flare-methane-per-kg
 title: Flaring of methane-rich waste gas, per kg
-description: 'Per 1 kg of waste gas (taken as methane) burnt in an elevated flare at an ASSUMED combustion
-  efficiency: CO2 and water of the burnt fraction, the unburnt methane.'
+description: 'Per 1 kg of waste gas (taken as methane) burnt in a non-assisted elevated flare at its routine
+  flow (500 kg/h), from the concept flowsheet: the purge and pilot natural gas, CO2 and water of the burnt
+  methane, 2 % unburnt methane (98 % destruction), CO and NOx at the EPA AP-42 section 13.5 factors.'
 basis: 1 kg of gas flared
-boundary: 'gate-to-gate: flare tip; pilot, purge and assist gas or steam are not counted'
-technology: elevated flare
+boundary: 'gate-to-gate: flare header from the consumers'' battery limit, knock-out drum and seal, stack,
+  tip and pilots'
+technology: elevated flare, non-assisted tip (12 in) with two pilots, natural-gas purge
 geography:
-  description: Generic.
+  description: Generic; emission factors of US flares (EPA AP-42).
 classification:
   isic: '3821'
 system_boundary:
   included:
-  - CO2 and water of the burnt fraction
-  - unburnt methane
+  - purge (sweep) and pilot natural gas and its combustion
+  - CO2 and water of the burnt fraction, unburnt methane (2 %), CO and NOx (EPA AP-42 13.5)
   excluded:
-  - 'TODO pilot and purge gas, assist steam or air: per flare, not per kg; needs the flare''s design'
-  - 'TODO CO, soot (black carbon), NOx: no open factor read yet'
-  - 'gases other than methane: a composition-based variant is needed (TODO)'
+  - 'soot: zero for a non-smoking flare (AP-42 Table 13.5-1, note d); methane burns without smoke (AP-42
+    p. 13.5-3), so none is counted (DESIGN.md D-005)'
+  - 'assist steam or air: none, the tip is non-assisted for methane (D-004)'
+  - 'electricity of the ignition panel and the pilot monitoring: small, not counted (D-007)'
+  - 'gases other than methane: they need their own composition (carbon, hydrogen, heating value, soot
+    tendency); a consumer must not link another gas here (README, operating range)'
+  - 'emergency relief loads: the per-kg shares of purge and pilot gas are for the routine flow (D-002)'
   - infrastructure
-  cutoff: none applied; the excluded flows are not quantified (TODO)
+  cutoff: none applied; the excluded flows are named above
   infrastructure: excluded
-  non_routine: included
+  non_routine: excluded
 uuid: 56272fbe-424b-57bc-89c0-3779b2e7e982
-version: 0.1.0
+version: 0.2.0
 methodology_version: 1.0.0
 system_model: cutoff
 location: GLO
@@ -37,11 +41,12 @@ year: 2026
 valid_until: 2031
 time:
   start: 2026
-  description: Design parameters of 2026 (ASSUMED); physical properties do not age.
+  description: Concept design of 2026; AP-42 section 13.5 of February 2018; EPA Cost Manual chapter of
+    2019.
 technology_level: current
 modelling:
   principle: attributional
-  multifunctionality: 'single output: no allocation'
+  multifunctionality: 'single output (the flaring service): no allocation'
 review: unreviewed
 rights: CC-BY-4.0
 data_generator: ChemE-as-Code process library
@@ -49,39 +54,83 @@ parameters:
 - name: gas
   value: 1.0
   unit: kg
-  description: Hydrocarbon gas sent to the flare (the basis), taken as methane.
-  source: basis; methane ASSUMED, TODO a composition-based dataset (carbon and hydrogen content of the
-    flared gas)
-- name: eta
-  value: 0.98
+  description: Waste gas sent to the flare (the basis), taken as methane.
+  source: basis; methane ASSUMED (DESIGN.md D-002), as the Tier 1 dataset
+- name: wg
+  value: 500.0
+  unit: kg/h
+  description: Routine waste gas flow of the design case.
+  source: 'process/flowsheet.yaml, design case (cheme process propagate): stream S1; ASSUMED 500 kg/h
+    inside AP-42''s 450-900 kg/h of normal process blowdowns (SRC-1 p. 13.5-3, D-002). TODO: a site''s
+    own flaring rate'
+- name: ng
+  value: 4.7801
+  unit: kg/h
+  description: Purge (sweep) and pilot natural gas, as methane.
+  source: 'process/flowsheet.yaml, design case (cheme process propagate): streams S2 (purge, 0.04 ft/s
+    over the 12 in tip, SRC-2 eq. 1.8) and S5 (two pilots at 70 scf/h, SRC-2 section 1.3.5, Table 1.3),
+    D-003'
+- name: x_comb
+  value: 0.976183
   unit: '1'
-  description: 'Combustion efficiency: fraction of the methane burnt to CO2.'
-  source: 'ASSUMED: a well-operated elevated flare; efficiency falls with wind, low heating value and
-    over- or under-steaming. TODO: source (BREF CWW or REF, or a published flare study).'
+  description: Share of the methane fed burnt to CO2.
+  source: 'process/reactions.yaml COMB, as the flowsheet''s tip R101: destruction efficiency 0.98 (AP-42
+    p. 13.5-3: properly operated flares at least 98 percent, SRC-1) less the share to CO, D-005'
+- name: x_pco
+  value: 0.00381743
+  unit: '1'
+  description: Share of the methane fed burnt to CO.
+  source: 'process/reactions.yaml PCO, as R101: AP-42 Table 13.5-2, 0.31 lb CO per 10^6 Btu of the vent
+    gas''s net heating value (SRC-1, rated poorly), on the LHV 50.009 MJ/kg, D-005'
+- name: nox
+  value: 0.818941
+  unit: kg/h
+  description: NOx in the flue gas, as NO2.
+  source: 'process/flowsheet.yaml, design case (cheme process propagate): stream S7 (reaction NOX): AP-42
+    Table 13.5-1, 0.068 lb NOx per 10^6 Btu of the vent gas''s gross heating value (SRC-1, rating B),
+    D-005'
 - name: M_CH4
   value: 16.043
   unit: g/mol
-  description: Molar mass of methane.
+  description: Molar mass of CH4.
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
+    as process/materials.yaml
 - name: M_O2
   value: 31.998
   unit: g/mol
-  description: Molar mass of oxygen.
+  description: Molar mass of O2.
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
+    as process/materials.yaml
+- name: M_N2
+  value: 28.014
+  unit: g/mol
+  description: Molar mass of N2.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
 - name: M_CO2
   value: 44.009
   unit: g/mol
-  description: Molar mass of carbon dioxide.
+  description: Molar mass of CO2.
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
+    as process/materials.yaml
+- name: M_CO
+  value: 28.01
+  unit: g/mol
+  description: Molar mass of CO.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
 - name: M_H2O
   value: 18.015
   unit: g/mol
-  description: Molar mass of water.
+  description: Molar mass of H2O.
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
+    as process/materials.yaml
+- name: M_NO2
+  value: 46.005
+  unit: g/mol
+  description: Molar mass of NO2.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
 exchanges:
 - key: product:flare-gas
   title: Gas flared (as methane), 1 kg
@@ -96,29 +145,67 @@ exchanges:
   amount: 1.0
   unit: kg
   formula: gas
-  provenance: assumed
-  origin: estimate
   free: true
   source: 'the consumer''s waste gas: no burden'
+  provenance: calculated
+  origin: estimate
+- key: feed:natural-gas
+  title: Purge (sweep) and pilot natural gas (as methane)
+  type: input
+  amount: 0.0095602
+  unit: kg
+  formula: gas * ng / wg
+  provenance: calculated
+  origin: estimate
+  link:
+    factor: natural-gas
+    source: natural gas, by mass (lci/mappings.yaml natural-gas)
+  carrier:
+    kind: fuel
+    lhv: 50.01
+    composition: pure methane (ASSUMED for natural gas)
+  source: 'purge and pilot gas per kg of routine waste gas: 4.78 kg/h over 500 kg/h (D-003)'
+  pedigree: &id001
+    scores:
+    - 3
+    - 4
+    - 3
+    - 4
+    - 3
+    reason: 'derived from the concept flowsheet''s balance on EPA AP-42 13.5 factors and the EPA Cost
+      Manual''s design rules (DESIGN.md): reliability 3 (calculated on sourced factors and ASSUMED design
+      flow), completeness 4 (one design case), temporal 3 (AP-42 2018), geographical 4 (US factors, generic
+      site), technological 3 (a generic non-assisted flare)'
+  basic_uncertainty: 1.2
 - key: feed:O2
   title: Combustion oxygen, from ambient air
   type: input
-  amount: 3.909248893598454
+  amount: 3.9439196721815724
   unit: kg
-  formula: gas * eta * 2 * M_O2 / M_CH4
-  provenance: assumed
-  origin: estimate
+  formula: gas * (1 + ng / wg) * (2 * x_comb + 1.5 * x_pco) * M_O2 / M_CH4 + gas * nox / wg * M_O2 / M_NO2
   free: true
-  source: CH4 + 2 O2 -> CO2 + 2 H2O
-- key: emission:CO2
-  title: CO2 from combustion
-  type: emission
-  amount: 2.688326372872904
-  unit: kg
-  formula: gas * eta * M_CO2 / M_CH4
-  provenance: assumed
+  source: ambient air is free
+  provenance: calculated
   origin: estimate
+- key: feed:N2
+  title: Air nitrogen fixed as NOx
+  type: input
+  amount: 0.0004986808645582001
+  unit: kg
+  formula: gas * nox / wg * M_N2 / (2 * M_NO2)
+  free: true
+  source: ambient air is free
+  provenance: calculated
+  origin: estimate
+- key: emission:CO2
+  title: CO2 from combustion (waste, purge and pilot gas)
+  type: emission
+  amount: 2.7034564512293744
+  unit: kg
+  formula: gas * (1 + ng / wg) * x_comb * M_CO2 / M_CH4
   cas: 124-38-9
+  provenance: calculated
+  origin: estimate
   flow:
   - list: ef-3.1
     uuid: null
@@ -128,29 +215,20 @@ exchanges:
     categories:
     - air
     unit: kg
-  source: 'burnt fraction, CH4 + 2 O2 -> CO2 + 2 H2O; biosphere3 UUID, name and categories from core''s
-    elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io
-    0.9.17, BSD-3-Clause)'
-  pedigree: &id001
-    scores:
-    - 4
-    - 4
-    - 3
-    - 4
-    - 4
-    reason: 'derived by a mass or energy balance from ASSUMED design parameters (see parameters): reliability
-      4 (qualified estimate), completeness 4, temporal 3, geographical 4 (generic site), technological
-      4 (generic technology); no better than the Tier 1 floor'
+  source: 'stream S7; fossil carbon ASSUMED (the consumers'' and the natural gas''s); biosphere3 UUID,
+    name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent
+    elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id001
   basic_uncertainty: 1.05
 - key: emission:CH4
   title: Unburnt methane
   type: emission
-  amount: 0.020000000000000018
+  amount: 0.020190769889113974
   unit: kg
-  formula: gas * (1 - eta)
-  provenance: assumed
-  origin: estimate
+  formula: gas * (1 + ng / wg) * (1 - x_comb - x_pco)
   cas: 74-82-8
+  provenance: calculated
+  origin: estimate
   flow:
   - list: ef-3.1
     uuid: null
@@ -160,20 +238,65 @@ exchanges:
     categories:
     - air
     unit: kg
-  source: 'the fraction not burnt; partial oxidation products (CO) not split out; biosphere3 UUID, name
-    and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent elementary
-    exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  source: 'stream S7: 2 % of the methane fed (AP-42''s at least 98 % destruction, so an upper value for
+    a well-operated flare; AP-42 Table 13.5-1''s THC factor, 0.14 lb/10^6 Btu, would give about 0.3 %);
+    biosphere3 UUID, name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml:
+    ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:CO
+  title: Carbon monoxide
+  type: emission
+  amount: 0.006728694776160997
+  unit: kg
+  formula: gas * (1 + ng / wg) * x_pco * M_CO / M_CH4
+  cas: 630-08-0
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
+    name: Carbon monoxide, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'stream S7: AP-42 Table 13.5-2 (SRC-1); biosphere3 UUID, name and categories from core''s elementary-flow
+    crosswalk (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id001
+  basic_uncertainty: 2.0
+- key: emission:NOx
+  title: NOx from the flame, as NO2
+  type: emission
+  amount: 0.001637882
+  unit: kg
+  formula: gas * nox / wg
+  cas: 10102-44-0
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: c1b91234-6f24-417b-8309-46111d09c457
+    name: Nitrogen oxides
+    categories:
+    - air
+    unit: kg
+  source: 'stream S7: AP-42 Table 13.5-1 (SRC-1); biosphere3 UUID, name and categories from core''s elementary-flow
+    crosswalk (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
   pedigree: *id001
   basic_uncertainty: 1.5
 - key: emission:H2O
   title: Water vapour from combustion
   type: emission
-  amount: 2.2009225207255505
+  amount: 2.221964755151482
   unit: kg
-  formula: gas * eta * 2 * M_H2O / M_CH4
-  provenance: assumed
-  origin: estimate
+  formula: gas * (1 + ng / wg) * (x_comb + x_pco) * 2 * M_H2O / M_CH4
   cas: 7732-18-5
+  provenance: calculated
+  origin: estimate
   flow:
   - list: ef-3.1
     uuid: null
@@ -184,49 +307,54 @@ exchanges:
     - air
     unit: m3
     per_unit: 0.001
-  source: 'combustion water; biosphere3 UUID, name and categories from core''s elementary-flow crosswalk
-    (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  source: 'stream S7; biosphere3 UUID, name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml:
+    ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
   pedigree: *id001
-  basic_uncertainty: 1.5
+  basic_uncertainty: 1.05
 provenance:
-  generator: hand-written utility model (process-library#45); amounts are the formulas of the parameters
-  notes: Every parameter states its source or ASSUMED with a TODO; no value from a licensed database.
+  generator: scripts/write_dataset.py from the design case of process/flowsheet.yaml (cheme process propagate);
+    amounts are the formulas of the parameters
+  notes: Every parameter is a flowsheet value or the basis; the flowsheet's inputs are sourced (EPA AP-42
+    13.5, EPA Cost Manual 3.2 ch. 1) or ASSUMED in DESIGN.md. No value from a licensed database.
 generation:
-  tier: 1
-  method: 'utility model: mass and energy balance of the unit from physical properties and stoichiometry,
-    with ASSUMED design parameters (each listed in parameters)'
-  maturity_cap: sourced
-  pedigree_floor:
-  - 3
-  - 4
-  - 3
-  - 3
-  - 3
-  dqr_floor: 3.0
+  tier: 2
+  method: 'flowsheet-derived: the concept flowsheet''s design case (process/flowsheet.yaml, solved by
+    cheme process propagate) per kg of routine waste gas'
   components:
     feed:gas: CH4
+    feed:natural-gas: CH4
     feed:O2: O2
+    feed:N2: N2
     emission:CO2: CO2
     emission:CH4: CH4
+    emission:CO: CO
+    emission:NOx: NO2
     emission:H2O: H2O
   formulas:
     feed:gas: CH4
+    feed:natural-gas: CH4
     feed:O2: O2
+    feed:N2: N2
     emission:CO2: CO2
     emission:CH4: CH4
+    emission:CO: CO
+    emission:NOx: NO2
     emission:H2O: H2O
   balance:
     closed: true
     tolerance: 1.0e-06
     elements:
       C:
-      - 0.748675435
-      - 0.748675435
+      - 0.755832922
+      - 0.755832922
       H:
-      - 0.251324565
-      - 0.251324565
+      - 0.253727278
+      - 0.253727278
+      N:
+      - 0.000498681
+      - 0.000498681
       O:
-      - 3.909248894
-      - 3.909248894
+      - 3.943919672
+      - 3.943919672
     outside:
     - product:flare-gas
