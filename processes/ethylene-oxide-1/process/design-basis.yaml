@@ -1,0 +1,59 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# High-purity ethylene oxide by direct oxidation of ethylene, issue
+# ChemE-as-Code/process-library#670. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
+# capacity is a per-unit-product normalisation for the inventory, not a claim about a
+# commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: high-purity ethylene oxide from the EO purification column, chilled to storage
+  product_t_per_d: 480                  # ASSUMED (D-002): 20 t/h
+  product_kg_per_h: 20000               # 160 kt/a in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Ethylene (pipeline, polymer grade)
+    terminal: ETH
+    source_of_values: "library process ethylene-1 (product ETHYLENE: C2H4 >= 99.95 mol%, ethane the impurity), D-003"
+    composition_mol_percent: {C2H4: 99.95, C2H6: 0.05}
+    conditions: {pressure_kPa_a: 2100, temperature_K: 298.15}   # ASSUMED pipeline delivery above the loop
+  - name: Oxygen (pipeline GOX)
+    terminal: OXY
+    source_of_values: "library process asu-1 (product GOXP: 99.7 mol% O2 at 31 bar(a)), the rest counted as argon, D-003"
+    composition_mol_percent: {O2: 99.71, Ar: 0.29}
+    conditions: {pressure_kPa_a: 2100, temperature_K: 298.15}   # ASSUMED, let down from the pipeline
+  - name: Methane ballast make-up (natural gas)
+    terminal: MET
+    source_of_values: "the site's natural gas, taken as pure methane (ASSUMED, D-003); SRC-1 section 7.2.2.1: methane is the diluent of every EU plant that answered the questionnaire"
+    composition_mol_percent: {CH4: 100}
+    conditions: {pressure_kPa_a: 2100, temperature_K: 298.15}   # ASSUMED
+products:
+  - name: High-purity ethylene oxide
+    terminal: EOP
+    purity: "EO 99.998 wt%, water 15 ppm(wt) (calculated from the ASSUMED splits, D-007); aldehydes, CO2 and the moderator not modelled; chilled to 283 K for nitrogen-blanketed storage (SRC-1 section 7.2.2.4)"
+  - name: Inerts purge
+    terminal: PURGE
+    use: "to the site's fuel gas system (SRC-1 section 7.2.2.1: about 0.1-0.2 vol% of the recycle gas, used as fuel), carries the argon and ethane out of the loop (D-005)"
+  - name: CO2 vent
+    terminal: CO2V
+    use: "the carbonate regenerator's CO2 with the co-absorbed hydrocarbons, to atmosphere in the base case (SRC-1 section 7.2.2.3: vented or recovered for use; D-005)"
+  - name: Crude glycols
+    terminal: GLY
+    use: "the concentrated glycol bleed of the absorbent loop (about 72 wt% MEG), to incineration in the base case; it could instead go to glycol recovery (SRC-1 section 7.3.6.2; D-006)"
+  - name: Bleed condensate
+    terminal: WW
+    use: "the water evaporated from the glycol bleed, to biological treatment (D-006)"
+utilities:
+  - {name: Steam raised in R-101, pressure_kPa_a: 3600, use: "the EO stripper, the CO2 regenerator, the EO column and the bleed concentrator (internal, D-008)", note: "ASSUMED: boiling-water coolant at about 518 K, below the 530 K gas outlet"}
+  - {name: MP steam import, pressure_kPa_a: 1500, saturation_K: 471.4, use: "the rest of the EO stripper's reboiler (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: Electric power, use: "cycle-gas and light-ends compressors, absorbent and carbonate pumps, product chiller, auxiliaries (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site with ethylene, oxygen and natural gas supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Reactor feed 28 mol% ethylene, 7.4 mol% oxygen, 5.2 mol% CO2 (US 7 193 094 B2 Example 1), methane ballast for the rest with the inerts, 1870 kPa(a) inlet (SRC-2); 473 K in, 530 K out (ASSUMED inside SRC-1's 200-300 C), D-004."
+  - "Per pass 9 % of the ethylene converts at 85 % selectivity to ethylene oxide (inside SRC-1's 8-10 % and 75-90 % for the oxygen process; ASSUMED at the lower end of the 85-90 % of a high-selectivity catalyst), D-004."
+  - "ASSUMED separator splits, purge 0.15 % of the cycle gas (SRC-1: 0.1-0.2 %), CO2 removal 90 % of the slip's CO2, 1 % of the absorbed ethylene oxide hydrolysed to glycol, lean absorbent 650 t/h, D-005 to D-007."
+  - "No property package covers the loop gas or the ethylene oxide-water-glycol liquids: the duties other than R-101's and R201's come from scripts/balance.py on an ideal-gas and constant liquid heat capacity basis, ASSUMED (D-008, L-2)."
