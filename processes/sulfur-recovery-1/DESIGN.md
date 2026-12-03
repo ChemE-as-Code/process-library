@@ -169,7 +169,7 @@ sulfur pump at 50 %, all ASSUMED.
 
 | stream | kW | what |
 |---|---|---|
-| Q1 | 5324.5 | waste heat boiler E-100, net HP steam export after the reheaters (core); gross 6023.9 kW |
+| Q1 | 5324.5 | waste heat boiler E-100, net HP steam export after the reheaters (core); gross 6023.8 kW |
 | Q2 | 302.5 | HP steam to the first reheater H-201: 433 to 513 K |
 | Q3 | 181.0 | HP steam to the second reheater H-202: 433 to 483 K |
 | Q4 | 215.8 | HP steam to the third reheater H-301: 427 to 483 K |
