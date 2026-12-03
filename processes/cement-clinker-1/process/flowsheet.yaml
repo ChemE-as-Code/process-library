@@ -192,7 +192,7 @@ steps:
     title: Cyclone preheater stages 1 to 4 (meal heated by the calciner gas; organic carbon oxidised)
     class: ReactingChemicals
     reactions: [CCO, CC]
-    conversion: {CCO: 0.584, CC: 0.416}
+    conversion: {CCO: 0.584, CC: 0.416}   # tuned by hand to CO 1 g/Nm3 at 10 % O2 at the stack (L-4)
     ports:
       - {id: meal, direction: in, delegates: meal}
       - {id: gas, direction: in}
@@ -263,7 +263,7 @@ steps:
     title: "Rotary kiln, inlet and transition zones: rest of the calcination, main flame, ferrite phase"
     class: ReactingChemicals
     reactions: [CALC, CC, CH, SCAP, NOF, C4AF]
-    conversion: {CALC: 1.0, CC: 1.0, CH: 1.0, SCAP: 1.0, NOF: 0.001510, C4AF: 1.0}
+    conversion: {CALC: 1.0, CC: 1.0, CH: 1.0, SCAP: 1.0, NOF: 0.001510, C4AF: 1.0}   # NOF tuned by hand to uncontrolled NOx 800 mg/Nm3 at 10 % O2 (L-4)
     ports:
       - {id: meal, direction: in}
       - {id: coal, direction: in}
@@ -299,7 +299,7 @@ steps:
     title: "Rotary kiln, burning zone: alite from belite and lime"
     class: ReactingChemicals
     reactions: [C3S]
-    conversion: {C3S: 0.9545}
+    conversion: {C3S: 0.9545}   # tuned by hand to free lime 0.7 wt% in the clinker (L-4)
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
@@ -521,7 +521,7 @@ streams:
     state:
       design:
         pressure: {value: 100.8, provenance: assumed, source: "D-006, ASSUMED"}
-        temperature: {value: 1055.12, provenance: assumed, source: "scripts/balance.py: the temperature at which the secondary and tertiary air take the clinker's heat less the exhaust air's (at 285 C) and the cooler's wall loss; CEMCAP D3.2 Table 3.8 gives 1,137 C with less air (D-008)"}
+        temperature: {value: 1055.12, provenance: assumed, source: "scripts/balance.py: the temperature at which the secondary and tertiary air take the clinker's heat less the exhaust air's (at 285 C) and the cooler's wall loss; CEMCAP D3.2 Table 3.8 gives 1,137 C. The gap is mainly the clinker's heat: oxide (Kopp) heat capacities without the melt's heat give 1,357 MJ/t from 1,450 to 115 C, about 300 MJ/t less than CEMCAP's cooler implies; the model's larger combustion air adds to it (D-008)"}
         composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 1351e443c04f2ae4}
         flow: {value: 48891.3, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 61a04c5f5b0afb45}
   - id: S22
@@ -532,7 +532,7 @@ streams:
     state:
       design:
         pressure: {value: 100.5, provenance: assumed, source: "D-006, ASSUMED"}
-        temperature: {value: 1055.12, provenance: assumed, source: "scripts/balance.py: as S21; CEMCAP D3.2 Table 3.8 gives 1,086 C with less air (D-008)"}
+        temperature: {value: 1055.12, provenance: assumed, source: "scripts/balance.py: as S21; CEMCAP D3.2 Table 3.8 gives 1,086 C. The gap is mainly the clinker's heat, about 300 MJ/t less than CEMCAP's cooler implies (oxide heat capacities, no melt heat), with the model's larger combustion air (D-008)"}
         composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 1351e443c04f2ae4}
         flow: {value: 102950.0, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 61a04c5f5b0afb45}
   - id: S23
