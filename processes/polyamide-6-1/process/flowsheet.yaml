@@ -1,0 +1,591 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Polyamide 6 by continuous hydrolytic polymerisation of caprolactam in a VK tube, 50 kt/a
+# (D-001, D-002). Where the values come from:
+# - the polymer is carried per caprolactam unit (PA6U) with one chain-end pseudo-component per
+#   chain, WEND for a water-initiated chain and ACEND for one capped by the acetic acid, so the
+#   number-average degree of polymerisation is PA6U / (WEND + ACEND) (materials.yaml, D-005);
+# - fresh molten caprolactam (caprolactam-1), the acetic acid chain regulator (acetic-acid-1)
+#   and the recovered extract concentrate (90 wt% caprolactam and oligomers, its water the
+#   initiator, D-007) are mixed (M101) and fed to the top of the VK tube at atmospheric pressure
+#   (EU POL BREF 2006 section 9.2.1.2; US 5 687 090 A); its top zone V101 heats the feed to
+#   483 K and boils the surplus water off through a reflux column, the tube's reaction zones R101
+#   polymerise to 533 K (the BREF: below 300 C, 15 to 20 h) to the equilibrium melt of 10 wt%
+#   extractables (the BREF: 89 to 90 % converted, the rest monomer and cyclic oligomers), D-004,
+#   D-005;
+# - the melt is cast to strands, cut under water to chips (X201), extracted counter-currently
+#   with hot demineralised water at 1.2 kg per kg of chips (C301, US 5 218 080 A) to 0.45 wt%
+#   residual extractables and dried with hot nitrogen from 12.5 wt% water (the BREF: 12 to 13 %)
+#   to 0.06 wt% (D401), D-006;
+# - the extract water, the VK tube's condensed vapour and the dryer's condensate are concentrated in a three-effect
+#   evaporator (E501) to 90 wt% organics (US 6 093 788 A) and returned to the tube (direct
+#   recovery); its condensate goes back to the extractor with 10 % purged to wastewater, D-007;
+# - two design specifications (core ADR 0070) solved with the tear S19 (the evaporator feed,
+#   which both recycles pass): the caprolactam for 50 kt/a of dry chips (acetic acid and
+#   nitrogen at fixed ratios) and the demineralised water make-up for 1.2 kg of extraction water
+#   per kg of chips;
+# - R101's duty is core's conversion-step duty (ADR 0059); every other duty and the
+#   temperatures of S4 and S19 come from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Polyamide 6 by hydrolytic polymerisation of caprolactam in a VK tube, hot-water extraction, drying and caprolactam recovery (50 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 50 kt/a of dry polyamide 6 chips in 8000 h (D-002)"
+    default: true
+    capacity: 6.25 t/h polyamide 6
+    provenance: assumed
+    source: "D-002: 50 kt/a ASSUMED, one VK line"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S19
+    initial: {flow: 7900, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.918, CL: 0.068, CYD: 0.014, PA6U: 0.0, WEND: 0.0, ACEND: 0.0, HAC: 0.0, N2: 0.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 6240, with: {S2: 0.001503, S15: 0.01002}}
+    target: {stream: S16, quantity: annual, value: 50000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 50 kt/a of dry chips in 8000 h, ASSUMED. Per kg of fresh caprolactam (about 0.998 kg per kg of chips): 1.503 g acetic acid, 1.5 kg per t of chips (ASSUMED, D-005); 10.02 g nitrogen, 10 kg per t for the tube's blanket, the dryer's loop and the silos (ASSUMED, D-006)"
+  - id: extraction-water
+    vary: {stream: S10, initial: 1700}
+    target: {stream: S12, quantity: ratio, basis: mass, value: 1.2, per: {stream: S9}}
+    provenance: given
+    source: "US 5 218 080 A, Example 1: pellets of about 12.5 wt% extractables washed at about 97 C with 1.2 L of water per kg of pellets (D-006); the make-up of demineralised water closes the water balance of the extraction and evaporation loop"
+
+feeds:
+  - {id: CPLF, title: "Caprolactam, molten (caprolactam-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HACF, title: "Acetic acid, chain regulator (acetic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: N2F, title: "Nitrogen (asu-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water, extraction make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: HTM
+    title: Heat-transfer oil 573/553 K (natural-gas-fired heater)
+    category: utility
+    utility:
+      kind: hot_oil
+      level: heat-transfer oil circuit 573/553 K
+      supply_temperature: {value: 573.15, provenance: assumed, source: "D-008: 300 C supply, 40 K above the melt's 533 K; the BREF's VK tube is kept below 300 C on diathermic oil (EU POL BREF 2006 section 9.2.1.2), the heater fired on natural gas (section 9.3.3.4: the combustion fumes of the HTM boilers)"}
+      return_temperature: {value: 553.15, provenance: assumed, source: D-008}
+      min_approach: {value: 20, provenance: assumed, source: D-008}
+    ports:
+      - {id: v101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "D-008: heats the extraction water to 373 K, the dryer's nitrogen to 393 K and the evaporator's first effect"}
+      supply_temperature: {value: 421.0, provenance: given, source: "saturation at 450 kPa(a), IAPWS-95 (chemicals 1.5.2 iapws95_Tsat: 421.0 K)"}
+      min_approach: {value: 10, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: c301, direction: out, kind: energy}
+      - {id: d401, direction: out, kind: energy}
+      - {id: e501, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: v101, direction: out, kind: energy}
+      - {id: x201, direction: out, kind: energy}
+      - {id: c301, direction: out, kind: energy}
+      - {id: d401, direction: out, kind: energy}
+      - {id: e501, direction: out, kind: energy}
+products:
+  - {id: PA6, title: "Polyamide 6 chips to the product silos", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Evaporator condensate purge to biological wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: PVENT, title: "Fumes of the strand casting and cutter, after the water scrubber, to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: DVENT, title: "Nitrogen purge of the dryer loop to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: v101, direction: in, kind: energy}
+      - {id: x201, direction: in, kind: energy}
+      - {id: d401, direction: in, kind: energy}
+      - {id: e501, direction: in, kind: energy}
+
+blocks:
+  - id: POL
+    title: VK tube polymerisation
+    class: ReactingChemicals
+    ports:
+      - {id: cl, direction: in}
+      - {id: hac, direction: in}
+      - {id: rec, direction: in}
+      - {id: melt, direction: out}
+      - {id: vap, direction: out}
+      - {id: htm1, direction: in, kind: energy}
+      - {id: htm2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: FIN
+    title: Strand casting and cutting
+    class: Pelletizing
+    ports:
+      - {id: melt, direction: in}
+      - {id: chips, direction: out}
+      - {id: fume, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: EXD
+    title: Hot-water extraction and nitrogen drying
+    class: Separating
+    ports:
+      - {id: chips, direction: in}
+      - {id: dmw, direction: in}
+      - {id: ret, direction: in}
+      - {id: n2, direction: in}
+      - {id: extract, direction: out}
+      - {id: prod, direction: out}
+      - {id: cond, direction: out}
+      - {id: vent, direction: out}
+      - {id: lps1, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: REC
+    title: Extract water concentration (caprolactam recovery)
+    class: Evaporating
+    ports:
+      - {id: extract, direction: in}
+      - {id: vap, direction: in}
+      - {id: dryc, direction: in}
+      - {id: conc, direction: out}
+      - {id: ret, direction: out}
+      - {id: ww, direction: out}
+      - {id: lps, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- VK tube
+  - id: M101
+    block: POL
+    title: VK tube feed (fresh caprolactam, acetic acid, recovered concentrate)
+    class: Mixing
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: cl, direction: in, delegates: cl}
+      - {id: hac, direction: in, delegates: hac}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: V101
+    block: POL
+    title: VK tube top zone (feed heated to 483 K, surplus water boiled off through the reflux column E-101)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {H2O: 0.81668, CL: 0.002}
+      provenance: assumed
+      source: "D-004: the water split set so that the melt leaves R101 with 0.15 wt% water after the chains have taken theirs (hand-calculated, printed by scripts/balance.py); 0.2 % of the caprolactam passes the reflux column, ASSUMED; the tube runs at atmospheric pressure (US 5 687 090 A)"
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: liq, direction: out}
+      - {id: htm, direction: in, kind: energy, delegates: htm1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: R101
+    block: POL
+    title: VK tube reaction zones R-101 (483 to 533 K, atmospheric, 15 to 20 h)
+    class: ReactingChemicals
+    reactions: [CHAIN, CAP, ADD, CYC, RING]
+    reactor: conversion
+    conversion: {CHAIN: 0.24741, CAP: 1.0, ADD: 0.892298, CYC: 0.018350, RING: 1.0}
+    energy_port: htm
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: melt}
+      - {id: htm, direction: in, kind: energy, delegates: htm2}
+  # ---------------------------------------------------------------- strand casting and cutting
+  - id: X201
+    block: FIN
+    title: Melt pump, strand die, water bath and strand cutter X-201 (fumes to the scrubber)
+    class: Pelletizing
+    recovery:
+      outlets:
+        fume: {CL: 0.0000881}
+      provenance: assumed
+      source: "D-006: 8 g of caprolactam per t of chips to air, the middle of the EU POL BREF 2006 Table 9.3's 6 to 10 g/t for continuous PA6 (after the washing towers); 8 g/t over the 90.8 kg/t of caprolactam the melt carries per t of chips"
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: in, direction: in, delegates: melt}
+      - {id: chips, direction: out, delegates: chips}
+      - {id: fume, direction: out, delegates: fume}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- extraction and drying
+  - id: M301
+    block: EXD
+    title: Extraction water (evaporator condensate return and demineralised make-up), heated to 373 K
+    class: Mixing
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: ret, direction: in, delegates: ret}
+      - {id: out, direction: out}
+  - id: C301
+    block: EXD
+    title: Counter-current extraction column C-301 (chips down, hot water up, 371 K)
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        chips_out: {PA6U: 1.0, WEND: 1.0, ACEND: 1.0, CL: 0.02190, CYD: 0.12542, H2O: 0.10735}
+      provenance: assumed
+      source: "D-006: the chips leave with 0.20 wt% caprolactam and 0.25 wt% oligomers on the dry chips (0.45 wt% residual extractables, ASSUMED inside US 6 093 788 A's below 0.5 wt%) and 12.5 wt% water (EU POL BREF 2006 section 9.2.1.1.4: 12 to 13 %); fractions hand-calculated from the inlets"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: chips, direction: in, delegates: chips}
+      - {id: water, direction: in}
+      - {id: chips_out, direction: out}
+      - {id: extract, direction: out, delegates: extract}
+      - {id: lps, direction: in, kind: energy, delegates: lps1}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: D401
+    block: EXD
+    title: Chip dryer D-401 (hot nitrogen loop at 393 K, condenser, cooling zone)
+    class: Drying
+    recovery:
+      outlets:
+        prod: {PA6U: 1.0, WEND: 1.0, ACEND: 1.0, CL: 1.0, CYD: 1.0, H2O: 0.0042}
+        vent: {N2: 1.0}
+      provenance: assumed
+      source: "D-006: dried to 0.06 wt% water, ASSUMED (a spinning grade); the extractables stay in the chips; the nitrogen make-up leaves as the loop's purge; the evaporated water condensed in the loop's condenser and sent to the evaporator"
+    links: [{target: equipment, ref: D-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: n2, direction: in, delegates: n2}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: cond, direction: out, delegates: cond}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: lps, direction: in, kind: energy, delegates: lps2}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- caprolactam recovery
+  - id: M501
+    block: REC
+    title: Evaporator feed tank (extract water, the VK tube's condensed vapour, the dryer's condensate)
+    class: Mixing
+    links: [{target: equipment, ref: T-501}]
+    ports:
+      - {id: extract, direction: in, delegates: extract}
+      - {id: vap, direction: in, delegates: vap}
+      - {id: dryc, direction: in, delegates: dryc}
+      - {id: out, direction: out}
+  - id: E501
+    block: REC
+    title: Three-effect evaporator E-501 (concentrate to 90 wt% organics)
+    class: Evaporating
+    recovery:
+      outlets:
+        conc: {CL: 0.994, CYD: 1.0, HAC: 1.0, H2O: 0.00899}
+      provenance: assumed
+      source: "D-007: concentrated to 90 wt% caprolactam and oligomers (US 6 093 788 A: at least 70, preferably 90 wt% solids, its example 90 wt%), water fraction hand-calculated; 0.6 % of the caprolactam goes overhead (about 0.05 wt% in the condensate, ASSUMED; the EU POL BREF 2006 section 9.3.3.3 gives below 0.1 % in the discharged water)"
+    links: [{target: equipment, ref: E-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: conc, direction: out, delegates: conc}
+      - {id: cond, direction: out}
+      - {id: lps, direction: in, kind: energy, delegates: lps}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: S501
+    block: REC
+    title: Condensate to the extractor, 10 % purged to wastewater treatment
+    class: SplittingMaterial
+    split: {purge: 0.10}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: ww}
+      - {id: ret, direction: out, delegates: ret}
+
+streams:
+  # ---------------------------------------------------------------- feeds and VK tube
+  - id: S1
+    title: Molten caprolactam from caprolactam-1
+    from: CPLF.out
+    to: M101.cl
+    template: caprolactam
+    state:
+      design:
+        temperature: {value: 353.15, provenance: given, source: "caprolactam-1's product, molten at 353.15 K (D-003)"}
+        pressure: {value: 300, provenance: given, source: "caprolactam-1's product (D-003)"}
+        phase: {value: liquid, provenance: given, source: "D-003"}
+        composition: {basis: mole_fraction, values: {CL: 1.0}, provenance: given, source: "caprolactam-1's distilled caprolactam, modelled pure (D-003)"}
+        flow: {value: 6233.86, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 50000)', fingerprint: b48ce7526d83e8f5}
+  - id: S2
+    title: Acetic acid (chain regulator)
+    from: HACF.out
+    to: M101.hac
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {HAC: 1.0}, provenance: assumed, source: "D-003: glacial acetic acid from acetic-acid-1, taken as pure"}
+        flow: {value: 9.36949, provenance: calculated, source: 'cheme process propagate: spec rate (0.001503 x S1)', fingerprint: b48ce7526d83e8f5}
+  - id: S3
+    title: Recovered concentrate (caprolactam and oligomers, 90 wt%) to the VK tube
+    from: E501.conc
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-007: the concentrate kept hot so that the cyclic dimer stays dissolved (US 6 093 788 A, background), ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to the tube's head"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 752.372, provenance: calculated, source: 'cheme process propagate: separator E501 from S19', fingerprint: d913343738014e12}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.518753, CYD: 0.0497332, H2O: 0.431513, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E501 from S19', fingerprint: d913343738014e12}
+  - id: S4
+    title: VK tube feed
+    from: M101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 357.89, provenance: assumed, source: "scripts/balance.py: S1, S2 and S3 mixed adiabatically (caprolactam on thermo 0.6.1's liquid heat capacity, the oligomers on Gaur et al.'s eq. 9, D-008)"}
+        pressure: {value: 101.325, provenance: given, source: "US 5 687 090 A: the VK tube operates at atmospheric pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 6995.6, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: ff7ddd0d158068c0}
+        composition: {basis: mole_fraction, values: {CL: 0.925851, HAC: 0.00240316, PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CYD: 0.00741442, H2O: 0.0643316, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 531700dfbfdef24e}
+  - id: S5
+    title: VK tube vapour, condensed in the reflux column's condenser, to the evaporator
+    from: V101.vap
+    to: M501.vap
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-004: the condensate leaves E-101 at 363 K, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 75.0532, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: ebd2bef0669ca051}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.0340449, CYD: 0.0, H2O: 0.965955, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: ebd2bef0669ca051}
+  - id: S6
+    title: Dewatered feed to the reaction zones
+    from: V101.liq
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-004: the top zone's outlet at 200 C, ASSUMED (the tube's feed is heated at the top, US 5 687 090 A: water is evaporated only in the first zone)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 6920.55, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: ebd2bef0669ca051}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.977146, CYD: 0.00784088, H2O: 0.0124716, HAC: 0.00254139, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: ebd2bef0669ca051}
+  - id: S7
+    title: Polymer melt (10 wt% extractables) to the strand die
+    from: R101.out
+    to: X201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 533.15, provenance: given, source: "US 5 687 090 A, Table III: 260 C in the reactors; inside the EU POL BREF 2006's below 300 C (section 9.2.1.2)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004: the melt pump P-101 lifts it to the die"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 6920.55, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 7475d3ce23f0db3b}
+        composition: {basis: mole_fraction, values: {PA6U: 0.89422, WEND: 0.00308907, ACEND: 0.00254425, CL: 0.0817749, CYD: 0.00897541, H2O: 0.00939657, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 6832534cc6e877cc}
+  # ---------------------------------------------------------------- casting and cutting
+  - id: S8
+    title: Casting and cutter fumes after the water scrubber
+    from: X201.fume
+    to: PVENT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006: caprolactam carried by the extraction air (the air itself not modelled)"}
+        flow: {value: 0.049994, provenance: calculated, source: 'cheme process propagate: separator X201 from S7', fingerprint: 45ef72f84248f36c}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 1.0, CYD: 0.0, H2O: 0.0, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S7', fingerprint: 45ef72f84248f36c}
+  - id: S9
+    title: Wet chips to the extractor
+    from: X201.chips
+    to: C301.chips
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: chips leave the cutter's water at 323 K, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: solid chips (L-3: no solid phase)"}
+        flow: {value: 6920.5, provenance: calculated, source: 'cheme process propagate: separator X201 from S7', fingerprint: 45ef72f84248f36c}
+        composition: {basis: mole_fraction, values: {PA6U: 0.894226, WEND: 0.00308909, ACEND: 0.00254427, CL: 0.0817683, CYD: 0.00897547, H2O: 0.00939664, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S7', fingerprint: 45ef72f84248f36c}
+  # ---------------------------------------------------------------- extraction and drying
+  - id: S10
+    title: Demineralised water make-up to the extraction
+    from: DMW.out
+    to: M301.dmw
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
+        flow: {value: 836.596, provenance: calculated, source: 'cheme process propagate: spec extraction-water (S12 per S9 (mass) 1.2)', fingerprint: b48ce7526d83e8f5}
+  - id: S11
+    title: Evaporator condensate returned to the extraction
+    from: S501.ret
+    to: M301.ret
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007: the evaporator's condensates collected at 323 K, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 7468.01, provenance: calculated, source: 'cheme process propagate: splitter S501 from S20 S21', fingerprint: b17a4d04879dab84}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 6.5824e-05, CYD: 0.0, H2O: 0.999934, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S501 from S20', fingerprint: 83b89f5489dd7b92}
+  - id: S12
+    title: Extraction water at 373 K to the extractor's bottom
+    from: M301.out
+    to: C301.water
+    template: process
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-006: heated by E-301 on LP steam; US 5 218 080 A extracts at about 97 C"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 8304.61, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S11', fingerprint: 3a59e36373cc2761}
+        composition: {basis: mole_fraction, values: {H2O: 0.999941, PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 5.91909e-05, CYD: 0.0, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S11', fingerprint: a7d4520b038ade78}
+  - id: S13
+    title: Extracted wet chips (12.5 wt% water) to the dryer
+    from: C301.chips_out
+    to: D401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 371.15, provenance: assumed, source: "D-006: 98 C, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: solid chips (L-3)"}
+        flow: {value: 7138.53, provenance: calculated, source: 'cheme process propagate: separator C301 from S9 S12', fingerprint: 30af96587ef12b28}
+        composition: {basis: mole_fraction, values: {PA6U: 0.522795, WEND: 0.00180599, ACEND: 0.00148747, CL: 0.00105261, CYD: 0.000658125, H2O: 0.472201, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S9 S12', fingerprint: 30af96587ef12b28}
+  - id: S14
+    title: Extract water to the evaporator feed tank
+    from: C301.extract
+    to: M501.extract
+    template: process
+    state:
+      design:
+        temperature: {value: 368.15, provenance: assumed, source: "D-006: leaves the extractor's top at 368 K, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 8086.58, provenance: calculated, source: 'cheme process propagate: separator C301 from S9 S12', fingerprint: 30af96587ef12b28}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.0118177, CYD: 0.00115363, H2O: 0.987029, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S9 S12', fingerprint: 30af96587ef12b28}
+  - id: S15
+    title: Nitrogen make-up (blankets, dryer loop, silos)
+    from: N2F.out
+    to: D401.n2
+    template: nitrogen
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 600, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006: high-purity nitrogen (EU POL BREF 2006 section 9.2.1.1.4), taken as pure"}
+        flow: {value: 62.4633, provenance: calculated, source: 'cheme process propagate: spec rate (0.01002 x S1)', fingerprint: b48ce7526d83e8f5}
+  - id: S16
+    title: Dry polyamide 6 chips to the product silos
+    from: D401.prod
+    to: PA6.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: cooled in the dryer's cooling zone, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: solid chips (L-3)"}
+        flow: {value: 6249.99, provenance: calculated, source: 'cheme process propagate: separator D401 from S13 S15', fingerprint: 7395b5d7b60efa61}
+        composition: {basis: mole_fraction, values: {PA6U: 0.986811, WEND: 0.00340893, ACEND: 0.0028077, CL: 0.00198687, CYD: 0.00124226, H2O: 0.00374351, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S13 S15', fingerprint: 7395b5d7b60efa61}
+  - id: S17
+    title: Dryer loop condensate to the evaporator feed tank
+    from: D401.cond
+    to: M501.dryc
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the loop's condenser at 313 K, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 888.536, provenance: calculated, source: 'cheme process propagate: separator D401 from S13 S15', fingerprint: 7395b5d7b60efa61}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.0, CYD: 0.0, H2O: 1.0, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S13 S15', fingerprint: 7395b5d7b60efa61}
+  - id: S18
+    title: Dryer loop nitrogen purge to atmosphere
+    from: D401.vent
+    to: DVENT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 62.4633, provenance: calculated, source: 'cheme process propagate: separator D401 from S13 S15', fingerprint: 7395b5d7b60efa61}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.0, CYD: 0.0, H2O: 0.0, HAC: 0.0, N2: 1.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S13 S15', fingerprint: 7395b5d7b60efa61}
+  # ---------------------------------------------------------------- caprolactam recovery
+  - id: S19
+    title: Evaporator feed (extract water, VK vapour condensate, dryer condensate)
+    from: M501.out
+    to: E501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 362.52, provenance: assumed, source: "scripts/balance.py: S14, S5 and S17 mixed adiabatically (D-008)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 9050.16, provenance: calculated, source: 'cheme process propagate: recycle M501 from S14 S17 S5 (tear, broyden)', fingerprint: 468fd590a3af8c9a}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 0.0107448, CYD: 0.00102393, H2O: 0.988231, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M501 from S14 S17 S5 (tear, broyden)', fingerprint: 468fd590a3af8c9a}
+  - id: S20
+    title: Evaporator condensate
+    from: E501.cond
+    to: S501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007: collected and cooled to 323 K, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 8297.79, provenance: calculated, source: 'cheme process propagate: separator E501 from S19', fingerprint: d913343738014e12}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 6.5824e-05, CYD: 0.0, H2O: 0.999934, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E501 from S19', fingerprint: d913343738014e12}
+  - id: S21
+    title: Condensate purge to biological wastewater treatment
+    from: S501.purge
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 829.779, provenance: calculated, source: 'cheme process propagate: splitter S501 from S20', fingerprint: ef1434bfbbbe926c}
+        composition: {basis: mole_fraction, values: {PA6U: 0.0, WEND: 0.0, ACEND: 0.0, CL: 6.5824e-05, CYD: 0.0, H2O: 0.999934, HAC: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S501 from S20', fingerprint: 83b89f5489dd7b92}
+  # ---------------------------------------------------------------- energy (Q2 core's; the rest from scripts/balance.py, D-008)
+  - {id: Q1, title: "VK tube top zone: feed heated to 473 K, surplus water boiled off (heat-transfer oil)", kind: energy, from: HTM.v101, to: V101.htm, state: {design: {duty: {value: 573.3, provenance: assumed, source: "scripts/balance.py: S4 from its mixing temperature to S6 at 473.15 K (caprolactam on thermo 0.6.1's liquid heat capacity, the polymer units and oligomers on Gaur et al. 1983 eq. 9), and the vapour S5 leaving the reflux column at 373.15 K (water's latent heat HEOS_FIT, caprolactam's MORGAN_KOBAYASHI)"}}}}
+  - {id: Q3, title: "VK tube reflux condenser E-101 (cooling water)", kind: energy, from: V101.cw, to: CW.v101, state: {design: {duty: {value: 41.5, provenance: assumed, source: "scripts/balance.py: the vapour at 373.15 K condensed and cooled to S5's 363.15 K"}}}}
+  - {id: P1, title: "VK tube feed pumps, melt pump P-101, heat-transfer oil circulation", kind: energy, from: POWER.v101, to: V101.pw, state: {design: {duty: {value: 93.7, provenance: assumed, source: "scripts/balance.py: 15 kWh per t of chips, ASSUMED (D-008)"}}}}
+  - {id: Q4, title: "Strand casting and cutting water cooler (cooling water)", kind: energy, from: X201.cw, to: CW.x201, state: {design: {duty: {value: 1168.0, provenance: assumed, source: "scripts/balance.py: the melt S7 at 533.15 K to the chips S9 at 323.15 K, the polymer on Gaur et al. 1983 eq. 9 with 35 % crystallinity (ASSUMED) at their 26.0 kJ/mol heat of fusion"}}}}
+  - {id: P2, title: "Strand die, cutter, cutting water pumps and fume scrubber fan", kind: energy, from: POWER.x201, to: X201.pw, state: {design: {duty: {value: 125.0, provenance: assumed, source: "scripts/balance.py: 20 kWh per t of chips, ASSUMED (D-008)"}}}}
+  - {id: Q5, title: "Extraction water heater E-301 (LP steam)", kind: energy, from: LPS.c301, to: C301.lps, state: {design: {duty: {value: 685.0, provenance: assumed, source: "scripts/balance.py: the extraction's energy balance: the wet chips S13 at 371.15 K and the extract S14 at 368.15 K out, the chips S9 at 323.15 K, the make-up S10 and the condensate return S11 in; heat losses not counted"}}}}
+  - {id: P3, title: "Extraction water and extract pumps, chip transport water", kind: energy, from: POWER.c301, to: C301.pw, state: {design: {duty: {value: 31.2, provenance: assumed, source: "scripts/balance.py: 5 kWh per t of chips, ASSUMED (D-008)"}}}}
+  - {id: Q6, title: "Dryer nitrogen heater (LP steam)", kind: energy, from: LPS.d401, to: D401.lps, state: {design: {duty: {value: 725.3, provenance: assumed, source: "scripts/balance.py: the chips heated from 371.15 to 393.15 K, the water of S13 less S16's evaporated at 382 K (HEOS_FIT), the nitrogen make-up heated, plus 10 % loop and casing losses, ASSUMED"}}}}
+  - {id: Q7, title: "Dryer loop condenser and cooling zone (cooling water)", kind: energy, from: D401.cw, to: CW.d401, state: {design: {duty: {value: 923.2, provenance: assumed, source: "scripts/balance.py: the evaporated water condensed and cooled to S17's 313.15 K, the chips cooled from 393.15 to S16's 323.15 K, the purge nitrogen cooled to 313.15 K"}}}}
+  - {id: P4, title: "Dryer nitrogen blowers, pneumatic conveying and silos", kind: energy, from: POWER.d401, to: D401.pw, state: {design: {duty: {value: 312.5, provenance: assumed, source: "scripts/balance.py: 50 kWh per t of chips (35 for the nitrogen loop, 15 for conveying and silos), ASSUMED (D-008)"}}}}
+  - {id: Q8, title: "Evaporator first effect (LP steam)", kind: energy, from: LPS.e501, to: E501.lps, state: {design: {duty: {value: 2079.7, provenance: assumed, source: "scripts/balance.py: the water and caprolactam evaporated (S19 less S3) at their latent heats at 373.15 K over a steam economy of 2.5 kg per kg in three effects, ASSUMED"}}}}
+  - {id: Q9, title: "Evaporator condensers and condensate cooler (cooling water)", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 2444.0, provenance: assumed, source: "scripts/balance.py: the evaporator's energy balance, Q8 and S19 at its mixing temperature in, the concentrate S3 at 393.15 K and the condensate S20 at 323.15 K out"}}}}
+  - {id: P5, title: "Evaporator pumps and vacuum pump", kind: energy, from: POWER.e501, to: E501.pw, state: {design: {duty: {value: 50.0, provenance: assumed, source: "scripts/balance.py: 8 kWh per t of chips, ASSUMED (D-008)"}}}}
+  - {id: Q2, title: "VK tube reaction zones: heating to 533 K net of the polymerisation heat (heat-transfer oil)", kind: energy, from: HTM.r101, to: R101.htm, state: {design: {duty: {value: 32.7631, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: 43a3cadab59277a6}}}}
+layout: {bfd: {}, pfd: {}}
