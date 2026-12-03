@@ -234,7 +234,7 @@ LP steam. The library's convention decides which are the functions:
   traded product, so the SRU is a material recovery, as waste-incineration-1 is an energy
   recovery: there the waste enters free and the recovered electricity and heat are the products.
   So `feed:AG` is free in lca/lca.yaml, and the refineries' H2S outputs (hydrotreating-1
-  `product:H2S`, hydrocracking-1 `output:H2S`) go to a new cut-off exclusion
+  `product:H2S`, hydrocracking-1 `product:H2S`) go to a new cut-off exclusion
   `acid-gas-to-sulfur-recovery` of lci/mappings.yaml (ADR 0042: an output links only to a
   treatment entry or a cut-off exclusion). The substitution variant credits them with the avoided
   market sulfur (a screening proxy, an upper bound). **Maintainer decision: open, applied under
