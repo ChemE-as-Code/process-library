@@ -246,9 +246,9 @@ Decision: `cheme assess lca --write` from the flowsheet, per kg of ingot (lca/lc
   sources), CO that escapes re-oxidation, casthouse fluxes and gases, casthouse dust, run-off and
   other smelter wastes. The anode plant's energy and emissions are not a cut-off but the anode gap.
 - Shared files: `lci/mappings.yaml` gains the biosphere identities of CF4 and C2F6 (biosphere3
-  names and UUIDs the Tier 1 dataset carried inline), so the Atlas build characterises them; core's
-  own method does not yet (L-5, core#421), and the folder's `lca/results.md` climate total is the
-  anode CO2 only.
+  names and UUIDs the Tier 1 dataset carried inline), so the Atlas build characterises them. Core's
+  own method does too since core#428 (L-5): the folder's `lca/results.md` climate total is
+  2.05139 kg CO2-eq/kg, the anode CO2 1.5678 plus CF4 0.40189 and C2F6 0.08171.
 
 **Consumers.** A grep of `processes/*/lca/mappings.yaml`, `lca.yaml` and datasets finds no library
 plant that consumes primary aluminium as a material. asu-1 maps its brazed-exchanger aluminium
@@ -352,10 +352,9 @@ emission estimates and exclusions.
   balance; no issue.
 - **L-4** The CO that escapes re-oxidation and the COS are not estimated (a data gap; the sources
   account them as CO2 and SO2). No issue.
-- **L-5** Core's packaged `ipcc2021` method and elementary-flow crosswalk have no CF4, C2F6 or HF,
-  so the folder's climate total leaves the PFCs out (`cheme.lca-elementary-uncharacterised`).
-  New core issue **core#421**; the library's shared biosphere identities carry them in the Atlas
-  build.
+- **L-5** (resolved for the PFCs by core#428, pin 8150990) Core's packaged `ipcc2021` method had
+  no CF4 or C2F6, so the climate total left the PFCs out (core#421). It now characterises them;
+  HF stays `cheme.lca-elementary-uncharacterised` (not a greenhouse gas).
 - **L-6** A design specification cannot vary a reaction's conversion: the HF generation is set by
   a hand-calculated conversion of the alumina's water instead of a target. Commented on the
   existing **core#401** (a specification on a separator's recovery).
