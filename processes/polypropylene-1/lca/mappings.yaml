@@ -1,11 +1,23 @@
-# polypropylene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Propylene stays a reported gap: the shared
-# vocabulary has no entry, and the Atlas producer of the slug is not chosen here.
+# polypropylene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, names an
+# Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the propylene to propylene-pdh-1 (polymer grade, the producer acrylic-acid-1,
+# acrylonitrile-1, 2-ethylhexanol-1 and propylene-oxide-1 link too; its source is a PDH-PP
+# complex), the hydrogen to hydrogen-1, the dryer's and the consumable nitrogen to asu-1's gaseous
+# nitrogen, the steamer's live steam to the site boiler (utility-steam-ng-boiler) and the LP steam heat by energy. Electricity,
+# cooling water and the steamer condensate link by the shared lci/mappings.yaml. The vent to the
+# thermal oxidiser, the catalyst system and the additives stay reported gaps (DESIGN.md D-010).
+#
+# Changed from the Tier 1 entry (US plant data, ACC/Franklin 2021): its propylene, a gap there
+# because no supplier was chosen, now links propylene-pdh-1 (D-003); its natural gas is gone (the
+# heat is LP steam here); its nitrogen now links asu-1.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:propylene":
-    atlas: false
-    source: "Polymer-grade propylene; the supplier is not decided. ethylene-1's propylene (polymer grade, a cracker co-product) and propylene-pdh-1 are candidates. Link one explicitly once chosen."
-  "feed:natural-gas":
-    atlas: false
-    source: "Pipeline natural gas: the only Atlas producer of the slug methane is hda-1's fuel gas, which is not natural gas (as utility-steam-ng-boiler)."
+  "feed:C3F": {dataset: {path: processes/propylene-pdh-1/lca/datasets/propylene-propane-dehydrogenation.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, polymer-grade propylene by propane dehydrogenation, kg for kg (D-003); ethylene-1's propylene is a minor co-product of an ethane cracker, mass-allocated, and not chosen"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), boosted to the loops' feed pressure (its power neglected, about 33 g/t), D-003"}
+  "feed:NIT": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the dryer needs about 200 kPa(a) (D-008)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit, for conveying, blanketing and purges (D-010)"}
+  "feed:STM": {dataset: {path: processes/utility-steam-ng-boiler/lca/datasets/steam-mp-11bara-natural-gas-boiler.yaml, product: "product:steam"}, source: "live steam to the steamer from the site boiler, by mass: the library's natural-gas boiler at 11 bar(a), let down to 450 kPa(a) (D-008), as acrylic-acid-1 and styrene-1 link their process steam; the steam exports of ammonia-1 and hydrogen-1 are not this plant's supply"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the flash line E-201 and the dryer's nitrogen heater (Q3, Q7), counted as the heat it delivers (kWh), D-008"}
