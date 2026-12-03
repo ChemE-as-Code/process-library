@@ -243,9 +243,14 @@ the entry, its registry slug and its consumers (nitrobenzene-1) name it, and und
 allocation the choice of reference flow changes no product's burden per kg. Library hierarchy
 (docs/system-model.md section 2):
 
-1. **Subdivision** is not possible: one splitter, one extraction and one fractionation train make
+1. **Subdivision** is not done: one splitter, one extraction and one fractionation train make
    all five; the raffinate and the C9+ aromatics are what the separation leaves, sold as gasoline
-   components or cracker feed (SRC-1), not wastes.
+   components or cracker feed (SRC-1), not wastes. In principle the reformate splitter C-101
+   could be split off as its own activity (reformate to C6-C8 cut and C9+ aromatics, with its
+   fired reboiler), which would keep its 394 kWh/t of fired heat off the extraction's products;
+   since #648 the C9+ aromatics are the largest co-product, so that subdivision would move the
+   splitter's burden noticeably. It is not done at this stage: the splitter is usually a refinery
+   column (SRC-1 4.2.2.3.1) and the extraction train would still need allocation among four products.
 2. **Physical relationship:** exergy does not apply (all five leave as liquids at 313 K); energy
    content does not either, because benzene, toluene and xylenes are chemical feedstocks, not
    fuels.
