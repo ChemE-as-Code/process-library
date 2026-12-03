@@ -1,0 +1,102 @@
+# Components and templates of sulfur-recovery-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula, as the `chemicals` package gives them),
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas data: `cheme chemistry thermo <CAS> --fit 298.15,2200` (core 1.13.0 with chemicals
+# 1.5.2 and thermo 0.6.1; ethane --fit 298.15,1500, it burns in R-101 and never reaches the
+# furnace's heat): formation enthalpies CRC (H2S, SO2), TRC (S8), ATcT (H2O, CO2, C2H6, CH4),
+# entropies CRC and NIST WebBook, heat capacities fitted to thermo's TRC ideal-gas correlations or
+# WebBook Shomate equations up to 2200 K, because the furnace's intermediate states reach about
+# 1700 K. Single values with the package named (library ADR 0037; DESIGN.md SRC-6). R-103's,
+# the incinerator's and the converters' energy, which `cheme process propagate` writes on the
+# elements basis, rests on these data (DESIGN.md D-008).
+#
+# Sulfur (D-004): elemental sulfur is one component, S8, in the vapour as in the liquid. Below
+# about 700 K the vapour is mainly S8 and S6; at the furnace's temperature it is mainly S2,
+# which the model does not carry (the furnace is a lumped conversion step whose outlet is the
+# waste heat boiler's, L-2). The liquid sulfur of the condensers and the pit is the same
+# component; its enthalpy (fusion, liquid heat capacity) is in scripts/balance.py, which gives the
+# condenser duties, because a separator's latent heat is outside core's duty models (L-3).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: H2S
+    name: Hydrogen sulfide
+    formula: H2S
+    cas: 7783-06-4
+    molar_mass: 34.081
+    normal_boiling_point: 212.8
+    ideal_gas: {dHf_298: -20600.0, S_298: 205.8, cp_R: [3.72321, 0.000469428, 3.01974e-06, -1.99078e-09, 3.78809e-13], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 0.54 %)"}
+  - id: SO2
+    name: Sulfur dioxide
+    formula: SO2
+    cas: 7446-09-5
+    molar_mass: 64.064
+    normal_boiling_point: 263.1
+    ideal_gas: {dHf_298: -296800.0, S_298: 248.2, cp_R: [2.80599, 0.0085942, -7.10997e-06, 2.78994e-09, -4.1532e-13], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 0.27 %)"}
+  - id: S8
+    name: Sulfur (as S8; vapour in the process gas, liquid from the condensers)
+    formula: S8
+    cas: 10544-50-0
+    molar_mass: 256.52
+    normal_boiling_point: 717.8
+    melting_point: 388.36
+    ideal_gas: {dHf_298: 106800.0, S_298: 430.23, cp_R: [14.6219, 0.0207982, -2.25577e-05, 1.06585e-08, -1.83004e-12], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: dHf_298 TRC, S_298 NIST WebBook, cp_R fitted to thermo WEBBOOK_SHOMATE 298.15-2200 K (max deviation 1.95 %); normal boiling point 717.76 K and melting point (monoclinic) 388.36 K as thermo 0.6.1 gives them for sulfur"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [3.92797, -0.000200579, 2.12444e-06, -1.04444e-09, 1.59713e-13], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 0.21 %)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    normal_boiling_point: 194.7
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.58385, 0.00792668, -5.70928e-06, 2.01662e-09, -2.80418e-13], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 0.58 %); normal boiling point is the sublimation point"}
+  - id: C2H6
+    name: Ethane (the hydrocarbons of the acid gas)
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.069
+    normal_boiling_point: 184.57
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [0.74169, 0.0200989, -4.59511e-06, -2.71622e-09, 1.2238e-12], temperature_range: [298.15, 1500], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1500 K (max deviation 0.81 %)"}
+  - id: CH4
+    name: Methane (natural gas to the incinerator)
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.043
+    normal_boiling_point: 111.67
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [1.9943, 0.00713764, 1.29525e-06, -2.18776e-09, 4.92133e-13], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 2.46 %)"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.36
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.5647, -0.000811589, 2.2264e-06, -1.29542e-09, 2.39694e-13], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 0.40 %)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.01424, 0.00183342, -7.2431e-07, 3.42662e-11, 2.97896e-14], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R fitted to thermo TRCIG 298.15-2200 K (max deviation 0.99 %)"}
+  - id: AR
+    name: Argon
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.948
+    normal_boiling_point: 87.30
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.49998, 3.65705e-10, -3.80419e-13, 1.73131e-16, -2.95155e-20], temperature_range: [298.15, 2200], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R fitted to thermo WEBBOOK_SHOMATE 298.15-2200 K"}
+templates:
+  - {id: gas, title: "Claus process gas, air, fuel and flue gas", components: [H2S, SO2, S8, H2O, CO2, C2H6, CH4, N2, O2, AR]}
+# property_method is a placeholder: no benchmarked property package of core covers sulfur vapour
+# and liquid sulfur with H2S, SO2 and water. Every gas-phase step is balanced on the ideal-gas
+# data above; the condensers' latent heat comes from scripts/balance.py (DESIGN.md D-008, L-3).
+property_method:
+  adapter: thermo
+  status: placeholder
