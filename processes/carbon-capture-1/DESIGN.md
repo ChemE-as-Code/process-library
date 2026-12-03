@@ -310,7 +310,7 @@ elementary emissions, consumables, cut-off entries and carbon accounting.
   the stripper are component splits derived from loadings, the reboiler duty is a measured SRD,
   and the absorber is three steps (mixer, degradation, split) of one column. A loading-based
   absorber/stripper with a heat of absorption and a specific reboiler duty would let core solve
-  the CO2 split for a capture rate and the duty for a lean loading. New core issue (see the PR).
+  the CO2 split for a capture rate and the duty for a lean loading. Opened core#417.
 - **L-2: a design specification cannot vary a component separator's recovery** (the capture rate
   as a target). Existing core#401; commented with this case.
 - **L-3: no energy for the reclaimer and the TEG regenerator** (no source states them): cut-off
