@@ -1,0 +1,741 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Sulfur recovery from refinery amine acid gas by the modified Claus process, 100 t/d of liquid
+# sulfur (D-001, D-002): a thermal stage (burner, reaction furnace, waste heat boiler, first
+# sulfur condenser), two catalytic Claus stages (reheater, converter, condenser), a selective
+# oxidation stage of the SuperClaus type with its own air (reheater, oxidation reactor, final
+# condenser), a thermal incinerator on natural gas, the stack, and the sulfur rundown to the pit.
+# The Claus section runs with excess H2S, so that the tail gas of the second converter carries
+# about 1.5 vol% H2S and little SO2, which the selective oxidation turns into sulfur (Lagas,
+# Borsboom and Berben 1988, SRC-3). Where the values come from:
+# - the acid gas is the REF BREF's typical refinery acid gas (90 % H2S, 0.5 % hydrocarbons as
+#   ethane, 9.5 % inerts as CO2, dry; SRC-1 Annex 8.6 B.4), saturated with water at the amine
+#   regenerator's reflux drum (D-003);
+# - the furnace is three conversion steps in series (L-2): R-101 burns the hydrocarbons, R-102
+#   burns H2S with all the oxygen left (the air is substoichiometric), R-103 is the Claus
+#   reaction of the furnace and the waste heat boiler, whose outlet is the boiler's;
+# - the conversions of the furnace's and the converters' Claus reaction and of the selective
+#   oxidation (process/reactions.yaml) are ASSUMED so that each stage lands on its sourced
+#   recovery: the thermal stage 65 to 70 % (AP-42 8.13, Lagas et al.), the two Claus stages the
+#   BREF's two-reactor figures less the 1 to 2 % that Lagas et al. give for the excess H2S, the
+#   whole chain the BREF's median of 98.5 % for catalytic direct oxidation (D-006);
+# - four design specifications (core ADR 0070): the acid gas for 100 t/d of sulfur, the furnace
+#   air for 1.5 vol% H2S in the Claus tail gas, the oxidation air for 1 mol O2 per mol H2S at the
+#   oxidation reactor, the incinerator air for 2 mol% O2 in the flue gas; `cheme process
+#   propagate --fill` writes every flow and composition but the feeds' compositions and the fuel;
+# - the waste heat boiler's net HP steam (Q1) is core's conversion duty of R-103 on the elements
+#   basis (core ADR 0059) after the reheaters' steam (Q2 to Q4); the condensers' LP steam, the
+#   reheaters' duties, the adiabatic outlet temperatures, the blowers' and pump's power and the
+#   incinerator's fuel come from scripts/balance.py (D-008), which reads the propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Sulfur recovery by the modified Claus process with a selective oxidation tail gas stage (100 t/d sulfur)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 t/d of liquid sulfur from refinery amine acid gas (90 vol% H2S dry), 98.5 % sulfur recovery (D-002, D-003, D-006)"
+    default: true
+    capacity: 4.167 t/h liquid sulfur
+    provenance: assumed
+    source: "D-002: 100 t/d, the reference SRU of the REF BREF's cost and CO2 comparisons (Tables 4.83, 4.87, 4.92), 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 5290}
+    target: {stream: S28, quantity: flow, value: 4166.67, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 100 t/d of liquid sulfur to the pit (4166.67 kg/h), the REF BREF's reference SRU size, ASSUMED"
+  - id: furnace-air
+    vary: {stream: S2, initial: 9100}
+    target: {stream: S15, component: H2S, quantity: fraction, basis: mole, value: 0.015}
+    provenance: assumed
+    source: "D-005: 1.5 mol% H2S in the tail gas of the second Claus stage, inside the 0.8 to 3.0 vol% to which SUPERCLAUS-99 controls it (Lagas, Borsboom and Berben 1988, SRC-3); the furnace air is set by it (main air on the acid gas, trim air on the tail gas analyser)"
+  - id: oxidation-air
+    vary: {stream: S17, initial: 1500}
+    target: {stream: S19, component: O2, quantity: ratio, basis: mole, per: {stream: S19, component: H2S}, value: 1.0}
+    provenance: assumed
+    source: "D-006: 1 mol O2 per mol H2S at the oxidation reactor, twice the 0.5 of the selective oxidation, ASSUMED (SRC-3 sets the air in excess of the H2S, no ratio given)"
+  - id: incinerator-air
+    vary: {stream: S25, initial: 4500}
+    target: {stream: S26, component: O2, quantity: fraction, basis: mole, value: 0.02}
+    provenance: assumed
+    source: "D-007: 2 mol% O2 in the wet flue gas, ASSUMED excess for complete oxidation of the H2S"
+
+feeds:
+  - {id: AG, title: "Acid gas from the amine regenerators (H2S, CO2, hydrocarbons, water)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Atmospheric air", category: raw_material, ports: [{id: fur, direction: out}, {id: ox, direction: out}, {id: inc, direction: out}]}
+  - {id: FG, title: "Natural gas to the incinerator", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k301, direction: out, kind: energy}
+      - {id: p501, direction: out, kind: energy}
+products:
+  - {id: SULF, title: "Liquid sulfur to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Incinerator flue gas to the stack", category: off_gas, ports: [{id: in, direction: in}]}
+  - id: HPS
+    title: HP steam export 4500 kPa(a), saturated (heat above boiler feed water)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4500, provenance: assumed, source: "D-008: the waste heat boiler's steam, inside AP-42's 'high to medium pressure' (SRC-2)"}
+      supply_temperature: {value: 530.6, provenance: assumed, source: "D-008: saturation at 4500 kPa(a) (IAPWS-95)"}
+    ports:
+      - {id: whb, direction: in, kind: energy}
+  - id: LPS
+    title: LP steam export 450 kPa(a), saturated (heat above boiler feed water)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "D-008: raised in the sulfur condensers"}
+      supply_temperature: {value: 421.1, provenance: assumed, source: "D-008: saturation at 450 kPa(a) (IAPWS-95)"}
+    ports:
+      - {id: e101, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+
+blocks:
+  - id: FUR
+    title: Thermal stage (air blower, burner and reaction furnace, waste heat boiler, first sulfur condenser)
+    class: ReactingChemicals
+    ports:
+      - {id: ag, direction: in}
+      - {id: air, direction: in}
+      - {id: gas, direction: out}
+      - {id: sul, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: hps, direction: out, kind: energy}
+      - {id: rh1, direction: out, kind: energy}
+      - {id: rh2, direction: out, kind: energy}
+      - {id: rh3, direction: out, kind: energy}
+      - {id: lps, direction: out, kind: energy}
+  - id: CAT
+    title: Catalytic Claus stages (two reheaters, converters and sulfur condensers)
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: sul1, direction: out}
+      - {id: sul2, direction: out}
+      - {id: rh1, direction: in, kind: energy}
+      - {id: rh2, direction: in, kind: energy}
+      - {id: lps1, direction: out, kind: energy}
+      - {id: lps2, direction: out, kind: energy}
+  - id: SOX
+    title: Selective oxidation stage (oxidation air, reheater, oxidation reactor, final sulfur condenser)
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in}
+      - {id: gas, direction: out}
+      - {id: sul, direction: out}
+      - {id: rh3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: lps, direction: out, kind: energy}
+  - id: INC
+    title: Thermal incinerator and stack
+    class: ReactingChemicals
+    ports:
+      - {id: tg, direction: in}
+      - {id: fg, direction: in}
+      - {id: air, direction: in}
+      - {id: out, direction: out}
+  - id: SUL
+    title: Sulfur rundown, pit and pump
+    class: Mixing
+    ports:
+      - {id: s1, direction: in}
+      - {id: s2, direction: in}
+      - {id: s3, direction: in}
+      - {id: s4, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- thermal stage (D-005)
+  - id: K101
+    block: FUR
+    title: Combustion air blower K-101
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: R101
+    block: FUR
+    title: Acid gas burner, hydrocarbon combustion (lumped part of the reaction furnace F-101)
+    class: ReactingChemicals
+    reactions: [HC_OX]
+    conversion: {HC_OX: 1.0}
+    reactor: conversion
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: ag, direction: in, delegates: ag}
+      - {id: air, direction: in}
+      - {id: out, direction: out}
+  - id: R102
+    block: FUR
+    title: Reaction furnace F-101, H2S oxidation with the rest of the air (lumped part)
+    class: ReactingChemicals
+    reactions: [H2S_BURN]
+    conversion: {H2S_BURN: 1.0}
+    reactor: conversion
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R103
+    block: FUR
+    title: Reaction furnace F-101, Claus reaction, and waste heat boiler E-100 (HP steam)
+    class: ReactingChemicals
+    reactions: [CLAUS]
+    conversion: {CLAUS: 0.70}
+    reactor: conversion
+    energy_port: hps
+    links: [{target: equipment, ref: E-100}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hps, direction: out, kind: energy, delegates: hps}
+      - {id: rh1, direction: out, kind: energy, delegates: rh1}
+      - {id: rh2, direction: out, kind: energy, delegates: rh2}
+      - {id: rh3, direction: out, kind: energy, delegates: rh3}
+  - id: E101
+    block: FUR
+    title: First sulfur condenser E-101 (LP steam)
+    class: Separating
+    recovery:
+      outlets:
+        liq: {S8: 1.0}
+      provenance: assumed
+      source: "D-006: every sulfur vapour condensed at 433 K; the sulfur vapour and mist the real condensers let pass are lumped into the selective oxidation's figure (D-006)"
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: sul}
+      - {id: lps, direction: out, kind: energy, delegates: lps}
+  # ---------------------------------------------------------------- catalytic Claus stages (D-006)
+  - id: H201
+    block: CAT
+    title: First reheater H-201 (HP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: rh1}
+  - id: R201
+    block: CAT
+    title: First Claus converter R-201 (activated alumina, adiabatic)
+    class: ReactingChemicals
+    reactions: [CLAUS]
+    conversion: {CLAUS: 0.85}
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E201
+    block: CAT
+    title: Second sulfur condenser E-201 (LP steam)
+    class: Separating
+    recovery:
+      outlets:
+        liq: {S8: 1.0}
+      provenance: assumed
+      source: "D-006: as E-101"
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: sul1}
+      - {id: lps, direction: out, kind: energy, delegates: lps1}
+  - id: H202
+    block: CAT
+    title: Second reheater H-202 (HP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: rh2}
+  - id: R202
+    block: CAT
+    title: Second Claus converter R-202 (activated alumina, adiabatic)
+    class: ReactingChemicals
+    reactions: [CLAUS]
+    conversion: {CLAUS: 0.85}
+    reactor: conversion
+    links: [{target: equipment, ref: R-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E202
+    block: CAT
+    title: Third sulfur condenser E-202 (LP steam)
+    class: Separating
+    recovery:
+      outlets:
+        liq: {S8: 1.0}
+      provenance: assumed
+      source: "D-006: as E-101"
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: sul2}
+      - {id: lps, direction: out, kind: energy, delegates: lps2}
+  # ---------------------------------------------------------------- selective oxidation (D-006)
+  - id: K301
+    block: SOX
+    title: Oxidation air blower K-301
+    class: Compressing
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M301
+    block: SOX
+    title: Oxidation air into the Claus tail gas
+    class: Mixing
+    ports:
+      - {id: a, direction: in, delegates: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out}
+  - id: H301
+    block: SOX
+    title: Third reheater H-301 (HP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: rh3}
+  - id: R301
+    block: SOX
+    title: Selective oxidation reactor R-301 (iron and chromium oxides on alumina, adiabatic)
+    class: ReactingChemicals
+    reactions: [SOX, H2S_OX]
+    conversion: {SOX: 0.722, H2S_OX: 0.05}
+    reactor: conversion
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E301
+    block: SOX
+    title: Final sulfur condenser E-301 (LP steam)
+    class: Separating
+    recovery:
+      outlets:
+        liq: {S8: 1.0}
+      provenance: assumed
+      source: "D-006: as E-101"
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: sul}
+      - {id: lps, direction: out, kind: energy, delegates: lps}
+  # ---------------------------------------------------------------- incinerator (D-007)
+  - id: R401
+    block: INC
+    title: Thermal incinerator F-401 (natural gas, adiabatic) and stack
+    class: ReactingChemicals
+    reactions: [H2S_OX, S_OX, CH4_OX]
+    conversion: {H2S_OX: 1.0, S_OX: 1.0, CH4_OX: 1.0}
+    reactor: conversion
+    links: [{target: equipment, ref: F-401}]
+    ports:
+      - {id: tg, direction: in, delegates: tg}
+      - {id: fg, direction: in, delegates: fg}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: out}
+  # ---------------------------------------------------------------- sulfur (D-009)
+  - id: M501
+    block: SUL
+    title: Sulfur rundown through seal legs to the pit T-501
+    class: Mixing
+    links: [{target: equipment, ref: T-501}]
+    ports:
+      - {id: s1, direction: in, delegates: s1}
+      - {id: s2, direction: in, delegates: s2}
+      - {id: s3, direction: in, delegates: s3}
+      - {id: s4, direction: in, delegates: s4}
+      - {id: out, direction: out}
+  - id: P501
+    block: SUL
+    title: Sulfur pump P-501 to storage
+    class: Pumping
+    links: [{target: equipment, ref: P-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+
+streams:
+  - id: S1
+    title: Acid gas from the amine regenerators
+    from: AG.out
+    to: R101.ag
+    template: gas
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-003: the regenerator's reflux drum at 45 degC, ASSUMED"}
+        pressure: {value: 170, provenance: assumed, source: "D-003: AP-42 8.13 gives furnace pressures rarely above 70 kPa(g) (SRC-2); 170 kPa(a) at the burner, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: the knock-out drum ahead of the burner removes any liquid"}
+        composition: {basis: mole_fraction, values: {H2S: 0.849203, CO2: 0.089638, C2H6: 0.004718, H2O: 0.056441}, provenance: assumed, source: "D-003: REF BREF Annex 8.6 B.4 case 2, the typical refinery acid gas (90 % H2S, 0.5 % hydrocarbons taken as ethane, 9.5 % inerts taken as CO2, dry; SRC-1), saturated with water at 318.15 K and 170 kPa(a) (IAPWS-95 vapour pressure 9.595 kPa: 5.644 mol% water)"}
+        flow: {value: 5288.95, provenance: calculated, source: 'cheme process propagate: spec rate (S28 flow kg/h 4166.67)', fingerprint: c01d7aeb4591bf50}
+  - id: S2
+    title: Combustion air to the blower
+    from: AIR.fur
+    to: K101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003: ambient"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {N2: 0.78112, O2: 0.20958, AR: 0.0093}, provenance: assumed, source: "D-003: dry air (78.08 N2, 20.95 O2, 0.93 Ar mol%) without its 0.04 mol% CO2, which would pass to the stack as a false fossil emission, normalised; humidity left out, ASSUMED"}
+        flow: {value: 9087.12, provenance: calculated, source: 'cheme process propagate: spec furnace-air (S15 H2S mole fraction 0.015)', fingerprint: c01d7aeb4591bf50}
+  - id: S3
+    title: Combustion air to the burner
+    from: K101.out
+    to: R101.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 365.39, provenance: assumed, source: "scripts/balance.py: K-101's discharge (D-008)"}
+        pressure: {value: 175, provenance: assumed, source: "D-005: the burner's air pressure, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        composition: {basis: mole_fraction, values: {N2: 0.78112, O2: 0.20958, AR: 0.0093}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: 296446fd21ad0f7e}
+        flow: {value: 9087.12, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: 296446fd21ad0f7e}
+  - id: S4
+    title: Burner gas after the hydrocarbons (lumped intermediate state of F-101)
+    from: R101.out
+    to: R102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 418.65, provenance: assumed, source: "scripts/balance.py: adiabatic, a lumped state of the furnace model, not a temperature of the real flame (D-005, L-2)"}
+        pressure: {value: 165, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 14376.1, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S3', fingerprint: 82e36d1c586edde9}
+        composition: {basis: mole_fraction, values: {H2S: 0.280989, SO2: 0.0, S8: 0.0, H2O: 0.0233589, CO2: 0.0327822, C2H6: 0.0, CH4: 0.0, N2: 0.522049, O2: 0.134605, AR: 0.0062155}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S3', fingerprint: dfc03575fbae8ac2}
+  - id: S5
+    title: Furnace gas after the H2S oxidation (lumped intermediate state of F-101)
+    from: R102.out
+    to: R103.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 1661.42, provenance: assumed, source: "scripts/balance.py: adiabatic, a lumped state of the furnace model before its Claus reaction, not the furnace temperature (D-005, L-2)"}
+        pressure: {value: 165, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 14376.1, provenance: calculated, source: 'cheme process propagate: reactor R102 from S4', fingerprint: 9c823a7966c68956}
+        composition: {basis: mole_fraction, values: {H2S: 0.200237, SO2: 0.0939522, S8: 0.0, H2O: 0.118408, CO2: 0.0343222, C2H6: 0.0, CH4: 0.0, N2: 0.546573, O2: 0.0, AR: 0.00650748}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S4', fingerprint: 7cbe373b42ef5409}
+  - id: S6
+    title: Waste heat boiler outlet to the first condenser
+    from: R103.out
+    to: E101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 623.15, provenance: assumed, source: "D-005: 350 degC at the waste heat boiler's outlet, ASSUMED: the sulfur stays vapour, the boiler's tubes stay hot enough"}
+        pressure: {value: 160, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 14376.1, provenance: calculated, source: 'cheme process propagate: reactor R103 from S5', fingerprint: dfd9002a638b218d}
+        composition: {basis: mole_fraction, values: {H2S: 0.071649, SO2: 0.0293939, S8: 0.0257196, H2O: 0.260655, CO2: 0.0357935, C2H6: 0.0, CH4: 0.0, N2: 0.570003, O2: 0.0, AR: 0.00678643}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S5', fingerprint: fd22b8bac923e601}
+  - id: S7
+    title: Process gas from the first condenser to the first reheater
+    from: E101.gas
+    to: H201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006: about 160 degC at the condensers' outlet (Lagas et al. 1988, SRC-3)"}
+        pressure: {value: 155, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11539.1, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: 23db70ca6cfd17bd}
+        composition: {basis: mole_fraction, values: {H2S: 0.0735404, SO2: 0.0301698, S8: 0.0, H2O: 0.267536, CO2: 0.0367384, C2H6: 0.0, CH4: 0.0, N2: 0.58505, O2: 0.0, AR: 0.00696558}, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: 23db70ca6cfd17bd}
+  - id: S8
+    title: Liquid sulfur from the first condenser
+    from: E101.liq
+    to: M501.s1
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 155, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2836.98, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: 23db70ca6cfd17bd}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.0, S8: 1.0, H2O: 0.0, CO2: 0.0, C2H6: 0.0, CH4: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: 23db70ca6cfd17bd}
+  - id: S9
+    title: Reheated gas to the first converter
+    from: H201.out
+    to: R201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 513.15, provenance: assumed, source: "D-006: 240 degC, inside the 200 to 250 degC to which the gas is reheated (Lagas et al. 1988, SRC-3) and AP-42's 200 to 315 degC for the converters (SRC-2)"}
+        pressure: {value: 152, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11539.1, provenance: calculated, source: 'cheme process propagate: pass-through H201 from S7', fingerprint: f3f6ddd743ab26e2}
+        composition: {basis: mole_fraction, values: {H2S: 0.0735404, SO2: 0.0301698, S8: 0.0, H2O: 0.267536, CO2: 0.0367384, C2H6: 0.0, CH4: 0.0, N2: 0.58505, O2: 0.0, AR: 0.00696558}, provenance: calculated, source: 'cheme process propagate: pass-through H201 from S7', fingerprint: f3f6ddd743ab26e2}
+  - id: S10
+    title: First converter outlet to the second condenser
+    from: R201.out
+    to: E201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 591.41, provenance: assumed, source: "scripts/balance.py: R-201 adiabatic (D-006)"}
+        pressure: {value: 147, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11539.1, provenance: calculated, source: 'cheme process propagate: reactor R201 from S9', fingerprint: a954747e49cd0151}
+        composition: {basis: mole_fraction, values: {H2S: 0.0226142, SO2: 0.00459918, S8: 0.00977327, H2O: 0.324018, CO2: 0.0373368, C2H6: 0.0, CH4: 0.0, N2: 0.59458, O2: 0.0, AR: 0.00707904}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S9', fingerprint: 08a84223d266f35d}
+  - id: S11
+    title: Process gas from the second condenser to the second reheater
+    from: E201.gas
+    to: H202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006: as S7"}
+        pressure: {value: 142, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 10505.6, provenance: calculated, source: 'cheme process propagate: separator E201 from S10', fingerprint: dc7b0d71f08e1fd9}
+        composition: {basis: mole_fraction, values: {H2S: 0.0228374, SO2: 0.00464457, S8: 0.0, H2O: 0.327216, CO2: 0.0377053, C2H6: 0.0, CH4: 0.0, N2: 0.600448, O2: 0.0, AR: 0.0071489}, provenance: calculated, source: 'cheme process propagate: separator E201 from S10', fingerprint: dc7b0d71f08e1fd9}
+  - id: S12
+    title: Liquid sulfur from the second condenser
+    from: E201.liq
+    to: M501.s2
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 142, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1033.47, provenance: calculated, source: 'cheme process propagate: separator E201 from S10', fingerprint: dc7b0d71f08e1fd9}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.0, S8: 1.0, H2O: 0.0, CO2: 0.0, C2H6: 0.0, CH4: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E201 from S10', fingerprint: dc7b0d71f08e1fd9}
+  - id: S13
+    title: Reheated gas to the second converter
+    from: H202.out
+    to: R202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 483.15, provenance: assumed, source: "D-006: 210 degC, lower than R-201 for a better equilibrium, inside SRC-3's 200 to 250 degC"}
+        pressure: {value: 139, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 10505.6, provenance: calculated, source: 'cheme process propagate: pass-through H202 from S11', fingerprint: 45551b6d051281ea}
+        composition: {basis: mole_fraction, values: {H2S: 0.0228374, SO2: 0.00464457, S8: 0.0, H2O: 0.327216, CO2: 0.0377053, C2H6: 0.0, CH4: 0.0, N2: 0.600448, O2: 0.0, AR: 0.0071489}, provenance: calculated, source: 'cheme process propagate: pass-through H202 from S11', fingerprint: 45551b6d051281ea}
+  - id: S14
+    title: Second converter outlet to the third condenser
+    from: R202.out
+    to: E202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 495.73, provenance: assumed, source: "scripts/balance.py: R-202 adiabatic (D-006)"}
+        pressure: {value: 134, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 10505.6, provenance: calculated, source: 'cheme process propagate: reactor R202 from S13', fingerprint: e1eb6dfa02a9255d}
+        composition: {basis: mole_fraction, values: {H2S: 0.0149786, SO2: 0.000698409, S8: 0.00148412, H2O: 0.335941, CO2: 0.0377986, C2H6: 0.0, CH4: 0.0, N2: 0.601933, O2: 0.0, AR: 0.00716658}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S13', fingerprint: f831b8045038a5d2}
+  - id: S15
+    title: Claus tail gas (excess H2S) to the oxidation stage
+    from: E202.gas
+    to: M301.a
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006: as S7"}
+        pressure: {value: 129, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 10350.6, provenance: calculated, source: 'cheme process propagate: separator E202 from S14', fingerprint: 3907c9bdcfbe2dc2}
+        composition: {basis: mole_fraction, values: {H2S: 0.0150009, SO2: 0.000699447, S8: 0.0, H2O: 0.33644, CO2: 0.0378548, C2H6: 0.0, CH4: 0.0, N2: 0.602827, O2: 0.0, AR: 0.00717723}, provenance: calculated, source: 'cheme process propagate: separator E202 from S14', fingerprint: 3907c9bdcfbe2dc2}
+  - id: S16
+    title: Liquid sulfur from the third condenser
+    from: E202.liq
+    to: M501.s3
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 129, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 155.02, provenance: calculated, source: 'cheme process propagate: separator E202 from S14', fingerprint: 3907c9bdcfbe2dc2}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.0, S8: 1.0, H2O: 0.0, CO2: 0.0, C2H6: 0.0, CH4: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E202 from S14', fingerprint: 3907c9bdcfbe2dc2}
+  - id: S17
+    title: Oxidation air to its blower
+    from: AIR.ox
+    to: K301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003: ambient"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {N2: 0.78112, O2: 0.20958, AR: 0.0093}, provenance: assumed, source: "D-003: dry air, as S2"}
+        flow: {value: 842.738, provenance: calculated, source: 'cheme process propagate: spec oxidation-air (S19 O2 per S19 H2S (mole) 1)', fingerprint: c01d7aeb4591bf50}
+  - id: S18
+    title: Oxidation air into the tail gas
+    from: K301.out
+    to: M301.b
+    template: gas
+    state:
+      design:
+        temperature: {value: 332.23, provenance: assumed, source: "scripts/balance.py: K-301's discharge (D-008)"}
+        pressure: {value: 135, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {N2: 0.78112, O2: 0.20958, AR: 0.0093}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S17', fingerprint: d9eb34f2cb08e767}
+        flow: {value: 842.738, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S17', fingerprint: d9eb34f2cb08e767}
+  - id: S19
+    title: Tail gas with the oxidation air to the third reheater
+    from: M301.out
+    to: H301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 426.87, provenance: assumed, source: "scripts/balance.py: S15 and S18 mixed adiabatically (D-008)"}
+        pressure: {value: 128, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11193.3, provenance: calculated, source: 'cheme process propagate: mixer M301 from S15 S18', fingerprint: ff68068e8aea6895}
+        composition: {basis: mole_fraction, values: {H2S: 0.013999, SO2: 0.00065273, S8: 0.0, H2O: 0.313969, CO2: 0.0353264, C2H6: 0.0, CH4: 0.0, N2: 0.614736, O2: 0.0139981, AR: 0.00731902}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S15 S18', fingerprint: 7f450ce5da157f32}
+  - id: S20
+    title: Reheated gas to the oxidation reactor
+    from: H301.out
+    to: R301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 483.15, provenance: assumed, source: "D-006: 210 degC, ASSUMED inside SRC-3's 200 to 250 degC reheat"}
+        pressure: {value: 125, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11193.3, provenance: calculated, source: 'cheme process propagate: pass-through H301 from S19', fingerprint: 8e60cef987c65466}
+        composition: {basis: mole_fraction, values: {H2S: 0.013999, SO2: 0.00065273, S8: 0.0, H2O: 0.313969, CO2: 0.0353264, C2H6: 0.0, CH4: 0.0, N2: 0.614736, O2: 0.0139981, AR: 0.00731902}, provenance: calculated, source: 'cheme process propagate: pass-through H301 from S19', fingerprint: 8e60cef987c65466}
+  - id: S21
+    title: Oxidation reactor outlet to the final condenser
+    from: R301.out
+    to: E301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 559.37, provenance: assumed, source: "scripts/balance.py: R-301 adiabatic (D-006)"}
+        pressure: {value: 120, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11193.3, provenance: calculated, source: 'cheme process propagate: reactor R301 from S20', fingerprint: fb58d590c8244902}
+        composition: {basis: mole_fraction, values: {H2S: 0.00320504, SO2: 0.0013583, S8: 0.00126866, H2O: 0.326126, CO2: 0.0354733, C2H6: 0.0, CH4: 0.0, N2: 0.617292, O2: 0.00792735, AR: 0.00734945}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S20', fingerprint: 2fd9e0c55efc4267}
+  - id: S22
+    title: Tail gas to the incinerator
+    from: E301.gas
+    to: R401.tg
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006: as S7"}
+        pressure: {value: 115, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 11052.1, provenance: calculated, source: 'cheme process propagate: separator E301 from S21', fingerprint: a23791a1c9f40d4c}
+        composition: {basis: mole_fraction, values: {H2S: 0.00320911, SO2: 0.00136003, S8: 0.0, H2O: 0.32654, CO2: 0.0355184, C2H6: 0.0, CH4: 0.0, N2: 0.618076, O2: 0.00793742, AR: 0.00735879}, provenance: calculated, source: 'cheme process propagate: separator E301 from S21', fingerprint: a23791a1c9f40d4c}
+  - id: S23
+    title: Liquid sulfur from the final condenser
+    from: E301.liq
+    to: M501.s4
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 115, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 141.201, provenance: calculated, source: 'cheme process propagate: separator E301 from S21', fingerprint: a23791a1c9f40d4c}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.0, S8: 1.0, H2O: 0.0, CO2: 0.0, C2H6: 0.0, CH4: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S21', fingerprint: a23791a1c9f40d4c}
+  - id: S24
+    title: Natural gas to the incinerator
+    from: FG.out
+    to: R401.fg
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: the site's fuel gas network, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-007: natural gas taken as methane, ASSUMED"}
+        flow: {value: 235.24, provenance: assumed, source: "scripts/balance.py: the fuel that brings the incinerator to 973.15 K (D-007)"}
+  - id: S25
+    title: Incinerator air (natural draught)
+    from: AIR.inc
+    to: R401.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007: drawn in by the stack's draught, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {N2: 0.78112, O2: 0.20958, AR: 0.0093}, provenance: assumed, source: "D-003: dry air, as S2"}
+        flow: {value: 5639.58, provenance: calculated, source: 'cheme process propagate: spec incinerator-air (S26 O2 mole fraction 0.02)', fingerprint: c01d7aeb4591bf50}
+  - id: S26
+    title: Flue gas to the stack
+    from: R401.out
+    to: STACK.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 973.15, provenance: assumed, source: "D-007: 700 degC, above the 650 degC that AP-42 8.13 requires for burning all the H2S (SRC-2), ASSUMED; no heat recovery after the incinerator"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 16926.9, provenance: calculated, source: 'cheme process propagate: reactor R401 from S22 S24 S25', fingerprint: dea27561a301a4b4}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.00308386, S8: 0.0, H2O: 0.268235, CO2: 0.046811, C2H6: 0.0, CH4: 0.0, N2: 0.654083, O2: 0.0199996, AR: 0.00778749}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S22 S24 S25', fingerprint: f809252a44d4b401}
+  - id: S27
+    title: Liquid sulfur from the pit to the pump
+    from: M501.out
+    to: P501.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-009: the condensers' rundown temperature; the pit's steam coils hold it, their steam and the pit's heat loss are not counted, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "D-009"}
+        flow: {value: 4166.67, provenance: calculated, source: 'cheme process propagate: mixer M501 from S8 S12 S16 S23', fingerprint: 83899f3b0bb9d6a5}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.0, S8: 1.0, H2O: 0.0, CO2: 0.0, C2H6: 0.0, CH4: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S8 S12 S16 S23', fingerprint: 41fa2f4aa01d3400}
+  - id: S28
+    title: Liquid sulfur to storage
+    from: P501.out
+    to: SULF.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 500, provenance: assumed, source: "D-009: pumped to storage, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-009"}
+        flow: {value: 4166.67, provenance: calculated, source: 'cheme process propagate: pass-through P501 from S27', fingerprint: 61bd2c8adfa2b9af}
+        composition: {basis: mole_fraction, values: {H2S: 0.0, SO2: 0.0, S8: 1.0, H2O: 0.0, CO2: 0.0, C2H6: 0.0, CH4: 0.0, N2: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P501 from S27', fingerprint: 61bd2c8adfa2b9af}
+  # energy streams: Q1 is core's conversion duty of R-103 (the rest after the reheaters); the
+  # others from scripts/balance.py (D-008)
+  - {id: Q1, title: "Waste heat boiler E-100: net HP steam export", kind: energy, from: R103.hps, to: HPS.whb, state: {design: {duty: {value: 5324.5, provenance: calculated, source: 'cheme process propagate: conversion duty R103 from S5 S6', fingerprint: ca0ffce914fde59f}}}}
+  - {id: Q2, title: "HP steam to the first reheater H-201", kind: energy, from: R103.rh1, to: H201.stm, state: {design: {duty: {value: 302.5, provenance: assumed, source: "scripts/balance.py: S7 heated to S9 (D-008)"}}}}
+  - {id: Q3, title: "HP steam to the second reheater H-202", kind: energy, from: R103.rh2, to: H202.stm, state: {design: {duty: {value: 181.0, provenance: assumed, source: "scripts/balance.py: S11 heated to S13 (D-008)"}}}}
+  - {id: Q4, title: "HP steam to the third reheater H-301", kind: energy, from: R103.rh3, to: H301.stm, state: {design: {duty: {value: 215.8, provenance: assumed, source: "scripts/balance.py: S19 heated to S20 (D-008)"}}}}
+  - {id: Q5, title: "First condenser E-101: LP steam", kind: energy, from: E101.lps, to: LPS.e101, state: {design: {duty: {value: 1091.7, provenance: assumed, source: "scripts/balance.py: S6 cooled to S7 and its sulfur condensed (D-008)"}}}}
+  - {id: Q6, title: "Second condenser E-201: LP steam", kind: energy, from: E201.lps, to: LPS.e201, state: {design: {duty: {value: 706.3, provenance: assumed, source: "scripts/balance.py: S10 cooled to S11 and its sulfur condensed (D-008)"}}}}
+  - {id: Q7, title: "Third condenser E-202: LP steam", kind: energy, from: E202.lps, to: LPS.e202, state: {design: {duty: {value: 241.6, provenance: assumed, source: "scripts/balance.py: S14 cooled to S15 and its sulfur condensed (D-008)"}}}}
+  - {id: Q8, title: "Final condenser E-301: LP steam", kind: energy, from: E301.lps, to: LPS.e301, state: {design: {duty: {value: 502.4, provenance: assumed, source: "scripts/balance.py: S21 cooled to S22 and its sulfur condensed (D-008)"}}}}
+  - {id: P1, title: "Combustion air blower K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 179.4, provenance: assumed, source: "scripts/balance.py: one stage from ambient to 175 kPa(a), isentropic efficiency 0.75, ASSUMED (D-008)"}}}}
+  - {id: P2, title: "Oxidation air blower K-301", kind: energy, from: POWER.k301, to: K301.pw, state: {design: {duty: {value: 8.41, provenance: assumed, source: "scripts/balance.py: as K-101, to 135 kPa(a) (D-008)"}}}}
+  - {id: P3, title: "Sulfur pump P-501", kind: energy, from: POWER.p501, to: P501.pw, state: {design: {duty: {value: 0.516, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.5, ASSUMED (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

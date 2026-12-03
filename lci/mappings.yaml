@@ -551,6 +551,14 @@ cutoff_exclusions:
       Spent sulfuric acid (chlor-alkali-1, about 75 wt-% from chlorine drying) sent off site for
       re-use or reconcentration. Cut-off at the point of recycling: it leaves burden-free, the
       user or reconcentrator carries the treatment, and no avoided-acid credit is given.
+  acid-gas-to-sulfur-recovery:
+    decision: >-
+      H2S in refinery or gas-plant acid gas sent to a Claus sulfur recovery unit (hydrotreating-1
+      output:hydrogen-sulfide, hydrocracking-1 output:H2S). Cut-off at the point of material
+      recovery (docs/system-model.md section 3): the acid gas leaves the treater burden-free, the
+      sulfur recovery unit carries the recovery (sulfur-recovery-1 takes it as a free input and
+      gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
+      avoided-sulfur credit is given.
 
 # The substitution variant (--system-model substitution): a separate database,
 # cheme-as-code-atlas-<version>-substitution, never mixed into the default build. It adds the
@@ -571,6 +579,9 @@ substitution:
     spent-sulfuric-acid:
       proxy: spent-sulfuric-acid-credit
       source: Spent acid re-used off site, credited as avoided sulfuric acid. Substitution variant only.
+    acid-gas-to-sulfur-recovery:
+      proxy: acid-gas-sulfur-credit
+      source: Acid gas H2S sent to Claus recovery, credited as avoided sulfur. Substitution variant only.
   proxies:
     steel-scrap-credit:
       name: "steel scrap to recycling, avoided primary steel credit (Atlas screening proxy)"
@@ -596,6 +607,14 @@ substitution:
       inputs:
         - {use: sulfuric-acid, amount: -0.753537, source: "the H2SO4 mass fraction of the spent acid (chlor-alkali-1 dataset composition of product:SPENT); ASSUMED 1:1 displacement of fresh acid, reconcentration not counted (an upper bound of the credit)"}
       source: Avoided burden of the re-used acid; substitution variant only.
+    acid-gas-sulfur-credit:
+      name: "H2S in acid gas to sulfur recovery, avoided sulfur credit (Atlas screening proxy)"
+      reference_product: "hydrogen sulfide, in acid gas, for sulfur recovery"
+      unit: kilogram
+      location: GLO
+      inputs:
+        - {use: sulfur, amount: -0.926725, source: "32.06 / 34.076 kg S per kg H2S (IUPAC 2021 abridged) x 0.985, sulfur-recovery-1's recovery (REF BREF median for catalytic direct oxidation); ASSUMED 1:1 displacement of market sulfur, the recovery's own burden not counted (an upper bound of the credit)"}
+      source: Avoided burden of the recovered sulfur; substitution variant only.
 
 # Multi-functionality in the database (docs/system-model.md, "Multi-functionality"), by
 # "<process-id>" or "<process-id>/<dataset-id>". The study keeps its own choice for its own
@@ -874,6 +893,10 @@ pass_through:
     decision: "Declared zero (chlor-alkali-1: solids leave with the filter cake S10, a waste to landfill); not exported."
   S:
     decision: "Declared zero (sulfuric-acid-1: the sulfur burns completely; the gas template lists S in the tail gas at 0); not exported. A release is an emission with its flow, not free."
+  S8:
+    decision: "Declared zero (sulfur-recovery-1: the incinerator burns any sulfur vapour to SO2; the gas template lists S8 in the flue gas at 0); not exported. A release is an emission with its flow, not free."
+  H2S:
+    decision: "Declared zero (sulfur-recovery-1: the incinerator burns all H2S to SO2; the gas template lists H2S in the flue gas at 0); not exported. A release is an emission with its flow, not free."
   BIURET:
     decision: "Declared zero (urea-1: no emission stream carries biuret, the prilling dust is modelled as urea); not exported. A release is an emission with its flow, not free."
   STARCH:

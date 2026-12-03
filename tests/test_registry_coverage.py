@@ -125,6 +125,7 @@ NO_REGISTRY_IDENTITY = {
     "iron-steel-1/feed:sinter-additives": "not named by the source, so no registry identity (process.yaml comment)",
     "isobutene-1/product:FUELGAS": FUEL_RESIDUE,
     "isobutene-1/product:HEAVIES": FUEL_RESIDUE,
+    "lime-1/consumable:refractory-lining": ARTICLE,
     "lng-terminal-1/feed:INVDRAW": "LNG drawn from the terminal's own tank inventory, not a supply",
     "lng-terminal-1/feed:SHIPVAP": "vapour returned from the carrier the terminal loads, not a supply",
     "maleic-anhydride-1/consumable:vpo-catalyst": CATALYST,

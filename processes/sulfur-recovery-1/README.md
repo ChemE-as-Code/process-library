@@ -6,59 +6,101 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of liquid sulfur, from the H2S of a refinery acid gas, in a modified Claus unit with a catalytic direct oxidation tail gas stage (SuperClaus type) and a thermal incinerator.
+A concept-stage continuous sulfur recovery unit (SRU) for 100 t/d of liquid sulfur from refinery
+amine acid gas: the modified Claus process with two catalytic Claus stages and a selective
+oxidation tail gas stage of the SuperClaus type, and a thermal incinerator. The flowsheet's
+material balance is solved by cheme-as-code, the energy flows come from core and a balance script,
+and the LCI is generated from the flowsheet. Needs cheme-as-code 1.13.0.
 
-## Why this route
+Until December 2026 this folder held a Tier 1 inventory written by hand from the REF BREF's
+utility ranges, with an H2S-only feed. The route category is unchanged; the old dataset is in the
+git history (DESIGN.md D-012).
 
-Recovered sulfur is a by-product of removing H2S from natural gas and refinery streams. US EPA AP-42 (section 8.13.1) puts 90 to 95 % of recovered sulfur on the Claus process. USGS MCS 2024 (pp. 172-173) says most sulfur comes from processing fossil fuels, and in the US from refineries, gas plants and coking plants in that order. The Claus unit runs continuously: its furnace, waste heat boiler and catalytic stages work in steady state on the acid gas from the amine regenerators. Catalytic direct oxidation is the largest tail gas category in the BREF's recovery measurements (26 of 61 data sets, Table 4.89) and in its eight-unit sample (5 of 8, Table 4.103), so the dataset models that category. In the 47-site installed base (Figure 3.36) SuperClaus is the most frequent single tail gas process (10 sites, our count of the figure), but the amine-based units together (SCOT, HCR, RAR: about 12) are more, and about a third of the sites run Claus with no tail gas unit. The choice is therefore a representative middle, not the majority configuration.
+## The process
+
+- **Acid gas.** The REF BREF's typical refinery acid gas (90 % H2S, 9.5 % CO2, 0.5 % hydrocarbons,
+  dry), saturated with water at the amine regenerator: 1.27 t per t of sulfur (1.079 t H2S).
+- **Thermal stage (F-101, E-100, E-101).** The acid gas burns with substoichiometric air: the
+  hydrocarbons burn, 31.9 % of the H2S burns to SO2, and in the furnace (about 1600 K) H2S and SO2
+  react to sulfur. The waste heat boiler raises 4500 kPa(a) steam; the first condenser recovers
+  67.1 % of the sulfur (AP-42 and Lagas et al.: 65 to 70 %).
+- **Two Claus stages (H-201, R-201, E-201; H-202, R-202, E-202).** Reheated with HP steam to 513 and
+  483 K, converted over activated alumina, condensed at 433 K, raising LP steam. The furnace air
+  holds 1.5 vol% H2S in the gas after the second stage (SuperClaus operation with excess H2S,
+  0.8 to 3.0 vol%), so the SO2 runs out: 95.2 % recovered after both stages.
+- **Selective oxidation (K-301, H-301, R-301, E-301).** Air is added, and an iron and chromium oxide
+  catalyst turns most of the H2S directly into sulfur. Its yield is set so that the whole unit
+  recovers 98.5 %, the REF BREF's median for this tail gas category.
+- **Incinerator (F-401).** Everything left burns to SO2 at 973 K on natural gas (56.5 kg/t) and
+  leaves by the stack: 30.4 kg SO2 per t of sulfur.
+- **Sulfur.** The four condensers' sulfur runs to the pit and is pumped to storage.
 
 ## How it is built
 
-`lca/datasets/sulfur-claus-catalytic-oxidation-tgtu.yaml` is a hand-written Tier 1 dataset: every amount is the `formula` of its `parameters`, and `generation.balance` records the closed S, H, C and O balance. The sources are the EU REF BREF (2015) and US EPA AP-42 section 8.13. Facts are in our own form, each with its table in `parameters`.
+| | file |
+|---|---|
+| flowsheet, 5 blocks and 19 steps, four design specifications | `process/flowsheet.yaml`, `process/materials.yaml`, `process/reactions.yaml` |
+| BFD and PFD (generated) | `process/BFD.xml`, `process/PFD.xml` |
+| duties, adiabatic temperatures, the incinerator's fuel, the energy closure | `scripts/balance.py` (balance-output contract) |
+| exergies for the allocation | `scripts/allocation_exergy.py` |
+| equipment list | `equipment/equipment-list.yaml` |
+| decisions, sources, core limits | `DESIGN.md` |
+| LCI | `lca/lca.yaml`, `lca/dataset.yaml` (generated) |
 
-| Item | Value per t S | Source |
-|---|---|---|
-| Recovery | 98.5 %, so 1079 kg H2S in and 30.4 kg SO2 out | REF BREF Table 4.89: median for catalytic direct oxidation; also the EU installed-base median (section 3.23.2) |
-| Fuel | 1300 MJ, as 26.0 kg methane, giving 71.3 kg CO2 | REF BREF Table 4.85: midpoint of 1000 to 1600 MJ/t |
-| Electricity | 67.5 kWh | REF BREF Table 4.85: midpoint of 60 to 75 kWh/t |
-| Steam | 1750 kg produced, all taken as exported (ASSUMED), a co-product | REF BREF Table 4.85: midpoint of 1500 to 2000 kg/t |
-| Cooling water | 10 m3 at a 10 K rise, 116 kWh of heat | REF BREF Table 4.85: midpoint of 0 to 20 m3/t |
-| NOx, CO, hydrocarbons | 0.11, 0.65, 0.02 kg | AP-42 Table 8.13-2, factors per sulfur produced |
+## Key numbers per t of sulfur
 
-Every sulfur atom that misses the pit leaves the incinerator as SO2, as AP-42 assumes for its factors. The oxygen comes from free ambient air. The water from the H2S and the fuel goes to the stack.
+| | |
+|---|---|
+| sulfur recovery | 98.5 % (thermal 67.1 %, after the Claus stages 95.2 %) |
+| acid gas | 1269 kg (1079 kg H2S), free (below) |
+| air | 3737 kg |
+| natural gas (incinerator) | 56.5 kg, 2.82 GJ LHV |
+| electricity | 45.2 kWh |
+| HP steam exported | 1278 kWh (1.95 t at 4500 kPa(a)) |
+| LP steam exported | 610 kWh (0.95 t at 450 kPa(a)) |
+| SO2 to air | 30.4 kg |
+| CO2 to air | 317 kg (155 kg from the natural gas, 147 kg the acid gas's own) |
+| NOx, CO, hydrocarbons | 0.11, 0.65, 0.02 kg (US EPA AP-42 factors) |
+
+## Functional unit and allocation
+
+The unit treats an acid gas and makes sulfur and steam. Under the library's cut-off model, a
+residue sent to material recovery leaves its producer without burden, and whoever recovers it
+carries the recovery (docs/system-model.md section 3), as `waste-incineration-1` takes its waste
+free. So the acid gas enters free, the refineries' H2S outputs (`hydrotreating-1`,
+`hydrocracking-1`) go to the cut-off exclusion `acid-gas-to-sulfur-recovery`, and the products
+are 1 kg of liquid sulfur (the functional unit) and the exported steam. The burdens are shared by
+exergy: sulfur 88.3 %, HP steam 8.7 %, LP steam 2.9 % (DESIGN.md D-010). The steam's shares are an
+upper bound: with the BREF's 1.75 t/t of steam instead of the model's 2.91 t/t the sulfur would
+carry 92.6 %, so its burden here is about 5 % low. The acid gas's own CO2 (147 of the 317 kg/t)
+is on the sulfur too. The cut-off placement is an open maintainer decision. `sulfuric-acid-1` and
+`thionyl-chloride-1` take their sulfur from this unit in the Atlas LCI.
 
 ## What is weak
 
-- **The steam has no pressure and no burden.** The BREF gives kg/t of steam produced only; that none of it is used inside the unit (reheaters, sulfur pit and line heating) is ASSUMED. AP-42 says the waste heat boiler raises high- to medium-pressure steam, without amounts. The hierarchy in docs/system-model.md would allocate it by exergy or energy, which needs its state. The dataset gives all burdens to the sulfur (shares 1/0, recorded as a deviation), as sulfuric-acid-1 does for its steam.
-- **The acid gas is H2S only.** A real feed also carries CO2, NH3 from sour water stripper gas, hydrocarbons and water. These change the air, the fuel and the stack gas, and their CO2 passes through. The REF BREF's one site example (Table 3.88) reports 283 kg CO2/t and 1460 kWh of fuel per t, both well above this dataset. The dataset is a lower view of the energy and of the direct CO2.
-- The utility ranges are for one 20 000 t/yr SRU whose configuration the BREF does not state. Midpoints are our choice. AP-42's NOx, CO and hydrocarbon factors are US source tests, not EU data.
-- The recovery is a daily-average median. Units differ widely: 95.5 to 99.3 % for this tail gas category. The SO2 moves by about 7 times across that range.
-- The data are from 2004 to 2012. `valid_until` is the reference year + 5, 2015, so it has already lapsed.
-- **Heater fuel is counted differently across the refining entries.** Here, in `hydrotreating-1` and in `hydrocracking-1` it is methane burnt in the dataset, with natural gas by mass as the supply; `catalytic-reforming-1` and `fcc-1` map fuel in kWh to natural-gas heat (combustion in the background); `refinery-distillation-1` keeps refinery gas a gap with its combustion in the dataset. No family rule (a refinery fuel gas entry) is decided yet. This entry, like `hydrotreating-1`, leaves out the IPCC CH4 and N2O of the fuel, which `hydrocracking-1` includes (TODO).
-- Uncertainty is `gsd2 = sqrt(high / low)` where the source gives a range (our convention), and ASSUMED elsewhere.
-
-## Linking
-
-The product is the registry's `sulfur`, but the main product carries no `inventory_key` on purpose. With one, the LCI build would switch the sulfur feeds of `sulfuric-acid-1` and `thionyl-chloride-1` from the background market to this plant gate. There is no sulfur market yet, and this dataset's H2S feed is still a gap. Those processes should decide that link in their own `lca/mappings.yaml`. Adding the key is a one-line change once they do.
-
-The H2S feed (`hydrogen-sulfide`, added to the registry with this entry) is a reported mapping gap. No Atlas process makes acid gas: `natural-gas-processing-1` treats a gas with no H2S. Natural gas is not linked to an Atlas producer, as in `styrene-1`.
+- **The stage conversions are set, not predicted.** No Claus equilibrium with S2, S6 and S8, COS
+  and CS2 (DESIGN.md L-1, L-4). The selective oxidation's 72 % yield is a lumped operating figure
+  that carries the losses the model leaves out; the catalyst's vendor paper reports more than
+  90 % for fresh catalyst.
+- **No sour water stripper gas.** A refinery SRU usually burns the SWS gas's ammonia too.
+- **The steam is an upper view.** No heat losses, all condensers raise 450 kPa(a) steam, the pit's
+  and the lines' steam not subtracted: 2.9 t/t exported against the BREF's 1.5 to 2.0 t/t produced.
+- **The fuel is high, the electricity low** against the BREF's typical utilities: the incinerator
+  at 973 K without heat recovery takes 2.8 GJ/t (BREF 1.0 to 1.6 GJ/t, but its annex calls 4 % of the
+  acid gas typical, the model's 4.45 %); only the blowers and the sulfur pump are counted (45 kWh/t
+  against 60 to 75).
+- The furnace is three lumped steps with fictitious intermediate temperatures (L-2); the
+  converters' margins to the sulfur dew point are not checked.
 
 ## Benchmarks
 
-`benchmarks/sulfuric-acid.yaml` has four KPIs, two with an independent reference:
+`benchmarks/sulfuric-acid.yaml` has five KPIs, all outside their reference and explained:
+recovery (AP-42's 99 to 99.9 % for US plants with tail gas treatment; the BREF's 95.5 to 99.3 % for
+the category as a second, not independent, reference), electricity, steam and fuel (the BREF's
+typical utilities, now independent of the dataset), and NOx (one BREF site).
 
-- **Recovery**: checked against AP-42's 99 to 99.9 % for Claus plants with tail gas treatment. The dataset sits below that range, with an explanation. The BREF's 95.5 to 99.3 % for the modelled category is recorded as a second reference, but it is not independent.
-- **NOx**: checked against the BREF's site example, which is independent of the AP-42 factor the dataset uses. The dataset sits below it, with an explanation.
-- **Electricity and steam**: no independent open source was found, so both record `no_open_reference`. The only open figures are the BREF table the dataset takes its midpoints from. The steam entry also records a rough stoichiometric upper bound of about 2.4 t/t, from AP-42's 80 % heat recovery.
+## Not counted yet
 
-## Not counted yet (TODO)
-
-- Acid gas components other than H2S.
-- COS, CS2, H2S and sulfur slip, which are counted as SO2.
-- Claus and oxidation catalysts.
-- Sour water from knock-out drums.
-- Particulates.
-- Sulfur degassing, storage and loading.
-- Boiler blowdown.
-
-The full list is in the dataset's `system_boundary.excluded`.
+Catalyst make-up, the knock-out drum's water, boiler blowdown, the pit's and lines' steam, the
+feed water pumps, COS and CS2 (counted as SO2), the pit vent, particulates, fugitive H2S. The full
+lists are in `lca/lca.yaml`.

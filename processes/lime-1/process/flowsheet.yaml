@@ -1,0 +1,305 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# High-calcium quicklime by calcination of limestone in one natural-gas-fired parallel flow
+# regenerative kiln (PFRK), 500 t/d of screened quicklime (D-001, D-002). Where the values come
+# from:
+# - the limestone's composition is a sourced EU stone analysis turned into minerals (D-004); its
+#   flow is solved by core's design specification `rate` for the product (core ADR 0070), the air
+#   by `air` for the kiln's air ratio (D-007);
+# - R101 converts the carbonates and the fuel by the conversions of process/reactions.yaml
+#   (D-005, D-006); the two shafts' alternating firing is averaged over the cycle (D-003); the
+#   splits of the kiln discharge, the fabric filter and the screen (`recovery:`) are ASSUMED
+#   design values (D-008, D-009); `cheme process propagate --fill` writes every flow and
+#   composition but the feeds' compositions;
+# - the natural gas S2, the shell loss Q1 and the power P1, P2 come from scripts/balance.py
+#   (D-007, D-010): it writes process/furnaces.yaml from the propagated stone S1 and the air
+#   ratio, solves the kiln's energy balance with core's furnace model (`cheme process furnace`,
+#   condensed-phase NASA data) and gives the fuel that closes it. The fuel does not change the
+#   stone flow (the product spec holds on the solids), so one pass of script and propagate agrees;
+# - temperatures are ASSUMED design values inside the sources' statements (D-007).
+schema: cheme/process/v1
+kind: flowsheet
+title: Quicklime by calcination of limestone in a natural-gas-fired parallel flow regenerative kiln (500 t/d)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 500 t/d of screened high-calcium quicklime (20 833 kg/h) from one PFRK on natural gas, 8000 h/a (D-002)"
+    default: true
+    capacity: 500 t/d quicklime
+    provenance: assumed
+    source: "D-002: one kiln inside the CLM BREF's 100 to 600 t/d for PFRKs (Table 2.15, p. 200); a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 37000}
+    target: {stream: S9, quantity: flow, value: 20833.33}
+    provenance: assumed
+    source: "D-002: 500 t/d of screened quicklime (20 833 kg/h)"
+  - id: air
+    vary: {stream: S3, initial: 30000}
+    target: {stream: S3, component: O2, quantity: ratio, basis: mole, per: {stream: S2, component: CH4}, value: 2.4}
+    provenance: assumed
+    source: "D-007: air ratio 1.2 over the methane's stoichiometric oxygen, combustion, lance and cooling air together (the Iran Alumina PFRKs were run with excess air cut from 40 to 20 %, Mirzaei et al. 2022, p. 222)"
+
+feeds:
+  - {id: STONE, title: "Limestone, crushed and screened (kiln feed)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FUEL, title: Natural gas (as methane) to the burner lances, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion, lance and cooling air (ambient)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power (grid)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: kiln, direction: out, kind: energy}
+      - {id: prc, direction: out, kind: energy}
+products:
+  - {id: quicklime, title: "Quicklime, screened lump and pebble lime (product)", category: product, ports: [{id: in, direction: in}]}
+  - {id: byproduct-lime, title: "By-product lime: screen fines and filter dust, sold for other uses", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: Kiln exhaust gas to atmosphere after the fabric filter, category: off_gas, ports: [{id: in, direction: in}]}
+  - id: LOSS
+    title: Heat lost through the shells of the shafts and the crossover channel
+    category: utility
+    utility: {kind: other}
+    ports: [{id: r101, direction: in, kind: energy}]
+
+blocks:
+  - id: KLN
+    title: Parallel flow regenerative kiln (two shafts, preheating, burning and cooling zones)
+    class: ReactingChemicals
+    ports:
+      - {id: stone, direction: in}
+      - {id: fuel, direction: in}
+      - {id: air, direction: in}
+      - {id: lime, direction: out}
+      - {id: gas, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+  - id: DED
+    title: Kiln exhaust dedusting (fabric filter)
+    class: SeparatingMechanically
+    ports:
+      - {id: gas, direction: in}
+      - {id: dust, direction: out}
+      - {id: stack, direction: out}
+  - id: PRC
+    title: Lime crushing and screening
+    class: Crushing
+    ports:
+      - {id: lime, direction: in}
+      - {id: dust, direction: in}
+      - {id: product, direction: out}
+      - {id: bpl, direction: out}
+      - {id: power, direction: in, kind: energy}
+
+steps:
+  # D-003, D-005 to D-007: both shafts in one conversion step, averaged over the firing cycle;
+  # the stone is preheated by the exhaust gas, burnt in the calcining zone and the lime cooled
+  # by the cooling air at the shaft bottom, all inside this box (the furnace model's box)
+  - id: R101
+    block: KLN
+    title: PFRK shafts (preheating, burning and cooling zones; crossover channel)
+    class: ReactingChemicals
+    reactions: [CAL, MGC, COMB]
+    reactor: conversion
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: stone, direction: in, delegates: stone}
+      - {id: fuel, direction: in, delegates: fuel}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  # D-008: the lime is drawn at the shaft bottom; the exhaust leaves the preheating zone of the
+  # shaft that is not firing with the dust it picks up
+  - id: V101
+    block: KLN
+    title: Lime discharge and exhaust gas off the shafts
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets: {gas: {CO2P: 1.0, CO2F: 1.0, H2O: 1.0, N2: 1.0, O2: 1.0, AR: 1.0, CH4: 1.0, CAO: 0.01, CACO3: 0.01, MGO: 0.01, MGCO3: 0.01, SIO2: 0.01, AL2O3: 0.01, FE2O3: 0.01}}
+      provenance: assumed
+      source: "D-008: every gas leaves with the exhaust; 1 % of the kiln's solids leaves as dust (ASSUMED, of the lime's composition), so that dust and screen fines make the 3 % by-product lime, the midpoint of the CLM BREF's 1 to 5 % of production (section 2.3.4, p. 245)"
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: lime, direction: out, delegates: lime}
+      - {id: gas, direction: out, delegates: gas}
+  - id: F101
+    block: DED
+    title: Kiln fabric filter (with the exhaust fan)
+    class: SeparatingMechanically
+    recovery:
+      outlets: {dust: {CAO: 0.998, CACO3: 0.998, MGO: 0.998, MGCO3: 0.998, SIO2: 0.998, AL2O3: 0.998, FE2O3: 0.998}}
+      provenance: assumed
+      source: "D-008: 99.8 % of the dust collected (ASSUMED), which leaves about 8 mg/Nm3 at the BREF's 11 % O2 reference in the stack, below the fabric-filter BAT-AEL of <10 mg/Nm3 (CLM BREF Table 4.8, p. 362); the collected dust is used as product (section 2.3.3.1.1, p. 227)"
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in, delegates: gas}
+      - {id: dust, direction: out, delegates: dust}
+      - {id: gas, direction: out, delegates: stack}
+  # D-009: run-of-kiln lime crushed to below 45 mm in a jaw or roll crusher and screened; the
+  # fines below 5 mm are by-product (CLM BREF section 2.2.6.3)
+  - id: Z201
+    block: PRC
+    title: Lime crusher and multi-deck screen
+    class: Crushing
+    recovery:
+      outlets: {fines: {CAO: 0.020202, CACO3: 0.020202, MGO: 0.020202, MGCO3: 0.020202, SIO2: 0.020202, AL2O3: 0.020202, FE2O3: 0.020202}}
+      provenance: assumed
+      source: "D-009: 2 % of the kiln's lime (2.0202 % of the run-of-kiln lime after the 1 % dust) to fines below 5 mm, of the lime's composition (ASSUMED); with the dust, 3 % by-product (CLM BREF section 2.3.4, p. 245: 1 to 5 %)"
+    links: [{target: equipment, ref: Z-201}]
+    ports:
+      - {id: in, direction: in, delegates: lime}
+      - {id: product, direction: out, delegates: product}
+      - {id: fines, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M201
+    block: PRC
+    title: By-product lime bunker (screen fines and filter dust)
+    class: Mixing
+    links: [{target: equipment, ref: T-202}]
+    ports:
+      - {id: fines, direction: in}
+      - {id: dust, direction: in, delegates: dust}
+      - {id: out, direction: out, delegates: bpl}
+
+streams:
+  - id: S1
+    title: Limestone to the kiln
+    from: STONE.out
+    to: R101.stone
+    template: stone
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (D-007); the furnace model's data start at 298.15 K"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.953602, MGCO3: 0.018656, SIO2: 0.004214, AL2O3: 0.002646, FE2O3: 0.000882, H2O: 0.02}, provenance: assumed, source: "D-004: the Hungarian lime plant's stone of CLM BREF Table 6.29 (p. 442) as minerals on a dry basis (its MgO 0.91 % as MgCO3, 1.904 %; Al2O3 0.27 %, Fe2O3 0.09 %; SiO2 with TiO2, K2O, Na2O and SO3, 0.43 %; CaCO3 the balance, 97.306 %), with 2 wt% moisture (ASSUMED)"}
+        flow: {value: 38398.3, provenance: calculated, source: 'cheme process propagate: spec rate (S9 flow kg/h 20833.3)', fingerprint: 81edb8b84a5505e9}
+  - id: S2
+    title: Natural gas to the lances
+    from: FUEL.out
+    to: R101.fuel
+    template: stone
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (D-007)"}
+        pressure: {value: 400, provenance: assumed, source: "design basis: gas at the kiln's pressure-reducing station (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-007: natural gas taken as methane"}
+        flow: {value: 1503.34, provenance: assumed, source: "scripts/balance.py: D-007: the fuel that closes the kiln's energy balance in cheme process furnace (process/furnaces.yaml)"}
+  - id: S3
+    title: Kiln air (combustion, lance and cooling air)
+    from: AIR.out
+    to: R101.air
+    template: stone
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (D-007)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis; the blowers' pressure rise is in the kiln electricity (D-010)"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 0.78084, O2 0.209476, Ar 0.00934), normalised over the three without its 0.03 % CO2 (D-007); core's furnace model uses the same air with the CO2"}
+        flow: {value: 31081.6, provenance: calculated, source: 'cheme process propagate: spec air (S3 O2 per S2 CH4 (mole) 2.4)', fingerprint: 81edb8b84a5505e9}
+  - id: S4
+    title: Kiln outlet (lime and exhaust gas)
+    from: R101.out
+    to: V101.in
+    template: stone
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CACO3: 0.00374299, MGCO3: 0.0, CAO: 0.183407, MGO: 0.00434629, SIO2: 0.00137765, AL2O3: 0.000509743, FE2O3: 0.000108491, H2O: 0.117677, CH4: 0.0, O2: 0.0191742, N2: 0.428839, AR: 0.00512943, CO2P: 0.187753, CO2F: 0.0479352}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S2 S3', fingerprint: 199f7ff3a44ff6bc}
+        flow: {value: 70983.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S2 S3', fingerprint: 718bd893f5fb0dfc}
+  - id: S5
+    title: Run-of-kiln lime
+    from: V101.lime
+    to: Z201.in
+    template: stone
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-007: lime drawn below 100 C after the cooling zone (CLM BREF section 2.2.6.2, p. 196), 80 C ASSUMED"}
+        flow: {value: 21262.9, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1662e19b3bad4e81}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0193444, MGCO3: 0.0, CAO: 0.947878, MGO: 0.0224624, SIO2: 0.00711993, AL2O3: 0.00263444, FE2O3: 0.0005607, H2O: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, CO2P: 0.0, CO2F: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1662e19b3bad4e81}
+  - id: S6
+    title: Kiln exhaust gas with its dust
+    from: V101.gas
+    to: F101.in
+    template: stone
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-007: exhaust off the preheating zone at about 100 C (ASSUMED; US 6 453 831 B1 gives about 100 C for its natural-gas-fired regenerative shaft kiln)"}
+        flow: {value: 49720.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1662e19b3bad4e81}
+        composition: {basis: mole_fraction, values: {CACO3: 4.62988e-05, MGCO3: 0.0, CAO: 0.00226865, MGO: 5.37613e-05, SIO2: 1.70408e-05, AL2O3: 6.30525e-06, FE2O3: 1.34198e-06, H2O: 0.14556, CH4: 0.0, O2: 0.0237174, N2: 0.530451, AR: 0.00634483, CO2P: 0.23224, CO2F: 0.0592933}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1662e19b3bad4e81}
+  - id: S7
+    title: Filter dust
+    from: F101.dust
+    to: M201.dust
+    template: stone
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CO2P: 0.0, CO2F: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0, CAO: 0.947878, CACO3: 0.0193444, MGO: 0.0224623, MGCO3: 0.0, SIO2: 0.00711992, AL2O3: 0.00263443, FE2O3: 0.000560701}, provenance: calculated, source: 'cheme process propagate: separator F101 from S6', fingerprint: 832d956226990fdd}
+        flow: {value: 214.347, provenance: calculated, source: 'cheme process propagate: separator F101 from S6', fingerprint: 832d956226990fdd}
+  - id: S8
+    title: Clean kiln exhaust gas to the stack
+    from: F101.gas
+    to: STACK.in
+    template: stone
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CO2P: 0.232796, CO2F: 0.0594353, H2O: 0.145909, N2: 0.531721, O2: 0.0237742, AR: 0.00636002, CH4: 0.0, CAO: 4.54816e-06, CACO3: 9.28193e-08, MGO: 1.0778e-07, MGCO3: 0.0, SIO2: 3.41632e-08, AL2O3: 1.26407e-08, FE2O3: 2.69039e-09}, provenance: calculated, source: 'cheme process propagate: separator F101 from S6', fingerprint: 832d956226990fdd}
+        flow: {value: 49506.0, provenance: calculated, source: 'cheme process propagate: separator F101 from S6', fingerprint: 832d956226990fdd}
+  - id: S9
+    title: Quicklime product
+    from: Z201.product
+    to: quicklime.in
+    template: stone
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CAO: 0.947878, CACO3: 0.0193444, MGO: 0.0224624, MGCO3: 0.0, SIO2: 0.00711993, AL2O3: 0.00263444, FE2O3: 0.0005607, H2O: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, CO2P: 0.0, CO2F: 0.0}, provenance: calculated, source: 'cheme process propagate: separator Z201 from S5', fingerprint: e94fc636de2814ce}
+        flow: {value: 20833.3, provenance: calculated, source: 'cheme process propagate: separator Z201 from S5', fingerprint: e94fc636de2814ce}
+  - id: S10
+    title: Screen fines
+    from: Z201.fines
+    to: M201.fines
+    template: stone
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CAO: 0.947878, CACO3: 0.0193444, MGO: 0.0224624, MGCO3: 0.0, SIO2: 0.00711993, AL2O3: 0.00263444, FE2O3: 0.0005607, H2O: 0.0, CH4: 0.0, O2: 0.0, N2: 0.0, AR: 0.0, CO2P: 0.0, CO2F: 0.0}, provenance: calculated, source: 'cheme process propagate: separator Z201 from S5', fingerprint: e94fc636de2814ce}
+        flow: {value: 429.553, provenance: calculated, source: 'cheme process propagate: separator Z201 from S5', fingerprint: e94fc636de2814ce}
+  - id: S11
+    title: By-product lime
+    from: M201.out
+    to: byproduct-lime.in
+    template: stone
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {CAO: 0.947878, CACO3: 0.0193444, MGO: 0.0224624, MGCO3: 0.0, SIO2: 0.00711993, AL2O3: 0.00263444, FE2O3: 0.0005607, CO2P: 0.0, CO2F: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S7 S10', fingerprint: c586eb7c8563ffda}
+        flow: {value: 643.9, provenance: calculated, source: 'cheme process propagate: mixer M201 from S7 S10', fingerprint: 6f8e05fa7548edfb}
+  - id: P1
+    title: Kiln electricity (combustion, cooling and lance air blowers, exhaust fan, drives)
+    kind: energy
+    from: POWER.kiln
+    to: R101.power
+    state:
+      design:
+        duty: {value: 644.3, provenance: assumed, source: "scripts/balance.py: D-010: 30 kWh per t of the kiln's lime, the midpoint of the CLM BREF's 20 to 40 kWh/t for PFRKs (Table 2.23, p. 223)"}
+  - id: P2
+    title: Crusher and screen electricity
+    kind: energy
+    from: POWER.prc
+    to: Z201.power
+    state:
+      design:
+        duty: {value: 63.8, provenance: assumed, source: "scripts/balance.py: D-010: 3 kWh per t of run-of-kiln lime (ASSUMED, below the 4 to 10 kWh/t the CLM BREF gives for coarse lime grinding, section 2.3.2.3, p. 224)"}
+  - id: Q1
+    title: Shell heat loss of the kiln
+    kind: energy
+    from: R101.loss
+    to: LOSS.r101
+    state:
+      design:
+        duty: {value: 1044.5, provenance: assumed, source: "scripts/balance.py: D-007: 5 % of the fuel heat (ASSUMED) lost through the shells of the shafts and the crossover channel"}
+
+layout: {bfd: {}, pfd: {}}

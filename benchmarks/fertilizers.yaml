@@ -23,14 +23,17 @@
 #   does not use, so they are independent of it; both are explained.
 #
 # npk-fertilizers-1:
-# What is and is not independent of npk-fertilizers-1's dataset:
-# - Electricity has no reference: the BREF's two nitrophosphate figures are the dataset's own inputs
-#   (it takes their midpoint), so they are not recorded as a range (review 2026-11-05).
+# What is and is not independent of npk-fertilizers-1's dataset (the Tier 2 flowsheet, #617):
+# - Electricity, steam and natural gas are bound to the BREF's two nitrophosphate figures (AMI
+#   Linz and infoMil 2001, Table 7.3), which the flowsheet does not use: its electricity is its own
+#   fans, drives and pumps, its steam the AN evaporator's balance, its gas the spherodiser's heat
+#   balance. The Tier 0 dataset took their midpoints, so the electricity KPI had no reference then.
 # - The CaCO3 and CO2 per t P2O5 come from the same EFMA booklet whose NP-solution composition sets
-#   the dataset's CNTH, so they check the stoichiometry against the booklet's own totals, not
+#   the crystalliser's yield, so they check the stoichiometry against the booklet's own totals, not
 #   against plant data.
 # - The rock per t P2O5 is the only check of a feed that does not share its number with the
 #   dataset (the dataset's rock grade is from the BREF's Table 5.2, the booklet's from its plant).
+# - The emissions to air are not bound: they are set to EFMA's BAT levels and AMI Linz's loads.
 #
 # ammonium-sulfate-1 (the Tier 2 dataset generated from its flowsheet, #613):
 # The dust reference is a US emission limit, not plant data: any compliant dryer is inside it. The
@@ -185,14 +188,58 @@ kpis:
   npk-np-specific-electricity:
     title: Electricity per t of NPK, nitrophosphate route
     unit: kWh/t
-    no_open_reference: >-
-      No open source independent of the dataset found (2026-11-05). The only open figures for the
-      nitrophosphate route are the two of LVIC-AAF BREF Table 7.3, p. 290 (AMI Linz 109 kWh/t,
-      infoMil 2001 50 kWh/t), and the dataset takes its value as their midpoint, so a range made of
-      them would only check the transcription. Read: EFMA (2000) BAT booklet No. 7 (no energy
-      figures); UNIDO (1985) comparison of the Odda NPK process (downloads.unido.org, costs only).
-      Not found as open text: Davis and Haglund (1999) SIK report 654. ecoinvent NPK datasets are
-      licensed and not used.
+    references:
+      - id: bref-lvic-aaf-npk-np-electricity-ami-linz
+        range: [109, 109]
+        basis: unallocated
+        note: >-
+          One plant's reported figure for NP and NPK by the nitrophosphate route, recorded as a
+          zero-width range and not widened. The source does not say whether it covers the CNTH
+          conversion and the AN evaporation. The dataset does not use it: its electricity is the
+          flowsheet's own fans, drives and pumps.
+        conditions: {technology: "nitrophosphate route, NP and NPK, AMI Linz (spherodisers)", product: NP and NPK, region: AT}
+        source: &bref-t73
+          citation: "European Commission, JRC/EIPPCB (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf
+          locator: Section 7.3, Table 7.3, pp. 290-291
+          kind: bref
+          accessed: "2026-12-03"
+      - id: bref-lvic-aaf-npk-np-electricity-infomil
+        range: [50, 50]
+        basis: unallocated
+        note: One figure for the nitrophosphate route with chemical granulation (infoMil 2001), recorded as a zero-width range and not widened.
+        conditions: {technology: "nitrophosphate route, chemical granulation (Dutch infoMil notes, 2001)", product: NPK, region: NL}
+        source: *bref-t73
+  npk-np-specific-steam:
+    title: Steam per t of NPK, nitrophosphate route
+    unit: kg/t
+    references:
+      - id: bref-lvic-aaf-npk-np-steam-ami-linz
+        range: [170, 170]
+        basis: unallocated
+        note: One plant's reported figure for NP and NPK by the nitrophosphate route, by mass of steam (pressure not stated), recorded as a zero-width range and not widened.
+        conditions: {technology: "nitrophosphate route, NP and NPK, AMI Linz (spherodisers)", product: NP and NPK, region: AT}
+        source: *bref-t73
+      - id: bref-lvic-aaf-npk-np-steam-infomil
+        range: [310, 310]
+        basis: unallocated
+        note: One figure for the nitrophosphate route with chemical granulation (infoMil 2001), recorded as a zero-width range and not widened.
+        conditions: {technology: "nitrophosphate route, chemical granulation (Dutch infoMil notes, 2001)", product: NPK, region: NL}
+        source: *bref-t73
+  npk-np-natural-gas:
+    title: Natural gas per t of NPK, nitrophosphate route (LHV)
+    unit: kWh/t
+    references:
+      - id: bref-lvic-aaf-npk-np-natural-gas-infomil
+        range: [116, 116]
+        basis: unallocated
+        note: >-
+          One figure for the nitrophosphate route with chemical granulation (infoMil 2001), given in
+          kWh per t; the heating value it is counted on is not stated (LHV is our reading). Recorded
+          as a zero-width range. The same table gives AMI Linz 23 Nm3/t for NP and NPK, about 229
+          kWh/t at methane's LHV (our conversion, not a reference here).
+        conditions: {technology: "nitrophosphate route, chemical granulation (Dutch infoMil notes, 2001)", product: NPK, region: NL}
+        source: *bref-t73
   npk-np-calcium-carbonate:
     title: Calcium carbonate from the CNTH conversion per t of P2O5 in the NPK
     unit: t/t
@@ -396,22 +443,52 @@ datasets:
         reference: bref-lvic-aaf-can-steam-ami-linz
         out_of_range_reason: "175 kg/t, the midpoint of the EFMA/infoMil range of 150 to 200 kg/t (BREF Table 9.3); AMI Linz reports 13 kg/t, more than ten times less, without a stated reason (autothermal granulation, BREF 9.4.5, is one reading). The dataset represents the range, not one plant, so it may overstate the steam of a plant like AMI Linz."
   - process: npk-fertilizers-1
-    dataset: npk-nitrophosphate-odda
-    conditions: {technology: "nitrophosphate route with CNTH conversion, model rock 33.6 % P2O5 (Khouribga, as phosphoric-acid-1's former Tier 1 dataset)", product: NPK 15-15-15, basis: stoichiometric screening}
+    dataset: npk-15-15-15-by-the-nitrophosphate-odda-route-with-cnth-conversion-to-ammonium-nitrate-and-lime-50-t-h
+    conditions: {technology: "nitrophosphate route, CNTH crystallised at 278 K and converted to AN and lime, spherodiser, combined scrubber; Khouribga model rock (33.4 % P2O5)", product: NPK 15-15-15, capacity: 50 t/h, basis: concept flowsheet balance}
+    constants:
+      mp-steam-latent:
+        value: 2030.5
+        unit: kJ/kg
+        provenance: calculated
+        source: "heat of vaporisation of water at the saturation temperature of 900 kPa(a), 448.5 K: 36 579.5 kJ/kmol (thermo 0.6.1 EnthalpyVaporization, HEOS_FIT) / 18.015 kg/kmol; processes/npk-fertilizers-1/scripts/balance.py H2O_HVAP; the steam feed:STM is counted as the heat it delivers (kWh)"
+      ch4-lhv:
+        value: 50.03
+        unit: MJ/kg
+        provenance: calculated
+        source: "lower heating value of methane at 298.15 K from the formation enthalpies of chemicals 1.5.2 (ATcT: CH4 -74.53, CO2 -393.47, H2O gas -241.826 kJ/mol): 802.59 kJ/mol / 16.043 g/mol; feed:NG is natural gas taken as methane (processes/npk-fertilizers-1 DESIGN.md D-010)"
+      caco3-in-lime:
+        value: 0.79822
+        unit: kg/kg
+        provenance: calculated
+        source: "mass fraction of CaCO3 in the lime filter cake product:LIME, flowsheet stream S34 of processes/npk-fertilizers-1 (17 174.9 kg/h CaCO3 in 21 516.5 kg/h, the rest water, AN, CaHPO4 and CaF2)"
     kpis:
-      npk-np-specific-electricity: {expression: feed:electricity / product:npk, per: product:npk}
+      npk-np-specific-electricity:
+        expression: feed:POWER / product:NPK
+        per: product:NPK
+        reference: bref-lvic-aaf-npk-np-electricity-infomil
+        out_of_range_reason: "30.7 kWh/t, below both figures of BREF Table 7.3 (infoMil 50, AMI Linz 109 kWh/t): the flowsheet counts the fans of its gases, the pumps and ASSUMED drive allowances (21 kWh/t) only; rock handling, product screening and crushing outside G-501, coating, conveying, storage and loading and compressed air are a declared cut-off without an amount (lca/lca.yaml handling-and-auxiliary-power), and the cooling-water pumps are in the cooling-water proxy; and the spherodiser's air is set by its heat balance, below AMI Linz's gas volume (D-008, D-010 in processes/npk-fertilizers-1/DESIGN.md)."
+      npk-np-specific-steam:
+        expression: feed:STM / const:mp-steam-latent / product:NPK
+        per: product:NPK
+        reference: bref-lvic-aaf-npk-np-steam-ami-linz
+        out_of_range_reason: "257 kg/t of 900 kPa(a) steam, between AMI Linz's 170 and infoMil's 310 kg/t (BREF Table 7.3, neither with a pressure): all of it is the two-effect AN evaporator from 65 to 95 wt% (D-006, D-008); the neutraliser's own heat evaporates the NPK slurry, so the NPK section takes no steam."
+      npk-np-natural-gas:
+        expression: feed:NG * const:ch4-lhv / product:NPK
+        per: product:NPK
+        reference: bref-lvic-aaf-npk-np-natural-gas-infomil
+        out_of_range_reason: "99.8 kWh/t (LHV), 14 % below infoMil's 116 kWh/t and well below AMI Linz's 23 Nm3/t (about 229 kWh/t at methane's LHV, BREF Table 7.3): the spherodiser's heat balance with 12 wt% water in the slurry, air at 593 K and a 10 % heat loss (D-010); AMI Linz's larger gas volume and any air heating beyond the spherodiser are not modelled."
       npk-np-calcium-carbonate:
-        expression: product:calcium-carbonate / ( product:npk * 0.15 )
+        expression: product:LIME * const:caco3-in-lime / ( product:NPK * 0.15 )
         reference: efma-2000-npk-np-caco3
-        out_of_range_reason: "2.30 t/t, 4 % above the source's rounded 'around 2.2': the dataset takes the typical CaO/P2O5 of 0.25 in the NP solution and the Khouribga model rock (51.6 % CaO); the source's value depends on the rock and the cooling temperature."
+        out_of_range_reason: "2.29 t/t, 4 % above the source's 'around 2.2' (which depends on the rock and the cooling temperature): the crystalliser's yield is set for EFMA's typical NP solution (CaO/P2O5 0.252) with the Khouribga model rock (51.2 % CaO), D-003, D-005."
       npk-np-co2-conversion:
-        expression: feed:carbon-dioxide / ( product:npk * 0.15 )
+        expression: feed:CO2F / ( product:NPK * 0.15 )
         reference: efma-2000-npk-np-co2
-        out_of_range_reason: "1.01 t/t, 1 % above the source's rounded 'around 1.0': one CO2 per CaCO3 by stoichiometry (see npk-np-calcium-carbonate); the source does not state the CO2 purity or losses."
+        out_of_range_reason: "1.03 t/t, 3 % above the source's 'around 1.0': one CO2 per CaCO3 (see npk-np-calcium-carbonate) and the ammonium carbonate's ASSUMED 2 % excess, released to air (D-006)."
       npk-np-phosphate-rock:
-        expression: feed:phosphate-rock / ( product:npk * 0.15 )
+        expression: feed:ROCK / ( product:NPK * 0.15 )
         reference: efma-2000-npk-np-rock
-        out_of_range_reason: "2.98 t/t against about 3.5: the dataset's model rock is the Khouribga rock of BREF Table 5.2 (33.6 % P2O5 as modelled, 33.4 % in the analysis, which would give 2.99 t/t), while the source's plant takes a leaner rock (about 28.6 % P2O5). The rock grade differs, not the stoichiometry (dataset parameter M_R)."
+        out_of_range_reason: "3.00 t/t against about 3.5: the model rock is the Khouribga rock of BREF Table 5.2 (33.4 % P2O5, 99.7 % of it recovered to the NPK), while the source's plant takes a leaner rock (about 28.6 % P2O5); the rock grade differs, not the recovery (D-003, D-005)."
   - process: ammonium-sulfate-1
     dataset: ammonium-sulfate-by-direct-neutralisation-of-ammonia-with-sulfuric-acid-in-a-vacuum-saturator-crystallizer-150-kt-a
     conditions: {technology: "synthetic: vacuum saturator-crystallizer at 343 K on the heat of neutralisation, pusher centrifuge, steam-heated fluid-bed dryer and cooler with a venturi scrubber, acid vent scrubber; 150 kt/a", feed: "liquid ammonia and 98.5 wt% sulfuric acid", product: "crystalline ammonium sulfate, 99.88 wt% (NH4)2SO4", basis: "concept balance solved by core; dust factors of AP-42, solubility and heats of UNIDO and CRC (DESIGN.md D-003 to D-008)", year: 2026}
