@@ -4,9 +4,11 @@
 # source, in our own form.
 #
 # propylene-pdh-1:
-# The yield reference is the licensor's general figure, independent of the design report the
-# dataset takes its numbers from, but of the same technology family. Electricity and direct CO2
-# have no open reference independent of that report.
+# The dataset is generated from the entry's concept flowsheet (Tier 2, issue #624), so the one open
+# design inventory (the Ceyhan PDH-PP project's LCA report, ESIA Annex S) is now a reference
+# independent of it: its two propane figures bound the yield and its PDH-unit electricity the
+# electricity KPI. The licensor's general yield (0.85) stays a second yield reference, not bound:
+# the dataset's 0.842 is 0.008 below it (DESIGN.md D-013). Direct CO2 has no open reference.
 #
 # butadiene-1:
 # The dataset takes its energy from the IEA paper (Saygin et al. 2009); the references are Neelis
@@ -33,16 +35,43 @@ kpis:
           locator: p. 3
           kind: manufacturer
           accessed: "2026-11-05"
+      - id: ceyhan-2022-pdh-yield
+        range: [0.8216, 0.8630]
+        basis: unallocated
+        note: >-
+          The design's two propane figures converted to a yield on propylene with its own production
+          rates (section 3.1 prints "59,981 t/h" of propylene and "59,062.5 t/h" of polypropylene, read as kg/h, a unit misprint): 1236 kg propane per
+          t of polypropylene (Table 4.1) gives 0.8216 kg/kg, 556,000 t/a of propane over about 8000 h
+          (section 3.1) gives 0.8630 kg/kg. One preliminary design, not plant data.
+        conditions: {technology: "propane dehydrogenation, moving bed with continuous catalyst regeneration (Oleflex), PDH-PP complex, Turkey", year: 2022}
+        source:
+          citation: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1"
+          url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+          locator: section 3.1 (pp. 11-12) and Table 4.1 (p. 15)
+          kind: other
+          accessed: "2026-12-03"
   pdh-specific-electricity:
     title: Electricity per t of propylene
     unit: kWh/t
-    no_open_reference: >-
-      No open source independent of the dataset's own found (2026-11-05). Read: LVOC BREF sections
-      2.2.7 and 3.2.1 (PDH named, no data); JRC (Boulamanti and Moya 2017, EUR 28471 EN, no PDH
-      figures); Ren, Patel and Blok 2006 (Energy 31:425, open copy: PDH named in a figure, no PDH figure found in the text); Honeywell
-      UOP 2019 white paper (no utility figures). The dataset's value is the Ceyhan design report's
-      (ESIA Annex S, Table 4.1). A Honeywell UOP slide deck of 2024 with energy figures is marked
-      confidential and was not used. A Lummus Catofin technical sheet could not be retrieved (HTTP 404).
+    references:
+      - id: ceyhan-2022-pdh-electricity
+        range: [846.8, 846.8]
+        basis: unallocated
+        note: >-
+          The PDH unit's electricity of one preliminary design, 0.860 MWh per t of polypropylene (Table
+          4.1), converted to propylene with the design's production rates (x 59,062.5 / 59,981);
+          one value, recorded as a zero-width range and not widened. The utilities and off-sites
+          shared with the polypropylene plant (0.269 MWh/t PP) are not in it. No second open source
+          with a PDH unit's electricity was found (LVOC BREF sections 2.2.7 and 3.2.1 name PDH
+          without data; the Honeywell UOP 2019 white paper and 2017 datasheet give no utility
+          figures; searched 2026-11-05 and 2026-12-03).
+        conditions: {technology: "propane dehydrogenation, moving bed with continuous catalyst regeneration (Oleflex), PDH-PP complex, Turkey", year: 2022}
+        source:
+          citation: "RINA Consulting for Ceyhan Polipropilen Uretim A.S. (2022) Ceyhan Propane Dehydrogenation - Polypropylene Production Project, Life Cycle Assessment Report (ESIA Annex S), Doc. No. P0031918-1-H2 Rev. 1"
+          url: "https://www3.dfc.gov/environment/eia/ceyhan_turkey/Annexes/ANNEX-S%20Life%20Cycle%20Assessment%20Report_final.pdf"
+          locator: Table 4.1 (p. 15) and section 3.1 (pp. 11-12)
+          kind: other
+          accessed: "2026-12-03"
   pdh-direct-co2:
     title: Direct CO2 per t of propylene
     unit: kg/t
@@ -50,8 +79,9 @@ kpis:
       No open source read with a direct CO2 figure (2026-11-05). A process study in J. Clean. Prod.
       (2022) appeared only in a search-engine summary and was not read, so its figure is not
       recorded. The design report the dataset uses lists no direct emission from burning its own fuel
-      gas in its GWP breakdown (ESIA Annex S, Table 6.2). The dataset's value follows from its carbon balance with the net gas
-      burnt on site.
+      gas in its GWP breakdown (ESIA Annex S, Table 6.2). The dataset's value (419 kg/t, unallocated) is
+      the flowsheet's combustion of the PSA tail gas and the deethaniser off-gas in the fired heaters
+      and of the coke in the regenerator; the hydrogen is exported, not burnt.
   bd-specific-electricity:
     title: Electricity per t of butadiene by C4 extraction
     unit: kWh/t
@@ -125,14 +155,17 @@ datasets:
       mto-methanol-per-light-olefins: {expression: feed:MEOH / ( product:ETHYLENE + product:PROPYLENE ), reference: ye-2021-dmto-methanol-per-olefins}
       mto-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}
   - process: propylene-pdh-1
-    dataset: propylene-propane-dehydrogenation
-    conditions: {technology: "moving bed with continuous catalyst regeneration (Oleflex type), net gas burnt on site", basis: conceptual inventory from one 2022 design}
+    dataset: propylene-by-catalytic-propane-dehydrogenation-moving-bed-with-continuous-catalyst-regeneration-480-kt-a
+    conditions: {technology: "moving bed with continuous catalyst regeneration (Oleflex type), PSA hydrogen exported, fuel gas fired and its surplus heat exported as steam", basis: "concept flowsheet, balance solved by core; equilibrium-limited dehydrogenation, ASSUMED side reactions and splits"}
     kpis:
       pdh-propylene-yield:
         expression: product:propylene / feed:propane
-        reference: uop-2019-oleflex-yield
-        out_of_range_reason: "The dataset's propane is the midpoint of the two figures of one 2022 design report (Ceyhan ESIA Annex S, Table 4.1 and section 3.1: a yield of 0.822 to 0.863 kg/kg), which bracket the licensor's general 0.85."
-      pdh-specific-electricity: {expression: feed:electricity / product:propylene, per: product:propylene}
+        reference: ceyhan-2022-pdh-yield
+      pdh-specific-electricity:
+        expression: feed:POWER / product:propylene
+        per: product:propylene
+        reference: ceyhan-2022-pdh-electricity
+        out_of_range_reason: "755 kWh/t, 11 % below the design's 847: the concept counts the effluent compressor, the cold box's refrigeration, the splitter's heat pump and the small drives (DESIGN.md D-010), but not the PDH unit's share of cooling-water pumping and fans (in the shared cooling-water proxy), the feed treatment, the nitrogen and instrument air, the buildings and lighting; the refrigeration and heat-pump powers rest on ASSUMED efficiencies."
       pdh-direct-co2: {expression: emission:CO2 / product:propylene, per: product:propylene}
   - process: butadiene-1
     dataset: butadiene-c4-extractive-distillation

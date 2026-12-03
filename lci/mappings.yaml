@@ -652,6 +652,17 @@ allocation:
       steam-cracker feed after upgrading), so energy content (LHV) is the physical relationship
       (hierarchy step 2). LHVs are IPCC 2006 category defaults, naphtha for the oil and ethane for
       the gas (ASSUMED match), given in the dataset; the char is a residue, not a co-product.
+  propylene-pdh-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Propane dehydrogenation co-produces hydrogen (PSA product) with the propylene, and the fired
+      heaters export the heat of the fuel gas the reactors do not need as HP steam. The hierarchy
+      names energy content (LHV) for co-produced hydrogen (step 2), and exported steam is allocated
+      by energy or exergy, never credited (docs/system-model.md section 2). LHVs from the formation
+      enthalpies of the flowsheet's materials, the steam by the heat it carries; given in the study
+      (processes/propylene-pdh-1/lca/lca.yaml, DESIGN.md D-011). About 89 % to propylene, 9 % to
+      hydrogen and 2 % to the steam.
   waste-incineration-1:
     method: exergy
     rule: deviation
