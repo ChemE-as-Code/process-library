@@ -70,5 +70,5 @@ history.
 ## Linking
 
 Propylene links `propylene-pdh-1`, hydrogen peroxide `hydrogen-peroxide-1` (the same 50 wt%
-grade), methanol `methanol-1` and nitrogen `asu-1` (`lca/mappings.yaml`). No library plant
-consumes propylene oxide yet.
+grade), methanol `methanol-1` and nitrogen `asu-1` (`lca/mappings.yaml`). `propylene-glycol-1`
+(propylene glycol by hydration of propylene oxide) links this dataset for its propylene oxide.

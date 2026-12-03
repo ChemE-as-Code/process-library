@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 144 engineering projects (a `plant.yaml` with a process
+The table lists 151 public process folders: 145 engineering projects (a `plant.yaml` with a process
 flowsheet) and 6 library utilities (manifest and LCI dataset only); no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
@@ -154,6 +154,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`potassium-permanganate-1`](processes/potassium-permanganate-1/) | Potassium permanganate from MnO2 ore by KOH roasting and electrolysis (1250 kg/h, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`potassium-tert-butoxide-1`](processes/potassium-tert-butoxide-1/) | Potassium tert-butoxide from molten potassium and dry tert-butanol in a semi-batch with a hydrogen vent, alcohol strip and recycle, vacuum drying, the make-up tert-butanol-1's dry tert-butanol as delivered (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`power-generation-1`](processes/power-generation-1/) | Electricity from a natural-gas combined cycle, 2x1 F-class gas turbines with three-pressure reheat HRSGs, SCR and a wet cooling tower (726 MW net, NETL Case B31A operating point) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`propylene-glycol-1`](processes/propylene-glycol-1/) | Propylene glycol by non-catalytic hydration of propylene oxide, with dipropylene and tripropylene glycol (80 kt/a MPG) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`propylene-oxide-1`](processes/propylene-oxide-1/) | Propylene oxide by the HPPO route, propylene and hydrogen peroxide over titanium silicalite in methanol (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`propylene-pdh-1`](processes/propylene-pdh-1/) | Propylene by catalytic propane dehydrogenation, moving bed with continuous catalyst regeneration (480 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`pvc-1`](processes/pvc-1/) | Polyvinyl chloride by batch suspension polymerisation of vinyl chloride in four autoclaves to the pressure drop, VCM recovery recycled, continuous steam stripping, centrifuge and fluid-bed drying (172 kt/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |

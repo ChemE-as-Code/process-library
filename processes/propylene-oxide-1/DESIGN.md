@@ -56,7 +56,8 @@ reasons:
 - the chlorohydrin process could not be taken beyond Tier 0 from open data: the Tier 0 entry
   found no energy figure for the route itself (its README).
 The folder id `propylene-oxide-1` stays (it is the Atlas URL and never changes, CONTRIBUTING),
-as does the coverage rank. No library plant consumes propylene oxide, so no link changes.
+as does the coverage rank. No library plant consumed propylene oxide at the upgrade, so no link
+changed. (Since 2026-12-03 `propylene-glycol-1` links this dataset for its propylene oxide.)
 
 Rejected:
 - **Keeping the chlorohydrin route** and adding a flowsheet: no open source gives its
