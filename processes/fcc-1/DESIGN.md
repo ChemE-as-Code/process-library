@@ -353,7 +353,8 @@ assay characterisation (to find its limit).
 - The vacuum gas oil's hydrogen content and type split from refinery-distillation-1's upgrade.
 - Catalyst heat capacity and circulation data, heat losses, a flue gas expander and steam-driven
   blower case, the third-stage separator or ESP.
-- Amine treating of dry gas and LPG and the link of its H2S to sulfur recovery once the cut-off
-  `acid-gas-to-sulfur-recovery` (process-library#630) is on main.
+- Amine treating of dry gas and LPG and the link of its H2S to sulfur recovery through the cut-off
+  `acid-gas-to-sulfur-recovery`, which process-library#630 brought to main while this change was
+  made (an amine absorber in the gas plant would split the H2S off the dry gas).
 - A C3 splitter for refinery- or chemical-grade propylene, which would let the propylene consumers
   choose this unit.
