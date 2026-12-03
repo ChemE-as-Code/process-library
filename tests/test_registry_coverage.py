@@ -67,8 +67,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "sodium-cyanide-1/consumable:phosphate-makeup": "phosphoric-acid",
     "titanium-dioxide-1/consumable:scouring-salt": "sodium-chloride",  # rock salt
     "titanium-dioxide-1/consumable:scouring-sand": "silicon-dioxide",  # silica sand
-    "utility-flare/feed:O2": "air",  # combustion oxygen from ambient air
-    "utility-wwtp/feed:O2": "air",  # oxygen of the aeration air
 }
 
 CATALYST = "a catalyst charge or make-up (active metal or oxide on a support), not one substance"
@@ -76,13 +74,16 @@ PRECIOUS_METAL_LOSS = "precious metal lost from a catalyst or gauze, counted as 
 SORBENT = "a sorbent or ion-exchange material of no single identity (zeolite molecular sieve, resin)"
 ARTICLE = "an article or maintenance material (membrane, electrode, filter, lubricant), not a chemical"
 FUEL_RESIDUE = "a residue or off-gas of no fixed composition sent to fuel; no registry entry"
-CONSUMER_STREAM = "a component of the consumer's stream the utility treats (wastewater, flare gas), not a supply"
 
 #: Feeds and products without a registry identity, each with the reason.
 NO_REGISTRY_IDENTITY = {
     "4-aminophenol-1/consumable:catalyst-pt-c": CATALYST,
     "4-aminophenol-1/consumable:surfactant": "a dimethylalkylamine oxide surfactant of mixed alkyl chains (C8 to C20, mostly dodecyl), not one substance",
     "acrylonitrile-1/consumable:ammox-catalyst": CATALYST,
+    "adiponitrile-1/consumable:cathode-lead": ARTICLE,
+    "adiponitrile-1/consumable:potassium-phosphate": "the electrolyte's potassium phosphate, which the source names without saying which orthophosphate (mono-, di- or tripotassium), not one substance",
+    "adiponitrile-1/consumable:potassium-borate": "the electrolyte's potassium borate, of no stated boron-oxygen composition, not one substance",
+    "adiponitrile-1/consumable:quaternary-ammonium-salt": "ethyltributylammonium phosphate, a speciality electrolyte salt of no stated phosphate form; no registry entry",
     "aniline-1/consumable:hydrogenation-catalyst": CATALYST,
     "asu-1/consumable:lube-oil": ARTICLE,
     "asu-1/consumable:molecular-sieve": SORBENT,
@@ -101,6 +102,7 @@ NO_REGISTRY_IDENTITY = {
     "ethanol-1/consumable:molecular-sieve": SORBENT,
     "ethylbenzene-1/product:flux_oil": FUEL_RESIDUE,
     "ethylene-glycol-1/consumable:eo-catalyst": CATALYST,
+    "ethylene-oxide-1/consumable:eo-catalyst": CATALYST,
     "ibuprofen-1/consumable:palladium-chloride": CATALYST,
     "ibuprofen-1/consumable:raney-nickel": CATALYST,
     "hexamethylenediamine-1/consumable:raney-nickel": CATALYST,
@@ -135,6 +137,7 @@ NO_REGISTRY_IDENTITY = {
     "nitric-acid-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "pet-1/consumable:antimony-catalyst": "antimony triacetate or trioxide, the compound not fixed in the dataset (either is used)",
     "pet-1/consumable:phosphorus-stabiliser": "a phosphorus stabiliser, compound not fixed in the dataset (phosphoric or polyphosphoric acid as examples)",
+    "polyamide-6-1/consumable:htm-make-up": "a synthetic heat-transfer fluid of the oil heater, its type not fixed in the dataset",
     "polyethylene-1/consumable:zn-catalyst": CATALYST,
     "polyethylene-1/consumable:teal": "the cocatalyst triethylaluminium in a hydrocarbon solution whose solvent and strength the dataset does not fix",
     "polyethylene-1/consumable:additives": "a stabiliser package (phenolic and phosphite antioxidants, calcium stearate), compounds and shares not fixed in the dataset",
@@ -154,10 +157,7 @@ NO_REGISTRY_IDENTITY = {
     "terephthalic-acid-1/consumable:manganese-acetate": "manganese(II) acetate tetrahydrate, the oxidation catalyst's make-up: no registry entry yet (its identifiers not verified in #599)",
     "terephthalic-acid-1/consumable:oxidiser-catalyst": CATALYST,
     "titanium-dioxide-1/consumable:still-oil": "a mineral oil of no fixed composition",
-    "utility-instrument-air/feed:moisture": "the water vapour of the intake air, part of air",
-    "utility-wwtp/feed:nitrogen": CONSUMER_STREAM,
-    "utility-wwtp/feed:organics": CONSUMER_STREAM,
-    "utility-wwtp/feed:water": CONSUMER_STREAM,
+    "utility-chiller/consumable:lube-oil": "a polyolester refrigeration compressor oil of no fixed composition",
     "vcm-1/consumable:oxychlorination-catalyst": CATALYST,
 }
 

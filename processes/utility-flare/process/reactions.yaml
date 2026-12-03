@@ -1,0 +1,47 @@
+# The reactions of utility-flare's tip (DESIGN.md D-005). Schema `cheme schema process-reactions`.
+# Heat of reaction in kJ/kmol per extent as written, water as vapour, at 298.15 K, from the
+# standard enthalpies of formation of CODATA Key Values for Thermodynamics (Cox, Wagman and
+# Medvedev 1989): CH4(g) -74.87, CO2(g) -393.51, CO(g) -110.53, H2O(g) -241.826 kJ/mol; NO2(g)
+# +33.10 kJ/mol (NIST-JANAF Thermochemical Tables, 4th ed., Chase 1998, via the NIST Chemistry
+# WebBook).
+#
+# The conversions are those that reproduce the EPA AP-42 section 13.5 factors (SRC-1) on the heat
+# input of the gas fed to the tip; scripts/balance.py calculates them. 98 % of the methane is
+# destroyed (SRC-1 p. 13.5-3), the CO factor's share of it goes to CO, the rest to CO2, and 2 %
+# leaves unburnt; NOx forms from the air's nitrogen (thermal NOx, as NO2).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: COMB
+    title: Complete combustion of methane
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 0.976183, provenance: assumed, source: "scripts/balance.py: destruction efficiency 0.98 (SRC-1 p. 13.5-3: properly operated flares at least 98 percent) less the share to CO (reaction PCO); D-005"}
+    heat_of_reaction:
+      value: -802290.0
+      provenance: given
+      source: "CODATA key values (Cox, Wagman and Medvedev 1989): -393.51 + 2 x (-241.826) - (-74.87) kJ/mol, water as vapour"
+    sources: ["https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf"]
+  - id: PCO
+    title: Partial oxidation of methane to carbon monoxide
+    equation: CH4 + 1.5 O2 -> CO + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -1.5, CO: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 0.00381743, provenance: assumed, source: "scripts/balance.py: AP-42 Table 13.5-2 CO 0.31 lb/10^6 Btu on the vent gas's net heating value (SRC-1), 6.665 g CO per kg methane fed at LHV 50.009 MJ/kg, as a share of the methane; D-005"}
+    heat_of_reaction:
+      value: -519312.0
+      provenance: given
+      source: "CODATA key values (Cox, Wagman and Medvedev 1989): -110.53 + 2 x (-241.826) - (-74.87) kJ/mol, water as vapour"
+    sources: ["https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf"]
+  - id: NOX
+    title: Thermal NOx from the air's nitrogen (as NO2)
+    equation: N2 + 2 O2 -> 2 NO2
+    stoichiometry: {N2: -1.0, O2: -2.0, NO2: 2.0}
+    reversible: false
+    conversion: {key: N2, value: 1.89705e-05, provenance: assumed, source: "scripts/balance.py: AP-42 Table 13.5-1 NOx 0.068 lb/10^6 Btu on the vent gas's gross heating value (SRC-1), 1.622 g NO2 per kg methane fed at HHV 55.495 MJ/kg, as a share of the entrained air's N2; D-005"}
+    heat_of_reaction:
+      value: 66200.0
+      provenance: given
+      source: "NIST-JANAF (Chase 1998): 2 x 33.10 kJ/mol NO2(g)"
+    sources: ["https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf"]

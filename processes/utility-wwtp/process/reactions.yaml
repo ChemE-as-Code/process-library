@@ -1,0 +1,46 @@
+# The lumped reactions of utility-wwtp's activated-sludge reactor R101 (DESIGN.md D-003). Schema
+# `cheme schema process-reactions`. They are not kinetics: their conversions (each a share of the
+# reactor's inlet of the key, so all six act on the inlet) are those that turn BSM1's influent
+# into BSM1's steady-state effluent and waste sludge (SRC-1 Tables 5 to 8) with the IPCC default
+# N2O and CH4 (SRC-3, SRC-4); scripts/balance.py calculates them. Organics as CH2O, biomass as
+# C5H7NO2 (process/materials.yaml). No heat of reaction is given: the biological heat warms the
+# water by well under 1 K and is not counted (D-003).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: GROW
+    title: Net growth of biomass on organics and ammonium
+    equation: 5 CH2O + NH3 -> C5H7NO2 + 3 H2O
+    stoichiometry: {SUB: -5.0, NH3: -1.0, BIO: 1.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: SUB, value: 0.414575, provenance: assumed, source: "scripts/balance.py: biomass out (effluent and waste sludge, X_BH + X_BA + X_P, SRC-1 Table 8) less biomass in (X_BH, Table 5), as C5H7NO2; D-003"}
+  - id: DEN
+    title: Denitrification of nitrate to nitrogen (anoxic zone)
+    equation: 5 CH2O + 4 HNO3 -> 2 N2 + 5 CO2 + 7 H2O
+    stoichiometry: {SUB: -5.0, HNO3: -4.0, N2: 2.0, CO2: 5.0, H2O: 7.0}
+    reversible: false
+    conversion: {key: SUB, value: 0.296746, provenance: assumed, source: "scripts/balance.py: the nitrogen that closes the plant's nitrogen balance (influent TKN less biomass, ammonium, nitrate and N2O nitrogen out, SRC-1 Tables 5 and 8), as N2; D-003"}
+  - id: NDEN
+    title: Nitrous oxide formed in nitrification and denitrification (lumped)
+    equation: 4 CH2O + 4 HNO3 -> 2 N2O + 4 CO2 + 6 H2O
+    stoichiometry: {SUB: -4.0, HNO3: -4.0, N2O: 2.0, CO2: 4.0, H2O: 6.0}
+    reversible: false
+    conversion: {key: SUB, value: 0.00731846, provenance: assumed, source: "scripts/balance.py: IPCC 2019 Refinement default 0.016 kg N2O-N per kg influent nitrogen for a centralised aerobic plant (SRC-3); D-005"}
+  - id: NIT
+    title: Nitrification of ammonium to nitrate (aerobic zone)
+    equation: NH3 + 2 O2 -> HNO3 + H2O
+    stoichiometry: {NH3: -1.0, O2: -2.0, HNO3: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: NH3, value: 0.76056, provenance: assumed, source: "scripts/balance.py: nitrate out (S_NO 10.4 g N/m3, SRC-1 Table 8) plus the nitrogen denitrified to N2 and N2O; D-003"}
+  - id: METH
+    title: Methane from anaerobic pockets (lumped)
+    equation: 2 CH2O -> CH4 + CO2
+    stoichiometry: {SUB: -2.0, CH4: 1.0, CO2: 1.0}
+    reversible: false
+    conversion: {key: SUB, value: 0.0222997, provenance: assumed, source: "scripts/balance.py: IPCC Bo 0.25 kg CH4/kg COD times MCF 0.03 of a centralised aerobic plant (SRC-4) on the influent COD less the waste sludge's COD; D-005"}
+  - id: OX
+    title: Aerobic oxidation of organics
+    equation: CH2O + O2 -> CO2 + H2O
+    stoichiometry: {SUB: -1.0, O2: -1.0, CO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: SUB, value: 0.247711, provenance: assumed, source: "scripts/balance.py: the biodegradable organics removed (BSM1 S_S + X_S in less out, SRC-1 Tables 5 and 8) that the other reactions do not take; D-003"}

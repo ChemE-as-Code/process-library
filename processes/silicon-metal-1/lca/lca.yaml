@@ -1,0 +1,175 @@
+# Goal and scope of the silicon-metal-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
+# kg of refined silicon from the design case of process/flowsheet.yaml. Backgrounds this study
+# does not link carry `missing:` with the activity they should connect to, never zero, and no
+# values from licensed databases. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links
+# the electricity to the shared high-voltage entry, the oxygen to asu-1, the cooling water to the
+# shared cooling-water service and the refining slag to inert-waste landfill.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of metallurgical-grade silicon (99.3 wt% Si)
+  made by carbothermic reduction of quartz with coal, charcoal and woodchips in a semi-closed
+  submerged-arc furnace, refined in the ladle with oxygen-enriched air, cast and crushed, with
+  microsilica recovered as a co-product, at the concept stage: which raw materials, electricity,
+  residues and emissions the plant exchanges per kg of silicon, as the foreground for a
+  cradle-to-gate study and the silicon supply of methylchlorosilanes-1. Electricity (about
+  11.9 kWh per kg) and the reductants dominate. The quartz, the coal, the charcoal, the
+  woodchips and the electrode are gaps (no library or shared entry), so a climate total is a
+  partial one: the furnace's direct CO2 (fossil and biogenic) and the linked electricity,
+  oxygen and cooling water, not a carbon footprint.
+functional_unit: {product: MGSI, amount: 1, unit: kg, source: "1 kg of refined, cast and crushed silicon lump, stream S22 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free), as other entries do.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "One semi-closed three-phase submerged-arc furnace of about 35 MW (11 400 kWh per t of tapped metal, SRC-1 Table 8.7 midpoint), charged with lump quartz (2.46 t/t), low-ash coal (0.87 t/t), charcoal (0.30 t/t) and fresh woodchips (1.40 t/t), a consumed carbon electrode (0.10 t/t); silicon yield 0.86, carbon coverage 0.88; the process gas burns in the hood, the off-gas is cooled to 150 C without energy recovery and filtered in a bag filter that collects 0.35 t of microsilica per t; the metal is tapped at 1600 C, refined with oxygen-enriched air to 0.20 wt% Al and 0.05 wt% Ca, cast and crushed (EU NFM BREF 2017; Nostvold et al. 2025; Voldsund et al. 2026)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  # Economic allocation written as its shares (D-011): S22 3000 kg/h x 3961.5 USD/t and S18
+  # 1062.9 kg/h x 400 USD/t give 11 884.5 and 425.2 USD/h: 0.9655 and 0.0345.
+  method: shares
+  coproducts: [MGSI, MSIL]
+  shares: {MGSI: 0.9655, MSIL: 0.0345}
+  source: >-
+    D-011: the plant makes 0.354 kg of microsilica per kg of silicon, a co-product sold to
+    concrete and refractories (SRC-1 Table 8.26). The library hierarchy (docs/system-model.md
+    section 2) has no physical relationship between a metal and a fume that is its yield loss
+    (neither is a fuel; no exergy without a property package), so the WBCSD rule applies: the
+    price ratio of silicon metal (179.69 US cents per lb in 2023, USGS MCS 2025: 3962 USD/t) to
+    microsilica (ASSUMED 400 USD/t) is 9.9, above 5, so the rule gives economic allocation;
+    scripts/balance.py prints the shares.
+  deviation: >-
+    The microsilica price is ASSUMED: no authoritative open price series was found. Supplier
+    pages suggest roughly 150 to 800 USD/t; that range is uncited and also ASSUMED. The price
+    ratio stays above 5 for microsilica prices up to about 790 USD/t (3962 / 5), which is most but
+    not all of that range, so the rule gives economic allocation unless the price is at the top
+    of it; the share itself depends on the price. Mass allocation would give the microsilica 26 %
+    of the burdens. A sourced price replaces the ASSUMED one.
+flows:
+  # --- raw materials
+  - key: feed:QTZ
+    missing: "no shared or Atlas entry for lump quartz; connect to: quartz (quartzite or vein quartz), mined, crushed, washed and screened to lump, per kg, with its transport. No open per-kg figure is sourced here (D-011)"
+    source: "flowsheet stream S1, 2.53 kg per kg of silicon as received (D-004)"
+  - key: feed:COAL
+    missing: "no shared or Atlas entry for coal by mass (hard-coal has no producer); connect to: hard coal, washed low-ash grade, at the plant, per kg, with mining methane and sea transport. Its combustion CO2 is in this inventory"
+    source: "flowsheet stream S2, about 0.89 kg per kg of silicon, set by the carbon coverage (D-005)"
+  - key: feed:CHAR
+    missing: "no shared or Atlas entry for charcoal; connect to: charcoal from wood carbonisation, per kg, with the kiln's methane and other emissions (which can be large for traditional kilns). Its carbon is biogenic (carbon_accounting below)"
+    source: "flowsheet stream S3, 0.31 kg per kg of silicon (D-004)"
+  - key: feed:WOOD
+    missing: "no shared or Atlas entry for woodchips; connect to: wood chips, fresh, from forestry residues or roundwood, per kg as received (45 wt% water), with chipping and transport. Its carbon is biogenic"
+    source: "flowsheet stream S4, 1.44 kg per kg of silicon (D-004)"
+  - key: feed:ELD
+    missing: "no shared or Atlas entry for carbon electrodes; connect to: prebaked carbon or graphite electrode (or Soderberg paste), per kg, with its baking and, for graphite, graphitisation energy. Its carbon is fossil"
+    source: "flowsheet stream S6, 0.10 kg per kg of tapped metal (SRC-1 Table 8.7) (D-004)"
+  - {key: feed:AIRH, free: true, source: "air drawn into the furnace hood, stream S10: taken from nature without burden"}
+  - {key: feed:AIRR, free: true, source: "air blown into the ladle, stream S14: taken from nature without burden (its compression is inside P1's auxiliaries, ASSUMED negligible)"}
+  - key: feed:OXR
+    missing: "linked in the Atlas LCI to processes/asu-1 GOX (lca/mappings.yaml), D-011"
+    source: "flowsheet stream S13, refining oxygen (D-007)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI to the shared high-voltage electricity entry (lca/mappings.yaml): the furnace transformers take power at high voltage; the grid of the (undecided) site country is a placeholder, a smelter's contracted or own supply (often hydropower in Norway) must be linked explicitly before a result is used (D-011)"
+    source: "flowsheet energy streams P1 (furnace, 11 400 kWh per t of tapped metal, SRC-1 Table 8.7 midpoint), P2 (fans), P3 (handling) and P4 (crushing), D-008"
+  - key: product:CW
+    missing: "linked in the Atlas LCI to the shared cooling-water service (heat rejected, kWh), lca/mappings.yaml"
+    source: "flowsheet energy stream Q1, 13 % of the furnace electricity (SRC-2), D-008"
+  - {key: product:AMB, free: true, source: "Q2 to Q5: heat lost by the furnace, the off-gas cooler, the ladle and the casting to the ambient air without a utility system (D-008)"}
+  # --- residues
+  - key: product:SLAG
+    treatment: {kind: waste, route: "refining slag (SiO2-CaO-Al2O3 with entrained silicon in practice) to a landfill for inert waste, or remelted in a ferrosilicon furnace; landfill ASSUMED (D-007)"}
+    missing: "linked in the Atlas LCI to the shared inert-waste landfill (lca/mappings.yaml), ASSUMED inert"
+    source: "flowsheet stream S20, 46 kg per t of silicon (D-007)"
+  # --- emissions: the stack
+  - {key: product:STACK, emission: true, source: "flowsheet stream S19: the off-gas after the bag filter, with the ladle gas (D-006)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "CO2 of the stack: every carbon of the coal, charcoal, woodchips and electrode burnt in the hood, about 5.18 kg per kg of silicon; split into fossil and biogenic by the carbon pool (carbon_accounting, D-011)"
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "the coal's sulfur burnt to SO2, 13.8 kg per t of tapped metal, inside SRC-1 Table 8.18's 12-18 kg/t for Si metal (D-006)"}
+  - {key: emission:SIO2, missing: "not mapped (D-011): microsilica dust that passes the bag filter, 0.52 kg per t of tapped metal (inside SRC-1 Table 8.12's 0.1-1.5 kg/t); no particle size given, so no particulate elementary flow is chosen. Connect to: particulate matter, < 2.5 um (silica fume is sub-micron), air", source: "flowsheet stream S19 (D-006)"}
+  - {key: emission:C, missing: "not mapped (D-011): soot with the stack dust, 7 g per t of tapped metal; part of the dust above. Connect to: particulate matter (black carbon), air", source: "flowsheet stream S19 (D-006)"}
+  - {key: emission:H2O, free: true, source: "water vapour of the stack (moisture of the raw materials, combustion water)"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the hood air and the ladle gas"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air and of the coal"}
+  - {key: emission:AR, free: true, source: "argon of the air"}
+  # template components, zero in the stack: the metal and its oxides leave by the tapping and the
+  # ladle; the fuels, SiO and CO burn out in the hood (COX, SIOX, VCX, VWX, SX complete)
+  - {key: emission:SI, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:FE2O3, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:FE, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:AL2O3, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:AL, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:CAO, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:CA, free: true, source: "zero in the stack (template completeness)"}
+  - {key: emission:VOLC, free: true, source: "zero in the stack: the coal volatiles burn completely in the model (VCX); the VOC the source measures is estimated below"}
+  - {key: emission:VOLW, free: true, source: "zero in the stack: the wood volatiles burn completely in the model (VWX)"}
+  - {key: emission:S, free: true, source: "zero in the stack: all sulfur leaves as SO2 (SX)"}
+  - {key: emission:SIO, free: true, source: "zero in the stack: all SiO burns to microsilica (SIOX)"}
+  - {key: emission:CO, missing: "not a flow: 0 kg in the model, all CO burns in the hood (COX); SRC-1 Table 8.18 does not measure CO for Si metal (NM), so the CO that escapes is not estimated (D-006)", source: "flowsheet stream S19"}
+  # pollutants the flowsheet does not carry (emission_estimates)
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate furnace-nox, as NO2 (D-011)"}
+  - {key: emission:NMVOC, missing: "NMVOC has no CAS number: link to the elementary flow 'NMVOC, non-methane volatile organic compounds, unspecified origin, to air, non-urban high stack'", source: "estimate furnace-trace (D-011)"}
+  - {key: emission:PM-unspecified, missing: "particulate matter has no CAS number: link to 'particulate matter, unspecified size, to air' (the diffuse dust of tapping, refining and casting through the building ventilation)", source: "estimate building-dust (D-011)"}
+emission_estimates:
+  - id: furnace-nox
+    title: NOx from the hot combustion zone at the charge top
+    method: combustion
+    stream: S22
+    source: "D-011: NOx is not in the flowsheet (thermal NOx of the SiO and CO flames at the charge top); SRC-1 Table 8.18, Si metal, after abatement: 10 to 13 kg/t; the midpoint (our choice) times the product S22"
+    add: true
+    cas: {NOx: "10102-44-0"}
+    factors:
+      NOx: {value: 11.5, unit: kg/t, source: "SRC-1 Table 8.18: NOx 10-13 kg/t for Si metal, as NO2"}
+    uncertainty: {gsd2: 1.14, source: "10-13 kg/t read as a 95 % interval: gsd2 = sqrt(13/10)"}
+  - id: furnace-trace
+    title: Volatile organic compounds of the furnace off-gas
+    method: combustion
+    stream: S22
+    source: "D-011: SRC-1 Table 8.18 note 6: comprehensive 24-hour surveys at two plants (FeSi 75 and high-purity Si metal), not representative of the industry: VOCs 0.13 kg/t for Si metal; times the product S22"
+    add: true
+    factors:
+      NMVOC: {value: 0.13, unit: kg/t, source: "SRC-1 Table 8.18: VOCs 0.13 kg/t, Si metal (note 6: short surveys at two plants)"}
+  - id: building-dust
+    title: Diffuse dust of tapping, refining and casting through the building ventilation
+    method: combustion
+    stream: S22
+    source: "D-011: SRC-1 Table 8.12 note 4: long-term sampling of the ventilation air of the furnace building, tapping and casting included, gives 0.2 to 0.6 kg of dust per t of alloy; the midpoint (our choice) times the product S22"
+    add: true
+    factors:
+      PM-unspecified: {value: 0.4, unit: kg/t, source: "SRC-1 Table 8.12 note 4: 0.2-0.6 kg/t"}
+emission_exclusions:
+  - {id: trace-organics-metals, method: combustion, reason: "PAH (0.003 kg/t), PCDD/F (40 ng/t) and mercury (1.0 ug/Nm3) of Si metal production are given by SRC-1 Table 8.18 from short surveys at two plants (note 6, not representative); no flow identity is chosen for PAH as a group, and the concentration has no off-gas basis of its own. Not estimated at the concept stage (D-011); they matter for toxicity categories, not for climate."}
+  - {id: co-slip, method: combustion, reason: "CO is not measured for Si metal (SRC-1 Table 8.18: NM); the model burns all CO in the hood (D-006)."}
+  - {id: filter-bypass, method: non-routine, reason: "SRC-1 (section 8.2.2.1, after Table 8.12) reports that channelled dust sometimes bypasses the bag filter at furnace irregularities, start-ups and shutdowns; event emissions with no per-t figure, not estimated (D-011)."}
+cutoff:
+  - {id: quartz-fines, title: "Quartz and reductant fines screened out before the furnace, and handling losses", direction: output, unit: kg, reason: "SRC-1 Table 8.12 note 2: handling and storage losses about 0.2 %; the screened undersize is sold or landfilled; the flowsheet counts the charge as fed (2.46 t quartz per t tapped against SRC-1's 2700 kg/t, which may include fines); not quantified (D-004)", source: "D-004"}
+  - {id: furnace-lining, title: "Furnace lining (carbon and refractory), tapping and ladle refractories, casting moulds", direction: input, unit: kg, reason: "no per-t figure read in the open sources; relining every few years; not quantified (D-011)", source: "D-011"}
+  - {id: ladle-preheating, title: "Fuel for ladle preheating and drying of the refractories", direction: input, unit: kg, reason: "not given for Si metal by the sources read; not quantified (D-007)", source: "D-007"}
+  - {id: water, title: "Make-up and blowdown of the closed cooling-water circuit", direction: input, unit: kg, reason: "the cooling duty is linked as a service (product:CW); the circuit's water is inside that service", source: "D-008"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 30 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+carbon_accounting:
+  source: "D-011: the furnace is one carbon pool: the carbon of the coal and the electrode is fossil, that of the charcoal and the woodchips biogenic; the stack CO2 is split by the traced pool fraction (core's carbon trace); all of it leaves through one stack, so one pool is the physical picture"
+  content:
+    feed:COAL: {biogenic_fraction: 0.0, source: "D-004: hard coal, fossil"}
+    feed:ELD: {biogenic_fraction: 0.0, source: "D-004: prebaked carbon or graphite electrode from petroleum coke and pitch, fossil"}
+    feed:CHAR: {biogenic_fraction: 1.0, source: "D-004: charcoal from wood, biogenic"}
+    feed:WOOD: {biogenic_fraction: 1.0, source: "D-004: woodchips, biogenic"}
+dataset:
+  version: 1.0.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals (silicon, HS 2804.69); made in ferroalloy-type plants
+  technology_level: current
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU site with a high-voltage grid connection, not chosen; EU plant data of the NFM BREF (Nordic Report 2008); one design case"}
+  system_model: cutoff

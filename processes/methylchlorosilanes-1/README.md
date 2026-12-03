@@ -50,8 +50,8 @@ Headline numbers and their caveats:
 - Wastes per kg: 55 g of high-boiling residue, 14 g of spent contact mass (silicon with about
   2 wt% copper) and 21 g of vent gas to the site's thermal oxidiser (D-006 to D-008).
 - The preliminary LCI shares the burdens by mass between the three silane products and gives
-  none to the exported steam. Methyl chloride is linked to chloromethane-1; silicon and copper
-  are gaps (D-012).
+  none to the exported steam. Methyl chloride is linked to chloromethane-1 and silicon to
+  silicon-metal-1 (at its Si content); copper is a gap (D-012).
 - Hazards: the strongly exothermic bed (about 1250 K without cooling), methyl chloride (a
   flammable gas under pressure, suspected of causing cancer), chlorosilanes (flammable, and they
   release HCl with water), MeHSiCl2 in the lights cut (it also releases hydrogen with water and

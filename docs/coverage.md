@@ -46,8 +46,8 @@ the tier each covering process reaches.
 
 The tier credited in `covered_by` is the form the folder takes, read from its files: a
 ChemE-as-Code project with a process flowsheet (`plant.yaml`, `process/flowsheet.yaml`) is
-Tier 2; a library utility (manifest and LCI dataset only) takes its dataset's tier (Tier 1
-form for the utilities today). The
+Tier 2; a library utility (manifest and LCI dataset only) takes its dataset's tier (no utility
+is in that form any more: all six are Tier 2 projects since the 2026-12-03 integration). The
 tier says nothing about quality: design maturity, calculation maturity and review status are
 separate axes (REFERENCE.md), and the `note` of each `covered_by` states them (most projects are
 `concept`, `unreviewed`). A tier is never credited above what the folder's files reach.
@@ -121,8 +121,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 10 | `cement-clinker` | Cement clinker | cement-lime | 1000-10000 (usgs-mcs-2024) | high | dry-kiln, dry-kiln-ccs | carbon-capture | 2 | cement-clinker-1 (T2) |
 | 11 | `iron-steel` | Iron and steel | iron-steel | 1000-10000 (usgs-mcs-2024) | high | bf-bof, dri-gas-eaf, dri-h2-eaf, scrap-eaf | - | 2 | iron-steel-1 (T2) |
 | 12 | `refinery-distillation` | Crude oil distillation (atmospheric and vacuum) | refining | n/a, to be sourced | high | - | catalytic-reforming, hydrotreating, fcc, hydrocracking, ethylene | 2 | refinery-distillation-1 (T2) |
-| 13 | `steam-generation` **next** | Steam generation (boiler, CHP) | steam-and-heat | n/a, to be sourced | high | gas-boiler, chp, electric-boiler, heat-pump | ammonia, methanol, ethylene-oxide, styrene, bioethanol | 2 | utility-steam-ng-boiler (T1) |
-| 14 | `ethylene-oxide` | Ethylene oxide and ethylene glycols | oxygenates | n/a, to be sourced | medium | oxygen-based, air-based, omega | pet | 1 | ethylene-glycol-1 (T2) |
+| 13 | `steam-generation` **next** | Steam generation (boiler, CHP) | steam-and-heat | n/a, to be sourced | high | gas-boiler, chp, electric-boiler, heat-pump | ammonia, methanol, ethylene-oxide, styrene, bioethanol | 2 | utility-steam-ng-boiler (T2) |
+| 14 | `ethylene-oxide` | Ethylene oxide and ethylene glycols | oxygenates | n/a, to be sourced | medium | oxygen-based, air-based, omega | pet, ethanolamines | 1 | ethylene-glycol-1 (T2), ethylene-oxide-1 (T2) |
 | 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | polyethylene-1 (T2) |
 | 16 | `polypropylene` | Polypropylene | polyolefins | n/a, to be sourced | medium | bulk-loop, gas-phase | plastic-pyrolysis | 2 | polypropylene-1 (T2) |
 | 17 | `propylene-pdh` | Propylene by propane dehydrogenation | olefins | n/a, to be sourced | medium | pdh, fcc, metathesis | polypropylene, propylene-oxide, acrylonitrile, cumene-phenol, acrylic-acid, 2-ethylhexanol | 2 | propylene-pdh-1 (T2) |
@@ -130,8 +130,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 19 | `soda-ash` | Soda ash | soda-ash | 10-100 (usgs-mcs-2024) | medium | solvay, trona, hou | - | 1 | soda-ash-1 (T2) |
 | 20 | `terephthalic-acid` | Purified terephthalic acid | oxygenates | n/a, to be sourced | medium | - | pet | 2 | terephthalic-acid-1 (T2) |
 | 21 | `ammonium-nitrate` | Ammonium nitrate and calcium ammonium nitrate | fertilizers | n/a, to be sourced | medium | an-prilled, an-granulated, can | npk-fertilizers | 2 | ammonium-nitrate-1 (T2), ammonium-nitrate-1 (T1) |
-| 22 | `wastewater-treatment` **next** | Wastewater treatment (activated sludge) | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | utility-wwtp (T1) |
-| 23 | `cooling-water` **next** | Cooling water system | utilities | n/a, to be sourced | low | - | air-separation, ammonia, methanol | 2 | utility-cooling-tower (T1) |
+| 22 | `wastewater-treatment` **next** | Wastewater treatment (activated sludge) | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | utility-wwtp (T2) |
+| 23 | `cooling-water` **next** | Cooling water system | utilities | n/a, to be sourced | low | - | air-separation, ammonia, methanol | 2 | utility-cooling-tower (T2) |
 | 24 | `phosphoric-acid` | Phosphoric acid (wet process) | phosphoric-acid | n/a, to be sourced | low | dihydrate, hemihydrate | npk-fertilizers | 2 | phosphoric-acid-1 (T2) |
 | 25 | `vcm` | Vinyl chloride monomer (balanced EDC process) | chlorinated-organics | n/a, to be sourced | medium | - | pvc | 2 | vcm-1 (T2) |
 | 26 | `pvc` | Polyvinyl chloride | polymers | n/a, to be sourced | medium | suspension, emulsion | - | 1 | pvc-1 (T2) |
@@ -159,8 +159,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 48 | `sulfur-recovery` | Sulfur recovery (Claus) | sulfuric-acid | 10-100 (usgs-mcs-2024) | low | - | sulfuric-acid | 2 | sulfur-recovery-1 (T2) |
 | 49 | `bio-ethylene` | Bio-ethylene by ethanol dehydration | bio-based-chemicals | n/a, to be sourced | medium | - | polyethylene | 2 | bio-ethylene-1 (T2) |
 | 50 | `waste-incineration` | Waste incineration with energy recovery | waste-treatment | n/a, to be sourced | medium | - | steam-generation | 2 | waste-incineration-1 (T2) |
-| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium | - | - | 2 | caprolactam-1 (T2) |
-| 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | acrylonitrile-1 (T2) |
+| 51 | `caprolactam` | Caprolactam | nitrogen-organics | n/a, to be sourced | medium | - | polyamide-6 | 2 | caprolactam-1 (T2) |
+| 52 | `acrylonitrile` | Acrylonitrile (propylene ammoxidation) | nitrogen-organics | n/a, to be sourced | low | - | adiponitrile | 2 | acrylonitrile-1 (T2) |
 | 53 | `mdi-tdi` | Isocyanates (MDI, TDI) | nitrogen-organics | n/a, to be sourced | medium | - | - | 0 | mdi-1 (T2) |
 | 54 | `polystyrene` | Polystyrene | polymers | n/a, to be sourced | low | - | - | 0 | polystyrene-1 (T2) |
 | 55 | `biogas` | Biogas and biomethane | biogas | n/a, to be sourced | medium | anaerobic-digestion, upgrading | steam-generation, hydrogen | 2 | biogas-1 (T2) |
@@ -168,7 +168,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 57 | `titanium-dioxide` | Titanium dioxide | inorganic-chemicals | n/a, to be sourced | medium | sulfate, chloride | - | 0 | titanium-dioxide-1 (T2) |
 | 58 | `power-generation` | Electricity generation (on-site and grid technologies) | power-generation | n/a, to be sourced | high | - | air-separation, chlor-alkali, hydrogen, aluminium | 2 | power-generation-1 (T2) |
 | 59 | `demineralised-water` | Demineralised water | utilities | n/a, to be sourced | low | - | steam-generation, hydrogen | 1 | demineralised-water-1 (T2) |
-| 60 | `refrigeration` | Refrigeration and compressed air | utilities | n/a, to be sourced | low | - | - | 0 | utility-chiller (T1), utility-instrument-air (T1) |
+| 60 | `refrigeration` | Refrigeration and compressed air | utilities | n/a, to be sourced | low | - | - | 2 | utility-chiller (T2), utility-instrument-air (T2) |
 | 61 | `mto-olefins` | Methanol to olefins | olefins | n/a, to be sourced | high | - | polyethylene, polypropylene | 0 | mto-olefins-1 (T2) |
 | 62 | `acetaldehyde` | Acetaldehyde (Wacker oxidation of ethylene) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acetaldehyde-1 (T2) |
 | 63 | `acetic-anhydride` | Acetic anhydride | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acetic-anhydride-1 (T2) |
@@ -179,7 +179,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 68 | `chloromethane` | Chloromethane (methanol hydrochlorination) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | chloromethane-1 (T2) |
 | 69 | `dimethylformamide` | N,N-Dimethylformamide | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | dmf-1 (T2) |
 | 70 | `ethanol-synthetic` | Ethanol by direct hydration of ethylene | oxygenates | n/a, to be sourced | n/a | - | - | 2 | ethanol-1 (T2) |
-| 71 | `flaring` | Flaring of waste gas | waste-treatment | n/a, to be sourced | n/a | - | - | 1 | utility-flare (T1) |
+| 71 | `flaring` | Flaring of waste gas | waste-treatment | n/a, to be sourced | n/a | - | - | 2 | utility-flare (T2) |
 | 72 | `formic-acid` | Formic acid (methyl formate hydrolysis) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | formic-acid-1 (T2) |
 | 73 | `glycerol-refining` | Glycerol refining (from biodiesel crude glycerol) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | glycerol-1 (T2) |
 | 74 | `hydrazine` | Hydrazine hydrate | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | hydrazine-1 (T2) |
@@ -255,6 +255,9 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 144 | `monoclonal-antibody` | Monoclonal antibody (therapeutic IgG by CHO fed-batch culture) | biopharmaceuticals | n/a | n/a | - | - | 2 | monoclonal-antibody-1 (T2) |
 | 145 | `ethanolamines` | Ethanolamines (MEA, DEA, TEA from ethylene oxide and ammonia) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | ethanolamines-1 (T2) |
 | 146 | `benzyl-chloride` | Benzyl chloride (side-chain chlorination of toluene) | chlorinated-organics | n/a, to be sourced | n/a | - | benzyl-alcohol | 2 | benzyl-chloride-1 (T2) |
+| 147 | `adiponitrile` | Adiponitrile (electrohydrodimerisation of acrylonitrile) | nitrogen-organics | n/a, to be sourced | n/a | - | hexamethylenediamine | 2 | adiponitrile-1 (T2) |
+| 148 | `polyamide-6` | Polyamide 6 (nylon 6) | polymers | n/a, to be sourced | n/a | continuous-vk, batch-autoclave | - | 2 | polyamide-6-1 (T2) |
+| 149 | `silicon-metal` | Silicon metal (metallurgical grade, submerged-arc furnace) | inorganic-chemicals | 1-10 (usgs-mcs-2025-silicon) | medium | - | methylchlorosilanes | 2 | silicon-metal-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

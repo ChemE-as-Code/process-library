@@ -322,6 +322,78 @@ kpis:
           locator: "Section 6.3.1, Table 6.4"
           kind: government
           accessed: "2026-11-19"
+  # Silicon metal (silicon-metal-1, #672): the NFM BREF 2017 (chapter 8, Nordic Report 2008 data)
+  # gives the furnace electricity, the reducing agent, the microsilica and the emissions per t of
+  # Si metal. Independence: the electricity is the midpoint of the BREF range (not independent);
+  # the reducing agent follows from the stoichiometry, the ASSUMED yield and the 5 % carbon loss
+  # with an ASSUMED charcoal rate (partly independent); the microsilica follows from the ASSUMED
+  # yield of 0.86 (partly independent: the yield was chosen inside the yields the sources report
+  # and then checked against this range); the SO2 from an ASSUMED coal sulfur (partly
+  # independent); the total CO2 is a single value, which the BREF (p. 830) says is not
+  # representative of the industry, recorded as such (never widened).
+  si-specific-electricity:
+    title: Furnace electricity per t of silicon metal tapped
+    unit: kWh/t
+    references:
+      - id: bref-nfm-si-electricity
+        range: [10800, 12000]
+        basis: unallocated
+        note: For the furnace process only, per t of liquid metal tapped at the stated yield, electrical efficiency and carbon loss (the table's text); the dataset's feed:POWER adds the fans, handling and crushing (about 170 kWh/t). The ideal consumption is 10 100 kWh/t (the table's note 2). Not independent of silicon-metal-1, whose furnace electricity is this range's midpoint.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2008}
+        source: &bref-nfm-si
+          citation: "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf
+          locator: Section 8.2.1, Table 8.7, p. 821
+          kind: bref
+          accessed: "2026-12-03"
+  si-specific-reducing-agent:
+    title: Reducing agent (coal, coke, charcoal; woodchips not counted) per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-reducing-agent
+        range: [1150, 1500]
+        basis: unallocated
+        note: The table lists woodchips (1000-2000 kg/t) and the electrode (100 kg/t) apart; the dataset's coal and charcoal as received are compared.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2008}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.1, Table 8.7, p. 821
+  si-specific-microsilica:
+    title: Microsilica (filter dust) per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-microsilica
+        range: [300, 400]
+        basis: unallocated
+        note: Dust collected in the abatement system per t of alloy, Si metal row; the source says the silica fume is sold as a by-product (FeSi row, cement additive).
+        conditions: {technology: "submerged-arc furnace with bag filter, Si metal", region: "Nordic/EU"}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.5, Table 8.26, p. 838
+  si-so2:
+    title: SO2 to air per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-so2
+        range: [12, 18]
+        basis: unallocated
+        note: After abatement, Si metal column.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2007}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.2.2, Table 8.18, p. 831
+  si-co2-total:
+    title: CO2 to air, fossil and biogenic, per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-co2
+        range: [7500, 7500]
+        basis: unallocated
+        note: One value in the source, which states that it contains the CO2 of fossil fuels and of biological origin (the table's note 4); not widened by a margin.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2007}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.2.2, Table 8.18, p. 831
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -393,3 +465,22 @@ datasets:
         out_of_range_reason: "2.031 kg CaF2 per kg, 3 % under the BREF's 2.1: the stoichiometric minimum is 1.951, and the model loses fluorine only to the anhydrite's 0.8 wt% CaF2 (the patent's residue) and the fluorosilicic acid; HF in the anhydrite, dust, the scrubber effluents and the spar's other impurities, which raise real plants' use, are not modelled (D-006, L-3)."
       hf-specific-sulfuric-acid: {expression: (feed:ACID * 0.985 + feed:OLEUM * 1.22503) / product:AHF, per: product:AHF, reference: bref-lvicaaf-2007-hf-h2so4}
       hf-specific-electricity: {expression: feed:POWER / product:AHF, per: product:AHF, reference: bref-lvicaaf-2007-hf-electricity}
+  - process: silicon-metal-1
+    dataset: metallurgical-grade-silicon-submerged-arc-furnace-with-ladle-refining-and-microsilica-recovery-3.0-t-h-of-refined-silicon
+    conditions: {technology: "one semi-closed submerged-arc furnace, coal, charcoal and woodchips with a carbon electrode, silicon yield 0.86, no energy recovery, bag filter, ladle refining with oxygen-enriched air", basis: "concept balance solved by core, furnace energy by script (silicon-metal-1 DESIGN.md D-004 to D-008)"}
+    constants:
+      tapped-per-product:
+        value: 1.028313
+        unit: kg/kg
+        provenance: calculated
+        source: "tapped metal S8 over refined product S22 (3084.94 / 3000.0 kg/h): the BREF gives its figures per t of alloy from the furnace, the dataset is per kg of refined silicon after 2.8 % went to the refining slag, mostly the furnace slag and oxidised Al, Ca and Si (processes/silicon-metal-1/process/flowsheet.yaml, D-007)"
+    kpis:
+      si-specific-electricity: {expression: feed:POWER / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-electricity}
+      si-specific-reducing-agent: {expression: (feed:COAL + feed:CHAR) / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-reducing-agent}
+      si-specific-microsilica: {expression: product:MSIL / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-microsilica}
+      si-so2: {expression: emission:SO2 / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-so2}
+      si-co2-total:
+        expression: (emission:CO2 + emission:CO2.biogenic) / (product:MGSI * const:tapped-per-product)
+        per: product:MGSI
+        reference: bref-nfm-si-co2
+        out_of_range_reason: "About 5040 kg/t of tapped metal, a third below the BREF's single value of 7500 kg/t, which the BREF (p. 830) says is not representative of the industry: the model burns only the carbon its stated charge carries (1.17 t coal and charcoal, 1.40 t woodchips, 0.10 t electrode per t, 46 % biogenic), at the middle of the BREF's own ranges in Table 8.7; the upper ends of those ranges (1.5 t reducing agent at the model's 77 wt% C, 2.0 t woodchips at 27.5 wt% C as received, 0.10 t electrode) carry about 1.8 t C, 6.6 t CO2/t (our arithmetic). The source gives the figure without its charge (D-010)."

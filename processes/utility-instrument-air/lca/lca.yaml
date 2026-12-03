@@ -1,0 +1,79 @@
+# Goal and scope of the utility-instrument-air LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008): every exchange of the
+# instrument-air package per kg of dry instrument air at 8 bar(a), the basis of the Tier 1 dataset
+# it supersedes. In the library build the electricity links the shared grid entry, the heat to
+# cooling water the Atlas cooling tower, the condensate the Atlas wastewater treatment, and the
+# desiccant and its disposal the shared adsorbent and inert-landfill entries. Here, in the plant's
+# own assessment, they stay gaps (`missing:` with what each connects to): never zero, and no
+# values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of dried instrument air at 8 bar(a) and a -40 degC
+  pressure dew point from an oil-free screw compressor package with a heatless desiccant dryer at
+  the concept stage: the compressor electricity, the heat to cooling water, the condensate, the
+  dryer purge and the desiccant per kg of dry air, as the foreground of the library's
+  instrument-air utility. No impact results in the plant's own assessment: its backgrounds are
+  linked in the Atlas build only (D-008).
+functional_unit: {product: instrument-air, amount: 1, unit: kg, source: "1 kg of dry instrument air (with its residual water at a -40 degC pressure dew point) at 8 bar(a) and 30 degC into the site header, stream S9 (D-002, D-008); the basis of the superseded Tier 1 dataset"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as demineralised-water-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Oil-free two-stage rotary screw compressor package with intake filter, intercooler and water-cooled aftercooler to 30 degC, moisture separator with zero-loss drain, coalescing prefilter, heatless twin-tower activated-alumina dryer purging 15 % of its inlet air, particulate afterfilter; 1000 Nm3/h of dry air at 8 bar(a) and a -40 degC pressure dew point from ambient air at 20 degC and 60 % RH; 8.5 bar(a) at the compressor; 19.5 kW/100 cfm at 100 psig (the middle of the DOE sourcebook's 17-22 kW/100 cfm for lubricant-free screws), 0.152 kWh per Nm3 of product"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - {key: feed:AIR, free: true, source: "ambient air: taken from the atmosphere without burden (as asu-1); its components return with the purge or leave in the product"}
+  - key: feed:electricity
+    missing: "linked to the shared grid entry `electricity` in the Atlas build (process.yaml inventory_key): electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy stream E1: 152.1 kW, the compressor drive (D-003)"
+  - key: product:heat-rejected
+    missing: "linked to processes/utility-cooling-tower in the Atlas build (process.yaml inventory_key, registry slug cooling-water): heat rejected to cooling water at 25/35 degC, per kWh"
+    source: "flowsheet energy stream E2: 142.1 kW, intercooler, jackets and aftercooler (D-004)"
+  - key: product:condensate
+    missing: "linked to processes/utility-wwtp in the Atlas build (process.yaml inventory_key, registry slug wastewater): wastewater treatment, per kg"
+    source: "flowsheet stream S4: 8.47 kg/h of water condensed from the intake air (oil-free compressor: no oil in it), 6.55 g per kg of product (D-004)"
+  - {key: product:PURGE, emission: true, source: "flowsheet stream S7: the dryer's purge air with the moisture it takes off the desiccant, to the atmosphere (D-005)"}
+  - {key: product:AMBIENT, free: true, source: "flowsheet energy stream E3: the drive motor's losses to the compressor room air (12.2 kW); no utility (D-004)"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 of the purge returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 of the purge returned to the atmosphere"}
+  - {key: emission:AR, free: true, source: "atmospheric argon of the purge returned to the atmosphere"}
+  - {key: emission:CO2, free: true, source: "atmospheric CO2 of the purge returned unchanged: no net emission (lci/mappings.yaml pass_through CO2)"}
+  - {key: emission:H2O, free: true, source: "intake humidity left after the aftercooler, returned to the atmosphere with the purge (lci/mappings.yaml pass_through H2O)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 20 a service life ASSUMED"
+# What the flowsheet does not hold (D-008), ASSUMED for the concept stage.
+consumables:
+  - id: desiccant
+    title: Activated alumina of the dryer towers (D-101)
+    unit: kg
+    per_replacement: 700
+    every_years: 4
+    missing: "linked to the shared technosphere entry `adsorbent` in the Atlas build (lca/mappings.yaml): zeolite powder as the proxy for activated alumina, as asu-1's TSA beds"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED bed inventory and life: wide"}
+    source: "ASSUMED (D-005): two towers of about 350 kg each, replaced every 4 years; to be confirmed by a dryer supplier"
+    disposal:
+      kind: waste
+      route: "spent activated alumina (non-hazardous: dry air only, oil-free compressor) to landfill"
+      missing: "linked to the shared treatment entry `inert-waste-landfill` in the Atlas build (lca/mappings.yaml)"
+      source: "the spent desiccant, its mass as charged (D-005)"
+cutoff:
+  - {id: filter-elements, title: "Filter elements of the intake filter, coalescing prefilter and afterfilter", unit: kg, per_year: 15, reason: "About 15 kg/a of elements (glass-fibre media, end caps) replaced yearly (ASSUMED, D-008), 1.5 mg per kg of product, about 1e-6 of the input mass; their manufacture and disposal cut off with the amount", source: "D-008; ASSUMED"}
+dataset:
+  version: 0.2.0
+  uuid: 3be6516b-3389-5119-a874-25a57bf61cb9   # the Tier 1 dataset's, kept (D-008)
+  classification: {isic: "3530"}   # ISIC Rev.4 3530 Steam and air conditioning supply
+  modelling: {principle: attributional}
+  geography: {description: "Generic site: one ASSUMED ambient state (20 degC, 60 % RH) and a cooling-water system at 25/35 degC (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5), unreviewed"

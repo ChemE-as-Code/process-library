@@ -20,6 +20,7 @@ criteria:
 
 sources:
   usgs-mcs-2024: "U.S. Geological Survey (2024) Mineral Commodity Summaries 2024 (world production tables by commodity)"
+  usgs-mcs-2025-silicon: "U.S. Geological Survey (2025) Mineral Commodity Summaries 2025, Silicon: world silicon metal production about 4600 kt (2024, estimated, silicon content)"
   iea-ammonia-2021: "IEA (2021) Ammonia Technology Roadmap"
   iea-ghr-2023: "IEA (2023) Global Hydrogen Review 2023"
   iea-petchem-2018: "IEA (2018) The Future of Petrochemicals (primary chemicals production)"
@@ -257,7 +258,7 @@ entries:
     feeds: [ammonia, methanol, ethylene-oxide, styrene, bioethanol]
     open_sources: [bref-lcp]
     tier: 2
-    covered_by: [{process: utility-steam-ng-boiler, tier: 1, note: "gas-boiler variant, saturated 11 bar(a); design parameters ASSUMED, combustion emissions from EPA AP-42"}]
+    covered_by: [{process: utility-steam-ng-boiler, tier: 2, note: "gas-boiler variant, saturated 11 bar(a): packaged shell boiler with deaerator and blowdown on demineralised make-up, no condensate return, 87 % LHV efficiency (EU 2015/2402 reference value), burner balanced by core, water side by an IAPWS-95 script; combustion emissions from EPA AP-42; concept, unreviewed"}]
     next: true
     note: "Utility dataset (#45)."
   - rank: 14
@@ -271,10 +272,15 @@ entries:
       - {id: oxygen-based, title: Oxygen-based direct oxidation, market_mix: true}
       - {id: air-based, title: Air-based direct oxidation}
       - {id: omega, title: Ethylene carbonate route to MEG}
-    feeds: [pet]
+    feeds: [pet, ethanolamines]
     open_sources: [bref-lvoc]
     tier: 1
-    covered_by: [{process: ethylene-glycol-1, tier: 2, note: "oxygen-based, glycols-only EO/EG plant (EO hydrated on site, not exported), 1200 t/d MEG; concept, unreviewed"}]
+    covered_by: [{process: ethylene-glycol-1, tier: 2, note: "oxygen-based, glycols-only EO/EG plant (EO hydrated on site, not exported), 1200 t/d MEG; concept, unreviewed"}, {process: ethylene-oxide-1, tier: 2, note: "oxygen-based direct oxidation over silver with an ethyl chloride moderator, methane-ballasted loop with the reactor feed of US 7 193 094 B2 Example 1 (28 mol% ethylene, 7.4 mol% oxygen, 5.2 mol% CO2), 9 % per pass at 85 % selectivity (BREF LVOC ranges), water absorption and stripping, hot carbonate CO2 removal, light ends recycled, EO distilled to 99.998 wt%; five design specifications and three tears solved by core; 160 kt/a; ethylene from ethylene-1, oxygen from asu-1; feeds ethanolamines-1; concept, unreviewed"}]
+    note: >-
+      ethylene-glycol-1 covers the integrated glycols-only EO/EG complex (EO hydrated in place,
+      none exported); ethylene-oxide-1 covers high-purity EO as a product other entries consume
+      (ethanolamines-1; ethoxylates and glycol ethers later). High purity is a grade of the same
+      product and route, so it has no entry of its own (process-library#680 review; issue #670).
   - rank: 15
     id: polyethylene
     title: Polyethylene (HDPE, LLDPE, LDPE)
@@ -386,7 +392,7 @@ entries:
     open_sources: [bref-cww, ipcc-2006-v3]
     tier: 2
     covered_by:
-      - {process: utility-wwtp, tier: 1, note: "activated sludge per m3 at an ASSUMED design COD; N2O and CH4 not yet counted"}
+      - {process: utility-wwtp, tier: 2, note: "activated sludge with pre-denitrification, the IWA BSM1 plant at its constant influent (COD 381, TKN 54, TP 12.5 g/m3), lumped reactions fitted to BSM1's steady state, IPCC 2019 N2O and CH4, BSM1's energy conventions (0.236 kWh/m3); no P removal, sludge treatment outside (cut-off); the Atlas's wastewater treatment per m3; concept, unreviewed"}
       - {process: wwtp-a2o, tier: 2, note: "Generic A2/O flowsheet and dynamic ASM2d simulation; concept, unreviewed, no LCI dataset."}
       - {process: wwtp-mle, tier: 2, note: "Generic MLE flowsheet and dynamic ASM1 simulation; concept, unreviewed, no LCI dataset."}
     next: true
@@ -401,7 +407,7 @@ entries:
     feeds: [air-separation, ammonia, methanol]
     open_sources: []
     tier: 2
-    covered_by: [{process: utility-cooling-tower, tier: 1, note: "evaporative tower 25/35 degC; treatment chemicals not yet counted"}]
+    covered_by: [{process: utility-cooling-tower, tier: 2, note: "mechanical-draught wet tower 25/35 degC: evaporation from the tower heat balance at one design ambient, drift, cycles and pump and fan power from the EU ICS BREF (2001); treatment chemicals not yet counted (a recorded cut-off); concept, unreviewed"}]
     next: true
     note: "Utility dataset (#45); replaces the screening proxy in lci/mappings.yaml."
   - rank: 24
@@ -730,7 +736,7 @@ entries:
     family: nitrogen-organics
     volume: {band: "n/a"}
     relevance: {ghg: medium, other: [N2O]}
-    feeds: []
+    feeds: [polyamide-6]
     open_sources: [bref-lvoc]
     tier: 2
     covered_by: [{process: caprolactam-1, tier: 2, note: "the conventional route: cyclohexanone oximated with hydroxylamine-1's hydroxylammonium sulfate and ammonia, Beckmann rearrangement in oleum, neutralisation with ammonia (2.48 kg ammonium sulfate per kg), benzene extraction and back-extraction, evaporation, vacuum distillation; benzene, water and condensate recycles at tears; 100 kt/a; concept, unreviewed"}]
@@ -741,7 +747,7 @@ entries:
     family: nitrogen-organics
     volume: {band: "n/a"}
     relevance: {ghg: low, other: [HCN by-product]}
-    feeds: []
+    feeds: [adiponitrile]
     open_sources: [bref-lvoc]
     tier: 2
     covered_by: [{process: acrylonitrile-1, tier: 2, note: "SOHIO fluid-bed ammoxidation, 120 kt/a, sourced reactor slate (US 6 596 897 B1), acid quench, absorption, assumed column splits, HCN and acetonitrile recovered; concept, unreviewed"}]
@@ -832,9 +838,9 @@ entries:
     relevance: {ghg: low, other: [refrigerant leaks (HFCs)]}
     feeds: []
     open_sources: []
-    tier: 0
-    covered_by: [{process: utility-chiller, tier: 1, note: "chilled water 6 degC; refrigerant losses not yet counted"}, {process: utility-instrument-air, tier: 1, note: "dried, 8 bar(a)"}]
-    note: "Utility dataset (#45). Never cut HFC leaks (cut-off criteria)."
+    tier: 2
+    covered_by: [{process: utility-chiller, tier: 2, note: "water-cooled R-134a screw chiller, chilled water 6/12 degC, condenser on cooling water 25/35 degC, 1000 kW; COP 5.46 from the ASHRAE 90.1 Path A full-load minimum (FEMP table); refrigerant leakage, installation and end-of-life losses counted as HFC-134a (IPCC GPG ranges); concept, unreviewed"}, {process: utility-instrument-air, tier: 2, note: "oil-free two-stage screw compressor, aftercooler, heatless desiccant dryer (15 % purge), -40 degC pressure dew point, 8 bar(a), 1000 Nm3/h; specific power from the DOE compressed-air sourcebook; concept, unreviewed"}]
+    note: "Utility datasets (#45). Never cut HFC leaks (cut-off criteria): the chiller counts them."
   - rank: 61
     id: mto-olefins
     title: Methanol to olefins
@@ -947,8 +953,8 @@ entries:
     family: waste-treatment
     volume: {band: "n/a"}
     relevance: {ghg: n/a}
-    tier: 1
-    covered_by: [{process: utility-flare, tier: 1, note: "methane-rich waste gas; Tier 1 dataset, design parameters ASSUMED"}]
+    tier: 2
+    covered_by: [{process: utility-flare, tier: 2, note: "methane-rich waste gas in a non-assisted elevated flare at 500 kg/h routine flow: 12 in tip with two pilots and natural-gas purge (EPA Cost Manual), 98 % destruction, CO and NOx at the EPA AP-42 13.5 factors, no soot; per kg flared; other gas compositions not covered (no consumer linked); concept, unreviewed"}]
     note: "Rank provisional: appended with its covering folder, not yet ranked on the criteria."
   - rank: 72
     id: formic-acid
@@ -1858,7 +1864,7 @@ entries:
     relevance: {ghg: n/a}
     tier: 2
     feeds: [polyamide-66]
-    covered_by: [{process: hexamethylenediamine-1, tier: 2, note: "low-pressure liquid-phase hydrogenation of adiponitrile over Raney nickel in an HMDA-water-caustic medium at 353 K and 2500 kPa(a) (US 3 821 305 A, US 9 446 373 B2), 99.2 % to HMDA, hydrogen recycled with a purge solved by core's design specifications, let-down flash, caustic phase separation, dewatering, lights (hexamethyleneimine, 1,2-diaminocyclohexane) and HMDA columns under vacuum, 100 kt/a; adiponitrile bought in (boundary), hydrogen from hydrogen-1, caustic soda from chlor-alkali-1; feeds polyamide-66-1; concept, unreviewed"}]
+    covered_by: [{process: hexamethylenediamine-1, tier: 2, note: "low-pressure liquid-phase hydrogenation of adiponitrile over Raney nickel in an HMDA-water-caustic medium at 353 K and 2500 kPa(a) (US 3 821 305 A, US 9 446 373 B2), 99.2 % to HMDA, hydrogen recycled with a purge solved by core's design specifications, let-down flash, caustic phase separation, dewatering, lights (hexamethyleneimine, 1,2-diaminocyclohexane) and HMDA columns under vacuum, 100 kt/a; adiponitrile from adiponitrile-1 (electrohydrodimerisation of acrylonitrile), hydrogen from hydrogen-1, caustic soda from chlor-alkali-1; feeds polyamide-66-1; concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria; main
       ended at 139 when the PR was opened, so 140 is the next free rank; renumbered on merge if
@@ -1938,7 +1944,7 @@ entries:
     volume: {band: "n/a"}
     relevance: {ghg: n/a}
     tier: 2
-    covered_by: [{process: ethanolamines-1, tier: 2, note: "ethylene oxide with 87 wt% aqueous ammonia at 7.6 mol/mol, one feed point, in a liquid-full cooled tubular reactor at 9000 kPa(a) (US 5 545 757 A: 52.6/33.9/13.5 wt% MEA/DEA/TEA), ammonia recovered in a 1800 kPa(a) column and a stripper with vapour recompression, water removed under vacuum, both recycled at tears with two design specifications, vacuum MEA, DEA and TEA columns, 100 kt/a; DEA and TEA co-products by mass allocation; ammonia from ammonia-1, ethylene oxide a gap (ethylene-glycol-1 exports none); concept, unreviewed"}]
+    covered_by: [{process: ethanolamines-1, tier: 2, note: "ethylene oxide with 87 wt% aqueous ammonia at 7.6 mol/mol, one feed point, in a liquid-full cooled tubular reactor at 9000 kPa(a) (US 5 545 757 A: 52.6/33.9/13.5 wt% MEA/DEA/TEA), ammonia recovered in a 1800 kPa(a) column and a stripper with vapour recompression, water removed under vacuum, both recycled at tears with two design specifications, vacuum MEA, DEA and TEA columns, 100 kt/a; DEA and TEA co-products by mass allocation; ammonia from ammonia-1, ethylene oxide from ethylene-oxide-1 (#670); concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria; main
       ended at 139 when the PR was opened and 140 to 144 are held by the open PRs of the same
@@ -1962,3 +1968,54 @@ entries:
       entry 145), so it merges after them and is renumbered to the next free rank if one of
       them does not land first, as the ranks must stay contiguous (tests/test_registry.py).
       Issue #590. Feeds benzyl-alcohol-1's benzyl chloride gap.
+  - rank: 147
+    id: adiponitrile
+    title: Adiponitrile (electrohydrodimerisation of acrylonitrile)
+    chemical: adiponitrile
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    tier: 2
+    feeds: [hexamethylenediamine]
+    covered_by: [{process: adiponitrile-1, tier: 2, note: "electrohydrodimerisation of acrylonitrile in undivided cells with lead-alloy cathodes and steel anodes in an emulsion with aqueous potassium phosphate and a quaternary ammonium salt at 328 K and 2 kA/m2 (US 4 789 442 A, US 3 898 140 A), 89 % to adiponitrile, the cells' Faraday balance by core (379 cells, 4.0 V, 30.35 MW DC), the anode gas diluted with nitrogen, decanter with electrolyte purge, lights, acrylonitrile recovery and vacuum adiponitrile columns, the acrylonitrile recycle torn with three design specifications, 100 kt/a; acrylonitrile from acrylonitrile-1, nitrogen from asu-1; linked by hexamethylenediamine-1; butadiene hydrocyanation the rejected alternative; concept, unreviewed"}]
+    note: >-
+      Rank 147, set when the afternoon wave of 2026-12-03 was integrated (batch 8: main ended at
+      146, the batch adds 147 to 149; the pull request had proposed 148), so the ranks stay
+      contiguous (tests/test_registry.py). Issue #673. Feeds hexamethylenediamine-1's adiponitrile
+      (feed:ADNF), which was an Atlas gap.
+  - rank: 148
+    id: polyamide-6
+    title: Polyamide 6 (nylon 6)
+    chemical: polyamide-6
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants: [{id: continuous-vk, title: Continuous hydrolytic polymerisation in a VK tube, market_mix: true}, {id: batch-autoclave, title: Batch autoclave polymerisation}]
+    feeds: []
+    open_sources: [bref-pol]
+    tier: 2
+    covered_by: [{process: polyamide-6-1, tier: 2, note: "continuous-vk variant: hydrolytic polymerisation of molten caprolactam in a VK tube at atmospheric pressure with acetic acid as chain regulator (EU POL BREF 2006 section 9.2.1; US 5 687 090 A), the melt at the equilibrium's 10 wt% monomer and cyclic oligomers (BREF: 89 to 90 % converted), Mn 18 000 g/mol counting every chain end (ASSUMED); strand casting and cutting, counter-current hot-water extraction at 1.2 kg/kg (US 5 218 080 A), nitrogen drying from 12.5 wt% water, three-effect evaporation of the extract water to 90 wt% (US 6 093 788 A) returned to the tube; two design specifications and one tear, 50 kt/a; caprolactam from caprolactam-1 (its first consumer), acetic acid from acetic-acid-1; batch autoclave not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria. Rank
+      148, set when the afternoon wave of 2026-12-03 was integrated (batch 8: main ended at 146,
+      the batch adds 147 to 149; the pull request had proposed 150), so the ranks stay contiguous
+      (tests/test_registry.py). Issue #671. The main use of caprolactam
+      (caprolactam-1); polyamide 6 and 66 make most of the world's polyamides (POL BREF section
+      9.2.2.1).
+  - rank: 149
+    id: silicon-metal
+    title: Silicon metal (metallurgical grade, submerged-arc furnace)
+    chemical: silicon
+    family: inorganic-chemicals
+    volume: {band: "1-10", source: usgs-mcs-2025-silicon, note: "about 4.6 Mt/a of silicon metal (2024, estimated); ferrosilicon is counted apart"}
+    relevance: {ghg: medium}
+    tier: 2
+    feeds: [methylchlorosilanes]
+    covered_by: [{process: silicon-metal-1, tier: 2, note: "quartz reduced with low-ash coal, charcoal and woodchips (46 % biogenic carbon) and a consumed carbon electrode in one semi-closed submerged-arc furnace of about 35 MW at 11 400 kWh per t of tapped metal (NFM BREF Table 8.7 midpoint), silicon yield 0.86, the SiO burnt in the hood to 0.35 t of microsilica per t (a co-product, economic allocation), ladle refining with oxygen-enriched air to 99.27 wt% Si, casting and crushing; 3.0 t/h; the balance solved by core's design specifications, the furnace energy by a script; oxygen from asu-1; concept, unreviewed"}]
+    note: >-
+      Rank 149, set when the afternoon wave of 2026-12-03 was integrated (batch 8: main ended at
+      146, the batch adds 147 to 149; the pull request had proposed 151), so the ranks stay
+      contiguous (tests/test_registry.py). GHG medium: about 5 t CO2 per t of silicon at the
+      furnace, part of it biogenic, and 11 to 13 MWh of electricity per t (NFM BREF Tables 8.7
+      and 8.18); a few Mt/a. Feeds methylchlorosilanes-1's silicon (feed:SIF, linked at its Si
+      content). Issue #672.

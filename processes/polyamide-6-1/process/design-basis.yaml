@@ -1,0 +1,50 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Polyamide 6 by continuous hydrolytic polymerisation of caprolactam in a VK tube, hot-water
+# extraction of the monomer and oligomers, nitrogen drying and recovery of the caprolactam from
+# the extract water by evaporation (the EU POL BREF 2006, section 9.2.1; DESIGN.md source
+# register). Values marked ASSUMED are engineering choices of this concept study, not owner,
+# licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: dry polyamide 6 chips from the dryer D-401 to the product silos
+  product_t_per_d: 150                  # 6.25 t/h
+  product_kg_per_h: 6250                # 50 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Caprolactam, molten
+    terminal: CPLF
+    source_of_values: "caprolactam-1's product (distilled, modelled pure, 353.15 K, 300 kPa(a)); flow solved for 50 kt/a of chips"
+    composition_wt_percent: {caprolactam: 100}
+  - name: Acetic acid (chain regulator)
+    terminal: HACF
+    source_of_values: "1.5 kg per t of chips, ASSUMED (D-005); acetic-acid-1's glacial acid taken as pure"
+    composition_wt_percent: {acetic acid: 100}
+  - name: Nitrogen
+    terminal: N2F
+    source_of_values: "10 kg per t of chips for the tube's blanket, the dryer loop's purge and the silos, ASSUMED (D-006)"
+    composition_mol_percent: {nitrogen: 100}
+  - name: Demineralised water (extraction make-up)
+    terminal: DMW
+    source_of_values: "flow solved for 1.2 kg of extraction water per kg of chips (US 5 218 080 A), about 0.134 kg/kg (D-006)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Polyamide 6 chips
+    terminal: PA6
+    purity: "number-average molar mass 18 000 g/mol (ASSUMED, D-005), 45 % of the chains capped by acetic acid; 0.20 wt% caprolactam, 0.25 wt% cyclic oligomers (0.45 wt% extractables, ASSUMED inside US 6 093 788 A's below 0.5 wt%) and 0.06 wt% water (ASSUMED); no additives or delustrant"
+utilities:
+  - {name: Heat-transfer oil, supply_K: 573.15, return_K: 553.15, use: "the VK tube's top zone and reaction zones", note: "natural-gas-fired heater, ASSUMED (D-008); the EU POL BREF 2006 heats the tube on diathermic oil below 300 C"}
+  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.0, use: "extraction water heater, dryer nitrogen heater, evaporator first effect", note: "ASSUMED level (D-008)"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); reflux condenser, cutting water, dryer condenser and cooling zone, evaporator condensers"}
+  - {name: Electric power, use: "pumps, strand cutter, nitrogen blowers, conveying, evaporator vacuum (ASSUMED specific powers, D-008)"}
+  - {name: Nitrogen, use: "blankets of the tube and the tanks, the dryer's loop (high purity: polyamide 6 is very sensitive to oxygen, EU POL BREF 2006 section 9.2.1.1.4), the silos"}
+site:
+  location: ASSUMED generic polymer site next to a caprolactam plant (molten caprolactam by pipe), with nitrogen, steam, heat-transfer oil and biological wastewater treatment, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "One VK tube at atmospheric pressure, the feed's surplus water boiled off in the top zone (to 473 K), the reaction zones to 533 K (US 5 687 090 A: 260 C, 1 atm; EU POL BREF 2006: below 300 C, 15 to 20 h) (D-004)."
+  - "The melt leaves at the ring-chain equilibrium with 10.0 wt% extractables, 8.2 wt% caprolactam and 1.8 wt% cyclic oligomers (EU POL BREF 2006: 89 to 90 % converted; US 5 218 080 A, Table 1: 8.16 wt% lactam and 9.90 wt% extractables), and 0.15 wt% water (ASSUMED); Mn 18 000 g/mol (ASSUMED); the conversions are hand-calculated from these targets (D-005)."
+  - "Extraction with 1.2 kg of water per kg of chips at 371 K (US 5 218 080 A) to 0.45 wt% residual extractables (ASSUMED) and 12.5 wt% water in the wet chips (EU POL BREF 2006: 12 to 13 %); drying with hot nitrogen to 0.06 wt% water (ASSUMED) (D-006)."
+  - "The extract water, the tube's condensed vapour and the dryer's condensate concentrated to 90 wt% organics (US 6 093 788 A) in a three-effect evaporator at a steam economy of 2.5 (ASSUMED) and returned to the tube (direct recovery); 10 % of the condensate purged to wastewater treatment (ASSUMED) (D-007)."
+  - "Polymer heat capacity from Gaur et al. (1983) eq. 9 (molten and amorphous nylon 6), heat of fusion 26.0 kJ/mol (Gaur et al. 1983) at 35 % crystallinity of the chips (ASSUMED) (D-008)."

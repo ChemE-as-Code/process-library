@@ -11,8 +11,8 @@ process.yaml and lca/ are checked against them:
   replaced by the make-up;
 - DESIGN.md's duty table matches every energy stream, and the specific utilities stated in
   process.yaml follow from them;
-- the LCI allocates MEA, DEA and TEA by mass, links the ammonia to ammonia-1 and leaves the
-  ethylene oxide a gap;
+- the LCI allocates MEA, DEA and TEA by mass, links the ammonia to ammonia-1 and the ethylene
+  oxide to ethylene-oxide-1 (#670);
 - the process is public with CC-BY-4.0 and requires cheme-as-code 1.13.
 """
 
@@ -118,7 +118,7 @@ def test_lci_allocation_and_links() -> None:
     assert lca["allocation"]["deviation"]
     mappings = _load("lca/mappings.yaml")["exchanges"]
     assert mappings["feed:NH3F"]["dataset"]["path"] == "processes/ammonia-1/lca/dataset.yaml"
-    assert "feed:EOF" not in mappings
+    assert mappings["feed:EOF"]["dataset"] == {"path": "processes/ethylene-oxide-1/lca/dataset.yaml", "product": "product:EOP"}
     keys = {f["key"] for f in lca["flows"]}
     assert {"feed:EOF", "feed:NH3F", "feed:MPS", "feed:HPS", "feed:POWER", "product:CW"} <= keys
 

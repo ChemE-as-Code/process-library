@@ -228,6 +228,11 @@ FIXTURE_STUB = {
     ("market for nitrogen, liquid", "nitrogen, liquid", "kilogram", "RER"): (0.2, 1),
     ("market for steel, low-alloyed, hot rolled", "steel, low-alloyed, hot rolled", "kilogram", "GLO"): (2.0, 1),
     ("treatment of wastewater, average, wastewater treatment", "wastewater, average", "cubic meter", "RoW"): (0.5, -1),
+    # the Tier 2 chiller's R-134a make-up and compressor oil, the instrument air's desiccant and its landfill
+    ("market for refrigerant R134a", "refrigerant R134a", "kilogram", "GLO"): (10.0, 1),
+    ("market for lubricating oil", "lubricating oil", "kilogram", "RER"): (1.0, 1),
+    ("market for zeolite, powder", "zeolite, powder", "kilogram", "GLO"): (1.0, 1),
+    ("market for inert waste, for final disposal", "inert waste, for final disposal", "kilogram", "RoW"): (0.01, -1),
 }
 
 
@@ -417,6 +422,11 @@ UTILITY_STUB = {
     ("market for water, deionised", "water, deionised", "kilogram", "RoW"): (0.001, 1),
     ("market for natural gas, high pressure", "natural gas, high pressure", "cubic meter", "DE"): (0.3, 1),
     ("treatment of wastewater, average, wastewater treatment", "wastewater, average", "cubic meter", "RoW"): (0.5, -1),
+    # the Tier 2 chiller's R-134a make-up and compressor oil, the instrument air's desiccant and its landfill
+    ("market for refrigerant R134a", "refrigerant R134a", "kilogram", "GLO"): (10.0, 1),
+    ("market for lubricating oil", "lubricating oil", "kilogram", "RER"): (1.0, 1),
+    ("market for zeolite, powder", "zeolite, powder", "kilogram", "GLO"): (1.0, 1),
+    ("market for inert waste, for final disposal", "inert waste, for final disposal", "kilogram", "RoW"): (0.01, -1),
 }
 
 
@@ -443,18 +453,19 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
     assert len(water) == 1 and water[0].input["code"] == "831f249e-53f2-49cf-a93c-7cee105f048e"
 
     def amounts(pid: str) -> dict[str, float]:
-        (path,) = (KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml")
+        generated = KIT / "processes" / pid / "lca" / "dataset.yaml"  # a Tier 2 utility's
+        (path,) = [generated] if generated.is_file() else (KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml")
         return {e["key"]: e["amount"] for e in yaml.safe_load(path.read_text())["exchanges"]}
 
     t, w = amounts("utility-cooling-tower"), amounts("utility-wwtp")
     wwtp_per_kg = (w["feed:electricity"] * 0.4 + w["emission:CO2"]) / w["product:wastewater"]
-    expected = (t["feed:electricity"] * 0.4 + t["output:blowdown"] * wwtp_per_kg) / t["product:heat-rejected"]
+    expected = (t["feed:POWER"] * 0.4 + t["product:BD"] * wwtp_per_kg) / t["product:heat-rejected"]
     assert _score(tower_code, db) == pytest.approx(expected, rel=1e-6)
 
     # the background alternative: the blowdown goes through the unit proxy to the stub's treatment
     again = install(out / "lci", background="stub-utilities", prefer_atlas=False, overwrite=True)
     assert again.ok and again.atlas_links == [] and again.sign_flipped
-    background = (t["feed:electricity"] * 0.4 + t["output:blowdown"] * 0.001 * 0.5) / t["product:heat-rejected"]
+    background = (t["feed:POWER"] * 0.4 + t["product:BD"] * 0.001 * 0.5) / t["product:heat-rejected"]
     assert _score(tower_code, db) == pytest.approx(background, rel=1e-6)
 
     # the multifunctional file links the same way: the WWTP with prefer_atlas, else the proxy

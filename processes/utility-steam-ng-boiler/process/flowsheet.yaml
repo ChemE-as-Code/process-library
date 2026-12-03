@@ -1,0 +1,303 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# A natural-gas fired packaged shell boiler for 20 t/h of saturated steam at 1100 kPa(a) (the
+# library's MP steam, steam/mp-11bara), with a deaerator on demineralised make-up, a feed pump,
+# continuous blowdown and a forced-draught burner, no economiser and no condensate return
+# (DESIGN.md D-001 to D-007). Where the values come from:
+# - the flue gas S13 and the heat to the water side Q1: core's conversion-step model R101
+#   (complete combustion of methane in 15 % excess air, D-006) from S11, S12 and the stack
+#   temperature, less the shell loss Q2 (`cheme process propagate --fill`);
+# - the steam header split, the let-down and the pump: core's pass-through and splitter
+#   models (propagate), from the flows the script gives;
+# - the water and steam states, the deaerator's heat balance and vent, the blowdown, the fuel
+#   from the boiler efficiency, the stack temperature at which Q1 equals the water side's duty,
+#   and the fan and pump powers: scripts/balance.py (`cheme run`, IAPWS-95 via CoolProp 8.0.0),
+#   given as ASSUMED with the script named (L-1: core has no water and steam properties).
+schema: cheme/process/v1
+kind: flowsheet
+title: Steam MP 11bara natural-gas boiler
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 20 t/h of saturated steam at 1100 kPa(a) exported, demineralised make-up at 15 degC without condensate return, dry ambient air at 15 degC (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: DMW, title: Demineralised water make-up from the site header, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Pipeline natural gas at the burner train (taken as methane)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: Ambient combustion air, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electricity from the site grid (medium voltage)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pump, direction: out, kind: energy}
+      - {id: fan, direction: out, kind: energy}
+products:
+  - id: steam
+    title: "Saturated steam, 1100 kPa(a), to the site MP header"
+    category: utility
+    utility: {kind: steam, level: MP, pressure: {value: 1100.0, provenance: given, source: "D-002"}, supply_temperature: {value: 457.21, provenance: assumed, source: "scripts/balance.py: saturation at 1100 kPa(a), IAPWS-95"}}
+    ports: [{id: in, direction: in}]
+  - {id: STACK, title: Flue gas to atmosphere through the boiler stack, category: emission, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Deaerator vent (steam and non-condensables) to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: BD, title: Continuous blowdown to the site wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: AMBIENT
+    title: Boiler shell (radiation and convection) loss to the surroundings
+    category: utility
+    utility: {kind: other}
+    ports: [{id: in, direction: in, kind: energy}]
+
+blocks:
+  - id: FW
+    title: Feedwater (deaerator, feed pump, let-down steam)
+    class: ProcessStep
+    ports:
+      - {id: mu, direction: in}
+      - {id: steam, direction: in}
+      - {id: vent, direction: out}
+      - {id: fw, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: BLR
+    title: Packaged shell boiler (burner, furnace, drum, header)
+    class: ReactingChemicals
+    ports:
+      - {id: fw, direction: in}
+      - {id: air, direction: in}
+      - {id: fuel, direction: in}
+      - {id: steam, direction: out}
+      - {id: da, direction: out}
+      - {id: bd, direction: out}
+      - {id: flue, direction: out}
+      - {id: loss, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+
+steps:
+  # FW: the let-down of MP steam to the deaerator, the deaerator and the feed pump (D-004, D-007)
+  - id: V101
+    block: FW
+    title: Deaerator steam let-down valve
+    class: ProcessStep
+    ports:
+      - {id: in, direction: in, delegates: steam}
+      - {id: out, direction: out}
+  - id: D101
+    block: FW
+    title: Deaerator with storage tank and vent condenser
+    class: SeparatingByThermalProcess
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: mu, direction: in, delegates: mu}
+      - {id: steam, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: fw, direction: out}
+  - id: P101
+    block: FW
+    title: Boiler feed pump
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: fw}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # BLR: forced-draught fan, burner and furnace (combustion, D-006), the water side with the
+  # drum and its blowdown (D-005), the steam header (D-002)
+  - id: K101
+    block: BLR
+    title: Forced-draught combustion air fan
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: R101
+    block: BLR
+    title: Burner and furnace (fire side, flue gas passes)
+    class: ReactingChemicals
+    reactions: [CH4_OX]
+    reactor: conversion
+    energy_port: heat   # the model's duty less the shell loss Q2 (core ADR 0059, D-006)
+    links: [{target: equipment, ref: B-101}]
+    ports:
+      - {id: air, direction: in}
+      - {id: fuel, direction: in, delegates: fuel}
+      - {id: flue, direction: out, delegates: flue}
+      - {id: heat, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: E101
+    block: BLR
+    title: Boiler water side (tubes, drum, continuous blowdown)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: B-101}]
+    ports:
+      - {id: fw, direction: in, delegates: fw}
+      - {id: heat, direction: in, kind: energy}
+      - {id: steam, direction: out}
+      - {id: bd, direction: out, delegates: bd}
+  - id: X101
+    block: BLR
+    title: Steam header (export and deaerator steam)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: export, direction: out, delegates: steam}
+      - {id: da, direction: out, delegates: da}
+
+streams:
+  # ---- feedwater (D-004, D-005, D-007)
+  - id: S1
+    title: Demineralised water make-up
+    from: DMW.out
+    to: D101.mu
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-004: make-up at 15 degC, as the Tier 1 dataset and the shared steam-mp unit proxy"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-004: site demineralised water header"}
+        flow: {value: 21371.2, basis: mass, provenance: assumed, source: "scripts/balance.py: feedwater less the condensed deaerator steam (D-004, D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "demineralised water (below 1 uS/cm, demineralised-water-1); dissolved O2 and CO2 not in the balance (D-004)"}
+  - id: S2
+    title: Let-down steam to the deaerator
+    from: V101.out
+    to: D101.steam
+    template: water
+    state:
+      design:
+        temperature: {value: 425.91, provenance: assumed, source: "scripts/balance.py: MP steam throttled at constant enthalpy to the deaerator pressure, IAPWS-95 (D-004)"}
+        pressure: {value: 120.0, provenance: assumed, source: "D-004: deaerator pressure"}
+        flow: {value: 3796.8, basis: mass, provenance: assumed, source: "scripts/balance.py: the deaerator's heat balance, make-up from 15 degC to saturation with 10 % of the steam vented (D-004)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "steam"}
+  - id: S3
+    title: Deaerator vent
+    from: D101.vent
+    to: VENT.in
+    template: water
+    state:
+      design:
+        temperature: {value: 377.93, provenance: assumed, source: "scripts/balance.py: saturated at the deaerator pressure, IAPWS-95 (D-004)"}
+        pressure: {value: 120.0, provenance: assumed, source: "D-004"}
+        flow: {value: 379.7, basis: mass, provenance: assumed, source: "scripts/balance.py: 10 % of the deaerator steam (SRC-3: usually 5 to 14 %), D-004"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "steam; the stripped O2 and CO2 (mg/kg of make-up) are not in the balance (D-004)"}
+  - id: S4
+    title: Deaerated feedwater to the feed pump
+    from: D101.fw
+    to: P101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 377.93, provenance: assumed, source: "scripts/balance.py: saturated liquid at the deaerator pressure, IAPWS-95 (D-004)"}
+        pressure: {value: 120.0, provenance: assumed, source: "D-004"}
+        flow: {value: 24788.3, basis: mass, provenance: assumed, source: "scripts/balance.py: steam generated / (1 - blowdown) (D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "feedwater"}
+  - id: S5
+    title: Boiler feedwater
+    from: P101.out
+    to: E101.fw
+    template: water
+    state:
+      design:
+        temperature: {value: 378.2, provenance: assumed, source: "scripts/balance.py: the pump's loss heats the water, IAPWS-95 (D-007)"}
+        pressure: {value: 1250.0, provenance: assumed, source: "D-007: steam pressure plus 150 kPa for the feed valve and the boiler's own losses"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "feedwater"}
+        flow: {value: 24788.3, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S4', fingerprint: f6bb15d671f4f03d}
+  - id: S6
+    title: Saturated steam from the drum
+    from: E101.steam
+    to: X101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 457.21, provenance: assumed, source: "scripts/balance.py: saturation at 1100 kPa(a), IAPWS-95 (D-002)"}
+        pressure: {value: 1100.0, provenance: given, source: "D-002: the library's MP steam, steam/mp-11bara"}
+        flow: {value: 23796.8, basis: mass, provenance: assumed, source: "scripts/balance.py: export plus deaerator steam (D-002, D-004)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "saturated steam"}
+  - id: S7
+    title: MP steam export to the site header
+    from: X101.export
+    to: steam.in
+    template: water
+    state:
+      design:
+        temperature: {value: 457.21, provenance: assumed, source: "scripts/balance.py: saturation at 1100 kPa(a), IAPWS-95 (D-002)"}
+        pressure: {value: 1100.0, provenance: given, source: "D-002"}
+        flow: {value: 20000.0, basis: mass, provenance: assumed, source: "scripts/balance.py: the design capacity, 20 t/h (D-002)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "saturated steam"}
+  - id: S8
+    title: MP steam to the deaerator let-down
+    from: X101.da
+    to: V101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 457.21, provenance: assumed, source: "scripts/balance.py: saturation at 1100 kPa(a), IAPWS-95 (D-002)"}
+        pressure: {value: 1100.0, provenance: given, source: "D-002"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "saturated steam"}
+        flow: {value: 3796.8, provenance: calculated, source: 'cheme process propagate: splitter X101 from S6 S7', fingerprint: 2d7216b9049e1ab8}
+  - id: S9
+    title: Continuous blowdown
+    from: E101.bd
+    to: BD.in
+    template: water
+    state:
+      design:
+        temperature: {value: 457.21, provenance: assumed, source: "scripts/balance.py: saturated liquid at 1100 kPa(a), IAPWS-95 (D-005)"}
+        pressure: {value: 1100.0, provenance: given, source: "D-005"}
+        flow: {value: 991.5, basis: mass, provenance: assumed, source: "scripts/balance.py: 4 % of the feedwater (SRC-4, D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "boiler water; its concentrated solids and treatment chemicals are not in the balance (D-005)"}
+  # ---- air and fuel (D-006)
+  - id: S10
+    title: Ambient combustion air to the fan
+    from: AIR.out
+    to: K101.in
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-006: ambient 15 degC, dry"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 24754.56, basis: mass, provenance: assumed, source: "scripts/balance.py: 1.15 times the stoichiometric O2 of the fuel (SRC-2, D-006)"}
+        composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.009684}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (chemicals/chemicals.yaml air): argon 0.00934 with CO2 and the traces lumped as argon (D-006)"}
+  - id: S11
+    title: Combustion air to the burner
+    from: K101.out
+    to: R101.air
+    template: air
+    state:
+      design:
+        temperature: {value: 291.28, provenance: assumed, source: "scripts/balance.py: the fan's input heats the air (D-007)"}
+        pressure: {value: 103.825, provenance: assumed, source: "D-007: the fan's 2.5 kPa"}
+        flow: {value: 24754.56, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: 079d0a6e50dc46ca}
+        composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.009684}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: 079d0a6e50dc46ca}
+  - id: S12
+    title: Natural gas to the burner
+    from: NG.out
+    to: R101.fuel
+    template: fuel
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-006: burner train supply after the site pressure regulator"}
+        flow: {value: 1248.78, basis: mass, provenance: assumed, source: "scripts/balance.py: export steam heat above make-up at 15 degC / (0.87 x LHV) (SRC-1, D-003)"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-006: natural gas taken as methane, as the Tier 1 dataset and the shared natural-gas-kg proxy"}
+  - id: S13
+    title: Flue gas to the stack
+    from: R101.flue
+    to: STACK.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 493.09, provenance: assumed, source: "scripts/balance.py: the stack temperature at which R101's heat to the water side equals the water side's duty (D-003, D-006); 220 degC, a boiler without economiser"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006: to atmosphere"}
+        flow: {value: 26003.3, provenance: calculated, source: 'cheme process propagate: reactor R101 from S11 S12', fingerprint: 855d9a47bb81c8d1}
+        composition: {basis: mole_fraction, values: {N2: 0.71566, O2: 0.0250426, AR: 0.00887564, CH4: 0.0, CO2: 0.0834738, H2O: 0.166948}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S11 S12', fingerprint: 4465ee952fdfd9da}
+  # ---- energy streams (D-003, D-006, D-007)
+  - {id: Q1, title: Heat to the water side, kind: energy, from: R101.heat, to: E101.heat, state: {design: {duty: {value: 15557.0, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S11 S12 S13', fingerprint: 8999ca562d42b90a}}}}
+  - {id: Q2, title: Shell loss to the surroundings, kind: energy, from: R101.loss, to: AMBIENT.in, state: {design: {duty: {value: 173.54, provenance: assumed, source: "scripts/balance.py: 1 % of the fuel's LHV input, ASSUMED (D-003)"}}}}
+  - {id: Q3, title: Feed pump power, kind: energy, from: POWER.pump, to: P101.power, state: {design: {duty: {value: 13.58, provenance: assumed, source: "scripts/balance.py: flow x pressure rise / 0.60 (D-007)"}}}}
+  - {id: Q4, title: Forced-draught fan power, kind: energy, from: POWER.fan, to: K101.power, state: {design: {duty: {value: 21.59, provenance: assumed, source: "scripts/balance.py: air volume x 2.5 kPa / 0.65 (D-007)"}}}}
+layout: {bfd: {}, pfd: {}}

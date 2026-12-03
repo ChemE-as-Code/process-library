@@ -1,0 +1,10 @@
+# utility-instrument-air's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys.
+#
+# Linked by their process.yaml inventory_key (registry slugs, DESIGN.md D-008): the electricity
+# (feed:electricity), the heat to cooling water (product:heat-rejected, utility-cooling-tower) and
+# the condensate (product:condensate, utility-wwtp). Here: the desiccant and its disposal.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "consumable:desiccant": {use: adsorbent, source: "activated alumina of the dryer towers; the shared adsorbent entry (zeolite powder as the proxy), as asu-1's activated alumina and 13X (D-008)"}
+  "disposal:consumable.desiccant": {use: inert-waste-landfill, source: "spent activated alumina to landfill as an inert, non-hazardous mineral waste (oil-free compressor), D-008"}

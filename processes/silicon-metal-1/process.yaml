@@ -1,0 +1,58 @@
+# Process Atlas manifest. Schema: schemas/process.schema.json. A concept-stage engineering project
+# (plant.yaml, process/flowsheet.yaml, lca/lca.yaml): the LCI dataset lca/dataset.yaml is written
+# by `cheme assess lca --write` from the flowsheet. See README.md and DESIGN.md.
+schema: cheme-as-code/process/v1
+id: silicon-metal-1
+title: Metallurgical-grade silicon by carbothermic reduction of quartz in a submerged-arc furnace
+summary: >-
+  Quartz reduced with coal, charcoal and woodchips in a semi-closed submerged-arc furnace (11.4
+  MWh per t tapped), ladle refining with oxygen-enriched air, casting and crushing; the SiO that
+  escapes burns to microsilica, a co-product. Core solves the balance, a script the furnace
+  energy. NFM BREF data. Concept stage, not reviewed.
+families: [inorganic-chemicals]
+keywords: [silicon, silicon metal, metallurgical-grade silicon, MG-Si, submerged-arc furnace, carbothermic reduction, quartz, charcoal, woodchips, microsilica, silica fume, ladle refining, ferroalloys, silicones feedstock]
+facets: {feedstock_basis: [mineral, fossil, biogenic, electricity], product_classes: [materials, chemicals], unit_operations: [reaction, smelting, combustion, filtration, casting], region: EU}
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept BFD/PFD whose material balance core solves (cheme process propagate: 8 design
+    specifications, conversion steps for the furnace, the hood and the ladle, component
+    separators). The furnace is lumped into the overall reactions of SRC-3 with an ASSUMED silicon
+    yield of 0.86; its energy balance, the hood air, the cooling water and losses, the ladle and
+    casting heats are scripts/balance.py on NASA data (L-1), because no property package or furnace
+    model of core covers carbothermic silicon. The gate-to-gate LCI is preliminary: quartz, coal,
+    charcoal, woodchips and electrode are gaps, so its climate value (about 2.7 kg CO2-eq per kg
+    after economic allocation) is the furnace's direct fossil CO2 with the linked electricity,
+    oxygen and cooling water left at their Atlas links, not a carbon footprint. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: silicon-dioxide, role: feedstock, inventory_key: "feed:QTZ", note: "Lump quartz, 99.5 wt% SiO2 dry, 2.53 kg per kg of silicon (unallocated)"}
+    - {chemical: hard-coal, role: reactant, inventory_key: "feed:COAL", note: "Low-ash coal, 58 wt% fixed carbon, 0.89 kg/kg, set by the carbon coverage"}
+    - {chemical: charcoal, role: reactant, inventory_key: "feed:CHAR", note: "Charcoal, biogenic carbon, 0.31 kg/kg"}
+    - {chemical: wood-chips, role: reactant, inventory_key: "feed:WOOD", note: "Fresh woodchips (45 wt% water), biogenic carbon, 1.44 kg/kg; keep the charge permeable"}
+    - {chemical: carbon-electrode, role: reactant, inventory_key: "feed:ELD", note: "Consumed prebaked carbon or graphite electrode, 100 kg per t of tapped metal"}
+    - {chemical: oxygen/gox-30barg-99.5, role: reactant, inventory_key: "feed:OXR", note: "asu-1's GOX to the refining ladle, 19 g/kg"}
+    - {chemical: air, role: reactant, inventory_key: "feed:AIRH", note: "feed:AIRH and feed:AIRR: air drawn into the hood (about 57 kg/kg, the furnace energy balance) and blown into the ladle; free in the inventory"}
+  outputs:
+    - {chemical: silicon, role: main-product, inventory_key: "product:MGSI", note: "Refined silicon lump, Si 99.27, Fe 0.48, Al 0.20, Ca 0.05 wt%"}
+    - {chemical: silicon-dioxide/silica-fume, role: co-product, inventory_key: "product:MSIL", note: "Microsilica from the bag filter, 0.354 kg/kg, economic allocation share 3.45 %"}
+    - {chemical: silicon-refining-slag, role: waste, inventory_key: "product:SLAG", note: "Refining slag (SiO2, CaO, Al2O3), 46 g/kg, to landfill (ASSUMED inert)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "About 5.2 kg per kg of silicon before allocation, 46 % biogenic (charcoal and woodchips) by the carbon pool"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2", note: "The coal's sulfur, 14 g per kg of silicon"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "11.9 kWh per kg of silicon (unallocated): the furnace 11.4 kWh per kg of tapped metal, fans, handling, crushing"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Heat to the furnace's closed cooling-water circuit, 13 % of the furnace electricity"}
+basis: {capacity: "3000 kg/h of refined silicon (24 kt/a at 8000 h/a, ASSUMED); one semi-closed furnace of about 35 MW", operating_hours_per_year: 8000, location: generic EU site (not chosen)}
+lca: {source: auto}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, chapter 8 (sections 8.1.2, 8.2.1, 8.2.2, 8.2.5, 8.2.6; Tables 8.1, 8.7, 8.12, 8.18, 8.26; Figures 8.5, 8.6, 8.20)", doi: 10.2760/8224}
+  - {title: "Nostvold, C., Pastor-Valles, E., Andersen, V., Tranell, G., et al., Pettersen, J. B. (2025) Life Cycle Assessment of Metallurgical Grade Silicon Comparing Charge Mixtures and Yields. Journal of Sustainable Metallurgy 11, 436-455 (CC BY 4.0; text read, tables not read)", doi: 10.1007/s40831-024-00941-z}
+  - {title: "Voldsund, M., Wegge, H., Bublik, S., Valderhaug, Aa. (2026) Pilot-Scale Silicon Production Using SiC as Reduction Material - Opportunities and Operational Challenges. In: Silicon for the chemical and solar industry XVIII, Kristiansand (CC BY 4.0)", doi: 10.55669/oa900807}
+  - {title: "U.S. Geological Survey (2025) Mineral Commodity Summaries 2025: Silicon (silicon metal price 2023, world production)", url: "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-silicon.pdf"}
+  - {title: "Channiwala, S. A., Parikh, P. P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81, 1051-1063 (the correlation's coefficients only)", doi: 10.1016/S0016-2361(01)00131-4}
+  - {title: "McBride, B. J., Gordon, S., Reno, M. A. (1993) Coefficients for calculating thermodynamic and transport properties of individual species. NASA TM-4513 (the NASA Glenn polynomials Cantera ships)"}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/silicon-metal-1, access: public}

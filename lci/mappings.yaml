@@ -297,6 +297,12 @@ technosphere:
   lube-oil:
     activity: {name: "market for lubricating oil", reference_product: "lubricating oil", unit: kilogram, location: RER}
     source: Machine lubricating oil top-up.
+  1-1-1-2-tetrafluoroethane:
+    activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
+    source: >-
+      Refrigerant R-134a (registry slug 1-1-1-2-tetrafluoroethane) bought as make-up for the
+      losses of a refrigeration circuit (processes/utility-chiller). Not checked against a
+      licensed background yet (scripts/check_mappings.py).
   lorry:
     activity: {name: "market for transport, freight, lorry, unspecified", reference_product: "transport, freight, lorry, unspecified", unit: ton kilometer, location: RER}
     source: Road transport of construction materials, spares and consumables.
@@ -821,6 +827,15 @@ biosphere:
   ASH:
     flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
     source: Dust of a lumped mineral matter emitted to air (waste-incineration-1's stack after its bag filter, counted as PM2.5, ASSUMED size). Read only for an emission that is not free; a free, declared zero ASH (biogas-1) stays in pass_through (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as the Tier 1 dataset of waste-incineration-1 linked it).
+  PM2.5:
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    source: >-
+      Particulate matter stated as below 2.5 um (a component id PM2.5): core cannot name its
+      elementary flow, as it has no CAS number. Added for utility-steam-ng-boiler's natural-gas
+      combustion PM, which AP-42 Section 1.4 takes as all below 1 um (Table 1.4-2 footnote c), as
+      its Tier 1 dataset linked it; it also links cement-clinker-1's emission:PM2.5 to air. Name
+      and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air,
+      unspecified (core's crosswalk id particulate-matter-pm2.5).
   Hg:
     flow: {name: Mercury II, categories: [air], uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7}
     source: Total mercury to air, counted as Mercury II, the only mercury-to-air flow of biosphere3 3.9 (ASSUMED), waste-incineration-1's stack (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as its Tier 1 dataset linked it).
@@ -857,6 +872,9 @@ biosphere:
   C2F6:
     flow: {name: "Ethane, hexafluoro-, HFC-116", categories: [air], uuid: acc39720-dda7-4b3a-80c7-c6394cad4191}
     source: Hexafluoroethane (CAS 76-16-4, PFC-116) to air from the anode effects of aluminium electrolysis (aluminium-1) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified, the identity aluminium-1's Tier 1 dataset carried inline; checked 2026-12-03). As CF4 for core's method.
+  R134A:
+    flow: {name: "Ethane, 1,1,1,2-tetrafluoro-, HFC-134a", categories: [air], uuid: e87f039d-d9ce-4242-ac18-c9284cc80f3d}
+    source: HFC-134a (CAS 811-97-2) to air, the refrigerant lost by a chiller's leaks, installation and end of life (utility-chiller) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; checked 2026-12-03). Core's packaged ipcc2021 method and crosswalk do not characterise it yet (utility-chiller DESIGN.md L-5); IPCC AR6 gives it a GWP100 of 1530.
 
 # Free emissions that are atmospheric pass-through: components taken in with the ambient air and
 # returned to the atmosphere unchanged. DECISION: they are NOT exported as biosphere exchanges,
@@ -1007,3 +1025,13 @@ pass_through:
     decision: "Declared zero (iron-steel-1: limestone and the lime's residual carbonate, calcined, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
   MGCO3:
     decision: "Declared zero (iron-steel-1: the limestone's MgCO3, calcined, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  AL:
+    decision: "Declared zero (silicon-metal-1: aluminium dissolved in the silicon, leaves with the metal and the refining slag, at 0 in the stack, D-011); not exported. A release is an emission with its flow, not free."
+  CA:
+    decision: "Declared zero (silicon-metal-1: calcium dissolved in the silicon, leaves with the metal and the refining slag, at 0 in the stack, D-011); not exported. A release is an emission with its flow, not free."
+  SIO:
+    decision: "Declared zero (silicon-metal-1: the silicon monoxide gas burns completely to microsilica in the hood, at 0 in the stack, D-006); not exported. A release is an emission with its flow, not free."
+  VOLC:
+    decision: "Declared zero (silicon-metal-1: the coal's lumped volatile matter burns completely at the charge top, at 0 in the stack; the measured VOC is an emission estimate, D-006, D-011); not exported. A release is an emission with its flow, not free."
+  VOLW:
+    decision: "Declared zero (silicon-metal-1: the lumped volatile matter of wood and charcoal burns completely at the charge top, at 0 in the stack, D-006); not exported. A release is an emission with its flow, not free."

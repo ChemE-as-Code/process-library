@@ -7,10 +7,11 @@
 # This study links no background, so every feed, utility and waste carries `missing:` with the
 # activity it should connect to, never zero, and no values from licensed databases. In the Atlas
 # LCI (scripts/build_lci.py) lca/mappings.yaml links the hydrogen to hydrogen-1, the caustic soda
-# to chlor-alkali-1, the MP steam as heat and the demineralised water to deionised water, and the
-# shared lci/mappings.yaml links electricity, cooling water and the effluent's treatment through
-# its proxies; there the adiponitrile (no library producer), the off-gas's thermal oxidation, the
-# incineration of the lights cut and of the residue, and the Raney nickel make-up stay gaps.
+# to chlor-alkali-1, the adiponitrile to adiponitrile-1, the MP steam as heat and the
+# demineralised water to deionised water, and the shared lci/mappings.yaml links electricity,
+# cooling water and the effluent's treatment through its proxies; there the off-gas's thermal
+# oxidation, the incineration of the lights cut and of the residue, and the Raney nickel make-up
+# stay gaps.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -33,7 +34,7 @@ system_model: cutoff
 flows:
   # --- raw materials
   - key: feed:ADNF
-    missing: "not mapped (an Atlas gap, D-010): no library entry makes adiponitrile; connect to: adiponitrile by nickel-catalysed hydrocyanation of butadiene (butadiene-1 and hydrogen cyanide), or by electrohydrodimerisation of acrylonitrile (acrylonitrile-1), per kg"
+    missing: "linked to processes/adiponitrile-1 (lca/mappings.yaml): adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells"
     source: "flowsheet stream S1, 0.946 kg/kg (D-003, D-004)"
   - key: feed:H2F
     missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"

@@ -59,10 +59,37 @@
 # US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
 # independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
 # ethanolamines was found, so both KPIs record no_open_reference.
+# Adiponitrile (adiponitrile-1, #673): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset takes its 89 % adiponitrile yield on acrylonitrile from
+# US 4 789 442 A (Asahi, lead cathode, potassium phosphate), so that patent is not bound. The
+# acrylonitrile KPI is bound to the selectivities of US 3 898 140 A's long runs (Monsanto,
+# cadmium cathode, sodium phosphate: 87 to 89 %, Examples X and XI), which the dataset cites
+# only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
+# stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
+# (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
 kpis:
+  adn-specific-acrylonitrile:
+    title: Acrylonitrile consumption (pure) per kg of adiponitrile
+    unit: kg/kg
+    references:
+      - id: us3898140-ehd-selectivity
+        range: [1.103, 1.128]
+        basis: unallocated
+        note: "Converted from the patent's selectivities of acrylonitrile to adiponitrile in undivided cells, 87 to 89 % (Examples X and XI, 171 to 330 h): 2 x 53.064 / 108.144 / selectivity kg/kg. A cell selectivity, not a plant's net use with its off-gas, purge and residue losses, and a cadmium-cathode cell with sodium phosphates, not the dataset's lead cathode with potassium phosphate."
+        conditions: {technology: "electrohydrodimerisation of acrylonitrile in undivided cells, carbon steel anodes, cadmium cathodes, 1.76 mm gap, 1.22 m/s, 0.185 A/cm2, 55 C, US patent examples", year: 1975}
+        source:
+          citation: "US 3 898 140 A, Lester, Stewart (Monsanto), Electrolytic hydrodimerization process improvement, priority 1973-08-06"
+          url: https://patents.google.com/patent/US3898140A/en
+          locator: "Examples IX to XI"
+          kind: other
+          accessed: "2026-12-03"
+  adn-specific-electricity:
+    title: Electricity (cells, circulation and auxiliaries) per kg of adiponitrile
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity per kg of adiponitrile read (searched 2026-12-03: Google Patents US 4 789 442 A, US 3 898 140 A, US 4 306 949 A; Blanco et al. 2020, J. Electrochem. Soc. 167, 155526; Wikipedia, Adiponitrile). The patents give cell voltages (3.8 to 4.6 V) and yields, not a plant's power; a 'less than 3 kWh/kg' for a capillary-gap cell (doi:10.1007/BF00615193) was seen only in a search summary, not read. The Faraday charge is 0.496 kAh per kg of adiponitrile at full current efficiency (2 x 96485 C/mol / 108.144 g/mol)."
   hmda-specific-adiponitrile:
     title: Adiponitrile consumption per kg of hexamethylenediamine
     unit: kg/kg
@@ -339,6 +366,21 @@ datasets:
     kpis:
       hmda-specific-adiponitrile: {expression: feed:ADNF / product:HMDAP, per: product:HMDAP, reference: us3758584-continuous-yield}
       hmda-specific-hydrogen: {expression: feed:H2F / product:HMDAP, per: product:HMDAP}
+  - process: adiponitrile-1
+    dataset: adiponitrile-by-electrohydrodimerisation-of-acrylonitrile-in-undivided-cells-100-kt-a
+    conditions: {technology: "electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, emulsion electrolyte) at 328 K, 2 kA/m2 and 4.0 V, nitrogen-diluted anode gas, decantation and distillation", basis: "concept balance, the yield and cell conditions of US 4 789 442 A, an ASSUMED voltage and ASSUMED splits (DESIGN.md D-004 to D-008)"}
+    kpis:
+      adn-specific-acrylonitrile:
+        expression: 0.9979 * feed:ANF / product:ADNP
+        per: product:ADNP
+        reference: us3898140-ehd-selectivity
+        out_of_range_reason: >-
+          The reference is a cell selectivity; the dataset is the plant's net use. Its cells
+          convert 89 % of the acrylonitrile to adiponitrile (inside the range), and the plant then
+          loses 0.76 % of the acrylonitrile with the off-gas, 0.75 % with the purge and the
+          propionitrile cut, and 2 % of the adiponitrile with the distillation residue
+          (processes/adiponitrile-1/DESIGN.md D-007), which puts it 1.4 % above the range.
+      adn-specific-electricity: {expression: feed:POWER / product:ADNP, per: product:ADNP}
   - process: nitrobenzene-1
     dataset: nitrobenzene-by-adiabatic-mixed-acid-nitration-of-benzene-270-kt-a
     conditions: {technology: "continuous adiabatic nitration in a pipe nitrator with mixed acid (3.2 wt% HNO3, 67.1 wt% H2SO4) from 60 wt% nitric acid, 6 % benzene excess, vacuum flash reconcentration of the acid, acid/alkaline/neutral washes, vacuum benzene stripping", basis: "concept balance, conversions and by-products after US 7 763 759 B2 and ASSUMED splits (DESIGN.md D-004 to D-008)"}
