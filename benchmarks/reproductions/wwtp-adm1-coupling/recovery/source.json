@@ -1,6 +1,7 @@
 {
-  "scope": "Retrospective software replay of a hypothetical A2/O–ADM1 post-storm recovery, from the archived WAS boundary.",
+  "scope": "The default command regenerates the comparison from bundled S_IP traces. The --replay option reruns the downstream ASM2d–ADM1 junction and digester from bundled WAS and day-14 digester states. Regenerating the upstream WAS histories requires the non-public research scripts and archives.",
   "upstream_commit": "e0afa3268797a86f21f0b6e342678316e7e71934",
+  "upstream_commit_scope": "Process-library revision of the A2/O model and the parent ADM1 coupling code used by the local research drivers. The storm and recovery drivers are non-public author scripts maintained outside the repository.",
   "fixture_sha256": "7366424fa289ae9c3c0aad6daf4fe93ba7ea70ad08d7a1cc7ccf437b97bb8129",
   "fixture_license": "CC BY 4.0, generated process data. See the repository LICENSE-DATA.",
   "public_forcing": {
@@ -18,18 +19,28 @@
   "upstream_protocol": {
     "warmup": "200 days of constant inputs, then 14 days of dry warm-up, followed by separate 14-day dry and storm trajectories from the shared waterline state.",
     "waterline": "A2/O with the library ten-layer soluble and component-resolved solids transport clarifier. BDF rtol 1e-6, atol 1e-8, max_step 1/192 day.",
-    "recovery": "From day 14 both waterlines repeat the first seven public dry days continuously through day 105. The fixture contains generated raw WAS and the two day-14 digester snapshots, plus four archived digestate S_IP traces."
+    "recovery": "ASSUMED follow-on forcing. Both waterlines repeat the first seven days of the public dry influent from day 14 through day 105."
+  },
+  "fixture_provenance": {
+    "availability": "The named generation drivers and research archives are non-public. The packaged WAS histories are author-generated model inputs.",
+    "day_14_digester_states": "run_a2o_dry_chain.py and run_a2o_storm_chain.py produced the day-14 ADM1 states in the corresponding dry and storm evaluation archives.",
+    "was_and_matched_s_ip_traces": "run_recovery.py generated the dry and storm WAS histories and paired ADM1 traces for days 14–21. run_series.py invoked run_cycle.py to continue those cases through day 105. was_dry and was_storm are extracted from the archived waterline.npz files. dip_dry and dip_storm are extracted from the corresponding adm1.npz files.",
+    "crossed_s_ip_traces": "cross_recovery.py replays storm-state/dry-WAS (dip_initial_only) and dry-state/storm-WAS (dip_sludge_only) using the saved day-14 states and WAS histories.",
+    "packaging": "prepare_fixture.py verifies the local research archive checksums recorded in input-manifest.json and extracts the packaged data into recovery.npz. Rebuilding the fixture requires the non-public archives named by that script."
   },
   "digester": {
+    "scenario_status": "ASSUMED",
     "temperature_C": 35,
     "liquid_volume_m3": 7700,
     "was_flow_m3_d": 385,
     "HRT_d": 20,
     "bicarbonate_mmol_L": 25,
     "interval_min": 15,
+    "interval_rule": "Each raw WAS input sample is held until the next sample.",
     "solver": "LSODA",
     "rtol": 0.000001,
     "atol": 1e-9,
+    "mineral_precipitation": "ASSUMED omission of mineral precipitation reactions, including struvite and calcium phosphate, in this phosphorus-enabled ADM1 configuration. The ASM2d WAS input has no dissolved potassium or magnesium states, and their mapped inlet concentrations are zero. The absolute digestate S_IP of about 200 mg P/L and the excess phosphorus metrics are model results conditional on these assumptions.",
     "archive_versions": {
       "numpy": "2.5.3",
       "scipy": "1.18.1",

@@ -4,6 +4,12 @@ The benchmark follows dissolved inorganic phosphorus in digestate from simulatio
 
 The WAS arrays use the QSDsan component measurement basis in mg/L, with the final column in m³/d. Digester snapshots use native QSDsan state order. The archived and replayed dissolved inorganic phosphorus is reported in mg P/L, and its integrated flow is reported in kg P.
 
+## Data provenance and reproducibility scope
+
+The authors generated the bundled WAS histories with local research drivers using the library A2/O model and ADM1 coupling code at process-library commit `e0afa326`. The [fixture provenance](source.json) identifies the drivers for the day-14 states, the dry and storm recovery histories, and the two crossed ADM1 traces. Those drivers and their research archives are non-public. Regenerating the upstream A2/O WAS histories from the public influent files requires those materials.
+
+The default command recalculates the reported metrics from the bundled traces. The `--replay` option starts from the bundled WAS histories and day-14 digester states and exercises the downstream junction and ADM1 model.
+
 ## Regenerate the comparison
 
 Run from the process-library checkout with Python 3.12 and uv, choosing a new output directory. The report uses the bundled traces offline after dependencies are installed. It writes the quarter-hour CSV, JSON metrics, Markdown table and PNG.
@@ -17,13 +23,19 @@ An existing environment containing NumPy and Matplotlib can run the Python file 
 
 ## Rerun the native digester
 
-The native mode calls the existing [QSDsan junction and ADM1 solver](../model.py), checks freshly integrated traces against the archived ones and builds the same comparison. Each raw WAS sample is held for 15 minutes. The complete liquid and gas state passes between the same seven-day blocks as in the original runs. The hypothetical digester receives 385 m³/d of WAS at 35 °C, with 7,700 m³ liquid volume and 25 mmol/L bicarbonate. The comparison is an offline replay from the bundled simulated WAS. The provenance records how the upstream A2/O states and WAS were generated from public ASM2d inputs. Fresh upstream waterline execution is outside the replay.
+The native mode calls the existing [QSDsan junction and ADM1 solver](../model.py), checks freshly integrated traces against the archived ones and builds the same comparison. The complete liquid and gas state passes between the same seven-day blocks as in the original runs.
 
 ~~~powershell
 uv run --no-project --python 3.12 --with-requirements "$recovery/requirements.txt" python "$recovery/run.py" --replay sludge_only --output ../a2o-adm1-sludge-replay
 ~~~
 
 Use dry, initial_only, sludge_only or storm to choose one trajectory, or all to rerun all four. The Markdown table, JSON summary and plot label each trajectory's source. The JSON summary also records the fixture checksum and the runtime package versions.
+
+## Scenario assumptions
+
+- **ASSUMED digester conditions.** A liquid volume of 7,700 m³, a WAS flow of 385 m³/d, a liquid temperature of 35 °C and a supplemental bicarbonate dose of 25 mmol/L. The volume and flow correspond to a 20-day hydraulic retention time.
+- **ASSUMED feed timing.** The digester holds each raw WAS sample for 15 minutes. In the archived upstream recovery runs, both waterlines repeat the first seven days of the public dry influent from day 14 through day 105.
+- **ASSUMED phosphorus treatment.** The ASM2d WAS input lacks dissolved potassium and magnesium states. The corresponding mapped digester inlet concentrations are zero. This ADM1 configuration represents biological phosphorus conversion and omits mineral precipitation, including struvite and calcium phosphate. Absolute digestate `S_IP` concentrations around 200 mg P/L and the resulting excess-P metrics are conditional model results. Plant-scale interpretation would require field data and a model that represents the relevant precipitation processes.
 
 ## Interpretation for this simulated case
 
@@ -38,4 +50,4 @@ The peak and recovery statistics describe the gap above dry/dry, including the d
 
 ## Rebuild the fixture from the audited archives
 
-The normal replay uses recovery.npz directly. prepare_fixture.py is the converter for the original research archives and verifies their frozen checksums. Given their common parent folder, run python prepare_fixture.py ARCHIVE_ROOT NEW_FIXTURE.npz from an environment with NumPy. Its output contains only locally generated numerical data and native component IDs, with pickle disabled when loading. Public forcing files and third-party source code are sourced separately.
+The normal replay uses `recovery.npz` directly. `prepare_fixture.py` verifies the frozen checksums of the non-public research archives and packs their selected arrays. With access to those archives, run `python prepare_fixture.py ARCHIVE_ROOT NEW_FIXTURE.npz` from an environment with NumPy, using the common archive parent as `ARCHIVE_ROOT`. The fixture contains locally generated numerical data and native component IDs. The replay loads it with pickle disabled. Public forcing files and third-party source code are sourced separately.
