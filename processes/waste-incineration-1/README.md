@@ -43,7 +43,7 @@ III, Table 2):
 | steam (4.0 MPa(a), 673 K) | 2.94 t | |
 | net electricity | 312.5 kWh | CEWEP CHP plants 7-899 (mean 338) |
 | net heat to district heating | 1639.5 kWh | CEWEP 4-3267 (mean 938); design case at full heat load |
-| gross efficiency on the waste's LHV | 88.9 % | BAT-AEEL 72-91 % |
+| gross efficiency (BREF definition, support gas in the input) | 84.9 % | BAT-AEEL 72-91 %; FR53 91.8 % |
 | own electricity / own heat | 107 / 163 kWh | BREF average / CEWEP CHP mean |
 | CO2 fossil / biogenic | 439.5 / 587.1 kg | BREF 0.7-1.7 t in total |
 | quicklime / ammonia water / activated carbon | 8.5 / 2.25 / 1.75 kg | BREF midpoints |
@@ -85,20 +85,23 @@ reconciling the two is a library decision (D-002).
 ## What is weak
 
 - **One average waste, not a model per fraction.** The carbon is closed on the LHV and sits near
-  the top of its range. All of the waste's S, Cl and F go to the gas, which makes the raw acid
-  gases and the lime demand upper values (lime stoichiometric ratio 1.18).
+  the top of its range. All of the waste's S, Cl and F go to the gas. The raw HCl, SO2, NOx and
+  dust are inside the WI BREF's raw-gas ranges (Table 3.6), but the HF (33 mg/Nm3) is above its
+  5-20. The lime's stoichiometric ratio, 1.18, is below the 1.4-2.5 of semi-wet FGC (Table
+  4.23): with the BREF's lime midpoint, the modelled acid-gas removal is optimistic.
 - **The design case is at full district-heating load.** Every kWh of exhaust heat is sold, so the
   heat export is a design value. It is well above CEWEP's mean, and the annual export of a real
   plant is lower. The steam parameters, turbine efficiency, excess air and temperatures are
   ASSUMED.
 - **The emissions are BAT-AEL midpoints** (permit levels, not measured means). HF uses the upper
-  bound. The raw NOx is what the assumed SNCR ammonia use needs, not a sourced value. CO, CH4 and
+  bound. The SNCR ammonia use (about twice the stoichiometry) is ASSUMED at the low end of the
+  BREF's 2-3 (Table 4.33). CO, CH4 and
   TVOC are written against the support gas's carbon so that the balance closes, and they are
   counted fossil.
 - **The FGC residue is set to the BREF midpoint** through the fly ash, so it is not an
   independent result.
-- **LCI gaps:** activated carbon, the three residue treatments, and the stack dust (no flow
-  identity yet).
+- **LCI gaps:** activated carbon and the three residue treatments. The stack dust is linked to
+  PM2.5 in the Atlas build (size ASSUMED), but core's own LCA cannot characterise it.
 
 ## Linking
 

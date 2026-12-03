@@ -71,7 +71,9 @@ modelling:
     and the net heat are co-products of one CHP steam cycle, the waste a burden-free input under the library''s
     cut-off model (docs/system-model.md section 3). Exported heat is a co-product allocated by energy
     or exergy, never credited (section 2); exergy, because the two leave in different thermodynamic qualities.
-    As the shared lci/mappings.yaml allocation.waste-incineration-1 decides for the Atlas database.'
+    The shares rest on the design case at full district-heating load (D-009): with the lower annual heat
+    sale of a real plant the electricity would carry more. As the shared lci/mappings.yaml allocation.waste-incineration-1
+    decides for the Atlas database.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #595, unreviewed'
@@ -523,9 +525,9 @@ exchanges:
   provenance: calculated
   link:
     source: dust at the BAT-AEL midpoint after the bag filter (D-007)
-    missing: 'dust (the lumped mineral matter) has no CAS number: the elementary flow to name is particulate
-      matter to air, high stack (PM2.5 after a bag filter, ASSUMED size); a reported gap until the shared
-      biosphere list has it (D-011)'
+    missing: dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it;
+      the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate
+      Matter, < 2.5 um, to air' (PM2.5 after a bag filter, ASSUMED size), as the Tier 1 dataset did (D-011)
   streams:
   - S27
   source: dust at the BAT-AEL midpoint after the bag filter (D-007)
@@ -1218,8 +1220,9 @@ allocation:
   source: 'D-002: the net electricity and the net heat are co-products of one CHP steam cycle, the waste
     a burden-free input under the library''s cut-off model (docs/system-model.md section 3). Exported
     heat is a co-product allocated by energy or exergy, never credited (section 2); exergy, because the
-    two leave in different thermodynamic qualities. As the shared lci/mappings.yaml allocation.waste-incineration-1
-    decides for the Atlas database.'
+    two leave in different thermodynamic qualities. The shares rest on the design case at full district-heating
+    load (D-009): with the lower annual heat sale of a real plant the electricity would carry more. As
+    the shared lci/mappings.yaml allocation.waste-incineration-1 decides for the Atlas database.'
   deviation: The net electricity and the net heat are not the products of one separation, so hierarchy
     step 2a (physical-exergy) does not name this case; both are counted in kWh, so the WBCSD price ratio
     (per kg) does not apply. Exergy is chosen because energy content would weigh a kWh of 388 K heat like
@@ -1230,8 +1233,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:94e940a47f159172ed5adeec044760005b5b79fe3182b837f1b9d9c1f45d2431
-    lca/lca.yaml: sha256:ecd11319ccf42f2b78e19d8438ec21109e7339f37a7b295631058da8ebd1dfa7
-    process.yaml: sha256:501a4aa43c15cb42babf7463e857dcb95a7e919a953ff6847054985d2c38c127
-    process/flowsheet.yaml: sha256:4feeae0e090053eba9c9027102562bbc1ee0cf1e244d7ff7c3f92ba8ee72dedd
+    lca/lca.yaml: sha256:e4311c81b8ab9cc59a9293f0555aaeea3e89a2fc8c97f2509bc8fb1f924d80e1
+    process.yaml: sha256:45715c602e72c6c412c11eea15a83d9a9515e4d481273db434aba38a464d34b9
+    process/flowsheet.yaml: sha256:bfd0ad3aaf72c9f7d362b7ab3548f5f5b58c9500bf6c272c49a57867f46fc561
     process/materials.yaml: sha256:f0e7ea9200d31b7a03dce96b6a58e043183f2724f210e8d1c9eacfb8221d6d5d
     process/simulation.yaml: sha256:56876122dad337b0e88195174fe685ba6461295937196bacc830e8f5107bda66

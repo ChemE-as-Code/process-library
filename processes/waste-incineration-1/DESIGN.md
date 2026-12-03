@@ -30,7 +30,7 @@ The `chemicals`, `thermo` and CoolProp packages were queried for single values (
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration, JRC EUR 29971 EN, doi:10.2760/761437 | section 1.4, Table 1.6, p. 9 (German municipal waste: water 15-40 %, of the dry waste C 18-40 %, H 1-5 %, O 15-22 %, N 0.2-1.5 %, S 0.1-0.5 %, Cl 0.1-1 %, F 0.01-0.035 %); section 2.3.1, p. 37 (about 90 % of European MSW installations on grates); section 2.4.2.1, Table 2.10, p. 79 (mixed MSW LHV, average 9 GJ/t, range 6.3-10.5); section 3.2.1, p. 152 (33-50 % of the CO2 fossil; 0.7-1.7 t CO2/t); section 3.4.1, Table 3.13, p. 244 (bottom ash 150-350 kg/t; boiler ash 20-40 kg/t); section 3.5.3, Table 3.37, p. 277 (own electricity 107 kWh/t average); section 3.7.2.2, p. 286 (ammonia water for SNCR, typically 2-2.5 kg/t, 25 % NH3); section 3.7.2.3, p. 287 (support fuel 4.5-20 m3/t, Austrian plants); section 4.1.2, p. 294 (continuous operation); section 4.5.3.2, Table 4.23, p. 387 (semi-wet FGC: quicklime 7-10 kg/t, residue with fly ash 25-50 kg/t); section 4.5.5.5, p. 416 (activated carbon 0.5-3 kg/t typical for MSWIs); BAT 20, Table 5.2, p. 490 (gross energy efficiency, MSW, 72-91 %); BAT conclusions, General considerations, p. 475 (11 % O2 reference); Tables 5.3 to 5.8, pp. 493-499 (BAT-AELs: dust < 2-5; HCl < 2-8, HF < 1, SO2 5-40; NOx 50-150, CO 10-50, NH3 2-10, 2-15 with SNCR without wet abatement (footnote 3); TVOC < 3-10 mg C; PCDD/F < 0.01-0.06 ng I-TEQ; Hg < 5-20 ug, all per Nm3 dry at 11 % O2, existing plants); Annex 8.2.2, Table 8.4, p. 528 (example CHP plant FR53: 5.8 MW electric, 26.2 MW to district heating, 1.7 bar(a) exhaust) | read for the Tier 1 entry; EU publication, reuse authorised with acknowledgement; facts only | D-001 to D-013 |
+| SRC-1 | Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration, JRC EUR 29971 EN, doi:10.2760/761437 | section 1.4, Table 1.6, p. 9 (German municipal waste: water 15-40 %, of the dry waste C 18-40 %, H 1-5 %, O 15-22 %, N 0.2-1.5 %, S 0.1-0.5 %, Cl 0.1-1 %, F 0.01-0.035 %); section 2.3.1, p. 37 (about 90 % of European MSW installations on grates); section 2.4.2.1, Table 2.10, p. 79 (mixed MSW LHV, average 9 GJ/t, range 6.3-10.5); section 3.2.1, p. 152 (33-50 % of the CO2 fossil; 0.7-1.7 t CO2/t); section 3.4.1, Table 3.13, p. 244 (bottom ash 150-350 kg/t; boiler ash 20-40 kg/t); section 3.5.3, Table 3.37, p. 277 (own electricity 107 kWh/t average); section 3.7.2.2, p. 286 (ammonia water for SNCR, typically 2-2.5 kg/t, 25 % NH3); section 3.7.2.3, p. 287 (support fuel 4.5-20 m3/t, Austrian plants); section 4.1.2, p. 294 (continuous operation); section 4.5.3.2, Table 4.23, p. 387 (semi-wet FGC: quicklime 7-10 kg/t, residue with fly ash 25-50 kg/t); section 4.5.5.5, p. 416 (activated carbon 0.5-3 kg/t typical for MSWIs); BAT 20, Table 5.2, p. 490 (gross energy efficiency, MSW, 72-91 %); BAT conclusions, General considerations, p. 475 (11 % O2 reference); Tables 5.3 to 5.8, pp. 493-499 (BAT-AELs: dust < 2-5; HCl < 2-8, HF < 1, SO2 5-40; NOx 50-150, CO 10-50, NH3 2-10, 2-15 with SNCR without wet abatement (footnote 3); TVOC < 3-10 mg C; PCDD/F < 0.01-0.06 ng I-TEQ; Hg < 5-20 ug, all per Nm3 dry at 11 % O2, existing plants); Annex 8.2.2, Table 8.4, p. 528 (example CHP plant FR53: 5.8 MW electric, 26.2 MW to district heating, 1.7 bar(a) exhaust). Read in the independent review of PR #628 (2026-12-03) and quoted from it: section 3.1.3, Table 3.6, p. 144 (raw flue gas after the boiler of MSW plants at 11 % O2: HCl 500-2000, SO2 200-1000, NOx as NO2 150-500, HF 5-20, dust 1000-5000, N2O < 40 mg/Nm3); Table 4.23, p. 387 (reagent stoichiometry 1.4-2.5 for semi-wet FGC); section 4.5.4.3, Table 4.33, p. 403 (SNCR: reagent stoichiometry 2-3, reagent use 1-4 kg/t; NH3 slip taken up by the FGC residue, cross-media effects); BAT conclusions, p. 477 (gross efficiency (We + Qhe + Qde + Qi) / Qth, Qth including auxiliary fuels used continuously); Table 8.4 (FR53: 40.6 bar(a), 410 degC, 2.73 kg steam per kg of waste at 8.36 MJ/kg, gross efficiency 91.82 %); section 2.5.8, p. 116 and section 4.5.5.2, p. 411 (PCDD/F de novo formation at 200-450 degC) | read for the Tier 1 entry (the later locators in the PR #628 review); EU publication, reuse authorised with acknowledgement; facts only | D-001 to D-013 |
 | SRC-2 | IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 5 Waste, ch. 5 (Table 5.2 oxidation factor 100 % for MSW incineration; Table 5.6, p. 5.22, N2O 50 g/t wet MSW for continuous incinerators; section 5.4.2, p. 5.20, CH4 of continuous incineration from Vol. 2) and Vol. 2 Energy, ch. 2, Table 2.2, p. 2.17 (CH4 of municipal wastes 30 kg/TJ, 10-100) | read for the Tier 1 entry; IGES, free to use with citation; facts only | D-004, D-005 |
 | SRC-3 | Channiwala, S.A., Parikh, P.P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063, doi:10.1016/S0016-2361(01)00131-4 | the HHV correlation on the dry ultimate analysis | read for the Tier 1 entry; the correlation as a fact | D-003 |
 | SRC-4 | Reimann, D.O. (2012) CEWEP Energy Report III (Status 2007-2010), Confederation of European Waste-to-Energy Plants | Table 2 (184 of 314 plants and 41 of 59 Mt/a in CHP); Annex A, p. 29 (CHP plants: self-used heat 163 kWh/t weighted mean, range 20-387; exported electricity 7-899, weighted mean 338 kWh/t; exported heat 4-3267, weighted mean 938 kWh/t) | read for the Tier 1 entry and its benchmarks; open download; facts only | D-001, D-009, D-013 |
@@ -157,11 +157,12 @@ linked kg for kg in lca/mappings.yaml: this resolves issue #595.
 - The slip is the BAT-AEL midpoint for an existing plant with SNCR and no wet abatement,
   8.5 mg/Nm3 (2-15, SRC-1 Table 5.6 footnote 3; the semi-wet absorber is not a wet technique).
 - Of the ammonia that does not slip, half reduces NOx (4 NH3 + 4 NOx + O2 -> 4 N2 + 6 H2O, the
-  NOx counted as NO2) and half is oxidised to N2 (ASSUMED: about twice the stoichiometric
-  ammonia; no sourced ammonia use for SNCR was read, an open input).
+  NOx counted as NO2) and half is oxidised to N2 (ASSUMED): about twice the stoichiometric
+  ammonia, at the low end of the reagent stoichiometry of 2-3 that SRC-1 section 4.5.4.3, Table
+  4.33, p. 403 gives for SNCR (its reagent use, 1-4 kg/t, holds the 2.25 kg/t too).
 - The raw NOx is then what leaves 100 mg/Nm3 (the BAT-AEL midpoint, SRC-1 Table 5.6) after SNCR:
-  224 mg/Nm3, a 55 % reduction. It is the result of the assumed ammonia use, not a sourced raw
-  NOx.
+  224 mg/Nm3, a 55 % reduction. It follows from the assumed ammonia use and is inside the raw-gas
+  range of 150-500 mg/Nm3 (as NO2, 11 % O2) of SRC-1 section 3.1.3, Table 3.6, p. 144.
 - The heat of solution of the ammonia is left out (about 23 kW, 0.04 % of the heat input).
 
 ## D-007 Flue-gas cleaning, residues and water (2026-12-03)
@@ -175,9 +176,16 @@ linked kg for kg in lca/mappings.yaml: this resolves issue #595.
 - **Acid gases:** HCl, SO2 and HF are neutralised to CaCl2, CaSO4 (the sulfite counted as
   sulfate, ASSUMED) and CaF2 at the conversions that leave the BAT-AEL midpoints at the stack
   (HCl 5, SO2 22.5 mg/Nm3; HF the upper bound 1 mg/Nm3, SRC-1 Table 5.5): 99.3, 97.1 and 96.9 %.
-  The raw gas holds 728 mg/Nm3 HCl, 783 SO2 and 33 HF. The lime's stoichiometric ratio over the
-  acid gases is 1.18, at the low end for a semi-wet system: the BREF's lime midpoint with all the
-  S and Cl in the gas (D-004). In a real plant part of the removal happens in the filter cake.
+- **Raw gas against SRC-1 Table 3.6 (p. 144, after the boiler of MSW plants, 11 % O2):** HCl
+  728 mg/Nm3 (500-2000), SO2 783 (200-1000), NOx 224 (150-500), dust about 3270 (the 18.3 kg/t
+  of fly ash over 5600 Nm3/t; 1000-5000) and N2O about 9 (< 40) are inside its ranges. HF, 33
+  mg/Nm3, is **above** its 5-20: all the waste's F goes to the gas (D-004) and the lump formula
+  rounds the F up by 6 % (D-003).
+- **Lime ratio:** the lime's stoichiometric ratio over the acid gases is 1.18, **below** the
+  1.4-2.5 that SRC-1 Table 4.23 (p. 387) gives for semi-wet FGC: the lime is the BREF midpoint
+  while all the S, Cl and F go to the gas (D-004), so the removal at 99.3 / 97.1 / 96.9 % is
+  optimistic for this lime rate. In a real plant part of the S and Cl stays in the bottom ash and
+  part of the removal happens in the filter cake.
 - **Activated carbon:** 1.75 kg/t (SRC-1 section 4.5.5.5), injected into the absorber's outlet
   duct, retained with the residue.
 - **Ash:** of the waste's mineral matter (282.7 kg/t), the boiler ash is 30 kg/t (the midpoint
@@ -214,8 +222,9 @@ loss in the boiler and the absorber each, 1.5 kPa in the bag filter, an ID fan o
 
 ## D-009 Steam cycle, electricity and heat (2026-12-03)
 
-**Decided.** Live steam 4.0 MPa(a), 673 K (ASSUMED; a moderate steam temperature, chosen
-because of the superheaters' chloride corrosion in MSW boilers; not sourced here), expanded in a back-pressure turbine
+**Decided.** Live steam 4.0 MPa(a), 673 K (ASSUMED, close to the example plant FR53's 40.6
+bar(a) and 410 degC, SRC-1 Table 8.4; a moderate steam temperature because of the superheaters'
+chloride corrosion in MSW boilers), expanded in a back-pressure turbine
 (78 % isentropic, generator 97.5 %, ASSUMED) to 170 kPa(a), the example plant's back pressure
 (SRC-1 Table 8.4). The exhaust condenses in the district-heating condenser to saturated liquid
 at 388.30 K, which the feed pump (70 %, ASSUMED) returns at 4.5 MPa(a); deaeration, blowdown and
@@ -232,9 +241,13 @@ make-up are not modelled. IAPWS-95 via CoolProp (SRC-7).
   (deaeration and air preheating are what a plant's own heat feeds, and neither is preheating
   the air here, D-004), CEWEP's CHP mean fits better.
 - **Net:** 312.5 kWh of electricity and 1,639.5 kWh of heat per t (6,250 kW and 32,790 kW).
-- **Checks.** Gross efficiency (generator plus condenser over the waste's LHV) 88.9 %, 84.9 %
-  with the support gas in the input: inside the BAT-AEEL 72-91 % (SRC-1 Table 5.2), in its upper
-  part; the BREF's own definition of the input was not re-read. The electricity's share of the
+- **Checks.** Gross efficiency under the BREF's definition (SRC-1 BAT conclusions, p. 477:
+  (We + Qhe + Qde + Qi) / Qth, where Qth includes auxiliary fuels used continuously, not those
+  for start-up) is **84.9 %**: the support gas burns continuously in the design case, so it is in
+  the input. That is inside the BAT-AEEL 72-91 % for MSW with a back-pressure CHP (SRC-1 Table
+  5.2, p. 490); on the waste's LHV alone it would be 88.9 %. The example plant FR53 reports
+  91.82 % with 2.73 kg of steam per kg of waste at 8.36 MJ/kg (SRC-1 Table 8.4), which scales to
+  this model's 2.94 kg/kg at 9 GJ/t. The electricity's share of the
   gross output is 18.9 %, against 18.1 % of the example plant FR53 (5.8 / 32.0 MW, SRC-1 Table
   8.4; the same document, an independent design). The energy balance closes to 0.000 kW in the
   script (heat in = products + own use + losses).
@@ -261,11 +274,16 @@ Concept-level screening, no HAZOP:
 - **Quicklime and slaking:** corrosive dust, exothermic slaking (hot slurry, steam).
 - **Activated carbon:** self-heating and fires in the silo and in the bag filter's hoppers, dust
   explosion of the powder.
-- **PCDD/F:** de novo formation in the boiler's cooling gas (roughly 250-450 degC, the
-  temperatures between the superheaters and the boiler exit); the measures in the model are the
-  carbon injection and the bag filter; boiler cleaning and fast cooling are design measures.
+- **PCDD/F:** de novo formation in the boiler's cooling gas in the 200-450 degC window (SRC-1
+  section 2.5.8, p. 116; section 4.5.5.2, p. 411), the temperatures between the superheaters and
+  the boiler exit; the absorber inlet at 473 K (200 degC) sits at its lower edge. The measures in
+  the model are the carbon injection and the bag filter; boiler cleaning and fast cooling through
+  the window are design measures.
 - **Residues:** the FGC residue and the boiler ash carry heavy metals, chlorides and PCDD/F and
-  are hazardous waste (underground storage); the bottom ash leaves the quench wet and hot.
+  are hazardous waste (underground storage); the bottom ash leaves the quench wet and hot. The
+  SNCR's ammonia slip is partly taken up by the CaCl2 of the FGC residue and released again as
+  ammonia when the residue is wetted (SRC-1 section 4.5.4.3, cross-media effects): handling and
+  storage of the residue need ventilation.
 
 ## D-011 Preliminary gate-to-gate LCI (2026-12-03)
 
@@ -277,9 +295,14 @@ operation; lca/results.md per kWh). Functional unit and allocation: D-002.
   NH3 for the NH3 contained); quicklime to lime-1 (as before); support gas by mass to the shared
   natural-gas entry; process water to the shared water entry.
 - **Gaps (reported, not guessed):** activated carbon (no producer, no shared entry); the bottom
-  ash, boiler ash and FGC residue treatments (no shared treatment entry yet); the stack dust
-  (the lumped mineral matter has no flow identity; the shared `ASH` key is a declared zero of
-  biogas-1, so it cannot also name a dust flow).
+  ash, boiler ash and FGC residue treatments (no shared treatment entry yet).
+- **Stack dust:** the lumped mineral matter (`emission:ASH`) has no CAS number, so core's own
+  LCA cannot characterise it (`missing:` in lca.yaml). The Atlas build links it by a shared
+  `biosphere: ASH:` entry to "Particulate Matter, < 2.5 um" (air, unspecified,
+  21e46cb8-6233-4c99-bac3-c41d2ab99498), as the Tier 1 dataset did (size ASSUMED below 2.5 um
+  after a bag filter). The build reads `pass_through` only for exchanges marked free and
+  `biosphere` for the others, so biogas-1's declared zero `ASH` (free) is not affected, as `HCl`
+  and `H2` already sit in both lists.
 - **Emissions:** the stack gas's components as elementary flows to air, high stack (CO2 fossil,
   CO2 biogenic, CO and CH4 counted fossil, NOx as NO2, N2O, NH3, HCl, SO2, HF, TVOC as NMVOC);
   mercury and PCDD/F as an emission estimate (`stack-traces`: the BAT-AEL midpoints, SRC-1
@@ -369,11 +392,12 @@ declared exclusions and cut-offs; `cheme assess lca --balance`.
 
 ## Open inputs
 
-- A sourced raw-gas composition (HCl, SO2, NOx) and the partition of S and Cl between the bottom
-  ash and the gas; SNCR's ammonia use.
-- The annual heat sale of a heat-oriented CHP plant (a summer or part-load case), the plant's
-  real own heat use, and the gross-efficiency definition of SRC-1 BAT 20 (re-read).
+- The partition of S, Cl and F between the bottom ash and the gas (the raw HF is above SRC-1
+  Table 3.6's range, the lime ratio below Table 4.23's, D-007); a measured SNCR ammonia use.
+- The annual heat sale of a heat-oriented CHP plant (a summer or part-load case) and the plant's
+  real own heat use.
 - Measured emissions instead of BAT-AEL midpoints; the bottom ash's unburnt carbon and quench
   water; the dust's size fraction.
-- Background entries for activated carbon and the three residue treatments, and a flow identity
-  for the dust.
+- Background entries for activated carbon and the three residue treatments; a process-water
+  entry (the shared `water` entry is deionised water, which overstates the slaking and spray
+  water slightly).

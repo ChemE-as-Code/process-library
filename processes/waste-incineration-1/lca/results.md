@@ -80,7 +80,7 @@ Counted as fossil (no biogenic fraction declared): feed:NG, feed:AC.
 | product:AMBIENT (output) | operation | 0.0532782 kWh | assumed | free |
 | emission:AC (output) | operation | 0 kg | calculated | free |
 | emission:AR (output) | operation | 0.108042 kg | calculated | free |
-| emission:ASH (output) | operation | 2.82751e-05 kg | calculated | missing: dust (the lumped mineral matter) has no CAS number: the elementary flow to name is particulate matter to air, high stack (PM2.5 after a bag filter, ASSUMED size); a reported gap until the shared biosphere list has it (D-011) |
+| emission:ASH (output) | operation | 2.82751e-05 kg | calculated | missing: dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air' (PM2.5 after a bag filter, ASSUMED size), as the Tier 1 dataset did (D-011) |
 | emission:CACL2 (output) | operation | 0 kg | calculated | free |
 | emission:CAF2 (output) | operation | 0 kg | calculated | free |
 | emission:CAO (output) | operation | 0 kg | calculated | free |
@@ -122,7 +122,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | product:BA | 0.338138 kg | declared missing: no background available (not linked (a reported gap): treatment of MSWI bottom ash, per kg dry; no shared treatment entry yet (D-011)) |
 | climate-change | product:BOA | 0.0432804 kg | declared missing: no background available (not linked (a reported gap): disposal of MSWI boiler ash, per kg; no shared treatment entry yet (D-011)) |
 | climate-change | product:FGCR | 0.0541003 kg | declared missing: no background available (not linked (a reported gap): disposal of MSWI FGC residue (fly ash, CaCl2, CaSO4, excess lime, spent carbon), hazardous, per kg; no shared treatment entry yet (D-011)) |
-| climate-change | emission:ASH | 2.82751e-05 kg | declared missing: no background available (dust (the lumped mineral matter) has no CAS number: the elementary flow to name is particulate matter to air, high stack (PM2.5 after a bag filter, ASSUMED size); a reported gap until the shared biosphere list has it (D-011)) |
+| climate-change | emission:ASH | 2.82751e-05 kg | declared missing: no background available (dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air' (PM2.5 after a bag filter, ASSUMED size), as the Tier 1 dataset did (D-011)) |
 | climate-change | emission:NMVOC | 6.13249e-05 kg | declared missing: no background available (a lumped VOC has no CAS number: the elementary flow 'NMVOC, non-methane volatile organic compounds, to air' (crosswalk id nmvoc); the Atlas build links the component NMVOC by the shared lci/mappings.yaml biosphere entry) |
 | climate-change | emission:PCDD-F | 2.82753e-13 kg | declared missing: no background available (PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011)) |
 

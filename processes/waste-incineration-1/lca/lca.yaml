@@ -25,7 +25,10 @@ goal: >-
   bag filter), at the concept stage: which reagents, fuels and water the plant takes and which
   emissions and residues it releases per kWh of net electricity, with the heat as an exergy-
   allocated co-product, as the foreground for a study of energy from waste under the library's
-  cut-off model (the waste arrives burden-free).
+  cut-off model (the waste arrives burden-free). The design case is at full district-heating
+  load: every kWh of exhaust heat is sold (1640 kWh/t, 1.75 times the weighted mean of CEWEP's
+  CHP plants). A real plant sells less heat over a year, so the heat's exergy share is an upper
+  value and the electricity's allocated burden here a lower value (DESIGN.md D-009).
 functional_unit: {product: ELEC, amount: 1, unit: kWh, source: "1 kWh of net electricity at the plant fence (generation less own use), energy stream Q10; the plant treats 3.20 kg of waste per kWh (D-002)"}
 boundary: cradle-to-gate
 case: design
@@ -53,7 +56,9 @@ allocation:
     D-002: the net electricity and the net heat are co-products of one CHP steam cycle, the
     waste a burden-free input under the library's cut-off model (docs/system-model.md section
     3). Exported heat is a co-product allocated by energy or exergy, never credited (section 2);
-    exergy, because the two leave in different thermodynamic qualities. As the shared
+    exergy, because the two leave in different thermodynamic qualities. The shares rest on the
+    design case at full district-heating load (D-009): with the lower annual heat sale of a real
+    plant the electricity would carry more. As the shared
     lci/mappings.yaml allocation.waste-incineration-1 decides for the Atlas database.
   deviation: >-
     The net electricity and the net heat are not the products of one separation, so hierarchy
@@ -111,7 +116,7 @@ flows:
   - {key: emission:HCL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "BAT-AEL midpoint (D-007)"}
   - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "BAT-AEL midpoint (D-007)"}
   - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "BAT-AEL upper bound (D-007)"}
-  - {key: emission:ASH, missing: "dust (the lumped mineral matter) has no CAS number: the elementary flow to name is particulate matter to air, high stack (PM2.5 after a bag filter, ASSUMED size); a reported gap until the shared biosphere list has it (D-011)", source: "dust at the BAT-AEL midpoint after the bag filter (D-007)"}
+  - {key: emission:ASH, missing: "dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air' (PM2.5 after a bag filter, ASSUMED size), as the Tier 1 dataset did (D-011)", source: "dust at the BAT-AEL midpoint after the bag filter (D-007)"}
   - {key: emission:ORGF, free: true, source: "declared zero: burnt out completely in F101 (D-004); a template component of the flue gas"}
   - {key: emission:ORGB, free: true, source: "declared zero: burnt out completely in F101 (D-004); a template component of the flue gas"}
   - {key: emission:CAO, free: true, source: "declared zero: slaked completely in R302 (D-007); a template component of the flue gas"}
