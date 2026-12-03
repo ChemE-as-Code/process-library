@@ -1,0 +1,20 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:DMW,Demineralised water make-up from the site header,operation,input,material,21371.2,kg/h,1068.56,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry water): demineralised water, with prefer_atlas the Atlas market of water/demineralised (processes/demineralised-water-1), else the background's deionised water",S1
+feed:NG,Pipeline natural gas at the burner train (taken as methane),operation,input,material,1248.78,kg/h,62.439,kg,assumed,"missing: linked in the Atlas build by lca/mappings.yaml (shared natural-gas entry, by mass as methane, atlas: false): pipeline natural gas, high pressure, at the plant (production, processing, transmission). Its combustion is in this dataset (STACK and the combustion estimate)",S12
+feed:AIR,Ambient combustion air,operation,input,material,24754.6,kg/h,1237.73,kg,assumed,free,S10
+feed:POWER,Electricity from the site grid (medium voltage),operation,input,energy,35.17,kWh/h,1.7585,kWh,assumed,"missing: linked in the Atlas build by process.yaml (registry electricity): the shared grid entry, medium voltage, the site's country",Q3 Q4
+product:steam,"Saturated steam, 1100 kPa(a), to the site MP header",operation,output,material,20000,kg/h,1000,kg,assumed,coproduct,S7
+product:STACK,Flue gas to atmosphere through the boiler stack,operation,output,material,26003.3,kg/h,1300.16,kg,calculated,emission,S13
+product:VENT,Deaerator vent (steam and non-condensables) to atmosphere,operation,output,material,379.7,kg/h,18.985,kg,assumed,emission,S3
+product:BD,Continuous blowdown to the site wastewater treatment,operation,output,material,991.5,kg/h,49.575,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp",S9
+product:AMBIENT,Boiler shell (radiation and convection) loss to the surroundings,operation,output,energy,173.54,kWh/h,8.677,kWh,assumed,free,Q2
+emission:AR,AR to the environment,operation,output,emission,330.631,kg/h,16.5316,kg,calculated,free,S13
+emission:CH4,CH4 to the environment,operation,output,emission,0.0671744,kg/h,0.00335872,kg,estimated,"elementary:air, fossil",S13 emission_estimates.boiler-combustion
+emission:CO2,CO2 to the environment,operation,output,emission,3425.63,kg/h,171.282,kg,calculated,"elementary:air, fossil",S13
+emission:H2O,H2O to the environment,operation,output,emission,3184.26,kg/h,159.213,kg,assumed,"elementary:air, fossil, water-to-air",S13 S3
+emission:N2,N2 to the environment,operation,output,emission,18695.2,kg/h,934.762,kg,calculated,free,S13
+emission:O2,O2 to the environment,operation,output,emission,747.225,kg/h,37.3613,kg,calculated,free,S13
+emission:NOx,NOx to the environment (estimated),operation,output,emission,2.92073,kg/h,0.146036,kg,estimated,"elementary:air, fossil",emission_estimates.boiler-combustion
+emission:CO,CO to the environment (estimated),operation,output,emission,2.45341,kg/h,0.122671,kg,estimated,"elementary:air, fossil",emission_estimates.boiler-combustion
+emission:N2O,N2O to the environment (estimated),operation,output,emission,0.0642571,kg/h,0.00321285,kg,estimated,"elementary:air, fossil",emission_estimates.boiler-combustion
+emission:PM2.5,PM2.5 to the environment (estimated),operation,output,emission,0.221972,kg/h,0.0110986,kg,estimated,"missing: particulate matter has no CAS number, so core cannot name its elementary flow (L-3): linked in the Atlas build by the shared biosphere entry PM2.5 (lci/mappings.yaml) to 'Particulate Matter, < 2.5 um' to air, as the Tier 1 dataset linked it",emission_estimates.boiler-combustion
