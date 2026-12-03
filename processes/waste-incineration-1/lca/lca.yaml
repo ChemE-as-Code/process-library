@@ -1,0 +1,175 @@
+# Goal and scope of the waste-incineration-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand. Decisions: DESIGN.md D-002 (functional unit and multi-functionality) and
+# D-011 (the LCI).
+#
+# Preliminary gate-to-gate foreground inventory of the plant from the design case of
+# process/flowsheet.yaml. The library's cut-off model (docs/system-model.md section 3) takes the
+# waste in without burden (energy recovery is the cut-off point) and makes the recovered net
+# electricity and net heat the products; they are allocated by exergy (D-002). This study links
+# no background, so every purchased feed carries `missing:` with the activity it should connect
+# to; in the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the ammonia water to
+# ammonium-hydroxide-1, the quicklime to lime-1, the support gas to natural gas and the process
+# water to water. The flue gas's components are elementary emissions to air at a high stack.
+#
+# Changed from the Tier 1 entry (lca/datasets/msw-incineration-grate-chp.yaml, removed, D-012):
+# the exchanges now come from the flowsheet; the SNCR's ammonia water is counted as the 25 wt%
+# solution (its water in the flue gas, issue #595), the process water as a feed; the own heat use
+# is CEWEP's CHP mean instead of the BREF's all-plant average.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of the net electricity and net district heat
+  recovered by incinerating mixed municipal solid waste on a moving grate with a heat-oriented
+  back-pressure CHP plant (SNCR, semi-wet flue-gas cleaning with quicklime and activated carbon,
+  bag filter), at the concept stage: which reagents, fuels and water the plant takes and which
+  emissions and residues it releases per kWh of net electricity, with the heat as an exergy-
+  allocated co-product, as the foreground for a study of energy from waste under the library's
+  cut-off model (the waste arrives burden-free). The design case is at full district-heating
+  load: every kWh of exhaust heat is sold (1640 kWh/t, 1.75 times the weighted mean of CEWEP's
+  CHP plants). A real plant sells less heat over a year, so the heat's exergy share is an upper
+  value and the electricity's allocated burden here a lower value (DESIGN.md D-009).
+functional_unit: {product: ELEC, amount: 1, unit: kWh, source: "1 kWh of net electricity at the plant fence (generation less own use), energy stream Q10; the plant treats 3.20 kg of waste per kWh (D-002)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Moving-grate incinerator for mixed municipal solid waste, 20 t/h at 9 GJ/t; SNCR with 25 wt% ammonia water; heat recovery boiler 4.0 MPa(a) / 673 K, exit gas 473 K; back-pressure steam turbine to a district-heating condenser at 170 kPa(a); semi-wet flue-gas cleaning: quicklime slaked to a slurry and sprayed into the absorber (473 to 413 K), activated carbon injection, bag filter; emissions at the BAT-AEL midpoints of the WI BREF (2019) for existing plants"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA), on facts and ranges of the WI BREF (2019, EU), IPCC 2006 and CEWEP"
+system_model: cutoff
+allocation:
+  method: exergy
+  coproducts: [ELEC, DH]
+  properties:
+    ELEC:
+      exergy: 3600.0
+      source: "electricity is work: 3600 kJ of exergy per kWh"
+    DH:
+      exergy: 835.8
+      source: >-
+        Carnot factor of heat delivered by steam condensing at 170 kPa(a), 388.30 K (IAPWS-95,
+        CoolProp 8.0.0), against the dead state 298.15 K: 3600 x (1 - 298.15 / 388.30) kJ per
+        kWh. The district-heating network water after the condenser (outside the boundary)
+        would carry less (D-002).
+  compare: [none]
+  source: >-
+    D-002: the net electricity and the net heat are co-products of one CHP steam cycle, the
+    waste a burden-free input under the library's cut-off model (docs/system-model.md section
+    3). Exported heat is a co-product allocated by energy or exergy, never credited (section 2);
+    exergy, because the two leave in different thermodynamic qualities. The shares rest on the
+    design case at full district-heating load (D-009): with the lower annual heat sale of a real
+    plant the electricity would carry more. As the shared
+    lci/mappings.yaml allocation.waste-incineration-1 decides for the Atlas database.
+  deviation: >-
+    The net electricity and the net heat are not the products of one separation, so hierarchy
+    step 2a (physical-exergy) does not name this case; both are counted in kWh, so the WBCSD
+    price ratio (per kg) does not apply. Exergy is chosen because energy content would weigh a
+    kWh of 388 K heat like a kWh of work (DESIGN.md D-002).
+flows:
+  # --- the waste and the air
+  - key: feed:MSW
+    free: true
+    source: "flowsheet stream S1, 20 t/h, 3.20 kg/kWh: mixed municipal solid waste enters burden-free; under the library's cut-off model the user of the recovered energy carries the treatment, the waste producer none (docs/system-model.md section 3, D-002)"
+  - {key: feed:AIR, free: true, source: "flowsheet stream S2: ambient combustion air, a resource taken without burden; its N2, O2 and argon leave with the flue gas"}
+  # --- reagents, fuel and water
+  - key: feed:NG
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the plant, per kg (taken as methane)"
+    source: "flowsheet stream S3: support burners, 12.25 Nm3/t as a year average (D-004)"
+  - key: feed:NH3W
+    missing: "linked in the Atlas LCI to processes/ammonium-hydroxide-1 product:AQ, 25.0 wt% aqueous ammonia, kg for kg of solution (lca/mappings.yaml, issue #595)"
+    source: "flowsheet stream S4: 2.25 kg of 25 wt% ammonia water per t of waste (D-006)"
+  - key: feed:CAO
+    missing: "linked in the Atlas LCI to processes/lime-1 quicklime (lca/mappings.yaml), counted as CaO"
+    source: "flowsheet stream S20: 8.5 kg/t (D-007)"
+  - key: feed:PW
+    missing: "linked in the Atlas LCI to the shared water entry (lca/mappings.yaml); connect to: process water (tap or treated surface water), per kg"
+    source: "flowsheet stream S21: slaking water and the lime slurry's water, evaporated in the spray absorber (D-007)"
+  - key: feed:AC
+    missing: "not linked (a reported gap): powdered activated carbon (from coal or lignite, steam-activated), per kg; no library producer and no shared entry yet"
+    source: "flowsheet stream S24: 1.75 kg/t (D-007)"
+  # --- co-products: ELEC (functional unit) and DH, allocated above
+  # --- residues
+  - key: product:BA
+    treatment: {kind: waste, route: "bottom-ash treatment: metal recovery, then use as aggregate or landfill"}
+    missing: "not linked (a reported gap): treatment of MSWI bottom ash, per kg dry; no shared treatment entry yet (D-011)"
+    source: "flowsheet stream S6: 234 kg/t dry (D-007)"
+  - key: product:BOA
+    treatment: {kind: waste, route: "disposal of boiler ash, often with the FGC residue"}
+    missing: "not linked (a reported gap): disposal of MSWI boiler ash, per kg; no shared treatment entry yet (D-011)"
+    source: "flowsheet stream S10: 30 kg/t (D-007)"
+  - key: product:FGCR
+    treatment: {kind: waste, route: "hazardous-waste disposal (underground storage) or treatment", hazardous: true}
+    missing: "not linked (a reported gap): disposal of MSWI FGC residue (fly ash, CaCl2, CaSO4, excess lime, spent carbon), hazardous, per kg; no shared treatment entry yet (D-011)"
+    source: "flowsheet stream S26: 37.5 kg/t (D-007)"
+  # --- the stack
+  - key: product:STACK
+    emission: true
+    source: "flowsheet stream S27: the cleaned flue gas through the stack (D-005 to D-007)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "fossil carbon of the waste and the support gas (D-003, D-004)"}
+  - {key: emission:CO2B, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: biogenic}, source: "biogenic carbon of the waste, 58.5 % of its carbon (D-003)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "BAT-AEL midpoint, counted fossil (ASSUMED, D-005)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "IPCC 2006 default for continuous MSW incineration, counted fossil (ASSUMED, the higher-impact flow; D-005)"}
+  - {key: emission:NMVOC, missing: "a lumped VOC has no CAS number: the elementary flow 'NMVOC, non-methane volatile organic compounds, to air' (crosswalk id nmvoc); the Atlas build links the component NMVOC by the shared lci/mappings.yaml biosphere entry", source: "TVOC at the BAT-AEL midpoint, counted as NMVOC (the methane in TVOC not taken out, D-005)"}
+  - {key: emission:NO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NOx as NO2 at the BAT-AEL midpoint after SNCR (D-006)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "IPCC 2006 Vol. 5 default (D-005)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "SNCR slip at the BAT-AEL midpoint (D-006)"}
+  - {key: emission:HCL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "BAT-AEL midpoint (D-007)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "BAT-AEL midpoint (D-007)"}
+  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "BAT-AEL upper bound (D-007)"}
+  - {key: emission:ASH, missing: "dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air' (PM2.5 after a bag filter, ASSUMED size), as the Tier 1 dataset did (D-011)", source: "dust at the BAT-AEL midpoint after the bag filter (D-007)"}
+  - {key: emission:ORGF, free: true, source: "declared zero: burnt out completely in F101 (D-004); a template component of the flue gas"}
+  - {key: emission:ORGB, free: true, source: "declared zero: burnt out completely in F101 (D-004); a template component of the flue gas"}
+  - {key: emission:CAO, free: true, source: "declared zero: slaked completely in R302 (D-007); a template component of the flue gas"}
+  - {key: emission:CAOH2, free: true, source: "declared zero: retained with the FGC residue by the bag filter F301 (D-007)"}
+  - {key: emission:CACL2, free: true, source: "declared zero: retained with the FGC residue by the bag filter F301 (D-007)"}
+  - {key: emission:CASO4, free: true, source: "declared zero: retained with the FGC residue by the bag filter F301 (D-007)"}
+  - {key: emission:CAF2, free: true, source: "declared zero: retained with the FGC residue by the bag filter F301 (D-007)"}
+  - {key: emission:AC, free: true, source: "declared zero: retained with the FGC residue by the bag filter F301 (D-007)"}
+  - {key: emission:PCDD-F, missing: "PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011)", source: "estimate stack-traces (D-011)"}
+  - {key: emission:H2O, free: true, source: "water vapour: the waste's water and the water formed in combustion, the ammonia water's and the spray water's; the water taken is counted at feed:PW and feed:NH3W"}
+  - {key: emission:N2, free: true, source: "atmospheric nitrogen of the combustion air and the waste's and the ammonia's nitrogen as N2"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air"}
+  # --- losses
+  - {key: product:AMBIENT, free: true, source: "energy streams Q2 and Q4: wall and generator losses to the surroundings (D-008, D-009)"}
+# Trace emissions the flowsheet does not carry (D-011): BAT-AEL midpoints times the flue gas's
+# volume, dry at 11 % O2 (scripts/balance.py: 111,995 Nm3/h at the design case).
+emission_estimates:
+  - id: stack-traces
+    title: Mercury and PCDD/F in the cleaned flue gas (K-301 to the stack)
+    method: combustion
+    equipment: [F-101, H-101, F-301, K-301]
+    add: true
+    activity: {value: 111995.2, unit: Nm3, source: "scripts/balance.py: the cleaned flue gas, dry at 11 % O2, per hour of the design case (5600 Nm3/t)"}
+    factors:
+      Hg: {value: 0.0125, unit: mg/Nm3, source: "WI BREF (2019) BAT conclusions, Table 5.8: BAT-AEL < 5 to 20 ug/Nm3 (daily or sampling-period average), midpoint (D-011)"}
+      PCDD-F: {value: 3.5e-08, unit: mg/Nm3, source: "WI BREF (2019) BAT conclusions, Table 5.7: BAT-AEL < 0.01 to 0.06 ng I-TEQ/Nm3 (existing plant, sampling period), midpoint, I-TEQ counted as 2,3,7,8-TCDD (D-011)"}
+    cas: {Hg: 7439-97-6}
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "D-011: the BAT-AEL midpoints of the WI BREF times the calculated flue gas, as the Tier 1 entry counted them"
+emission_exclusions:
+  - {id: metals, method: combustion, equipment: [F-301, K-301], reason: "Metals other than mercury in the flue gas (Cd+Tl; Sb+As+Pb+Cr+Co+Cu+Mn+Ni+V): their BAT-AELs are sums of several elements, not single flows (D-011)."}
+  - {id: bunker-and-ash-handling, method: non-routine, reason: "Diffuse emissions of the waste bunker (odour, dust; its air is drawn as combustion air) and of bottom-ash handling are not estimated at the concept stage (D-011)."}
+  - {id: start-up-and-upsets, method: non-routine, reason: "Emissions of other than normal operation (start-up, shutdown, bypass) are not modelled; the support gas is a year average (D-004, D-011)."}
+cutoff:
+  - {id: quench-water, title: "Quench water of the bottom-ash discharger, leaving with the bottom ash as moisture", direction: input, unit: kg, reason: "not quantified by the sources used; the bottom ash is counted dry (D-004)", source: "D-011"}
+  - {id: boiler-water, title: "Boiler make-up water, blowdown and the water treatment's chemicals", direction: input, unit: kg, reason: "not quantified: the water-steam cycle is closed in the balance (D-009)", source: "D-011"}
+  - {id: scrap, title: "Ferrous and non-ferrous scrap recovered from the bottom ash", direction: output, unit: kg, reason: "recyclables, burden-free under cut-off; not quantified, inside the bottom ash's mass here", source: "D-011"}
+carbon_accounting:
+  trace_emissions: false
+  source: "D-003: the waste's carbon is 41.5 % fossil and 58.5 % biogenic (WI BREF section 3.2.1 midpoint); the flowsheet keeps them apart (ORGF to CO2, ORGB to CO2B), so the declared origin of each elementary flow is the physical one; the support gas and the activated carbon are fossil"
+  content:
+    feed:MSW: {biogenic_fraction: 0.585, source: "D-003: one less the fossil share 0.415 of the waste's carbon (WI BREF section 3.2.1, midpoint of 33 to 50 %)"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis: 8000 h/a (D-002, ASSUMED); 30 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "3821", cpc: "17100"}   # ISIC Rev.4 3821 Treatment and disposal of non-hazardous waste; CPC 2.1 17100 electrical energy (the functional unit's product)
+  modelling: {principle: attributional}
+  geography: {description: "EU plants at BAT (the WI BREF's data collection, operating year 2014); the waste composition is German (UBA 2001); one design case at full district-heating load"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #595, unreviewed"

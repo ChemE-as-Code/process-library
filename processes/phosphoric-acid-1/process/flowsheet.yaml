@@ -1,0 +1,846 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Merchant-grade phosphoric acid (54 % P2O5) by the wet dihydrate process from phosphate rock and
+# sulfuric acid, 1000 t/d P2O5 (DESIGN.md D-001, D-002): rock grinding, attack and dihydrate
+# crystallisation with the return acid, vacuum flash cooling, filtration with two counter-current
+# washes, phosphogypsum to the stack, concentration of the filter acid in vacuum evaporators on LP
+# steam, fluorine recovered from the evaporator vapour as fluosilicic acid.
+# Where the values come from:
+# - cheme process propagate solves every stream: the attack, the fluorine reactions, the evaporator's
+#   SiF4 release and the fluorine scrubber are conversion reactors (process/reactions.yaml), the
+#   filter sections specified cake filters with displacement washes (core ADR 0076), the off-gas
+#   take-off, the flash cooler, the off-gas scrubber and the evaporator component separators with
+#   ASSUMED splits (L-2), the rest mixers, splitters and pass-through steps; two recycles are torn
+#   (the return acid S4 and the second wash filtrate S19) and six design specifications set the
+#   rock (the rate), the sulfuric acid (free acid in the filter acid), the wash water (28 % P2O5
+#   filter acid), the return acid (slurry solids), the evaporator (54 % P2O5 product) and the
+#   fluosilicic acid's water (20 wt% H2SiF6) (D-004 to D-007);
+# - the duties, the power and the flash cooler's evaporation come from scripts/balance.py (D-008,
+#   L-3), every one marked ASSUMED with the script as its source.
+schema: cheme/process/v1
+kind: flowsheet
+title: Merchant-grade phosphoric acid by the wet dihydrate process (1000 t/d P2O5)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 1000 t/d P2O5 as merchant acid of 54 % P2O5, model Moroccan (Khouribga) rock (D-002, D-003)"
+    default: true
+    capacity: 41666.7 kg/h P2O5
+    provenance: assumed
+    source: "D-002: 1000 t/d P2O5, below the 1200 t/d that EFMA booklet 4 (4.2) gives as the largest plants (SRC-2), ASSUMED"
+tolerance: {abs: 1.0, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S4
+    initial:
+      flow: 300000
+      basis: mass_fraction
+      composition: {H3PO4: 0.33, H2SO4: 0.017, H2SIF6: 0.02, H2O: 0.633}
+  - stream: S19
+    initial:
+      flow: 230000
+      basis: mass_fraction
+      composition: {H3PO4: 0.08, H2SO4: 0.005, H2SIF6: 0.005, H2O: 0.91}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.0001, rel: 1.0e-9}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 130600, with: {S22: 0.02}}
+    target: {stream: S33, component: H3PO4, quantity: flow, value: 57531.3}
+    provenance: assumed
+    source: "D-002: 41 666.7 kg/h P2O5 (1000 t/d) in the merchant acid, as H3PO4 x 141.943 / (2 x 97.994); the off-gas scrubber water follows the rock at 0.02 kg/kg (D-007, ASSUMED)"
+  - id: acid
+    vary: {stream: S3, initial: 116000}
+    target: {stream: S14, component: H2SO4, quantity: fraction, basis: mass, value: 0.020}
+    provenance: assumed
+    source: "D-004: 2.0 wt% free H2SO4 in the filter acid, the sulfate excess that keeps the dihydrate crystallising (ASSUMED; no open figure read, open input O-2)"
+  - id: wash
+    vary: {stream: S20, initial: 210000}
+    target: {stream: S14, component: H3PO4, quantity: fraction, basis: mass, value: 0.386611}
+    provenance: given
+    source: "D-004: filter acid of 28 % P2O5 (as H3PO4 x 1.380752), inside the 26-32 % P2O5 of the dihydrate process (SRC-1, 5.4.1; SRC-2, 2.3.1)"
+  - id: solids
+    vary: {node: S301, port: ret, initial: 0.6}
+    target: {stream: S12, component: GYP, quantity: fraction, basis: mass, value: 0.30}
+    provenance: assumed
+    source: "D-004: the return acid holds the gypsum at 30 wt% of the slurry to the filter (about a third of solids in all), ASSUMED; the sources give no slurry density"
+  - id: conc
+    vary: {node: S401, port: back, initial: 0.05}
+    target: {stream: S33, component: H3PO4, quantity: fraction, basis: mass, value: 0.745606}
+    provenance: given
+    source: "D-007: merchant acid of 54 % P2O5 (as H3PO4 x 1.380752), the top of the commercial 52-54 % (SRC-2, 4.2)"
+  - id: fsa
+    vary: {stream: S37, initial: 7800}
+    target: {stream: S38, component: H2SIF6, quantity: fraction, basis: mass, value: 0.20}
+    provenance: given
+    source: "D-007: 20 wt% fluosilicic acid, inside the 17-23 % of a single scrubbing stage on evaporator vapour (SRC-2, 2.4.1) and the 20-25 % of SRC-1 (5.4.7)"
+
+feeds:
+  - {id: ROCK, title: "Phosphate rock, sedimentary (model of Khouribga, Morocco)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACID, title: Sulfuric acid 98.5 wt% (sulfuric-acid-1), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WW, title: Process water to the gypsum wash, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SW, title: Process water to the reactor off-gas scrubber, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FW, title: Process water to the fluosilicic acid scrubber, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power (grid)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: mill, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 300 kPa(a) to the evaporator heaters (condensate returned)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 300, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 406.7, provenance: assumed, source: "saturation at 300 kPa(a) (IAPWS-95, SRC-8), D-008"}
+      min_approach: {value: 10, provenance: assumed, source: D-008}
+    ports:
+      - {id: e401, direction: out, kind: energy}
+products:
+  - {id: MGA, title: Merchant-grade phosphoric acid (54 % P2O5) to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: FSA, title: Fluosilicic acid 20 wt% (co-product), category: by_product, ports: [{id: in, direction: in}]}
+  - {id: PG, title: Phosphogypsum cake to the stack (land disposal), category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: POND
+    title: Condensates and scrubber liquor to the stack's pond water (closed loop)
+    category: wastewater
+    ports:
+      - {id: t201, direction: in}
+      - {id: c201, direction: in}
+      - {id: c401, direction: in}
+  - {id: STACK, title: Scrubbed reactor off-gas to atmosphere, category: off_gas, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return (pond or tower)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 303.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 313.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: D-008}
+    ports:
+      - {id: c201, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+
+blocks:
+  - id: GRD
+    title: Rock grinding
+    class: Milling
+    ports:
+      - {id: rock, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: RXN
+    title: Attack, dihydrate crystallisation, flash cooling and off-gas scrubbing
+    class: ReactingChemicals
+    ports:
+      - {id: rock, direction: in}
+      - {id: acid, direction: in}
+      - {id: ret, direction: in}
+      - {id: sw, direction: in}
+      - {id: slurry, direction: out}
+      - {id: stack, direction: out}
+      - {id: liquor, direction: out}
+      - {id: cond, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: FIL
+    title: Filtration and counter-current gypsum washing
+    class: Filtering
+    ports:
+      - {id: slurry, direction: in}
+      - {id: ww, direction: in}
+      - {id: ret, direction: out}
+      - {id: acid, direction: out}
+      - {id: gyp, direction: out}
+  - id: CON
+    title: Acid concentration and fluorine recovery
+    class: Evaporating
+    ports:
+      - {id: acid, direction: in}
+      - {id: fw, direction: in}
+      - {id: mga, direction: out}
+      - {id: fsa, direction: out}
+      - {id: cond, direction: out}
+      - {id: steam, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # D-003: dry grinding in a ball mill, 15-18 kWh per t of rock (SRC-1, 5.2.2.2)
+  - id: G101
+    block: GRD
+    title: Ball mill (rock grinding)
+    class: Milling
+    recovery:
+      outlets: {out: {FAP: 1.0, CAF2: 1.0, CACO3: 1.0, SIO2: 1.0, GANG: 1.0}}
+      provenance: assumed
+      source: "D-003: the mill passes the rock unchanged (a pass-through written as a full recovery, L-5); dust from grinding is left out (lca/lca.yaml cut-off)"
+    links: [{target: equipment, ref: G-101}]
+    ports:
+      - {id: in, direction: in, delegates: rock}
+      - {id: out, direction: out, delegates: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # D-004: rock, sulfuric acid and the return acid meet in the attack tanks (one mixing point)
+  - id: M201
+    block: RXN
+    title: Attack tank feed (rock, sulfuric acid, return acid)
+    class: Mixing
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: rock, direction: in, delegates: rock}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: ret, direction: in, delegates: ret}
+      - {id: out, direction: out}
+  - id: R201
+    block: RXN
+    title: Attack tanks (rock digestion and dihydrate crystallisation)
+    class: ReactingChemicals
+    reactions: [A1, A1C, A2]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  # D-006: the HF of the attack with the rock's silica, with the gypsum, or left free
+  - id: R202
+    block: RXN
+    title: Attack tanks (fluorine reactions)
+    class: ReactingChemicals
+    reactions: [F1, F2]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V201
+    block: RXN
+    title: Attack tank off-gas take-off
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets: {gas: {CO2: 1.0, HF: 0.7143}}
+      provenance: assumed
+      source: "D-006: the carbonate's CO2 and 5 of the 7 % of the rock's F that the reactor and the flash cooler release leave with the off-gas (SRC-2, 2.4: reactor off-gas 5, flash cooler vapour 2 %); air drawn through the tanks and water vapour left out (L-2)"
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  # D-008: vacuum flash cooler holding the slurry at 75 C; its water evaporated is set by the
+  # energy balance of scripts/balance.py (L-3)
+  - id: V202
+    block: RXN
+    title: Vacuum flash cooler
+    class: SeparatingByFlash
+    recovery:
+      outlets: {vap: {H2O: 0.1314, HF: 1.0}}
+      provenance: assumed
+      source: "scripts/balance.py: the water the flash cooler must evaporate to hold the slurry at 348.15 K (D-008), as a share of the water in S9, iterated with propagate until both agree (L-3); the rest of the free HF with it (SRC-2, 2.4: flash cooler vapour 2 % of the F)"
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: C201
+    block: RXN
+    title: Flash cooler condenser (barometric, pond water)
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: cond}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: P201
+    block: RXN
+    title: Slurry pumps to the filter (with the plant's other auxiliary power, lumped)
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: slurry}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # D-007: the attack tank off-gas scrubbed with water before the stack (SRC-1, 5.4.7)
+  - id: T201
+    block: RXN
+    title: Reactor off-gas scrubber
+    class: Absorbing
+    recovery:
+      outlets: {liq: {HF: 0.9936, H2O: 1.0}}
+      provenance: assumed
+      source: "D-007: 99.36 % of the off-gas fluorine absorbed, so that the stack carries 40 g F per t P2O5, EFMA's achievable level for new plants (SRC-2, 8.1.1), with the BREF's 99 % or more for two or more absorbers (SRC-1, 5.4.7); the CO2 passes"
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in, delegates: sw}
+      - {id: gasout, direction: out, delegates: stack}
+      - {id: liq, direction: out, delegates: liquor}
+  # D-004: belt or tilting-pan vacuum filter; filtration and two counter-current washes, three
+  # sections of one filter (SRC-1, 5.2.2; SRC-2, 2.3.1)
+  - id: F301
+    block: FIL
+    title: Vacuum filter, filtration section
+    class: Filtering
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.50, basis: per_kg_solid}
+      outlets: {cake: cake, filtrate: filtrate}
+      provenance: assumed
+      source: "D-004: every solid to the cake, 0.50 kg of liquor per kg of dry cake after the filtration (ASSUMED; no open cake data read)"
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: in, direction: in, delegates: slurry}
+      - {id: cake, direction: out}
+      - {id: filtrate, direction: out}
+  - id: S301
+    block: FIL
+    title: First filtrate split (product filter acid and return acid)
+    class: SplittingMaterial
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: acid}
+      - {id: ret, direction: out}
+  - id: F302
+    block: FIL
+    title: Vacuum filter, first wash (with the second wash filtrate)
+    class: Filtering
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.45, basis: per_kg_solid}
+      outlets: {cake: cakeout, filtrate: filtrate}
+      wash: {port: wash, efficiency: 0.8, provenance: assumed, source: "D-004: wash efficiency 0.8 per unit wash ratio (ASSUMED)"}
+      provenance: assumed
+      source: "D-004: the cake keeps 0.45 kg of liquor per kg (ASSUMED)"
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in}
+      - {id: cakeout, direction: out}
+      - {id: filtrate, direction: out}
+  - id: F303
+    block: FIL
+    title: Vacuum filter, second wash (process water) and cake dewatering
+    class: Filtering
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.40, basis: per_kg_solid}
+      outlets: {cake: cakeout, filtrate: filtrate}
+      wash: {port: wash, efficiency: 0.8, cake_liquid: {value: 0.33, basis: per_kg_solid}, provenance: assumed, source: "D-004: wash efficiency 0.8 (ASSUMED); the cake sucked dry to 0.33 kg of liquid per kg, about 25 wt% moisture (ASSUMED)"}
+      provenance: assumed
+      source: "D-004: the cake keeps 0.40 kg of liquor per kg before the final wash (ASSUMED)"
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in, delegates: ww}
+      - {id: cakeout, direction: out, delegates: gyp}
+      - {id: filtrate, direction: out}
+  - id: M302
+    block: FIL
+    title: Return acid (first filtrate share and first wash filtrate)
+    class: Mixing
+    links: [{target: equipment, ref: V-302}]
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out, delegates: ret}
+  # D-007: SiF4 and HF leave the acid in the evaporator (SRC-2, 2.4)
+  - id: R401
+    block: CON
+    title: Evaporator (fluosilicic acid decomposition)
+    class: ReactingChemicals
+    reactions: [DEC]
+    reactor: conversion
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in, delegates: acid}
+      - {id: out, direction: out}
+  # D-007: forced-circulation evaporator, single effect, under vacuum on LP steam (SRC-1, 5.2.2.4).
+  # Written as a complete separation of the water and the fluorine gases, with part of the water
+  # mixed back (S401, M401) so that a design specification sets the product strength (L-6)
+  - id: E401
+    block: CON
+    title: Forced-circulation vacuum evaporator (heater and flash chamber)
+    class: Evaporating
+    recovery:
+      outlets: {water: {H2O: 1.0}, fgas: {SIF4: 1.0, HF: 1.0}}
+      provenance: assumed
+      source: "D-007: all water and the released SiF4 and HF off the acid; the water that stays in the acid returns by S30 (L-6); P2O5 entrainment into the vapour left out (the entrainment separator, SRC-1, 5.4.7)"
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: liq, direction: out}
+      - {id: water, direction: out}
+      - {id: fgas, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: steam}
+  - id: S401
+    block: CON
+    title: Water left in the concentrated acid (modelling split, L-6)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: back, direction: out}
+      - {id: vap, direction: out}
+  - id: M401
+    block: CON
+    title: Concentrated acid (modelling mixer, L-6)
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: water, direction: in}
+      - {id: out, direction: out}
+  - id: E402
+    block: CON
+    title: Product acid cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: mga}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M402
+    block: CON
+    title: Evaporator vapour (water vapour and fluorine gases)
+    class: Mixing
+    ports:
+      - {id: vap, direction: in}
+      - {id: fgas, direction: in}
+      - {id: out, direction: out}
+  - id: R402
+    block: CON
+    title: Fluorine scrubber on the evaporator vapour
+    class: ReactingChemicals
+    reactions: [FSA]
+    reactor: conversion
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V402
+    block: CON
+    title: Fluorine scrubber liquor take-off
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets: {liq: {H2SIF6: 1.0}}
+      provenance: assumed
+      source: "D-007: the fluosilicic acid formed to the liquor; the water vapour and the unabsorbed SiF4 and HF to the condenser; the scrubbing liquor's water counted as S37 (L-6)"
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: liq, direction: out}
+      - {id: gas, direction: out}
+  - id: M403
+    block: CON
+    title: Fluosilicic acid product (with its make-up water)
+    class: Mixing
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: fsa, direction: in}
+      - {id: water, direction: in, delegates: fw}
+      - {id: out, direction: out, delegates: fsa}
+  - id: C401
+    block: CON
+    title: Evaporator condenser (barometric, pond water)
+    class: Cooling
+    links: [{target: equipment, ref: E-403}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: cond}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+
+streams:
+  - id: S1
+    title: Phosphate rock
+    from: ROCK.out
+    to: G101.in
+    template: rock
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {FAP: 0.7911, CAF2: 0.0210, CACO3: 0.1023, SIO2: 0.0190, GANG: 0.0666}, provenance: assumed, source: "D-003: a mineral model of the Khouribga analysis (SRC-1, Table 5.2; SRC-2, Table 1): fluorapatite for its 33.4 % P2O5, fluorite for the rest of its 4.0 % F, calcite for its 4.5 % CO2, quartz for its 1.9 % SiO2, the other 6.66 % (Al, Fe, Mg, Na, K oxides, 1.6 % SO3, organics) one inert lump; 51.2 % CaO against the analysis's 50.6 %; dry"}
+        flow: {value: 129967.0, provenance: calculated, source: 'cheme process propagate: spec rate (S33 H3PO4 flow kg/h 57531.3)', fingerprint: 46a8b483f711ddf1}
+  - id: S2
+    title: Ground rock
+    from: G101.out
+    to: M201.rock
+    template: rock
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-008: the mill's heat left out"}
+        flow: {value: 129967.0, provenance: calculated, source: 'cheme process propagate: separator G101 from S1', fingerprint: c32ee1ab9724e9b8}
+        composition: {basis: mole_fraction, values: {FAP: 0.366137, CAF2: 0.0627786, CACO3: 0.238562, SIO2: 0.0738076, GANG: 0.258715}, provenance: calculated, source: 'cheme process propagate: separator G101 from S1', fingerprint: c32ee1ab9724e9b8}
+  - id: S3
+    title: Sulfuric acid 98.5 wt%
+    from: ACID.out
+    to: M201.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 400, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "the product of sulfuric-acid-1, 98.5 wt% (D-004)"}
+        flow: {value: 112623.0, provenance: calculated, source: 'cheme process propagate: spec acid (S14 H2SO4 mass fraction 0.02)', fingerprint: 46a8b483f711ddf1}
+  - id: S4
+    title: Return acid to the attack tanks
+    from: M302.out
+    to: M201.ret
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-008: the filtrates leave the filter 5 K below the slurry (ASSUMED)"}
+        flow: {value: 431987.0, provenance: calculated, source: 'cheme process propagate: recycle M302 from S15 S17 (tear, broyden)', fingerprint: 962518cf9f6f2294}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0582499, H2SO4: 0.00301096, H2O: 0.936477, H2SIF6: 0.00226264, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M302 from S15 S17 (tear, broyden)', fingerprint: 962518cf9f6f2294}
+  - id: S5
+    title: Attack tank feed
+    from: M201.out
+    to: R201.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.00999328, CAF2: 0.00171347, CACO3: 0.00651127, SIO2: 0.00201449, GANG: 0.00706132, H2SO4: 0.0581913, H2O: 0.859287, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0531627, H2SIF6: 0.00206503, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4', fingerprint: 81419660d6114b3e}
+        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S2 S3 S4', fingerprint: 3b089ffe56bf3126}
+  - id: S6
+    title: Attacked slurry
+    from: R201.out
+    to: R202.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.000108125, CAF2: 0.00185393, CACO3: 0.0, SIO2: 0.00217963, GANG: 0.00764018, GYP: 0.0595937, DCPD: 0.000973124, H3PO4: 0.0886607, H2SO4: 0.00336785, H2O: 0.815639, H2SIF6: 0.00223431, HF: 0.0107044, SIF4: 0.0, CO2: 0.00704504}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: af8a1505ba6224b1}
+        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5', fingerprint: 349f55676d35a88a}
+  - id: S7
+    title: Attack tank slurry
+    from: R202.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 348.15, provenance: given, source: "D-004: 75 C, the middle of the dihydrate's 70-80 C (SRC-1, 5.4.1; SRC-2, 2.3.1)"}
+        flow: {value: 674577.0, provenance: calculated, source: 'cheme process propagate: reactor R202 from S6', fingerprint: e412ca5a41673443}
+        composition: {basis: mole_fraction, values: {FAP: 0.000108518, CAF2: 0.00308004, CACO3: 0.0, SIO2: 0.00097356, GANG: 0.00766796, GYP: 0.0585911, DCPD: 0.000976663, H3PO4: 0.0889831, H2SO4: 0.00459947, H2O: 0.823472, H2SIF6: 0.00345643, HF: 0.00102062, SIF4: 0.0, CO2: 0.00707066}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S6', fingerprint: 4cd41768adf1a803}
+  - id: S8
+    title: Attack tank off-gas
+    from: V201.gas
+    to: T201.gas
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.093469, SIF4: 0.0, CO2: 0.906531}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
+        flow: {value: 6120.26, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
+  - id: S9
+    title: Slurry to the flash cooler
+    from: V201.liq
+    to: V202.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.000109371, CAF2: 0.00310425, CACO3: 0.0, SIO2: 0.000981213, GANG: 0.00772824, GYP: 0.0590517, DCPD: 0.00098434, H3PO4: 0.0896826, H2SO4: 0.00463563, H2O: 0.829945, H2SIF6: 0.0034836, HF: 0.000293883, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
+        flow: {value: 668457.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: ba5610bebfcefdc4}
+  - id: S10
+    title: Flash cooler vapour
+    from: V202.vap
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 348.15, provenance: assumed, source: "D-008: leaves at the slurry's temperature"}
+        flow: {value: 36732.6, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.997312, H2SIF6: 0.0, HF: 0.00268758, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
+  - id: S11
+    title: Cooled slurry
+    from: V202.liq
+    to: P201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 348.15, provenance: assumed, source: "D-008: the attack tanks held at 75 C by the flash cooler (the slurry's cooling in the cooler and its return to the tanks are not modelled)"}
+        flow: {value: 631724.0, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
+        composition: {basis: mole_fraction, values: {FAP: 0.000122799, CAF2: 0.00348537, CACO3: 0.0, SIO2: 0.00110168, GANG: 0.00867707, GYP: 0.0663017, DCPD: 0.00110519, H3PO4: 0.100693, H2SO4: 0.00520476, H2O: 0.809397, H2SIF6: 0.0039113, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: a332cc50aaa5d19a}
+  - id: S12
+    title: Slurry to the filter
+    from: P201.out
+    to: F301.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.000122799, CAF2: 0.00348537, CACO3: 0.0, SIO2: 0.00110168, GANG: 0.00867707, GYP: 0.0663017, DCPD: 0.00110519, H3PO4: 0.100693, H2SO4: 0.00520476, H2O: 0.809397, H2SIF6: 0.0039113, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 2aadf832e4c027a9}
+        flow: {value: 631724.0, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 2aadf832e4c027a9}
+  - id: S13
+    title: First filtrate
+    from: F301.filtrate
+    to: S301.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566223, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
+        flow: {value: 319760.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
+  - id: S14
+    title: Filter acid (28 % P2O5) to concentration
+    from: S301.prod
+    to: R401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-008: the filtrates leave the filter 5 K below the slurry (ASSUMED)"}
+        flow: {value: 148809.0, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13 S15', fingerprint: 0670f78ad1a10e4a}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566223, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 8b16c21263942160}
+  - id: S15
+    title: First filtrate returned
+    from: S301.ret
+    to: M302.a
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.109543, H2SO4: 0.00566223, H2O: 0.880539, H2SIF6: 0.00425509, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 8b16c21263942160}
+        flow: {value: 170951.0, provenance: calculated, source: 'cheme process propagate: splitter S301 from S13', fingerprint: 4f9434dedb623a5c}
+  - id: S16
+    title: Filter cake after filtration
+    from: F301.cake
+    to: F302.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.000400822, CAF2: 0.0113764, CACO3: 0.0, SIO2: 0.00359594, GANG: 0.0283224, GYP: 0.216412, DCPD: 0.0036074, H3PO4: 0.0806552, H2SO4: 0.00416902, H2O: 0.648328, H2SIF6: 0.00313295, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
+        flow: {value: 311964.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S12', fingerprint: f43f11822d786115}
+  - id: S17
+    title: First wash filtrate
+    from: F302.filtrate
+    to: M302.b
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0329105, H2SO4: 0.00170112, H2O: 0.96411, H2SIF6: 0.00127837, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
+        flow: {value: 261036.0, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
+  - id: S18
+    title: Cake after the first wash
+    from: F302.cakeout
+    to: F303.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.000313763, CAF2: 0.00890544, CACO3: 0.0, SIO2: 0.0028149, GANG: 0.0221707, GYP: 0.169407, DCPD: 0.00282387, H3PO4: 0.00120045, H2SO4: 6.20511e-05, H2O: 0.792255, H2SIF6: 4.663e-05, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
+        flow: {value: 301565.0, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S16 S19', fingerprint: d0146b199764a667}
+  - id: S19
+    title: Second wash filtrate to the first wash
+    from: F303.filtrate
+    to: F302.wash
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.000555866, H2SO4: 2.8733e-05, H2O: 0.999394, H2SIF6: 2.15919e-05, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F303 from S18 S20 (tear, broyden)', fingerprint: 962518cf9f6f2294}
+        flow: {value: 250637.0, provenance: calculated, source: 'cheme process propagate: recycle F303 from S18 S20 (tear, broyden)', fingerprint: 962518cf9f6f2294}
+  - id: S20
+    title: Wash water
+    from: WW.out
+    to: F303.wash
+    template: water
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-008: hot wash water, 60 C (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water (D-004)"}
+        flow: {value: 225680.0, provenance: calculated, source: 'cheme process propagate: spec wash (S14 H3PO4 mass fraction 0.386611)', fingerprint: 46a8b483f711ddf1}
+  - id: S21
+    title: Phosphogypsum cake to the stack
+    from: F303.cakeout
+    to: PG.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.000395833, CAF2: 0.0112348, CACO3: 0.0, SIO2: 0.00355118, GANG: 0.0279698, GYP: 0.213718, DCPD: 0.0035625, H3PO4: 1.70972e-05, H2SO4: 8.83752e-07, H2O: 0.739549, H2SIF6: 6.6412e-07, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F303 from S18 S20', fingerprint: b98644052cc8e04e}
+        flow: {value: 276608.0, provenance: calculated, source: 'cheme process propagate: solid-separation F303 from S18 S20', fingerprint: b98644052cc8e04e}
+  - id: S22
+    title: Scrubber water
+    from: SW.out
+    to: T201.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water; recycled pond water in a closed-loop plant (D-007)"}
+        flow: {value: 2599.34, provenance: calculated, source: 'cheme process propagate: spec rate (0.02 x S1)', fingerprint: 46a8b483f711ddf1}
+  - id: S23
+    title: Scrubbed off-gas to the stack
+    from: T201.gasout
+    to: STACK.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.000659445, SIF4: 0.0, CO2: 0.999341}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
+        flow: {value: 5847.99, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
+  - id: S24
+    title: Off-gas scrubber liquor to the pond
+    from: T201.liq
+    to: POND.t201
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.91381, H2SIF6: 0.0, HF: 0.0861904, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
+        flow: {value: 2871.61, provenance: calculated, source: 'cheme process propagate: separator T201 from S8 S22', fingerprint: f20825202e7eae50}
+  - id: S25
+    title: Flash cooler condensate to the pond
+    from: C201.out
+    to: POND.c201
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: leaves the barometric condenser with the cooling water's return temperature"}
+        flow: {value: 36732.6, provenance: calculated, source: 'cheme process propagate: pass-through C201 from S10', fingerprint: 8f500503521cfe2b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.997312, H2SIF6: 0.0, HF: 0.00268758, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through C201 from S10', fingerprint: 8f500503521cfe2b}
+  - id: S26
+    title: Filter acid with the released SiF4 and HF
+    from: R401.out
+    to: E401.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.108894, H2SO4: 0.0056287, H2O: 0.875325, H2SIF6: 0.00126897, HF: 0.00592185, SIF4: 0.00296093, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 358bfad3d92a6738}
+        flow: {value: 148809.0, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 3f6810e88f86b18c}
+  - id: S27
+    title: Acid without its water
+    from: E401.liq
+    to: M401.liq
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.94043, H2SO4: 0.0486106, H2O: 0.0, H2SIF6: 0.0109591, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+        flow: {value: 61492.8, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+  - id: S28
+    title: Water off the acid
+    from: E401.water
+    to: S401.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 1.0, H2SIF6: 0.0, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+        flow: {value: 85016.1, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+  - id: S29
+    title: SiF4 and HF released
+    from: E401.fgas
+    to: M402.fgas
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 0.0, HF: 0.666666, SIF4: 0.333334, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+        flow: {value: 2300.15, provenance: calculated, source: 'cheme process propagate: separator E401 from S26', fingerprint: 7a15311cd677824b}
+  - id: S30
+    title: Water left in the acid
+    from: S401.back
+    to: M401.water
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 1.0, H2SIF6: 0.0, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S401 from S28', fingerprint: 672f903fcd86a59a}
+        flow: {value: 15667.3, provenance: calculated, source: 'cheme process propagate: splitter S401 from S28', fingerprint: 17d2acc5ef54ac97}
+  - id: S31
+    title: Water evaporated
+    from: S401.vap
+    to: M402.vap
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 1.0, H2SIF6: 0.0, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter S401 from S28', fingerprint: 672f903fcd86a59a}
+        flow: {value: 69348.8, provenance: calculated, source: 'cheme process propagate: splitter S401 from S28 S30', fingerprint: ef014ce7544334a9}
+  - id: S32
+    title: Concentrated acid from the evaporator
+    from: M401.out
+    to: E402.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.15, provenance: assumed, source: "D-008: the evaporator boils the 54 % acid at 85 C under vacuum (ASSUMED)"}
+        flow: {value: 77160.1, provenance: calculated, source: 'cheme process propagate: mixer M401 from S27 S30', fingerprint: eb2b746820ad3352}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.392974, H2SO4: 0.0203128, H2O: 0.582133, H2SIF6: 0.00457944, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S27 S30', fingerprint: 3681a0d1fc1f430c}
+  - id: S33
+    title: Merchant-grade phosphoric acid (54 % P2O5)
+    from: E402.out
+    to: MGA.in
+    template: process
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-008: cooled to 45 C for storage (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        flow: {value: 77160.1, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S32', fingerprint: e1f6c0e42b63139d}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.392974, H2SO4: 0.0203128, H2O: 0.582133, H2SIF6: 0.00457944, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S32', fingerprint: e1f6c0e42b63139d}
+  - id: S34
+    title: Evaporator vapour to the fluorine scrubber
+    from: M402.out
+    to: R402.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.15, provenance: assumed, source: "D-008: at the evaporator's temperature"}
+        flow: {value: 71648.9, provenance: calculated, source: 'cheme process propagate: mixer M402 from S29 S31', fingerprint: 86158b3b765c55ea}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.987712, H2SIF6: 0.0, HF: 0.00819182, SIF4: 0.00409592, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M402 from S29 S31', fingerprint: 2a122cbcc4110cd5}
+  - id: S35
+    title: Fluorine scrubber outlet
+    from: R402.out
+    to: V402.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.994597, H2SIF6: 0.00348518, HF: 0.00127857, SIF4: 0.000639293, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R402 from S34', fingerprint: a8e3412782b5ad14}
+        flow: {value: 71648.9, provenance: calculated, source: 'cheme process propagate: reactor R402 from S34', fingerprint: 61570af92b2e840d}
+  - id: S36
+    title: Fluosilicic acid formed
+    from: V402.liq
+    to: M403.fsa
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.0, H2SIF6: 1.0, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V402 from S35', fingerprint: bb065d6e57aeac3d}
+        flow: {value: 1943.63, provenance: calculated, source: 'cheme process propagate: separator V402 from S35', fingerprint: bb065d6e57aeac3d}
+  - id: S37
+    title: Make-up water of the fluosilicic acid
+    from: FW.out
+    to: M403.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water (D-007)"}
+        flow: {value: 7774.48, provenance: calculated, source: 'cheme process propagate: spec fsa (S38 H2SIF6 mass fraction 0.2)', fingerprint: 46a8b483f711ddf1}
+  - id: S38
+    title: Fluosilicic acid 20 wt%
+    from: M403.out
+    to: FSA.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.96969, H2SIF6: 0.0303095, HF: 0.0, SIF4: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M403 from S36 S37', fingerprint: e6b825630e511324}
+        flow: {value: 9718.11, provenance: calculated, source: 'cheme process propagate: mixer M403 from S36 S37', fingerprint: c3a01d0d7dea1921}
+  - id: S39
+    title: Scrubbed vapour to the condenser
+    from: V402.gas
+    to: C401.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.998075, H2SIF6: 0.0, HF: 0.00128304, SIF4: 0.000641529, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V402 from S35', fingerprint: bb065d6e57aeac3d}
+        flow: {value: 69705.3, provenance: calculated, source: 'cheme process propagate: separator V402 from S35', fingerprint: bb065d6e57aeac3d}
+  - id: S40
+    title: Evaporator condensate to the pond
+    from: C401.out
+    to: POND.c401
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: leaves the barometric condenser with the cooling water's return temperature"}
+        flow: {value: 69705.3, provenance: calculated, source: 'cheme process propagate: pass-through C401 from S39', fingerprint: d9cefad7c30ff1ff}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, GYP: 0.0, DCPD: 0.0, H3PO4: 0.0, H2SO4: 0.0, H2O: 0.998075, H2SIF6: 0.0, HF: 0.00128304, SIF4: 0.000641529, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through C401 from S39', fingerprint: d9cefad7c30ff1ff}
+  # energy streams: every duty and power from scripts/balance.py (D-008)
+  - {id: P1, title: Ball mill power, kind: energy, from: POWER.mill, to: G101.power, state: {design: {duty: {value: 2144.5, provenance: assumed, source: "scripts/balance.py: 16.5 kWh per t of rock, the middle of the BREF's 15-18 kWh/t (SRC-1, 5.2.2.2), x S1 (D-008)"}}}}
+  - {id: P2, title: "Auxiliary power (agitators, slurry and acid pumps, filter vacuum, evaporator circulation and vacuum, fans; lumped)", kind: energy, from: POWER.aux, to: P201.power, state: {design: {duty: {value: 5355.4, provenance: assumed, source: "scripts/balance.py: 180 kWh per t P2O5, EFMA's upper end with grinding (SRC-2, 4.1), less the mill's P1 (D-008)"}}}}
+  - {id: Q1, title: Flash cooler condenser, kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 25099.6, provenance: assumed, source: "scripts/balance.py: the flash vapour S10 condensed at 348.15 K (IAPWS-95) and cooled to 313.15 K (D-008)"}}}}
+  - {id: Q2, title: Evaporator heater (LP steam), kind: energy, from: LPS.e401, to: E401.steam, state: {design: {duty: {value: 46115.5, provenance: assumed, source: "scripts/balance.py: the filter acid S14 heated from 343.15 to 358.15 K and the water S31 evaporated at 358.15 K (IAPWS-95); the heat of concentration and the SiF4 release left out (D-008, L-2)"}}}}
+  - {id: Q3, title: Evaporator condenser, kind: energy, from: C401.cw, to: CW.c401, state: {design: {duty: {value: 47846.1, provenance: assumed, source: "scripts/balance.py: the scrubbed vapour S39 condensed at 358.15 K and cooled to 313.15 K (D-008)"}}}}
+  - {id: Q4, title: Product acid cooler, kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 1726.1, provenance: assumed, source: "scripts/balance.py: the merchant acid S32 cooled from 358.15 to 318.15 K (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

@@ -139,7 +139,7 @@ def test_design_duty_table_matches_the_flowsheet(streams):
 def test_the_lci_links_the_library_producers():
     """D-010: propylene, H2O2, methanol and nitrogen linked; the chlorohydrin dataset is gone."""
     links = _load("lca/mappings.yaml")["exchanges"]
-    assert links["feed:PRF"]["dataset"] == {"path": "processes/propylene-pdh-1/lca/datasets/propylene-propane-dehydrogenation.yaml",
+    assert links["feed:PRF"]["dataset"] == {"path": "processes/propylene-pdh-1/lca/dataset.yaml",
                                             "product": "product:propylene"}
     assert links["feed:HPF"]["dataset"] == {"path": "processes/hydrogen-peroxide-1/lca/dataset.yaml", "product": "product:PROD"}
     assert links["feed:MEF"]["dataset"] == {"path": "processes/methanol-1/lca/dataset.yaml", "product": "product:MEOH"}

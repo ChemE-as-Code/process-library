@@ -48,7 +48,7 @@ The ethanol feed declares its carbon as 100 % biogenic (`carbon.biogenic_fractio
 
 ## Linking
 
-The product has the registry slug `ethylene`, the same as `ethylene-1`'s, and no grade of its own. No Atlas process consumes it yet. Polyethylene would be its consumer, but it is not in the library. Every current ethylene consumer pins its supplier or sets `atlas: false`. An unpinned consumer added later would get this biogenic ethylene by default, because the build takes the first producer by process id (`bio-ethylene-1` before `ethylene-1`). So a new ethylene consumer should pin its supplier in its own `lca/mappings.yaml`.
+The product has the registry slug `ethylene`, the same as `ethylene-1`'s, and no grade of its own. No Atlas process consumes it yet. The library's polyethylene plant, `polyethylene-1` (a fossil HDPE slurry loop next to a cracker), pins `ethylene-1`; a bio-based polyethylene entry would be this product's consumer. Every current ethylene consumer pins its supplier or sets `atlas: false`. An unpinned consumer added later would get this biogenic ethylene by default, because the build takes the first producer by process id (`bio-ethylene-1` before `ethylene-1`). So a new ethylene consumer should pin its supplier in its own `lca/mappings.yaml`.
 
 The caustic soda links `chlor-alkali-1`, per kg of 50 wt% solution. Four exchanges are reported mapping gaps (`lca/mappings.yaml`):
 

@@ -1,0 +1,669 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Isotactic polypropylene homopolymer by continuous bulk polymerisation in liquid propylene in
+# two loop reactors in series (Spheripol type), 400 kt/a (DESIGN.md D-001, D-002): fresh
+# polymer-grade propylene, hydrogen for the melt flow rate and the recycled monomer polymerised
+# on a 4th/5th-generation Ziegler-Natta catalyst with TEAL and a silane donor (catalyst system a
+# consumable of the LCI, not a stream) at 343 K and about 4 MPa(a); the slurry heated in the
+# flash line and degassed in a high-pressure flash at 1.8 MPa(a), whose vapour is condensed on
+# cooling water, and a low-pressure flash, whose gas is compressed back; the recycle purged of
+# propane to the propylene producer; the powder steamed (catalyst deactivation, last
+# hydrocarbons), dried with hot nitrogen, extruded and pelletised under water. Where the values
+# come from:
+# - feed compositions, temperatures and pressures, the loops' conversions, the separators'
+#   recoveries, the steam and nitrogen ratios and the electric powers are design choices
+#   (DESIGN.md D-002 to D-009), ASSUMED, inside the ranges of the EU POL BREF (2007, section
+#   3.2.5) and of the open plant descriptions named in DESIGN.md;
+# - the fresh propylene S1 (with the steam S17 and the nitrogen S22 that follow it), the
+#   hydrogen S2 and the purge fraction of X201 are solved by `cheme process propagate --fill`
+#   from three design specifications (ADR 0070): 400 kt/a of polypropylene in the pellets over
+#   8000 h, 9.5 wt% propane and 40 ppm(wt) hydrogen in the reactor feed S4; the recycle is torn
+#   at S3 (ADR 0060);
+# - every other flow and composition is calculated by `cheme process propagate --fill` (mixers,
+#   the conversion reactors, the component separators, the purge splitter), and so are the
+#   loops' duties Q1 and Q2 (conversion-step model, core ADR 0059);
+# - the reactor feed's temperature, the compressor discharge and the duties and powers Q3 to
+#   Q8, P3 and P4 come from the independent balance scripts/balance.py (ADR 0027 of the
+#   library), which also re-solves the mass balance and prints the degree of polymerisation.
+schema: cheme/process/v1
+kind: flowsheet
+title: Polypropylene homopolymer by bulk polymerisation of propylene in loop reactors (400 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 50 t/h homopolymer pellets, 9.5 wt% propane and 40 ppm(wt) hydrogen in the reactor feed, propylene conversion 0.35 in R-101 and 0.31 in R-102 (about 50 wt% polymer leaving R-102), both loops at 343 K, flashes at 1800 and 150 kPa(a) (D-002 to D-008)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+# The recycle of unreacted propylene, propane and hydrogen, torn at S3 (D-007).
+tears:
+  - stream: S3
+    initial: {flow: 48500.0, unit: kg/h, basis: mass_fraction, composition: {PROP: 0.82, PRPN: 0.18, H2: 0.00006}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 1.0e-5, rel: 1.0e-8}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 51300, with: {S17: 0.0622, S22: 0.0195}}
+    target: {stream: S27, component: PP, quantity: annual, value: 400000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 400 kt/a of polypropylene in 8000 h, ASSUMED; the steamer's steam S17 (about 60 kg per t of polymer, D-008) and the dryer's nitrogen S22 (about 20 kg/t, D-008) follow the fresh propylene at fixed ratios"
+  - id: propane
+    vary: {node: X201, port: purge, initial: 0.03}
+    target: {stream: S4, component: PRPN, quantity: fraction, basis: mass, value: 0.095}
+    provenance: assumed
+    source: "D-007: 9.5 wt% propane in the reactor feed, ASSUMED after the feeds of the simulated reference plant of Lee et al. (2015), Table 3 (9.245 and 9.489 wt% propane); the propane comes in with the fresh propylene only and leaves by the purge to the propylene producer and the vents"
+  - id: hydrogen
+    vary: {stream: S2, initial: 2.0}
+    target: {stream: S4, component: H2, quantity: fraction, basis: mass, value: 0.00004}
+    provenance: assumed
+    source: "D-005: 40 ppm(wt) hydrogen in the reactor feed, ASSUMED after Lee et al. (2015), Table 3 (0.00004 in both reactor feeds; Table 2: 3.72e-5); a melt flow rate in the injection-moulding range, not calculated (L-1)"
+
+feeds:
+  - {id: C3F, title: "Propylene, polymer grade, from propylene-pdh-1 (fresh)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen from hydrogen-1 (chain transfer agent)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: STM, title: "LP steam to the steamer (catalyst deactivation and stripping)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NIT, title: "Nitrogen to the powder dryer", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: r102, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: x302, direction: out, kind: energy}
+      - {id: x401, direction: out, kind: energy}
+      - {id: x402, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a) (thermo 0.6.1, IAPWS), D-008"}
+    ports:
+      - {id: e201, direction: out, kind: energy}
+      - {id: x302, direction: out, kind: energy}
+products:
+  - {id: PELLETS, title: Polypropylene homopolymer pellets to the blending silos, category: product, ports: [{id: in, direction: in}]}
+  - {id: C3RET, title: "Propane-rich C3 purge back to the propylene producer's C3 splitter (battery limit)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Finishing vent (steamer gas, dryer nitrogen) to the regenerative thermal oxidiser", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Steamer condensate to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: D-008}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: r102, direction: in, kind: energy}
+      - {id: k201, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+      - {id: v301, direction: in, kind: energy}
+      - {id: x402, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Polymerisation in two loop reactors
+    class: ReactingChemicals
+    ports:
+      - {id: c3, direction: in}
+      - {id: h2, direction: in}
+      - {id: rec, direction: in}
+      - {id: slurry, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: REC
+    title: Degassing and monomer recovery
+    class: SeparatingByFlash
+    ports:
+      - {id: slurry, direction: in}
+      - {id: powder, direction: out}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: FIN
+    title: Steaming, drying, extrusion and pelletising
+    class: Pelletizing
+    ports:
+      - {id: powder, direction: in}
+      - {id: steam, direction: in}
+      - {id: n2, direction: in}
+      - {id: pellets, direction: out}
+      - {id: vent, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: power3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---- RXN
+  - id: M101
+    block: RXN
+    title: Reactor feed mixing (fresh propylene, hydrogen, recycle)
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in, delegates: c3}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: recycle, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: "First loop reactor: liquid-full, axial circulation pump, water-cooled jacket, 343 K, 4.0 MPa(a); prepolymeriser lumped in"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-101}]
+    reactions: [POLY, CT]
+    reactor: conversion
+    conversion: {POLY: 0.35, CT: 0.2529}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+      - {id: q, direction: out, kind: energy, delegates: cw1}
+  - id: R102
+    block: RXN
+    title: "Second loop reactor in series, 343 K, 3.9 MPa(a)"
+    class: ReactingChemicals
+    links: [{target: equipment, ref: R-102}]
+    reactions: [POLY, CT]
+    reactor: conversion
+    conversion: {POLY: 0.31, CT: 0.1949}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: slurry}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+      - {id: q, direction: out, kind: energy, delegates: cw2}
+  # ---- REC
+  - id: E201
+    block: REC
+    title: Steam-jacketed flash line (the liquid propylene evaporates on the way to the first cyclone)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: slurry}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: stm}
+  - id: V201
+    block: REC
+    title: "High-pressure flash (first cyclone), 343 K, 1.8 MPa(a)"
+    class: SeparatingByFlash
+    links: [{target: equipment, ref: V-201}]
+    recovery:
+      outlets: {vapour: {PROP: 0.93, PRPN: 0.93, H2: 0.99}}
+      provenance: assumed
+      source: "D-007: 93 % of the propylene and propane leave as vapour at 1.8 MPa(a) and 343 K, the rest held in the powder's pores and amorphous phase goes on to the low-pressure flash (POL BREF 3.2.5.2.1: the unreacted propylene evaporated in the first cyclone, condensed with cooling water and recycled); no polymer to the vapour"
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out}
+      - {id: powder, direction: out}
+  - id: V202
+    block: REC
+    title: "Low-pressure flash (second cyclone and bag filter), 338 K, 150 kPa(a)"
+    class: SeparatingByFlash
+    links: [{target: equipment, ref: V-202}]
+    recovery:
+      outlets: {gas: {PROP: 0.96, PRPN: 0.96, H2: 1.0}}
+      provenance: assumed
+      source: "D-007: 96 % of the remaining C3 flashes off, about 0.27 wt% propylene left in the powder (Lee et al. 2015, Table 3: 0.276 wt% propylene in the polymer from the bag filter, 0.5 kg/cm2(g), 65 C)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: powder, direction: out, delegates: powder}
+  - id: K201
+    block: REC
+    title: "Recycle gas compressor (low-pressure flash gas to 1.8 MPa(a)), two stages with intercooler"
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+      - {id: q, direction: out, kind: energy, delegates: cw1}
+  - id: M201
+    block: REC
+    title: Flash vapours combined
+    class: Mixing
+    ports:
+      - {id: hp, direction: in}
+      - {id: lp, direction: in}
+      - {id: out, direction: out}
+  - id: E202
+    block: REC
+    title: Recycle propylene condenser on cooling water
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw2}
+  - id: X201
+    block: REC
+    title: "Recycle propylene drum, purge of the propane-rich C3 to the battery limit"
+    class: SplittingMaterial
+    links: [{target: equipment, ref: V-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: recycle, direction: out}
+  - id: P201
+    block: REC
+    title: Recycle propylene pump to the loops
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: rec}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  # ---- FIN
+  - id: X301
+    block: FIN
+    title: "Steamer: the catalyst deactivated and the last hydrocarbons stripped with steam, 377 K"
+    class: SeparatingByThermalProcess
+    links: [{target: equipment, ref: X-301}]
+    recovery:
+      outlets: {overhead: {PROP: 0.985, PRPN: 0.985, H2: 1.0, H2O: 0.44}}
+      provenance: assumed
+      source: "D-008: 98.5 % of the residual C3 and all hydrogen stripped overhead; 56 % of the steam stays with the powder as water, about 34 kg per t of polymer (Lee et al. 2015, Table 3: 3.27 wt% water and 0.004 wt% propylene in the polymer from the steamer, 104 C), the rest goes overhead"
+    ports:
+      - {id: powder, direction: in, delegates: powder}
+      - {id: steam, direction: in, delegates: steam}
+      - {id: overhead, direction: out}
+      - {id: out, direction: out}
+  - id: V301
+    block: FIN
+    title: Steamer overhead condenser and knock-out drum
+    class: Separating
+    links: [{target: equipment, ref: E-301}]
+    recovery:
+      outlets: {gas: {PROP: 1.0, PRPN: 1.0, H2: 1.0}}
+      provenance: assumed
+      source: "D-008: the steam condensed on cooling water to 313 K and drained to wastewater treatment; the stripped hydrocarbons go to the vent (their solubility in the condensate and the water vapour in the gas not modelled)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: water, direction: out, delegates: ww}
+      - {id: q, direction: out, kind: energy, delegates: cw1}
+  - id: X302
+    block: FIN
+    title: "Powder dryer: hot nitrogen, 362 K, once-through purge to the vent"
+    class: Drying
+    links: [{target: equipment, ref: X-302}]
+    recovery:
+      outlets: {gas: {N2: 1.0, H2O: 0.988, PROP: 1.0, PRPN: 1.0, H2: 1.0}}
+      provenance: assumed
+      source: "D-008: the powder dried to about 0.04 wt% water (Lee et al. 2015, Table 3: 0.042 wt% water in the polymer from the dryer, 89 C), the nitrogen and the water vapour to the vent"
+    ports:
+      - {id: in, direction: in}
+      - {id: n2, direction: in, delegates: n2}
+      - {id: gas, direction: out}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: stm}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: M301
+    block: FIN
+    title: Finishing vents combined to the regenerative thermal oxidiser
+    class: Mixing
+    ports:
+      - {id: steamer, direction: in}
+      - {id: dryer, direction: in}
+      - {id: out, direction: out, delegates: vent}
+  - id: X401
+    block: FIN
+    title: "Extruder: the powder melted and homogenised with the additives (not modelled) to 503 K"
+    class: Extruding
+    links: [{target: equipment, ref: X-401}]
+    recovery:
+      outlets: {out: {PP: 1.0, HEND: 1.0, PROP: 1.0, PRPN: 1.0, H2: 1.0, H2O: 1.0}}
+      provenance: assumed
+      source: "D-009: everything that enters leaves with the melt (the extruder's vent not modelled)"
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  - id: X402
+    block: FIN
+    title: Underwater pelletiser, water loop with cooler, pellet dryer and conveying to the blending silos
+    class: Pelletizing
+    links: [{target: equipment, ref: X-402}]
+    recovery:
+      outlets: {pellets: {PP: 1.0, HEND: 1.0, PROP: 1.0, PRPN: 1.0, H2: 1.0, H2O: 1.0}}
+      provenance: assumed
+      source: "D-009: the melt leaves as dried pellets; the water loop is closed (its make-up and blowdown not modelled)"
+    ports:
+      - {id: in, direction: in}
+      - {id: pellets, direction: out, delegates: pellets}
+      - {id: power, direction: in, kind: energy, delegates: power3}
+      - {id: q, direction: out, kind: energy, delegates: cw2}
+
+streams:
+  - id: S1
+    title: Fresh propylene, polymer grade
+    from: C3F.out
+    to: M101.fresh
+    template: monomer
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from the propylene producer or storage at ambient temperature"}
+        pressure: {value: 4400.0, provenance: assumed, source: "D-003: the feed pump's discharge to the loops"}
+        composition: {basis: mole_fraction, values: {PROP: 0.995, PRPN: 0.005, H2: 0.0}, provenance: assumed, source: "D-003: polymer grade, 99.5 mol% propylene with propane (the grade of ethylene-1's propylene; propylene-pdh-1 states polymer grade without a purity)"}
+        flow: {value: 51420.1, provenance: calculated, source: 'cheme process propagate: spec rate (S27 PP t/a 400000)', fingerprint: f701b6a9eed618ab}
+  - id: S2
+    title: Hydrogen
+    from: H2F.out
+    to: M101.h2
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: from hydrogen-1's delivery after a small booster (not modelled)"}
+        pressure: {value: 4400.0, provenance: assumed, source: "D-003: boosted from hydrogen-1's 2850 kPa(a) to the loops' feed pressure"}
+        composition: {basis: mole_fraction, values: {PROP: 0.0, PRPN: 0.0, H2: 1.0}, provenance: assumed, source: "D-003: hydrogen-1's product, 99.9 mol% H2, taken as pure"}
+        flow: {value: 1.6586, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S4 H2 mass fraction 4e-05)', fingerprint: f701b6a9eed618ab}
+  - id: S3
+    title: Recycled propylene
+    from: P201.out
+    to: M101.recycle
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: E-202's condensate at 313 K, the pump's heat neglected"}
+        pressure: {value: 4400.0, provenance: assumed, source: "D-007: the recycle pump's discharge"}
+        flow: {value: 48761.5, provenance: calculated, source: 'cheme process propagate: recycle P201 from S16 (tear, broyden)', fingerprint: b9da24ee9ac303b7}
+        composition: {basis: mole_fraction, values: {PROP: 0.816591, PRPN: 0.182395, H2: 0.00101325, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P201 from S16 (tear, broyden)', fingerprint: b9da24ee9ac303b7}
+  - id: S4
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 305.6, provenance: assumed, source: "scripts/balance.py: S1, S2 and S3 mixed adiabatically as liquids (thermo's liquid heat capacities, D-006)"}
+        pressure: {value: 4400.0, provenance: assumed, source: D-005}
+        flow: {value: 100183.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 83e8905a7d65bf66}
+        composition: {basis: mole_fraction, values: {PROP: 0.908182, PRPN: 0.0909796, H2: 0.000837916, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 68040e07f5dbf64d}
+  - id: S5
+    title: Slurry from the first loop (about 32 wt% polymer)
+    from: R101.out
+    to: R102.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-005: 70 C (POL BREF 3.2.5.2.1: about 70 C; Table 3.8: 60 to 80 C)"}
+        pressure: {value: 4000.0, provenance: assumed, source: "D-005: about 4 MPa (POL BREF 3.2.5.2.1; Table 3.8: 2 to 5 MPa), above the feed's bubble pressure at 343 K"}
+        flow: {value: 100183.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 71c8eca4ce522e50}
+        composition: {basis: mole_fraction, values: {PROP: 0.590319, PRPN: 0.0909796, H2: 0.000626007, PP: 0.317864, HEND: 0.000211909}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 540cf410197460c5}
+  - id: S6
+    title: Slurry from the second loop (about 50 wt% polymer)
+    from: R102.out
+    to: E201.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: D-005}
+        pressure: {value: 3900.0, provenance: assumed, source: "D-005: the second loop's outlet"}
+        flow: {value: 100183.0, provenance: calculated, source: 'cheme process propagate: reactor R102 from S5', fingerprint: 6fcb6cda149bd23b}
+        composition: {basis: mole_fraction, values: {PROP: 0.40732, PRPN: 0.0909796, H2: 0.000503998, PP: 0.500863, HEND: 0.000333918}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S5', fingerprint: 8309f5d6acb65a7c}
+  - id: S7
+    title: Flash line outlet (powder and propylene vapour)
+    from: E201.out
+    to: V201.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-007: the flash line heated so that the mixture reaches the first cyclone at 343 K"}
+        pressure: {value: 1800.0, provenance: assumed, source: "D-007: 1.8 MPa(a), so that the propylene condenses on cooling water (its vapour pressure 1648 kPa at 313 K, thermo 0.6.1)"}
+        flow: {value: 100183.0, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S6', fingerprint: 8953400e290064e1}
+        composition: {basis: mole_fraction, values: {PROP: 0.40732, PRPN: 0.0909796, H2: 0.000503998, PP: 0.500863, HEND: 0.000333918}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S6', fingerprint: 8953400e290064e1}
+  - id: S8
+    title: High-pressure flash vapour
+    from: V201.vapour
+    to: M201.hp
+    template: monomer
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: D-007}
+        pressure: {value: 1800.0, provenance: assumed, source: D-007}
+        flow: {value: 46669.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: 9123e2548005f306}
+        composition: {basis: mole_fraction, values: {PROP: 0.816541, PRPN: 0.182384, H2: 0.00107553, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: 9123e2548005f306}
+  - id: S9
+    title: Powder from the high-pressure flash
+    from: V201.powder
+    to: V202.in
+    template: slurry
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: D-007}
+        pressure: {value: 1800.0, provenance: assumed, source: D-007}
+        flow: {value: 53514.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: 9123e2548005f306}
+        composition: {basis: mole_fraction, values: {PROP: 0.0531865, PRPN: 0.0118798, H2: 9.40149e-06, PP: 0.934301, HEND: 0.000622885}, provenance: calculated, source: 'cheme process propagate: separator V201 from S7', fingerprint: 9123e2548005f306}
+  - id: S10
+    title: Low-pressure flash gas
+    from: V202.gas
+    to: K201.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: "D-007: Lee et al. (2015), Table 3: 65 C"}
+        pressure: {value: 150.0, provenance: assumed, source: "D-007: about 0.5 kg/cm2(g) (Lee et al. 2015, Table 3)"}
+        flow: {value: 3372.05, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 6f1a732d4cdb587c}
+        composition: {basis: mole_fraction, values: {PROP: 0.817297, PRPN: 0.182552, H2: 0.000150489, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 6f1a732d4cdb587c}
+  - id: S11
+    title: Powder to the steamer
+    from: V202.powder
+    to: X301.powder
+    template: powder
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: D-007}
+        pressure: {value: 150.0, provenance: assumed, source: D-007}
+        flow: {value: 50141.9, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 6f1a732d4cdb587c}
+        composition: {basis: mole_fraction, values: {PROP: 0.00226923, PRPN: 0.000506857, H2: 0.0, PP: 0.99656, HEND: 0.000664392}, provenance: calculated, source: 'cheme process propagate: separator V202 from S9', fingerprint: 6f1a732d4cdb587c}
+  - id: S12
+    title: Compressed low-pressure gas
+    from: K201.out
+    to: M201.lp
+    template: monomer
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007: after the compressor's aftercooler on cooling water, 6 K above the gas's dew point at 1.8 MPa(a) (scripts/balance.py, Q5)"}
+        pressure: {value: 1800.0, provenance: assumed, source: D-007}
+        flow: {value: 3372.05, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S10', fingerprint: beb2f633705dd89a}
+        composition: {basis: mole_fraction, values: {PROP: 0.817297, PRPN: 0.182552, H2: 0.000150489, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S10', fingerprint: beb2f633705dd89a}
+  - id: S13
+    title: Recovered C3 vapour to the condenser
+    from: M201.out
+    to: E202.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 341.83, provenance: assumed, source: "scripts/balance.py: S8 and S12 mixed as ideal gases"}
+        pressure: {value: 1800.0, provenance: assumed, source: D-007}
+        flow: {value: 50041.1, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S12', fingerprint: fc3340d6e9be6fab}
+        composition: {basis: mole_fraction, values: {PROP: 0.816592, PRPN: 0.182395, H2: 0.00101325, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S12', fingerprint: e16c2cdbc41d217f}
+  - id: S14
+    title: Condensed recycle propylene
+    from: E202.out
+    to: X201.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and subcooled to 40 C on cooling water"}
+        pressure: {value: 1750.0, provenance: assumed, source: D-007}
+        flow: {value: 50041.1, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S13', fingerprint: ae2b9a692c281554}
+        composition: {basis: mole_fraction, values: {PROP: 0.816592, PRPN: 0.182395, H2: 0.00101325, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S13', fingerprint: ae2b9a692c281554}
+  - id: S15
+    title: Propane-rich C3 purge to the battery limit
+    from: X201.purge
+    to: C3RET.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        pressure: {value: 1750.0, provenance: assumed, source: "D-007: back to the propylene producer's C3 splitter as liquid"}
+        flow: {value: 1279.69, provenance: calculated, source: 'cheme process propagate: splitter X201 from S14', fingerprint: 8f5b434242a7199d}
+        composition: {basis: mole_fraction, values: {PROP: 0.816592, PRPN: 0.182395, H2: 0.00101325, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S14', fingerprint: 10f7efa4d0a7cf91}
+  - id: S16
+    title: Recycle propylene to the pump
+    from: X201.recycle
+    to: P201.in
+    template: monomer
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        pressure: {value: 1750.0, provenance: assumed, source: D-007}
+        flow: {value: 48761.4, provenance: calculated, source: 'cheme process propagate: splitter X201 from S14 S15', fingerprint: c88bda4f0bf16f46}
+        composition: {basis: mole_fraction, values: {PROP: 0.816592, PRPN: 0.182395, H2: 0.00101325, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S14', fingerprint: 10f7efa4d0a7cf91}
+  - id: S17
+    title: Steam to the steamer
+    from: STM.out
+    to: X301.steam
+    template: steam
+    state:
+      design:
+        temperature: {value: 421.05, provenance: assumed, source: "D-008: LP steam, saturated at 450 kPa(a)"}
+        pressure: {value: 450.0, provenance: assumed, source: D-008}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-008: steam"}
+        flow: {value: 3198.33, provenance: calculated, source: 'cheme process propagate: spec rate (0.0622 x S1)', fingerprint: f701b6a9eed618ab}
+  - id: S18
+    title: Steamed powder (about 3.3 wt% water)
+    from: X301.out
+    to: X302.in
+    template: powder
+    state:
+      design:
+        temperature: {value: 377.45, provenance: assumed, source: "D-008: 104.3 C (Lee et al. 2015, Table 3, the polymer from the steamer)"}
+        pressure: {value: 120.0, provenance: assumed, source: D-008}
+        flow: {value: 51794.6, provenance: calculated, source: 'cheme process propagate: separator X301 from S11 S17', fingerprint: 84a7e66ba93a7a63}
+        composition: {basis: mole_fraction, values: {PP: 0.922183, HEND: 0.000614806, PROP: 3.1498e-05, PRPN: 7.03543e-06, H2: 0.0, H2O: 0.0771635, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S11 S17', fingerprint: 84a7e66ba93a7a63}
+  - id: S19
+    title: Steamer overhead (steam and stripped hydrocarbons)
+    from: X301.overhead
+    to: V301.in
+    template: powder
+    state:
+      design:
+        temperature: {value: 377.45, provenance: assumed, source: D-008}
+        pressure: {value: 120.0, provenance: assumed, source: D-008}
+        flow: {value: 1545.66, provenance: calculated, source: 'cheme process propagate: separator X301 from S11 S17', fingerprint: 84a7e66ba93a7a63}
+        composition: {basis: mole_fraction, values: {PP: 0.0, HEND: 0.0, PROP: 0.0327487, PRPN: 0.00731478, H2: 0.0, H2O: 0.959936, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S11 S17', fingerprint: 84a7e66ba93a7a63}
+  - id: S20
+    title: Steamer condensate
+    from: V301.water
+    to: WW.in
+    template: powder
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-008}
+        pressure: {value: 110.0, provenance: assumed, source: D-008}
+        flow: {value: 1407.27, provenance: calculated, source: 'cheme process propagate: separator V301 from S19', fingerprint: cfe9efa9856fc508}
+        composition: {basis: mole_fraction, values: {PP: 0.0, HEND: 0.0, PROP: 0.0, PRPN: 0.0, H2: 0.0, H2O: 1.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S19', fingerprint: cfe9efa9856fc508}
+  - id: S21
+    title: Steamer gas to the vent
+    from: V301.gas
+    to: M301.steamer
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-008}
+        pressure: {value: 110.0, provenance: assumed, source: D-008}
+        flow: {value: 138.394, provenance: calculated, source: 'cheme process propagate: separator V301 from S19', fingerprint: cfe9efa9856fc508}
+        composition: {basis: mole_fraction, values: {PP: 0.0, HEND: 0.0, PROP: 0.81742, PRPN: 0.18258, H2: 0.0, H2O: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S19', fingerprint: cfe9efa9856fc508}
+  - id: S22
+    title: Nitrogen to the dryer
+    from: NIT.out
+    to: X302.n2
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-008: from the site's nitrogen network, heated in the dryer on LP steam (Q7)"}
+        pressure: {value: 200.0, provenance: assumed, source: D-008}
+        composition: {basis: mole_fraction, values: {N2: 1.0, H2O: 0.0, PROP: 0.0, PRPN: 0.0, H2: 0.0}, provenance: assumed, source: "D-008: nitrogen"}
+        flow: {value: 1002.69, provenance: calculated, source: 'cheme process propagate: spec rate (0.0195 x S1)', fingerprint: f701b6a9eed618ab}
+  - id: S23
+    title: Dry powder to the extruder
+    from: X302.out
+    to: X401.in
+    template: powder
+    state:
+      design:
+        temperature: {value: 362.15, provenance: assumed, source: "D-008: 89 C (Lee et al. 2015, Table 3, the polymer from the dryer)"}
+        pressure: {value: 110.0, provenance: assumed, source: D-008}
+        flow: {value: 50022.9, provenance: calculated, source: 'cheme process propagate: separator X302 from S18 S22', fingerprint: 7429e240af976a2b}
+        composition: {basis: mole_fraction, values: {PP: 0.998332, HEND: 0.000665573, PROP: 0.0, PRPN: 0.0, H2: 0.0, H2O: 0.00100242, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X302 from S18 S22', fingerprint: 7429e240af976a2b}
+  - id: S24
+    title: Dryer gas to the vent
+    from: X302.gas
+    to: M301.dryer
+    template: gas
+    state:
+      design:
+        temperature: {value: 362.15, provenance: assumed, source: D-008}
+        pressure: {value: 110.0, provenance: assumed, source: D-008}
+        flow: {value: 2774.37, provenance: calculated, source: 'cheme process propagate: separator X302 from S18 S22', fingerprint: 7429e240af976a2b}
+        composition: {basis: mole_fraction, values: {PP: 0.0, HEND: 0.0, PROP: 0.000302703, PRPN: 6.76122e-05, H2: 0.0, H2O: 0.732661, N2: 0.266969}, provenance: calculated, source: 'cheme process propagate: separator X302 from S18 S22', fingerprint: 7429e240af976a2b}
+  - id: S25
+    title: Finishing vent to the regenerative thermal oxidiser
+    from: M301.out
+    to: VENT.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 359.65, provenance: assumed, source: "scripts/balance.py: S21 and S24 mixed as ideal gases"}
+        pressure: {value: 105.0, provenance: assumed, source: D-008}
+        flow: {value: 2912.76, provenance: calculated, source: 'cheme process propagate: mixer M301 from S21 S24', fingerprint: c7aacdf1db2d26d3}
+        composition: {basis: mole_fraction, values: {N2: 0.260631, H2O: 0.715267, PROP: 0.0197012, PRPN: 0.00440048, H2: 0.0, PP: 0.0, HEND: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S21 S24', fingerprint: 7ed0d4063bc5501e}
+  - id: S26
+    title: Polymer melt to the die plate
+    from: X401.out
+    to: X402.in
+    template: powder
+    state:
+      design:
+        temperature: {value: 503.15, provenance: assumed, source: "D-009: 230 C at the die, ASSUMED for a polypropylene melt"}
+        pressure: {value: 15000.0, provenance: assumed, source: "D-009: the melt pump's discharge to the die plate"}
+        flow: {value: 50022.9, provenance: calculated, source: 'cheme process propagate: separator X401 from S23', fingerprint: beb2be8eb2bbd09f}
+        composition: {basis: mole_fraction, values: {PP: 0.998332, HEND: 0.000665573, PROP: 0.0, PRPN: 0.0, H2: 0.0, H2O: 0.00100242, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X401 from S23', fingerprint: beb2be8eb2bbd09f}
+  - id: S27
+    title: Polypropylene pellets
+    from: X402.pellets
+    to: PELLETS.in
+    template: powder
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-009: dried pellets at 50 C to the blending silos"}
+        pressure: {value: 101.325, provenance: assumed, source: D-009}
+        flow: {value: 50022.9, provenance: calculated, source: 'cheme process propagate: separator X402 from S26', fingerprint: ac3efcf1ac5f79d6}
+        composition: {basis: mole_fraction, values: {PP: 0.998332, HEND: 0.000665573, PROP: 0.0, PRPN: 0.0, H2: 0.0, H2O: 0.00100242, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X402 from S26', fingerprint: ac3efcf1ac5f79d6}
+  # ---- energy
+  - {id: Q1, title: "R-101's jacket to cooling water: the heat of polymerisation less the feed's warming", kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 15293.8, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: 32956c534bcb6b17}}}}
+  - {id: Q2, title: "R-102's jacket to cooling water: the heat of polymerisation", kind: energy, from: R102.q, to: CW.r102, state: {design: {duty: {value: 10970.0, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S5 S6', fingerprint: 2d96a45937b1fa4c}}}}
+  - {id: Q3, title: LP steam to the flash-line jacket E-201, kind: energy, from: LPS.e201, to: E201.q, state: {design: {duty: {value: 3258.9, provenance: assumed, source: "scripts/balance.py: the C3 of S8 evaporated at the bubble point of S7 at 1.8 MPa(a) (318.5 K, Raoult) and heated as ideal gas to 343.15 K, from liquid at 343.15 K (D-007)"}}}}
+  - {id: Q4, title: Recycle propylene condenser E-202 to cooling water, kind: energy, from: E202.q, to: CW.e202, state: {design: {duty: {value: 4811.8, provenance: assumed, source: "scripts/balance.py: S13 cooled as ideal gas to its dew point at 1.8 MPa(a) (318.7 K), condensed there and subcooled to 313.15 K (D-007)"}}}}
+  - {id: Q5, title: K-201 intercooler and aftercooler to cooling water, kind: energy, from: K201.q, to: CW.k201, state: {design: {duty: {value: 254.0, provenance: assumed, source: "scripts/balance.py: the first stage's discharge (407 K) cooled to 313.15 K, the second's (381 K) to 323.15 K, as ideal gas (D-007)"}}}}
+  - {id: Q6, title: Steamer overhead condenser E-301 to cooling water, kind: energy, from: V301.q, to: CW.v301, state: {design: {duty: {value: 987.3, provenance: assumed, source: "scripts/balance.py: the overhead steam condensed at 377.45 K and cooled to 313.15 K, the stripped C3 cooled as gas (D-008)"}}}}
+  - {id: Q7, title: LP steam to the dryer's nitrogen heater, kind: energy, from: LPS.x302, to: X302.q, state: {design: {duty: {value: 633.0, provenance: assumed, source: "scripts/balance.py: the dryer's heat balance, the water evaporated and the purge nitrogen heated to 362 K less the powder cooled from 377 to 362 K, supplied to the circulating nitrogen (D-008)"}}}}
+  - {id: Q8, title: Pelletiser water-loop cooler to cooling water, kind: energy, from: X402.q, to: CW.x402, state: {design: {duty: {value: 7601.4, provenance: assumed, source: "scripts/balance.py: the melt cooled from 503.15 K and crystallised (crystallinity 0.5, D-006) to pellets at 323.15 K, plus 90 % of the cutter's and the water pump's power in P7, 315 kW (D-009)"}}}}
+  - {id: P1, title: R-101 axial circulation pump, kind: energy, from: POWER.r101, to: R101.power, state: {design: {duty: {value: 530.9, provenance: assumed, source: "scripts/balance.py: 1.99 m3/s of slurry (6 m/s in a 0.65 m bore, D-005; Manuyko et al. 2022: 5 to 7 m/s) raised by 200 kPa at 75 % (ASSUMED)"}}}}
+  - {id: P2, title: R-102 axial circulation pump, kind: energy, from: POWER.r102, to: R102.power, state: {design: {duty: {value: 530.9, provenance: assumed, source: "scripts/balance.py: as P1"}}}}
+  - {id: P3, title: Recycle gas compressor K-201, kind: energy, from: POWER.k201, to: K201.power, state: {design: {duty: {value: 213.2, provenance: assumed, source: "scripts/balance.py: S10 from 150 to 1800 kPa(a) in two ideal-gas stages with an intercooler to 313.15 K, 75 % isentropic efficiency each (ASSUMED, D-007)"}}}}
+  - {id: P4, title: Recycle and fresh propylene pumps, kind: energy, from: POWER.p201, to: P201.power, state: {design: {duty: {value: 228.8, provenance: assumed, source: "scripts/balance.py: S16 from 1750 to 4400 kPa(a) and the fresh propylene S1 from 1800 kPa(a) storage to 4400 kPa(a), saturated liquid densities (thermo), 65 % with the motor (ASSUMED, D-007)"}}}}
+  - {id: P5, title: "Dryer nitrogen blower, powder conveying, steamer and catalyst feed drives", kind: energy, from: POWER.x302, to: X302.power, state: {design: {duty: {value: 600.0, provenance: assumed, source: "ASSUMED (D-009): the dryer's nitrogen circulation blower (250 kW), the powder's conveying from the flashes through the steamer and dryer to the extruder feed hopper (250 kW), the steamer's agitator, the catalyst, TEAL and donor dosing and the prepolymeriser's drives (100 kW)"}}}}
+  - {id: P6, title: Extruder main drive and melt pump, kind: energy, from: POWER.x401, to: X401.power, state: {design: {duty: {value: 8000.0, provenance: assumed, source: "ASSUMED (D-009): 160 kWh per t of polymer for the twin-screw extruder and its melt pump; melting the powder takes 123 kWh/t (scripts/balance.py's check, 77 % of the drive), the rest leaves through the barrel cooling, the gearbox and the motor"}}}}
+  - {id: P7, title: "Pelletiser, water-loop pump, pellet dryer, pneumatic conveying and blending silos", kind: energy, from: POWER.x402, to: X402.power, state: {design: {duty: {value: 1350.0, provenance: assumed, source: "ASSUMED (D-009): the underwater cutter (150 kW), the water-loop pump (200 kW), the centrifugal pellet dryer (100 kW), pneumatic conveying of 50 t/h of pellets to the blending silos (700 kW) and the silos' blending blowers (200 kW)"}}}}
+layout: {bfd: {}, pfd: {}}
