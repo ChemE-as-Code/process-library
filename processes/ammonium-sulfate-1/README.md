@@ -45,7 +45,7 @@ Most ammonium sulfate is a by-product. The GEA brochure (2010, PDF p. 3) puts ca
 The product has the registry slug `ammonium-sulfate`. `lca/mappings.yaml` links two feeds to Atlas producers:
 
 - `feed:ammonia` links to `ammonia-1`.
-- `feed:sulfuric-acid` links to `sulfuric-acid-1`. Both count kg of 98.5 wt% acid; the dataset writes it as (H2SO4)12(H2O), 98.49 wt%, as `phosphoric-acid-1` does.
+- `feed:sulfuric-acid` links to `sulfuric-acid-1`. Both count kg of 98.5 wt% acid; the dataset writes it as (H2SO4)12(H2O), 98.49 wt%, as `phosphoric-acid-1`'s former Tier 1 dataset did.
 
 Water, electricity and cooling water resolve by their registry slugs. The dust emission has no biosphere entry yet and stays a reported gap.
 
