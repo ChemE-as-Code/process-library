@@ -56,7 +56,7 @@ in active development.
 
 ## Features
 
-- **One folder per process**: 154 engineering projects (`plant.yaml`), among them the six library
+- **One folder per process**: 156 engineering projects (`plant.yaml`), among them the six library
   utilities (steam, cooling water, chilled water, instrument air, wastewater treatment, flaring);
   REFERENCE.md lists them.
   The [A2/O wastewater example](processes/wwtp-a2o/) runs a dynamic treatment flowsheet with QSDsan.
