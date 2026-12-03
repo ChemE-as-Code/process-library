@@ -1,0 +1,145 @@
+# Goal and scope of the cement-clinker-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the kiln line
+# with its amount per t of clinker from the design case of process/flowsheet.yaml. This study links
+# no background, so every feed and utility carries `missing:` with the activity it should connect
+# to, never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the ammonia water to ammonium-hydroxide-1 and the limestone to the shared
+# limestone entry; the shared lci/mappings.yaml links electricity.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of grey Portland cement clinker from a dry rotary
+  kiln with a five-stage cyclone preheater, an in-line calciner and a grate cooler, coal-fired, with
+  SNCR (the CEMCAP D3.2 reference kiln) at the concept stage: which raw materials, fuel, utilities
+  and emissions the kiln line exchanges per t of clinker, with the calcination CO2 and the
+  combustion CO2 kept apart, as the foreground for a cradle-to-gate study and for a carbon capture
+  variant.
+functional_unit: {product: CLK, amount: 1, unit: t, source: "1 t of grey Portland cement clinker at the cooler outlet to the clinker silo, stream S31 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Dry process kiln line, 3000 t/d of clinker (CEMCAP D3.2 reference kiln): raw mill (vertical roller mill) drying the raw materials (6 wt% moisture) with the preheater gas, bag filter; five-stage cyclone preheater, in-line calciner with tertiary air (95 % calcination, 62 % of the coal), rotary kiln, grate cooler; bituminous coal (LHV 27.15 MJ/kg) as the only fuel; SNCR with 25 wt% ammonia water; all dust returned to the kiln feed"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials and fuel
+  - key: feed:LST
+    missing: "linked in the Atlas LCI to the shared limestone entry (crushed, washed), kg for kg as quarried with its 6 wt% moisture (lca/mappings.yaml), D-010; connect to: limestone, crushed, at the quarry"
+    source: "flowsheet stream S1, about 1.42 t/t as quarried (D-003)"
+  - key: feed:CLY
+    missing: "no shared or Atlas entry for clay or shale; connect to: clay (or shale), quarried and crushed, per kg"
+    source: "flowsheet stream S2 (D-003)"
+  - key: feed:SND
+    missing: "no shared or Atlas entry for sand; connect to: sand (silica), quarried, per kg"
+    source: "flowsheet stream S3 (D-003)"
+  - key: feed:IRO
+    missing: "no shared or Atlas entry for iron ore; connect to: iron ore (or another Fe corrective, e.g. mill scale or pyrite cinder), per kg"
+    source: "flowsheet stream S4 (D-003)"
+  - key: feed:COAL
+    missing: "no shared or Atlas entry for hard coal; connect to: hard coal, at the cement plant, per kg (27.15 MJ/kg LHV), with its mining and transport"
+    source: "flowsheet stream S14, the coal that closes the kiln system's energy balance (scripts/balance.py, D-008)"
+  - key: feed:NH3W
+    missing: "linked in the Atlas LCI to processes/ammonium-hydroxide-1 (25.0 wt% NH3), kg for kg (lca/mappings.yaml), D-010"
+    source: "flowsheet stream S34, the SNCR's ammonia water (D-007)"
+  - {key: feed:PAIR, free: true, source: "primary air, stream S17: taken from nature without burden"}
+  - {key: feed:CAIR, free: true, source: "cooling air, stream S20: taken from nature without burden"}
+  - {key: feed:FAP, free: true, source: "false air into the preheater, stream S11: taken from nature without burden"}
+  - {key: feed:FAM, free: true, source: "false air into the raw mill, stream S5: taken from nature without burden"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) EU site"
+    source: "flowsheet energy streams P1 to P5, 70 kWh/t of clinker (CSI/ECRA 2017 Annex II), D-009"
+  # --- emissions to air
+  - {key: product:STK, emission: true, source: "kiln and raw mill gas to the main stack after the bag filter, stream S7 (D-006)"}
+  - {key: product:CEX, emission: true, source: "cooler exhaust air after its dust filter, stream S23 (D-006)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "process CO2 of the calcination of CaCO3 and MgCO3 (geogenic carbon, reported as fossil as IPCC 2006 Vol. 3 does), stream S7 (D-004, D-010)"
+  - key: emission:CO2F
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the coal's combustion and of the raw meal's organic carbon, stream S7 (D-006, D-010)"
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "CO from the raw meal's organic carbon in the preheater, stream S7 (D-006, D-007)"}
+  - {key: emission:NOX, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "the main flame's NOx after the SNCR, as NO2, stream S7 (D-007)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "ammonia slip of the SNCR, stream S7 (D-007)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate kiln-stack (D-010)"}
+  - {key: emission:HCl, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate kiln-stack (D-010); not in core's elementary-flow crosswalk yet"}
+  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate kiln-stack (D-010); not in core's elementary-flow crosswalk yet"}
+  - {key: emission:NMVOC, missing: "NMVOC has no CAS number: link to the elementary flow 'NMVOC, non-methane volatile organic compounds, unspecified origin, to air, non-urban high stack'", source: "estimate kiln-stack, the organics as total carbon (D-010)"}
+  - {key: emission:PM2.5, missing: "particulate matter has no CAS number: link to 'particulate matter, < 2.5 um, to air, non-urban high stack'", source: "estimates kiln-stack and cooler-stack (D-010)"}
+  - {key: emission:PM2.5-10, missing: "particulate matter has no CAS number: link to 'particulate matter, > 2.5 um and < 10 um, to air, non-urban high stack'", source: "estimates kiln-stack and cooler-stack (D-010)"}
+  - {key: emission:PM10-plus, missing: "particulate matter has no CAS number: link to 'particulate matter, > 10 um, to air, non-urban high stack'", source: "estimates kiln-stack and cooler-stack (D-010)"}
+  - {key: emission:Hg, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate kiln-stack (D-010); not in core's elementary-flow crosswalk yet"}
+  - {key: emission:H2O, free: true, source: "water vapour of both stacks (raw material moisture, combustion water)"}
+  - {key: emission:O2, free: true, source: "excess oxygen of both stacks"}
+  - {key: emission:N2, free: true, source: "nitrogen and argon of the air"}
+  # template components, zero in both stacks: the bag filter and the cooler's filter collect every
+  # solid in the model (their residual dust is estimated below), the coal burns out completely
+  - {key: emission:CACO3, free: true, source: "zero in S7 and S23 (template completeness): a zero-amount exchange, no emission; the stack dust is estimated as PM (kiln-stack)"}
+  - {key: emission:MGCO3, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:SIO2, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:AL2O3, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:FE2O3, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:MIN, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:CAO, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:MGO, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:C3S, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:C2S, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:C3A, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:C4AF, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:CASO4, free: true, source: "zero in S7 and S23 (template completeness)"}
+  - {key: emission:C, free: true, source: "zero in S7 and S23: the coal and the organic carbon burn out in the model (template completeness)"}
+  - {key: emission:S, free: true, source: "zero in S7 and S23: the coal's sulfur is bound in the clinker (D-006; template completeness)"}
+  - {key: emission:H2, free: true, source: "zero in S7 and S23: the coal's hydrogen burns out (template completeness)"}
+emission_estimates:
+  - id: kiln-stack
+    title: Kiln and raw mill stack (after the bag filter), pollutants the flowsheet does not carry
+    method: combustion
+    stream: S7
+    activity: {value: 253750, unit: Nm3, source: "scripts/balance.py: the stack gas S7, 211,174 Nm3/h dry at 7.8 % O2, referred to 10 % O2 (D-010)"}
+    source: "D-010: the reference kiln's stack concentrations at 10 % O2, dry (CEMCAP D3.2 section 3.8.3 and Table 3.12, the plant's own assumptions after VDI 2094), times the stack gas at 10 % O2; the mercury and the dust's size split from the CLM BREF"
+    cas: {SO2: "7446-09-5", HCl: "7647-01-0", HF: "7664-39-3", Hg: "7439-97-6"}
+    factors:
+      SO2: {value: 200, unit: mg/Nm3, source: "CEMCAP D3.2 Table 3.12: SO2 and SO3 as SO2, 200 mg/Nm3 at 10 % O2 (from the raw meal's sulfides, its Table 3.2 note 1)"}
+      HCl: {value: 5, unit: mg/Nm3, source: "CEMCAP D3.2 Table 3.12: gaseous inorganic chlorine compounds as HCl, 5 mg/Nm3"}
+      HF: {value: 0.5, unit: mg/Nm3, source: "CEMCAP D3.2 Table 3.12: gaseous inorganic fluorine compounds as HF, 0.5 mg/Nm3"}
+      NMVOC: {value: 50, unit: mg/Nm3, source: "CEMCAP D3.2 Table 3.12: organics as total carbon, 50 mg/Nm3, counted as NMVOC by the carbon's mass (ASSUMED)"}
+      PM2.5: {value: 5, unit: mg/Nm3, source: "CEMCAP D3.2 section 3.8.3: dust 10 mg/Nm3 at the stack; 50 % below 2.5 um (CLM BREF section 1.3.4.1.2, behind ESPs, applied to the bag filter, ASSUMED)"}
+      PM2.5-10: {value: 4, unit: mg/Nm3, source: "CEMCAP D3.2: dust 10 mg/Nm3; 90 % below 10 um less 50 % below 2.5 um (CLM BREF section 1.3.4.1.2), ASSUMED for the bag filter"}
+      PM10-plus: {value: 1, unit: mg/Nm3, source: "CEMCAP D3.2: dust 10 mg/Nm3; 10 % above 10 um (CLM BREF section 1.3.4.1.2), ASSUMED for the bag filter"}
+      Hg: {value: 0.02, unit: mg/Nm3, source: "CLM BREF (SRC-1) Table 1.23 note 7: average of 306 spot measurements, 0.02 mg/Nm3"}
+  - id: cooler-stack
+    title: Cooler exhaust air dust
+    method: combustion
+    stream: S23
+    activity: {value: 113044, unit: Nm3, source: "the cooler exhaust air S23, 145,497 kg/h of dry air, 0.90 Nm3/kg of clinker (D-006)"}
+    source: "D-010: the dust BAT-AEL for the cooling processes, its upper end (CLM BREF BAT 17, <10 to 20 mg/Nm3), ASSUMED; the size split as for the kiln stack"
+    factors:
+      PM2.5: {value: 10, unit: mg/Nm3, source: "CLM BREF BAT 17 upper end 20 mg/Nm3 x 50 % below 2.5 um (section 1.3.4.1.2), ASSUMED"}
+      PM2.5-10: {value: 8, unit: mg/Nm3, source: "20 mg/Nm3 x 40 % (CLM BREF section 1.3.4.1.2), ASSUMED"}
+      PM10-plus: {value: 2, unit: mg/Nm3, source: "20 mg/Nm3 x 10 % (CLM BREF section 1.3.4.1.2), ASSUMED"}
+emission_exclusions:
+  - {id: dioxins-and-metals, method: combustion, reason: "PCDD/F (CEMCAP D3.2 Table 3.12: 0.05 ng I-TEQ/Nm3) and the metals other than mercury (CLM BREF Table 1.23) are not estimated: no factor in a unit of this file for the dioxins' toxic equivalents (D-010)."}
+  - {id: diffuse-dust, method: non-routine, reason: "Diffuse dust from quarry trucks, stockpiles, conveyors and the clinker store (CLM BREF 1.3.4.1.3) is not estimated at the concept stage (D-010)."}
+cutoff:
+  - {id: refractories, title: "Refractory lining of the kiln, calciner, preheater and cooler", unit: kg, per_year: 0, reason: "replaced periodically; no sourced consumption per t at hand (TODO a sourced figure)", source: "D-010"}
+  - {id: grinding-media, title: "Wear parts of the raw mill and the coal mill", unit: kg, per_year: 0, reason: "not quantified (TODO)", source: "D-010"}
+  - {id: conditioning-water, title: "Water sprayed in the conditioning tower in direct operation", unit: kg, per_year: 0, reason: "direct operation (raw mill stopped, about 10 % of the time, CEMCAP D3.2 section 3.8.1) is not modelled (D-006)", source: "D-006"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 30 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2394", cpc: "37410"}   # ISIC Rev.4 2394 cement, lime and plaster; CPC 2.1 37410 cement clinker
+  technology_level: current
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU inland site (CEMCAP's ambient 15 C), not chosen; one design case"}
+  system_model: cutoff
