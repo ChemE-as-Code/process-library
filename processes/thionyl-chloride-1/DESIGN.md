@@ -48,7 +48,9 @@ with oxygen: possible integration, but it adds an O2 supply and an SO2 absorptio
 step without changing the chemistry; left as an option.
 Links to other library processes: chlorine and caustic soda from chlor-alkali-1. No library
 process makes elemental sulfur (a Claus unit would) or pure liquid SO2 (sulfuric-acid-1 has
-only dilute burner gas). LP steam, cooling water, brine and wastewater treatment could later
+only dilute burner gas). (Update 2026-12-03, #623: sulfur-recovery-1 is now a Claus unit with a
+flowsheet, and the Atlas LCI links this plant's feed:SULFUR to it; pure liquid SO2 still has no
+library producer.) LP steam, cooling water, brine and wastewater treatment could later
 connect to utility-steam-ng-boiler, utility-cooling-tower, utility-chiller and utility-wwtp.
 
 ## D-002 Capacity, product and operating hours (2026-10-28)

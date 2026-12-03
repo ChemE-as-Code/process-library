@@ -1,0 +1,77 @@
+# Components and templates of npk-fertilizers-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the formula with the IUPAC 2021 abridged standard
+# atomic weights (H 1.008, C 12.011, N 14.007, O 15.999, F 18.998, Na 22.990, Mg 24.305, Si 28.085,
+# P 30.974, Cl 35.45, K 39.098, Ca 40.078).
+#
+# The rock is a defined mixture of minerals (DESIGN.md D-003), the same five-mineral model of the
+# Khouribga analysis (LVIC-AAF BREF Table 5.2) that phosphoric-acid-1's flowsheet uses:
+# fluorapatite for all its P2O5, fluorite for the rest of its fluorine, calcite for its CO2, quartz
+# for its SiO2 and one inert lump (GANG) for the other gangue (Al, Fe, Mg, Na, K oxides, SO3,
+# organics), written as SiO2 so that the element balances close. In nitric acid the minor oxides
+# dissolve and stay in the nitrophosphoric acid and the product (EFMA BAT booklet No. 7, 2.2.3: only
+# "mostly quartz sand" is suspended), so GANG is a dissolved lump here, not a solid (unlike
+# phosphoric-acid-1, where it leaves with the gypsum).
+#
+# The liquors are neutral species in water (HNO3, H3PO4, HF, Ca(NO3)2, NH4NO3, NH4H2PO4), an
+# inventory basis and not a speciation (DESIGN.md L-2). The solids are separate components with
+# phase: solid (core ADR 0025): the rock minerals, calcium nitrate tetrahydrate (CNTH), the
+# precipitated calcium carbonate (lime, the same component as the rock's calcite), calcium fluoride
+# and dicalcium phosphate, the potash and the dolomite filler. Monoammonium phosphate and ammonium
+# nitrate stay non-solid: in the NPK they are crystallised in the granules, but no step separates
+# them as solids, and the dust taken by the air is a share of every product component (D-009).
+#
+# No energy data are given here: core computes no conversion-step duty in this flowsheet (no
+# energy_port on the reactors); the duties come from scripts/balance.py on its own formation
+# enthalpies and heat capacities (DESIGN.md D-008), and the CNTH crystalliser's from core's
+# crystallizer energy balance (process/flowsheet.yaml, K201).
+schema: cheme/process/v1
+kind: materials
+components:
+  # --- the rock's minerals (solids)
+  - {id: FAP, name: "Fluorapatite (the rock's phosphate mineral)", formula: Ca5P3O12F, cas: 1306-05-4, molar_mass: 504.298, phase: solid}
+  - {id: CAF2, name: "Calcium fluoride (the rock's excess fluorine; fluoride precipitated in the neutralisations)", formula: CaF2, cas: 7789-75-5, molar_mass: 78.074, phase: solid}
+  - {id: CACO3, name: "Calcium carbonate (the rock's calcite; the lime precipitated in the CNTH conversion)", formula: CaCO3, cas: 471-34-1, molar_mass: 100.086, phase: solid}
+  - {id: SIO2, name: "Quartz (the rock's SiO2, removed as sand)", formula: SiO2, cas: 14808-60-7, molar_mass: 60.083, phase: solid}
+  - {id: GANG, name: "Other constituents of the rock (Al, Fe, Mg, Na, K oxides, SO3, organics), dissolved, inert, written as SiO2", formula: SiO2, molar_mass: 60.083}
+  # --- acids, water and dissolved salts
+  - {id: HNO3, name: Nitric acid, formula: HNO3, cas: 7697-37-2, molar_mass: 63.012}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015}
+  - {id: H3PO4, name: Phosphoric acid (dissolved), formula: H3PO4, cas: 7664-38-2, molar_mass: 97.994}
+  - {id: HF, name: Hydrogen fluoride, formula: HF, cas: 7664-39-3, molar_mass: 20.006}
+  - {id: CN, name: "Calcium nitrate (dissolved)", formula: CaN2O6, cas: 10124-37-5, molar_mass: 164.086}
+  - {id: CNTH, name: "Calcium nitrate tetrahydrate (crystals)", formula: CaN2O10H8, cas: 13477-34-4, molar_mass: 236.146, phase: solid}
+  - {id: AN, name: Ammonium nitrate, formula: N2H4O3, cas: 6484-52-2, molar_mass: 80.043}
+  - {id: MAP, name: Monoammonium phosphate, formula: NH6PO4, cas: 7722-76-1, molar_mass: 115.025}
+  - {id: DCP, name: "Dicalcium phosphate (CaHPO4, precipitated)", formula: CaHPO4, cas: 7757-93-9, molar_mass: 136.056, phase: solid}
+  # --- potash and filler (solids)
+  - {id: KCL, name: Potassium chloride, formula: KCl, cas: 7447-40-7, molar_mass: 74.548, phase: solid}
+  - {id: NACL, name: Sodium chloride (in the potash), formula: NaCl, cas: 7647-14-5, molar_mass: 58.44, phase: solid}
+  - {id: DOL, name: "Dolomite filler, CaMg(CO3)2 (ASSUMED filler)", formula: CaMgC2O6, cas: 16389-88-1, molar_mass: 184.399, phase: solid}
+  # --- gases
+  - {id: NH3, name: Ammonia, formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+  - {id: NO2, name: "Nitrogen dioxide (the NOx, counted as NO2)", formula: NO2, cas: 10102-44-0, molar_mass: 46.005}
+  - {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: N2, name: Nitrogen, formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  - {id: CH4, name: "Methane (natural gas, ASSUMED pure)", formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.66}
+templates:
+  - {id: rock, title: "Phosphate rock (model of the Khouribga analysis)", components: [FAP, CAF2, CACO3, SIO2, GANG]}
+  - {id: acid, title: Nitric acid 60 wt%, components: [HNO3, H2O]}
+  - {id: water, title: Process water, components: [H2O]}
+  - {id: ammonia, title: Ammonia, components: [NH3]}
+  - {id: co2, title: Carbon dioxide, components: [CO2]}
+  - {id: potash, title: "Potassium chloride (potassium-chloride-1's product)", components: [KCL, NACL, H2O]}
+  - {id: filler, title: Dolomite filler, components: [DOL]}
+  - {id: gas, title: Natural gas, components: [CH4]}
+  - {id: air, title: Air, components: [N2, O2]}
+  # propagate writes every component that meets a stream through the loops (as zero where it is
+  # absent), so the process streams share one template
+  - id: process
+    title: "Process streams: slurries, liquors, cakes, vapours, off-gases, product"
+    components: [FAP, CAF2, CACO3, SIO2, GANG, HNO3, H2O, H3PO4, HF, CN, CNTH, AN, MAP, DCP, KCL, NACL, DOL, NH3, CO2, NO2, O2, N2, CH4]
+# No property package covers these streams (core's packages are gas mixtures; the liquors are
+# concentrated electrolytes with solids, L-2): the separators are component splits, specified
+# filters and an imposed-yield crystalliser; the duties come from scripts/balance.py (D-008).
+property_method:
+  adapter: thermo
+  status: placeholder
