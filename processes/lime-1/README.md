@@ -82,10 +82,11 @@ channel are the process hazards (DESIGN.md D-013). No HAZOP at concept.
 
 ## Linking
 
-Eight library processes buy quicklime from lime-1, all kg for kg on `product:quicklime`, now from
+Eight library processes buy quicklime from lime-1, all on `product:quicklime`, now from
 `lca/dataset.yaml`: alumina-1, bioethanol-1, hydrogen-fluoride-1, iron-steel-1, kraft-pulp-1,
 lactic-acid-1, titanium-dioxide-1 and waste-incineration-1. The product is now commercial quicklime
-(93.6 wt% CaO), no longer pure CaO, so the six consumers that count pure CaO understate their lime
-by about 7 %, stated in their lca/lca.yaml (a factor on the link awaits process-library#631); iron-steel-1, which counts commercial burnt lime, now matches (DESIGN.md D-014).
+(93.6 wt% CaO), no longer pure CaO, so the six consumers that count pure CaO link it at its CaO
+content (`content` on the mapping, ADR 0043: 1.068 kg of quicklime per kg of CaO in the Atlas
+build, process-library#631); iron-steel-1, which counts commercial burnt lime, matches kg for kg (DESIGN.md D-014).
 Limestone links the shared limestone entry, natural gas the shared natural-gas entry by mass.
 The stack dust keys and the refractory are gaps.

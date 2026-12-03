@@ -181,6 +181,8 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
             "location": entry["location"],
             **({"kind": entry["atlas link"]} if entry.get("atlas link") else {}),
             **({"check": entry["atlas check"]} if entry.get("atlas check") else {}),
+            # ADR 0043: the exchange counts a component of this product; the amount is per kg of the product
+            **({"content": entry["atlas content"]} if entry.get("atlas content") else {}),
         }
     else:
         out["link"] = {

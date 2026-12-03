@@ -68,7 +68,12 @@ Modelling rules (``docs/system-model.md``; also written into every activity's ``
   product, as core's dataset already spreads them over the plant's life;
 - free inputs (ambient air) and free pass-through emissions are not exported (see mappings);
 - a technosphere amount is the quantity of the linked activity's reference product, as in
-  core's study; the installer flips the sign for a treatment activity (production -1);
+  core's study; the installer flips the sign for a treatment activity (production -1). An
+  exchange override that links an Atlas product (``dataset:``) with a ``content: {component,
+  fraction}`` counts that component of the product, a mixture (ADR 0043): the fraction is checked
+  against the product's stated composition (``CONTENT_TOLERANCE``), the exchange's own stated
+  composition must be the component alone, and the exported amount is 1/fraction kg of the
+  product per kg counted (``atlas content`` says so);
 - an estimate proxy (``proxies:`` with a ``basis``, ADR 0039) stands for a substance no library
   process makes by background entries and library products (``dataset: {path, product}``, linked
   inside the Atlas with their check); its mass on a mass or stoichiometric basis must be 1 kg per
@@ -287,6 +292,7 @@ EXCHANGE_COLUMNS = (
     "atlas code",
     "atlas link",
     "atlas check",
+    "atlas content",
     "atlas plant activity",
     "atlas plant reference product",
     "atlas plant location",
@@ -304,6 +310,9 @@ ESTIMATE_TECHNOLOGY_SCORE = 4
 #: ADR 0039: how far the inputs of a proxy on a mass or stoichiometric basis may sum from 1 kg
 #: per kg on that basis (rounding of stated amounts).
 PROXY_MASS_TOLERANCE = 1e-3
+#: ADR 0039, ADR 0043: how far a ``content`` fraction may differ from the one the linked product's
+#: composition states (rounding of the stated fraction).
+CONTENT_TOLERANCE = 1e-4
 #: core's ``lca.allocation.TAKEN``: an input taken from nature, counted by its components.
 TAKEN = "taken from nature"
 CAVEATS = (
@@ -1119,6 +1128,14 @@ class Linker:
         where = f"{dataset.path} {exchange['key']}"
         unit = BW_UNITS[exchange["unit"]]
         link = exchange.get("link") or {}
+        override = self.mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or self.mappings["exchanges"].get(exchange["key"]) or {}
+        if override.get("content") and (exchange.get("free") or exchange["type"] != "input"):
+            # ADR 0043: checked before any skip or biosphere link, which would otherwise ignore the content silently
+            what = f"a free {exchange['type']}" if exchange.get("free") else ("an " if exchange["type"][0] in "aeiou" else "a ") + exchange["type"]
+            raise BuildError(
+                f"{where}: a content on {what}: a content counts a component of an Atlas product the exchange takes in, "
+                "so it applies to a linked input only, never to a free exchange, an output, an emission or a resource (ADR 0043)"
+            )
         if exchange.get("free"):
             if exchange["type"] == "emission":
                 component = _name(exchange)
@@ -1129,7 +1146,6 @@ class Linker:
         if exchange["type"] == "output" and not link and str(exchange.get("source", "")).startswith(RELEASED):
             return "skip", f"{exchange['key']} (released to the environment: counted by its emission:* exchanges)"
 
-        override = self.mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or self.mappings["exchanges"].get(exchange["key"]) or {}
         if override.get("use"):
             if not self.known(override["use"]):
                 raise BuildError(f"{where}: override uses unknown technosphere entry {override['use']!r}")
@@ -1137,6 +1153,7 @@ class Linker:
             return self.link(override["use"], unit, where, exchange["key"])
         if override.get("dataset"):  # the mappings' form of link.dataset: a chosen Atlas producer
             link = {"dataset": override["dataset"]}
+        content = override.get("content") if override.get("dataset") else None  # ADR 0043
 
         if exchange["type"] in ("emission", "resource"):
             return "biosphere", self.elementary(exchange, where)
@@ -1170,7 +1187,10 @@ class Linker:
                     f"{where}: an output, but linked to the Atlas product {ref['path']}#{product} ({row.get('chemical') or 'no chemical'}), "
                     "which is not a treatment service: the output would be booked as bought in (#596, ADR 0042)"
                 )
-            return "technosphere", {**self._own(row), "atlas location rule": "fixed", "atlas code": row["code"], "atlas link": "pinned"}
+            target = {**self._own(row), "atlas location rule": "fixed", "atlas code": row["code"], "atlas link": "pinned"}
+            if content:
+                target.update(self.counted(exchange, row, ref["path"], product, content, where))
+            return "technosphere", target
 
         chemical = _chemical(process, exchange, self.mappings, self.registry)
         if self.known(chemical):
@@ -1188,6 +1208,63 @@ class Linker:
             return self.link(factor, unit, where, exchange["key"])
         tried = ", ".join(x for x in (f"chemical {chemical!r}" if chemical else "", f"factor {factor!r}" if factor else "") if x) or "no chemical slug or factor id"
         raise GapError(f"{where}: no mapping ({tried}); add it to lci/mappings.yaml technosphere or to the process's {PROCESS_MAPPINGS} exchanges", "technosphere")
+
+    def content_problem(self, provider: dict, product: str, content: dict) -> str | None:
+        """What is wrong with *content* (``{component, fraction}``) as a part of the Atlas product
+        *product* of the activity row *provider*, or None: the component must be in the
+        composition the product exchange states, with that mass fraction within
+        ``CONTENT_TOLERANCE``. A component the composition does not state, or a product without
+        a composition, cannot be checked, so it is a problem too (ADR 0039, ADR 0043): a fraction
+        is checked, never taken on trust."""
+        dataset = self.datasets.get(provider["code"])
+        exchange = next((e for e in (dataset.data["exchanges"] if dataset else []) if e["key"] == product), None)
+        stated = ((exchange or {}).get("composition") or {}).get("fractions") or {}
+        component, fraction = content["component"], content["fraction"]
+        if component not in stated:
+            states = f"states {', '.join(sorted(stated))}" if stated else "states no composition"
+            return f"content {component} {fraction:g}, but the product's composition {states}, not {component}: the fraction cannot be checked"
+        if abs(float(stated[component]) - fraction) > CONTENT_TOLERANCE:
+            return f"content {component} {fraction:g}, but the product's composition states {float(stated[component]):g}"
+        return None
+
+    def counted(self, exchange: dict, provider: dict, path: str, product: str, content: dict, where: str) -> dict:
+        """An exchange override's ``content`` (ADR 0043): the exchange counts the component
+        ``content.component`` of the linked Atlas product *product* of *path* (its activity row
+        *provider*), a mixture that holds it at ``content.fraction``. Checked: the exchange is an
+        input (``resolve`` refuses a content on a free exchange, an output, an emission or a
+        resource before anything else); the product is in kilogram; the fraction is the one the
+        product's composition states (``content_problem``); and the exchange's own stated
+        composition, if it states one, is that component alone (by its key in either case, or its
+        formula), so that its amount is the component's mass. Returns the ``amount factor`` (1/fraction kg of the product per kg
+        of the component) and the ``atlas content`` text."""
+        component, fraction = content["component"], content["fraction"]
+        label = f"{path}#{product}"
+        # resolve() has refused a content on anything but a linked input already
+        if provider["unit"] != "kilogram":
+            raise BuildError(f"{where}: a content on {label}, which is in {provider['unit']}: a mass fraction scales kilogram only (ADR 0043)")
+        problem = self.content_problem(provider, product, content)
+        if problem:
+            raise BuildError(f"{where}: linked to {label}: {problem} (ADR 0043)")
+        dataset = self.datasets.get(provider["code"])
+        stated = next((e for e in (dataset.data["exchanges"] if dataset else []) if e["key"] == product), {})
+        formula = ((stated.get("composition") or {}).get("formulas") or {}).get(component)
+        own = (exchange.get("composition") or {}).get("fractions") or {}
+        if own:
+            formulas = (exchange.get("composition") or {}).get("formulas") or {}
+            same = [k for k in own if k.lower() == component.lower() or (formula and formulas.get(k) == formula)]
+            counted = sum(float(own[k]) for k in same)
+            if abs(counted - 1.0) > CONTENT_TOLERANCE:
+                states = ", ".join(f"{k} {float(v):g}" for k, v in sorted(own.items()))
+                raise BuildError(
+                    f"{where}: a content {component} on {label}, but the exchange's own composition states {states}, not {component} alone: "
+                    "a content says the exchange counts the component's mass (ADR 0043)"
+                )
+        factor = 1.0 / fraction
+        text = (
+            f"counts {component}: {label} holds {fraction:g} mass fraction of it (its stated composition), "
+            f"so {factor:.6g} kg of the product per kg of {component} (ADR 0043)"
+        )
+        return {"amount factor": factor, "atlas content": text}
 
     def elementary(self, exchange: dict, where: str) -> dict:
         """The biosphere flow of an emission or a resource, by the first of: its biosphere3
@@ -1778,17 +1855,10 @@ def check_estimate_proxies(linker: Linker, products: reg.Registry, library: Path
             content = item.get("content")
             if not content:
                 continue
-            dataset = linker.datasets.get(provider["code"])
-            exchange = next((e for e in (dataset.data["exchanges"] if dataset else []) if e["key"] == ref["product"]), None)
-            stated = ((exchange or {}).get("composition") or {}).get("fractions") or {}
-            if content["component"] not in stated:
-                # the fraction is checked, never taken on trust: a component the product's composition
-                # does not state (or a product without a composition) cannot be checked
-                states = f"states {', '.join(sorted(stated))}" if stated else "states no composition"
-                linker.refused[pid] = f"input {label}: content {content['component']} {content['fraction']:g}, but the product's composition {states}, not {content['component']}: the fraction cannot be checked"
-                break
-            if abs(float(stated[content["component"]]) - content["fraction"]) > 1e-4:
-                linker.refused[pid] = f"input {label}: content {content['component']} {content['fraction']:g}, but the product's composition states {float(stated[content['component']]):g}"
+            # the fraction is checked, never taken on trust (Linker.content_problem, shared with ADR 0043)
+            problem = linker.content_problem(provider, ref["product"], content)
+            if problem:
+                linker.refused[pid] = f"input {label}: {problem}"
                 break
 
 
@@ -1989,7 +2059,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     if entry not in excluded_log:
                         excluded_log.append(entry)
                     continue
-                unallocated = float(exchange["amount"]) * (target.pop("amount factor", 1.0) if kind == "biosphere" else 1.0)
+                # a biosphere flow's list unit, or an override's content (ADR 0043): kg of the linked product per kg counted
+                unallocated = float(exchange["amount"]) * target.pop("amount factor", 1.0)
                 amount = _number(unallocated * per_unit)
                 gap = "atlas gap" in target
                 if model == "cutoff" and kind == "technosphere" and amount < 0 and not gap:

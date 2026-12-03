@@ -263,6 +263,18 @@ quicklime key is `feed:LIME` (was `feed:lime`), still linked kg for kg on `produ
 its flowsheet charges lime-1's quicklime composition (its stream S27), so the bases match; its
 `cheme assess lca --check` is current.
 
+Amendment (2026-12-03, process-library#631, ADR 0043): a mapping `dataset:` link may now carry
+`content: {component, fraction}`, checked against this dataset's stated composition. The six
+CaO-counting consumers link `product:quicklime` with `content: {component: CAO, fraction:
+0.936117}` (the CAO fraction of `composition.fractions`, stream S9), so the Atlas build takes
+1/0.936117 = 1.068 kg of quicklime per kg of CaO and their lime burden is no longer understated.
+The factor acts in the Atlas LCI build (`scripts/build_lci.py`) only: each consumer's own
+`lca/dataset.yaml` still counts kg of CaO, and its `lca.yaml` note says the link carries the
+content. waste-incineration-1's exchange is `feed:CAO` (named `feed:quicklime` above), and it has a
+plant.yaml now; its `cheme assess lca --check` is current too. If this plant's calcination degree
+or stone changes the CaO fraction by more than 0.0001, the build refuses the six links until their
+`fraction` is updated.
+
 ## Method and dependency table
 
 | quantity | method | depends on |
