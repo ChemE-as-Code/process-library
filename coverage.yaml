@@ -20,6 +20,7 @@ criteria:
 
 sources:
   usgs-mcs-2024: "U.S. Geological Survey (2024) Mineral Commodity Summaries 2024 (world production tables by commodity)"
+  usgs-mcs-2025-silicon: "U.S. Geological Survey (2025) Mineral Commodity Summaries 2025, Silicon: world silicon metal production about 4600 kt (2024, estimated, silicon content)"
   iea-ammonia-2021: "IEA (2021) Ammonia Technology Roadmap"
   iea-ghr-2023: "IEA (2023) Global Hydrogen Review 2023"
   iea-petchem-2018: "IEA (2018) The Future of Petrochemicals (primary chemicals production)"
@@ -1962,3 +1963,20 @@ entries:
       entry 145), so it merges after them and is renumbered to the next free rank if one of
       them does not land first, as the ranks must stay contiguous (tests/test_registry.py).
       Issue #590. Feeds benzyl-alcohol-1's benzyl chloride gap.
+  - rank: 151
+    id: silicon-metal
+    title: Silicon metal (metallurgical grade, submerged-arc furnace)
+    chemical: silicon
+    family: inorganic-chemicals
+    volume: {band: "1-10", source: usgs-mcs-2025-silicon, note: "about 4.6 Mt/a of silicon metal (2024, estimated); ferrosilicon is counted apart"}
+    relevance: {ghg: medium}
+    tier: 2
+    feeds: [methylchlorosilanes]
+    covered_by: [{process: silicon-metal-1, tier: 2, note: "quartz reduced with low-ash coal, charcoal and woodchips (46 % biogenic carbon) and a consumed carbon electrode in one semi-closed submerged-arc furnace of about 35 MW at 11 400 kWh per t of tapped metal (NFM BREF Table 8.7 midpoint), silicon yield 0.86, the SiO burnt in the hood to 0.35 t of microsilica per t (a co-product, economic allocation), ladle refining with oxygen-enriched air to 99.27 wt% Si, casting and crushing; 3.0 t/h; the balance solved by core's design specifications, the furnace energy by a script; oxygen from asu-1; concept, unreviewed"}]
+    note: >-
+      Rank 151 is this entry's place in the afternoon wave of 2026-12-03 (main ended at 146; 147
+      to 152 are added by parallel PRs of the same wave, so the ranks are contiguous once the wave
+      has landed; tests/test_registry.py). GHG medium: about 5 t CO2 per t of silicon at the
+      furnace, part of it biogenic, and 11 to 13 MWh of electricity per t (NFM BREF Tables 8.7
+      and 8.18); a few Mt/a. Feeds methylchlorosilanes-1's silicon (feed:SIF, linked at its Si
+      content). Issue #672.
