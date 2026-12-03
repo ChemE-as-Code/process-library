@@ -258,6 +258,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 147 | `ethylene-oxide-high-purity` | Ethylene oxide, high purity (direct oxidation of ethylene with oxygen) | oxygenates | n/a, to be sourced | medium | oxygen-based, air-based | ethanolamines | 2 | ethylene-oxide-1 (T2) |
 | 148 | `adiponitrile` | Adiponitrile (electrohydrodimerisation of acrylonitrile) | nitrogen-organics | n/a, to be sourced | n/a | - | hexamethylenediamine | 2 | adiponitrile-1 (T2) |
 | 150 | `polyamide-6` | Polyamide 6 (nylon 6) | polymers | n/a, to be sourced | n/a | continuous-vk, batch-autoclave | - | 2 | polyamide-6-1 (T2) |
+| 151 | `silicon-metal` | Silicon metal (metallurgical grade, submerged-arc furnace) | inorganic-chemicals | 1-10 (usgs-mcs-2025-silicon) | medium | - | methylchlorosilanes | 2 | silicon-metal-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
