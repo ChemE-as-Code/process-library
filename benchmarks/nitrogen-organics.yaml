@@ -370,7 +370,16 @@ datasets:
     dataset: adiponitrile-by-electrohydrodimerisation-of-acrylonitrile-in-undivided-cells-100-kt-a
     conditions: {technology: "electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, emulsion electrolyte) at 328 K, 2 kA/m2 and 4.0 V, nitrogen-diluted anode gas, decantation and distillation", basis: "concept balance, the yield and cell conditions of US 4 789 442 A, an ASSUMED voltage and ASSUMED splits (DESIGN.md D-004 to D-008)"}
     kpis:
-      adn-specific-acrylonitrile: {expression: 0.9979 * feed:ANF / product:ADNP, per: product:ADNP, reference: us3898140-ehd-selectivity}
+      adn-specific-acrylonitrile:
+        expression: 0.9979 * feed:ANF / product:ADNP
+        per: product:ADNP
+        reference: us3898140-ehd-selectivity
+        out_of_range_reason: >-
+          The reference is a cell selectivity; the dataset is the plant's net use. Its cells
+          convert 89 % of the acrylonitrile to adiponitrile (inside the range), and the plant then
+          loses 0.76 % of the acrylonitrile with the off-gas, 0.75 % with the purge and the
+          propionitrile cut, and 2 % of the adiponitrile with the distillation residue
+          (processes/adiponitrile-1/DESIGN.md D-007), which puts it 1.4 % above the range.
       adn-specific-electricity: {expression: feed:POWER / product:ADNP, per: product:ADNP}
   - process: nitrobenzene-1
     dataset: nitrobenzene-by-adiabatic-mixed-acid-nitration-of-benzene-270-kt-a
