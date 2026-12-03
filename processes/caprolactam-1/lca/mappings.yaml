@@ -4,12 +4,14 @@
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
 # The preliminary LCI leaves most backgrounds unmapped (DESIGN.md D-012): the build reports each
-# as a gap (lci/gaps.json). Linked here: the hydroxylammonium sulfate solution to
-# hydroxylamine-1, the ammonia to ammonia-1, and the LP and MP steam counted as heat delivered
-# (kWh). Cyclohexanone and oleum stay gaps: no library process exports them; their proxies are
-# recorded in lca.yaml and DESIGN.md D-012, not linked (CONTRIBUTING, "Gaps").
+# as a gap (lci/gaps.json). Linked here: the cyclohexanone to cyclohexanone-1 (phenol
+# hydrogenation, sized on this feed), the hydroxylammonium sulfate solution to hydroxylamine-1,
+# the ammonia to ammonia-1, and the LP and MP steam counted as heat delivered (kWh). Oleum stays
+# a gap: no library process exports it; its proxy is recorded in lca.yaml and DESIGN.md D-012,
+# not linked (CONTRIBUTING, "Gaps").
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:CHNF": {dataset: {path: processes/cyclohexanone-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer cyclohexanone-1, cyclohexanone 99.95 wt% (510 ppm cyclohexanol) by gas-phase phenol hydrogenation, sized on this feed (its D-002); this feed is modelled pure (D-003); kg for kg"}
   "feed:HASF": {dataset: {path: processes/hydroxylamine-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer hydroxylamine-1, hydroxylammonium sulfate solution 25.4 wt% counted by mass of the solution, the same composition as this feed S02 (D-003); kg for kg"}
   "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid ammonia (refrigerated at its battery limit; this feed is pressurised liquid at 298 K, the pumping and warming not counted); kg for kg (D-003)"}
   "feed:BZF":

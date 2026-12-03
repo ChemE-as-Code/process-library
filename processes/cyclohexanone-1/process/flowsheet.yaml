@@ -1,0 +1,714 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Cyclohexanone by gas-phase hydrogenation of phenol (DESIGN.md D-001): phenol from acetone-1
+# (cumene route) is evaporated into a hydrogen loop and hydrogenated over Pd/Al2O3 in a
+# multitubular reactor that raises LP steam; the effluent is condensed, the gas recycled with an
+# inerts purge; the crude is dewatered and distilled under vacuum into cyclohexanone, a
+# cyclohexanol cut, recycle phenol and a heavy residue; the cyclohexanol is dehydrogenated over
+# CuO/ZnO to cyclohexanone and hydrogen, which go back to the distillation and the loop
+# (US 10,301,243 B2 sections I to III). Sized on caprolactam-1's cyclohexanone feed (D-002).
+# Where the values come from:
+# - feeds, temperatures, pressures and the separators' fractions: design choices (design basis,
+#   DESIGN.md D-003 to D-008, ASSUMED) on the sourced conditions where a source gives one; the
+#   flash drums' fractions D101 and D301 from a Raoult flash (scripts/flash_splits.py);
+# - the feed flows S01 (with S02), S05 and the purge split of X101: design specifications
+#   (`specs:`, core ADR 0070), solved with the tears;
+# - R101 and R301 are conversion steps calculated by `cheme process propagate --fill` from
+#   process/reactions.yaml, which also writes their duties Q1 and Q13 on the elements basis from
+#   the ideal-gas data of process/materials.yaml (core ADR 0059);
+# - mixers, the splitter, the separators (recovery:) by `cheme process propagate --fill`, the
+#   three recycles (hydrogen S06, phenol S03, dehydrogenated cut S28) converged at tear streams
+#   (core ADR 0060);
+# - every other duty and power, and the outlet temperatures of the adiabatic mixers and the
+#   compressors: scripts/balance.py (D-009; no property package of core covers these liquids).
+schema: cheme/process/v1
+kind: flowsheet
+title: Cyclohexanone by gas-phase hydrogenation of phenol with cyclohexanol dehydrogenation (89.8 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 11.22 t/h cyclohexanone (89.8 kt/a at 8000 h/a), the feed of caprolactam-1 (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S06
+    initial: {flow: 2000.0, unit: kg/h, basis: mass_fraction, composition: {H2: 0.381, N2: 0.547, CHN: 0.068, H2O: 0.004}}
+  - stream: S03
+    initial: {flow: 1150.0, unit: kg/h, basis: mass_fraction, composition: {PHEN: 0.83, CHN: 0.13, CHOL: 0.04}}
+  - stream: S21
+    initial: {flow: 1470.0, unit: kg/h, basis: mass_fraction, composition: {CHOL: 0.885, CHN: 0.10, PHEN: 0.015}}
+convergence: {method: wegstein, max_iterations: 3000, tolerance: {abs: 1.0e-4, rel: 1.0e-7}}
+specs:
+  - id: SP-RATE
+    vary: {stream: S01, initial: 10950.0, with: {S02: 0.01}}
+    target: {stream: S19, component: CHN, quantity: flow, value: 11224.5}
+    provenance: given
+    source: "D-002: the cyclohexanone caprolactam-1 takes (its S01, 11224.5 kg/h); the process water follows at 1 wt% of the fresh phenol (US 10,301,243 B2 Examples, D-003)"
+  - id: SP-H2
+    vary: {stream: S05, initial: 495.0}
+    target: {stream: S09, component: H2, quantity: ratio, per: {stream: S09, component: PHEN}, basis: mole, value: 5.0}
+    provenance: assumed
+    source: "D-004: 5 mol H2 per mol phenol at the reactor inlet, inside 3.5 to 10 (US 5,395,976, preferred) and 3 to 25 (US 3,305,586); US 8,772,550 B2's examples near 4.4"
+  - id: SP-N2
+    vary: {node: X101, port: purge, initial: 0.01}
+    target: {stream: S09, component: N2, quantity: fraction, basis: mole, value: 0.05}
+    provenance: assumed
+    source: "D-005: the purge holds the nitrogen of the fresh hydrogen at 5 mol% of the reactor feed (ASSUMED)"
+
+feeds:
+  - {id: PHF, title: "Phenol (acetone-1, cumene route)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised process water (1 wt% of the phenol)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen (hydrogen-1, 99.9 mol%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: "LP steam import 650 kPa(a) (column reboilers)"
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 650, provenance: given, source: "US 8,772,550 B2 Example 6: R-101 raises steam at 6.5 bar; the same header (D-009)"}
+      supply_temperature: {value: 435.1, provenance: assumed, source: "saturation at 650 kPa(a), chemicals 1.5.2 iapws95_Tsat (SRC-8), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports: [{id: c201, direction: out, kind: energy}, {id: c202, direction: out, kind: energy}, {id: c203, direction: out, kind: energy}]
+  - id: HPS
+    title: "HP steam 4000 kPa(a) (dehydrogenation, phenol residue column)"
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4000, provenance: assumed, source: "D-009: saturation 523.5 K above R-301's 513 K (US 10,301,243 B2: the dehydrogenation heated by steam or thermal oil)"}
+      supply_temperature: {value: 523.5, provenance: assumed, source: "saturation at 4000 kPa(a), chemicals 1.5.2 iapws95_Tsat (SRC-8), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports: [{id: c204, direction: out, kind: energy}, {id: e301, direction: out, kind: energy}, {id: r301, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: k301, direction: out, kind: energy}, {id: dis, direction: out, kind: energy}]
+products:
+  - {id: PROD, title: "Cyclohexanone to storage (99.95 wt%)", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Aqueous phase of the lights column to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Loop purge gas (hydrogen, nitrogen) to the site fuel gas", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Heavy residue (high boilers, phenol) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: e102, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: c204, direction: in, kind: energy}
+      - {id: e302, direction: in, kind: energy}
+
+blocks:
+  - id: HYD
+    title: Phenol hydrogenation and hydrogen loop
+    class: ReactingChemicals
+    ports:
+      - {id: phf, direction: in}
+      - {id: dmw, direction: in}
+      - {id: prec, direction: in}
+      - {id: h2f, direction: in}
+      - {id: dh2, direction: in}
+      - {id: crude, direction: out}
+      - {id: purge, direction: out}
+      - {id: stm, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+  - id: DIS
+    title: Dewatering and vacuum distillation
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: dh, direction: in}
+      - {id: stm, direction: in, kind: energy}
+      - {id: lps1, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: lps3, direction: in, kind: energy}
+      - {id: hps, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: ww, direction: out}
+      - {id: prod, direction: out}
+      - {id: prec, direction: out}
+      - {id: chol, direction: out}
+      - {id: res, direction: out}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+  - id: DHY
+    title: Cyclohexanol dehydrogenation
+    class: ReactingChemicals
+    ports:
+      - {id: chol, direction: in}
+      - {id: hps1, direction: in, kind: energy}
+      - {id: hps2, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+      - {id: h2, direction: out}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  # ---- HYD (D-003 to D-005)
+  - id: M101
+    block: HYD
+    title: Phenol feed vessel (fresh phenol, process water, recycle phenol)
+    class: Mixing
+    symbol: TANK_CONE_ROOF_SHAPE
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: phf, direction: in, delegates: phf}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: rec, direction: in, delegates: prec}
+      - {id: out, direction: out}
+  - id: M102
+    block: HYD
+    title: Hydrogen mixing (fresh, recycle and dehydrogenation hydrogen)
+    class: Mixing
+    ports:
+      - {id: h2f, direction: in, delegates: h2f}
+      - {id: rec, direction: in}
+      - {id: dh2, direction: in, delegates: dh2}
+      - {id: out, direction: out}
+  # D-004: the liquid evaporated into the hydrogen and superheated to 423 K with R-101's steam
+  - id: V101
+    block: HYD
+    title: Phenol evaporator and superheater (into the hydrogen)
+    class: Mixing
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: liq, direction: in}
+      - {id: gas, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+  # D-004: multitubular reactor, Pd/Al2O3 (Na) in the tubes, boiling water on the shell raising
+  # 650 kPa(a) steam (US 8,772,550 B2 Example 6; US 10,301,243 B2); conversion model. Its heat
+  # goes to the evaporator V101 (Q2) and, the rest (Q1, propagate), to C-202's reboiler.
+  - id: R101
+    block: HYD
+    title: Hydrogenation reactor (multitubular, Pd/Al2O3, steam raising)
+    class: ReactingChemicals
+    reactions: [HYK, HYL, HVY]
+    reactor: conversion
+    energy_port: stm
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: v101, direction: out, kind: energy}
+      - {id: stm, direction: out, kind: energy, delegates: stm}
+  - id: E102
+    block: HYD
+    title: Reactor effluent condenser
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # D-005: the condensate separates from the loop gas at 313 K (Raoult flash,
+  # scripts/flash_splits.py)
+  - id: D101
+    block: HYD
+    title: Loop gas separator
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 1.0, N2: 1.0, H2O: 0.06734, CHN: 0.01254, CHOL: 0.00358, PHEN: 0.00215, CHCH: 0.0}
+      provenance: assumed
+      source: "D-005: Raoult flash at 313.15 K and 330 kPa(a) of the condensed effluent, the hydrogen and nitrogen all in the gas (scripts/flash_splits.py)"
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: crude}
+  - id: X101
+    block: HYD
+    title: Inerts purge
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: rec, direction: out}
+  - id: K101
+    block: HYD
+    title: Recycle gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  # ---- DIS (D-006)
+  - id: M201
+    block: DIS
+    title: Crude collection (hydrogenation and dehydrogenation crudes)
+    class: Mixing
+    symbol: TANK_CONE_ROOF_SHAPE
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: crude, direction: in, delegates: crude}
+      - {id: dh, direction: in, delegates: dh}
+      - {id: out, direction: out}
+  - id: C201
+    block: DIS
+    title: Lights column (water overhead, decanted)
+    class: Distilling
+    recovery:
+      outlets:
+        aq: {H2O: 1.0, CHN: 0.000815}
+      provenance: assumed
+      source: "D-006: all the water overhead as the decanted aqueous phase, saturated with cyclohexanone at 7.9 wt% (8.6 g per 100 mL water at 20 C, SRC-9); the organic phase refluxed"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: aq, direction: out, delegates: ww}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: lps1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: Cyclohexanone column (vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {CHN: 0.98, CHOL: 0.0043}
+      provenance: assumed
+      source: "D-006: 98 % of the cyclohexanone overhead (ASSUMED); the cyclohexanol overhead set for 500 ppm(wt) in the product (US 10,301,243 B2 Examples: about 500 ppm, 99.95 wt%); no phenol overhead (ASSUMED)"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: prod}
+      - {id: bot, direction: out}
+      - {id: rx, direction: in, kind: energy, delegates: stm}
+      - {id: stm, direction: in, kind: energy, delegates: lps2}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C203
+    block: DIS
+    title: Cyclohexanol column (vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {CHN: 0.4, CHOL: 0.95, PHEN: 0.02}
+      provenance: assumed
+      source: "D-006: a cyclohexanol-rich overhead to the dehydrogenation (US 10,301,243 B2: above 85 wt% cyclohexanol); 40 % of the cyclohexanone overhead, the rest held in the bottoms by phenol's maximum-boiling azeotrope (ASSUMED), 2 % of the phenol (ASSUMED)"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: chol}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: lps3}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: C204
+    block: DIS
+    title: Phenol recovery column (vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PHEN: 0.98, CHN: 1.0, CHOL: 1.0, H2O: 1.0}
+      provenance: assumed
+      source: "D-006: the phenol with the cyclohexanone and cyclohexanol overhead, recycled to the hydrogenation (US 10,301,243 B2 section II); the high boilers and 2 % of the phenol to the residue (ASSUMED)"
+    links: [{target: equipment, ref: C-204}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: prec}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: hps}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  # ---- DHY (D-007)
+  - id: E301
+    block: DHY
+    title: Cyclohexanol evaporator and superheater
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in, delegates: chol}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: hps1}
+  - id: R301
+    block: DHY
+    title: Dehydrogenation reactor (multitubular, CuO/ZnO, steam heated)
+    class: ReactingChemicals
+    reactions: [DHY]
+    reactor: conversion
+    energy_port: stm
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: hps2}
+  - id: E302
+    block: DHY
+    title: Dehydrogenation effluent condenser
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: D301
+    block: DHY
+    title: Hydrogen separator
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 1.0, N2: 1.0, H2O: 0.02417, CHN: 0.00434, CHOL: 0.00123, PHEN: 0.00074, CHCH: 0.0}
+      provenance: assumed
+      source: "D-007: Raoult flash at 313.15 K and 160 kPa(a), the hydrogen all in the gas (scripts/flash_splits.py)"
+    links: [{target: equipment, ref: D-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: liq}
+  - id: K301
+    block: DHY
+    title: Dehydrogenation hydrogen compressor (to the loop)
+    class: Compressing
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: h2}
+      - {id: power, direction: in, kind: energy, delegates: power}
+
+streams:
+  # ---- HYD
+  - id: S01
+    title: Fresh phenol (acetone-1)
+    from: PHF.out
+    to: M101.phf
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "acetone-1's phenol product S24, D-003"}
+        temperature: {value: 333.15, provenance: assumed, source: "acetone-1's phenol product S24 (molten), D-003"}
+        composition: {basis: mass_fraction, values: {PHEN: 1.0}, provenance: assumed, source: "D-003: acetone-1's product, impurities not modelled"}
+        flow: {value: 10808.9, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (S19 CHN flow kg/h 11224.5)', fingerprint: 94caf9e90386e6d4}
+  - id: S02
+    title: Process water
+    from: DMW.out
+    to: M101.dmw
+    template: process
+    state:
+      design:
+        pressure: {value: 500, provenance: assumed, source: D-003}
+        temperature: {value: 298.15, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-003}
+        flow: {value: 108.089, provenance: calculated, source: 'cheme process propagate: spec SP-RATE (0.01 x S01)', fingerprint: 94caf9e90386e6d4}
+  - id: S03
+    title: Recycle phenol (C-204 overhead)
+    from: C204.top
+    to: M101.rec
+    template: process
+    state:
+      design:
+        pressure: {value: 500, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 373.15, provenance: assumed, source: "C-204's condensate, kept above phenol's melting point (314 K), D-006"}
+        flow: {value: 1121.27, provenance: calculated, source: 'cheme process propagate: recycle C204 from S22 (tear, broyden)', fingerprint: 7df5d009cc2d31ee}
+        composition: {basis: mole_fraction, values: {PHEN: 0.825391, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.118562, CHOL: 0.0560473, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C204 from S22 (tear, broyden)', fingerprint: 7df5d009cc2d31ee}
+  - id: S04
+    title: Phenol to the evaporator
+    from: M101.out
+    to: V101.liq
+    template: process
+    state:
+      design:
+        pressure: {value: 450, provenance: assumed, source: D-004}
+        temperature: {value: 336.29, provenance: assumed, source: "scripts/balance.py: M101's adiabatic mixing of S01, S02 and S03"}
+        flow: {value: 12038.3, provenance: calculated, source: 'cheme process propagate: mixer M101 from S01 S02 S03', fingerprint: ff67afb63df66cc1}
+        composition: {basis: mole_fraction, values: {PHEN: 0.939226, H2: 0.0, N2: 0.0, H2O: 0.0452274, CHN: 0.0105562, CHOL: 0.00499017, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S01 S02 S03', fingerprint: 90bed53575666550}
+  - id: S05
+    title: Fresh hydrogen (hydrogen-1)
+    from: H2F.out
+    to: M102.h2f
+    template: process
+    state:
+      design:
+        pressure: {value: 2850, provenance: assumed, source: "hydrogen-1's product, let down into the loop, D-003"}
+        temperature: {value: 313.15, provenance: assumed, source: "hydrogen-1's product, D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product (99.90 mol% H2, 0.10 mol% N2)"}
+        flow: {value: 473.543, provenance: calculated, source: 'cheme process propagate: spec SP-H2 (S09 H2 per S09 PHEN (mole) 5)', fingerprint: 94caf9e90386e6d4}
+  - id: S06
+    title: Recycle gas (compressed)
+    from: K101.out
+    to: M102.rec
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: D-005}
+        temperature: {value: 336.64, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 ASSUMED"}
+        flow: {value: 2032.34, provenance: calculated, source: 'cheme process propagate: recycle K101 from S15 (tear, broyden)', fingerprint: 7df5d009cc2d31ee}
+        composition: {basis: mole_fraction, values: {PHEN: 5.0066e-05, H2: 0.902497, N2: 0.0931422, H2O: 0.00102194, CHN: 0.00322136, CHOL: 6.73117e-05, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S15 (tear, broyden)', fingerprint: 7df5d009cc2d31ee}
+  - id: S07
+    title: Dehydrogenation hydrogen (compressed)
+    from: K301.out
+    to: M102.dh2
+    template: process
+    state:
+      design:
+        pressure: {value: 400, provenance: assumed, source: D-007}
+        temperature: {value: 436.28, provenance: assumed, source: "scripts/balance.py: K-301's discharge, isentropic efficiency 0.75 ASSUMED"}
+        flow: {value: 18.8774, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S27', fingerprint: 023acce810fc8996}
+        composition: {basis: mole_fraction, values: {PHEN: 2.04747e-05, H2: 0.994227, N2: 0.0, H2O: 0.0, CHN: 0.00486714, CHOL: 0.000885549, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S27', fingerprint: 023acce810fc8996}
+  - id: S08
+    title: Hydrogen to the evaporator
+    from: M102.out
+    to: V101.gas
+    template: process
+    state:
+      design:
+        pressure: {value: 390, provenance: assumed, source: D-005}
+        temperature: {value: 329.65, provenance: assumed, source: "scripts/balance.py: M102's adiabatic mixing of S05, S06 and S07"}
+        flow: {value: 2524.76, provenance: calculated, source: 'cheme process propagate: mixer M102 from S05 S06 S07', fingerprint: 83511d84cd13182b}
+        composition: {basis: mole_fraction, values: {PHEN: 3.22771e-05, H2: 0.937168, N2: 0.0599764, H2O: 0.000654224, CHN: 0.00211596, CHOL: 5.28644e-05, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S05 S06 S07', fingerprint: f3ddbcd6c8236803}
+  - id: S09
+    title: Reactor feed (phenol vapour in hydrogen)
+    from: V101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 370, provenance: given, source: "US 8,772,550 B2 Example 6: 3.6 bar(a) in the commercial reactor, D-004"}
+        temperature: {value: 423.15, provenance: assumed, source: "D-004: 150 C, US 5,395,976's examples and inside US 3,305,586's 130-155 C (claim 8)"}
+        flow: {value: 14563.1, provenance: calculated, source: 'cheme process propagate: mixer V101 from S04 S08', fingerprint: 7fdee7f2fe3097f6}
+        composition: {basis: mole_fraction, values: {PHEN: 0.156256, H2: 0.781281, N2: 0.0500001, H2O: 0.00806845, CHN: 0.00351989, CHOL: 0.000874127, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer V101 from S04 S08', fingerprint: 9291ec2ddbf5e1cf}
+  - id: S10
+    title: Reactor effluent
+    from: R101.out
+    to: E102.in
+    template: process
+    state:
+      design:
+        pressure: {value: 350, provenance: assumed, source: D-004}
+        temperature: {value: 443.15, provenance: given, source: "US 8,772,550 B2 Examples 1 and 3: 170 C, D-004"}
+        flow: {value: 14563.1, provenance: calculated, source: 'cheme process propagate: reactor R101 from S09', fingerprint: 50426e566fc349e1}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0177768, H2: 0.688963, N2: 0.0711045, H2O: 0.0115852, CHN: 0.196106, CHOL: 0.0143535, CHCH: 0.000111105}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S09', fingerprint: 8c87d0b1cb332316}
+  - id: S11
+    title: Condensed effluent
+    from: E102.out
+    to: D101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: D-005}
+        temperature: {value: 313.15, provenance: assumed, source: "cooling water 298 K plus approach, D-005"}
+        flow: {value: 14563.1, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S10', fingerprint: dda5449cf1af3723}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0177768, H2: 0.688963, N2: 0.0711045, H2O: 0.0115852, CHN: 0.196106, CHOL: 0.0143535, CHCH: 0.000111105}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S10', fingerprint: dda5449cf1af3723}
+  - id: S12
+    title: Loop gas
+    from: D101.gas
+    to: X101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: D-005}
+        temperature: {value: 313.15, provenance: assumed, source: D-005}
+        flow: {value: 2044.23, provenance: calculated, source: 'cheme process propagate: separator D101 from S11', fingerprint: e55973427e2ac841}
+        composition: {basis: mole_fraction, values: {PHEN: 5.00659e-05, H2: 0.902497, N2: 0.0931423, H2O: 0.00102194, CHN: 0.00322135, CHOL: 6.73117e-05, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S11', fingerprint: e55973427e2ac841}
+  - id: S13
+    title: Hydrogenation crude
+    from: D101.liq
+    to: M201.crude
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: D-005}
+        temperature: {value: 313.15, provenance: assumed, source: D-005}
+        flow: {value: 12518.9, provenance: calculated, source: 'cheme process propagate: separator D101 from S11', fingerprint: e55973427e2ac841}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0749717, H2: 0.0, N2: 0.0, H2O: 0.0456673, CHN: 0.818444, CHOL: 0.0604476, CHCH: 0.000469583}, provenance: calculated, source: 'cheme process propagate: separator D101 from S11', fingerprint: e55973427e2ac841}
+  - id: S14
+    title: Purge gas to fuel
+    from: X101.purge
+    to: PURGE.in
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: D-005}
+        temperature: {value: 313.15, provenance: assumed, source: D-005}
+        flow: {value: 11.888, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12', fingerprint: 9461923dbe46125d}
+        composition: {basis: mole_fraction, values: {PHEN: 5.00659e-05, H2: 0.902497, N2: 0.0931423, H2O: 0.00102194, CHN: 0.00322135, CHOL: 6.73117e-05, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12', fingerprint: 3f523c593e00f064}
+  - id: S15
+    title: Recycle gas to the compressor
+    from: X101.rec
+    to: K101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: D-005}
+        temperature: {value: 313.15, provenance: assumed, source: D-005}
+        flow: {value: 2032.34, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12 S14', fingerprint: 74e2e173001b847f}
+        composition: {basis: mole_fraction, values: {PHEN: 5.00659e-05, H2: 0.902497, N2: 0.0931423, H2O: 0.00102194, CHN: 0.00322135, CHOL: 6.73117e-05, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12', fingerprint: 3f523c593e00f064}
+  # ---- DIS
+  - id: S16
+    title: Crude to the lights column
+    from: M201.out
+    to: C201.in
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: D-006}
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: M201's adiabatic mixing of S13 and S28 (both at 313.15 K)"}
+        flow: {value: 13870.6, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S28', fingerprint: 7a3f5a917d19afbf}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0693545, H2: 0.0, N2: 0.0, H2O: 0.0414014, CHN: 0.797969, CHOL: 0.0908495, CHCH: 0.000425718}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S28', fingerprint: 18b4267271e92560}
+  - id: S17
+    title: Aqueous phase to treatment
+    from: C201.aq
+    to: WW.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "decanter, D-006"}
+        flow: {value: 118.509, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 889b8a104032ecae}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0, H2: 0.0, N2: 0.0, H2O: 0.984535, CHN: 0.0154653, CHOL: 0.0, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 889b8a104032ecae}
+  - id: S18
+    title: Dewatered crude
+    from: C201.bot
+    to: C202.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 410.0, provenance: assumed, source: "C-201's bottoms at 60 kPa(a), near cyclohexanone's saturation (thermo 0.6.1), D-006"}
+        flow: {value: 13752.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 889b8a104032ecae}
+        composition: {basis: mole_fraction, values: {PHEN: 0.072399, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.832319, CHOL: 0.0948376, CHCH: 0.000444406}, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 889b8a104032ecae}
+  - id: S19
+    title: Cyclohexanone product
+    from: C202.top
+    to: PROD.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped to storage, D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "subcooled in C-202's condenser to storage, D-006"}
+        flow: {value: 11230.3, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: 74756ce4188480af}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.9995, CHOL: 0.000499708, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: 74756ce4188480af}
+  - id: S20
+    title: Cyclohexanone column bottoms
+    from: C202.bot
+    to: C203.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 395.0, provenance: assumed, source: "C-202's bottoms at 20 kPa(a), between cyclohexanol's 388 K and phenol's 404 K saturation (thermo 0.6.1), D-006"}
+        flow: {value: 2521.82, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: 74756ce4188480af}
+        composition: {basis: mole_fraction, values: {PHEN: 0.393645, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.090509, CHOL: 0.51343, CHCH: 0.00241631}, provenance: calculated, source: 'cheme process propagate: separator C202 from S18', fingerprint: 74756ce4188480af}
+  - id: S21
+    title: Cyclohexanol cut to the dehydrogenation
+    from: C203.top
+    to: E301.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-007"}
+        temperature: {value: 360.0, provenance: assumed, source: "C-203's condensate at 10 kPa(a), D-006"}
+        flow: {value: 1370.57, provenance: calculated, source: 'cheme process propagate: recycle C203 from S20 (tear, broyden)', fingerprint: 7df5d009cc2d31ee}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0148032, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.068073, CHOL: 0.917124, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C203 from S20 (tear, broyden)', fingerprint: 7df5d009cc2d31ee}
+  - id: S22
+    title: Cyclohexanol column bottoms (phenol)
+    from: C203.bot
+    to: C204.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 405.0, provenance: assumed, source: "C-203's bottoms at 20 kPa(a), phenol's saturation 404 K (thermo 0.6.1), D-006"}
+        flow: {value: 1151.24, provenance: calculated, source: 'cheme process propagate: separator C203 from S20', fingerprint: f1084e765c7cb616}
+        composition: {basis: mole_fraction, values: {PHEN: 0.824008, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.115996, CHOL: 0.0548343, CHCH: 0.00516123}, provenance: calculated, source: 'cheme process propagate: separator C203 from S20', fingerprint: f1084e765c7cb616}
+  - id: S23
+    title: Heavy residue to incineration
+    from: C204.bot
+    to: RES.in
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "pumped, D-006"}
+        temperature: {value: 450.0, provenance: assumed, source: "C-204's bottoms at 15 kPa(a), ASSUMED, D-006"}
+        flow: {value: 29.9592, provenance: calculated, source: 'cheme process propagate: separator C204 from S22', fingerprint: 1e09f9d2b773b8e8}
+        composition: {basis: mole_fraction, values: {PHEN: 0.761511, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.0, CHOL: 0.0, CHCH: 0.238489}, provenance: calculated, source: 'cheme process propagate: separator C204 from S22', fingerprint: 1e09f9d2b773b8e8}
+  # ---- DHY
+  - id: S24
+    title: Cyclohexanol vapour to the reactor
+    from: E301.out
+    to: R301.in
+    template: process
+    state:
+      design:
+        pressure: {value: 180, provenance: assumed, source: D-007}
+        temperature: {value: 513.15, provenance: assumed, source: "D-007: 240 C, inside US 4,670,605's preferred 220-260 C"}
+        flow: {value: 1370.57, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S21', fingerprint: aa55f93a7c4efc1f}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0148032, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.068073, CHOL: 0.917124, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S21', fingerprint: aa55f93a7c4efc1f}
+  - id: S25
+    title: Dehydrogenation effluent
+    from: R301.out
+    to: E302.in
+    template: process
+    state:
+      design:
+        pressure: {value: 170, provenance: given, source: "US 4,670,605 Example 9: 1.7 kg/cm2 abs in the pilot plant, D-007"}
+        temperature: {value: 513.15, provenance: assumed, source: "D-007: held at 240 C by the steam on the shell"}
+        flow: {value: 1370.57, provenance: calculated, source: 'cheme process propagate: reactor R301 from S24', fingerprint: c1620505b3ac8dc4}
+        composition: {basis: mole_fraction, values: {PHEN: 0.00966309, H2: 0.347229, N2: 0.0, H2O: 0.0, CHN: 0.391665, CHOL: 0.251442, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S24', fingerprint: 6a79a1f3adb804f4}
+  - id: S26
+    title: Condensed dehydrogenation effluent
+    from: E302.out
+    to: D301.in
+    template: process
+    state:
+      design:
+        pressure: {value: 160, provenance: assumed, source: D-007}
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        flow: {value: 1370.57, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S25', fingerprint: d5081b01a775be41}
+        composition: {basis: mole_fraction, values: {PHEN: 0.00966309, H2: 0.347229, N2: 0.0, H2O: 0.0, CHN: 0.391665, CHOL: 0.251442, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S25', fingerprint: d5081b01a775be41}
+  - id: S27
+    title: Dehydrogenation hydrogen
+    from: D301.gas
+    to: K301.in
+    template: process
+    state:
+      design:
+        pressure: {value: 160, provenance: assumed, source: D-007}
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        flow: {value: 18.8774, provenance: calculated, source: 'cheme process propagate: separator D301 from S26', fingerprint: c8fd6335966ad79d}
+        composition: {basis: mole_fraction, values: {PHEN: 2.04747e-05, H2: 0.994227, N2: 0.0, H2O: 0.0, CHN: 0.00486714, CHOL: 0.000885549, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S26', fingerprint: c8fd6335966ad79d}
+  - id: S28
+    title: Dehydrogenation crude to the distillation
+    from: D301.liq
+    to: M201.dh
+    template: process
+    state:
+      design:
+        pressure: {value: 330, provenance: assumed, source: "pumped, D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: D-007}
+        flow: {value: 1351.69, provenance: calculated, source: 'cheme process propagate: separator D301 from S26', fingerprint: c8fd6335966ad79d}
+        composition: {basis: mole_fraction, values: {PHEN: 0.0148381, H2: 0.0, N2: 0.0, H2O: 0.0, CHN: 0.599251, CHOL: 0.38591, CHCH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S26', fingerprint: c8fd6335966ad79d}
+  # ---- energy streams: Q1 and Q13 written by propagate (the conversion duties, core ADR 0059);
+  # the rest from scripts/balance.py (D-009)
+  - {id: Q1, title: "LP steam raised in R-101 to C-202's reboiler", kind: energy, from: R101.stm, to: C202.rx, state: {design: {duty: {value: 1351.36, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S09 S10', fingerprint: ad49f741f11f04c0}}}}
+  - {id: Q2, title: "LP steam raised in R-101 to the evaporator V-101", kind: energy, from: R101.v101, to: V101.stm, state: {design: {duty: {value: 2870.4, provenance: assumed, source: "scripts/balance.py: V-101's balance, the liquid S04 evaporated into the hydrogen S08 and superheated to S09"}}}}
+  - {id: Q3, title: "Effluent condenser E-102 to cooling water", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 2823.3, provenance: assumed, source: "scripts/balance.py: the effluent S10 condensed and cooled to D-101's gas S12 and liquid S13"}}}}
+  - {id: Q4, title: "LP steam to C-201's reboiler", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 1036.2, provenance: assumed, source: "scripts/balance.py: C-201's balance with its condenser Q5 (S16 to S17 and S18)"}}}}
+  - {id: Q5, title: "C-201's condenser to cooling water", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 219.2, provenance: assumed, source: "scripts/balance.py: (R + 1) x the aqueous distillate S17 condensed at 350 K, R = 2 ASSUMED"}}}}
+  - {id: Q6, title: "Imported LP steam to C-202's reboiler", kind: energy, from: LPS.c202, to: C202.stm, state: {design: {duty: {value: 2111.4, provenance: assumed, source: "scripts/balance.py: C-202's reboiler (its balance with the condenser Q7) less R-101's Q1"}}}}
+  - {id: Q7, title: "C-202's condenser and product cooler to cooling water", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 4285.7, provenance: assumed, source: "scripts/balance.py: (R + 1) x the product S19 condensed at 357 K, R = 2 ASSUMED, the product cooled to 313 K, with P3"}}}}
+  - {id: Q8, title: "LP steam to C-203's reboiler", kind: energy, from: LPS.c203, to: C203.stm, state: {design: {duty: {value: 757.5, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q9 (S20 to S21 and S22)"}}}}
+  - {id: Q9, title: "C-203's condenser to cooling water", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 787.3, provenance: assumed, source: "scripts/balance.py: (R + 1) x the cyclohexanol cut S21 condensed at 372 K, R = 3 ASSUMED"}}}}
+  - {id: Q10, title: "HP steam to C-204's reboiler", kind: energy, from: HPS.c204, to: C204.stm, state: {design: {duty: {value: 306.6, provenance: assumed, source: "scripts/balance.py: C-204's balance with its condenser Q11 (S22 to S03 and S23)"}}}}
+  - {id: Q11, title: "C-204's condenser to cooling water", kind: energy, from: C204.cw, to: CW.c204, state: {design: {duty: {value: 327.7, provenance: assumed, source: "scripts/balance.py: (R + 1) x the recycle phenol S03 condensed at 387 K, R = 1 ASSUMED"}}}}
+  - {id: Q12, title: "HP steam to the cyclohexanol evaporator E-301", kind: energy, from: HPS.e301, to: E301.stm, state: {design: {duty: {value: 305.9, provenance: assumed, source: "scripts/balance.py: the cut S21 evaporated and superheated to S24"}}}}
+  - {id: Q13, title: "HP steam to the dehydrogenation reactor R-301", kind: energy, from: HPS.r301, to: R301.stm, state: {design: {duty: {value: 129.354, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S24 S25', fingerprint: e71c3a81825529d8}}}}
+  - {id: Q14, title: "Dehydrogenation effluent condenser E-302 to cooling water", kind: energy, from: E302.cw, to: CW.e302, state: {design: {duty: {value: 329.4, provenance: assumed, source: "scripts/balance.py: the effluent S25 condensed and cooled to D-301's gas S27 and liquid S28"}}}}
+  - {id: P1, title: "Recycle gas compressor K-101", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 85.6, provenance: assumed, source: "scripts/balance.py: S15 to S06, isentropic efficiency 0.75 and drive 0.95 ASSUMED"}}}}
+  - {id: P2, title: "Hydrogen compressor K-301", kind: energy, from: POWER.k301, to: K301.power, state: {design: {duty: {value: 7.9, provenance: assumed, source: "scripts/balance.py: S27 to S07, isentropic efficiency 0.75 and drive 0.95 ASSUMED"}}}}
+  - {id: P3, title: "Distillation pumps and vacuum systems", kind: energy, from: POWER.dis, to: C202.power, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: the distillation pumps and the vacuum systems of C-202 to C-204, ASSUMED (no open source)"}}}}
+layout: {bfd: {}, pfd: {}}
