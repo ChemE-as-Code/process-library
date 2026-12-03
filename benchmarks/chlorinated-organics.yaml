@@ -66,6 +66,10 @@
 # chloride yield; the dataset's phase split is calibrated to it, so binding it would only check
 # the calibration.
 #
+# Benzyl chloride (benzyl-chloride-1, #590): PubChem's HSDB summary gives an overall yield on
+# toluene above 90 % with the toluene recycled, a bound on the toluene use (0.728 to 0.809
+# kg/kg). No open source gives the chlorine use per kg; its stoichiometric floor is 0.560 kg/kg.
+#
 # Iodomethane (iodomethane-1, #163; in this family as the halogenated organics, as benzyl
 # bromide: the taxonomy has no iodine family): CN 114195616 B, the dataset's basis, states yields
 # of 95-96 % but not on which feed, so no specific consumption follows from it. The
@@ -286,6 +290,25 @@ kpis:
     title: Methyl chloride consumption per kg of dimethyldichlorosilane (direct process)
     unit: kg/kg
     no_open_reference: "No open source with a plant's methyl chloride use per kg of Me2SiCl2 found (searched as for dmdcs-specific-silicon). Only the stoichiometric floor, 0.782 kg/kg, is known."
+  bncl-specific-toluene:
+    title: Toluene consumption per kg of benzyl chloride (side-chain chlorination)
+    unit: kg/kg
+    references:
+      - id: hsdb-bncl-yield-toluene
+        range: [0.7279, 0.8088]
+        basis: unallocated
+        note: "The source states an overall yield on toluene of more than 90 % once the toluene is recycled and the over-chlorinated products are distilled off: 92.141 / 126.583 = 0.7279 kg/kg at 100 % (the stoichiometric floor), 0.8088 at 90 %. A bound, not a measured range: a yield above 90 % lies inside it. Independent of benzyl-chloride-1, whose yield follows from CN 107473931 A's chlorination depth and its column splits."
+        conditions: {technology: "thermal or photochemical chlorination of toluene at 65-100 C, to no more than about 50 % toluene conversion, toluene recycled, batch or continuous"}
+        source:
+          citation: "National Library of Medicine, PubChem Compound Summary CID 7503, Benzyl chloride: Hazardous Substances Data Bank, Methods of Manufacturing"
+          url: https://pubchem.ncbi.nlm.nih.gov/compound/7503
+          locator: "Use and Manufacturing, Methods of Manufacturing"
+          kind: government
+          accessed: "2026-12-02"
+  bncl-specific-chlorine:
+    title: Chlorine consumption per kg of benzyl chloride (side-chain chlorination)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's chlorine use per kg of benzyl chloride found (searched 2026-12-02: Google Patents CN 107473931 A, CN 101219927 A, US 3 816 287 A and EP 0 612 707 B1 read, none states a chlorine consumption per product; PubChem CID 7503 (HSDB) gives the yield on toluene only). CN 107473931 A's chlorination depth is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.560 kg/kg, is known."
 datasets:
   - process: vcm-1
     dataset: vcm-balanced-oxygen
@@ -372,3 +395,9 @@ datasets:
     kpis:
       dmdcs-specific-silicon: {expression: feed:SIF / product:DMDCSP, per: product:DMDCSP}
       dmdcs-specific-methyl-chloride: {expression: feed:MECLF / product:DMDCSP, per: product:DMDCSP}
+  - process: benzyl-chloride-1
+    dataset: benzyl-chloride-by-continuous-photochlorination-of-toluene-30-kt-a
+    conditions: {technology: "continuous photochlorination of toluene at 363 K to 45 wt% benzyl chloride in the crude (CN 107473931 A), HCl absorbed to 32 wt% acid, toluene stripped under vacuum and recycled, benzyl chloride distilled at 5 kPa(a) from the crude benzal chloride", basis: "concept balance, the source's chlorination depth, ASSUMED column splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      bncl-specific-toluene: {expression: feed:TOL / product:BNCLP, per: product:BNCLP, reference: hsdb-bncl-yield-toluene}
+      bncl-specific-chlorine: {expression: feed:CL2 / product:BNCLP, per: product:BNCLP}
