@@ -1,0 +1,151 @@
+# Goal and scope of the sulfur-recovery-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010, D-011): every exchange of the
+# sulfur recovery unit with its amount per kg of liquid sulfur from the design case of
+# process/flowsheet.yaml. This study links no background, so every purchased input carries
+# `missing:` with the activity it should connect to, never zero, and no values from licensed
+# databases. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml takes the natural gas to the
+# shared natural-gas entry, and the shared lci/mappings.yaml links electricity.
+#
+# Functional unit and multi-functionality (D-010): the unit treats an acid gas and makes sulfur
+# and steam. Under the library's cut-off model (docs/system-model.md section 3) a residue sent to
+# material recovery leaves its producer without burden and the user of the recovered material
+# carries the recovery: the acid gas is a free input here (as the waste of waste-incineration-1),
+# the refineries' H2S outputs go to the cut-off exclusion `acid-gas-to-sulfur-recovery` of
+# lci/mappings.yaml, and the products are the liquid sulfur (the functional unit) and the
+# exported HP and LP steam, allocated by exergy (docs/system-model.md section 2).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of liquid sulfur recovered from refinery amine acid
+  gas by the modified Claus process (thermal stage with waste heat boiler, two catalytic Claus
+  stages, a selective oxidation tail gas stage of the SuperClaus type, thermal incinerator) at the
+  concept stage: which inputs, co-products and emissions the unit exchanges per kg of sulfur, as
+  the foreground for the library's sulfuric acid and thionyl chloride.
+functional_unit: {product: SULF, amount: 1, unit: kg, source: "1 kg of liquid sulfur to storage, stream S28 (D-002, D-010)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Modified Claus sulfur recovery unit, 100 t/d of sulfur in 8000 h, on refinery amine acid gas (90 % H2S, 9.5 % CO2, 0.5 % hydrocarbons, dry; water-saturated): acid gas burner and reaction furnace with about one third of the H2S burnt, waste heat boiler raising 4500 kPa(a) steam, two activated-alumina Claus converters with HP-steam reheaters, operated with excess H2S (1.5 mol% in their tail gas), a selective oxidation reactor of the SuperClaus type with its own air, four sulfur condensers raising 450 kPa(a) steam, a thermal incinerator on natural gas at 973 K; 98.5 % sulfur recovery (the REF BREF median for catalytic direct oxidation)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+# D-010: the exported HP and LP steam are co-products of the sulfur, allocated by exergy (the
+# library's rule for exported steam in the cut-off build, docs/system-model.md section 2). The
+# dataset stays unallocated; the study and the library build use the same method.
+allocation:
+  method: exergy
+  coproducts: [SULF, HPS, LPS]
+  properties:
+    SULF:
+      exergy: 19048.6
+      source: >-
+        scripts/allocation_exergy.py: chemical exergy of rhombic sulfur 609.6 kJ/mol (Szargut,
+        Morris and Steward 1988), 19014.3 kJ/kg, plus 34.3 kJ/kg physical exergy of the liquid at
+        433.15 K (thermo 0.6.1 heat capacities and heat of fusion); dead state 298.15 K, 101.325 kPa
+    HPS:
+      exergy: 1475.6
+      source: >-
+        scripts/allocation_exergy.py: kJ of exergy per kWh of heat, saturated steam at 4500 kPa(a)
+        raised from boiler feed water at 378.15 K (IAPWS-95, CoolProp); dead state 298.15 K
+    LPS:
+      exergy: 1039.8
+      source: >-
+        scripts/allocation_exergy.py: as HPS, saturated steam at 450 kPa(a)
+  compare: [none, shares]
+  shares: {SULF: 1.0, HPS: 0.0, LPS: 0.0}
+  source: >-
+    D-010: the exported HP steam (Q1) and LP steam (Q5 to Q8) are co-products of the sulfur. The
+    burdens are shared by exergy (sulfur about 88 %, HP steam about 9 %, LP steam about 3 %), the
+    library's rule for exported steam in the cut-off build (docs/system-model.md section 2:
+    exported steam and heat are allocated by energy or exergy, never credited). The comparison
+    `shares` (1/0/0) is the Tier 1 entry's old choice, all burdens to the sulfur.
+  deviation: >-
+    Sulfur and steam are not products of one separation, so neither curated physical rule of the
+    hierarchy fits exactly, and the WBCSD price ratio does not apply (the steam is counted in kWh).
+    Exergy is chosen because the library allocates exported steam by energy or exergy and it
+    weighs the two steam levels by their work potential; energy (LHV) would count the sulfur's
+    heat of combustion (about 9.3 MJ/kg) against steam that has none (DESIGN.md D-010).
+flows:
+  # --- inputs
+  - key: feed:AG
+    free: true
+    source: >-
+      Acid gas from the refinery's amine regenerators, flowsheet stream S1 (D-003). Cut-off at
+      the point of material recovery (docs/system-model.md section 3, D-010): the acid gas is a
+      residue of the refinery's treaters that leaves them burden-free (their H2S outputs go to the
+      cut-off exclusion acid-gas-to-sulfur-recovery of lci/mappings.yaml), and this unit, whose
+      sulfur and steam are its products, carries the recovery. Its CO2 and the CO2 of its
+      hydrocarbons are emitted here (emission:CO2).
+  - {key: feed:AIR, free: true, source: "combustion air of the furnace, the oxidation stage and the incinerator, streams S2, S17 and S25: taken from nature without burden"}
+  - key: feed:FG
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site, per kg"
+    source: "flowsheet stream S24, incinerator fuel from scripts/balance.py (D-007)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 (combustion air blower), P2 (oxidation air blower), P3 (sulfur pump), D-008"
+  # product:HPS and product:LPS (Q1; Q5 to Q8) are co-products: allocation above (D-010)
+  # --- emissions to air
+  - {key: product:STACK, emission: true, source: "incinerator flue gas S26 to atmosphere (D-007)"}
+  - key: emission:SO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "the sulfur not recovered (1.5 % of the S in the acid gas), burnt to SO2 in the incinerator, stream S26 (D-006, D-007)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the natural gas burnt in the incinerator, the CO2 of the acid gas passing through and that of its hydrocarbons, stream S26 (D-003, D-007)"
+  - {key: emission:H2O, free: true, source: "water vapour of the flue gas (reaction, combustion and the acid gas's water)"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the incinerator"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion air"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air"}
+  - {key: emission:H2S, free: true, source: "declared zero: the incinerator burns all H2S to SO2 (D-007), listed because the template carries it; a release would be an emission with its flow (lci/mappings.yaml pass_through H2S)"}
+  - {key: emission:S8, free: true, source: "declared zero: no sulfur vapour in the flue gas (the incinerator burns it), listed because the template carries it (as sulfuric-acid-1)"}
+  - key: emission:C2H6
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the flue gas (burnt in the reaction furnace, D-005)"
+  - key: emission:CH4
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "template component, zero in the flue gas (complete combustion in the model); unburnt hydrocarbons are estimated apart (emission_estimates incinerator-factors)"
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "incinerator NOx as NO2 (emission_estimates incinerator-factors, D-011)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "incinerator CO (emission_estimates incinerator-factors, D-011)"}
+  - {key: emission:NMVOC, missing: "a lumped hydrocarbon total has no CAS number: the Atlas build maps it to 'NMVOC, non-methane volatile organic compounds' (lci/mappings.yaml biosphere NMVOC)", source: "incinerator total hydrocarbons as propane, counted as NMVOC (emission_estimates incinerator-factors, D-011)"}
+emission_estimates:
+  - id: incinerator-factors
+    title: Thermal incinerator F-401 (NOx, CO, hydrocarbons per sulfur produced)
+    method: combustion
+    equipment: [F-401]
+    stream: S28
+    add: true
+    cas: {NOx: "10102-44-0", CO: "630-08-0"}
+    source: "D-011: US EPA AP-42 section 8.13 (4/15), Table 8.13-2, the factors per sulfur produced that its footnotes a to c recommend when only the sulfur production is known (US source tests of SRU incinerators and thermal oxidizers, 1996-2011); 1 lb/ton = 0.5 kg/t. The activity is the sulfur product S28"
+    factors:
+      NOx: {value: 0.11, unit: kg/t, source: "AP-42 Table 8.13-2 footnote a: 0.22 lb/ton of sulfur produced, as NO2 (D-011)"}
+      CO: {value: 0.65, unit: kg/t, source: "AP-42 Table 8.13-2 footnote b: 1.3 lb/ton of sulfur produced (D-011)"}
+      NMVOC: {value: 0.02, unit: kg/t, source: "AP-42 Table 8.13-2 footnote c: 0.040 lb/ton of sulfur produced, total hydrocarbons as propane, rated poorly representative; counted as NMVOC, ASSUMED (D-011)"}
+emission_exclusions:
+  - {id: cos-cs2, method: combustion, reason: "COS and CS2 formed in the furnace (AP-42 8.13 reactions 4 to 6) are not modelled; they leave the incinerator as SO2, which the lumped selective oxidation figure includes (D-006, L-4)."}
+  - {id: sulfur-pit-vent, method: storage-tank, equipment: [T-501], reason: "The H2S released from the liquid sulfur (200 to 500 ppm by weight dissolved, REF BREF 4.23.5.2.1) in the pit and on degassing is not modelled; its sweep air usually goes to the incinerator (D-009)."}
+  - {id: particulates, method: combustion, equipment: [F-401], reason: "Particulates of the incinerator: the REF BREF's one site example (Table 3.88) gives 0.15 kg/t from limit values, size not stated; not a single substance, not written (D-011)."}
+  - {id: fugitive-h2s, method: equipment-leaks, reason: "No P&ID yet: fugitive H2S and SO2 from flanges, seals and the sulfur loading are not estimated (D-011)."}
+cutoff:
+  - {id: claus-catalyst, title: "Activated alumina of R-201 and R-202 and the selective oxidation catalyst of R-301 (iron and chromium oxides on alumina), replacement", unit: kg, per_year: 0, reason: "plant-specific; the REF BREF (Table 4.84) names the spent catalyst, mainly Al2O3, but gives no amount; no make-up sourced", source: "D-011, TODO a sourced replacement rate"}
+  - {id: knock-out-sour-water, title: "Sour water from the acid gas knock-out drum, to the sour water stripper", unit: kg, per_year: 0, reason: "the model's acid gas is saturated vapour without liquid; the REF BREF (Table 4.84) gives 0.02 m3/h for a 20 000 t/a SRU fed with sour water stripper gas, which this unit does not take", source: "D-003, D-011"}
+  - {id: boiler-blowdown, title: "Blowdown of the waste heat boiler and the condensers' steam drums", unit: kg, per_year: 0, reason: "the steam is counted as heat above boiler feed water (D-008); blowdown not sourced", source: "D-008, TODO"}
+  - {id: pit-steam, title: "Steam of the sulfur pit coils and the line jacketing", unit: kWh, per_year: 0, reason: "not counted: the exported steam is the gross duty of the boiler and condensers less the reheaters (D-008, D-009)", source: "D-008"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "1920"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products (a refinery unit), as the Tier 1 dataset
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU refinery SRU, not a site; acid gas and the recovery from the REF BREF data collection, incinerator factors from US source tests"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #623, unreviewed"
