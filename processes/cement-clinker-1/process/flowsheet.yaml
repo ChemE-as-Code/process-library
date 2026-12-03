@@ -1,0 +1,677 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Grey Portland cement clinker in a dry rotary kiln with a five-stage cyclone preheater, an in-line
+# calciner with tertiary air duct and a grate cooler, 3000 t/d of clinker: the reference plant of
+# CEMCAP D3.2 (SRC-2), its raw meal, coal, air volumes and temperatures (DESIGN.md D-001 to D-003).
+# Where the values come from:
+# - the raw materials (limestone, clay/shale, sand, iron ore) are ASSUMED compositions inside the
+#   CLM BREF's ranges (SRC-1, Table 1.8, D-003); their flows are solved by core's design
+#   specifications (`specs:`, core ADR 0070) for the clinker rate and the raw meal of SRC-2
+#   Table 3.2 (three oxide ratios at the preheater inlet);
+# - the conversion steps follow process/reactions.yaml: calcination, combustion, sulfur capture,
+#   NOx and SNCR, and the clinker phases in three kiln steps in the order of the Bogue calculation
+#   (D-004 to D-007); the separators' splits (`recovery:`) are ASSUMED (D-003, D-006);
+# - the coal S14 is the fuel that closes the kiln system's energy balance in scripts/balance.py
+#   (D-008), iterated with `cheme process propagate --fill` until both agree; the combustion air
+#   (primary, secondary and tertiary), the cooling air, the preheater's false air and the ammonia
+#   water are solved by design specifications from it (D-006, D-007);
+# - the raw meal loop (preheater dust collected with the raw mill's product in the bag filter) is
+#   torn at S10 (core ADR 0060);
+# - temperatures and pressures are SRC-2's where it gives them, else ASSUMED (D-006); the power
+#   and the cooler's heat (energy streams) come from scripts/balance.py (D-008, D-009). The fired
+#   steps carry no duty: core has no energy model for them (L-1).
+schema: cheme/process/v1
+kind: flowsheet
+title: Grey Portland cement clinker, dry kiln with five-stage preheater, in-line calciner and grate cooler (3000 t/d)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 3000 t/d of clinker (125 t/h), the CEMCAP reference kiln's raw meal and coal, interconnected operation (raw mill on line), low false air (D-002)"
+    default: true
+    capacity: 125 t/h clinker
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) section 3.1, Table 3.1 and Table 3.8: 3000 t/d of clinker, 125,000 kg/h of cooled clinker"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S10
+    initial: {flow: 206000, unit: kg/h, basis: mass_fraction, composition: {CACO3: 0.772, MGCO3: 0.0151, SIO2: 0.138, AL2O3: 0.0325, FE2O3: 0.0196, MIN: 0.0117, C: 0.0010, H2O: 0.0101}}
+  - stream: S24
+    initial: {flow: 61400, unit: kg/h, basis: mole_fraction, composition: {CO2: 0.02, CO2F: 0.18, N2: 0.7195, O2: 0.015, H2O: 0.064, NOX: 0.0015}}
+  - stream: S29
+    initial: {flow: 226500, unit: kg/h, basis: mole_fraction, composition: {CO2: 0.21, CO2F: 0.122, N2: 0.5915, O2: 0.028, H2O: 0.048, NOX: 0.0005}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 168000}
+    target: {stream: S31, quantity: flow, value: 125000, unit: kg/h}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.8: 125,000 kg/h of cooled clinker (3000 t/d), D-002"
+  - id: meal-lime
+    vary: {stream: S3, initial: 4900}
+    target: {stream: S10, component: CACO3, quantity: ratio, basis: mass, per: {stream: S10, component: SIO2}, value: 5.5898}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.2, raw meal at the preheater inlet: CaO 43.22 wt% (as CaCO3 77.14 wt%) per SiO2 13.80 wt%, D-003"
+  - id: meal-silica
+    vary: {stream: S4, initial: 1440}
+    target: {stream: S10, component: SIO2, quantity: ratio, basis: mass, per: {stream: S10, component: FE2O3}, value: 7.0408}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.2: SiO2 13.80 per Fe2O3 1.96 wt%, D-003"
+  - id: meal-alumina
+    vary: {stream: S2, initial: 28400}
+    target: {stream: S10, component: AL2O3, quantity: ratio, basis: mass, per: {stream: S10, component: FE2O3}, value: 1.6582}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.2: Al2O3 3.25 per Fe2O3 1.96 wt%, D-003"
+  - id: cooling-air
+    vary: {stream: S20, initial: 297000}
+    target: {stream: S20, quantity: ratio, basis: mass, per: {stream: S31}, value: 2.3787}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.8: specific cooling air 1.84 Nm3/kg clinker, times 1.2928 kg/Nm3 of dry air at 273.15 K and 101.325 kPa (our arithmetic), D-006"
+  - id: kiln-air
+    vary: {node: CLA, port: sec, initial: 0.17, high: 0.6}
+    target: {stream: S24, component: O2, quantity: fraction, basis: mole, value: 0.015}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.9, gas leaving the rotary kiln (E-100): 1.5 vol% O2 wet; the secondary air from the cooler set to it (D-006)"
+  - id: calciner-air
+    vary: {node: CLA, port: ter, initial: 0.36, high: 0.8}
+    target: {stream: S33, component: O2, quantity: fraction, basis: mole, value: 0.028}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.9, gas leaving the calciner (E-200): 2.8 vol% O2 wet; the tertiary air set to it (D-006)"
+  - id: primary-air
+    vary: {stream: S17, initial: 4500}
+    target: {stream: S17, quantity: ratio, basis: mass, per: {stream: S21}, value: 0.08696}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.7: primary air 8 % of the main burner's combustion air (typical value), so 8/92 of the secondary air, D-006"
+  - id: false-air
+    vary: {stream: S11, initial: 6000}
+    target: {stream: S30, component: O2, quantity: fraction, basis: mole, value: 0.030}
+    provenance: given
+    source: "CEMCAP D3.2 (SRC-2) Table 3.9, gas leaving the preheater (E-300): 3.0 vol% O2 wet; the air leaking into the preheater set to it (D-006)"
+  - id: sncr-ammonia
+    vary: {stream: S34, initial: 240}
+    target: {stream: S34, component: NH3, quantity: ratio, basis: mole, per: {stream: S33, component: NOX}, value: 0.8}
+    provenance: assumed
+    source: "D-007: 0.8 mol NH3 per mol of NO entering the SNCR, inside the CLM BREF's 0.5 to 0.9 for SNCR at 30 to more than 50 % reduction (SRC-1 section 1.4.5.1.7), ASSUMED"
+
+feeds:
+  - {id: LST, title: "Limestone, crushed, as quarried (6 wt% moisture)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CLY, title: "Clay and shale, crushed (6 wt% moisture)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SND, title: "Sand (silica corrective)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: IRO, title: "Iron ore (iron corrective)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: COAL, title: "Coal, ground, as fired", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3W, title: "Ammonia water 25 wt% (SNCR reagent)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PAIR, title: "Primary air of the main burner", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CAIR, title: "Cooling air of the grate cooler", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FAP, title: "False air leaking into the preheater and kiln", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FAM, title: "False air leaking into the raw mill", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: rm, direction: out, kind: energy}
+      - {id: id, direction: out, kind: energy}
+      - {id: kl, direction: out, kind: energy}
+      - {id: cl, direction: out, kind: energy}
+      - {id: cm, direction: out, kind: energy}
+products:
+  - {id: CLK, title: Cement clinker to the clinker silo, category: product, ports: [{id: in, direction: in}]}
+  - {id: STK, title: "Kiln and raw mill gas to the main stack (after the bag filter)", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: CEX, title: "Cooler exhaust air to atmosphere (after its dust filter)", category: off_gas, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: RMP
+    title: Raw meal preparation (raw mill with drying by kiln gas, bag filter)
+    class: ProcessStep
+    ports:
+      - {id: lst, direction: in}
+      - {id: cly, direction: in}
+      - {id: snd, direction: in}
+      - {id: iro, direction: in}
+      - {id: fam, direction: in}
+      - {id: kgas, direction: in}
+      - {id: meal, direction: out}
+      - {id: stk, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: pwf, direction: in, kind: energy}
+  - id: KS
+    title: Kiln system (preheater, calciner, SNCR, rotary kiln, grate cooler, coal firing)
+    class: ReactingChemicals
+    ports:
+      - {id: meal, direction: in}
+      - {id: fap, direction: in}
+      - {id: coal, direction: in}
+      - {id: nh3, direction: in}
+      - {id: pa, direction: in}
+      - {id: ca, direction: in}
+      - {id: kgas, direction: out}
+      - {id: cex, direction: out}
+      - {id: clk, direction: out}
+      - {id: pwk, direction: in, kind: energy}
+      - {id: pwc, direction: in, kind: energy}
+      - {id: pwm, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- raw meal preparation
+  - id: RM
+    block: RMP
+    title: Raw mill (vertical roller mill) drying the raw materials with the preheater gas
+    class: Mixing
+    symbol: box
+    ports:
+      - {id: lst, direction: in, delegates: lst}
+      - {id: cly, direction: in, delegates: cly}
+      - {id: snd, direction: in, delegates: snd}
+      - {id: iro, direction: in, delegates: iro}
+      - {id: fam, direction: in, delegates: fam}
+      - {id: kgas, direction: in, delegates: kgas}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: FLT
+    block: RMP
+    title: Bag filter (raw meal with the kiln dust collected, gas to the stack; main fan)
+    class: SeparatingMechanically
+    ports:
+      - {id: in, direction: in}
+      - {id: meal, direction: out, delegates: meal}
+      - {id: gas, direction: out, delegates: stk}
+      - {id: pw, direction: in, kind: energy, delegates: pwf}
+    recovery:
+      outlets:
+        meal: {CACO3: 1.0, MGCO3: 1.0, SIO2: 1.0, AL2O3: 1.0, FE2O3: 1.0, MIN: 1.0, C: 1.0, H2O: 0.097}
+      provenance: assumed
+      source: "D-003: every solid collected (the stack dust is estimated in lca/lca.yaml from SRC-2's 10 mg/Nm3); the share of the water left in the meal gives about 1 wt% moisture at the preheater inlet (CEMCAP D3.2 Table 3.2), ASSUMED"
+  # ---------------------------------------------------------------- preheater
+  - id: PH1
+    block: KS
+    title: Cyclone preheater stages 1 to 4 (meal heated by the calciner gas; organic carbon oxidised)
+    class: ReactingChemicals
+    reactions: [CCO, CC]
+    conversion: {CCO: 0.584, CC: 0.416}
+    ports:
+      - {id: meal, direction: in, delegates: meal}
+      - {id: gas, direction: in}
+      - {id: fa, direction: in, delegates: fap}
+      - {id: out, direction: out}
+  - id: PH2
+    block: KS
+    title: Top cyclone (gas with the unseparated dust to the raw mill)
+    class: SeparatingByCyclonicMotion
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: kgas}
+      - {id: meal, direction: out}
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, CO2F: 1.0, H2O: 1.0, CO: 1.0, NOX: 1.0, NH3: 1.0, CACO3: 0.0516, MGCO3: 0.0516, SIO2: 0.0516, AL2O3: 0.0516, FE2O3: 0.0516, MIN: 0.0516, C: 0.0516}
+      provenance: assumed
+      source: "D-006: the solids' share leaving with the gas gives about 61 g/Nm3 of dust after the preheater (CEMCAP D3.2 Table 3.4); the meal's moisture evaporated (ASSUMED)"
+  # ---------------------------------------------------------------- calciner, bottom cyclone and SNCR
+  - id: PC
+    block: KS
+    title: In-line calciner with tertiary air (calcination, coal combustion)
+    class: ReactingChemicals
+    reactions: [CALC, MCALC, CC, CH, SCAP]
+    conversion: {CALC: 0.95, MCALC: 1.0, CC: 1.0, CH: 1.0, SCAP: 1.0}
+    ports:
+      - {id: meal, direction: in}
+      - {id: kgas, direction: in}
+      - {id: ter, direction: in}
+      - {id: coal, direction: in}
+      - {id: out, direction: out}
+  - id: CY5
+    block: KS
+    title: "Bottom cyclone (stage 5): hot meal to the kiln"
+    class: SeparatingByCyclonicMotion
+    ports:
+      - {id: in, direction: in}
+      - {id: meal, direction: out}
+      - {id: gas, direction: out}
+    recovery:
+      outlets:
+        meal: {CACO3: 1.0, MGCO3: 1.0, SIO2: 1.0, AL2O3: 1.0, FE2O3: 1.0, MIN: 1.0, CAO: 1.0, MGO: 1.0, CASO4: 1.0, C: 1.0, S: 1.0}
+      provenance: assumed
+      source: "D-006: all the hot meal to the kiln; the dust cycle of the bottom stages is not carried (ASSUMED)"
+  - id: SNC
+    block: KS
+    title: SNCR in the calciner riser (ammonia water injected)
+    class: ReactingChemicals
+    reactions: [SNCR, NH3OX]
+    ports:
+      - {id: gas, direction: in}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: out, direction: out}
+  # ---------------------------------------------------------------- coal firing
+  - id: CS
+    block: KS
+    title: Coal mill and dosing (coal split between calciner and main burner)
+    class: SplittingMaterial
+    split: {calc: 0.6219}
+    ports:
+      - {id: in, direction: in, delegates: coal}
+      - {id: calc, direction: out}
+      - {id: kiln, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pwm}
+  # ---------------------------------------------------------------- rotary kiln
+  - id: RK1
+    block: KS
+    title: "Rotary kiln, inlet and transition zones: rest of the calcination, main flame, ferrite phase"
+    class: ReactingChemicals
+    reactions: [CALC, CC, CH, SCAP, NOF, C4AF]
+    conversion: {CALC: 1.0, CC: 1.0, CH: 1.0, SCAP: 1.0, NOF: 0.001510, C4AF: 1.0}
+    ports:
+      - {id: meal, direction: in}
+      - {id: coal, direction: in}
+      - {id: pa, direction: in, delegates: pa}
+      - {id: sec, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pwk}
+  - id: KSEP
+    block: KS
+    title: Kiln inlet (kiln gas to the calciner, solids on through the kiln)
+    class: Separating
+    symbol: box
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: sol, direction: out}
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, CO2F: 1.0, H2O: 1.0, CO: 1.0, NOX: 1.0, NH3: 1.0, H2: 1.0}
+      provenance: assumed
+      source: "D-006: the kiln gas leaves without dust (the kiln's dust cycle not carried, ASSUMED)"
+  - id: RK2
+    block: KS
+    title: "Rotary kiln, sintering zone: aluminate and belite"
+    class: ReactingChemicals
+    reactions: [C3A, C2S]
+    conversion: {C3A: 1.0, C2S: 1.0}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: RK3
+    block: KS
+    title: "Rotary kiln, burning zone: alite from belite and lime"
+    class: ReactingChemicals
+    reactions: [C3S]
+    conversion: {C3S: 0.9545}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  # ---------------------------------------------------------------- grate cooler
+  - id: CLC
+    block: KS
+    title: Grate cooler, clinker side (clinker cooled by the air)
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: clk}
+      - {id: q, direction: out, kind: energy}
+  - id: CLA
+    block: KS
+    title: Grate cooler, air side (secondary, tertiary and exhaust air; cooler fans)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in, delegates: ca}
+      - {id: sec, direction: out}
+      - {id: ter, direction: out}
+      - {id: exh, direction: out, delegates: cex}
+      - {id: q, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy, delegates: pwc}
+
+streams:
+  # ---------------------------------------------------------------- raw materials
+  - id: S1
+    title: Limestone to the raw mill
+    from: LST.out
+    to: RM.lst
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3: ambient 1.013 bar"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 3.8.3: raw material at 15 C"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.8742, MGCO3: 0.0141, SIO2: 0.0329, AL2O3: 0.0094, FE2O3: 0.0047, MIN: 0.003572, C: 0.001128, H2O: 0.06}, provenance: assumed, source: "D-003: high-grade limestone, dry 93.0 % CaCO3 (52.1 % CaO), 1.5 % MgCO3, 3.5 % SiO2, 1.0 % Al2O3, 0.5 % Fe2O3, 0.38 % minor oxides, 0.12 % organic carbon, each inside the CLM BREF Table 1.8 ranges, ASSUMED; 6 wt% moisture (CEMCAP D3.2 section 3.2.1)"}
+        flow: {value: 166597.0, provenance: calculated, source: 'cheme process propagate: spec rate (S31 flow kg/h 125000)', fingerprint: e4eb1e93d1805598}
+  - id: S2
+    title: Clay and shale to the raw mill
+    from: CLY.out
+    to: RM.cly
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 3.8.3"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.0564, MGCO3: 0.0188, SIO2: 0.5828, AL2O3: 0.1598, FE2O3: 0.0658, MIN: 0.0564, H2O: 0.06}, provenance: assumed, source: "D-003: dry 62 % SiO2, 17 % Al2O3, 7 % Fe2O3, 6 % CaCO3, 2 % MgCO3, 6 % minor oxides (K2O, Na2O, TiO2 ...), inside the CLM BREF Table 1.8 ranges for clay, ASSUMED; combined water of the clay minerals not carried (L-2); 6 wt% moisture"}
+        flow: {value: 28059.3, provenance: calculated, source: 'cheme process propagate: spec meal-alumina (S10 AL2O3 per S10 FE2O3 (mass) 1.6582)', fingerprint: e4eb1e93d1805598}
+  - id: S3
+    title: Sand to the raw mill
+    from: SND.out
+    to: RM.snd
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 3.8.3"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.0047, SIO2: 0.893, AL2O3: 0.0235, FE2O3: 0.0094, MIN: 0.0094, H2O: 0.06}, provenance: assumed, source: "D-003: dry 95 % SiO2, 2.5 % Al2O3, 1.0 % Fe2O3, 0.5 % CaCO3, 1.0 % minor oxides, inside the CLM BREF Table 1.8 ranges for sand, ASSUMED; 6 wt% moisture"}
+        flow: {value: 4871.25, provenance: calculated, source: 'cheme process propagate: spec meal-lime (S10 CACO3 per S10 SIO2 (mass) 5.5898)', fingerprint: e4eb1e93d1805598}
+  - id: S4
+    title: Iron ore to the raw mill
+    from: IRO.out
+    to: RM.iro
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 3.8.3"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.0094, SIO2: 0.1128, AL2O3: 0.0282, FE2O3: 0.752, MIN: 0.0376, H2O: 0.06}, provenance: assumed, source: "D-003: dry 80 % Fe2O3, 12 % SiO2, 3 % Al2O3, 1 % CaCO3, 4 % minor oxides, inside the CLM BREF Table 1.8 ranges for an Fe source, ASSUMED; 6 wt% moisture"}
+        flow: {value: 1418.25, provenance: calculated, source: 'cheme process propagate: spec meal-silica (S10 SIO2 per S10 FE2O3 (mass) 7.0408)', fingerprint: e4eb1e93d1805598}
+  - id: S5
+    title: False air into the raw mill
+    from: FAM.out
+    to: RM.fam
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3: ambient 15 C"}
+        flow: {value: 69903, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 3.8.3 and Table 3.11: air leak in the mill 69,903 kg/h, interconnected operation with low air leak (D-006)"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 2.1, dry air (Ar and CO2 counted as N2; humidity not carried, ASSUMED)"}
+  - id: S6
+    title: Ground raw meal in the mill gas to the bag filter
+    from: RM.out
+    to: FLT.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 96.0, provenance: assumed, source: "D-006: draught of the main fan, ASSUMED"}
+        temperature: {value: 403.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.11: 130 C at the stack, interconnected operation with low air leak"}
+        flow: {value: 522847.0, provenance: calculated, source: 'cheme process propagate: mixer RM from S1 S2 S3 S4 S5 S30', fingerprint: ae83ad01c249d4ba}
+        composition: {basis: mole_fraction, values: {CACO3: 0.122312, MGCO3: 0.00283622, SIO2: 0.0364498, AL2O3: 0.00505856, FE2O3: 0.00194785, MIN: 0.00236986, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 0.00123354, S: 0.0, H2: 0.0, H2O: 0.0849831, N2: 0.49986, O2: 0.0578074, CO2: 0.118691, CO2F: 0.0655521, CO: 0.000720386, NOX: 0.000173472, NH3: 4.62589e-06}, provenance: calculated, source: 'cheme process propagate: mixer RM from S1 S2 S3 S4 S5 S30', fingerprint: 467d2f2caec827f2}
+  - id: S7
+    title: Stack gas
+    from: FLT.gas
+    to: STK.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006: after the main fan, ASSUMED"}
+        temperature: {value: 403.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.11: 130 C, interconnected operation with low air leak"}
+        flow: {value: 321808.0, provenance: calculated, source: 'cheme process propagate: separator FLT from S6', fingerprint: 93b863436ef5bb39}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.0, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0936366, N2: 0.609921, O2: 0.0705356, CO2: 0.144825, CO2F: 0.0799856, CO: 0.000879003, NOX: 0.000211668, NH3: 5.64444e-06}, provenance: calculated, source: 'cheme process propagate: separator FLT from S6', fingerprint: 93b863436ef5bb39}
+  - id: S10
+    title: Raw meal (kiln feed) to the preheater
+    from: FLT.meal
+    to: PH1.meal
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 333.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 3.8.3: the raw material heated from 15 to 60 C in the mill"}
+        flow: {value: 201039.0, provenance: calculated, source: 'cheme process propagate: recycle FLT from S6 (tear, broyden)', fingerprint: 55eb31bd6e876fc6}
+        composition: {basis: mole_fraction, values: {CACO3: 0.677812, MGCO3: 0.0157173, SIO2: 0.201992, AL2O3: 0.0280329, FE2O3: 0.0107943, MIN: 0.013133, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 0.00683586, S: 0.0, H2: 0.0, H2O: 0.0456819, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle FLT from S6 (tear, broyden)', fingerprint: 55eb31bd6e876fc6}
+  - id: S11
+    title: False air into the preheater
+    from: FAP.out
+    to: PH1.fa
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 2.1, dry air"}
+        flow: {value: 5266.34, provenance: calculated, source: 'cheme process propagate: spec false-air (S30 O2 mole fraction 0.03)', fingerprint: e4eb1e93d1805598}
+  - id: S12
+    title: Meal and gas in the preheater
+    from: PH1.out
+    to: PH2.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 96.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 587.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.4: raw gas 314 C after the preheater"}
+        flow: {value: 440698.0, provenance: calculated, source: 'cheme process propagate: reactor PH1 from S10 S11 S29', fingerprint: ef3b98aa87fc73ee}
+        composition: {basis: mole_fraction, values: {CACO3: 0.162011, MGCO3: 0.00375677, SIO2: 0.0482804, AL2O3: 0.00670046, FE2O3: 0.00258007, MIN: 0.00313907, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 1.85508e-19, S: 0.0, H2: 0.0, H2O: 0.0426743, N2: 0.462068, O2: 0.0235566, CO2: 0.157215, CO2F: 0.0868284, CO: 0.000954207, NOX: 0.000229777, NH3: 6.12734e-06}, provenance: calculated, source: 'cheme process propagate: reactor PH1 from S10 S11 S29', fingerprint: 7c720ac630c14ef9}
+  - id: S13
+    title: Preheated meal to the calciner
+    from: PH2.meal
+    to: PC.meal
+    template: kiln
+    state:
+      design:
+        pressure: {value: 98.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1053.15, provenance: assumed, source: "D-006: about 780 C leaving stage 4 of a five-stage preheater (Kolip 2019, SRC-3, Table 7, 745.7 to 798.5 C for its three fuels), ASSUMED; no calcination before the calciner (the bottom cyclone counted with the calciner, as SRC-2 does)"}
+        flow: {value: 188700.0, provenance: calculated, source: 'cheme process propagate: separator PH2 from S12', fingerprint: 6a935547dafd784c}
+        composition: {basis: mole_fraction, values: {CACO3: 0.715382, MGCO3: 0.0165885, SIO2: 0.213189, AL2O3: 0.0295868, FE2O3: 0.0113927, MIN: 0.013861, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 8.19136e-19, S: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator PH2 from S12', fingerprint: 6a935547dafd784c}
+  - id: S14
+    title: Coal, as fired
+    from: COAL.out
+    to: CS.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        flow: {value: 14359.7, provenance: assumed, source: "scripts/balance.py: the coal that closes the kiln system's energy balance at the LHV of CEMCAP D3.2 Table 3.3 (D-008)"}
+        composition: {basis: mass_fraction, values: {C: 0.69, H2: 0.04, O2: 0.09, N2: 0.0048, S: 0.005, H2O: 0.005, SIO2: 0.06831, AL2O3: 0.045045, FE2O3: 0.0066, CAO: 0.03003, MGO: 0.002805, MIN: 0.01241}, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.3, coal as fired: C 69.00, H 4.00, O 9.00, N 0.48, S 0.50, moisture 0.50, ash 16.50 wt% (ash: SiO2 41.40, Al2O3 27.30, Fe2O3 4.00, CaO 18.20, MgO 1.70 wt%; TiO2, P2O5, Mn2O3, SO3, K2O and Na2O 7.40 wt% with the 0.02 wt% Cl carried as MIN)"}
+  - id: S15
+    title: Coal to the calciner
+    from: CS.calc
+    to: PC.coal
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 288.15, provenance: assumed, source: "D-006, ASSUMED"}
+        flow: {value: 8930.3, provenance: calculated, source: 'cheme process propagate: splitter CS from S14', fingerprint: 37b6b58a2c0b956c}
+        composition: {basis: mass_fraction, values: {C: 0.69, H2: 0.04, O2: 0.09, N2: 0.0048, S: 0.005, H2O: 0.005, SIO2: 0.06831, AL2O3: 0.045045, FE2O3: 0.0066, CAO: 0.03003, MGO: 0.002805, MIN: 0.01241}, provenance: calculated, source: 'cheme process propagate: splitter CS from S14', fingerprint: dc21168414ff2a06}
+  - id: S16
+    title: Coal to the main burner
+    from: CS.kiln
+    to: RK1.coal
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 288.15, provenance: assumed, source: "D-006, ASSUMED"}
+        flow: {value: 5429.4, provenance: calculated, source: 'cheme process propagate: splitter CS from S14 S15', fingerprint: ccebfb2e322de2e0}
+        composition: {basis: mass_fraction, values: {C: 0.69, H2: 0.04, O2: 0.09, N2: 0.0048, S: 0.005, H2O: 0.005, SIO2: 0.06831, AL2O3: 0.045045, FE2O3: 0.0066, CAO: 0.03003, MGO: 0.002805, MIN: 0.01241}, provenance: calculated, source: 'cheme process propagate: splitter CS from S14', fingerprint: dc21168414ff2a06}
+  - id: S17
+    title: Primary air to the main burner
+    from: PAIR.out
+    to: RK1.pa
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: assumed, source: "D-006: ambient (SRC-2 Table 3.7 gives 50 C from the fan's compression, not carried), ASSUMED"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 2.1, dry air"}
+        flow: {value: 4251.57, provenance: calculated, source: 'cheme process propagate: spec primary-air (S17 per S21 (mass) 0.08696)', fingerprint: e4eb1e93d1805598}
+  - id: S18
+    title: Hot meal (about 95 % calcined) to the kiln
+    from: CY5.meal
+    to: RK1.meal
+    template: kiln
+    state:
+      design:
+        pressure: {value: 99.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1133.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.9: 860 C at the calciner outlet (E-200); the CLM BREF (1.2.5.4) gives about 870 C"}
+        flow: {value: 127272.0, provenance: calculated, source: 'cheme process propagate: separator CY5 from S32', fingerprint: 073a8ccbeb910bee}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0354032, MGCO3: 0.0, SIO2: 0.215894, AL2O3: 0.0311828, FE2O3: 0.0114538, MIN: 0.014387, CAO: 0.67429, MGO: 0.0167179, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.000670258, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CY5 from S32', fingerprint: 073a8ccbeb910bee}
+  - id: S20
+    title: Cooling air to the grate cooler
+    from: CAIR.out
+    to: CLA.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        temperature: {value: 288.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) section 2.3"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 2.1, dry air"}
+        flow: {value: 297338.0, provenance: calculated, source: 'cheme process propagate: spec cooling-air (S20 per S31 (mass) 2.3787)', fingerprint: e4eb1e93d1805598}
+  - id: S21
+    title: Secondary air to the kiln
+    from: CLA.sec
+    to: RK1.sec
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.8, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1055.12, provenance: assumed, source: "scripts/balance.py: the temperature at which the secondary and tertiary air take the clinker's heat less the exhaust air's (at 285 C) and the cooler's wall loss; CEMCAP D3.2 Table 3.8 gives 1,137 C with less air (D-008)"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 1351e443c04f2ae4}
+        flow: {value: 48891.3, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 61a04c5f5b0afb45}
+  - id: S22
+    title: Tertiary air to the calciner
+    from: CLA.ter
+    to: PC.ter
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.5, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1055.12, provenance: assumed, source: "scripts/balance.py: as S21; CEMCAP D3.2 Table 3.8 gives 1,086 C with less air (D-008)"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 1351e443c04f2ae4}
+        flow: {value: 102950.0, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 61a04c5f5b0afb45}
+  - id: S23
+    title: Cooler exhaust air
+    from: CLA.exh
+    to: CEX.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 558.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.8: exhaust air 285 C"}
+        composition: {basis: mole_fraction, values: {N2: 0.7905, O2: 0.2095}, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20', fingerprint: 1351e443c04f2ae4}
+        flow: {value: 145497.0, provenance: calculated, source: 'cheme process propagate: splitter CLA from S20 S21 S22', fingerprint: 751429b3f0e5626b}
+  - id: S24
+    title: Kiln gas to the calciner
+    from: KSEP.gas
+    to: PC.kgas
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1351.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.9: 1,078 C leaving the rotary kiln (E-100)"}
+        flow: {value: 60844.9, provenance: calculated, source: 'cheme process propagate: recycle KSEP from S25 (tear, broyden)', fingerprint: 55eb31bd6e876fc6}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.0, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.055063, N2: 0.733408, O2: 0.015, CO2: 0.0370834, CO2F: 0.157227, CO: 0.0, NOX: 0.00221824, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle KSEP from S25 (tear, broyden)', fingerprint: 55eb31bd6e876fc6}
+  - id: S25
+    title: Kiln charge with the kiln gas (inlet zone)
+    from: RK1.out
+    to: KSEP.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1351.15, provenance: assumed, source: "D-006: at the kiln gas's temperature, ASSUMED (a bookkeeping stream)"}
+        flow: {value: 185844.0, provenance: calculated, source: 'cheme process propagate: reactor RK1 from S16 S17 S18 S21', fingerprint: 303e37f1f420b2af}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.115004, AL2O3: 0.0109165, FE2O3: 0.0, MIN: 0.00777307, CAO: 0.349133, MGO: 0.00888007, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.00607521, CASO4: 0.000566315, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0276224, N2: 0.367916, O2: 0.00752516, CO2: 0.0186028, CO2F: 0.078873, CO: 0.0, NOX: 0.00111279, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor RK1 from S16 S17 S18 S21', fingerprint: 8d8dab6f16aaff08}
+  - id: S26
+    title: Kiln charge to the sintering zone
+    from: KSEP.sol
+    to: RK2.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1573.15, provenance: assumed, source: "D-006: about 1300 C, where the liquid phase forms, ASSUMED"}
+        flow: {value: 124999.0, provenance: calculated, source: 'cheme process propagate: separator KSEP from S25', fingerprint: ac3dd9ba6f73701b}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.23077, AL2O3: 0.0219054, FE2O3: 0.0, MIN: 0.0155977, CAO: 0.70058, MGO: 0.017819, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0121907, CASO4: 0.00113638, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator KSEP from S25', fingerprint: ac3dd9ba6f73701b}
+  - id: S27
+    title: Kiln charge to the burning zone
+    from: RK2.out
+    to: RK3.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1673.15, provenance: assumed, source: "D-006, ASSUMED"}
+        flow: {value: 124999.0, provenance: calculated, source: 'cheme process propagate: reactor RK2 from S26', fingerprint: 89849b9b77e1c77d}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.032994, CAO: 0.366634, MGO: 0.0376928, C3S: 0.0, C2S: 0.488151, C3A: 0.0463368, C4AF: 0.0257872, CASO4: 0.0024038, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor RK2 from S26', fingerprint: 4055fc461f000277}
+  - id: S28
+    title: Hot clinker to the grate cooler
+    from: RK3.out
+    to: CLC.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 100.8, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1723.15, provenance: given, source: "CLM BREF (SRC-1) section 1.2.5.7: hot clinker at 1 450 C entering the cooler"}
+        flow: {value: 124999.0, provenance: calculated, source: 'cheme process propagate: reactor RK3 from S27', fingerprint: e0cc06842170813f}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.0507563, CAO: 0.0256625, MGO: 0.0579847, C3S: 0.538349, C2S: 0.212598, C3A: 0.0712822, C4AF: 0.0396697, CASO4: 0.00369788, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor RK3 from S27', fingerprint: 44a90b3ec5977566}
+  - id: S29
+    title: Calciner gas after the SNCR to the preheater
+    from: SNC.out
+    to: PH1.gas
+    template: kiln
+    state:
+      design:
+        pressure: {value: 98.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1133.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.9: 860 C (E-200)"}
+        flow: {value: 234393.0, provenance: calculated, source: 'cheme process propagate: recycle SNC from S33 S34 (tear, broyden)', fingerprint: 55eb31bd6e876fc6}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.0, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0427352, N2: 0.601554, O2: 0.0278835, CO2: 0.211574, CO2F: 0.115936, CO: 0.0, NOX: 0.000309226, NH3: 8.24596e-06}, provenance: calculated, source: 'cheme process propagate: recycle SNC from S33 S34 (tear, broyden)', fingerprint: 55eb31bd6e876fc6}
+  - id: S30
+    title: Preheater gas with dust to the raw mill
+    from: PH2.gas
+    to: RM.kgas
+    template: kiln
+    state:
+      design:
+        pressure: {value: 94.0, provenance: assumed, source: "D-006: preheater fan suction, ASSUMED"}
+        temperature: {value: 587.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.4: raw gas 314 C after the preheater"}
+        flow: {value: 251998.0, provenance: calculated, source: 'cheme process propagate: separator PH2 from S12', fingerprint: 6a935547dafd784c}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0106464, MGCO3: 0.000246873, SIO2: 0.00317271, AL2O3: 0.000440316, FE2O3: 0.000169547, MIN: 0.000206282, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 1.21905e-20, S: 0.0, H2: 0.0, H2O: 0.0543471, N2: 0.588458, O2: 0.0300001, CO2: 0.200218, CO2F: 0.110579, CO: 0.00121521, NOX: 0.000292628, NH3: 7.80336e-06}, provenance: calculated, source: 'cheme process propagate: separator PH2 from S12', fingerprint: 6a935547dafd784c}
+  - id: S31
+    title: Clinker to storage
+    from: CLC.out
+    to: CLK.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 388.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.8: cooled clinker 115 C"}
+        flow: {value: 124999.0, provenance: calculated, source: 'cheme process propagate: pass-through CLC from S28', fingerprint: ff8539422ce93c24}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.0507563, CAO: 0.0256625, MGO: 0.0579847, C3S: 0.538349, C2S: 0.212598, C3A: 0.0712822, C4AF: 0.0396697, CASO4: 0.00369788, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, CO2F: 0.0, CO: 0.0, NOX: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through CLC from S28', fingerprint: ff8539422ce93c24}
+  - id: S32
+    title: Calciner outlet (gas and calcined meal) to the bottom cyclone
+    from: PC.out
+    to: CY5.in
+    template: kiln
+    state:
+      design:
+        pressure: {value: 99.0, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1133.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.9: 860 C (E-200)"}
+        flow: {value: 361425.0, provenance: calculated, source: 'cheme process propagate: reactor PC from S13 S15 S22 S24', fingerprint: f848cdbd0aafd7f2}
+        composition: {basis: mole_fraction, values: {CACO3: 0.00801553, MGCO3: 0.0, SIO2: 0.04888, AL2O3: 0.00706001, FE2O3: 0.00259322, MIN: 0.00325732, CAO: 0.152664, MGO: 0.00378505, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.000151751, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0314781, N2: 0.466064, O2: 0.0216605, CO2: 0.164028, CO2F: 0.0898826, CO: 0.0, NOX: 0.000479473, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor PC from S13 S15 S22 S24', fingerprint: 077a77e04b77fb63}
+  - id: S33
+    title: Calciner gas to the SNCR
+    from: CY5.gas
+    to: SNC.gas
+    template: kiln
+    state:
+      design:
+        pressure: {value: 98.5, provenance: assumed, source: "D-006, ASSUMED"}
+        temperature: {value: 1133.15, provenance: given, source: "CEMCAP D3.2 (SRC-2) Table 3.9: 860 C (E-200)"}
+        flow: {value: 234153.0, provenance: calculated, source: 'cheme process propagate: separator CY5 from S32', fingerprint: 073a8ccbeb910bee}
+        composition: {basis: mole_fraction, values: {CACO3: 0.0, MGCO3: 0.0, SIO2: 0.0, AL2O3: 0.0, FE2O3: 0.0, MIN: 0.0, CAO: 0.0, MGO: 0.0, C3S: 0.0, C2S: 0.0, C3A: 0.0, C4AF: 0.0, CASO4: 0.0, C: 0.0, S: 0.0, H2: 0.0, H2O: 0.0406908, N2: 0.602467, O2: 0.0279999, CO2: 0.212034, CO2F: 0.116189, CO: 0.0, NOX: 0.0006198, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CY5 from S32', fingerprint: 073a8ccbeb910bee}
+  - id: S34
+    title: Ammonia water to the SNCR
+    from: NH3W.out
+    to: SNC.nh3
+    template: kiln
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007, ASSUMED"}
+        temperature: {value: 288.15, provenance: assumed, source: "D-007, ASSUMED"}
+        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: given, source: "CLM BREF (SRC-1) section 1.4.5.1.7: ammonia water with up to 25 % NH3 (25 % ammonia solution in the high efficiency SNCR), D-007"}
+        flow: {value: 239.825, provenance: calculated, source: 'cheme process propagate: spec sncr-ammonia (S34 NH3 per S33 NOX (mole) 0.8)', fingerprint: e4eb1e93d1805598}
+  # ---------------------------------------------------------------- energy
+  - {id: Q1, title: Heat from the clinker to the cooling air, kind: energy, from: CLC.q, to: CLA.q, state: {design: {duty: {value: 47122.5, provenance: assumed, source: "scripts/balance.py: the clinker's sensible heat from 1723 to 388 K, its phases as their oxides (NASA Glenn data, Kopp's rule ASSUMED), D-008"}}}}
+  - {id: P1, title: Raw mill and its separator, kind: energy, from: POWER.rm, to: RM.pw, state: {design: {duty: {value: 4127.4, provenance: assumed, source: "scripts/balance.py: raw material preparation, 25/53 of the clinker line's 70 kWh/t (CSI/ECRA 2017 Annex II and Paper No. 2), D-009"}}}}
+  - {id: P2, title: Main fan and bag filter, kind: energy, from: POWER.id, to: FLT.pw, state: {design: {duty: {value: 1238.2, provenance: assumed, source: "scripts/balance.py: 30 % (ASSUMED) of clinker production's 25/53 of 70 kWh/t (CSI/ECRA 2017), D-009"}}}}
+  - {id: P3, title: "Kiln drive, preheater fan and burner", kind: energy, from: POWER.kl, to: RK1.pw, state: {design: {duty: {value: 1857.3, provenance: assumed, source: "scripts/balance.py: 45 % (ASSUMED) of clinker production's 25/53 of 70 kWh/t (CSI/ECRA 2017), D-009"}}}}
+  - {id: P4, title: Cooler fans, kind: energy, from: POWER.cl, to: CLA.pw, state: {design: {duty: {value: 1031.8, provenance: assumed, source: "scripts/balance.py: 25 % (ASSUMED) of clinker production's 25/53 of 70 kWh/t (CSI/ECRA 2017), D-009"}}}}
+  - {id: P5, title: Coal mill, kind: energy, from: POWER.cm, to: CS.pw, state: {design: {duty: {value: 495.3, provenance: assumed, source: "scripts/balance.py: fuel preparation, 3/53 of the clinker line's 70 kWh/t (CSI/ECRA 2017), D-009"}}}}
+layout: {bfd: {}, pfd: {}}
