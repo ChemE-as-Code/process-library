@@ -28,8 +28,9 @@ says how to add a process.
 
 ## Processes
 
-The table lists 151 public process folders: 145 engineering projects (a `plant.yaml` with a process
-flowsheet) and 6 library utilities (manifest and LCI dataset only); no manifest-only entries remain.
+The table lists 154 public process folders: 154 engineering projects (a `plant.yaml` with a process
+flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
+LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
