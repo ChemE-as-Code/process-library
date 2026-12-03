@@ -272,7 +272,9 @@ land) are biosphere exchanges, identified by the **biosphere3 UUID** of the data
 `flow:` identity, which core writes from its curated crosswalk
 (`data/elementary-flows.yaml`, UUIDs read from ecoinvent's published elementary-exchange list as
 shipped with bw2io, BSD-3-Clause). The identity's name, categories and unit are exported and
-its `per_unit` converts the amount (water is derived in kg and exported in m3, 0.001 m3/kg). The
+its `per_unit` converts an amount in kg (water is derived in kg and exported in m3, 0.001 m3/kg;
+a model substance in kg is exported as another in kg, e.g. utility-wwtp's CH2O as COD at 32/30.026,
+#695); an amount already in the list's unit (other than kg) is taken as it is. The
 UUID goes in the `atlas flow uuid` column. `biosphere:` of the mappings is keyed by flow
 identity too: an entry keyed by a UUID corrects the name and categories the dataset gives; an
 entry keyed by component (`CO2/biogenic`, `CH4/fossil`, ...) serves a dataset without identities
