@@ -3,7 +3,7 @@ schema: cheme/plant/v1
 name: "NPK 15-15-15 nitrophosphate plant"
 # The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
 requires: cheme-as-code>=1.13
-description: ""
+description: "NPK 15-15-15 by the nitrophosphate (ODDA) route, 50 t/h: phosphate rock (Khouribga model) digested in 60 wt% nitric acid at 343 K, sand removed, calcium nitrate tetrahydrate (CNTH) crystallised at 278 K by evaporating the plant's liquid ammonia and filtered off with a nitric acid wash; the nitrophosphoric acid neutralised with ammonia (its heat evaporates the slurry), potash, AN solution and a dolomite filler mixed in, spherodiser granulation on natural-gas-heated air, combined scrubbing, plate-bank product cooling; the CNTH converted with ammonia and CO2 to lime and ammonium nitrate, the AN solution evaporated to 95 wt% on MP steam, lime and AN solution co-products for CAN; continuous, concept stage (issue ChemE-as-Code/process-library#617)"
 units: SI
 stage: concept
 stages:
@@ -19,7 +19,9 @@ stages:
 # project: {number: "24-017", client: "", site: "", revision: A}
 # P&ID sheets, DEXPI 2.0.1 XML. Empty: every pid/*.xml. A sheet not drawn yet is
 # `status: planned` (no file needed); `cheme sheet new P-01` starts it.
-sheets: []
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
 #  - {id: P-01, file: pid/P-01.xml, title: Feed and reaction, status: planned}
 # The block and process flow diagrams are generated from process/flowsheet.yaml by
 # `cheme process build` (skill `process-design`); declare them by kind:

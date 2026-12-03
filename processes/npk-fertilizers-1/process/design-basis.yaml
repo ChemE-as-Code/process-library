@@ -1,0 +1,91 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# NPK 15-15-15 by the nitrophosphate (ODDA) route with the CNTH converted to ammonium nitrate and
+# lime, issue ChemE-as-Code/process-library#617. The process follows the EFMA BAT booklet No. 7
+# (2000) and the EU LVIC-AAF BREF (2007) chapter 7 (DESIGN.md SRC-1, SRC-2); values marked ASSUMED
+# are engineering choices of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: NPK 15-15-15 granules from the product cooler E-501 to coating and storage
+  product_t_per_d: 1200                 # 50 t/h; AMI Linz's size, the BREF's typical plant (D-002)
+  product_kg_per_h: 50000
+  operating_hours_per_year: 8000        # ASSUMED (D-002): 400 kt/a
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Phosphate rock
+    terminal: ROCK
+    source_of_values: "Khouribga (Morocco) analysis of LVIC-AAF BREF Table 5.2 written as five minerals (D-003); flow solved for 50 t/h of product"
+    composition_wt_percent: {fluorapatite: 79.11, fluorite: 2.10, calcite: 10.23, quartz: 1.90, other gangue: 6.66}
+  - name: Nitric acid 60 wt%
+    terminal: HNA
+    source_of_values: "nitric-acid-1's product (313 K); flow solved for the free acid of EFMA's typical NP solution (D-004, D-005)"
+    composition_wt_percent: {nitric acid: 60, water: 40}
+    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}   # ASSUMED
+  - name: Liquid ammonia
+    terminal: NH3L
+    source_of_values: "ammonia-1's refrigerated liquid product (240 K), taken as pure; flow solved for 50 kg/h of free ammonia after the NPK neutraliser and for the conversion's ammonium carbonate (D-005, D-006, D-009)"
+    composition_mol_percent: {ammonia: 100}
+    conditions: {pressure_kPa_a: 400, temperature_K: 240.15}   # ASSUMED
+  - name: CO2
+    terminal: CO2F
+    source_of_values: "an ammonia plant's CO2 removal (EFMA booklet No. 7, 2.2.1), taken as pure; flow solved for 2 % ammonium carbonate excess (D-006)"
+    composition_mol_percent: {carbon dioxide: 100}
+  - name: Potassium chloride
+    terminal: KCLF
+    source_of_values: "potassium-chloride-1's dried product (D-009); flow solved for 15 % K2O"
+    composition_wt_percent: {potassium chloride: 99.066, sodium chloride: 0.834, water: 0.100}
+  - name: Dolomite filler
+    terminal: DOLF
+    source_of_values: "ASSUMED filler that closes the grade (D-009)"
+    composition_wt_percent: {dolomite: 100}
+  - name: Process water
+    terminal: WAT
+    source_of_values: "sand wash, digester scrubber, lime wash and combined scrubber make-up, ASSUMED amounts (D-004, D-006, D-007, D-010)"
+    composition_wt_percent: {water: 100}
+  - name: Natural gas
+    terminal: NG
+    source_of_values: "the spherodiser's heat balance (scripts/balance.py, D-010); taken as methane"
+    composition_mol_percent: {methane: 100}
+  - name: Air to the spherodiser's air heater
+    terminal: AIR
+    source_of_values: "the spherodiser's heat balance (scripts/balance.py, D-010)"
+    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+products:
+  - name: NPK 15-15-15
+    terminal: NPK
+    purity: "15.00 % N, 15.00 % P2O5, 15.00 % K2O, 1.0 wt% water, granules at 308 K before coating (D-009, D-010); modelled as NH4NO3, NH4H2PO4, CaHPO4, CaF2, KCl, NaCl, the rock's dissolved gangue and a dolomite filler"
+  - name: Ammonium nitrate solution 95 wt% (co-product)
+    terminal: ANS
+    use: "to a CAN granulation plant of the complex (EFMA booklet No. 7, 2.1); 95 wt% ASSUMED (D-006)"
+  - name: Lime filter cake (co-product)
+    terminal: LIME
+    use: "precipitated CaCO3 with about 19 wt% water to the CAN plant as its filler (EFMA booklet No. 7, 2.2.4.1)"
+  - name: Washed sand (by-product)
+    terminal: SAND
+    use: "building material (EFMA booklet No. 7, 2.2.3 and 8.1.3)"
+  - name: Effluent
+    terminal: WW
+    use: "sand wash liquor, digester scrubber liquor and AN evaporator condensate to biological treatment (D-007)"
+  - name: Digester off-gas
+    terminal: OG1
+    use: "after its water scrubber to atmosphere: the rock's CO2, NOx 0.2 kg/t and F 0.02 kg/t (EFMA BAT levels, D-007)"
+  - name: Conversion off-gas
+    terminal: OG2
+    use: "excess CO2 and 0.2 kg NH3 per t to atmosphere (EFMA BAT level, D-007)"
+  - name: Spherodiser and neutraliser gases
+    terminal: STACK
+    use: "after the combined scrubber to atmosphere at AMI Linz's loads (D-010)"
+utilities:
+  - {name: MP steam, pressure_kPa_a: 900, saturation_K: 448.5, use: "AN evaporator E-301 (EFMA booklet No. 7, 2.2.4.2: saturated steam of at most 9 bar)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); digesters, liquor precooler, conversion, AN condenser, neutraliser surplus, product cooler"}
+  - {name: Liquid ammonia as refrigerant, note: "the ammonia feed evaporates in the crystallisers' coils and the precooler (EFMA booklet No. 7, 4: the cooling energy of the CNTH crystallisation comes from the ammonia needed for ammoniation)"}
+  - {name: Electric power, use: "fans, the spherodiser drum, screens and crusher, filters, agitators, pumps (D-008)"}
+site:
+  location: ASSUMED generic EU site in a fertiliser complex with ammonia, nitric acid and CAN plants, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "The rock dissolves completely; the quartz is removed as sand, the other gangue stays dissolved and goes to the product (D-003, D-004)."
+  - "The CNTH crystallises with an imposed yield that gives EFMA's typical NP solution (CaO/P2O5 0.252, free acid as its NO3-N); core cannot vary a yield, so the yield is entered by hand (L-1)."
+  - "The neutralisation is three conversion steps in series to NH4NO3, CaF2, CaHPO4 and NH4H2PO4 at about pH 5 (D-009); its heat boils the slurry to 12 wt% water, the surplus goes to cooling water."
+  - "Reaction heats are those of the pure substances (formation enthalpies); heats of solution and dilution are left out (L-2)."
+  - "Emissions are set to EFMA's BAT levels for the acid and conversion units and to AMI Linz's combined scrubber for the NPK unit (D-007, D-010)."
