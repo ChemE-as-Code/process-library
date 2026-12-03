@@ -58,7 +58,7 @@ flows:
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam 450 kPa(a) from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy streams Q2 and Q4, the flash-line heaters and the lights column reboiler, 0.0137 kWh/kg (D-008)"
-    notes: "The process duties of a light-diluent loop only, a twentieth of the IEA's best-practice 0.28 kWh/kg of steam for HDPE; tracing, the treaters' regeneration, tank and building heat and flare steam are not counted (dataset system_boundary.excluded, D-008)."
+    notes: "The flash line and a lights column on the uncondensed gas only, a twentieth of the IEA's best-practice 0.28 kWh/kg of steam for HDPE: the condensed diluent returns without the distillation the POL BREF's loop process has (ASSUMED, D-006; roughly 0.02 to 0.05 kWh/kg more), and tracing, the treaters' regeneration, a heated powder dryer, tank and building heat and flare steam are not counted (dataset system_boundary.excluded, D-008)."
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q1, Q3, Q5 and Q6, 1.31 kWh/kg, the loop reactor's jackets 1.05 kWh/kg (D-008)"
@@ -69,7 +69,7 @@ flows:
     source: "flowsheet stream S27, 0.100 kg/kg (D-006)"
   - key: product:PWASTE
     treatment: {kind: waste, route: "incineration of polyethylene lumps, purges and fines (D-006)"}
-    missing: "not mapped (an Atlas gap, D-010): no treatment entry for plastic waste incineration in the shared vocabulary; connect to: treatment of waste polyethylene, municipal or hazardous waste incineration, per kg"
+    missing: "not mapped (an Atlas gap, D-010): no treatment entry for plastic waste incineration in the shared vocabulary (waste-incineration-1 burns mixed municipal waste per t as a producer of power and heat, a different composition and heating value, not a treatment service for polyethylene); connect to: treatment of waste polyethylene, municipal or hazardous waste incineration, per kg"
     source: "flowsheet stream S35, 2.0 g/kg (ASSUMED, D-006)"
   # --- vents
   - {key: product:FLUE, emission: true, source: "the flare's flue gas to atmosphere, stream S33 (D-007)"}
@@ -114,8 +114,8 @@ cutoff:
 emission_exclusions:
   - {id: flare-nox-co-soot, method: flare, equipment: [X-401], reason: "The flowsheet carries the flare's CO2, water and the 2 % unburnt hydrocarbons and hydrogen (S33); its NOx, CO and soot are not estimated at the concept stage (the Plastics Europe eco-profile's HDPE average gives 0.012 kg/t NOx and 0.067 kg/t CO for the whole plant, Table 5), D-007."}
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene, isobutane and 1-butene from flanges, valves, compressor seals and the loop pump are not estimated at the concept stage; the POL BREF's VOC for HDPE plants (0.65 to 5.75 kg/t) includes them (D-010)."}
-  - {id: treater-regeneration, method: combustion, equipment: [D-202], reason: "The treaters' regeneration gas (nitrogen with the desorbed water and hydrocarbons) goes to the flare in plants; its amount is not estimated (D-006)."}
-  - {id: pellet-dust, method: storage-tank, equipment: [D-401], reason: "Polymer dust from the powder handling, pellet dryer, silos and conveying is caught by filters; the POL BREF's HDPE dust (56 to 175 g/t, mainly from drying the powder) is not modelled (D-010)."}
+  - {id: treater-regeneration, method: combustion, equipment: [V-204], reason: "The treaters' regeneration gas (nitrogen with the desorbed water and hydrocarbons) goes to the flare in plants; its amount is not estimated (D-006)."}
+  - {id: pellet-dust, method: storage-tank, equipment: [T-401], reason: "Polymer dust from the powder handling, pellet dryer, silos and conveying is caught by filters; the POL BREF's HDPE dust (56 to 175 g/t, mainly from drying the powder) is not modelled (D-010)."}
 operation:
   hours_per_year: 8000
   life_years: 20
@@ -133,9 +133,9 @@ dataset:
       - "extrusion with underwater pelletising, the pellet water loop and the air-swept silos"
       - "the process duties of the LP steam and the cooling water, and the process drives (the extruder's from the polymer's enthalpy rise, the rest ideal-gas compression and ASSUMED allowances)"
     excluded:
-      - "Steam beyond the flash line and the lights column: the treaters' regeneration, heat tracing, tank and building heat, smokeless-flare steam and the purge nitrogen's heating, not estimated (no open figure). The 13.7 kWh/t counted is far below the IEA's 278 to 806 kWh/t for HDPE (best practice to Western European average) and the Plastics Europe eco-profile's 374 kWh/t of net thermal energy (European average of 2011), which also cover stirred-tank plants in hexane with a solvent distillation (D-008)."
+      - "Steam beyond the flash line and the lights column: the POL BREF's heated rotary dryer after the flash, the treaters' regeneration, heat tracing, tank and building heat, smokeless-flare steam and the purge nitrogen's heating, not estimated (no open figure). The 13.7 kWh/t counted is far below the IEA's 278 to 806 kWh/t for HDPE (best practice to Western European average) and the Plastics Europe eco-profile's 374 kWh/t of net thermal energy (European average of 2011), which also cover stirred-tank plants in hexane with a solvent distillation (D-008)."
       - "Site utilities' own power: chilled water beyond the lights column's refrigeration, compressed air, buildings and lighting, start-ups and grade changes (the cooling water's pumps and fans are in the linked cooling-water service, the nitrogen's power in asu-1). The 293 kWh/t counted lies between the IEA's 250 kWh/t and the eco-profile's 432 kWh/t (D-008)."
-      - "A heavies column for the diluent (oligomers, hexane) and the diluent's distillation beyond the uncondensed gas (D-006)."
+      - "The distillation of the condensed diluent: the POL BREF's loop process sends the whole compressed flash gas to a distillation column, while this flowsheet returns the condensate (96 % of the flash gas) directly and distils only the uncondensed 3.7 % (ASSUMED, a departure from the BREF); that distillation's steam, roughly 20 to 50 kWh/t, and a heavies column for the diluent (oligomers, hexane) are not counted (D-006)."
       - "Fugitive hydrocarbons, the flare's NOx, CO and soot, and polymer dust (POL BREF: VOC 0.65 to 5.75 kg/t and dust 56 to 175 g/t for HDPE plants, fugitives included) (D-010)."
       - "The heat of solution of ethylene in the diluent is inside the polymerisation heat written from the gas; the heat of crystallisation is counted only in the extruder and pellet water balance (L-3)."
     cutoff: "the treaters' adsorbents cut off with their amount (below 0.01 % of the input mass); the flare's pilot gas not estimated"

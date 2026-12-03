@@ -9,8 +9,8 @@
 # - the loop reactor R101 (POL BREF section 3.2.3.1.2: 90-110 degC, 3-4.5 MPa, 96-98 % of the
 #   ethylene polymerised, 30-50 wt% polymer in the loop and 55-65 wt% after the sedimentation
 #   zone) is a conversion step; its discharge goes to the flash tank V201 (the BREF's about
-#   0.15 MPa), the powder through the nitrogen purge column D201 to the extruder X301 (underwater
-#   pelletiser) and the blending and degassing silos D401 (D-004, D-006);
+#   0.15 MPa), the powder through the nitrogen purge column C201 to the extruder X301 (underwater
+#   pelletiser) and the blending and degassing silos T401 (D-004, D-006);
 # - the flash gas is compressed (K201) and condensed (V202); the condensate returns to the loop
 #   through the treaters with the bottoms of the lights column C301, which takes the hydrogen,
 #   ethylene and ethane out of the uncondensed gas; 35 % of its overhead is purged to the flare
@@ -99,7 +99,7 @@ feeds:
       - {id: p201, direction: out, kind: energy}
       - {id: v203, direction: out, kind: energy}
       - {id: x301, direction: out, kind: energy}
-      - {id: d401, direction: out, kind: energy}
+      - {id: t401, direction: out, kind: energy}
 products:
   - {id: HDPE, title: "HDPE pellets to the product silos", category: product, ports: [{id: in, direction: in}]}
   - {id: WW, title: "Pellet water blowdown to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
@@ -230,16 +230,16 @@ steps:
       - {id: vap, direction: out}
       - {id: powder, direction: out}
       - {id: lps, direction: in, kind: energy, delegates: lps1}
-  - id: D201
+  - id: C201
     block: REC
-    title: Purge column D-201 (nitrogen sweep of the powder)
+    title: Purge column C-201 (nitrogen sweep of the powder)
     class: SeparatingByContact
     recovery:
       outlets:
         powder: {PEU: 1.0, PBU: 1.0, HEND: 1.0, IC4: 0.005, C4H8: 0.01}
       provenance: assumed
       source: "D-006: ASSUMED; counter-current nitrogen strips the hydrocarbons to about 100 ppm in the powder (POL BREF section 3.2.3.1.2: residual hydrocarbons reduced to a very low level by nitrogen sweeping)"
-    links: [{target: equipment, ref: D-201}]
+    links: [{target: equipment, ref: C-201}]
     ports:
       - {id: in, direction: in}
       - {id: n2, direction: in, delegates: n2}
@@ -331,9 +331,9 @@ steps:
       - {id: out, direction: out}
   - id: P201
     block: REC
-    title: Diluent recycle pump P-201 through the treaters D-202A/B (alumina, molecular sieve)
+    title: Diluent recycle pump P-201 through the treaters V-204A/B (alumina, molecular sieve)
     class: Pumping
-    links: [{target: equipment, ref: P-201}, {target: equipment, ref: D-202}]
+    links: [{target: equipment, ref: P-201}, {target: equipment, ref: V-204}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: dil}
@@ -348,7 +348,7 @@ steps:
         pellets: {PEU: 0.998, PBU: 0.998, HEND: 0.998, IC4: 1.0, C4H8: 1.0, C2H4: 1.0, C2H6: 1.0}
         waste: {PEU: 0.002, PBU: 0.002, HEND: 0.002}
       provenance: assumed
-      source: "D-006: ASSUMED; the powder melted, pelletised under water and dried with its last hydrocarbons; 0.2 % of the polymer leaves as lumps, start-up and changeover purges and fines (2 kg/t, of the order of the 2.2 kg/t of process waste in the Plastics Europe eco-profile's HDPE average, Table 4); the pellet water make-up leaves as blowdown (POL BREF section 3.2.3.1.2: a small side-stream discharged)"
+      source: "D-006: ASSUMED; the powder melted, pelletised under water and dried with its last hydrocarbons; 0.2 % of the polymer leaves as lumps, start-up and changeover purges and fines to incineration (2 kg/t, ASSUMED; the Plastics Europe eco-profile's total HDPE waste is 2.2 kg/t of every kind, mostly to recovery, Table 4); the pellet water make-up leaves as blowdown (POL BREF section 3.2.3.1.2: a small side-stream discharged)"
     links: [{target: equipment, ref: X-301}]
     ports:
       - {id: powder, direction: in, delegates: powder}
@@ -358,16 +358,16 @@ steps:
       - {id: ww, direction: out, delegates: ww}
       - {id: pw, direction: in, kind: energy, delegates: pw1}
       - {id: cw, direction: out, kind: energy, delegates: cw}
-  - id: D401
+  - id: T401
     block: FIN
-    title: Blending and degassing silos D-401 (air sweep) with pneumatic conveying
+    title: Blending and degassing silos T-401 (air sweep) with pneumatic conveying
     class: SeparatingByContact
     recovery:
       outlets:
         prod: {PEU: 1.0, PBU: 1.0, HEND: 1.0}
       provenance: assumed
       source: "D-006: ASSUMED; the pellets' last hydrocarbons are swept out by air in the silos and leave with the air to atmosphere (POL BREF section 3.2.3.1.2)"
-    links: [{target: equipment, ref: D-401}]
+    links: [{target: equipment, ref: T-401}]
     ports:
       - {id: in, direction: in}
       - {id: air, direction: in, delegates: air}
@@ -409,7 +409,7 @@ streams:
         pressure: {value: 1900, provenance: given, source: "ethylene-1's product stream S505 (D-003)"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C2H4: 0.9995, C2H6: 0.0005}, provenance: given, source: "ethylene-1's polymer-grade product (its stream S505), D-003"}
-        flow: {value: 37200.6, provenance: calculated, source: 'cheme process propagate: spec rate (S29 t/a 300000)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 37200.6, provenance: calculated, source: 'cheme process propagate: spec rate (S29 t/a 300000)', fingerprint: 675f9ee9f1f8ee39}
   - id: S2
     title: 1-Butene
     from: C4E.out
@@ -421,7 +421,7 @@ streams:
         pressure: {value: 4400, provenance: assumed, source: "D-003: pumped to the loop"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C4H8: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
-        flow: {value: 604.452, provenance: calculated, source: 'cheme process propagate: spec butene (S29 PBU mass fraction 0.016)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 604.452, provenance: calculated, source: 'cheme process propagate: spec butene (S29 PBU mass fraction 0.016)', fingerprint: 675f9ee9f1f8ee39}
   - id: S3
     title: Hydrogen
     from: H2F.out
@@ -433,7 +433,7 @@ streams:
         pressure: {value: 4400, provenance: assumed, source: "D-003: from the supplier's header, ASSUMED"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {H2: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
-        flow: {value: 9.03603, provenance: calculated, source: 'cheme process propagate: spec rate (0.0002429 x S1)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 9.03603, provenance: calculated, source: 'cheme process propagate: spec rate (0.0002429 x S1)', fingerprint: 675f9ee9f1f8ee39}
   - id: S4
     title: Isobutane make-up
     from: IC4.out
@@ -445,7 +445,7 @@ streams:
         pressure: {value: 4400, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {IC4: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
-        flow: {value: 30.7233, provenance: calculated, source: 'cheme process propagate: spec diluent (S8 PEU mass fraction 0.59)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 30.7233, provenance: calculated, source: 'cheme process propagate: spec diluent (S8 PEU mass fraction 0.59)', fingerprint: 675f9ee9f1f8ee39}
   - id: S34
     title: Compressed ethylene to the loop
     from: K101.out
@@ -468,8 +468,8 @@ streams:
         temperature: {value: 334.28, provenance: assumed, source: "scripts/balance.py: S34, S2, S3, S4, S5 and S6 mixed adiabatically on the constant heat capacities (D-008)"}
         pressure: {value: 4300, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004: the gases dissolved in the diluent (the hydrogen and ethylene enter the loop separately in a plant)"}
-        flow: {value: 62661.3, provenance: calculated, source: 'cheme process propagate: recycle M101 from S2 S3 S34 S4 S5 S6 (tear, broyden)', fingerprint: cb7fb26186e45a15}
-        composition: {basis: mole_fraction, values: {PEU: 0.0, PBU: 0.0, HEND: 0.0, C2H4: 0.757035, C2H6: 0.0041646, H2: 0.0049632, C4H8: 0.0238829, IC4: 0.209954, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S2 S3 S34 S4 S5 S6 (tear, broyden)', fingerprint: cb7fb26186e45a15}
+        flow: {value: 62661.3, provenance: calculated, source: 'cheme process propagate: recycle M101 from S2 S3 S34 S4 S5 S6 (tear, broyden)', fingerprint: 89b8b695ae3e4e4c}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PBU: 0.0, HEND: 0.0, C2H4: 0.757035, C2H6: 0.0041646, H2: 0.0049632, C4H8: 0.0238829, IC4: 0.209954, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S2 S3 S34 S4 S5 S6 (tear, broyden)', fingerprint: 89b8b695ae3e4e4c}
   - id: S8
     title: Reactor discharge (slurry, about 60 wt% polymer)
     from: R101.out
@@ -498,7 +498,7 @@ streams:
   - id: S10
     title: Powder to the purge column
     from: V201.powder
-    to: D201.in
+    to: C201.in
     template: slurry
     state:
       design:
@@ -509,7 +509,7 @@ streams:
   - id: S11
     title: Purge nitrogen
     from: N2.out
-    to: D201.n2
+    to: C201.n2
     template: nitrogen
     state:
       design:
@@ -517,21 +517,21 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006: taken as pure"}
-        flow: {value: 376.47, provenance: calculated, source: 'cheme process propagate: spec rate (0.01012 x S1)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 376.47, provenance: calculated, source: 'cheme process propagate: spec rate (0.01012 x S1)', fingerprint: 675f9ee9f1f8ee39}
   - id: S12
     title: Degassed powder to the extruder
-    from: D201.powder
+    from: C201.powder
     to: X301.powder
     template: slurry
     state:
       design:
         temperature: {value: 338.15, provenance: assumed, source: "D-006"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
-        flow: {value: 37578.4, provenance: calculated, source: 'cheme process propagate: separator D201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
-        composition: {basis: mole_fraction, values: {PEU: 0.990498, PBU: 0.00805365, HEND: 0.00140588, C2H4: 0.0, C2H6: 0.0, H2: 0.0, C4H8: 7.24827e-06, IC4: 3.53998e-05, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
+        flow: {value: 37578.4, provenance: calculated, source: 'cheme process propagate: separator C201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
+        composition: {basis: mole_fraction, values: {PEU: 0.990498, PBU: 0.00805365, HEND: 0.00140588, C2H4: 0.0, C2H6: 0.0, H2: 0.0, C4H8: 7.24827e-06, IC4: 3.53998e-05, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
   - id: S13
     title: Purge column gas to the vent recovery
-    from: D201.gas
+    from: C201.gas
     to: V203.in
     template: gas
     state:
@@ -539,8 +539,8 @@ streams:
         temperature: {value: 338.15, provenance: assumed, source: "D-006"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 981.651, provenance: calculated, source: 'cheme process propagate: separator D201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
-        composition: {basis: mole_fraction, values: {PEU: 0.0, PBU: 0.0, HEND: 0.0, C2H4: 0.00840374, C2H6: 0.00164147, H2: 0.0, C4H8: 0.039768, IC4: 0.390408, N2: 0.559779, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
+        flow: {value: 981.651, provenance: calculated, source: 'cheme process propagate: separator C201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PBU: 0.0, HEND: 0.0, C2H4: 0.00840374, C2H6: 0.00164147, H2: 0.0, C4H8: 0.039768, IC4: 0.390408, N2: 0.559779, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S10 S11', fingerprint: 6ac3a0a8be5fc25f}
   - id: S14
     title: Recovered hydrocarbons to the diluent recycle
     from: V203.liq
@@ -698,11 +698,11 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
-        flow: {value: 3764.7, provenance: calculated, source: 'cheme process propagate: spec rate (0.1012 x S1)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 3764.7, provenance: calculated, source: 'cheme process propagate: spec rate (0.1012 x S1)', fingerprint: 675f9ee9f1f8ee39}
   - id: S26
     title: Pellets to the silos
     from: X301.pellets
-    to: D401.in
+    to: T401.in
     template: slurry
     state:
       design:
@@ -736,7 +736,7 @@ streams:
   - id: S28
     title: Silo degassing air
     from: AIR.silo
-    to: D401.air
+    to: T401.air
     template: air
     state:
       design:
@@ -744,21 +744,21 @@ streams:
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, ASSUMED composition"}
-        flow: {value: 7529.4, provenance: calculated, source: 'cheme process propagate: spec rate (0.2024 x S1)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 7529.4, provenance: calculated, source: 'cheme process propagate: spec rate (0.2024 x S1)', fingerprint: 675f9ee9f1f8ee39}
   - id: S29
     title: HDPE pellets to the product silos
-    from: D401.prod
+    from: T401.prod
     to: HDPE.in
     template: slurry
     state:
       design:
         temperature: {value: 308.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
-        flow: {value: 37499.9, provenance: calculated, source: 'cheme process propagate: separator D401 from S26 S28', fingerprint: 09e62f3bef96e16f}
-        composition: {basis: mole_fraction, values: {PEU: 0.99054, PBU: 0.00805399, HEND: 0.00140594, C2H4: 0.0, C2H6: 0.0, H2: 0.0, C4H8: 0.0, IC4: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S26 S28', fingerprint: 09e62f3bef96e16f}
+        flow: {value: 37499.9, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S28', fingerprint: 09e62f3bef96e16f}
+        composition: {basis: mole_fraction, values: {PEU: 0.99054, PBU: 0.00805399, HEND: 0.00140594, C2H4: 0.0, C2H6: 0.0, H2: 0.0, C4H8: 0.0, IC4: 0.0, N2: 0.0, O2: 0.0, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S28', fingerprint: 09e62f3bef96e16f}
   - id: S30
     title: Silo air to atmosphere
-    from: D401.vent
+    from: T401.vent
     to: SVENT.in
     template: gas
     state:
@@ -766,8 +766,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 7532.68, provenance: calculated, source: 'cheme process propagate: separator D401 from S26 S28', fingerprint: 09e62f3bef96e16f}
-        composition: {basis: mole_fraction, values: {PEU: 0.0, PBU: 0.0, HEND: 0.0, C2H4: 0.0, C2H6: 0.0, H2: 0.0, C4H8: 3.69434e-05, IC4: 0.000180428, N2: 0.789828, O2: 0.209954, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S26 S28', fingerprint: 09e62f3bef96e16f}
+        flow: {value: 7532.68, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S28', fingerprint: 09e62f3bef96e16f}
+        composition: {basis: mole_fraction, values: {PEU: 0.0, PBU: 0.0, HEND: 0.0, C2H4: 0.0, C2H6: 0.0, H2: 0.0, C4H8: 3.69434e-05, IC4: 0.000180428, N2: 0.789828, O2: 0.209954, CO2: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T401 from S26 S28', fingerprint: 09e62f3bef96e16f}
   # ---------------------------------------------------------------- flare
   - id: S31
     title: Air drawn into the flare flame
@@ -780,7 +780,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, ASSUMED composition"}
-        flow: {value: 6864.45, provenance: calculated, source: 'cheme process propagate: spec flare-air (S33 O2 mole fraction 0.08)', fingerprint: 3260ad6173dc6a08}
+        flow: {value: 6864.45, provenance: calculated, source: 'cheme process propagate: spec flare-air (S33 O2 mole fraction 0.08)', fingerprint: 675f9ee9f1f8ee39}
   - id: S32
     title: Flare gas with its air
     from: M401.out
@@ -820,5 +820,5 @@ streams:
   - {id: Q5, title: "Vent recovery condenser (cooling water)", kind: energy, from: V203.cw, to: CW.v203, state: {design: {duty: {value: 128.5, provenance: assumed, source: "scripts/balance.py: the compressed purge gas cooled to 313 K and its hydrocarbons condensed (heats of vaporization thermo 0.6.1), with the intercooler"}}}}
   - {id: P8, title: "Extruder main drive, melt pump, pelletiser, pellet water pumps and dryer", kind: energy, from: POWER.x301, to: X301.pw, state: {design: {duty: {value: 6714.5, provenance: assumed, source: "scripts/balance.py: the powder from 338 K to a 493 K melt (solid 2.3 and melt 2.6 kJ/(kg K) ASSUMED, heat of fusion 188.6 kJ/kg, Wikipedia), 572 kJ/kg over a drive efficiency of 0.93 (ASSUMED), plus 300 kW for the pelletiser, pellet water pumps and dryer (ASSUMED)"}}}}
   - {id: Q6, title: "Pellet water cooler (cooling water)", kind: energy, from: X301.cw, to: CW.x301, state: {design: {duty: {value: 6216.3, provenance: assumed, source: "scripts/balance.py: the melt at 493 K solidified and cooled to the 323 K pellets, less the heat the blowdown takes"}}}}
-  - {id: P9, title: "Silo blowers and pneumatic conveying", kind: energy, from: POWER.d401, to: D401.pw, state: {design: {duty: {value: 401.0, provenance: assumed, source: "scripts/balance.py: the silo air at 10 kPa, blower efficiency 0.7, and 10 kWh per t of pellets for conveying and blending (ASSUMED)"}}}}
+  - {id: P9, title: "Silo blowers and pneumatic conveying", kind: energy, from: POWER.t401, to: T401.pw, state: {design: {duty: {value: 401.0, provenance: assumed, source: "scripts/balance.py: the silo air at 10 kPa, blower efficiency 0.7, and 10 kWh per t of pellets for conveying and blending (ASSUMED)"}}}}
 layout: {bfd: {}, pfd: {}}

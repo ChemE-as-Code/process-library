@@ -156,7 +156,7 @@ property package covers the mixtures (L-2).
 - **Flash** V201 at 150 kPa(a) (SRC-1: about 0.15 MPa) through a steam-traced flash line that
   delivers gas and powder at 343 K (ASSUMED); the powder keeps 2.5 % of the isobutane, 3 % of the
   1-butene and 0.5 % of the ethylene and ethane, about 1.6 wt% hydrocarbons.
-- **Purge column** D201: counter-current nitrogen (10 kg/t, ASSUMED) strips the powder to about
+- **Purge column** C201 (C-201): counter-current nitrogen (10 kg/t, ASSUMED) strips the powder to about
   90 ppm hydrocarbons (0.5 % of the isobutane and 1 % of the 1-butene left). In plants the purge
   nitrogen is often moist, to kill the catalyst and the aluminium alkyl before the powder meets
   air (practice, not modelled: the water is a few g/t).
@@ -167,25 +167,31 @@ property package covers the mixtures (L-2).
 - **Recycle compressor** K201 (two stages with an intercooler, 150 to 1450 kPa(a)) and
   **condenser** V202 at 313 K, 1400 kPa(a) (isobutane's vapour pressure at 313 K is about 530 kPa,
   thermo 0.6.1): 99 % of the isobutane and 1-butene, half of the ethylene, 60 % of the ethane and
-  5 % of the hydrogen in the condensate, which returns to the loop through the treaters D-202
+  5 % of the hydrogen in the condensate, which returns to the loop through the treaters V-204
   (alumina and molecular sieve, SRC-1) and the pump P201.
 - **Lights column** C301 on the uncondensed gas: hydrogen, 99 % of the ethylene and 95 % of the
   ethane overhead through a refrigerated partial condenser at 243 K (ASSUMED reflux 1 mol/mol),
-  1 % of the isobutane with them. SRC-1 sends the whole compressed flash gas to a distillation
-  column; here, as in the plants the polymers skill describes, the bulk of the diluent returns
-  directly after condensation and the column takes the gas that does not condense, a slipstream
-  that holds the loop's lights. A heavies column (oligomers, hexane) is not modelled.
+  1 % of the isobutane with them. **This departs from SRC-1**, which sends the whole compressed
+  flash gas to a distillation column that separates the ethylene from the diluent and comonomer.
+  Here the condensate (96 % of the flash gas) returns to the loop directly after condensation and
+  the column takes only the gas that does not condense (3.7 % of the flash gas): ASSUMED
+  (practice; no open source read), with no diluent slipstream column. The steam such a
+  distillation would take, roughly 20 to 50 kWh/t by the PR review's estimate (a deethaniser on
+  the whole condensate, more with a heavies column), is excluded and named in the dataset's
+  `system_boundary.excluded`. A heavies column (oligomers, hexane) is not modelled.
 - **Lights purge** S301: 35 % of the overhead to the flare (ASSUMED), the rest back to the loop
   (K301). It holds the ethane (0.5 kg/t from the feed, 0.3 kg/t formed) and the hydrogen in steady
   state; it costs 5.2 kg/t of ethylene. A purge back to the cracker (SRC-2) would recover it; this
   entry assumes a stand-alone flare.
 - **Extruder** X301 with melt pump, **underwater pelletiser**, pellet water loop and centrifugal
   dryer (SRC-1): the powder melted to 493 K (ASSUMED die temperature), 0.2 % of the polymer lost as
-  lumps, start-up and changeover purges and fines (2 kg/t, ASSUMED of the order of SRC-2's 2.2 kg/t
-  of HDPE wastes, Table 4) to incineration; the pellet water make-up (100 kg/t, ASSUMED) leaves as
+  lumps, start-up and changeover purges and fines to incineration (2 kg/t, ASSUMED; SRC-2's total
+  HDPE waste is 2.2 kg/t of every kind, hazardous and non-hazardous, mostly to recovery, Table 4,
+  and SRC-1's hazardous plus inert waste is 3.6 to 13.7 kg/t, so 2 kg/t of polymer is plausible
+  but not sourced); the pellet water make-up (100 kg/t, ASSUMED) leaves as
   blowdown. Stabilisers and calcium stearate (1.5 kg/t, ASSUMED) are dosed here, a consumable
   outside the balance.
-- **Silos** D401: the pellets' last hydrocarbons (0.09 kg/t) swept out with air (0.2 kg/kg,
+- **Silos** T401 (T-401): the pellets' last hydrocarbons (0.09 kg/t) swept out with air (0.2 kg/kg,
   ASSUMED) to atmosphere (SRC-1).
 
 ## D-007 Flare (2026-12-03)
@@ -243,9 +249,12 @@ between the IEA's 250 kWh/t (best practice and Western European average alike, S
 806 kWh/t) and SRC-2's 1.345 MJ/kg of net thermal energy (374 kWh/t), and the direct energy
 (307 kWh/t) below SRC-1's 570 to 940 kWh/t: the flowsheet counts the process duties of a
 light-diluent loop only. A flash from 373 K evaporates the isobutane mostly with the slurry's own
-heat, and the condensate returns without distillation (D-006). The European averages include
+heat (a property of the light diluent); and the condensate returns without distillation, an
+ASSUMED choice that departs from SRC-1's loop process, whose distillation of the flash gas would
+add roughly 20 to 50 kWh/t of steam (D-006, excluded). The European averages include
 stirred-tank plants in hexane (a centrifuge, a dryer and the solvent's distillation, SRC-1),
-gas-phase plants, and what this flowsheet leaves out: the treaters' regeneration, heat tracing,
+gas-phase plants, and what this flowsheet leaves out: SRC-1's heated rotary dryer after the flash,
+the treaters' regeneration, heat tracing,
 tank and building heat, smokeless-flare steam, the purge-column nitrogen's heating, chilled water,
 compressed air, the utilities' own power (the cooling water's pumps and fans are in the linked
 cooling-water service, the nitrogen's power in asu-1), start-ups and grade changes. The dataset
@@ -289,7 +298,10 @@ pet-1 and terephthalic-acid-1 removed theirs; its sources stay in this register,
   the Tier 1 entry), the LP steam as steam heat; electricity, cooling water and wastewater through
   the shared vocabulary.
 - **Gaps:** 1-butene and isobutane (no library producer, no shared entry), the polymer waste's
-  incineration (no treatment entry for plastics), the catalyst, cocatalyst and additives
+  incineration (no treatment entry for plastics in the shared vocabulary; `waste-incineration-1`
+  is not linked because it burns mixed municipal waste per t as a producer of power and heat,
+  with a different composition and heating value, not a treatment service for polyethylene), the
+  catalyst, cocatalyst and additives
   (consumables without a background), the unburnt hydrocarbons and hydrogen to air (no factor in
   the packaged GWP100), the template components declared not a flow.
 - **Emissions to air:** 21.2 g fossil CO2 per kg from the flare; hydrocarbons 0.23 g/kg (ethylene
@@ -325,7 +337,10 @@ Per t of HDPE:
 | wastewater | 1.6 t (with the cooling water's blowdown, ASSUMED) | 0.10 t pellet water blowdown |
 
 The Tier 1 entry was a European average of slurry and gas-phase plants; this entry is one slurry
-loop. The monomer use falls from 1016 to 1008 kg/t, the electricity and heat to the process
+loop. The monomer use falls from 1016 to 1008.1 kg/t, at SRC-1's top-half average and BAT-AEL
+(1008, a group average, not a lower bound) through two ASSUMED values: without the 2 kg/t of
+polymer waste it would be 1006, and the 35 % lights purge sets the 5.2 kg/t of ethylene flared.
+The electricity and heat to the process
 duties of one loop (D-008), and the ethylene that the Tier 1 dataset could not place is now the
 purge to the flare and the polymer waste. The isobutane make-up is a seventh of the source's
 organic solvent, which averages every slurry plant (hexane plants among them) and losses the

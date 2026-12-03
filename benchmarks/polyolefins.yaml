@@ -9,7 +9,10 @@
 # units): industry figures for every HDPE process together (stirred-tank and loop slurry, gas
 # phase), whole plants, so a single loop's process duties are expected below them in energy.
 # Each Table 3.11 range spans the source's group averages (the top half and the 4th quartile),
-# not single plants' extremes.
+# not single plants' extremes: half of the top-half plants are below its lower end. The
+# dataset's monomer, 1008.1 kg/t, sits at that boundary (the top-half average and the BAT-AEL)
+# through two ASSUMED values: without the 2 kg/t of polymer waste it would be 1006, and the 35 %
+# lights purge sets the 5.2 kg/t of ethylene flared (polyethylene-1 DESIGN.md D-006).
 #
 # PP: the POL BREF reports no PP plant data. Its section 3.3.5 (p. 66) says PP plants can be compared
 # with PE plants (gas-phase PP with LLDPE, bulk PP with modern PE gas phase), and suspension PP
@@ -175,7 +178,7 @@ datasets:
         expression: (feed:POWER + feed:LPS) / product:HDPE
         per: product:HDPE
         reference: bref-pol-hdpe-direct-energy
-        out_of_range_reason: "307 kWh/t, about half of the range's lower end (570 kWh/t, the better half of 24 plants in 1999): the flowsheet counts the process duties of one light-diluent loop (293 kWh electricity, 14 kWh LP steam; polyethylene-1 DESIGN.md D-008). The BREF's plants include stirred-tank slurry plants in hexane with a centrifuge, a dryer and a solvent distillation, and gas-phase plants, and count whole sites: tracing, the treaters' regeneration, buildings, chilled water, compressed air and the utilities' own power are not in the flowsheet (the dataset's system_boundary.excluded)."
+        out_of_range_reason: "307 kWh/t, about half of the range's lower end (570 kWh/t, the better half of 24 plants in 1999): the flowsheet counts the process duties of one light-diluent loop (293 kWh electricity, 14 kWh LP steam; polyethylene-1 DESIGN.md D-008), with the condensed diluent returned without the distillation the BREF's loop process has (ASSUMED, D-006; its steam excluded). The BREF's plants include stirred-tank slurry plants in hexane with a centrifuge, a dryer and a solvent distillation, and gas-phase plants, and count whole sites: tracing, the treaters' regeneration, buildings, chilled water, compressed air and the utilities' own power are not in the flowsheet (the dataset's system_boundary.excluded)."
       hdpe-specific-electricity:
         expression: feed:POWER / product:HDPE
         per: product:HDPE
@@ -185,7 +188,7 @@ datasets:
         expression: feed:LPS / product:HDPE
         per: product:HDPE
         reference: iea-2009-hdpe-steam
-        out_of_range_reason: "13.7 kWh/t, a twentieth of the IEA's best-practice 278 kWh/t (and of Plastics Europe's 374 kWh/t of net thermal energy): the flowsheet counts the flash-line heaters and the lights column reboiler of one light-diluent loop, where the flash from 373 K evaporates the isobutane mostly with the slurry's own heat and the condensate returns without distillation (the POL BREF: a light diluent is separated by a direct flash, which is not feasible with heavier diluents). The references cover every HDPE process (stirred-tank plants in hexane distil their solvent) and whole sites; tracing, the treaters' regeneration, tank and building heat and flare steam are not counted (polyethylene-1 DESIGN.md D-008, the dataset's system_boundary.excluded)."
+        out_of_range_reason: "13.7 kWh/t, a twentieth of the IEA's best-practice 278 kWh/t (and of Plastics Europe's 374 kWh/t of net thermal energy): the flowsheet counts the flash-line heaters (the flash from 373 K evaporates the isobutane mostly with the slurry's own heat) and the reboiler of a lights column that takes only the uncondensed 3.7 % of the flash gas. The POL BREF's loop process (section 3.2.3.1.2) sends the whole compressed flash gas to a distillation column; this flowsheet's direct return of the condensate to the loop, without that distillation or a diluent slipstream column, is ASSUMED (polyethylene-1 DESIGN.md D-006) and departs from the BREF. The steam of that distillation, roughly 20 to 50 kWh/t by a reviewer's estimate (more with a heavies column), is excluded (the dataset's system_boundary.excluded). The references also cover every HDPE process (stirred-tank plants in hexane distil their solvent) and whole sites; tracing, the treaters' regeneration, a heated powder dryer, tank and building heat and flare steam are not counted (D-008)."
       hdpe-voc-air:
         expression: (emission:C2H4 + emission:C2H6 + emission:C4H8 + emission:IC4) / product:HDPE
         per: product:HDPE

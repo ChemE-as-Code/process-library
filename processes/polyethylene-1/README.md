@@ -33,17 +33,21 @@ Headline numbers and their caveats:
   per 1000 backbone carbons, the midpoint of the Plastics Europe eco-profile's 3 to 5),
   Mn about 20 000 g/mol (ASSUMED target; an upper bound, since only hydrogen-ended chains are
   counted).
-- Per t of pellets: 992 kg ethylene and 16.1 kg 1-butene, 1008 kg of monomer, at the low end of
-  the POL BREF's 1008 to 1066 kg/t for European HDPE plants and equal to its BAT-AEL of 1008;
+- Per t of pellets: 992 kg ethylene and 16.1 kg 1-butene, 1008.1 kg of monomer, at the POL BREF's
+  average of the better half of European HDPE plants and its BAT-AEL (both 1008 kg/t; the 4th
+  quartile's average is 1066). It lands there through two ASSUMED values: without the 2 kg/t of
+  polymer waste it would be 1006, and the 35 % lights purge sets the 5.2 kg/t of ethylene flared;
   0.24 kg hydrogen (eco-profile), 0.82 kg isobutane, 10 kg nitrogen, 100 kg demineralised water.
 - Energy per t: 293 kWh electricity (the extruder line 179 kWh, calculated from the polymer's
   enthalpy rise to the melt; the loop pump 40, the ethylene and recycle compressors 29 each),
   13.7 kWh of LP steam, 1306 kWh to cooling water (1049 the loop's polymerisation heat, 3.84 MJ
   per kg). The electricity lies between the IEA's 250 kWh/t and the eco-profile's 432 kWh/t; the
-  steam is far below their 278 to 806 and 374 kWh/t: the flowsheet counts the process duties of
-  one light-diluent loop, whose flash runs mostly on the slurry's own heat, and leaves out
-  tracing, treater regeneration, buildings and the utilities' own power. The averages also cover
-  hexane slurry plants with a solvent distillation (D-008, the dataset's
+  steam is far below their 278 to 806 and 374 kWh/t. The flash runs mostly on the slurry's own
+  heat, but the low figure is also a choice: the condensed diluent returns to the loop without
+  distillation (ASSUMED), while the POL BREF's loop process distils the whole compressed flash
+  gas; that distillation (roughly 20 to 50 kWh/t), a heated powder dryer, tracing, treater
+  regeneration, buildings and the utilities' own power are left out. The averages also cover
+  hexane slurry plants with a solvent distillation (D-006, D-008, the dataset's
   `system_boundary.excluded`).
 - To air: 21 kg fossil CO2 per t from the flare (the lights purge with 5.2 kg/t of ethylene, and
   the vent recovery's off-gas), 0.23 kg/t hydrocarbons (2 % flare slip and the silo air). The

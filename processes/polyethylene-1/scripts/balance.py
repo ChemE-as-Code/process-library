@@ -280,7 +280,7 @@ def main() -> None:
     q6 = (poly12 * dh_pellet - mass["S25"] * CP_WATER * (temp["S27"] - temp["S25"])) / 3600.0
     out["Q6"] = {"duty": round(q6, 1)}
 
-    # --- D401: silo air blowers and pneumatic conveying
+    # --- T401: silo air blowers and pneumatic conveying
     p9 = mass["S28"] / 3600.0 / AIR_RHO * SILO_DP_KPA / BLOWER_EFF + CONVEYING_KWH_T * product
     out["P9"] = {"duty": round(p9, 1)}
 

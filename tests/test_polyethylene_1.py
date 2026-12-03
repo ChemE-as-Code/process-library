@@ -87,11 +87,16 @@ def test_molar_mass(streams, comps):
     assert (n["PEU"] + n["PBU"]) / n["HEND"] == pytest.approx(710, rel=0.01)
 
 
-def test_monomer_inside_the_bref_range(streams):
-    """POL BREF Table 3.11: 1008 to 1066 kg of monomer per t of HDPE."""
+def test_monomer_as_stated(streams):
+    """1008.1 kg of monomer per t, the value DESIGN.md D-011, README and the benchmark state.
+
+    POL BREF Table 3.11's 1008 and 1066 kg/t are the averages of the better half and of the 4th
+    quartile of 24 plants, not bounds: half of the top-half plants use less. The model lands at
+    1008.1 through two ASSUMED values (2 kg/t polymer waste, the 35 % lights purge), so only a
+    plausibility band is checked here, not the BREF's group average as a floor."""
     monomer = _per_t(streams, "S1") + _per_t(streams, "S2")
-    assert 1008 <= monomer <= 1066
     assert monomer == pytest.approx(1008.1, abs=0.1)
+    assert 1000 <= monomer <= 1066  # plausibility band: stoichiometry plus small losses, up to the 4th-quartile average
 
 
 def test_specific_consumptions_as_stated(streams):
