@@ -10,11 +10,11 @@
 # from the cited source, in our own form.
 #
 # terephthalic-acid-1:
-# The bound references are independent of the dataset's numbers (the dataset takes its feeds from
-# patent CN105001073A, its electricity from the MIDDEN report's Table 3 and its steam from the IEA
-# paper's best-practice value), but all three values sit outside their range, each with a reason.
-# Read them as a statement of how far the open sources disagree, not as a validation. The IEA's PTA
-# figures are recorded beside the energy KPI and not bound, because the dataset's steam is one of them.
+# The bound references are independent of the dataset's numbers: the Tier 2 flowsheet (#599) tunes
+# its conversions to patent CN105001073A's p-xylene and acetic acid, and its energy is its own
+# balance, not the MIDDEN report's or the IEA's. The acetic acid sits at the low end of LBNL's
+# range; the yield and the energy sit outside theirs, each with a reason. The IEA's PTA figures are
+# recorded beside the energy KPI and not bound.
 #
 # adipic-acid-1:
 # The Tier 2 entry (#600) takes cyclohexanone, not cyclohexane, so aa-specific-cyclohexane is no
@@ -705,23 +705,22 @@ kpis:
           accessed: "2026-12-02"
 datasets:
   - process: terephthalic-acid-1
-    dataset: pta-px-air-oxidation
-    conditions: {technology: "air oxidation in acetic acid with hydropurification", basis: conceptual inventory}
+    dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
+    conditions: {technology: "air oxidation of p-xylene in acetic acid (Co/Mn/Br, 473 K, 2000 kPa(a)) with mother-liquor recycle, azeotropic dehydration, catalytic off-gas oxidation with an expander, and hydropurification over Pd/C at 558 K", basis: "concept balance after AP-42 6.11, US 5 723 656 A, US 5 961 942 A and US 3 584 039 A; conversions ASSUMED to reproduce CN105001073A's p-xylene and acetic acid; separator splits and efficiencies ASSUMED (terephthalic-acid-1 DESIGN.md D-004 to D-008)"}
     kpis:
       pta-px-yield:
-        expression: product:terephthalic-acid / feed:p-xylene * 106.168 / 166.132
+        expression: product:PTA * 0.99992 / feed:PX * 106.168 / 166.132
         reference: midden-pta-yield
-        out_of_range_reason: "The dataset's p-xylene is a whole plant's unit consumption (655 to 657 kg/t, patent CN105001073A), which includes the losses to the oxidation residue, pond solids and mother liquor and the p-xylene burnt to CO2. The reference is the yield of the reaction steps only."
+        out_of_range_reason: "97.5 %: the flowsheet's p-xylene (655 kg/t) is a whole plant's unit consumption, tuned to patent CN105001073A's conventional plants; it includes the p-xylene burnt to CO2 in the reactor (1.7 %), the intermediates purged to the residue and the p-toluic and terephthalic acid lost in the purification mother liquor (0.3 % of the acid). The reference is the yield of the reaction steps only. 0.99992 is the product's terephthalic acid mass fraction."
       pta-specific-acetic-acid:
-        expression: feed:acetic-acid / product:terephthalic-acid
-        per: product:terephthalic-acid
+        expression: feed:HAC / product:PTA
+        per: product:PTA
         reference: lbnl-pta-acetic-acid
-        out_of_range_reason: "The dataset takes 38 to 40 kg/t from patent CN105001073A, stated for a conventional 1.2 Mt/a plant of about 2015. That is at or just below the low end of the older literature range."
       pta-specific-energy:
-        expression: (feed:electricity + feed:steam) / product:terephthalic-acid
-        per: product:terephthalic-acid
+        expression: (feed:POWER + feed:HOT) / product:PTA
+        per: product:PTA
         reference: lbnl-pta-energy
-        out_of_range_reason: "The dataset's 2.95 GJ/t is final energy: one EU plant's electricity (MIDDEN report Table 3) and the IEA's best-practice steam for PTA (2.6 GJ/t; the IEA figures are recorded beside the range as iea-2009-pta-energy). LBNL does not state its basis. The IEA's Western European average in primary energy with its 1.6 GJ/t of fuel, 7.6 GJ/t, lies inside the range, so most of the gap is the primary basis and the fuel, which the dataset does not count (a plant that fires its hydropurification heaters would need it). The steam remains the main energy uncertainty of the dataset (README)."
+        out_of_range_reason: "1.46 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008)."
   - process: adipic-acid-1
     dataset: adipic-acid-by-nitric-acid-oxidation-of-cyclohexanone-with-catalytic-n2o-decomposition-100-kt-a
     conditions: {technology: "nitric acid oxidation of cyclohexanone (from cyclohexanone-1) over Cu/V, NOx absorption, catalytic N2O decomposition at the IPCC default destruction and availability, crystallisation and recrystallisation; 100 kt/a", basis: "concept balance, EPA's yield and 40:1 acid ratio, US 5,210,297's mother liquor, ASSUMED separator splits (DESIGN.md D-004 to D-010)", region: generic, year: 2026}
