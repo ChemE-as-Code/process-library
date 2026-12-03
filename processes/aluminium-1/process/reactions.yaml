@@ -1,0 +1,138 @@
+# Reactions of aluminium-1. Schema cheme/reactions/v1 (`cheme schema reactions`).
+#
+# The chemistry as the sources give it: alumina dissolved in a cryolite bath at about 960 C is
+# reduced to aluminium at the metal pad, and its oxygen burns the carbon anode to CO2 (SRC-1,
+# NFM BREF 2017, 4.1.3; SRC-2, US DOE 2007, 5.3.1: 2 Al2O3 + 3 C -> 4 Al + 3 CO2). The current
+# efficiency is lost mainly by the back reaction of aluminium dissolved in the bath with the anode
+# CO2 (2 Al + 3 CO2 -> Al2O3 + 3 CO), and less by the Boudouard reaction of CO2 with the anode
+# carbon (SRC-2, 5.3.1; SRC-1, 4.2.3.2.9). During anode effects the bath itself is electrolysed
+# and the fluorine burns the carbon to CF4 and C2F6 (SRC-1, 4.1.3 and 4.2.3.2.3). Beyond the
+# electrolysis the anodes are burnt by air and by CO2 (SRC-1, 4.2.3.2.10), the anode sulfur leaves
+# as COS that oxidises to SO2 (SRC-1, 4.2.3.2.5), the bath's fluorides are hydrolysed by the
+# alumina's water to HF (SRC-1, 4.2.3.2.2), the soda of the alumina takes AlF3 into cryolite
+# (SRC-1, 4.1.3 and 4.2.3.2.2), and the dry scrubber turns HF back into AlF3 on the alumina.
+#
+# How the flowsheet carries it (DESIGN.md D-004 to D-007):
+# - CELL (12 electrons) is the cell's overall reaction in process/cells.yaml; BACK (4 electrons)
+#   is the current-efficiency loss written as its net effect: the lost current makes Al and CO2
+#   that react back to Al2O3 and CO, so per 4 electrons C + CO2 -> 2 CO (the Pearson-Waddington
+#   relation: CO2 in the anode gas = 2 x CE - 1). PFC4 and PFC6 are the anode-effect reactions.
+#   `cheme process cell` gives the Faraday, charge and energy balance from them;
+# - the flowsheet's cells EL201 hold the same four reactions as conversions of the anode carbon;
+#   the chemistry that needs air or the alumina's water (AIRBURN, CARBOXY, SOX, HYD, DEHYD, CRYO)
+#   runs in R201, the CO burns in the hood and duct (COOX, R202), the scrubber reaction SCRUB in
+#   A301, the dross reaction OXAL in the holding furnace H301.
+#
+# Heats of reaction (SRC-4): formation enthalpies at 298.15 K from the `chemicals` 1.5.2 package:
+# Al2O3(s) -1675.7 and AlF3(s) -1510.4 kJ/mol (method CRC, the CRC Handbook's tables as the
+# package bundles them; the handbook not read here); CO2 -393.474, CO -110.525, CF4 -933.38,
+# C2F6 -1350.5, HF -272.711 and H2O(g) -241.822 kJ/mol (method ATCT_G, Active Thermochemical
+# Tables); SO2(g) -296.8 kJ/mol (CRC). Solids and gases at 298.15 K; the cell runs at about
+# 1233 K, so the sensible heats and the temperature dependence of dH are left out of the cell's
+# heat (cheme.cell-temperature, L-2). No open formation enthalpy of cryolite was read, so CRYO
+# carries none; R201, R202 and H301 have no energy port (D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CELL
+    title: Electrolysis of alumina with the carbon anode (cell reaction, 12 electrons per extent)
+    equation: 2 Al2O3 + 3 C -> 4 Al + 3 CO2
+    stoichiometry: {Al2O3: -2, C: -3, Al: 4, CO2: 3}
+    phase: mixed
+    conversion: {key: C, value: 0.792344, provenance: assumed, source: "D-006: the carbon the cell's main extent burns (3 per extent, cheme process cell EL201) over the anode carbon fed, 0.43 t net anode per t Al (SRC-1, Table 4.9)"}
+    heat_of_reaction: {value: 2170978, provenance: given, source: "SRC-4: 2 x 1675.7 - 3 x 393.474 = 2170.978 kJ/mol from Al2O3(s) (chemicals 1.5.2, CRC) and CO2(g) (ATcT); Al and C in their standard states"}
+    sources: ["SRC-1: NFM BREF 2017, 4.1.3 (alumina in molten cryolite at about 960 C, oxygen burns the anode to CO2 and CO)", "SRC-2: US DOE 2007, 5.3.1 (net reaction 2Al2O3 + 3C -> 4Al + 3CO2)"]
+  - id: BACK
+    title: Current-efficiency loss (back reaction of dissolved metal with CO2, written net, 4 electrons)
+    equation: C + CO2 -> 2 CO
+    stoichiometry: {C: -1, CO2: -1, CO: 2}
+    phase: mixed
+    conversion: {key: C, value: 0.041683, provenance: assumed, source: "D-006: the extent of the side reaction BACK at its current fraction (0.0499768, cheme process cell EL201) over the anode carbon fed"}
+    heat_of_reaction: {value: 172424, provenance: given, source: "SRC-4: 2 x (-110.525) + 393.474 = 172.424 kJ/mol, CO and CO2 (chemicals 1.5.2, ATcT)"}
+    sources: ["SRC-2: US DOE 2007, 5.3.1 (2Al + 3CO2 -> Al2O3 + 3CO, and CO2 + C -> 2CO)", "SRC-1: NFM BREF 2017, 4.2.3.2.9"]
+  - id: PFC4
+    title: CF4 from the bath during anode effects (12 electrons per extent)
+    equation: 4 AlF3 + 3 C -> 4 Al + 3 CF4
+    stoichiometry: {AlF3: -4, C: -3, Al: 4, CF4: 3}
+    phase: mixed
+    conversion: {key: C, value: 1.73699e-5, provenance: assumed, source: "D-006: the CF4 of the IPCC Tier 2 slope method (SRC-3, Equation 4.26, CWPB slope 0.143) with the BREF's anode effects (0.3 per pot-day of 1.25 min, SRC-1 4.2.3.2.3), 0.0536 kg per t Al, as carbon burnt over the anode carbon fed"}
+    heat_of_reaction: {value: 3241460, provenance: given, source: "SRC-4: 4 x 1510.4 - 3 x 933.38 = 3241.46 kJ/mol, AlF3(s) (chemicals 1.5.2, CRC) and CF4(g) (ATcT); the bath written as AlF3 (L-1)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.1.3 and 4.2.3.2.3", "SRC-3: IPCC 2006 Guidelines Vol. 3, ch. 4, 4.4.2.4"]
+  - id: PFC6
+    title: C2F6 from the bath during anode effects (6 electrons per extent)
+    equation: 2 AlF3 + 2 C -> 2 Al + C2F6
+    stoichiometry: {AlF3: -2, C: -2, Al: 2, C2F6: 1}
+    phase: mixed
+    conversion: {key: C, value: 2.68040e-6, provenance: assumed, source: "D-006: C2F6 at 0.121 kg per kg CF4 (SRC-3, Table 4.16, CWPB), as carbon burnt over the anode carbon fed"}
+    heat_of_reaction: {value: 1670300, provenance: given, source: "SRC-4: 2 x 1510.4 - 1350.5 = 1670.3 kJ/mol, AlF3(s) (chemicals 1.5.2, CRC) and C2F6(g) (ATcT)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.2.3.2.3", "SRC-3: IPCC 2006 Guidelines Vol. 3, ch. 4, Table 4.16"]
+  - id: AIRBURN
+    title: Air burn of the anode carbon (anode tops and sides)
+    equation: C + O2 -> CO2
+    stoichiometry: {C: -1, O2: -1, CO2: 1}
+    phase: mixed
+    conversion: {key: C, value: 0.883221, provenance: assumed, source: "D-005: the anode carbon left after the cell reactions is burnt; the share not taken by CARBOXY burns with air (0.43 t net anode, SRC-1 Table 4.9, less the electrochemical carbon gives 62 kg C per t Al)"}
+    heat_of_reaction: {value: -393474, provenance: given, source: "SRC-4: CO2(g), chemicals 1.5.2 (ATcT)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.2.3.2.10 (secondary reaction with air)"]
+  - id: CARBOXY
+    title: Reaction of the anode carbon with CO2 (carboxy reactivity)
+    equation: C + CO2 -> 2 CO
+    stoichiometry: {C: -1, CO2: -1, CO: 2}
+    phase: mixed
+    conversion: {key: C, value: 0.116779, provenance: assumed, source: "D-005: ASSUMED so that the CO before re-oxidation is 120 kg per t Al, the middle of the 100-150 kg/t of SRC-1 (4.2.3.2.9), with BACK's 82 kg/t"}
+    heat_of_reaction: {value: 172424, provenance: given, source: "SRC-4: as BACK"}
+    sources: ["SRC-2: US DOE 2007, 5.3.1 (CO2 + C -> 2CO)", "SRC-1: NFM BREF 2017, 4.2.3.2.5 (CO2 reactivity of anodes)"]
+  - id: SOX
+    title: Anode sulfur to SO2 (via COS, oxidised in the pot gas)
+    equation: S + O2 -> SO2
+    stoichiometry: {S: -1, O2: -1, SO2: 1}
+    phase: mixed
+    conversion: {key: S, value: 1.0, provenance: assumed, source: "D-005: all anode sulfur to SO2, the sulfur mass balance of SRC-1 (4.2.3.2.5), the COS share counted as SO2"}
+    heat_of_reaction: {value: -296800, provenance: given, source: "SRC-4: SO2(g), chemicals 1.5.2 (CRC)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.2.3.2.5"]
+  - id: HYD
+    title: Hydrolysis of the bath fluoride by the alumina's water (HF generation)
+    equation: 2 AlF3 + 3 LOI -> Al2O3 + 6 HF
+    stoichiometry: {AlF3: -2, LOI: -3, Al2O3: 1, HF: 6}
+    phase: mixed
+    conversion: {key: LOI, value: 0.849430, provenance: assumed, source: "D-007: ASSUMED so that the gaseous HF generated is 0.65 of 32 kg F per t Al (SRC-1, 4.2.3.2.2: 20-50 kg total fluoride, 50-80 % of it HF); the alumina's water from alumina-1's product (0.6 wt%); hydrogen from the anode and the air's moisture are not counted (L-1)"}
+    heat_of_reaction: {value: 434300, provenance: assumed, source: "SRC-4: -1675.7 + 6 x (-272.711) + 2 x 1510.4 + 3 x 241.822 = 434.3 kJ/mol, the bound water taken as water vapour (ATcT) (ASSUMED)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.2.3.2.2 (HF from AlF3 and cryolite with the hydrogen of the alumina's water, the anodes and the air)"]
+  - id: DEHYD
+    title: Rest of the alumina's water released as vapour
+    equation: LOI -> H2O
+    stoichiometry: {LOI: -1, H2O: 1}
+    phase: mixed
+    conversion: {key: LOI, value: 0.150570, provenance: assumed, source: "D-007: the alumina's water not used by HYD (1 - 0.849430)"}
+    sources: ["D-007"]
+  - id: CRYO
+    title: Soda of the alumina neutralised by AlF3 to cryolite
+    equation: 3 Na2O + 4 AlF3 -> 2 Na3AlF6 + Al2O3
+    stoichiometry: {Na2O: -3, AlF3: -4, Na3AlF6: 2, Al2O3: 1}
+    phase: mixed
+    conversion: {key: Na2O, value: 1.0, provenance: assumed, source: "D-007: all the alumina's soda (0.4 wt%, alumina-1's product) is neutralised in the bath"}
+    sources: ["SRC-1: NFM BREF 2017, 4.1.3 (AlF3 neutralises the sodium oxide of the alumina) and 4.2.3.2.2 (excess cryolite sold as excess bath)"]
+  - id: COOX
+    title: CO burnt with the hood air above the bath and in the duct
+    equation: 2 CO + O2 -> 2 CO2
+    stoichiometry: {CO: -2, O2: -1, CO2: 2}
+    phase: vapor
+    conversion: {key: CO, value: 1.0, provenance: assumed, source: "D-005: all CO re-oxidised to CO2, as SRC-1 (4.2.3.2) and the IPCC method (SRC-3, Equation 4.21) account it; the CO that actually escapes is not estimated (L-4)"}
+    heat_of_reaction: {value: -565898, provenance: given, source: "SRC-4: 2 x (-393.474 + 110.525) = -565.898 kJ/mol (chemicals 1.5.2, ATcT)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.2.3.2.9 (CO before any reoxidation)"]
+  - id: SCRUB
+    title: HF adsorbed and reacted on alumina in the dry scrubber
+    equation: 6 HF + Al2O3 -> 2 AlF3 + 3 H2O
+    stoichiometry: {HF: -6, Al2O3: -1, AlF3: 2, H2O: 3}
+    phase: mixed
+    conversion: {key: HF, value: 0.998, provenance: assumed, source: "D-007: the low end of the 99.8-99.9 % cleaning efficiency of dry scrubbing (SRC-1, 4.2.3.2.2)"}
+    heat_of_reaction: {value: -434300, provenance: assumed, source: "SRC-4: the reverse of HYD (ASSUMED, water as vapour)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.2.3.2.2 (fluorides collected on the alumina form AlF3)"]
+  - id: OXAL
+    title: Oxidation of the metal in the holding furnace (dross)
+    equation: 4 Al + 3 O2 -> 2 Al2O3
+    stoichiometry: {Al: -4, O2: -3, Al2O3: 2}
+    phase: mixed
+    conversion: {key: O2, value: 1.0, provenance: assumed, source: "D-009: the furnace air that reaches the melt is taken as just the oxygen of 10 kg Al2O3 per t of metal (dross of 20 kg/t at 50 % metal, SRC-1 4.2.3.4.2: 15-30 kg/t with 30-80 % Al)"}
+    heat_of_reaction: {value: -3351400, provenance: given, source: "SRC-4: 2 x (-1675.7) kJ/mol, Al2O3(s) (chemicals 1.5.2, CRC)"}
+    sources: ["SRC-1: NFM BREF 2017, 4.1.3.1 and 4.2.3.4.2"]

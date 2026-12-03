@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Primary aluminium by Hall-Heroult electrolysis in point-feed prebake cells, a continuous plant,
+# issue ChemE-as-Code/process-library#658. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: unalloyed primary aluminium ingot, cast and cooled, at the casthouse gate (1.5 % of the tapped metal goes to dross)
+  aluminium_ingot_t_per_year: 154000   # ASSUMED (D-002): one potline of 160 cells at 350 kA, 17 853 kg/h tapped, 17 580 kg/h cast
+  operating_hours_per_year: 8760       # ASSUMED (D-002): potlines run without stopping
+  design_rate_kg_per_h: 17580          # calculated: ingot S25 of the flowsheet
+feeds:
+  - name: Smelter-grade alumina
+    source_of_values: "alumina-1's product (99.0 % Al2O3, 0.4 % Na2O, 0.6 % water); 1935 kg per t of tapped metal, the middle of the BREF's 1910-1960 kg/t (D-003)"
+    composition: "Al2O3 99.0 wt%, Na2O 0.4 wt%, water 0.6 wt%"
+    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+  - name: Prebaked carbon anodes (bought in, net)
+    source_of_values: "430 kg per t of tapped metal, the middle of the BREF's 410-450 kg/t net; 2.01 wt% S (IPCC 2006 Table 4.11 default 2 %), ASSUMED (D-003, D-005); the butts go back to the anode supplier"
+    composition: "C 97.99 wt% (ash counted as carbon), S 2.01 wt%"
+    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+  - name: Aluminium fluoride
+    source_of_values: "21.5 kg per t of tapped metal, the middle of the BREF's 13-30 kg/t (D-003)"
+    composition: "AlF3 100 %"
+    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+  - name: Air drawn through the cell hoods
+    source_of_values: "100 000 Nm3 per t of tapped metal, the middle of the BREF's 80 000-120 000 Nm3/t (D-007); free"
+    composition: "dry air"
+    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+products:
+  - name: Primary aluminium ingot
+    purity: "modelled as pure Al; the BREF and SRC-2 give tapped metal of about 99.7 % Al (SRC-2, 5.4.1), not modelled (L-1)"
+    delivery: {temperature_K: 298.15, pressure_kPa_a: 101.325, battery_limit: ingot store}
+  - name: Dross
+    note: "20 kg per t of tapped metal, 50 % metallic Al, to aluminium recovery (SRC-1: 15-30 kg/t, 30-80 % Al) (D-009)"
+  - name: Bath withdrawn (excess bath and bath losses)
+    note: "54 kg per t of tapped metal: 17.3 kg cryolite from the alumina's soda, 6.6 kg AlF3 and 30.2 kg Al2O3; the bath that leaves as excess bath, with the spent pot lining, the crust and the butts (D-007, D-010)"
+  - name: Scrubbed pot gas and roof vents
+    note: "CO2 1544, SO2 17.3, HF 0.48, CF4 0.054, C2F6 0.0065 kg and 1.07 kg of dust per t of tapped metal (D-005 to D-007)"
+utilities:
+  - {name: Electric power, use: "rectifiers 247.0 MW AC (240.8 MW DC), auxiliaries 4.46 MW: 14.08 kWh per kg tapped against the BREF's 13.6-15.7 (D-008)"}
+  - {name: Fired heat (natural gas), use: "holding furnaces, 250 kWh per t of tapped metal (D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "rectifier losses and DC casting (D-008, D-009)", note: ASSUMED}
+site:
+  location: ASSUMED generic EU smelter site with high-voltage grid power and alumina delivered by sea, not chosen
+  design_ambient_K: 298.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: Hall-Heroult electrolysis in PFPB cells with dry alumina scrubbing, as the NFM BREF 2017 (sections 4.1.3 and 4.2.3) and US DOE 2007 describe it (D-001)."
+  - "Cells: 350 kA (ASSUMED inside the BREF's 90-360 kA), 4.30 V (ASSUMED inside the BREF's 4-5 V), current efficiency 0.95 (SRC-2), about 960 C (D-006)."
+  - "Anodes bought in from an anode plant outside the boundary; their production is a reported gap in the LCI (D-003)."
+  - "Fluoride: 28.5 kg F per t generated (73 % HF), 98 % captured by the hoods (ASSUMED), 99.8 % of the HF and fluoride particles taken out in the FTC (D-007)."
+  - "Casthouse: 900 MJ fired heat per t and 20 kg dross per t ASSUMED inside the BREF's ranges; unalloyed ingot, no homogenisation (D-009)."
+  - "All flows are concept estimates; accuracy +/-30 % not demonstrated."

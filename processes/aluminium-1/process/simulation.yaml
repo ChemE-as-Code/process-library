@@ -1,0 +1,12 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package covers molten cryolite, liquid aluminium and the alumina solids
+# (DESIGN.md L-1, L-2). This file only records the energy mode of the reaction steps without an
+# energy port (D-008): the anode, bath and crust chemistry R201 and the CO burn-out R202 release
+# their heat into the pot gas and the pot room air (part of the cells' heat balance, D-008); the
+# dry scrubber A301's heat of adsorption warms the pot gas by well under 1 K and leaves with it.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  A301: {mode: adiabatic}
+  R201: {mode: adiabatic}
+  R202: {mode: adiabatic}
