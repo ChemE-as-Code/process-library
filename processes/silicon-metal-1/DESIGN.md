@@ -335,7 +335,8 @@ At the concept stage, for the next stage's HAZOP; nothing here is a safeguard de
 - Furnace size and count, the plant's actual reductant mix and its analyses (coal, charcoal,
   woodchips, quartz), the yield and carbon loss of a real furnace, electrode type (prebaked,
   graphite or combined Soderberg) and its composition.
-- Microsilica price (allocation; open sources searched without result, D-011), refining slag amount and its metal content, refining gas use.
+- Microsilica price (allocation; open sources searched without result, D-011), refining slag
+  amount and its metal content, refining gas use.
 - Energy recovery as a variant (D-001), with its electricity co-product.
 - Emission data: CO slip, NOx of the specific furnace, PAH and metals.
 

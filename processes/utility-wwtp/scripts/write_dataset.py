@@ -58,7 +58,7 @@ def build() -> dict:
     p = [
         param("ww", 1000.0, "kg", "Wastewater treated (the basis): 1 m3 at 1000 kg/m3.", "basis; 1000 kg/m3 is the LCI convention core's crosswalk uses for water, as the Tier 1 dataset"),
         param("q", s1["flow"]["value"], "kg/h", "Influent of the design case.", f"{FS}: stream S1, BSM1's 18 446 m3/d (SRC-1 Table 5), D-002"),
-        param("f_FECL3", st["S10"]["state"]["design"]["flow"]["value"], "kg/h", "Ferric chloride dosed (FeCl3 without water).", f"{FS}: stream S10 (scripts/balance.py: 1.5 mol Fe per mol P precipitated, ASSUMED, for an effluent of 1 g P/m3, the EU UWWTD limit above 100 000 p.e., ASSUMED class), D-008"),
+        param("f_FECL3", st["S10"]["state"]["design"]["flow"]["value"], "kg/h", "Ferric chloride dosed (FeCl3 without water).", f"{FS}: stream S10 (scripts/balance.py: 1.5 mol Fe per mol P precipitated, ASSUMED, for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l)), D-008"),
     ]
     for c in ("SUB", "SI", "XI", "BIO", "NH3", "H3PO4", "H2O"):
         p.append(param(f"w_{c}", w[c], "1", f"Mass fraction of {c} in the influent.", f"{FS}: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan's phosphorus, SRC-1, SRC-5), D-002"))
@@ -122,7 +122,7 @@ def build() -> dict:
         ex("feed:phosphorus", "Phosphorus of the wastewater, as H3PO4 (from the consumer)", "input", "ww * w_H3PO4", source="EXPOsan's ASM2d influent TP (stream S1, SRC-5): no burden", **free),
         ex("feed:ferric-chloride", "Ferric chloride for phosphorus precipitation (FeCl3 without water)", "input", "ww * f_FECL3 / q", **calc,
            link={"factor": "ferric-chloride", "source": "iron(III) chloride, without water, in 40% solution state (lci/mappings.yaml ferric-chloride)"},
-           source="stream S10 per m3: simultaneous precipitation in the bioreactor at 1.5 mol Fe per mol P precipitated (ASSUMED) for an effluent of 1 g P/m3 (EU UWWTD limit above 100 000 p.e., ASSUMED class), D-008; no library process makes it", pedigree=PEDIGREE, basic_uncertainty=1.5),
+           source="stream S10 per m3: simultaneous precipitation in the bioreactor at 1.5 mol Fe per mol P precipitated (ASSUMED) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l), D-008; no library process makes it", pedigree=PEDIGREE, basic_uncertainty=1.5),
         ex("feed:O2", "Oxygen from aeration air", "input", f"({OX} + 2 * {NI}) * M_O2", source="oxygen taken by the reactions OX and NIT in R101 (the rest of the air leaves unchanged); ambient air is free", **free),
         ex("feed:electricity", "Influent pumps, aeration blowers, recycle pumps and mixers", "input", "(e_lift + e_aer + e_aux) * ww / q", unit="kWh", **calc,
            link={"factor": "electricity", "source": "grid electricity, medium voltage"}, carrier={"kind": "electricity"},
@@ -202,7 +202,8 @@ def build() -> dict:
             "excluded": [
                 "sludge thickening and dewatering (electricity, polymer) and the sludge's transport: outside the boundary with the sludge's route (ASSUMED incineration with energy recovery, cut-off); TODO an Atlas sludge treatment entry",
                 "screening, grit removal, primary settling, buildings and odour control: not in the BSM1 plant",
-                "biological phosphorus removal (the precipitation alone brings the effluent to 1 g P/m3, D-008); the ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution; the alkalinity the precipitation consumes",
+                "biological phosphorus removal (the precipitation alone brings the effluent to 1 g P/m3, D-008); the ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution",
+                "the alkalinity the iron consumes and the CO2 it releases from the influent's bicarbonate: about 43 g CO2 per m3 (3.5 mol per mol P precipitated, US EPA Nutrient Control Design Manual 2010 Eq. 3-2), not carried (no alkalinity in the model, L-2; D-008)",
                 "the nitrogen of the effluent's biomass as an emission of nitrogen (about 1 g N/m3; counted as COD only, L-3)",
                 "CH4 from the effluent in the receiving water (IPCC 2019 discharge factor not applied, D-005)",
                 "infrastructure",

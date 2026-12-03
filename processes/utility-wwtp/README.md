@@ -16,7 +16,8 @@ The influent (COD 381 g/m3, TKN 54 g N/m3, TP 12.5 g P/m3) is lifted into two an
 aerated tanks (5999 m3) with an internal nitrate recycle, fine-pore aeration, ferric chloride
 dosed into the tanks for phosphorus precipitation and a secondary clarifier with return and
 waste sludge. The effluent meets BSM1's limits for COD, nitrogen, ammonium and solids and 1 g
-P/m3 (the EU UWWTD limit of a large plant, ASSUMED class; DESIGN.md D-008). The waste sludge goes to thickening,
+P/m3 (an ASSUMED design target between the 2 mg/l the EU's 1991 directive asks of a plant of
+BSM1's size, about 59 500 p.e., and the 0.7 mg/l of its 2024 recast; DESIGN.md D-008). The waste sludge goes to thickening,
 dewatering and incineration with energy recovery outside the boundary (cut-off).
 
 | per m3 of wastewater | amount |
@@ -65,5 +66,6 @@ boiler blowdown) over-counted. Organic carbon is counted fossil (a chemical site
 ## Not counted
 
 Sludge thickening and dewatering (electricity, polymer) and the sludge's route, screening and
-grit removal, the ferric chloride's dosing and storage and the alkalinity it consumes, CH4 from the effluent in the receiving water, infrastructure.
+grit removal, the ferric chloride's dosing and storage, the alkalinity it consumes and the CO2 that
+releases (about 43 g/m3), CH4 from the effluent in the receiving water, infrastructure.
 The full list is in the dataset's `system_boundary.excluded`.

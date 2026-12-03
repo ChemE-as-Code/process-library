@@ -427,6 +427,8 @@ UTILITY_STUB = {
     ("market for lubricating oil", "lubricating oil", "kilogram", "RER"): (1.0, 1),
     ("market for zeolite, powder", "zeolite, powder", "kilogram", "GLO"): (1.0, 1),
     ("market for inert waste, for final disposal", "inert waste, for final disposal", "kilogram", "RoW"): (0.01, -1),
+    # the Tier 2 WWTP's phosphorus precipitant (lci/mappings.yaml ferric-chloride)
+    ("market for iron(III) chloride, without water, in 40% solution state", "iron(III) chloride, without water, in 40% solution state", "kilogram", "GLO"): (0.5, 1),
 }
 
 
@@ -458,7 +460,7 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
         return {e["key"]: e["amount"] for e in yaml.safe_load(path.read_text())["exchanges"]}
 
     t, w = amounts("utility-cooling-tower"), amounts("utility-wwtp")
-    wwtp_per_kg = (w["feed:electricity"] * 0.4 + w["emission:CO2"]) / w["product:wastewater"]
+    wwtp_per_kg = (w["feed:electricity"] * 0.4 + w["feed:ferric-chloride"] * 0.5 + w["emission:CO2"]) / w["product:wastewater"]
     expected = (t["feed:POWER"] * 0.4 + t["product:BD"] * wwtp_per_kg) / t["product:heat-rejected"]
     assert _score(tower_code, db) == pytest.approx(expected, rel=1e-6)
 

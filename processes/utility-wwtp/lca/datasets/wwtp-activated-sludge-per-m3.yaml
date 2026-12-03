@@ -34,8 +34,10 @@ system_boundary:
     sludge treatment entry'
   - 'screening, grit removal, primary settling, buildings and odour control: not in the BSM1 plant'
   - biological phosphorus removal (the precipitation alone brings the effluent to 1 g P/m3, D-008); the
-    ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution; the alkalinity the
-    precipitation consumes
+    ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution
+  - 'the alkalinity the iron consumes and the CO2 it releases from the influent''s bicarbonate: about
+    43 g CO2 per m3 (3.5 mol per mol P precipitated, US EPA Nutrient Control Design Manual 2010 Eq. 3-2),
+    not carried (no alkalinity in the model, L-2; D-008)'
   - the nitrogen of the effluent's biomass as an emission of nitrogen (about 1 g N/m3; counted as COD
     only, L-3)
   - CH4 from the effluent in the receiving water (IPCC 2019 discharge factor not applied, D-005)
@@ -77,7 +79,8 @@ parameters:
   unit: kg/h
   description: Ferric chloride dosed (FeCl3 without water).
   source: 'process/flowsheet.yaml, design case: stream S10 (scripts/balance.py: 1.5 mol Fe per mol P precipitated,
-    ASSUMED, for an effluent of 1 g P/m3, the EU UWWTD limit above 100 000 p.e., ASSUMED class), D-008'
+    ASSUMED, for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1''s about
+    59 500 p.e.; recast 2024/3019: 0.7 mg/l)), D-008'
 - name: w_SUB
   value: 0.000255068
   unit: '1'
@@ -423,8 +426,8 @@ exchanges:
     factor: ferric-chloride
     source: iron(III) chloride, without water, in 40% solution state (lci/mappings.yaml ferric-chloride)
   source: 'stream S10 per m3: simultaneous precipitation in the bioreactor at 1.5 mol Fe per mol P precipitated
-    (ASSUMED) for an effluent of 1 g P/m3 (EU UWWTD limit above 100 000 p.e., ASSUMED class), D-008; no
-    library process makes it'
+    (ASSUMED) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1''s about
+    59 500 p.e.; recast 2024/3019: 0.7 mg/l), D-008; no library process makes it'
   pedigree: &id001
     scores:
     - 3

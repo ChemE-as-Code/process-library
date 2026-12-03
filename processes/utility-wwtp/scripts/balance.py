@@ -49,10 +49,11 @@ I_P_BIO, I_P_INERT = 0.02, 0.01                      # g P/g COD: ASM2d defaults
 
 # --- chemical phosphorus precipitation (D-008): ferric chloride dosed into the bioreactor ------
 # (simultaneous precipitation): 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl
-P_EFF_LIMIT = 1.0        # g total P per m3 of effluent: the EU UWWTD (91/271/EEC, Annex I Table 2) limit of a
-                         # plant above 100 000 p.e. (annual mean); directive not read in this work, ASSUMED
-FE_P = 1.5               # mol Fe dosed per mol P precipitated, ASSUMED (simultaneous precipitation needs more
-                         # than the stoichiometric 1; no dosing guideline read in this work); fixed in reaction PREC
+P_EFF_LIMIT = 1.0        # g total P per m3 of effluent, an ASSUMED design target: 91/271/EEC Annex I Table 2 asks
+                         # 2 mg/l of BSM1's about 59 500 p.e. (1 mg/l above 100 000), the 2024/3019 recast 0.7 mg/l
+                         # (SRC-7, SRC-8; annual means), D-008
+FE_P = 1.5               # mol Fe dosed per mol P precipitated, ASSUMED: the low end of the US EPA's 1.5 to 2.0 mol
+                         # Fe per mol initial soluble P (SRC-9 p. 3-4); fixed in reaction PREC
 S_PREC = 1.0             # share of the precipitates (FePO4, Fe(OH)3) settling to the waste sludge, ASSUMED
 
 # --- IPCC defaults (SRC-3, SRC-4) ------------------------------------------------------------
