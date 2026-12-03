@@ -194,8 +194,9 @@ the same rule, although most of them are not fuels: ores and raw materials (`iro
 `heavy-fuel-oil`), metals and alloys (`crude-steel`, `steel-scrap`, `ferroalloys`), slags and
 by-products (`blast-furnace-slag`, `steelmaking-slag`, `coal-tar`) and the `prebaked-anode` are
 mixtures without a composition and without an `lhv`, and so is `cement-clinker`. Their datasets keep them outside the element
-balance or use a model formula of their own with its sources (the clinker in cement-clinker-1,
-the anode in aluminium-1).
+balance or use a model of their own with its sources (the clinker in cement-clinker-1, carried
+in its flowsheet as the four Bogue phases with free lime and the minor constituents; the anode in
+aluminium-1).
 
 The energy, carbon and waste entries follow the same rule. e-fuels-1 brought
 `fischer-tropsch-fuel`, plastic-pyrolysis-1 brought `mixed-polyolefin-waste`,

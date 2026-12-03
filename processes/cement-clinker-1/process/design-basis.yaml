@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Grey Portland cement clinker in a dry kiln with preheater, calciner and grate cooler, issue
+# ChemE-as-Code/process-library#626. The basis is the open reference cement kiln of CEMCAP D3.2
+# (SRC-2). Values marked ASSUMED are engineering choices of this concept study, not owner or vendor
+# data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: grey Portland cement clinker leaving the grate cooler to the clinker silo
+  product_t_per_d: 3000                 # CEMCAP D3.2 Table 3.1 (SRC-2), D-002
+  product_kg_per_h: 125000              # CEMCAP D3.2 Table 3.8
+  operating_hours_per_year: 8000        # ASSUMED (D-002); CEMCAP runs > 330 d/a
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Limestone (crushed)
+    terminal: LST
+    source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
+    composition_wt_percent_dry: {CaCO3: 93.0, MgCO3: 1.5, SiO2: 3.5, Al2O3: 1.0, Fe2O3: 0.5, minor_oxides: 0.38, organic_carbon: 0.12}
+    moisture_wt_percent: 6               # CEMCAP D3.2 section 3.2.1
+  - name: Clay and shale (crushed)
+    terminal: CLY
+    source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
+    composition_wt_percent_dry: {SiO2: 62, Al2O3: 17, Fe2O3: 7, CaCO3: 6, MgCO3: 2, minor_oxides: 6}
+    moisture_wt_percent: 6
+  - name: Sand (silica corrective)
+    terminal: SND
+    source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
+    composition_wt_percent_dry: {SiO2: 95, Al2O3: 2.5, Fe2O3: 1.0, CaCO3: 0.5, minor_oxides: 1.0}
+    moisture_wt_percent: 6
+  - name: Iron ore (iron corrective)
+    terminal: IRO
+    source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
+    composition_wt_percent_dry: {Fe2O3: 80, SiO2: 12, Al2O3: 3, CaCO3: 1, minor_oxides: 4}
+    moisture_wt_percent: 6
+  - name: Coal (bituminous, ground)
+    terminal: COAL
+    source_of_values: "CEMCAP D3.2 Table 3.3 (SRC-2): LHV 27,150 kJ/kg; C 69.0, H 4.0, O 9.0, N 0.48, S 0.50, moisture 0.50, ash 16.5 wt%"
+  - name: Ammonia water 25 wt%
+    terminal: NH3W
+    source_of_values: "CLM BREF section 1.4.5.1.7 (SRC-1): ammonia water up to 25 % NH3; library producer ammonium-hydroxide-1"
+products:
+  - name: Grey Portland cement clinker
+    terminal: CLK
+    specification: "the oxides of the CEMCAP raw meal with the coal ash (LSF about 0.95, silica ratio 2.6, alumina ratio 1.8); free lime 0.7 wt% (CEMCAP D3.2 Table 3.2); phases by the Bogue calculation (D-005)"
+    conditions: {temperature_K: 388.15}  # CEMCAP D3.2 Table 3.8: 115 C
+utilities:
+  - {name: Electricity, terminal: POWER, note: "70 kWh/t clinker for raw meal preparation, fuel preparation and the kiln line (CSI/ECRA 2017 Annex II), split ASSUMED (D-009)"}
+site:
+  location: generic EU inland site (not chosen); ambient 15 C, 101.3 kPa (CEMCAP D3.2 section 2.3)
+assumptions:
+  - "ASSUMED: interconnected operation all year (raw mill on line, low false air of CEMCAP's BAT case); direct operation (mill stopped, about 10 % of the time) not modelled (D-006)"
+  - "ASSUMED: the raw materials' compositions within the BREF ranges; the clay's combined water not carried in the mass balance, its dehydration heat counted (D-003, L-2)"
+  - "ASSUMED: all filter and preheater dust returned to the kiln feed; no bypass, no cement kiln dust leaves (D-006)"
+  - "ASSUMED: the wall losses of Kolip (2019) Table 4 for five stages, 420 kJ/kg clinker (D-008)"
+  - "ASSUMED: the coal's sulfur bound in the clinker as CaSO4; the stack SO2 from raw-meal sulfides estimated in the LCI (D-006)"
+  - "ASSUMED: uncontrolled NOx 800 mg/Nm3 and 400 mg/Nm3 after SNCR (dry, 10 % O2), CO 1 g/Nm3 from the raw meal's organic carbon (D-007)"

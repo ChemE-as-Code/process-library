@@ -1,33 +1,40 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest. Schema: schemas/process.schema.json. A concept-stage engineering project
+# (plant.yaml, process/flowsheet.yaml, lca/lca.yaml): the LCI dataset lca/dataset.yaml is written
+# by `cheme assess lca --write` from the flowsheet. See README.md and DESIGN.md.
 schema: cheme-as-code/process/v1
 id: cement-clinker-1
 title: Portland cement clinker in a dry rotary kiln with cyclone preheater and precalciner
 summary: >-
-  Sourced conceptual inventory per tonne of grey clinker: raw meal and calcination CO2 from IPCC
-  default clinker chemistry, fuel and stack emissions from the EU CLM BREF, petroleum coke as the
-  fuel (ASSUMED). No flowsheet; not reviewed.
+  Grey clinker, 3000 t/d: five-stage preheater, in-line calciner, grate cooler, coal, SNCR (the
+  CEMCAP reference kiln). Core solves the balance from a stated raw meal to Bogue clinker phases,
+  calcination and combustion CO2 apart; a script closes the kiln's energy balance (3.1 GJ/t).
+  Concept stage, not reviewed.
 families: [cement-lime]
-keywords: [cement, clinker, rotary kiln, precalciner, cyclone preheater, calcination, limestone, process CO2, petroleum coke]
-facets: {feedstock_basis: [mineral, fossil], product_classes: [materials], unit_operations: [comminution, calcination, combustion, heat-exchange], region: EU}
+keywords: [cement, clinker, rotary kiln, precalciner, cyclone preheater, grate cooler, calcination, Bogue, limestone, process CO2, coal, SNCR]
+facets: {feedstock_basis: [mineral, fossil], product_classes: [materials], unit_operations: [comminution, calcination, combustion, heat-exchange, reaction], region: EU}
 maturity: concept
 validation: {status: unreviewed}
 chemistry:
   inputs:
-    - {chemical: limestone, role: feedstock, inventory_key: "feed:limestone", note: "counted as its CaCO3 only (model)"}
-    - {chemical: clay, role: feedstock, inventory_key: "feed:clay", note: "clay, shale and correctives, counted as their oxides only (model)"}
-    - {chemical: petroleum-coke, role: feedstock, inventory_key: "feed:petroleum-coke", note: "kiln fuel in kWh by net calorific value (so the fuel energy KPI can be checked; 1 kWh = 3.6 MJ / ncv_pc kg); 100 % petroleum coke ASSUMED"}
+    - {chemical: limestone, role: feedstock, inventory_key: "feed:LST", note: "crushed limestone as quarried, 6 wt% moisture (ASSUMED composition inside the CLM BREF ranges)"}
+    - {chemical: clay, role: feedstock, inventory_key: "feed:CLY", note: "clay and shale, the Al2O3 and SiO2 source"}
+    - {chemical: clay, role: feedstock, inventory_key: "feed:SND", note: "sand, the silica corrective (the registry's clay entry covers the raw-meal correctives)"}
+    - {chemical: iron-ore, role: feedstock, inventory_key: "feed:IRO", note: "iron ore, the Fe2O3 corrective"}
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:COAL", note: "bituminous coal, the only kiln fuel (CEMCAP D3.2 analysis, LHV 27.15 MJ/kg); 62 % of it to the calciner"}
+    - {chemical: ammonium-hydroxide, role: reactant, inventory_key: "feed:NH3W", note: "25 wt% ammonia water for the SNCR"}
+    - {chemical: air, role: reactant, inventory_key: "feed:CAIR", note: "feed:CAIR, feed:PAIR, feed:FAP, feed:FAM: cooling air of the grate cooler (secondary and tertiary air come from it), primary air of the main burner, and the false air leaking into the preheater and the raw mill; free in the inventory"}
   outputs:
-    - {chemical: cement-clinker, role: main-product, inventory_key: "product:clinker"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "calcination CO2 in the kiln gas, about 0.52 t/t; with the fuel CO2 (emission:CO2-fuel) the stream a carbon capture unit would treat"}
+    - {chemical: cement-clinker, role: main-product, inventory_key: "product:CLK"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "process CO2 of calcination, about 0.53 t/t; with the combustion CO2 (emission:CO2F, about 0.29 t/t) the stream a carbon capture unit would treat"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "raw meal and fuel grinding and the kiln line; CSI/ECRA reference plant"}
-basis: {capacity: "per tonne of clinker (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "raw mill, fans, kiln drive, cooler fans and coal mill, 70 kWh/t (CSI/ECRA reference plant)"}
+basis: {capacity: "3000 t/d of clinker (125 t/h), 8000 h/a (the CEMCAP D3.2 reference kiln)"}
 publication: {status: public, license: CC-BY-4.0}
 references:
+  - {title: "Anantharaman, R. et al. (2018) CEMCAP framework for comparative techno-economic analysis of CO2 capture from cement plants, D3.2, revision 2, SINTEF Energy Research (CC BY-SA 4.0), chapter 3 Reference cement kiln", doi: 10.5281/zenodo.1257112}
   - {title: "Schorcht, F., Kourti, I., Scalet, B. M., Roudier, S., Delgado Sancho, L. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN (JRC83006), chapter 1 and BAT conclusions section 4.2", doi: 10.2788/12850}
+  - {title: "Kolip, A. (2019) Mathematical modelling of clinker production with serial flow preheater cyclones and precalciner. The Civil Engineering Journal 3-2019, article 29", doi: 10.14311/CEJ.2019.03.0029}
+  - {title: "CSI and ECRA (2017) Development of State of the Art Techniques in Cement Manufacturing: Trying to Look Ahead (CSI/ECRA Technology Papers 2017), WBCSD Cement Sustainability Initiative and European Cement Research Academy, Paper No. 2 and Annex II reference plant", url: "https://archive.wbcsd.org/contentwbc/download/3604/47080/1"}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, ch. 2 Mineral Industry Emissions, section 2.2 (cement)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 1 Introduction (Tables 1.2 and 1.4) and ch. 2 Stationary Combustion (Table 2.3)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"}
-  - {title: "CSI and ECRA (2017) Development of State of the Art Techniques in Cement Manufacturing: Trying to Look Ahead (CSI/ECRA Technology Papers 2017), WBCSD Cement Sustainability Initiative and European Cement Research Academy, Annex II reference plant", url: "https://archive.wbcsd.org/contentwbc/download/3604/47080/1"}
+  - {title: "McBride, B. J., Gordon, S., Reno, M. A. (1993) Coefficients for calculating thermodynamic and transport properties of individual species. NASA TM-4513 (the NASA Glenn polynomials Cantera ships)"}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/cement-clinker-1, access: public}

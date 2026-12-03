@@ -1,0 +1,98 @@
+# Reactions of cement-clinker-1 (DESIGN.md D-004 to D-007). Schema: `cheme schema
+# process-reactions`. Model basis: a conversion per reaction and step (core's conversion reactor),
+# no kinetics. Each reaction converts its share of its key component's flow at the step's inlet;
+# the clinker phases therefore form in three kiln steps in the order of the Bogue calculation
+# (D-005): the ferrite phase from all the Fe2O3, then the aluminate from the remaining Al2O3 and
+# belite from all the SiO2, then alite from belite and the lime left over, so that the phases are
+# the Bogue phases of the clinker's oxides. No heat of reaction is given here: the kiln system's
+# energy balance (scripts/balance.py, D-008) takes the heat of clinker formation from the zur
+# Strassen equation (SRC-3) and the other heats from the NASA Glenn data; the steps are direct-fired
+# and carry no duty (L-1).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- calcination (calciner, kiln)
+  - id: CALC
+    title: Calcination of calcium carbonate
+    equation: CaCO3 -> CaO + CO2
+    stoichiometry: {CACO3: -1, CAO: 1, CO2: 1}
+    phase: mixed
+    conversion: {key: CACO3, value: 1.0, provenance: given, source: "complete in the kiln: clinker holds no carbonate (CEMCAP D3.2, SRC-2, Table 3.2); the calciner step sets its own 0.95 (D-004)"}
+    sources: ["CEMCAP D3.2 (2018) Table 3.5", "Schorcht et al. (2013) CLM BREF section 1.2.5.4"]
+  - id: MCALC
+    title: Calcination of magnesium carbonate
+    equation: MgCO3 -> MgO + CO2
+    stoichiometry: {MGCO3: -1, MGO: 1, CO2: 1}
+    phase: mixed
+    conversion: {key: MGCO3, value: 1.0, provenance: assumed, source: "D-004: MgCO3 decomposes at a lower temperature than calcite, taken as complete in the calciner (ASSUMED)"}
+  # ---------------------------------------------------------------- combustion of the coal and the raw meal's organic carbon
+  - id: CC
+    title: Combustion of carbon to carbon dioxide
+    equation: C + O2 -> CO2
+    stoichiometry: {C: -1, O2: -1, CO2F: 1}
+    phase: mixed
+    conversion: {key: C, value: 1.0, provenance: assumed, source: "D-006: complete burnout of the coal in the kiln and the calciner (ASSUMED; no unburnt carbon in the clinker)"}
+  - id: CCO
+    title: Partial oxidation of the raw meal's organic carbon to carbon monoxide
+    equation: 2 C + O2 -> 2 CO
+    stoichiometry: {C: -2, O2: -1, CO: 2}
+    phase: mixed
+    conversion: {key: C, value: 0.3, provenance: assumed, source: "D-006: the preheater step sets the share of the organic carbon leaving as CO"}
+  - id: CH
+    title: Combustion of the coal's hydrogen
+    equation: 2 H2 + O2 -> 2 H2O
+    stoichiometry: {H2: -2, O2: -1, H2O: 2}
+    phase: vapor
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "D-006: complete combustion (ASSUMED)"}
+  - id: SCAP
+    title: Combustion of the coal's sulfur and its capture by lime as sulfate
+    equation: S + CaO + 1.5 O2 -> CaSO4
+    stoichiometry: {S: -1, CAO: -1, O2: -1.5, CASO4: 1}
+    phase: mixed
+    conversion: {key: S, value: 1.0, provenance: assumed, source: "D-006: the fuel's sulfur bound in the clinker as sulfate (ASSUMED; the kiln's lime absorbs the SO2 of the fuel, the stack SO2 comes from raw-meal sulfides, CEMCAP D3.2 Table 3.2 note 1, estimated in lca/lca.yaml)"}
+  # ---------------------------------------------------------------- nitrogen oxides and SNCR
+  - id: NOF
+    title: Formation of nitrogen oxides in the main flame (thermal and fuel NOx, lumped, carried as NO2)
+    equation: N2 + 2 O2 -> 2 NO2
+    stoichiometry: {N2: -1, O2: -2, NOX: 2}
+    phase: vapor
+    conversion: {key: N2, value: 0.001, provenance: assumed, source: "D-007: the kiln step sets the share that gives the ASSUMED uncontrolled NOx"}
+  - id: SNCR
+    title: Selective non-catalytic reduction of the NOx (carried as NO2) with ammonia
+    equation: 6 NO2 + 8 NH3 -> 7 N2 + 12 H2O
+    stoichiometry: {NOX: -6, NH3: -8, N2: 7, H2O: 12}
+    phase: vapor
+    conversion: {key: NOX, value: 0.5, provenance: assumed, source: "D-007: half the NOx reduced (CLM BREF section 1.4.5.1.7: most SNCR installations reduce 30 to more than 50 %)"}
+    sources: ["Schorcht et al. (2013) CLM BREF section 1.4.5.1.7", "CEMCAP D3.2 (2018) section 3.8.3"]
+  - id: NH3OX
+    title: Oxidation of the excess ammonia to nitrogen
+    equation: 4 NH3 + 3 O2 -> 2 N2 + 6 H2O
+    stoichiometry: {NH3: -4, O2: -3, N2: 2, H2O: 6}
+    phase: vapor
+    conversion: {key: NH3, value: 0.15, provenance: assumed, source: "D-007: the share of the injected NH3 oxidised; the rest after SNCR leaves as slip"}
+  # ---------------------------------------------------------------- clinker phases (rotary kiln), in the order of the Bogue calculation
+  - id: C4AF
+    title: Ferrite phase (tetracalcium aluminoferrite) from all the Fe2O3
+    equation: 4 CaO + Al2O3 + Fe2O3 -> Ca4Al2Fe2O10
+    stoichiometry: {CAO: -4, AL2O3: -1, FE2O3: -1, C4AF: 1}
+    phase: mixed
+    conversion: {key: FE2O3, value: 1.0, provenance: given, source: "Bogue calculation (D-005): all Fe2O3 as C4AF"}
+  - id: C3A
+    title: Tricalcium aluminate from the Al2O3 left after the ferrite
+    equation: 3 CaO + Al2O3 -> Ca3Al2O6
+    stoichiometry: {CAO: -3, AL2O3: -1, C3A: 1}
+    phase: mixed
+    conversion: {key: AL2O3, value: 1.0, provenance: given, source: "Bogue calculation (D-005): the rest of the Al2O3 as C3A"}
+  - id: C2S
+    title: Belite (dicalcium silicate) from all the SiO2
+    equation: 2 CaO + SiO2 -> Ca2SiO4
+    stoichiometry: {CAO: -2, SIO2: -1, C2S: 1}
+    phase: mixed
+    conversion: {key: SIO2, value: 1.0, provenance: given, source: "Bogue calculation (D-005): all SiO2 first as C2S"}
+  - id: C3S
+    title: Alite (tricalcium silicate) from belite and the remaining lime
+    equation: Ca2SiO4 + CaO -> Ca3SiO5
+    stoichiometry: {C2S: -1, CAO: -1, C3S: 1}
+    phase: mixed
+    conversion: {key: CAO, value: 0.9, provenance: assumed, source: "D-005: the kiln's last step sets the share of the lime left over that combines, so that the free lime is the source's"}
+    sources: ["CEMCAP D3.2 (2018) section 3.5 (C3S forms from C2S and CaO in the burning zone)"]
