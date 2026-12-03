@@ -37,7 +37,7 @@ The six refining entries count heater fuel in three ways, each stated in its `lc
 
 ## Linking
 
-The product has the registry slug `diesel`, and the feed has `gas-oil`, which links the straight-run gas oil of `refinery-distillation-1` explicitly; the feed sulfur is the assay's, so the link carries the same crude. The H2S output (`hydrogen-sulfide`) goes to sulfur recovery; it stays a gap until the cut-off rule for acid gas sent to `sulfur-recovery-1` is decided. Steam is by mass on the shared background entry (as `cumene-1`). Fuel is natural gas by mass, not linked to an Atlas producer (as `styrene-1`).
+The product has the registry slug `diesel`, and the feed has `gas-oil`, which links the straight-run gas oil of `refinery-distillation-1` explicitly; the feed sulfur is the assay's, so the link carries the same crude. The H2S output (`hydrogen-sulfide`) goes to sulfur recovery: under the cut-off model it leaves burden-free to the exclusion `acid-gas-to-sulfur-recovery`, and `sulfur-recovery-1` carries the recovery (its DESIGN.md D-010, #623). Steam is by mass on the shared background entry (as `cumene-1`). Fuel is natural gas by mass, not linked to an Atlas producer (as `styrene-1`).
 
 ## Not counted yet (TODO)
 

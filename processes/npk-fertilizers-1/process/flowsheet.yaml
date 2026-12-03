@@ -1,0 +1,1370 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# NPK 15-15-15 by the nitrophosphate (ODDA) route, 50 t/h (400 kt/a), with the CNTH converted to
+# ammonium nitrate solution and lime (D-001, D-002). The route and its conditions follow the EFMA
+# BAT booklet No. 7 (2000) and the LVIC-AAF BREF (2007) chapter 7 (DESIGN.md SRC-1, SRC-2); the
+# emissions of the NPK unit and the utilities to compare with are AMI Linz's, the BREF's
+# nitrophosphate plant of the same size (1200 t/d). Where the values come from:
+# - DIG: the rock (the Khouribga mineral model, D-003) dissolves in about 60 wt% nitric acid at
+#   343 K (R101, D-004); the off-gas (CO2, NOx, part of the HF) is scrubbed with water (C101); the
+#   quartz is separated and washed (F101, a specified filter with a displacement wash);
+# - CRY: the liquor is cooled with cooling water (E200), then in batch crystallisers, run in turn,
+#   by evaporating the liquid ammonia feed (E202) to 278 K; calcium nitrate tetrahydrate (CNTH)
+#   crystallises (K201, core's crystallizer with an imposed yield, set so that the NP solution has
+#   EFMA's typical CaO/P2O5 of 0.252, L-1) and is filtered and washed with nitric acid, the wash
+#   back to the digester (tear S07, D-005);
+# - CNV: the CNTH is dissolved and converted with ammonia and CO2 to lime and AN solution (R301,
+#   R302), the excess ammonium carbonate neutralised with nitric acid (R303), the lime filtered and
+#   washed (F301); the AN solution is evaporated to 95 wt% (E301, steam) and split between the NPK
+#   and the co-product (D-006);
+# - NEU: the NP solution, with the scrubber liquor of the NPK unit (tear S58), is neutralised with
+#   gaseous ammonia to about pH 5 in three conversion steps in series (R401 nitric acid and
+#   fluoride, R402 dicalcium phosphate, R403 monoammonium phosphate), boils off water (D401) and is
+#   evaporated on steam (E401) to the spherodiser's slurry (D-009);
+# - GRN: potash, the dolomite filler and the AN are mixed in (M501); the spherodiser (G501)
+#   granulates and dries on air heated by natural gas (H501); its exhaust and the neutraliser
+#   vapours are scrubbed together (S501, AMI Linz's combined scrubber); the product is cooled in
+#   a plate bank cooler (E501, D-010);
+# - eleven design specifications (ADR 0070) solved with two tears, S07 and S58 (ADR 0060);
+#   `cheme process propagate --fill` writes every flow and composition but the feeds' fixed
+#   compositions; the duties come from scripts/balance.py, the crystalliser's from core (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: NPK 15-15-15 by the nitrophosphate (ODDA) route with CNTH conversion to ammonium nitrate and lime (50 t/h)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  normal_conditions: {temperature: 273.15, pressure: 101.325, basis: ideal_gas}
+cases:
+  - id: design
+    description: "Design case: 50 t/h of NPK 15-15-15 (1200 t/d, 400 kt/a in 8000 h), model Khouribga rock (D-002, D-003)"
+    default: true
+    capacity: 50 t/h NPK 15-15-15
+    provenance: assumed
+    source: "D-002: AMI Linz's 1200 t/d, the BREF's typical plant of about 50 t/h (LVIC-AAF BREF 7.1); 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S07
+    initial: {flow: 11666, unit: kg/h, basis: mass_fraction, composition: {HNO3: 0.36589, H2O: 0.33155, H3PO4: 0.17097, CN: 0.09137, GANG: 0.02469, HF: 0.01553}}
+  - stream: S58
+    initial: {flow: 933, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.91359, NH3: 0.05157, AN: 0.01146, KCL: 0.00773, MAP: 0.00715, DOL: 0.00275, HF: 0.00172, CAF2: 0.00119, GANG: 0.00097, DCP: 0.00091, HNO3: 0.00090, NACL: 0.00006}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S01, initial: 22520}
+    target: {stream: S62, quantity: flow, value: 50000, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 50 t/h of NPK 15-15-15 to storage, ASSUMED (AMI Linz's 1200 t/d, LVIC-AAF BREF Table 7.6)"
+  - id: potash
+    vary: {stream: S50, initial: 11985}
+    target: {stream: S62, component: KCL, quantity: fraction, basis: mass, value: 0.237427}
+    provenance: given
+    source: "D-009: 15 % K2O in the product (the grade 15-15-15, EFMA booklet No. 7, 4): 0.15 x 2 x 74.548 / 94.195 kg KCl per kg"
+  - id: filler
+    vary: {stream: S51, initial: 4219}
+    target: {stream: S62, component: MAP, quantity: fraction, basis: mass, value: 0.21955}
+    provenance: assumed
+    source: "D-009: the MAP share that gives 15 % P2O5 with the product's CaHPO4 (scripts/balance.py prints it from the propagated speciation; entered by hand, L-1); the dolomite filler makes up the mass (ASSUMED filler)"
+  - id: an-return
+    vary: {node: SP301, port: npk, initial: 0.199}
+    target: {stream: S62, component: AN, quantity: fraction, basis: mass, value: 0.35220}
+    provenance: assumed
+    source: "D-009: the AN share that gives 15 % N with the product's MAP (scripts/balance.py prints it; entered by hand, L-1); the rest of the conversion's AN is the co-product (EFMA booklet No. 7, 2.1: the AN solution is used for CAN or NPK)"
+  - id: acid
+    vary: {stream: S02, initial: 57565}
+    target: {stream: S20, component: HNO3, quantity: ratio, basis: mole, per: {stream: S20, component: H3PO4}, value: 0.6835}
+    provenance: given
+    source: "D-005: the free nitric acid of EFMA's typical NP solution (booklet No. 7, 2.2.3: 23 % P2O5, 5.8 % CaO, 6 % NO3-N): 6/14.007 mol NO3-N less 2 x 5.8/56.077 mol in Ca(NO3)2, per 2 x 23/141.943 mol H3PO4"
+  - id: wash
+    vary: {node: SP101, port: wash, initial: 0.20265}
+    target: {stream: S04, quantity: ratio, basis: mass, per: {stream: S21}, value: 0.25}
+    provenance: assumed
+    source: "D-005: nitric acid to the CNTH cake wash 0.25 kg per kg of washed cake (about 1.6 kg per kg of the cake's liquor), ASSUMED; the wash filtrate goes back to the digester (LVIC-AAF BREF Figure 7.2: return acid)"
+  - id: cnv-acid
+    vary: {node: SP101, port: cnv, initial: 0.012414}
+    target: {stream: S31M, component: HNO3, quantity: ratio, basis: mole, per: {stream: S31M, component: NH3}, value: 1.01}
+    provenance: assumed
+    source: "D-006: the excess ammonium carbonate neutralised with nitric acid (LVIC-AAF BREF 7.2.7; EFMA booklet No. 7, 2.2.4.2), 1 % acid excess, ASSUMED"
+  - id: co2
+    vary: {stream: S26, initial: 7713}
+    target: {stream: S27, component: CO2, quantity: ratio, basis: mole, per: {stream: S21, component: CNTH}, value: 1.02}
+    provenance: assumed
+    source: "D-006: ammonium carbonate 2 % in excess of the CNTH, ASSUMED (the sources say only that an excess is neutralised afterwards)"
+  - id: nh3-cnv
+    vary: {node: SP201, port: cnv, initial: 0.6347}
+    target: {stream: S29, component: NH3, quantity: ratio, basis: mole, per: {stream: S29, component: CO2}, value: 2.0}
+    provenance: given
+    source: "D-006: the excess left as ammonium carbonate, 2 NH3 per CO2 (LVIC-AAF BREF 7.2.7: 2 NH3 + CO2 + H2O -> (NH4)2CO3)"
+  - id: nh3
+    vary: {stream: S22, initial: 10963}
+    target: {stream: S44, component: NH3, quantity: flow, value: 50.0, unit: kg/h}
+    provenance: assumed
+    source: "D-009: free ammonia left by the neutraliser, 50 kg/h: AMI Linz's raw gas to the combined scrubber, 200 mg/Nm3 of NH3 in about 250 000 Nm3/h (LVIC-AAF BREF Table 7.12), of which 37 kg/h from the spherodiser (Table 7.7); the excess keeps the neutralisation near pH 5 (EFMA booklet No. 7, 2.2.5.1)"
+
+feeds:
+  - {id: ROCK, title: "Phosphate rock (Khouribga model)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HNA, title: "Nitric acid 60 wt%", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3L, title: "Liquid ammonia (refrigerated)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CO2F, title: "CO2 from an ammonia plant", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: KCLF, title: "Potassium chloride (muriate of potash)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DOLF, title: "Dolomite filler", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: WAT
+    title: Process water
+    category: raw_material
+    ports:
+      - {id: sand, direction: out}
+      - {id: scr, direction: out}
+      - {id: lime, direction: out}
+      - {id: scrub, direction: out}
+  - {id: NG, title: "Natural gas to the air heater", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air to the spherodiser", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: STM
+    title: MP steam 900 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 900, provenance: assumed, source: "EFMA booklet No. 7, 2.2.4.2: saturated steam of at most 9 bar for the AN evaporation; taken as 900 kPa(a), D-008"}
+      supply_temperature: {value: 448.5, provenance: assumed, source: "saturation at 900 kPa(a) (IAPWS-97), D-008"}
+    ports:
+      - {id: e301, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: fans, direction: out, kind: energy}
+      - {id: drives, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: NPK, title: "NPK 15-15-15 granules to coating and storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: ANS, title: "Ammonium nitrate solution 95 wt% (co-product, to CAN)", category: product, ports: [{id: in, direction: in}]}
+  - {id: LIME, title: "Lime (precipitated CaCO3) filter cake (co-product, to CAN)", category: product, ports: [{id: in, direction: in}]}
+  - {id: SAND, title: "Washed quartz sand (to building use)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Effluent to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: OG1, title: "Digester off-gas after the scrubber, to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: OG2, title: "Conversion off-gas, to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Spherodiser and neutraliser gases after the combined scrubber, to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: e200, direction: in, kind: energy}
+      - {id: cnv, direction: in, kind: energy}
+      - {id: e303, direction: in, kind: energy}
+      - {id: r401, direction: in, kind: energy}
+      - {id: e501, direction: in, kind: energy}
+
+blocks:
+  - id: DIG
+    title: Rock digestion, off-gas scrubbing and sand removal
+    class: ReactingChemicals
+    ports:
+      - {id: rock, direction: in}
+      - {id: acid, direction: in}
+      - {id: ret, direction: in}
+      - {id: wsand, direction: in}
+      - {id: wscr, direction: in}
+      - {id: cnd, direction: in}
+      - {id: liq, direction: out}
+      - {id: aw, direction: out}
+      - {id: ac, direction: out}
+      - {id: sand, direction: out}
+      - {id: ww, direction: out}
+      - {id: og, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: CRY
+    title: CNTH crystallisation and filtration (ammonia-cooled crystallisers, belt filter with acid wash)
+    class: Crystallizing
+    ports:
+      - {id: liq, direction: in}
+      - {id: aw, direction: in}
+      - {id: nh3l, direction: in}
+      - {id: ret, direction: out}
+      - {id: nps, direction: out}
+      - {id: cake, direction: out}
+      - {id: nh3c, direction: out}
+      - {id: nh3n, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: CNV
+    title: CNTH conversion to lime and ammonium nitrate, lime filtration, AN evaporation
+    class: ReactingChemicals
+    ports:
+      - {id: cake, direction: in}
+      - {id: nh3, direction: in}
+      - {id: co2, direction: in}
+      - {id: ac, direction: in}
+      - {id: wlime, direction: in}
+      - {id: og, direction: out}
+      - {id: lime, direction: out}
+      - {id: cnd, direction: out}
+      - {id: anp, direction: out}
+      - {id: ans, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: NEU
+    title: Neutralisation of the nitrophosphoric acid (the reaction heat evaporates the slurry)
+    class: ReactingChemicals
+    ports:
+      - {id: nps, direction: in}
+      - {id: nh3, direction: in}
+      - {id: liq, direction: in}
+      - {id: vap1, direction: out}
+      - {id: slurry, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: GRN
+    title: Mixing, spherodiser granulation and drying, combined scrubbing, product cooling
+    class: Separating
+    ports:
+      - {id: slurry, direction: in}
+      - {id: kcl, direction: in}
+      - {id: dol, direction: in}
+      - {id: an, direction: in}
+      - {id: air, direction: in}
+      - {id: ng, direction: in}
+      - {id: vap1, direction: in}
+      - {id: wat, direction: in}
+      - {id: stack, direction: out}
+      - {id: liq, direction: out}
+      - {id: prod, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: fans, direction: in, kind: energy}
+      - {id: drives, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- digestion (D-003, D-004, D-007)
+  - id: SP101
+    block: DIG
+    title: Nitric acid to the digester, the CNTH wash and the conversion
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in, delegates: acid}
+      - {id: dig, direction: out}
+      - {id: wash, direction: out, delegates: aw}
+      - {id: cnv, direction: out, delegates: ac}
+  - id: M101
+    block: DIG
+    title: Digester feed (rock, nitric acid, return acid from the CNTH wash)
+    class: Mixing
+    ports:
+      - {id: rock, direction: in, delegates: rock}
+      - {id: acid, direction: in}
+      - {id: ret, direction: in, delegates: ret}
+      - {id: out, direction: out}
+  - id: R101
+    block: DIG
+    title: Digesters R-101 (stirred tanks in series, 343 K)
+    class: ReactingChemicals
+    reactions: [D1, D2, D3, DN]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: D101
+    block: DIG
+    title: Digester gas space (off-gas collection)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {CO2: 1.0, NO2: 1.0, O2: 1.0, HF: 0.0054957}
+      provenance: assumed
+      source: "D-007: the CO2 and NOx leave with the off-gas (EFMA booklet No. 7, 2.1, 4.1.1); the HF share is set so that the fluoride to air (0.02 kg F per t NPK after the scrubber, EFMA 8.1.1) and to water (0.7 kg F per t P2O5, EFMA 8.1.2) follow EFMA's BAT levels with C101's removal (scripts/balance.py, entered by hand, L-1); 'only a minor part' of the F goes to the gas (EFMA 4.1.2); water vapour and acid mist left out (L-2)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: C101
+    block: DIG
+    title: Digester off-gas scrubber C-101 (water)
+    class: Separating
+    recovery:
+      outlets:
+        out: {CO2: 1.0, NO2: 1.0, O2: 1.0, HF: 0.16954}
+      provenance: assumed
+      source: "D-007: 83 % of the HF absorbed, the share that with D101's reproduces EFMA's F to air and water (scripts/balance.py, entered by hand, L-1); the NOx is not taken up (the BAT level is set at the stack, DN); CO2 and O2 pass; the liquor goes to the effluent (EFMA booklet No. 7, 4.2: the digester scrubber liquor is a main source of the nitrate and fluoride to water; its recycle, BAT 4.2, is not modelled)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: wat, direction: in, delegates: wscr}
+      - {id: out, direction: out, delegates: og}
+      - {id: liq, direction: out}
+  - id: F101
+    block: DIG
+    title: Sand separator and washer F-101 (lamella separator, belt filter, water wash)
+    class: Filtering
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.06, basis: per_kg_solid}
+      outlets: {cake: sand, filtrate: liq, wash_filtrate: wf}
+      wash: {port: wat, efficiency: 0.9, provenance: assumed, source: "D-004: the sand washed with water, ASSUMED efficiency"}
+      provenance: assumed
+      source: "D-004: 'most' of the quartz removed (EFMA booklet No. 7, 2.2.3: by centrifuges, hydrocyclones or lamella separators; the liquor to the crystallisers still holds minor amounts of sand), here all of it, because core's crystallizer takes no second solid in its feed (L-3); 0.06 kg of liquor per kg of sand before washing, ASSUMED so that the P2O5 of the wash liquor lies near EFMA's 0.4 kg per t P2O5 to water (8.1.2, sand washing liquor not recycled)"
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: in, delegates: wsand}
+      - {id: sand, direction: out, delegates: sand}
+      - {id: liq, direction: out, delegates: liq}
+      - {id: wf, direction: out}
+  - id: M102
+    block: DIG
+    title: Effluent collection (sand wash liquor, digester scrubber liquor, AN evaporator condensate)
+    class: Mixing
+    ports:
+      - {id: wf, direction: in}
+      - {id: scr, direction: in}
+      - {id: cnd, direction: in, delegates: cnd}
+      - {id: out, direction: out, delegates: ww}
+  # ---------------------------------------------------------------- crystallisation (D-005)
+  - id: E200
+    block: CRY
+    title: Liquor precooler E-200 (cooling water, then evaporating ammonia)
+    class: Cooling
+    links: [{target: equipment, ref: E-200}]
+    ports:
+      - {id: in, direction: in, delegates: liq}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: nh3, direction: out, kind: energy}
+  - id: K201
+    block: CRY
+    title: CNTH crystallisers K-201 (batch, run in turn, cooled by evaporating ammonia)
+    class: Crystallizing
+    links: [{target: equipment, ref: K-201}]
+    energy_port: q
+    crystallizer:
+      solute: CN
+      solvent: H2O
+      crystal: CNTH
+      basis: yield
+      temperature: 278.15
+      yield: {value: 0.8100, provenance: assumed, source: "D-005: the share of the calcium nitrate that crystallises so that the NP solution has EFMA's typical CaO/P2O5 of 0.252 (booklet No. 7, 2.2.3: 0.21 to 0.65, typical 23 % P2O5 and 5.8 % CaO); scripts/balance.py prints it, entered by hand (L-1); the solubility of CNTH in the nitrophosphoric acid is not modelled"}
+      spectators: [HNO3, H3PO4, HF, GANG]
+      energy:
+        heat_capacity: 2.3
+        heat_of_crystallization: -142.0
+        feed_temperature: 303.15
+        provenance: assumed
+        source: "D-008: liquor heat capacity 2.3 kJ/(kg K), ASSUMED for a concentrated nitrate-phosphate liquor (no open value read); heat of crystallisation -142 kJ per kg CNTH (-33.5 kJ/mol), ASSUMED from the strongly endothermic dissolution of the tetrahydrate (no open tabulated value read, an open input, L-2); feed from E-200 at 303 K"
+      outlets: {slurry: out}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy}
+  - id: F201
+    block: CRY
+    title: CNTH belt filter F-201 with nitric acid wash
+    class: Filtering
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.15, basis: per_kg_solid}
+      outlets: {cake: cake, filtrate: ml, wash_filtrate: wf}
+      wash: {port: wash, efficiency: 0.9, provenance: assumed, source: "D-005: displacement wash of the cake with 60 wt% nitric acid, ASSUMED efficiency"}
+      provenance: assumed
+      source: "D-005: belt filter (EFMA booklet No. 7, 2.2.3: centrifuge, rotating drum filter or belt filter); all crystals to the cake, 0.15 kg of liquor per kg of crystal, ASSUMED"
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in, delegates: aw}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: ml, direction: out, delegates: nps}
+      - {id: wf, direction: out, delegates: ret}
+  - id: E202
+    block: CRY
+    title: Ammonia evaporators E-202 (the crystallisers' cooling coils)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in, delegates: nh3l}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy}
+      - {id: q2, direction: in, kind: energy}
+  - id: SP201
+    block: CRY
+    title: Ammonia gas to the conversion and to the NPK neutraliser
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: cnv, direction: out, delegates: nh3c}
+      - {id: npk, direction: out, delegates: nh3n}
+  # ---------------------------------------------------------------- conversion (D-006)
+  - id: M301
+    block: CNV
+    title: CNTH dissolving and carbonation feed (cake, ammonia, CO2)
+    class: Mixing
+    ports:
+      - {id: cake, direction: in, delegates: cake}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: co2, direction: in, delegates: co2}
+      - {id: out, direction: out}
+  - id: R301
+    block: CNV
+    title: CNTH dissolver R-301 (the cake's acid, fluoride and phosphate neutralised)
+    class: ReactingChemicals
+    reactions: [C1, N1, F1, P1H]
+    reactor: conversion
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R302
+    block: CNV
+    title: Carbonation column and conversion reactors R-302 (323 K, cooled)
+    class: ReactingChemicals
+    reactions: [V1]
+    reactor: conversion
+    links: [{target: equipment, ref: R-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: D301
+    block: CNV
+    title: Conversion off-gas (excess CO2, a little ammonia)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {CO2: 1.0, NH3: 0.080169}
+      provenance: assumed
+      source: "D-007: the excess CO2 leaves (released when the excess ammonium carbonate is neutralised, R303); the ammonia share is set so that 0.2 kg NH3 per t NPK reaches the air, EFMA's BAT level for the nitrophosphoric acid and conversion units (booklet No. 7, 8.1.1; the conversion is the main source, 4.1.3), entered by hand from scripts/balance.py (L-1); the conversion scrubber is not drawn"
+    links: [{target: equipment, ref: R-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: og}
+      - {id: liq, direction: out}
+  - id: M303
+    block: CNV
+    title: Nitric acid to the converted liquor
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: acid, direction: in, delegates: ac}
+      - {id: out, direction: out}
+  - id: R303
+    block: CNV
+    title: Excess carbonate neutraliser R-303
+    class: ReactingChemicals
+    reactions: [N2]
+    reactor: conversion
+    links: [{target: equipment, ref: R-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: F301
+    block: CNV
+    title: Lime belt filter F-301 with water wash
+    class: Filtering
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.25, basis: per_kg_solid}
+      outlets: {cake: cake, filtrate: liq}
+      wash: {port: wat, efficiency: 0.8, provenance: assumed, source: "D-006: displacement wash with water, ASSUMED efficiency; the wash filtrate joins the AN solution (EFMA booklet No. 7, 2.2.4.1: no liquid effluent, all water recycled)"}
+      provenance: assumed
+      source: "D-006: belt filter and a second filtration (EFMA booklet No. 7, 2.2.4.1 and 2.2.4.2) taken together as one filter that keeps all the lime; 0.25 kg of liquor per kg of solid, ASSUMED"
+    links: [{target: equipment, ref: F-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: in, delegates: wlime}
+      - {id: cake, direction: out, delegates: lime}
+      - {id: liq, direction: out}
+  - id: E301
+    block: CNV
+    title: AN evaporator E-301 (two-effect falling film on MP steam, to 95 wt%)
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        vap: {H2O: 0.90139, NH3: 1.0, AN: 0.00087739}
+      provenance: assumed
+      source: "D-006: the water share for a 95 wt% solution (ASSUMED strength for CAN granulation; EFMA booklet No. 7, 2.2.4.2: falling film, double or triple effect, saturated steam of at most 9 bar), entered by hand from scripts/balance.py (L-1); AN carried into the condensate set so that 0.2 kg N per t NPK goes to water, EFMA's BAT level for the NPK unit (8.2.2), ASSUMED to come from here"
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: E303
+    block: CNV
+    title: AN evaporator condenser E-303 (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: cnd}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: SP301
+    block: CNV
+    title: AN solution to the NPK and to the co-product
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: npk, direction: out, delegates: anp}
+      - {id: ans, direction: out, delegates: ans}
+  # ---------------------------------------------------------------- neutralisation (D-009)
+  - id: M401
+    block: NEU
+    title: Neutraliser feed (NP solution, ammonia gas, scrubber liquor)
+    class: Mixing
+    ports:
+      - {id: nps, direction: in, delegates: nps}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: liq, direction: in, delegates: liq}
+      - {id: out, direction: out}
+  - id: R401
+    block: NEU
+    title: Neutraliser R-401, first stage (free acid and fluoride, 403 K)
+    class: ReactingChemicals
+    reactions: [N1, F1, NX]
+    reactor: conversion
+    conversion: {N1: 0.9983153, F1: 0.9978767, NX: 0.0016847}
+    links: [{target: equipment, ref: R-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R402
+    block: NEU
+    title: Neutraliser R-401, second stage (dicalcium phosphate)
+    class: ReactingChemicals
+    reactions: [P1]
+    reactor: conversion
+    links: [{target: equipment, ref: R-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R403
+    block: NEU
+    title: Neutraliser R-402, third stage (monoammonium phosphate, about pH 5)
+    class: ReactingChemicals
+    reactions: [P2]
+    reactor: conversion
+    links: [{target: equipment, ref: R-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: D401
+    block: NEU
+    title: Neutraliser vapour space (water boiled off by the reaction heat)
+    class: Separating
+    recovery:
+      outlets:
+        vap: {H2O: 0.30286, NH3: 0.26, NO2: 1.0, O2: 1.0, HF: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-009: the water share that leaves 12 wt% water in the spherodiser feed after the salts are mixed in (LVIC-AAF BREF 7.4.2: 10 to 20 %; EFMA booklet No. 7, 2.2.5.1: 10 to 28 % for a spherodiser), boiled off by the heat of neutralisation at about 403 K (EFMA 2.2.5.1: the reaction heat raises the slurry to around its boiling point, 125-145 degC, and is used to evaporate and to cool the slurry), entered by hand from scripts/balance.py (L-1); 13 of the 50 kg/h of free ammonia to the vapour (AMI Linz: 50 kg/h raw to the scrubber, of which 37 from the spherodiser, LVIC-AAF BREF Tables 7.7 and 7.12); the NOx, O2 and the HF not bound to CaF2 with it"
+    links: [{target: equipment, ref: R-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: vap1}
+      - {id: liq, direction: out, delegates: slurry}
+  # ---------------------------------------------------------------- granulation (D-010)
+  - id: M501
+    block: GRN
+    title: Slurry mixer M-501 (NP slurry, potash, filler, AN solution)
+    class: Mixing
+    links: [{target: equipment, ref: M-501}]
+    ports:
+      - {id: slurry, direction: in, delegates: slurry}
+      - {id: kcl, direction: in, delegates: kcl}
+      - {id: dol, direction: in, delegates: dol}
+      - {id: an, direction: in, delegates: an}
+      - {id: out, direction: out}
+  - id: H501
+    block: GRN
+    title: Air heater H-501 (direct-fired on natural gas, to 593 K)
+    class: ReactingChemicals
+    reactions: [B1]
+    reactor: conversion
+    links: [{target: equipment, ref: H-501}]
+    ports:
+      - {id: air, direction: in, delegates: air}
+      - {id: ng, direction: in, delegates: ng}
+      - {id: out, direction: out}
+  - id: G501
+    block: GRN
+    title: Spherodiser G-501 (granulation and drying drum, co-current hot air) with screens and crusher
+    class: Drying
+    recovery:
+      outlets:
+        exh: {N2: 1.0, O2: 1.0, CO2: 1.0, NH3: 1.0, H2O: 0.93392, AN: 0.00074, MAP: 0.00074, DCP: 0.00074, CAF2: 0.00074, KCL: 0.00074, NACL: 0.00074, DOL: 0.00074, GANG: 0.00074, SIO2: 0.00074, HNO3: 1.0}
+      provenance: assumed
+      source: "D-010: the water share that leaves 1.0 wt% water in the granules (EFMA booklet No. 7, 2.2.5.2: below 1.5 %), entered by hand from scripts/balance.py (L-1); the slurry's free ammonia to the exhaust (37 kg/h, AMI Linz's spherodiser raw gas, LVIC-AAF BREF Table 7.7); 0.074 % of every product component as dust, 37 kg/h (Table 7.7, 150 mg/Nm3); the screens' fines and the crushed oversize return inside the drum (the granulation loop, not drawn)"
+    links: [{target: equipment, ref: G-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in}
+      - {id: exh, direction: out}
+      - {id: prod, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: drives}
+  - id: M502
+    block: GRN
+    title: Combined gases to the scrubber (spherodiser exhaust after cyclones, neutraliser and evaporator vapours)
+    class: Mixing
+    ports:
+      - {id: exh, direction: in}
+      - {id: v1, direction: in, delegates: vap1}
+      - {id: out, direction: out}
+  - id: S501
+    block: GRN
+    title: Combined scrubber S-501 (packed, recirculated liquor, demister)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, NO2: 1.0, NH3: 0.038, HF: 0.20, H2O: 0.92810, AN: 0.18, MAP: 0.18, DCP: 0.18, CAF2: 0.18, KCL: 0.18, NACL: 0.18, DOL: 0.18, GANG: 0.18, SIO2: 0.18, HNO3: 0.0}
+      provenance: assumed
+      source: "D-010: AMI Linz's combined scrubber (LVIC-AAF BREF 7.4.10, Table 7.12): 82 % of the dust and 96 % of the ammonia removed; its 12 % of the NOx is not credited (the NOx is set at the stack, NX); 80 % of the HF ASSUMED (the table gives only the outlet); the gas leaves saturated with water at the adiabatic outlet temperature, which sets the water share (scripts/balance.py, entered by hand, L-1); the liquor drawn off to the neutraliser, about 0.9 t/h, follows (AMI Linz: about 1 m3/h)"
+    links: [{target: equipment, ref: S-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: gas, direction: out, delegates: stack}
+      - {id: liq, direction: out, delegates: liq}
+      - {id: pw, direction: in, kind: energy, delegates: fans}
+  - id: E501
+    block: GRN
+    title: Product cooler E-501 (plate bank bulk-flow cooler, cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+
+streams:
+  # ---------------------------------------------------------------- digestion
+  - id: S01
+    title: Phosphate rock
+    from: ROCK.out
+    to: M101.rock
+    template: rock
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {FAP: 0.7911, CAF2: 0.0210, CACO3: 0.1023, SIO2: 0.0190, GANG: 0.0666}, provenance: assumed, source: "D-003: a mineral model of the Khouribga analysis (LVIC-AAF BREF Table 5.2: 33.4 % P2O5, 50.6 % CaO, 4 % F, 4.5 % CO2, 1.9 % SiO2): fluorapatite for the P2O5, fluorite for the rest of the F, calcite for the CO2, quartz, the other 6.66 % one inert lump; the same model as phosphoric-acid-1's flowsheet; dry"}
+        flow: {value: 22519.3, provenance: calculated, source: 'cheme process propagate: spec rate (S62 flow kg/h 50000)', fingerprint: be0b06b53eb2e0d4}
+  - id: S02
+    title: Nitric acid 60 wt%
+    from: HNA.out
+    to: SP101.in
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: nitric-acid-1's product (313.15 K)"}
+        pressure: {value: 400, provenance: assumed, source: "pumped, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {HNO3: 0.60, H2O: 0.40}, provenance: assumed, source: "D-004: nitric-acid-1's 60 wt% product (EFMA booklet No. 7, 2.2.3: about 60 % HNO3)"}
+        flow: {value: 57564.0, provenance: calculated, source: 'cheme process propagate: spec acid (S20 HNO3 per S20 H3PO4 (mole) 0.6835)', fingerprint: be0b06b53eb2e0d4}
+  - id: S03
+    title: Nitric acid to the digesters
+    from: SP101.dig
+    to: M101.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 400, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 45183.7, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S02 S04 S05', fingerprint: c7b485429a896d48}
+        composition: {basis: mass_fraction, values: {HNO3: 0.6, H2O: 0.4}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S02', fingerprint: f2c4febbffc290b8}
+  - id: S04
+    title: Nitric acid to the CNTH cake wash
+    from: SP101.wash
+    to: F201.wash
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: not chilled (ASSUMED); its heat is not in the crystalliser's balance, which ends at the filter feed"}
+        pressure: {value: 400, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 11665.7, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S02', fingerprint: 3612cf1feca3851f}
+        composition: {basis: mass_fraction, values: {HNO3: 0.6, H2O: 0.4}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S02', fingerprint: f2c4febbffc290b8}
+  - id: S05
+    title: Nitric acid to the conversion's carbonate neutraliser
+    from: SP101.cnv
+    to: M303.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 400, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 714.576, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S02', fingerprint: 3612cf1feca3851f}
+        composition: {basis: mass_fraction, values: {HNO3: 0.6, H2O: 0.4}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S02', fingerprint: f2c4febbffc290b8}
+  - id: S07
+    title: Return acid (CNTH wash filtrate) to the digesters
+    from: F201.wf
+    to: M101.ret
+    template: process
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-005: the wash leaves near the cake's temperature, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 11665.7, provenance: calculated, source: 'cheme process propagate: recycle F201 from S04 S15K (tear, broyden)', fingerprint: 9b3d7065cfc02d07}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.014836, HNO3: 0.209634, H2O: 0.664428, H3PO4: 0.0629885, HF: 0.0280117, CN: 0.0201024, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F201 from S04 S15K (tear, broyden)', fingerprint: 9b3d7065cfc02d07}
+  - id: S08
+    title: Digester feed
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 306.59, provenance: assumed, source: "scripts/balance.py: S01, S03 and S07 mixed adiabatically"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        flow: {value: 79368.7, provenance: calculated, source: 'cheme process propagate: mixer M101 from S01 S03 S07', fingerprint: 219eb360f0e710e5}
+        composition: {basis: mole_fraction, values: {FAP: 0.0190634, CAF2: 0.00326865, CACO3: 0.012421, SIO2: 0.00384289, GANG: 0.0160573, HNO3: 0.268727, H2O: 0.657246, H3PO4: 0.0109835, HF: 0.0048845, CN: 0.00350533, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S01 S03 S07', fingerprint: 76cab172d66a7782}
+  - id: S09
+    title: Digested slurry with its gases
+    from: R101.out
+    to: D101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-004: about 70 degC, held below 70-75 degC against corrosion (EFMA booklet No. 7, 2.2.3)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        flow: {value: 79368.7, provenance: calculated, source: 'cheme process propagate: reactor R101 from S08', fingerprint: 091c552490d911a4}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.00399485, GANG: 0.0166923, HNO3: 0.048439, H2O: 0.696209, H3PO4: 0.0708695, HF: 0.0316907, CN: 0.11904, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0129122, NO2: 0.000121935, O2: 3.04837e-05, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S08', fingerprint: 8af768d30b60ef14}
+  - id: S10
+    title: Digester off-gas
+    from: D101.gas
+    to: C101.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 1030.92, provenance: calculated, source: 'cheme process propagate: separator D101 from S09', fingerprint: 04c9767d39a08e1b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.0, H3PO4: 0.0, HF: 0.0131555, CN: 0.0, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.975331, NO2: 0.00921044, O2: 0.00230261, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S09', fingerprint: 04c9767d39a08e1b}
+  - id: S11
+    title: Digestion liquor with the sand
+    from: D101.liq
+    to: F101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        flow: {value: 78337.8, provenance: calculated, source: 'cheme process propagate: separator D101 from S09', fingerprint: 04c9767d39a08e1b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.00404845, GANG: 0.0169163, HNO3: 0.0490889, H2O: 0.70555, H3PO4: 0.0718203, HF: 0.0319394, CN: 0.120637, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S09', fingerprint: 04c9767d39a08e1b}
+  - id: S12
+    title: Sand wash water
+    from: WAT.sand
+    to: F101.wat
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 400, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        flow: {value: 100.0, provenance: assumed, source: "D-004: about 4 kg of water per kg of the sand's liquor, ASSUMED"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+  - id: S13
+    title: Washed sand to building use
+    from: F101.sand
+    to: SAND.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        flow: {value: 453.54, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S11 S12', fingerprint: fb89ef990200b26c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.833268, CNTH: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, GANG: 1.46011e-07, HNO3: 4.23704e-07, H2O: 0.16673, H3PO4: 6.19906e-07, HF: 2.7568e-07, CN: 1.04126e-06, AN: 0.0, MAP: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S11 S12', fingerprint: fb89ef990200b26c}
+  - id: S14
+    title: Sand wash liquor to the effluent
+    from: F101.wf
+    to: M102.wf
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 100.0, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S11 S12', fingerprint: fb89ef990200b26c}
+        composition: {basis: mole_fraction, values: {GANG: 0.00208443, HNO3: 0.00604875, H2O: 0.964217, H3PO4: 0.00884972, HF: 0.00393558, CN: 0.0148649, AN: 0.0, MAP: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S11 S12', fingerprint: fb89ef990200b26c}
+  - id: S15
+    title: Digestion liquor to the crystallisers
+    from: F101.liq
+    to: E200.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 77884.3, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S11 S12', fingerprint: fb89ef990200b26c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0169851, HNO3: 0.0492884, H2O: 0.708418, H3PO4: 0.0721122, HF: 0.0320692, CN: 0.121127, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S11 S12', fingerprint: fb89ef990200b26c}
+  - id: S15C
+    title: Precooled liquor to the crystallisers
+    from: E200.out
+    to: K201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-005: cooled with water first, then with liquid ammonia (EFMA booklet No. 7, 2.2.3); 303 K ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 77884.3, provenance: calculated, source: 'cheme process propagate: pass-through E200 from S15', fingerprint: b9433d1dafa8e8b5}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0169851, HNO3: 0.0492884, H2O: 0.708418, H3PO4: 0.0721122, HF: 0.0320692, CN: 0.121127, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E200 from S15', fingerprint: b9433d1dafa8e8b5}
+  - id: S16
+    title: Digester scrubber water
+    from: WAT.scr
+    to: C101.wat
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 400, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        flow: {value: 2000.0, provenance: assumed, source: "D-007: once-through make-up of the recirculated scrubbing liquor, 40 kg per t NPK, ASSUMED"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+  - id: S17
+    title: Digester off-gas after the scrubber
+    from: C101.out
+    to: OG1.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 1025.76, provenance: calculated, source: 'cheme process propagate: separator C101 from S10 S16', fingerprint: 51a89f4c2949e88b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.0, H3PO4: 0.0, HF: 0.00225502, CN: 0.0, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.986105, NO2: 0.00931218, O2: 0.00232805, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S10 S16', fingerprint: 51a89f4c2949e88b}
+  - id: S18
+    title: Digester scrubber liquor to the effluent
+    from: C101.liq
+    to: M102.scr
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 2005.16, provenance: calculated, source: 'cheme process propagate: separator C101 from S10 S16', fingerprint: 51a89f4c2949e88b}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.997683, H3PO4: 0.0, HF: 0.002317, CN: 0.0, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S10 S16', fingerprint: 51a89f4c2949e88b}
+  - id: S19
+    title: Effluent to biological treatment
+    from: M102.out
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 330.88, provenance: assumed, source: "scripts/balance.py: S14, S18 and S37 mixed adiabatically"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 17716.9, provenance: calculated, source: 'cheme process propagate: mixer M102 from S14 S18 S37', fingerprint: 7e5e61462f250e4e}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 9.98999e-06, HNO3: 2.89897e-05, H2O: 0.999202, H3PO4: 4.24138e-05, HF: 0.000281591, CN: 7.12426e-05, CNTH: 0.0, AN: 0.000363751, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S14 S18 S37', fingerprint: e5bed5773a2745a2}
+  # ---------------------------------------------------------------- crystallisation
+  - id: S15K
+    title: CNTH slurry to the belt filter
+    from: K201.out
+    to: F201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        flow: {value: 77884.3, provenance: calculated, source: 'cheme process propagate: crystallizer K201 from S15C', fingerprint: 786f0bd73360e256}
+        composition: {basis: mole_fraction, values: {CN: 0.0378803, H2O: 0.520068, CNTH: 0.16149, HNO3: 0.0811267, H3PO4: 0.118694, HF: 0.0527846, GANG: 0.0279568}, provenance: calculated, source: 'cheme process propagate: crystallizer K201 from S15C', fingerprint: 786f0bd73360e256}
+  - id: S20
+    title: Nitrophosphoric acid (NP solution) to the neutraliser
+    from: F201.ml
+    to: M401.nps
+    template: process
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-005: the crystallisers' final temperature, 278 K ASSUMED (LVIC-AAF BREF Figure 7.2: 0-20 degC)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 31221.6, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S04 S15K', fingerprint: 86e4fa659755e4e1}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.033341, HNO3: 0.096751, H2O: 0.620228, H3PO4: 0.141553, HF: 0.0629504, CN: 0.0451757, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S04 S15K', fingerprint: 86e4fa659755e4e1}
+  - id: S21
+    title: Washed CNTH cake to the conversion
+    from: F201.cake
+    to: M301.cake
+    template: process
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        flow: {value: 46662.7, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S04 S15K', fingerprint: 86e4fa659755e4e1}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, CNTH: 0.471602, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, GANG: 0.000161364, HNO3: 0.157606, H2O: 0.369422, H3PO4: 0.00068509, HF: 0.000304667, CN: 0.000218641, AN: 0.0, MAP: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S04 S15K', fingerprint: 86e4fa659755e4e1}
+  - id: S22
+    title: Liquid ammonia from storage
+    from: NH3L.out
+    to: E202.in
+    template: ammonia
+    state:
+      design:
+        temperature: {value: 240.15, provenance: assumed, source: "D-005: ammonia-1's refrigerated liquid product (240.15 K)"}
+        pressure: {value: 400, provenance: assumed, source: "pumped from storage, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005: ammonia-1's product taken as pure ammonia"}
+        flow: {value: 10963.0, provenance: calculated, source: 'cheme process propagate: spec nh3 (S44 NH3 flow kg/h 50)', fingerprint: be0b06b53eb2e0d4}
+  - id: S23
+    title: Ammonia gas from the crystallisers' coils
+    from: E202.out
+    to: SP201.in
+    template: ammonia
+    state:
+      design:
+        temperature: {value: 263.15, provenance: assumed, source: "D-005: evaporating at about 263 K (saturation near 290 kPa(a)), 15 K below the crystallisers, ASSUMED"}
+        pressure: {value: 290, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 10963.0, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S22', fingerprint: c9cf554874319ef9}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S22', fingerprint: c9cf554874319ef9}
+  - id: S24
+    title: Ammonia gas to the conversion
+    from: SP201.cnv
+    to: M301.nh3
+    template: ammonia
+    state:
+      design:
+        temperature: {value: 263.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 290, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 6958.19, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S23', fingerprint: f94aaa321b6dbb47}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S23', fingerprint: 188318d8bb92ea3a}
+  - id: S25
+    title: Ammonia gas to the NPK neutraliser
+    from: SP201.npk
+    to: M401.nh3
+    template: ammonia
+    state:
+      design:
+        temperature: {value: 263.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 290, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 4004.81, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S23 S24', fingerprint: 30a77da97d78a371}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S23', fingerprint: 188318d8bb92ea3a}
+  # ---------------------------------------------------------------- conversion
+  - id: S26
+    title: CO2 from the ammonia plant
+    from: CO2F.out
+    to: M301.co2
+    template: co2
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the CO2 stripper's off-gas of an ammonia plant (EFMA booklet No. 7, 2.2.1), ASSUMED conditions"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {CO2: 1.0}, provenance: assumed, source: "D-006: taken as pure CO2 (the vent gas is wet and above 97 mol% CO2, ASSUMED dry and pure)"}
+        flow: {value: 7713.18, provenance: calculated, source: 'cheme process propagate: spec co2 (S27 CO2 per S21 CNTH (mole) 1.02)', fingerprint: be0b06b53eb2e0d4}
+  - id: S27
+    title: Dissolver and carbonation feed
+    from: M301.out
+    to: R301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 282.35, provenance: assumed, source: "scripts/balance.py: S21, S24 and S26 mixed adiabatically, before reaction"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        flow: {value: 61334.1, provenance: calculated, source: 'cheme process propagate: mixer M301 from S21 S24 S26', fingerprint: 0bd596e4ebe26fb5}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 6.20063e-05, HNO3: 0.0605622, H2O: 0.141955, H3PO4: 0.000263255, HF: 0.000117072, CN: 8.40157e-05, CNTH: 0.181219, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.430893, CO2: 0.184844, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S21 S24 S26', fingerprint: afb3c5e46f0d71d2}
+  - id: S28
+    title: Dissolved CNTH with the carbonation gases
+    from: R301.out
+    to: R302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        flow: {value: 61334.1, provenance: calculated, source: 'cheme process propagate: reactor R301 from S27', fingerprint: 1a60566bb69ef363}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 3.51793e-05, CACO3: 0.0, SIO2: 0.0, GANG: 3.72649e-05, HNO3: 0.0, H2O: 0.520953, H3PO4: 0.0, HF: 0.0, CN: 0.108767, CNTH: 0.0, AN: 0.0367838, MAP: 0.0, DCP: 0.000158212, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.222177, CO2: 0.111089, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S27', fingerprint: bf3a711598edb1a2}
+  - id: S29
+    title: Converted slurry (lime in AN solution)
+    from: R302.out
+    to: D301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: held at 323 K by cooling, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 61334.1, provenance: calculated, source: 'cheme process propagate: reactor R302 from S28', fingerprint: 52ffb2b6fe12c07c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 4.49595e-05, CACO3: 0.139005, SIO2: 0.0, GANG: 4.76249e-05, HNO3: 0.0, H2O: 0.526778, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.325021, MAP: 0.0, DCP: 0.000202197, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0059338, CO2: 0.00296754, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R302 from S28', fingerprint: fd24be059103918c}
+  - id: S30
+    title: Conversion off-gas
+    from: D301.gas
+    to: OG2.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 171.225, provenance: calculated, source: 'cheme process propagate: separator D301 from S29', fingerprint: e2b85b334ba67307}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.0, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.138156, CO2: 0.861844, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S29', fingerprint: e2b85b334ba67307}
+  - id: S31
+    title: Converted slurry to the carbonate neutraliser
+    from: D301.liq
+    to: M303.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 61162.9, provenance: calculated, source: 'cheme process propagate: separator D301 from S29', fingerprint: e2b85b334ba67307}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 4.51148e-05, CACO3: 0.139485, SIO2: 0.0, GANG: 4.77894e-05, HNO3: 0.0, H2O: 0.528598, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.326144, MAP: 0.0, DCP: 0.000202896, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.00547695, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S29', fingerprint: e2b85b334ba67307}
+  - id: S31M
+    title: Converted slurry with the neutralising acid
+    from: M303.out
+    to: R303.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 61877.5, provenance: calculated, source: 'cheme process propagate: mixer M303 from S05 S31', fingerprint: 31fb226cc8ceea8d}
+        composition: {basis: mole_fraction, values: {HNO3: 0.00543068, H2O: 0.531697, FAP: 0.0, CAF2: 4.42985e-05, CACO3: 0.136961, SIO2: 0.0, GANG: 4.69247e-05, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.320243, MAP: 0.0, DCP: 0.000199225, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.00537785, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M303 from S05 S31', fingerprint: 29f20a2edc74d101}
+  - id: S32
+    title: Neutral lime slurry to the filter
+    from: R303.out
+    to: F301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 61877.5, provenance: calculated, source: 'cheme process propagate: reactor R303 from S31M', fingerprint: 51375d0d467df56c}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 4.4538e-05, CACO3: 0.137702, SIO2: 0.0, GANG: 4.71784e-05, HNO3: 5.31156e-05, H2O: 0.534572, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.327381, MAP: 0.0, DCP: 0.000200302, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R303 from S31M', fingerprint: be6b20a15924746b}
+  - id: S33
+    title: Lime wash water
+    from: WAT.lime
+    to: F301.wat
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 400, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        flow: {value: 9500.0, provenance: assumed, source: "D-006: about 2.2 kg of water per kg of the cake's liquor, ASSUMED so that the AN solution to the evaporator has about 65 wt% AN (LVIC-AAF BREF 7.2.7: approx. 65 %; EFMA booklet No. 7, 2.2.4.1: 50-65 %); the water that dissolves the CNTH and carries the ammonium carbonate (both in recirculated AN solution, not drawn) is counted here"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+  - id: S34
+    title: Lime filter cake (co-product)
+    from: F301.cake
+    to: LIME.in
+    template: process
+    state:
+      design:
+        temperature: {value: 316.99, provenance: assumed, source: "scripts/balance.py: S32 and the wash water S33 mixed adiabatically"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 21516.5, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S32 S33', fingerprint: 100da4f48fb01ab7}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.000136402, CACO3: 0.421726, SIO2: 0.0, CNTH: 0.0, DCP: 0.000613444, KCL: 0.0, NACL: 0.0, DOL: 0.0, GANG: 3.98675e-07, HNO3: 4.48846e-07, H2O: 0.574757, H3PO4: 0.0, HF: 0.0, CN: 0.0, AN: 0.00276649, MAP: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S32 S33', fingerprint: 100da4f48fb01ab7}
+  - id: S35
+    title: AN solution (filtrate and wash) to the evaporator
+    from: F301.liq
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 316.99, provenance: assumed, source: "scripts/balance.py: S32 and the wash water S33 mixed adiabatically"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 49861.0, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S32 S33', fingerprint: 100da4f48fb01ab7}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 4.2902e-05, HNO3: 4.8301e-05, H2O: 0.702203, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.297706, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S32 S33', fingerprint: 100da4f48fb01ab7}
+  - id: S36
+    title: AN evaporator vapour
+    from: E301.vap
+    to: E303.in
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-006: the last effect under vacuum, its vapour at about 343 K and 30 kPa(a), ASSUMED"}
+        pressure: {value: 30, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 15611.7, provenance: calculated, source: 'cheme process propagate: separator E301 from S35', fingerprint: c6d91a28513f4aed}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.999587, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.000412502, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S35', fingerprint: c6d91a28513f4aed}
+  - id: S37
+    title: AN evaporator condensate to the effluent
+    from: E303.out
+    to: M102.cnd
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 15611.7, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S36', fingerprint: e58e8c7ec5c5b3ca}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.999587, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.000412502, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S36', fingerprint: e58e8c7ec5c5b3ca}
+  - id: S38
+    title: AN solution 95 wt%
+    from: E301.liq
+    to: SP301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-006: about 140 degC at 95 wt%, ASSUMED (no boiling point of AN solutions is modelled, L-2)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 34249.3, provenance: calculated, source: 'cheme process propagate: separator E301 from S35', fingerprint: c6d91a28513f4aed}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.000116969, HNO3: 0.000131689, H2O: 0.188789, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.810962, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S35', fingerprint: c6d91a28513f4aed}
+  - id: S39
+    title: AN solution to the NPK slurry mixer
+    from: SP301.npk
+    to: M501.an
+    template: process
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 6778.18, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S38', fingerprint: 90ce0b68df2fc57f}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.000116969, HNO3: 0.000131689, H2O: 0.188789, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.810962, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S38', fingerprint: c2ebe7654ccd3876}
+  - id: S40
+    title: AN solution 95 wt% (co-product, to CAN)
+    from: SP301.ans
+    to: ANS.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 27471.1, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S38 S39', fingerprint: bd36a569590a1c63}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.000116969, HNO3: 0.000131689, H2O: 0.188789, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.810962, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S38', fingerprint: c2ebe7654ccd3876}
+  # ---------------------------------------------------------------- neutralisation
+  - id: S41
+    title: Neutraliser feed
+    from: M401.out
+    to: R401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 279.32, provenance: assumed, source: "scripts/balance.py: S20, S25 and S58 mixed adiabatically, before reaction"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 36159.1, provenance: calculated, source: 'cheme process propagate: mixer M401 from S20 S25 S58', fingerprint: 71f38e17acab0191}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 1.38158e-05, CACO3: 0.0, SIO2: 0.0, GANG: 0.0241283, HNO3: 0.0699875, H2O: 0.494396, H3PO4: 0.102377, HF: 0.045606, CN: 0.0326731, CNTH: 0.0, AN: 0.000129414, MAP: 5.61377e-05, DCP: 6.02226e-06, KCL: 9.36717e-05, NACL: 1.00595e-06, DOL: 1.34564e-05, NH3: 0.230518, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S20 S25 S58', fingerprint: b5e1fd70afd7b46b}
+  - id: S42
+    title: Neutraliser, after the first stage
+    from: R401.out
+    to: R402.in
+    template: process
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-009: around the boiling point, 125-145 degC (EFMA booklet No. 7, 2.2.5.1); 403 K ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 36159.1, provenance: calculated, source: 'cheme process propagate: reactor R401 from S41', fingerprint: 8a2f7da919d26cc7}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0257355, CACO3: 0.0, SIO2: 0.0, GANG: 0.0272726, HNO3: 0.0, H2O: 0.55889, H3PO4: 0.115718, HF: 0.000109454, CN: 0.011211, CNTH: 0.0, AN: 0.130561, MAP: 6.34533e-05, DCP: 6.80705e-06, KCL: 0.000105879, NACL: 1.13704e-06, DOL: 1.521e-05, NH3: 0.130144, CO2: 0.0, NO2: 0.000133273, O2: 3.33183e-05, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S41', fingerprint: c74ab1c47cce9b12}
+  - id: S43
+    title: Neutraliser, after the second stage
+    from: R402.out
+    to: R403.in
+    template: process
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 36159.1, provenance: calculated, source: 'cheme process propagate: reactor R402 from S42', fingerprint: fab4e258bbad7d16}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0260273, CACO3: 0.0, SIO2: 0.0, GANG: 0.0275818, HNO3: 0.0, H2O: 0.565226, H3PO4: 0.105692, HF: 0.000110695, CN: 0.0, CNTH: 0.0, AN: 0.154717, MAP: 6.41727e-05, DCP: 0.011345, KCL: 0.000107079, NACL: 1.14993e-06, DOL: 1.53824e-05, NH3: 0.108943, CO2: 0.0, NO2: 0.000134784, O2: 3.3696e-05, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R402 from S42', fingerprint: 8aa7ec2ca215263e}
+  - id: S44
+    title: Neutralised NP slurry with its vapour
+    from: R403.out
+    to: D401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 36159.1, provenance: calculated, source: 'cheme process propagate: reactor R403 from S43', fingerprint: 0f51af4b58513dd0}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0291033, CACO3: 0.0, SIO2: 0.0, GANG: 0.0308415, HNO3: 0.0, H2O: 0.632027, H3PO4: 0.0, HF: 0.000123777, CN: 0.0, CNTH: 0.0, AN: 0.173002, MAP: 0.118255, DCP: 0.0126858, KCL: 0.000119734, NACL: 1.28583e-06, DOL: 1.72004e-05, NH3: 0.00363522, CO2: 0.0, NO2: 0.000150713, O2: 3.76783e-05, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R403 from S43', fingerprint: 61f94264b851d130}
+  - id: S45
+    title: Neutraliser vapour to the combined scrubber
+    from: D401.vap
+    to: M502.v1
+    template: process
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        phase: {value: vapor, provenance: assumed, source: "D-009"}
+        flow: {value: 2806.57, provenance: calculated, source: 'cheme process propagate: separator D401 from S44', fingerprint: d29599157c4fad34}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0, CACO3: 0.0, SIO2: 0.0, GANG: 0.0, HNO3: 0.0, H2O: 0.993474, H3PO4: 0.0, HF: 0.00064242, CN: 0.0, CNTH: 0.0, AN: 0.0, MAP: 0.0, DCP: 0.0, KCL: 0.0, NACL: 0.0, DOL: 0.0, NH3: 0.0049055, CO2: 0.0, NO2: 0.000782222, O2: 0.000195556, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S44', fingerprint: d29599157c4fad34}
+  - id: S46
+    title: Neutralised NP slurry to the mixer
+    from: D401.liq
+    to: M501.slurry
+    template: process
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 33352.5, provenance: calculated, source: 'cheme process propagate: separator D401 from S44', fingerprint: d29599157c4fad34}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.036049, CACO3: 0.0, SIO2: 0.0, GANG: 0.038202, HNO3: 0.0, H2O: 0.545765, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.21429, MAP: 0.146477, DCP: 0.0157133, KCL: 0.000148309, NACL: 1.5927e-06, DOL: 2.13054e-05, NH3: 0.00333206, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D401 from S44', fingerprint: d29599157c4fad34}
+  # ---------------------------------------------------------------- granulation
+  - id: S50
+    title: Potassium chloride
+    from: KCLF.out
+    to: M501.kcl
+    template: potash
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {KCL: 0.99066, NACL: 0.00834, H2O: 0.00100}, provenance: assumed, source: "D-009: potassium-chloride-1's dried product (its stream S16: 99.07 wt% KCl, 0.83 wt% NaCl, 0.10 wt% water)"}
+        flow: {value: 11984.9, provenance: calculated, source: 'cheme process propagate: spec potash (S62 KCL mass fraction 0.237427)', fingerprint: be0b06b53eb2e0d4}
+  - id: S51
+    title: Dolomite filler
+    from: DOLF.out
+    to: M501.dol
+    template: filler
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        composition: {basis: mass_fraction, values: {DOL: 1.0}, provenance: assumed, source: "D-009: ground dolomite taken as pure CaMg(CO3)2, ASSUMED"}
+        flow: {value: 4218.92, provenance: calculated, source: 'cheme process propagate: spec filler (S62 MAP mass fraction 0.21955)', fingerprint: be0b06b53eb2e0d4}
+  - id: S52
+    title: Slurry to the spherodiser
+    from: M501.out
+    to: G501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 390.41, provenance: assumed, source: "scripts/balance.py: S46, S50, S51 and S39 mixed adiabatically (EFMA booklet No. 7, 2.2.5.2: the spherodiser's liquor at 115-120 degC)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 56334.5, provenance: calculated, source: 'cheme process propagate: mixer M501 from S39 S46 S50 S51', fingerprint: bf718a3797e68e8a}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0251188, CACO3: 0.0, SIO2: 0.0, GANG: 0.0266314, HNO3: 1.39607e-05, H2O: 0.401012, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.235288, MAP: 0.102065, DCP: 0.010949, KCL: 0.170306, NACL: 0.00182893, DOL: 0.0244652, NH3: 0.00232177, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S39 S46 S50 S51', fingerprint: cc483a21bc5dd9d5}
+  - id: S53
+    title: Air to the air heater
+    from: AIR.out
+    to: H501.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis"}
+        phase: {value: vapor, provenance: assumed, source: "design basis"}
+        flow: {value: 59251.3, provenance: assumed, source: "scripts/balance.py: the spherodiser's heat balance"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, argon counted as nitrogen (ASSUMED)"}
+  - id: S54
+    title: Natural gas to the air heater
+    from: NG.out
+    to: H501.ng
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 400, provenance: assumed, source: "design basis"}
+        phase: {value: vapor, provenance: assumed, source: "design basis"}
+        flow: {value: 359.18, provenance: assumed, source: "scripts/balance.py: the spherodiser's heat balance"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-010: natural gas taken as pure methane"}
+  - id: S55
+    title: Hot air to the spherodiser
+    from: H501.out
+    to: G501.air
+    template: process
+    state:
+      design:
+        temperature: {value: 593.15, provenance: assumed, source: "D-010: about 320 degC at the inlet for NPK 15-15-15 (LVIC-AAF BREF 7.2.6)"}
+        pressure: {value: 103, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "D-010"}
+        flow: {value: 59610.5, provenance: calculated, source: 'cheme process propagate: reactor H501 from S53 S54', fingerprint: a0aacd803f3969a4}
+        composition: {basis: mole_fraction, values: {N2: 0.781481, O2: 0.186168, CH4: 0.0, CO2: 0.0107839, H2O: 0.0215678}, provenance: calculated, source: 'cheme process propagate: reactor H501 from S53 S54', fingerprint: 49f6306a55d407fa}
+  - id: S56
+    title: Spherodiser exhaust after the cyclones
+    from: G501.exh
+    to: M502.exh
+    template: process
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-010: about 100 degC, not saturated (LVIC-AAF BREF 7.4.10)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 65945.0, provenance: calculated, source: 'cheme process propagate: separator G501 from S52 S55', fingerprint: ade48dbad8d26a37}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 7.16903e-06, CACO3: 0.0, SIO2: 0.0, GANG: 7.60073e-06, HNO3: 5.38439e-06, H2O: 0.161679, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 6.71523e-05, MAP: 2.91298e-05, DCP: 3.1249e-06, KCL: 4.86062e-05, NACL: 5.21985e-07, DOL: 6.98249e-06, NH3: 0.000895465, CO2: 0.00922783, NO2: 0.0, O2: 0.159305, N2: 0.668717, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator G501 from S52 S55', fingerprint: ade48dbad8d26a37}
+  - id: S57
+    title: Scrubbing water
+    from: WAT.scrub
+    to: S501.wat
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        pressure: {value: 400, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "design basis"}
+        flow: {value: 2000.0, provenance: assumed, source: "D-010: make-up of the recirculated scrubbing liquor, 40 kg per t NPK, ASSUMED (AMI Linz feeds its scrubber with the NPK unit's liquid effluents, LVIC-AAF BREF 7.4.10)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
+  - id: S58
+    title: Scrubber liquor to the neutraliser
+    from: S501.liq
+    to: M401.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 336.43, provenance: assumed, source: "scripts/balance.py: the scrubber's adiabatic outlet temperature, the gas saturated with water"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        phase: {value: liquid, provenance: assumed, source: "D-010"}
+        flow: {value: 932.728, provenance: calculated, source: 'cheme process propagate: recycle S501 from S57 S59 (tear, broyden)', fingerprint: 9b3d7065cfc02d07}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.000282106, CACO3: 0.0, SIO2: 0.0, GANG: 0.000299094, HNO3: 0.000262989, H2O: 0.935592, H3PO4: 0.0, HF: 0.00158182, CN: 0.0, CNTH: 0.0, AN: 0.00264251, MAP: 0.00114628, DCP: 0.000122969, KCL: 0.00191269, NACL: 2.05406e-05, DOL: 0.000274768, NH3: 0.0558623, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S501 from S57 S59 (tear, broyden)', fingerprint: 9b3d7065cfc02d07}
+  - id: S59
+    title: Combined gases to the scrubber
+    from: M502.out
+    to: S501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 375.16, provenance: assumed, source: "scripts/balance.py: S56 and S45 mixed adiabatically"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 68751.6, provenance: calculated, source: 'cheme process propagate: mixer M502 from S45 S56', fingerprint: e88665c05f6f82b4}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 6.73694e-06, CACO3: 0.0, SIO2: 0.0, GANG: 7.14263e-06, HNO3: 5.05987e-06, H2O: 0.211812, H3PO4: 0.0, HF: 3.87194e-05, CN: 0.0, CNTH: 0.0, AN: 6.3105e-05, MAP: 2.73741e-05, DCP: 2.93656e-06, KCL: 4.56767e-05, NACL: 4.90524e-07, DOL: 6.56165e-06, NH3: 0.00113715, CO2: 0.00867166, NO2: 4.71454e-05, O2: 0.149715, N2: 0.628413, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M502 from S45 S56', fingerprint: f34928f7cbdeac2f}
+  - id: S60
+    title: Scrubbed gases to the stack
+    from: S501.gas
+    to: STACK.in
+    template: process
+    state:
+      design:
+        temperature: {value: 336.43, provenance: assumed, source: "scripts/balance.py: the scrubber's adiabatic outlet temperature, the gas saturated with water"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 69818.9, provenance: calculated, source: 'cheme process propagate: separator S501 from S57 S59', fingerprint: 2dacc08351b56f65}
+        composition: {basis: mole_fraction, values: {H2O: 0.23108, FAP: 0.0, CAF2: 1.1849e-06, CACO3: 0.0, SIO2: 0.0, GANG: 1.25625e-06, HNO3: 0.0, H3PO4: 0.0, HF: 7.56668e-06, CN: 0.0, CNTH: 0.0, AN: 1.1099e-05, MAP: 4.81459e-06, DCP: 5.16486e-07, KCL: 8.03367e-06, NACL: 8.6274e-08, DOL: 1.15407e-06, NH3: 4.22229e-05, CO2: 0.00847324, NO2: 4.60666e-05, O2: 0.146289, N2: 0.614034, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S501 from S57 S59', fingerprint: 2dacc08351b56f65}
+  - id: S61
+    title: Hot granules to the cooler
+    from: G501.prod
+    to: E501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-010: about 90 degC after the drying zone and screens, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 50000.0, provenance: calculated, source: 'cheme process propagate: separator G501 from S52 S55', fingerprint: ade48dbad8d26a37}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0401044, CACO3: 0.0, SIO2: 0.0, GANG: 0.0425194, HNO3: 0.0, H2O: 0.0473914, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.375658, MAP: 0.162956, DCP: 0.0174811, KCL: 0.271909, NACL: 0.00292005, DOL: 0.0390609, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator G501 from S52 S55', fingerprint: ade48dbad8d26a37}
+  - id: S62
+    title: NPK 15-15-15 granules to coating and storage
+    from: E501.out
+    to: NPK.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-010: cooled to 35 degC before coating and storage, ASSUMED (below the 130 degC of self-sustaining decomposition by a wide margin, EFMA booklet No. 7, 6)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 50000.0, provenance: calculated, source: 'cheme process propagate: pass-through E501 from S61', fingerprint: 9f083cf7f90bd128}
+        composition: {basis: mole_fraction, values: {FAP: 0.0, CAF2: 0.0401044, CACO3: 0.0, SIO2: 0.0, GANG: 0.0425194, HNO3: 0.0, H2O: 0.0473914, H3PO4: 0.0, HF: 0.0, CN: 0.0, CNTH: 0.0, AN: 0.375658, MAP: 0.162956, DCP: 0.0174811, KCL: 0.271909, NACL: 0.00292005, DOL: 0.0390609, NH3: 0.0, CO2: 0.0, NO2: 0.0, O2: 0.0, N2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E501 from S61', fingerprint: 9f083cf7f90bd128}
+  # ---------------------------------------------------------------- energy streams
+  - {id: Q01, title: "Digester heat to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 665.6, provenance: assumed, source: "scripts/balance.py: the digesters' energy balance"}}}}
+  - {id: Q02, title: "E-200 liquor precooler to cooling water", kind: energy, from: E200.cw, to: CW.e200, state: {design: {duty: {value: 327.3, provenance: assumed, source: "scripts/balance.py: S15 cooled to S15C, less Q02N"}}}}
+  - {id: Q03, title: "CNTH crystallisers' heat to the evaporating ammonia", kind: energy, from: K201.q, to: E202.q, state: {design: {duty: {value: 2844.49, provenance: calculated, source: 'cheme process propagate: crystallizer duty K201 from S15C', fingerprint: c877abb51c1bd586}}}}
+  - {id: Q04, title: "Conversion heat to cooling water", kind: energy, from: R302.cw, to: CW.cnv, state: {design: {duty: {value: 10656.9, provenance: assumed, source: "scripts/balance.py: the conversion's energy balance (R301, R302, R303)"}}}}
+  - {id: Q05, title: "MP steam to the AN evaporator E-301", kind: energy, from: STM.e301, to: E301.stm, state: {design: {duty: {value: 7248.7, provenance: assumed, source: "scripts/balance.py: E-301's energy balance, two effects"}}}}
+  - {id: Q06, title: "E-303 condenser to cooling water", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 5252.8, provenance: assumed, source: "scripts/balance.py: S36 condensed to S37, less the first effect's vapour condensed in the second"}}}}
+  - {id: Q07, title: "Neutraliser surplus heat to cooling water", kind: energy, from: R403.cw, to: CW.r401, state: {design: {duty: {value: 4813.2, provenance: assumed, source: "scripts/balance.py: the neutraliser's energy balance"}}}}
+  - {id: Q02N, title: "E-200 liquor precooler, its ammonia section, to the ammonia evaporators", kind: energy, from: E200.nh3, to: E202.q2, state: {design: {duty: {value: 1418.7, provenance: assumed, source: "scripts/balance.py: the ammonia's evaporation heat less the crystallisers' (Q03)"}}}}
+  - {id: Q08, title: "E-501 product cooler to cooling water", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 946.5, provenance: assumed, source: "scripts/balance.py: S61 cooled to S62"}}}}
+  - {id: P1, title: "Spherodiser, scrubber and digester off-gas fans", kind: energy, from: POWER.fans, to: S501.pw, state: {design: {duty: {value: 189.8, provenance: assumed, source: "scripts/balance.py: the gas volume times the pressure drop over the fan efficiency"}}}}
+  - {id: P2, title: "Spherodiser drum, screens, crusher, conveyors, filters, agitators", kind: energy, from: POWER.drives, to: G501.pw, state: {design: {duty: {value: 1050.0, provenance: assumed, source: "scripts/balance.py: drive allowances"}}}}
+  - {id: P3, title: "Pumps", kind: energy, from: POWER.pumps, to: R101.pw, state: {design: {duty: {value: 293.5, provenance: assumed, source: "scripts/balance.py: the pumped flows times their pressure rises over the efficiency"}}}}
+layout: {bfd: {}, pfd: {}}

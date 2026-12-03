@@ -1,0 +1,106 @@
+# Reactions of npk-fertilizers-1 (DESIGN.md D-004 to D-007). Schema: `cheme schema process-reactions`.
+# The chemistry is the nitrophosphate (ODDA) route as the EFMA BAT booklet No. 7 (2000, 2.1, 2.2)
+# and the LVIC-AAF BREF (2007, 7.2.2.1, 7.2.7) write it (DESIGN.md SRC-1, SRC-2), for the model
+# rock's minerals and balanced here. Every reactor is a conversion step: the conversions are design
+# assumptions, none is predicted (L-1). core applies all reactions of one step at once, each on its
+# key's inlet flow, so reactions that compete for a reagent sit in steps in series (the NPK
+# neutraliser R401, R402, R403) or have keys that do not compete (R301).
+#
+# Heats of reaction are not given here: no step has an energy port, and scripts/balance.py counts
+# the reaction heats of the digester, the conversion and the NPK neutraliser on its own formation
+# enthalpies (D-008: the minerals from Robie and Hemingway 1995, the rest from the chemicals 1.5.2
+# package, the heat of neutralising nitric acid with ammonia from US 4,645,656 A), with the gaps
+# it states (L-2).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- digestion R101 (D-004)
+  - id: D1
+    title: Fluorapatite dissolved in nitric acid
+    equation: Ca5(PO4)3F(s) + 10 HNO3 -> 3 H3PO4 + 5 Ca(NO3)2 + HF
+    stoichiometry: {FAP: -1, HNO3: -10, H3PO4: 3, CN: 5, HF: 1}
+    phase: mixed
+    conversion: {key: FAP, value: 1.0, provenance: assumed, source: "D-004: the apatite dissolved completely in about 60 % nitric acid at about 70 degC (EFMA booklet No. 7, 2.1 and 2.2.3, which gives the reaction; 2.2: 'all the nutrients are totally used', no gypsum to co-crystallise P2O5); the P2O5 losses are the sand washing, the CNTH cake and the dust (D-005)"}
+    sources:
+      - "EFMA (2000) BAT booklet No. 7, section 2.1"
+  - id: D2
+    title: The rock's calcite dissolved in nitric acid
+    equation: CaCO3(s) + 2 HNO3 -> Ca(NO3)2 + CO2(g) + H2O
+    stoichiometry: {CACO3: -1, HNO3: -2, CN: 1, CO2: 1, H2O: 1}
+    phase: mixed
+    conversion: {key: CACO3, value: 1.0, provenance: assumed, source: "D-004: complete in the acid; the CO2 leaves with the digester off-gas (EFMA booklet No. 7, 2.1: CO2 among the volatiles liberated)"}
+  - id: D3
+    title: The rock's fluorite dissolved in nitric acid
+    equation: CaF2(s) + 2 HNO3 -> Ca(NO3)2 + 2 HF
+    stoichiometry: {CAF2: -1, HNO3: -2, CN: 1, HF: 2}
+    phase: mixed
+    conversion: {key: CAF2, value: 1.0, provenance: assumed, source: "D-004: ASSUMED complete in the strong acid; the fluorine is precipitated again as CaF2 in the neutralisations (R301, R401), so the assumption changes where the F goes only through the HF released to the off-gas"}
+  - id: DN
+    title: Nitric acid reduced to NOx (counted as NO2) in the digester
+    equation: 4 HNO3 -> 4 NO2 + O2 + 2 H2O
+    stoichiometry: {HNO3: -4, NO2: 4, O2: 1, H2O: 2}
+    phase: mixed
+    conversion: {key: HNO3, value: 0.00043649, provenance: assumed, source: "D-007: NOx from the digestion (EFMA booklet No. 7, 2.2.3 and 4.1.1: nitric acid reduced by the rock's organic matter and ferrous salts); the conversion is set so that 0.2 kg NO2 per t of NPK leaves the off-gas scrubber, EFMA's BAT level for the nitrophosphoric acid and conversion units (8.1.1), entered by hand from scripts/balance.py (L-1); the real reductants (organics, Fe2+) are not modelled, so the decomposition to O2 stands for them (ASSUMED)"}
+  # ---------------------------------------------------------------- CNTH conversion R301, R302, R303 (D-006)
+  - id: C1
+    title: CNTH crystals dissolved for the conversion
+    equation: Ca(NO3)2.4H2O(s) -> Ca(NO3)2 + 4 H2O
+    stoichiometry: {CNTH: -1, CN: 1, H2O: 4}
+    phase: mixed
+    conversion: {key: CNTH, value: 1.0, provenance: given, source: "EFMA booklet No. 7, 2.2.4.1: the crystals are dissolved (in ammonium nitrate solution) before the conversion"}
+  - id: N1
+    title: Nitric acid neutralised with ammonia
+    equation: HNO3 + NH3 -> NH4NO3
+    stoichiometry: {HNO3: -1, NH3: -1, AN: 1}
+    phase: liquid
+    conversion: {key: HNO3, value: 1.0, provenance: assumed, source: "D-006, D-009: the free acid neutralised completely where ammonia is in excess (the CNTH cake's liquor in R301; the nitrophosphoric acid in R401, where NOX takes a small share of the acid, so R401 sets this conversion lower, see its step)"}
+  - id: N2
+    title: Excess ammonia neutralised with nitric acid
+    equation: NH3 + HNO3 -> NH4NO3
+    stoichiometry: {NH3: -1, HNO3: -1, AN: 1}
+    phase: liquid
+    conversion: {key: NH3, value: 1.0, provenance: given, source: "LVIC-AAF BREF 7.2.7 and EFMA booklet No. 7, 2.2.4.2: the excess ammonium carbonate is neutralised with nitric acid; the acid dosed 1 % in excess (D-006)"}
+  - id: F1
+    title: Fluoride precipitated as calcium fluoride by ammonia
+    equation: Ca(NO3)2 + 2 HF + 2 NH3 -> CaF2(s) + 2 NH4NO3
+    stoichiometry: {CN: -1, HF: -2, NH3: -2, CAF2: 1, AN: 2}
+    phase: mixed
+    conversion: {key: HF, value: 1.0, provenance: assumed, source: "D-006, D-009: the fluoride binds the calcium when the liquor is neutralised (the product model of the Tier 0 entry, EFMA booklet No. 7, 2.2.5.1: neutralisation to about pH 5); R401 sets a lower conversion so that a little HF leaves with the vapours (see its step)"}
+  - id: P1
+    title: Phosphate precipitated as dicalcium phosphate by ammonia
+    equation: Ca(NO3)2 + H3PO4 + 2 NH3 -> CaHPO4(s) + 2 NH4NO3
+    stoichiometry: {CN: -1, H3PO4: -1, NH3: -2, DCP: 1, AN: 2}
+    phase: mixed
+    conversion: {key: CN, value: 1.0, provenance: assumed, source: "D-009: the calcium left after the fluoride binds phosphate as CaHPO4 at about pH 5 (ASSUMED speciation, the Tier 0 entry's product model); key CN in R402 (the NP solution, phosphate in excess)"}
+  - id: P1H
+    title: Phosphate of the CNTH cake's liquor precipitated as dicalcium phosphate in the conversion
+    equation: Ca(NO3)2 + H3PO4 + 2 NH3 -> CaHPO4(s) + 2 NH4NO3
+    stoichiometry: {CN: -1, H3PO4: -1, NH3: -2, DCP: 1, AN: 2}
+    phase: mixed
+    conversion: {key: H3PO4, value: 1.0, provenance: assumed, source: "D-006: in R301 calcium is in large excess, so the phosphate of the cake's liquor leaves with the lime as CaHPO4 (ASSUMED compound), the P2O5 lost to the CAN"}
+  - id: V1
+    title: Calcium nitrate converted with ammonia and CO2 to lime and ammonium nitrate
+    equation: Ca(NO3)2 + 2 NH3 + CO2 + H2O -> CaCO3(s) + 2 NH4NO3
+    stoichiometry: {CN: -1, NH3: -2, CO2: -1, H2O: -1, CACO3: 1, AN: 2}
+    phase: mixed
+    conversion: {key: CN, value: 1.0, provenance: assumed, source: "D-006: LVIC-AAF BREF 7.2.7 and EFMA booklet No. 7, 2.2.4.1 write it in two steps, 2 NH3 + CO2 + H2O -> (NH4)2CO3 and Ca(NO3)2 + (NH4)2CO3 -> CaCO3 + 2 NH4NO3, here one step; complete with ammonium carbonate in 2 % excess (ASSUMED); the second filtration of EFMA 2.2.4.2 removes the rest of the lime"}
+  # ---------------------------------------------------------------- NPK neutraliser R401, R402, R403 (D-009)
+  - id: NX
+    title: Nitric acid decomposed to NOx (counted as NO2) in the hot neutraliser
+    equation: 4 HNO3 -> 4 NO2 + O2 + 2 H2O
+    stoichiometry: {HNO3: -4, NO2: 4, O2: 1, H2O: 2}
+    phase: mixed
+    conversion: {key: HNO3, value: 0.0016847, provenance: assumed, source: "D-009: NOx of the neutralisation and particle formation; set so that 5.6 kg/h of NOx as NO2 leave the combined scrubber at 50 t/h, AMI Linz's reported load (LVIC-AAF BREF Table 7.12), entered by hand from scripts/balance.py (L-1); where the NOx arises (neutraliser or spherodiser) is not resolved"}
+  - id: P2
+    title: Phosphoric acid neutralised with ammonia to monoammonium phosphate
+    equation: H3PO4 + NH3 -> NH4H2PO4
+    stoichiometry: {H3PO4: -1, NH3: -1, MAP: 1}
+    phase: liquid
+    conversion: {key: H3PO4, value: 1.0, provenance: assumed, source: "D-009: neutralisation to about pH 5 (EFMA booklet No. 7, 2.2.5.1), where the phosphate is H2PO4- (ASSUMED all MAP, the Tier 0 entry's product model; in the real product KCl and NH4NO3 partly exchange to KNO3 and NH4Cl, which changes no element)"}
+  # ---------------------------------------------------------------- air heater H501 (D-010)
+  - id: B1
+    title: Natural gas burnt in the spherodiser's air heater
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-010: complete combustion in a direct-fired air heater (EFMA booklet No. 7, 2.2.5.2: air heated to 300-400 degC by gas)"}

@@ -1,0 +1,51 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering). Materials to be confirmed: stainless steel for the nitric
+# and nitrophosphoric acid (EFMA BAT booklet No. 7, 2.2.3 and 2.2.5.1: the digestion held at about
+# 70 degC because corrosion rises above 70-75 degC; the neutralisers are stainless steel reactors);
+# fluoride service in the digesters and scrubbers; no copper or zinc in contact with ammonium
+# nitrate (they catalyse its decomposition, EFMA BAT booklet No. 6). All values ASSUMED unless a
+# source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: Reactor, service: "Digesters: agitated tanks in series, rock dissolved in 60 wt% nitric acid, with the off-gas collection",
+     notes: "22.5 t/h of rock and 45.2 t/h of acid with 11.7 t/h of return acid, 343 K (EFMA booklet No. 7, 2.2.3: about 70 degC); 0.67 MW of surplus reaction heat to cooling water (Q01, D-008); off-gas 1.0 t/h, mostly the rock's CO2. Organics and ferrous iron reduce acid to NOx (D-007): urea addition and the lowest digestion temperature reduce it (EFMA 4.1.1)."}
+  - {tag: C-101, type: Scrubber, service: "Digester off-gas scrubber (water)",
+     notes: "Absorbs 83 % of the HF to the effluent; the NOx passes (D-007). AMI Linz's digestion off-gas is about 25 000 m3/h with multistage scrubbing (LVIC-AAF BREF 7.4.9, Table 7.5)."}
+  - {tag: F-101, type: Filter, service: "Sand separator (lamella separator) and sand belt filter with water wash",
+     notes: "0.43 t/h of quartz to building use; 0.1 t/h of wash water, the wash liquor to the effluent (D-004). EFMA 2.2.3: centrifuges, hydrocyclones or lamella separators."}
+  - {tag: E-200, type: HeatExchanger, service: "Liquor precooler: cooling water, then evaporating ammonia",
+     notes: "77.9 t/h of liquor from 343 to 303 K: 0.33 MW to cooling water (Q02), 1.42 MW to the ammonia (Q02N, D-005)."}
+  - {tag: K-201, type: Vessel, service: "CNTH crystallisers: a battery of batch crystallisers run in turn, cooled to 278 K by evaporating liquid ammonia in their coils",
+     notes: "40.3 t/h of CNTH crystals from 77.9 t/h of liquor (81 % of the calcium nitrate); 2.84 MW (Q03, core's crystalliser balance: liquor 2.3 kJ/(kg K) and -142 kJ/kg CNTH, both ASSUMED). EFMA 2.2.3: discontinuous batch crystallisers cooled with water and liquid ammonia; the balance is the year average (D-005)."}
+  - {tag: E-202, type: HeatExchanger, service: "Ammonia evaporators: the crystallisers' coils and the precooler's ammonia section",
+     notes: "11.0 t/h of liquid ammonia at 240 K evaporated at about 263 K and 290 kPa(a), 4.26 MW (Q03 + Q02N; thermo 0.6.1 heat of vaporisation, D-005). Ammonia as the refrigerant: toxic inventory in the crystallisers' coils (D-011)."}
+  - {tag: F-201, type: Filter, service: "CNTH belt filter with a displacement wash of 60 wt% nitric acid",
+     notes: "46.7 t/h of washed cake (0.15 kg of liquor per kg of crystal); 11.7 t/h of wash acid, the wash filtrate back to the digesters (tear S07); 31.2 t/h of NP solution (D-005)."}
+  - {tag: R-301, type: Reactor, service: "CNTH dissolver: the cake dissolved, its acid, fluoride and phosphate neutralised with ammonia",
+     notes: "With R-302 at 323 K, 10.7 MW of reaction heat to cooling water (Q04, D-008)."}
+  - {tag: R-302, type: Reactor, service: "Carbonation column and conversion reactors: ammonia and CO2 to ammonium carbonate in AN solution, calcium nitrate converted to lime and AN",
+     notes: "7.0 t/h of ammonia gas and 7.7 t/h of CO2, carbonate 2 % in excess (D-006); 0.17 t/h of off-gas (excess CO2, 10 kg/h ammonia). LVIC-AAF BREF 7.2.7: the carbonation is exothermic, its heat removed by cooling."}
+  - {tag: R-303, type: Vessel, service: "Excess carbonate neutraliser (nitric acid)",
+     notes: "0.71 t/h of 60 wt% acid, 1 % excess (D-006)."}
+  - {tag: F-301, type: Filter, service: "Lime belt filter with water wash (and the second filtration of the AN solution)",
+     notes: "21.5 t/h of lime cake (17.2 t/h CaCO3, about 19 wt% water); 9.5 t/h of wash water; 49.9 t/h of 65 wt% AN solution (D-006)."}
+  - {tag: E-301, type: Evaporator, service: "AN evaporator: two-effect falling film on saturated MP steam to 95 wt%",
+     notes: "15.6 t/h of water evaporated, 7.25 MW of steam at 900 kPa(a) (Q05, about 12.8 t/h of steam); EFMA 2.2.4.2: falling-film evaporators, double or triple effect, saturated steam of at most 9 bar. Hot concentrated AN solution: inventory and temperature limits of EFMA booklet No. 6 apply (D-011)."}
+  - {tag: E-303, type: HeatExchanger, service: "Condenser of the AN evaporator's last effect (cooling water)",
+     notes: "5.25 MW (Q06); the condensate to the effluent (D-007)."}
+  - {tag: R-401, type: Reactor, service: "Neutraliser, first and second stage: the NP solution's free acid, fluoride and calcium neutralised with ammonia gas, boiling at about 403 K",
+     notes: "31.2 t/h of NP solution, 4.0 t/h of ammonia gas, 0.9 t/h of scrubber liquor; 2.8 t/h of vapour to the combined scrubber. EFMA 2.2.5.1: stainless steel reactors in several stages, about pH 5, around the boiling point (125-145 degC)."}
+  - {tag: R-402, type: Reactor, service: "Neutraliser, third stage (monoammonium phosphate, about pH 5)",
+     notes: "The neutralisers' surplus heat, 4.81 MW, to cooling water (Q07, D-009): the reaction heat exceeds what boils the slurry to 12 wt% water."}
+  - {tag: M-501, type: Vessel, service: "Slurry mixer: NP slurry, potash, AN solution and the dolomite filler",
+     notes: "56.3 t/h of slurry at 390 K with 12 wt% water (D-009)."}
+  - {tag: H-501, type: Furnace, service: "Direct-fired air heater on natural gas",
+     notes: "59.3 t/h of air heated to 593 K by 0.36 t/h of natural gas (5.0 MW, LHV; D-010)."}
+  - {tag: G-501, type: Dryer, service: "Spherodiser: rotary granulation and drying drum with co-current hot air, screens, crusher and fines return",
+     notes: "50 t/h of granules with 1.0 wt% water at 363 K; 6.3 t/h of water evaporated; exhaust at 373 K through cyclones (EFMA 2.2.5.2, LVIC-AAF BREF 7.4.2); dust 37 kg/h and ammonia 37 kg/h in the raw gas (BREF Table 7.7)."}
+  - {tag: S-501, type: Scrubber, service: "Combined scrubber for the spherodiser exhaust and the neutraliser vapour (packed, recirculated liquor, demister)",
+     notes: "69 t/h of gas, saturated at 336 K at the outlet; liquor circulation about 1800 m3/h, 0.93 t/h drawn off to the neutraliser (AMI Linz, LVIC-AAF BREF 7.4.10); stack 1.9 kg/h ammonia, 6.6 kg/h dust, 5.6 kg/h NOx, 0.4 kg/h HF (Table 7.12). Fans 0.19 MW (P1)."}
+  - {tag: E-501, type: HeatExchanger, service: "Product cooler: plate bank bulk-flow cooler on cooling water",
+     notes: "50 t/h from 363 to 308 K, 0.95 MW (Q08); no air and no dust (LVIC-AAF BREF 7.4.5). Coating before storage is outside the flowsheet (D-010)."}

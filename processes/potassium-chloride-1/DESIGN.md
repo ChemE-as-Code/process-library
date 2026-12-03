@@ -299,5 +299,6 @@ dissolution is endothermic).
   KCl share of the BPE (D-008), and an open heat of solution of KCl in NaCl brine (D-009).
 - A flotation variant (the commoner route for sylvinite) once an open source with its reagents
   and energy is read.
-- Link the product as the KCl supplier of npk-fertilizers-1 (feed:potassium-chloride) and of
-  potassium-tert-butoxide-1's proxy, in their own reviews.
+- Link the product as the KCl supplier of potassium-tert-butoxide-1's proxy, in its own review.
+  (npk-fertilizers-1 links it since its Tier 2 upgrade, process-library#617: its feed:KCLF takes
+  product:KCLP kg for kg.)
