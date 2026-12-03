@@ -1,0 +1,104 @@
+# Process Atlas manifest of propylene-glycol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: propylene-glycol-1
+title: Propylene glycol by non-catalytic hydration of propylene oxide, with dipropylene and tripropylene glycol (80 kt/a MPG)
+summary: >-
+  Continuous glycol plant: propylene oxide hydrated with 15 mol water per mol, without catalyst,
+  in an adiabatic tubular reactor; four-effect evaporation, vacuum drying and vacuum distillation
+  to propylene glycol (MPG), dipropylene glycol and tripropylene glycol, the water recycled.
+  Concept stage, balance solved by core, preliminary LCI with mass allocation.
+description: |
+  Propylene oxide and water react without catalyst to 1,2-propanediol (MPG), C3H6O + H2O ->
+  C3H8O2; the glycols take up further propylene oxide to dipropylene glycol (DPG) and
+  tripropylene glycol (TPG), so a large excess of water is used. The feed holds 15 mol water per
+  mol propylene oxide (the Argonne report ANL/ESD-14/9 gives about 15 for the uncatalysed
+  process); it is heated to 423 K and reacts completely in an adiabatic tubular reactor at
+  3.0-3.3 MPa(a), leaving at 491 K (Wikipedia gives 200 to 220 degC for the non-catalytic
+  process). The glycol split comes from a consecutive-reaction model with one relative rate,
+  fitted to EP 2 108 639 A1's comparative example (MPG/DPG 10.7 by weight at 16.1 mol/mol):
+  90.5 wt% MPG, 9.0 wt% DPG, 0.5 wt% TPG and heavier. A four-effect evaporator (700 to 40 kPa(a))
+  removes the water down to 15 wt%, a vacuum drying column the rest; the water returns to the
+  reactor with a 0.5 % bleed. Vacuum columns give MPG (10 kPa(a), 99.85 wt%), DPG and TPG and a
+  small residue of heavy glycols to incineration.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): two design
+  specifications set the propylene oxide for 80 kt/a of MPG and the make-up water for the water
+  ratio, with the water recycle as a tear. The duties come from a balance script on modified
+  UNIFAC bubble points; the evaporator's steam rests on a steam economy of 3.2 for four effects
+  from the EU Food, Drink and Milk BREF (2019). Per kg of MPG before allocation: 0.854 kg
+  propylene oxide, 0.270 kg make-up water, 1.315 kWh MP steam (4.74 GJ/t; water removal and feed
+  heating 0.870 kWh, the MPG column 0.421 kWh), 0.020 kWh electricity, 1.68 kWh to cooling
+  water; 0.100 kg DPG and 0.0054 kg TPG as co-products. Mass allocation: MPG 90.5 %. See DESIGN.md
+  for every assumption.
+families: [oxygenates]
+keywords: [propylene glycol, "1,2-propanediol", monopropylene glycol, MPG, dipropylene glycol, DPG, tripropylene glycol, TPG, propylene oxide, hydration, non-catalytic, multi-effect evaporation, vacuum distillation, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, evaporation, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The glycol split is a one-parameter
+# model fitted to one open example; the evaporator, the columns' splits and refluxes are assumed
+# (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams). cheme process propagate solves the feeds with two design
+    specifications (80 kt/a of MPG; 15 mol water per mol propylene oxide at the reactor) and one
+    tear (the water recycle), the conversion step R101 (complete conversion, the glycol split of a
+    consecutive-reaction model with one relative rate, 1.76, fitted to EP 2 108 639 A1's
+    comparative example) and five component separators with ASSUMED splits. scripts/balance.py
+    gives the reactor's adiabatic outlet (491 K), the bubble points (modified UNIFAC, thermo
+    0.6.1), the evaporator's steam on a sourced steam economy (3.2, after the EU FDM BREF 2019) and
+    the column, cooler and drive duties; the plant's energy balance closes. No property package of
+    core covers these liquids (L-2). Preliminary gate-to-gate LCI with mass allocation between
+    MPG, DPG and TPG: propylene oxide linked to propylene-oxide-1, MP steam as heat, make-up water
+    as deionised water, electricity, cooling water and the bleed through the shared entries; the
+    residue's incineration is a gap. The steam is a concept estimate (its range across the BREF's
+    economies, 3.6 to 4.9 GJ/t, in the dataset's system boundary). cheme maturity reaches no level
+    (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an
+    evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: propylene-oxide, role: feedstock, inventory_key: "feed:POF", note: "Propylene oxide (propylene-oxide-1, HPPO, 99.99 wt%), 0.854 kg per kg of MPG before allocation"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised make-up water, 0.270 kg per kg of MPG: the water of the hydration, the bleed and the products"}
+  outputs:
+    - {chemical: propylene-glycol, role: main-product, inventory_key: "product:MPGP", note: "Propylene glycol (1,2-propanediol, MPG) 99.85 wt%, 10 t/h"}
+    - {chemical: dipropylene-glycol, role: co-product, inventory_key: "product:DPGP", note: "Dipropylene glycol (isomer mixture), about 99.5 wt%, 0.100 kg per kg of MPG; mass allocation 9.0 %"}
+    - {chemical: tripropylene-glycol, role: co-product, inventory_key: "product:TPGP", note: "Tripropylene glycol with the heavier glycols lumped, about 98 wt%, 0.0054 kg per kg of MPG; mass allocation 0.5 %"}
+    - {chemical: tripropylene-glycol, role: waste, inventory_key: "product:RES", note: "Heavy glycols residue (5 % of the TPG lump with the heavier glycols) to incineration, 0.28 g per kg of MPG"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Recycle-water bleed to biological treatment, 0.0186 kg per kg of MPG with 0.13 wt% MPG"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "1.315 kWh/kg of MP steam 1500 kPa(a) (4.74 GJ/t): feed heater E-101, the evaporator's first effect, the reboilers of C-201, C-301, C-302 and C-303"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0201 kWh/kg: the pumps and the vacuum systems"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.677 kWh/kg removed by cooling water: the evaporator's last effect, the column condensers and the product coolers"}
+basis:
+  capacity: "80 kt/a of propylene glycol (MPG) (10 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside a propylene oxide plant, not chosen
+references:
+  - {title: "Shell Internationale Research Maatschappij (2009) EP 2 108 639 A1, Process for the preparation of monopropylene glycol: water to propylene oxide 10:1 to 1:1 by weight, 130 to 350 degC, 1000 to 7000 kPa, adiabatic plug-flow reactor (5:1, 210 degC, 5000 kPa in the example), water removal by multi-effect distillation, MPG column at 5 to 10 kPa; Comparative Example 1 (350 mL water, 70 g propylene oxide, 250 degC, MPG/DPG 10.7 by weight, Table 2)", url: "https://patents.google.com/patent/EP2108639A1/en"}
+  - {title: "Celanese Corp. (1952) US 2,623,909 A, Hydrolysis of 1,2-propylene oxide to 1,2-propylene glycol: Examples I to III at 300 to 500 parts water per 100 parts propylene oxide, 125 to 150 degC, 60 min (MPG and DPG shares of the hydrolysed oxide)", url: "https://patents.google.com/patent/US2623909A/en"}
+  - {title: "US 5,488,184 A (1996), Process for the preparation of alkylene glycols: Example 4.3 for comparison, propylene oxide and water 1:5 mol without catalyst at 160 degC, more than 99 % converted, selectivity 81.5 % MPG and 17.8 % DPG", url: "https://patents.google.com/patent/US5488184A/en"}
+  - {title: "Dunn, J.B. et al. (2015) Supply chain energy and greenhouse gas analysis of bio-based chemicals in GREET, Argonne National Laboratory, ANL/ESD-14/9 Rev., section 5.1 and Tables 43 to 46 (uncatalysed hydration at 200 degC and 15 atm, water to propylene oxide about 15 mol/mol, 0.1 t DPG and 0.01 t TPG per t MPG relayed from Chinn and Kumamoto 2011; an Aspen simulation's energy)", url: "https://publications.anl.gov/anlpubs/2016/04/121327.pdf"}
+  - {title: "Akyalcin, S. (2017) Kinetics of the hydration of propylene oxide: series reaction scheme and rate constants of the uncatalysed reaction at 358 to 388 K, Chem. Ind. Chem. Eng. Q. 23(4), 573-582", doi: 10.2298/CICEQ170203011A}
+  - {title: "Giner Santonja, G. et al. (2019) Best Available Techniques (BAT) Reference Document for the Food, Drink and Milk Industries, EUR 29978 EN, JRC118627, section 2.3.2.2.4 (multiple-effect evaporation: steam per t of water, units of water per unit of steam, number of stages)", url: "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf"}
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN (JRC109279), sections 2.1.2.1.7 (propylene glycols) and 7.2.2.5, 7.3.4 (glycol dewatering by multiple-effect evaporation)", doi: 10.2760/77304}
+  - {title: "Wikipedia, Propylene glycol (accessed 2026-12-03): non-catalytic process at 200 to 220 degC, product of 20 % propylene glycol and 1.5 % dipropylene glycol, industrial and pharmacopoeia grades typically 99.5 % or more"}
+  - {title: "ILO/WHO International Chemical Safety Card ICSC 0321, 1,2-Propanediol (2014): flash point 101 degC (closed cup), auto-ignition temperature 420 degC, explosive limits 2.6-12.6 vol%", url: "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0321&p_version=2&p_lang=en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, heats of vaporization, vapour pressures, liquid volumes, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/propylene-glycol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
