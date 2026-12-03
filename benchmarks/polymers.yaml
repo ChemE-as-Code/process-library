@@ -1,4 +1,4 @@
-# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC and batch polyamide 66. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66 and continuous polyamide 6. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent these are:
@@ -17,6 +17,11 @@
 #   the diamine stripped with the steam, which is set from the same BREF table's COD; the salt per t
 #   is not fitted to the range and falls 0.6 % below it (out_of_range_reason). The PA66 energy is
 #   the flowsheet's evaporation and heating duties with ASSUMED powers, independent of the range.
+# - The PA6 caprolactam (polyamide-6-1) is the stoichiometry of the chips (units, the end groups
+#   that the acetic acid and water bring, the residual extractables and moisture) with the
+#   recovered concentrate returned; nothing is fitted to the BREF's range, and it falls 0.3 %
+#   below the range's lower end (out_of_range_reason). The PA6 energy is the flowsheet's process
+#   duties with an ASSUMED evaporator economy and ASSUMED powers, independent of the range.
 # The PET total energy is bound to the POL BREF's continuous TPA melt phase (Table 10.4, 2087 to
 # 4500 MJ/t) plus its continuous SSP (Table 10.5, 903 to 949 MJ/t), added by us to 2.99-5.45 GJ/t
 # for a plant with both; the BREF's 18500 MJ/t for high-viscosity food-packaging PET has no reason
@@ -159,6 +164,37 @@ kpis:
         conditions: {technology: "batch autoclave polycondensation of AH salt solution", region: EU, year: 2004}
         source: *bref-pol-2006-pa
 
+  pa6-specific-caprolactam:
+    title: Caprolactam per t of continuous polyamide 6
+    unit: t/t
+    references:
+      - id: bref-pol-pa6-continuous-caprolactam
+        range: [1.0, 1.15]
+        basis: unallocated
+        note: "Table 9.5's caprolactam consumption of the continuous PA6 process (APME data), 1 to 1.15 t/t, the low values due to direct recovery of the extract; Table 9.3 (Italian data) gives 1 t/t for both the continuous and the batch process."
+        conditions: {technology: "continuous hydrolytic polymerisation (VK column), hot-water extraction, extract water recovered", region: EU, year: 2004}
+        source:
+          citation: "European Commission JRC/EIPPCB (2006) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), October 2006 (INERIS AIDA mirror)"
+          url: https://aida.ineris.fr/sites/aida/files/documents-bref/pol_bref_1006.pdf
+          locator: "chapter 9, Table 9.5, p. 156, and Table 9.3, p. 154"
+          kind: bref
+          accessed: "2026-12-03"
+  pa6-specific-energy:
+    title: Total energy per t of continuous polyamide 6
+    unit: GJ/t
+    references:
+      - id: bref-pol-pa6-continuous-energy
+        range: [6.5, 7.0]
+        basis: unallocated
+        note: "Tables 9.3 (Italian data) and 9.5 (APME data) both give 6500 to 7000 MJ/t of total energy for the continuous PA6 process; the batch process is 9500 to 10000 MJ/t (Table 9.3) or 4500 to 13500 MJ/t (Table 9.6). The source does not say how it adds fuel and power, nor whether the figures are primary or final energy."
+        conditions: {technology: "continuous hydrolytic polymerisation (VK column), extraction, drying, extract water concentration", region: EU, year: 2004}
+        source:
+          citation: "European Commission JRC/EIPPCB (2006) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), October 2006 (INERIS AIDA mirror)"
+          url: https://aida.ineris.fr/sites/aida/files/documents-bref/pol_bref_1006.pdf
+          locator: "chapter 9, Table 9.3, p. 154, and Table 9.5, p. 156"
+          kind: bref
+          accessed: "2026-12-03"
+
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -192,6 +228,20 @@ datasets:
         expression: (feed:POWER + feed:HOTOIL + feed:LPS) / product:PA66
         per: product:PA66
         reference: bref-pol-pa66-batch-energy
+  - process: polyamide-6-1
+    dataset: polyamide-6-by-hydrolytic-polymerisation-of-caprolactam-in-a-vk-tube-hot-water-extraction-drying-and-caprolactam-recovery-50-kt-a
+    conditions: {technology: "continuous VK tube at atmospheric pressure with acetic acid as chain regulator, the melt at 10 wt% extractables, counter-current hot-water extraction, nitrogen drying, three-effect evaporation of the extract water with direct recycle to the tube; no additives", basis: "concept flowsheet (core propagate with a balance script for the heats and drives), conversions hand-calculated from the melt's sourced equilibrium extractables, ASSUMED Mn, residuals, economy and powers (DESIGN.md D-004 to D-008)"}
+    kpis:
+      pa6-specific-caprolactam:
+        expression: feed:CPLF / product:PA6
+        per: product:PA6
+        reference: bref-pol-pa6-continuous-caprolactam
+        out_of_range_reason: "D-005 and D-010 in processes/polyamide-6-1/DESIGN.md: the dataset's 0.997 t/t is the chips' stoichiometry: 1 t of chips holds 1.5 kg of bound acetic acid, 0.55 kg of water bound as chain ends and 0.6 kg of moisture besides the caprolactam units and the residual extractables, and the only caprolactam losses are 0.05 kg/t to the condensate purge and 8 g/t to air, since the whole concentrate is returned (direct recovery). Off-grade, start-up and grade-change losses and an oligomer purge or depolymerisation, which the BREF's 1 to 1.15 t/t carries, are not in the flowsheet; so it sits 0.3 % below the range."
+      pa6-specific-energy:
+        expression: (feed:POWER + feed:HTM + feed:LPS) / product:PA6
+        per: product:PA6
+        reference: bref-pol-pa6-continuous-energy
+        out_of_range_reason: "D-008 in processes/polyamide-6-1/DESIGN.md: the dataset counts the process duties only, 0.098 kWh/kg of power, 0.097 kWh/kg of heat-transfer oil and 0.558 kWh/kg of LP steam (2.71 GJ/t), the evaporator's steam at an ASSUMED economy of 2.5 in three effects. Not counted: the heat-transfer oil heater's and the boiler's losses (in their backgrounds; a primary-energy basis would add them and the power plant's losses), heat losses and tracing of the molten lines, tank and building heat, chilled water and compressed air, start-ups; the BREF does not say how it adds fuel and power. The gap is declared in the dataset's system_boundary.excluded."
   - process: polystyrene-1
     dataset: general-purpose-polystyrene-by-continuous-bulk-polymerisation-100-kt-a-concept
     conditions: {technology: "continuous bulk polymerisation initiated by heat (stirred prepolymeriser and tower reactors), two-stage vacuum devolatilisation, underwater pelletising; no mineral oil or additives in the product", basis: concept flowsheet (core propagate with an independent balance script)}

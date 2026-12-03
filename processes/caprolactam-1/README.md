@@ -43,7 +43,8 @@ Headline numbers and their caveats (per kg of caprolactam, 100.1 kt/a at 8000 h/
   effects, the recoveries, the dryer and all power are ASSUMED.
 - The LCI is preliminary: economic allocation at an ASSUMED relative price (85.2 % to the
   caprolactam); the cyclohexanone is linked to `cyclohexanone-1` (phenol hydrogenation); oleum
-  has no library producer and is a gap.
+  has no library producer and is a gap. `polyamide-6-1` (polyamide 6 in a VK tube) takes the
+  molten caprolactam kg for kg.
 - Hazards for the next stage (not assessed here): oleum and SO3, the strongly exothermic
   rearrangement at loss of cooling or circulation, ammonia, and benzene as the extraction
   solvent (DESIGN.md O-8).

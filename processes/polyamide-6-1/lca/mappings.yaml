@@ -1,0 +1,15 @@
+# polyamide-6-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
+# Linked here: the caprolactam, the acetic acid, the nitrogen and the demineralised water to their
+# Atlas producers, the heat-transfer oil to the shared heat from natural gas, the LP steam to the
+# shared steam heat. Electricity, cooling water and the wastewater link through the shared
+# lci/mappings.yaml by their chemical slugs in process.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:CPLF": {dataset: {path: processes/caprolactam-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer caprolactam-1, distilled caprolactam (modelled pure) by oximation of cyclohexanone with hydroxylammonium sulfate and Beckmann rearrangement in oleum, molten to storage at 353 K, the feed this flowsheet's S1 takes; kg for kg (D-003, D-010); its first consumer"}
+  "feed:HACF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid by methanol carbonylation, kg for kg, the chain regulator (D-005, D-010)"}
+  "feed:N2F": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)), kg for kg, as polyamide-66-1 and polyethylene-1 link their nitrogen; the blankets, the dryer loop and the silos need a few bar (D-006)"}
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, the extraction make-up (the EU POL BREF 2006 extracts with demineralised water, section 9.2.1.1.3) (D-006)"}
+  "feed:HTM": {use: heat-natural-gas, source: "heat-transfer oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polyamide-66-1 and polystyrene-1 count their hot oil; the background heat activity includes the combustion (EU POL BREF 2006 section 9.3.3.4: the combustion fumes of the HTM heaters) (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the extraction water heater, the dryer's nitrogen heater and the evaporator's first effect (Q5, Q6, Q8), counted as the heat it delivers (kWh), D-008"}

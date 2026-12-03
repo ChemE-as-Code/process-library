@@ -135,6 +135,7 @@ NO_REGISTRY_IDENTITY = {
     "nitric-acid-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "pet-1/consumable:antimony-catalyst": "antimony triacetate or trioxide, the compound not fixed in the dataset (either is used)",
     "pet-1/consumable:phosphorus-stabiliser": "a phosphorus stabiliser, compound not fixed in the dataset (phosphoric or polyphosphoric acid as examples)",
+    "polyamide-6-1/consumable:htm-make-up": "a synthetic heat-transfer fluid of the oil heater, its type not fixed in the dataset",
     "polyethylene-1/consumable:zn-catalyst": CATALYST,
     "polyethylene-1/consumable:teal": "the cocatalyst triethylaluminium in a hydrocarbon solution whose solvent and strength the dataset does not fix",
     "polyethylene-1/consumable:additives": "a stabiliser package (phenolic and phosphite antioxidants, calcium stearate), compounds and shares not fixed in the dataset",

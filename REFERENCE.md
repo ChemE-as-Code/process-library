@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 144 engineering projects (a `plant.yaml` with a process
+The table lists 151 public process folders: 145 engineering projects (a `plant.yaml` with a process
 flowsheet) and 6 library utilities (manifest and LCI dataset only); no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
@@ -146,6 +146,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`phthalic-anhydride-1`](processes/phthalic-anhydride-1/) | Phthalic anhydride by o-xylene oxidation over V2O5/TiO2, switch condensers and vacuum distillation (40 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`phthalimide-1`](processes/phthalimide-1/) | Phthalimide by continuous reaction of molten phthalic anhydride with ammonia in an ejector and jacketed tubes, receiver, drum flaker and off-gas quench with centrifuge and dryer (10 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`plastic-pyrolysis-1`](processes/plastic-pyrolysis-1/) | Raw pyrolysis oil by continuous thermal pyrolysis of sorted mixed polyolefin waste: shredder, dryer, degassing extruder, gas-fired rotary kiln at 475 degC, wax reflux, caustic HCl scrubber (5 t/h of bales) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`polyamide-6-1`](processes/polyamide-6-1/) | Polyamide 6 by hydrolytic polymerisation of caprolactam in a VK tube with extraction and monomer recovery (50 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polyamide-66-1`](processes/polyamide-66-1/) | Polyamide 66 by batch melt polycondensation of AH salt in an autoclave: salt dissolver with the diamine dosed into the acid, concentration, polycondensation with the steam bled off, depressurisation and finishing, strand pelletising (8000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`polyethylene-1`](processes/polyethylene-1/) | High-density polyethylene by slurry polymerisation in a loop reactor with isobutane diluent (300 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`polypropylene-1`](processes/polypropylene-1/) | Polypropylene homopolymer by bulk polymerisation of propylene in loop reactors (400 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

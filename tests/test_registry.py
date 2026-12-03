@@ -128,8 +128,10 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: against CHEBI:53243 and CHEBI:17246 (EBI OLS, 2026-11-19). polyamide-66-1 (#521) added
 #: polyamide 66: the package does not hold its CAS 32131-17-2 ("not in the database", chemicals
 #: 1.5.2), and ChEBI has no entry for it (EBI OLS, 2026-11-19); the CAS is checked against
-#: Wikipedia's Nylon 66 infobox and PubChem Substance records instead.
-CHEMICALS_PACKAGE_EXCEPTIONS = {"hydroxylammonium-sulfate", "polyamide-66", "polyethylene", "polyethylene-terephthalate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride"}
+#: Wikipedia's Nylon 66 infobox and PubChem Substance records instead. polyamide-6-1 (#671) added
+#: polyamide 6: the package does not hold its CAS 25038-54-4 ("not in the database", chemicals
+#: 1.5.2); checked against CHEBI:82519 (Nylon 6), which cross-references it (EBI OLS, 2026-12-03).
+CHEMICALS_PACKAGE_EXCEPTIONS = {"hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polyethylene", "polyethylene-terephthalate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride"}
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:

@@ -1,0 +1,120 @@
+# Goal and scope of the polyamide-6-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of dry polyamide 6 chips, from the balanced flowsheet. In core's
+# screening the backgrounds are left unmapped (`missing:` with the activity each should connect
+# to): a gap, never zero, and no values from licensed databases. The library's Atlas build links
+# the caprolactam, the acetic acid, the nitrogen and the demineralised water to their library
+# producers, the heat-transfer oil to the shared heat from natural gas, the LP steam to the
+# shared steam heat, the electricity, cooling water and wastewater through the shared vocabulary
+# (lca/mappings.yaml).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of polyamide 6 made by continuous hydrolytic
+  polymerisation of caprolactam in a VK tube, hot-water extraction of the monomer and oligomers,
+  drying in nitrogen and recovery of the caprolactam from the extract water by evaporation, at
+  the concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per
+  kg of chips, as the foreground for a cradle-to-gate study and as the library's polyamide 6
+  producer.
+functional_unit: {product: PA6, amount: 1, unit: kg, source: "1 kg of dry polyamide 6 chips (Mn 18 000 g/mol, 0.45 wt% extractables, 0.06 wt% water, no additives) at the gate to the product silos, stream S16 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "One VK tube at atmospheric pressure on heat-transfer oil (top zone to 473 K with the surplus water boiled off through a reflux column, reaction zones to 533 K), acetic acid chain regulator, the melt at 10 wt% extractables; strand casting and cutting with a fume scrubber; counter-current extraction with 1.2 kg of demineralised water per kg at 371 K; chip dryer with a hot-nitrogen loop; three-effect evaporation of the extract water to 90 wt% organics returned to the tube; 50 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:CPLF
+    missing: "linked to processes/caprolactam-1 (lca/mappings.yaml): distilled caprolactam by the conventional route (cyclohexanone oxime, Beckmann rearrangement in oleum), molten, kg for kg"
+    source: "flowsheet stream S1, 0.997 kg/kg (D-003)"
+  - key: feed:HACF
+    missing: "linked to processes/acetic-acid-1 (lca/mappings.yaml): glacial acetic acid by methanol carbonylation, kg for kg"
+    source: "flowsheet stream S2, 1.5 g/kg (ASSUMED, D-005)"
+  - key: feed:N2F
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen per kg; connect to: nitrogen from an air separation unit"
+    source: "flowsheet stream S15, 10.0 g/kg (ASSUMED, D-006)"
+  - key: feed:DMW
+    missing: "linked to processes/demineralised-water-1 (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S10, the extraction water make-up, 0.134 kg/kg (D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P5, 0.098 kWh/kg (ASSUMED specific powers, D-008)"
+    notes: "Process drives only, from ASSUMED specific powers (no open figure read); the site utilities' own power is not in it (dataset system_boundary.excluded, D-008)."
+  - key: feed:HTM
+    missing: "linked as heat from natural gas (lca/mappings.yaml), counted as the heat the heat-transfer oil delivers (kWh); connect to: heat from a natural-gas-fired thermal-oil heater"
+    source: "flowsheet energy streams Q1 and Q2, the VK tube's top zone and reaction zones, 0.097 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam 450 kPa(a) from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q5, Q6 and Q8, the extraction water heater, the dryer and the evaporator, 0.558 kWh/kg (D-008)"
+    notes: "The evaporator's 0.333 kWh/kg rests on an ASSUMED steam economy of 2.5 in three effects; heat losses, tracing of the molten caprolactam and concentrate lines, tank and building heat are not counted (dataset system_boundary.excluded, D-008)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3, Q4, Q7 and Q9, 0.732 kWh/kg (D-008)"
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment with nitrification and denitrification of the evaporator condensate purge (EU POL BREF 2006 section 9.3.3.3) (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S21, 0.133 kg/kg with 0.04 wt% caprolactam (D-007)"
+  # --- vents
+  - {key: product:PVENT, emission: true, source: "the casting and cutter fumes after the water scrubber, stream S8 (D-006)"}
+  - {key: product:DVENT, emission: true, source: "the dryer loop's nitrogen purge, stream S18 (D-006)"}
+  - {key: emission:N2, free: true, source: "nitrogen returned to the atmosphere"}
+  - key: emission:CL
+    elementary: {compartment: air, subcompartment: unspecified, origin: fossil}
+    source: "caprolactam to air from the strand casting and cutting after the scrubber, 8 g/t (EU POL BREF 2006 Table 9.3: 6 to 10 g/t for continuous PA6), stream S8 (D-006)"
+  # the vents' template lists the polymer's components; these are 0 kg in S8 and S18
+  - {key: emission:PA6U, missing: "not a flow: 0 kg in the vents, whose template lists the polymer's components (D-006)", source: "flowsheet streams S8, S18"}
+  - {key: emission:WEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S8, S18"}
+  - {key: emission:ACEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S8, S18"}
+  - {key: emission:CYD, missing: "not a flow: 0 kg in the vents (template component); the oligomers' sublimate in the fumes is not modelled", source: "flowsheet streams S8, S18"}
+  - {key: emission:H2O, missing: "not a flow: 0 kg in the vents (template component); the scrubber's and the dryer purge's water vapour is not modelled", source: "flowsheet streams S8, S18"}
+  - {key: emission:HAC, missing: "not a flow: 0 kg in the vents (template component; the acid is bound in the tube, D-005)", source: "flowsheet streams S8, S18"}
+consumables:
+  - id: htm-make-up
+    title: "Heat-transfer oil make-up (losses through the filters and the heater)"
+    unit: t
+    per_year: 1.6
+    missing: "no background chosen (D-010): synthetic heat-transfer fluid, per kg"
+    source: "about 32 g per t of chips, the middle of the EU POL BREF 2006 Table 9.3's 30 to 35 g/t of HTM to air for continuous PA6, x 50 000 t/a (D-010)"
+cutoff:
+  - {id: scrubber-water, title: "Water of the fume scrubber and the cutting water loop's blowdown", unit: kg, per_year: 0, reason: "Not estimated at the concept stage; the scrubber's caprolactam-laden water is taken as joining the extract water (D-006)", source: "D-006"}
+  - {id: oligomer-purge, title: "Oligomer purge or depolymerisation of the concentrate", unit: kg, per_year: 0, reason: "The model returns the whole concentrate to the tube and opens its oligomers there (D-005); a plant may purge or depolymerise part of it (EU POL BREF 2006 section 9.2.1.1.5), not estimated", source: "D-005, D-007"}
+emission_exclusions:
+  - {id: htm-to-air, method: storage-tank, equipment: [R-101], reason: "The heat-transfer oil's emission to air (EU POL BREF 2006 Table 9.3: 30 to 35 g/t for continuous PA6) is counted only as the make-up consumable; its speciation is not modelled (D-010)."}
+  - {id: voc-fugitives, method: equipment-leaks, reason: "No P&ID yet: fugitive caprolactam from the tanks, the tube's vent and the dryer are not estimated; the EU POL BREF 2006 Table 9.3 gives 10 to 30 g/t of VOC for continuous PA6 (D-010)."}
+  - {id: tank-breathing, method: storage-tank, equipment: [T-501], reason: "The evaporator feed tank holds the extract water at about 363 K with 8 wt% caprolactam, whose vapour pressure is low (about 0.2 kPa at 373 K, thermo 0.6.1); its breathing losses are vented through the plant's scrubber and not estimated at the concept stage (D-010)."}
+  - {id: htm-heater-flue, method: combustion, reason: "The heat-transfer oil heater's combustion is in the background heat from natural gas (lca/mappings.yaml), not in the foreground (D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2013"}   # ISIC Rev.4 2013 Manufacture of plastics and synthetic rubber in primary forms
+  modelling: {principle: attributional}
+  geography: {description: "Generic polymer site next to a caprolactam plant, with nitrogen, steam, heat-transfer oil and biological wastewater treatment, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "the VK tube with its feed tank, reflux condenser and melt pump; strand casting and cutting with the fume scrubber; the extraction column and its water heater; the chip dryer with its nitrogen loop; the extract water evaporator with the concentrate's return to the tube and the condensate's return to the extraction"
+      - "the process duties of the heat-transfer oil, the LP steam and the cooling water from the balance, and the process drives at ASSUMED specific powers"
+    excluded:
+      - "Energy beyond the process duties: the heat-transfer oil heater's and the steam boiler's losses (in their backgrounds), heat losses of the tube, the extractor, the dryer and the evaporator, tracing of the molten caprolactam and concentrate lines, tank and building heat, chilled water, compressed air, the cooling water's and the nitrogen's own power (in their linked services), start-ups and grade changes. The dataset counts 0.098 kWh of power, 0.097 kWh of heat-transfer oil and 0.558 kWh of LP steam per kg, 2.71 GJ/t together, far below the EU POL BREF 2006's 6.5 to 7.0 GJ/t of total energy for continuous PA6 (Tables 9.3 and 9.5, whose basis, primary or final, is not stated); the evaporator's steam rests on an ASSUMED economy of 2.5 (D-008)."
+      - "Additives, delustrant (titanium dioxide, the BREF's opacifier), heat stabilisers and the spin finish of fibre grades: not in the balance (D-002)."
+      - "Fugitive caprolactam and VOC, the heat-transfer oil to air (counted as a make-up consumable only) and the scrubber water (D-010)."
+      - "The hydrolysis or depolymerisation of the concentrate's oligomers before their return (US 5 218 080 A; EU POL BREF 2006 section 9.2.1.1.5): the model opens them in the tube (D-005)."
+    cutoff: "the scrubber water and an oligomer purge not estimated; the heat-transfer oil make-up kept as an unmapped consumable with its amount"
+    infrastructure: excluded
+    catalysts: included
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #671, unreviewed"
