@@ -60,8 +60,10 @@ def _kg(state: dict, comps) -> dict[str, float]:
 
 
 def _dp(state: dict, comps) -> float:
+    """Every chain end counted: hydroxyl-ended chains (EGE) and acid-ended ones (free PTA, IPA)."""
     n = _kmol(state, comps)
-    return sum(n.get(u, 0.0) for u in UNITS) / n["EGE"]
+    acid = n.get("PTA", 0.0) + n.get("IPA", 0.0)
+    return (sum(n.get(u, 0.0) for u in UNITS) + acid) / (n["EGE"] + acid)
 
 
 def _duty(streams, sid: str) -> float:
@@ -84,12 +86,16 @@ def test_the_design_specifications_hold(streams, comps):
 
 
 def test_degrees_of_polymerisation(streams, comps):
-    """D-005: about 7.7, 30, 100 and 155 units after the esterifiers, prepolymerisers, finisher and
-    SSP; the chips' acetaldehyde about 1 ppm, the melt's about 40 ppm."""
-    assert _dp(streams["S8"], comps) == pytest.approx(7.7, abs=0.1)
-    assert _dp(streams["S14"], comps) == pytest.approx(30.0, abs=0.3)
-    assert _dp(streams["S17"], comps) == pytest.approx(101.0, abs=1.5)
-    assert _dp(streams["S30"], comps) == pytest.approx(157.0, abs=2.5)
+    """D-005: 7.7, 30, 101 and 157 units after the esterifiers, prepolymerisers, finisher and SSP,
+    every chain end counted; Mn of the chips about 30 400 g/mol from its end groups; the chips'
+    acetaldehyde about 1 ppm, the melt's about 40 ppm."""
+    assert _dp(streams["S8"], comps) == pytest.approx(7.7, abs=0.05)
+    assert _dp(streams["S14"], comps) == pytest.approx(30.0, abs=0.1)
+    assert _dp(streams["S17"], comps) == pytest.approx(101.0, abs=0.3)
+    assert _dp(streams["S30"], comps) == pytest.approx(157.0, abs=0.5)
+    n = _kmol(streams["S30"], comps)
+    ends = 2 * (n["EGE"] + n["PTA"] + n["IPA"]) / streams["S30"]["flow"]["value"]  # kmol per kg
+    assert 2 / ends == pytest.approx(30_400, rel=0.01)  # Mn = 2 / ([OH] + [COOH])
     chips = _kg(streams["S30"], comps)
     assert chips.get("AA", 0.0) / sum(chips.values()) == pytest.approx(1e-6, rel=0.1)
     melt = _kg(streams["S17"], comps)
@@ -110,15 +116,15 @@ def test_specific_consumptions_as_stated(streams, comps):
     assert _per_kg(streams, "S1") == pytest.approx(0.836, abs=5e-4)
     assert _per_kg(streams, "S3") == pytest.approx(0.332, abs=5e-4)
     htm = sum(_duty(streams, q) for q in ("Q1", "Q2", "Q4", "Q5", "Q6", "Q7", "Q8"))
-    assert htm / p == pytest.approx(0.297, abs=5e-4)
+    assert htm / p == pytest.approx(0.357, abs=5e-4)
     assert _duty(streams, "Q12") / p == pytest.approx(0.054, abs=5e-4)
-    assert sum(_duty(streams, f"P{i}") for i in range(1, 6)) / p == pytest.approx(0.071, abs=5e-4)
+    assert sum(_duty(streams, f"P{i}") for i in range(1, 6)) / p == pytest.approx(0.072, abs=5e-4)
     cw = sum(_duty(streams, q) for q in ("Q3", "Q9", "Q10", "Q11", "Q13", "Q14"))
-    assert cw / p == pytest.approx(0.329, abs=5e-4)
+    assert cw / p == pytest.approx(0.388, abs=5e-4)
     co2 = _kg(streams["S34"], comps)["CO2"] / p
-    assert co2 == pytest.approx(0.0015, abs=1e-4)
-    for text in ("0.836 kg PTA", "0.332 kg glycol", "0.297 kWh of HTM heat", "0.054 kWh of MP steam",
-                 "0.071 kWh electricity", "0.329 kWh to cooling water"):
+    assert co2 == pytest.approx(0.0012, abs=1e-4)
+    for text in ("0.836 kg PTA", "0.332 kg glycol", "0.357 kWh of HTM heat", "0.054 kWh of MP steam",
+                 "0.072 kWh electricity", "0.388 kWh to cooling water"):
         assert text in _text("process.yaml"), text
         assert text in _text("README.md"), text
 
@@ -146,6 +152,20 @@ def test_the_lci_links_its_producers():
     dataset = _load("lca/dataset.yaml")
     products = [e["key"] for e in dataset["exchanges"] if e.get("type") == "product"]
     assert products == ["product:PET"]
+
+
+def test_the_dataset_states_the_energy_gap():
+    """D-008, D-010: the HTM heat stays heat absorbed (no foreground heater efficiency); the
+    dataset names what is left out and the HTM and power exchanges carry notes."""
+    lca = _load("lca/lca.yaml")
+    excluded = " ".join(lca["dataset"]["system_boundary"]["excluded"])
+    for text in ("Heat losses of the heat-transfer-medium system", "reflux", "Site utilities' own power"):
+        assert text in excluded, text
+    flows = {f["key"]: f for f in lca["flows"]}
+    assert "MIDDEN" in flows["feed:HTM"]["notes"] and "MIDDEN" in flows["feed:POWER"]["notes"]
+    assert _load("lca/mappings.yaml")["exchanges"]["feed:HTM"]["use"] == "heat-natural-gas"
+    dataset = _load("lca/dataset.yaml")
+    assert dataset["system_boundary"]["excluded"] == lca["dataset"]["system_boundary"]["excluded"]
 
 
 def test_requires_core_1_13_and_is_public():

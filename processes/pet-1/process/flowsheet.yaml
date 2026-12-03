@@ -5,8 +5,10 @@
 # terephthalic acid (PTA) with ethylene glycol (MEG), melt polycondensation under vacuum and
 # continuous solid-state polycondensation (SSP), 400 kt/a (D-001, D-002). Where the values come
 # from:
-# - the polymer is carried per structural unit with its chain-end glycol (EGE), so the degree of
-#   polymerisation is units / EGE (materials.yaml, D-005);
+# - the polymer is carried per structural unit with its chain-end glycol (EGE) and the
+#   unesterified acid as acid-ended chains, so the degree of polymerisation is
+#   (units + PTA + IPA) / (EGE + PTA + IPA) (materials.yaml, D-005);
+# - the equipment tags follow the step ids (step R102 is R-102A/R-102B, ...);
 # - paste M101 at 1.15 mol glycol per mol of diacids (PBL/TNO MIDDEN report, after Santhana Gopala
 #   Krishnan and Kulkarni; inside US 4 609 721 A's 1.05 to 1.35), the glycol recovered from the
 #   process column and the vacuum spray condensers recycled into it (tear S4);
@@ -200,12 +202,12 @@ steps:
       - {id: pw, direction: in, kind: energy, delegates: pw}
   - id: R101
     block: EST
-    title: Esterifiers R-101 and R-102 (lumped; 538 K, 110 kPa(a) at the outlet)
+    title: Esterifiers R-101A and R-101B (lumped; 538 K, 110 kPa(a) at the outlet)
     class: ReactingChemicals
     reactions: [ES1, ES2, DEG1, END, AAE]
     reactor: conversion
-    conversion: {ES1: 0.946, ES2: 0.97, DEG1: 0.024, END: 0.110, AAE: 0.000951}
-    links: [{target: equipment, ref: R-101}, {target: equipment, ref: R-102}]
+    conversion: {ES1: 0.946, ES2: 0.97, DEG1: 0.024, END: 0.08685, AAE: 0.000951}
+    links: [{target: equipment, ref: R-101A}, {target: equipment, ref: R-101B}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
@@ -232,7 +234,7 @@ steps:
       outlets:
         top: {H2O: 0.995, AA: 1.0, EG: 0.10}
       provenance: assumed
-      source: "D-006: ASSUMED split; water and acetaldehyde overhead, 10 % of the glycol fed lost with the column water (about 0.25 wt% glycol in it), the rest and 0.5 % of the water back as bottoms"
+      source: "D-006: ASSUMED split; water and acetaldehyde overhead, 10 % of the glycol fed lost with the column water (about 0.5 wt% glycol in it), the rest and 0.5 % of the water back as bottoms"
     links: [{target: equipment, ref: C-101}]
     ports:
       - {id: in, direction: in}
@@ -251,12 +253,12 @@ steps:
   # ---------------------------------------------------------------- polycondensation
   - id: R102
     block: PCN
-    title: Prepolymerisers R-201 and R-202 (lumped; 548 K, 2.0 kPa(a) at the outlet)
+    title: Prepolymerisers R-102A and R-102B (lumped; 548 K, 2.0 kPa(a) at the outlet)
     class: ReactingChemicals
     reactions: [ESE, ESI, PC, AAP]
     reactor: conversion
-    conversion: {ESE: 0.80, ESI: 0.80, PC: 0.5475, AAP: 0.001037}
-    links: [{target: equipment, ref: R-201}, {target: equipment, ref: R-202}]
+    conversion: {ESE: 0.80, ESI: 0.80, PC: 0.48468, AAP: 0.00132}
+    links: [{target: equipment, ref: R-102A}, {target: equipment, ref: R-102B}]
     ports:
       - {id: in, direction: in, delegates: olig}
       - {id: out, direction: out}
@@ -277,12 +279,12 @@ steps:
       - {id: htm, direction: in, kind: energy, delegates: htm4}
   - id: R103
     block: PCN
-    title: Finisher R-203 (disc-ring reactor; 557 K, 0.20 kPa(a))
+    title: Finisher R-103 (disc-ring reactor; 557 K, 0.20 kPa(a))
     class: ReactingChemicals
     reactions: [ESE, ESI, PC, AAP]
     reactor: conversion
-    conversion: {ESE: 0.60, ESI: 0.60, PC: 0.5869, AAP: 0.0066}
-    links: [{target: equipment, ref: R-203}]
+    conversion: {ESE: 0.60, ESI: 0.60, PC: 0.58582, AAP: 0.00805}
+    links: [{target: equipment, ref: R-103}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
@@ -303,9 +305,9 @@ steps:
       - {id: htm, direction: in, kind: energy, delegates: htm6}
   - id: P102
     block: PCN
-    title: Melt pumps P-203 and P-204 with the melt filter (the reactors' agitator drives on the same feeder)
+    title: Melt pumps P-102A and P-102B with the melt filter (the reactors' agitator drives on the same feeder)
     class: Pumping
-    links: [{target: equipment, ref: P-204}]
+    links: [{target: equipment, ref: P-102}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: melt}
@@ -320,14 +322,14 @@ steps:
       - {id: out, direction: out}
   - id: V104
     block: PCN
-    title: Glycol spray condensers E-201 to E-203 (glycol condensed, water and acetaldehyde to the vacuum system)
+    title: Glycol spray condensers E-104 (glycol condensed, water and acetaldehyde to the vacuum system)
     class: SeparatingByPhaseSeparation
     recovery:
       outlets:
         liq: {EG: 0.995, H2O: 0.30}
       provenance: assumed
       source: "D-006: ASSUMED; the spray glycol at about 313 K condenses the glycol; at 0.2 to 2 kPa(a) most of the water (vapour pressure 7.4 kPa at 313 K) and the acetaldehyde pass to the vacuum system"
-    links: [{target: equipment, ref: E-201}]
+    links: [{target: equipment, ref: E-104}]
     ports:
       - {id: in, direction: in}
       - {id: liq, direction: out, delegates: vac}
@@ -342,7 +344,7 @@ steps:
         vent: {AA: 1.0}
       provenance: assumed
       source: "D-006: ASSUMED; the water and glycol condense in the after-condensers and the liquid-ring pumps' seal water, the acetaldehyde leaves with the vent (the motive glycol circulates in its own loop, not in the balance)"
-    links: [{target: equipment, ref: J-201}, {target: equipment, ref: P-205}]
+    links: [{target: equipment, ref: J-105}, {target: equipment, ref: P-105}]
     ports:
       - {id: in, direction: in}
       - {id: cond, direction: out, delegates: cond}
@@ -360,7 +362,7 @@ steps:
         chips: {PTA: 1.0, IPA: 1.0, EG: 1.0, AA: 1.0, PETU: 1.0, PEIU: 1.0, DEGU: 1.0, EGE: 1.0}
       provenance: assumed
       source: "D-006: ASSUMED; the polymer with its dissolved glycol and acetaldehyde leaves as chips dried on the centrifugal dryer; the cutter water make-up leaves as blowdown (the chips' surface moisture, about 0.1 to 0.4 wt% in US 4 609 721 A, is not modelled)"
-    links: [{target: equipment, ref: X-301}]
+    links: [{target: equipment, ref: X-101}]
     ports:
       - {id: melt, direction: in, delegates: melt}
       - {id: water, direction: in, delegates: dmw}
@@ -370,14 +372,14 @@ steps:
       - {id: pw, direction: in, kind: energy, delegates: pw1}
   - id: CR201
     block: SSP
-    title: Pre-crystalliser and crystalliser D-301, D-302 (hot nitrogen, 458 then 483 K)
+    title: Pre-crystalliser and crystalliser CR-201A, CR-201B (hot nitrogen, 458 then 483 K)
     class: Crystallizing
     recovery:
       outlets:
         vol: {EG: 1.0, H2O: 1.0, AA: 0.5}
       provenance: assumed
       source: "D-006: ASSUMED; the chips crystallise in hot nitrogen (MIDDEN: 185 degC, then 210-220 degC, about 1 h each), which takes their free glycol and half their acetaldehyde (POL BREF 10.2.3.1: the crystallisation lowers water and acetaldehyde)"
-    links: [{target: equipment, ref: D-301}, {target: equipment, ref: D-302}]
+    links: [{target: equipment, ref: CR-201A}, {target: equipment, ref: CR-201B}]
     ports:
       - {id: in, direction: in}
       - {id: vol, direction: out}
@@ -386,12 +388,12 @@ steps:
       - {id: pw, direction: in, kind: energy, delegates: pw2}
   - id: R201
     block: SSP
-    title: SSP reactor R-301 (moving bed, 483 K, counter-current nitrogen)
+    title: SSP reactor R-201 (moving bed, 483 K, counter-current nitrogen)
     class: ReactingChemicals
     reactions: [ESE, ESI, PC]
     reactor: conversion
-    conversion: {ESE: 0.30, ESI: 0.30, PC: 0.2836}
-    links: [{target: equipment, ref: R-301}]
+    conversion: {ESE: 0.30, ESI: 0.30, PC: 0.27884}
+    links: [{target: equipment, ref: R-201}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
@@ -410,9 +412,9 @@ steps:
       - {id: chips, direction: out}
   - id: E201
     block: SSP
-    title: Chip cooler E-301 (to the silos)
+    title: Chip cooler E-201 (to the silos)
     class: Cooling
-    links: [{target: equipment, ref: E-301}]
+    links: [{target: equipment, ref: E-201}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: chips}
@@ -429,11 +431,11 @@ steps:
       - {id: out, direction: out}
   - id: R202
     block: SSP
-    title: Gas cleaning R-302 (catalytic oxidiser, dryer; the loop purge to atmosphere)
+    title: Gas cleaning R-202 (catalytic oxidiser, dryer; the loop purge to atmosphere)
     class: ReactingChemicals
     reactions: [OX1, OX2]
     reactor: conversion
-    links: [{target: equipment, ref: R-302}]
+    links: [{target: equipment, ref: R-202}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: purge}
@@ -452,7 +454,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-003: powder"}
         composition: {basis: mole_fraction, values: {PTA: 1.0}, provenance: assumed, source: "D-003: PTA taken as pure (terephthalic-acid-1 makes 99.99 wt%)"}
-        flow: {value: 41799.8, provenance: calculated, source: 'cheme process propagate: spec rate (S30 t/a 400000)', fingerprint: 48eca9d29014c963}
+        flow: {value: 41822.0, provenance: calculated, source: 'cheme process propagate: spec rate (S30 t/a 400000)', fingerprint: 0efed04efac33ae0}
   - id: S2
     title: Purified isophthalic acid
     from: IPA.out
@@ -464,7 +466,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-003: powder"}
         composition: {basis: mole_fraction, values: {IPA: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 1117.31, provenance: calculated, source: 'cheme process propagate: spec rate (0.02673 x S1)', fingerprint: 48eca9d29014c963}
+        flow: {value: 1117.9, provenance: calculated, source: 'cheme process propagate: spec rate (0.02673 x S1)', fingerprint: 0efed04efac33ae0}
   - id: S3
     title: Fresh monoethylene glycol
     from: MEG.out
@@ -476,7 +478,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {EG: 1.0, H2O: 0.0, AA: 0.0}, provenance: assumed, source: "D-003: fibre-grade MEG taken as pure (ethylene-glycol-1 makes 99.90 wt%)"}
-        flow: {value: 16590.2, provenance: calculated, source: 'cheme process propagate: spec paste (S5 EG per S5 PTA (mole) 1.1807)', fingerprint: 48eca9d29014c963}
+        flow: {value: 16580.5, provenance: calculated, source: 'cheme process propagate: spec paste (S5 EG per S5 PTA (mole) 1.1807)', fingerprint: 0efed04efac33ae0}
   - id: S4
     title: Recovered glycol to the paste (tear)
     from: M103.out
@@ -487,8 +489,8 @@ streams:
         temperature: {value: 323.15, provenance: assumed, source: "D-006: the column bottoms cooled with the spray condensate in the recovered glycol tank, ASSUMED"}
         pressure: {value: 300, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 2027.61, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: 51fd426b6fc47210}
-        composition: {basis: mole_fraction, values: {H2O: 0.250341, EG: 0.749659, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: 51fd426b6fc47210}
+        flow: {value: 2047.15, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: d15b9557b09905dc}
+        composition: {basis: mole_fraction, values: {H2O: 0.248484, EG: 0.751516, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: d15b9557b09905dc}
   - id: S5
     title: Paste to the esterifiers
     from: M101.out
@@ -496,11 +498,11 @@ streams:
     template: melt
     state:
       design:
-        temperature: {value: 299.51, provenance: assumed, source: "scripts/balance.py: S1 to S4 mixed adiabatically on the constant heat capacities (D-008)"}
+        temperature: {value: 299.52, provenance: assumed, source: "scripts/balance.py: S1 to S4 mixed adiabatically on the constant heat capacities (D-008)"}
         pressure: {value: 400, provenance: assumed, source: "D-004: paste pump to the first esterifier"}
         phase: {value: liquid, provenance: assumed, source: "D-004: a slurry of PTA in glycol; core has no solid phase on a stream (L-3)"}
-        flow: {value: 61534.9, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: c5db68d0042385ce}
-        composition: {basis: mole_fraction, values: {PTA: 0.445046, IPA: 0.0118961, EG: 0.525467, H2O: 0.0175911, AA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: f72efb60d76f6afd}
+        flow: {value: 61567.6, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: 65cccd04a4ecb532}
+        composition: {basis: mole_fraction, values: {PTA: 0.445047, IPA: 0.0118961, EG: 0.525466, H2O: 0.0175913, AA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: 354668468cd38819}
   - id: S6
     title: Esterifier outlet (oligomer with the water and glycol vapour)
     from: R101.out
@@ -511,8 +513,8 @@ streams:
         temperature: {value: 538.15, provenance: given, source: "D-004: 265 degC, inside US 4 609 721 A's 260-275 degC of the second esterification stage"}
         pressure: {value: 110, provenance: given, source: "D-004: about atmospheric (US 4 609 721 A)"}
         phase: {value: two-phase, provenance: assumed, source: "D-004"}
-        flow: {value: 61534.9, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 9be6090cb80b5c8a}
-        composition: {basis: mole_fraction, values: {PTA: 0.00924781, IPA: 0.000247194, EG: 0.00917826, H2O: 0.633939, AA: 0.00034613, PETU: 0.291614, PEIU: 0.00799262, DEGU: 0.00739825, EGE: 0.040036}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 5e721625f03fcbba}
+        flow: {value: 61567.6, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: f559f93ab7512e12}
+        composition: {basis: mole_fraction, values: {PTA: 0.00924783, IPA: 0.000247194, EG: 0.0176027, H2O: 0.63394, AA: 0.000346129, PETU: 0.291615, PEIU: 0.00799261, DEGU: 0.00739826, EGE: 0.0316102}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 981c0999c0dfa56d}
   - id: S7
     title: Esterifier vapour to the process column
     from: V101.vap
@@ -523,8 +525,8 @@ streams:
         temperature: {value: 538.15, provenance: assumed, source: "D-004"}
         pressure: {value: 110, provenance: assumed, source: "D-004"}
         phase: {value: vapor, provenance: assumed, source: "D-004"}
-        flow: {value: 9379.99, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3164cbc7945a3467}
-        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.00732859, H2O: 0.992119, AA: 0.000552751, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3164cbc7945a3467}
+        flow: {value: 9598.48, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: a812f353b4a8e78a}
+        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.0139613, H2O: 0.98549, AA: 0.000549055, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: a812f353b4a8e78a}
   - id: S8
     title: Oligomer to the prepolymerisers
     from: V101.liq
@@ -535,8 +537,8 @@ streams:
         temperature: {value: 538.15, provenance: assumed, source: "D-004"}
         pressure: {value: 110, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 52154.9, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3164cbc7945a3467}
-        composition: {basis: mole_fraction, values: {PTA: 0.0247397, IPA: 0.000661293, EG: 0.0122768, H2O: 0.0339183, AA: 0.0, PETU: 0.780126, PEIU: 0.0213819, DEGU: 0.0197918, EGE: 0.107104}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 3164cbc7945a3467}
+        flow: {value: 51969.1, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: a812f353b4a8e78a}
+        composition: {basis: mole_fraction, values: {PTA: 0.0250218, IPA: 0.000668831, EG: 0.0238137, H2O: 0.0343049, AA: 0.0, PETU: 0.78902, PEIU: 0.0216255, DEGU: 0.0200174, EGE: 0.0855275}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: a812f353b4a8e78a}
   - id: S9
     title: Process column water to wastewater treatment
     from: C101.top
@@ -547,8 +549,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006: condensed and cooled, ASSUMED"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 9125.08, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 3fec46ecc1492f77}
-        composition: {basis: mole_fraction, values: {H2O: 0.998699, EG: 0.000741427, AA: 0.000559213, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 3fec46ecc1492f77}
+        flow: {value: 9151.27, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 743a918b742eb0ea}
+        composition: {basis: mole_fraction, values: {H2O: 0.99802, EG: 0.00142099, AA: 0.00055883, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 743a918b742eb0ea}
   - id: S10
     title: Process column bottoms (recovered glycol)
     from: C101.bot
@@ -556,11 +558,11 @@ streams:
     template: vapour
     state:
       design:
-        temperature: {value: 400.03, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms at 110 kPa(a) by Raoult's law on thermo 0.6.1's vapour pressures (D-006)"}
+        temperature: {value: 412.67, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms at 110 kPa(a) by Raoult's law on thermo 0.6.1's vapour pressures (D-006)"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 254.915, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 3fec46ecc1492f77}
-        composition: {basis: mole_fraction, values: {H2O: 0.429254, EG: 0.570746, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 3fec46ecc1492f77}
+        flow: {value: 447.205, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 743a918b742eb0ea}
+        composition: {basis: mole_fraction, values: {H2O: 0.281687, EG: 0.718313, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 743a918b742eb0ea}
   - id: S11
     title: Spray condensate (recovered glycol)
     from: V104.liq
@@ -571,8 +573,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006: the spray glycol's temperature, ASSUMED"}
         pressure: {value: 300, provenance: assumed, source: "D-006: pumped from the hot wells"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 1772.72, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: b6a0c23625fd0ca9}
-        composition: {basis: mole_fraction, values: {H2O: 0.219091, EG: 0.780909, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: b6a0c23625fd0ca9}
+        flow: {value: 1599.91, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: 644943ee5b287a17}
+        composition: {basis: mole_fraction, values: {H2O: 0.238856, EG: 0.761144, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: 644943ee5b287a17}
   # ---------------------------------------------------------------- polycondensation
   - id: S12
     title: Prepolymeriser outlet
@@ -584,8 +586,8 @@ streams:
         temperature: {value: 548.15, provenance: given, source: "D-004: 275 degC, inside US 4 609 721 A's 270-280 degC"}
         pressure: {value: 2.0, provenance: given, source: "D-004: 15 mmHg, US 4 609 721 A's second stage at 12-15 mmHg"}
         phase: {value: two-phase, provenance: assumed, source: "D-004"}
-        flow: {value: 52154.9, provenance: calculated, source: 'cheme process propagate: reactor R102 from S8', fingerprint: 58353315d8e2fb63}
-        composition: {basis: mole_fraction, values: {PTA: 0.00484887, IPA: 0.00012961, EG: 0.0694963, H2O: 0.0731759, AA: 0.000108843, PETU: 0.783901, PEIU: 0.0214722, DEGU: 0.0193955, EGE: 0.0274714}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S8', fingerprint: e8db14ea3c69926e}
+        flow: {value: 51969.1, provenance: calculated, source: 'cheme process propagate: reactor R102 from S8', fingerprint: baa4a3796bf59faf}
+        composition: {basis: mole_fraction, values: {PTA: 0.00490304, IPA: 0.000131058, EG: 0.0639457, H2O: 0.0739937, AA: 0.000110611, PETU: 0.792657, PEIU: 0.0217119, DEGU: 0.0196121, EGE: 0.0229347}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S8', fingerprint: 6a0cb5e104e6c518}
   - id: S13
     title: Prepolymeriser vapour
     from: V102.vap
@@ -596,8 +598,8 @@ streams:
         temperature: {value: 548.15, provenance: assumed, source: "D-004"}
         pressure: {value: 2.0, provenance: assumed, source: "D-004"}
         phase: {value: vapor, provenance: assumed, source: "D-004"}
-        flow: {value: 1714.58, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: b310663f6a8d3c1c}
-        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.479128, H2O: 0.520099, AA: 0.000773603, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: b310663f6a8d3c1c}
+        flow: {value: 1598.16, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: e4e9ef4d0314a864}
+        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.455642, H2O: 0.543545, AA: 0.00081253, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: e4e9ef4d0314a864}
   - id: S14
     title: Prepolymer to the finisher
     from: V102.liq
@@ -608,8 +610,8 @@ streams:
         temperature: {value: 548.15, provenance: assumed, source: "D-004"}
         pressure: {value: 2.0, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 50440.3, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: b310663f6a8d3c1c}
-        composition: {basis: mole_fraction, values: {PTA: 0.00564279, IPA: 0.000150831, EG: 0.00242625, H2O: 0.0, AA: 0.0, PETU: 0.912252, PEIU: 0.0249879, DEGU: 0.0225712, EGE: 0.0319694}, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: b310663f6a8d3c1c}
+        flow: {value: 50370.9, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: e4e9ef4d0314a864}
+        composition: {basis: mole_fraction, values: {PTA: 0.00567568, IPA: 0.000151711, EG: 0.00222068, H2O: 0.0, AA: 0.0, PETU: 0.917567, PEIU: 0.0251333, DEGU: 0.0227027, EGE: 0.0265488}, provenance: calculated, source: 'cheme process propagate: separator V102 from S12', fingerprint: e4e9ef4d0314a864}
   - id: S15
     title: Finisher outlet
     from: R103.out
@@ -620,8 +622,8 @@ streams:
         temperature: {value: 557.15, provenance: given, source: "D-004: 284 degC, inside US 4 609 721 A's 283-285 degC"}
         pressure: {value: 0.20, provenance: given, source: "D-004: 1.5 mmHg, inside US 4 609 721 A's 1-3 mmHg"}
         phase: {value: two-phase, provenance: assumed, source: "D-004"}
-        flow: {value: 50440.3, provenance: calculated, source: 'cheme process propagate: reactor R103 from S14', fingerprint: 8772688002be16fb}
-        composition: {basis: mole_fraction, values: {PTA: 0.00224882, IPA: 6.01107e-05, EG: 0.0211112, H2O: 0.00713703, AA: 0.000210223, PETU: 0.912274, PEIU: 0.0249863, DEGU: 0.0224883, EGE: 0.00948441}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S14', fingerprint: d79dd8c22aa0cecb}
+        flow: {value: 50370.9, provenance: calculated, source: 'cheme process propagate: reactor R103 from S14', fingerprint: 2ae7e52bc619fb20}
+        composition: {basis: mole_fraction, values: {PTA: 0.00226188, IPA: 6.04601e-05, EG: 0.0177078, H2O: 0.00717995, AA: 0.000212928, PETU: 0.917568, PEIU: 0.0251311, DEGU: 0.0226188, EGE: 0.0072589}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S14', fingerprint: ebd2c0ac53c205ab}
   - id: S16
     title: Finisher vapour
     from: V103.vap
@@ -632,8 +634,8 @@ streams:
         temperature: {value: 557.15, provenance: assumed, source: "D-004"}
         pressure: {value: 0.20, provenance: assumed, source: "D-004"}
         phase: {value: vapor, provenance: assumed, source: "D-004"}
-        flow: {value: 379.834, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 527f075ab72ee8f0}
-        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.74239, H2O: 0.256101, AA: 0.0015087, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 527f075ab72ee8f0}
+        flow: {value: 322.759, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 36cbcabae54ea623}
+        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.706116, H2O: 0.292151, AA: 0.0017328, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 36cbcabae54ea623}
   - id: S35
     title: PET melt to the pelletiser
     from: P102.out
@@ -644,8 +646,8 @@ streams:
         temperature: {value: 557.15, provenance: assumed, source: "D-004: the pump's heat not counted"}
         pressure: {value: 1000, provenance: assumed, source: "D-006: at the pelletiser's die after the melt filter, ASSUMED"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 50060.5, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S17', fingerprint: 1c5dece4a22af931}
-        composition: {basis: mole_fraction, values: {PTA: 0.00231329, IPA: 6.18339e-05, EG: 0.000434328, H2O: 0.0, AA: 0.000172999, PETU: 0.938426, PEIU: 0.0257026, DEGU: 0.023133, EGE: 0.0097563}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S17', fingerprint: 1c5dece4a22af931}
+        flow: {value: 50048.1, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S17', fingerprint: beddae7a00a69bb1}
+        composition: {basis: mole_fraction, values: {PTA: 0.00231887, IPA: 6.19834e-05, EG: 0.000363079, H2O: 0.0, AA: 0.000174634, PETU: 0.940687, PEIU: 0.0257643, DEGU: 0.0231887, EGE: 0.00744179}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S17', fingerprint: beddae7a00a69bb1}
   - id: S17
     title: PET melt from the finisher to the melt pump
     from: V103.liq
@@ -656,8 +658,8 @@ streams:
         temperature: {value: 557.15, provenance: assumed, source: "D-004"}
         pressure: {value: 0.20, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 50060.5, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 527f075ab72ee8f0}
-        composition: {basis: mole_fraction, values: {PTA: 0.00231329, IPA: 6.18339e-05, EG: 0.000434328, H2O: 0.0, AA: 0.000172999, PETU: 0.938426, PEIU: 0.0257026, DEGU: 0.023133, EGE: 0.0097563}, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 527f075ab72ee8f0}
+        flow: {value: 50048.1, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 36cbcabae54ea623}
+        composition: {basis: mole_fraction, values: {PTA: 0.00231887, IPA: 6.19834e-05, EG: 0.000363079, H2O: 0.0, AA: 0.000174634, PETU: 0.940687, PEIU: 0.0257643, DEGU: 0.0231887, EGE: 0.00744179}, provenance: calculated, source: 'cheme process propagate: separator V103 from S15', fingerprint: 36cbcabae54ea623}
   - id: S18
     title: Vacuum vapours to the spray condensers
     from: M102.out
@@ -668,8 +670,8 @@ streams:
         temperature: {value: 550.0, provenance: assumed, source: "D-006: the two vapours together, about the prepolymerisers' (scripts/balance.py uses each at its own temperature)"}
         pressure: {value: 0.20, provenance: assumed, source: "D-006: the lower of the two; each stage has its own condenser in a plant"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 2094.41, provenance: calculated, source: 'cheme process propagate: mixer M102 from S13 S16', fingerprint: f7394d427bc82948}
-        composition: {basis: mole_fraction, values: {H2O: 0.48158, EG: 0.517539, AA: 0.000880858, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S13 S16', fingerprint: 36b843f8fe48f195}
+        flow: {value: 1920.92, provenance: calculated, source: 'cheme process propagate: mixer M102 from S13 S16', fingerprint: c8baae2aed91e492}
+        composition: {basis: mole_fraction, values: {H2O: 0.50952, EG: 0.489543, AA: 0.000937087, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S13 S16', fingerprint: bcde40e48ee393e8}
   - id: S19
     title: Uncondensed vapour to the vacuum system
     from: V104.vap
@@ -680,8 +682,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006"}
         pressure: {value: 0.20, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 321.691, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: b6a0c23625fd0ca9}
-        composition: {basis: mole_fraction, values: {H2O: 0.989816, EG: 0.00759803, AA: 0.00258639, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: b6a0c23625fd0ca9}
+        flow: {value: 321.009, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: 644943ee5b287a17}
+        composition: {basis: mole_fraction, values: {H2O: 0.990599, EG: 0.00679829, AA: 0.00260267, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V104 from S18', fingerprint: 644943ee5b287a17}
   - id: S20
     title: Vacuum system condensate to wastewater treatment
     from: V105.cond
@@ -692,8 +694,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 319.701, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 346f0af2ea49bd2c}
-        composition: {basis: mole_fraction, values: {H2O: 0.992382, EG: 0.00761773, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 346f0af2ea49bd2c}
+        flow: {value: 319.007, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 732259348608c9f2}
+        composition: {basis: mole_fraction, values: {H2O: 0.993184, EG: 0.00681603, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 732259348608c9f2}
   - id: S21
     title: Vacuum system vent to atmosphere
     from: V105.vent
@@ -704,8 +706,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 1.99016, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 346f0af2ea49bd2c}
-        composition: {basis: mole_fraction, values: {H2O: 0.0, EG: 0.0, AA: 1.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 346f0af2ea49bd2c}
+        flow: {value: 2.00223, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 732259348608c9f2}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, EG: 0.0, AA: 1.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V105 from S19', fingerprint: 732259348608c9f2}
   # ---------------------------------------------------------------- pelletising and SSP
   - id: S22
     title: Cutter water make-up
@@ -718,7 +720,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
-        flow: {value: 2487.09, provenance: calculated, source: 'cheme process propagate: spec rate (0.0595 x S1)', fingerprint: 48eca9d29014c963}
+        flow: {value: 2488.41, provenance: calculated, source: 'cheme process propagate: spec rate (0.0595 x S1)', fingerprint: 0efed04efac33ae0}
   - id: S23
     title: Cutter water blowdown to wastewater treatment
     from: P101.ww
@@ -729,8 +731,8 @@ streams:
         temperature: {value: 323.15, provenance: assumed, source: "D-006"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 2487.09, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: ed23e2f549b0c86e}
-        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.0, H2O: 1.0, AA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: ed23e2f549b0c86e}
+        flow: {value: 2488.41, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: 62cb1dfae81c023b}
+        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.0, H2O: 1.0, AA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: 62cb1dfae81c023b}
   - id: S24
     title: Amorphous chips to the crystallisers
     from: P101.chips
@@ -741,8 +743,8 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "D-006: cut under water and dried, ASSUMED"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-006: amorphous chips"}
-        flow: {value: 50060.5, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: ed23e2f549b0c86e}
-        composition: {basis: mole_fraction, values: {PTA: 0.00231329, IPA: 6.18339e-05, EG: 0.000434328, H2O: 0.0, AA: 0.000172999, PETU: 0.938426, PEIU: 0.0257026, DEGU: 0.023133, EGE: 0.0097563}, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: ed23e2f549b0c86e}
+        flow: {value: 50048.1, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: 62cb1dfae81c023b}
+        composition: {basis: mole_fraction, values: {PTA: 0.00231887, IPA: 6.19834e-05, EG: 0.000363079, H2O: 0.0, AA: 0.000174634, PETU: 0.940687, PEIU: 0.0257643, DEGU: 0.0231887, EGE: 0.00744179}, provenance: calculated, source: 'cheme process propagate: separator P101 from S35 S22', fingerprint: 62cb1dfae81c023b}
   - id: S25
     title: Crystalliser volatiles into the nitrogen loop
     from: CR201.vol
@@ -753,8 +755,8 @@ streams:
         temperature: {value: 458.15, provenance: assumed, source: "D-006: the pre-crystalliser's nitrogen, 185 degC (MIDDEN)"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 8.03168, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: d07b023bd8c352d4}
-        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.833919, H2O: 0.0, AA: 0.166081, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: d07b023bd8c352d4}
+        flow: {value: 6.8738, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: 721dc6809ffaabf8}
+        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.806133, H2O: 0.0, AA: 0.193867, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: 721dc6809ffaabf8}
   - id: S26
     title: Crystallised chips to the SSP reactor
     from: CR201.chips
@@ -765,8 +767,8 @@ streams:
         temperature: {value: 483.15, provenance: given, source: "D-006: 210 degC, MIDDEN's SSP 205-215 degC"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-006: semi-crystalline chips (about 40 % crystallinity, POL BREF 10.2.3.1)"}
-        flow: {value: 50052.5, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: d07b023bd8c352d4}
-        composition: {basis: mole_fraction, values: {PTA: 0.00231449, IPA: 6.18661e-05, EG: 0.0, H2O: 0.0, AA: 8.65445e-05, PETU: 0.938915, PEIU: 0.025716, DEGU: 0.023145, EGE: 0.00976138}, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: d07b023bd8c352d4}
+        flow: {value: 50041.2, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: 721dc6809ffaabf8}
+        composition: {basis: mole_fraction, values: {PTA: 0.00231991, IPA: 6.20113e-05, EG: 0.0, H2O: 0.0, AA: 8.73563e-05, PETU: 0.941111, PEIU: 0.0257759, DEGU: 0.0231991, EGE: 0.00744514}, provenance: calculated, source: 'cheme process propagate: separator CR201 from S24', fingerprint: 721dc6809ffaabf8}
   - id: S27
     title: SSP reactor outlet
     from: R201.out
@@ -777,8 +779,8 @@ streams:
         temperature: {value: 483.15, provenance: given, source: "D-006: 210 degC (MIDDEN: 205-215 degC, about 15 h)"}
         pressure: {value: 110, provenance: assumed, source: "D-006: atmospheric to slight overpressure (POL BREF Table 10.2)"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-006"}
-        flow: {value: 50052.5, provenance: calculated, source: 'cheme process propagate: reactor R201 from S26', fingerprint: c93fb789d409f31e}
-        composition: {basis: mole_fraction, values: {PTA: 0.00161899, IPA: 4.32754e-05, EG: 0.00276635, H2O: 0.0014248, AA: 8.64828e-05, PETU: 0.93894, PEIU: 0.0257162, DEGU: 0.0231285, EGE: 0.00627567}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S26', fingerprint: 4a828a31e83e0561}
+        flow: {value: 50041.2, provenance: calculated, source: 'cheme process propagate: reactor R201 from S26', fingerprint: 1273f8304bae85ec}
+        composition: {basis: mole_fraction, values: {PTA: 0.00162278, IPA: 4.33769e-05, EG: 0.00207452, H2O: 0.00142813, AA: 8.72939e-05, PETU: 0.941134, PEIU: 0.0257761, DEGU: 0.0231825, EGE: 0.00465124}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S26', fingerprint: 6d5bf1030ceab3d2}
   - id: S28
     title: SSP volatiles into the nitrogen loop
     from: V201.vol
@@ -789,8 +791,8 @@ streams:
         temperature: {value: 483.15, provenance: assumed, source: "D-006"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 52.4755, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: b763980c5859f37a}
-        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.647356, H2O: 0.333418, AA: 0.019226, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: b763980c5859f37a}
+        flow: {value: 41.2144, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: c42f6db18450f939}
+        composition: {basis: mole_fraction, values: {PTA: 0.0, IPA: 0.0, EG: 0.578573, H2O: 0.398298, AA: 0.0231285, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: c42f6db18450f939}
   - id: S29
     title: SSP chips to the cooler
     from: V201.chips
@@ -801,8 +803,8 @@ streams:
         temperature: {value: 483.15, provenance: assumed, source: "D-006"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-006"}
-        flow: {value: 50000.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: b763980c5859f37a}
-        composition: {basis: mole_fraction, values: {PTA: 0.00162594, IPA: 4.34611e-05, EG: 0.0, H2O: 0.0, AA: 4.3427e-06, PETU: 0.942969, PEIU: 0.0258266, DEGU: 0.0232278, EGE: 0.0063026}, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: b763980c5859f37a}
+        flow: {value: 50000.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: c42f6db18450f939}
+        composition: {basis: mole_fraction, values: {PTA: 0.00162862, IPA: 4.3533e-05, EG: 0.0, H2O: 0.0, AA: 4.3804e-06, PETU: 0.944521, PEIU: 0.0258689, DEGU: 0.0232659, EGE: 0.00466798}, provenance: calculated, source: 'cheme process propagate: separator V201 from S27', fingerprint: c42f6db18450f939}
   - id: S30
     title: Bottle-grade PET chips to the silos
     from: E201.out
@@ -813,8 +815,8 @@ streams:
         temperature: {value: 323.15, provenance: assumed, source: "D-006: cooled, ASSUMED"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-006: chips (IV about 0.80 dl/g, D-005)"}
-        flow: {value: 50000.0, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S29', fingerprint: 2803cbde4ed3a8c1}
-        composition: {basis: mole_fraction, values: {PTA: 0.00162594, IPA: 4.34611e-05, EG: 0.0, H2O: 0.0, AA: 4.3427e-06, PETU: 0.942969, PEIU: 0.0258266, DEGU: 0.0232278, EGE: 0.0063026}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S29', fingerprint: 2803cbde4ed3a8c1}
+        flow: {value: 50000.0, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S29', fingerprint: fae8e71cc7701f65}
+        composition: {basis: mole_fraction, values: {PTA: 0.00162862, IPA: 4.3533e-05, EG: 0.0, H2O: 0.0, AA: 4.3804e-06, PETU: 0.944521, PEIU: 0.0258689, DEGU: 0.0232659, EGE: 0.00466798}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S29', fingerprint: fae8e71cc7701f65}
   - id: S31
     title: Nitrogen make-up of the SSP loop
     from: N2.out
@@ -826,7 +828,7 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-006: site nitrogen"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006"}
-        flow: {value: 99.4835, provenance: calculated, source: 'cheme process propagate: spec rate (0.00238 x S1)', fingerprint: 48eca9d29014c963}
+        flow: {value: 99.5364, provenance: calculated, source: 'cheme process propagate: spec rate (0.00238 x S1)', fingerprint: 0efed04efac33ae0}
   - id: S32
     title: Air to the gas cleaning
     from: AIR.out
@@ -838,7 +840,7 @@ streams:
         pressure: {value: 150, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, argon counted as nitrogen"}
-        flow: {value: 313.465, provenance: calculated, source: 'cheme process propagate: spec oxygen (S34 O2 mole fraction 0.005)', fingerprint: 48eca9d29014c963}
+        flow: {value: 242.802, provenance: calculated, source: 'cheme process propagate: spec oxygen (S34 O2 mole fraction 0.005)', fingerprint: 0efed04efac33ae0}
   - id: S33
     title: Loop gas to the catalytic oxidiser
     from: M201.out
@@ -846,11 +848,11 @@ streams:
     template: gas
     state:
       design:
-        temperature: {value: 336.37, provenance: assumed, source: "scripts/balance.py: S25, S28, S31 and S32 mixed adiabatically as ideal gases (D-006); the plant preheats the gas against the oxidiser's outlet, inside the loop"}
+        temperature: {value: 334.95, provenance: assumed, source: "scripts/balance.py: S25, S28, S31 and S32 mixed adiabatically as ideal gases (D-006); the plant preheats the gas against the oxidiser's outlet, inside the loop"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 473.456, provenance: calculated, source: 'cheme process propagate: mixer M201 from S25 S28 S31 S32', fingerprint: 06176244105b24ee}
-        composition: {basis: mole_fraction, values: {H2O: 0.0237424, EG: 0.0533338, AA: 0.0028102, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0, N2: 0.774487, O2: 0.145626}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S25 S28 S31 S32', fingerprint: 86d09d5881d1f6ca}
+        flow: {value: 390.427, provenance: calculated, source: 'cheme process propagate: mixer M201 from S25 S28 S31 S32', fingerprint: a2e28f03ea727bcd}
+        composition: {basis: mole_fraction, values: {H2O: 0.0285847, EG: 0.0487877, AA: 0.00340709, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0, N2: 0.783489, O2: 0.135732}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S25 S28 S31 S32', fingerprint: 6a51212c09c89ce9}
   - id: S34
     title: SSP loop purge to atmosphere (after the oxidiser and the dryer)
     from: R202.out
@@ -861,27 +863,27 @@ streams:
         temperature: {value: 483.15, provenance: assumed, source: "D-006: the loop's temperature; the oxidation heat goes to the loop cooler (Q14)"}
         pressure: {value: 110, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 473.456, provenance: calculated, source: 'cheme process propagate: reactor R202 from S33', fingerprint: 8dd211fa1f12fe13}
-        composition: {basis: mole_fraction, values: {N2: 0.71624, O2: 0.00499976, CO2: 0.103739, H2O: 0.174969, EG: 4.93227e-05, AA: 2.59885e-06, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S33', fingerprint: 81c5fdbdcc14091e}
+        flow: {value: 390.427, provenance: calculated, source: 'cheme process propagate: reactor R202 from S33', fingerprint: 7aba53474a0e67ba}
+        composition: {basis: mole_fraction, values: {N2: 0.728955, O2: 0.00500136, CO2: 0.0970266, H2O: 0.168968, EG: 4.53919e-05, AA: 3.16994e-06, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S33', fingerprint: d3c0b18366120967}
   # ---------------------------------------------------------------- energy streams
   # Q1, Q4, Q6 and Q14 are core's conversion-step duties; the rest from scripts/balance.py (D-008)
-  - {id: Q1, title: "Esterifiers: paste heated to 538 K and the reaction (HTM)", kind: energy, from: HTM.r101, to: R101.htm, state: {design: {duty: {value: 9128.85, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S5 S6', fingerprint: 125b4766bbcd9721}}}}
-  - {id: Q2, title: "Esterifiers: the vapour to the process column evaporated (HTM)", kind: energy, from: HTM.v101, to: V101.htm, state: {design: {duty: {value: 4196.7, provenance: assumed, source: "scripts/balance.py: S7's water, glycol and acetaldehyde evaporated at 538 K (thermo 0.6.1 heats of vaporization), on top of core's liquid-basis duty Q1 (L-4)"}}}}
-  - {id: Q3, title: "Process column condenser (cooling water)", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 6710.3, provenance: assumed, source: "scripts/balance.py: the column's energy balance, S7 as vapour in, S9 at 313 K and S10 at its bubble point out (no reboiler: the esterifiers boil the column up)"}}}}
-  - {id: Q4, title: "Prepolymerisers: oligomer heated to 548 K and the reaction (HTM)", kind: energy, from: HTM.r102, to: R102.htm, state: {design: {duty: {value: 329.314, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S8 S12', fingerprint: 268ddd26ca47ed12}}}}
-  - {id: Q5, title: "Prepolymerisers: the vapour evaporated (HTM)", kind: energy, from: HTM.v102, to: V102.htm, state: {design: {duty: {value: 463.1, provenance: assumed, source: "scripts/balance.py: S13 evaporated at 548 K"}}}}
-  - {id: Q6, title: "Finisher: prepolymer heated to 557 K and the reaction (HTM)", kind: energy, from: HTM.r103, to: R103.htm, state: {design: {duty: {value: 258.343, provenance: calculated, source: 'cheme process propagate: conversion duty R103 from S14 S15', fingerprint: af8495a99608a484}}}}
-  - {id: Q7, title: "Finisher: the vapour evaporated (HTM)", kind: energy, from: HTM.v103, to: V103.htm, state: {design: {duty: {value: 88.4, provenance: assumed, source: "scripts/balance.py: S16 evaporated at 557 K"}}}}
-  - {id: Q8, title: "Glycol vapour ejectors: motive glycol evaporated (HTM)", kind: energy, from: HTM.v105, to: V105.htm, state: {design: {duty: {value: 378.3, provenance: assumed, source: "scripts/balance.py: 3 kg of motive glycol per kg of S19 (ASSUMED) raised from 313 K to vapour at 498 K"}}}}
-  - {id: Q9, title: "Spray condensers (cooling water)", kind: energy, from: V104.cw, to: CW.v104, state: {design: {duty: {value: 798.2, provenance: assumed, source: "scripts/balance.py: S13 and S16 to the condensate S11 and the vapour S19 at 313 K"}}}}
-  - {id: Q10, title: "Vacuum system after-condensers with the motive glycol (cooling water)", kind: energy, from: V105.cw, to: CW.v105, state: {design: {duty: {value: 588.8, provenance: assumed, source: "scripts/balance.py: the motive glycol condensed back to 313 K (Q8) and S19's water and glycol condensed (S20)"}}}}
-  - {id: Q11, title: "Pelletiser: melt cooled to chips in the cutter water (cooling water)", kind: energy, from: P101.cw, to: CW.p101, state: {design: {duty: {value: 5223.1, provenance: assumed, source: "scripts/balance.py: S35 cooled from 557 to 333 K at a mean 1.7 kJ/(kg K) (ASSUMED), less the cutter water make-up warmed to 323 K"}}}}
-  - {id: Q12, title: "Crystallisers: chips heated to 483 K by hot nitrogen (MP steam)", kind: energy, from: MPS.cr201, to: CR201.mps, state: {design: {duty: {value: 2713.8, provenance: assumed, source: "scripts/balance.py: S24 heated from 333 to 483 K at 1.3 kJ/(kg K) (ASSUMED) and its volatiles S25 evaporated; the heat of crystallisation and the loop's heat losses not counted (L-3)"}}}}
+  - {id: Q1, title: "Esterifiers: paste heated to 538 K and the reaction (HTM)", kind: energy, from: HTM.r101, to: R101.htm, state: {design: {duty: {value: 9133.37, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S5 S6', fingerprint: 57f3dcd947cb9261}}}}
+  - {id: Q2, title: "Esterifiers: the vapour to the process column evaporated, with the column's reflux (HTM)", kind: energy, from: HTM.v101, to: V101.htm, state: {design: {duty: {value: 7226.3, provenance: assumed, source: "scripts/balance.py: S7's water, glycol and acetaldehyde evaporated at 538 K (thermo 0.6.1 heats of vaporization), on top of core's liquid-basis duty Q1 (L-4), plus the process column's reflux boiled up again (reflux ratio 0.5, ASSUMED)"}}}}
+  - {id: Q3, title: "Process column condenser with the reflux (cooling water)", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 9762.9, provenance: assumed, source: "scripts/balance.py: the column's energy balance, S7 as vapour in, S9 at 313 K and S10 at its bubble point out, plus the reflux condensed (reflux ratio 0.5 on the column water, ASSUMED; no reboiler: the esterifiers boil the column up)"}}}}
+  - {id: Q4, title: "Prepolymerisers: oligomer heated to 548 K and the reaction (HTM)", kind: energy, from: HTM.r102, to: R102.htm, state: {design: {duty: {value: 327.681, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S8 S12', fingerprint: be5ffb602053896b}}}}
+  - {id: Q5, title: "Prepolymerisers: the vapour evaporated (HTM)", kind: energy, from: HTM.v102, to: V102.htm, state: {design: {duty: {value: 437.8, provenance: assumed, source: "scripts/balance.py: S13 evaporated at 548 K"}}}}
+  - {id: Q6, title: "Finisher: prepolymer heated to 557 K and the reaction (HTM)", kind: energy, from: HTM.r103, to: R103.htm, state: {design: {duty: {value: 257.745, provenance: calculated, source: 'cheme process propagate: conversion duty R103 from S14 S15', fingerprint: c4c280260a141449}}}}
+  - {id: Q7, title: "Finisher: the vapour evaporated (HTM)", kind: energy, from: HTM.v103, to: V103.htm, state: {design: {duty: {value: 76.2, provenance: assumed, source: "scripts/balance.py: S16 evaporated at 557 K"}}}}
+  - {id: Q8, title: "Glycol vapour ejectors: motive glycol evaporated (HTM)", kind: energy, from: HTM.v105, to: V105.htm, state: {design: {duty: {value: 377.5, provenance: assumed, source: "scripts/balance.py: 3 kg of motive glycol per kg of S19 (ASSUMED) raised from 313 K to vapour at 498 K"}}}}
+  - {id: Q9, title: "Spray condensers (cooling water)", kind: energy, from: V104.cw, to: CW.v104, state: {design: {duty: {value: 725.9, provenance: assumed, source: "scripts/balance.py: S13 and S16 to the condensate S11 and the vapour S19 at 313 K"}}}}
+  - {id: Q10, title: "Vacuum system after-condensers with the motive glycol (cooling water)", kind: energy, from: V105.cw, to: CW.v105, state: {design: {duty: {value: 587.9, provenance: assumed, source: "scripts/balance.py: the motive glycol condensed back to 313 K (Q8) and S19's water and glycol condensed (S20)"}}}}
+  - {id: Q11, title: "Pelletiser: melt cooled to chips in the cutter water (cooling water)", kind: energy, from: P101.cw, to: CW.p101, state: {design: {duty: {value: 5221.7, provenance: assumed, source: "scripts/balance.py: S35 cooled from 557 to 333 K at a mean 1.7 kJ/(kg K) (ASSUMED), less the cutter water make-up warmed to 323 K"}}}}
+  - {id: Q12, title: "Crystallisers: chips heated to 483 K by hot nitrogen (MP steam)", kind: energy, from: MPS.cr201, to: CR201.mps, state: {design: {duty: {value: 2712.8, provenance: assumed, source: "scripts/balance.py: S24 heated from 333 to 483 K at 1.3 kJ/(kg K) (ASSUMED) and its volatiles S25 evaporated; the heat of crystallisation and the loop's heat losses not counted (L-3)"}}}}
   - {id: Q13, title: "Chip cooler (cooling water)", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 2888.9, provenance: assumed, source: "scripts/balance.py: S29 cooled from 483 to 323 K at 1.3 kJ/(kg K)"}}}}
-  - {id: Q14, title: "Gas cleaning: oxidation heat and the make-up gases warmed, to the loop cooler (cooling water)", kind: energy, from: R202.cw, to: CW.r202, state: {design: {duty: {value: 252.022, provenance: calculated, source: 'cheme process propagate: conversion duty R202 from S33 S34', fingerprint: 8995d88912fc3b55}}}}
-  - {id: P1, title: "Paste mixer, esterifier agitators, paste pump and the HTM circulation pumps", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 775.1, provenance: assumed, source: "scripts/balance.py: agitators 450 kW (ASSUMED), the paste pump and the HTM pumps (20 K across the users, 500 kPa, efficiency 0.6)"}}}}
-  - {id: P2, title: "Melt pumps, prepolymeriser and finisher drives", kind: energy, from: POWER.p102, to: P102.pw, state: {design: {duty: {value: 802.3, provenance: assumed, source: "scripts/balance.py: drives 500 kW (ASSUMED) and the melt pumps over 15 MPa (ASSUMED)"}}}}
+  - {id: Q14, title: "Gas cleaning: oxidation heat and the make-up gases warmed, to the loop cooler (cooling water)", kind: energy, from: R202.cw, to: CW.r202, state: {design: {duty: {value: 193.394, provenance: calculated, source: 'cheme process propagate: conversion duty R202 from S33 S34', fingerprint: b909b9af6f417445}}}}
+  - {id: P1, title: "Paste mixer, esterifier agitators, paste pump and the HTM circulation pumps", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 838.9, provenance: assumed, source: "scripts/balance.py: agitators 450 kW (ASSUMED), the paste pump and the HTM pumps (20 K across the users, 500 kPa, efficiency 0.6)"}}}}
+  - {id: P2, title: "Melt pumps, prepolymeriser and finisher drives", kind: energy, from: POWER.p102, to: P102.pw, state: {design: {duty: {value: 802.2, provenance: assumed, source: "scripts/balance.py: drives 500 kW (ASSUMED) and the melt pumps over 15 MPa (ASSUMED)"}}}}
   - {id: P3, title: "Liquid-ring vacuum pumps and spray glycol pumps", kind: energy, from: POWER.v105, to: V105.pw, state: {design: {duty: {value: 250.0, provenance: assumed, source: "scripts/balance.py: an allowance, ASSUMED"}}}}
   - {id: P4, title: "Pelletiser, cutter water pumps and chip dryer", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 350.0, provenance: assumed, source: "scripts/balance.py: an allowance, ASSUMED"}}}}
-  - {id: P5, title: "Crystalliser and SSP nitrogen blowers, chip conveying", kind: energy, from: POWER.cr201, to: CR201.pw, state: {design: {duty: {value: 1353.8, provenance: assumed, source: "scripts/balance.py: the crystallisers' nitrogen for Q12 at 80 K across the chips and 10 kPa, 0.8 kg nitrogen per kg chips through the SSP reactor at 30 kPa (blower efficiency 0.7), conveying 5 kWh/t (all ASSUMED)"}}}}
+  - {id: P5, title: "Crystalliser and SSP nitrogen blowers, chip conveying", kind: energy, from: POWER.cr201, to: CR201.pw, state: {design: {duty: {value: 1353.5, provenance: assumed, source: "scripts/balance.py: the crystallisers' nitrogen for Q12 at 80 K across the chips and 10 kPa, 0.8 kg nitrogen per kg chips through the SSP reactor at 30 kPa (blower efficiency 0.7), conveying 5 kWh/t (all ASSUMED)"}}}}
 layout: {bfd: {}, pfd: {}}

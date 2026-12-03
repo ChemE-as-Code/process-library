@@ -16,13 +16,14 @@ PBL/TNO MIDDEN report on the Dutch bottle-grade PET industry describe. PTA with 
 isophthalic acid is pasted with glycol (1.15 mol per mol of diacids) and esterified in two
 esterifiers to 538 K at about 1 atm; a process column takes the reaction water overhead and
 returns the glycol. Two prepolymerisers (548 K, 2.0 kPa(a)) and a disc-ring finisher (557 K,
-0.20 kPa(a)) with an antimony catalyst raise the chains from about 8 to about 100 units (IV about
+0.20 kPa(a)) with an antimony catalyst raise the chains from about 8 to about 101 units (IV about
 0.60 dl/g); spray condensers behind glycol vapour ejectors recover the glycol for the paste. The
 melt is cut under water, the chips crystallised in hot nitrogen and solid-state polycondensed at
-483 K to about 155 units (IV about 0.80 dl/g), the nitrogen loop cleaned by catalytic oxidation.
+483 K to about 157 units (IV about 0.80 dl/g), the nitrogen loop cleaned by catalytic oxidation.
 
-The polymer is carried per structural unit with one chain-end glycol per chain, so the
-degree of polymerisation is a ratio of two component flows (DESIGN.md D-005). `cheme process
+The polymer is carried per structural unit with one chain-end glycol per hydroxyl-ended chain and
+the unesterified acid as acid-ended chains, so the degree of polymerisation counts every chain
+end, Mn = 2 / ([OH] + [COOH]) (DESIGN.md D-005). `cheme process
 propagate` solves the whole material balance: three design specifications (`specs:`, core ADR
 0070) set the PTA for 400 kt/a, the fresh glycol for the paste ratio and the gas cleaning's air,
 with one tear stream (ADR 0060), five conversion steps and nine component separators
@@ -30,21 +31,23 @@ with one tear stream (ADR 0060), five conversion steps and nine component separa
 limits hit.
 
 Headline numbers and their caveats:
-- 400 kt/a of chips (50 t/h, ASSUMED): IV about 0.80 dl/g, about 1.3 wt% diethylene glycol,
-  about 1 ppm acetaldehyde, about 17 mmol/kg carboxyl ends.
-- Per kg of PET: 0.836 kg PTA, 22.3 g isophthalic acid (858 g of diacids, inside the POL BREF's
+- 400 kt/a of chips (50 t/h, ASSUMED): IV about 0.80 dl/g (157 units, Mn about 30 400 g/mol from
+  48 mmol/kg hydroxyl and 17 mmol/kg carboxyl ends), about 1.3 wt% diethylene glycol, about
+  1 ppm acetaldehyde.
+- Per kg of PET: 0.836 kg PTA, 22.4 g isophthalic acid (859 g of diacids, inside the POL BREF's
   825 to 870 g and next to NAPCOR's 860 g), 0.332 kg glycol (BREF 320 to 355 g), 50 g
-  demineralised water, 2.0 g nitrogen; 0.297 kWh of HTM heat, 0.054 kWh of MP steam, 0.071 kWh
-  electricity, 0.329 kWh to cooling water.
-- The degrees of polymerisation (7.7, 30, 100 and 155 units after the esterifiers,
-  prepolymerisers, finisher and SSP) are ASSUMED from the sources' intrinsic viscosities; the
-  conversions that reach them are calculated by hand, because core has no polymer component
-  (L-1, core#410).
-- The heat is about half and the electricity a third of the MIDDEN report's estimate for one
-  site (2.21 GJ fuel, 0.43 GJ steam, 0.72 GJ electricity per t): the flowsheet counts only the
-  process duties, absorbed, without the HTM system's losses, the heater's efficiency (in the
-  background heat) or the utilities' own power (D-008).
-- 1.5 g of fossil CO2 per kg from the gas cleaning, 0.040 g acetaldehyde to air; 0.239 kg of
+  demineralised water, 2.0 g nitrogen; 0.357 kWh of HTM heat, 0.054 kWh of MP steam, 0.072 kWh
+  electricity, 0.388 kWh to cooling water.
+- The degrees of polymerisation (7.7, 30, 101 and 157 units after the esterifiers,
+  prepolymerisers, finisher and SSP, every chain end counted) are ASSUMED from the sources'
+  intrinsic viscosities; the conversions that reach them are calculated by hand, because core has
+  no polymer component (L-1, core#410).
+- The process heat (1.48 GJ/t of HTM heat and steam) is about 56 % and the electricity about a
+  third of the MIDDEN report's estimate for one site (2.21 GJ fuel, 0.43 GJ steam, 0.72 GJ
+  electricity per t): the flowsheet counts only the process duties, absorbed, without the HTM
+  system's heat losses or the site utilities' own power; the heater's efficiency is in the linked
+  background heat. The LCI dataset states what is left out (`system_boundary.excluded`, D-008).
+- 1.2 g of fossil CO2 per kg from the gas cleaning, 0.040 g acetaldehyde to air; 0.239 kg of
   wastewater per kg (process column water, vacuum condensate, cutter blowdown).
 - Every separation is a component split with ASSUMED shares; core has no continuous column model,
   no property package for the melt, no solid phase, and counts a reactor's vapour as liquid

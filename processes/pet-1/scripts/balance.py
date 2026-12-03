@@ -56,6 +56,9 @@ CP_PELLET = 1.7  # kJ/(kg K), mean from the 557 K melt to the 333 K chips (betwe
 #                  ASSUMED 2.0 and the solid's), ASSUMED
 CP_WATER = 4.18  # kJ/(kg K), cutter water
 CUTTER_OUT_K = 323.15  # the cutter water's blowdown temperature (S23)
+TOP_K = 373.15  # the process column's top, water at about 1 atm, ASSUMED
+C101_REFLUX = 0.5  # process column reflux ratio (mol reflux per mol of column water), ASSUMED:
+#                    the esterifiers boil it up again (Q2) and the condenser takes it (Q3)
 MOTIVE_RATIO = 3.0  # kg motive glycol vapour per kg of suction vapour (S19), ASSUMED
 MOTIVE_K = 498.15  # the ejectors' motive glycol vapour, about 200 kPa(a), ASSUMED
 COLD_K = 313.15  # spray glycol, condensate and after-condensers
@@ -162,7 +165,11 @@ def solve_t(f, lo: float, hi: float) -> float:
 
 
 def dp(n: dict[str, float]) -> float:
-    return sum(n.get(u, 0.0) for u in UNITS) / n["EGE"]
+    """Number-average degree of polymerisation counting every chain end: the chains are the
+    hydroxyl-ended ones (EGE, one glycol per chain) and the acid-ended ones (a free PTA or IPA,
+    two carboxyl ends), the free acids counted as units; Mn = 2 / ([OH] + [COOH])."""
+    acid = n.get("PTA", 0.0) + n.get("IPA", 0.0)
+    return (sum(n.get(u, 0.0) for u in UNITS) + acid) / (n["EGE"] + acid)
 
 
 def main() -> None:
@@ -190,7 +197,12 @@ def main() -> None:
     def latent(s: str) -> float:
         return sum(v * hvap(c, temp[s]) for c, v in n[s].items() if c in CONDENSABLE) / 3600.0
 
-    out["Q2"] = {"duty": round(latent("S7"), 1)}
+    # --- C101's reflux: C101_REFLUX mol per mol of column water, condensed at the top (373 K) and
+    # boiled up again in the esterifiers at their temperature; the same heat goes into Q2 and Q3
+    reflux = sum(C101_REFLUX * v * (comps[c]["liquid_heat_capacity"] * (temp["S7"] - TOP_K) + hvap(c, temp["S7"]))
+                 for c, v in n["S9"].items() if c in CONDENSABLE) / 3600.0
+
+    out["Q2"] = {"duty": round(latent("S7") + reflux, 1)}
     out["Q5"] = {"duty": round(latent("S13"), 1)}
     out["Q7"] = {"duty": round(latent("S16"), 1)}
 
@@ -199,7 +211,8 @@ def main() -> None:
     x10 = {c: v / sum(n["S10"].values()) for c, v in n["S10"].items()}
     t10 = solve_t(lambda t: sum(x * psat(c, t) for c, x in x10.items()) - p10, 300.0, 500.0)
     out["S10"] = {"temperature": round(t10, 2)}
-    q3 = h(n["S7"], temp["S7"], comps, vapour=True) - h(n["S9"], temp["S9"], comps) - h(n["S10"], t10, comps)
+    q3 = (h(n["S7"], temp["S7"], comps, vapour=True) - h(n["S9"], temp["S9"], comps) - h(n["S10"], t10, comps)
+          + reflux)
     out["Q3"] = {"duty": round(q3, 1)}
 
     # --- V104 spray condensers: the two vacuum vapours, each at its own temperature, to the
@@ -263,13 +276,16 @@ def main() -> None:
     for k, v in out.items():
         print(k, v)
     product = mass["S30"] / 1000.0
-    print("degree of polymerisation (units / chain-end glycol): oligomer S8 %.1f, prepolymer S14 %.1f, "
-          "melt S17 %.1f, chips S30 %.1f" % (dp(n["S8"]), dp(n["S14"]), dp(n["S17"]), dp(n["S30"])))
+    print("degree of polymerisation ((units + acid) / (chain-end glycol + acid)): oligomer S8 %.1f, "
+          "prepolymer S14 %.1f, melt S17 %.1f, chips S30 %.1f" % (dp(n["S8"]), dp(n["S14"]), dp(n["S17"]), dp(n["S30"])))
     w30 = {c: v * comps[c]["molar_mass"] / mass["S30"] for c, v in n["S30"].items()}
     acid_ends = 2 * (n["S30"].get("PTA", 0) + n["S30"].get("IPA", 0)) / mass["S30"] * 1e6  # mmol/kg
-    print("chips: DEG %.2f wt%% (as diethylene glycol), carboxyl ends %.0f mmol/kg, acetaldehyde %.1f ppm, "
-          "free glycol %.0f ppm" % (100 * n["S30"]["DEGU"] * 106.12 / mass["S30"], acid_ends,
-                                     1e6 * w30.get("AA", 0), 1e6 * w30.get("EG", 0)))
+    oh_ends = 2 * n["S30"]["EGE"] / mass["S30"] * 1e6  # mmol/kg
+    print("chips: DEG %.2f wt%% (as diethylene glycol), hydroxyl ends %.0f and carboxyl ends %.0f mmol/kg "
+          "(Mn %.0f g/mol), acetaldehyde %.1f ppm, free glycol %.0f ppm"
+          % (100 * n["S30"]["DEGU"] * 106.12 / mass["S30"], oh_ends, acid_ends, 2e6 / (oh_ends + acid_ends),
+             1e6 * w30.get("AA", 0), 1e6 * w30.get("EG", 0)))
+    print("process column reflux (ratio %.2f): %.1f kW in Q2 and Q3" % (C101_REFLUX, reflux))
     print("paste %.2f K, column bottoms %.2f K, gas to the oxidiser %.2f K" % (t5, t10, t33))
     print("per t of PET: HTM %.0f MJ (core Q1 %.0f, Q4 %.0f, Q6 %.0f; evaporation Q2 %.0f, Q5 %.0f, Q7 %.0f; "
           "motive Q8 %.0f), MP steam %.0f MJ, cooling water %.0f MJ, electricity %.1f kWh"

@@ -2,8 +2,10 @@
 # process-reactions`). Model basis: conversion specifications, not kinetics (L-1).
 #
 # The polymer is written per structural unit (materials.yaml): a chain of n units carries one
-# glycol at its hydroxyl ends (EGE), so the number-average degree of polymerisation is the units
-# over EGE. Esterification makes units and water; polycondensation (transesterification of two
+# glycol at its hydroxyl ends (EGE) or, where an end is still an acid, counts as a free acid
+# molecule (two carboxyl ends), so the chains are EGE + PTA + IPA and the number-average degree of
+# polymerisation is (units + PTA + IPA) / (EGE + PTA + IPA), i.e. Mn = 2 / ([OH] + [COOH]).
+# Esterification makes units and water; polycondensation (transesterification of two
 # hydroxyethyl ends) releases a glycol from the ends and so raises the degree of polymerisation;
 # esterification of a remaining acid end with a hydroxyethyl end (ESE) joins chains and releases
 # water. Side reactions: diethylene glycol from two glycols built into the chain (DEG1) and
@@ -53,7 +55,7 @@ reactions:
     equation: C2H6O2 -> C2H6O2 (chain end)
     stoichiometry: {EG: -1, EGE: 1}
     phase: liquid
-    conversion: {key: EG, value: 0.110, provenance: assumed, source: "D-005: R101; the glycol left bound at the oligomer's hydroxyl ends, a number-average degree of polymerisation of about 7.7 (ASSUMED; US 4 609 721 A: oligomers up to about 6 units after the first esterifier)"}
+    conversion: {key: EG, value: 0.08685, provenance: assumed, source: "D-005: R101; the glycol left bound at the oligomer's hydroxyl ends, set for a number-average degree of polymerisation of 7.7 counting the acid-ended chains (ASSUMED; US 4 609 721 A: oligomers up to about 6 units after the first esterifier)"}
     heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "a pseudo-reaction of the bookkeeping: the glycol bound by an ester bond counted in ES1 (header)"}
   - id: ESE
     title: Esterification of a remaining acid end with a hydroxyethyl end
@@ -74,8 +76,8 @@ reactions:
     equation: C2H6O2 (chain end) -> C2H6O2
     stoichiometry: {EGE: -1, EG: 1}
     phase: liquid
-    catalyst: "antimony (antimony triacetate or trioxide dissolved in glycol), about 250 ppm Sb in the resin, ASSUMED (D-004)"
-    conversion: {key: EGE, value: 0.5475, provenance: assumed, source: "D-005: R102, from a degree of polymerisation of about 7.7 to 30"}
+    catalyst: "antimony (antimony triacetate or trioxide dissolved in glycol), about 180 ppm Sb in the resin, ASSUMED (D-004)"
+    conversion: {key: EGE, value: 0.48468, provenance: assumed, source: "D-005: R102, from a degree of polymerisation of 7.7 to 30 (acid-ended chains counted)"}
     heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "thermoneutral transesterification, ASSUMED (header)"}
   - id: AAE
     title: Acetaldehyde from the glycol in the esterifiers
@@ -89,7 +91,7 @@ reactions:
     equation: C2H6O2 (chain end) -> C2H4O + H2O
     stoichiometry: {EGE: -1, AA: 1, H2O: 1}
     phase: liquid
-    conversion: {key: EGE, value: 0.001037, provenance: assumed, source: "D-007: R102; about 0.03 kg acetaldehyde per t of resin, ASSUMED"}
+    conversion: {key: EGE, value: 0.00132, provenance: assumed, source: "D-007: R102; about 0.03 kg acetaldehyde per t of resin, ASSUMED"}
     heat_of_reaction: {value: -18025, temperature: 298.15, provenance: calculated, source: "as AAE, on the chain-end glycol"}
   # ------------------------------------------------- SSP nitrogen loop gas cleaning (D-006)
   - id: OX1

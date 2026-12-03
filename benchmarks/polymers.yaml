@@ -18,8 +18,9 @@
 #   is not fitted to the range and falls 0.6 % below it (out_of_range_reason). The PA66 energy is
 #   the flowsheet's evaporation and heating duties with ASSUMED powers, independent of the range.
 # The PET total energy is bound to the POL BREF's continuous TPA melt phase (Table 10.4, 2087 to
-# 4500 MJ/t); the BREF gives 903 to 949 MJ/t for continuous SSP apart (Table 10.5) and 18500 MJ/t,
-# without a reason, for high-viscosity food-packaging PET. The PBL/TNO MIDDEN report's estimate for
+# 4500 MJ/t) plus its continuous SSP (Table 10.5, 903 to 949 MJ/t), added by us to 2.99-5.45 GJ/t
+# for a plant with both; the BREF's 18500 MJ/t for high-viscosity food-packaging PET has no reason
+# given and is left out. The PBL/TNO MIDDEN report's estimate for
 # one Dutch bottle-grade site, 3.36 GJ/t (0.72 electricity, 0.43 steam, 2.21 fuel), and the IEA
 # paper's 4.1 GJ/t of fuel at best practice (Saygin et al. 2009) are recorded, not bound.
 schema: cheme-as-code/benchmarks/v1
@@ -69,11 +70,11 @@ kpis:
     title: Total energy per t of PET (electricity and heat)
     unit: GJ/t
     references:
-      - id: bref-pol-pet-tpa-energy
-        range: [2.087, 4.5]
+      - id: bref-pol-pet-tpa-ssp-energy
+        range: [2.99, 5.449]
         basis: unallocated
-        note: "Table 10.4's total energy of the continuous TPA process, 2087 to 4500 MJ/t, the melt phase (Table 10.5 gives 903 to 949 MJ/t for continuous solid-state post condensation apart, and the table's footnoted 18500 MJ/t for high-viscosity PET for food packaging has no reason given). The source does not say how it adds fuel and power."
-        conditions: {technology: "continuous polycondensation based on TPA, melt phase", region: EU, year: 2004}
+        note: "The sum, ours, of two rows of the same source: Table 10.4's total energy of the continuous TPA process (the melt phase), 2087 to 4500 MJ/t, and Table 10.5's continuous solid-state post condensation, 903 to 949 MJ/t, low ends together and high ends together, for melt phase and SSP as one plant (Table 10.4's footnoted 18500 MJ/t for high-viscosity PET for food packaging has no reason given and is left out). The source does not say how it adds fuel and power."
+        conditions: {technology: "continuous polycondensation based on TPA with continuous SSP", region: EU, year: 2004}
         source: *bref-pol
   gpps-specific-styrene:
     title: Styrene per t of general-purpose polystyrene
@@ -172,12 +173,12 @@ datasets:
         expression: feed:POWER / product:PET
         per: product:PET
         reference: iea-2009-pet-electricity
-        out_of_range_reason: "70.6 kWh/t, about a third of the range: the flowsheet counts the process drives only, as ASSUMED allowances (agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, nitrogen blowers, conveying; pet-1 DESIGN.md D-008); the cooling-water pumps and fans are in the shared cooling-water service, the nitrogen's power in asu-1, and chilled water, compressed air, lighting and buildings are not counted. The IEA's values cover a whole site, and the PBL/TNO MIDDEN report estimates 200 kWh/t (0.72 GJ/t) for a Dutch bottle-grade site."
+        out_of_range_reason: "71.9 kWh/t, about a third of the range: the flowsheet counts the process drives only, as ASSUMED allowances (agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, nitrogen blowers, conveying; pet-1 DESIGN.md D-008); the cooling-water pumps and fans are in the shared cooling-water service, the nitrogen's power in asu-1, and chilled water, compressed air, lighting and buildings are not counted. The IEA's values cover a whole site, and the PBL/TNO MIDDEN report estimates 200 kWh/t (0.72 GJ/t) for a Dutch bottle-grade site."
       pet-specific-energy:
         expression: (feed:POWER + feed:HTM + feed:MPS) / product:PET
         per: product:PET
-        reference: bref-pol-pet-tpa-energy
-        out_of_range_reason: "1.52 GJ/t (0.25 electricity, 1.07 HTM heat, 0.20 MP steam), below the BREF's 2.09 to 4.5 GJ/t for the melt phase alone, while it also holds the SSP: the heat is the process duties absorbed (heating, reaction, evaporation, crystallisation) with no HTM heater efficiency (that is in the linked background heat), no heat losses of the HTM system, the vessels and the jacketed melt lines, and the drives as ASSUMED allowances (pet-1 DESIGN.md D-008). The PBL/TNO MIDDEN report's estimate for one site, 3.36 GJ/t, is twice the flowsheet's; the BREF does not say how it adds fuel and power."
+        reference: bref-pol-pet-tpa-ssp-energy
+        out_of_range_reason: "1.74 GJ/t (0.26 electricity, 1.28 HTM heat, 0.20 MP steam), about 58 % of the bottom of the BREF's melt phase plus SSP; its SSP part (0.20 GJ/t steam and about 0.1 GJ/t of blowers) is about a third of the BREF's 0.90-0.95 GJ/t. The heat is the process duties absorbed (heating, reaction, evaporation with an ASSUMED column reflux, crystallisation), the heater's efficiency being in the linked background heat; the heat losses of the HTM system, the vessels and the jacketed melt lines and the site utilities' power are not counted, and the drives are ASSUMED allowances (pet-1 DESIGN.md D-008; the dataset's system_boundary.excluded says so). The PBL/TNO MIDDEN report's estimate for one site is 3.36 GJ/t; the BREF does not say how it adds fuel and power."
   - process: polyamide-66-1
     dataset: polyamide-66-by-batch-autoclave-polycondensation-of-ah-salt-8000-t-a
     conditions: {technology: "AH salt made on site, batch autoclave: concentration to 70 wt%, polycondensation to 548 K with the steam bled at 1750 kPa(a), depressurisation, finishing, strand pelletising; no additives", basis: "concept flowsheet (core propagate with a balance script for the evaporation heats), ASSUMED conversion, cycle and powers (DESIGN.md D-003 to D-009)"}

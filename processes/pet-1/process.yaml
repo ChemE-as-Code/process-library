@@ -18,23 +18,26 @@ description: |
   1 atm (US 4 609 721 A), about 97 % of the acid ends esterified, the reaction water and some glycol
   boiled off into a process column that returns the glycol. Two prepolymerisers (548 K, 2.0 kPa(a))
   and a disc-ring finisher (557 K, 0.20 kPa(a)) with an antimony catalyst raise the chains to about
-  100 units (IV about 0.60 dl/g); the glycol released is condensed in spray condensers behind
+  101 units (IV about 0.60 dl/g); the glycol released is condensed in spray condensers behind
   glycol vapour ejectors and recycled to the paste. The melt is cut under water into amorphous
   chips, crystallised in hot nitrogen and solid-state polycondensed at 483 K under counter-current
-  nitrogen to about 155 units (IV about 0.80 dl/g, bottle grade); the nitrogen loop is cleaned by
-  catalytic oxidation and drying (POL BREF section 10.2.3).
+  nitrogen to about 157 units (Mn about 30 400 g/mol, IV about 0.80 dl/g, bottle grade); the
+  nitrogen loop is cleaned by catalytic oxidation and drying (POL BREF section 10.2.3).
 
-  The polymer is carried per structural unit with one chain-end glycol per chain, so the
-  number-average degree of polymerisation is the units over the chain-end glycol (DESIGN.md
-  D-005). The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the esterifiers,
+  The polymer is carried per structural unit with one chain-end glycol per hydroxyl-ended chain
+  and the unesterified acid as acid-ended chains, so the number-average degree of polymerisation
+  counts every chain end, Mn = 2 / ([OH] + [COOH]) (DESIGN.md D-005). The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the esterifiers,
   prepolymerisers, finisher, SSP reactor and gas cleaning are conversion steps, the separations
   component splits; three design specifications set the PTA for 400 kt/a, the fresh glycol for the
   paste ratio and the gas cleaning's air, with one tear (the recovered glycol). The reactors'
   liquid-basis duties are core's; the evaporation, condensers, pelletising, crystallisation and
-  drives come from a balance script. Per kg of PET: 0.836 kg PTA, 22.3 g isophthalic acid, 0.332 kg
-  glycol, 50 g demineralised water, 2.0 g nitrogen, 0.297 kWh of HTM heat, 0.054 kWh of MP steam,
-  0.071 kWh electricity, 0.329 kWh to cooling water; 0.239 kg of wastewater, 1.5 g fossil CO2 and
-  0.04 g acetaldehyde to air. See DESIGN.md for every assumption.
+  drives come from a balance script. Per kg of PET: 0.836 kg PTA, 22.4 g isophthalic acid, 0.332 kg
+  glycol, 50 g demineralised water, 2.0 g nitrogen, 0.357 kWh of HTM heat, 0.054 kWh of MP steam,
+  0.072 kWh electricity, 0.388 kWh to cooling water; 0.239 kg of wastewater, 1.2 g fossil CO2 and
+  0.04 g acetaldehyde to air. The heat and power are the process duties only: the HTM system's
+  heat losses and the site utilities' power are left out (lca/lca.yaml system_boundary), so the
+  heat is about 56 % and the power about a third of a published site estimate (D-008). See DESIGN.md
+  for every assumption.
 families: [polymers]
 keywords: [polyethylene terephthalate, PET, polyester, bottle grade, PTA, terephthalic acid, isophthalic acid, ethylene glycol, MEG, direct esterification, polycondensation, melt polymerisation, finisher, disc-ring reactor, antimony, solid-state polycondensation, SSP, crystallisation, degree of polymerisation, intrinsic viscosity, acetaldehyde, diethylene glycol, design specification, recycle]
 facets:
@@ -55,7 +58,8 @@ validation:
     glycol per mol of diacids in the paste, MIDDEN after Santhana Gopala Krishnan and Kulkarni;
     0.5 mol% O2 after the SSP gas cleaning, ASSUMED), the conversion steps R101 (esterification),
     R102 (prepolymerisation), R103 (finishing), R201 (SSP) and R202 (gas cleaning) with ASSUMED
-    conversions that give degrees of polymerisation of about 7.7, 30, 100 and 155 units, and
+    conversions that give degrees of polymerisation (every chain end counted) of 7.7, 30, 101 and
+    157 units, and
     nine component separators with ASSUMED splits. The reactors' duties are core's
     conversion-step duties on the liquid basis; scripts/balance.py gives the evaporation of the
     vapours they form, the process column and the vacuum system, the pelletising,
@@ -68,22 +72,22 @@ validation:
 chemistry:
   inputs:
     - {chemical: terephthalic-acid, role: feedstock, inventory_key: "feed:PTA", note: "0.836 kg/kg; linked to terephthalic-acid-1 (lca/mappings.yaml)"}
-    - {chemical: isophthalic-acid, role: feedstock, inventory_key: "feed:IPA", note: "Comonomer of bottle grade, 22.3 g/kg (2.6 wt% of the diacids, NAPCOR 2020); no library producer, a reported gap"}
+    - {chemical: isophthalic-acid, role: feedstock, inventory_key: "feed:IPA", note: "Comonomer of bottle grade, 22.4 g/kg (2.6 wt% of the diacids, NAPCOR 2020); no library producer, a reported gap"}
     - {chemical: ethylene-glycol, role: feedstock, inventory_key: "feed:MEG", note: "0.332 kg/kg fresh glycol; linked to ethylene-glycol-1 (lca/mappings.yaml)"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised cutter water make-up, 50 g/kg (ASSUMED); linked to demineralised-water-1"}
     - {chemical: nitrogen, role: feedstock, inventory_key: "feed:N2", note: "SSP loop make-up, 2.0 g/kg (ASSUMED); linked to asu-1"}
-    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Air for the SSP gas cleaning's catalytic oxidiser, 6.3 g/kg, free"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Air for the SSP gas cleaning's catalytic oxidiser, 4.9 g/kg, free"}
   outputs:
-    - {chemical: polyethylene-terephthalate, role: main-product, inventory_key: "product:PET", note: "Bottle-grade chips, IV about 0.80 dl/g, 2.6 wt% isophthalic acid of the diacids, about 1.3 wt% diethylene glycol, 50 t/h"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "0.239 kg/kg: the process column water (0.25 wt% glycol, 0.14 wt% acetaldehyde), the vacuum condensate and the cutter water blowdown"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "1.5 g/kg fossil CO2 from the glycol and acetaldehyde burnt in the SSP gas cleaning; the HTM heater's and the steam's combustion belong to their background heat"}
+    - {chemical: polyethylene-terephthalate, role: main-product, inventory_key: "product:PET", note: "Bottle-grade chips, IV about 0.80 dl/g (157 units, Mn about 30 400 g/mol), 2.6 wt% isophthalic acid of the diacids, about 1.3 wt% diethylene glycol, 50 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "0.239 kg/kg: the process column water (0.5 wt% glycol, 0.14 wt% acetaldehyde), the vacuum condensate and the cutter water blowdown"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "1.2 g/kg fossil CO2 from the glycol and acetaldehyde burnt in the SSP gas cleaning; the HTM heater's and the steam's combustion belong to their background heat"}
     - {chemical: acetaldehyde, role: emission, inventory_key: "emission:AA", note: "0.040 g/kg, the vacuum system's vent"}
     - {chemical: ethylene-glycol, role: emission, inventory_key: "emission:EG", note: "1 mg/kg after the SSP gas cleaning"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.071 kWh/kg: agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, nitrogen blowers, conveying"}
-    - {chemical: methane, role: utility, inventory_key: "feed:HTM", note: "0.297 kWh/kg of heat from a natural-gas-fired heat-transfer-medium heater, counted as heat absorbed by the esterifiers, prepolymerisers, finisher and the ejectors' motive glycol"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.072 kWh/kg: agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, nitrogen blowers, conveying"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HTM", note: "0.357 kWh/kg of heat from a natural-gas-fired heat-transfer-medium heater, counted as heat absorbed by the esterifiers (with the process column's reflux), prepolymerisers, finisher and the ejectors' motive glycol"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.054 kWh/kg of MP steam heat to the crystallisers' nitrogen heaters"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.329 kWh/kg removed: process column condenser, spray and after-condensers, cutter water, chip cooler, SSP loop cooler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.388 kWh/kg removed: process column condenser, spray and after-condensers, cutter water, chip cooler, SSP loop cooler"}
 basis:
   capacity: "400 kt/a of bottle-grade PET chips (50 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000

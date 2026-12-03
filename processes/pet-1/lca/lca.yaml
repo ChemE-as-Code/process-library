@@ -25,7 +25,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "PTA and 2.6 wt% isophthalic acid pasted with ethylene glycol at 1.15 mol per mol of diacids; two esterifiers to 538 K at about 1 atm (97 % esterified, oligomer of about 7.7 units), the water separated from the glycol in a process column; two prepolymerisers to 548 K and 2.0 kPa(a) (about 30 units, IV about 0.25) and a disc-ring finisher at 557 K and 0.20 kPa(a) (about 100 units, IV about 0.60) with antimony catalyst, the glycol condensed in spray condensers and recycled, glycol vapour ejectors; underwater strand pelletising; crystallisation at 458 to 483 K and continuous SSP at 483 K under counter-current nitrogen to about 155 units (IV about 0.80), the loop gas cleaned by catalytic oxidation; heat from a natural-gas-fired heat-transfer-medium heater and MP steam; 400 kt/a in 8000 h"
+technology: "PTA and 2.6 wt% isophthalic acid pasted with ethylene glycol at 1.15 mol per mol of diacids; two esterifiers to 538 K at about 1 atm (97 % esterified, oligomer of about 7.7 units counting every chain end), the water separated from the glycol in a process column (reflux ratio 0.5, ASSUMED); two prepolymerisers to 548 K and 2.0 kPa(a) (about 30 units, IV about 0.25) and a disc-ring finisher at 557 K and 0.20 kPa(a) (about 101 units, IV about 0.60) with antimony catalyst, the glycol condensed in spray condensers and recycled, glycol vapour ejectors; underwater strand pelletising; crystallisation at 458 to 483 K and continuous SSP at 483 K under counter-current nitrogen to about 157 units (Mn about 30 400 g/mol, IV about 0.80), the loop gas cleaned by catalytic oxidation; heat from a natural-gas-fired heat-transfer-medium heater and MP steam; 400 kt/a in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
@@ -35,7 +35,7 @@ flows:
     source: "flowsheet stream S1, 0.836 kg/kg (D-003)"
   - key: feed:IPA
     missing: "not mapped (an Atlas gap, D-010): no library process makes isophthalic acid and the shared vocabulary has no entry; connect to: purified isophthalic acid by m-xylene air oxidation, per kg"
-    source: "flowsheet stream S2, 0.0223 kg/kg, 2.6 wt% of the diacids (NAPCOR 2020, D-003)"
+    source: "flowsheet stream S2, 0.0224 kg/kg, 2.6 wt% of the diacids (NAPCOR 2020, D-003)"
   - key: feed:MEG
     missing: "linked to processes/ethylene-glycol-1 (lca/mappings.yaml): MEG of 99.90 wt% by ethylene oxide hydration, kg for kg"
     source: "flowsheet stream S3, the fresh glycol, 0.332 kg/kg (D-004)"
@@ -49,19 +49,21 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1 to P5, 0.0706 kWh/kg (D-008)"
+    source: "flowsheet energy streams P1 to P5, 0.0719 kWh/kg (D-008)"
+    notes: "Process drives only, as ASSUMED allowances: about a third of the PBL/TNO MIDDEN report's estimate for a bottle-grade site (0.20 kWh/kg) and of the IEA's 0.19 to 0.22 kWh/kg; the site utilities' own power (chilled water, compressed air, buildings, lighting) is not in it (dataset system_boundary.excluded, D-008)."
   - key: feed:HTM
     missing: "linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired heat-transfer-medium heater, per kWh absorbed"
-    source: "flowsheet energy streams Q1, Q2, Q4 to Q8 (the esterifiers, prepolymerisers, finisher and the ejectors' motive glycol), 0.297 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q1, Q2, Q4 to Q8 (the esterifiers with the process column's reflux, prepolymerisers, finisher and the ejectors' motive glycol), 0.357 kWh/kg (D-008)"
+    notes: "Heat absorbed by the process (heating, reaction, evaporation, the column's reflux); the heater's efficiency is in the linked background heat, so none is added here. The heat losses of the HTM system, the vessels and the jacketed melt lines are not counted: with the MP steam the process heat is 1.48 GJ/t, about 56 % of the MIDDEN report's 2.64 GJ/t of fuel and steam for one site (dataset system_boundary.excluded, D-008)."
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: MP steam 2500 kPa(a) from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy stream Q12, the crystallisers' nitrogen heaters, 0.0543 kWh/kg (D-008)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q3, Q9, Q10, Q11, Q13 and Q14, 0.329 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q3, Q9, Q10, Q11, Q13 and Q14, 0.388 kWh/kg (D-008)"
   # --- wastes
   - key: product:WW
-    treatment: {kind: waste, route: "biological treatment of the process column water (0.25 wt% glycol, 0.14 wt% acetaldehyde), the vacuum condensate and the cutter water blowdown (D-006)"}
+    treatment: {kind: waste, route: "biological treatment of the process column water (0.5 wt% glycol, 0.14 wt% acetaldehyde), the vacuum condensate and the cutter water blowdown (D-006)"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
     source: "flowsheet streams S9, S20 and S23, 0.239 kg/kg (D-006)"
   # --- vents
@@ -101,14 +103,14 @@ consumables:
     source: "0.05 kg per t of PET, the midpoint of the POL BREF's 0 to 100 g/t (Table 10.4), x 400 000 t/a; US 4 609 721 A adds 125 ppm phosphorus as polyphosphoric acid (D-004)"
 cutoff:
   - {id: htm-losses, title: "Heat-transfer medium make-up", unit: kg, per_year: 0, reason: "The POL BREF gives HTM losses for the DMT processes (50 to 90 g/t) and none for the TPA process; not estimated here, its manufacture and its emission left out (D-010)", source: "D-010"}
-  - {id: oxidiser-catalyst, title: "Pt/Pd catalyst of the SSP gas cleaning R-302", unit: kg, per_year: 500, reason: "About 1 t of oxidation catalyst changed every 2 years, ASSUMED order of magnitude (no open figure read): 1.25 g per t of PET; cut off with the amount", source: "D-006, D-010; ASSUMED"}
+  - {id: oxidiser-catalyst, title: "Pt/Pd catalyst of the SSP gas cleaning R-202", unit: kg, per_year: 500, reason: "About 1 t of oxidation catalyst changed every 2 years, ASSUMED order of magnitude (no open figure read): 1.25 g per t of PET; cut off with the amount", source: "D-006, D-010; ASSUMED"}
   - {id: dryer-sieve, title: "Molecular sieve of the SSP loop's gas dryer", unit: kg, per_year: 2000, reason: "About 10 t of sieve changed every 5 years, ASSUMED order of magnitude: 5 g per t of PET; cut off with the amount", source: "D-006, D-010; ASSUMED"}
 emission_exclusions:
   - {id: htm-heater-flue-gas, method: combustion, equipment: [H-401], reason: "The heat-transfer-medium heater's flue gas (CO2, NOx, CO of the natural gas) belongs to the background heat activity the HTM heat links (heat from natural gas, lca/mappings.yaml), not to this foreground (D-010)."}
   - {id: glycol-tank-breathing, method: storage-tank, equipment: [T-103], reason: "The recovered glycol tank holds glycol at about 323 K (vapour pressure about 0.03 kPa, thermo 0.6.1) under a nitrogen blanket, ASSUMED; its breathing losses are negligible and not estimated (D-006)."}
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of glycol, acetaldehyde and HTM vapour are not estimated at the concept stage (D-010)."}
   - {id: column-water-acetaldehyde, method: storage-tank, equipment: [C-101], reason: "The acetaldehyde of the process column water (0.25 g/kg) is sent with the water to treatment; in plants it is often stripped and burnt in the HTM heater, and what escapes from the reflux drum's vent is not estimated (D-007)."}
-  - {id: chip-dust, method: storage-tank, equipment: [D-301, R-301], reason: "Polymer dust and oligomer from the crystallisers, the SSP reactor and the conveying are caught in the loop's filters; the POL BREF's polymer waste (up to 0.67 kg/t for continuous SSP) is not modelled (D-006)."}
+  - {id: chip-dust, method: storage-tank, equipment: [CR-201A, CR-201B, R-201], reason: "Polymer dust and oligomer from the crystallisers, the SSP reactor and the conveying are caught in the loop's filters; the POL BREF's polymer waste (up to 0.67 kg/t for continuous SSP) is not modelled (D-006)."}
 operation:
   hours_per_year: 8000
   life_years: 20
@@ -120,5 +122,20 @@ dataset:
   geography: {description: "Generic site with PTA and glycol supplies, a nitrogen supply and a steam header, not chosen (GLO); one design case"}
   system_model: cutoff
   technology_level: current
+  system_boundary:
+    included:
+      - "paste preparation, esterification with the process column, prepolymerisation, finishing, glycol recovery and the vacuum system"
+      - "underwater pelletising, crystallisation, solid-state polycondensation and the nitrogen loop's gas cleaning"
+      - "the process duties of the heat-transfer medium, the MP steam and the cooling water, and the process drives"
+    excluded:
+      - "Heat losses of the heat-transfer-medium system, the vessels and the jacketed melt lines, and the start-up and cleaning heat: not estimated (no open figure). With them out, the process heat (HTM 1.28 GJ/t absorbed and MP steam 0.20 GJ/t) is about 56 % of the PBL/TNO MIDDEN report's estimate for one bottle-grade site (2.21 GJ/t fuel and 0.43 GJ/t steam); the heater's efficiency is in the linked background heat, not missing (D-008)."
+      - "The process column's reflux is an ASSUMED ratio of 0.5 (0.21 GJ/t boiled up in the esterifiers and condensed again); the column is not designed (D-006, L-5)."
+      - "The dissolution heat of PTA in the paste and the heat of crystallisation of the chips (L-3)."
+      - "Site utilities' own power: chilled water, compressed air, buildings and lighting (the cooling water's pumps and fans are in the linked cooling-water service, the nitrogen's power in asu-1). The electricity counted, 72 kWh/t of process drives as ASSUMED allowances, is about a third of the MIDDEN report's 200 kWh/t for a site (D-008)."
+      - "Polymer waste (POL BREF: 0.14 to 18 kg/t for the melt phase, up to 0.67 kg/t for SSP), the HTM make-up and fugitive losses (D-010)."
+    cutoff: "the gas cleaning's catalyst and the dryer's sieve cut off with their amounts (below 0.001 % of the input mass)"
+    infrastructure: excluded
+    catalysts: included
+    non_routine: excluded
   review: {type: none}
   data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #608, unreviewed"

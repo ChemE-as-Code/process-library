@@ -98,7 +98,7 @@ isophthalic acid of the diacids (SRC-6), about 1.3 wt% diethylene glycol (ASSUME
 - **Paste** M101 at 1.15 mol glycol per mol of diacids (SRC-3; SRC-2 1.05-1.35, 1.15-1.25
   preferred), written as 1.1807 mol per mol of PTA (with the isophthalic acid), counting the
   recovered glycol (spec `paste`, given). The recovered glycol (column bottoms and spray
-  condensate, S4) is the tear (ADR 0060); it converges in 7 iterations.
+  condensate, S4) is the tear (ADR 0060); it converges in 6 to 7 iterations.
 - **Esterifiers** R101: the two stirred esterifiers of a plant lumped as one conversion step at
   the second one's 538 K (265 degC) and 110 kPa(a) (SRC-2: 245-255 degC at 2-4 atm to at least
   95 %, then 260-275 degC at about 1 atm; SRC-5: 240-290 degC at 5-85 psia; SRC-3's about
@@ -115,8 +115,8 @@ isophthalic acid of the diacids (SRC-6), about 1.3 wt% diethylene glycol (ASSUME
   2.0 kPa(a) (15 mmHg; SRC-2: 270-280 degC, 40 then 12-15 mmHg); the disc-ring finisher R103 at
   557 K (284 degC) and 0.20 kPa(a) (1.5 mmHg; SRC-2: 283-285 degC, 1-3 mmHg; SRC-1 for DMT:
   285-300 degC, 1-2 torr). SRC-3's about 300 degC for both stages is above the patents' ranges
-  and not used. SRC-4's equilibrium relation gives the glycol pressure over a melt of 100 units
-  at 557 K as 4 x 851 kPa / (100^2 - 1) = 0.34 kPa (thermo's vapour pressure of glycol): the
+  and not used. SRC-4's equilibrium relation gives the glycol pressure over a melt of 101 units
+  at 557 K as 4 x 851 kPa / (101^2 - 1) = 0.33 kPa (thermo's vapour pressure of glycol): the
   finisher's 0.20 kPa sits below it, as it must to remove glycol.
 
 ## D-005 The polymer, the degree of polymerisation and the conversions (2026-12-03)
@@ -125,10 +125,14 @@ isophthalic acid of the diacids (SRC-6), about 1.3 wt% diethylene glycol (ASSUME
 chain HO-CH2CH2-O-[CO-C6H4-CO-O-CH2CH2-O]n-H is written as n structural units C10H8O4 (PETU;
 PEIU for isophthalate units; DEGU, C12H12O5, for a terephthalate unit with diethylene glycol in
 place of the glycol) plus one glycol per chain as the pseudo-component EGE (formula C2H6O2, the
-hydroxyethyl ester end groups). The number-average degree of polymerisation DP is units / EGE.
-Unesterified acid ends are counted as free terephthalic or isophthalic acid in the melt (two
-carboxyl ends per molecule), as polyamide-66-1 counts its unlinked ends as salt. The element
-balance closes exactly with these formulas.
+hydroxyethyl ester end groups) for each hydroxyl-ended chain. Unesterified acid ends are counted
+as free terephthalic or isophthalic acid in the melt (two carboxyl ends per molecule), as
+polyamide-66-1 counts its unlinked ends as salt; each such molecule stands for one acid-ended
+chain. The number-average degree of polymerisation counts every chain end:
+DP = (units + PTA + IPA) / (EGE + PTA + IPA), i.e. Mn = 2 / ([OH] + [COOH]) with [OH] = 2 EGE and
+[COOH] = 2 (PTA + IPA) per kg. (The first version of this entry took units / EGE and so left
+the acid-ended chains out: its chips were at DP 125, not 157; corrected after review.) The
+element balance closes exactly with these formulas.
 
 **Reactions.** Esterification ES1/ES2 (acid + glycol -> unit + 2 water), DEG1 (acid + 2 glycol
 -> DEG unit + 3 water), END (glycol -> chain-end glycol: the oligomer's chains form), ESE/ESI (a
@@ -138,24 +142,25 @@ from chain ends, D-007), OX1/OX2 (the SSP gas cleaning, D-006). Heats: each este
 liquid acetic acid/ethanol esterification, -4.515 kJ/mol (chemicals 1.5.2, ASSUMED analogue:
 no open value of the PTA/glycol esterification heat was read; open web sources disagree on its
 sign); transesterification thermoneutral (ASSUMED); DEG and acetaldehyde from formation
-enthalpies. The reaction heats are a few hundred kW against 14.8 MW of HTM heat (D-008).
+enthalpies. The reaction heats are a few hundred kW against 17.8 MW of HTM heat (D-008).
 
 **Targets and conversions** (ASSUMED; each step's `conversion:` in flowsheet.yaml):
 
-| stage | outlet | DP (units / EGE) | IV, dl/g | basis |
-|---|---|---|---|---|
-| esterifiers R101 | S8 | 7.7 | - | END 0.110 of the glycol fed, set so that the oligomer keeps the paste's excess glycol bound with a little free (SRC-2: up to about 6 after the first esterifier) |
-| prepolymerisers R102 | S14 | 30.0 | about 0.25 | SRC-2: 0.25-0.28; SRC-4: 0.20-0.24 conventional |
-| finisher R103 | S17 | 101 | about 0.60 | SRC-3: 0.6 or lower; SRC-5: about 0.6 |
-| SSP R201 | S30 | 157 | about 0.80 | SRC-3: about 0.8; SRC-9: 0.78-0.85 |
+| stage | outlet | DP (all chain ends) | Mn, g/mol | IV, dl/g | basis |
+|---|---|---|---|---|---|
+| esterifiers R101 | S8 | 7.7 | - | - | END 0.08685 of the glycol fed (SRC-2: up to about 6 units after the first esterifier) |
+| prepolymerisers R102 | S14 | 30.0 | about 5 800 | about 0.25 | SRC-2: 0.25-0.28; SRC-4: 0.20-0.24 conventional |
+| finisher R103 | S17 | 101 | about 19 500 | about 0.60 | SRC-3: 0.6 or lower; SRC-5: about 0.6 |
+| SSP R201 | S30 | 157 | about 30 400 | about 0.80 | SRC-3: about 0.8; SRC-9: 0.78-0.85 |
 
 The DP for an IV is ASSUMED: SRC-5's 0.45 dl/g at about 13 000 g/mol (68 units) scaled with a
 Mark-Houwink exponent of 0.7 (ASSUMED, DP proportional to IV^1.43) gives 29, 103 and 155 units at
-0.25, 0.60 and 0.80 dl/g, inside SRC-3's 100-200 units for bottle grade. The PC conversions
-(0.5475, 0.5869, 0.2836) are calculated by hand from these targets (L-1); `scripts/balance.py`
-prints the DP of S8, S14, S17 and S30 as the check. ESE/ESI convert 80 %, 60 % and 30 % of the
-remaining acid ends in R102, R103 and R201, leaving about 17 mmol/kg of carboxyl ends in the chips
-(ASSUMED; open patents give 10 to 100 meq/kg for PET grades). DEG1 at 2.4 % of the PTA gives
+0.25, 0.60 and 0.80 dl/g, inside SRC-3's 100-200 units for bottle grade. The END and PC
+conversions (END 0.08685; PC 0.48468, 0.58582, 0.27884) are calculated by hand from these targets
+(L-1); `scripts/balance.py` prints the DP of S8, S14, S17 and S30 and the chips' end groups as the
+check. ESE/ESI convert 80 %, 60 % and 30 % of the remaining acid ends in R102, R103 and R201,
+leaving about 17 mmol/kg of carboxyl and 48 mmol/kg of hydroxyl ends in the chips (ASSUMED; open
+patents give 10 to 100 meq/kg of carboxyl ends for PET grades). DEG1 at 2.4 % of the PTA gives
 about 1.3 wt% diethylene glycol in the resin (ASSUMED: no open figure read; SRC-1 names DEG
 among the raw materials of food-packaging PET).
 
@@ -167,35 +172,42 @@ more in melt-phase chips). All ASSUMED.
 
 ## D-006 Glycol recovery, vacuum, pelletising and SSP (2026-12-03)
 
-- **Process column** C101: a rectifier on the esterifiers' vapour with no reboiler (the
+- **Process column** C101 (C-101): a rectifier on the esterifiers' vapour with no reboiler (the
   esterifiers boil it up); water and acetaldehyde overhead (99.5 %), 10 % of the glycol fed lost
-  to the column water (0.25 wt% glycol, 0.14 wt% acetaldehyde in it), the bottoms (36 wt% water)
-  back to the paste through the recovered glycol tank T-103. ASSUMED split; no stages or reflux
-  designed (L-5).
-- **Spray condensers** V104 condense 99.5 % of the glycol and 30 % of the water of the vacuum
-  vapours with spray glycol at 313 K; the rest goes to the **vacuum system** V105: glycol vapour
-  ejectors (3 kg of motive glycol per kg of suction vapour, ASSUMED) with after-condensers and
-  liquid-ring pumps; their condensate (water with 2.6 wt% glycol) to wastewater, the
-  acetaldehyde to the vent (0.040 g/kg). The vacuum system's leak air is not modelled.
-- **Pelletiser** P101: underwater strand cutting (SRC-3: strands cooled with water and cut),
+  to the column water (0.5 wt% glycol, 0.14 wt% acetaldehyde in it), the bottoms (about 10 wt%
+  water) back to the paste through the recovered glycol tank T-103. ASSUMED split and an ASSUMED
+  reflux ratio of 0.5 on the column water (no open figure read; water/glycol is an easy
+  separation): the reflux is boiled up again in the esterifiers (in Q2) and condensed in the
+  column's condenser (in Q3), 0.21 GJ/t each. No stages designed (L-5).
+- **Spray condensers** V104 (E-104) condense 99.5 % of the glycol and 30 % of the water of the vacuum
+  vapours with spray glycol at 313 K; the rest goes to the **vacuum system** V105 (J-105, P-105):
+  glycol vapour ejectors (3 kg of motive glycol per kg of suction vapour, ASSUMED) with
+  after-condensers and liquid-ring pumps; their condensate (water with 2.3 wt% glycol) to
+  wastewater, the acetaldehyde to the vent (0.040 g/kg). The vacuum system's leak air is not
+  modelled.
+- **Pelletiser** P101 (X-101): underwater strand cutting (SRC-3: strands cooled with water and cut),
   the chips dried on a centrifugal dryer at 333 K; the cutter water loop's make-up (50 kg/t,
   ASSUMED) leaves as blowdown; the chips' surface moisture (SRC-2: 0.1-0.4 wt%) not modelled.
-- **Crystallisers** CR201: pre-crystalliser at 458 K and crystalliser to 483 K in hot nitrogen
+- **Crystallisers** CR201 (CR-201A, CR-201B): pre-crystalliser at 458 K and crystalliser to 483 K in hot nitrogen
   (SRC-3: 185 then 210-220 degC, about 1 h each; SRC-1: 120-170 degC, about 40 % crystallinity),
   the nitrogen heated with MP steam (SRC-3); the chips lose their free glycol and half their
   acetaldehyde.
-- **SSP** R201 at 483 K (SRC-3: 205-215 degC, about 15 h; SRC-1: 215-240 degC; SRC-2's prior
+- **SSP** R201 (R-201) at 483 K (SRC-3: 205-215 degC, about 15 h; SRC-1: 215-240 degC; SRC-2's prior
   art 180-220 degC for 2-20 h) under counter-current nitrogen (SRC-1); adiabatic
   (`process/simulation.yaml`): its reaction heat is under 1 kW. V201 sends the glycol, water and
   95 % of the acetaldehyde into the nitrogen (about 1 ppm left).
-- **Gas cleaning** R202: the loop gas's glycol and acetaldehyde oxidised (99.9 %, ASSUMED) over
+- **Gas cleaning** R202 (R-202): the loop gas's glycol and acetaldehyde oxidised (99.9 %, ASSUMED) over
   a Pt/Pd catalyst with air dosed for 0.5 mol% O2 left (spec `oxygen`, ASSUMED; SRC-1 names
   filtration, catalytic oxidation, hydrogenation and drying), the water removed by a molecular
   sieve dryer. The flowsheet carries the loop's net flows only: the volatiles, the air and the
   nitrogen make-up in, the purge (equal to the make-up and the oxidation products) out at the
   loop's 483 K; the circulating nitrogen (about 0.8 kg per kg chips, ASSUMED) is in the
   script's blower power only.
-- **Chip cooler** E201 to 323 K.
+- **Chip cooler** E201 (E-201) to 323 K.
+
+Equipment tags follow the flowsheet's step ids (step R102 is R-102A/R-102B, step E201 is E-201;
+the first version had them offset, so that R-202 was a prepolymeriser and E-201 the spray
+condensers; renamed after review).
 
 ## D-007 Acetaldehyde (2026-12-03)
 
@@ -214,10 +226,11 @@ finisher and the ejectors' motive glycol. Core writes the reactors' conversion-s
 the liquid basis (ADR 0059): the paste's or melt's heating to the vessel temperature and the
 reaction heats. The vapour each reactor forms is counted as liquid by core (one outlet, L-4), so
 `scripts/balance.py` adds its heat of vaporization at the vessel temperature on its own HTM
-stream (Q2, Q5, Q7). The rest comes from the script on materials.yaml's constant heat capacities
-and thermo's heats of vaporization and vapour pressures: the paste's temperature (adiabatic
-mixing, 299.5 K), the column bottoms' bubble point (400 K at 110 kPa(a), Raoult), the gas
-cleaning's inlet (336 K, ideal-gas mixing). The chips' solid heat capacity is 1.3 kJ/(kg K)
+stream (Q2, Q5, Q7); Q2 also holds the process column's reflux boiled up again (ratio 0.5,
+ASSUMED, D-006), which the column's condenser Q3 takes back. The rest comes from the script on
+materials.yaml's constant heat capacities and thermo's heats of vaporization and vapour
+pressures: the paste's temperature (adiabatic mixing, 299.5 K), the column bottoms' bubble point
+(413 K at 110 kPa(a), Raoult), the gas cleaning's inlet (335 K, ideal-gas mixing). The chips' solid heat capacity is 1.3 kJ/(kg K)
 between 333 and 483 K and 1.7 kJ/(kg K) on average from the melt to the chips (both ASSUMED,
 SRC-9: 1.0 at room temperature), not the melt's 2.0 the conversion steps use (L-3). MP steam
 (2500 kPa(a), 497 K) heats the crystallisers' nitrogen (SRC-3). The heat of crystallisation
@@ -225,34 +238,48 @@ released in CR201 and the HTM system's and vessels' heat losses are not counted.
 
 | stream | kW | MJ/t PET | what |
 |---|---|---|---|
-| Q1 | 9128.9 | 657 | esterifiers: paste to 538 K and reaction (core, HTM) |
-| Q2 | 4196.7 | 302 | esterifiers: vapour evaporated (script, HTM) |
-| Q3 | 6710.3 | 483 | process column condenser (script, cooling water) |
-| Q4 | 329.3 | 24 | prepolymerisers: to 548 K and reaction (core, HTM) |
-| Q5 | 463.1 | 33 | prepolymerisers: vapour evaporated (script, HTM) |
-| Q6 | 258.3 | 19 | finisher: to 557 K and reaction (core, HTM) |
-| Q7 | 88.4 | 6 | finisher: vapour evaporated (script, HTM) |
-| Q8 | 378.3 | 27 | ejectors' motive glycol (script, HTM) |
-| Q9 | 798.2 | 57 | spray condensers (script, cooling water) |
-| Q10 | 588.8 | 42 | after-condensers with the motive glycol (script, cooling water) |
-| Q11 | 5223.1 | 376 | pelletiser, melt to chips (script, cooling water) |
-| Q12 | 2713.8 | 195 | crystallisers' nitrogen heaters (script, MP steam) |
+| Q1 | 9133.4 | 658 | esterifiers: paste to 538 K and reaction (core, HTM) |
+| Q2 | 7226.3 | 520 | esterifiers: vapour evaporated and the column's reflux boiled up (script, HTM) |
+| Q3 | 9762.9 | 703 | process column condenser with the reflux (script, cooling water) |
+| Q4 | 327.7 | 24 | prepolymerisers: to 548 K and reaction (core, HTM) |
+| Q5 | 437.8 | 32 | prepolymerisers: vapour evaporated (script, HTM) |
+| Q6 | 257.7 | 19 | finisher: to 557 K and reaction (core, HTM) |
+| Q7 | 76.2 | 5 | finisher: vapour evaporated (script, HTM) |
+| Q8 | 377.5 | 27 | ejectors' motive glycol (script, HTM) |
+| Q9 | 725.9 | 52 | spray condensers (script, cooling water) |
+| Q10 | 587.9 | 42 | after-condensers with the motive glycol (script, cooling water) |
+| Q11 | 5221.7 | 376 | pelletiser, melt to chips (script, cooling water) |
+| Q12 | 2712.8 | 195 | crystallisers' nitrogen heaters (script, MP steam) |
 | Q13 | 2888.9 | 208 | chip cooler (script, cooling water) |
-| Q14 | 252.0 | 18 | SSP gas cleaning to the loop cooler (core, cooling water) |
-| P1 | 775.1 | 56 | paste mixer, esterifier agitators, paste and HTM pumps |
-| P2 | 802.3 | 58 | melt pumps (15 MPa), prepolymeriser and finisher drives |
+| Q14 | 193.4 | 14 | SSP gas cleaning to the loop cooler (core, cooling water) |
+| P1 | 838.9 | 60 | paste mixer, esterifier agitators, paste and HTM pumps |
+| P2 | 802.2 | 58 | melt pumps (15 MPa), prepolymeriser and finisher drives |
 | P3 | 250.0 | 18 | vacuum pumps, spray glycol pumps |
 | P4 | 350.0 | 25 | pelletiser, cutter water pumps, chip dryer |
-| P5 | 1353.8 | 97 | crystalliser and SSP nitrogen blowers, conveying |
+| P5 | 1353.5 | 97 | crystalliser and SSP nitrogen blowers, conveying |
 
-Totals per t of PET: HTM 1069 MJ (297 kWh) absorbed, MP steam 195 MJ (54 kWh), electricity
-70.6 kWh (254 MJ), cooling water 1185 MJ (329 kWh). Against SRC-3's 2208 MJ fuel, 430 MJ steam and
-720 MJ electricity per t (author estimates for one site) the flowsheet's heat is about half and
-its electricity a third: it counts the process duties only, absorbed, with no HTM heater
-efficiency (in the background heat), no heat losses of the HTM system and the jacketed melt
-lines, no utilities' own power (cooling water pumps and fans are in the shared cooling-water
-proxy, nitrogen in asu-1), no chilled water, no building or start-up energy. All agitator and
-drive powers are ASSUMED allowances.
+Totals per t of PET: HTM 1284 MJ (357 kWh) absorbed, MP steam 195 MJ (54 kWh), electricity
+71.9 kWh (259 MJ), cooling water 1395 MJ (388 kWh); 1.74 GJ/t of final energy in all.
+
+**The gap to published figures, and what it is.** Against SRC-3's 2208 MJ fuel, 430 MJ steam
+and 720 MJ electricity per t (author estimates for one site) the flowsheet's process heat
+(1.48 GJ/t) is about 56 % and its electricity about a third. Against SRC-1's 2.09-4.5 GJ/t for the
+continuous TPA melt phase plus 0.90-0.95 GJ/t for continuous SSP (2.99-5.45 GJ/t together) the
+total is about 58 % of the bottom of the range; the SSP part (0.20 GJ/t of steam and about
+0.1 GJ/t of blowers) is about a third of the BREF's SSP figure. What is not in the flowsheet:
+- the heat losses of the HTM system, the vessels and the jacketed melt lines (heated everywhere at
+  550 to 600 K) and the start-up, cleaning and standby heat: not estimated, no open figure;
+- the heater's efficiency is *not* missing: the HTM is counted as heat absorbed and linked to the
+  background "heat from natural gas" per MJ delivered, whose activity holds the furnace losses
+  (SRC-3's heaters run at 92 and 107 % LHV, so the efficiency explains little of the gap anyway);
+  adding one here would count it twice;
+- the dissolution heat of PTA and the heat of crystallisation (L-3);
+- the site utilities' own power: chilled water, compressed air, buildings, lighting (the cooling
+  water's pumps and fans are in the linked cooling-water service, the nitrogen's power in asu-1);
+  the drives counted are ASSUMED allowances.
+`lca/lca.yaml` states these in the dataset's `system_boundary.excluded` and in notes on
+`feed:HTM` and `feed:POWER`, so the gap travels with the LCI. No loss allowance is added: it
+would be a guess, not a correction.
 
 ## D-009 Hazards and operability (2026-12-03)
 
@@ -264,9 +291,11 @@ drive powers are ASSUMED allowances.
   the vacuum vent and the SSP gas. Air ingress into the vacuum stages makes a flammable mixture
   with glycol vapour and degrades the melt: leak-tight design and oxygen monitoring.
 - **Reaction hazards (core screening, `cheme process reactor-hazards`).** The esterification and
-  polycondensation heats are small: dT_ad 1.2 K in R101 and 1.5 K in R103 (MTSR 539 and 558 K).
-  R101 runs at its boiling point (the warning `reactor-hazard-mtsr`: its MTSR is above the
-  mixture's MTT, i.e. it boils, tempered by the water and glycol evaporating). R202's 1823 K is
+  polycondensation heats are small. R101: dT_ad 45.3 K for the whole feed's reaction, an
+  accumulation of 4.8 %, MTSR 540.3 K against an MTT of 521.6 K (glycol boiling at the paste's
+  400 kPa(a)); the warning `reactor-hazard-mtsr` says the esterifiers boil on a cooling failure,
+  which is their normal state (they run at their boiling point, tempered by the water and glycol
+  evaporating). R103: dT_ad 1.3 K, MTSR 557.5 K. The gas cleaning R202's (R-202's) 1682 K is
   an artefact of carrying the loop's net purge only (D-006): in the plant the oxidiser sees the
   circulating nitrogen with a few hundred ppm of organics; its rise is to be calculated with the
   loop flow. TD24 and decomposition data are open inputs.
@@ -292,12 +321,19 @@ dataset.
   stay in the resin; antimony is a never-cut metal, system-model section 4); acetaldehyde and
   glycol to air have no factor in the packaged GWP100 (they have none in IPCC AR6's direct GWP
   either); the template components declared not a flow.
-- **Emissions to air:** 1.5 g fossil CO2 per kg from the glycol and acetaldehyde burnt in the
+- **Energy as stated in the dataset:** `system_boundary.excluded` names the HTM and jacket heat
+  losses, the assumed column reflux, the PTA dissolution and crystallisation heats and the site
+  utilities' power, with the size of the gap (heat about 56 %, power about a third of SRC-3's
+  site estimate); `feed:HTM` and `feed:POWER` carry notes saying so (D-008).
+- **Emissions to air:** 1.2 g fossil CO2 per kg from the glycol and acetaldehyde burnt in the
   gas cleaning, 0.040 g acetaldehyde, 1 mg glycol. The combustion of the natural gas for the HTM
   heater and the steam belongs to the linked background heat.
-- **Wastewater:** 0.239 kg/kg with about 1.26 g COD per kg of PET (glycol 0.63 g, acetaldehyde
+- **Wastewater:** 0.239 kg/kg with about 1.8 g COD per kg of PET (glycol 1.04 g, acetaldehyde
   0.25 g), below SRC-1's 2 to 16 g/kg before treatment: the flowsheet carries no spills,
   cleaning, oligomer or glycol losses other than the column and vacuum condensate.
+- **Antimony:** all of it is taken to stay in the resin. Plants also lose some with the glycol
+  purges and to the wastewater (and its sludge); no open figure was read, so that share is not
+  in the inventory.
 - **Not counted:** polymer waste (SRC-1: 140-18 000 g/t for the melt phase, up to 667 g/t for
   SSP; the Tier 1 dataset took 9.7 kg/t), the HTM make-up (SRC-1 gives none for the TPA
   process), the gas cleaning's catalyst and the dryer's sieve (cut off with amounts), fugitives.
@@ -312,14 +348,14 @@ Per t of PET:
 
 | exchange | Tier 1 (hand-written) | Tier 2 (flowsheet) |
 |---|---|---|
-| PTA | 850.2 kg | 836.0 kg |
-| isophthalic acid | 22.7 kg | 22.3 kg |
-| glycol | 333.7 kg | 331.8 kg |
-| electricity | 230 kWh (NAPCOR) | 70.6 kWh (bottom-up drives) |
-| heat | 42.0 kg natural gas, 2.10 GJ (NAPCOR, fired in the HTM heater by our reading) | 297 kWh HTM heat absorbed (1.07 GJ) and 54 kWh MP steam (0.20 GJ) |
-| water | 730 kg consumed (NAPCOR) | 50 kg demineralised make-up; cooling water as a service (329 kWh rejected) |
+| PTA | 850.2 kg | 836.4 kg |
+| isophthalic acid | 22.7 kg | 22.4 kg |
+| glycol | 333.7 kg | 331.6 kg |
+| electricity | 230 kWh (NAPCOR) | 71.9 kWh (bottom-up drives) |
+| heat | 42.0 kg natural gas, 2.10 GJ (NAPCOR, fired in the HTM heater by our reading) | 357 kWh HTM heat absorbed (1.28 GJ) and 54 kWh MP steam (0.20 GJ) |
+| water | 730 kg consumed (NAPCOR) | 50 kg demineralised make-up; cooling water as a service (388 kWh rejected) |
 | nitrogen | not counted | 2.0 kg |
-| CO2 to air | 115 kg (the natural gas, foreground) | 1.5 kg (gas cleaning); the heat's CO2 in the background |
+| CO2 to air | 115 kg (the natural gas, foreground) | 1.2 kg (gas cleaning); the heat's CO2 in the background |
 | acetaldehyde to air | 0.060 kg (BREF bound) | 0.040 kg |
 | wastewater | 189 kg (reaction water) | 239 kg (column water, vacuum condensate, cutter blowdown) |
 | polymer and other waste | 9.7 and 3.5 kg (BREF midpoints) | not modelled |
@@ -327,7 +363,7 @@ Per t of PET:
 
 The feeds fall slightly: the Tier 1 entry added the BREF's polymer waste midpoint (9.7 kg/t) to
 the stoichiometry, the flowsheet has none, and its diethylene glycol units carry more mass per
-diacid than ethylene glycol units. The diacids are now 858 kg/t, inside the BREF's 0.825-0.87
+diacid than ethylene glycol units. The diacids are now 859 kg/t, inside the BREF's 0.825-0.87
 and next to NAPCOR's 860; the glycol 332 kg/t, inside 0.32-0.355. The energy is lower than
 NAPCOR's and the IEA's: D-008 says why.
 

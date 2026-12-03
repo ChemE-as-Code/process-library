@@ -14,13 +14,14 @@ location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: PTA and 2.6 wt% isophthalic acid pasted with ethylene glycol at 1.15 mol per mol of diacids;
-  two esterifiers to 538 K at about 1 atm (97 % esterified, oligomer of about 7.7 units), the water separated
-  from the glycol in a process column; two prepolymerisers to 548 K and 2.0 kPa(a) (about 30 units, IV
-  about 0.25) and a disc-ring finisher at 557 K and 0.20 kPa(a) (about 100 units, IV about 0.60) with
-  antimony catalyst, the glycol condensed in spray condensers and recycled, glycol vapour ejectors; underwater
-  strand pelletising; crystallisation at 458 to 483 K and continuous SSP at 483 K under counter-current
-  nitrogen to about 155 units (IV about 0.80), the loop gas cleaned by catalytic oxidation; heat from
-  a natural-gas-fired heat-transfer-medium heater and MP steam; 400 kt/a in 8000 h
+  two esterifiers to 538 K at about 1 atm (97 % esterified, oligomer of about 7.7 units counting every
+  chain end), the water separated from the glycol in a process column (reflux ratio 0.5, ASSUMED); two
+  prepolymerisers to 548 K and 2.0 kPa(a) (about 30 units, IV about 0.25) and a disc-ring finisher at
+  557 K and 0.20 kPa(a) (about 101 units, IV about 0.60) with antimony catalyst, the glycol condensed
+  in spray condensers and recycled, glycol vapour ejectors; underwater strand pelletising; crystallisation
+  at 458 to 483 K and continuous SSP at 483 K under counter-current nitrogen to about 157 units (Mn about
+  30 400 g/mol, IV about 0.80), the loop gas cleaned by catalytic oxidation; heat from a natural-gas-fired
+  heat-transfer-medium heater and MP steam; 400 kt/a in 8000 h
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:htm-losses
@@ -30,7 +31,7 @@ cutoff:
     not estimated here, its manufacture and its emission left out (D-010)
   source: D-010
 - key: cutoff:oxidiser-catalyst
-  title: Pt/Pd catalyst of the SSP gas cleaning R-302
+  title: Pt/Pd catalyst of the SSP gas cleaning R-202
   amount: 0.0625
   reason: 'About 1 t of oxidation catalyst changed every 2 years, ASSUMED order of magnitude (no open
     figure read): 1.25 g per t of PET; cut off with the amount'
@@ -64,7 +65,7 @@ cutoff:
     in plants it is often stripped and burnt in the HTM heater, and what escapes from the reflux drum's
     vent is not estimated (D-007).
 - key: emission-excluded:chip-dust
-  title: storage-tank emissions of D-301, R-301
+  title: storage-tank emissions of CR-201A, CR-201B, R-201
   direction: output
   reason: Polymer dust and oligomer from the crystallisers, the SSP reactor and the conveying are caught
     in the loop's filters; the POL BREF's polymer waste (up to 0.67 kg/t for continuous SSP) is not modelled
@@ -79,6 +80,34 @@ time:
 valid_until: 2031
 system_model: cutoff
 technology_level: current
+system_boundary:
+  included:
+  - paste preparation, esterification with the process column, prepolymerisation, finishing, glycol recovery
+    and the vacuum system
+  - underwater pelletising, crystallisation, solid-state polycondensation and the nitrogen loop's gas
+    cleaning
+  - the process duties of the heat-transfer medium, the MP steam and the cooling water, and the process
+    drives
+  excluded:
+  - 'Heat losses of the heat-transfer-medium system, the vessels and the jacketed melt lines, and the
+    start-up and cleaning heat: not estimated (no open figure). With them out, the process heat (HTM 1.28
+    GJ/t absorbed and MP steam 0.20 GJ/t) is about 56 % of the PBL/TNO MIDDEN report''s estimate for one
+    bottle-grade site (2.21 GJ/t fuel and 0.43 GJ/t steam); the heater''s efficiency is in the linked
+    background heat, not missing (D-008).'
+  - The process column's reflux is an ASSUMED ratio of 0.5 (0.21 GJ/t boiled up in the esterifiers and
+    condensed again); the column is not designed (D-006, L-5).
+  - The dissolution heat of PTA in the paste and the heat of crystallisation of the chips (L-3).
+  - 'Site utilities'' own power: chilled water, compressed air, buildings and lighting (the cooling water''s
+    pumps and fans are in the linked cooling-water service, the nitrogen''s power in asu-1). The electricity
+    counted, 72 kWh/t of process drives as ASSUMED allowances, is about a third of the MIDDEN report''s
+    200 kWh/t for a site (D-008).'
+  - 'Polymer waste (POL BREF: 0.14 to 18 kg/t for the melt phase, up to 0.67 kg/t for SSP), the HTM make-up
+    and fugitive losses (D-010).'
+  cutoff: the gas cleaning's catalyst and the dryer's sieve cut off with their amounts (below 0.001 %
+    of the input mass)
+  infrastructure: excluded
+  catalysts: included
+  non_routine: excluded
 production_volume:
   amount: 400000000.0
   unit: kg/a
@@ -94,7 +123,7 @@ exchanges:
 - key: feed:PTA
   title: Purified terephthalic acid
   type: input
-  amount: 41799.8
+  amount: 41822.0
   unit: kg
   link:
     source: flowsheet stream S1, 0.836 kg/kg (D-003)
@@ -116,15 +145,15 @@ exchanges:
 - key: feed:IPA
   title: Purified isophthalic acid (comonomer)
   type: input
-  amount: 1117.31
+  amount: 1117.9
   unit: kg
   link:
-    source: flowsheet stream S2, 0.0223 kg/kg, 2.6 wt% of the diacids (NAPCOR 2020, D-003)
+    source: flowsheet stream S2, 0.0224 kg/kg, 2.6 wt% of the diacids (NAPCOR 2020, D-003)
     missing: 'not mapped (an Atlas gap, D-010): no library process makes isophthalic acid and the shared
       vocabulary has no entry; connect to: purified isophthalic acid by m-xylene air oxidation, per kg'
   streams:
   - S2
-  source: flowsheet stream S2, 0.0223 kg/kg, 2.6 wt% of the diacids (NAPCOR 2020, D-003)
+  source: flowsheet stream S2, 0.0224 kg/kg, 2.6 wt% of the diacids (NAPCOR 2020, D-003)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -138,7 +167,7 @@ exchanges:
 - key: feed:MEG
   title: Monoethylene glycol (fibre grade)
   type: input
-  amount: 16590.2
+  amount: 16580.5
   unit: kg
   link:
     source: flowsheet stream S3, the fresh glycol, 0.332 kg/kg (D-004)
@@ -160,7 +189,7 @@ exchanges:
 - key: feed:DMW
   title: Demineralised water, cutter water make-up
   type: input
-  amount: 2487.09
+  amount: 2488.41
   unit: kg
   link:
     source: flowsheet stream S22, the cutter water make-up, 0.050 kg/kg (ASSUMED, D-006)
@@ -182,7 +211,7 @@ exchanges:
 - key: feed:N2
   title: Nitrogen, SSP loop make-up
   type: input
-  amount: 99.4835
+  amount: 99.5364
   unit: kg
   link:
     source: flowsheet stream S31, the SSP loop's nitrogen make-up, 2.0 g/kg (ASSUMED, D-006)
@@ -204,7 +233,7 @@ exchanges:
 - key: feed:AIR
   title: Air for the SSP gas cleaning
   type: input
-  amount: 313.465
+  amount: 242.802
   unit: kg
   free: true
   streams:
@@ -226,13 +255,18 @@ exchanges:
 - key: feed:HTM
   title: Heat-transfer medium from a natural-gas-fired heater
   type: input
-  amount: 14843.007
+  amount: 17836.596
   unit: kWh
   link:
-    source: flowsheet energy streams Q1, Q2, Q4 to Q8 (the esterifiers, prepolymerisers, finisher and
-      the ejectors' motive glycol), 0.297 kWh/kg (D-008)
+    source: flowsheet energy streams Q1, Q2, Q4 to Q8 (the esterifiers with the process column's reflux,
+      prepolymerisers, finisher and the ejectors' motive glycol), 0.357 kWh/kg (D-008)
     missing: 'linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired
       heat-transfer-medium heater, per kWh absorbed'
+    notes: 'Heat absorbed by the process (heating, reaction, evaporation, the column''s reflux); the heater''s
+      efficiency is in the linked background heat, so none is added here. The heat losses of the HTM system,
+      the vessels and the jacketed melt lines are not counted: with the MP steam the process heat is 1.48
+      GJ/t, about 56 % of the MIDDEN report''s 2.64 GJ/t of fuel and steam for one site (dataset system_boundary.excluded,
+      D-008).'
   streams:
   - Q1
   - Q2
@@ -241,8 +275,8 @@ exchanges:
   - Q6
   - Q7
   - Q8
-  source: flowsheet energy streams Q1, Q2, Q4 to Q8 (the esterifiers, prepolymerisers, finisher and the
-    ejectors' motive glycol), 0.297 kWh/kg (D-008)
+  source: flowsheet energy streams Q1, Q2, Q4 to Q8 (the esterifiers with the process column's reflux,
+    prepolymerisers, finisher and the ejectors' motive glycol), 0.357 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -255,7 +289,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam 2500 kPa(a)
   type: input
-  amount: 2713.8
+  amount: 2712.8
   unit: kWh
   link:
     source: flowsheet energy stream Q12, the crystallisers' nitrogen heaters, 0.0543 kWh/kg (D-008)
@@ -277,19 +311,23 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 3531.2
+  amount: 3594.6
   unit: kWh
   link:
-    source: flowsheet energy streams P1 to P5, 0.0706 kWh/kg (D-008)
+    source: flowsheet energy streams P1 to P5, 0.0719 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
+    notes: 'Process drives only, as ASSUMED allowances: about a third of the PBL/TNO MIDDEN report''s
+      estimate for a bottle-grade site (0.20 kWh/kg) and of the IEA''s 0.19 to 0.22 kWh/kg; the site utilities''
+      own power (chilled water, compressed air, buildings, lighting) is not in it (dataset system_boundary.excluded,
+      D-008).'
   streams:
   - P1
   - P2
   - P3
   - P4
   - P5
-  source: flowsheet energy streams P1 to P5, 0.0706 kWh/kg (D-008)
+  source: flowsheet energy streams P1 to P5, 0.0719 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -313,18 +351,18 @@ exchanges:
     phase: liquid
     pressure: 1.01325
     temperature: 50.0
-    purity: 0.942969
+    purity: 0.944521
     basis: mole
     component: PETU
   composition:
     fractions:
-      PTA: 0.001404471
-      IPA: 3.7541e-05
-      AA: 9.95e-07
-      PETU: 0.942188886
-      PEIU: 0.025805234
-      DEGU: 0.028528913
-      EGE: 0.00203396
+      PTA: 0.00140522
+      IPA: 3.7562e-05
+      AA: 1.002e-06
+      PETU: 0.942688842
+      PEIU: 0.02581872
+      DEGU: 0.028543892
+      EGE: 0.001504762
     formulas:
       PTA: C8H6O4
       IPA: C8H6O4
@@ -337,7 +375,7 @@ exchanges:
 - key: product:WW
   title: Wastewater to treatment (process column water, vacuum condensate, cutter water blowdown)
   type: output
-  amount: 11931.871
+  amount: 11958.687
   unit: kg
   provenance: calculated
   link:
@@ -356,13 +394,13 @@ exchanges:
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: biological treatment of the process column water (0.25 wt% glycol, 0.14 wt% acetaldehyde),
-      the vacuum condensate and the cutter water blowdown (D-006)
+    route: biological treatment of the process column water (0.5 wt% glycol, 0.14 wt% acetaldehyde), the
+      vacuum condensate and the cutter water blowdown (D-006)
   composition:
     fractions:
-      H2O: 0.996318105
-      EG: 0.002638833
-      AA: 0.001043061
+      H2O: 0.994612062
+      EG: 0.004346669
+      AA: 0.001041269
     formulas:
       H2O: H2O
       EG: C2H6O2
@@ -371,7 +409,7 @@ exchanges:
 - key: product:VVENT
   title: Vacuum system vent to atmosphere
   type: output
-  amount: 1.99016
+  amount: 2.00223
   unit: kg
   provenance: calculated
   streams:
@@ -390,7 +428,7 @@ exchanges:
 - key: product:VSSP
   title: SSP nitrogen loop purge and dryer vent to atmosphere
   type: output
-  amount: 473.456
+  amount: 390.427
   unit: kg
   provenance: calculated
   streams:
@@ -402,12 +440,12 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      N2: 0.717997659
-      O2: 0.005724813
-      CO2: 0.163370218
-      H2O: 0.112793665
-      EG: 0.000109548
-      AA: 4.097e-06
+      N2: 0.731987623
+      O2: 0.005736392
+      CO2: 0.153059471
+      H2O: 0.10911052
+      EG: 0.000100989
+      AA: 5.006e-06
     formulas:
       N2: N2
       O2: O2
@@ -419,10 +457,10 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 16461.322
+  amount: 19380.694
   unit: kWh
   link:
-    source: flowsheet energy streams Q3, Q9, Q10, Q11, Q13 and Q14, 0.329 kWh/kg (D-008)
+    source: flowsheet energy streams Q3, Q9, Q10, Q11, Q13 and Q14, 0.388 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -433,7 +471,7 @@ exchanges:
   - Q11
   - Q13
   - Q14
-  source: flowsheet energy streams Q3, Q9, Q10, Q11, Q13 and Q14, 0.329 kWh/kg (D-008)
+  source: flowsheet energy streams Q3, Q9, Q10, Q11, Q13 and Q14, 0.388 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -445,7 +483,7 @@ exchanges:
 - key: emission:AA
   title: AA to the environment
   type: emission
-  amount: 1.992099660222663
+  amount: 2.004184313665832
   unit: kg
   provenance: calculated
   link:
@@ -471,7 +509,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 77.3486101591559
+  amount: 59.75855002003133
   unit: kg
   provenance: calculated
   link:
@@ -527,7 +565,7 @@ exchanges:
 - key: emission:EG
   title: EG to the environment
   type: emission
-  amount: 0.0518660949574945
+  amount: 0.03942882643626422
   unit: kg
   provenance: calculated
   link:
@@ -574,7 +612,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 53.402837452830866
+  amount: 42.59969284573409
   unit: kg
   provenance: calculated
   free: true
@@ -620,7 +658,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 339.9402994512605
+  amount: 285.7877315560514
   unit: kg
   provenance: calculated
   free: true
@@ -641,7 +679,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 2.7104471815726225
+  amount: 2.239642438081081
   unit: kg
   provenance: calculated
   free: true
@@ -769,9 +807,9 @@ provenance:
     and SSP (400 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:8129c3a89b970f6b48fc370313b53086bd22ceaa3bf1e8cf51f7bc8df4cc058d
-    lca/lca.yaml: sha256:a5e33ec005472ed8c0edefc0f0a2535ed292b3e538cd27ca9bffd922e149ebf1
-    process.yaml: sha256:e95c26d322be1dc63055812746a81d3163f54dc83eb777a49ea669de8ee5d90b
-    process/flowsheet.yaml: sha256:1d3c86bfd42b3912cf85f310a70da5eb83fa5538d437b3d4f646e86fe4ce391b
-    process/materials.yaml: sha256:7fdc753bb3c88aea3afcc828457ce66f9b8eb0e853dc376daed95465ac2fe042
+    equipment/equipment-list.yaml: sha256:557e48cac93f8df1fa2046f93c5eb1d915d7c3528bf080a5ea651deea7c8f54d
+    lca/lca.yaml: sha256:25f8a39a56f958bdaf1f5bdeac77f01ea15584bcc2ec5e758c147d9134bf400d
+    process.yaml: sha256:c1d52c10af108a253aa91253bbe892e32036154336fa72dc0b8328b2447f2348
+    process/flowsheet.yaml: sha256:4e571b3c9e867168cb2e8f087e4b0633f8a3e0d3b429f9326143380749b0e589
+    process/materials.yaml: sha256:81ed48d44316990dc66fe16adb8f00332c535b41628ba0548a64da1063199600
     process/simulation.yaml: sha256:fc9013e2dbdcf4ca6e89dd448bcb7501eb62fa1a9e1ea60f2b3419889b6831d2
