@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 121 engineering projects (a `plant.yaml` with a process
-flowsheet), 23 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
+The table lists 150 public process folders: 122 engineering projects (a `plant.yaml` with a process
+flowsheet), 22 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
@@ -54,7 +54,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`ammonia-cracking-1`](processes/ammonia-cracking-1/) | Hydrogen by catalytic ammonia cracking in a fired tubular cracker with PSA purification, the tail gas the only fuel (200 t/d) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonium-hydroxide-1`](processes/ammonium-hydroxide-1/) | Ammonium hydroxide (aqueous ammonia, 25 wt% NH3) by absorbing liquid ammonia in demineralised water (20 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonium-nitrate-1`](processes/ammonium-nitrate-1/) | Ammonium nitrate, fertiliser-grade prills, by pressure neutralisation of 60 wt% nitric acid with ammonia, evaporation and an abated prill tower (500 kt/a), and calcium ammonium nitrate (a hand-written Tier 1 dataset, LVIC-AAF BREF values) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI datasets) |
-| [`ammonium-sulfate-1`](processes/ammonium-sulfate-1/) | Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid (saturator-crystallizer, AP-42 dust) | concept (Tier 0 form, stoichiometric screening with some sourced values; not reviewed) | no (manifest and LCI dataset only) |
+| [`ammonium-sulfate-1`](processes/ammonium-sulfate-1/) | Ammonium sulfate by direct neutralisation of ammonia with sulfuric acid in a vacuum saturator-crystallizer (150 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`aniline-1`](processes/aniline-1/) | Aniline by adiabatic gas-phase hydrogenation of nitrobenzene (25 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`asu-1`](processes/asu-1/) | Cryogenic air separation unit, 500 t/d GOX | screening (calculation maturity: balanced; not independently reviewed) | yes (DEXPI P&IDs, BFD/PFD, 3D layout, MTO, LCA, DWSIM checks) |
 | [`benzoyl-chloride-1`](processes/benzoyl-chloride-1/) | Benzoyl chloride by semi-batch reaction of benzotrichloride with benzoic acid, HCl vent through a reflux condenser and batch vacuum distillation through a packed column (2000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
