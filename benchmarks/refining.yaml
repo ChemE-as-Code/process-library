@@ -23,15 +23,25 @@
 #   and 4.8 kWh/t, 97 to 215 kWh/t and 2.3 kWh/t. The datasets give 155 and 5 kWh/t (atmospheric; DOE
 #   also counts the boiler fuel of the steam, grid losses and desalting) and 169.7 and 3 kWh/t (vacuum).
 #
-# Catalytic reforming (catalytic-reforming-1):
-# - Hydrogen: the dataset takes the REF BREF's CCR figure (350 Nm3/t); UOP's range is a separate source.
-# - C5+ yield: follows from the hydrogen balance over pseudo-formulas with PRELIM's hydrogen contents
-#   (not chosen to fit a yield), so both references are independent checks.
-# - Transcription check by hand, not a reference: REF BREF Table 3.42 p. 171 gives 25 to 50 kWh/t and
-#   1400 to 2900 MJ/t of fuel for all reformer types; the dataset takes the midpoints.
-# - Cross-check by hand: the US DOE bandwidth study (2015, Table 4-2) gives 263 900 Btu/bbl onsite for
-#   US catalytic reforming in 2010; at an ASSUMED 0.75 t/m3 it is about 2 340 MJ/t, against the
-#   dataset's 2 150 MJ/t fuel plus 135 MJ/t electricity.
+# Catalytic reforming (catalytic-reforming-1, Tier 2 since #637; the KPIs are bound to the dataset
+# written from the flowsheet, lca/dataset.yaml):
+# - Hydrogen: the net gas's hydrogen (its H2 mass fraction 0.3674, flowsheet stream S24) per t of
+#   naphtha follows from the lumped conversions; UOP's range is an independent check. The REF BREF's
+#   "around 350 Nm3/t" for CCR (section 2.6) is no longer used by the dataset either (320 Nm3/t).
+# - C5+ yield: follows from the feed composition (SRC-1) and the conversions scaled to the aromatics
+#   of US 8,668,824 B2 run 1 and the C3 + C4 of US 11,834,615 B2 (processes/catalytic-reforming-1
+#   DESIGN.md D-004); the run-1 C5+ yield is not one of the fitted figures, so both references stay
+#   independent checks.
+# - Electricity and fuel: REF BREF Table 3.42 p. 171 gives 25 to 50 kWh/t and 1400 to 2900 MJ/t of
+#   fuel for all reformer types; the Tier 2 dataset no longer takes them, so they are now references.
+#   The fuel KPI compares heat absorbed (the dataset) with fuel fired (the BREF): out of range by
+#   definition when the furnace efficiency is above about 0.96, recorded with its reason.
+# - Cross-check by hand: US 8,668,824 B2 run 1 gives an overall heat duty of 321 MMBTU/H at 67 KBD;
+#   at an ASSUMED 0.75 t/m3 that is about 1020 MJ/t, against the dataset's 1114 MJ/t absorbed in the
+#   charge heater and interheaters. The US DOE bandwidth study (2015, Table 4-2) gives 263 900
+#   Btu/bbl onsite for US catalytic reforming in 2010, about 2 340 MJ/t at the same density.
+# - The superseded Tier 1 dataset (lca/datasets/catalytic-reforming-ccr.yaml) stays in the folder
+#   only while btx-1 links it and is not bound here.
 #
 # Hydrotreating (hydrotreating-1):
 # - Hydrogen: the dataset takes the make-up hydrogen of one operating diesel hydrotreater (Tian et al.
@@ -192,17 +202,29 @@ kpis:
   reforming-specific-electricity:
     title: Electricity per t of reformer feed
     unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.42, 25 to 50 kWh/t, all reformer types) is the dataset's own source. The US DOE
-      bandwidth study (2015) gives onsite energy per barrel only.
+    references:
+      - id: bref-ref-reformer-electricity
+        range: [25, 50]
+        basis: unallocated
+        note: All reformer types (semi-regenerative, cyclic, continuous), per t of feed; sources of 1997 to 2000. Independent of catalytic-reforming-1's Tier 2 dataset, which computes its drives (its Tier 1 dataset took the midpoint).
+        conditions: {technology: "catalytic reforming, all types", region: EU}
+        source: &bref-ref-reformer
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf
+          locator: Section 3.6, Table 3.42, p. 171
+          kind: bref
+          accessed: "2026-11-05"
   reforming-specific-fuel:
     title: Fuel fired per t of reformer feed
     unit: MJ/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.42, 1400 to 2900 MJ/t, all reformer types) is the dataset's own source. The US DOE
-      bandwidth study (2015, Table 4-2) gives onsite energy per barrel only (file comment).
+    references:
+      - id: bref-ref-reformer-fuel
+        range: [1400, 2900]
+        basis: unallocated
+        note: Fuel fired, all reformer types, per t of feed; sources of 1997 to 2000. A dataset that counts heat absorbed compares below it by its furnace efficiency.
+        conditions: {technology: "catalytic reforming, all types", region: EU}
+        source:
+          <<: *bref-ref-reformer
   ht-distillate-hydrogen:
     title: Hydrogen consumption per t of distillate feed hydrotreated
     unit: kg/t
@@ -342,20 +364,38 @@ datasets:
         reference: bref-ref-vdu-co2-plant
         out_of_range_reason: "The plant's value is calculated by the source for its own fuel of 512 MJ/t (639.5 GWh/yr over 4.5 Mt/yr, Table 3.78); the dataset burns the REF BREF midpoint of 600 MJ/t at IPCC's refinery gas default of 57.6 kg/GJ, so 34.6 kg/t. The plant's implied factor, about 80 kg/GJ, suggests a liquid fuel; one plant, not a range."
   - process: catalytic-reforming-1
-    dataset: catalytic-reforming-ccr
-    conditions: {technology: CCR, basis: conceptual inventory with pseudo-components}
+    dataset: catalytic-reforming-of-heavy-naphtha-with-continuous-catalyst-regeneration-ccr-200-t-h-of-naphtha
+    conditions: {technology: "CCR, four stacked radial-flow reactors at 515 degC inlet, 0.6 to 0.45 MPa(a), Pt-Sn/alumina; reformate of 75.8 wt% aromatics (RON about 100)", feed: "hydrotreated heavy naphtha, C6 to C9+ lumps of an industrial CCR feed (53/29/19 mol% P/N/A)", basis: "concept balance solved by core; ASSUMED conversions scaled to open yield figures (DESIGN.md D-004)"}
     kpis:
-      reforming-hydrogen-yield: {expression: product:hydrogen / feed:naphtha, reference: uop-ccr-platforming-hydrogen}
+      reforming-hydrogen-yield: {expression: product:hydrogen * 0.3674 / feed:NAP, reference: uop-ccr-platforming-hydrogen}
       reforming-c5-yield:
-        expression: product:reformate / feed:naphtha
+        expression: product:reformate / feed:NAP
         reference: uop-ccr-platforming-c5
         out_of_range_reason: >-
-          0.866, just above UOP's 82 to 86 wt% for RON 100 to 106 and below the patent's 87.4 wt% at
-          RON 100 (us8668824-run1-c5). The yield follows from the hydrogen balance over pseudo-formulas
-          with PRELIM's hydrogen contents of hydrotreated naphtha (15.7 wt%) and reformate (12.3 wt%);
-          it moves by about 9 % per half point of reformate hydrogen (processes/catalytic-reforming-1/README.md).
-      reforming-specific-electricity: {expression: feed:electricity / feed:naphtha}
-      reforming-specific-fuel: {expression: feed:fuel / feed:naphtha}
+          0.881, above UOP's 82 to 86 wt% for RON 100 to 106 and the patent's 87.4 wt% at RON 100
+          (us8668824-run1-c5, simulated at 1300 kPa, H2/HC 4.5). The feed is rich (29 mol% naphthenes,
+          19 mol% aromatics; SRC-1) and only 5.6 wt% of it is cracked to C3 + C4 and 2.5 wt% to C1 + C2,
+          the C3 + C4 tied to US 11,834,615 B2's examples at 8 bar (C5+ 89.09 and 87.2 wt% there); the
+          dataset's yield sits between those two examples (processes/catalytic-reforming-1/DESIGN.md D-004).
+      reforming-specific-electricity:
+        expression: feed:POWER / feed:NAP
+        reference: bref-ref-reformer-electricity
+        out_of_range_reason: >-
+          52.6 kWh/t, just above the REF BREF's 25 to 50 kWh/t for all reformer types (sources of
+          1997 to 2000): both compressors are counted with electric drives (the recycle compressor
+          14.7 and the two-stage net gas compressor to 2.45 MPa(a) for recontacting 35.1 kWh/t);
+          many reformers drive them by steam turbines, and older units recontact at lower pressure or
+          not at all (processes/catalytic-reforming-1/DESIGN.md D-008).
+      reforming-specific-fuel:
+        expression: feed:FUEL / feed:NAP
+        reference: bref-ref-reformer-fuel
+        out_of_range_reason: >-
+          1348 MJ/t of heat absorbed (charge heater and interheaters 1114, stabiliser reboiler 234),
+          just below the REF BREF's 1400 to 2900 MJ/t of fuel fired: the dataset counts the process
+          duty and leaves the furnace efficiency to the linked background heat (lca/lca.yaml
+          system_boundary.excluded); at a fired efficiency of 0.85 to 0.90 the fuel would be about 1500
+          to 1590 MJ/t, inside the range, part of it recovered as convection-section steam that the
+          dataset does not count (processes/catalytic-reforming-1/DESIGN.md D-008).
   - process: hydrotreating-1
     dataset: gas-oil-hydrodesulfurisation
     conditions: {technology: "fixed-bed CoMo gas oil HDS to about 10 mg/kg S, straight-run feed 0.49 wt-% S", basis: conceptual inventory, per: t of feed}

@@ -171,7 +171,7 @@ library's natural-gas consumers take it as `methane`. Crude oil and the crude di
 without a composition and with the IPCC 2006 default net calorific value of their fuel category as
 `lhv` (a category default, not a value of the cut). Catalytic-reforming-1 uses the same naphtha,
 liquefied petroleum gas and refinery fuel gas entries, and fcc-1 the liquefied petroleum gas and
-refinery fuel gas entries (their datasets use ASSUMED pseudo-formulas of their own). The products
+refinery fuel gas entries (fcc-1's dataset uses ASSUMED pseudo-formulas of its own; catalytic-reforming-1's flowsheet carries its feed and products as lumps by class and carbon number). The products
 of hydrotreating-1, catalytic-reforming-1, fcc-1 and hydrocracking-1 (`diesel`, `reformate`,
 `fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `hydrocracked-products`, `unconverted-oil`)
 carry the IPCC category NCV their dataset allocates by, in the same form. A typical composition is added, with its source, with the
@@ -183,7 +183,7 @@ from `crude-c4`, `c4-raffinate` (raffinate-1; the slug avoids the `<name>-1` for
 and `c4-acetylenes-purge`, and btx-1 brought `aromatics-raffinate`, `heavy-aromatics` and `xylenes`,
 all mixtures. `reformate` got its first composition with btx-1: one typical slate of US DOE
 (2000), Table 4-1, with its source and the ASSUMED wt% reading in the entry;
-catalytic-reforming-1 keeps its own pseudo-formula. `xylenes` has a composition from the same
+catalytic-reforming-1 carries its own composition from its flowsheet. Its net gas is the grade `hydrogen/reformer-net-gas` (about 91 mol% H2), counted by the mass of the gas. `xylenes` has a composition from the same
 source (Table 4-2). A mixture may carry a `cas` when a CAS number names the mixture itself, as
 1330-20-7 does for mixed xylenes; it then has no `inchikey` or `pubchem_cid`, since those name a
 single structure, and the entry's note says so.
