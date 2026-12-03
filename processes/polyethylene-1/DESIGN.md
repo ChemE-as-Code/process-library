@@ -366,8 +366,8 @@ flowsheet does not carry (fugitives, treater regeneration).
   written from the gas, so the heat of solution is inside it; the heat of fusion and the melt's
   heat capacity are in the script only.
 - **L-4: compressors are pass-through steps.** Their shaft power and discharge temperature are not
-  calculated by propagate; the script computes them as ideal-gas stages. **New core issue** (see
-  the PR).
+  calculated by propagate; the script computes them as ideal-gas stages. **New core issue
+  core#411.**
 - **L-5: no continuous column model.** C301 is a component split; its reboiler and condenser come
   from the script's energy balance with an ASSUMED reflux. Existing core#400 (commented).
 - **L-6: adiabatic mixer and reactor temperatures** (the reactor feed S7, the recycled diluent
