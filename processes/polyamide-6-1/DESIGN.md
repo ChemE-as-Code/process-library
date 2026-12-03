@@ -138,7 +138,9 @@ inlet (CHAIN 0.2474 of the water, ADD 0.89230 and CYC 0.01835 of the caprolactam
 oligomers, the conversions depend on the recycle: they were recalculated four times through the
 tear until the outlet met the targets (within 0.1 %). RING opens the recycled oligomers so that
 the melt leaves at the equilibrium whatever the feed holds; this **assumes** that the recycled
-oligomers re-equilibrate. SRC-2 shows that recycling an unhydrolysed concentrate raises the
+oligomers re-equilibrate: RING opens 17.4 kg of returned cyclic oligomers per t of chips (S3,
+108.9 kg/h), which a plant would otherwise have to hydrolyse (a missing heat duty) or purge (up to
+17 kg/t more caprolactam). SRC-2 shows that recycling an unhydrolysed concentrate raises the
 polymer's cyclic dimer (0.62 to 0.92 wt%) and that hydrolysing the concentrate first (about
 265 C, 4 h) brings it back (0.63); the hydrolyser is not in the flowsheet (an open input, and an
 exclusion in the LCI).
@@ -208,8 +210,9 @@ and caprolactam (an estimation method, SRC-7).
 closed here: SRC-1 does not say whether its figure is primary or final energy or how it adds fuel
 and power; the flowsheet counts process duties only (no heater or boiler losses, heat losses,
 tracing of the molten lines at about 360 to 400 K, tanks and buildings, chilled water, compressed
-air, start-ups), the evaporator rests on an ASSUMED economy of 2.5 (a single effect would add
-about 0.5 GJ/t), and the powers are ASSUMED. The dataset states these exclusions
+air, start-ups), the evaporator rests on an ASSUMED economy of 2.5 (a single effect, economy
+about 1, would add about 1.8 GJ/t; one effect fewer, economy about 1.8, about 0.5 GJ/t), and the
+powers are ASSUMED. The dataset states these exclusions
 (`system_boundary.excluded`), and the benchmark records the gap (out_of_range_reason). The
 evaporator is the largest consumer (60 % of the steam): the extraction's water ratio (SRC-2's
 1.2 kg/kg) sets it.
@@ -225,8 +228,9 @@ evaporator is the largest consumer (60 % of the steam): the extraction's water r
 - **Hot melt and hot liquids**: the melt at 533 K, the heat-transfer oil at 573 K, the
   concentrate at 393 K and the extraction water at 373 K: burns, and a melt or oil leak above its
   flash point. Caprolactam's flash point is 398 K (125 C) and its explosive limits 1.4 to 8.0 %
-  (SRC-6): the tube (473 to 533 K), the melt and the hot concentrate (393 K) hold caprolactam
-  above its flash point, the feed tank (358 K) about 40 K below it, so **air must be kept out**: nitrogen blankets on the feed tank, the tube's head and
+  (SRC-6): the tube (473 to 533 K) and the melt hold caprolactam above its flash point, the hot
+  concentrate (393 K, 10 wt% water) about 5 K below it and the feed tank (358 K) about 40 K below
+  it, so **air must be kept out**: nitrogen blankets on the feed tank, the tube's head and
   reflux column, the melt pump and the evaporator's concentrate tank, with low-oxygen
   monitoring. The heat-transfer oil circuit (fired heater, 573 K, above the melt's 533 K) needs
   a high-temperature trip on the oil and leak detection; its fluid's own flash and autoignition
@@ -268,7 +272,10 @@ Per t of chips: 997.4 kg caprolactam, 1.5 kg acetic acid, 10 kg nitrogen, 134 kg
 water. The caprolactam lies 0.3 % below SRC-1 Table 9.5's 1 to 1.15 t/t: 1 t of chips carries
 1.5 kg of bound acid, 0.55 kg of water bound as chain ends and 0.6 kg of moisture besides the
 caprolactam units and the residuals, and the only losses are 0.05 kg/t to the purge and 8 g/t to
-air; off-grade, start-ups and an oligomer purge are not in the flowsheet.
+air; off-grade, start-ups and an oligomer purge are not in the flowsheet. Plants use more than
+1 t/t also because they purge part of the oligomers (up to 17.4 kg/t here, D-005) and lose
+organics to the wastewater (SRC-1 Table 9.3's 4.3 to 5.7 kg/t of COD before treatment suggests
+about 2 kg/t, against the model's 0.055 kg/t in the purge).
 
 ## Method and dependency table
 

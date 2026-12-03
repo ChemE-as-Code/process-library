@@ -54,8 +54,9 @@ Headline numbers and their caveats:
   caprolactam.
 - Every separation is a component split with ASSUMED or hand-calculated shares; core has no
   property package for caprolactam-water-oligomer mixtures, no solid phase and no evaporator or
-  dryer duty (L-2 to L-5). The recycled oligomers are taken to re-equilibrate in the tube; the
-  hydrolysis of the concentrate that US 5 218 080 A needs for this is not in the flowsheet (D-005).
+  dryer duty (L-2 to L-5). The recycled oligomers (17.4 kg/t) are taken to re-equilibrate in
+  the tube; the hydrolysis of the concentrate that US 5 218 080 A uses to hold the dimer is not
+  in the flowsheet (D-005).
 - Hazards (D-009): caprolactam vapour from the hot strands and its dust where flakes are handled
   (an irritant; NIOSH REL 1 mg/m3), the melt at 533 K and the heat-transfer oil at 573 K, caprolactam
   above its 398 K flash point in the tube and the hot lines under nitrogen blankets, nitrogen
