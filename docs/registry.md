@@ -203,8 +203,9 @@ The energy, carbon and waste entries follow the same rule. e-fuels-1 brought
 `fischer-tropsch-fuel`, plastic-pyrolysis-1 brought `mixed-polyolefin-waste`,
 `plastic-pyrolysis-oil`, `plastic-pyrolysis-gas` and `pyrolysis-char`, and waste-incineration-1
 brought `municipal-solid-waste`. All are mixtures without a composition. The pyrolysis oil and
-gas carry the IPCC category NCV their dataset allocates by (naphtha and ethane, an ASSUMED match),
-as the refining products do. The others have no `lhv`. The incinerated waste's ultimate analysis
+gas carry an IPCC category NCV (naphtha and ethane, an ASSUMED match), as the refining products
+do; plastic-pyrolysis-1's Tier 2 dataset allocates by the LHVs of its own modelled oil and gas
+(42.0 and 46.4 MJ/kg) and gives the oil's difference as a `properties_reason`. The others have no `lhv`. The incinerated waste's ultimate analysis
 is in waste-incineration-1's flowsheet (its lumped components, process/materials.yaml, and
 DESIGN.md D-003), not in the registry, because it is one average waste built from separate ranges.
 
