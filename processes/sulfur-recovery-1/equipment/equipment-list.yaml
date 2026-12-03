@@ -1,0 +1,35 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties and conditions of the balance (process/flowsheet.yaml, scripts/balance.py).
+# Design pressures, temperatures, materials and sizes are not set yet (basic engineering);
+# carbon steel with refractory lining in the furnace and the incinerator and steam-jacketed
+# sulfur lines are the usual choices, to be confirmed. All values ASSUMED unless a source is
+# named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: K-101, type: Compressor, service: "Combustion air blower (main and trim air to the acid gas burner)",
+     notes: "9.09 t/h of air from ambient to 175 kPa(a), one stage at 75 % isentropic efficiency, 180 kW electric with a 95 % drive (P1), discharge 365 K (ASSUMED, D-008). Main air on the acid gas flow, trim air on the H2S analyser after E-202 (D-005, SRC-3)."}
+  - {tag: F-101, type: Furnace, service: "Acid gas burner and reaction furnace (refractory lined): about one third of the H2S burnt to SO2, the Claus reaction in the gas phase",
+     notes: "5.29 t/h of acid gas (84.9 mol% H2S wet) and 9.09 t/h of air at about 165 kPa(a); 31.9 % of the H2S burnt; adiabatic furnace temperature about 1600 K with the sulfur as S2 (scripts/balance.py check), inside AP-42's 980 to 1540 degC (SRC-2). Modelled as R101, R102 and R103 (L-2)."}
+  - {tag: E-100, type: HeatExchanger, service: "Waste heat boiler on the furnace gas (HP steam 4500 kPa(a))",
+     notes: "Furnace gas to 623 K; 6.02 MW gross, of which 0.70 MW to the three reheaters (Q2 to Q4) and 5.32 MW exported as HP steam (Q1, core's conversion duty of R103), about 8.1 t/h of saturated steam from boiler feed water at 378 K (D-008)."}
+  - {tag: E-101, type: HeatExchanger, service: "First sulfur condenser (LP steam 450 kPa(a)), sulfur rundown through a seal leg",
+     notes: "623 K to 433 K, 2.84 t/h of sulfur, 1.09 MW (Q5)."}
+  - {tag: H-201, type: HeatExchanger, service: "First reheater (HP steam)", notes: "433 K to 513 K, 0.30 MW (Q2)."}
+  - {tag: R-201, type: Reactor, service: "First Claus converter, activated alumina, adiabatic",
+     notes: "Inlet 513 K, outlet 591 K, 85 % of the SO2 converted (D-006); 1.03 t/h of sulfur recovered in E-201."}
+  - {tag: E-201, type: HeatExchanger, service: "Second sulfur condenser (LP steam)", notes: "591 K to 433 K, 0.71 MW (Q6)."}
+  - {tag: H-202, type: HeatExchanger, service: "Second reheater (HP steam)", notes: "433 K to 483 K, 0.18 MW (Q3)."}
+  - {tag: R-202, type: Reactor, service: "Second Claus converter, activated alumina, adiabatic",
+     notes: "Inlet 483 K, outlet 496 K, 85 % of the SO2 converted; its gas leaves with 1.5 mol% H2S and 0.07 mol% SO2 (D-005, D-006). The margin to the sulfur dew point is not checked (open input)."}
+  - {tag: E-202, type: HeatExchanger, service: "Third sulfur condenser (LP steam)", notes: "496 K to 433 K, 0.24 MW (Q7); 0.16 t/h of sulfur."}
+  - {tag: K-301, type: Compressor, service: "Oxidation air blower", notes: "0.84 t/h of air to 135 kPa(a), 8.4 kW (P2), for 1 mol O2 per mol H2S at R-301 (D-006)."}
+  - {tag: H-301, type: HeatExchanger, service: "Third reheater (HP steam)", notes: "427 K to 483 K, 0.22 MW (Q4)."}
+  - {tag: R-301, type: Reactor, service: "Selective oxidation reactor (SuperClaus type): iron and chromium oxides on alumina, adiabatic",
+     notes: "Inlet 483 K, outlet 559 K; 72.2 % of the H2S to sulfur and 5 % to SO2, a lumped operating figure (D-006); the catalyst has no Claus activity (SRC-3), so the SO2 of the Claus tail gas passes."}
+  - {tag: E-301, type: HeatExchanger, service: "Final sulfur condenser (LP steam) with demister", notes: "559 K to 433 K, 0.50 MW (Q8); 0.14 t/h of sulfur."}
+  - {tag: F-401, type: Furnace, service: "Thermal incinerator on natural gas, with stack",
+     notes: "Tail gas 11.06 t/h, natural gas 235 kg/h and 5.65 t/h of air; 973 K, 2 mol% O2 in the flue gas (D-007), above AP-42's 650 degC for burning all H2S (SRC-2). No heat recovery (D-007)."}
+  - {tag: T-501, type: Tank, service: "Sulfur pit (concrete, steam coils, swept vapour space)",
+     notes: "4.17 t/h of liquid sulfur at about 433 K; degassing, sweep air and the pit's steam are not modelled (D-009)."}
+  - {tag: P-501, type: CentrifugalPump, service: "Sulfur pump to storage (steam-jacketed)", notes: "4.17 t/h to 500 kPa(a), 0.5 kW (P3)."}
