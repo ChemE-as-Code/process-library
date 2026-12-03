@@ -173,7 +173,7 @@ def test_the_raffinate_is_subdivided():
     assert flows["product:RAF2"].get("free") is True
     assert "allocation" not in _load("lca/lca.yaml")
     mappings = _load("lca/mappings.yaml")["exchanges"]
-    assert mappings["feed:IBC"]["dataset"]["product"] == "product:c4-raffinate"
+    assert mappings["feed:IBC"]["dataset"]["product"] == "product:RAF1"
     assert (KIT / mappings["feed:IBC"]["dataset"]["path"]).is_file()
     assert mappings["feed:MEOH"]["dataset"]["path"] == "processes/methanol-1/lca/dataset.yaml"
     dataset = _load("lca/dataset.yaml")

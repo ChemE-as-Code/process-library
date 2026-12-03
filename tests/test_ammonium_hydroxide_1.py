@@ -138,10 +138,13 @@ def test_the_lci_links_ammonia_1_and_counts_the_vent():
 
 
 def test_the_consumer_links_this_product():
-    """power-generation-1's SCR reagent links the 25 wt% solution kg for kg."""
+    """power-generation-1's SCR reagent and waste-incineration-1's SNCR ammonia water (#595) link
+    the 25 wt% solution kg for kg."""
+    aq = {"path": "processes/ammonium-hydroxide-1/lca/dataset.yaml", "product": "product:AQ"}
     pg = _load("lca/mappings.yaml", KIT / "processes" / "power-generation-1")
-    assert pg["exchanges"]["consumable:scr-ammonia"]["dataset"] == {
-        "path": "processes/ammonium-hydroxide-1/lca/dataset.yaml", "product": "product:AQ"}
+    assert pg["exchanges"]["consumable:scr-ammonia"]["dataset"] == aq
+    wi = _load("lca/mappings.yaml", KIT / "processes" / "waste-incineration-1")
+    assert wi["exchanges"]["feed:NH3W"]["dataset"] == aq
 
 
 def test_requires_core_1_13_and_is_public():
