@@ -1,13 +1,16 @@
 # Benchmarks of synthetic fuels from H2 and CO2. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Values are facts from the cited source, in our own form.
 #
-# The references come from Zang et al. 2021 (Argonne, Aspen Plus, kinetic RWGS at 600 degC with
+# Most references come from Zang et al. 2021 (Argonne, Aspen Plus, kinetic RWGS at 600 degC with
 # 36 % CO2 conversion per pass, glycol CO2 recycle, PSA H2 recycle, residues burned in a Rankine
-# cycle). The dataset e-fuels-1 comes from König et al. 2015 (DLR, equilibrium RWGS at 900 degC
-# with external recycle, residues burned in the RWGS reformer). The two are independent, but they
+# cycle). The dataset e-fuels-1 follows König et al. 2015 (DLR, equilibrium RWGS at 900 degC
+# with internal and external recycle, residues burned in the RWGS reformer), modelled. The two are independent, but they
 # are single simulations, not ranges of plants: each reference is one value, recorded as a
 # zero-width range and not widened. The designs differ, so every KPI is outside and explained;
 # the KPIs show how far the two concepts lie apart, not whether the dataset is right.
+# e-fuels-1's carbon conversion is bound to Rojas-Michaga et al. 2023 (an independent RWGS-FT
+# PtL design, CC BY); Albrecht et al. 2017 is recorded beside it for context only, since
+# e-fuels-1 takes its FT model from it.
 schema: cheme-as-code/benchmarks/v1
 family: synthetic-fuels
 
@@ -42,6 +45,28 @@ kpis:
           locator: Results, integrated system, p. F, and Discussion, p. H (45 % in the abstract)
           kind: peer-reviewed
           accessed: "2026-11-05"
+      - id: rojas-michaga-2023-ft-carbon
+        range: [0.880, 0.880]
+        basis: unallocated
+        note: "The source's carbon conversion, 88.0 % (section 3.1.1): carbon in the products over carbon in the feed; its RWGS furnace burns a tail-gas split with the electrolyser's oxygen and the flue gas's CO2 goes back to the RWGS (section 2), and the CO2 comes from DAC. One value, recorded as a zero-width range."
+        conditions: {technology: "RWGS 850 degC and 5 bar (Gibbs), oxy-fired with flue-gas recycle; cobalt FT 240 degC and 25 bar (kinetic, 75 % CO per pass); hydrocracking; jet fuel with naphtha and diesel", region: UK, year: 2023}
+        source:
+          citation: "Rojas-Michaga, M.F., Michailos, S., Cardozo, E., Akram, M., Hughes, K.J., Ingham, D., Pourkashanian, M. (2023) Sustainable aviation fuel (SAF) production through power-to-liquid (PtL): A combined techno-economic and life cycle assessment. Energy Convers. Manag. 292:117427, doi:10.1016/j.enconman.2023.117427 (CC BY)"
+          url: https://eprints.whiterose.ac.uk/id/eprint/232615/
+          locator: section 3.1.1 (carbon conversion 88.0 %), section 2 (RWGS oxy-combustion and flue-gas recycle)
+          kind: peer-reviewed
+          accessed: "2026-12-03"
+      - id: albrecht-2017-ptl-carbon
+        range: [0.98, 0.98]
+        basis: unallocated
+        note: "Carbon conversion of the PtL case, 98 % (Table 7), with an oxy-fuel burner and the tail gas recycled. Not independent of e-fuels-1: its FT model (alpha, methane yield, per-pass conversion) is this source's. Context only, not bound."
+        conditions: {technology: "rWGS 900 degC (Gibbs) with oxy-fuel burner, cobalt LTFT fixed bed 230 degC and 25 bar, hydrocracking", region: DE, year: 2017}
+        source:
+          citation: "Albrecht, F.G., König, D.H., Baucks, N., Dietrich, R.-U. (2017) A standardized methodology for the techno-economic evaluation of alternative fuels - A case study. Fuel 194:511-526, doi:10.1016/j.fuel.2016.12.003 (accepted manuscript, DLR elib 109190)"
+          url: https://elib.dlr.de/109190/
+          locator: Table 7 (manuscript p. 25)
+          kind: peer-reviewed
+          accessed: "2026-12-03"
   ft-fuel-per-h2-energy:
     title: Liquid fuel LHV per LHV of the hydrogen fed
     unit: MJ/MJ
@@ -106,27 +131,27 @@ kpis:
 
 datasets:
   - process: e-fuels-1
-    dataset: fischer-tropsch-fuel-rwgs-co2-h2
-    conditions: {technology: "RWGS 900 degC and 2.5 MPa (equilibrium) with external recycle, cobalt LTFT 225 degC, hydrocracking; H2 at plant pressure", basis: "one simulation (König et al. 2015), conceptual inventory"}
+    dataset: fischer-tropsch-e-fuels-from-co2-and-electrolytic-hydrogen-rwgs-cobalt-ft-hydrocracking
+    conditions: {technology: "fired RWGS reformer at 1173 K (equilibrium) with internal and external recycle, cobalt slurry FT 498 K (ASF alpha 0.85), wax hydrocracking to extinction, fractionation into kerosene, diesel and naphtha; H2 at 3.0 MPa, CO2 from a 15.3 MPa pipeline; loop purge and light ends burnt with air", basis: "concept design after König et al. 2015 at 100 MW (LHV) of hydrogen (e-fuels-1 DESIGN.md D-010)"}
     kpis:
+      # the fuels: the three cuts together, S40 + S41 + S42 of the flowsheet
       ft-specific-co2:
-        expression: feed:CO2 / product:fischer-tropsch-fuel
-        per: product:fischer-tropsch-fuel
+        expression: feed:CO2 / (product:KERO + product:DIES + product:NAPH)
         reference: zang-2021-ft-co2
-        out_of_range_reason: "Different design: König et al. reach 73.7 % carbon conversion with an equilibrium RWGS at 900 degC and an external recycle, against 45.5 % in Zang et al. (kinetic RWGS at 600 degC), so less CO2 is fed per t of fuel."
+        out_of_range_reason: "Different design: 4.62 t/t here. The fired equilibrium RWGS at 1173 K with internal and external recycle converts 67.0 % of the CO2's carbon into fuels, against 45.5 % in Zang et al. (kinetic RWGS at 600 degC, 36 % per pass), so less CO2 is fed per t of fuel."
       ft-carbon-conversion:
-        expression: product:fischer-tropsch-fuel * 0.84614 / (feed:CO2 * 0.272921)
-        reference: zang-2021-ft-carbon
-        out_of_range_reason: "Same design difference as ft-specific-co2 (73.7 % in the dataset's source against 45.5 %). The dataset's 74.5 % is above its source's 73.7 % because its model fuel C12H26 carries a little more carbon than the source's product."
+        # carbon mass fractions of the lumps n-undecane, n-octadecane, n-hexane and of CO2 (IUPAC 2021 atomic weights)
+        expression: (product:KERO * 0.84525 + product:DIES * 0.84953 + product:NAPH * 0.83627) / (feed:CO2 * 0.272918)
+        reference: rojas-michaga-2023-ft-carbon
+        out_of_range_reason: "67.0 % here against 88.0 % in Rojas-Michaga et al. 2023. They fire the RWGS furnace with the electrolyser's oxygen and recycle the flue gas's CO2 to the RWGS feed (their section 2), so carbon leaves only with the DAC and the purge; here the loop purge and light ends burn with air and their carbon leaves as flue CO2 (D-008). Albrecht et al. 2017 (oxy-fuel, 98 %) and Zang et al. 2021 (45.5 %) bracket the value."
       ft-fuel-per-h2-energy:
-        expression: product:fischer-tropsch-fuel * 43.92 / (feed:H2 * 119.95)
+        expression: (product:KERO * 44.522 + product:DIES * 44.255 + product:NAPH * 45.102) / ((feed:H2 + feed:H2HC) * 119.95)
         reference: zang-2021-ft-h2-energy
-        out_of_range_reason: "Higher carbon conversion means less H2 is burned with the residues: 66.9 % here, the source's 66.8 % chemical conversion efficiency, against 58.2 % in Zang et al."
+        out_of_range_reason: "61.5 % here against 58.2 % in Zang et al.: the higher carbon conversion (67.0 against 45.5 %) burns less hydrogen with the residues. The LHVs are the lumps' from the formation enthalpies (e-fuels-1 lca/lca.yaml), hydrogen the registry's."
       ft-specific-electricity:
-        expression: feed:electricity / product:fischer-tropsch-fuel
-        per: product:fischer-tropsch-fuel
+        expression: feed:POWER / (product:KERO + product:DIES + product:NAPH)
         reference: zang-2021-ft-power
-        out_of_range_reason: "The dataset's source delivers H2 at the plant pressure (no H2 compressor) and has no CO2 separator or PSA: its large recycle (total recycle about 5 times the fresh feed, section 4.3) is only recompressed across the 0.3 MPa loop pressure drop (sections 3 and 4.1). Zang et al. compress H2 from 20 bar and run a glycol CO2 recycle and a PSA. The dataset's value is also recovered from a rounded efficiency (lca dataset, feed:electricity)."
+        out_of_range_reason: "224 kWh/t here against 1369 in Zang et al.: the hydrogen arrives at 3.0 MPa (no hydrogen compressor) and the CO2 from a 15.3 MPa pipeline (no CO2 compressor); there is no CO2 separator, PSA or refrigeration, and the large FT recycle is only recompressed across the loop's pressure drop (D-009). Zang et al. compress H2 from 20 bar and CO2 from 1 bar and run a glycol CO2 recycle and a PSA."
   - process: e-methane-1
     dataset: e-methane-by-two-stage-co2-methanation-of-electrolytic-hydrogen-200-nm3-h-h2-50.8-nm3-h-sng
     conditions: {technology: "two-stage catalytic CO2 methanation (honeycomb reactor 92 %, fixed-bed polishing at equilibrium, 513 K), 1.5 MPa, adsorption drying, injection at 5.0 MPa; H2 dry at 120 kPa(a) compressed in the plant, CO2 let down from a dense-phase pipeline; the condensate degassed to air", basis: "concept design at STORE&GO Falkenhagen's 200 Nm3/h H2 point"}

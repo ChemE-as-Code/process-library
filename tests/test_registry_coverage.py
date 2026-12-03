@@ -43,7 +43,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "copper-i-chloride-1/consumable:nitrogen": "nitrogen",
     "copper-i-chloride-1/consumable:rinse-water": "water",
     "cumene-1/product:LPG": "propane",  # propane (LPG) to sale or fuel, a co-product
-    "e-fuels-1/feed:O2": "air",  # combustion oxygen from ambient air
     "ethanol-1/consumable:caustic-soda": "sodium-hydroxide",
     "ethanol-1/consumable:phosphoric-acid": "phosphoric-acid",
     "glycerol-1/feed:ACF": "activated-carbon",  # its water note still says "no registry entry yet"
@@ -120,8 +119,6 @@ NO_REGISTRY_IDENTITY = {
     "hydroxylamine-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "iodine-1/feed:BRINE": "natural iodide brine from the wellfield, of no fixed composition",
     "iodomethane-1/consumable:molecular-sieve": SORBENT,
-    "iron-steel-1/feed:other-iron": "not named by the source, so no registry identity (process.yaml comment)",
-    "iron-steel-1/feed:sinter-additives": "not named by the source, so no registry identity (process.yaml comment)",
     "isobutene-1/product:FUELGAS": FUEL_RESIDUE,
     "isobutene-1/product:HEAVIES": FUEL_RESIDUE,
     "lime-1/consumable:refractory-lining": ARTICLE,

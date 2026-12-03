@@ -702,6 +702,15 @@ allocation:
       enthalpies of the flowsheet's materials, the steam by the heat it carries; given in the study
       (processes/propylene-pdh-1/lca/lca.yaml, DESIGN.md D-011). About 89 % to propylene, 9 % to
       hydrogen and 2 % to the steam.
+  e-fuels-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Fischer-Tropsch e-kerosene, e-diesel and naphtha are co-produced fuel cuts of one synthesis
+      and upgrading train, so energy content (LHV) is the physical relationship (hierarchy step 2).
+      LHVs from the formation enthalpies of the flowsheet's lumps (n-undecane, n-octadecane,
+      n-hexane), given in the study (processes/e-fuels-1/lca/lca.yaml, DESIGN.md D-011). About
+      61 % to kerosene, 18 % to diesel and 21 % to naphtha; no steam or power is exported.
   waste-incineration-1:
     method: exergy
     rule: deviation
@@ -841,7 +850,13 @@ biosphere:
     source: Toluene (CAS 108-88-3) to air from a solvent vent (benzyl-alcohol-1's degassing vent after its condenser) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; checked 2026-12-02).
   HF:
     flow: {name: Hydrogen fluoride, categories: [air], uuid: 24541c8c-9f11-49ae-9de5-456f238a3f5e}
-    source: Hydrogen fluoride (CAS 7664-39-3) to air, or a scrubbed off-gas's fluoride counted as HF (phosphoric-acid-1, iron-steel-1, npk-fertilizers-1, hydrogen-fluoride-1, waste-incineration-1's stack) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; the identity aluminium-1 carries inline and waste-incineration-1's Tier 1 dataset linked; checked 2026-12-03).
+    source: Hydrogen fluoride (CAS 7664-39-3) to air, or a scrubbed off-gas's fluoride counted as HF (phosphoric-acid-1, iron-steel-1, npk-fertilizers-1, hydrogen-fluoride-1, waste-incineration-1's stack, aluminium-1's roof and stack) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; the identity aluminium-1's Tier 1 dataset carried inline and waste-incineration-1's Tier 1 dataset linked; checked 2026-12-03).
+  CF4:
+    flow: {name: "Methane, tetrafluoro-, R-14", categories: [air], uuid: 33681770-a0e1-4ce8-93c3-941fd607fa5f}
+    source: Tetrafluoromethane (CAS 75-73-0, PFC-14) to air from the anode effects of aluminium electrolysis (aluminium-1) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified, the identity aluminium-1's Tier 1 dataset carried inline; checked 2026-12-03). Core's packaged ipcc2021 method and crosswalk do not characterise it yet (core issue, aluminium-1 DESIGN.md L-5).
+  C2F6:
+    flow: {name: "Ethane, hexafluoro-, HFC-116", categories: [air], uuid: acc39720-dda7-4b3a-80c7-c6394cad4191}
+    source: Hexafluoroethane (CAS 76-16-4, PFC-116) to air from the anode effects of aluminium electrolysis (aluminium-1) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified, the identity aluminium-1's Tier 1 dataset carried inline; checked 2026-12-03). As CF4 for core's method.
 
 # Free emissions that are atmospheric pass-through: components taken in with the ambient air and
 # returned to the atmosphere unchanged. DECISION: they are NOT exported as biosphere exchanges,
@@ -972,3 +987,23 @@ pass_through:
     decision: "Declared zero (carbon-capture-1: the formate standing for MEA's degradation products stays in the solvent and leaves with the reclaimer waste, at 0 in the depleted flue gas S7, D-006); not exported. A release is an emission with its flow, not free."
   NAOH:
     decision: "Declared zero (carbon-capture-1: the reclaimer's NaOH leaves with its waste, at 0 in the depleted flue gas S7, D-006; bio-ethylene-1: sodium hydroxide, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."
+  FE2O3:
+    decision: "Declared zero (iron-steel-1: hematite of the burden, all to sinter, metal and slag, at 0 in the five stacks; the stack dust is estimated as particulate matter, D-012); not exported. A release is an emission with its flow, not free."
+  FEO:
+    decision: "Declared zero (iron-steel-1: the slags' iron oxide, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  FE:
+    decision: "Declared zero (iron-steel-1: iron of the metal, scrap and alloys, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  C:
+    decision: "Declared zero (iron-steel-1: carbon of coke, coal and metal, burnt or dissolved, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  SI:
+    decision: "Declared zero (iron-steel-1: silicon of the hot metal, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  SIO2:
+    decision: "Declared zero (iron-steel-1: silica of gangue, ash and slags, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  AL2O3:
+    decision: "Declared zero (iron-steel-1: alumina of gangue, ash and slags, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  MGO:
+    decision: "Declared zero (iron-steel-1: magnesia of gangue, ash and slags, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  CACO3:
+    decision: "Declared zero (iron-steel-1: limestone and the lime's residual carbonate, calcined, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  MGCO3:
+    decision: "Declared zero (iron-steel-1: the limestone's MgCO3, calcined, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."

@@ -40,8 +40,8 @@ SRC-2 for the reactions and the catalyst.
 - **Library producers**: hydrogen-1 (steam methane reforming with PSA) and chlor-alkali-1
   (hydrogen as a co-product of chlorine) make hydrogen; no entry makes it by water electrolysis.
   carbon-capture-1 makes dense-phase CO2 (15.3 MPa, 99.95 mol%); bioethanol-1 and biogas-1 vent
-  their CO2 as emissions, not products. e-fuels-1 takes hydrogen and CO2 at the gate with both
-  as gaps (D-003, D-011).
+  their CO2 as emissions, not products. e-fuels-1 takes hydrogen at the gate as a gap and, since
+  its Tier 2 upgrade (process-library#650), carbon-capture-1's dense-phase CO2 (its D-003).
 
 ## D-001 Route: two-stage catalytic methanation on nickel, the Falkenhagen design (2026-11-19)
 

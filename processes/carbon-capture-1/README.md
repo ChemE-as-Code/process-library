@@ -16,8 +16,8 @@ from the flowsheet. Needs cheme-as-code 1.13.0.
 
 The folder also keeps its earlier **Tier 1 dataset of the high-purity variant**:
 `lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml`, the compression and TEG drying of an
-ammonia plant's CO2 stripper vent after NETL (2023), with no separation. `e-methane-1` and
-`salicylic-acid-1` link that dataset. Both datasets deliver the same registry grade,
+ammonia plant's CO2 stripper vent after NETL (2023), with no separation. `e-methane-1`,
+`salicylic-acid-1` and `e-fuels-1` link that dataset. Both datasets deliver the same registry grade,
 `carbon-dioxide/dense-153bara-99.95` (DESIGN.md D-001).
 
 ## The process
@@ -100,8 +100,9 @@ Two open maintainer decisions are recorded:
   and LP steam as heat. Electricity, cooling water and the condensates use the shared entries. The
   reclaimer waste is a gap, because there is no shared hazardous-waste incineration entry.
 - **Consumers:** `e-methane-1` and `salicylic-acid-1` keep their link to the high-purity dataset.
-  `e-fuels-1` needs CO2 at 0.1 MPa, which neither dataset delivers. `urea-1`,
-  `npk-fertilizers-1` and `co2-electrolysis-bpm-1` take other CO2 grades (DESIGN.md D-012).
+  `e-fuels-1` links the vent dataset too (its Tier 2 design lets the pipeline CO2 down to 2.9 MPa,
+  its D-003). `urea-1`, `npk-fertilizers-1` and `co2-electrolysis-bpm-1` take other CO2 grades
+  (DESIGN.md D-012).
 
 ## The high-purity dataset (Tier 1)
 
