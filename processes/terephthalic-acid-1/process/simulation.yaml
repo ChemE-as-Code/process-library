@@ -1,0 +1,11 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for the oxidation liquor (acetic
+# acid, water, aromatic acids, metal bromides) or hot aqueous terephthalic acid (DESIGN.md L-2).
+# This file only records the energy mode of two steps (D-007): the catalytic oxidiser R102 is
+# adiabatic (its preheat S25 is solved by scripts/balance.py so that the outlet reaches 673 K);
+# the caustic scrubber R103's neutralisation heat (a few kW) stays in its circulating liquor.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R102: {mode: adiabatic}
+  R103: {mode: adiabatic}
