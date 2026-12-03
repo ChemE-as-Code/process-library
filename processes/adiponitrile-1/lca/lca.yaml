@@ -10,7 +10,7 @@
 # nitrogen to asu-1, the steam as heat and the water to deionised water; the shared
 # lci/mappings.yaml links electricity, cooling water and the purge's treatment through its
 # proxies. The off-gas's thermal oxidation, the incineration of the propionitrile cut and of the
-# residue, and the electrolyte salts and the anodes' steel stay gaps.
+# residue, and the electrolyte salts and the cathodes' lead stay gaps.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -57,7 +57,7 @@ flows:
     source: "flowsheet energy streams Q1 (rectifier losses), Q2 (the cells' heat, cheme process cell), Q3 (the circulation pumps' work), Q5, Q7, Q9 (the condensers) and Q10 (the product cooler), 3.548 kWh/kg (D-008)"
   # --- wastes to treatment
   - key: product:WW
-    treatment: {kind: waste, route: "heavy-metal removal (chelate resin; iron from the anodes, lead from the cathodes) and biological treatment of the electrolyte purge (water with about 5 wt% acrylonitrile, 1.6 wt% propionitrile, 0.9 wt% adiponitrile and the electrolyte's salts, not modelled as components)"}
+    treatment: {kind: waste, route: "heavy-metal removal (chelate resin and precipitation; iron from the anodes, lead from the cathodes' corrosion, about 17 t/a of lead entering the electrolyte, D-005) and biological treatment of the electrolyte purge (water with about 5 wt% acrylonitrile, 1.6 wt% propionitrile, 0.9 wt% adiponitrile and the electrolyte's salts, not modelled as components)"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with nitriles and phosphate, per kg, after heavy-metal removal (processes/utility-wwtp); its nitrile and phosphate load is not in the proxy"
     source: "flowsheet stream S9, 0.109 kg/kg (D-005)"
   - key: product:OFFG
@@ -108,23 +108,24 @@ consumables:
       about 415 kmol/a; at 311 kg/kmol of salt (the ethyltributylammonium cation, C14H32N+, 214.4,
       with one dihydrogen phosphate, 97.0, ASSUMED) about 130 t/a. The salt that goes with the organic phase (0.1 mol/L there) is ASSUMED
       recovered in the distillation and returned; its loss is not estimated.
-  - id: anode-steel
-    title: Steel of the anodes corroded and replaced
+  - id: cathode-lead
+    title: Lead of the lead-alloy cathodes corroded and replaced
     unit: t
-    per_year: 12
-    metals: {Fe: 0.98}
-    missing: "no background: low-alloy (nickel) steel plate not mapped yet; connect to: steel, low-alloyed, with sheet rolling"
-    uncertainty: {gsd2: 2.0, source: "US 4 789 442 A: anode corrosion 0.24-0.51 mm/yr in its Examples 1 to 4, more outside its salt window"}
+    per_year: 17
+    metals: {Pb: 0.99}
+    missing: "no background: lead-alloy (at least 99 % Pb, up to 1 % Cu and Te) cathode plate not mapped yet; connect to: lead, primary or secondary, with sheet rolling"
+    uncertainty: {gsd2: 2.0, source: "US 4 789 442 A: cathode corrosion 0.24-0.51 mm/yr in Example 1's three cells and 0.24-1.07 mm/yr across Examples 1 to 4"}
     source: >-
-      D-005: 379 anodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (US 4 789 442 A,
-      Examples 1 to 4: 0.24-0.51 mm/yr) at 7850 kg/m3: about 12 t/a of steel, which goes to the
-      purge as iron and is taken out by the chelate resin. The lead-alloy cathodes' wear is not
+      D-005: 379 lead-alloy cathodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (ASSUMED
+      inside US 4 789 442 A's cathode corrosion of 0.24-0.51 mm/yr in Example 1 and 0.24-1.07 mm/yr
+      across Examples 1 to 4) at 11 340 kg/m3: about 17 t/a of lead, 1.7e-4 kg per kg of
+      adiponitrile. The steel anodes' wear is not reported in the sources read and is not
       estimated.
     disposal:
       kind: waste
-      route: iron in the chelate resin's regenerate and the purge's sludge, to the site's treatment
-      missing: "no background: the resin regenerate's treatment not mapped"
-      source: "ASSUMED: the corroded iron leaves with the chelate resin's regenerate"
+      route: lead in the chelate resin's regenerate and in the purge, to heavy-metal treatment (precipitation) before the biological treatment
+      missing: "no background: the heavy-metal treatment of the resin regenerate and the purge's lead not mapped"
+      source: "US 4 789 442 A: the aqueous phase passes a chelate resin that takes out the heavy metals (iron, lead); their fate after it is ASSUMED"
 operation:
   hours_per_year: 8000
   life_years: 20

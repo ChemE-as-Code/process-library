@@ -41,8 +41,11 @@ Headline numbers and their caveats:
   US 4 789 442 A's; the voltage (4.0 V) is ASSUMED inside US 3 898 140 A's 3.8-4.6 V; the split
   of the other 11 % between propionitrile and the trimer is ASSUMED (D-004).
 - The undiluted anode gas is flammable (94.5 mol% oxygen with 2.7 % acrylonitrile and 1.9 %
-  hydrogen). Its dilution to 8 mol% oxygen is an ASSUMED target, not a measured limiting oxygen
-  concentration, and it takes 1.82 kg of nitrogen per kg of product (D-006, D-009).
+  hydrogen). The modelled dilution to 8 mol% oxygen (1.82 kg of nitrogen per kg of product) makes
+  the off-gas fuel-lean, not inert: inerting the separator's gas space needs an oxygen setpoint
+  below the mixture's limiting oxygen concentration with the NFPA 69 margin, likely 3 mol% or
+  less with hydrogen present, and more nitrogen. The setpoint, with oxygen and hydrogen analyser
+  trips, is the main open input (D-006, D-009).
 - Butadiene hydrocyanation (Ni phosphite, HCN) is the rejected alternative: no open process data
   read, and the library's HCN (an acrylonitrile-1 co-product) is a tenth of what it would need
   (D-001).
@@ -50,7 +53,7 @@ Headline numbers and their caveats:
   ASSUMED (D-005 to D-008); no property package of core covers these liquids, so every duty but
   the cells' comes from `scripts/balance.py` (L-1, L-2).
 - The LCI leaves the off-gas's oxidation, the incineration of the cuts, the electrolyte salts and
-  the anodes' steel as gaps (D-010).
+  the cathodes' lead (about 17 t/a from US 4 789 442 A's cathode corrosion) as gaps (D-010).
 
 | path | what |
 |---|---|

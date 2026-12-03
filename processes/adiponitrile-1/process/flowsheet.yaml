@@ -53,7 +53,7 @@ specs:
     vary: {stream: S6, initial: 22000}
     target: {stream: S7, component: O2, quantity: fraction, basis: mole, value: 0.08}
     provenance: assumed
-    source: "D-006: the anode's oxygen diluted with nitrogen to 8 mol% O2 in the off-gas, ASSUMED to lie below the limiting oxygen concentration of the acrylonitrile and hydrogen it carries (no measured value read; an open input)"
+    source: "D-006: the anode's oxygen diluted with nitrogen to 8 mol% O2 in the off-gas, an ASSUMED design value that makes the off-gas fuel-lean (not inert: the inerting setpoint of the gas space is below the mixture's limiting oxygen concentration with a margin, likely 3 mol% or less with hydrogen present; an open input)"
 
 feeds:
   - {id: ANF, title: "Acrylonitrile 99.75 wt% (acrylonitrile-1)", category: raw_material, ports: [{id: out, direction: out}]}
@@ -302,7 +302,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped into the emulsion loop"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {AN: 0.9979, H2O: 0.0021}, provenance: assumed, source: "D-003: acrylonitrile-1's product (99.75 wt% acrylonitrile, 0.21 wt% water, 0.04 wt% acetonitrile counted as acrylonitrile here)"}
-        flow: {value: 14331.3, provenance: calculated, source: 'cheme process propagate: spec rate (S16 ADN t/a 100000)', fingerprint: a0c0ef2240d09cf6}
+        flow: {value: 14331.3, provenance: calculated, source: 'cheme process propagate: spec rate (S16 ADN t/a 100000)', fingerprint: acf143f6fc98516a}
   - id: S2
     title: Demineralised water make-up
     from: DW.out
@@ -314,7 +314,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005: demineralised water"}
-        flow: {value: 4078.85, provenance: calculated, source: 'cheme process propagate: spec water (S10 H2O mass fraction 0.12)', fingerprint: a0c0ef2240d09cf6}
+        flow: {value: 4078.85, provenance: calculated, source: 'cheme process propagate: spec water (S10 H2O mass fraction 0.12)', fingerprint: acf143f6fc98516a}
   - id: S3
     title: Cell feed
     from: M101.out
@@ -373,7 +373,7 @@ streams:
         pressure: {value: 900, provenance: assumed, source: "D-006: asu-1's product at 9 bar(a), let down"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006: asu-1's gaseous nitrogen (99.97 mol% N2, its argon and oxygen not modelled)"}
-        flow: {value: 22688.3, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S7 O2 mole fraction 0.08)', fingerprint: a0c0ef2240d09cf6}
+        flow: {value: 22688.3, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S7 O2 mole fraction 0.08)', fingerprint: acf143f6fc98516a}
   - id: S7
     title: Off-gas to the thermal oxidiser
     from: M102.out
@@ -456,8 +456,8 @@ streams:
         temperature: {value: 344.0, provenance: assumed, source: "D-007: the acrylonitrile-water azeotrope's condensate at 101 kPa(a), ASSUMED"}
         pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 9789.14, provenance: calculated, source: 'cheme process propagate: recycle C202 from S11 (tear, broyden)', fingerprint: ed83647402a6a71a}
-        composition: {basis: mole_fraction, values: {AN: 0.471871, ADN: 0.0, PN: 0.00704956, TCH: 0.0, H2O: 0.521079, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S11 (tear, broyden)', fingerprint: ed83647402a6a71a}
+        flow: {value: 9789.14, provenance: calculated, source: 'cheme process propagate: recycle C202 from S11 (tear, broyden)', fingerprint: 3b50d538ccd5866d}
+        composition: {basis: mole_fraction, values: {AN: 0.471871, ADN: 0.0, PN: 0.00704956, TCH: 0.0, H2O: 0.521079, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S11 (tear, broyden)', fingerprint: 3b50d538ccd5866d}
   - id: S14
     title: Propionitrile cut
     from: C202.bot
@@ -511,7 +511,7 @@ streams:
   - {id: P2, title: DC power to the cells, kind: energy, from: T101.dc, to: EL101.dc, state: {design: {duty: {value: 30354.3, provenance: assumed, source: "cheme process cell (process/cells.yaml, EL101): 379 x 20.0226 kA x 4.0 V (D-004)"}}}}
   - {id: Q1, title: Rectifier losses, kind: energy, from: T101.loss, to: CW.t101, state: {design: {duty: {value: 938.8, provenance: assumed, source: "scripts/balance.py: P1 - P2 (D-008)"}}}}
   - {id: Q2, title: "Cell heat (to cooling water through the emulsion coolers)", kind: energy, from: EL101.heat, to: CW.el101, state: {design: {duty: {value: 26909.6, provenance: assumed, source: "cheme process cell (process/cells.yaml, EL101): P - sum(extent dH) at the isothermal 328.15 K boundary, dH at 298.15 K (D-004, D-008)"}}}}
-  - {id: P3, title: Emulsion circulation pumps, kind: energy, from: POWER.pumps, to: P101.pw, state: {design: {duty: {value: 1486.9, provenance: assumed, source: "scripts/balance.py: the emulsion flow from the oxygen formed (70.79 kmol/h) at 0.104 std L of oxygen per L of emulsion at a three-cell train's outlet (US 4 789 442 A, Example 1), 15 256 m3/h, over 250 kPa, pump efficiency 0.75 and drive 0.95 ASSUMED (D-008)"}}}}
+  - {id: P3, title: Emulsion circulation pumps, kind: energy, from: POWER.pumps, to: P101.pw, state: {design: {duty: {value: 1486.9, provenance: assumed, source: "scripts/balance.py: the emulsion flow from the oxygen formed (70.79 kmol/h) at US 4 789 442 A Example 1's Vg/Vl of 0.104 at a three-cell train's outlet, read as std L of oxygen per L of emulsion (ASSUMED), 15 256 m3/h, over 250 kPa, pump efficiency 0.75 and drive 0.95 ASSUMED (D-008)"}}}}
   - {id: Q3, title: "Pump work dissipated in the emulsion (to cooling water)", kind: energy, from: P101.cw, to: CW.p101, state: {design: {duty: {value: 1412.5, provenance: assumed, source: "scripts/balance.py: the pumps' shaft power, dissipated in the loop and removed by the emulsion coolers (D-008)"}}}}
   - {id: P4, title: "Vacuum systems, column and transfer pumps", kind: energy, from: POWER.aux, to: C201.pw, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: ASSUMED lump for the vacuum systems of C-201 and C-203 and the column and transfer pumps (D-008)"}}}}
   - {id: Q4, title: C-201 reboiler, kind: energy, from: HPS.c201, to: C201.stm, state: {design: {duty: {value: 5549.5, provenance: assumed, source: "scripts/balance.py: the enthalpy balance of C-201 at reflux 0.3 ASSUMED (D-007, D-008)"}}}}

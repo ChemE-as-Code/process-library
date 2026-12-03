@@ -351,9 +351,10 @@ exchanges:
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: heavy-metal removal (chelate resin; iron from the anodes, lead from the cathodes) and biological
-      treatment of the electrolyte purge (water with about 5 wt% acrylonitrile, 1.6 wt% propionitrile,
-      0.9 wt% adiponitrile and the electrolyte's salts, not modelled as components)
+    route: heavy-metal removal (chelate resin and precipitation; iron from the anodes, lead from the cathodes'
+      corrosion, about 17 t/a of lead entering the electrolyte, D-005) and biological treatment of the
+      electrolyte purge (water with about 5 wt% acrylonitrile, 1.6 wt% propionitrile, 0.9 wt% adiponitrile
+      and the electrolyte's salts, not modelled as components)
   composition:
     fractions:
       AN: 0.052422185
@@ -462,59 +463,65 @@ exchanges:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
-- key: consumable:anode-steel
-  title: Steel of the anodes corroded and replaced
+- key: consumable:cathode-lead
+  title: Lead of the lead-alloy cathodes corroded and replaced
   type: input
-  amount: 1.5
+  amount: 2.125
   unit: kg
   link:
-    source: 'D-005: 379 anodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (US 4 789 442 A, Examples
-      1 to 4: 0.24-0.51 mm/yr) at 7850 kg/m3: about 12 t/a of steel, which goes to the purge as iron and
-      is taken out by the chelate resin. The lead-alloy cathodes'' wear is not estimated.'
-    missing: 'no background: low-alloy (nickel) steel plate not mapped yet; connect to: steel, low-alloyed,
-      with sheet rolling'
+    source: 'D-005: 379 lead-alloy cathodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (ASSUMED
+      inside US 4 789 442 A''s cathode corrosion of 0.24-0.51 mm/yr in Example 1 and 0.24-1.07 mm/yr across
+      Examples 1 to 4) at 11 340 kg/m3: about 17 t/a of lead, 1.7e-4 kg per kg of adiponitrile. The steel
+      anodes'' wear is not reported in the sources read and is not estimated.'
+    missing: 'no background: lead-alloy (at least 99 % Pb, up to 1 % Cu and Te) cathode plate not mapped
+      yet; connect to: lead, primary or secondary, with sheet rolling'
   uncertainty:
     gsd2: 2.0
-    source: 'US 4 789 442 A: anode corrosion 0.24-0.51 mm/yr in its Examples 1 to 4, more outside its
-      salt window'
-  source: 'D-005: 379 anodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (US 4 789 442 A, Examples
-    1 to 4: 0.24-0.51 mm/yr) at 7850 kg/m3: about 12 t/a of steel, which goes to the purge as iron and
-    is taken out by the chelate resin. The lead-alloy cathodes'' wear is not estimated.'
+    source: 'US 4 789 442 A: cathode corrosion 0.24-0.51 mm/yr in Example 1''s three cells and 0.24-1.07
+      mm/yr across Examples 1 to 4'
+  source: 'D-005: 379 lead-alloy cathodes of 10.0 m2 (3794 m2) corroding at about 0.4 mm/yr (ASSUMED inside
+    US 4 789 442 A''s cathode corrosion of 0.24-0.51 mm/yr in Example 1 and 0.24-1.07 mm/yr across Examples
+    1 to 4) at 11 340 kg/m3: about 17 t/a of lead, 1.7e-4 kg per kg of adiponitrile. The steel anodes''
+    wear is not reported in the sources read and is not estimated.'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   metals:
-    Fe: 0.98
-- key: disposal:consumable.anode-steel
-  title: 'Disposal: Steel of the anodes corroded and replaced (iron in the chelate resin''s regenerate
-    and the purge''s sludge, to the site''s treatment)'
+    Pb: 0.99
+- key: disposal:consumable.cathode-lead
+  title: 'Disposal: Lead of the lead-alloy cathodes corroded and replaced (lead in the chelate resin''s
+    regenerate and in the purge, to heavy-metal treatment (precipitation) before the biological treatment)'
   type: output
-  amount: 1.5
+  amount: 2.125
   unit: kg
   link:
-    source: 'ASSUMED: the corroded iron leaves with the chelate resin''s regenerate'
-    missing: 'no background: the resin regenerate''s treatment not mapped'
+    source: 'US 4 789 442 A: the aqueous phase passes a chelate resin that takes out the heavy metals
+      (iron, lead); their fate after it is ASSUMED'
+    missing: 'no background: the heavy-metal treatment of the resin regenerate and the purge''s lead not
+      mapped'
   streams:
-  - consumable:anode-steel
-  source: 'ASSUMED: the corroded iron leaves with the chelate resin''s regenerate'
+  - consumable:cathode-lead
+  source: 'US 4 789 442 A: the aqueous phase passes a chelate resin that takes out the heavy metals (iron,
+    lead); their fate after it is ASSUMED'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: iron in the chelate resin's regenerate and the purge's sludge, to the site's treatment
+    route: lead in the chelate resin's regenerate and in the purge, to heavy-metal treatment (precipitation)
+      before the biological treatment
   metals:
-    Fe: 0.98
+    Pb: 0.99
 allocation: {}
 provenance:
   generator: cheme assess lca
   plant: Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (100 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:56769c1ae3d76e619a55a36ca296f52ed0fe6869b38f6f99efb714feea21e0b3
-    lca/lca.yaml: sha256:72429095d18bb6bc2be8f8841e7bc7f9ff64cc433aab64006d9f95bced90fc10
-    process.yaml: sha256:71493e3f8170d8d7bddd0d101fb539b6da1974d7c614dd7d2c5bc0e114ca6b3d
-    process/flowsheet.yaml: sha256:2c049e321f3107f8162bc5ec463c1c129a066f9689580401ae13f2f15f53bae7
+    equipment/equipment-list.yaml: sha256:1419417c187d8973570e8c054818467ab712ed461e9b6bc9945f897a1290a86d
+    lca/lca.yaml: sha256:2a0606f766e80770a7c2934e00c64c1c97086206bc6887e5402859dd66f6df8f
+    process.yaml: sha256:e41ee67cf21cb8034d7ad6206a76ee0109904215cc849e899b279c576edf75a2
+    process/flowsheet.yaml: sha256:591928068c3edf4b371d71c86ee5875d2c7ed6ab25afcac236829c7891980fb8
     process/materials.yaml: sha256:08f573c175a5ceb6dc4b3ab5992d014ae39dbf040bf99543a23e15bee2199e99

@@ -27,7 +27,7 @@ packaged in `chemicals` and `thermo`).
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | US 4 789 442 A, K. Nakagawa, Y. Nagamori (Asahi Kasei Kogyo), priority JP 61-256883 of 1986-10-30: Method for producing adiponitrile, https://patents.google.com/patent/US4789442A/en | undivided cells (Example 1: three in series, 2 mm polyethylene spacer, electrodes 1 cm x 90 cm), lead alloy cathode (at least 99 % Pb, up to 1 % Cu and Te), nickel steel anode; an emulsion of 80 wt% aqueous phase (about 2 wt% acrylonitrile, 0.04 mol/L ethyltributylammonium phosphate, about 10 wt% potassium phosphate, about 3 wt% potassium borate, pH 7.8) and 20 wt% organic phase (about 28 wt% acrylonitrile, 50 wt% adiponitrile, 5 wt% by-products, 12 wt% water, 0.1 mol/L of the salt); 55 C, 20 A/dm2 (30 in Example 4), 1.5 m/s; general ranges 20-75 C, 0.05-70 A/dm2, 0.1-4 m/s, 0.1-5 mm; adiponitrile yields 88.5-89.5 % in Examples 1 to 4 and 88.1-89.5 % in the comparative examples; hydrogen 0.08-0.31 vol% of the gas; anode corrosion 0.24-0.51 mm/yr in Examples 1 to 4; oxygen per emulsion 0.035, 0.070, 0.104 (std L per L) at the outlets of the three cells in series (Example 1); propionitrile and the tricyanohexane named as by-products, no amounts; a decanter separates the organic phase, which is distilled for adiponitrile and the unreacted acrylonitrile; the aqueous phase returns through a chelate resin (iron, lead); no cell voltage or energy figure | read (Google Patents); patent, facts only | D-001, D-003 to D-006 |
+| SRC-1 | US 4 789 442 A, K. Nakagawa, Y. Nagamori (Asahi Kasei Kogyo), priority JP 61-256883 of 1986-10-30: Method for producing adiponitrile, https://patents.google.com/patent/US4789442A/en | undivided cells (Example 1: three in series, 2 mm polyethylene spacer, electrodes 1 cm x 90 cm), lead alloy cathode (at least 99 % Pb, up to 1 % Cu and Te), nickel steel anode; an emulsion of 80 wt% aqueous phase (about 2 wt% acrylonitrile, 0.04 mol/L ethyltributylammonium phosphate, about 10 wt% potassium phosphate, about 3 wt% potassium borate, pH 7.8) and 20 wt% organic phase (about 28 wt% acrylonitrile, 50 wt% adiponitrile, 5 wt% by-products, 12 wt% water, 0.1 mol/L of the salt); 55 C, 20 A/dm2 (30 in Example 4), 1.5 m/s; general ranges 20-75 C, 0.05-70 A/dm2, 0.1-4 m/s, 0.1-5 mm; adiponitrile yields 88.5-89.5 % in Examples 1 to 4 and 88.1-89.5 % in the comparative examples; hydrogen 0.10-0.14 vol% of the gas in Examples 1 to 4 (0.08-0.31 vol% with the comparative examples); corrosion of the lead-alloy cathode 0.24, 0.31 and 0.51 mm/yr in Example 1's three cells and 0.24-1.07 mm/yr across Examples 1 to 4 (no anode corrosion is reported); the oxygen evolution rate over the electrolyte flow rate (Vg/Vl) 0.035, 0.070, 0.104 at the outlets of the three cells in series (Example 1; read here as standard litres of oxygen per litre of emulsion, ASSUMED); propionitrile and the tricyanohexane named as by-products, no amounts; a decanter separates the organic phase, which is distilled for adiponitrile and the unreacted acrylonitrile; the aqueous phase returns through a chelate resin (iron, lead); no cell voltage or energy figure | read (Google Patents); patent, facts only | D-001, D-003 to D-006 |
 | SRC-2 | US 3 898 140 A, J. H. Lester, J. S. Stewart (Monsanto), priority 1973-08-06: Electrolytic hydrodimerization process improvement, https://patents.google.com/patent/US3898140A/en | undivided cells preferred; carbon steel anodes, cadmium (or lead) cathodes; gap usually 1.5-6.2 mm; velocity preferably 0.9-2.4 m/s; 40-65 C; sodium phosphates 9-12 % with a quaternary ammonium cation and EDTA; cell voltage about 3.8 V at about 0.16 A/cm2 (Example I), 4.5 V at 0.23 A/cm2 with a 3.18 mm gap (Example II), 4.25 V at 0.22 A/cm2 with a 2.72 mm gap (Example VI); selectivity of acrylonitrile to adiponitrile 88-89 % (Example X, hexamethylenebis(ethyldibutylammonium), 330 h) and 87-88 % (Example XI); hydrogen in the cell gas below 2 % on average in Example X; the current lost to hydrogen is 50 x %H2 / (100 - %H2) per cent | read (Google Patents; part of the machine text garbled, e.g. exponents); patent, facts only | D-004, D-006, benchmark |
 | SRC-3 | US 4 306 949 A, C. R. Campbell, C. J. H. King, M. H. Luca (Monsanto), priority 1979-12-19: Electrohydrodimerization process, https://patents.google.com/patent/US4306949A/en | undivided cell, cadmium cathode, steel anode; the cell effluent let down through an off-gas separator and a decanter; the organic portion distilled for the hydrodimer, the aqueous portion recycled with acrylonitrile and electrolyte make-up and a purge | read (Google Patents, first 100 000 characters); patent, facts only | D-005, D-007 |
 | SRC-4 | Blanco, D. E.; Atwi, R.; Sethuraman, S.; Lasri, A.; Morales, J.; Rajput, N. N.; Modestino, M. A. (2020) Effect of Electrolyte Cations on Organic Electrosynthesis: The Case of Adiponitrile Electrochemical Production. J. Electrochem. Soc. 167, 155526, doi:10.1149/1945-7111/abc766 | the EHD the largest organic electrosynthesis in industry (more than 500 kt/a of adiponitrile); propionitrile and hydrogen evolution the competing cathodic reactions, water the proton source; 1,3,6-tricyanohexane a by-product; lab selectivities up to 93 % on cadmium at 20 mA/cm2 | read (IOPscience, CC BY 4.0); facts only | D-001, D-004 |
@@ -49,7 +49,7 @@ propionitrile and recycled; adiponitrile is distilled under vacuum from the trim
 Why this route and not butadiene hydrocyanation:
 - **Open process data.** SRC-1 gives a complete operating point of the industrial cell (cathode,
   anode, gap, velocity, temperature, current density, both phases' compositions) with the yields
-  of long runs, the hydrogen and oxygen in the cell gas, the anode corrosion and the product
+  of long runs, the hydrogen and oxygen in the cell gas, the cathode corrosion and the product
   recovery scheme; SRC-2 the cell voltages and the hydrogen-current relation; SRC-3 the
   effluent's handling. For the hydrocyanation, the open sources read (SRC-5) name the steps
   (zero-valent nickel phosphite catalyst, a Lewis-acid promoter, monohydrocyanation to
@@ -82,7 +82,7 @@ Rejected and recorded:
 
 **Boundary.** The plant gate: acrylonitrile from `acrylonitrile-1`, nitrogen from `asu-1`,
 demineralised water, electricity and steam from the site; off-gas, propionitrile cut, residue and
-electrolyte purge to the site's treatment. The electrolyte's salts and the anodes' steel are LCI
+electrolyte purge to the site's treatment. The electrolyte's salts and the cathodes' lead are LCI
 consumables (D-005, D-010).
 
 ## D-002 Capacity, product and operating hours (2026-12-03)
@@ -119,7 +119,7 @@ of acrylonitrile converted:
 | adiponitrile | 0.445 (89 % of the AN) | SRC-1: 88.5-89.5 % yield in Examples 1 to 4; SRC-2: 87-89 % selectivity |
 | propionitrile | 0.0695 (6.95 % of the AN) | ASSUMED share of the 11 % not to adiponitrile (SRC-4 names it the main competing product; no plant figure read) |
 | trimer (1,3,6-hexanetricarbonitrile) | 0.0135 (4.05 % of the AN) | ASSUMED share; SRC-1 and SRC-4 name it |
-| hydrogen | 0.00533 | 1 % of the current (SRC-2: below 2 % hydrogen in the gas, about 1 % of the current by its relation; SRC-1's examples 0.08-0.31 vol%) |
+| hydrogen | 0.00533 | 1 % of the current (SRC-2: below 2 % hydrogen in the gas, about 1 % of the current by its relation; SRC-1's Examples 1 to 4 0.10-0.14 vol%, 0.08-0.31 vol% with the comparative examples) |
 
 Check against SRC-1's organic phase: the modelled organic phase S10 holds 29.0 wt% acrylonitrile,
 52.2 wt% adiponitrile, 6.9 wt% by-products (propionitrile and trimer) and 12.0 wt% water,
@@ -167,9 +167,13 @@ The salts lost with the purge are LCI consumables at the purge's concentrations 
 none is recovered): about 1.09 kt/a of potassium phosphate, 0.33 kt/a of potassium borate and
 130 t/a of the quaternary ammonium salt (0.011, 0.0033 and 0.0013 kg per kg). The salt that goes
 with the organic phase (0.1 mol/L there, SRC-1) is ASSUMED recovered in the distillation and
-returned; SRC-1 only says it is replenished. The anodes corrode at about 0.4 mm/yr (SRC-1: 0.24-
-0.51): about 12 t/a of steel, taken out by the chelate resin. The lead-alloy cathodes' wear is
-not estimated.
+returned; SRC-1 only says it is replenished. The lead-alloy cathodes corrode: SRC-1 reports
+0.24-0.51 mm/yr in Example 1's three cells and 0.24-1.07 mm/yr across Examples 1 to 4; at about
+0.4 mm/yr (ASSUMED inside that range) the 379 cathodes of 10.0 m2 (3794 m2) lose about 17 t/a of
+lead (11 340 kg/m3), 1.7e-4 kg per kg of adiponitrile, an LCI consumable (`cathode-lead`). The
+lead goes into the electrolyte; the chelate resin takes it out (SRC-1), and what it does not
+take leaves with the purge to heavy-metal treatment. The steel anodes' wear is not reported in
+the sources read and is not estimated.
 
 ## D-006 Cell gas, nitrogen dilution and the off-gas (2026-12-03)
 
@@ -179,18 +183,34 @@ acrylonitrile's vapour pressure is 7.1 kPa (SRC-7): the gas keeps 1.5 % of the a
 1 % of the propionitrile of the cells' outlet (ASSUMED split), 109 kg/h of acrylonitrile.
 Undiluted, this gas (S5) is 94.5 mol% oxygen, 2.7 mol% acrylonitrile, 1.9 mol% hydrogen and
 0.3 mol% propionitrile: with air's lower flammability limits (acrylonitrile about 3 %, hydrogen
-4 %; in oxygen the lower limits are about the same) Le Chatelier's rule puts the mixture's lower
-limit near 3.4 %, and the 4.9 % of fuel lies above it: **the cell gas is flammable** (D-009).
+4 %, propionitrile about 3.1 %; in oxygen the lower limits are about the same) Le Chatelier's
+rule puts the mixture's lower limit near 3.3 %, and the 4.9 % of fuel lies above it: **the cell
+gas is flammable** (D-009).
+
 The **nitrogen specification** dilutes it with `asu-1`'s nitrogen (22.7 t/h, 1.82 kg per kg of
-adiponitrile) to 8 mol% oxygen (S7: 0.23 mol% acrylonitrile, 0.16 mol% hydrogen), ASSUMED to lie
-below the limiting oxygen concentration of the mixture with a margin; no measured limiting oxygen
-concentration of acrylonitrile was read, and the practice of the operating plants was not read
-(SRC-8). In the flowsheet the nitrogen joins after the vent condenser (M102); in the plant it is
-fed into the separator's gas space and the vent line, so that no flammable gas exists anywhere
-(next stage). The diluted gas goes to the site's thermal oxidiser. The 8 mol% target and its
-nitrogen are the entry's largest open input: at 10 mol% the nitrogen would be 1.42 kg per kg, at
-5 mol% 3.0 kg per kg. Other measures (keeping the gas fuel-rich, a lower condenser temperature
-with a refrigerant, a catalytic recombination) are next-stage options.
+adiponitrile) to 8 mol% oxygen (S7: 0.23 mol% acrylonitrile, 0.16 mol% hydrogen, 0.02 mol%
+propionitrile). The 8 mol% is an ASSUMED design value, not a safety basis:
+- **S7 is outside the flammable range because it is fuel-lean**: 0.42 mol% fuel against the
+  mixture's lower limit of about 3.3 %, an eighth of it. It is **not** inert by its oxygen: 8 mol%
+  is probably above the mixture's limiting oxygen concentration, since hydrogen's is about 5 %
+  (with nitrogen, as commonly tabulated, e.g. NFPA 69) and hydrogen is 40 % of the fuel here and
+  rises as the cathodes age (SRC-2: averages below 2 % and below 7 %, ending at 11.1 % of the cell
+  gas in Example XI).
+- **The fuel-lean argument does not hold in the separator's vapour space**: at 328 K it is rich
+  in acrylonitrile (vapour pressure 47.9 kPa, SRC-7). Inerting that space needs an oxygen
+  setpoint below the mixture's limiting oxygen concentration with the margin of NFPA 69 (or EN
+  1127-1), with hydrogen present likely about 3 mol% oxygen or less. The nitrogen for that would
+  be well above the 1.82 kg per kg modelled here (3.0 kg per kg already at 5 mol%, D-006's
+  sensitivity: 1.42 kg per kg at 10 mol%); no measured limiting oxygen concentration of the
+  mixture was read, and the practice of the operating plants was not read (SRC-8).
+- In the flowsheet the nitrogen joins after the vent condenser (M102); in the plant it is fed
+  into the separator's gas space and the vent line, at the inerting setpoint above (next stage).
+  The diluted gas goes to the site's thermal oxidiser.
+
+The oxygen setpoint and its nitrogen are the entry's **largest open input**, with the oxygen and
+hydrogen analysers and their trips (D-009). Other measures (keeping the gas space fuel-rich, a
+lower condenser temperature with a refrigerant, a catalytic recombination) are next-stage
+options.
 
 ## D-007 Distillation (2026-12-03)
 
@@ -229,7 +249,7 @@ capacities from 298.15 K and the heats of vaporization of SRC-7 at the column to
 |---|---|---|
 | P1, Q1 | 31 293.1, 938.8 | rectifiers: P2 / 0.97 (ASSUMED efficiency), the loss to cooling water |
 | P2, Q2 | 30 354.3, 26 909.6 | cheme process cell: 379 x 20.02 kA x 4.0 V; the cells' heat to cooling water through the emulsion coolers (the emulsion at 328 K) |
-| P3, Q3 | 1486.9, 1412.5 | emulsion circulation: the oxygen formed (1587 Nm3/h) at SRC-1's 0.104 std L of oxygen per L of emulsion at a three-cell train's outlet gives 15 256 m3/h; 250 kPa (ASSUMED), pump efficiency 0.75, drive 0.95; the shaft work to cooling water |
+| P3, Q3 | 1486.9, 1412.5 | emulsion circulation: the oxygen formed (1587 Nm3/h) at SRC-1's Vg/Vl of 0.104 at a three-cell train's outlet, read as standard litres of oxygen per litre of emulsion (ASSUMED; at the gas's actual 328 K the circulation would be about 20 % larger, about 18 000 m3/h and 0.3 MW more), gives 15 256 m3/h; 250 kPa (ASSUMED), pump efficiency 0.75, drive 0.95; the shaft work to cooling water |
 | P4 | 150 | vacuum systems of C-201 and C-203, column and transfer pumps (ASSUMED lump) |
 | Q4, Q5 | 5549.5, 4360.0 | C-201: reflux 0.3 (ASSUMED; wide boiling gap), the organic phase heated to 522 K; HP steam |
 | Q6, Q7 | 7168.7, 6945.3 | C-202: reflux 1.41, 1.3 times Underwood's minimum (1.08) for the acrylonitrile/propionitrile pair at a relative volatility of 1.85 (SRC-7, water left out); LP steam |
@@ -247,13 +267,16 @@ The rectifier efficiency, the circulation's pressure drop and the auxiliary lump
 - **Flammable cell gas.** The anode makes nearly pure oxygen inside a vessel that holds
   acrylonitrile, propionitrile and hydrogen: undiluted after the vent condenser the gas is above
   its lower flammability limit (D-006), and the separator's vapour space at 328 K holds more
-  acrylonitrile still. Nitrogen dilution of the gas space and the vent to below the limiting
-  oxygen concentration (8 mol% oxygen ASSUMED here, to be set against a measured value with the
-  margins of NFPA 69 or EN 1127-1), oxygen analysers with a trip of the rectifiers on high oxygen
-  or low nitrogen flow, and ignition-source control in the gas system are the basis for the next
-  stage. Hydrogen rises when the cathodes lose activity (SRC-2: up to 11 % at the end of
-  Example XI): the hydrogen in the cell gas is the measure to watch, and it is also an indicator
-  of the electrolyte's state.
+  acrylonitrile still. The diluted off-gas S7 is non-flammable because it is fuel-lean (0.42
+  mol% fuel against a lower limit of about 3.3 %), not because of its 8 mol% oxygen, which is
+  probably above the mixture's limiting oxygen concentration with hydrogen present (D-006). The
+  basis for the next stage: nitrogen inerting of the separator's gas space and the vent to an
+  oxygen setpoint below the mixture's measured limiting oxygen concentration with the NFPA 69
+  (or EN 1127-1) margin, likely about 3 mol% oxygen or less; oxygen analysers with a trip of the
+  rectifiers on high oxygen or low nitrogen flow; hydrogen analysers on the cell gas with a trip
+  on high hydrogen (it rises when the cathodes lose activity, SRC-2: to 11.1 % at the end of
+  Example XI, and it is also an indicator of the electrolyte's state); and ignition-source
+  control in the gas system. This is the entry's main open input.
 - **Electrical.** 20 kA DC at about 1.5 kV if the 379 cells form one series circuit (379 x
   4.0 V; split into several circuits in practice): arc-flash and shock protection, earth-fault
   monitoring; hydrogen and oxygen in the cell room.
@@ -272,8 +295,10 @@ The rectifier efficiency, the circulation's pressure drop and the auxiliary lump
   A loss of cooling with the current on heats the emulsion; a high-temperature trip of the
   rectifiers is the protection. Core's `reactor-hazards` screening does not apply to an
   electrochemical step (L-3).
-- **Heavy metals.** Lead from the cathodes and iron from the anodes in the electrolyte: the
-  chelate resin and the purge's treatment (D-005).
+- **Heavy metals.** Lead from the cathodes' corrosion (about 17 t/a, D-005) and iron from the
+  anodes in the electrolyte: the chelate resin takes them out, its regenerate and the purge go to
+  heavy-metal treatment before any biological treatment; dissolved lead is toxic to people
+  (reproduction) and to aquatic life, so the purge's lead is a permit question of the next stage (D-005).
 
 ## D-010 Preliminary gate-to-gate LCI (2026-12-03)
 
@@ -288,8 +313,9 @@ rejected) and the purge (the wastewater treatment proxy per kg). The Atlas gaps:
 - **the incineration** of the propionitrile cut and of the residue (no mapping for hazardous
   organic liquid waste);
 - **the electrolyte salts** (potassium phosphate, potassium borate, the quaternary ammonium salt)
-  and **the anodes' steel**, consumables without a background; the salts leave with the purge
-  (counted as used up in the core study).
+  and **the cathodes' lead** (17 t/a), consumables without a background; the salts leave with
+  the purge and the lead with the chelate resin's regenerate and the purge (counted as used up
+  in the core study).
 
 The electricity (2.63 kWh/kg) is linked, not a gap: the energy of the entry is visible in the LCI.
 The purge's nitrile and phosphate load is not in the unit proxy for wastewater. No direct
@@ -351,7 +377,9 @@ specific to a lumped cell loop and stays here.
 
 - The plant's cell voltage and current efficiency, and the split of the by-products between
   propionitrile and the trimer (D-004).
-- The off-gas's oxygen target from a measured limiting oxygen concentration, and the operating
-  plants' practice for the anode gas (D-006).
+- The inerting setpoint of the separator's gas space from a measured limiting oxygen
+  concentration of the mixture with hydrogen (likely 3 mol% oxygen or less), its nitrogen, the
+  oxygen and hydrogen analyser trips, and the operating plants' practice for the anode gas
+  (D-006, D-009).
 - The purge rate and the quaternary salt's losses (D-005).
 - The hydrocyanation route as a second entry, with an HCN producer (D-001).

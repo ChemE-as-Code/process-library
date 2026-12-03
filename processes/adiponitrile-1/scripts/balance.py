@@ -53,7 +53,10 @@ CELL_VOLTAGE = 4.0           # V (process/cells.yaml)
 FE_EHD = 0.834375            # current efficiency to adiponitrile (process/cells.yaml, D-004)
 CURRENT_PER_CELL_KA = 20.0   # kA nominal: 2 kA/m2 (US 4 789 442 A Example 1) on about 10 m2
 ETA_RECTIFIER = 0.97         # transformer-rectifier efficiency, ASSUMED
-GAS_TO_LIQUID = 0.104        # std L O2 per L emulsion at a three-cell train's outlet (US 4 789 442 A, Example 1)
+# Vg/Vl, the oxygen evolution rate over the electrolyte flow rate at a three-cell train's outlet
+# (US 4 789 442 A, Example 1); read as std L O2 per L emulsion, ASSUMED (at the gas's actual 328 K
+# the circulation would be about 20 % larger, DESIGN.md D-008)
+GAS_TO_LIQUID = 0.104
 EMULSION_DENSITY = 1050.0    # kg/m3, 80 wt% aqueous phosphate and 20 wt% organic, ASSUMED
 DP_LOOP = 250.0              # kPa over the cell stacks, the coolers and the piping, ASSUMED
 ETA_PUMP = 0.75
