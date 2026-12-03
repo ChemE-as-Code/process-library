@@ -1,0 +1,192 @@
+# Goal and scope of the terephthalic-acid-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of PTA, from the balanced flowsheet. In core's screening the backgrounds
+# are left unmapped (`missing:` with the activity each should connect to): a gap, never zero,
+# and no values from licensed databases. The library's Atlas build links the acetic acid, the
+# hydrobromic acid, the hydrogen and the caustic soda to their library producers, the water,
+# electricity, hot-oil heat, cooling water and wastewater through the shared vocabulary
+# (lca/mappings.yaml); p-xylene, the residue's incineration and the catalyst metals stay gaps.
+# The LP steam the reactor raises beyond the plant's own users is exported without a burden.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of purified terephthalic acid made by
+  liquid-phase air oxidation of p-xylene in acetic acid over a Co/Mn/Br catalyst and
+  hydropurification of the crude acid in water over Pd/C, at the concept stage: which raw
+  materials, utilities, wastes and emissions the plant exchanges per kg of PTA, as the foreground
+  for a cradle-to-gate study and as the producer the library's PET entry links.
+functional_unit: {product: PTA, amount: 1, unit: kg, source: "1 kg of purified terephthalic acid (99.99 wt%) at the plant gate to the silos, stream S41 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "p-xylene oxidised by air in acetic acid (3.5 kg per kg p-xylene) with cobalt and manganese acetates and 800 ppm HBr at 473 K and 2000 kPa(a), the reaction heat raising LP steam; crude acid crystallised, filtered and dried; 95 % of the mother liquor recycled, 5 % to a residue still; water removed by azeotropic distillation with n-propyl acetate; off-gas scrubbed with water at 1900 kPa(a), preheated, catalytically oxidised (Pt/Pd) to 673 K, expanded on the air compressor's shaft and scrubbed with caustic; crude acid hydrogenated in water (28 wt%) over Pd/C at 558 K and 8000 kPa(a), crystallised in five flash stages to 423 K, filtered and dried; 1000 kt/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+# The LP steam exported (Q1) is a co-product. As phthalic-anhydride-1 and maleic-anhydride-1 do
+# for the steam their reaction heat raises, it leaves without a burden and without a credit.
+allocation:
+  method: shares
+  coproducts: [PTA, LPX]
+  shares: {PTA: 1.0, LPX: 0.0}
+  source: >-
+    D-010: the LP steam raised from the reaction heat beyond the plant's own users leaves without
+    a burden and without a credit (conservative for the PTA). The LP steam the plant uses itself
+    (the dehydration column, the residue still, both dryers, the off-gas preheat to 413 K) is
+    netted against the reactor's condensers in the flowsheet (Q1 is the net export), so it is
+    neither bought nor exported.
+  deviation: >-
+    The library hierarchy allocates exported steam by energy or exergy (docs/system-model.md). An
+    energy allocation on the steam's counting basis (kWh of heat above boiler feed water) would put
+    a large share on low-value LP steam that a site may not be able to use; no exergy of the
+    solid PTA is available from core (no property package, L-2). Shares 1/0 are the conservative
+    choice until a substitution study credits the export (5.43 GJ per t of PTA, D-008).
+  substitution:
+    LPX: {missing: "not mapped yet (D-010); should connect to the avoided LP steam 500 kPa(a) from a natural-gas boiler (processes/utility-steam-ng-boiler), per kWh of heat above boiler feed water", source: "flowsheet energy stream Q1 (core's conversion-step duty of R101 less the plant's own LP users), D-008"}
+flows:
+  # --- raw materials
+  - key: feed:PX
+    missing: "not mapped yet (D-010); no library process exports p-xylene (btx-1 makes mixed xylenes with ethylbenzene). Connect to: p-xylene from the para-xylene recovery (adsorptive separation or crystallisation) and isomerisation loop of an aromatics complex fed with btx-1's mixed xylenes; a recorded gap, not linked"
+    source: "flowsheet stream S1, 0.6552 kg/kg (D-003, D-004)"
+  - key: feed:HAC
+    missing: "linked in the Atlas LCI to processes/acetic-acid-1 (lca/mappings.yaml); connect to: glacial acetic acid by methanol carbonylation, per kg"
+    source: "flowsheet stream S2, the solvent make-up, 0.0403 kg/kg (D-005)"
+  - key: feed:HBRA
+    missing: "linked in the Atlas LCI to processes/hydrogen-bromide-1 (lca/mappings.yaml), hydrobromic acid 48 wt% per kg of acid; connect to: hydrobromic acid 48 wt%, per kg"
+    source: "flowsheet stream S3, the promoter make-up, 0.91 g/kg of 48 wt% acid (D-004)"
+  - {key: feed:AIR, free: true, source: "ambient air: a resource taken from nature without burden (O2 consumed, N2 returned)"}
+  - key: feed:SCW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S19, the high-pressure absorber's scrub water, 0.098 kg/kg (D-005)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S33, the purification water, 2.60 kg/kg (D-006)"
+  - key: feed:H2
+    missing: "linked in the Atlas LCI to processes/hydrogen-1 (lca/mappings.yaml); connect to: hydrogen by steam methane reforming, per kg"
+    source: "flowsheet stream S35, 0.265 g/kg (D-006)"
+  - key: feed:NAOH
+    missing: "linked in the Atlas LCI to processes/chlor-alkali-1's caustic soda 50 wt% (lca/mappings.yaml); connect to: sodium hydroxide 50 % in water, per kg of solution"
+    source: "flowsheet stream S28, 0.39 g/kg of 50 wt% caustic (D-007)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (the air compressor's motor beside the expander), P2 and P3 (pumps and drives), 0.136 kWh/kg (D-008)"
+  - key: feed:HOT
+    missing: "linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired hot-oil heater, per kWh absorbed"
+    source: "flowsheet energy streams Q9 (off-gas preheat above 413 K) and Q12 (the hydrogenation feed's final heater, core's conversion-step duty), 0.270 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2, Q3, Q5 and Q13, 0.982 kWh/kg (D-008)"
+  # Exported LP steam (Q1) is a co-product: allocation above (D-010)
+  # --- wastes
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the oxidation residue (aromatic acids, acetic acid, the catalyst metals as bromides) with recovery of the cobalt and manganese (D-005)"}
+    missing: "not mapped yet (D-010); connect to: incineration of hazardous liquid organic waste, per kg; the catalyst recovery is not modelled"
+    source: "flowsheet stream S18, 3.1 g/kg (D-005)"
+  - key: product:WWO
+    missing: "linked in the Atlas LCI to wastewater treatment (shared mapping, by mass); connect to: treatment of wastewater with organics (acetic acid 0.3 wt%, methyl acetate, sodium bromide), per m3"
+    source: "flowsheet stream S32: the dehydration column's water and the scrubber blowdown, 0.340 kg/kg (D-005, D-007)"
+  - key: product:WWP
+    missing: "linked in the Atlas LCI to wastewater treatment (shared mapping, by mass); connect to: treatment of wastewater with organics (p-toluic and terephthalic acid about 0.27 wt%), per m3; PTA plants treat it anaerobically, not modelled"
+    source: "flowsheet stream S43, the purification mother liquor, 2.45 kg/kg (D-006)"
+  # --- stack and vents
+  - {key: product:STACK, emission: true, source: "the off-gas after the catalytic oxidiser, the expander and the caustic scrubber to atmosphere through the stack (D-007), stream S30"}
+  - {key: product:PVENT, emission: true, source: "the excess hydrogen vented from the first purification crystalliser and the PTA dryer's water vapour, streams S37 and S42 (D-006)"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 returned (the unreacted excess)"}
+  - {key: emission:H2O, free: true, source: "water vapour to the atmosphere"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the p-xylene and acetic acid burnt in the reactor and in the catalytic oxidiser, all fossil, stream S30 (D-004, D-007)"
+  - key: emission:CO
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO left after 99 % oxidation in the catalytic oxidiser (ASSUMED), stream S30 (D-007)"
+  - key: emission:MB
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "methyl bromide left after 99 % oxidation in the catalytic oxidiser (ASSUMED), stream S30 (D-007)"
+  - key: emission:MA
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "methyl acetate left after the catalytic oxidiser, stream S30 (D-007)"
+  - key: emission:HAC
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "acetic acid left after the catalytic oxidiser, stream S30 (D-007)"
+  - key: emission:PX
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "p-xylene left after the catalytic oxidiser, stream S30 (D-007)"
+  - key: emission:H2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "the excess hydrogen of the purification, vented, stream S37 (D-006)"
+  # the vents' template lists every component; these are 0 kg in S30, S37 and S42
+  - {key: emission:TA, missing: "not a flow: 0 kg in the stack gas and the purification vents, whose template lists every component; the solids leave in the product, the residue and the mother liquors (D-005, D-006)", source: "flowsheet streams S30, S37, S42"}
+  - {key: emission:CBA, missing: "not a flow: 0 kg in the stack gas and the purification vents (template component)", source: "flowsheet streams S30, S37, S42"}
+  - {key: emission:PT, missing: "not a flow: 0 kg in the stack gas and the purification vents (template component)", source: "flowsheet streams S30, S37, S42"}
+  - {key: emission:HBR, missing: "not a flow: 0 kg in the stack gas, V102 sends the HBr left after the caustic to the blowdown (D-007; Br2 is an emission exclusion)", source: "flowsheet stream S30"}
+  - {key: emission:NAOH, missing: "not a flow: 0 kg in the stack gas (template component); the caustic leaves in the blowdown", source: "flowsheet stream S30"}
+  - {key: emission:NABR, missing: "not a flow: 0 kg in the stack gas (template component); the sodium bromide leaves in the blowdown", source: "flowsheet stream S30"}
+consumables:
+  - id: cobalt-acetate
+    title: "Cobalt(II) acetate tetrahydrate, catalyst make-up"
+    unit: t
+    per_year: 169
+    missing: "no background chosen (D-010): cobalt(II) acetate tetrahydrate, per kg"
+    source: "0.04 kg of cobalt per t of PTA lost to the residue (CN 105001073 A, read by the Tier 0 entry, SRC-1) as the make-up, ASSUMED; 23.66 wt% Co in the tetrahydrate: 0.169 kg/t x 1 000 000 t/a"
+  - id: manganese-acetate
+    title: "Manganese(II) acetate tetrahydrate, catalyst make-up"
+    unit: t
+    per_year: 134
+    missing: "no background chosen (D-010): manganese(II) acetate tetrahydrate, per kg"
+    source: "0.03 kg of manganese per t of PTA lost to the residue (CN 105001073 A, SRC-1) as the make-up, ASSUMED; 22.42 wt% Mn in the tetrahydrate: 0.134 kg/t x 1 000 000 t/a"
+  - id: hydrogenation-catalyst
+    title: "Palladium on carbon granules (0.5 wt% Pd), hydrogenation reactor R-401"
+    unit: t
+    per_replacement: 50
+    every_years: 2
+    catalyst: true
+    metals: {Pd: 0.005}
+    missing: "no background chosen and no open consumption figure found (D-010): production of a 0.5 wt% Pd on activated carbon catalyst, the palladium refined from the spent catalyst"
+    source: "ASSUMED order of magnitude (D-006, D-010): about 100 m3 of catalyst at 0.5 t/m3, 0.5 wt% Pd inside US 3 584 039 A's preferred 0.3 to 1.0 wt%, changed every 2 years; the patent's percolation space velocities (34.5 to 81 lb/h/ft3) would need a larger bed. To be sourced"
+    disposal:
+      kind: recyclable
+      route: precious-metal recovery of the spent palladium catalyst (refiner)
+      missing: "no background: precious-metal refining of spent catalyst not mapped yet"
+      source: "ASSUMED: the spent charge goes to a precious-metal refiner, as is usual for palladium catalysts (as aniline-1)"
+  - id: oxidiser-catalyst
+    title: "Pt/Pd monolith catalyst of the catalytic oxidiser R-102"
+    unit: t
+    per_replacement: 20
+    every_years: 4
+    catalyst: true
+    metals: {Pt: 0.001, Pd: 0.001}
+    missing: "no background chosen and no open consumption figure found (D-010): production of a Pt/Pd on ceramic monolith oxidation catalyst"
+    source: "ASSUMED order of magnitude (D-007, D-010): about 50 m3 of monolith (US 5 961 942 A's space velocity 5000 to 20000 1/h on about 250 000 m3/h of off-gas) at 0.4 t/m3, about 0.1 wt% of each metal, changed every 4 years. To be sourced"
+    disposal:
+      kind: recyclable
+      route: precious-metal recovery of the spent monolith (refiner), the ceramic to landfill
+      missing: "no background: precious-metal refining of spent catalyst not mapped yet"
+      source: "ASSUMED: the spent monolith goes to a precious-metal refiner"
+cutoff:
+  - {id: entrainer-make-up, title: "n-Propyl acetate make-up of the dehydration column", unit: kg, per_year: 100000, reason: "About 0.1 kg per t of PTA (ASSUMED: no open figure read), 0.003 % of the input mass; its manufacture cut off with the amount. AP-42 6.11 makes up the losses of the entrainer from storage", source: "D-005, ASSUMED"}
+emission_exclusions:
+  - {id: bromine-br2, method: combustion, equipment: [R-102, S-101], reason: "US 5 961 942 A says methyl bromide burns to HBr and Br2; the model forms HBr only (L-5). The patent scrubs the bromine to below 4 ppm v/v (1 ppm readily achievable): at about 11 100 kmol/h (250 000 Nm3/h) of off-gas, 4 ppm v/v are up to about 7 kg/h of Br2, 0.06 kg per t of PTA (of the 0.32 kg/t of bromine the methyl bromide carries), an upper bound not counted."}
+  - {id: dryer-and-crystalliser-vents, method: storage-tank, equipment: [CR-201, D-201, C-301], reason: "AP-42 6.11's vents B and C (crystallisation, separation, drying; distillation: 1.9 and 1.1 g VOC per kg uncontrolled) are routed to the off-gas treatment in modern plants (ASSUMED); their inert gas is not in the balance (D-005)."}
+  - {id: product-transfer-vent, method: storage-tank, equipment: [D-401], reason: "AP-42 6.11's vent D (silos' bag filters: 0.7 g of terephthalic acid particulate per kg) is not estimated for the PTA silos (D-006)."}
+  - {id: oxidiser-nox, method: combustion, equipment: [R-102], reason: "NOx of the catalytic oxidiser is not estimated (at 673 K thermal NOx is negligible, ASSUMED; no source read)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of acetic acid and p-xylene are not estimated at the concept stage (D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with a p-xylene supply (aromatics complex) and a steam header, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #599, unreviewed"
