@@ -289,6 +289,17 @@ def main() -> None:
     q1 = next(s["state"]["design"]["duty"]["value"] for s in fs["streams"] if s["id"] == "Q1")
     print(f"R101 cross-check: heat released {released:.1f} kW, removed {q1_script:.1f} kW here, {q1:.1f} kW core (Q1)")
 
+    # cross-check, not a flowsheet value: the plant's energy closure with this script's duties,
+    # core's Q1 and Q8 and the heats of reaction (feeds and products on the same enthalpy basis)
+    q8 = next(s["state"]["design"]["duty"]["value"] for s in fs["streams"] if s["id"] == "Q8")
+    decomposed = n["S16"].get("H2O2", 0.0) / 2.0 * -rx["DEC"]["heat_of_reaction"]["value"] / 3600.0
+    h_feeds = (sum(h_liq(n[s], temp[s]) for s in ("S1", "S2", "S3", "S12"))
+               + sum(h_vap(n[s], temp[s]) for s in ("S25", "S26")))
+    h_products = h_liq(n["S14"], temp["S14"]) + h_liq(n["S24"], temp["S24"]) + h_vap(n["S23"], t23)
+    e_in = q2 + q5 + q9 + p1 + p2 + released + decomposed + h_feeds
+    e_out = q1 + q3 + q4 + q6 + q7 + q8 + q10 + q11 + q12 + h_products
+    print(f"energy closure: in {e_in:.1f} kW, out {e_out:.1f} kW, difference {(e_in - e_out) / e_in * 100:.2f} %")
+
     target = os.environ.get("BALANCE_OUTPUT")
     if target:
         doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",

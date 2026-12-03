@@ -1,0 +1,93 @@
+# Goal and scope of the propylene-oxide-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of propylene oxide from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the propylene to propylene-pdh-1, the hydrogen peroxide to
+# hydrogen-peroxide-1, the methanol to methanol-1, the nitrogen to asu-1, the LP steam as heat
+# and the extraction water to deionised water; the shared lci/mappings.yaml links electricity,
+# cooling water and the effluent through its entries. The vent to the flare stays a gap.
+#
+# Propylene oxide is the one product: the HPPO route makes no co-product, so no allocation is
+# needed (D-001). The methoxypropanols and propylene glycol leave with the effluent to
+# treatment.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of propylene oxide made by the HPPO route
+  (propylene epoxidised with 50 wt% hydrogen peroxide over titanium silicalite in methanol) at
+  the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of
+  propylene oxide, as the foreground for a cradle-to-gate study with the library's propylene,
+  hydrogen peroxide and methanol producers, and as the producer future polyol and propylene
+  glycol entries link.
+functional_unit: {product: POP, amount: 1, unit: kg, source: "1 kg of propylene oxide (99.99 wt%, about 50 ppm(wt) methanol and 100 ppm(wt) water) at the plant gate to storage, stream S14 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "HPPO: propylene and 50 wt% hydrogen peroxide (1.85 mol propylene per mol H2O2, 57 wt% methanol) over titanium silicalite TS-1 in a cooled fixed-bed tube reactor at 2.5 MPa(a) and 308-323 K, 95.8 % H2O2 conversion and 90 % selectivity to propylene oxide (US 6,878,836 B2 Example 4); pre-evaporator at 300 kPa(a) with propylene recovery by compression and condensation, oxygen vent diluted with nitrogen to the flare; extractive distillation of the propylene oxide with water; residual H2O2 decomposed; methanol column at 200 kPa(a) and reflux 2 with the methanol recycled (US 7,141,683 B2); about 100 kt/a in 8000 h; no heat integration"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:PRF
+    missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): polymer-grade propylene by propane dehydrogenation, kg for kg"
+    source: "flowsheet stream S1, fresh propylene, 0.750 kg/kg: 0.724 kg to propylene oxide, 0.022 kg to the methoxypropanols and propylene glycol and 0.004 kg to the vent (D-003, D-007)"
+  - key: feed:HPF
+    missing: "linked to processes/hydrogen-peroxide-1 (lca/mappings.yaml): hydrogen peroxide 50 wt% by the anthraquinone process, by mass of the solution"
+    source: "flowsheet stream S2, 1.358 kg of 50 wt% solution per kg (0.679 kg H2O2), D-003, D-004"
+  - key: feed:MEF
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml): Grade AA methanol, kg for kg"
+    source: "flowsheet stream S3, the methanol make-up, 0.0196 kg/kg: what the methoxypropanols take (0.0116 kg/kg) and what the effluent and the product carry (D-005, D-006)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S12, the extraction water of C-102, 0.272 kg/kg (D-006)"
+  - key: feed:NIT
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen 9 bar(a) per kg; connect to: nitrogen from an air separation unit"
+    source: "flowsheet streams S25 and S26, the nitrogen that dilutes the oxygen vents of D-102 and V-301 to 8 mol% oxygen, 0.357 kg/kg (D-007)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (K-101 and the nitrogen booster) and P2 (pumps), 0.0589 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 (C-101), Q5 (C-102) and Q9 (C-301), 5.13 kWh/kg, 3.74 kWh/kg of it the methanol column (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (R-101, 1.08 kWh/kg), Q8 (R-301) and the condensers and coolers Q3, Q4, Q6, Q7, Q10 to Q12, 6.33 kWh/kg in all (D-008)"
+  # --- wastes
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the aqueous effluent of C-301 (water with 2.4 wt% methoxypropanols, 0.9 wt% propylene glycol and 0.6 wt% methanol); recovering the glycol ethers and glycol is a next-stage option (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S24, 1.360 kg/kg (D-006)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "flaring of the nitrogen-diluted oxygen vent with its propylene (1.0 wt%) at the site's flare"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: flaring of a vent gas, with the CO2 of its propylene, per kg (processes/utility-flare)"
+    source: "flowsheet stream S23, 0.397 kg/kg: 90 wt% nitrogen, 9 wt% oxygen, 1.0 wt% propylene (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, propylene oxide and methanol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The propylene oxide and methanol tanks' losses (nitrogen-blanketed, vented to the flare, ASSUMED) are not estimated (D-010)."}
+  - {id: flare-combustion, method: flare, reason: "The vent's 4.0 g of propylene per kg burns to about 12.5 g CO2 in the flare; the flare is the gap product:VENT, not modelled here (D-010)."}
+cutoff:
+  - {id: ts1-catalyst, title: "Titanium silicalite catalyst of R-101", unit: kg, per_year: 4600, reason: "About 23 m3 of TS-1 extrudates (LHSV 5 1/h, ASSUMED, D-005) at about 0.6 t/m3 bulk (ASSUMED), replaced every three years (ASSUMED: no open source read here gives its life; SRC-1 regenerates it in place every 300 h or more): about 4.6 t/a, 0.046 g per kg of product, 17 ppm of the input mass (0.58 of 34 463 kg/h); its manufacture and disposal cut off with the amount", source: "D-010; volume, density and life ASSUMED"}
+  - {id: ammonia-ph, title: "Ammonia added to the hydrogen peroxide feed", unit: kg, per_year: 150000, reason: "About 1100 ppm(wt) of the H2O2 solution to hold its pH at 4.5, as US 6,878,836 B2's examples do (on 60 wt% H2O2, taken over for 50 wt%, ASSUMED): 18.7 kg/h, 1.5 g per kg of product, 0.054 % of the input mass (18.7 of 34 463 kg/h); cut off with the amount, it leaves with the effluent", source: "D-010; SRC-1 Examples"}
+  - {id: regeneration-methanol, title: "Methanol of the catalyst regeneration", unit: kg, per_year: 0, reason: "SRC-1 regenerates the TS-1 with hot methanol and returns the spent solvent to the work-up; inside the methanol loop, no net amount; the regeneration heat (4 h at 150 degC every 300 h or more) is not counted (D-010)", source: "D-010"}
+  - {id: decomposer-catalyst, title: "Catalyst of the peroxide decomposer R-301", unit: kg, per_year: 1000, reason: "Not chosen or sized; about 1 t/a ASSUMED, 0.01 g per kg of product, about 4 ppm of the input mass; cut off with the amount", source: "D-006, D-010; ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site integrated with a hydrogen peroxide plant and a propylene supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #604, unreviewed"
