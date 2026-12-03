@@ -116,7 +116,7 @@ NO_REGISTRY_IDENTITY = {
     "hydrogen-peroxide-1/feed:MKS": "the working-solution solvent make-up, a blend of C9 aromatic solvent and diisobutylcarbinol (process.yaml note), not one substance",
     "hydrogen-peroxide-1/consumable:ion-exchange-resin": SORBENT,
     "hydrogen-peroxide-1/consumable:palladium-catalyst-loss": PRECIOUS_METAL_LOSS,
-    "hydrotreating-1/input:catalyst": CATALYST,
+    "hydrotreating-1/consumable:como-catalyst": CATALYST,
     "hydroxylamine-1/consumable:o2-removal-catalyst": CATALYST,
     "hydroxylamine-1/consumable:pt-catalyst-loss": PRECIOUS_METAL_LOSS,
     "hydroxylamine-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,

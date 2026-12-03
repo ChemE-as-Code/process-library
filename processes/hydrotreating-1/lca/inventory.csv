@@ -1,0 +1,27 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:GO,Straight-run gas oil (230 to 375 degC),operation,input,material,187500,kg/h,1.00006,kg,assumed,"missing: linked in the Atlas LCI to refinery-distillation-1, straight-run gas oil (lca/mappings.yaml); connect to: straight-run gas oil (light and heavy gas oil of a crude unit), per kg",S1
+feed:H2,"Make-up hydrogen (hydrogen-1, 99.9 mol-%)",operation,input,material,666.449,kg/h,0.00355462,kg,assumed,"missing: linked in the Atlas LCI to hydrogen-1 (SMR with PSA, 99.9 mol-%) by lca/mappings.yaml; connect to: hydrogen, 99.9 mol-%, at about 2.9 MPa, per kg",S22
+feed:WW,Wash water,operation,input,material,6562.5,kg/h,0.0350022,kg,assumed,"missing: linked in the Atlas LCI by the shared mapping (water, deionised, as a background proxy for deaerated wash water); connect to: boiler feed or stripped sour water quality wash water, per kg",S11
+feed:STM,MP steam for stripping and the drier ejectors (by mass),operation,input,material,3187.5,kg/h,0.0170011,kg,assumed,"missing: linked in the Atlas LCI to the shared steam entry by mass (lca/mappings.yaml); connect to: steam, medium pressure (1000 kPa(a)), at the refinery, per kg",S28 S33
+feed:FUEL,Heater fuel (natural gas taken as methane),operation,input,material,654.22,kg/h,0.0034894,kg,assumed,"missing: linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: refinery fuel gas or natural gas, at the heater, per kg (the library has no refinery fuel gas producer, D-009)",S43
+feed:AIR,Combustion air,operation,input,material,12956.7,kg/h,0.0691068,kg,assumed,free,S44
+feed:POWER,Electric power,operation,input,energy,1591.3,kWh/h,0.00848748,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country",P1 P2 P3 P4
+product:ULSD,Ultra-low-sulfur diesel blendstock (about 10 mg/kg S),operation,output,material,184770,kg/h,1,kg,calculated,coproduct,S36
+product:NAPH,Wild naphtha (to the naphtha hydrotreater),operation,output,material,1908.4,kg/h,0.0103285,kg,calculated,coproduct,S30
+product:OFFGAS,Sweet off-gas to the refinery fuel gas,operation,output,material,496.432,kg/h,0.00268676,kg,calculated,coproduct,S38
+product:H2S,H2S to amine regeneration and sulfur recovery,operation,output,material,912.83,kg/h,0.00486874,kg,calculated,free,S41
+product:SW,Sour water to the sour water stripper,operation,output,material,9828.23,kg/h,0.0524206,kg,calculated,"missing: linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: sour water stripping and refinery wastewater treatment, per kg",S42
+product:STACK,Heater flue gas to the stack,operation,output,material,13610.9,kg/h,0.0725961,kg,calculated,emission,S45
+product:AMB,"Heat rejected to air (air cooler, make-up compressor coolers)",operation,output,energy,11596.8,kWh/h,0.0618536,kWh,assumed,free,Q4 Q7
+product:CW,Heat rejected to cooling water,operation,output,energy,5681.8,kWh/h,0.0303049,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed",Q5 Q6
+emission:AR,AR to the environment,operation,output,emission,166.22,kg/h,0.000886561,kg,calculated,free,S45
+emission:CH4,CH4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S45
+emission:CO2,CO2 to the environment,operation,output,emission,1794.8,kg/h,0.00957287,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S45
+emission:H2O,H2O to the environment,operation,output,emission,1469.37,kg/h,0.00783712,kg,calculated,free,S45
+emission:N2,N2 to the environment,operation,output,emission,9789.98,kg/h,0.0522166,kg,calculated,free,S45
+emission:O2,O2 to the environment,operation,output,emission,390.537,kg/h,0.002083,kg,calculated,free,S45
+emission:NOx,NOx to the environment (estimated),operation,output,emission,2.4375,kg/h,1.30008e-05,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-factors S1
+emission:SO2,SO2 to the environment (estimated),operation,output,emission,0.65625,kg/h,3.50022e-06,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-factors S1
+emission:CO,CO to the environment (estimated),operation,output,emission,0.65625,kg/h,3.50022e-06,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-factors S1
+consumable:como-catalyst,"Sulfided CoO-MoO3 on alumina hydrodesulfurisation catalyst (replacement charge, averaged)",operation,input,material,8.625,kg/h,4.60029e-05,kg,assumed,"missing: no background linked yet; connect to: CoMo/alumina hydrotreating catalyst manufacture (cobalt and molybdenum oxides on gamma-alumina), per kg",
+disposal:consumable.como-catalyst,"Disposal: Sulfided CoO-MoO3 on alumina hydrodesulfurisation catalyst (replacement charge, averaged) (spent catalyst taken back by the supplier for regeneration or metal reclamation (REF BREF 3.13.1))",operation,output,material,8.625,kg/h,4.60029e-05,kg,assumed,free,consumable:como-catalyst

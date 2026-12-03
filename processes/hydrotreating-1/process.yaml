@@ -1,42 +1,108 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of hydrotreating-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# Upgraded from the Tier 1 manifest-only entry (a hand-written inventory from REF BREF ranges, one
+# unit's make-up hydrogen and model formulas) to a Tier 2 concept flowsheet of the same route;
+# DESIGN.md D-001 records the route, D-010 the functional unit and multi-functionality, D-013 what
+# changed against the Tier 1 dataset.
 schema: cheme-as-code/process/v1
 id: hydrotreating-1
 title: Gas oil hydrodesulfurisation to ultra-low-sulfur diesel (fixed-bed CoMo hydrotreater)
 summary: >-
-  Sourced conceptual inventory per tonne of desulfurised gas oil: feed, hydrogen and H2S from model
-  formulas fitted to the linked crude's gas oil sulfur, one operating unit's make-up hydrogen and
-  PRELIM's product hydrogen; utilities and heater emissions from EU REF BREF ranges and two
-  installations. No flowsheet; not reviewed.
+  Continuous fixed-bed CoMo hydrotreater for straight-run gas oil (0.49 wt-% S) to ULSD of about
+  10 mg/kg S: fired heater, two-bed trickle-bed reactor with quench, cold HP separator, amine
+  scrubbing of the recycle gas, recycle and make-up compressors, steam stripper and vacuum drier;
+  wild naphtha and off-gas as co-products. Concept stage, balance solved by core on surrogate
+  lumps, preliminary LCI.
+description: |
+  Straight-run gas oil from the crude unit is desulfurised with hydrogen over a sulfided
+  cobalt-molybdenum catalyst on alumina, the distillate hydrodesulfurisation of the REF BREF
+  (2015, section 2.13). The gas oil and the treat gas are heated in a feed/effluent exchanger and
+  a fired heater to 340 degC and react at about 6.5 MPa in two fixed beds in trickle flow, with
+  recycle gas as quench between them. The effluent heats the stripper feed and the reactor feed,
+  takes wash water against ammonium salts and is cooled in an air cooler to a cold high-pressure
+  separator. Its gas loses its H2S in an amine absorber and returns with make-up hydrogen through
+  the recycle compressor. The liquid is flashed, steam-stripped of H2S, light ends and wild
+  naphtha, dried under vacuum and cooled to storage. The feed is the 230 to 375 degC gas oil of
+  the Johan Sverdrup assay that refinery-distillation-1 uses.
+
+  A gas oil is a mixture that core cannot carry as pseudocomponents in a flowsheet, so the feed
+  is eight defined surrogate lumps: paraffins, naphthenes, mono- and diaromatics, three sulfur
+  lumps (alkylbenzothiophenes, dibenzothiophene and 4,6-dimethyldibenzothiophene, a third of the
+  sulfur in dibenzothiophenes) and carbazole for the nitrogen. The material balance is solved by
+  cheme-as-code: one conversion step for the reactor with eight reactions, component splits from
+  Peng-Robinson flashes for the separators, the recycle loop torn and closed, and design
+  specifications for the make-up hydrogen (250 Nm3 H2 per m3 of oil in the treat gas) and the
+  heater air. A balance script gives the temperatures, duties, powers and the heater fuel.
+  Per tonne of gas oil: 3.55 kg of make-up hydrogen (2.82 kg consumed chemically), 985 kg of
+  ULSD at 9.9 mg/kg S, 10.2 kg of wild naphtha, 2.6 kg of off-gas and 4.9 kg of H2S to sulfur
+  recovery; 174 MJ of heater fuel at start of run, 8.5 kWh of electricity, 17 kg of steam. The
+  fuel, power and steam lie below the REF BREF's ranges; the cut-offs in lca/lca.yaml say why.
+  See DESIGN.md for every assumption.
 families: [refining]
-keywords: [hydrotreating, hydrodesulfurisation, HDS, gas oil, diesel, ULSD, hydrogen, hydrogen sulfide, CoMo catalyst]
-facets: {feedstock_basis: [fossil], product_classes: [fuels], unit_operations: [reaction, compression, flash, stripping, combustion], region: EU}
+keywords: [hydrotreating, hydrodesulfurisation, HDS, gas oil, diesel, ULSD, hydrogen, hydrogen sulfide, CoMo catalyst, trickle-bed reactor, dibenzothiophene, "4,6-dimethyldibenzothiophene", amine scrubbing, recycle gas, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fuels]
+  unit_operations: [reaction, compression, flash, stripping, absorption, combustion, heat-exchange]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The conversions are set for the
+# product sulfur and an assumed aromatic saturation, not predicted by a kinetic model (D-004).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 27 steps within tolerance). cheme process propagate solves
+    the reactor (one conversion step, eight reactions on surrogate lumps, L-1, L-2), seven
+    component separators, the recycle loop torn at S17 and two design specifications (make-up
+    hydrogen for 250 Nm3/m3 of treat gas hydrogen; heater air for 2.5 mol-% O2). The separator
+    splits are rounded from Peng-Robinson flashes (no kij) of thermo 0.6.1. scripts/balance.py
+    gives the temperatures, duties and powers on the same thermodynamics and closes the process
+    energy balance within 0.3 MW of about 45 MW of duties (the throttling to the LP drum). Start
+    of run, no heat losses. Preliminary gate-to-gate LCI with energy allocation between ULSD, wild
+    naphtha and off-gas; the H2S goes to the cut-off exclusion of acid gas to sulfur recovery.
+    cheme maturity reaches no level (assumed conversions); the claim `maturity: concept` is the
+    lowest value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: gas-oil, role: feedstock, inventory_key: "feed:gas-oil", note: "straight-run gas oil, 0.49 wt-% S (the Johan Sverdrup assay's gas oil, as refinery-distillation-1), modelled as C470H848S (ASSUMED)"}
-    - {chemical: hydrogen, role: reactant, inventory_key: "feed:hydrogen", note: "linked to hydrogen-1 (lca/mappings.yaml)"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "wash water injected into the reactor effluent"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "heater fuel: refinery fuel gas taken as pure methane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "combustion air, free; its O2 is feed:O2"}
+    - {chemical: gas-oil, role: feedstock, inventory_key: "feed:GO", note: "straight-run gas oil 230 to 375 degC, 0.49 wt-% S (the Johan Sverdrup assay's, as refinery-distillation-1), eight surrogate lumps (DESIGN.md D-003); linked to refinery-distillation-1 in lca/mappings.yaml"}
+    - {chemical: hydrogen, role: reactant, inventory_key: "feed:H2", note: "make-up hydrogen 99.9 mol-%, 3.55 kg/t of feed, linked to hydrogen-1 (lca/mappings.yaml)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WW", note: "wash water injected ahead of the air cooler, 35 kg/t of feed"}
+    - {chemical: steam, role: feedstock, inventory_key: "feed:STM", note: "MP steam by mass for stripping and the drier's ejectors, 17 kg/t of feed; it leaves in the sour water"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:FUEL", note: "heater fuel, refinery fuel gas or natural gas taken as methane (ASSUMED), linked to the shared natural-gas entry"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: combustion air of the heater, free"}
   outputs:
-    - {chemical: diesel, role: main-product, inventory_key: "product:diesel"}
-    - {chemical: hydrogen-sulfide, role: by-product, inventory_key: "output:hydrogen-sulfide", note: "in the sour gas, to amine treatment and sulfur recovery"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "sour water to the sour water stripper"}
+    - {chemical: diesel, role: main-product, inventory_key: "product:ULSD", note: "stabilised, dried ULSD blendstock, 9.9 mg/kg S, 184.8 t/h"}
+    - {chemical: naphtha, role: co-product, note: "product:NAPH: wild naphtha to the naphtha hydrotreater, 10.2 kg/t of feed, allocated by energy (D-010). No inventory_key on purpose: with one, the build would offer this unit as an Atlas producer of naphtha; the wild naphtha is a by-product of another grade"}
+    - {chemical: refinery-fuel-gas, role: co-product, note: "product:OFFGAS: sweet hydrogen-rich off-gas to the fuel gas header, 2.66 kg/t of feed, allocated by energy (D-010); no inventory_key, as the naphtha"}
+    - {chemical: hydrogen-sulfide, role: by-product, inventory_key: "product:H2S", note: "the H2S taken up by the amine absorbers, 4.9 kg/t of feed, to amine regeneration and sulfur recovery (sulfur-recovery-1): the cut-off exclusion acid-gas-to-sulfur-recovery (D-010)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "heater flue gas, 9.6 kg/t of feed"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:SW", note: "sour water with NH3 and H2S to the sour water stripper, 52 kg/t of feed"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "by mass; pressure not stated by the source"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:cooling-water", note: "heat rejected, kWh"}
-basis: {capacity: "per tonne of desulfurised gas oil (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "8.5 kWh/t of feed: charge pump, recycle and make-up compressors, air cooler fans"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "heat rejected, 30 kWh/t of feed"}
+basis:
+  capacity: "187.5 t/h of gas oil (1.5 Mt/a in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU refinery, not chosen
 references:
-  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, sections 2.13 and 3.13.1", doi: 10.2791/010758}
-  - {title: "Tian, R., Xu, W., Li, Y., Tian, J., Wu, L. (2022) Energy Consumption Analysis of a Diesel Hydrotreating Unit Using an Aspen Simulation. Processes 10, 2055 (make-up hydrogen, Tables 2 and 3)", doi: 10.3390/pr10102055}
-  - {title: "TotalEnergies, crude oil data sheet Johan Sverdrup (assay of 1 April 2021, sheet July 2021), properties of TBP cuts, gas oil sulfur; manufacturer literature", url: "https://trading.totalenergies.com/wp-content/uploads/2025/11/JOHAN-SVERDRUP.pdf"}
-  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary, Table 8 (p. 53)", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy, chapter 1, Tables 1.2 to 1.4", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/hydrotreating-1, access: public}
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, sections 2.13 (Tables 2.3, 2.5, 2.6, 2.8) and 3.13.1 (Tables 3.63 to 3.65)", doi: 10.2791/010758}
+  - {title: "TotalEnergies, crude oil data sheet Johan Sverdrup (assay of 1 April 2021, sheet July 2021): TBP curve and properties of the 230-375 degC gas oil cut; manufacturer literature", url: "https://trading.totalenergies.com/wp-content/uploads/2025/11/JOHAN-SVERDRUP.pdf"}
+  - {title: "Miki, Y., Sugimoto, Y., Tanaka, M., Wu, Z. (2002) Analysis of Dibenzothiophene Derivatives in Straight-run and Hydrodesulfurized Gas Oils. Journal of the Japan Petroleum Institute 45(2), 117-122 (abstract)", doi: 10.1627/jpi.45.117}
+  - {title: "US 8,741,127 B2: Integrated desulfurization and denitrification process including mild hydrotreating and oxidation of aromatic-rich hydrotreated products, Table 1 (nitrogen of a light and a heavy straight-run gas oil)", url: "https://patents.google.com/patent/US8741127B2/en"}
+  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary: section 4.2.4.2, Tables 4, 5 and 8", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
+  - {title: "Tian, R., Xu, W., Li, Y., Tian, J., Wu, L. (2022) Energy Consumption Analysis of a Diesel Hydrotreating Unit Using an Aspen Simulation. Processes 10, 2055 (benchmark only)", doi: 10.3390/pr10102055}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy, chapter 1, Table 1.2 (net calorific values of gas/diesel oil and naphtha)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): critical constants, ideal-gas heat capacities and formation enthalpies of the surrogate components, Peng-Robinson flashes; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/hydrotreating-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
