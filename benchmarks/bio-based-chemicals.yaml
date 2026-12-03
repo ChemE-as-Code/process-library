@@ -151,24 +151,30 @@ kpis:
 
 datasets:
   - process: bio-ethylene-1
-    dataset: bio-ethylene-ethanol-dehydration
-    conditions: {technology: "four adiabatic beds at 450 degC and 11.4 bar, steam-diluted, after Arvidsson and Lundin (2011)", basis: conceptual inventory}
+    dataset: bio-ethylene-by-dehydration-of-bio-ethanol-four-adiabatic-beds-with-steam-dilution-200-kt-a
+    conditions: {technology: "anhydrous bio-ethanol, four adiabatic gamma-alumina beds at 723 K inlet and 1140 kPa(a), 1 kg of dilution steam per kg of ethanol raised from the recycled process water, after Arvidsson and Lundin (2011); quench at pressure, two-stage compression, caustic wash, dryers, C2 splitter and stripper on propylene refrigeration; by-products fired with natural gas", basis: "concept flowsheet solved by core (Tier 2), reaction table of the source, ASSUMED splits (DESIGN.md D-004 to D-010)"}
+    constants:
+      ng-hhv:
+        value: 55.51
+        unit: MJ/kg
+        provenance: calculated
+        source: "higher heating value of the dataset's natural gas, taken as methane (feed:NG): 802.58 kJ/mol on the ideal-gas formation enthalpies of processes/bio-ethylene-1/process/materials.yaml plus two moles of water condensed at 43.987 kJ/mol (thermo 0.6.1), over 16.043 g/mol"
     kpis:
       bioethylene-specific-ethanol:
-        expression: feed:ethanol / product:ethylene
-        per: product:ethylene
+        expression: feed:ETF * 0.995545 / product:ETHP
+        per: product:ETHP
         reference: haro-2013-ethanol
-        out_of_range_reason: "The dataset takes its source's simulated ethanol and ethylene flows (Arvidsson and Lundin 2011, Tables 4.2 and 4.4: 0.57 kg ethylene per kg ethanol), 1.743 t/t, 1.6 to 2.1 % above Haro et al. The source's overall carbon yield is about 94 %, below Haro et al.'s 96.5 % carbon selectivity at full conversion, although its reaction table (98.8 % selectivity, 99.5 % conversion, 99.1 % recovery) alone would need only 1.686 t/t; the source does not explain the difference. The 1.74 t/t of hydrated ethanol that the IEA-ETSAP and IRENA brief cites is close to the dataset's value."
+        out_of_range_reason: "1.682 t/t, 1.4 % below Haro et al.'s 1.706: the dataset converts the ethanol by Arvidsson and Lundin's (2011) reaction table (Table D1 and about 99.5 % conversion: 98.8 % of the converted ethanol to ethylene), against Haro et al.'s 96.5 % carbon selectivity at full conversion (Table 4); 99.0 % of the ethylene formed is recovered. The feed is bioethanol-1's 99.55 wt% ethanol; the expression counts it as ethanol (DESIGN.md D-004, D-015)."
       bioethylene-specific-electricity:
-        expression: feed:electricity / product:ethylene
-        per: product:ethylene
+        expression: feed:POWER / product:ETHP
+        per: product:ETHP
         reference: haro-2013-electricity
-        out_of_range_reason: "The dataset's 4.4 MW (Arvidsson and Lundin 2011) covers the simulated process units (3.4 MW) and the cooling-water supply (1.0 MW), but not the refrigeration of the -25 degC C2-splitter condenser: the source assumes a refrigeration medium is available. That duty (363 kWh of cold per t) is a separate, still unlinked exchange (feed:refrigeration). At an ASSUMED coefficient of performance of 1.7 to 2.5 (Carnot about 4.1 between -25 and +35 degC) its machine power is 145 to 214 kWh/t, which brings the total to 333 to 401 kWh/t, against 353 to 397 (our arithmetic): the difference is that omission, not the two models. The power is not added to feed:electricity because the cold has its own exchange, a reported gap until a -25 degC refrigeration background exists."
+        out_of_range_reason: "252 kWh/t, 29 % below Haro et al.'s 353: the dataset's product gas is quenched at the reactor's pressure and compressed from 900 to 2800 kPa(a) (1.20 MW), while Haro et al.'s reactor runs at 0.48 MPa; the refrigeration of the -25 degC condenser is counted (196 kWh/t at a COP of 2.08, ASSUMED). The cooling water's pumping power is in the dataset's cooling-water exchange, not in this electricity, and Haro et al.'s cases 3 and 4 may include more than the dehydration (see the file header). No electricity user of the flowsheet is left out (DESIGN.md D-008, D-015)."
       bioethylene-external-fuel:
-        expression: feed:fired-heat / 0.8 / product:ethylene
-        per: product:ethylene
+        expression: feed:NG * const:ng-hhv / product:ETHP
+        per: product:ETHP
         reference: haro-2013-natural-gas
-        out_of_range_reason: "The dataset counts fired heat absorbed; the expression divides by its source's 80 % furnace efficiency to compare fuel energy. 679 kWh/t is a pinch target with feed-effluent heat exchange (Arvidsson and Lundin 2011, section 4.2.2), 4 to 7 % below Haro et al.; the two models also differ in reactor temperature, pressure and steam dilution. Both are on an HHV basis (Arvidsson and Lundin's 15.9 MW is the 18.7 MW furnace duty at 80 % less the 7.5 MW HHV of the fired by-products)."
+        out_of_range_reason: "303 kWh/t (the natural gas at methane's HHV, the constant ng-hhv), far below Haro et al.'s 706 and not comparable alone: Haro et al.'s plant imports no steam and raises all its heat with natural gas, while this dataset's plant also takes 1.55 MWh/t of MP steam (feed:MPS: the dilution steam generator and the ethanol vaporiser) and fires 0.30 MWh/t of its own by-products. Counting that steam at a boiler efficiency of 90 % (ASSUMED) the plant's heat is about 2.0 MWh/t, about 2.8 times Haro et al.'s figure: Arvidsson and Lundin's adiabatic design dilutes with 2.56 mol of water per mol of ethanol, Haro et al.'s with 1 (DESIGN.md D-008, D-015)."
   - process: biodiesel-1
     dataset: biodiesel-fame-from-soybean-oil-by-base-catalysed-transesterification-32-420-t-a
     conditions: {technology: "two CSTRs at 333 K with glycerol decanters, 6:1 methanol, sodium methoxide 0.25 wt% of the oil, ester methanol flash (one stage), one acid water wash, vacuum dryer, glycerol neutraliser and vacuum methanol column on MP steam, no heat integration", basis: "concept balance on Van Gerpen et al. (2004) ratios and conditions, ASSUMED conversions and separator recoveries, hand duties for the separations (DESIGN.md D-005 to D-009)"}

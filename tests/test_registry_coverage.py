@@ -34,7 +34,6 @@ FEED_PREFIXES = ("feed", "input", "consumable")
 #: own review), after which the entry goes from here.
 UNNAMED_REGISTRY_FLOWS = {
     "acrylonitrile-1/feed:CAIR": "air",  # combustion air to the thermal oxidiser
-    "bio-ethylene-1/feed:O2": "air",  # combustion oxygen from ambient air
     "bioethanol-1/consumable:caustic": "sodium-hydroxide",
     "bioethanol-1/consumable:lime": "calcium-oxide",  # quicklime, as its LCA mapping counts it
     "bioethanol-1/consumable:sulfuric-acid": "sulfuric-acid",
