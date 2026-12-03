@@ -66,7 +66,10 @@ Rejected:
 - CHP (combined heat and power): a second product needs an allocation decision and a heat
   customer; waste-incineration-1 and kraft-pulp-1 cover CHP cases.
 - NGCC with CO2 capture (SRC-1 Cases B31B.90/.95): the capture plant is carbon-capture-1's scope;
-  a later variant.
+  a later variant. Amended 2026-12-03 (issue #638): carbon-capture-1 now treats this entry's
+  whole stack gas (S4) with 30 wt% MEA (90 % capture, not SRC-1's Cansolv solvent of B31B); this
+  entry stays without capture, and its steam cycle does not supply the capture plant's reboiler
+  steam (carbon-capture-1 D-010).
 Assumptions: none beyond SRC-1's.
 
 ### D-002 Design point and capacity (2026-11-19)
@@ -257,6 +260,7 @@ consumables; the balance-output contract of the library (ADR 0027) for scripts/n
 ## 5. Open items
 
 - A second case at another ambient temperature or part load, once an open source gives one.
-- The H-class variant (SRC-1 Case B32A) and the capture variants (B31B.90/.95, with carbon-capture-1).
+- The H-class variant (SRC-1 Case B32A) and the capture variants (B31B.90/.95; the capture plant on
+  B31A's flue gas is carbon-capture-1, the integrated plant's lower power output is not modelled).
 - A raw water entry in the shared LCI vocabulary (feed:RW is a gap).
 - The SCR catalyst and the water treatment chemicals in the LCI.

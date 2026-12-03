@@ -595,8 +595,8 @@ entries:
       - {id: dac, title: Direct air capture}
     feeds: [e-fuels, methanol, urea]
     open_sources: [ipcc-2006-v3]
-    tier: 1
-    covered_by: [{process: carbon-capture-1, tier: 1, note: "high-purity variant only: conditioning (compression, TEG drying) of an ammonia plant's CO2 stripper vent after NETL (2023); no separation, no amine post-combustion or DAC; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: carbon-capture-1, tier: 2, note: "amine-post-combustion variant at Tier 2: 30 wt% MEA on the flue gas of power-generation-1 (NETL Case B31A, 4.08 mol% CO2), DCC, absorber with water wash, stripper with LP-steam reboiler at TCM's measured 3.62 GJ/t, thermal reclaimer, 90 % capture, six-stage compression to 15.3 MPa with TEG drying, 1.67 Mt/a; MEA loss 1.6 kg/t (TCM) linked to ethanolamines-1; the high-purity variant kept as its Tier 1 dataset (conditioning of an ammonia plant's CO2 stripper vent after NETL 2023); the dac variant is direct-air-capture-1; concept, unreviewed"}]
   - rank: 40
     id: lime
     title: Lime
@@ -1666,7 +1666,8 @@ entries:
       as 135, the rank reserved for it in this wave, then set to 127, and renumbered 128 on merge,
       the next free rank on main after mtbe-1 took 127, so that the ranks stay contiguous
       (tests/test_registry.py). Covers the dac variant of carbon-capture (rank 39), whose
-      covered_by stays carbon-capture-1's high-purity conditioning. Issue #518.
+      covered_by is carbon-capture-1 (amine post-combustion at Tier 2, high-purity conditioning at
+      Tier 1). Issue #518.
   - rank: 129
     id: hydrogen-from-ammonia
     title: Hydrogen from ammonia (ammonia cracking)
@@ -1942,8 +1943,8 @@ entries:
       ended at 139 when the PR was opened and 140 to 144 are held by the open PRs of the same
       wave (#580 to #585), so this entry takes 145 and is renumbered on merge to the next free
       rank, as the ranks must stay contiguous (tests/test_registry.py). Issue #589. MEA is the
-      reference CO2-capture solvent; no library plant consumes it yet (carbon-capture-1
-      conditions a high-purity CO2 with TEG, natural-gas-processing-1 uses MDEA).
+      reference CO2-capture solvent; carbon-capture-1's MEA post-combustion capture links its
+      make-up to product:MEAP (issue #638); natural-gas-processing-1 uses MDEA.
   - rank: 146
     id: benzyl-chloride
     title: Benzyl chloride (side-chain chlorination of toluene)

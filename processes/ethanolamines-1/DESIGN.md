@@ -307,11 +307,12 @@ make-up water 0.69 g, MP steam 0.803 kWh, HP steam 0.338 kWh, electricity 0.073 
 1.81 kWh; residue 2.7 g, vent 1.0 g.
 
 **Consumers in the library.** MEA is the reference solvent of post-combustion CO2 capture, but
-no library plant consumes it on main (searched 2026-12-02: every `lca/lca.yaml`, `mappings.yaml`
-and dataset): carbon-capture-1 conditions a high-purity CO2 (an ammonia plant's stripper vent)
-with TEG drying and has no amine; natural-gas-processing-1 and ammonia-1 use (activated) MDEA,
-a different amine made from methylamine and ethylene oxide, which this entry does not make. So
-no consumer is linked in this change; a future MEA capture plant links to `product:MEAP`.
+no library plant consumed it on main when this entry was made (searched 2026-12-02: every
+`lca/lca.yaml`, `mappings.yaml` and dataset); natural-gas-processing-1 and ammonia-1 use
+(activated) MDEA, a different amine made from methylamine and ethylene oxide, which this entry
+does not make. So no consumer was linked in this change. Amended 2026-12-03 (issue #638):
+carbon-capture-1's MEA post-combustion capture now links its MEA make-up (1.6 g per kg of CO2)
+to `product:MEAP`.
 
 ## Method and dependency table
 
