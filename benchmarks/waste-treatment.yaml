@@ -3,14 +3,15 @@
 # source, in our own form.
 #
 # How independent they are:
-# - The two energy KPIs come from the CEWEP survey of 314 European plants, a source the dataset
-#   does not use (its energy rests on WI BREF Tables 2.10, 5.2, 8.4 and 3.37). They are min-max
-#   ranges over very different plants, so "inside" is a weak test; the weighted means are in the
-#   notes.
+# - The two energy KPIs come from the CEWEP survey of 314 European plants. The dataset's energy
+#   is its own steam-cycle balance (scripts/balance.py on the WI BREF's 9 GJ/t LHV); it takes only
+#   CEWEP's mean self-used heat of CHP plants (163 kWh/t) from that survey, so the heat KPI is
+#   not fully independent. They are min-max ranges over very different plants, so "inside" is a
+#   weak test; the weighted means are in the notes.
 # - CO2 and bottom ash come from the WI BREF, the dataset's own document, but from other data than
 #   the dataset uses: the dataset's CO2 follows its carbon (inside the Table 1.6 range, closed so that
 #   the composition gives the 9 GJ/t LHV of Table 2.10), and its bottom ash is the mineral matter of
-#   Table 1.6 closed by difference, not the Table 3.13 range below.
+#   Table 1.6 less the boiler ash, fly ash and dust, not the Table 3.13 range below.
 schema: cheme-as-code/benchmarks/v1
 family: waste-treatment
 
@@ -62,7 +63,7 @@ kpis:
       - id: bref-wi-bottom-ash
         range: [150, 350]
         basis: unallocated
-        note: Includes the grate siftings. Same document as the dataset, whose bottom ash is the waste's mineral matter (Table 1.6) closed by difference, not this range.
+        note: Includes the grate siftings. Same document as the dataset, whose bottom ash is the waste's mineral matter (Table 1.6, by difference) less the boiler ash, fly ash and dust, not this range.
         conditions: {technology: "municipal solid waste incineration plants", region: EU}
         source:
           citation: "Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration. JRC Science for Policy Report EUR 29971 EN, doi:10.2760/761437"
@@ -73,18 +74,18 @@ kpis:
 
 datasets:
   - process: waste-incineration-1
-    dataset: msw-incineration-grate-chp
-    conditions: {technology: "moving grate, heat-oriented CHP with district heating, semi-wet FGC, SNCR", basis: "conceptual inventory, 1 t mixed MSW at 9 GJ/t"}
+    dataset: incineration-of-mixed-municipal-solid-waste-on-a-moving-grate-with-heat-oriented-chp-20-t-h
+    conditions: {technology: "moving grate, back-pressure CHP to district heating at 1.7 bar(a), semi-wet FGC, SNCR", basis: "Tier 2 concept flowsheet, 20 t/h of mixed MSW at 9 GJ/t, design case at full district-heating load"}
     kpis:
       wi-electricity-exported:
-        expression: product:electricity / (feed:msw-water + feed:msw-carbon-fossil + feed:msw-carbon-biogenic + feed:msw-hydrogen + feed:msw-oxygen + feed:msw-nitrogen + feed:msw-mineral)
+        expression: product:ELEC / feed:MSW
         reference: cewep-energy-iii-chp-electricity-exported
       wi-heat-exported:
-        expression: product:heat / (feed:msw-water + feed:msw-carbon-fossil + feed:msw-carbon-biogenic + feed:msw-hydrogen + feed:msw-oxygen + feed:msw-nitrogen + feed:msw-mineral)
+        expression: product:DH / feed:MSW
         reference: cewep-energy-iii-chp-heat-exported
       wi-co2-total:
-        expression: (emission:CO2 + emission:CO2-biogenic) / (feed:msw-water + feed:msw-carbon-fossil + feed:msw-carbon-biogenic + feed:msw-hydrogen + feed:msw-oxygen + feed:msw-nitrogen + feed:msw-mineral)
+        expression: (emission:CO2 + emission:CO2B) / feed:MSW
         reference: bref-wi-co2-per-t-msw
       wi-bottom-ash:
-        expression: output:bottom-ash / (feed:msw-water + feed:msw-carbon-fossil + feed:msw-carbon-biogenic + feed:msw-hydrogen + feed:msw-oxygen + feed:msw-nitrogen + feed:msw-mineral)
+        expression: product:BA / feed:MSW
         reference: bref-wi-bottom-ash

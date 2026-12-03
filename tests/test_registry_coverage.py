@@ -62,8 +62,8 @@ UNNAMED_REGISTRY_FLOWS = {
     "p-toluenesulfonyl-chloride-1/consumable:rinse-water": "water",
     "plastic-pyrolysis-1/feed:O2": "air",  # combustion oxygen from ambient air
     "power-generation-1/consumable:scr-dilution-water": "water",  # the water of the 19 wt% aqueous ammonia
-    "propylene-pdh-1/input:alumina": "aluminium-oxide",  # activated alumina adsorbent
-    "propylene-pdh-1/input:dmds": "dimethyl-disulfide",
+    "propylene-pdh-1/consumable:activated-alumina": "aluminium-oxide",  # activated alumina adsorbent
+    "propylene-pdh-1/consumable:dmds": "dimethyl-disulfide",
     "sodium-cyanide-1/consumable:bfw-export": "water",  # boiler feed water leaving as exported steam
     "sodium-cyanide-1/consumable:bfw-makeup": "water",
     "sodium-cyanide-1/consumable:phosphate-makeup": "phosphoric-acid",
@@ -71,7 +71,6 @@ UNNAMED_REGISTRY_FLOWS = {
     "titanium-dioxide-1/consumable:scouring-sand": "silicon-dioxide",  # silica sand
     "utility-flare/feed:O2": "air",  # combustion oxygen from ambient air
     "utility-wwtp/feed:O2": "air",  # oxygen of the aeration air
-    "waste-incineration-1/feed:activated-carbon": "activated-carbon",
 }
 
 CATALYST = "a catalyst charge or make-up (active metal or oxide on a support), not one substance"
@@ -139,8 +138,13 @@ NO_REGISTRY_IDENTITY = {
     "nitric-acid-1/consumable:pt-rh-gauze-loss": PRECIOUS_METAL_LOSS,
     "pet-1/consumable:antimony-catalyst": "antimony triacetate or trioxide, the compound not fixed in the dataset (either is used)",
     "pet-1/consumable:phosphorus-stabiliser": "a phosphorus stabiliser, compound not fixed in the dataset (phosphoric or polyphosphoric acid as examples)",
-    "propylene-pdh-1/input:catalyst": CATALYST,
-    "propylene-pdh-1/input:phosphate": "a phosphate, compound not named in the dataset",
+    "polyethylene-1/consumable:zn-catalyst": CATALYST,
+    "polyethylene-1/consumable:teal": "the cocatalyst triethylaluminium in a hydrocarbon solution whose solvent and strength the dataset does not fix",
+    "polyethylene-1/consumable:additives": "a stabiliser package (phenolic and phosphite antioxidants, calcium stearate), compounds and shares not fixed in the dataset",
+    "propylene-pdh-1/consumable:dehydrogenation-catalyst": CATALYST,
+    "propylene-pdh-1/consumable:phosphate": "a phosphate, compound not named in the dataset",
+    "polypropylene-1/consumable:catalyst-system": "a supported Ziegler-Natta catalyst with triethylaluminium and an alkoxysilane donor, counted together, not one substance",
+    "polypropylene-1/consumable:additives": "stabilisers and processing additives (antioxidants, acid scavenger), not named in the source, not one substance",
     "pvc-1/feed:STOPF": "the short-stop, a hindered-phenol antioxidant as a 30 wt% aqueous dispersion, compound not named in the dataset",
     "sodium-chlorate-1/consumable:sodium-dichromate": "sodium dichromate, Na2Cr2O7: the registry's atomic weights have no chromium, so it cannot carry the entry yet (the LCI keeps it a gap)",
     "sodium-cyanide-1/consumable:hcn-stabiliser": "an acid stabiliser, compound not named in the dataset",

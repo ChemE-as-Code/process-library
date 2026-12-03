@@ -6,44 +6,59 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of merchant-grade acid (53.97 wt% P2O5, 539.7 kg P2O5), from phosphate rock and sulfuric acid by the dihydrate (DH) process, with concentration of the filter acid and fluosilicic acid recovery. The process is continuous: rock and acid are fed continuously and the vacuum filter runs through its stages in sequence (AP-42 8.9.2.1; LVIC-AAF BREF 5.2.2).
+Concept-stage engineering project (Tier 2): merchant-grade phosphoric acid (54 % P2O5) from
+phosphate rock and sulfuric acid by the dihydrate process, 1000 t/d P2O5. The flowsheet's balance
+is solved by cheme-as-code; the LCI is generated from it. Issue #612 upgraded the former
+manifest-only entry in place (DESIGN.md D-012).
 
-## How it is built
+## The process
 
-`lca/datasets/phosphoric-acid-dihydrate.yaml` is a hand-written Tier 1 dataset: every amount is the `formula` of its `parameters`, and `generation.balance` records the closed element balance (C, Ca, F, H, O, P, S, Si).
+1. **Rock** (D-003): Moroccan (Khouribga) rock as five minerals fitted to the LVIC-AAF BREF's
+   analysis: fluorapatite, fluorite, calcite, quartz and an inert gangue (33.4 % P2O5, 4.0 % F,
+   4.5 % CO2). Ground dry in a ball mill.
+2. **Attack** (D-004 to D-006): with 98.5 % sulfuric acid from `sulfuric-acid-1` and the return
+   acid at 75 C and 28 % P2O5; the calcium sulfate crystallises as the dihydrate. A vacuum flash
+   cooler removes the reaction heat. The off-gas (the carbonate's CO2, 5 % of the fluorine) is
+   scrubbed with water to 40 g F per t P2O5.
+3. **Filtration** (D-004, D-005): a vacuum filter with two counter-current washes; part of the
+   first filtrate and the first wash filtrate return to the attack. P2O5 efficiency 96.0 %.
+4. **Phosphogypsum** (D-010): 5.0 t dry per t P2O5, with 25 % moisture, to a lined stack with a
+   closed water loop; the condensates and the scrubber liquor go to the stack's pond water.
+5. **Concentration** (D-007, D-008): a forced-circulation vacuum evaporator on 300 kPa(a) steam
+   takes the 28 % filter acid to 54 % P2O5; the fluorine it drives off is scrubbed to 20 %
+   fluosilicic acid, a co-product.
 
-| Item | Source | Value per t P2O5 |
-|---|---|---|
-| Rock composition | LVIC-AAF BREF Table 5.2, Khouribga (Morocco, 47.5 % of EU supply in 2004) | modelled as 3 Ca10(PO4)6F2 + 4 CaCO3 + CaF2 + 5 SiO2: 33.6 % P2O5, 51.6 % CaO, 4.0 % F, 4.6 % CO2 |
-| P2O5 efficiency | BREF 5.4.1, DH 94 to 96 % | 95 %, so 3.13 t rock |
-| Sulfuric acid | stoichiometry, one H2SO4 per Ca to gypsum | 2.53 t as 100 % (2.57 t of 98.5 % acid) |
-| Phosphogypsum | stoichiometry | 4.98 t dry (gypsum 4.44, P2O5 loss 0.13, fluoride 0.18, gangue 0.23) |
-| Electricity | EFMA booklet 4, 4.1: 120 to 180 kWh/t | 180 (upper end: grinding) |
-| Steam | EFMA 4.1: 0.5 to 2.2 t/t | 2.2 t (upper end: weak DH acid is concentrated) |
-| Process water | EFMA 4.1: 4 to 7 m3/t | 5.5 m3 |
-| Fluosilicic acid | EFMA 4.2: 20 to 30 kg/t as 100 % | 25 kg |
-| Fluoride to air | EFMA 8.1.1: 40 g/t, new plants | 40 g F, as HF |
-| Carbonate CO2 | IPCC 2006 Vol. 3, 2.1 (acid-induced release, named for phosphoric acid) and Table 2.1 | 145 kg, all rock carbonate |
+Per t of P2O5: 3.12 t rock, 2.66 t H2SO4 (as 100 %), 5.4 t wash water, 180 kWh, 1.84 t steam,
+1.79 MWh to cooling water, 140 kg CO2 from the rock, 46.6 kg H2SiF6. The LCI is per kg of
+merchant acid (0.54 kg P2O5).
 
-The product is counted by mass of the acid as sold. For the element balance it is written as (H3PO4)86(H2O)152(H2SiF6): 53.97 % P2O5 and 1.0 % F, which keeps 14.9 % of the rock's fluorine in the acid, as the BREF's DH distribution (Table 5.9, 15 %) gives. The sulfuric acid is written as (H2SO4)12(H2O), 98.5 wt%, the grade `sulfuric-acid-1` makes.
+## Files
 
-Three closing terms, all ASSUMED and labelled: the fluoride left after the acid, the by-product and the stack goes to the gypsum as CaF2 (69 %: the BREF's 43 % in gypsum plus the unrecovered vapour fluoride, which a closed-loop plant returns to the stack); the silicon not bound as H2SiF6 goes to the gypsum as SiO2, standing for all gangue; and the water balance closes on `output:wastewater` (4.2 m3/t P2O5).
+| file | what |
+|---|---|
+| `process/design-basis.yaml` | capacity, feeds, products, utilities, assumptions |
+| `process/materials.yaml`, `process/reactions.yaml` | the 14 components, the rock template, the seven reactions with their sourced conversions and heats |
+| `process/flowsheet.yaml` | 4 blocks, 24 steps, 40 streams, 6 design specifications, 2 tears; `cheme process build` draws the BFD and PFD |
+| `scripts/balance.py` | the energy balance: the flash cooler's evaporation, the steam, the condensers, the power (`cheme run scripts/balance.py`) |
+| `lca/lca.yaml`, `lca/mappings.yaml` | goal and scope of the LCI and its links; `cheme assess lca --write` writes `lca/dataset.yaml` and the rest |
+| `DESIGN.md` | sources, decisions D-001 to D-014, core limits L-1 to L-6, open inputs |
 
 ## What is weak
 
-- **One rock.** Rock, acid, gypsum and CO2 follow the model Moroccan rock. Igneous rock (Kola: 38.9 % P2O5, 0.2 % CO2) would need about 14 % less rock and give almost no CO2. The rock's minor constituents (about 6 %: Al, Fe, Mg, Na, organics, SO3) are counted as silica. The model rock also carries 51.6 % CaO against the analysis's 50.6 %, and the rock's 1.6 % SO3 is not credited against the acid demand. Both raise the sulfuric acid, together by about 4 % (2.53 t per t P2O5 as 100 %, inside the plant's 2.4 to 2.9 t), and the gypsum by about 2 % (4.98 t, at the top of the 4 to 5 t range).
-- **Utilities are range ends.** Electricity and steam are the upper ends of EFMA's ranges, chosen for a DH plant that grinds and concentrates. Their KPIs are bound to one EU DH plant's reported values (Nilefos, 170 to 180 kWh and 1.9 to 2.4 t, BREF Table 5.5), which the dataset also cites as support, so the check is only partly independent. A plant integrated with a sulfuric acid plant uses its exhaust steam (EFMA 4.1); under cut-off that steam carries no burden from `sulfuric-acid-1`, which is not modelled here.
-- **Water.** The 4.2 m3/t closing term is counted as effluent to treatment, conservatively: a closed-loop plant recycles its process and stack water and loses it by evaporation from the stack and cooling ponds. Releases to water of open-loop plants (BREF Table 5.7) are not included.
-- **P2O5 loss.** The whole 5 % loss is put in the gypsum as CaHPO4.2H2O, 1.06 % P2O5 in the dry gypsum against the BREF's about 0.75 % (5.4.1); the share that leaves in the stack water is not separated.
-- **Fluoride to air** is EFMA's achievable new-plant level, an upper bound. It is 17 times the US source-test factors (AP-42 Table 8.9-1) and well below the 90 to 135 g/t the BREF reports for one EU DH plant (`benchmarks/phosphoric-acid.yaml`, explained).
-- **Allocation.** Fluosilicic acid is 1.3 % of the product mass. The default is mass allocation, as a recorded deviation, because no prices are sourced.
-- The data are of the late 1990s to 2006. `valid_until` is the reference year + 5, 2011, so it has already lapsed.
-- Uncertainty: `gsd2 = sqrt(high / low)` where the source gives a range (our convention), ASSUMED values elsewhere.
+- **The rock is a model** (D-003): sedimentary francolite written as fluorapatite, calcite and
+  fluorite; 51.2 % CaO against 50.6 %; the SO3, Al, Fe and Mg are inert. The losses and the
+  fluorine split are ASSUMED shares chosen to match the sources' ranges and distribution (D-005,
+  D-006).
+- **No property package** for the acid slurry (L-2): the filter and the separators are specified;
+  the energy balance leaves out the heats of solution and of concentration, so the steam (1.84 t
+  per t P2O5) is a lower estimate.
+- **Fluosilicic acid** 46.6 kg per t P2O5 is above EFMA's normal 20-30 kg (D-013): the sources'
+  distribution and scrubber recovery together give more than its yield range.
+- **Gaps** (D-010, D-011): the phosphate rock and the phosphogypsum stack with its pond water
+  have no background; the rock's cadmium and radionuclides are not modelled.
 
 ## Linking
 
-The product has the registry slug `phosphoric-acid`, counted as merchant-grade acid (not 100 % H3PO4). `feed:sulfuric-acid` is pinned to `sulfuric-acid-1` in `lca/mappings.yaml`. Steam is the shared background entry by mass (`atlas: false`), as in `glycerol-1`. Phosphate rock and the four phosphogypsum outputs are reported mapping gaps: the shared vocabulary has no entry for them, and none is guessed.
-
-## Not counted yet (TODO)
-
-Cooling water, rock dust, releases to water of open-loop plants, cadmium and other trace elements and radionuclides, the treatment and long-term leachate of the phosphogypsum stack, free sulfate in the product, the hemihydrate and recrystallisation variants. The full list is in the dataset's `system_boundary.excluded`.
+`feed:ACID` links `sulfuric-acid-1`. No library plant consumes merchant phosphoric acid yet
+(D-014): `npk-fertilizers-1` is the nitrophosphate route; `ethanol-1`'s catalyst acid is kept
+unlinked on purpose.

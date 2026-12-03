@@ -302,6 +302,11 @@ binds the KPIs to the new dataset (`feed:NH3`, `product:CW`, `feed:POWER` per `p
   the solution (2.25 kg) and its water emission and balance recomputed, a change of that entry's
   own model: left as it is, a follow-up for that entry (process-library#595). The anhydrous proxy
   undercounts its reagent by the absorption's cooling and the water only.
+  **Update 2026-12-03 (#595):** waste-incineration-1 is now a Tier 2 entry whose flowsheet carries
+  the SNCR's ammonia water as a feed stream of the 25 wt% solution (2.25 kg per t of waste, its
+  water evaporating into the flue gas, the element balance core's); its `feed:NH3W` links this
+  dataset's `product:AQ` kg for kg (its DESIGN.md D-006, D-011). Both library consumers of
+  aqueous ammonia now link this product.
 - No other library entry maps aqueous ammonia (searched for the slug and its synonyms in every
   lca/mappings.yaml).
 

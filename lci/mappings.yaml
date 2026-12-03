@@ -652,6 +652,17 @@ allocation:
       steam-cracker feed after upgrading), so energy content (LHV) is the physical relationship
       (hierarchy step 2). LHVs are IPCC 2006 category defaults, naphtha for the oil and ethane for
       the gas (ASSUMED match), given in the dataset; the char is a residue, not a co-product.
+  propylene-pdh-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Propane dehydrogenation co-produces hydrogen (PSA product) with the propylene, and the fired
+      heaters export the heat of the fuel gas the reactors do not need as HP steam. The hierarchy
+      names energy content (LHV) for co-produced hydrogen (step 2), and exported steam is allocated
+      by energy or exergy, never credited (docs/system-model.md section 2). LHVs from the formation
+      enthalpies of the flowsheet's materials, the steam by the heat it carries; given in the study
+      (processes/propylene-pdh-1/lca/lca.yaml, DESIGN.md D-011). About 89 % to propylene, 9 % to
+      hydrogen and 2 % to the steam.
   waste-incineration-1:
     method: exergy
     rule: deviation
@@ -759,6 +770,15 @@ biosphere:
   HCl:
     flow: {name: Hydrochloric acid, categories: [air], uuid: c9a8073a-8a19-5b9b-a120-7d549563b67b}
     source: Hydrogen chloride to air (CAS 7647-01-0); a free, declared zero HCl stays in pass_through (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
+  ASH:
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    source: Dust of a lumped mineral matter emitted to air (waste-incineration-1's stack after its bag filter, counted as PM2.5, ASSUMED size). Read only for an emission that is not free; a free, declared zero ASH (biogas-1) stays in pass_through (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as the Tier 1 dataset of waste-incineration-1 linked it).
+  Hg:
+    flow: {name: Mercury II, categories: [air], uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7}
+    source: Total mercury to air, counted as Mercury II, the only mercury-to-air flow of biosphere3 3.9 (ASSUMED), waste-incineration-1's stack (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as its Tier 1 dataset linked it).
+  PCDD-F:
+    flow: {name: "Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", categories: [air], uuid: 082903e4-45d8-4078-94cb-736b15279277}
+    source: PCDD/F in I-TEQ, counted as 2,3,7,8-TCDD, waste-incineration-1's stack (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as its Tier 1 dataset linked it).
   I2:
     flow: {name: Iodine, categories: [air], uuid: 446d8fe4-fde6-4640-bc23-f04a663bbc04}
     source: Iodine vapour (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
@@ -780,6 +800,9 @@ biosphere:
   TOL:
     flow: {name: Toluene, categories: [air], uuid: 3b1ecf8e-1d2c-4330-81da-a79f9068976d}
     source: Toluene (CAS 108-88-3) to air from a solvent vent (benzyl-alcohol-1's degassing vent after its condenser) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; checked 2026-12-02).
+  HF:
+    flow: {name: Hydrogen fluoride, categories: [air], uuid: 24541c8c-9f11-49ae-9de5-456f238a3f5e}
+    source: Hydrogen fluoride (CAS 7664-39-3) to air, or a scrubbed off-gas's fluoride counted as HF (phosphoric-acid-1, iron-steel-1, npk-fertilizers-1, hydrogen-fluoride-1, waste-incineration-1's stack) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; the identity aluminium-1 carries inline and waste-incineration-1's Tier 1 dataset linked; checked 2026-12-03).
 
 # Free emissions that are atmospheric pass-through: components taken in with the ambient air and
 # returned to the atmosphere unchanged. DECISION: they are NOT exported as biosphere exchanges,
@@ -883,3 +906,19 @@ pass_through:
     decision: "Declared zero (bio-ethylene-1: sodium hydroxide, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."
   NA2CO3:
     decision: "Declared zero (bio-ethylene-1: sodium carbonate, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."
+  ORGF:
+    decision: "Declared zero (waste-incineration-1: the waste's lumped combustible matter of fossil carbon, burnt out in the furnace, a component of the flue-gas template at 0 in the stack gas, D-004); not exported. A release is an emission with its flow, not free."
+  ORGB:
+    decision: "Declared zero (waste-incineration-1: the waste's lumped combustible matter of biogenic carbon, burnt out in the furnace, at 0 in the stack gas, D-004); not exported. A release is an emission with its flow, not free."
+  CAO:
+    decision: "Declared zero (waste-incineration-1: quicklime, slaked completely, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CAOH2:
+    decision: "Declared zero (waste-incineration-1: the excess slaked lime leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CACL2:
+    decision: "Declared zero (waste-incineration-1: calcium chloride leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CASO4:
+    decision: "Declared zero (waste-incineration-1: calcium sulfate leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CAF2:
+    decision: "Declared zero (waste-incineration-1: calcium fluoride leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  AC:
+    decision: "Declared zero (waste-incineration-1: the spent activated carbon leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."

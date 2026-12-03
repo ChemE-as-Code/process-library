@@ -288,8 +288,8 @@ entries:
       - {id: ldpe-high-pressure, title: LDPE high pressure, market_mix: true}
     feeds: [plastic-pyrolysis]
     open_sources: [bref-pol, plasticseurope-eco]
-    tier: 1
-    covered_by: [{process: polyethylene-1, tier: 1, note: "HDPE only, European average of slurry and gas-phase plants (the sources do not separate the slurry route; isobutane diluent ASSUMED), Plastics Europe eco-profile 2026 with POL BREF checks; LLDPE and LDPE not covered; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: polyethylene-1, tier: 2, note: "HDPE slurry variant only: one vertical loop in isobutane at 373 K and 4100 kPa(a), Ziegler-Natta catalyst, 1-butene comonomer (1.6 wt%), hydrogen for Mn about 20 000 g/mol, 97 % of the ethylene per pass; flash at 150 kPa(a), nitrogen purge column, vent recovery, recycle compressor and condenser, lights column with a purge to the flare, extruder with underwater pelletiser, air-swept silos (POL BREF section 3.2.3, Plastics Europe eco-profile 2026); the polymer per structural unit with a chain-end hydrogen; four design specifications, one tear; ethylene from ethylene-1, 1-butene and isobutane gaps; 300 kt/a; LLDPE gas phase and LDPE not covered; concept, unreviewed"}]
   - rank: 16
     id: polypropylene
     title: Polypropylene
@@ -297,10 +297,13 @@ entries:
     family: polyolefins
     volume: {band: "n/a"}
     relevance: {ghg: medium, other: [end of life]}
+    variants:
+      - {id: bulk-loop, title: Bulk polymerisation in liquid propylene (loop reactors), market_mix: true}
+      - {id: gas-phase, title: Gas-phase polymerisation (fluidised or stirred bed), market_mix: true}
     feeds: [plastic-pyrolysis]
     open_sources: [bref-pol, plasticseurope-eco]
-    tier: 1
-    covered_by: [{process: polypropylene-1, tier: 1, note: "bulk loop and gas-phase mix, gate-to-gate data of three US plants (ACC/Franklin 2021), POL BREF HDPE figures and the IEA 2009 electricity as the benchmarks, the 2026 Plastics Europe eco-profile's gate-to-gate PP electricity recorded beside them; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: polypropylene-1, tier: 2, note: "bulk-loop variant, homopolymer only: liquid propylene with 9.5 wt% propane and 40 ppm(wt) hydrogen on a Ziegler-Natta catalyst with TEAL and an external donor in two loop reactors at 343 K and 4 MPa (POL BREF 3.2.5.2.1), high- and low-pressure flash with recycle and a propane purge to the propylene producer, steamer, nitrogen dryer, extruder; 400 kt/a, 1028 kg propylene (propylene-pdh-1) and 229 kWh per t, balance solved by core; impact copolymer (gas-phase reactor) and the gas-phase variant not covered; preliminary LCI dataset; concept, unreviewed"}]
   - rank: 17
     id: propylene-pdh
     title: Propylene by propane dehydrogenation
@@ -312,10 +315,10 @@ entries:
       - {id: pdh, title: Propane dehydrogenation, market_mix: true}
       - {id: fcc, title: FCC propylene, market_mix: true}
       - {id: metathesis, title: Olefin metathesis}
-    feeds: [polypropylene, propylene-oxide, acrylonitrile, cumene-phenol]
+    feeds: [polypropylene, propylene-oxide, acrylonitrile, cumene-phenol, acrylic-acid, 2-ethylhexanol]
     open_sources: [bref-lvoc]
-    tier: 1
-    covered_by: [{process: propylene-pdh-1, tier: 1, note: "pdh variant, moving bed with continuous catalyst regeneration (Oleflex type), one published 2022 design (Ceyhan ESIA Annex S) with stoichiometry, net gas burnt on site; hydrogen-export and cyclic fixed-bed variants not covered; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: propylene-pdh-1, tier: 2, note: "pdh variant, moving bed with continuous catalyst regeneration (Oleflex type, from open sources): Pt-Sn/alumina, four reactors with charge heater and interheaters, H2/HC 0.40 (US 10,843,984 B2), dehydrogenation as core's ideal-gas equilibrium at 873 K and 150 kPa(a) (31 % per pass, 90 % to propylene), coke burnt in the regenerator, effluent compression, cold box, PSA hydrogen exported, deethaniser, heat-pumped C3 splitter, propane recycle; fuel gas fired, surplus heat exported as HP steam; energy allocation; 1.188 t propane, 755 kWh, 40 kg H2 per t; cyclic fixed-bed (Catofin) variant not covered; concept, unreviewed"}]
   - rank: 18
     id: btx
     title: Benzene, toluene and xylenes
@@ -413,8 +416,8 @@ entries:
       - {id: hemihydrate, title: Hemihydrate process}
     feeds: [npk-fertilizers]
     open_sources: [bref-lvic-aaf]
-    tier: 1
-    covered_by: [{process: phosphoric-acid-1, tier: 1, note: "dihydrate variant, merchant-grade acid; LVIC-AAF BREF chapter 5 and EFMA booklet 4 ranges, model Moroccan rock; consumes sulfuric-acid-1; hemihydrate not covered; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: phosphoric-acid-1, tier: 2, note: "dihydrate variant, merchant-grade acid (54 % P2O5), 1000 t/d P2O5: mineral model of Moroccan rock, attack at 75 C and 28 % P2O5, flash cooling, filter with two counter-current washes, vacuum evaporation on LP steam, fluosilicic acid from the evaporator vapour; six design specifications and two tears solved by core, energy balance by script; P2O5 efficiency 96.0 % (BREF 94-96), phosphogypsum to a stack (LCI gap); consumes sulfuric-acid-1; no library plant consumes merchant acid yet (npk-fertilizers-1 is the nitrophosphate route); hemihydrate not covered; concept, unreviewed"}]
   - rank: 25
     id: vcm
     title: Vinyl chloride monomer (balanced EDC process)
@@ -566,8 +569,8 @@ entries:
     relevance: {ghg: low}
     feeds: [methyl-tert-butyl-ether, tert-butanol]
     open_sources: [bref-lvoc]
-    tier: 0
-    covered_by: [{process: butadiene-1, tier: 1, note: "extractive distillation of a naphtha-cracker crude C4 cut (typical cut, licensor recovery bound, IEA Western European energy averages); raffinate-1 and acetylenes purge co-products; dehydrogenation routes not covered; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: butadiene-1, tier: 2, note: "extractive distillation of a naphtha-cracker crude C4 cut (US EPA 1996 typical cut) with NMP of 8.3 wt% water in the BASF arrangement: main washer and rectifier with raffinate-1 overhead, after-washer, degasser with recycle-gas compressor and a washed C4 acetylenes side draw, propyne and butadiene columns, TBC; 100 kt/a, five design specifications and two tears solved by core, the solvent loop's duties from US 9 744 475 B2's conventional design; raffinate-1 (to mtbe-1 and tert-butanol-1) and three C3/C4 residues to fuel are co-products by mass; crude C4 linked to ethylene-1; DMF, acetonitrile and dehydrogenation routes not covered; concept, unreviewed"}]
   - rank: 38
     id: cumene-phenol
     title: Cumene, phenol and acetone
@@ -717,8 +720,8 @@ entries:
     relevance: {ghg: medium, note: "modelled from the waste composition (Doka 2003 approach)"}
     feeds: [steam-generation]
     open_sources: [bref-wi]
-    tier: 1
-    covered_by: [{process: waste-incineration-1, tier: 1, note: "mixed MSW on a moving grate with heat-oriented CHP, WI BREF 2019 ranges and an ultimate analysis of the waste (one average waste, not the Doka per-fraction model); net electricity and heat are the products; concept, unreviewed"}]
+    tier: 2
+    covered_by: [{process: waste-incineration-1, tier: 2, note: "one 20 t/h line of mixed MSW on a moving grate with SNCR, a 4.0 MPa(a) boiler, a back-pressure turbine to district heating at 1.7 bar(a) and semi-wet lime/carbon FGC; WI BREF 2019 ranges and an ultimate analysis of the waste (one average waste in lumped components, not the Doka per-fraction model); balance solved by core, steam cycle from a script; net electricity and heat are the products, allocated by exergy; concept, unreviewed"}]
   # --- 51 and on: the long tail -------------------------------------------------------------
   - rank: 51
     id: caprolactam

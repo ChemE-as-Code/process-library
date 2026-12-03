@@ -14,7 +14,7 @@ Manifest and LCI dataset only, with no flowsheet and no simulation. The basis is
 
 | Item | Source | Standing |
 |---|---|---|
-| Rock | LVIC-AAF BREF Table 5.2 (Moroccan Khouribga: 33.4 % P2O5, 4 % F, 4.5 % CO2, 1.9 % SiO2) | the model rock of `phosphoric-acid-1`: 3 Ca10(PO4)6F2 + 4 CaCO3 + CaF2 + 5 SiO2 (33.6 % P2O5, 4.0 % F); the quartz (1.9 %) leaves as sand, the rest of the silica stands for the minor oxides and stays in the product |
+| Rock | LVIC-AAF BREF Table 5.2 (Moroccan Khouribga: 33.4 % P2O5, 4 % F, 4.5 % CO2, 1.9 % SiO2) | the model rock of `phosphoric-acid-1`'s former Tier 1 dataset (its Tier 2 flowsheet, #612, fits the same analysis with quartz and an inert gangue apart): 3 Ca10(PO4)6F2 + 4 CaCO3 + CaF2 + 5 SiO2 (33.6 % P2O5, 4.0 % F); the quartz (1.9 %) leaves as sand, the rest of the silica stands for the minor oxides and stays in the product |
 | NP solution after crystallisation | EFMA BAT booklet No. 7 (2000), section 2.2.3: typical CaO/P2O5 0.25, 6 % NO3-N at 23 % P2O5 | sets how much Ca leaves as CNTH and how much free HNO3 there is |
 | Product | grade 15-15-15, the booklet's reference grade (section 4) | modelled as NH4NO3, NH4H2PO4, CaHPO4, CaF2, KCl, the rock's residual silica and a dolomite filler (ASSUMED); the formula unit gives 15.000 % N, 15.000 % P2O5 and 14.998 % K2O |
 | Feeds: 60 % HNO3, NH3, KCl, CO2 | stoichiometry of digestion, conversion and neutralisation | per t: 1.02 t acid, 0.20 t NH3, 0.24 t KCl, 0.15 t CO2, 0.45 t model rock (2.98 t per t P2O5) |
@@ -29,7 +29,7 @@ The process runs as a continuous plant of typically about 50 t/h, integrated wit
 
 ## What is weak
 
-- **The rock is a mineral model**, the same as in `phosphoric-acid-1`. All P is fluorapatite, the excess fluorine is fluorite, all CO2 is calcite, and the rock's minor constituents (Al, Fe, Mg, Na, SO3, organics) are counted as silica. The rock per t of P2O5 (2.98 t) matches the Khouribga analysis (2.99 t) but is below the booklet's about 3.5 t, whose plant takes a leaner rock (`benchmarks/fertilizers.yaml`). P recovery is taken as complete: the nitrophosphate route has no gypsum to lose P to, and the 0.04 % to water is not added.
+- **The rock is a mineral model**, the one of `phosphoric-acid-1`'s former Tier 1 dataset (its Tier 2 flowsheet, #612, writes 33.4 % P2O5 with five minerals). All P is fluorapatite, the excess fluorine is fluorite, all CO2 is calcite, and the rock's minor constituents (Al, Fe, Mg, Na, SO3, organics) are counted as silica. The rock per t of P2O5 (2.98 t) matches the Khouribga analysis (2.99 t) but is below the booklet's about 3.5 t, whose plant takes a leaner rock (`benchmarks/fertilizers.yaml`). P recovery is taken as complete: the nitrophosphate route has no gypsum to lose P to, and the 0.04 % to water is not added.
 - **The dolomite filler (100 kg/t) is ASSUMED.** It stands in for every product component the model leaves out: the potash's NaCl, moisture and coating. The salt speciation is a model as well.
 - **Utilities come from two figures of about 2001 (AMI Linz and Dutch infoMil notes), as reported in the 2007 BREF.** The two values differ by up to about a factor of 2.2 (electricity 109 against 50 kWh/t; natural gas 116 kWh against 23 Nm3). Neither source says whether its figure covers the CNTH conversion and AN evaporation. `valid_until` (2007) has long lapsed.
 - **NOx, HF and the water emissions are outside the element balance.** The feeds are not increased for them. They are below 0.2 % of the N and P fed, but about 0.9 % of the F.
