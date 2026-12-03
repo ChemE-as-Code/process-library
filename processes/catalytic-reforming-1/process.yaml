@@ -3,7 +3,7 @@
 # derived from the ChemE-as-Code files by the catalog builder and not repeated here.
 # Upgraded from the Tier 1 manifest-only entry (a hand-written LCI from REF BREF ranges with a
 # hydrogen balance over pseudo-formulas) to a Tier 2 concept flowsheet (issue #637); DESIGN.md D-011
-# lists what changed. The Tier 1 dataset stays in lca/datasets/ only while btx-1 links it.
+# lists what changed. The Tier 1 dataset was removed once btx-1 linked lca/dataset.yaml.
 schema: cheme-as-code/process/v1
 id: catalytic-reforming-1
 title: Catalytic reforming of naphtha with continuous catalyst regeneration (CCR), 200 t/h of naphtha
@@ -69,9 +69,9 @@ validation:
 chemistry:
   inputs:
     - {chemical: naphtha, role: feedstock, inventory_key: "feed:NAP", note: "Hydrotreated heavy naphtha, twelve C6 to C9+ lumps (SRC-1), MW 111, 1.135 kg per kg of reformate; no library producer of this grade, a reported gap. The superseded Tier 1 dataset names it feed:naphtha"}
-    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Regeneration air, 6.4 kg per t of naphtha, free; the superseded Tier 1 dataset counts only its oxygen, feed:O2"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Regeneration air, 6.4 kg per t of naphtha, free; the former Tier 1 dataset counted only its oxygen, feed:O2"}
     - {chemical: tetrachloroethylene, role: feedstock, inventory_key: "feed:PCE", note: "Chloriding agent, ASSUMED 1.75 g per t of naphtha; no library producer, a reported gap"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:SCW", note: "Regenerator vent scrubber water, 2 kg per t of naphtha (REF BREF range midpoint); feed:water in the superseded Tier 1 dataset"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:SCW", note: "Regenerator vent scrubber water, 2 kg per t of naphtha (REF BREF range midpoint); feed:water in the former Tier 1 dataset"}
   outputs:
     - {chemical: reformate, role: main-product, inventory_key: "product:reformate", note: "Stabilised C5+ reformate, 75.8 wt% aromatics (benzene 0.9, toluene 23.1, C8 aromatics 23.9, C9+ aromatics 27.9 wt%), RON about 100 by its aromatics; 176 t/h"}
     - {chemical: hydrogen/reformer-net-gas, role: co-product, inventory_key: "product:hydrogen", note: "Net gas after recontacting at 2.4 MPa(a): 90.7 mol% H2 with C1 to C4, 78 kg per t of naphtha (29 kg of it H2); energy allocation"}
@@ -96,8 +96,8 @@ references:
   - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN (JRC94879), sections 2.6 and 3.6, Table 3.42", doi: 10.2791/010758}
   - {title: "ppPLUS (2025) UOP CCR Platforming, technology #T280 (third-party compilation of Honeywell UOP figures; manufacturer data; benchmarks)", url: "https://portfolio-pplus.com/Technologies/Details/280"}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas heat capacities, Peng-Robinson with ChemSep interaction parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
-  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, chapter 1, Table 1.2 (net calorific values; the Tier 1 dataset's allocation and a cross-check of the study's LHVs)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"}
-  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary, Table 8 (the Tier 1 dataset's hydrogen contents)", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
+  - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, chapter 1, Table 1.2 (net calorific values; the former Tier 1 dataset's allocation and a cross-check of the study's LHVs)", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf"}
+  - {title: "Abella, J.P., Motazedi, K., Bergerson, J.A. (2015) Petroleum Refinery Life Cycle Inventory Model (PRELIM) v1.0, user guide and technical documentation, University of Calgary, Table 8 (the former Tier 1 dataset's hydrogen contents)", url: "https://www.ucalgary.ca/sites/default/files/teams/477/prelim-v1-0-documentation.pdf"}
 lca:
   source: auto
 maintainers:

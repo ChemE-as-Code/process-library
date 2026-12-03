@@ -1,7 +1,6 @@
 # catalytic-reforming-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of the datasets:
-# lca/dataset.yaml (written from the flowsheet, DESIGN.md D-010) and the superseded Tier 1 dataset
-# lca/datasets/catalytic-reforming-ccr.yaml, kept only while btx-1 links it (D-011).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written from the flowsheet, DESIGN.md D-010).
 # Linked here: the fired heat to the shared natural-gas heat entry, the scrubber water as process
 # water. Electricity, cooling water and waste water link through the shared lci/mappings.yaml by
 # their chemical slugs in process.yaml. The naphtha stays a reported gap: refinery-distillation-1's
@@ -9,7 +8,6 @@
 # chloriding agent and the catalyst have no library producer either.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  # --- the Tier 2 dataset (lca/dataset.yaml)
   "feed:FUEL": {use: heat-natural-gas, source: "Charge heater, interheaters and stabiliser reboiler, heat absorbed in kWh (Q2 to Q5, Q8), as hda-1 counts its feed heater; refinery fuel gas in practice, natural-gas heat as the background proxy, its combustion inside it (D-008, D-010)"}
   "feed:SCW": {chemical: water, source: "Regenerator vent scrubber water by mass, the shared process water entry (D-007)"}
   "feed:NAP":
@@ -37,8 +35,3 @@ exchanges:
       The reformate's composition is this flowsheet's (75.8 wt% aromatics, D-004), not the
       registry's typical slate: its LHV is the study's 42 130 kJ/kg on the gas basis
       (lca/lca.yaml), not the IPCC motor gasoline default of 44.3 MJ/kg.
-  # --- the superseded Tier 1 dataset (lca/datasets/catalytic-reforming-ccr.yaml, D-011)
-  "feed:fuel": {use: heat-natural-gas, source: "Tier 1 dataset: fuel fired in the charge heater and interheaters, counted as heat (kWh), as hda-1 counts its feed heater; natural-gas heat as the background proxy"}
-  "feed:naphtha":
-    atlas: false
-    source: "Tier 1 dataset: hydrotreated heavy naphtha, a gap as feed:NAP above."

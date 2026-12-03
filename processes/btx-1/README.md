@@ -88,9 +88,10 @@ none of the BREF's fuel row (149 to 875 kWh/t): its reboilers are all on steam.
 
 The main product has the registry slug `benzene` (`product:BENZENE`); `toluene`
 (`product:TOLUENE`), `xylenes`, `aromatics-raffinate` and `heavy-aromatics` are co-products,
-allocated by mass. The reformate links the Atlas producer `catalytic-reforming-1` (its Tier 1
-dataset as on main), by mass; its pseudo-formula reformate has about 1.5 % less carbon than this
-plant's slate, so the linked system is not closed in carbon. Fired heat links heat from natural
+allocated by mass. The reformate links the Atlas producer `catalytic-reforming-1` (its Tier 2
+dataset `lca/dataset.yaml`), by mass. Its reformate is not this plant's DOE slate (0.9 against
+8.5 wt% benzene, 0.890 against 0.891 kg C/kg), so the linked system is not closed in carbon by
+about 0.2 %. Fired heat links heat from natural
 gas, MP steam heat from steam.
 
 Library plants that link this dataset: toluene for `acrylic-acid-1`, `benzyl-alcohol-1`,

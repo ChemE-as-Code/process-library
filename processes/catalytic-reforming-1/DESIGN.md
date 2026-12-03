@@ -219,9 +219,9 @@ the shared vocabulary. Gaps: the naphtha (no producer of hydrotreated heavy naph
 refinery-distillation-1's naphtha is untreated full range, another grade), tetrachloroethylene, the
 catalyst make-up (2.16 t/a, SRC-5's 1.35 t per Mt/yr read as the yearly make-up), and the zero vent
 components of the template.
-Consumers: btx-1 links the reformate (`feed:reformate`). It links the Tier 1 dataset by path today
-(D-011); the product key `product:reformate` is the same in the Tier 2 dataset, so the relink is the
-path only. No library plant links this entry's hydrogen, LPG or fuel gas.
+Consumers: btx-1 links the reformate (`feed:RFF` to `product:reformate` of lca/dataset.yaml, since
+the batch integration of 2026-12-03; D-011). No library plant links this entry's hydrogen, LPG or
+fuel gas.
 
 ## D-011 What changed from the Tier 1 entry (2026-12-03)
 
@@ -233,6 +233,8 @@ CO2 1.16 to 1.14 kg; electricity 43.3 to 59.6 kWh; fuel 689 kWh fired to 425 kWh
 kept unchanged in this change: btx-1 links it by path, and btx-1 is upgraded in parallel (its folder
 is not edited here). It is to be removed once btx-1 links `lca/dataset.yaml` (`product:reformate`);
 until then the Atlas lists both, and the benchmarks are bound to the Tier 2 dataset only.
+Done at the batch integration of 2026-12-03: btx-1 was relinked to `lca/dataset.yaml` and the Tier 1
+dataset was removed, with its two mapping overrides (`feed:fuel`, `feed:naphtha`).
 
 ## Method and dependency table
 

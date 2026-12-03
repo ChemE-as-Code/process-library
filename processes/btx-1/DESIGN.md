@@ -30,7 +30,7 @@ in this work.
 | SRC-4 | Asselin, G.F. (1977) US Patent 4,058,454 (UOP): Aromatic hydrocarbon separation via solvent extraction, https://patents.google.com/patent/US4058454A/en | example with aqueous sulfolane (feed 88.1 vol% aromatics; overall solvent/hydrocarbon 3.8 by volume): extractor top 210 degF and 75 psig, bottom 183 degF and 115 psig; stripper top 245 degF and 13 psig, bottom 335 degF and 18 psig; recovery column top 145 degF and 283 mmHg, bottom 337 degF and 450 mmHg; water stripper 230 to 250 degF, 6 to 7 psig; regenerator top 350 degF, 520 mmHg; water-wash column 100 degF, 60 psig; solvent water 0.3 to 25, generally 1 to 15 wt%. No recovery or purity figures | read (Google Patents full text via a fetch summary, 2026-12-03); patent, facts only | D-004, D-006 |
 | SRC-5 | Barthe, P. et al. (2015) REF BREF, EUR 27140 EN, section 2.6 | CCR reformates above 70 % v/v aromatics | read by the Tier 1 entry, not re-read | D-003 |
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | critical constants and ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); normal boiling and melting points; liquid heat capacities (HeatCapacityLiquid: HEOS_FIT, DADGOSTAR_SHAW for 1,2,4-trimethylbenzene, ZABRANSKY_SPLINE_C for sulfolane); heats of vaporization (EnthalpyVaporization); vapour pressures; liquid volumes; lower flammability limits | open-source packages queried 2026-12-03; single values, facts only, with their source; not open data (library ADR 0037) | materials, scripts/balance.py, D-007, D-009 |
-| SRC-7 | processes/catalytic-reforming-1 (this library, as on main at 31ba5464) | Tier 1 dataset catalytic-reforming-ccr, product:reformate (stabilised C5+ CCR reformate, pseudo-formula C9H15) | library, internal | D-010 |
+| SRC-7 | processes/catalytic-reforming-1 (this library) | Tier 2 dataset lca/dataset.yaml, product:reformate (stabilised C5+ CCR reformate, stream S29: 75.8 wt% aromatics, 0.9 wt% benzene); until the batch integration of 2026-12-03 its Tier 1 dataset catalytic-reforming-ccr (pseudo-formula C9H15, as on main at 31ba5464) | library, internal | D-010 |
 | SRC-8 | Honeywell UOP, aromatics recovery web page (cited by the Tier 1 entry for benzene and toluene recovery above 99.5 % by ED Sulfolane) | the URL now redirects to a general catalysts page; not re-readable on 2026-12-03 | not used for a value any more | D-004 |
 
 ## D-001 Route and boundary (2026-12-03)
@@ -252,14 +252,16 @@ are traces): no runaway screening applies.
 ## D-010 Preliminary gate-to-gate LCI (2026-12-03)
 
 `cheme assess lca --write` from the design case, per kg of benzene with the co-products of D-008.
-Atlas links (lca/mappings.yaml): the reformate to **catalytic-reforming-1** (SRC-7: its Tier 1
-dataset `catalytic-reforming-ccr`, `product:reformate`, as it is on main at 31ba5464; a parallel
-upgrade of that entry may change its dataset path or key, and this link must follow it), the
-fired heat to heat from natural gas, the MP steam as heat, the make-up water as deionised water;
-electricity, cooling water and the drained water through the shared lci/mappings.yaml. The link
-of the reformate is by mass, and catalytic-reforming-1 models the reformate as C9H15 (0.877 kg
-C/kg) while this plant's DOE slate has 0.891 kg C/kg: the linked system supplies about 1.5 % less
-carbon than it consumes (as the Tier 1 entry already recorded). Gaps: the sulfolane make-up (no
+Atlas links (lca/mappings.yaml): the reformate to **catalytic-reforming-1** (SRC-7: its Tier 2
+dataset `lca/dataset.yaml`, `product:reformate`), the fired heat to heat from natural gas, the MP
+steam as heat, the make-up water as deionised water; electricity, cooling water and the drained
+water through the shared lci/mappings.yaml. The link of the reformate is by mass, and
+catalytic-reforming-1's reformate (stream S29, 0.890 kg C/kg, 0.9 wt% benzene) is not this
+plant's DOE slate (0.891 kg C/kg, 8.5 wt% benzene): the linked system supplies about 0.2 % less
+carbon than it consumes (our arithmetic). This plant's extraction does not yet take
+catalytic-reforming-1's composition (a follow-up issue). Relinked at the batch integration of
+2026-12-03 from catalytic-reforming-1's superseded Tier 1 dataset `catalytic-reforming-ccr`
+(C9H15, 0.877 kg C/kg, about 1.5 % short in carbon), which was then removed. Gaps: the sulfolane make-up (no
 library producer, no shared entry), the clay and the spent clay, the regenerator residue.
 Cut-offs with an ASSUMED amount: other electrical consumers (about 3.2 GWh/a, 6.7 kWh per t of
 benzene, toluene and xylenes), the ejectors' motive steam (4.8 GWh/a); and the clay steaming.

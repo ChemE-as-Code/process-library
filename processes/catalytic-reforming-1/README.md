@@ -70,9 +70,9 @@ patent's examples make at 8 bar (US 11,834,615 B2).
 
 The main product has the registry slug `reformate` (key `product:reformate`); the co-products are
 `hydrogen/reformer-net-gas`, `liquefied-petroleum-gas` and `refinery-fuel-gas`, allocated by energy
-(LHVs from the flowsheet compositions). `btx-1` links the reformate. It still links the superseded
-Tier 1 dataset `lca/datasets/catalytic-reforming-ccr.yaml`, which stays in the folder until btx-1
-links `lca/dataset.yaml` (same product key). The fired heat links the shared natural-gas heat entry.
+(LHVs from the flowsheet compositions). `btx-1` links the reformate (`lca/dataset.yaml`,
+`product:reformate`); the superseded Tier 1 dataset was removed once it did. The fired heat links
+the shared natural-gas heat entry.
 The naphtha (no producer of hydrotreated heavy naphtha), tetrachloroethylene and the catalyst are
 reported gaps. Hydrotreaters and hydrocrackers in the library take `hydrogen-1`'s purified hydrogen,
 not this net gas.

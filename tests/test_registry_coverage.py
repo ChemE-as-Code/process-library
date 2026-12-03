@@ -95,7 +95,6 @@ NO_REGISTRY_IDENTITY = {
     "bromine-1/feed:BRINE": "natural bromide brine from the brine field, of no fixed composition (chemistry has water as its stand-in)",
     "btx-1/consumable:clay": "treating clay of the clay treaters, a sorbent; the registry's clay is the cement raw-meal material",
     "catalytic-reforming-1/consumable:reforming-catalyst": CATALYST,
-    "catalytic-reforming-1/input:catalyst": CATALYST,
     "co2-electrolysis-bpm-1/consumable:anode-ni-foam": ARTICLE,
     "co2-electrolysis-bpm-1/consumable:cathode-gde-ag": ARTICLE,
     "co2-electrolysis-bpm-1/consumable:cathode-gdl-carbon": ARTICLE,
