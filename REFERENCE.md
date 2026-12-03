@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 115 engineering projects (a `plant.yaml` with a process
-flowsheet), 29 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
+The table lists 150 public process folders: 116 engineering projects (a `plant.yaml` with a process
+flowsheet), 28 manifest-only entries and 6 library utilities (both manifest and LCI dataset only).
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
 
@@ -47,7 +47,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`acetylsalicylic-acid-1`](processes/acetylsalicylic-acid-1/) | Acetylsalicylic acid (aspirin) by semi-batch acetylation of salicylic acid with acetic anhydride in acetic acid, cooling crystallisation, filter-dryers, mother liquor recycle and acetic acid recovery in a vacuum batch still (1291 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`acrylic-acid-1`](processes/acrylic-acid-1/) | Acrylic acid by two-stage propylene oxidation with air and steam, water quench absorption, azeotropic dehydration with toluene and vacuum distillation with inhibitors, HP steam export (100 kt/a, continuous) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`acrylonitrile-1`](processes/acrylonitrile-1/) | Acrylonitrile by SOHIO propylene ammoxidation in a fluidised bed (120 kt/a, HCN and acetonitrile co-products) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
-| [`adipic-acid-1`](processes/adipic-acid-1/) | Adipic acid from cyclohexane via KA oil and nitric acid oxidation, with and without catalytic N2O decomposition (EPA, IEA, IPCC sources) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI datasets only) |
+| [`adipic-acid-1`](processes/adipic-acid-1/) | Adipic acid by nitric acid oxidation of cyclohexanone-1's cyclohexanone over Cu/V with NOx absorption, catalytic N2O decomposition, crystallisation and recrystallisation; the feed of polyamide-66-1 (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`alumina-1`](processes/alumina-1/) | Alumina by the Bayer process (3000 t/d smelter-grade alumina, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`aluminium-1`](processes/aluminium-1/) | Primary aluminium by Hall-Heroult electrolysis with point-feed prebaked anodes (NFM BREF ranges, IPCC 2006 PFC) | concept (Tier 1 form, sourced conceptual inventory with ASSUMED parts; not reviewed) | no (manifest and LCI dataset only) |
 | [`ammonia-1`](processes/ammonia-1/) | Ammonia from natural gas (1500 t/d, steam reforming with air-fed secondary reformer, Haber-Bosch loop) | concept (calculation maturity: not recorded; not reviewed) | yes (DEXPI P&IDs (14), BFD/PFD, flowsheet, LCI dataset) |
