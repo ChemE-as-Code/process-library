@@ -1,0 +1,33 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties and conditions of the balance (process/flowsheet.yaml, scripts/balance.py).
+# Design pressures, temperatures, materials and sizes are not set yet (basic engineering). All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: P-101, type: Pump, service: "Charge pump: vacuum gas oil from the feed surge drum to the riser feed nozzles",
+     notes: "250 t/h from 400 to 900 kPa(a), 70 % efficiency, 59 kW electric (P1, D-008)."}
+  - {tag: E-101, type: HeatExchanger, service: "Feed preheat against the main fractionator's slurry and HCO pumparounds",
+     notes: "Feed 364 K to 495 K, 20.9 MW (Q1); the preheat closes the riser heat balance (D-006). No fired feed heater in the design case."}
+  - {tag: R-101, type: Reactor, service: "Riser reactor: feed atomised with dispersion steam into hot regenerated catalyst, lumped cracking",
+     notes: "Outlet 798 K (525 degC) and 270 kPa(a); catalyst from the regenerator at 988 K, about 1710 t/h (catalyst-to-oil 6.9, D-006); 99.4 MW carried by the catalyst (Q2)."}
+  - {tag: X-101, type: Vessel, service: "Reactor disengager with two-stage cyclones and catalyst stripper (stripping steam)",
+     notes: "Stripping steam 20 kg/t of feed (D-006); the spent catalyst with 49 kg coke per t of feed to the regenerator (D-005)."}
+  - {tag: R-201, type: Reactor, service: "Regenerator: single-stage fluid bed, full combustion of the coke with air, two-stage cyclones",
+     notes: "Dense bed and flue gas 988 K (715 degC), 330 kPa(a); 2.5 mol-% O2 in the wet flue gas (D-005); coke burn 131.5 MW (39 MJ/kg); losses 2.0 MW (Q4)."}
+  - {tag: K-101, type: Compressor, service: "Main air blower (electric drive, ASSUMED; no flue gas expander)",
+     notes: "178 t/h of air from 101 to 380 kPa(a), 80 % isentropic, 8.9 MW electric (P2, D-008)."}
+  - {tag: E-201, type: HeatExchanger, service: "Waste heat boiler and economiser on the CO-free flue gas (HP steam export)",
+     notes: "Flue gas 988 K to 473 K, 30.9 MW to HP steam at 4200 kPa(a) and 400 degC (Q5, D-008); a third-stage separator or ESP for the fines precedes it in practice (not modelled, D-009)."}
+  - {tag: C-201, type: Column, service: "Main fractionator with slurry, HCO, LCO and top pumparounds and the LCO side stripper",
+     notes: "Reactor vapours at 794 K; top 403 K and 230 kPa(a), LCO draw 513 K, bottoms 613 K (D-007); slurry and HCO pumparounds 36.7 MW (feed preheat Q1 and slurry steam generator Q6), LCO pumparound 11.7 MW to the gas plant reboilers (Q7), top pumparound 20.3 MW to air (Q13)."}
+  - {tag: E-202, type: HeatExchanger, service: "Fractionator overhead condenser (air cooled)",
+     notes: "403 K to 313 K, 29.2 MW (Q8)."}
+  - {tag: V-201, type: Vessel, service: "Fractionator overhead receiver (wet gas, unstabilised gasoline, sour water)",
+     notes: "313 K, 200 kPa(a); sour water 60 kg/t of feed (D-007)."}
+  - {tag: E-203, type: HeatExchanger, service: "LCO product cooler (cooling water)", notes: "513 K to 323 K, 5.7 MW (Q9)."}
+  - {tag: E-204, type: HeatExchanger, service: "Slurry product cooler (cooling water)", notes: "613 K to 363 K, 3.0 MW (Q10)."}
+  - {tag: K-201, type: Compressor, service: "Wet gas compressor, two stages with inter- and aftercooler",
+     notes: "52.4 t/h of wet gas from 200 to 1600 kPa(a), 80 % isentropic, 2.9 MW electric (P3); coolers 5.0 MW to cooling water (Q11, D-008)."}
+  - {tag: C-301, type: Column, service: "Gas plant: primary and sponge absorbers, stripper, debutaniser (dry gas, C3/C4 cut, stabilised gasoline)",
+     notes: "Sharp splits (D-007); reboilers 11.7 MW from the LCO pumparound (Q7, a rule), condensers and coolers 13.1 MW to cooling water (Q12)."}

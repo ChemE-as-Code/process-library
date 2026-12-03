@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Adipic acid by nitric acid oxidation of cyclohexanone, issue
+# ChemE-as-Code/process-library#600. Values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data; every decision and source locator is in DESIGN.md. The
+# capacity is a normalisation for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: dried adipic acid crystals to storage (stream S33)
+  product_kg_per_h: 12516.8             # 12500 kg/h adipic acid at 99.87 wt% (D-003)
+  product_t_per_a: 100134               # x 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-003)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Cyclohexanone (cyclohexanone-1, phenol hydrogenation)
+    terminal: KAF
+    source_of_values: "library process cyclohexanone-1 (product PROD, stream S19: 99.95 wt% cyclohexanone, 510 ppm(wt) cyclohexanol, 313 K, 300 kPa(a)), D-002"
+    composition_wt_percent: {cyclohexanone: 99.949, cyclohexanol: 0.051}
+    consumption: "0.724 kg/kg adipic acid (stream S01)"
+  - name: Weak nitric acid 60 wt% (nitric-acid-1)
+    terminal: HNF
+    source_of_values: "library process nitric-acid-1 (product ACID, stream S31: 60 wt% HNO3, 500 kPa(a)), D-002"
+    composition_wt_percent: {HNO3: 60, H2O: 40}
+    consumption: "1.123 kg/kg adipic acid (stream S02), 0.674 kg HNO3"
+  - name: Process air
+    terminal: AIR
+    source_of_values: "ambient, 0.36 kg per kg cyclohexanone, ASSUMED for about 3 mol% O2 in the absorber's tail gas (D-007)"
+  - name: Process water to the NOx absorber
+    terminal: PWA
+    source_of_values: "0.17 kg per kg cyclohexanone, ASSUMED (D-007)"
+  - name: Demineralised water to the dissolver
+    terminal: DMW
+    source_of_values: "0.85 kg per kg cyclohexanone, ASSUMED for about 44 wt% adipic acid in the dissolver (D-010)"
+products:
+  - name: Adipic acid
+    terminal: PROD
+    purity: "99.87 wt% with 0.09 wt% glutaric and 0.04 wt% succinic acid (model, D-010); nitric acid, metals and colour not modelled"
+    delivery: {pressure_kPa_a: 101.325, temperature_K: 313.15, battery_limit: "dried crystals to storage, to polyamide-66-1"}
+  - name: Water column condensate (to effluent treatment), dibasic acid melt (to recovery or incineration), treated tail gas (stack), dryer vent
+utilities:
+  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.0, use: "water column reboiler (after R-301's heat), purge evaporator, dissolver, dryer (D-009)", note: "ASSUMED level"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-009): reactors, absorber, condensers, crystallisers"}
+  - {name: Electric power, use: "air compressor, liquor pumps, centrifuges, dryer", note: "ASSUMED estimates (D-009)"}
+site:
+  location: ASSUMED generic site beside cyclohexanone-1 and nitric-acid-1, not chosen
+  design_ambient_K: 298.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Oxidation: cyclohexanone with nitric acid over dissolved Cu and V at 313 K in, 343 K out, 0.3 to 0.4 MPa(a) (EPA-450/3-91-026: 60 to 80 C, 0.1 to 0.4 MPa); 40 mol HNO3 per mol ketone in the reactor feed (EPA's 40:1 read as moles, ASSUMED); the ketone fully converted, 94 % to adipic acid (EPA: 92 to 96 %), 4 % to glutaric and 2 % to succinic acid with CO2 (ASSUMED split after US 5,210,297), D-004."
+  - "Nitrogen: the main reaction gives N2O (0.75 mol per mol adipic acid, the ketone's electron balance), the by-product reactions NO; N2 not modelled (D-005, O-2)."
+  - "Bleaching and absorption: every gas stripped; 95 % of the NO absorbed back to nitric acid with the air's oxygen, ASSUMED (D-007)."
+  - "N2O abatement: catalytic decomposition, 92.5 % destruction and 89 % availability (IPCC 2006 defaults), the downtime modelled as an 11 % bypass in the yearly average (D-008)."
+  - "Mother liquor: 31 wt% HNO3, 20 % water, 26.5 % glutaric, 12 % succinic, 10 % adipic acid (US 5,210,297's ranges), held by the purge specification and two hand-set fractions (D-006, L-1)."
+  - "Purification: recrystallisation from water at 363/303 K, 95 % per pass, half of its liquor recycled, ASSUMED (D-010)."
+  - "Energy: the reactors' duties from core (formation enthalpies); every other duty and the mixers' and compressor's temperatures from scripts/balance.py on constant liquid heat capacities, ASSUMED (D-009)."
+  - "All flows are concept estimates; accuracy not stated, roughly +/-30 % on the utilities."

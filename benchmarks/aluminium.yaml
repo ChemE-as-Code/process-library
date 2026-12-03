@@ -3,14 +3,20 @@
 #
 # How independent each check is of aluminium-1's dataset:
 # - Process CO2 against the IPCC Tier 1 prebake factor: independent of the NFM BREF (the factor rests
-#   on an IAI survey of 2000). The dataset's CO2 is the BREF's net anode with the IPCC Tier 2 sulfur
-#   default; the factor also includes anode baking, which the dataset leaves out, so the dataset is
-#   expected near its lower half.
-# - Electricity against the US DOE range: independent (US data, 2007 report); wide.
+#   on an IAI survey of 2000). The dataset's CO2 is the BREF's net anode burnt in the flowsheet; the
+#   factor also includes anode baking, which the dataset leaves out, so the dataset is expected near
+#   its lower half.
+# - Electricity against the BREF's total: partly independent. The dataset's electricity follows from
+#   the cell voltage and current efficiency (chosen against the BREF's and US DOE's DC ranges) with
+#   ASSUMED rectifier losses and auxiliaries; the US DOE range (independent, wide) is the second
+#   reference.
 # - SO2 against the BREF's Table 4.13: the range is the BREF's, the dataset's SO2 follows the IPCC
 #   sulfur default and the BREF's anode, so only partly independent.
 # - PFC against the BREF's modern-plant range: not independent, the dataset's anode effect figures
 #   come from the same paragraph.
+# - Total fluoride and dust to air against the BREF's Table 4.13: partly independent; the dataset's
+#   generation, capture and cleaning figures are the BREF's own ranges (4.2.3.2.1, 4.2.3.2.2,
+#   4.2.3.2.6), the totals come out of the flowsheet.
 schema: cheme-as-code/benchmarks/v1
 family: aluminium
 
@@ -54,7 +60,7 @@ kpis:
       - id: bref-nfm-al-prebake-electricity
         range: [13600, 15700]
         basis: unallocated
-        note: Not independent of aluminium-1, whose electricity is the midpoint of this range. Includes rectifier losses, pollution control and auxiliaries.
+        note: Includes rectifier losses, pollution control and auxiliary consumption (the table's note 3). Partly independent of aluminium-1, whose cell voltage was chosen against the same table's 13.2-15.0 kWh/kg for electrolysis.
         conditions: {technology: prebake electrolysis, region: EU, year: 2008}
         source: &bref-nfm
           citation: "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224"
@@ -86,13 +92,47 @@ kpis:
         source:
           <<: *bref-nfm
           locator: Section 4.2.3.2.3, p. 401
+  al-total-fluoride:
+    title: Total fluoride (gaseous and particulate, as F) to air per t of primary aluminium, roof and stack
+    unit: kg/t
+    references:
+      - id: bref-nfm-al-prebake-total-fluoride
+        range: [0.46, 1.1]
+        basis: unallocated
+        note: Roof vents to the atmosphere, no wet scrubbing, no boosted suction (with boosted suction 0.25-0.45 kg/t, Table 4.14). The dataset's PFC fluorine is not counted here.
+        conditions: {technology: prebake, region: EU, year: 2012}
+        source:
+          <<: *bref-nfm
+          locator: Section 4.2.3.2.11, Table 4.13, p. 405
+          accessed: "2026-12-03"
+  al-dust:
+    title: Dust to air per t of primary aluminium, roof and stack
+    unit: kg/t
+    references:
+      - id: bref-nfm-al-prebake-dust
+        range: [0.6, 1.7]
+        basis: unallocated
+        note: Roof vents to the atmosphere, no wet scrubbing.
+        conditions: {technology: prebake, region: EU, year: 2012}
+        source:
+          <<: *bref-nfm
+          locator: Section 4.2.3.2.11, Table 4.13, p. 405
+          accessed: "2026-12-03"
 
 datasets:
   - process: aluminium-1
-    dataset: aluminium-prebake-electrolysis
-    conditions: {technology: "point-feed prebake, anodes bought in (no baking)", basis: conceptual inventory}
+    dataset: primary-aluminium-by-hall-heroult-electrolysis-pfpb-350-ka-dry-scrubbing-and-casting
+    conditions: {technology: "point-feed prebake, 350 kA, 4.30 V, current efficiency 0.95, dry alumina scrubbing, anodes bought in (no baking), cast to ingot", basis: "concept balance solved by core (aluminium-1 DESIGN.md D-004 to D-009)"}
+    constants:
+      tapped-per-ingot:
+        value: 1.015529
+        unit: kg/kg
+        provenance: calculated
+        source: "tapped metal S9 over cast ingot S25 (17 853.2 / 17 580.2 kg/h): the sources give their figures per t of aluminium from the cells, the dataset is per kg of ingot after 1.5 % went to dross (processes/aluminium-1/process/flowsheet.yaml, D-009)"
     kpis:
-      al-process-co2: {expression: emission:CO2 / product:aluminium, per: product:aluminium, reference: ipcc-2006-al-prebake-tier1}
-      al-specific-electricity: {expression: feed:electricity / product:aluminium, per: product:aluminium, reference: doe-2007-al-electrolysis}
-      al-so2: {expression: emission:SO2 / product:aluminium, per: product:aluminium, reference: bref-nfm-al-prebake-so2}
-      al-pfc: {expression: (emission:CF4 + emission:C2F6) / product:aluminium, per: product:aluminium, reference: bref-nfm-al-modern-pfc}
+      al-process-co2: {expression: emission:CO2 / (product:INGOT * const:tapped-per-ingot), per: product:INGOT, reference: ipcc-2006-al-prebake-tier1}
+      al-specific-electricity: {expression: feed:POWER / (product:INGOT * const:tapped-per-ingot), per: product:INGOT, reference: bref-nfm-al-prebake-electricity}
+      al-so2: {expression: emission:SO2 / (product:INGOT * const:tapped-per-ingot), per: product:INGOT, reference: bref-nfm-al-prebake-so2}
+      al-pfc: {expression: (emission:CF4 + emission:C2F6) / (product:INGOT * const:tapped-per-ingot), per: product:INGOT, reference: bref-nfm-al-modern-pfc}
+      al-total-fluoride: {expression: (emission:HF * 0.94962 + emission:AlF3 * 0.67869 + emission:Na3AlF6 * 0.54296) / (product:INGOT * const:tapped-per-ingot), per: product:INGOT, reference: bref-nfm-al-prebake-total-fluoride}
+      al-dust: {expression: (emission:Al2O3 + emission:AlF3 + emission:Na3AlF6 + emission:Na2O) / (product:INGOT * const:tapped-per-ingot), per: product:INGOT, reference: bref-nfm-al-prebake-dust}

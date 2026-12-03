@@ -21,7 +21,16 @@ sys.path.insert(0, str(KIT / "scripts"))
 import build_lci  # noqa: E402
 
 UTILITIES = sorted(p.parent.name for p in (KIT / "processes").glob("utility-*/process.yaml"))
-DATASETS = {pid: sorted((KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml")) for pid in UTILITIES}
+# a utility's dataset: its engineering project's lca/dataset.yaml (Tier 2, written by cheme assess
+# lca) or, for a manifest-only utility, its one hand-written lca/datasets/*.yaml (Tier 1)
+DATASETS = {
+    pid: [KIT / "processes" / pid / "lca" / "dataset.yaml"]
+    if (KIT / "processes" / pid / "lca" / "dataset.yaml").is_file()
+    else sorted((KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml"))
+    for pid in UTILITIES
+}
+# All six are Tier 2 concept entries now; the chiller's and instrument air's own tests are in
+# tests/test_utility_chiller_air.py
 DB = "cheme-as-code-atlas-0.1.0"
 WATER_RESOURCE = "831f249e-53f2-49cf-a93c-7cee105f048e"
 # kg exchanges deliberately outside the element balance (generation.balance.outside): the reference
@@ -30,8 +39,13 @@ WATER_RESOURCE = "831f249e-53f2-49cf-a93c-7cee105f048e"
 OUTSIDE_BY_DESIGN = {
     "utility-flare": {"product:flare-gas"},
     "utility-instrument-air": {"product:instrument-air"},
-    "utility-wwtp": {"product:wastewater", "emission:COD"},
+    # utility-wwtp (Tier 2): COD is now counted through the effluent's organics (CH2O, C5H7NO2);
+    # the N2O formed from the effluent's nitrogen in the receiving water is outside, because IPCC
+    # counts that nitrogen as discharged too (its DESIGN.md D-005)
+    "utility-wwtp": {"product:wastewater", "emission:COD", "emission:N2O-effluent"},
 }
+# Tier 2 utilities: the dataset is written from the solved flowsheet by scripts/write_dataset.py
+TIER2_WRITTEN = ("utility-flare", "utility-wwtp")
 
 
 def _load(pid: str) -> dict:
@@ -56,7 +70,7 @@ def test_the_utility_family_is_there() -> None:
 
 @pytest.mark.parametrize("pid", UTILITIES)
 def test_every_parameter_has_a_source_and_every_assumption_a_todo(pid: str) -> None:
-    for parameter in _load(pid)["parameters"]:
+    for parameter in _load(pid).get("parameters", []):  # a generated (Tier 2) dataset has none
         assert parameter["source"], parameter
         if parameter["source"].startswith("ASSUMED"):
             assert "TODO" in parameter["source"], parameter
@@ -69,7 +83,8 @@ def test_the_dataset_loads_in_core_and_its_tier_checks_pass(pid: str) -> None:
     balance = pytest.importorskip("chemeascode.domains.assessment.lca.balance")
     data = _load(pid)
     dataset = schemas.LciDataset.model_validate(data)  # re-evaluates every formula against its amount
-    assert all(e.formula for e in dataset.exchanges), "every amount is a formula of the parameters"
+    if data.get("parameters"):  # Tier 1: hand-written from parameters; Tier 2 is written by cheme assess lca
+        assert all(e.formula for e in dataset.exchanges), "every amount is a formula of the parameters"
     maturity = yaml.safe_load((KIT / "processes" / pid / "process.yaml").read_text())["maturity"]
     findings = [f for f in estimate.tier_findings(dataset, pid, maturity) if f.level != "info"]
     # core warns (cheme.lci-mass-outside-balance) for kg exchanges outside the element balance.
@@ -90,76 +105,94 @@ def test_the_dataset_loads_in_core_and_its_tier_checks_pass(pid: str) -> None:
 
 
 def test_steam_boiler_energy_water_and_carbon_balances() -> None:
+    # Tier 2 (DESIGN.md of utility-steam-ng-boiler): the dataset per hour of the 20 t/h design
     data = _load("utility-steam-ng-boiler")
-    a, p = _amounts(data), _params(data)
-    assert a["feed:feedwater"] == pytest.approx(a["product:steam"] + a["output:blowdown"])
-    assert a["output:blowdown"] / a["feed:feedwater"] == pytest.approx(p["blowdown"])
-    heat = a["product:steam"] * (p["h_g"] - p["h_mu"]) + a["output:blowdown"] * (p["h_f"] - p["h_mu"])
-    assert a["feed:natural-gas"] * p["lhv"] * p["eta"] == pytest.approx(heat)
-    fuel = a["feed:natural-gas"] / 16.043  # kmol CH4; fuel carbon and hydrogen less what CO, CH4 and PM (as C) carry
-    carbon = a["emission:CO2"] / 44.009 + a["emission:CO"] / 28.01 + a["emission:CH4"] / 16.043 + a["emission:PM"] / 12.011
-    assert carbon == pytest.approx(fuel)
-    assert a["emission:H2O"] / 18.015 / 2 + a["emission:CH4"] / 16.043 == pytest.approx(fuel)
-    assert 0.998 < a["emission:CO2"] / 44.009 / fuel < 1  # AP-42 1.4.3: nearly all (99.9 %) of the fuel carbon to CO2
-    # AP-42 Section 1.4 factors by fuel energy: lb per 10^6 scf at 1020 Btu/scf HHV, per kg of fuel
-    assert (p["hhv"], p["btu_kj"], p["lb_kg"], p["hv_ap42"], p["eta"]) == (55490.0, 1.05505585, 0.45359237, 1020.0, 0.88766)
+    a = _amounts(data)
+    steam, fuel = a["product:steam"], a["feed:NG"]
+    assert a["feed:DMW"] == pytest.approx(steam + a["product:BD"] + a["product:VENT"], rel=1e-5)
+    # efficiency 0.87 on the LHV (EU 2015/2402 Annex II), useful heat above make-up at 15 degC
+    # (IAPWS-95: h_g 11 bar(a) 2780.648, h 15 degC 63.077 kJ/kg); LHV of methane from the
+    # formation enthalpies of process/materials.yaml, 802584 kJ/kmol / 16.043
+    assert fuel * 802584.0 / 16.043 * 0.87 == pytest.approx(steam * (2780.648 - 63.077), rel=1e-4)
+    assert 2.6 < (2780.648 - 63.077) / 1000 < 2.8  # MJ/kg: saturated steam at 11 bar(a) from 15 degC water
+    kmol = fuel / 16.043  # complete combustion in the balance; CO, CH4 and PM counted on top (add: true)
+    assert a["emission:CO2"] / 44.009 == pytest.approx(kmol, rel=1e-4)
+    assert a["emission:H2O"] == pytest.approx(2 * kmol * 18.015 + a["product:VENT"], rel=1e-4)
+    # AP-42 Section 1.4 factors by fuel energy: lb per 10^6 scf at 1020 Btu/scf HHV (55.49 MJ/kg)
     per_ef = 55490.0 * 0.45359237 / (1020 * 1e6 * 1.05505585)
-    for key, factor in (("NOx", 100), ("CO", 84), ("CH4", 2.3), ("N2O", 2.2), ("PM", 7.6)):
-        assert a[f"emission:{key}"] / a["feed:natural-gas"] == pytest.approx(per_ef * factor), key
-    assert 2.6 < heat / 1000 / a["product:steam"] < 2.8  # MJ/kg: saturated steam at 11 bar(a) from 15 degC water
+    for key, factor in (("NOx", 100), ("CO", 84), ("N2O", 2.2), ("PM2.5", 7.6)):
+        assert a[f"emission:{key}"] / fuel == pytest.approx(per_ef * factor, rel=1e-4), key
+    assert a["emission:CH4"] / fuel == pytest.approx(per_ef * 2.3, rel=1e-3)
+    assert 1.5 < a["feed:POWER"] / steam * 1000 < 2.0  # kWh/t: feed pump and forced-draught fan
     product = next(e for e in data["exchanges"] if e["key"] == "product:steam")
-    assert product["carrier"]["kind"] == "steam" and product["carrier"]["pressure"] == 11.0
+    assert product["unit"] == "kg" and product["state"]["pressure"] == 11.0
 
 
 def test_cooling_tower_water_balance_and_latent_heat() -> None:
     data = _load("utility-cooling-tower")
-    a, p = _amounts(data), _params(data)
-    makeup = a["resource:water"]
-    assert makeup == pytest.approx(a["emission:H2O-evaporation"] + a["emission:H2O-drift"] + a["output:blowdown"])
-    assert makeup / (a["output:blowdown"] + a["emission:H2O-drift"]) == pytest.approx(p["cycles"])
+    a = _amounts(data)
+    makeup = a["resource:H2O"]
+    assert a["feed:MU"] == pytest.approx(makeup)
+    assert makeup == pytest.approx(a["emission:H2O"] + a["product:BD"], rel=1e-5)
+    assert a["emission:H2O"] == pytest.approx(a["product:EVAP"] + a["product:DRIFT"], rel=1e-5)
+    assert makeup / (a["product:BD"] + a["product:DRIFT"]) == pytest.approx(3.0, rel=1e-4)  # cycles (EU ICS BREF 2 to 4)
     # evaporation can carry no more than the heat rejected: about 2.43 MJ/kg latent heat near 30 degC
     # (h_g - h_f of water at 30 degC, IAPWS-95), so at most ~1.48 kg/kWh; the rest leaves as sensible heat
-    evaporated = a["emission:H2O-evaporation"] / a["product:heat-rejected"]
+    evaporated = a["product:EVAP"] / a["product:heat-rejected"]
     assert 0.9 < evaporated < 3600 / 2430
+    assert 0.010 < a["feed:POWER"] / a["product:heat-rejected"] < 0.030  # EU ICS BREF Table 3.2: 20 kWe/MWth
     product = next(e for e in data["exchanges"] if e["key"] == "product:heat-rejected")
+    assert product["unit"] == "kWh"
     assert product["carrier"] == {**product["carrier"], "kind": "cold", "temperature": 25.0}
 
 
-def test_wwtp_cod_and_carbon_balances() -> None:
+def test_wwtp_cod_nitrogen_and_oxygen_balances() -> None:
+    # COD in = COD out (effluent, sludge, CH4) + O2 for carbon; N in = N out; against BSM1's steady state
     data = _load("utility-wwtp")
     a, p = _amounts(data), _params(data)
-    removed = p["cod_in"] * p["removal"]
-    biomass_cod = a["output:sludge"] * p["cod_bio"]
-    assert a["feed:O2"] + biomass_cod == pytest.approx(removed)  # COD removed = O2 used + COD of biomass grown
-    assert a["emission:COD"] == pytest.approx(p["cod_in"] - removed)
-    carbon_in = a["feed:organics"] * 12.011 / 30.026
-    carbon_out = a["emission:CO2"] * 12.011 / 44.009 + a["output:sludge"] * 5 * 12.011 / 113.116
-    assert carbon_in == pytest.approx(carbon_out)
+    cod_org, cod_bio = 31.998 / 30.026, 5 * 31.998 / 113.116
+    cod_in = a["feed:organics"] * cod_org + a["feed:biomass"] * cod_bio
+    assert cod_in == pytest.approx(381.19e-3, rel=1e-4)  # BSM1 Table 5, kg per m3
+    cod_out = (a["emission:COD"] + a["output:sludge-organics"]) * cod_org + (a["emission:COD-biomass"] + a["output:sludge"]) * cod_bio
+    cod_ch4 = a["emission:CH4"] * 2 * 31.998 / 16.043
+    no3_n = (a["emission:NO3"] + a["output:sludge-nitrate"]) * 14.007 / 63.012
+    n2o_n, n2_n = a["emission:N2O"] * 28.014 / 44.013, a["emission:N2"]
+    n_in = a["feed:nitrogen"] * 14.007 / 17.031 + a["feed:biomass"] * 14.007 / 113.116
+    assert n_in == pytest.approx(54.4256e-3, rel=1e-4)  # BSM1 TKN with i_XB 0.08, i_XP 0.06
+    n_out = (no3_n + n2_n + n2o_n + (a["emission:NH4"] + a["output:sludge-nitrogen"]) * 14.007 / 17.031
+             + (a["emission:COD-biomass"] + a["output:sludge"]) * 14.007 / 113.116)
+    assert n_out == pytest.approx(n_in)
+    assert cod_out < cod_in and cod_ch4 > 0
+    assert a["emission:COD"] * cod_org + a["emission:COD-biomass"] * cod_bio == pytest.approx(46.56e-3, rel=0.01)  # BSM1 Table 8 x Qe/Q0
+    assert n2o_n == pytest.approx(0.016 * 54.4256e-3, rel=1e-4)  # IPCC 2019 default on the influent TKN
+    assert no3_n == pytest.approx(10.4e-3, rel=1e-4)  # BSM1 S_NO
+    assert 0.98 < a["feed:O2"] / 0.2511 < 1.0  # BSM1's own oxygen transfer, 251.1 g/m3 (wwtp-mle rerun)
+    assert a["feed:electricity"] == pytest.approx(0.2356, rel=1e-3)
+    assert a["product:wastewater"] == 1000.0
 
 
 def test_flare_stoichiometry() -> None:
     a, p = _amounts(_load("utility-flare")), _params(_load("utility-flare"))
-    assert a["emission:CH4"] == pytest.approx(a["feed:gas"] * (1 - p["eta"]))
-    assert a["emission:CO2"] == pytest.approx(a["feed:gas"] * p["eta"] * 44.009 / 16.043)
+    ch4_in = a["feed:gas"] + a["feed:natural-gas"]
+    assert a["emission:CH4"] == pytest.approx(ch4_in * 0.02, rel=1e-4)  # AP-42: at least 98 % destruction
+    assert a["emission:CO2"] / 44.009 + a["emission:CO"] / 28.010 == pytest.approx(ch4_in * 0.98 / 16.043, rel=1e-6)
+    btu, lb = 1.05505585, 0.45359237  # kJ per Btu, kg per lb
+    assert a["emission:CO"] / ch4_in == pytest.approx(0.31 * lb / (1e6 * btu) * 50008.9, rel=1e-4)  # AP-42 Table 13.5-2, LHV
+    assert a["emission:NOx"] / ch4_in == pytest.approx(0.068 * lb / (1e6 * btu) * 55494.6, rel=1e-3)  # AP-42 Table 13.5-1, HHV
+    assert a["feed:natural-gas"] == pytest.approx(p["ng"] / p["wg"])
 
 
-def test_chiller_first_law_and_cop() -> None:
-    data = _load("utility-chiller")
-    a, p = _amounts(data), _params(data)
-    assert a["output:heat-rejected"] == pytest.approx(a["product:cold"] + a["feed:electricity"])
-    carnot = (p["t_evap"] + 273.15) / (p["t_cond"] - p["t_evap"])
-    assert a["product:cold"] / a["feed:electricity"] == pytest.approx(p["carnot_fraction"] * carnot)
-    assert "generation" not in data  # no material flow: no element balance, so no Tier 1 block
-    assert any("refrigerant" in x for x in data["system_boundary"]["excluded"])
+@pytest.mark.parametrize("pid", TIER2_WRITTEN)
+def test_tier2_utility_dataset_is_current_with_its_flowsheet(pid: str) -> None:
+    pytest.importorskip("chemeascode.domains.assessment.lca.schemas")
+    import importlib.util
 
-
-def test_instrument_air_moisture_balance_and_isothermal_work() -> None:
-    data = _load("utility-instrument-air")
-    a, p = _amounts(data), _params(data)
-    assert a["feed:moisture"] == pytest.approx(a["output:condensate"] + a["emission:H2O"])
-    compressed = a["product:instrument-air"] / (1 - p["purge"])
-    work = compressed * (1 / p["M_air"] + p["w1"] / p["M_H2O"]) * p["R"] * p["t1"] * math.log(p["p2"] / p["p1"]) / p["eta_iso"] / 3600
-    assert a["feed:electricity"] == pytest.approx(work)
+    script = KIT / "processes" / pid / "scripts" / "write_dataset.py"
+    spec = importlib.util.spec_from_file_location(f"write_dataset_{pid.replace('-', '_')}", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    written = yaml.safe_load(module.OUT.read_text(encoding="utf-8"))
+    assert written == module.build(), f"{pid}: rerun `cheme run scripts/write_dataset.py` in the process folder"
 
 
 # --- the export --------------------------------------------------------------------------------
@@ -170,7 +203,10 @@ def _library(tmp: Path, consumer: dict | None = None, mappings_change=None) -> P
     optional synthetic manifest-only consumer."""
     library = tmp / "library"
     for folder in ("chemicals", "lci", "markets", "taxonomy"):
-        shutil.copytree(KIT / folder, library / folder)
+        # markets/water.yaml is left out: its supplier demineralised-water-1 is not in this
+        # fixture, so the boiler's feedwater stays on the background, as before it existed;
+        # markets/ammonia.yaml likewise (its supplier ammonia-1 is not in the fixture)
+        shutil.copytree(KIT / folder, library / folder, ignore=shutil.ignore_patterns("water.yaml", "ammonia.yaml"))
     for pid in UTILITIES:
         shutil.copytree(KIT / "processes" / pid, library / "processes" / pid)
     (library / "processes" / "asu-1" / "lca").mkdir(parents=True)
@@ -236,20 +272,21 @@ def test_utilities_link_one_another_inside_the_atlas_and_asu_1_stays_on_its_prox
     wwtp = "Wastewater treatment, activated sludge"
     tower = "Cooling water, evaporative cooling tower, 25/35 degC"
     links = {
-        ("utility-steam-ng-boiler:steam-mp-11bara-natural-gas-boiler:product:steam", "output:blowdown"): wwtp,
-        ("utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected", "output:blowdown"): wwtp,
-        ("utility-chiller:chiller-chilled-water-6c:product:cold", "output:heat-rejected"): tower,
-        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "output:heat-rejected"): tower,
-        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "output:condensate"): wwtp,
+        ("utility-steam-ng-boiler:steam-mp-11bara-natural-gas-boiler:product:steam", "product:BD"): wwtp,
+        ("utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected", "product:BD"): wwtp,
+        ("utility-chiller:chiller-chilled-water-6c:product:cold", "product:heat-rejected"): tower,
+        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "product:heat-rejected"): tower,
+        ("utility-instrument-air:instrument-air-8bara-dried:product:instrument-air", "product:condensate"): wwtp,
     }
     for (code, key), name in links.items():
         exchange = _exchange(acts[code], key)
         assert exchange["atlas activity"] == name, (code, key)
         assert exchange["database"] == DB  # the background alternative: a unit proxy or the screening proxy
     # the water resource of the cooling tower is in the export, by its biosphere3 UUID, in m3
-    water = _exchange(acts["utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected"], "resource:water")
+    water = _exchange(acts["utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected"], "resource:H2O")
     assert (water["atlas flow uuid"], water["unit"]) == (WATER_RESOURCE, "cubic meter")
-    assert water["amount"] == pytest.approx(_amounts(_load("utility-cooling-tower"))["resource:water"] / 1000 * 0.001)
+    tower = _amounts(_load("utility-cooling-tower"))  # per hour of the design: per kWh rejected, in m3
+    assert water["amount"] == pytest.approx(tower["resource:H2O"] / tower["product:heat-rejected"] * 0.001)
     # ASU-1's heat rejected keeps the screening proxy (atlas: false) until ASU-1 decides its cooling (#77)
     asu = _exchange(acts["asu-1:asu-1-500-t-d-gox:product:GOXP"], "product:CW")
     assert "atlas activity" not in asu and asu["name"].startswith("cooling water service")
@@ -313,7 +350,7 @@ def test_a_consumer_outside_the_range_is_refused(tmp_path: Path) -> None:
 
 
 def test_an_explicit_link_outside_the_range_is_an_error(tmp_path: Path) -> None:
-    link = {"dataset": {"path": "processes/utility-steam-ng-boiler/lca/datasets/steam-mp-11bara-natural-gas-boiler.yaml", "product": "steam"}}
+    link = {"dataset": {"path": "processes/utility-steam-ng-boiler/lca/dataset.yaml", "product": "steam"}}
     consumer = _consumer({"carrier": {"kind": "steam", "pressure": 40.0}, "link": link})
     errors = _build(_library(tmp_path, consumer), tmp_path).errors
     assert any("feed:steam" in e and "outside its operating range" in e for e in errors), errors

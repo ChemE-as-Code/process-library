@@ -1,19 +1,19 @@
 # refinery-distillation-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The vacuum dataset's feed links to this process's
-# atmospheric dataset. Crude oil and the furnace fuel stay reported gaps: the library has no crude
-# production entry and no refinery fuel gas entry in the shared vocabulary.
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml
+# (written from the flowsheet, DESIGN.md D-011). The superseded Tier 1 datasets and their keys were
+# removed once hydrotreating-1, fcc-1 and hydrocracking-1 linked lca/dataset.yaml (D-014). Crude oil
+# stays a reported gap: the library has no crude production entry. Water, electricity, cooling water
+# and wastewater link through the shared lci/mappings.yaml by their chemical slugs in process.yaml.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:atmospheric-residue":
-    dataset: {path: processes/refinery-distillation-1/lca/datasets/crude-atmospheric-distillation.yaml, product: "product:atmospheric-residue"}
-    source: "the atmospheric unit of this process; both datasets use the same crude assay"
-  "feed:steam":
-    use: steam
-    atlas: false
-    source: "Stripping and ejector steam by mass, pressure not stated by the source: the shared background entry, not one Atlas producer's pressure level (as cumene-1)."
   "feed:crude-oil":
     atlas: false
     source: "No crude oil production process in the library and no shared background entry yet. Link one once chosen."
-  "feed:fuel":
+  "feed:steam":
+    use: steam
     atlas: false
-    source: "Refinery fuel gas from the site's own fuel gas system (the cuts of other units); no Atlas producer and no shared entry. Its combustion emissions are in the dataset, so a background heat activity (heat-natural-gas) would count them twice."
+    source: "Stripping, coil and ejector steam by mass (1000 kPa(a) in the flowsheet): the shared background entry, not one Atlas producer's pressure level (as cumene-1 and hydrotreating-1)."
+  "feed:heater-fuel":
+    use: natural-gas
+    atlas: false
+    source: "Heater fuel of F-101 and F-102, refinery fuel gas or natural gas taken as pipeline natural gas by mass (methane in the flowsheet, D-009); its combustion is in the dataset's own emissions (S37, S40), as hydrotreating-1."

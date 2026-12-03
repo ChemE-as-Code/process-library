@@ -6,46 +6,79 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
-Manifest and LCI dataset only, with no flowsheet and no simulation. Per tonne of C5+ reformate, from hydrotreated heavy naphtha in a low-pressure moving-bed reformer with continuous catalyst regeneration (CCR). Hydrogen, LPG and fuel gas are co-products.
+A concept-stage reformer with continuous catalyst regeneration (CCR): 200 t/h of hydrotreated
+heavy naphtha to 176 t/h of C5+ reformate (75.8 wt% aromatics, RON about 100 by its aromatics),
+with hydrogen-rich net gas, LPG and off-gas as co-products. The material balance is solved by
+cheme-as-code; a balance script gives the reactor temperatures and the duties core does not
+calculate; the LCI is written from the flowsheet. Issue #637; decisions in `DESIGN.md`.
 
 ## Route
 
-CCR is the route modelled. The REF BREF (section 2.6) says that only continuous units are built today, and that new units above about 2 400 m3/d are typically CCR. The reactors run continuously; the catalyst moves through them and is regenerated in a loop, so the coke burn-off is a continuous vent too. Semi-regenerative units (also continuous in operation, with off-line regeneration every 3 to 24 months) and cyclic units are not modelled.
+The naphtha is carried as twelve lumps, the C6 to C9+ paraffins, naphthenes and aromatics of an
+industrial CCR feed (Atarianshandiz et al. 2023, open access), each represented by one real
+compound. It joins the recycle gas, is vaporised against the reactor effluent and heated to 515 degC;
+four adiabatic radial-flow reactors stacked on one another hold 12, 18, 25 and 45 % of the Pt-Sn
+catalyst (Hameed 2017), each fed by its own fired heater. The catalyst moves down the stack and
+through a regenerator that burns its coke and restores its chloride with tetrachloroethylene; the
+regenerator vent is water-scrubbed. The cooled effluent is separated: part of the gas is recycled,
+the rest (net gas) compressed and recontacted with the separator liquid, which is stabilised to
+reformate, LPG and off-gas.
 
-## How it is built
+The reactions are lumped per carbon number: naphthenes to aromatics, paraffins to aromatics, and
+paraffins cracked to C1 to C5. Their conversions are assumed and scaled to two open figures: the
+aromatics of a patent's standard CCR run at RON 100 (US 8,668,824 B2) and the C3 + C4 a second
+patent's examples make at 8 bar (US 11,834,615 B2).
 
-`lca/datasets/catalytic-reforming-ccr.yaml` is a hand-written Tier 1 dataset: every amount is the `formula` of its `parameters`, and `generation.balance` records the closed element balance.
+## Key numbers (per t of naphtha)
 
-| Item | Source | Standing |
-|---|---|---|
-| Hydrogen, 350 Nm3 per t feed | REF BREF 2015, section 2.6, p. 57 | "around" one value for CCR units; counted as pure H2 |
-| Electricity, fuel fired, cooling water | REF BREF Table 3.42, p. 171, midpoints of the ranges for all reformer types | sources of 1997 to 2000 |
-| Coke burnt off, 0.05 to 0.5 kg/t | REF BREF section 3.6, p. 171 | burnt to CO2, the coke taken as carbon |
-| Waste water, 1 to 3 L/t | REF BREF section 3.6, p. 172 | only units with a vent scrubber |
-| Catalyst, 1.35 t per Mt/yr | REF BREF Table 3.42 | read as the yearly make-up |
-| Pt and Sn, 0.3 wt% each | Hameed 2017, Table 1 | one industrial CCR catalyst |
-| C1 + C2, 3.18 wt% of feed | US 8,668,824 B2, Table B, run 1 (standard CCR); the description gives [C1+C2] on a total product weight basis | a simulation from pilot plant data, at 1300 kPa |
-| Hydrogen contents of naphtha and reformate, 15.7 and 12.3 wt% | PRELIM v1.0, Table 8 | model assumptions of an open refinery LCI model |
-| LHVs for allocation | IPCC 2006 Vol. 2 ch. 1 Table 1.2; registry for H2 | reformate taken as motor gasoline |
+| | |
+|---|---|
+| C5+ reformate | 881 kg, 75.8 wt% aromatics (benzene 0.9, toluene 23.1, C8 23.9, C9+ 27.9 wt%) |
+| net gas | 78 kg at 90.7 mol% H2: 28.8 kg H2, 320 Nm3 |
+| LPG / off-gas | 35 kg / 5 kg |
+| coke burnt | 0.275 kg, about 1.0 kg of CO2 |
+| reactor outlets | 425, 444, 459, 483 degC (inlets 515 degC) |
+| fired heat absorbed | 1348 MJ (reactor heaters 1114, stabiliser 234) |
+| electricity | 52.6 kWh (compressors 49.8) |
+| cooling | 161 kWh (every cooler on cooling water) |
 
-**The balance.** A reformer's feed and products are mixtures, so the element balance uses pseudo-components (ASSUMED): naphtha C9H20 and reformate C9H15, which carry PRELIM's hydrogen contents of hydrotreated naphtha (15.7 wt%) and reformate (12.3 wt%) (PRELIM v1.0, Table 8), LPG C7H18 (one mole each of propane and butane) and fuel gas C3H10 (methane plus ethane). With the sourced hydrogen, fuel gas and coke, the feed follows from the hydrogen balance and the LPG closes the mass balance. This gives 1154 kg of naphtha per t of reformate, a C5+ yield of 86.6 wt%, and 70 kg of LPG per t of feed. The C5+ yield is just above UOP's 82 to 86 wt% for CCR Platforming at RON 100 to 106 and below the patent's 87.4 wt% for run 1 at RON 100; both are independent of the dataset (`benchmarks/refining.yaml`).
+## Benchmarks (`benchmarks/refining.yaml`)
+
+- Hydrogen 28.8 kg/t: inside UOP's 300 to 600 Nm3/t (27 to 54 kg/t), near its low end.
+- C5+ yield 0.881: above UOP's 0.82 to 0.86 and the patent's simulated 0.874 at 1300 kPa; between
+  the second patent's 0.8909 and 0.872 at 8 bar. The feed is rich in naphthenes and aromatics.
+- Electricity 52.6 kWh/t: just above the REF BREF's 25 to 50 kWh/t, because both compressors are
+  counted with electric drives.
+- Fuel: 1348 MJ/t of heat absorbed against the REF BREF's 1400 to 2900 MJ/t of fuel fired; with a
+  heater efficiency of 0.85 to 0.90 it would be about 1500 to 1590 MJ/t.
 
 ## What is weak
 
-- **The yields depend on the pseudo-formulas.** Half a point less hydrogen in the reformate (11.8 wt%) moves the feed up by about 9 %, to 1260 kg of naphtha per t. The balance has a hard limit: with this naphtha, a reformate above about 12.7 wt% H leaves no LPG (the closing term turns negative), so the feasible range is below it. PRELIM's 15.7 wt% for the naphtha is that of a nearly paraffinic feed (C9H20 is a pure paraffin); a naphtha with more naphthenes and aromatics holds less hydrogen and needs a leaner reformate (with C7H14, 14.4 wt% H, the limit is about 11.3 wt% H). The naphtha's real hydrogen content depends on its PONA analysis, which the dataset does not have.
-- **The fuel gas and hydrogen come from different sources.** Hydrogen is the BREF's 350 Nm3/t (about 3.1 wt%). The C1 + C2 is one patent case, simulated at 13 barg, which is higher than the 3.5 to 10 bar of a modern CCR. Lower pressure cracks less. The same patent run gives 1160 SCF of hydrogen per barrel, about 23 kg/t (260 Nm3/t) at an ASSUMED feed density of 0.75 t/m3, so less than the BREF's 350 Nm3/t and below UOP's 300 to 600 Nm3/t. The two sources are not one consistent yield set.
-- **The LPG has no source.** It is the rest of the mass balance.
-- **Fuel fired is counted as heat delivered**, with no furnace efficiency, so the heat is an upper view. In practice the heaters burn refinery fuel gas; the background is natural-gas heat (`lca/mappings.yaml`).
-- **The exported HP steam is not counted.** The BREF gives 50 to 90 kg/t from the convection section. Under cut-off it would be a co-product; here the other products carry its share.
-- Midpoints of ranges are our choice. The utility data are old, so `valid_until` (2015) has already lapsed.
-- Energy allocation follows the system model's step 2 (fuels and hydrogen), the curated rule `allocation.catalytic-reforming-1` in `lci/mappings.yaml`.
-- The electricity and fuel KPIs record `no_open_reference`: the only open ranges are the BREF table they come from.
-- **Heater fuel is counted differently across the refining entries.** Here and in `fcc-1` the fuel is in kWh on the shared natural-gas heat entry, whose combustion is in the background; `hydrotreating-1`, `hydrocracking-1` and `sulfur-recovery-1` burn methane in the dataset, and `refinery-distillation-1` keeps refinery gas a gap with its combustion in the dataset. No family rule (a refinery fuel gas entry) is decided yet, so direct CO2 per t is not comparable across them. The shared entry counts heat absorbed, and the dataset books the fuel fired, so the heat is an upper view.
+- **The conversions are assumed.** Only two figures (aromatics and C3 + C4) are fitted to open
+  sources; the shape over carbon number and the split over the four reactors are assumed. The
+  reactor outlets come out 5 to 11 K below the industrial ones of Hameed 2017, whose inlet
+  temperatures are not given.
+- **The lumps are single compounds.** Iso paraffins are counted as normal ones and cyclopentanes as
+  cyclohexanes (core cannot carry petroleum pseudo-components in a flowsheet, core#44).
+- **Energy outside the model.** The heaters' convection-section steam and their efficiency, the air
+  coolers' fans and any steam-turbine drives are not counted; the cooling water is far above the
+  REF BREF's range for that reason. Each is in the LCI's `system_boundary.excluded`.
+- **Chlorination is a placeholder.** The chloriding agent's dose is an assumed order of magnitude,
+  and the regenerator vent's dioxins, chlorine and CO are not estimated.
 
 ## Linking
 
-The main product has the registry slug `reformate`, and the co-products `hydrogen`, `liquefied-petroleum-gas` and `refinery-fuel-gas`. Naphtha (`naphtha`) stays a reported gap: `refinery-distillation-1` makes untreated full-range naphtha, not the hydrotreated heavy naphtha this feed names. The catalyst stays a gap too. `btx-1` links the reformate. The hydrogen co-product is one more Atlas producer of `hydrogen`, beside `hydrogen-1`, `chlor-alkali-1` and `hda-1`; consumers that pin `hydrogen-1` keep it. Its net gas is counted as pure H2 but carries light hydrocarbons, so `hydrotreating-1` and `hydrocracking-1` take the purified SMR hydrogen of `hydrogen-1` instead. Fired heat links to the shared natural-gas heat entry (`lca/mappings.yaml`).
+The main product has the registry slug `reformate` (key `product:reformate`); the co-products are
+`hydrogen/reformer-net-gas`, `liquefied-petroleum-gas` and `refinery-fuel-gas`, allocated by energy
+(LHVs from the flowsheet compositions). `btx-1` links the reformate (`lca/dataset.yaml`,
+`product:reformate`); the superseded Tier 1 dataset was removed once it did. The fired heat links
+the shared natural-gas heat entry.
+The naphtha (no producer of hydrotreated heavy naphtha), tetrachloroethylene and the catalyst are
+reported gaps. Hydrotreaters and hydrocrackers in the library take `hydrogen-1`'s purified hydrogen,
+not this net gas.
 
 ## Not counted yet (TODO)
 
-Exported HP steam, the organic chloride promoter, regeneration vent traces (HCl, Cl2, CO, SO2, PCDD/F), fugitive hydrocarbons, chloride guard and dryer adsorbents, the net-gas purity. The full list is in the dataset's `system_boundary.excluded`.
+Convection-section steam, air coolers, the catalyst transfer gas, chloride treaters and dryer
+adsorbents, platinum recovery, regeneration vent traces (Cl2, CO, SO2, PCDD/F), fugitive losses. The
+full list is in `lca/lca.yaml` (`system_boundary.excluded`, `cutoff`, `emission_exclusions`).

@@ -1,0 +1,19 @@
+# Components and templates of utility-chiller. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the IUPAC 2021 standard atomic weights applied
+# to the formula; normal_boiling_point in K at 101.325 kPa from the R-134a equation of state of
+# Tillner-Roth and Baehr (1994) evaluated with CoolProp 8.0.0 (DESIGN.md SRC-5). The chilled water
+# and the cooling water are not material streams of this flowsheet: they cross the boundary as
+# energy (the cold delivered and the heat rejected, DESIGN.md D-001).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: R134A, name: "1,1,1,2-Tetrafluoroethane (R-134a)", formula: C2H2F4, cas: 811-97-2, molar_mass: 102.030, normal_boiling_point: 247.08}
+templates:
+  - id: refrigerant
+    title: Refrigerant R-134a
+    components: [R134A]
+# property_method is a placeholder: core's benchmarked packages do not cover R-134a (`cheme
+# process methods`); the cycle's states are from scripts/balance.py (CoolProp), DESIGN.md L-2.
+property_method:
+  adapter: thermo
+  status: placeholder

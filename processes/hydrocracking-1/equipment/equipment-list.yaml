@@ -1,0 +1,45 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties and conditions of the balance (process/flowsheet.yaml, scripts/balance.py).
+# Design pressures, temperatures, materials and sizes are not set yet (basic engineering). All
+# values ASSUMED unless a source is named (DESIGN.md). Per t: per t of fresh feed (200 t/h).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: P-101, type: Pump, service: "Charge pump: VGO from the battery limit to the reactor loop",
+     notes: "200 t/h from 400 to 18000 kPa(a), 70 % efficiency, 2.39 MW electric with a 95 % motor (P1, D-008)."}
+  - {tag: P-102, type: Pump, service: "Recycle oil pump: hot unconverted oil from the fractionator bottoms to the reactor loop",
+     notes: "95.6 t/h at 613 K from 300 to 18000 kPa(a), 1.43 MW electric (P2, D-008)."}
+  - {tag: E-101, type: HeatExchanger, service: "Feed/effluent exchanger: combined feed (fresh VGO, recycle oil, treat gas) against the reactor effluent",
+     notes: "Cold side 445 K to 603 K, 47.6 MW (Q2); hot side 638 K to 520 K, after E-104. Two-phase on both sides (D-008)."}
+  - {tag: F-101, type: Furnace, service: "Reactor charge heater (fired, natural gas or refinery fuel gas)",
+     notes: "603 K to 643 K at start of run, 13.7 MW absorbed (Q1), 1095 kg/h of fuel as methane, flue gas 473 K, 2.5 mol-% O2 (D-009). Its margin lets the reactor inlet rise as the catalyst ages (D-012)."}
+  - {tag: R-101, type: Reactor, service: "Pretreat reactor: fixed beds of sulfided NiMo/alumina, hydrogen quench between the beds (HDS, HDN, aromatic saturation)",
+     notes: "Inlet 643 K and 17000 kPa(a), outlet 685 K (adiabatic, 42 K over the reactor with 12 % of the treat gas as quench, D-008); bed volumes not sized (REF BREF Table 2.9: LHSV 0.5 to 2.0 1/h overall)."}
+  - {tag: R-102, type: Reactor, service: "Cracking reactor: fixed beds of zeolite and silica-alumina catalyst, hydrogen quench between the beds",
+     notes: "Inlet 652 K after the quench of 30 % of the treat gas, outlet 697 K at 16500 kPa(a) (adiabatic, D-008); 63 % conversion per pass of the heavy lumps; beds not sized. The per-bed temperature rise limit is a datasheet item (D-014)."}
+  - {tag: E-104, type: HeatExchanger, service: "Fractionator feed/effluent exchanger: stripper bottoms against the reactor effluent (first in the effluent train)",
+     notes: "Cold side 485 K to 583 K, 24.3 MW (Q10); hot side 697 K to 638 K (D-008)."}
+  - {tag: E-103, type: HeatExchanger, service: "Stripper feed/effluent exchanger: LP separator liquid against the reactor effluent",
+     notes: "Cold side 332 K to 483 K, 30.2 MW (Q3); hot side 520 K to 434 K (D-008)."}
+  - {tag: E-102, type: AirCooledHeatExchanger, service: "Reactor effluent air cooler, wash water injected upstream",
+     notes: "To 323 K, 33.8 MW to air (Q4), fans 338 kW (P5, 1 % of the duty ASSUMED). Ammonium bisulfide deposition and corrosion service (D-014)."}
+  - {tag: V-101, type: Vessel, service: "Cold high-pressure separator, three-phase (recycle gas, hydrocarbon liquid, sour water)",
+     notes: "323 K, 16000 kPa(a) (UOP's base case HP separator pressure, SRC-4); splits from a Peng-Robinson flash (D-007)."}
+  - {tag: V-102, type: Vessel, service: "Low-pressure flash drum (LP separator)",
+     notes: "2800 kPa(a), 332 K after the isenthalpic letdown of the HP liquid (D-007, D-008)."}
+  - {tag: C-101, type: Column, service: "Recycle gas amine absorber",
+     notes: "Takes 99.5 % of the H2S of the HP gas into lean amine (ASSUMED, D-007); the amine circuit and its regenerator are outside the boundary (cut-off amine-regeneration)."}
+  - {tag: K-101, type: Compressor, service: "Recycle gas compressor",
+     notes: "36.5 t/h of 96.0 mol-% H2 from 15900 to 17500 kPa(a), 75 % isentropic, 1.29 MW electric (P3, D-008)."}
+  - {tag: K-102, type: Compressor, service: "Make-up hydrogen compressor, three stages with intercoolers",
+     notes: "5.8 t/h of hydrogen-1's 99.9 mol-% H2 from 2850 to 17500 kPa(a), 75 % isentropic per stage, 5.90 MW electric (P4); intercoolers to 313 K on air, 3.7 MW (Q5) (D-008)."}
+  - {tag: C-102, type: Column, service: "Steam stripper with overhead condenser and reflux drum: off-gas, sour LPG and sour water overhead",
+     notes: "1050 kPa(a), feed 483 K, 2 t/h of MP steam (10 kg/t), adiabatic: bottoms 485 K; overhead condenser 2.4 MW on cooling water (Q7) (D-007, D-008)."}
+  - {tag: F-102, type: Furnace, service: "Fractionator feed heater (fired, natural gas or refinery fuel gas)",
+     notes: "583 K to 643 K, 29.1 MW absorbed (Q6), 2330 kg/h of fuel as methane, flue gas 473 K, 2.5 mol-% O2 (D-009)."}
+  - {tag: C-103, type: Column, service: "Main fractionator with steam stripping, side strippers, condenser, pumparounds and rundown coolers",
+     notes: "300 kPa(a) flash zone, 4 t/h of MP steam (20 kg/t); light naphtha, heavy naphtha, kerosene and diesel to 313 K, bottoms 613 K; 66.1 MW to air (Q8, fans 661 kW, P6) and 2.2 MW trim cooling on water (Q9). Stands for the REF BREF's two fractionators (L-6) (D-007, D-008)."}
+  - {tag: C-104, type: Column, service: "LP amine absorber for the LP separator gas and the stripper off-gas",
+     notes: "Takes 99.95 % of the H2S (ASSUMED, D-007); sweet off-gas to the fuel gas header."}
+  - {tag: C-105, type: Column, service: "LPG amine wash",
+     notes: "Takes 99.9 % of the H2S of the LPG (ASSUMED, D-007)."}

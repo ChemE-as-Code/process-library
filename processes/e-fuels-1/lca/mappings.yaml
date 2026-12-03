@@ -1,21 +1,35 @@
-# e-fuels-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Hydrogen and CO2 stay reported gaps on purpose:
-# their keys (feed:H2, feed:CO2) are not registry slugs, so the build does not resolve them to the
-# shared `hydrogen` market (merchant, mostly fossil H2) or to liquid CO2, both the wrong supply for
-# an e-fuel. Link each explicitly once its producer is chosen.
+# e-fuels-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, links an
+# Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-003, D-011): the CO2 to carbon-capture-1's dense-phase product (its
+# high-purity vent dataset; its MEA dataset of the same grade is the alternative), the
+# demineralised water to demineralised-water-1, the electricity to the library default, the
+# reaction water to the shared wastewater entry by mass. Both hydrogen feeds stay reported gaps on
+# purpose: no library process makes electrolytic hydrogen, and the shared `hydrogen` entry and
+# hydrogen-1 (steam methane reforming) are the wrong supply for an e-fuel; a correct gap is better
+# than a doubtful link (CONTRIBUTING, "Gaps"), as in e-methane-1.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:H2":
     atlas: false
     source: >-
-      Electrolytic hydrogen at 2.5 MPa, supplier not decided. hydrogen-1 is the SMR variant, and the
-      shared background is merchant hydrogen at low pressure, so neither is linked. An electrolysis
-      entry of the library would be the candidate.
-  "feed:CO2":
+      Electrolytic hydrogen, dry, at 3.0 MPa(a), supplier not decided (D-003, D-011). hydrogen-1 is
+      the SMR variant, and the shared background is merchant hydrogen, so neither is linked. A
+      library water-electrolysis entry would be the candidate (as for e-methane-1's feed:H2).
+  "feed:H2HC":
     atlas: false
     source: >-
-      Captured gaseous CO2 at 0.1 MPa, taken as from a fossil point source (ASSUMED, co2_source in the
-      dataset), supplier not decided. The shared carbon-dioxide-liquid entry is liquefied merchant
-      CO2, another grade. carbon-capture-1 is not the supplier either: it delivers dense-phase
-      pipeline CO2 at 15.3 MPa (grade carbon-dioxide/dense-153bara-99.95), not gas at 0.1 MPa. A
-      capture entry that delivers low-pressure gas would be the candidate.
+      Electrolytic hydrogen to the hydrocracker, the same supply as feed:H2 (D-003, D-006): a gap
+      for the same reason.
+  "feed:CO2": {dataset: {path: processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml, product: "product:CO2"}, source: "the Atlas producer carbon-capture-1, dense-phase CO2 99.95 mol% at 15.3 MPa (grade carbon-dioxide/dense-153bara-99.95), let down to 2.9 MPa(a) in E-100 with FT steam (D-003); kg for kg, its 500 ppm water counted with the CO2. Its MEA post-combustion dataset (same grade, lca/dataset.yaml of that folder) is the alternative: the CO2 supplier is the consumer's choice"}
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, for the reformer's process steam (D-004)"}
+  "feed:POWER": {use: electricity, source: "the library default (medium voltage, the site country's grid): the recycle and hydrogen compressors, the pumps and the air fan (W1 to W5, D-009)"}
+  "product:WW": {use: wastewater, source: "reaction water (reformer knock-out and FT water) to treatment by mass, as the shared unit proxy converts it (1 m3 = 1000 kg), D-004, D-005; its oxygenates not counted (emission exclusion ft-water-oxygenates)"}
+  "product:DIES":
+    properties_reason: >-
+      The e-diesel is the C17-C20 cut of a paraffinic FT product, carried as n-octadecane (D-005,
+      D-007): its LHV from the formation enthalpies, 44 255 kJ/kg, is that of a paraffin, above
+      the registry's IPCC default for petroleum gas/diesel oil (43 000 kJ/kg, with aromatics).
+      The study allocates by this value (D-011).

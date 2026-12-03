@@ -1,42 +1,45 @@
-# Process Atlas manifest of a library utility (process-library#45). Schema:
-# schemas/process.schema.json. A manifest-only process: its LCI dataset is lca/datasets/*.yaml,
-# written from parameters with sources or ASSUMED (see README.md). Tier 1 form, so
-# maturity stays at concept (core's cheme.lci-tier-maturity).
+# Process Atlas manifest of a library utility (process-library#45, #122). Schema:
+# schemas/process.schema.json. An engineering project at the concept stage (Tier 2): flowsheet
+# with a balance solved by core and scripts/balance.py, and its LCI dataset lca/dataset.yaml
+# written by `cheme assess lca --write` (DESIGN.md). It replaced the hand-written Tier 1 dataset
+# of the same id, product and basis (lca/datasets/steam-mp-11bara-natural-gas-boiler.yaml,
+# removed; its sources are in DESIGN.md).
 schema: cheme-as-code/process/v1
 id: utility-steam-ng-boiler
 title: "Steam generation, natural-gas boiler, saturated 11 bar(a)"
 summary: >-
-  Utility dataset: saturated steam at 11 bar(a) from a natural-gas fired boiler, per tonne of steam, from the boiler's energy balance and the combustion stoichiometry of methane, with combustion emissions from EPA AP-42 Section 1.4 for a small uncontrolled boiler; boiler class and design parameters ASSUMED.
+  Library utility: saturated steam at 11 bar(a) from a natural-gas packaged shell boiler with deaerator, feed pump and blowdown on demineralised make-up, per tonne of steam. Burner balanced by core, water side by an IAPWS-95 script; 87 % LHV efficiency (EU reference value), AP-42 combustion emissions.
 families: [steam-and-heat]
-keywords: [utility, steam, MP steam, boiler, natural gas, combustion]
+keywords: [utility, steam, MP steam, boiler, natural gas, combustion, deaerator, blowdown]
 facets: {feedstock_basis: [fossil, water], unit_operations: [combustion, heat-exchange], region: generic}
 maturity: concept
 validation: {status: unreviewed}
 chemistry:
   inputs:
-    - {chemical: water, role: feedstock, inventory_key: "feed:feedwater", note: "demineralised make-up; no condensate return"}
-    - {chemical: methane, role: feedstock, inventory_key: "feed:natural-gas", note: "natural gas, taken as pure methane (ASSUMED)"}
-    - {chemical: air, role: feedstock, note: "combustion air, free; its O2 is feed:O2, the N2 fixed as NOx and N2O is feed:N2"}
-  # emission:NOx, CO, N2O and PM are not listed: the registry has no slug for them. emission:CH4 stays
-  # with them until they can be listed together. See the dataset's exchanges.
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "demineralised make-up at 15 degC, no condensate return; 1.069 t per t of steam"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "natural gas, taken as pure methane (ASSUMED, D-006), 62.44 kg per t of steam; linked by lca/mappings.yaml (atlas: false)"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: combustion air, free; 1.24 t per t of steam at 15 % excess air"}
+  # emission:NOx, CO, N2O and PM2.5 are not listed: the registry has no slug for them. emission:CH4
+  # stays with them until they can be listed together. See lca/lca.yaml.
   outputs:
     - {chemical: steam/mp-11bara, role: main-product, inventory_key: "product:steam"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:blowdown"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour and the deaerator vent's steam"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BD", note: "continuous blowdown, 49.6 kg per t of steam"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-basis: {capacity: "per unit of the utility delivered (the dataset's basis); no plant size, but its emission factors are of a boiler below 100 MMBtu/h heat input, about 30.7 t/h of steam"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "feed pump and forced-draught fan, 1.76 kWh per t of steam"}
+basis: {capacity: "20 t/h of saturated steam at 1100 kPa(a) exported (8000 h/a), 17.4 MW fuel (LHV); the LCI is per unit of steam and serves any boiler of the AP-42 small class (below 100 MMBtu/h heat input, about 30 t/h of steam at this efficiency)"}
 publication: {status: public, license: CC-BY-4.0}
 references:
-  - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
-  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
-  - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
+  - {title: "Commission Delegated Regulation (EU) 2015/2402 of 12 October 2015 reviewing harmonised efficiency reference values for separate production of electricity and heat, Annex II", url: "https://www.legislation.gov.uk/eur/2015/2402/annex/II"}
+  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #4, Improve Your Boiler's Combustion Efficiency, DOE/GO-102012-3405", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam4_boiler_efficiency.pdf"}
+  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #18, Deaerators in Industrial Steam Systems, DOE/GO-102012-3399", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam18_steam_systems.pdf"}
+  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #9, Minimize Boiler Blowdown, DOE/GO-102012-3406", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam9_blowdown.pdf"}
+  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #23, Install an Automatic Blowdown-Control System, DOE/GO-102012-3402", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam23_control_system.pdf"}
   - {title: "U.S. EPA (2026) AP-42, Compilation of Air Emissions Factors, Section 1.4 Natural Gas Combustion, April 2026, Tables 1.4-1 and 1.4-2", url: "https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_2026.pdf"}
   - {title: "U.S. EPA (2026) AP-42, Section 1.4 Natural Gas Combustion, October 2026 (later edition; the factors used here are unchanged)", url: "https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf"}
   - {title: "U.S. EPA (1998) AP-42, Fifth Edition, Section 1.4 Natural Gas Combustion, July 1998 (the factors used here are the same)", url: "https://gaftp.epa.gov/ap42/ch01/s04/final/c01s04_jul1998.pdf"}
-  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #3, Use Feedwater Economizers for Waste Heat Recovery, DOE/GO-102012-3412", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam3_recovery.pdf"}
-  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #9, Minimize Boiler Blowdown, DOE/GO-102012-3406", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam9_blowdown.pdf"}
-  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #23, Install an Automatic Blowdown-Control System, DOE/GO-102012-3402", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam23_control_system.pdf"}
-  - {title: "U.S. DOE Advanced Manufacturing Office (2012) Steam Tip Sheet #26A, Consider Installing a Condensing Economizer, DOE/GO-102012-3393", url: "https://www.energy.gov/sites/prod/files/2014/05/f16/steam26a_condensing.pdf"}
+  - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
+  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
+  - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-steam-ng-boiler, access: public}

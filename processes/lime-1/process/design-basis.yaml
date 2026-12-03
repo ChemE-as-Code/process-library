@@ -1,0 +1,51 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# High-calcium quicklime in a natural-gas-fired parallel flow regenerative kiln, issue
+# ChemE-as-Code/process-library#618. Values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data; every decision is in DESIGN.md. The capacity is a
+# normalisation basis for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: screened high-calcium quicklime (lump and pebble lime) from one PFRK, to the product bunkers
+  product_t_per_d: 500                  # ASSUMED (D-002), inside the BREF's 100-600 t/d for PFRKs
+  product_kg_per_h: 20833               # 500 t/d
+  operating_hours_per_year: 8000        # ASSUMED (D-002): a PFRK runs in campaigns of years
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Limestone, crushed and screened (kiln feed)
+    terminal: STONE
+    source_of_values: "CLM BREF 2013 Table 6.29 (p. 442): the stone of a Hungarian lime plant as oxides, turned into minerals on a dry basis (D-004); 2 wt% moisture ASSUMED"
+    composition_wt_percent_dry: {CaCO3: 97.306, MgCO3: 1.904, SiO2_and_minor_inerts: 0.43, Al2O3: 0.27, Fe2O3: 0.09}
+    moisture_wt_percent: 2.0            # ASSUMED (D-004)
+    size_mm: "30 to about 100, size ratio at most 2:1 (ASSUMED inside the PFRK's 10-200 mm and 'minimum 30 mm, ratio no greater than 2:1', CLM BREF p. 205-206)"
+    conditions: {pressure_kPa_a: 101.325, temperature_K: 298.15}
+  - name: Natural gas (fuel)
+    terminal: FUEL
+    source_of_values: "the site's pipeline natural gas, taken as methane (ASSUMED, D-007)"
+    composition_mol_percent: {CH4: 100}
+    conditions: {pressure_kPa_a: 400, temperature_K: 298.15}   # ASSUMED, at the kiln's gas station
+  - name: Air (combustion, lance and cooling air)
+    terminal: AIR
+    source_of_values: "dry air of the U.S. Standard Atmosphere 1976 without its CO2 (D-007)"
+products:
+  - name: Quicklime
+    terminal: quicklime
+    purity: "93.6 wt% CaO, 1.5 wt% CO2 (as 3.4 wt% CaCO3), 1.6 wt% MgO, 1.4 wt% SiO2, Al2O3 and Fe2O3 (calculated from the stone and the ASSUMED 98 % calcination, D-006); high reactivity (PFRK), lump and pebble lime above 5 mm"
+  - name: By-product lime
+    terminal: byproduct-lime
+    use: "screen fines below 5 mm and the fabric filter's dust, 3 % of the production, sold for other uses (CLM BREF 2.3.4), D-009"
+  - name: Kiln exhaust gas
+    terminal: STACK
+    use: "to atmosphere after the fabric filter, about 373 K (D-008)"
+utilities:
+  - {name: Natural gas, use: "kiln lances, 3.61 GJ (LHV) per t of quicklime from the kiln energy balance (D-007)"}
+  - {name: Electric power, use: "kiln blowers, exhaust fan and drives (30 kWh per t of kiln lime), crusher and screen (3 kWh per t, ASSUMED), D-010"}
+site:
+  location: ASSUMED generic EU site next to its limestone quarry, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15            # ASSUMED: the lower end of the furnace model's NASA data
+assumptions:
+  - "Limestone of the CLM BREF's Hungarian example (Table 6.29) with CaCO3 by difference and 2 wt% moisture (ASSUMED), D-004."
+  - "98 % of the CaCO3 calcined (1.5 wt% residual CO2, the FGD grade the BREF names), all MgCO3 decomposed (ASSUMED), D-006."
+  - "Air ratio 1.2 on the fuel (combustion, lance and cooling air together), exhaust at 373 K, lime drawn at 353 K, shell loss 5 % of the fuel heat (all ASSUMED), D-007."
+  - "1 % of the kiln's solids leaves as dust, 99.8 % of it is collected, 2 % of the kiln's lime is screened off as fines (ASSUMED splits), D-008, D-009."
+  - "The kiln's energy balance is core's furnace model on NASA condensed-phase data; the stone's MgCO3 is entered as MgO with its decomposition heat added to the losses (workaround, L-1), D-007."

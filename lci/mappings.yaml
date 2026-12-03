@@ -26,6 +26,12 @@
 #   3. the chemical slug of the exchange (process.yaml `inventory_key`, or the key's id when it
 #      is a registry slug) in `technosphere:`;
 #   4. the exchange's `link.factor` id (a lca/factors.yaml id) in `technosphere:`.
+# Direction (ADR 0042, #596): a technosphere exchange is a consumption, so an OUTPUT (a waste, a
+# vent, exported steam) links only to an entry marked `treatment: true` (wastewater treatment,
+# heat rejected to cooling water, landfill) or to a cut-off exclusion, never to a supply. An
+# override `use:` or `link.factor` naming a supply for an output is an error; an output whose
+# inventory key's chemical maps to a supply is a reported gap (the key names the substance, not
+# where it goes).
 # Emissions and resources (emission:<component>, resource:<component>) are linked to the
 # biosphere by, in this order: the biosphere3 UUID of the exchange's `flow:` identity (core's
 # elementary-flow crosswalk; an entry of `biosphere:` keyed by that UUID may correct the name and
@@ -64,6 +70,7 @@ technosphere:
       registry grade electricity/high-voltage. The country is the site's.
   cooling-water:
     proxy: cooling-water
+    treatment: true
     source: >-
       Datasets count cooling water as heat rejected (kWh). ecoinvent has no activity per kWh of
       heat rejected, so a screening proxy (below) expresses it as the electricity of pumps and fans.
@@ -90,8 +97,11 @@ technosphere:
   water:
     activity: {name: "market for water, deionised", reference_product: "water, deionised", unit: kilogram, location: RoW}
     source: >-
-      Demineralised water (boiler feedwater of utility-steam-ng-boiler). The library has no
-      demineralised water dataset yet (#45), so this background link is the only one.
+      Demineralised water (boiler feedwater of utility-steam-ng-boiler, process water). This is
+      the background alternative: with install(prefer_atlas=True) (the default) a consumer's
+      water links the Atlas market of water/demineralised (markets/water.yaml), supplied by
+      processes/demineralised-water-1 (RO and mixed-bed ion exchange), unless an `exchanges:`
+      override says `atlas: false`.
   natural-gas:
     proxy: natural-gas-kg
     source: >-
@@ -102,11 +112,13 @@ technosphere:
     source: Natural gas from the site's high-pressure grid; used by the natural-gas-kg proxy only.
   wastewater:
     proxy: wastewater-kg
+    treatment: true
     source: >-
       Wastewater to treatment counted by mass (kg, 1 m3 = 1000 kg); the background counts it per
       m3. With prefer_atlas a consumer links processes/utility-wwtp instead.
   wastewater-treatment:
     activity: {name: "treatment of wastewater, average, wastewater treatment", reference_product: "wastewater, average", unit: cubic meter, location: RoW}
+    treatment: true
     source: >-
       Average municipal-type wastewater treatment (a treatment activity, production -1); used by
       the wastewater-kg proxy only.
@@ -209,6 +221,20 @@ technosphere:
     source: >-
       Sulfuric acid, contact process (chlor-alkali-1 feed:H2SO4, 98 wt-%, counted 1:1). ASSUMED
       that the background counts the acid as sold; TODO check its basis (100 % H2SO4 or not).
+  sulfur-trioxide:
+    activity: {name: "market for sulfur trioxide", reference_product: "sulfur trioxide", unit: kilogram, location: RER}
+    source: >-
+      Sulfur trioxide, liquid, from a contact plant (the SO3 part of the chlorosulfonic-acid
+      estimate proxy, ADR 0039). The library's sulfuric-acid-1 makes no SO3 or oleum product: its
+      SO3 is absorbed inside the plant to 98.5 wt-% acid, so its product is not a fit (SO3 would
+      have to be recovered from the acid). ASSUMED that the background counts SO3 as 100 %.
+    notes: "not checked: no ecoinvent licence"
+  chlorosulfonic-acid:
+    proxy: chlorosulfonic-acid
+    source: >-
+      Chlorosulfonic acid (registry chlorosulfonic-acid): no library process makes it and no
+      background activity is curated for it, so the estimate proxy below stands for it (ADR 0039);
+      a library producer of it, once one exists, takes precedence automatically.
   sulfur:
     activity: {name: "market for sulfur", reference_product: "sulfur", unit: kilogram, location: GLO}
     source: >-
@@ -271,6 +297,12 @@ technosphere:
   lube-oil:
     activity: {name: "market for lubricating oil", reference_product: "lubricating oil", unit: kilogram, location: RER}
     source: Machine lubricating oil top-up.
+  1-1-1-2-tetrafluoroethane:
+    activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
+    source: >-
+      Refrigerant R-134a (registry slug 1-1-1-2-tetrafluoroethane) bought as make-up for the
+      losses of a refrigeration circuit (processes/utility-chiller). Not checked against a
+      licensed background yet (scripts/check_mappings.py).
   lorry:
     activity: {name: "market for transport, freight, lorry, unspecified", reference_product: "transport, freight, lorry, unspecified", unit: ton kilometer, location: RER}
     source: Road transport of construction materials, spares and consumables.
@@ -287,6 +319,7 @@ technosphere:
       counted by mass of the alloy. Precious metal catalysts are never cut (docs/system-model.md).
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
+    treatment: true
     source: >-
       Landfill of a mineral, non-hazardous solid waste (a treatment activity, production -1):
       chlor-alkali-1's brine filtration sludge (CaCO3, Mg(OH)2, insolubles, entrained brine).
@@ -471,6 +504,37 @@ proxies:
       (deionised). tests/test_lci_case_datasets.py checks both amounts against the dataset's
       composition.
 
+  # --- estimate proxies (ADR 0039) ------------------------------------------------------------
+  # A proxy with a `basis` stands for a substance (`chemical`) no library process makes, by other
+  # products; an input may name a library product (`dataset: {path, product}`) with its amount per
+  # kg of the proxy, and `content` when it counts only one component of a mixture (on a library
+  # product only: a background `use:` entry states no composition, so the schema refuses it
+  # there). The build checks the mass on the basis (1 kg per kg) and each content against the
+  # product's stated composition (a component it does not state, another fraction or a product
+  # with no composition is refused), and refuses a missing product and a circular link. A library
+  # producer of `chemical` in the build always takes precedence: the exchange links it instead,
+  # also when the build refuses the proxy or cannot use it. Otherwise every exchange linked to the
+  # proxy is marked an estimate (`atlas estimate`, its technological pedigree raised to 4, the
+  # dataset's DQR recomputed). A public build that does not hold a product the proxy names makes
+  # the exchange a gap, unless a library producer of `chemical` is linked instead.
+  chlorosulfonic-acid:
+    name: "chlorosulfonic acid, from sulfur trioxide and hydrogen chloride (Atlas estimate proxy)"
+    reference_product: "chlorosulfonic acid, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: chlorosulfonic-acid
+    basis: stoichiometric
+    reaction: "SO3 + HCl -> HSO3Cl"
+    inputs:
+      - {use: sulfur-trioxide, amount: 0.687096, source: "80.057 / 116.515 kg SO3 per kg HSO3Cl, the molar masses of the registry (IUPAC 2021; SO3 from S 32.06 and O 15.999); the industrial route, HCl into SO3 (p-toluenesulfonyl-chloride-1 SRC-6, D-012)"}
+      - {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, amount: 0.948194, content: {component: HCl, fraction: 0.33}, source: "36.458 / 116.515 = 0.312904 kg HCl per kg HSO3Cl (registry molar masses), as hydrochloric acid 33 wt-% of hydrogen-chloride-1 counted by its HCl: 0.312904 / 0.33 kg of the acid. ASSUMED that the HCl of the acid stands for the dry gas the route takes: the absorption is counted, the gas drying or desorption is not"}
+    source: >-
+      Stoichiometric estimate of chlorosulfonic acid from SO3 and anhydrous HCl, the industrial
+      route (HCl into SO3 dissolved in oleum). Not counted: the oleum handling and the SO3
+      distillation, the reaction's heat removal and the acid's purification, losses and transport;
+      so the proxy is low by an unknown amount. SO3 from the background (sulfuric-acid-1 makes no
+      SO3 product); HCl from the library's hydrogen-chloride-1.
+
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
 # recycling, and the producer gets no credit. An exchange that resolves to one of these ids is
@@ -493,6 +557,14 @@ cutoff_exclusions:
       Spent sulfuric acid (chlor-alkali-1, about 75 wt-% from chlorine drying) sent off site for
       re-use or reconcentration. Cut-off at the point of recycling: it leaves burden-free, the
       user or reconcentrator carries the treatment, and no avoided-acid credit is given.
+  acid-gas-to-sulfur-recovery:
+    decision: >-
+      H2S in refinery or gas-plant acid gas sent to a Claus sulfur recovery unit (hydrotreating-1
+      product:H2S, hydrocracking-1 product:H2S). Cut-off at the point of material
+      recovery (docs/system-model.md section 3): the acid gas leaves the treater burden-free, the
+      sulfur recovery unit carries the recovery (sulfur-recovery-1 takes it as a free input and
+      gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
+      avoided-sulfur credit is given.
 
 # The substitution variant (--system-model substitution): a separate database,
 # cheme-as-code-atlas-<version>-substitution, never mixed into the default build. It adds the
@@ -513,6 +585,9 @@ substitution:
     spent-sulfuric-acid:
       proxy: spent-sulfuric-acid-credit
       source: Spent acid re-used off site, credited as avoided sulfuric acid. Substitution variant only.
+    acid-gas-to-sulfur-recovery:
+      proxy: acid-gas-sulfur-credit
+      source: Acid gas H2S sent to Claus recovery, credited as avoided sulfur. Substitution variant only.
   proxies:
     steel-scrap-credit:
       name: "steel scrap to recycling, avoided primary steel credit (Atlas screening proxy)"
@@ -538,6 +613,14 @@ substitution:
       inputs:
         - {use: sulfuric-acid, amount: -0.753537, source: "the H2SO4 mass fraction of the spent acid (chlor-alkali-1 dataset composition of product:SPENT); ASSUMED 1:1 displacement of fresh acid, reconcentration not counted (an upper bound of the credit)"}
       source: Avoided burden of the re-used acid; substitution variant only.
+    acid-gas-sulfur-credit:
+      name: "H2S in acid gas to sulfur recovery, avoided sulfur credit (Atlas screening proxy)"
+      reference_product: "hydrogen sulfide, in acid gas, for sulfur recovery"
+      unit: kilogram
+      location: GLO
+      inputs:
+        - {use: sulfur, amount: -0.926725, source: "32.06 / 34.076 kg S per kg H2S (IUPAC 2021 abridged) x 0.985, sulfur-recovery-1's recovery (REF BREF median for catalytic direct oxidation); ASSUMED 1:1 displacement of market sulfur, the recovery's own burden not counted (an upper bound of the credit)"}
+      source: Avoided burden of the recovered sulfur; substitution variant only.
 
 # Multi-functionality in the database (docs/system-model.md, "Multi-functionality"), by
 # "<process-id>" or "<process-id>/<dataset-id>". The study keeps its own choice for its own
@@ -564,36 +647,76 @@ allocation:
     reason: >-
       The cuts of the crude and vacuum units are co-produced fuels and refinery feedstocks, so
       energy content (LHV) is the physical relationship (hierarchy step 2). The LHVs are IPCC 2006
-      category defaults per cut, given in each dataset (not measured values of these cuts).
+      category defaults per cut (not measured values of these cuts), given in the Tier 2 study
+      (processes/refinery-distillation-1/lca/lca.yaml, DESIGN.md D-011).
   catalytic-reforming-1:
     method: energy
     rule: physical-energy
     reason: >-
-      Reformate, hydrogen, LPG and fuel gas are fuels and hydrogen, so energy content (LHV) is the
-      physical relationship (hierarchy step 2). LHVs as the dataset gives them: IPCC 2006 defaults,
-      the registry's for hydrogen.
+      Reformate, hydrogen-rich net gas, LPG and off-gas are fuels and hydrogen, so energy content (LHV)
+      is the physical relationship (hierarchy step 2). LHVs as each dataset gives them: the Tier 2
+      dataset's from the formation enthalpies of its flowsheet compositions (lca/lca.yaml), the
+      superseded Tier 1 dataset's IPCC 2006 defaults with the registry's for hydrogen.
   fcc-1:
     method: energy
     rule: physical-energy
     reason: >-
-      Gasoline, LPG, dry gas, light and heavy cycle oil are fuels and fuel blendstocks, so energy
-      content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006 defaults of
-      the matching fuel categories (ASSUMED match), given in the dataset.
+      Gasoline, LPG, dry gas, light and heavy cycle oil are fuels and fuel blendstocks, and the
+      steam the waste heat boiler and the slurry steam generator raise is an exported utility,
+      allocated by energy or exergy and never credited (docs/system-model.md section 2, ADR 0042),
+      so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are IPCC 2006
+      defaults of the matching fuel categories (ASSUMED match), the steam by the heat it carries;
+      given in the study (processes/fcc-1/lca/lca.yaml, DESIGN.md D-010). About 49 % to the
+      gasoline and 1.6 % to the steam.
   hydrocracking-1:
     method: energy
     rule: physical-energy
     reason: >-
-      The hydrocracked products, the C1-C2 gas and the unconverted-oil bleed are fuels and fuel
-      blendstocks, so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are
-      IPCC 2006 defaults per cut, the unsplit product's ASSUMED (jet kerosene), given in the dataset.
+      The diesel, kerosene, heavy and light naphtha, LPG, the hydrogen-rich off-gas to the fuel gas
+      header and the unconverted-oil bleed are co-produced fuels and fuel feedstocks, so energy
+      content (LHV) is the physical relationship (hierarchy step 2). LHVs as the study gives them
+      (lca/lca.yaml): IPCC 2006 defaults per cut, the off-gas's from its composition, the bleed's
+      ASSUMED (gas/diesel oil). The off-gas is an exported fuel, a co-product (ADR 0042); the H2S
+      goes to a cut-off exclusion, not a co-product (hydrocracking-1 DESIGN.md D-010).
+  hydrotreating-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The ULSD, the wild naphtha and the hydrogen-rich off-gas to the fuel gas header are co-produced
+      fuels and fuel feedstocks, so energy content (LHV) is the physical relationship (hierarchy step
+      2). LHVs as the study gives them (lca/lca.yaml): IPCC 2006 defaults for gas/diesel oil and
+      naphtha, the off-gas's from its composition. The H2S goes to a cut-off exclusion, not a
+      co-product (hydrotreating-1 DESIGN.md D-010).
   plastic-pyrolysis-1:
     method: energy
     rule: physical-energy
     reason: >-
       The raw pyrolysis oil and the exported pyrolysis gas are co-produced fuels (the oil also a
       steam-cracker feed after upgrading), so energy content (LHV) is the physical relationship
-      (hierarchy step 2). LHVs are IPCC 2006 category defaults, naphtha for the oil and ethane for
-      the gas (ASSUMED match), given in the dataset; the char is a residue, not a co-product.
+      (hierarchy step 2). LHVs from the flowsheet's compositions (oil 42.0 MJ/kg by the
+      Channiwala-Parikh correlation, gas 46.4 MJ/kg from formation enthalpies), given in the study
+      (processes/plastic-pyrolysis-1/lca/lca.yaml, DESIGN.md D-002): about 77 % to the oil. The
+      char and the scrubber bleed are residues, not co-products.
+  propylene-pdh-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Propane dehydrogenation co-produces hydrogen (PSA product) with the propylene, and the fired
+      heaters export the heat of the fuel gas the reactors do not need as HP steam. The hierarchy
+      names energy content (LHV) for co-produced hydrogen (step 2), and exported steam is allocated
+      by energy or exergy, never credited (docs/system-model.md section 2). LHVs from the formation
+      enthalpies of the flowsheet's materials, the steam by the heat it carries; given in the study
+      (processes/propylene-pdh-1/lca/lca.yaml, DESIGN.md D-011). About 89 % to propylene, 9 % to
+      hydrogen and 2 % to the steam.
+  e-fuels-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Fischer-Tropsch e-kerosene, e-diesel and naphtha are co-produced fuel cuts of one synthesis
+      and upgrading train, so energy content (LHV) is the physical relationship (hierarchy step 2).
+      LHVs from the formation enthalpies of the flowsheet's lumps (n-undecane, n-octadecane,
+      n-hexane), given in the study (processes/e-fuels-1/lca/lca.yaml, DESIGN.md D-011). About
+      61 % to kerosene, 18 % to diesel and 21 % to naphtha; no steam or power is exported.
   waste-incineration-1:
     method: exergy
     rule: deviation
@@ -701,6 +824,24 @@ biosphere:
   HCl:
     flow: {name: Hydrochloric acid, categories: [air], uuid: c9a8073a-8a19-5b9b-a120-7d549563b67b}
     source: Hydrogen chloride to air (CAS 7647-01-0); a free, declared zero HCl stays in pass_through (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
+  ASH:
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    source: Dust of a lumped mineral matter emitted to air (waste-incineration-1's stack after its bag filter, counted as PM2.5, ASSUMED size). Read only for an emission that is not free; a free, declared zero ASH (biogas-1) stays in pass_through (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as the Tier 1 dataset of waste-incineration-1 linked it).
+  PM2.5:
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    source: >-
+      Particulate matter stated as below 2.5 um (a component id PM2.5): core cannot name its
+      elementary flow, as it has no CAS number. Added for utility-steam-ng-boiler's natural-gas
+      combustion PM, which AP-42 Section 1.4 takes as all below 1 um (Table 1.4-2 footnote c), as
+      its Tier 1 dataset linked it; it also links cement-clinker-1's emission:PM2.5 to air. Name
+      and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air,
+      unspecified (core's crosswalk id particulate-matter-pm2.5).
+  Hg:
+    flow: {name: Mercury II, categories: [air], uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7}
+    source: Total mercury to air, counted as Mercury II, the only mercury-to-air flow of biosphere3 3.9 (ASSUMED), waste-incineration-1's stack (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as its Tier 1 dataset linked it).
+  PCDD-F:
+    flow: {name: "Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", categories: [air], uuid: 082903e4-45d8-4078-94cb-736b15279277}
+    source: PCDD/F in I-TEQ, counted as 2,3,7,8-TCDD, waste-incineration-1's stack (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified; as its Tier 1 dataset linked it).
   I2:
     flow: {name: Iodine, categories: [air], uuid: 446d8fe4-fde6-4640-bc23-f04a663bbc04}
     source: Iodine vapour (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
@@ -719,6 +860,21 @@ biosphere:
   PCL3:
     flow: {name: Phosphorus trichloride, categories: [air], uuid: dcedc211-8daa-49ac-82a9-ce60a22d9b43}
     source: PCl3 slip of a scrubber (name and UUID from biosphere3 as shipped with bw2io 0.9.17, ecoinvent elementary flows 3.9, air, unspecified).
+  TOL:
+    flow: {name: Toluene, categories: [air], uuid: 3b1ecf8e-1d2c-4330-81da-a79f9068976d}
+    source: Toluene (CAS 108-88-3) to air from a solvent vent (benzyl-alcohol-1's degassing vent after its condenser) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; checked 2026-12-02).
+  HF:
+    flow: {name: Hydrogen fluoride, categories: [air], uuid: 24541c8c-9f11-49ae-9de5-456f238a3f5e}
+    source: Hydrogen fluoride (CAS 7664-39-3) to air, or a scrubbed off-gas's fluoride counted as HF (phosphoric-acid-1, iron-steel-1, npk-fertilizers-1, hydrogen-fluoride-1, waste-incineration-1's stack, aluminium-1's roof and stack) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; the identity aluminium-1's Tier 1 dataset carried inline and waste-incineration-1's Tier 1 dataset linked; checked 2026-12-03).
+  CF4:
+    flow: {name: "Methane, tetrafluoro-, R-14", categories: [air], uuid: 33681770-a0e1-4ce8-93c3-941fd607fa5f}
+    source: Tetrafluoromethane (CAS 75-73-0, PFC-14) to air from the anode effects of aluminium electrolysis (aluminium-1) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified, the identity aluminium-1's Tier 1 dataset carried inline; checked 2026-12-03). Core's packaged ipcc2021 method and crosswalk do not characterise it yet (core issue, aluminium-1 DESIGN.md L-5).
+  C2F6:
+    flow: {name: "Ethane, hexafluoro-, HFC-116", categories: [air], uuid: acc39720-dda7-4b3a-80c7-c6394cad4191}
+    source: Hexafluoroethane (CAS 76-16-4, PFC-116) to air from the anode effects of aluminium electrolysis (aluminium-1) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified, the identity aluminium-1's Tier 1 dataset carried inline; checked 2026-12-03). As CF4 for core's method.
+  R134A:
+    flow: {name: "Ethane, 1,1,1,2-tetrafluoro-, HFC-134a", categories: [air], uuid: e87f039d-d9ce-4242-ac18-c9284cc80f3d}
+    source: HFC-134a (CAS 811-97-2) to air, the refrigerant lost by a chiller's leaks, installation and end of life (utility-chiller) (name and UUID from ecoinvent elementary flows 3.9 as shipped with bw2io 0.9.17, air, unspecified; checked 2026-12-03). Core's packaged ipcc2021 method and crosswalk do not characterise it yet (utility-chiller DESIGN.md L-5); IPCC AR6 gives it a GWP100 of 1530.
 
 # Free emissions that are atmospheric pass-through: components taken in with the ambient air and
 # returned to the atmosphere unchanged. DECISION: they are NOT exported as biosphere exchanges,
@@ -751,13 +907,20 @@ pass_through:
     decision: >-
       Atmospheric CO2 removed from the intake air by the TSA and returned unchanged. It is not
       fossil and not a biogenic uptake: no net emission, not exported (never as "Carbon dioxide,
-      fossil").
+      fossil"). Also free and not exported: the CO2 another plant's flue gas carries through a
+      capture plant and that the capture plant does not capture (carbon-capture-1: the 10 % of
+      power-generation-1's stack CO2 left in the depleted gas, which power-generation-1 already
+      counts as its fossil emission, D-011); not this plant's emission, so not counted twice.
   # Declared zeros: components a dataset lists as free emissions at 0 kg to close its component
   # balance (chlor-alkali-1's effluent and vent). Nothing is released, so nothing is exported. The
   # entry is no licence for a release: a non-zero amount must be an emission with its flow.
   H2:
     flow: {name: Hydrogen, categories: [air]}
     decision: "Declared zero (chlor-alkali-1: not in the vent S18); a hydrogen release is an emission (biosphere H2), not free."
+  COKE:
+    decision: "Declared zero (fcc-1: the coke on the spent catalyst, pseudo-component C4H3, burns completely in the regenerator; its flue gas template lists it at 0 kg). Not exported. Unburnt coke would leave with the catalyst fines, an emission with its flow, not free."
+  SCK:
+    decision: "Declared zero (fcc-1: the sulfur in the coke burns to SO2 in the regenerator; its flue gas template lists it at 0 kg). Not exported; a release is an emission with its flow, not free."
   Cl2:
     decision: "Declared zero (chlor-alkali-1: the brine is fully dechlorinated in R402); not exported. A chlorine release is an emission with its flow, not free."
   HCl:
@@ -770,6 +933,14 @@ pass_through:
     decision: "Declared zero (chlor-alkali-1: consumed in R402); not exported. A release is an emission with its flow, not free."
   CaSO4:
     decision: "Declared zero (chlor-alkali-1: converted in R101); not exported. A release is an emission with its flow, not free."
+  CARB:
+    decision: "Declared zero (biogas-1: its lumped digestible carbohydrate, carried at 0 kg through the off-gas and flue gas, D-004); not exported. A release is an emission with its flow, not free."
+  LIPID:
+    decision: "Declared zero (biogas-1: its lumped digestible fat, carried at 0 kg through the off-gas and flue gas, D-004); not exported. A release is an emission with its flow, not free."
+  RVS:
+    decision: "Declared zero (biogas-1: its lumped unconverted volatile solids, carried at 0 kg through the off-gas and flue gas, D-004); not exported. A release is an emission with its flow, not free."
+  ASH:
+    decision: "Declared zero (biogas-1: its lumped mineral dry matter, carried at 0 kg through the off-gas and flue gas, D-004); not exported. A release is an emission with its flow, not free."
   MgCl2:
     decision: "Declared zero (chlor-alkali-1: converted in R101); not exported. A release is an emission with its flow, not free."
   CaCO3:
@@ -780,5 +951,87 @@ pass_through:
     decision: "Declared zero (chlor-alkali-1: solids leave with the filter cake S10, a waste to landfill); not exported."
   S:
     decision: "Declared zero (sulfuric-acid-1: the sulfur burns completely; the gas template lists S in the tail gas at 0); not exported. A release is an emission with its flow, not free."
+  S8:
+    decision: "Declared zero (sulfur-recovery-1: the incinerator burns any sulfur vapour to SO2; the gas template lists S8 in the flue gas at 0); not exported. A release is an emission with its flow, not free."
+  H2S:
+    decision: "Declared zero (sulfur-recovery-1: the incinerator burns all H2S to SO2; the gas template lists H2S in the flue gas at 0); not exported. A release is an emission with its flow, not free."
   BIURET:
     decision: "Declared zero (urea-1: no emission stream carries biuret, the prilling dust is modelled as urea); not exported. A release is an emission with its flow, not free."
+  STARCH:
+    decision: "Declared zero (bioethanol-1: lumped starch, a solid, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  NFS:
+    decision: "Declared zero (bioethanol-1: the corn's lumped suspended non-fermentables, a solid, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  NFD:
+    decision: "Declared zero (bioethanol-1: the corn's lumped dissolved non-fermentables, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  GLC:
+    decision: "Declared zero (bioethanol-1: glucose, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  GLY:
+    decision: "Declared zero (bioethanol-1: glycerol, non-volatile, a component of the vent's mash template at 0 in the scrubbed CO2 S13); not exported. A release is an emission with its flow, not free."
+  # bio-ethylene-1: components of its one stream template, at 0 in the fired heater's flue gas S36
+  # (complete combustion, D-010 there; NOx, CO and unburnt hydrocarbons are a declared exclusion).
+  # Its zero C2H4 and CO are mapped as elementary flows in its lca.yaml, not here; its zero NAOH
+  # shares carbon-capture-1's entry below.
+  ETOH:
+    decision: "Declared zero (bio-ethylene-1: ethanol, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  C2H6:
+    decision: "Declared zero (bio-ethylene-1: ethane, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  C3H6:
+    decision: "Declared zero (bio-ethylene-1: propylene, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  C4H8:
+    decision: "Declared zero (bio-ethylene-1: butenes, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  DEE:
+    decision: "Declared zero (bio-ethylene-1: diethyl ether, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  ACH:
+    decision: "Declared zero (bio-ethylene-1: acetaldehyde, burnt completely in the fired heater, at 0 in the flue gas S36); not exported. A release is an emission with its flow, not free."
+  NA2CO3:
+    decision: "Declared zero (bio-ethylene-1: sodium carbonate, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."
+  ORGF:
+    decision: "Declared zero (waste-incineration-1: the waste's lumped combustible matter of fossil carbon, burnt out in the furnace, a component of the flue-gas template at 0 in the stack gas, D-004); not exported. A release is an emission with its flow, not free."
+  ORGB:
+    decision: "Declared zero (waste-incineration-1: the waste's lumped combustible matter of biogenic carbon, burnt out in the furnace, at 0 in the stack gas, D-004); not exported. A release is an emission with its flow, not free."
+  CAO:
+    decision: "Declared zero (waste-incineration-1: quicklime, slaked completely, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CAOH2:
+    decision: "Declared zero (waste-incineration-1: the excess slaked lime leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CACL2:
+    decision: "Declared zero (waste-incineration-1: calcium chloride leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CASO4:
+    decision: "Declared zero (waste-incineration-1: calcium sulfate leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  CAF2:
+    decision: "Declared zero (waste-incineration-1: calcium fluoride leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  AC:
+    decision: "Declared zero (waste-incineration-1: the spent activated carbon leaves with the FGC residue, at 0 in the stack gas, D-007); not exported. A release is an emission with its flow, not free."
+  HCOOH:
+    decision: "Declared zero (carbon-capture-1: the formate standing for MEA's degradation products stays in the solvent and leaves with the reclaimer waste, at 0 in the depleted flue gas S7, D-006); not exported. A release is an emission with its flow, not free."
+  NAOH:
+    decision: "Declared zero (carbon-capture-1: the reclaimer's NaOH leaves with its waste, at 0 in the depleted flue gas S7, D-006; bio-ethylene-1: sodium hydroxide, dissolved, a component of the flue gas's template at 0 in S36); not exported. A release is an emission with its flow, not free."
+  FE2O3:
+    decision: "Declared zero (iron-steel-1: hematite of the burden, all to sinter, metal and slag, at 0 in the five stacks; the stack dust is estimated as particulate matter, D-012); not exported. A release is an emission with its flow, not free."
+  FEO:
+    decision: "Declared zero (iron-steel-1: the slags' iron oxide, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  FE:
+    decision: "Declared zero (iron-steel-1: iron of the metal, scrap and alloys, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  C:
+    decision: "Declared zero (iron-steel-1: carbon of coke, coal and metal, burnt or dissolved, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  SI:
+    decision: "Declared zero (iron-steel-1: silicon of the hot metal, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  SIO2:
+    decision: "Declared zero (iron-steel-1: silica of gangue, ash and slags, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  AL2O3:
+    decision: "Declared zero (iron-steel-1: alumina of gangue, ash and slags, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  MGO:
+    decision: "Declared zero (iron-steel-1: magnesia of gangue, ash and slags, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  CACO3:
+    decision: "Declared zero (iron-steel-1: limestone and the lime's residual carbonate, calcined, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  MGCO3:
+    decision: "Declared zero (iron-steel-1: the limestone's MgCO3, calcined, at 0 in the stacks, D-012); not exported. A release is an emission with its flow, not free."
+  AL:
+    decision: "Declared zero (silicon-metal-1: aluminium dissolved in the silicon, leaves with the metal and the refining slag, at 0 in the stack, D-011); not exported. A release is an emission with its flow, not free."
+  CA:
+    decision: "Declared zero (silicon-metal-1: calcium dissolved in the silicon, leaves with the metal and the refining slag, at 0 in the stack, D-011); not exported. A release is an emission with its flow, not free."
+  SIO:
+    decision: "Declared zero (silicon-metal-1: the silicon monoxide gas burns completely to microsilica in the hood, at 0 in the stack, D-006); not exported. A release is an emission with its flow, not free."
+  VOLC:
+    decision: "Declared zero (silicon-metal-1: the coal's lumped volatile matter burns completely at the charge top, at 0 in the stack; the measured VOC is an emission estimate, D-006, D-011); not exported. A release is an emission with its flow, not free."
+  VOLW:
+    decision: "Declared zero (silicon-metal-1: the lumped volatile matter of wood and charcoal burns completely at the charge top, at 0 in the stack, D-006); not exported. A release is an emission with its flow, not free."

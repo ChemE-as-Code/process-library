@@ -1,39 +1,47 @@
-# Utility dataset of the process library (process-library#45), Tier 1 form.
-# Every amount is the `formula` of its `parameters`; core's lci_dataset validator re-checks each.
-# Physical properties and stoichiometry have their source; design parameters are ASSUMED with a
-# TODO to source them. Property parameters were evaluated with CoolProp 8.0.0. Change a
-# parameter and the amounts of its formulas together (core and tests/test_utilities.py check them).
+# Atlas LCI dataset of utility-wwtp, written by scripts/write_dataset.py from the design case of
+# process/flowsheet.yaml (DESIGN.md L-1). Never edit by hand: change the flowsheet or the script
+# and rerun `cheme run scripts/write_dataset.py`; `--check` compares.
 schema: cheme/lci_dataset/v2
 kind: lci_dataset
 id: wwtp-activated-sludge-per-m3
 title: Industrial wastewater treatment, activated sludge, per m3
-description: 'Per 1 m3 of wastewater at an ASSUMED design COD of 1 kg/m3, in a biological (activated sludge)
-  plant: aeration and pumping electricity, CO2 of the oxidised organics, sludge, residual COD. Carbon
-  and oxygen follow a CH2O model substrate.'
+description: 'Per 1 m3 (1000 kg) of wastewater treated in an activated-sludge plant with pre-denitrification
+  (the IWA BSM1 plant at its constant influent: COD 381 g/m3, TKN 54 g N/m3, TP 12.5 g P/m3), from the
+  concept flowsheet: electricity of the influent pumps, aeration and recycles, CO2, N2O and CH4 (IPCC
+  2019 defaults), the effluent''s water, COD, ammonium, nitrate and phosphate, and the waste sludge.'
 basis: 1 m3 (1000 kg) of wastewater treated
-boundary: 'gate-to-gate: lift pumps, aeration basin, clarifier; sludge leaves to incineration with energy
-  recovery (cut-off)'
-technology: activated sludge, fine-bubble aeration
+boundary: 'gate-to-gate: influent pumps, bioreactor (anoxic and aerobic zones), aeration, secondary clarifier;
+  waste sludge leaves to treatment and incineration with energy recovery (cut-off)'
+technology: activated sludge with pre-denitrification (MLE), fine-pore diffused aeration, no phosphorus
+  removal
 geography:
-  description: 'Generic: no site data.'
+  description: 'Generic: a benchmark plant (IWA BSM1), no site data.'
 classification:
   isic: '3700'
 system_boundary:
   included:
-  - aeration and pumping electricity
-  - CO2 of the oxidised organics
-  - treated effluent and residual COD
-  - excess sludge (dry)
+  - electricity of the influent pumps (5 m lift, ASSUMED), aeration blowers, internal recycle, return
+    and waste sludge pumps and anoxic mixers (BSM1's energy conventions)
+  - CO2, N2 and N2O (IPCC 2019, plant and effluent) and CH4 (IPCC 2019) of the treatment
+  - the effluent's water, COD, ammonium, nitrate and phosphate to surface water
+  - waste activated sludge (dry solids, water, dissolved nitrogen and phosphorus) to sludge treatment,
+    cut-off
   excluded:
-  - TODO N2O and CH4 of treatment (IPCC 2006 Vol. 5 ch. 6 methods not applied yet)
-  - TODO nitrogen and phosphorus removal, nutrient dosing, precipitants, polymer for dewatering
-  - sludge dewatering and transport; the sludge route is ASSUMED (incineration with energy recovery)
+  - 'sludge thickening and dewatering (electricity, polymer) and the sludge''s transport: outside the
+    boundary with the sludge''s route (ASSUMED incineration with energy recovery, cut-off); TODO an Atlas
+    sludge treatment entry'
+  - 'screening, grit removal, primary settling, buildings and odour control: not in the BSM1 plant'
+  - 'phosphorus removal (chemical precipitation or biological): none, so the effluent carries about 9.8
+    g P/m3 (D-008); TODO a variant with precipitation'
+  - the nitrogen of the effluent's biomass as an emission of nitrogen (about 1 g N/m3; counted as COD
+    only, L-3)
+  - CH4 from the effluent in the receiving water (IPCC 2019 discharge factor not applied, D-005)
   - infrastructure
-  cutoff: none applied; the excluded flows are not quantified (TODO)
+  cutoff: none applied; the excluded flows are named above
   infrastructure: excluded
   non_routine: excluded
 uuid: e39e3a9f-0976-5521-9042-69f74cb0ef9b
-version: 0.1.0
+version: 0.2.0
 methodology_version: 1.0.0
 system_model: cutoff
 location: GLO
@@ -41,11 +49,12 @@ year: 2026
 valid_until: 2031
 time:
   start: 2026
-  description: Design parameters of 2026 (ASSUMED); physical properties do not age.
+  description: Concept design of 2026 on the BSM1 benchmark (2008) and the IPCC 2019 Refinement.
 technology_level: current
 modelling:
   principle: attributional
-  multifunctionality: 'single output: no allocation'
+  multifunctionality: 'single output (the treatment service): no allocation; the waste sludge leaves burden-free
+    under cut-off'
 review: unreviewed
 rights: CC-BY-4.0
 data_generator: ChemE-as-Code process library
@@ -54,87 +63,228 @@ parameters:
   value: 1000.0
   unit: kg
   description: 'Wastewater treated (the basis): 1 m3 at 1000 kg/m3.'
-  source: basis; 1000 kg/m3 is the LCI convention core's crosswalk uses for water
-- name: cod_in
-  value: 1.0
-  unit: kg/m3
-  description: COD of the wastewater.
-  source: 'ASSUMED: a design concentration for a generic chemical-site effluent; the real load is the
-    consumer''s. TODO: replace with a per-kg-COD dataset so that each consumer brings its own load (cooling
-    blowdown carries almost none).'
-- name: removal
-  value: 0.9
+  source: basis; 1000 kg/m3 is the LCI convention core's crosswalk uses for water, as the Tier 1 dataset
+- name: q
+  value: 768583.3
+  unit: kg/h
+  description: Influent of the design case.
+  source: 'process/flowsheet.yaml, design case: stream S1, BSM1''s 18 446 m3/d (SRC-1 Table 5), D-002'
+- name: w_SUB
+  value: 0.000255068
   unit: '1'
-  description: Fraction of the COD removed.
-  source: 'ASSUMED: biological treatment of readily biodegradable organics. TODO: source (BREF CWW) or
-    per site.'
-- name: yield_obs
-  value: 0.3
-  unit: kg VSS/kg COD removed
-  description: Observed sludge yield (biomass grown per COD removed).
-  source: 'ASSUMED: activated sludge with a long sludge age. TODO: source.'
-- name: cod_bio
-  value: 1.414389
-  unit: kg COD/kg VSS
-  description: 'COD of biomass, C5H7NO2 + 5 O2 -> 5 CO2 + 2 H2O + NH3: 5 x 31.998 / 113.116.'
-  source: stoichiometry of biomass as C5H7NO2 (the usual empirical formula; ASSUMED composition) with
-    IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573), as chemicals/chemicals.yaml
-- name: sae
-  value: 1.5
-  unit: kg O2/kWh
-  description: Field aeration efficiency.
-  source: 'ASSUMED: fine-bubble diffused aeration. TODO: source.'
-- name: head
-  value: 10.0
-  unit: m
-  description: Lift and pumping head.
-  source: 'ASSUMED: influent lift and recirculation. TODO: source.'
-- name: eta_pump
-  value: 0.6
+  description: Mass fraction of SUB in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: w_SI
+  value: 2.81511e-05
   unit: '1'
-  description: Pump and motor efficiency.
-  source: 'ASSUMED: wastewater pumps. TODO: source.'
-- name: g
-  value: 9.80665
-  unit: m/s2
-  description: Standard acceleration of gravity.
-  source: standard acceleration of gravity, 9.80665 m/s2 (3rd CGPM 1901; BIPM SI Brochure, 9th ed.)
-- name: M_O2
-  value: 31.998
-  unit: g/mol
-  description: Molar mass of oxygen.
-  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
-- name: M_CO2
-  value: 44.009
-  unit: g/mol
-  description: Molar mass of carbon dioxide.
-  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
-- name: M_H2O
-  value: 18.015
-  unit: g/mol
-  description: Molar mass of water.
-  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
-- name: M_CH2O
+  description: Mass fraction of SI in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: w_XI
+  value: 4.80446e-05
+  unit: '1'
+  description: Mass fraction of XI in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: w_BIO
+  value: 1.99167e-05
+  unit: '1'
+  description: Mass fraction of BIO in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: w_NH3
+  value: 6.31769e-05
+  unit: '1'
+  description: Mass fraction of NH3 in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: w_H3PO4
+  value: 3.96279e-05
+  unit: '1'
+  description: Mass fraction of H3PO4 in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: w_H2O
+  value: 0.999546
+  unit: '1'
+  description: Mass fraction of H2O in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002'
+- name: x_GROW
+  value: 0.414575
+  unit: '1'
+  description: Conversion of reaction GROW (share of its key's inlet).
+  source: 'process/reactions.yaml GROW, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady
+    state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005'
+- name: x_DEN
+  value: 0.296746
+  unit: '1'
+  description: Conversion of reaction DEN (share of its key's inlet).
+  source: 'process/reactions.yaml DEN, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady
+    state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005'
+- name: x_NDEN
+  value: 0.00731846
+  unit: '1'
+  description: Conversion of reaction NDEN (share of its key's inlet).
+  source: 'process/reactions.yaml NDEN, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady
+    state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005'
+- name: x_NIT
+  value: 0.76056
+  unit: '1'
+  description: Conversion of reaction NIT (share of its key's inlet).
+  source: 'process/reactions.yaml NIT, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady
+    state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005'
+- name: x_METH
+  value: 0.0222997
+  unit: '1'
+  description: Conversion of reaction METH (share of its key's inlet).
+  source: 'process/reactions.yaml METH, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady
+    state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005'
+- name: x_OX
+  value: 0.247711
+  unit: '1'
+  description: Conversion of reaction OX (share of its key's inlet).
+  source: 'process/reactions.yaml OX, as the bioreactor R101 applies it (scripts/balance.py: BSM1 steady
+    state, SRC-1 Tables 6 to 8; IPCC defaults for NDEN and METH, SRC-3, SRC-4), D-003, D-005'
+- name: s_SUB
+  value: 0.65819
+  unit: '1'
+  description: Share of SUB to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_SI
+  value: 0.0208717
+  unit: '1'
+  description: Share of SI to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_XI
+  value: 0.916043
+  unit: '1'
+  description: Share of XI to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_BIO
+  value: 0.91601
+  unit: '1'
+  description: Share of BIO to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_NH3
+  value: 0.0208717
+  unit: '1'
+  description: Share of NH3 to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_HNO3
+  value: 0.0208717
+  unit: '1'
+  description: Share of HNO3 to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_H3PO4
+  value: 0.230343
+  unit: '1'
+  description: Share of H3PO4 to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: s_H2O
+  value: 0.0208717
+  unit: '1'
+  description: Share of H2O to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5), D-003'
+- name: e_lift
+  value: 17.447
+  unit: kW
+  description: Influent lift pump power.
+  source: 'process/flowsheet.yaml, design case: energy stream E1: 5 m at 0.6, ASSUMED (D-006, D-007).
+    TODO: the site''s own head'
+- name: e_aer
+  value: 137.441
+  unit: kW
+  description: Aeration blower power.
+  source: 'process/flowsheet.yaml, design case: energy stream E2: BSM1''s aeration energy convention,
+    1.386 kg O2/kWh (SRC-1 section 6), D-007'
+- name: e_aux
+  value: 26.174
+  unit: kW
+  description: Mixers, internal recycle, return and waste sludge pumps.
+  source: 'process/flowsheet.yaml, design case: energy stream E3: BSM1''s pumping and mixing energy (SRC-1
+    section 6), D-007'
+- name: ef_eff
+  value: 0.005
+  unit: kg N2O-N/kg N
+  description: N2O formed from the effluent's nitrogen in the receiving water.
+  source: IPCC 2019 Refinement Vol. 5 ch. 6 Tier 1 default for wastewater discharged to aquatic environments,
+    0.005 kg N2O-N/kg N, as quoted by the US EPA GHG Inventory 2024 ch. 7 (Eq. 7-47), SRC-3; D-005
+- name: M_SUB
   value: 30.026
   unit: g/mol
-  description: Molar mass of CH2O, the model substrate.
+  description: Molar mass of SUB (CH2O).
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
-- name: M_NH3
-  value: 17.031
-  unit: g/mol
-  description: Molar mass of ammonia.
-  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
+    as process/materials.yaml
 - name: M_BIO
   value: 113.116
   unit: g/mol
-  description: Molar mass of biomass C5H7NO2.
+  description: Molar mass of BIO (C5H7NO2).
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
-    as chemicals/chemicals.yaml
+    as process/materials.yaml
+- name: M_NH3
+  value: 17.031
+  unit: g/mol
+  description: Molar mass of NH3.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_HNO3
+  value: 63.012
+  unit: g/mol
+  description: Molar mass of HNO3.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_H2O
+  value: 18.015
+  unit: g/mol
+  description: Molar mass of H2O.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_O2
+  value: 31.998
+  unit: g/mol
+  description: Molar mass of O2.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_CO2
+  value: 44.009
+  unit: g/mol
+  description: Molar mass of CO2.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_CH4
+  value: 16.043
+  unit: g/mol
+  description: Molar mass of CH4.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_N2
+  value: 28.014
+  unit: g/mol
+  description: Molar mass of N2.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_N2O
+  value: 44.013
+  unit: g/mol
+  description: Molar mass of N2O.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_N
+  value: 14.007
+  unit: g/mol
+  description: Molar mass of N.
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
 exchanges:
 - key: product:wastewater
   title: Wastewater treated
@@ -146,132 +296,126 @@ exchanges:
 - key: feed:water
   title: Water of the wastewater (from the consumer)
   type: input
-  amount: 999.0616289103165
+  amount: 999.546
   unit: kg
-  formula: ww - ((ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs * cod_bio) /
-    M_O2 + 5 * ww / 1000 * cod_in * removal * yield_obs / M_BIO) * M_CH2O - (ww / 1000 * cod_in * (1 -
-    removal)) / (M_O2 / M_CH2O)
-  provenance: assumed
-  origin: estimate
+  formula: ww * w_H2O
+  source: 'the consumer''s wastewater: no burden (stream S1)'
   free: true
-  source: 'the wastewater itself is the consumer''s: no burden; minus its organics'
+  provenance: calculated
+  origin: estimate
 - key: feed:organics
-  title: Organics removed (model substrate CH2O, from the consumer)
+  title: Organics of the wastewater, as CH2O (from the consumer)
   type: input
-  amount: 0.8445339748638596
+  amount: 0.3312637
   unit: kg
-  formula: ((ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs * cod_bio) / M_O2
-    + 5 * ww / 1000 * cod_in * removal * yield_obs / M_BIO) * M_CH2O
-  provenance: assumed
-  origin: estimate
+  formula: ww * (w_SUB + w_SI + w_XI)
+  source: 'BSM1 influent COD less its biomass, as CH2O (stream S1): no burden'
   free: true
-  source: COD removed as CH2O (32/30.026 kg COD per kg); ASSUMED substrate; carbon fossil (ASSUMED for
-    a chemical site)
+  provenance: calculated
+  origin: estimate
+- key: feed:biomass
+  title: Biomass in the influent, as C5H7NO2 (from the consumer)
+  type: input
+  amount: 0.0199167
+  unit: kg
+  formula: ww * w_BIO
+  source: 'BSM1 influent X_BH as C5H7NO2 (stream S1): no burden'
+  free: true
+  provenance: calculated
+  origin: estimate
 - key: feed:nitrogen
-  title: Nitrogen for biomass growth, as NH3 (in the wastewater)
+  title: Ammonium and organic nitrogen of the wastewater, as NH3 (from the consumer)
   type: input
-  amount: 0.04065180876268609
+  amount: 0.06317690000000001
   unit: kg
-  formula: ww / 1000 * cod_in * removal * yield_obs / M_BIO * M_NH3
-  provenance: assumed
-  origin: estimate
+  formula: ww * w_NH3
+  source: 'BSM1 influent TKN less the biomass''s nitrogen (stream S1): no burden'
   free: true
-  source: ASSUMED present in the wastewater; TODO nutrient dosing for nitrogen-deficient effluents
+  provenance: calculated
+  origin: estimate
+- key: feed:phosphorus
+  title: Phosphorus of the wastewater, as H3PO4 (from the consumer)
+  type: input
+  amount: 0.0396279
+  unit: kg
+  formula: ww * w_H3PO4
+  source: 'EXPOsan''s ASM2d influent TP (stream S1, SRC-5): no burden'
+  free: true
+  provenance: calculated
+  origin: estimate
 - key: feed:O2
   title: Oxygen from aeration air
   type: input
-  amount: 0.5181149700000001
+  amount: 0.2478856941750269
   unit: kg
-  formula: (ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs * cod_bio)
-  provenance: assumed
-  origin: estimate
+  formula: ((x_OX * (ww * w_SUB / M_SUB)) + 2 * (x_NIT * (ww * w_NH3 / M_NH3))) * M_O2
+  source: oxygen taken by the reactions OX and NIT in R101 (the rest of the air leaves unchanged); ambient
+    air is free
   free: true
-  source: COD removed minus the COD of the biomass grown; ambient air is free
+  provenance: calculated
+  origin: estimate
 - key: feed:electricity
-  title: Aeration blowers and pumps
+  title: Influent pumps, aeration blowers, recycle pumps and mixers
   type: input
-  amount: 0.39081113740740747
+  amount: 0.23557888910675004
   unit: kWh
-  formula: (ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs * cod_bio) / sae +
-    ww * g * head / eta_pump / 3600000
-  provenance: assumed
+  formula: (e_lift + e_aer + e_aux) * ww / q
+  provenance: calculated
   origin: estimate
   link:
     factor: electricity
     source: grid electricity, medium voltage
   carrier:
     kind: electricity
-  source: oxygen demand / aeration efficiency, plus m g H / eta; mixing, sludge handling and buildings
-    not counted
+  source: energy streams E1 to E3 per m3 (D-007); sludge thickening and dewatering, screening, grit removal
+    and buildings not counted (system_boundary)
   pedigree: &id001
     scores:
-    - 4
-    - 4
+    - 3
     - 3
     - 4
     - 4
-    reason: 'derived by a mass or energy balance from ASSUMED design parameters (see parameters): reliability
-      4 (qualified estimate), completeness 4, temporal 3, geographical 4 (generic site), technological
-      4 (generic technology); no better than the Tier 1 floor'
-  basic_uncertainty: 1.05
-- key: emission:CO2
-  title: CO2 from the oxidised organics
-  type: emission
-  amount: 0.712598340981624
-  unit: kg
-  formula: (ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs * cod_bio) / M_O2
-    * M_CO2
-  provenance: assumed
-  origin: estimate
-  cas: 124-38-9
-  flow:
-  - list: ef-3.1
-    uuid: null
-  - list: biosphere3
-    uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
-    name: Carbon dioxide, fossil
-    categories:
-    - air
-    unit: kg
-  source: 'CH2O + O2 -> CO2 + H2O; fossil carbon ASSUMED; biosphere3 UUID, name and categories from core''s
-    elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io
-    0.9.17, BSD-3-Clause)'
-  pedigree: *id001
-  basic_uncertainty: 1.05
+    - 3
+    reason: 'derived from the concept flowsheet''s balance on the IWA BSM1 benchmark plant''s steady state
+      and IPCC 2019 defaults (DESIGN.md): reliability 3 (a benchmark model''s steady state, not measurements),
+      completeness 3 (one defined influent for every consumer, sludge treatment outside), temporal 4 (BSM1
+      2008), geographical 4 (generic), technological 3 (MLE without phosphorus removal)'
+  basic_uncertainty: 1.1
 - key: emission:H2O
   title: Treated effluent to surface water
   type: emission
-  amount: 999.4823313229614
+  amount: 978.8718264426021
   unit: kg
-  formula: ww - ((ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs * cod_bio) /
-    M_O2 + 5 * ww / 1000 * cod_in * removal * yield_obs / M_BIO) * M_CH2O - (ww / 1000 * cod_in * (1 -
-    removal)) / (M_O2 / M_CH2O) + ((ww / 1000 * cod_in * removal - ww / 1000 * cod_in * removal * yield_obs
-    * cod_bio) / M_O2 + 3 * ww / 1000 * cod_in * removal * yield_obs / M_BIO) * M_H2O
-  provenance: assumed
-  origin: estimate
+  formula: (ww * w_H2O + (3 * (x_GROW * (ww * w_SUB / M_SUB) / 5) + 7 * (x_DEN * (ww * w_SUB / M_SUB)
+    / 5) + 6 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_NIT * (ww * w_NH3 / M_NH3)) + (x_OX * (ww * w_SUB
+    / M_SUB))) * M_H2O) * (1 - s_H2O)
   cas: 7732-18-5
+  provenance: calculated
+  origin: estimate
   flow:
   - list: ef-3.1
     uuid: null
   - list: biosphere3
-    uuid: 2404b41a-2eed-4e9d-8ab6-783946fdf5d6
+    uuid: db4566b1-bd88-427d-92da-2d25879063b9
     name: Water
     categories:
     - water
+    - surface water
     unit: m3
     per_unit: 0.001
-  source: 'the wastewater''s water plus the water formed; sludge water content not modelled; biosphere3
-    UUID, name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent
-    elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  source: water of the effluent S8; biosphere3 UUID, name and categories read from ecoinvent elementary
+    flows 3.9.xml as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c) 2016 Chris Mutel and Paul
+    Scherrer Institut); identifiers only
   pedigree: *id001
-  basic_uncertainty: 1.5
+  basic_uncertainty: 1.05
 - key: emission:COD
-  title: Residual COD in the effluent
+  title: COD of the effluent's organics (CH2O)
   type: emission
-  amount: 0.09999999999999998
+  amount: 0.0325867526202211
   unit: kg
-  formula: ww / 1000 * cod_in * (1 - removal)
-  provenance: assumed
+  formula: ww * w_SUB * (1 - x_GROW - x_DEN - x_NDEN - x_METH - x_OX) * (1 - s_SUB) + ww * w_SI * (1 -
+    s_SI) + ww * w_XI * (1 - s_XI)
+  provenance: calculated
   origin: estimate
   flow:
   - list: ef-3.1
@@ -283,72 +427,410 @@ exchanges:
     - water
     - surface water
     unit: kg
-  source: COD not removed (kg O2 equivalent; not part of the element balance); biosphere3 UUID, name and
-    categories read from 'ecoinvent elementary flows 3.9.xml' as shipped with bw2io 0.9.17 (BSD-3-Clause,
+    per_unit: 1.0657430227136482
+  source: organics (as CH2O, kg) in the effluent S8, counted as COD (32/30.026 kg per kg); with the biomass's
+    COD 46.6 g per m3 of influent, BSM1's 47.6 g/m3 of effluent (SRC-1 Table 8); biosphere3 UUID, name
+    and categories read from ecoinvent elementary flows 3.9.xml as shipped with bw2io 0.9.17 (BSD-3-Clause,
     Copyright (c) 2016 Chris Mutel and Paul Scherrer Institut); identifiers only
   pedigree: *id001
   basic_uncertainty: 1.5
-- key: output:sludge
-  title: Excess sludge (dry biomass), to incineration with energy recovery
-  type: output
-  amount: 0.27
+- key: emission:COD-biomass
+  title: COD of the effluent's biomass (C5H7NO2)
+  type: emission
+  amount: 0.008364607786754073
   unit: kg
-  formula: ww / 1000 * cod_in * removal * yield_obs / M_BIO * M_BIO
-  provenance: assumed
+  formula: (ww * w_BIO + (x_GROW * (ww * w_SUB / M_SUB) / 5) * M_BIO) * (1 - s_BIO)
+  provenance: calculated
   origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: fc0b5c85-3b49-42c2-a3fd-db7e57b696e3
+    name: COD, Chemical Oxygen Demand
+    categories:
+    - water
+    - surface water
+    unit: kg
+    per_unit: 1.4143887690512396
+  source: biomass (as C5H7NO2, kg) in the effluent S8, counted as COD (159.99/113.116 kg per kg); its
+    nitrogen is not counted as an emission of nitrogen (L-3); biosphere3 UUID, name and categories read
+    from ecoinvent elementary flows 3.9.xml as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c)
+    2016 Chris Mutel and Paul Scherrer Institut); identifiers only
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:NH4
+  title: Ammonium (and organic nitrogen) in the effluent
+  type: emission
+  amount: 0.0030658533248519456
+  unit: kg
+  formula: (ww * w_NH3 - ((x_NIT * (ww * w_NH3 / M_NH3)) + (x_GROW * (ww * w_SUB / M_SUB) / 5)) * M_NH3)
+    * (1 - s_NH3)
+  cas: 14798-03-9
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 13331e67-6006-48c4-bdb4-340c12010036
+    name: Ammonium
+    categories:
+    - water
+    - surface water
+    unit: kg
+    per_unit: 1.0591274734308027
+  source: 'NH3 (kg) in the effluent S8 as ammonium (18.038/17.031 kg per kg): BSM1''s S_NH, S_ND and X_ND
+    (SRC-1 Table 8); biosphere3 UUID, name and categories read from ecoinvent elementary flows 3.9.xml
+    as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c) 2016 Chris Mutel and Paul Scherrer Institut);
+    identifiers only'
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:NO3
+  title: Nitrate in the effluent
+  type: emission
+  amount: 0.04580882984847995
+  unit: kg
+  formula: (((x_NIT * (ww * w_NH3 / M_NH3)) - 4 * (x_DEN * (ww * w_SUB / M_SUB) / 5) - 4 * (x_NDEN * (ww
+    * w_SUB / M_SUB) / 4)) * M_HNO3) * (1 - s_HNO3)
+  cas: 14797-55-8
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 7ce56135-2ca5-4fba-ad52-d62a34bfeb35
+    name: Nitrate
+    categories:
+    - water
+    - surface water
+    unit: kg
+    per_unit: 0.9840030470386593
+  source: 'HNO3 (kg) in the effluent S8 as nitrate (62.004/63.012 kg per kg): BSM1''s S_NO 10.4 g N/m3
+    (SRC-1 Table 8); biosphere3 UUID, name and categories read from ecoinvent elementary flows 3.9.xml
+    as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c) 2016 Chris Mutel and Paul Scherrer Institut);
+    identifiers only'
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:PO4
+  title: Phosphate in the effluent
+  type: emission
+  amount: 0.0304998906303
+  unit: kg
+  formula: ww * w_H3PO4 * (1 - s_H3PO4)
+  cas: 14265-44-2
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 1727b41d-377e-43cd-bc01-9eaba946eccb
+    name: Phosphate
+    categories:
+    - water
+    - surface water
+    unit: kg
+    per_unit: 0.9691511725207667
+  source: 'H3PO4 (kg) in the effluent S8 as phosphate (94.971/97.994 kg per kg): the influent''s phosphorus
+    less the sludge''s (no phosphorus removal, D-008); biosphere3 UUID, name and categories read from
+    ecoinvent elementary flows 3.9.xml as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c) 2016
+    Chris Mutel and Paul Scherrer Institut); identifiers only'
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:CO2
+  title: CO2 from the oxidised and denitrified organics
+  type: emission
+  amount: 0.21045089285366883
+  unit: kg
+  formula: (5 * (x_DEN * (ww * w_SUB / M_SUB) / 5) + 4 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_METH
+    * (ww * w_SUB / M_SUB) / 2) + (x_OX * (ww * w_SUB / M_SUB))) * M_CO2
+  cas: 124-38-9
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+    name: Carbon dioxide, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'reactions DEN, NDEN, METH, OX in R101 (off-gas S6); fossil carbon ASSUMED for a chemical site
+    (D-005; IPCC counts the CO2 of domestic wastewater as biogenic); biosphere3 UUID, name and categories
+    from core''s elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent elementary exchanges
+    3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id001
+  basic_uncertainty: 1.1
+- key: emission:CH4
+  title: Methane from the treatment
+  type: emission
+  amount: 0.0015195433872048024
+  unit: kg
+  formula: (x_METH * (ww * w_SUB / M_SUB) / 2) * M_CH4
+  cas: 74-82-8
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 0795345f-c7ae-410c-ad25-1845784c75f5
+    name: Methane, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'reaction METH (off-gas S6): IPCC Bo 0.25 kg CH4/kg COD x MCF 0.03 of a centralised aerobic
+    plant on the influent COD less the sludge''s (SRC-4, D-005); fossil ASSUMED as the CO2; biosphere3
+    UUID, name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent
+    elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: &id002
+    scores:
+    - 4
+    - 3
+    - 4
+    - 4
+    - 3
+    reason: IPCC 2019 Refinement Tier 1 default factors (wide ranges), applied to the flowsheet's nitrogen
+      and COD
+  basic_uncertainty: 2.0
+- key: emission:N2O
+  title: N2O from the treatment
+  type: emission
+  amount: 0.001368135702336952
+  unit: kg
+  formula: 2 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) * M_N2O
+  cas: 10024-97-2
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
+    name: Dinitrogen monoxide
+    categories:
+    - air
+    unit: kg
+  source: 'reaction NDEN (off-gas S6): IPCC 2019 default 0.016 kg N2O-N per kg influent nitrogen, centralised
+    aerobic plant (SRC-3, D-005); biosphere3 UUID, name and categories from core''s elementary-flow crosswalk
+    (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id002
+  basic_uncertainty: 2.0
+- key: emission:N2O-effluent
+  title: N2O formed from the effluent's nitrogen in the receiving water
+  type: emission
+  amount: 0.00010793627369027646
+  unit: kg
+  formula: ef_eff * ((ww * w_NH3 - ((x_NIT * (ww * w_NH3 / M_NH3)) + (x_GROW * (ww * w_SUB / M_SUB) /
+    5)) * M_NH3) * (1 - s_NH3) * M_N / M_NH3 + (((x_NIT * (ww * w_NH3 / M_NH3)) - 4 * (x_DEN * (ww * w_SUB
+    / M_SUB) / 5) - 4 * (x_NDEN * (ww * w_SUB / M_SUB) / 4)) * M_HNO3) * (1 - s_HNO3) * M_N / M_HNO3 +
+    (ww * w_BIO + (x_GROW * (ww * w_SUB / M_SUB) / 5) * M_BIO) * (1 - s_BIO) * M_N / M_BIO) * M_N2O /
+    (2 * M_N)
+  cas: 10024-97-2
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
+    name: Dinitrogen monoxide
+    categories:
+    - air
+    unit: kg
+  source: 'IPCC 2019 Tier 1, 0.005 kg N2O-N per kg nitrogen discharged (SRC-3, D-005) on the effluent''s
+    ammonium, nitrate and biomass nitrogen; outside the element balance: that nitrogen also stays counted
+    in the emissions to water (as IPCC counts both); biosphere3 UUID, name and categories from core''s
+    elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent elementary exchanges 3.9 via bw2io
+    0.9.17, BSD-3-Clause)'
+  pedigree: *id002
+  basic_uncertainty: 2.0
+- key: emission:N2
+  title: Nitrogen from denitrification
+  type: emission
+  amount: 0.028247400387746518
+  unit: kg
+  formula: 2 * (x_DEN * (ww * w_SUB / M_SUB) / 5) * M_N2
+  cas: 7727-37-9
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: e5ea66ee-28e2-4e9b-9a25-4414551d821c
+    name: Nitrogen
+    categories:
+    - air
+    unit: kg
+  source: reaction DEN (off-gas S6); biosphere3 UUID, name and categories read from ecoinvent elementary
+    flows 3.9.xml as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c) 2016 Chris Mutel and Paul
+    Scherrer Institut); identifiers only
+  pedigree: *id001
+  basic_uncertainty: 1.1
+- key: output:sludge
+  title: Waste activated sludge, biomass (as C5H7NO2)
+  type: output
+  amount: 0.09122591235557324
+  unit: kg
+  formula: (ww * w_BIO + (x_GROW * (ww * w_SUB / M_SUB) / 5) * M_BIO) * s_BIO
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden)'
   free: true
-  source: 'observed yield x COD removed. Free: sent to incineration with energy recovery, which the cut-off
-    system model leaves burden-free (docs/system-model.md section 3), and no energy-recovery credit is
-    modelled in the substitution variant either. The route is ASSUMED, TODO the site''s route (landfill
-    or incineration without recovery would carry a burden); dewatering and transport not counted'
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-organics
+  title: Waste activated sludge, inert and residual organics (as CH2O)
+  type: output
+  amount: 0.04650392836889889
+  unit: kg
+  formula: ww * w_SUB * (1 - x_GROW - x_DEN - x_NDEN - x_METH - x_OX) * s_SUB + ww * w_SI * s_SI + ww
+    * w_XI * s_XI
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-water
+  title: Waste activated sludge, water
+  type: output
+  amount: 20.866232852182968
+  unit: kg
+  formula: (ww * w_H2O + (3 * (x_GROW * (ww * w_SUB / M_SUB) / 5) + 7 * (x_DEN * (ww * w_SUB / M_SUB)
+    / 5) + 6 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_NIT * (ww * w_NH3 / M_NH3)) + (x_OX * (ww * w_SUB
+    / M_SUB))) * M_H2O) * s_H2O
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden); the water leaves with the thickening and dewatering (filtrate back to the influent,
+    not modelled, L-2)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-nitrogen
+  title: Waste activated sludge, dissolved ammonium (as NH3)
+  type: output
+  amount: 6.535361182013875e-05
+  unit: kg
+  formula: (ww * w_NH3 - ((x_NIT * (ww * w_NH3 / M_NH3)) + (x_GROW * (ww * w_SUB / M_SUB) / 5)) * M_NH3)
+    * s_NH3
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-nitrate
+  title: Waste activated sludge, dissolved nitrate (as HNO3)
+  type: output
+  amount: 0.0009764891423815643
+  unit: kg
+  formula: (((x_NIT * (ww * w_NH3 / M_NH3)) - 4 * (x_DEN * (ww * w_SUB / M_SUB) / 5) - 4 * (x_NDEN * (ww
+    * w_SUB / M_SUB) / 4)) * M_HNO3) * s_HNO3
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-phosphorus
+  title: Waste activated sludge, phosphorus taken up (as H3PO4)
+  type: output
+  amount: 0.0091280093697
+  unit: kg
+  formula: ww * w_H3PO4 * s_H3PO4
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden); ASM2d''s default i_P of the particulates (SRC-5)'
+  free: true
+  provenance: calculated
+  origin: estimate
 provenance:
-  generator: hand-written utility model (process-library#45); amounts are the formulas of the parameters
-  notes: Every parameter states its source or ASSUMED with a TODO; no value from a licensed database.
+  generator: scripts/write_dataset.py from the design case of process/flowsheet.yaml (cheme process propagate)
+    and process/reactions.yaml; amounts are the formulas of the parameters
+  notes: Every parameter is a flowsheet value, a reaction's conversion, an IPCC default or a molar mass,
+    each with its source; the flowsheet's inputs are sourced (IWA BSM1, EXPOsan, IPCC 2019) or ASSUMED
+    in DESIGN.md. No value from a licensed database.
 generation:
-  tier: 1
-  method: 'utility model: mass and energy balance of the unit from physical properties and stoichiometry,
-    with ASSUMED design parameters (each listed in parameters)'
-  maturity_cap: sourced
-  pedigree_floor:
-  - 3
-  - 4
-  - 3
-  - 3
-  - 3
-  dqr_floor: 3.0
+  tier: 2
+  method: 'flowsheet-derived: the concept flowsheet''s design case (process/flowsheet.yaml, solved by
+    cheme process propagate) per m3 of influent'
   components:
     feed:water: H2O
     feed:organics: CH2O
+    feed:biomass: C5H7NO2
     feed:nitrogen: NH3
+    feed:phosphorus: H3PO4
     feed:O2: O2
-    emission:CO2: CO2
     emission:H2O: H2O
+    emission:COD: CH2O
+    emission:COD-biomass: C5H7NO2
+    emission:NH4: NH3
+    emission:NO3: HNO3
+    emission:PO4: H3PO4
+    emission:CO2: CO2
+    emission:CH4: CH4
+    emission:N2O: N2O
+    emission:N2: N2
     output:sludge: C5H7NO2
+    output:sludge-organics: CH2O
+    output:sludge-water: H2O
+    output:sludge-nitrogen: NH3
+    output:sludge-nitrate: HNO3
+    output:sludge-phosphorus: H3PO4
   formulas:
     feed:water: H2O
     feed:organics: CH2O
+    feed:biomass: C5H7NO2
     feed:nitrogen: NH3
+    feed:phosphorus: H3PO4
     feed:O2: O2
-    emission:CO2: CO2
     emission:H2O: H2O
+    emission:COD: CH2O
+    emission:COD-biomass: C5H7NO2
+    emission:NH4: NH3
+    emission:NO3: HNO3
+    emission:PO4: H3PO4
+    emission:CO2: CO2
+    emission:CH4: CH4
+    emission:N2O: N2O
+    emission:N2: N2
     output:sludge: C5H7NO2
+    output:sludge-organics: CH2O
+    output:sludge-water: H2O
+    output:sludge-nitrogen: NH3
+    output:sludge-nitrate: HNO3
+    output:sludge-phosphorus: H3PO4
   balance:
     closed: true
     tolerance: 1.0e-06
     elements:
       C:
-      - 0.337830466
-      - 0.337830466
+      - 0.143086178
+      - 0.143086178
       H:
-      - 111.865655943
-      - 111.865655943
+      - 111.891863214
+      - 111.891863214
       N:
-      - 0.033433732
-      - 0.033433732
+      - 0.054425558
+      - 0.054425558
       O:
-      - 888.228009523
-      - 888.228009523
+      - 888.145970336
+      - 888.145970336
+      P:
+      - 0.012525609
+      - 0.012525609
     outside:
-    - emission:COD
+    - emission:N2O-effluent
     - feed:electricity
     - product:wastewater

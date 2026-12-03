@@ -1,33 +1,84 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 1 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of plastic-pyrolysis-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here. Upgraded in
+# place from the Tier 1 manifest-only entry (issue #647): the flowsheet's LCI replaces the
+# hand-written Tier 1 dataset, which is removed (DESIGN.md D-012 compares the two).
 schema: cheme-as-code/process/v1
 id: plastic-pyrolysis-1
 title: Raw pyrolysis oil by continuous thermal pyrolysis of mixed polyolefin plastic waste
 summary: >-
-  Sourced conceptual inventory per tonne of raw (not upgraded) pyrolysis oil from sorted PE/PP waste:
-  yield and process heat from a 2026 JRC review, electricity from a US company survey, part of the gas
-  fired for heat. The oil is a steam-cracker feed after upgrading. No flowsheet; not reviewed.
+  One 5 t/h line pyrolysing sorted PE/PP packaging bales (with PET, PVC, inerts and water) in an
+  extruder-fed, indirectly gas-fired rotary kiln at 475 degC, wax refluxed, HCl scrubbed with
+  caustic, a third of the gas burnt for the kiln and the rest exported. Concept stage, balance
+  solved by core, preliminary LCI per kg of raw oil, the waste burden-free under cut-off.
+description: |
+  Sorted mixed polyolefin packaging bales of the DKR 323-2 type (63.5 wt% PE, 25.5 % PP, 3 % PET,
+  1 % PVC, 2 % inerts, 5 % water) are shredded and dried with flue-gas heat to 0.5 % water,
+  melted to 573 K in a single-screw extruder whose degassing zone draws off the water and the HCl
+  of 90 % of the PVC, and cracked at 748 K in an indirectly gas-fired rotary kiln. The char and
+  the inerts leave the kiln's discharge end through a water-cooled, nitrogen-blanketed screw. A
+  hot condenser at 573 K returns the wax to the kiln until it cracks; a water-cooled condenser
+  gives the raw oil at 313 K. The non-condensable gas and the extruder vent are washed in a
+  pH-controlled caustic scrubber; a third of the clean gas fires the kiln's burners with air
+  preheated to 573 K, the rest is exported.
+
+  The material balance is solved by cheme-as-code: conversion steps for the extruder, the kiln
+  (the polymers per repeat unit cracked to an oil lump C16H27 and the gas of Petrik et al. 2024,
+  the raw oil at 69 % of the dry feed of JRC 2026), the scrubber and the furnace, component
+  separators, a tear on the wax reflux and a design specification for the combustion air. The
+  energy side (the kiln's heat at 10 % of the feed's LHV, JRC 2026, the fuel split, the dryer,
+  the condensers, the electricity) is scripts/balance.py's. Per kg of raw oil: 1.525 kg of
+  bales, 0.525 kWh of electricity, 0.277 kg of gas exported, 42 g of char, 19.5 g of caustic 50
+  wt%, 15 g of nitrogen, 0.38 kg of fossil CO2 from the furnace. The LCI is per kg of raw oil,
+  the exported gas allocated by energy (76.6 % to the oil). See DESIGN.md for every assumption.
 families: [chemical-recycling]
-keywords: [pyrolysis, chemical recycling, plastic waste, polyolefins, pyrolysis oil, steam cracker feed]
-facets: {feedstock_basis: [recycled, electricity], product_classes: [chemicals, fuels], unit_operations: [reaction, condensation], region: EU}
+keywords: [pyrolysis, chemical recycling, plastic waste, polyolefins, mixed polyolefins, DKR 323-2, pyrolysis oil, pyrolysis wax, rotary kiln, extruder, dehydrochlorination, caustic scrubber, steam cracker feed, design specification]
+facets:
+  feedstock_basis: [recycled, electricity]
+  product_classes: [chemicals, fuels]
+  unit_operations: [reaction, condensation, extrusion, drying, absorption, combustion]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. Capacity, the feed's water, PVC and
+# inerts, the wax reflux, the splits and the furnace's temperatures are assumed; the yield, the
+# gas composition and the heat demand from open sources (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate;
+    cheme assess lca --balance closes C, H, O, N, Cl, Na, Si and Ar). cheme process propagate
+    solves the combustion air by a design specification (3 mol% O2 in the flue gas), the wax
+    reflux by a tear, the conversion steps X102, R201, C401 and H201, the component separators
+    and the fuel-gas splitter; the cracking stoichiometry, the caustic and water, the fuel split,
+    the flue-gas temperatures and every energy stream come from scripts/balance.py (15 values
+    re-checked by the library's scripts/check_balance_scripts.py).
 chemistry:
   inputs:
-    - {chemical: mixed-polyolefin-waste, role: feedstock, inventory_key: "feed:mixed-polyolefin-waste", note: "sorted and pretreated; burden-free under cut-off"}
+    - {chemical: mixed-polyolefin-waste, role: feedstock, inventory_key: "feed:MPO", note: "feed:MPO: sorted mixed polyolefin bales (DKR 323-2 type) as received, 5 t/h, 1.525 kg per kg of oil; burden-free under the library's cut-off (D-002, D-003)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "feed:AIR: combustion air of the kiln burners, free; its N2, O2 and argon leave with the flue gas"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:N2", note: "feed:N2: inerting nitrogen, 10 kg per t of bales (ASSUMED); linked to asu-1"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOH", note: "feed:NAOH: caustic soda 50 wt% for the HCl scrubber, counted by mass of the solution; linked to chlor-alkali-1"}
+    - {chemical: water, role: utility, inventory_key: "feed:PW", note: "feed:PW: scrubber make-up water"}
   outputs:
-    - {chemical: plastic-pyrolysis-oil, role: main-product, inventory_key: "product:plastic-pyrolysis-oil"}
-    - {chemical: plastic-pyrolysis-gas, role: co-product, inventory_key: "product:plastic-pyrolysis-gas", note: "the gas not fired for process heat"}
-    - {chemical: pyrolysis-char, role: waste, inventory_key: "output:pyrolysis-char"}
+    - {chemical: plastic-pyrolysis-oil, role: main-product, inventory_key: "product:OIL", note: "raw (not upgraded) pyrolysis oil, 3.28 t/h, about 173 mg/kg Cl and 0.76 wt% O in the model; the functional unit"}
+    - {chemical: plastic-pyrolysis-gas, role: co-product, inventory_key: "product:GASX", note: "the clean gas not burnt in the kiln furnace (two thirds), exported, LHV 46.4 MJ/kg; energy-allocated"}
+    - {chemical: pyrolysis-char, role: waste, inventory_key: "product:CHAR", note: "char with the bales' inerts, 2.9 % of the dry feed; its treatment a reported gap"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BRINE", note: "scrubber bleed, 8 wt% NaCl, to wastewater treatment"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil CO2 of the fuel gas burnt in the kiln furnace"}
+    - {chemical: hydrogen-chloride, role: emission, inventory_key: "emission:HCL", note: "the HCl left in the fuel gas after the scrubber, emitted with the flue gas"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "a US survey median that includes pretreatment and on-site upgrading"}
-basis: {capacity: "per tonne of raw pyrolysis oil (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.525 kWh per kg of oil: shredder 0.117, extruder 0.377, other drives 0.030"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.66 kWh per kg of oil removed: hot condenser, oil condenser, char screw"}
+basis: {capacity: "5 t/h of sorted mixed polyolefin bales (40 kt/a in 8000 h, ASSUMED), 3.28 t/h of raw oil; the LCI per kg of raw oil"}
 publication: {status: public, license: CC-BY-4.0}
 references:
-  - {title: "Gaudillat, P., Marschinski, R., Saveyn, H. (2026) Economic viability of chemical recycling: current and future perspectives. JRC147061, EUR 40766, Annex A.5 and Tables 3, 5 and 7", doi: 10.2760/6105801}
-  - {title: "Garcia-Gutierrez, P. et al. (2023) Environmental and economic assessment of plastic waste recycling. JRC132067, EUR 31423 EN, sections 3.2.2.1 and 3.4", doi: 10.2760/0472}
+  - {title: "Gaudillat, P., Marschinski, R., Saveyn, H. (2026) Economic viability of chemical recycling: current and future perspectives. JRC147061, EUR 40766, Annex A.5 and section 2.3.4.1", doi: 10.2760/6105801}
+  - {title: "Petrik, J., Genuino, H.C., Kramer, G.J., Shen, L. (2024) Pyrolysis of Dutch mixed plastic waste: Lifecycle GHG emissions and carbon recovery efficiency assessment. Waste Management & Research 43(8):1219-1233 (CC BY 4.0)", doi: 10.1177/0734242X241306605}
+  - {title: "Genuino, H.C., Ruiz, M.P., Heeres, H.J., Kersten, S.R.A. (2023) Pyrolysis of mixed plastic waste: Predicting the product yields. Waste Management 156:208-215 (CC BY 4.0)", doi: 10.1016/j.wasman.2022.11.040}
+  - {title: "Genuino, H.C. et al. (2022) Pyrolysis of mixed plastic waste (DKR-350): Effect of washing pre-treatment and fate of chlorine. Fuel Processing Technology 233:107304 (abstract)", doi: 10.1016/j.fuproc.2022.107304}
+  - {title: "Der Gruene Punkt (2024) Rohstofffraktionsspezifikation 323-2 flexible PO-Artikel, DOC-23-50738 v1.00.0001", url: "https://www.gruener-punkt.de/fileadmin/Dateien/Downloads/PDFs/Rohstofffraktionsspezifikationen2024/April/DOC-23-50738_-_Rohstofffraktionsspezifikation_323-2_flexible_PO-Artikel_-_v1.00.0001.pdf"}
   - {title: "Benavides, P.T., Sun, P., Han, J., Dunn, J.B., Wang, M. (2017) Life-cycle analysis of fuels from post-use non-recycled plastics. Fuel 203:11-22 (accepted manuscript, OSTI 1353191)", doi: 10.1016/j.fuel.2017.04.070}
-  - {title: "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 1 Table 1.2 and ch. 2 Table 2.3", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"}
-  - {title: "Channiwala, S.A., Parikh, P.P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063 (the LHV of the modelled (CH2)n feed)", doi: 10.1016/S0016-2361(01)00131-4}
+  - {title: "Garcia-Gutierrez, P. et al. (2023) Environmental and economic assessment of plastic waste recycling. JRC132067, EUR 31423 EN, sections 3.2.2.1 and 3.4", doi: 10.2760/0472}
+  - {title: "IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, ch. 2 Table 2.3", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"}
+  - {title: "Channiwala, S.A., Parikh, P.P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063", doi: 10.1016/S0016-2361(01)00131-4}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/plastic-pyrolysis-1, access: public}

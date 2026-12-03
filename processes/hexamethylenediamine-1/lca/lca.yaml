@@ -1,0 +1,110 @@
+# Goal and scope of the hexamethylenediamine-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of hexamethylenediamine from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the hydrogen to hydrogen-1, the caustic soda
+# to chlor-alkali-1, the adiponitrile to adiponitrile-1, the MP steam as heat and the
+# demineralised water to deionised water, and the shared lci/mappings.yaml links electricity,
+# cooling water and the effluent's treatment through its proxies; there the off-gas's thermal
+# oxidation, the incineration of the lights cut and of the residue, and the Raney nickel make-up
+# stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of hexamethylenediamine made by low-pressure
+  liquid-phase hydrogenation of adiponitrile over Raney nickel in a hexamethylenediamine-water-
+  caustic medium, with a recycle-gas purge, a let-down flash, a caustic phase separation and
+  vacuum distillation, at the concept stage: which raw materials, utilities, wastes and emissions
+  the plant exchanges per kg of hexamethylenediamine, as the foreground for a cradle-to-gate study
+  with the library's hydrogen and caustic soda, and the diamine of the library's polyamide 66.
+functional_unit: {product: HMDAP, amount: 1, unit: kg, source: "1 kg of hexamethylenediamine (modelled 99.985 wt%, 100 ppm(wt) 1,2-diaminocyclohexane), molten at the plant gate to storage, stream S22 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Low-pressure liquid-phase hydrogenation of adiponitrile over chromium-promoted Raney nickel suspended in a hexamethylenediamine-water-sodium hydroxide medium in a gas-lift slurry reactor at 353 K and 2500 kPa(a) (US 3 821 305 A, US 9 446 373 B2), complete conversion, 99.2 % to HMDA; hydrogen circulated with a 3.4 % purge; crude let down to 150 kPa(a), the catalyst withdrawn, washed and returned, the alkali decanted as an aqueous phase; dewatering at 30 kPa(a), the lights (hexamethyleneimine, 1,2-diaminocyclohexane) and the product distilled at 10 kPa(a), the triamine residue at the bottom; 100 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ADNF
+    missing: "linked to processes/adiponitrile-1 (lca/mappings.yaml): adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells"
+    source: "flowsheet stream S1, 0.946 kg/kg (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
+    source: "flowsheet stream S2, 0.0727 kg/kg (D-003, D-006)"
+  - key: feed:NAOH50
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt% by membrane electrolysis, per kg of solution"
+    source: "flowsheet stream S3, 0.83 g/kg of 50 wt% solution (D-005)"
+  - key: feed:DW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S4, the caustic dilution and catalyst slurry water, 0.0418 kg/kg (D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (K-101) and P2 (the adiponitrile pump, the vacuum systems and the column pumps), 0.012 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1300 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2, Q4 and Q6: the reboilers of C-201, C-202 and C-203, 0.75 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 (R-101's reaction heat, core's conversion duty), Q3, Q5, Q7 (the column condensers) and Q8 (the product cooler), 1.39 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the aqueous effluent (water with 0.7 wt% sodium hydroxide, 5.5 wt% hexamethylenediamine, 1.4 wt% hexamethyleneimine and 0.3 wt% ammonia), neutralised first (D-005, D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant with nitrification, per kg, with its amine and ammonia load (processes/utility-wwtp)"
+    source: "flowsheet stream S24, 0.046 kg/kg (D-005, D-007)"
+  - key: product:OFFG
+    treatment: {kind: waste, route: "thermal oxidation of the purge and flash gas (49 wt% hydrogen, 38 wt% nitrogen, 13 wt% ammonia) at the site's thermal oxidiser; the ammonia's NOx not estimated"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: thermal oxidation of a hydrogen-rich vent gas with ammonia, per kg (processes/utility-flare); its heating value is not credited"
+    source: "flowsheet stream S13, 2.6 g/kg (D-006)"
+  - key: product:LIGHTS
+    treatment: {kind: waste, route: "incineration of the lights cut (hexamethyleneimine, 1,2-diaminocyclohexane and HMDA: C, H, N; no halogens or sulfur), hazardous organic liquid waste", hazardous: true}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of hazardous organic liquid waste of this elemental composition, per kg (processes/waste-incineration-1 if it accepts it); a sale of the imine and the DCH is a next-stage option"
+    source: "flowsheet stream S19, 6.6 g/kg (D-007)"
+  - key: product:RESIDUE
+    treatment: {kind: waste, route: "incineration of the distillation residue (bis(hexamethylene)triamine, 6-aminocapronitrile, HMDA and 1.6 wt% sodium hydroxide), hazardous organic liquid waste", hazardous: true}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of hazardous organic liquid waste with its sodium, per kg; the triamine's recovery as a product is a next-stage option"
+    source: "flowsheet stream S23, 6.3 g/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of hydrogen, ammonia and the amines from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the adiponitrile and HMDA tanks (nitrogen-blanketed, vented to the thermal oxidiser, ASSUMED) is not estimated (D-010)."}
+  - {id: oxidiser-nox, method: non-routine, reason: "The NOx and N2O the thermal oxidiser forms from the off-gas's 4.3 kg/h of ammonia belong to the oxidiser's treatment activity, a gap of product:OFFG; not estimated here (D-006, D-010)."}
+consumables:
+  - id: raney-nickel
+    title: Raney nickel catalyst make-up (chromium-promoted, R-101)
+    unit: t
+    per_year: 65
+    catalyst: true
+    metals: {Ni: 0.9}
+    missing: "no background: Raney nickel (nickel-aluminium alloy leached with caustic soda) not mapped yet; connect to: nickel, class 1, and aluminium with the leaching caustic, or a Raney catalyst dataset"
+    uncertainty: {gsd2: 2.0, source: "US 9 446 373 B2 gives 0.3-2 kg per t of HMDA (preferred 0.4-0.9); US 3 821 305 A Example 1 used 3-6 kg per t of adiponitrile without the newer washing"}
+    source: >-
+      US 9 446 373 B2 (SRC-2), Example 1: fresh catalyst consumption 0.65 kg per 1000 kg of HMDA
+      produced, with the withdrawn catalyst washed and returned; 0.65 kg/t x 100 kt/a = 65 t/a.
+      Nickel about 90 wt% ASSUMED (residual aluminium 2-10 wt% after leaching, US 12 415 775;
+      chromium as promoter).
+    disposal:
+      kind: recyclable
+      route: nickel recovery from the spent catalyst (metal refiner), the pyrophoric catalyst kept wet
+      missing: "no background: nickel recovery from spent catalyst not mapped yet"
+      source: "ASSUMED: the spent Raney nickel goes to a nickel refiner, as is usual for nickel catalysts"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with adiponitrile, hydrogen and caustic soda supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #577, unreviewed"

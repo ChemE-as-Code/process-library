@@ -1,0 +1,39 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives (per hour of the 100 kt/a design case, 12.5 t/h of pellets).
+# The tags follow the flowsheet's step ids (step R101 is R-101 with R-102, step E301 is E-301, ...).
+# Volumes, design pressures, temperatures and materials are not set yet (basic engineering); the
+# phosgene-wetted equipment sits in a contained, monitored enclosure (D-009). All values ASSUMED
+# unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: M-101, type: Vessel, service: "Bisphenol A dissolver: flakes dissolved in caustic soda and water under a nitrogen blanket, agitated",
+     notes: "73.4 t/h of solution with 15 wt% bisphenol A and 2.1 mol NaOH per mol (US 8 106 144 B2, example 1a); agitator 50 kW (P1, ASSUMED); nitrogen keeps the bisphenolate from oxidising and discolouring (D-004)."}
+  - {tag: R-101, type: Reactor, service: "Phosgenation pump loop: circulation pump, heat exchanger on cooling water and an unstirred residence tank; bisphenolate, phosgene in dichloromethane, phenol and caustic fed upstream of the pump",
+     notes: "309 K (US 8 106 144 B2 and US 6 613 868 B2: 36-38 degC); circulation about 810 m3/h (65 m3/h per t/h of polymer as in the patents' example 1, [derived]); lumped with R-102 as step R101; 3.13 MW to cooling water (Q1, with the pump's 0.27 MW P2) (D-005, D-008)."}
+  - {tag: R-102, type: Reactor, service: "Tubular reactor after the loop (caustic and the chain terminator added)", notes: "about 10 min (US 6 613 868 B2, example 1), lumped with R-101 (step R101)."}
+  - {tag: R-103, type: Reactor, service: "Catalysed residence reactors: triethylamine added, the chains coupled and the excess phosgene hydrolysed",
+     notes: "309 K; about 10 min after the catalyst (US 6 613 868 B2: 7-10 min; US 8 106 144 B2: 3-30 min preferred); 0.72 MW to cooling water (Q2) (D-005)."}
+  - {tag: V-101, type: Vessel, service: "Phase separator: polymer solution (15 wt% in dichloromethane) from the brine",
+     notes: "152 t/h of emulsion; the organic phase keeps about 0.25 wt% water (US 6 613 868 B2: 0.19-0.26 %) (D-006)."}
+  - {tag: V-201, type: Centrifuge, service: "Acid wash: disc-stack centrifugal separator with its mixer (0.6 wt% hydrochloric acid)",
+     notes: "8.3 t/h of acid wash liquid on 83 t/h of organic phase (about 10 %, ASSUMED); US 8 106 144 B2: 0.5-1.0 wt% HCl (D-006)."}
+  - {tag: V-202, type: Centrifuge, service: "Water washes: four disc-stack centrifugal separators in counter-current with demineralised water",
+     notes: "12.5 t/h of demineralised water; washed to below 100 ppb sodium (US 9 828 464 B2); the centrifuges' drives with V-201 0.53 MW (P3, ASSUMED) (D-006)."}
+  - {tag: E-301, type: HeatExchanger, service: "Pre-evaporator: shell-and-tube heaters on LP steam and flash vessels, to about 65 wt% polymer",
+     notes: "383 K, 150 kPa(a); 7.36 MW of LP steam (Q3); US 9 828 464 B2: flash stages to about 65 % polycarbonate (D-007)."}
+  - {tag: E-302, type: HeatExchanger, service: "Strand (downpipe) evaporator on heat-transfer medium with its separator, to about 0.5 wt% solvent",
+     notes: "553 K, 120 kPa(a); 1.97 MW of HTM heat (Q4) (D-007)."}
+  - {tag: X-301, type: Extruder, service: "Devolatilising twin-screw extruder with vacuum vents and its vacuum pumps",
+     notes: "573 K at the die, vents at about 1 kPa(a); 0.5 ppm dichloromethane in the pellets (US 9 828 464 B2: below 1, preferably below 0.5 ppm); drive 1.25 MW (P4, 0.10 kWh/kg ASSUMED) (D-007)."}
+  - {tag: P-301, type: Pelletizer, service: "Strand pelletiser with water bath, pellet dryer and cooler; with the extruder barrel cooling",
+     notes: "12.5 t/h of pellets at 323 K; 2.64 MW to cooling water with the barrel cooling (Q6) (D-007)."}
+  - {tag: E-303, type: HeatExchanger, service: "Solvent condensers on cooling water (evaporator, extruder and stripper vapours)",
+     notes: "8.87 MW (Q5); the solvent condenses at about 325 K at 150 kPa(a) (thermo 0.6.1) (D-007)."}
+  - {tag: V-301, type: Vessel, service: "Solvent decanter: recovered dichloromethane to the reactor feed, the water phase to the brine tank",
+     notes: "71.4 t/h of recovered solvent (D-007)."}
+  - {tag: A-301, type: Adsorber, service: "Vent recovery: refrigerated vent condenser and activated carbon adsorbers (steam-regenerated)",
+     notes: "3.4 g dichloromethane per t of pellets to air (the eco-profile's aggregated figure taken as this plant's vent, D-007); refrigeration 50 kW (P6, ASSUMED)."}
+  - {tag: T-401, type: Tank, service: "Brine tank: brine, wash waters and decanter water mixed and neutralised", notes: "91.5 t/h (D-006)."}
+  - {tag: C-401, type: Column, service: "Brine steam stripper with reboiler on LP steam, feed/bottoms exchanger and bottoms cooler",
+     notes: "Dichloromethane to about 1 ppm in the bottoms; 1.95 MW of LP steam (Q7), 0.57 MW bottoms cooler (Q8); stages not designed (D-006, L-5)."}

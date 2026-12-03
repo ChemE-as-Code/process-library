@@ -1,0 +1,15 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:AIR,"Ambient air, 20 degC, 60 % RH (free)",operation,input,material,1533.75,kg/h,1.18678,kg,assumed,free,S1
+feed:electricity,"Electric power (AC, grid)",operation,input,energy,152.121,kWh/h,0.117708,kWh,assumed,"missing: linked to the shared grid entry `electricity` in the Atlas build (process.yaml inventory_key): electricity, medium voltage, grid mix of the (undecided) site country",E1
+product:instrument-air,"Instrument air, dried, 8 bar(a), -40 degC pressure dew point",operation,output,material,1292.36,kg/h,1,kg,calculated,coproduct,S9
+product:condensate,Aftercooler and prefilter condensate to the site's wastewater treatment (utility-wwtp),operation,output,material,8.46946,kg/h,0.00655348,kg,calculated,"missing: linked to processes/utility-wwtp in the Atlas build (process.yaml inventory_key, registry slug wastewater): wastewater treatment, per kg",S4
+product:PURGE,Dryer purge and regeneration vent to the atmosphere (air and the moisture removed),operation,output,material,232.917,kg/h,0.180226,kg,calculated,emission,S7
+product:heat-rejected,"Intercooler, cylinder-jacket and aftercooler heat to cooling water, 25/35 degC (utility-cooling-tower)",operation,output,energy,142.054,kWh/h,0.109918,kWh,assumed,"missing: linked to processes/utility-cooling-tower in the Atlas build (process.yaml inventory_key, registry slug cooling-water): heat rejected to cooling water at 25/35 degC, per kWh",E2
+product:AMBIENT,Drive motor losses to the compressor room air (ambient),operation,output,energy,12.17,kWh/h,0.00941688,kWh,assumed,free,E3
+emission:AR,AR to the environment,operation,output,emission,2.9374,kg/h,0.00227289,kg,calculated,free,S7
+emission:CO2,CO2 to the environment,operation,output,emission,0.14517,kg/h,0.000112329,kg,calculated,free,S7
+emission:H2O,H2O to the environment,operation,output,emission,4.85567,kg/h,0.00375721,kg,calculated,free,S7
+emission:N2,N2 to the environment,operation,output,emission,172.21,kg/h,0.133252,kg,calculated,free,S7
+emission:O2,O2 to the environment,operation,output,emission,52.7689,kg/h,0.0408314,kg,calculated,free,S7
+consumable:desiccant,Activated alumina of the dryer towers (D-101),operation,input,material,0.021875,kg/h,1.69264e-05,kg,assumed,"missing: linked to the shared technosphere entry `adsorbent` in the Atlas build (lca/mappings.yaml): zeolite powder as the proxy for activated alumina, as asu-1's TSA beds",
+disposal:consumable.desiccant,"Disposal: Activated alumina of the dryer towers (D-101) (spent activated alumina (non-hazardous: dry air only, oil-free compressor) to landfill)",operation,output,material,0.021875,kg/h,1.69264e-05,kg,assumed,missing: linked to the shared treatment entry `inert-waste-landfill` in the Atlas build (lca/mappings.yaml),consumable:desiccant

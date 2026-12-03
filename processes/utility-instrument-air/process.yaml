@@ -1,31 +1,69 @@
 # Process Atlas manifest of a library utility (process-library#45). Schema:
-# schemas/process.schema.json. A manifest-only process: its LCI dataset is lca/datasets/*.yaml,
-# written from parameters with sources or ASSUMED (see README.md). Tier 1 form, so
-# maturity stays at concept (core's cheme.lci-tier-maturity).
+# schemas/process.schema.json (cheme-as-code/process/v1). Upgraded from the Tier 1 manifest-only
+# entry to a concept-stage Tier 2 entry: flowsheet, balance solved by core, LCI generated from it
+# (lca/dataset.yaml). plant.yaml stays the engineering manifest.
 schema: cheme-as-code/process/v1
 id: utility-instrument-air
 title: "Instrument air, dried, 8 bar(a)"
 summary: >-
-  Utility dataset: dry instrument air at 8 bar(a) (-40 degC pressure dew point), per kg: compressor power from the isothermal work and an ASSUMED efficiency, heatless dryer purge, heat to cooling water, condensate to treatment.
+  Utility: dry instrument air at 8 bar(a) and a -40 degC pressure dew point from an oil-free
+  two-stage screw compressor (intercooler, water-cooled aftercooler, moisture separator), a
+  coalescing prefilter, a heatless desiccant dryer purging 15 % and an afterfilter; 1000 Nm3/h.
+  0.118 kWh per kg (0.152 kWh/Nm3) from the DOE sourcebook's specific power. Concept stage.
+description: |
+  Ambient air (20 degC, 60 % RH) is compressed to 8.5 bar(a) in an oil-free two-stage screw
+  compressor package with an intercooler and a water-cooled aftercooler to 30 degC; the water
+  condensed is drained to the site's wastewater treatment (utility-wwtp). A coalescing prefilter
+  protects a heatless twin-tower activated-alumina dryer, which dries the air to a -40 degC
+  pressure dew point and purges 15 % of its inlet air, with the moisture, to the atmosphere. A
+  particulate afterfilter delivers 1000 Nm3/h of instrument air to the 8 bar(a) header.
+
+  The compressor's electric power is the isothermal work over the package efficiency implied by
+  19.5 kW/100 cfm at 100 psig, the middle of the 17-22 kW/100 cfm the US DOE compressed-air
+  sourcebook gives for lubricant-free rotary screws; the purge is inside the sourcebook's 10-18 %
+  for pressure-swing dryers. The heat to cooling water follows from the package's energy balance
+  (8 % motor losses to the room). Core solves the intake air for the product rate and the moisture
+  separator and dryer as component separators; the humid-air states come from scripts/balance.py
+  (CoolProp). See DESIGN.md.
 families: [utilities]
-keywords: [utility, instrument air, compressed air, dryer]
+keywords: [utility, instrument air, compressed air, oil-free screw compressor, dryer, heatless desiccant dryer, dew point]
 facets: {feedstock_basis: [atmospheric, electricity], unit_operations: [compression, adsorption], region: generic}
+# Honest claim: concept, the lowest level; the compressor power is a sourced specific power, the
+# separations are specified shares (DESIGN.md L-1, L-2).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass and component balances (cheme validate, propagate --check): a
+    design specification sets the intake for 1000 Nm3/h of product, the moisture separator and
+    the dryer are component separators with shares from scripts/balance.py (humid air,
+    CoolProp). The compressor power is from a sourced specific power, the heat to cooling water
+    from the package's energy balance (closed in the script). The preliminary gate-to-gate LCI is
+    generated from the flowsheet; its electricity, heat to cooling water, condensate and
+    desiccant link in the Atlas build. Not reviewed.
 chemistry:
   inputs:
-    - {chemical: air, role: feedstock, note: "ambient air, free"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "ambient air, free: 1.187 kg per kg of product"}
+    - {chemical: aluminium-oxide, role: feedstock, note: "consumable:desiccant: activated alumina of the dryer towers, about 2 x 350 kg replaced every 4 years (ASSUMED), 0.017 g per kg of product; linked to the shared adsorbent entry (lca/mappings.yaml), not to a metallurgical alumina producer"}
   outputs:
-    - {chemical: instrument-air, role: main-product, inventory_key: "product:instrument-air"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:condensate"}
+    - {chemical: instrument-air, role: main-product, inventory_key: "product:instrument-air", note: "kg of dry instrument air at 8 bar(a), -40 degC pressure dew point"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:condensate", note: "condensate of the aftercooler, 6.55 g per kg of product, to wastewater treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-    - {chemical: cooling-water, role: utility, inventory_key: "output:heat-rejected"}
-basis: {capacity: "per unit of the utility delivered (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "0.1177 kWh per kg (0.152 kWh/Nm3) of product: the compressor drive"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:heat-rejected", note: "0.1099 kWh per kg of product to cooling water at 25/35 degC"}
+basis:
+  capacity: "1000 Nm3/h (1292.4 kg/h) of dry instrument air at 8 bar(a) (ASSUMED size)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen); ambient 20 degC, 60 % RH; a cooling-water system at 25/35 degC
 references:
-  - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
-  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
-  - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
+  - {title: "US DOE Advanced Manufacturing Office and Compressed Air Challenge (2016) Improving Compressed Air System Performance: A Sourcebook for Industry, third edition (compressor and dryer fact sheets)", url: "https://www.energy.gov/sites/prod/files/2016/03/f30/Improving%20Compressed%20Air%20Sourcebook%20version%203.pdf"}
   - {title: "Herrmann, S., Kretzschmar, H.-J. and Gatley, D. P. (2009) Thermodynamic properties of real moist air, dry air, steam, water, and ice (ASHRAE RP-1485), HVAC&R Research 15:961"}
+  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
+  - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
+  - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+publication: {status: public, license: CC-BY-4.0}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-instrument-air, access: public}

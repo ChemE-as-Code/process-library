@@ -1,0 +1,136 @@
+# Components and templates of adipic-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (as the chemicals
+# package gives it for the formula), normal_boiling_point and melting_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8):
+# - ideal_gas: what `cheme chemistry thermo` prints from the `chemicals` 1.5.2 package (dHf_298
+#   ATcT or CRC, S_298 CRC or the NIST WebBook, cp_R Poling et al. 5th ed. or a fit to thermo's
+#   TRCIG data for nitric acid), single facts with the package named (library ADR 0037). The
+#   three acids (AA, GA, SA) carry no ideal-gas data: they never leave the liquid here, and the
+#   package's gas heat capacities for them start above 450 K (Joback fits).
+# - liquid_heat_capacity, kJ/(kmol K), used by core for the sensible heat of the conversion step
+#   R101 on the liquid basis (DESIGN.md D-009): thermo 0.6.1's HeatCapacityLiquid at 330 K for
+#   cyclohexanone (ZABRANSKY_SPLINE 189.7), cyclohexanol (ZABRANSKY_SPLINE_C 244.2), nitric acid
+#   (CRCSTD 109.9), water (HEOS_FIT 75.4) and glutaric acid (ZABRANSKY_SPLINE_SAT 288.3);
+#   succinic acid the solid's 153.1 (thermo CRCSTD, 298 K); adipic acid, for which the package
+#   has no heat capacity, Kopp's rule for the solid (6 C x 7.5 + 10 H x 9.6 + 4 O x 16.7 = 207.8;
+#   the same rule gives succinic acid 154.4 against the CRC's 153.1), ASSUMED. The acids are
+#   dissolved in the liquor; their heats of solution and nitric acid's heat of dilution are not
+#   counted (D-009).
+# - normal boiling and melting points: chemicals 1.5.2 / thermo 0.6.1 as packaged.
+# - The heats of reaction of process/reactions.yaml come from the standard formation enthalpies
+#   at 298.15 K of the same package: cyclohexanone (l) -271.2, cyclohexanol (l) -348.2, nitric
+#   acid (l) -174.1, water (l) -285.825, adipic acid (s) -994.3, glutaric acid (s) -960.0,
+#   succinic acid (s) -940.5 kJ/mol (CRC), and the gases' dHf_298 below.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: CHN
+    name: Cyclohexanone
+    formula: C6H10O
+    cas: 108-94-1
+    molar_mass: 98.143
+    normal_boiling_point: 428.55
+    melting_point: 243.12
+    liquid_heat_capacity: 189.67
+    ideal_gas: {dHf_298: -226100.0, S_298: 335.53, cp_R: [4.416, -0.001248, 0.00017367, -2.364e-07, 9.595e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 NIST WebBook, cp_R Poling et al. (5th ed.)"}
+  - id: CHOL
+    name: Cyclohexanol
+    formula: C6H12O
+    cas: 108-93-0
+    molar_mass: 100.159
+    normal_boiling_point: 434.05
+    melting_point: 297.15
+    liquid_heat_capacity: 244.24
+    ideal_gas: {dHf_298: -286200.0, S_298: 353.83, cp_R: [3.239, 0.021585, 0.00010322, -1.4762e-07, 5.885e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 NIST WebBook, cp_R Poling et al. (5th ed.)"}
+  - id: HNO3
+    name: Nitric acid
+    formula: HNO3
+    cas: 7697-37-2
+    molar_mass: 63.013
+    normal_boiling_point: 356.15
+    melting_point: 231.15
+    liquid_heat_capacity: 109.9
+    ideal_gas: {dHf_298: -134160.0, S_298: 266.9, cp_R: [0.949361, 0.0244411, -2.31499e-05, 1.0646e-08, -1.83705e-12], temperature_range: [298.15, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R fitted by core to thermo's TRCIG data 298-1000 K"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_heat_capacity: 75.37
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: AA
+    name: Adipic acid
+    formula: C6H10O4
+    cas: 124-04-9
+    molar_mass: 146.141
+    normal_boiling_point: 610.65
+    melting_point: 426.15
+    liquid_heat_capacity: 207.8
+  - id: GA
+    name: Glutaric acid (by-product, the larger part of the dibasic acids)
+    formula: C5H8O4
+    cas: 110-94-1
+    molar_mass: 132.115
+    normal_boiling_point: 546.15
+    melting_point: 370.15
+    liquid_heat_capacity: 288.35
+  - id: SA
+    name: Succinic acid (by-product)
+    formula: C4H6O4
+    cas: 110-15-6
+    molar_mass: 118.088
+    normal_boiling_point: 507.15
+    melting_point: 460.65
+    liquid_heat_capacity: 153.1
+  - id: N2O
+    name: Dinitrogen monoxide (nitrous oxide)
+    formula: N2O
+    cas: 10024-97-2
+    molar_mass: 44.013
+    normal_boiling_point: 184.68
+    melting_point: 182.35
+    ideal_gas: {dHf_298: 82574.0, S_298: 220.0, cp_R: [3.165, 0.003401, 9.89e-06, -1.88e-08, 8.9e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: "NO"
+    name: Nitrogen monoxide (the NOx, counted as NO)
+    formula: "NO"
+    cas: 10102-43-9
+    molar_mass: 30.006
+    normal_boiling_point: 121.41
+    melting_point: 109.55
+    ideal_gas: {dHf_298: 91089.0, S_298: 210.8, cp_R: [4.534, -0.007644, 2.066e-05, -2.156e-08, 8.06e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.01
+    normal_boiling_point: 194.67
+    melting_point: 216.65
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: dHf_298 ATcT, S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: N2
+    name: Nitrogen (air, and from the N2O decomposition)
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.35
+    melting_point: 63.15
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7.0e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    melting_point: 54.36
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6.0e-09, 1.79e-12], temperature_range: [50, 1000], provenance: given, source: "chemicals 1.5.2: S_298 CRC, cp_R Poling et al. (5th ed.)"}
+templates:
+  - id: process
+    title: Oxidation liquor, mother liquors, gases and product (all components)
+    components: [CHN, CHOL, HNO3, H2O, AA, GA, SA, N2O, "NO", CO2, N2, O2]
+# property_method is a placeholder: no benchmarked package of core covers nitric acid solutions
+# with dissolved dicarboxylic acids (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

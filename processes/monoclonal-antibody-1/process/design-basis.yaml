@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# A monoclonal antibody by CHO fed-batch culture, issue ChemE-as-Code/process-library#572.
+# Values marked ASSUMED are engineering choices of this concept study, not client, licensor or
+# plant data; every decision is in DESIGN.md. Nothing here is a validated GMP process: cell line,
+# medium, resins, membranes, hold times and the virus-clearance claims of a real licence file are
+# out of scope (D-001, D-012).
+schema: cheme/design_basis/v1
+capacity:
+  basis: formulated bulk drug substance (the antibody as 100 %) at the battery limit to frozen storage
+  antibody_kg_per_year: 123             # D-002: 60 batches x 2.047 kg; SRC-1's CHROM case at 6.6 g/L gives 123 kg
+  batches_per_year: 60                  # 4 production bioreactors x 15 batches (SRC-1)
+  operating_hours_per_year: 8040        # 335 operating days (SRC-1)
+  antibody_kg_per_batch: 2.047          # solved by scripts/balance.py (D-003)
+feeds:
+  - name: Chemically defined CHO medium, powder (no library process)
+    source_of_values: "D-004: 29.9 g of powder per L of culture, from SRC-2's 448.52 kg per 15 000 L batch; composition ASSUMED 35 wt% glucose, 40 wt% amino acids and peptides, 12 wt% glutamine, 13 wt% salts, vitamins and trace elements. Serum-free and animal-component-free; the basal charge and the fed-batch feed are one charge in this model"
+    conditions: {temperature_K: 293.15, pressure_kPa_a: 101.325}
+  - name: Water for injection (site utility)
+    source_of_values: "D-004, D-008: 6308 kg per batch (3082 kg per kg of antibody) for the medium, the pH-control base, the process buffer and the formulation buffer; generated outside the battery limit by distillation of purified water (D-009, D-012)"
+  - name: Sterile compressed air (sparge)
+    source_of_values: "D-005: 0.01 vvm over the seed train and the culture, ASSUMED; 132 kg per batch, of which 3.1 kg of oxygen is consumed"
+  - name: Sodium hydroxide (chlor-alkali-1), sodium chloride, sodium dihydrogen phosphate, acetic acid (acetic-acid-1) and Tris base for the buffers
+    source_of_values: "D-008: the recipes and volumes of the Protein A, hold, cation-exchange, anion-exchange and virus-filtration buffers, ASSUMED recipes at sourced column volumes and cycles; 5305 L of buffer per batch"
+  - name: L-Histidine, sucrose and polysorbate 80 for the formulation buffer
+    source_of_values: "D-008: 20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80, ASSUMED (a common IgG formulation); 502 L per batch, 7 diavolumes of the UF/DF"
+products:
+  - name: Formulated bulk drug substance
+    purity: "about 42 g of antibody per kg of solution (48 kg per batch) in the formulation buffer; host-cell protein and DNA lump 22 ppm of the antibody (model, D-008). Aggregates, charge and glycan variants, leached Protein A, endotoxin, bioburden and virus titres are not modelled (limits L-4, L-5); the product of this concept design is not a released drug substance"
+    delivery: {temperature_K: 293.15, pressure_kPa_a: 101.325, battery_limit: "filling into single-use drug-substance containers, then frozen storage (outside the boundary)"}
+  - name: Cell concentrate and spent depth-filter solids (waste)
+    note: "33 kg per batch, to thermal or chemical inactivation and disposal (D-010); not credited"
+  - name: Spent buffers, filtrates and permeates (wastewater)
+    note: "about 6.3 t per batch of dilute salt solutions with the medium's residues, the lost antibody and the host-cell protein; inactivated and sent to the site's wastewater treatment (D-010)"
+  - name: Bioreactor off-gas
+    note: "133 kg per batch of air with 4.3 kg of carbon dioxide, through the exhaust filters (D-005, D-010)"
+utilities:
+  - {name: Electric power, use: "bioreactor agitators and blowers, centrifuge, chromatography, virus-filtration and UF/DF skids, buffer pumps (D-009)", note: ASSUMED}
+  - {name: LP steam 450 kPa(a), pressure_kPa_a: 450, use: "the medium tank's hot-water loop, warming the medium from 293.15 to 310.15 K (D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the seed and production bioreactor jackets at 310.15 K (D-009)", note: ASSUMED}
+  - {name: Clean steam, use: "sterilisation in place of the hard piping and the harvest and buffer transfer lines; not in the balance (D-009, an LCI gap)", note: ASSUMED}
+  - {name: Clean-room HVAC, use: "ISO 7/8 classified rooms around the single-use trains; outside the battery limit and not estimated (D-009, D-012): in published biopharmaceutical assessments the facility's HVAC dominates the energy demand", note: "open input"}
+site:
+  location: ASSUMED generic single-use biopharmaceutical site with water-for-injection and clean-steam utilities, not chosen
+  design_ambient_K: 298.15
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: CHO fed-batch culture at 500 L working volume and a harvest titre of 6.6 g/L, seed train 15 d and production culture 14 d, four bioreactors in staggered mode feeding one downstream train of 2 d; 60 batches a year (SRC-1 Table 1), D-001 to D-003."
+  - "Step yields: centrifuge 92 %, depth filtration 95 % (SRC-1 at 10 % biomass content); Protein A 90 %, cation exchange 90 %, UF/DF 97 % (SRC-2); virus inactivation 99 %, anion-exchange flow-through 95 %, virus filtration 98 %, formulation and sterile filtration 98 %, ASSUMED. Overall 62.0 %, which reproduces SRC-1's 62 % for this route (D-007, D-008)."
+  - "Buffer volumes from column volumes: Protein A 50 L packed, 4 cycles, 19 CV per cycle (14 CV equilibration, wash and regeneration and 5 CV elution, SRC-2); cation exchange 65 L, one cycle, 21 CV (16 + 5, SRC-2); anion exchange 10 L, 10 CV, ASSUMED. Buffer recipes ASSUMED (D-008)."
+  - "The culture is six lumped conversions over glucose, glutamine and an amino-acid lump, calibrated to the titre; no kinetics, no viable-cell count, no metabolite control (limit L-1, D-005)."
+  - "The separations are component separators with specified recoveries; core has no chromatography, membrane or virus-filtration model (limits L-2 to L-4, D-007, D-008)."
+  - "Single-use bioreactor bags, filter capsules, chromatography resins and membranes are consumables of lca/lca.yaml, not streams (D-012); cleaning in place of the stainless parts is not in the balance (D-009)."

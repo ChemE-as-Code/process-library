@@ -1,0 +1,38 @@
+# Reactions of propylene-glycol-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: the non-catalytic hydration of propylene oxide in excess water as a series of
+# ring openings (each glycol takes up a further propylene oxide):
+#   HYD1  PO + H2O -> PG,  HYD2  PO + PG -> DPG,  HYD3  PO + DPG -> TPG
+# R101 is a conversion step given by `selectivity:` in the flowsheet (complete conversion of
+# the propylene oxide and the kmol of each glycol formed per kmol of propylene oxide), from a
+# consecutive-reaction model with one relative rate fitted to an open patent example
+# (scripts/balance.py, D-004). TPG lumps tripropylene glycol and the heavier glycols.
+# Heats of reaction on the liquid basis at 298.15 K, from liquid formation enthalpies
+# (chemicals 1.5.2): propylene oxide -123.27 (WebBook), water -285.825 (ATcT), propylene
+# glycol -501.0 (CRC) kJ/mol. chemicals has no liquid value for DPG or TPG: HYD2 and HYD3 take
+# HYD1's value, ASSUMED (the same ring opening by a hydroxyl group; the package's ideal-gas
+# estimates give -89 kJ/mol (Joback) to -103 kJ/mol (Yaws) for HYD2 in the gas, D-004).
+# Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD1
+    title: Hydration of propylene oxide to propylene glycol
+    equation: C3H6O + H2O -> C3H8O2
+    stoichiometry: {PO: -1, H2O: -1, PG: 1}
+    phase: liquid
+    heat_of_reaction: {value: -91904, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K (chemicals 1.5.2): -501.0 + 123.27 + 285.825 kJ/mol; header, D-004"}
+    sources: ["US 2,623,909 A (Celanese, 1952); EP 2 108 639 A1 (Shell, 2009); Wikipedia, Propylene glycol"]
+  - id: HYD2
+    title: Propylene oxide and propylene glycol to dipropylene glycol
+    equation: C3H6O + C3H8O2 -> C6H14O3
+    stoichiometry: {PO: -1, PG: -1, DPG: 1}
+    phase: liquid
+    heat_of_reaction: {value: -91904, temperature: 298.15, provenance: assumed, source: "HYD1's value, ASSUMED: no liquid formation enthalpy of dipropylene glycol in chemicals 1.5.2; its ideal-gas estimates give -89 (Joback) to -103 kJ/mol (Yaws) on the gas basis (D-004)"}
+    sources: ["US 2,623,909 A; EP 2 108 639 A1 (MPG/DPG weight ratio)"]
+  - id: HYD3
+    title: Propylene oxide and dipropylene glycol to tripropylene glycol (and heavier)
+    equation: C3H6O + C6H14O3 -> C9H20O4
+    stoichiometry: {PO: -1, DPG: -1, TPG: 1}
+    phase: liquid
+    heat_of_reaction: {value: -91904, temperature: 298.15, provenance: assumed, source: "HYD1's value, ASSUMED (as HYD2; D-004)"}
+    sources: ["Akyalcin (2017), Chem. Ind. Chem. Eng. Q. 23(4) 573 (series scheme)"]

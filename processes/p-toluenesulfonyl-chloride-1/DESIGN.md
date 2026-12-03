@@ -36,7 +36,10 @@ the locator is the part of the document).
 | SRC-8 | processes/btx-1, chlor-alkali-1, asu-1 (this library) | toluene (a co-product of reformate extraction), caustic soda 50 wt%, gaseous nitrogen | library, internal | feed links (D-004, D-012) |
 | SRC-9 | Ullmann's Encyclopedia of Industrial Chemistry: Benzenesulfonic Acids and Their Derivatives (doi:10.1002/14356007.a03_507) and Chlorosulfuric Acid (doi:10.1002/14356007.a07_017.pub2) | - | not read (licensed); named by the route scouting and by Wikipedia | leads only, nothing taken |
 | SRC-10 | Harding, V. J. (1921) J. Chem. Soc., Trans. 119, 1261: the sulphonation of toluene with chlorosulphonic acid | - | not read (title and metadata only; named by SRC-1 as giving a favourable p:o ratio at higher temperature) | lead only |
-| SRC-11 | Property data of core's environment and the NIST WebBook: the `chemicals` 1.5.2 package (its packaged CRC Handbook tables: `chemicals.miscdata.CRC_inorganic_data` and `CRC_organic_data` for densities and boiling points, `chemicals.heat_capacity.CRC_standard_data` for heat capacities; `chemicals.phase_change.Tb`), CoolProp's IAPWS water (saturation, latent heat, viscosity, heat capacity), and the NIST Chemistry WebBook, SRD 69 (https://webbook.nist.gov: toluene and NH4Cl condensed-phase data, toluene and HCl phase-change data) | per component in `process/materials.yaml`; the dryer's latent heats (D-008); LP steam saturation; the wash filtrates' viscosity (D-007) | open data packages queried and WebBook pages read (2026-11-05); facts only. The CRC values come from the tables packaged in `chemicals`, not from the printed (licensed) handbook | materials, D-007, D-008, D-009 |
+| SRC-11 | Property data of core's environment and the NIST WebBook: the `chemicals` 1.5.2 package (open-source, MIT; the version core pins; its packaged CRC Handbook tables: `chemicals.miscdata.CRC_inorganic_data` and `CRC_organic_data` for densities and boiling points, `chemicals.heat_capacity.CRC_standard_data` for heat capacities; `chemicals.phase_change.Tb`), CoolProp's IAPWS water (saturation, latent heat, viscosity, heat capacity), and the NIST Chemistry WebBook, SRD 69 (https://webbook.nist.gov: toluene and NH4Cl condensed-phase data, toluene and HCl phase-change data) | per component in `process/materials.yaml`; the dryer's latent heats (D-008); LP steam saturation; the wash filtrates' viscosity (D-007) | open-source packages queried and WebBook pages read (2026-11-05); single values, facts only; not open data (library ADR 0037). The CRC values come from the tables packaged in `chemicals`, not from the printed handbook (the CRC Handbook of Chemistry and Physics, 2014 edition as chemicals cites it; a licensed book, not read here) | materials, D-007, D-008, D-009 |
+| SRC-12 | Wikipedia, Hydrochloric acid, https://en.wikipedia.org/wiki/Hydrochloric_acid | physical properties table by concentration: total vapour pressure of the solution at 20 C, 1.95 kPa at 10 wt% and 1.40 kPa at 20 wt% HCl (values the article takes from the International Critical Tables), boiling point 103 C at 10 wt%; the azeotrope at 20.2 wt% HCl and 108.6 C | read 2026-11-19; CC BY-SA, facts only (the International Critical Tables not read) | D-017 (Q101's dissolved HCl) |
+| SRC-13 | Pfaudler, DIN BE Reactors: A solid design which can take a lot (product brochure, undated), the copy held by the ToxicDocs archive, https://cdn.toxicdocs.org/6w/6w5no2KXL29O4y5NvyoOJ4Ea9/6w5no2KXL29O4y5NvyoOJ4Ea9.pdf | p. 3: the BE series to DIN 28136, from 1600 l rated capacity; p. 5: the nominal reactor sizes to DIN 28136-1 (1600, 2500, 4000, 6300, 8000, 10000, 12500, 16000, 20000, 25000 l); p. 8, BE 4000 specifications: nominal volume 4000 l, overall capacity 5390 l, jacket capacity 605 l, heat exchange surface 13.23 m2, main dimension d1 1800 mm (BE 6300: 6300 l, 8190 l, 18.02 m2, d1 2200 mm); p. 6, drives and motors: the motors are rated for the real medium's physical properties and the operating conditions (no power listed) | read 2026-11-19 (text extracted from the PDF); vendor document, facts only | D-018 (R-101) |
+| SRC-14 | 3V Tech, Datasheet: Glass lined reactor - BE, capacity from 1.000 L to 6.300 L (2024), https://3v-tech.com/wp-content/uploads/2023/04/3V-Tech_Glass-Lined-Reactor-–-BE_240315.pdf | p. 1: type BE to DIN 28136, dimensions to DIN 28136; p. 2, type BE 4.000: vessel capacity 5425 l, jacket capacity 550 l, jacketed area 13.2 m2, d1 1800 mm, drive GRO-100 with a turbine of d5 740 mm at 105 rpm and Pa 7.5 kW (BE 1.000: 3 kW; BE 6.300: 8820 l, 18 m2, d1 2000 mm) | read 2026-11-19 (text extracted from the PDF); vendor document, facts only | D-018 (cross-check of SRC-13; R-101's agitator P1, D-009) |
 
 Searched and not found openly (2026-11-05): kinetics or reaction calorimetry of the
 chlorosulfonation of toluene, a sourced formation enthalpy of liquid chlorosulfonic acid or a
@@ -88,41 +91,47 @@ intermediate (tosylates, sulfonamides), larger than NBS (500 t/a) but still a ba
 LCI is per kg and does not depend on the scale; the batch size does (D-003).
 
 ## D-003 Batch basis, recipe and vessels (2026-11-05)
-Decision: one batch makes 1748.95 kg of dried p-TsCl (stream S24); the recipe
+Revised by D-018 (2026-11-19): R-101 is a standard DIN 28136 BE 4000 vessel (5.39 m3 overall,
+filled at most to its nominal 4 m3), so its heat-up is shorter and the batch 0.05 % smaller;
+the numbers below are those of the revision.
+Decision: one batch makes 1748.15 kg of dried p-TsCl (stream S24); the recipe
 (`process/recipe.yaml`) has four unit procedures:
 - CHLOROSULFONATE on R-101, one vessel over E101, R101 and R102 (`units`, core ADR 0057):
-  nitrogen purge 0.25 h, first acid charge 0.5 h, heat 298 -> 338 K 0.21 h (from the jacket),
+  nitrogen purge 0.25 h, first acid charge 0.5 h, heat 298 -> 338 K 0.20 h (from the jacket),
   dose 7.0 h (salt 1 h, then toluene 6 h) and post-reaction 0.07 h to 0.99 conversion of the
   toluene (both from R101's model), cool 338 -> 308 K 0.65 h (jacket), second acid portion
   0.17 h and hold 1 h (SRC-1), transfer 4 h (the mass dosed into Q-101, as long as Q101's
-  dosing): 13.85 h;
+  dosing): 13.85 h (13.845 h);
 - QUENCH on Q-101 over E102, Q101 and CR101: dose 4 h and post-reaction 0.02 h (Q101's model),
   precipitation hold 1 h, slurry transfer 1 h, rinse 0.5 h, next heel 0.5 h, heel cooled
   298 -> 288 K 0.53 h (jacket): 7.55 h;
 - FILTER on F-101 over F101, W101, F102, W102 and F103: filtrations 5.59 h, 1.34 h and 1.39 h
   (Ruth, from the filters' filtration data), two reslurry washes 0.5 h each, discharge 0.5 h,
-  rinse 0.5 h: 10.33 h;
+  rinse 0.5 h: 10.32 h;
 - DRY on DR-101: receive 0.5 h, dry 11.50 h (D101's drying rate on 15 m2), discharge 0.5 h:
   12.50 h.
-R-101 is the bottleneck: cycle 13.85 h, 571.8 batches in 7920 h; one batch takes 36.7 h from
+R-101 is the bottleneck: cycle 13.85 h, 572.0 batches in 7920 h; one batch takes 36.7 h from
 the purge to the dryer's discharge. The flowsheet's flows are the recipe's year averages:
-1748.95 kg x 571.8 / 7920 h = 126.26 kg/h of S24 (no `cheme.recipe-basis` finding). The batch
+1748.15 kg x 572.0 / 7920 h = 126.26 kg/h of S24 (no `cheme.recipe-basis` finding). The batch
 size was found by fixed-point iteration (the heating and cooling times depend on the vessel, so
 on the batch: lesson L-6).
 Dosing times: the patent's 2-3 h of toluene is a laboratory figure. At plant scale the jacket
 sets it: with 2.5 h R101's peak duty was 1.7 times what R-101's jacket removes at the charge, so
-the salt is added over 1 h and the toluene over 6 h; the jacket (U 300 W/(m2 K) enamelled, 4.92
-m2 wetted at the charge, cooling water at 298 K) removes 59.0 kW against the model's peak 50.3
-kW. The quench is dosed over 4 h on brine at 258 K: the jacket (23.4 m2 at the charge) removes
-210 kW against the model's peak of 190.5 kW (`cheme process recipe`, core 1.10.0): the model's
+the salt is added over 1 h and the toluene over 6 h; the jacket (U 300 W/(m2 K) enamelled, 5.11
+m2 wetted at the charge, cooling water at 298 K) removes 61.4 kW against the model's peak 50.3
+kW (4.92 m2 and 59.0 kW in the 4 m3 vessel before D-018). The quench is dosed over 4 h on
+brine at 258 K: the jacket (23.4 m2 at the charge) removes 210 kW against the model's peak of
+190.4 kW (190.5 kW before D-018's 0.05 % smaller batch; `cheme process recipe`): the model's
 135 kW without it (the reactions and the dose S8 cooled from 308 to 288 K, about 8 kW of it the
 dose's sensible heat) and the dosed acids' heat of solution, 16.03 kW as a year average (57694
 kJ/h), 799 MJ a batch (x 13.85 h) released at the dose's rate over the 4 h: 799000 kJ / 14400 s
 = 55.5 kW. Until core 1.10.0 that share was added to the model's 135 kW by hand (D-009, D-014);
 the model now takes it (D-015).
-Vessels (fill 0.8, H/D 1.2 enamelled, 1.0 for the Nutsche, ASSUMED): R-101 4 m3, given and not
-sized (core sizes it from R101's model alone, 2.04 m3, while R102's second acid portion adds
-1.16 m3 in the same vessel: 3.11 m3 of reaction mass, 78 % of 4 m3; L-1); Q-101 20 m3 (14.95 m3
+Vessels (fill 0.8, H/D 1.2 enamelled, 1.0 for the Nutsche, ASSUMED): R-101 a standard DIN 28136
+BE 4000, given and not sized (D-018: 5.39 m3 overall, filled at most to its nominal 4 m3, H/D
+1.18 for its 1.8 m diameter; R101's model holds 2.04 m3, and R102's second acid portion adds
+1.16 m3 in the same vessel: 3.20 m3 just after that charge, 80 % of the nominal volume, then
+3.11 m3 of reaction mass (S8) once R102 has converted it; L-1); Q-101 20 m3 (14.95 m3
 of slurry, 75 %); F-101 20 m3 (sized by the slurry it takes in, D 2.94 m; its plate the filter
 area); DR-101 4 m3 (2.06 m3 of wet cake, 52 %), heated area 15 m2 (jacket and shaft of a paddle
 dryer, ASSUMED).
@@ -291,9 +300,11 @@ models, core ADR 0059, D-014; the others hand arithmetic given in the flowsheet'
     at the dryer's vacuum (5.6 kPa at 308 K, 3.2 kPa at 298 K) needs a coolant colder than the
     298 K cooling water;
   - the wash water chilled from 298 to 278 K in T-101, Q9 11.82 kW (508.36 kg/h, E103);
-- electricity 24.4 kW: R-101 agitator 3 kW, Q-101 agitator 11 kW at 55 % occupancy (6 kW),
+- electricity 28.9 kW: R-101 agitator 7.5 kW (the BE 4000's catalogue drive, SRC-14; 3 kW
+  before D-018), Q-101 agitator 11 kW at 55 % occupancy (6 kW),
   Nutsche agitator 4 kW at 73 % and paddle drive 7.5 kW plus vacuum pump 3 kW at 90 % (12.4 kW),
-  scrubber pump and fan 3 kW. All ASSUMED.
+  scrubber pump and fan 3 kW. The rated powers are taken as the draws while occupied; all
+  ASSUMED except R-101's rating, which is read.
 The crystallizers CR101, W101 and W102 are adiabatic (`process/simulation.yaml`): the heat of
 crystallisation of p-TsCl is small and not known openly. The temperatures of the washes and of
 the waste acid S26 (285.33 K) are therefore the mixes of their inlets (D-007). The vent mix S27
@@ -303,8 +314,8 @@ the dilution heat is in Q5, to the brine terminal, so product:BRINE counts it.
 Still left out: the heat losses and gains of the vessels and tanks, and the heats of
 crystallisation.
 During R101's toluene dosing the jacket removes up to 50 kW (the model's peak). During the
-quench it removes up to 190.5 kW, the model's peak with the dose's heat of solution (55.5 kW of
-it over the 4 h of dosing; D-003, D-015).
+quench it removes up to 190.4 kW (190.5 kW before D-018), the model's peak with the dose's heat
+of solution (55.5 kW of it over the 4 h of dosing; D-003, D-015).
 
 ## D-010 Wastes (2026-11-05)
 Decision: the mother liquor, the wash filtrates and the dryer condensate (12.6 kg per kg
@@ -387,6 +398,9 @@ slower one makes the design unsafe and the cycle impractical, and its 1302 m3/h 
 times the vent (design finding, D-014). Calorimetry (heat of reaction, heat-flow profile,
 accumulation, gas release rate, TD24 of the mass and the product) decides this before basic
 engineering. Screening values only, not a reaction-hazard assessment.
+Core 1.12.0 (2026-11-19) reproduces this table and gives the largest release over the batch
+itself; the scan's finer steps (k/3 to k/50), the accumulation limits for the interlocks and the
+decisions on the bubble-point MTT and Q101's dissolved HCl are in D-017.
 
 ## D-012 Preliminary gate-to-gate LCI (2026-11-05)
 Decision: `cheme assess lca --write` per kg of dried p-TsCl from the flowsheet's year averages;
@@ -399,13 +413,15 @@ shared vocabulary entry: its proxy, SO3 + HCl in their stoichiometric 0.687 and 
 (SRC-6: the industrial route), is recorded in lca.yaml and here and not linked, since
 sulfuric-acid-1's SO3 is internal to it and a stoichiometric proxy would leave out the oleum
 handling (CONTRIBUTING, "Gaps": a correct gap rather than a doubtful link). Ammonium chloride is
-a gap as well.
-Per batch, not in the flowsheet (core ADR 0053, library ADR 0035): nitrogen 175 kg (about 140
-Nm3: R-101's purge, F-101 pressed for three filtrations, DR-101's vacuum broken twice; ASSUMED),
-0.100 kg per kg; rinses of Q-101 and F-101, 2 x 1 m3 (ASSUMED), 1.14 kg per kg, to the
+a gap as well. (Superseded for the chlorosulfonic acid by D-016: linked through the library's
+estimate proxy, marked as an estimate.)
+Per batch, not in the flowsheet (core ADR 0053, library ADR 0035): nitrogen 180 kg (about 144
+Nm3: R-101's purge with 3 volumes of its 5.39 m3, F-101 pressed for three filtrations, DR-101's
+vacuum broken twice; ASSUMED), 0.103 kg per kg (175 kg, 140 Nm3 and 0.100 kg per kg with the
+4 m3 R-101 before D-018); rinses of Q-101 and F-101, 2 x 1 m3 (ASSUMED), 1.14 kg per kg, to the
 wastewater treatment. R-101 is not rinsed: it is kept dry.
 Per kg p-TsCl: chlorosulfonic acid 2.32 kg, toluene 0.612 kg, ammonium chloride 0.160 kg,
-caustic soda 50 wt% 0.871 kg, water 12.66 kg (plus 1.14 kg of rinses), electricity 0.193 kWh,
+caustic soda 50 wt% 0.871 kg, water 12.66 kg (plus 1.14 kg of rinses), electricity 0.229 kWh (0.193 kWh before D-018),
 LP steam 0.340 kWh, cooling water 0.610 kWh removed, brine 0.811 kWh removed (of it 0.435 kWh
 the quench Q5, with 0.127 kWh of the dosed acids' dilution heat, 0.202 kWh the dryer's vacuum
 condenser Q8 and 0.094 kWh the wash water's chilling Q9), waste acid 12.6 kg,
@@ -414,8 +430,8 @@ strips from R-101 (core 1.10.0's vent vapour on a scratch copy: about 0.29 g per
 the dryer's vacuum vent (emission_exclusions).
 
 ## D-013 Dedicated train (2026-11-05)
-Decision: R-101, Q-101, F-101, DR-101 and T-201 make only p-TsCl, batch after batch: 571.8
-batches in 7920 h on a dedicated train (ASSUMED, library ADR 0035).
+Decision: R-101, Q-101, F-101, DR-101 and T-201 make only p-TsCl, batch after batch: 572.0
+batches in 7920 h (571.8 before D-018) on a dedicated train (ASSUMED, library ADR 0035).
 Reason: one product per process folder (library ADR 0002); a share of a multipurpose train
 cannot be checked without the other products' campaigns.
 Out of scope, so not LCI gaps: the changeover cleaning between campaigns of other products, the
@@ -546,13 +562,269 @@ Rejected: keeping Q10 (a hand copy of what the model now holds, and the jacket m
 by hand); adopting the vent vapour for a 0.03 mol% effect that would put the toluene in the
 wrong outlet.
 
+## D-016 Chlorosulfonic acid through the library's estimate proxy (2026-11-12)
+Decision: feed:CSA links to the shared estimate proxy `chlorosulfonic-acid` of
+`lci/mappings.yaml` (library ADR 0039, issue #419), through this entry's `lca/mappings.yaml`
+(`chemical: chlorosulfonic-acid`): per kg of acid, by the stoichiometry of SO3 + HCl -> HSO3Cl
+with the registry's molar masses (80.057, 36.458 and 116.515 g/mol), 0.687096 kg SO3 and
+0.312904 kg HCl. The HCl is hydrogen-chloride-1's product, hydrochloric acid 33 wt-%, counted by
+its HCl (0.948194 kg of the acid, `content` HCl 0.33, which the build checks against that
+product's composition). The SO3 is the background's (`sulfur-trioxide`, market for sulfur
+trioxide, RER, a name not yet checked against a licensed copy): sulfuric-acid-1's only product
+is 98.5 wt-% acid, its SO3 absorbed inside the plant, and taking SO3 back out of the acid would
+count a step that is not made; no library entry makes SO3 or oleum. The build marks the exchange
+as an estimate in the exported dataset (`atlas estimate`, the technological pedigree raised from
+3 to 4, the dataset's TfS DQR 2.3333 -> 2.3556, TeR 3.0 -> 3.0667) and links a library producer
+of chlorosulfonic acid instead once one exists. ASSUMED: the HCl of the 33 wt-% acid stands for
+the dry gas the route takes (the absorption is counted, the drying or desorption is not). Not
+counted by the proxy: the oleum handling, the SO3 distillation, the reaction's heat removal, the
+acid's purification, its losses and transport; so it is low by an unknown amount. This entry's
+own LCI, the gate-to-gate inventory, is unchanged: only the Atlas link of the feed changes, and
+the LCA outputs are regenerated for the lca.yaml text.
+Reason: issue #419; D-012 kept the proxy unlinked because the library could not mark a proxy as
+an estimate or link part of it to a library product. ADR 0039 does both, so the feed's burden
+is no longer left out (a gap counts none) while the Atlas does not show it as modelled.
+Rejected: SO3 as sulfuric-acid-1's acid by its SO3 content (a step not made, and the wrong
+direction of the plant's chemistry); keeping the gap (ADR 0039 makes the estimate visible, which
+was the reason for it). Ammonium chloride stays a gap: the same mechanism could link it as NH3
+(ammonia-1) and HCl (hydrogen-chloride-1), left for its own change.
+
+## D-017 Issue #427: the vent margin, the interlocks' limits and the relief on core 1.12.0 (2026-11-19)
+Context: library issue #427 lists this entry's finding from D-011 and D-014: the vent has about
+3 % margin at the design rates, is at its capacity at k/10 and is 8.7 times over at k/100; dosing
+interlocks and an emergency relief sized from calorimetry are needed. Re-run on the library's
+core pin 0e85885 (cheme-as-code 1.12.0 with QSDsan): `cheme process reactor-hazards --json` and
+`cheme process recipe` on the entry, and the rate sensitivity on scratch copies with every rate
+constant of R101 and Q101 divided by a factor (nothing else changed, not committed). The model
+files are unchanged by this decision; the entry still needs only cheme-as-code 1.10.
+- **Core 1.12.0 reproduces the screening.** R101: dT_ad 238.1 K, MTSR 343.6 K at 7 h, MTT 383.75
+  K (toluene), gas release at the MTSR 60.28 m3/h (0.40); the largest release over the batch
+  (`gas_release.largest_over_batch`, ADR 0069) 145.5 m3/h at 3600 s, the end of the salt
+  addition, at its MTSR 338.3 K, 0.97 of the 150 m3/h vent. Core now gives this itself; until
+  1.11.0 it came from `stirred_tank.vent_gas_rate` over the cooling profile by hand (L-8).
+  k/10: 150.2 m3/h at 3600 s (1.001); k/100: 1302 m3/h at 25200 s (8.68). Q101: 11.79 m3/h at
+  the MTSR, 14.07 m3/h over the batch at 14400 s (0.094). The tables of D-011 stand. New outputs:
+  each dosed reactant's accumulation (`accumulations`: R101 toluene 1.69 % at 7 h and NH4Cl
+  0.272 % at 1 h, the share that can still react the same) and Q101's dissolved HCl (below).
+  `cheme process recipe`: R-101's normal vent peak 144.9 m3/h at 0.026 h, 609.8 kg HCl a batch.
+- **The 3 % margin at the design rates is the margin of normal operation, not of a runaway.**
+  At the end of the salt addition R-101 holds 0.272 % of the NH4Cl dosed: SALT keeps pace with
+  the feed, and the content at its MTSR (338.3 K, 0.1 K above T_p) releases what the salt
+  addition releases anyway (145.5 against the recipe's 144.9 m3/h). A cooling failure there adds
+  almost nothing; what decides the vent's load is the salt's feed rate. Decision: the salt
+  feeder's largest delivery, not its set point, is the design rate of the 1 h addition, 279.6 kg/h
+  of NH4Cl (S3 20.1835 kg/h of flows x 13.8516 h a batch, in 1 h), by the feeder's size or a
+  speed limit, so an operator's or a controller's error cannot raise the HCl rate above the
+  vent's; the vent line and the scrubber T-201 are then specified for the feeder's maximum
+  delivery. The screened capacity stays the ASSUMED 150 m3/h of D-014 (no vent is sized yet).
+  Rejected: lengthening the salt addition to widen the margin (it halves the normal peak, but
+  R-101 is the bottleneck: one more hour on its 13.85 h cycle, the batch size, R-101's fill
+  above 0.8 and the whole balance change, for a margin the feeder's limit gives without that);
+  raising the vent capacity by an unsized number (D-014).
+- **A temperature trip alone cannot protect the salt addition.** A cooling failure at the end
+  of it raises the content to 338.3 K at k and 339.2 K at k/10 (0.1 and 1.0 K above T_p) while
+  the release reaches 0.97 and 1.00 of the vent. The salt interlock (D-014, item 5) therefore
+  needs a measure of the accumulation itself, not only the temperature: decision, the
+  accumulation is the amount dosed less the HCl vented (one mol of HCl per mol of NH4Cl, toluene
+  reacting, the stoichiometry of SALT, SULP and SULO), from the feeder's and the toluene pump's
+  totals and the vent's HCl flow; the toluene's high-temperature trip remains useful (MTSR 343.6
+  K at k, 362.4 K at k/10). This rests on D-005's ASSUMED: no HCl dissolves in the hot acid; the
+  HCl held up in the mass is an open input that offsets the measurement.
+- **The interlocks' limits, from the model.** The scan of the rate constants (all of R101's and
+  Q101's divided by the same factor) gives the accumulation at which the largest release over
+  the batch reaches the 150 m3/h vent:
+
+  | case | toluene accumulation (7 h) | NH4Cl accumulation (1 h) | R101 MTSR | release at the MTSR | largest release over the batch |
+  |---|---|---|---|---|---|
+  | k | 1.69 % | 0.272 % | 343.6 K | 60.3 m3/h | 145.5 m3/h at 3600 s, 0.970 |
+  | k/3 | 3.63 % | 0.81 % | 349.8 K | 76.7 m3/h | 146.6 m3/h at 3600 s, 0.977 |
+  | k/10 | 7.64 % | 2.67 % | 362.4 K | 132.7 m3/h | 150.2 m3/h at 3600 s, 1.001 |
+  | k/11 | 8.08 % | 2.94 % | 363.7 K | 140.9 m3/h | 150.7 m3/h at 3600 s, 1.005 |
+  | k/12 | 8.50 % | 3.20 % | 365.0 K | 149.1 m3/h | 151.2 m3/h at 3600 s, 1.008 |
+  | k/13 | 8.90 % | 3.46 % | 366.3 K | 157.5 m3/h | 157.5 m3/h at 25200 s, 1.050 |
+  | k/20 | 11.37 % | 5.25 % | 373.9 K | 218.5 m3/h | 218.5 m3/h at 25200 s, 1.457 |
+  | k/30 | 14.24 % | 7.74 % | 382.6 K | 314.7 m3/h | 314.7 m3/h at 25200 s, 2.098 |
+  | k/50 | 18.78 % | 12.50 % | 396.1 K | 540.6 m3/h | 540.6 m3/h at 25200 s, 3.604 |
+  | k/100 | 27.06 % | 23.28 % | 420.1 K | 1302 m3/h | 1302 m3/h at 25200 s, 8.680 |
+
+  Decision, the limits the interlocks are designed to: the salt feed stops before the NH4Cl
+  accumulated reaches about 2.7 % of the salt dosed (the vent's capacity at k/10), and the
+  toluene dosing stops before the toluene accumulated reaches about 8.5 % of the toluene dosed
+  (the vent's capacity at k/12; at k/13, 8.9 %, it is 1.05 times over). The MTT (383.75 K) is
+  reached only between 14.2 % (k/30, 382.6 K) and 18.8 % (k/50, 396.1 K): the vent, not the
+  boiling of toluene, sets the toluene's limit. The limits hold for a reaction slowed as in the
+  scan (a lower temperature, a poisoned or wet charge: Ea 50 kJ/mol puts k/12 at about 297 K);
+  an accumulation built by overdosing at the design rate releases more at the same
+  accumulation, which the feeders' rate limits (above and for the toluene pump, 178.4 kg/h,
+  S4 77.2601 kg/h of flows x 13.8516 h in 6 h) cover instead. These are model limits on ASSUMED
+  rate laws, not trip set points: the set points, the instruments, their accuracy, the voting,
+  the response time and the reliability (SIL) of each interlock are left to the HAZOP and the
+  LOPA of basic engineering; nothing here states them.
+- **The bubble-point MTT (`hazard.mtt_from: bubble-point`) is not adopted.** Run on a scratch
+  copy with the latent heats at the normal boiling point by Riedel from chemicals 1.5.2's
+  packaged critical data (toluene 33.5, ClSO3H 41.1 (its Tc 700 K and Pc 8.5 MPa from the Yaws
+  tables chemicals packages), water 42.1, H2SO4 64.7 kJ/mol; ASSUMED, not committed), it puts
+  R101's MTT at 558.1 K (k), 499.2 K (k/10) and 447.2 K (k/100), and 601.1 K after SULP: the
+  worst moment's content is mostly sulfonic acids and ammonium salts without a vapour pressure,
+  so Raoult's law leaves almost nothing to boil. That is no credible MTT for a mass of
+  chlorosulfonic acid, which decomposes near its boiling point (materials.yaml), and whose
+  latent heat and vapour pressure are not sourced (L-5). Q101's bubble point, 375.0 K, is above
+  water's 373.12 K. Core's default, the lowest normal boiling point in the liquid (toluene for
+  R101, water for Q101), is lower in both and stays.
+- **Q101's dissolved HCl (`dissolved_release`, `cheme.reactor-hazard-dissolved`, info): likely
+  not a cooling-failure release, but not yet shown; whether T-201 needs a caustic reserve for it
+  stays open** (restated after the review of PR #505). Core reports up to 11.76 kmol (428.7 kg) of HCl held in the
+  quench liquor at 4.02 h, a batch, boiling at 188.2 K below the MTSR (298.2 K): the 90 % of
+  the HCl formed that D-006 keeps dissolved (ASSUMED). It would far exceed the scrubber's normal
+  excess of caustic, about 1.0 kmol a batch (S28's 1.3741 kmol/h of NaOH against S27's 1.3018
+  kmol/h of HCl, x 13.8516 h). Core leaves the gas's solubility out (ADR 0069), so it names the
+  inventory, not a release. The liquor holds about 2.6 wt% HCl (D-006), far below hydrochloric
+  acid's azeotrope at 20.2 wt% and 108.6 C; at 20 C the total vapour pressure over 10 wt%
+  hydrochloric acid is 1.95 kPa and over 20 wt% 1.40 kPa, below pure water's 2.34 kPa, and 10
+  wt% acid boils at 103 C (Wikipedia, Hydrochloric acid, physical properties table, its vapour
+  pressures from the International Critical Tables, read 2026-11-19, SRC-12; water's 2.339 kPa
+  at 293.15 K from CoolProp's IAPWS water, SRC-11). These are total vapour pressures of the
+  binary HCl-water system, mostly water's: they bound the HCl's partial pressure over 10 to 20
+  wt% acid at 20 C from above and show a water-rich vapour below the azeotrope, but they do not
+  give the HCl partial pressure, and none is read here. They indicate that a warming of 10 K to
+  the MTSR, about 75 K below the liquor's boiling, releases a small share of the dissolved HCl,
+  and that a boiling liquor below the azeotrope gives off mostly water; for the binary acid, not
+  the real liquor. The real liquor holds about 10.6 wt% H2SO4 (with 2.6 wt% HCl and 3.6 wt%
+  NH4HSO4), and the sulfuric acid raises the HCl's volatility by an amount not read here.
+  Not decided: a caustic reserve in T-201 for the quench's dissolved inventory as a
+  cooling-failure measure. None is added to the model or the equipment list until the
+  measurement below gives the HCl partial pressure over the real liquor at 288 to 298 K: if the
+  HCl a cooling failure drives out of Q-101 (that partial pressure carried out by Q-101's vent
+  gas, or the share desorbed as the liquor warms 10 K) can exceed the scrubber's normal excess of
+  about 1.0 kmol a batch, T-201 needs a reserve (or a larger caustic charge) for it; if not, no
+  reserve. The screened Q101 release keeps the ASSUMED 10 % vented share. Also left open: the
+  dosing point, where the 100 % acid mass meets the heel, and the same inventory's fate in the
+  waste acid (D-010).
+- **The other new features have nothing to act on here.** No consecutive pair among the counted
+  reactions (R101's SALT, SULP and SULO consume the feeds; R102's chlorination is a conversion
+  step; Q101's TSHP and TSHO hydrolyse the dosed sulfonyl chlorides, not a product of HYD), so
+  core reports no `network` and `hazard.potential: network` would change nothing. No vent
+  condenser on R-101 or Q-101 (D-015), so `cheme.process-condenser-freezing` has nothing to check
+  (it reports nothing); the dryer's vacuum condenser Q8 is hand arithmetic, not a vent
+  condenser. `batch.vent.inerts` and `head_space` are not used: R-101 is purged with nitrogen
+  before the charge (D-003) and the HCl formed then sweeps the head space; no nitrogen pad during
+  the reaction is in the design (ASSUMED). A pad fitted in basic engineering adds its flow to the
+  vent's load and is screened with `inerts` and `head_space` then. `vapour.henry` and
+  `heat_of_absorption`: no Henry's-law gas (D-015).
+- **What stays open, and what it gates.**
+  - Blocked vent and emergency relief: core 1.12.0 screens neither the pressure of a blocked
+    vent nor a two-phase relief (ADR 0069, known limitations). R-101's relief (a bursting disc to
+    a catch tank and the scrubber, D-014 item 3) is sized by a DIERS method for a gassy system
+    from an adiabatic test of the reaction mass at the worst moment, the end of the toluene
+    dosing, with toluene accumulated at the interlock's limit (about 8.5 %) and at the design
+    rate (1.69 %): the self-heat rate dT/dt and the gas generation dP/dt (closed-cell, a
+    VSP2- or ARC-type test). It gates the relief area, the catch tank's volume and whether the
+    150 m3/h vent and its scrubber stand.
+  - Reaction calorimetry (heat-flow, RC1-type, with the off-gas measured) of the salt addition
+    and of the toluene dosing at 338 K: the heats of SALT and SULP, the thermal conversion, the
+    accumulation of NH4Cl and of toluene over the dosing and the HCl evolution rate. It gates
+    the rate laws behind the limits of 2.7 % and 8.5 % above (they move with the measured
+    accumulation-to-release relation), the 1 h and 6 h dosing times and the margin at the design
+    rates.
+  - TD24 of the reaction mass at the end of the toluene dosing, of the mass after R102 and of
+    the dried product (DSC, then ARC): it gates the criticality class (none is stated) and
+    whether the MTSR range of the scan (up to 420 K at k/100) reaches a decomposition.
+  - The HCl held up in the hot acid in R-101 (D-005) and the HCl partial pressure over the
+    quench liquor (above; about 10.6 wt% H2SO4, 2.6 wt% HCl, 3.6 wt% NH4HSO4, 288 to 298 K):
+    laboratory solubility or VLE data; the first gates the accumulation measure of the
+    interlocks, the second whether T-201 needs a caustic reserve for Q-101's 11.76 kmol of
+    dissolved HCl against its normal excess of about 1.0 kmol a batch (not decided until then).
+  - Vendor data: the salt feeder's and the toluene pump's maximum delivery (their rate limits).
+  - Human sign-off: the interlocks' set points, their SIL and their reliability (HAZOP, LOPA);
+    the relief design; this decision's review (AGENTS.md: reviewed and merged by a human).
+Reason: issue #427 asks each entry's finding to be settled where a model or a sourced
+engineering decision can; the margin at the design rates is a feed-rate question the feeder's
+limit settles, the interlocks' limits follow from the model's scan, and the relief and the
+class need measurements that no model here replaces.
+
+## D-018 R-101 a standard DIN 28136 BE 4000 vessel (2026-11-19)
+Decision (revises D-003's R-101): R-101 is a glass-lined stirred vessel of the standard DIN 28136
+type BE 4000, its volume in the recipe that vessel's and not a sized one:
+- `volume: 5.39` m3, the overall capacity of the BE 4000 (5390 l, SRC-13; SRC-14 gives 5425 l
+  for the same size, 0.6 % more);
+- `fill_fraction: 0.7421`, its nominal volume over that, 4000 / 5390 (ASSUMED: the nominal volume
+  is taken as the most the vessel is filled; neither catalogue defines it, and DIN 28136-1, a
+  paid standard, was not read);
+- `aspect_ratio: 1.18`, the straight cylinder of 5.39 m3 with both catalogues' inner diameter
+  d1 1800 mm (4 x 5.39 / (pi x 1.8^3) = 1.177; core's vessel then has D 1.798 m).
+Result (`cheme process recipe`, core 1.13.0): R102 takes in 3.20 m3 just after the second acid
+portion, the batch's largest content, 80 % of the nominal volume and 59 % of the overall
+capacity; R101's model holds 2.04 m3. No `cheme.recipe-vessel`, and `process recipe` exits 0.
+What follows from the larger diameter:
+- the jacket: 5.11 m2 wetted at the charge (4.92 m2 in the 4 m3 vessel) removes 61.4 kW against
+  R101's peak 50.3 kW (59.0 kW before); both catalogues give about 13.2 m2 for the whole jacket,
+  core takes the smaller area wetted at the charge;
+- the jacket times: heat-up 298 -> 338 K 0.205 h (0.213 h: the first acid charge wets 4 % more
+  area in the wider vessel), cool-down 338 -> 308 K 0.653 h (0.651 h: the 2.04 m3 after the
+  dosing wets slightly less); R-101's cycle 13.8516 -> 13.8453 h, 23 s shorter, and it stays the
+  bottleneck (Q-101 55 %, F-101 75 %, DR-101 90 % utilised);
+- the batch size, re-iterated as in D-003 (lesson L-6, batch = 126.263 kg/h x cycle): 1748.95 ->
+  1748.15 kg, 571.8 -> 572.0 batches a year. The flowsheet's year averages do not change, except
+  the dryer's Q6, 40.8382 -> 40.8392 kW (DR-101's vessel heated once a batch, more batches);
+- each per-batch amount 0.05 % smaller: Q-101's jacket peak 190.4 kW (190.5), R101's gas release
+  at the MTSR 60.25 m3/h (60.28), Q101's dissolved HCl 11.75 kmol, 428.5 kg (11.76 kmol, 428.7
+  kg); the largest releases over the batch (145.5 and 14.07 m3/h), the MTSRs and the MTTs do not
+  change. D-011, D-014, D-015 and D-017 keep the values of their dates; none of their findings
+  moves;
+- the nitrogen per batch: R-101 purged with 3 volumes of 5.39 m3 (16.2 Nm3, 12 Nm3 before), so
+  about 144 Nm3 and 180 kg a batch, 0.103 kg per kg (D-012);
+- R-101's agitator P1 3 -> 7.5 kW: SRC-14 p. 2 gives the BE 4000 a turbine drive of 7.5 kW
+  (GRO-100, turbine d5 740 mm at 105 rpm; 3 kW is the BE 1.000's). The ASSUMED 3 kW (about
+  0.75 kW per m3) is replaced by that read rating, taken as the year-average draw at 100 %
+  occupancy as the entry takes the other agitators' ratings (D-009; ASSUMED: a motor is rated above
+  what its agitator absorbs, so this is an upper estimate). SRC-13 p. 6 says Pfaudler rates its motors
+  for the medium and the operating conditions, so the vendor's motor may differ. Electricity
+  24.4 -> 28.9 kW, 0.193 -> 0.229 kWh per kg in the LCI (D-013);
+- unchanged: the reactors' models and the hazards' screening otherwise; no cost estimate
+  exists yet (TEA open).
+Reason: core 1.13.0's `cheme.recipe-vessel` showed that the given 4 m3 was 80.04 % full at the
+ASSUMED 0.8 just after R102's second acid portion (L-1). The 4 m3 of the first design is the
+BE 4000's size name: catalogues list the size by its nominal volume, and the vessel holds 5.39 m3
+overall. A standard size from an open catalogue keeps the vessel one that can be bought, and its
+volume, diameter and jacket are read, not assumed.
+Rejected:
+- `vessel.size_from: steps` (core ADR 0073): 4.0025 m3 at the ASSUMED 0.8, or the R10 5 m3 when
+  rounded; no catalogue lists either as an enamelled vessel, and the 0.8 is a rule of thumb;
+- the next standard size, BE 6300 (6300 l nominal, 8190 l overall, 18.02 m2, SRC-13): R102's
+  3.20 m3 fits the BE 4000 with 0.8 m3 to spare; the larger vessel would take the first acid
+  charge (1.16 m3) at a lower level and change nothing that limits the batch;
+- a smaller batch in a 4 m3 vessel: R-101 is the bottleneck at 100 % use, so a smaller batch
+  needs a shorter cycle for the same 1000 t/a, which its jacket-limited 7 h of dosing does not
+  give; it would need a second train.
+Assumes: the nominal volume as the most the vessel is filled; core's straight cylinder with a flat
+bottom for the wetted area (the real vessel has a dished bottom, so the area at the charge
+differs somewhat); U 300 W/(m2 K) as in D-003; the vessel's metal still out of the jacket times
+(the catalogues' total weights include jacket and drive, D-015).
+Open: the vendor's usable volume and the jacket's height, for the area R102's 3.20 m3 wets
+(basic engineering); Q-101 (20 m3), F-101 (20 m3) and DR-101 (4 m3) stay sized by core's R10
+rounding at the ASSUMED fill and are not matched to a catalogue (no finding on them).
+
 ## Core features used (cheme-as-code 1.10.0)
+
+Screened on core 1.12.0 as well (the library's pin 0e85885, D-017), with no change to the model
+files: the largest gas release over the batch and each dosed reactant's accumulation (ADR 0069)
+are read for R101 and Q101, and Q101's dissolved HCl (`cheme.reactor-hazard-dissolved`) is
+decided in D-017. Tried on scratch copies and not adopted: `hazard.mtt_from: bubble-point`
+(D-017). Nothing to act on: `hazard.potential: network` (no consecutive pair),
+`cheme.process-condenser-freezing` (no vent condenser), `vent.inerts`, `head_space`,
+`vapour.henry`, `heat_of_absorption` (ADR 0071); design specifications (ADR 0070) and the
+batch still's phases and cut conditions (ADR 0068): no recycle, no still.
+
+On core 1.13.0 (the library's pin b97a833) `propagate --check`, `recipe`, `reactors`,
+`reactor-hazards` and `crystallizers` give the same numbers as on 1.12.0; the one new finding was
+`cheme.recipe-vessel` at R-101 (R102's intake against the given vessel, ADR 0073; L-1), resolved
+by D-018 (a standard BE 4000 vessel).
 
 Core 1.10.0 part:
 
 | feature | where | ADR |
 |---|---|---|
-| a dose's `heat_of_solution`: in the semi-batch's duty (term `solution`), its peak cooling duty and the recipe's jacket check, and in dT_ad (not the MTSR) | Q101's dose S8 (the acids' dilution heat; Q5 54.946 kW, the jacket's 190.5 kW peak, dT_ad 39.1 K), D-015 | 0063 |
+| a dose's `heat_of_solution`: in the semi-batch's duty (term `solution`), its peak cooling duty and the recipe's jacket check, and in dT_ad (not the MTSR) | Q101's dose S8 (the acids' dilution heat; Q5 54.946 kW, the jacket's 190.5 kW peak on 1.10.0, 190.4 kW since D-018, dT_ad 39.1 K), D-015 | 0063 |
 
 Tried on a scratch copy and not adopted (D-015): `batch.vent.vapour` on R101 (toluene 0.033
 mol% of the vent). Not used: `still.column`, `purity`, `still.condenser_port` (ADR 0061, no
@@ -581,12 +853,19 @@ nothing is dosed as a gas; `hazard.reactions` (D-014); recycle `tears:` (ADR 006
 
 ## Core limits hit (for core issues)
 
-- L-1: a recipe vessel over `units` holding a batch step is sized from that step's model alone.
-  R102, a conversion step after R101 in the same vessel, adds the second acid portion (1.16 m3
-  a batch), so the sized 3.15 m3 would have held 3.11 m3 at 99 %. R-101's volume is given (4 m3)
-  and the check passes against R101's 2.04 m3 only. Core should size a `units` vessel from the
-  largest content of any of its steps (as it already does for a dryer's vessel), and check the
-  jacket against every step's duty.
+- L-1 (partly resolved in core 1.13.0, ADR 0073; the entry's finding resolved by D-018): a recipe vessel over `units` holding a batch
+  step is sized from that step's model alone. R102, a conversion step after R101 in the same
+  vessel, adds the second acid portion (1.16 m3 a batch), so the sized 3.15 m3 would have held
+  3.11 m3 of reaction mass at 99 %, and less than the 3.20 m3 just after the charge. R-101's
+  volume is given (4 m3). Core 1.13.0 checks what such a step takes in against a given vessel:
+  R102 takes in 3.202 m3 per batch (S6 and S7 by their components' liquid molar volumes, before
+  its conversion takes the mass to S8's 3.11 m3), 80.04 % of the 4 m3, just over its ASSUMED
+  fill fraction 0.8. `cheme validate` and `cheme process recipe` therefore report
+  `cheme.recipe-vessel` (warning) at CHLOROSULFONATE, and `process recipe` exited 1. Resolved
+  by D-018 as a design decision, not by moving an ASSUMED number: R-101 is a standard DIN 28136
+  BE 4000 (5.39 m3 overall, filled at most to its nominal 4 m3, SRC-13, SRC-14), which R102's
+  3.20 m3 fills to 80 % of its nominal volume. Still open in core: the jacket is checked against
+  the batch step's duty only, not R102's.
 - L-2 (resolved in core 1.10.0): the semi-batch counted no heat of dilution or mixing of a dosed
   liquid: the H2SO4 and the sulfonic acids dosed into the quench heel release about 58 MJ per
   hour of flows (30 % of the quench's heat), which was missing from the model's duty, the jacket
@@ -632,7 +911,9 @@ nothing is dosed as a gas; `hazard.reactions` (D-014); recycle `tears:` (ADR 006
   a blocked vent is still not screened (no head space or relief model). Core takes that release
   only at the moment of the highest MTSR, not the largest over the batch: R101's largest, at the
   end of the salt addition, and Q101's, at the end of the dosing, come from `vent_gas_rate` over
-  the cooling profile (D-011), and the test checks them.
+  the cooling profile (D-011), and the test checks them. Resolved for the largest release in
+  core 1.12.0: `gas_release.largest_over_batch` (ADR 0069) gives the same 145.5 and 14.07 m3/h
+  (D-017). The blocked vent's pressure and a two-phase relief are still not screened.
 
 ## Method and dependency table
 
@@ -652,10 +933,25 @@ nothing is dosed as a gas; `hazard.reactions` (D-014); recycle `tears:` (ADR 006
 | LCI inventory | done, most backgrounds unmapped | D-012 |
 
 ## Open inputs
+R-101 (D-018): the vendor's own usable volume of the BE 4000 and its jacket's height; Q-101,
+F-101 and DR-101 matched to catalogue sizes.
 Kinetics, heats of reaction and the gas release rate (calorimetry), TD24 of the reaction mass and
-the product; the gas release rate of a runaway and R-101's emergency relief (D-014); the second stage's conversion against time and temperature; the solubility of
+the product; the gas release rate of a runaway and R-101's emergency relief (D-014; the
+measurements and what each gates are listed in D-017); the HCl held up in R-101's hot acid (the
+interlocks' accumulation measure) and the HCl partial pressure over the quench liquor (D-017);
+the salt feeder's and the toluene pump's maximum delivery (vendor data, D-017); the interlocks'
+set points, SIL and reliability (HAZOP, LOPA; D-017); the second stage's conversion against time and temperature; the solubility of
 p-TsCl in the acid liquor; how much of the ortho oil the cake keeps (the product's o-TsCl
 content and its assay, D-002); the heat of dilution of the 50 wt% caustic (D-009); the heats of dilution of the acids dosed into the quench (D-015); the vessels' metal for the jacket times (D-015); chlorosulfonic acid's vapour pressure near 338 K, for the vent's vapour (L-5); filtration and wash data and the drying rate from trials; the HCl's split between
 vent and liquor in the quench, in operation and at a cooling failure (the screened Q101 release
 counts the ASSUMED 10 %, all of it would be up to 141 m3/h, D-011, D-014); the product specification (assay, o-TsCl, TsOH, acidity, water);
 acid and HCl recovery (D-010); a TEA (`operation.batch: {recipe: true}`).
+
+## Amendment 2026-12-03: btx-1 upgraded to Tier 2 (process-library#633)
+
+btx-1's hand-written Tier 1 dataset (`lca/datasets/btx-reformate-extraction.yaml`) is replaced
+by the dataset of its concept flowsheet. The toluene link in `lca/mappings.yaml` now names
+`processes/btx-1/lca/dataset.yaml`, `product:TOLUENE`: the same product of the same route, kg for kg,
+still a co-product by mass allocation; its stated grade is 99.86 wt% toluene with traces of benzene, xylenes and non-aromatics, taken as pure here as
+before (btx-1 DESIGN.md D-011). This plant's own study does not read the link; `cheme assess
+lca --check` is current.

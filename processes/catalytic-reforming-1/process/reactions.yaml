@@ -1,0 +1,166 @@
+# Reactions of catalytic-reforming-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications on lumps, not kinetics. The network is the lumped one of the
+# open CCR model that SRC-1 (Atarianshandiz et al. 2023, after Iranshahi et al.) tunes, reduced to
+# one lump per class and carbon number (the normal and iso paraffins together, the alkylcyclohexanes
+# and alkylcyclopentanes together, D-003): per carbon number n = 6 to 9
+#   DHn  naphthene dehydrogenation        CnH2n -> CnH2n-6 + 3 H2
+#   DCn  paraffin dehydrocyclisation      CnH2n+2 -> CnH2n-6 + 4 H2 (through the naphthene)
+#   HCn  paraffin hydrocracking           CnH2n+2 + (n-3)/3 H2 -> n/15 (C1 + C2 + C3 + C4 + C5)
+# (the hydrocracking products in equal moles, SRC-1 supplementary Table S3, reactions 62 to 65 and
+# 68 to 71; for n = 6 the source writes 2/5 and one H2; HC7 and HC8 are written for 15 mol of the
+# paraffin so that their coefficients are whole numbers), plus coke laid down on the catalyst (CK,
+# taken as carbon from the C9+ aromatics) and the two regenerator reactions (CB, CL). Paraffin and
+# naphthene isomerisation, dealkylation and transalkylation are not modelled (D-004).
+#
+# Overall conversions over the four reactors (fraction of the lump in the fresh naphtha, D-004):
+#   naphthenes to aromatics   C6 0.9, C7 0.97, C8 0.98, C9+ 0.98 (ASSUMED near-complete; C6 lower: the
+#                             C6 naphthenes are mostly methylcyclopentane, slow to aromatise)
+#   paraffins to aromatics    C6 0.18, C7 0.36, C8 0.47, C9+ 0.51
+#   paraffins hydrocracked    C6 0.35, C7 0.26, C8 0.22, C9+ 0.18
+# The paraffin rates rise with carbon number (ASSUMED shape) and are scaled by two factors so that
+# (a) the C5+ reformate holds 75 wt% aromatics, the 65.4 wt% total aromatic yield over the 87.4
+# wt% C5+ yield of US 8,668,824 B2 run 1 at RON 100 (SRC-3), and (b) 5.5 wt% of the feed is
+# cracked to C3 + C4, as in US 11,834,615 B2's two examples at 8 bar (5.55 and 5.4 wt%, SRC-4).
+# Each reactor step in process/flowsheet.yaml converts its share as a fraction of the lump entering
+# it (core: parallel conversions of the key's inlet flow). The cumulative shares after R-101 to
+# R-104 are 0.55, 0.90, 0.99, 1 for the naphthenes, 0.10, 0.30, 0.70, 1 for dehydrocyclisation and
+# 0.05, 0.255, 0.644, 1 for hydrocracking (ASSUMED: naphthenes react first; D-005). The conversion
+# given on each reaction below is R-101's; the flowsheet names every reactor's.
+# Heats of reaction: ideal gas at 298.15 K from the formation enthalpies of process/materials.yaml
+# (calculated); scripts/balance.py integrates them with the components' ideal-gas heat capacities.
+# Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DH6
+    title: Dehydrogenation of the C6 naphthenes to aromatics
+    equation: C6H12 -> C6H6 + 3 H2
+    stoichiometry: {N6: -1, A6: 1, H2: 3}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal function)"
+    conversion: {key: N6, value: 0.495, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.9 (header)"}
+    heat_of_reaction: {value: 205260, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrogenation reactions 1 to 7"]
+  - id: DH7
+    title: Dehydrogenation of the C7 naphthenes to aromatics
+    equation: C7H14 -> C7H8 + 3 H2
+    stoichiometry: {N7: -1, A7: 1, H2: 3}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal function)"
+    conversion: {key: N7, value: 0.5335, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.97 (header)"}
+    heat_of_reaction: {value: 205110, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrogenation reactions 1 to 7"]
+  - id: DH8
+    title: Dehydrogenation of the C8 naphthenes to aromatics
+    equation: C8H16 -> C8H10 + 3 H2
+    stoichiometry: {N8: -1, A8: 1, H2: 3}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal function)"
+    conversion: {key: N8, value: 0.539, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.98 (header)"}
+    heat_of_reaction: {value: 202500, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrogenation reactions 1 to 7"]
+  - id: DH9
+    title: Dehydrogenation of the C9+ naphthenes to aromatics
+    equation: C9H18 -> C9H12 + 3 H2
+    stoichiometry: {N9: -1, A9: 1, H2: 3}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal function)"
+    conversion: {key: N9, value: 0.539, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.98 (header)"}
+    heat_of_reaction: {value: 200200, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrogenation reactions 1 to 7"]
+  - id: DC6
+    title: Dehydrocyclisation of the C6 paraffins to aromatics
+    equation: C6H14 -> C6H6 + 4 H2
+    stoichiometry: {P6: -1, A6: 1, H2: 4}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal and acid functions)"
+    conversion: {key: P6, value: 0.018, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.18 (header)"}
+    heat_of_reaction: {value: 250120, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrocyclisation reactions 26 to 39 (paraffin to aromatic)"]
+  - id: DC7
+    title: Dehydrocyclisation of the C7 paraffins to aromatics
+    equation: C7H16 -> C7H8 + 4 H2
+    stoichiometry: {P7: -1, A7: 1, H2: 4}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal and acid functions)"
+    conversion: {key: P7, value: 0.036, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.36 (header)"}
+    heat_of_reaction: {value: 237750, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrocyclisation reactions 26 to 39 (paraffin to aromatic)"]
+  - id: DC8
+    title: Dehydrocyclisation of the C8 paraffins to aromatics
+    equation: C8H18 -> C8H10 + 4 H2
+    stoichiometry: {P8: -1, A8: 1, H2: 4}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal and acid functions)"
+    conversion: {key: P8, value: 0.047, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.47 (header)"}
+    heat_of_reaction: {value: 226220, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrocyclisation reactions 26 to 39 (paraffin to aromatic)"]
+  - id: DC9
+    title: Dehydrocyclisation of the C9+ paraffins to aromatics
+    equation: C9H20 -> C9H12 + 4 H2
+    stoichiometry: {P9: -1, A9: 1, H2: 4}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (metal and acid functions)"
+    conversion: {key: P9, value: 0.051, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.51 (header)"}
+    heat_of_reaction: {value: 236100, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), dehydrocyclisation reactions 26 to 39 (paraffin to aromatic)"]
+  - id: HC6
+    title: Hydrocracking of the C6 paraffins to C1 to C5 in equal moles
+    equation: C6H14 + 1 H2 -> 2/5 (CH4 + C2H6 + C3H8 + C4H10 + C5H12)
+    stoichiometry: {P6: -1, H2: -1.0, CH4: 0.4, C2H6: 0.4, C3H8: 0.4, NC4: 0.4, NC5: 0.4}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (acid function)"
+    conversion: {key: P6, value: 0.0175, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.35 (header)"}
+    heat_of_reaction: {value: -47242, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), hydrocracking of the normal paraffins, reactions 62 to 65 (the iso paraffins, 68 to 71, alike)"]
+  - id: HC7
+    title: Hydrocracking of the C7 paraffins to C1 to C5 in equal moles
+    equation: 15 C7H16 + 20 H2 -> 7 (CH4 + C2H6 + C3H8 + C4H10 + C5H12)
+    stoichiometry: {P7: -15, H2: -20, CH4: 7, C2H6: 7, C3H8: 7, NC4: 7, NC5: 7}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (acid function)"
+    conversion: {key: P7, value: 0.013, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.26 (header)"}
+    heat_of_reaction: {value: -938085, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2); per extent of the equation as written (15 mol of the paraffin, integer coefficients so that the elements balance exactly)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), hydrocracking of the normal paraffins, reactions 62 to 65 (the iso paraffins, 68 to 71, alike)"]
+  - id: HC8
+    title: Hydrocracking of the C8 paraffins to C1 to C5 in equal moles
+    equation: 15 C8H18 + 25 H2 -> 8 (CH4 + C2H6 + C3H8 + C4H10 + C5H12)
+    stoichiometry: {P8: -15, H2: -25, CH4: 8, C2H6: 8, C3H8: 8, NC4: 8, NC5: 8}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (acid function)"
+    conversion: {key: P8, value: 0.011, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.22 (header)"}
+    heat_of_reaction: {value: -1160325, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2); per extent of the equation as written (15 mol of the paraffin, integer coefficients so that the elements balance exactly)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), hydrocracking of the normal paraffins, reactions 62 to 65 (the iso paraffins, 68 to 71, alike)"]
+  - id: HC9
+    title: Hydrocracking of the C9+ paraffins to C1 to C5 in equal moles
+    equation: C9H20 + 2 H2 -> 3/5 (CH4 + C2H6 + C3H8 + C4H10 + C5H12)
+    stoichiometry: {P9: -1, H2: -2.0, CH4: 0.6, C2H6: 0.6, C3H8: 0.6, NC4: 0.6, NC5: 0.6}
+    phase: vapor
+    catalyst: "Pt-Sn on chlorided alumina, moving bed (acid function)"
+    conversion: {key: P9, value: 0.009, provenance: assumed, source: "D-004, D-005: R-101's share of an overall 0.18 (header)"}
+    heat_of_reaction: {value: -93072, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (chemicals 1.5.2)"}
+    sources: ["Atarianshandiz, McAuley, Shahsavand (2023) Processes 11:2838, supplementary Table S3 (the reaction network of Iranshahi et al.), hydrocracking of the normal paraffins, reactions 62 to 65 (the iso paraffins, 68 to 71, alike)"]
+  - id: CK
+    title: Coke laid down on the catalyst (taken as carbon from the C9+ aromatics)
+    equation: C9H12 -> 9 C + 6 H2
+    stoichiometry: {A9: -1, COKE: 9, H2: 6}
+    phase: vapor
+    conversion: {key: A9, value: 0.00141, provenance: assumed, source: "D-005: the fraction of R-104's C9+ aromatics that lays down 0.275 kg of coke per t of naphtha, the midpoint of the REF BREF's 0.05 to 0.5 kg/t burnt off in a CCR regenerator (SRC-5, section 3.6); all of it in R-104 and as carbon, ASSUMED"}
+    heat_of_reaction: {value: -7900, temperature: 298.15, provenance: calculated, source: "formation enthalpies of process/materials.yaml, coke as graphite"}
+    sources: ["EU JRC (2015) REF BREF, EUR 27140 EN, section 3.6 (coke burnt off in the regenerator)"]
+  - id: CB
+    title: Coke burn in the regenerator
+    equation: C + O2 -> CO2
+    stoichiometry: {COKE: -1, O2: -1, CO2: 1}
+    phase: vapor
+    conversion: {key: COKE, value: 1.0, provenance: assumed, source: "D-007: the coke burnt off completely to CO2 (the REF BREF gives CO in the vent below 10 mg/Nm3, SRC-5), ASSUMED"}
+    heat_of_reaction: {value: -393474, temperature: 298.15, provenance: calculated, source: "formation enthalpies of process/materials.yaml, coke as graphite"}
+    sources: ["EU JRC (2015) REF BREF, EUR 27140 EN, sections 2.6 and 3.6"]
+  - id: CL
+    title: Oxychlorination with the chloriding agent (tetrachloroethylene burnt to HCl; the chlorine taken up and lost again by the catalyst not resolved)
+    equation: C2Cl4 + O2 + 2 H2O -> 2 CO2 + 4 HCl
+    stoichiometry: {PCE: -1, O2: -1, H2O: -2, CO2: 2, HCL: 4}
+    phase: vapor
+    conversion: {key: PCE, value: 1.0, provenance: assumed, source: "D-007: the chloriding agent's chlorine leaves the regenerator as HCl at steady state (what the catalyst takes up it loses again), ASSUMED"}
+    heat_of_reaction: {value: -661096, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml"}
+    sources: ["EU JRC (2015) REF BREF, EUR 27140 EN, section 2.6 (oxychlorination with an organic chloride in the CCR regenerator)"]

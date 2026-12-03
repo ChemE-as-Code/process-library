@@ -1,0 +1,117 @@
+# Process Atlas manifest of 1-4-butanediol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: 1-4-butanediol-1
+title: "1,4-Butanediol by the Reppe route: acetylene and formaldehyde to butynediol, hydrogenation, distillation (100 kt/a)"
+summary: >-
+  A continuous plant: acetylene and 50 wt% formalin react over a slurried cuprous acetylide
+  catalyst to 2-butyne-1,4-diol; the solution is hydrogenated over suspended Raney nickel at
+  3 MPa, evaporated and distilled under vacuum to 99.95 wt% 1,4-butanediol. Concept stage,
+  100 kt/a, the loops solved by core's design specifications, preliminary LCI; the producer
+  thf-1 links its butanediol to.
+description: |
+  Acetylene and aqueous formaldehyde react at 368 K and 140 kPa(a) over a complex cuprous
+  acetylide with bismuth on magnesium silicate, slurried in three back-mixed stirred stages, as
+  GAF's low-pressure process of US 4 117 248 A runs it: HC#CH + 2 HCHO -> HOCH2C#CCH2OH, with
+  propargyl alcohol as the intermediate. The acetylene is fed in excess at a partial pressure
+  of about 0.65 atm (the patent: below 2 atm), compressed by a water-sealed liquid-ring machine
+  to 150 kPa(a), so that it holds about 139 kPa of acetylene, at the 1.4 bar acetylene
+  partial pressure (absolute) limit at the design point; liquid head and start-up are open
+  (D-009). It is recycled; 3 % of the cycle gas is purged to the flare to hold the CO2 of the
+  acetylene. Per pass 92.0 % of the formaldehyde goes to butynediol and 1.6 % to propargyl
+  alcohol (the patent's Example 1). A stripper returns the unreacted formaldehyde, the
+  propargyl alcohol and the methanol to the reactors.
+
+  The 58 wt% butynediol solution is hydrogenated completely at 3000 kPa(a) and 418-424 K over
+  suspended Raney nickel/molybdenum, the liquid circulated through a cooler that raises LP
+  steam, as BASF's US 6 262 317 B1 (Example 5) describes it: 97.6 % to 1,4-butanediol, 1.9 % to
+  n-butanol (the example's 1.5 wt% as a molar share) and 0.5 % to heavies. A vacuum evaporator on the reactor's
+  steam takes 85 % of the water; a dewatering column and a butanediol column, both on MP steam,
+  give 99.95 wt% 1,4-butanediol overhead and a residue to incineration.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): design specifications
+  set the formalin for 100 kt/a, the acetylene for 0.75 mol per mol of the formaldehyde fed to
+  the ethynylation and the hydrogen for 4 mol per mol of butynediol, solved together with three
+  tear streams (the acetylene cycle gas, the stripped formaldehyde, the hydrogen cycle gas). The
+  separators are component splits (`recovery:`, ASSUMED). scripts/balance.py gives every duty on
+  a formation-enthalpy basis. Per kg of butanediol: 0.307 kg acetylene, 1.398 kg formalin
+  50 wt%, 0.0490 kg hydrogen, 0.585 kWh MP steam, 0.091 kWh electricity; yields 94.5 % on
+  acetylene and 95.3 % on formaldehyde, upper bounds of the modelled losses (no open plant
+  figure). See DESIGN.md for every assumption.
+families: [oxygenates]
+keywords: ["1,4-butanediol", BDO, butanediol, Reppe, ethynylation, acetylene, formaldehyde, formalin, "2-butyne-1,4-diol", butynediol, propargyl alcohol, copper acetylide, cuprous acetylide, bismuth, slurry reactor, hydrogenation, Raney nickel, molybdenum, vacuum distillation, evaporation, design specification, recycle, tetrahydrofuran feedstock]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, evaporation, distillation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the purges, the acetylene excess, the temperatures and the duties' basis are assumed; the
+# reactors' conditions and conversions from the patents' examples (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate:
+    3 blocks and 17 steps within tolerance). cheme process propagate solves the feeds with three
+    design specifications (100 kt/a of 1,4-butanediol; acetylene 0.75 mol per mol of the
+    formaldehyde fed to R-101, ASSUMED; hydrogen 4 mol per mol of butynediol at R-201, the lower
+    end of US 6 262 317 B1's preferred range) together with three tear streams (the acetylene
+    cycle gas S8, the stripped formaldehyde and propargyl alcohol S11, the hydrogen cycle gas
+    S19), the conversion reactors R101 (92.0 % and 1.6 % of the inlet formaldehyde to
+    butynediol and propargyl alcohol, from US 4 117 248 A Example 1's effluent; half of the
+    recycled propargyl alcohol to butynediol, ASSUMED) and R201 (butynediol 97.6 % to
+    butanediol, 1.9 % to n-butanol from US 6 262 317 B1 Example 5's 1.5 wt%, 0.5 % to heavies ASSUMED; the
+    residual propargyl alcohol and formaldehyde hydrogenated) and six component separators with
+    ASSUMED splits. scripts/balance.py gives every duty and power on a formation-enthalpy basis
+    (chemicals 1.5.2 and thermo 0.6.1; butynediol, propargyl alcohol and the heavies from
+    estimation methods, ASSUMED) and closes the plant's energy balance within 0.1 kW; no
+    property package of core covers these aqueous liquids. Preliminary gate-to-gate LCI; in
+    the Atlas build the acetylene, formalin and hydrogen are linked to acetylene-1,
+    formaldehyde-1 and hydrogen-1, the MP steam counted as heat, and electricity, cooling water
+    and the effluent through the shared proxies; the two purges and the distillation residue
+    are the gaps. The ethynylation and hydrogenation catalysts' replacement are open inputs (no
+    open rate). No thermal screening by core applies to continuous conversion steps without
+    kinetics; the acetylene, copper acetylide, formaldehyde and hydrogen hazards are in
+    DESIGN.md D-009. Not reviewed. Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: acetylene, role: feedstock, inventory_key: "feed:ACET", note: "Acetylene 99.55 mol% at 120 kPa(a) (acetylene-1), 0.307 kg/kg; 94.5 % of it ends in the product (the purge takes 1.7 %; an upper bound, D-010)"}
+    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORM", note: "Formalin 50 wt% with 0.28 wt% methanol (formaldehyde-1), 1.398 kg of solution per kg; 95.3 % of the formaldehyde ends in the product (an upper bound, D-010)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% at 2850 kPa(a) (hydrogen-1), 0.0490 kg/kg; 92.6 % of it ends in the product (an upper bound, D-010)"}
+  outputs:
+    - {chemical: butane-1-4-diol, role: main-product, inventory_key: "product:BDOP", note: "1,4-Butanediol, modelled 99.95 wt% with 0.05 wt% heavies, to storage"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent to biological treatment, 0.732 kg/kg with 1.6 wt% methanol, 2.2 wt% n-butanol, 0.3 wt% n-propanol and 0.3 wt% butanediol"}
+  # The distillation residue (product:HEAVY, 14.2 g/kg, 71 wt% butanediol with the heavies, to
+  # incineration, a gap) carries no chemical: the registry has no slug for a butanediol heavies
+  # mixture. The two purges carry none either, on purpose: the acetylene purge to the flare
+  # (product:PURGEA, 6.7 g/kg, 78 wt% acetylene, 19 wt% CO2) and the hydrogen purge to the fuel
+  # gas (product:PURGEH, 1.6 g/kg, 57 wt% hydrogen, 43 wt% nitrogen) are wastes to treatment;
+  # named `acetylene` or `hydrogen`, the Atlas build would link them to the background's
+  # production of that gas as if they were bought (DESIGN.md D-010). They stay gaps.
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.585 kWh/kg of MP steam 2000 kPa(a): the reboilers of C-301 and C-302; R-201's LP steam covers C-101's reboiler and the evaporator"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.091 kWh/kg: the two compressors, R-101's agitators, R-201's circulation and feed pumps, the vacuum and column pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.94 kWh/kg removed by cooling water: R-101's coils, the condensers, R-201's trim cooler and the coolers"}
+basis:
+  capacity: "100 kt/a 1,4-butanediol (12.5 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with acetylene, formaldehyde and hydrogen supply (not chosen)
+references:
+  - {title: "Prater, J. L.; Hedworth, R. L. (GAF Corp., priority 1977) US 4 117 248 A: Continuous, low pressure ethynylation process for the production of butynediol (three back-mixed stirred stages with a slurried complex cuprous acetylide on magnesium silicate, 80-110 C, acetylene partial pressure below 2 atm, filter-concentrator; Example 1 effluent composition)", url: "https://patents.google.com/patent/US4117248A/en"}
+  - {title: "Becker, R.; Broecker, F. J.; Kaibel, G.; Pinkos, R.; Wulff-Doering, J. (BASF, priority 1996) US 6 262 317 B1: Process for preparing 1,4-butanediol by catalytic hydrogenation of 1,4-butynediol (liquid continuous phase, suspended Raney Ni/Mo, 3-150 bar, hydrogen at least 3:1; Example 5 at 30 bar and 145-151 C)", url: "https://patents.google.com/patent/US6262317B1/en"}
+  - {title: "Rudoff, S.; DeThomas, W. (GAF Corp., priority 1970) US 3 950 441 A: Process and catalyst for preparing 1,4-butanediol (two-stage hydrogenation: Raney nickel at 50-60 C and 200-300 psig, then Ni-Cu-Mn on alumina at 1000-3000 psig; the feed's pH 6-8)", url: "https://patents.google.com/patent/US3950441A/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, Yaws, Joback), heat capacities, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Wikipedia: 1,4-Butanediol (routes, production of about 1 Mt/a, THF as about half of its use) and Acetylene (decomposition above about 200 kPa absolute, copper acetylide), read 2026-12-02", url: "https://en.wikipedia.org/wiki/1,4-Butanediol"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/1-4-butanediol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

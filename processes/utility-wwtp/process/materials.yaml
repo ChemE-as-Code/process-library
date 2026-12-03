@@ -1,0 +1,36 @@
+# Components and templates of utility-wwtp. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the IUPAC 2021 standard atomic weights
+# (Prohaska et al. 2022, Pure Appl. Chem. 94:573), as chemicals/chemicals.yaml.
+#
+# Lumped components (DESIGN.md D-003, L-2): BSM1's ASM1 states are carried as model substances
+# with a formula, so that core can balance mass and elements. Organic matter is CH2O (32/30.026 g
+# COD per g): SUB the biodegradable part (BSM1 S_S + X_S), SI the soluble inert and XI the
+# particulate inert organics. BIO is biomass, active and decayed (X_BH + X_BA + X_P), as
+# C5H7NO2 (1.4144 g COD per g). NH3 carries all reduced nitrogen (ammonium and organic
+# nitrogen), HNO3 the nitrate, H3PO4 all phosphorus. No ions, alkalinity or pH are modelled.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: SUB, name: "Biodegradable organics (as CH2O)", formula: CH2O, molar_mass: 30.026}
+  - {id: SI, name: "Soluble inert organics (as CH2O)", formula: CH2O, molar_mass: 30.026}
+  - {id: XI, name: "Particulate inert organics (as CH2O)", formula: CH2O, molar_mass: 30.026}
+  - {id: BIO, name: "Biomass, active and endogenous residue (as C5H7NO2)", formula: C5H7NO2, molar_mass: 113.116}
+  - {id: NH3, name: "Ammonium and organic nitrogen (as NH3)", formula: NH3, cas: 7664-41-7, molar_mass: 17.031}
+  - {id: HNO3, name: "Nitrate (as HNO3)", formula: HNO3, cas: 7697-37-2, molar_mass: 63.012}
+  - {id: H3PO4, name: "Phosphorus (as H3PO4)", formula: H3PO4, cas: 7664-38-2, molar_mass: 97.994}
+  - {id: O2, name: Oxygen, formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: N2, name: Nitrogen, formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  - {id: AR, name: Argon, formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.3}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+  - {id: CH4, name: Methane, formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.66}
+  - {id: N2O, name: Dinitrogen monoxide, formula: N2O, cas: 10024-97-2, molar_mass: 44.013, normal_boiling_point: 184.67}
+templates:
+  - id: water
+    title: "Wastewater, mixed liquor, effluent, sludge, aeration air and off-gas"
+    components: [H2O, SUB, SI, XI, BIO, NH3, HNO3, H3PO4, O2, N2, AR, CO2, CH4, N2O]
+# property_method is a placeholder: dilute water at 20 degC throughout (BSM1's temperature); no
+# enthalpy is needed (no heat duty: the biological heat is not counted, D-003).
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -1,0 +1,58 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# 1,4-Butanediol by the Reppe route, issue ChemE-as-Code/process-library#579. Values marked
+# ASSUMED are engineering choices of this concept study, not owner, licensor or vendor data;
+# every decision is in DESIGN.md. The capacity is a per-unit-product normalisation for the
+# inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: 1,4-butanediol from the butanediol column's distillate, cooled to storage
+  product_t_per_d: 300                  # ASSUMED (D-002): 12.5 t/h
+  product_kg_per_h: 12500               # 100 kt/a in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Acetylene (pipeline from the acetylene plant)
+    terminal: ACET
+    source_of_values: "library process acetylene-1 (product ACETYLENE: 99.55 mol% C2H2, CO2 and water the impurities, 120 kPa(a)), D-003"
+    composition_mol_percent: {C2H2: 99.5512, CO2: 0.2488, H2O: 0.2}
+    conditions: {pressure_kPa_a: 120, temperature_K: 313.15}
+  - name: Formalin 50 wt%
+    terminal: FORM
+    source_of_values: "library process formaldehyde-1 (product FORMALIN: 50.0 wt% formaldehyde, 0.28 wt% methanol), D-003"
+    composition_wt_percent: {formaldehyde: 50.0, methanol: 0.28, water: 49.72}
+    conditions: {pressure_kPa_a: 300, temperature_K: 333.15}
+  - name: Hydrogen (pipeline)
+    terminal: H2F
+    source_of_values: "library process hydrogen-1 (product H2: 99.9 mol% H2, the rest N2, 2850 kPa(a)), D-003"
+    composition_mol_percent: {H2: 99.9, N2: 0.1}
+    conditions: {pressure_kPa_a: 2850, temperature_K: 313.15}
+products:
+  - name: 1,4-Butanediol
+    terminal: BDOP
+    purity: "1,4-butanediol 99.95 wt%, acetal (heavies) 0.05 wt%, water 50 ppm(wt) (calculated from the ASSUMED splits, D-007)"
+  - name: Acetylene cycle-gas purge
+    terminal: PURGEA
+    use: "to the flare (ASSUMED, D-004): carries the CO2 of the acetylene out of the loop"
+  - name: Hydrogen cycle-gas purge
+    terminal: PURGEH
+    use: "to the site's fuel gas (ASSUMED, D-005): carries the nitrogen of the hydrogen out of the loop"
+  - name: Aqueous effluent
+    terminal: WW
+    use: "the evaporator's and the dewatering column's condensates (water with methanol, propanol, butanol and traces of butanediol) to biological treatment (ASSUMED, D-006, D-007)"
+  - name: Distillation residue
+    terminal: HEAVY
+    use: "the heavies with butanediol from C-302's bottom, to incineration (ASSUMED, D-007)"
+utilities:
+  - {name: LP steam raised in R-201, pressure_kPa_a: 300, use: "C-101's reboiler and the evaporator EV-301 (internal, D-008)", note: "ASSUMED level: 406.7 K saturation, 11-17 K below R-201's 418-424 K"}
+  - {name: MP steam import, pressure_kPa_a: 2000, saturation_K: 485.5, use: "the reboilers of C-301 and C-302 (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: Electric power, use: "compressors, agitators, R-201's circulation pump, feed and column pumps, vacuum pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site with acetylene, formaldehyde and hydrogen supply (an acetylene, formaldehyde and SMR complex), not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Ethynylation as US 4 117 248 A: 368 K and 140 kPa(a) (ASSUMED inside its preferred 85-105 C; its Example 1 ran at 105 C and 191 kPa(a)), acetylene partial pressure about 66 kPa as in its Example 1; per pass 92.0 % of the formaldehyde to butynediol and 1.6 % to propargyl alcohol (its Example 1), half of the recycled propargyl alcohol to butynediol (ASSUMED), acetylene fed at 0.75 mol per mol of formaldehyde (ASSUMED), D-004."
+  - "Hydrogenation as US 6 262 317 B1 Example 5: 3000 kPa(a), 418-424 K, butynediol converted completely, 97.6 % to butanediol, 1.9 % to butanol (the example's 1.5 wt% as a molar share), 0.5 % to heavies (the last ASSUMED); hydrogen at 4 mol per mol of butynediol, D-005."
+  - "ASSUMED separator splits, purges of 3 % (acetylene loop) and 2 % (hydrogen loop), reflux ratios and column pressures, D-004 to D-007."
+  - "No property package of core covers these aqueous liquids: every duty comes from scripts/balance.py on a formation-enthalpy basis with constant liquid heat capacities, ASSUMED (D-008, L-2)."

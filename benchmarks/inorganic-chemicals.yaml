@@ -24,9 +24,28 @@
 # sources read (US 3 030 178 A, US 3 121 609 A, US 4 582 579 A, CN 1 696 062 A) give no yield on
 # copper; US 4 582 579 A's example (about 120 g CuCl from 48.2 g CuO and 38.3 g Cu in HCl) is a
 # different, evaporative route.
-# Hydrogen iodide (hydrogen-iodide-1, #149): the dataset's efficiency is from US 8 268 284 B2, so
-# that patent's figure is recorded but not bound; the KPI is bound to the per-pass conversions of
-# another applicant's patent (US 11 554 956 B2). Electricity and heat have no open reference.
+# Hydrogen iodide (hydrogen-iodide-1, #149): the flowsheet dataset's iodine efficiency follows from
+# its equilibrium reactor and its iodine recycle; the KPI stays bound to the per-pass conversions of
+# US 11 554 956 B2 (the design's source), so it is out of range by construction (a plant with
+# recycle against single passes) and says why. US 8 268 284 B2's continuous run is recorded, not
+# bound. Electricity and heat have no open reference.
+# tert-Butyldimethylsilyl chloride (tert-butyldimethylsilyl-chloride-1, #147; the taxonomy has no
+# organosilicon family, inorganic-chemicals is the nearest): no open source gives a plant's
+# specific consumptions. The one open yield, 78 % isolated on the halide of US 5 068 386 A,
+# Example 3, bounds the dataset's yield from above (DESIGN.md D-002) and is a laboratory figure,
+# so it is not bound as a range. The stoichiometric floors are 0.614 kg tert-butyl chloride and
+# 0.856 kg dichlorodimethylsilane per kg TBSCl; they are limits, not ranges of real plants.
+# Sodium chlorate (sodium-chlorate-1, #512): the BREF LVIC-S 2007, Table 7.79 and Table 7.80, gives
+# the specific salt, process water and electricity of European plants; the dataset takes its
+# current efficiency and operating ranges from the same BREF. Salt and water follow from its own
+# balance. Electricity does only in part: the cells' power follows from the balance, but the
+# auxiliaries (0.30 of the 5.196 kWh/kg) are the midpoint of the BREF's own 100-500 kWh/t, so
+# that part of the electricity check is not independent of the dataset.
+# Hydrogen fluoride (hydrogen-fluoride-1, #513): the BREF LVIC-AAF 2007, Table 6.4, gives the
+# specific fluorspar (as CaF2), sulfuric acid (100 % equivalent) and electricity per t of HF of
+# European plants. The dataset's spar and acid follow from its own balance (the residues of
+# US 6 699 455 B2); its electricity is the midpoint of the same BREF range, so that check is not
+# independent of the dataset.
 schema: cheme-as-code/benchmarks/v1
 family: inorganic-chemicals
 
@@ -120,22 +139,261 @@ kpis:
           kind: other
           accessed: "2026-11-05"
   hydrogen-iodide-specific-electricity:
-    title: Electricity per t of hydrogen iodide
-    unit: kWh/t
+    title: Electricity per kg of hydrogen iodide
+    unit: kWh/kg
     no_open_reference: >-
       No open source with an electricity figure for HI production found (2026-11-05). Read:
       US 8 268 284 B2 and US 11 554 956 B2 (process descriptions and examples, no utility data).
       Not read: Ullmann's chapter Iodine and Iodine Compounds (doi:10.1002/14356007.a14_381.pub2,
-      licensed). No EU BREF was checked for HI. The dataset's value is core's Tier 0 default,
-      ASSUMED.
+      licensed). No EU BREF was checked for HI. The dataset's value (2026-12-02) is the
+      flowsheet's loop compressor, pumps and refrigeration (scripts/balance.py), ASSUMED
+      efficiencies.
   hydrogen-iodide-specific-heat:
-    title: Heat per t of hydrogen iodide
-    unit: kWh/t
+    title: Heat (steam) per kg of hydrogen iodide
+    unit: kWh/kg
     no_open_reference: >-
       No open source with a heat figure for HI production found (2026-11-05); the same sources
       were read as for electricity and give operating temperatures (iodine melted at about 120
       degC, vaporised at 150 to 170 degC, reactor at 300 to 350 degC) but no duty. The dataset's
-      value is core's Tier 0 default, ASSUMED.
+      value (2026-12-02) is the flowsheet's LP and MP steam from hand balances on those
+      temperatures (scripts/balance.py).
+  tbscl-specific-tert-butyl-chloride:
+    title: tert-Butyl chloride consumption per kg of tert-butyldimethylsilyl chloride
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's tert-butyl chloride use per kg of TBSCl found (2026-11-12: the open patents US 5 068 386 A and US 5 872 274 A read, laboratory examples only; no plant figure found in the sources read). Only the stoichiometric floor, 0.614 kg/kg, and the laboratory yield of 78 % (0.787 kg/kg) are known."
+  tbscl-specific-dichlorodimethylsilane:
+    title: Dichlorodimethylsilane consumption per kg of tert-butyldimethylsilyl chloride
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's silane use per kg of TBSCl found (searched 2026-11-12 as for tbscl-specific-tert-butyl-chloride). Only the stoichiometric floor, 0.856 kg/kg, is known."
+  tio2-specific-coke:
+    title: Coke per kg of titanium dioxide (chloride process)
+    unit: kg/kg
+    description: >-
+      Coke fed to the fluidised-bed chlorinator per kg of TiO2.
+    references:
+      - id: lvic-s-2007-table-3-10
+        range: [0.285, 0.429]
+        basis: unallocated
+        conditions:
+          technology: chloride process, fluidised-bed carbochlorination, TiCl4 oxidation with oxygen
+          product: titanium dioxide pigment (per t of pigment)
+          region: EU (five chloride sites)
+          year: 1999
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), chapter 3.2 Titanium dioxide - the chloride process"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "section 3.2.3.2.1, Table 3.10 (coke usage: mean 366, max 429, min 285 kg/t TiO2)"
+          kind: bref
+          accessed: "2026-11-19"
+        note: >-
+          The minimum and maximum of the five EU chloride sites in 1999, per t of finished pigment (slightly more than TiO2); the dataset counts per kg of raw TiO2 before finishing. The dataset aims its ASSUMED excesses at these site averages (titanium-dioxide-1 DESIGN.md D-012), so the range checks plausibility, not an independent prediction.
+  tio2-specific-chlorine:
+    title: Make-up chlorine per kg of titanium dioxide (chloride process)
+    unit: kg/kg
+    description: >-
+      Chlorine bought in to replace what the impurities and losses take, the rest recycled, per kg of TiO2.
+    references:
+      - id: lvic-s-2007-table-3-9
+        range: [0.114, 0.3]
+        basis: unallocated
+        conditions:
+          technology: chloride process, fluidised-bed carbochlorination, TiCl4 oxidation with oxygen
+          product: titanium dioxide pigment (per t of pigment)
+          region: EU (five chloride sites)
+          year: 1999
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), chapter 3.2 Titanium dioxide - the chloride process"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "section 3.2.3.2.1, Table 3.9 (chlorine usage: mean 201, max 300, min 114 kg/t TiO2)"
+          kind: bref
+          accessed: "2026-11-19"
+        note: >-
+          The minimum and maximum of the five EU chloride sites in 1999, per t of finished pigment (slightly more than TiO2); the dataset counts per kg of raw TiO2 before finishing. The dataset aims its ASSUMED excesses at these site averages (titanium-dioxide-1 DESIGN.md D-012), so the range checks plausibility, not an independent prediction.
+  tio2-specific-oxygen:
+    title: Oxygen per kg of titanium dioxide (chloride process)
+    unit: kg/kg
+    description: >-
+      Pure oxygen to the TiCl4 oxidiser per kg of TiO2.
+    references:
+      - id: lvic-s-2007-table-3-13
+        range: [0.395, 0.573]
+        basis: unallocated
+        conditions:
+          technology: chloride process, fluidised-bed carbochlorination, TiCl4 oxidation with oxygen
+          product: titanium dioxide pigment (per t of pigment)
+          region: EU (five chloride sites)
+          year: 1999
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry (LVIC-S BREF), chapter 3.2 Titanium dioxide - the chloride process"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "section 3.2.3.2.4, Table 3.13 (oxygen: mean 467, max 573, min 395 kg/t TiO2; the maximum one site in 1999)"
+          kind: bref
+          accessed: "2026-11-19"
+        note: >-
+          The minimum and maximum of the five EU chloride sites in 1999, per t of finished pigment (slightly more than TiO2); the dataset counts per kg of raw TiO2 before finishing. The dataset aims its ASSUMED excesses at these site averages (titanium-dioxide-1 DESIGN.md D-012), so the range checks plausibility, not an independent prediction.
+  naclo3-specific-salt:
+    title: Salt (NaCl) consumption per kg of sodium chlorate
+    unit: kg/kg
+    references:
+      - id: bref-lvics-2007-naclo3-salt
+        range: [0.55, 0.58]
+        basis: unallocated
+        note: "550-580 kg per t of sodium chlorate produced, against 549 kg in theory; higher with less pure salt."
+        conditions: {technology: "electrolysis of NaCl brine in chlorate cells with crystallisation, European plants", region: EU, year: 2004}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 7.13.3.1, Table 7.79"
+          kind: government
+          accessed: "2026-11-19"
+  naclo3-specific-electricity:
+    title: Electricity (AC) per kg of sodium chlorate
+    unit: kWh/kg
+    references:
+      - id: bref-lvics-2007-naclo3-electricity
+        range: [5.0, 6.0]
+        basis: unallocated
+        note: "5000-6000 AC kWh per t in total, typical use, depending on the current density: 4700-5200 for the electrolysis and 100-500 for other equipment. Not fully independent of the dataset, whose auxiliary power (0.30 kWh/kg) is the midpoint of the 100-500 kWh/t; without it the dataset's 4.90 kWh/kg would be below this range."
+        conditions: {technology: "electrolysis of NaCl brine in chlorate cells at 1.0-3.0 kA/m2 and 2.6-3.6 V, European plants", region: EU, year: 2004}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 7.13.3, Tables 7.79 and 7.80"
+          kind: government
+          accessed: "2026-11-19"
+  naclo3-specific-water:
+    title: Process water per kg of sodium chlorate
+    unit: kg/kg
+    references:
+      - id: bref-lvics-2007-naclo3-water
+        range: [0.4, 2.7]
+        basis: unallocated
+        note: "0.4-2.7 m3 of demineralised water or condensate per t of sodium chlorate (taken as 1 t per m3)."
+        conditions: {technology: "electrolysis of NaCl brine in chlorate cells with crystallisation, European plants", region: EU, year: 2004}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 7.13.3.1, Table 7.79"
+          kind: government
+          accessed: "2026-11-19"
+
+  hf-specific-calcium-fluoride:
+    title: Fluorspar (as CaF2) consumption per kg of hydrogen fluoride
+    unit: kg/kg
+    references:
+      - id: bref-lvicaaf-2007-hf-caf2
+        range: [2.1, 2.2]
+        basis: unallocated
+        note: "2100-2200 kg of CaF2 per t of HF."
+        conditions: {technology: "fluorspar and sulfuric acid in indirectly heated rotary kilns, European plants", region: EU, year: 2000}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf
+          locator: "Section 6.3.1, Table 6.4"
+          kind: government
+          accessed: "2026-11-19"
+  hf-specific-sulfuric-acid:
+    title: Sulfuric acid (100 % H2SO4 equivalent) per kg of hydrogen fluoride
+    unit: kg/kg
+    references:
+      - id: bref-lvicaaf-2007-hf-h2so4
+        range: [2.6, 2.7]
+        basis: unallocated
+        note: "2600-2700 kg of 100 % H2SO4 equivalent per t of HF (fresh acid and oleum)."
+        conditions: {technology: "fluorspar and sulfuric acid in indirectly heated rotary kilns, European plants", region: EU, year: 2000}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf
+          locator: "Section 6.3.1, Table 6.4"
+          kind: government
+          accessed: "2026-11-19"
+  hf-specific-electricity:
+    title: Electricity per kg of hydrogen fluoride
+    unit: kWh/kg
+    references:
+      - id: bref-lvicaaf-2007-hf-electricity
+        range: [0.15, 0.30]
+        basis: unallocated
+        note: "150-300 kWh per t of HF."
+        conditions: {technology: "fluorspar and sulfuric acid in indirectly heated rotary kilns, European plants", region: EU, year: 2000}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf
+          locator: "Section 6.3.1, Table 6.4"
+          kind: government
+          accessed: "2026-11-19"
+  # Silicon metal (silicon-metal-1, #672): the NFM BREF 2017 (chapter 8, Nordic Report 2008 data)
+  # gives the furnace electricity, the reducing agent, the microsilica and the emissions per t of
+  # Si metal. Independence: the electricity is the midpoint of the BREF range (not independent);
+  # the reducing agent follows from the stoichiometry, the ASSUMED yield and the 5 % carbon loss
+  # with an ASSUMED charcoal rate (partly independent); the microsilica follows from the ASSUMED
+  # yield of 0.86 (partly independent: the yield was chosen inside the yields the sources report
+  # and then checked against this range); the SO2 from an ASSUMED coal sulfur (partly
+  # independent); the total CO2 is a single value, which the BREF (p. 830) says is not
+  # representative of the industry, recorded as such (never widened).
+  si-specific-electricity:
+    title: Furnace electricity per t of silicon metal tapped
+    unit: kWh/t
+    references:
+      - id: bref-nfm-si-electricity
+        range: [10800, 12000]
+        basis: unallocated
+        note: For the furnace process only, per t of liquid metal tapped at the stated yield, electrical efficiency and carbon loss (the table's text); the dataset's feed:POWER adds the fans, handling and crushing (about 170 kWh/t). The ideal consumption is 10 100 kWh/t (the table's note 2). Not independent of silicon-metal-1, whose furnace electricity is this range's midpoint.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2008}
+        source: &bref-nfm-si
+          citation: "Cusano, G., Rodrigo Gonzalo, M., Farrell, F., Remus, R., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries. JRC Science for Policy Report EUR 28648 EN, doi:10.2760/8224"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf
+          locator: Section 8.2.1, Table 8.7, p. 821
+          kind: bref
+          accessed: "2026-12-03"
+  si-specific-reducing-agent:
+    title: Reducing agent (coal, coke, charcoal; woodchips not counted) per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-reducing-agent
+        range: [1150, 1500]
+        basis: unallocated
+        note: The table lists woodchips (1000-2000 kg/t) and the electrode (100 kg/t) apart; the dataset's coal and charcoal as received are compared.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2008}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.1, Table 8.7, p. 821
+  si-specific-microsilica:
+    title: Microsilica (filter dust) per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-microsilica
+        range: [300, 400]
+        basis: unallocated
+        note: Dust collected in the abatement system per t of alloy, Si metal row; the source says the silica fume is sold as a by-product (FeSi row, cement additive).
+        conditions: {technology: "submerged-arc furnace with bag filter, Si metal", region: "Nordic/EU"}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.5, Table 8.26, p. 838
+  si-so2:
+    title: SO2 to air per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-so2
+        range: [12, 18]
+        basis: unallocated
+        note: After abatement, Si metal column.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2007}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.2.2, Table 8.18, p. 831
+  si-co2-total:
+    title: CO2 to air, fossil and biogenic, per t of silicon metal
+    unit: kg/t
+    references:
+      - id: bref-nfm-si-co2
+        range: [7500, 7500]
+        basis: unallocated
+        note: One value in the source, which states that it contains the CO2 of fossil fuels and of biological origin (the table's note 4); not widened by a margin.
+        conditions: {technology: "submerged-arc furnace, Si metal", region: "Nordic/EU", year: 2007}
+        source:
+          <<: *bref-nfm-si
+          locator: Section 8.2.2.2, Table 8.18, p. 831
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -163,12 +421,66 @@ datasets:
       cucl-specific-copper: {expression: feed:CU / product:CUCL, per: product:CUCL}
       cucl-specific-chlorine: {expression: feed:CL2 / product:CUCL, per: product:CUCL}
   - process: hydrogen-iodide-1
-    dataset: hydrogen-iodide-catalytic-gas-phase
-    conditions: {technology: "gas-phase H2 + I2 over a supported metal catalyst", basis: "Tier 0 screening, once-through efficiency"}
+    dataset: anhydrous-hydrogen-iodide-from-hydrogen-and-iodine-over-nickel-on-alumina-1000-t-a
+    conditions: {technology: "gas-phase H2 + I2 over Ni on alumina at equilibrium (623 K), iodine freeze-out and recycle, hydrogen recycle with a purge, HI condensed and distilled", basis: "concept balance by core, the NIST-JANAF equilibrium constant, ASSUMED vapour-pressure splits (DESIGN.md D-005 to D-008)"}
     kpis:
       hydrogen-iodide-iodine-efficiency:
-        expression: product:hydrogen-iodide * 253.8 / ( 2 * 127.908 ) / feed:iodine
+        expression: product:HIP * 253.80 / ( 2 * 127.908 ) / ( feed:IOD * 0.998 )
         reference: us11554956-ni-alumina-per-pass
-        out_of_range_reason: "The dataset's efficiency is the platinum-catalyst result of US 8 268 284 B2 (97.9 % after 100 h), which is above the per-pass conversions of the nickel catalysts in US 11 554 956 B2; both are single-pass laboratory figures, and neither includes the iodine recycle of a plant."
-      hydrogen-iodide-specific-electricity: {expression: feed:electricity / product:hydrogen-iodide, per: product:hydrogen-iodide}
-      hydrogen-iodide-specific-heat: {expression: feed:heat / product:hydrogen-iodide, per: product:hydrogen-iodide}
+        out_of_range_reason: "The plant recycles the iodine the reactor leaves (freeze-out traps and the column bottoms), so 99.9 % of the iodine fed ends in the HI; the reference is the per-pass conversion of laboratory runs (the patent's 'HI conversion', read as the iodine converted). The model's own per pass, 96.4 % at equilibrium at 623 K, lies just above the best run (95.8 % at 623 K) because the plant's contact time is the patent's most preferred 60 s, eight times the runs' (D-005)."
+      hydrogen-iodide-specific-electricity: {expression: feed:POWER / product:HIP, per: product:HIP}
+      hydrogen-iodide-specific-heat: {expression: ( feed:LPS + feed:MPS ) / product:HIP, per: product:HIP}
+  - process: tert-butyldimethylsilyl-chloride-1
+    dataset: tert-butyldimethylsilyl-chloride-by-a-batch-grignard-route-with-filtration-solvent-recovery-and-batch-rectification
+    conditions: {technology: "tert-butylmagnesium chloride from magnesium and tert-butyl chloride in THF/n-hexane (semi-batch, C4 gases vented), dosed into dichlorodimethylsilane with sodium thiocyanate, filter-dryer, batch rectification with the solvent and excess silane recycled, flaking", basis: "concept balance, the catalyst and charge ratios of US 5 068 386 A, ASSUMED kinetics and selectivity (DESIGN.md D-004, D-005)"}
+    kpis:
+      tbscl-specific-tert-butyl-chloride: {expression: feed:TBUCLF / product:TBSCLP, per: product:TBSCLP}
+      tbscl-specific-dichlorodimethylsilane: {expression: feed:SILF / product:TBSCLP, per: product:TBSCLP}
+  - process: titanium-dioxide-1
+    dataset: titanium-dioxide-by-the-chloride-process-100-kt-a-raw-rutile-tio2
+    conditions: {technology: "fluidised-bed carbochlorination at 1273 K of an 88 wt% TiO2 slag and synthetic rutile blend with calcined petroleum coke, TiCl4 condensation and distillation, oxidation with 15 % excess oxygen, direct chlorine recycle, lime neutralisation of the wastes", basis: "concept balance by core with ASSUMED conversions and excesses (DESIGN.md D-003 to D-010)"}
+    kpis:
+      tio2-specific-coke: {expression: feed:COKE / product:TIO2P, per: product:TIO2P, reference: lvic-s-2007-table-3-10}
+      tio2-specific-chlorine: {expression: feed:CL2 / product:TIO2P, per: product:TIO2P, reference: lvic-s-2007-table-3-9}
+      tio2-specific-oxygen: {expression: feed:OXY / product:TIO2P, per: product:TIO2P, reference: lvic-s-2007-table-3-13}
+  - process: sodium-chlorate-1
+    dataset: sodium-chlorate-by-electrolysis-of-brine-in-undivided-cells-crystallisation-and-drying-6250-kg-h
+    conditions: {technology: "NaCl brine electrolysed in undivided cells with dichromate at 70 C, 2.5 kA/m2 and 3.0 V, reaction tanks, vacuum crystallizer heated by the cells' heat, centrifuge, fluidised-bed dryer, mother liquor recycled", basis: "concept balance, the BREF's current efficiency and ranges, ASSUMED voltage, crystallizer yield and liquor density (DESIGN.md D-005 to D-009)"}
+    kpis:
+      naclo3-specific-salt:
+        expression: feed:SALT / product:NACLO3P
+        per: product:NACLO3P
+        reference: bref-lvics-2007-naclo3-salt
+        out_of_range_reason: "The product stream is the dried crystal with its cake liquor's salts (99.6 wt% NaClO3, 0.28 wt% NaCl), so the salt per kg of product, 0.5499, lies 0.01 % under the BREF's 0.55 per kg of chlorate; per kg of NaClO3 in the product it is 0.552. The model's salt is pure NaCl with no losses but the product's and the bleed's chloride (D-005, L-3)."
+      naclo3-specific-electricity: {expression: feed:POWER / product:NACLO3P, per: product:NACLO3P, reference: bref-lvics-2007-naclo3-electricity}
+      naclo3-specific-water: {expression: feed:PW / product:NACLO3P, per: product:NACLO3P, reference: bref-lvics-2007-naclo3-water}
+  - process: hydrogen-fluoride-1
+    dataset: anhydrous-hydrogen-fluoride-from-fluorspar-and-sulfuric-acid-in-a-rotary-kiln-4800-kg-h-fluorspar
+    conditions: {technology: "acid spar (97.5 wt% CaF2) and sulfuric acid in a rotary kiln heated in three zones, acid pre-purification with the acid returned to the kiln, oleum, refrigerated condensation, two distillations", basis: "concept balance at the kiln residues of US 6 699 455 B2 Example 4, ASSUMED splits and conversions (DESIGN.md D-004 to D-009)"}
+    kpis:
+      hf-specific-calcium-fluoride:
+        expression: feed:SPAR * 0.975 / product:AHF
+        per: product:AHF
+        reference: bref-lvicaaf-2007-hf-caf2
+        out_of_range_reason: "2.031 kg CaF2 per kg, 3 % under the BREF's 2.1: the stoichiometric minimum is 1.951, and the model loses fluorine only to the anhydrite's 0.8 wt% CaF2 (the patent's residue) and the fluorosilicic acid; HF in the anhydrite, dust, the scrubber effluents and the spar's other impurities, which raise real plants' use, are not modelled (D-006, L-3)."
+      hf-specific-sulfuric-acid: {expression: (feed:ACID * 0.985 + feed:OLEUM * 1.22503) / product:AHF, per: product:AHF, reference: bref-lvicaaf-2007-hf-h2so4}
+      hf-specific-electricity: {expression: feed:POWER / product:AHF, per: product:AHF, reference: bref-lvicaaf-2007-hf-electricity}
+  - process: silicon-metal-1
+    dataset: metallurgical-grade-silicon-submerged-arc-furnace-with-ladle-refining-and-microsilica-recovery-3.0-t-h-of-refined-silicon
+    conditions: {technology: "one semi-closed submerged-arc furnace, coal, charcoal and woodchips with a carbon electrode, silicon yield 0.86, no energy recovery, bag filter, ladle refining with oxygen-enriched air", basis: "concept balance solved by core, furnace energy by script (silicon-metal-1 DESIGN.md D-004 to D-008)"}
+    constants:
+      tapped-per-product:
+        value: 1.028313
+        unit: kg/kg
+        provenance: calculated
+        source: "tapped metal S8 over refined product S22 (3084.94 / 3000.0 kg/h): the BREF gives its figures per t of alloy from the furnace, the dataset is per kg of refined silicon after 2.8 % went to the refining slag, mostly the furnace slag and oxidised Al, Ca and Si (processes/silicon-metal-1/process/flowsheet.yaml, D-007)"
+    kpis:
+      si-specific-electricity: {expression: feed:POWER / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-electricity}
+      si-specific-reducing-agent: {expression: (feed:COAL + feed:CHAR) / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-reducing-agent}
+      si-specific-microsilica: {expression: product:MSIL / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-microsilica}
+      si-so2: {expression: emission:SO2 / (product:MGSI * const:tapped-per-product), per: product:MGSI, reference: bref-nfm-si-so2}
+      si-co2-total:
+        expression: (emission:CO2 + emission:CO2.biogenic) / (product:MGSI * const:tapped-per-product)
+        per: product:MGSI
+        reference: bref-nfm-si-co2
+        out_of_range_reason: "About 5040 kg/t of tapped metal, a third below the BREF's single value of 7500 kg/t, which the BREF (p. 830) says is not representative of the industry: the model burns only the carbon its stated charge carries (1.17 t coal and charcoal, 1.40 t woodchips, 0.10 t electrode per t, 46 % biogenic), at the middle of the BREF's own ranges in Table 8.7; the upper ends of those ranges (1.5 t reducing agent at the model's 77 wt% C, 2.0 t woodchips at 27.5 wt% C as received, 0.10 t electrode) carry about 1.8 t C, 6.6 t CO2/t (our arithmetic). The source gives the figure without its charge (D-010)."

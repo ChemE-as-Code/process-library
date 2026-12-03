@@ -1,0 +1,268 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# An activated-sludge plant with pre-denitrification (MLE): the IWA Benchmark Simulation Model
+# no. 1 plant (BSM1, SRC-1) at its constant influent, 18 446 m3/d (DESIGN.md D-001, D-002).
+# Where the values come from:
+# - cheme process propagate: every flow and composition downstream of the feeds: the influent
+#   pumps (pass-through), the bioreactor R101 (a conversion step with the six lumped reactions of
+#   process/reactions.yaml), the gas disengagement X101 and the secondary clarifier S101
+#   (component separators with specified splits);
+# - scripts/balance.py (run with `cheme run scripts/balance.py`, library ADR 0027): the influent
+#   in the lumped components (BSM1 Table 5 and EXPOsan's phosphorus, SRC-1, SRC-5), the reaction
+#   conversions and the clarifier's splits that reproduce BSM1's steady state (SRC-1 Tables 6 to
+#   8) with the IPCC default N2O and CH4 (SRC-3, SRC-4), the aeration air and the electricity of
+#   BSM1's energy conventions (SRC-1 section 6) and an ASSUMED influent lift.
+# The anoxic and aerobic zones, the internal recycle (55 338 m3/d) and the return sludge
+# (18 446 m3/d) are inside R101 and S101: they are internal flows, counted in the pumping power
+# E3 (L-2). Temperatures 293.15 K (BSM1's 20 degC); pressures are design choices (D-006).
+schema: cheme/process/v1
+kind: flowsheet
+title: Wastewater treatment, activated sludge with pre-denitrification (BSM1 plant, 18 446 m3/d)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: BSM1's constant influent, 18 446 m3/d (768.6 m3/h, 768 583 kg/h at the LCI convention 1 m3 = 1000 kg), COD 381 g/m3, TKN 54.4 g N/m3, TP 12.5 g P/m3, 20 degC; BSM1's steady state (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: WW, title: "Wastewater from the consumers (influent)", category: wastewater, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air for aeration", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power (AC, grid)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: b101, direction: out, kind: energy}
+      - {id: u101, direction: out, kind: energy}
+products:
+  - {id: EFF, title: "Treated effluent to surface water", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: SLUDGE, title: "Waste activated sludge to thickening, dewatering and incineration with energy recovery", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: "Aeration off-gas to the atmosphere (spent air, CO2, N2, N2O, CH4)", category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: INL
+    title: Influent pumping
+    class: TransportingMaterial
+    ports:
+      - {id: ww, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy}
+  - id: BIO
+    title: Activated sludge (anoxic and aerobic zones, aeration, recycles)
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in}
+      - {id: liquor, direction: out}
+      - {id: offgas, direction: out}
+      - {id: blower, direction: in, kind: energy}
+      - {id: aux, direction: in, kind: energy}
+  - id: CLA
+    title: Secondary clarification
+    class: SeparatingByPhysicalProcess
+    ports:
+      - {id: liquor, direction: in}
+      - {id: eff, direction: out}
+      - {id: was, direction: out}
+
+steps:
+  - id: P101
+    block: INL
+    title: Influent lift pumps
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: ww}
+      - {id: out, direction: out, delegates: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: B101
+    block: BIO
+    title: Aeration blowers
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: blower}
+  - id: R101
+    block: BIO
+    title: Bioreactor, two anoxic and three aerated tanks (6000 m3) with internal recycle
+    class: ReactingChemicals
+    reactions: [GROW, DEN, NDEN, NIT, METH, OX]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: air, direction: in}
+      - {id: out, direction: out}
+  # the gases leave the mixed liquor at the surface: spent air, CO2, N2, N2O and CH4 (D-003)
+  - id: X101
+    block: BIO
+    title: Gas release at the basin surface
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        gas: {O2: 1.0, N2: 1.0, AR: 1.0, CO2: 1.0, CH4: 1.0, N2O: 1.0}
+      provenance: assumed
+      source: "D-003: the gases leave with the spent air; dissolved oxygen (about 0.5 to 2.4 g/m3, SRC-1 Table 6), dissolved N2 and carbonate alkalinity are not carried (L-2)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offgas}
+      - {id: liquor, direction: out, delegates: liquor}
+  # anoxic mixers, internal recycle, return sludge and waste sludge pumps (BSM1's mixing and
+  # pumping energy): their power is counted, the recycles are inside R101 and S101 (L-2)
+  - id: U101
+    block: BIO
+    title: Anoxic mixers, internal recycle, return and waste sludge pumps
+    class: ProcessStep
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: aux, direction: in, kind: energy, delegates: aux}
+  - id: S101
+    block: CLA
+    title: Secondary clarifier (1500 m2, 4 m)
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        was: {BIO: 0.91601, XI: 0.916043, SUB: 0.65819, SI: 0.0208717, NH3: 0.0208717, HNO3: 0.0208717, H2O: 0.0208717, H3PO4: 0.230343}
+      provenance: assumed
+      source: "scripts/balance.py: BSM1's underflow and discharge (SRC-1 Table 8): the waste sludge flow 385 of 18 446 m3/d carries the dissolved components and the solids at 6394 g SS/m3; phosphorus by the ASM2d default i_P of the particulates (SRC-5), D-003"
+    links: [{target: equipment, ref: S-101}]
+    ports:
+      - {id: in, direction: in, delegates: liquor}
+      - {id: eff, direction: out, delegates: eff}
+      - {id: was, direction: out, delegates: was}
+
+streams:
+  - id: S1
+    title: Influent wastewater
+    from: WW.out
+    to: P101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-002: BSM1's 20 degC (SRC-1 section 2)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006: from the inlet chamber"}
+        flow: {value: 768583.3, provenance: assumed, source: "scripts/balance.py: BSM1's constant influent 18 446 m3/d (SRC-1 Table 5) at 1000 kg/m3 (the LCI convention), D-002"}
+        composition: {basis: mass_fraction, values: {SUB: 0.000255068, SI: 2.81511e-05, XI: 4.80446e-05, BIO: 1.99167e-05, NH3: 6.31769e-05, H3PO4: 3.96279e-05, H2O: 0.999546}, provenance: assumed, source: "scripts/balance.py: BSM1 constant influent (SRC-1 Table 5: COD 381.19 g/m3, TKN 54.43 g N/m3 with i_XB 0.08 and i_XP 0.06) as CH2O, C5H7NO2 and NH3; TP 12.5256 g P/m3 of EXPOsan 1.5.3's ASM2d influent (SRC-5) as H3PO4; D-002"}
+  - id: S2
+    title: Influent to the bioreactor
+    from: P101.out
+    to: R101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 150.0, provenance: assumed, source: "D-006: after the lift, ASSUMED"}
+        flow: {value: 768583.3, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: fabf8e5a2e9317be}
+        composition: {basis: mass_fraction, values: {SUB: 0.000255068, SI: 2.81511e-05, XI: 4.80446e-05, BIO: 1.99167e-05, NH3: 6.31769e-05, H3PO4: 3.96279e-05, H2O: 0.999546}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: fabf8e5a2e9317be}
+  - id: S3
+    title: Aeration air
+    from: AIR.out
+    to: B101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 5486.2, provenance: assumed, source: "scripts/balance.py: the oxygen the reactions take (247.9 g O2/m3) over an oxygen transfer efficiency of 0.15, ASSUMED (D-004): sets the free air only"}
+        composition: {basis: mass_fraction, values: {O2: 0.231514, N2: 0.755598, AR: 0.0128883}, provenance: assumed, source: "scripts/balance.py: dry air (O2 20.946, N2 78.084, Ar 0.934 mol-%), ASSUMED"}
+  - id: S4
+    title: Compressed air to the diffusers
+    from: B101.out
+    to: R101.air
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-006: the heat of compression is not followed"}
+        pressure: {value: 150.0, provenance: assumed, source: "D-006: about 4 m of water over the diffusers plus losses, ASSUMED"}
+        flow: {value: 5486.2, provenance: calculated, source: 'cheme process propagate: pass-through B101 from S3', fingerprint: b684b6b9b3a8652c}
+        composition: {basis: mass_fraction, values: {O2: 0.231514, N2: 0.755598, AR: 0.0128883}, provenance: calculated, source: 'cheme process propagate: pass-through B101 from S3', fingerprint: b684b6b9b3a8652c}
+  - id: S5
+    title: Mixed liquor with the gases (year average)
+    from: R101.out
+    to: X101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 774070.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4', fingerprint: 48441cb2b07f9fa3}
+        composition: {basis: mole_fraction, values: {H2O: 0.995524, SUB: 1.72961e-06, SI: 1.68189e-05, XI: 2.87043e-05, BIO: 1.57941e-05, NH3: 3.29816e-06, HNO3: 1.33194e-05, H3PO4: 7.2544e-06, O2: 0.000787505, N2: 0.00347188, AR: 4.13125e-05, CO2: 8.57846e-05, CH4: 1.69913e-06, N2O: 5.57633e-07}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4', fingerprint: ff9b36d94a9e9121}
+  - id: S6
+    title: Off-gas to the atmosphere
+    from: X101.gas
+    to: OFFGAS.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 5481.36, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: ca30bdebbbe25276}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, SUB: 0.0, SI: 0.0, XI: 0.0, BIO: 0.0, NH3: 0.0, HNO3: 0.0, H3PO4: 0.0, O2: 0.179438, N2: 0.791088, AR: 0.0094133, CO2: 0.0195465, CH4: 0.000387157, N2O: 0.00012706}, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: ca30bdebbbe25276}
+  - id: S7
+    title: Mixed liquor to the clarifier
+    from: X101.liquor
+    to: S101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 768589.0, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: ca30bdebbbe25276}
+        composition: {basis: mole_fraction, values: {H2O: 0.999913, SUB: 1.73723e-06, SI: 1.6893e-05, XI: 2.88308e-05, BIO: 1.58637e-05, NH3: 3.3127e-06, HNO3: 1.33781e-05, H3PO4: 7.28638e-06, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: ca30bdebbbe25276}
+  - id: S8
+    title: Treated effluent
+    from: S101.eff
+    to: EFF.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 752438.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: fb2dab6082dd3ca1}
+        composition: {basis: mole_fraction, values: {H2O: 0.999956, SUB: 6.06487e-07, SI: 1.68937e-05, XI: 2.47225e-06, BIO: 1.36085e-06, NH3: 3.31284e-06, HNO3: 1.33787e-05, H3PO4: 5.7278e-06, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: fb2dab6082dd3ca1}
+  - id: S9
+    title: Waste activated sludge
+    from: S101.was
+    to: SLUDGE.in
+    template: water
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: D-002}
+        pressure: {value: 101.325, provenance: assumed, source: D-006}
+        flow: {value: 16151.1, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: fb2dab6082dd3ca1}
+        composition: {basis: mole_fraction, values: {H2O: 0.997874, SUB: 5.46719e-05, SI: 1.68586e-05, XI: 0.00126278, BIO: 0.000694801, NH3: 3.30594e-06, HNO3: 1.33508e-05, H3PO4: 8.02495e-05, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: fb2dab6082dd3ca1}
+  # Energy streams (D-007)
+  - id: E1
+    title: Influent lift pump power
+    kind: energy
+    from: POWER.p101
+    to: P101.power
+    state:
+      design:
+        duty: {value: 17.447, provenance: assumed, source: "scripts/balance.py: 768.6 m3/h lifted 5 m at a pump and motor efficiency of 0.6, both ASSUMED (D-006, D-007)"}
+  - id: E2
+    title: Aeration blower power
+    kind: energy
+    from: POWER.b101
+    to: B101.power
+    state:
+      design:
+        duty: {value: 137.441, provenance: assumed, source: "scripts/balance.py: 247.9 g O2/m3 transferred at 1.386 kg O2/kWh, the field efficiency of BSM1's aeration energy convention (SRC-1 section 6, Degremont DP230 porous disks at 4 m) on its own steady state (D-007)"}
+  - id: E3
+    title: Mixer and recycle pump power
+    kind: energy
+    from: POWER.u101
+    to: U101.aux
+    state:
+      design:
+        duty: {value: 26.174, provenance: assumed, source: "scripts/balance.py: BSM1's pumping energy 0.004 Qa + 0.008 Qr + 0.05 Qw (388.2 kWh/d) and mixing energy 0.005 kW/m3 of the anoxic tanks (240 kWh/d), SRC-1 section 6 and Appendix 2 (D-007)"}
+layout: {bfd: {}, pfd: {}}

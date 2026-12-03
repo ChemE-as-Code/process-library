@@ -1,0 +1,22 @@
+# nitrobenzene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-011): the benzene to btx-1, the nitric acid to nitric-acid-1, the
+# sulfuric acid make-up to sulfuric-acid-1 and the caustic to chlor-alkali-1, each to the grade
+# the flowsheet's feed takes; the LP and MP steam counted as heat delivered (kWh); the wash water
+# to deionised water. Electricity, cooling water and both effluents are linked by the shared
+# lci/mappings.yaml (its electricity, cooling-water and per-kg wastewater proxies); for the
+# alkaline wash water that proxy leaves out its thermal pressure decomposition (an
+# understatement, DESIGN.md D-011). The off-gas stays a gap (no mapping for a NOx waste gas);
+# lca/lca.yaml names the activity each should connect to.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BZF": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:BENZENE"}, source: "the Atlas producer btx-1, benzene (99.86 wt% in btx-1's flowsheet dataset, Tier 2 since #633, on catalytic-reforming-1's reformate since #648; the LVOC BREF's 99.8 % or more) from the solvent extraction of reformate, a co-product by mass allocation, taken as pure here (D-003)"}
+  "feed:NAF": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of solution, the strength this feed takes (D-003)"}
+  "feed:SAF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, the make-up this feed names, kg for kg (D-003)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised water of the caustic's dilution and the neutral wash, by mass: the shared entry is water, deionised (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 600 kPa(a) to the spent-acid heater E-101 (Q1), counted as heat delivered (kWh), D-009"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to C-101's reboiler (Q6), counted as heat delivered (kWh), D-009"}

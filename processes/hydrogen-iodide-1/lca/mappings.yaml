@@ -1,9 +1,21 @@
-# hydrogen-iodide-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Both feeds link to their Atlas producers.
-# output:iodine-loss (iodine to wastewater treatment, by mass of iodine) stays a reported gap: the
-# shared `wastewater` entry counts the water, not a dissolved load, and no entry treats an iodine
-# load. The heat and electricity link by their `link.factor` ids (heat-natural-gas, electricity).
+# hydrogen-iodide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of the flowsheet
+# dataset lca/dataset.yaml (<kind>:<id>); each entry `use`s a technosphere entry of the shared
+# lci/mappings.yaml, gives a `dataset` (an Atlas producer) or the exchange's `chemical` slug.
+#
+# Linked here (DESIGN.md D-010): the iodine flakes to iodine-1, the hydrogen to hydrogen-1, the
+# caustic soda to chlor-alkali-1, the process water to the shared water entry, the LP and MP steam
+# as heat delivered (kWh) and both wastewaters to waste-water treatment. The electricity and the
+# cooling water link through the shared lci/mappings.yaml utility entries. The hydrogen emitted to
+# air has no factor in the screening set and stays a reported gap; the iodide load of the scrubber
+# liquor is not characterised (the shared wastewater entry counts the water, not a dissolved load).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:iodine": {dataset: {path: processes/iodine-1/lca/dataset.yaml, product: "product:IODINE"}, source: "the Atlas producer iodine-1, iodine flakes 99.8 wt% I2, by mass of the flakes (the 0.2 % water is not corrected)"}
-  "feed:hydrogen": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% (98.6 wt% H2, the rest N2), by mass of the product gas, as hydrogen-bromide-1 links it. The patents ask for dry hydrogen, which hydrogen-1's PSA product is taken to be (ASSUMED). It is the only dry, high-purity grade among the producers of the slug: chlor-alkali-1's cell hydrogen is water-saturated, catalytic-reforming-1's net gas is impure (counted as pure H2), and hda-1's hydrogen leaves in its fuel gas (about 14 mol% H2)"}
+  "feed:IOD": {dataset: {path: processes/iodine-1/lca/dataset.yaml, product: "product:IODINE"}, source: "the Atlas producer iodine-1, iodine flakes 99.8 wt% I2 (0.2 wt% water), per kg of flakes as this exchange counts them (D-003); the water is driven off in the melter M-101"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% (98.6 wt% H2, the rest N2) from PSA, by mass of the product gas, as this exchange counts it (D-003). It is the only dry, high-purity grade among the producers of the slug: chlor-alkali-1's cell hydrogen is water-saturated, catalytic-reforming-1's net gas is impure, and hda-1's hydrogen leaves in its fuel gas"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-008)"}
+  "feed:PW": {use: water, chemical: water, source: "process water to the caustic scrubber (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the iodine melter, the trap melt-out and the column reboiler (Q1, Q8, Q11), counted as heat delivered (kWh), D-009"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1300 kPa(a) to the iodine vaporiser (Q3), counted as heat delivered (kWh), D-009"}
+  "product:WW": {use: wastewater, source: "the iodine melter's vent condensate to waste-water treatment, per kg (D-006, D-010)"}
+  "product:EFF": {use: wastewater, source: "the caustic scrubber liquor (about 20 wt% NaI) to waste-water treatment, per kg; the iodide load is not characterised (D-008, D-010)"}

@@ -1,0 +1,64 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Nitrobenzene by continuous adiabatic mixed-acid nitration of benzene, issue
+# ChemE-as-Code/process-library#578. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
+# capacity is sized to the library's consumers of nitrobenzene, not a claim about a commercial
+# plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: nitrobenzene from the stripping column's bottoms, cooled to storage
+  product_t_per_d: 810                  # ASSUMED (D-002): 33.75 t/h
+  product_kg_per_h: 33750               # 270 kt/a of nitrobenzene in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Benzene
+    terminal: BZF
+    source_of_values: "library process btx-1 (product benzene, 99.8 % or more, from the solvent extraction of reformate), taken as pure, D-003"
+    composition_wt_percent: {benzene: 100}
+    conditions: {pressure_kPa_a: 650, temperature_K: 298.15}   # ASSUMED, pumped from storage
+  - name: Nitric acid 60 wt%
+    terminal: NAF
+    source_of_values: "library process nitric-acid-1 (product ACID, weak nitric acid 60 wt%), D-003"
+    composition_wt_percent: {nitric_acid: 60, water: 40}
+    conditions: {pressure_kPa_a: 650, temperature_K: 298.15}   # ASSUMED
+  - name: Sulfuric acid 98.5 wt% (make-up)
+    terminal: SAF
+    source_of_values: "library process sulfuric-acid-1 (product ACID, 98.5 wt%), D-003"
+    composition_wt_percent: {sulfuric_acid: 98.5, water: 1.5}
+  - name: Caustic soda 50 wt%
+    terminal: NAOHF
+    source_of_values: "library process chlor-alkali-1 (product NAOH, 50 wt%), D-003"
+    composition_wt_percent: {sodium_hydroxide: 50, water: 50}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "the site's demineralised water: 5.0 t/h to dilute the caustic and 3.0 t/h to the neutral wash (ASSUMED, D-007)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Nitrobenzene
+    terminal: NBP
+    purity: "99.96 wt% nitrobenzene with 200 ppm(wt) dinitrobenzene, 100 ppm benzene and 63 ppm water (calculated from the ASSUMED reactions and splits; US 9 227 909 B2 aims at below 100 ppm water, US 8 729 309 B2 at about 100 ppm benzene), D-008"
+  - name: Separator off-gas
+    terminal: OFFG
+    use: "the nitrous gases of the side reactions with the benzene left after the nitrobenzene scrubbing, to the site's waste-gas treatment (NOx absorption or thermal treatment, not chosen), D-005"
+  - name: Acidic and neutral effluent
+    terminal: WWA
+    use: "the acid wash water (the flash condensate with the entrained acid), the neutral wash water and the column's water, to neutralisation and biological treatment (D-006, D-007)"
+  - name: Alkaline wash water
+    terminal: WWB
+    use: "the nitrophenolates of the alkaline wash, to the separation of undissolved organics, stripping and thermal pressure decomposition at about 270-290 C and 70-130 bar (US 7 344 650 B2), then biological treatment (outside the boundary, D-007)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 600, saturation_K: 432.0, use: "spent-acid heater E-101 ahead of the flash (D-009)", note: ASSUMED level}
+  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "C-101's reboiler at 448 K (D-009)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
+  - {name: Electric power, use: "acid circulation pump, vacuum pumps, wash and distillation pumps (D-009)"}
+site:
+  location: ASSUMED generic site with benzene, nitric acid and sulfuric acid supply and an aniline plant beside it, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Mixed acid 3.2 wt% HNO3 and 67.1 wt% H2SO4 into the nitrator at about 374.1 K (US 7 763 759 B2's examples: 3.1-3.7 wt% and 67.0-67.2 wt%, start at 100-102 C), 6 % benzene excess (US 9 302 978 B1: 5-10 % preferred), D-005."
+  - "99.8 % of the nitric acid converted; 200 ppm dinitrobenzene, 1800 ppm 2,4-dinitrophenol and 300 ppm picric acid in the crude, ASSUMED after US 7 763 759 B2's examples, D-004."
+  - "Flash concentration at 10 kPa(a) and 373 K back to 70.8 wt% H2SO4 (inside US 8 729 309 B2's 60-120 mbar; the water over the acid from Zeleznik 1991, Table 7), D-005."
+  - "ASSUMED separator and wash splits (0.5 wt% acid entrained with the crude, wash waters saturated with about 2000 ppm nitrobenzene and 500 ppm benzene), D-005 to D-008."
+  - "No property package covers the acid: every duty comes from scripts/balance.py on constant liquid heat capacities with ideal mixing, the effective heat of nitration -117 kJ/mol and the heat of desorption of water from the acid, 10.9 kJ/mol (Zeleznik 1991, Table 7, at 350 K), D-009, L-2."

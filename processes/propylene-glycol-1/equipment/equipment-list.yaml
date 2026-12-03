@@ -1,0 +1,27 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering); stainless steel is the usual choice for the hot aqueous
+# glycol service (US 2,623,909 A names corrosion of mild steel at low pH), to be confirmed. All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: P-101, type: Pump, service: "Reactor feed pump: propylene oxide, make-up and recycle water to the hydrator",
+     notes: "48.3 t/h from 300 to 3300 kPa(a) at 377 K (P1 with the other pumps, 76 kW, efficiency 0.65, ASSUMED). A ratio controller holds 15 mol water per mol propylene oxide; low water flow trips the propylene oxide feed (D-009)."}
+  - {tag: E-101, type: HeatExchanger, service: "Feed heater (MP steam 1500 kPa(a))",
+     notes: "48.3 t/h from 377 to 423 K, 2.46 MW (Q1, D-008)."}
+  - {tag: R-101, type: Reactor, service: "Hydrator: adiabatic tubular reactor, no catalyst, propylene oxide and water to the glycols",
+     notes: "Inlet 423 K and 3.2 MPa(a), outlet 490.6 K and 3.0 MPa(a) (the adiabatic rise of 67 K from 3.76 MW of hydration heat, scripts/balance.py; core's screen 69.5 K on constant heat capacities). Complete conversion of the propylene oxide, ASSUMED (D-004); residence time not sized (no open kinetics at these temperatures, D-004). Pressure above the bubble point of the outlet (water alone 2.2 MPa at 491 K). EP 2 108 639 A1 names an adiabatic plug-flow reactor (210 degC, 5000 kPa in its example)."}
+  - {tag: EV-201, type: Evaporator, service: "Four-effect evaporator, forward feed, 700/330/150/40 kPa(a), last effect on a cooling-water condenser",
+     notes: "35.3 t/h of water evaporated (3.53 kg per kg MPG) down to 15 wt% water in the concentrate; effects boiling at 438.8, 410.9, 385.9 and 355.7 K, temperature differences 33, 27, 24 and 29 K (scripts/balance.py). MP steam 3.06 MW to the first effect: 11.0 t/h of steam at a steam economy of 3.2 kg water per kg steam (FDM BREF 2019: 1.2 to 1.4 t of steam per t of water per stage; three to six units of water per unit of steam), 5.96 MW of condensing heat at 1946 kJ/kg, less the reactor effluent's 2.90 MW above the first effect's boiling point; cooling water 8.74 MW (D-005, D-008)."}
+  - {tag: C-201, type: Column, service: "Drying column (vacuum): water overhead to the recycle, dry glycols at the bottom",
+     notes: "Top 20 kPa(a) and 333 K, bottom 25 kPa(a) and 419 K; reflux 0.5 (ASSUMED); condenser 1.92 MW (Q5), MP steam reboiler 2.43 MW (Q4) (D-005)."}
+  - {tag: C-301, type: Column, service: "MPG column (vacuum): propylene glycol overhead",
+     notes: "Top 10 kPa(a) and 395 K (EP 2 108 639 A1: 10 kPa), bottom 14 kPa(a) and 442 K; reflux 1.0 (ASSUMED); condenser 4.39 MW (Q7), MP steam reboiler 4.21 MW (Q6). MPG 99.85 wt% (D-006)."}
+  - {tag: E-301, type: HeatExchanger, service: "MPG product cooler (cooling water)", notes: "10.0 t/h from 395 to 313 K, 0.64 MW (Q8)."}
+  - {tag: C-302, type: Column, service: "DPG column (vacuum): dipropylene glycol overhead",
+     notes: "Top 3 kPa(a) and 403 K, bottom 5 kPa(a) and 440 K; reflux 1.0 (ASSUMED); condenser 0.26 MW, MP steam reboiler 0.24 MW (D-006)."}
+  - {tag: E-302, type: HeatExchanger, service: "DPG product cooler (cooling water)", notes: "1.0 t/h to 313 K, 0.05 MW (Q11)."}
+  - {tag: C-303, type: Column, service: "TPG column (vacuum): tripropylene glycol overhead, heavy glycols residue at the bottom",
+     notes: "Top 1 kPa(a) and 402 K, bottom 3 kPa(a) and 432 K; reflux 1.0 (ASSUMED); duties about 12 kW each; residue 2.8 kg/h to incineration (D-006)."}
+  - {tag: E-303, type: HeatExchanger, service: "TPG product cooler (cooling water)", notes: "54 kg/h to 313 K, 3 kW (Q14)."}

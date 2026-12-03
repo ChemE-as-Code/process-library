@@ -1,0 +1,35 @@
+# Reactions of fcc-1. Schema: `cheme schema process-reactions`. The cracking is written on the
+# surrogate lumps of process/materials.yaml as one lumped conversion step (DESIGN.md D-004, L-2):
+# CRK turns the five feed lumps, in the feed's proportions, into the product lumps in the
+# proportions of the open worked example of the Gary et al. yield correlations (Jechura 2019,
+# slide 16, SRC-3), with the feed sulfur split as the REF BREF gives it (SRC-1 3.5.2.1). It is a
+# yield model, not kinetics: catalyst-to-oil ratio, residence time and temperature do not enter.
+# scripts/yields.py derives the coefficients (element-balanced by construction) and the heat of
+# reaction. BURN and SBURN burn the coke and its sulfur in the regenerator (D-005). Heats of
+# reaction at 298.15 K from the ideal-gas formation enthalpies of thermo 0.6.1 (chemicals 1.5.2;
+# single values, library ADR 0037) and the coke's assumed formation enthalpy (materials.yaml).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CRK
+    title: Lumped catalytic cracking of the vacuum gas oil to the FCC product slate
+    equation: "C24H50 + 1.761 C14H24 + 0.622 C24H42 + 0.460 C20H28 + 0.339 C16H10S -> dry gas (H2, CH4, C2H4, C2H6, H2S) + C3/C4 + gasoline (C6H12, C8H18, C7H8, C4H4S) + LCO (C11H10, C16H26, C8H6S) + HCO (C16H10, C20H42, C12H8S) + coke (C4H3, S); coefficients per kmol of C24H50 below"
+    stoichiometry: {"BNT": -0.3387039016, "C24": -1.0, "PHP": -1.760702068, "ODB": -0.6223399974, "DN": -0.4598626227, "H2S": 0.1524167557, "H2": 0.718909374657497, "CH4": 1.053964246, "C2H4": 0.5166184116, "C2H6": 0.5141146363, "C3H8": 0.3530176668, "C3H6": 0.8631382475, "IC4": 0.6499509728, "NC4": 0.2369202319, "C4H8": 0.9792670501, "THI": 0.02465838844, "BT": 0.08234971233, "DBT": 0.06234385001, "SCK": 0.016935195120000027, "COKE": 1.0302493951949996, "MN": 0.5862412734, "DB": 0.5919888866, "PYR": 0.2337272947, "C20": 0.09335753934, "C6H12": 1.817684477, "IC8": 1.774819386, "TOL": 1.673653141}
+    reversible: false
+    conversion: {key: BNT, value: 1.0, provenance: assumed, source: "D-004: the whole feed is turned into the source's product slate (the cycle oils are the unconverted part in the source's sense, 72 vol% conversion); the sulfur lump is the key because its coefficient is the limiting one after rounding (scripts/yields.py prints the leftovers, below 1e-8 of each lump)"}
+    heat_of_reaction: {value: 368378.0, provenance: calculated, source: "scripts/yields.py: ideal-gas formation enthalpies at 298.15 K, thermo 0.6.1 (chemicals 1.5.2), and the coke's from the REF BREF calorific value (materials.yaml); 339 kJ per kg of feed, endothermic"}
+    catalyst: rare-earth exchanged Y zeolite in an alumina and clay matrix (REF BREF 3.5.1)
+  - id: BURN
+    title: Combustion of the coke in full combustion
+    equation: "C4H3 + 4.75 O2 -> 4 CO2 + 1.5 H2O"
+    stoichiometry: {"COKE": -1, "O2": -4.75, "CO2": 4, "H2O": 1.5}
+    reversible: false
+    conversion: {key: COKE, value: 1.0, provenance: assumed, source: "D-005: the coke is burnt off completely to CO2 in full combustion, ASSUMED; the CO a full-combustion regenerator still emits (SRC-1 Table 3.36) is estimated apart in lca/lca.yaml"}
+    heat_of_reaction: {value: -1991652.0, provenance: calculated, source: "D-005: 39.0 MJ/kg (the midpoint of the REF BREF's 38 to 40 MJ/kg for FCC coke, SRC-1 Table 3.54, read as net) x 51.068 kg/kmol; the coke's formation enthalpy in materials.yaml is set from it"}
+  - id: SBURN
+    title: Combustion of the sulfur in the coke
+    equation: "S + O2 -> SO2"
+    stoichiometry: {"SCK": -1, "O2": -1, "SO2": 1}
+    reversible: false
+    conversion: {key: SCK, value: 1.0, provenance: assumed, source: "D-005: the coke's sulfur leaves the regenerator as SO2 (SO3 not split off), ASSUMED; no SOx additive"}
+    heat_of_reaction: {value: -296800.0, provenance: calculated, source: "ideal-gas formation enthalpy of SO2 at 298.15 K, thermo 0.6.1, from solid sulfur (its reference state)"}

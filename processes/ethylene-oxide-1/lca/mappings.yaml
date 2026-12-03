@@ -1,0 +1,17 @@
+# ethylene-oxide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Linked here: the ethylene and the oxygen to their Atlas producers, the methane ballast to
+# natural gas by mass and the imported MP steam as heat delivered (kWh). Electricity, cooling
+# water and the condensate's treatment are linked by the shared lci/mappings.yaml (its
+# electricity, cooling-water and wastewater proxies). The purge's combustion, the crude glycols'
+# incineration, the catalyst and the moderator stay gaps; lca/lca.yaml names the activity each
+# should connect to (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene (>= 99.95 mol%), the grade this feed takes (D-003)"}
+  "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.7 mol% O2); its 31 bar(a) is let down to the loop's 21 bar(a) (D-003)"}
+  "feed:MET": {use: natural-gas, atlas: false, source: "the methane ballast make-up, natural gas by mass taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas (as ammonia-1 and bio-ethylene-1)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the EO stripper's reboiler (Q5), net of the steam R-101 raises for the plant's users, counted as heat delivered (kWh), D-008"}

@@ -1,0 +1,179 @@
+# Design decisions
+
+One entry per decision: what was decided, why, what was rejected, and what it assumes.
+
+Wastewater treatment by activated sludge, a library utility (process-library#45, #124): the
+Atlas's treatment service for the wastewater of about 90 library plants. Upgrade of the Tier 1
+dataset (a first-principles model at an ASSUMED design COD of 1 kg/m3, 2026-11) to a concept
+entry: design basis, a flowsheet solved by core with closed mass and element balances, a
+balance script for what core cannot model, and the Atlas LCI dataset written from the
+flowsheet. Out of scope: P&IDs, layout, HAZOP, TEA, datasheets (concept stage, the data model
+will change). Starting point 2026-12-03: library `main` 13392768, cheme-as-code 1.13.0.
+
+## Source register
+
+Facts are restated in our own words; nothing is copied. "Read" means the passage named was read
+in this work.
+
+| id | source | locator | access / terms | used for |
+|---|---|---|---|---|
+| SRC-1 | Alex, J., Benedetti, L., Copp, J., Gernaey, K. V., Jeppsson, U., Nopens, I., Pons, M.-N., Rieger, L., Rosen, C., Steyer, J. P., Vanrolleghem, P., Winkler, S. (2008) Benchmark Simulation Model no. 1 (BSM1), technical report LUTEDX/(TEIE-7229)/1-62, Lund University, https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf | section 2: two anoxic tanks of 1000 m3 and three aerated of 1333 m3, a 10-layer settler of 1500 m2 and 4 m, average dry-weather flow 18 446 m3/d; Table 2: i_XB 0.08, i_XP 0.06 g N/g COD; Table 5 (steady-state influent): S_I 30, S_S 69.50, X_I 51.2, X_S 202.32, X_B,H 28.17 g COD/m3, S_NH 31.56, S_ND 6.95, X_ND 10.59 g N/m3; Table 6: S_O 1.72, 2.43, 0.491 g/m3 in tanks 3 to 5, S_NO 10.4 g N/m3 in tank 5; Table 8 (settler, steady state): Q_e 18 061, Q_r 18 446, Q_w 385 m3/d, underflow X 6394 g SS/m3, discharge S_I 30, S_S 0.889, X_I 4.39, X_S 0.188, X_B,H 9.78, X_B,A 0.573, X_P 1.73 g COD/m3, S_NO 10.4, S_NH 1.73, S_ND 0.688, X_ND 0.0135 g N/m3, X 12.50 g SS/m3; underflow X_I 2247, X_S 96.4, X_B,H 5005, X_B,A 293, X_P 884, X_ND 6.90; Table 9: effluent limits N_tot < 18 g N/m3, COD < 100, S_NH < 4, TSS < 30, BOD5 < 10 g/m3; section 6: aeration energy AE = S_O,sat / (1.8 x 1000) x sum(V_i K_La,i), valid for Degremont DP230 porous disks at 4 m immersion; pumping energy 0.004 Q_a + 0.008 Q_r + 0.05 Q_w kWh/m3; mixing 0.005 kW/m3 of an unaerated tank; Appendix 2 (open loop, dry weather): AE 3341, PE 388.2, ME 240 kWh/d | read; open technical report, facts only | D-002, D-003, D-007 |
+| SRC-2 | processes/wwtp-mle of this library: inputs/reference-streams.json, the EXPOsan 1.5.3 / QSDsan 1.5.3 ASM1 run of the BSM1 plant (200 days, constant influent) | influent COD 381.19, TN 54.43 g/m3; effluent 18 061 m3/d, COD 47.55, TN 14.02, NH4 1.736 g/m3; WAS 385 m3/d, COD 8556, TSS 6394 g/m3; rerun in this work (same versions): K_La 240, 240, 84 1/d, DO_sat 8 g/m3, oxygen transferred 4634 kg/d (251.1 g/m3), N2 formed 27.52 g N/m3 | library (CC-BY-4.0), its notices kept in that folder | D-002, D-003 (cross-check) |
+| SRC-3 | IPCC 2019 Refinement, Vol. 5 ch. 6, defaults as quoted by the US EPA: Inventory of U.S. Greenhouse Gas Emissions and Sinks 1990-2019 (2021), ch. 9 p. 9-2 (the domestic wastewater N2O update: the emission factor for centralized aerobic systems updated from 0 to 0.016 kg N2O-N/kg N, after the 2019 Refinement), and 1990-2022 (2024), ch. 7 p. 7-51, Eq. 7-47 (Tier 1 factor for wastewater discharged to aquatic environments, 0.005 kg N2O-N/kg N, IPCC 2019) | the IPCC chapter itself was not reachable (HTTP 403 from the IPCC server); the values are as the US EPA, a public-domain source, states them | read (EPA chapters); IPCC not read | D-005 |
+| SRC-4 | US EPA GHG Inventory 2024, ch. 7, footnote 7 (p. 7-26) and footnote 9 (p. 7-34) | B0 0.25 kg CH4/kg COD for industrial wastewater; MCF 0.03 for aerobic domestic treatment (IPCC 2019 Table 6.3); MCF 0 for aerobic industrial systems in the EPA's industrial estimate | read | D-005 |
+| SRC-5 | EXPOsan 1.5.3 / QSDsan 1.5.3 (open source), exposan/bsm1 ASM2d branch, as processes/wwtp-a2o uses it | the ASM2d influent of the same BSM1 flow (S_PO4 9.01 g P/m3, S_NH4 40.04 g N/m3, the same 381.19 g COD/m3); total phosphorus 12.5256 g P/m3 with QSDsan's default i_P (biomass 0.02, X_S 0.01, X_I 0.01, S_F 0.01 g P/g COD), evaluated in this work | software, run in this work; facts only | D-002, D-008 |
+| SRC-6 | Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021, Pure Appl. Chem. 94:573 | molar masses | as chemicals/chemicals.yaml | materials, dataset |
+
+Not read: the EU BREF for common waste water and waste gas treatment (CWW, 2016); a chemical
+site's measured influent. Searched and not found openly: an industrial (chemical-site) defined
+influent with COD, N and P; a sourced electricity of sludge thickening and dewatering per kg of
+dry solids.
+
+## D-001 Scope: a concept entry of the Atlas utility, product key unchanged (2026-12-03)
+Decision: the utility becomes an engineering project at the concept stage (plant.yaml,
+flowsheet, balance script, lists) whose Atlas dataset is still
+`lca/datasets/wwtp-activated-sludge-per-m3.yaml`, same id and uuid, version 0.2.0, with the
+reference flow `product:wastewater`, kg, 1000 kg per dataset (1 m3), as the Tier 1 dataset.
+About 90 library plants (105 exchanges in the strict build of main 13392768) link their
+wastewater by the registry slug `wastewater` to this dataset (`prefer_atlas`, the shared
+entry `wastewater` is `treatment: true`, ADR 0042); none of them names the dataset or key
+explicitly, so keeping key, unit and basis keeps every link.
+
+## D-002 Basis: the IWA BSM1 plant and its defined influent (2026-12-03)
+Decision: the BSM1 plant (SRC-1) at its constant influent, 18 446 m3/d, COD 381.19 g/m3 (271.82
+biodegradable), TKN 54.43 g N/m3, no nitrate, 20 degC, with the total phosphorus of the
+same influent in EXPOsan's ASM2d translation, 12.53 g P/m3 (SRC-5).
+Why: the task asks for a defined influent with COD, N and P from an open source; BSM1 is the
+open benchmark of activated-sludge design and control, gives a complete steady state (Tables 5
+to 8) and is what the library's wwtp-mle and wwtp-a2o already run (SRC-2, SRC-5). BSM1 has no
+phosphorus (ASM1); the ASM2d branch of the same software adds it for the same influent.
+Rejected: the Tier 1's ASSUMED 1 kg COD/m3 (no source); a chemical-site influent (none found
+openly); per-kg-COD datasets (one dataset per pollutant load: the build links a consumer's kg
+of wastewater, not its COD, and the consumers' datasets do not carry their COD in a form the
+build could read).
+Assumes: the municipal-strength influent stands for the consumers' wastewater (ASSUMED): a
+consumer whose wastewater carries much more COD or nitrogen is under-counted per kg, one whose
+water carries almost none (a blowdown) over-counted. The influent is about 2.6 times less
+concentrated in COD than the Tier 1's assumption.
+
+## D-003 Model: lumped components and reactions fitted to BSM1's steady state (2026-12-03)
+Decision: core has no activated-sludge model (L-2), so the flowsheet carries model substances
+(process/materials.yaml): biodegradable, soluble inert and particulate inert organics as CH2O,
+biomass (active and decayed) as C5H7NO2, reduced nitrogen as NH3, nitrate as HNO3,
+phosphorus as H3PO4. One conversion step R101 (the five tanks with internal recycle) runs six
+lumped reactions (process/reactions.yaml): growth, denitrification, N2O, nitrification,
+methane and oxidation. scripts/balance.py sets their conversions so that the outlet is BSM1's
+steady state: biomass out (X_BH + X_BA + X_P of effluent and underflow) less biomass in;
+biodegradable organics out (S_S + X_S); ammonium and organic nitrogen out (S_NH + S_ND + X_ND);
+nitrate out (S_NO 10.4); the IPCC N2O and CH4 (D-005); denitrified nitrogen closing the
+nitrogen balance; oxidation closing the organics. The gases leave at the surface (X101); the
+clarifier S101 splits each component to the waste sludge by BSM1's underflow and discharge
+(Table 8): water and solutes by 385/18 446, biomass 0.916, inert particulates 0.916.
+Result: oxygen taken 247.9 g/m3 against 251.1 g/m3 transferred in BSM1's own steady state
+(SRC-2), -1.3 %; N2 formed 28.2 g N/m3 against 27.5 (the biomass's nitrogen: 12.4 % in
+C5H7NO2, 0.08 g N/g COD in ASM1); effluent COD 46.6 g per m3 of influent (BSM1 47.55 g/m3
+of effluent x 0.979). Biological heat is not counted (well under 1 K on the water).
+
+## D-004 Aeration air (2026-12-03)
+Decision: the air is the oxygen the reactions take over an oxygen transfer efficiency of 0.15
+(ASSUMED, a fine-pore diffuser at about 4 m in process water), 7.1 kg of air per m3. The air is
+free and leaves as off-gas; its amount changes no burden. The blower power does not come from
+the air but from BSM1's aeration convention (D-007).
+
+## D-005 Greenhouse gases: IPCC 2019 defaults; carbon fossil (2026-12-03)
+Decision: N2O at the plant 0.016 kg N2O-N per kg influent nitrogen (centralised aerobic plant,
+SRC-3): 0.871 g N2O-N, 1.37 g N2O per m3; N2O from the discharged nitrogen 0.005 kg N2O-N/kg N
+(SRC-3) on the effluent's ammonium, nitrate and biomass nitrogen: 0.108 g N2O per m3, kept
+outside the element balance because IPCC counts that nitrogen as discharged too; CH4 = B0 0.25
+kg CH4/kg COD x MCF 0.03 (SRC-4) x (influent COD less the waste sludge's COD, as IPCC's TOW
+less S): 1.52 g CH4 per m3. CO2 of the oxidised and denitrified organics: fossil, ASSUMED for
+a chemical site's organics (IPCC counts domestic wastewater's CO2 as biogenic; the influent
+here is municipal-strength but stands for chemical-site water, D-002).
+Rejected: MCF 0 (the EPA's value for aerobic industrial systems, SRC-4): it would leave no
+methane although parts of a real basin go anaerobic; 0.03 is the 2019 Refinement's centralised
+aerobic value. Not counted: CH4 from the effluent in the receiving water (IPCC 2019 has a
+discharge factor; not read, TODO).
+Note: N2O dominates the dataset's climate change result (1.48 g x 273 = 0.40 kg CO2-eq per m3
+with AR6 GWP100, against 0.21 kg of CO2); the IPCC range of the plant factor is wide.
+
+## D-006 Influent lift and pressures (2026-12-03)
+Decision: an influent lift of 5 m at a pump and motor efficiency of 0.6 (ASSUMED; BSM1 has no
+influent pumping): 0.0227 kWh/m3. Pressures are nominal (atmospheric basins, 150 kPa(a) at the
+diffusers); no pressure enters a balance.
+
+## D-007 Electricity: BSM1's energy conventions (2026-12-03)
+Decision: aeration: BSM1's aeration energy per kg of oxygen its own steady state transfers,
+3341.4 kWh/d for 4633.6 kg O2/d, 1.386 kg O2/kWh (SRC-1 section 6 with SRC-2), times the
+flowsheet's 247.9 g O2/m3: 0.1788 kWh/m3; pumping of the internal recycle, return and waste
+sludge: 388.2 kWh/d, 0.0210 kWh/m3; mixing of the anoxic tanks: 240 kWh/d, 0.0130 kWh/m3;
+with the lift (D-006) 0.236 kWh/m3 in all (Tier 1: 0.391 at 1 kg COD/m3).
+Not counted, and named in the dataset's system_boundary.excluded: sludge thickening and
+dewatering, screening and grit removal, primary settling, buildings and odour control. A full
+municipal plant typically uses more per m3 than its biological stage; this dataset is the
+biological stage and clarifier only.
+
+## D-008 No phosphorus removal (2026-12-03)
+Decision: no chemical or biological phosphorus removal (BSM1's MLE): phosphorus leaves only
+with the biomass taken up into the waste sludge (ASM2d's default i_P on BSM1's underflow
+solids, SRC-5): 2.89 of 12.53 g P/m3; the effluent carries 9.64 g P per m3 of influent (9.8 g
+P/m3 of effluent), counted as phosphate to surface water. BSM1 sets no phosphorus limit; a
+discharge to a sensitive water would need precipitation (an iron or aluminium salt), a TODO
+variant. The nitrogen limits of BSM1 are met (Table 9: total N about 14 g/m3 against 18).
+
+## D-009 Waste sludge: incineration with energy recovery, cut-off (2026-12-03)
+Decision: the waste activated sludge (385 m3/d at 6394 g SS/m3, 0.137 kg dry solids and 20.9 kg
+of water per m3 of influent) leaves to thickening, dewatering and incineration with energy
+recovery outside the boundary, burden-free under the library's cut-off model
+(docs/system-model.md section 3), as the Tier 1 dataset. Its constituents are six free
+outputs (biomass, organics, water, ammonium, nitrate, phosphorus) so that the element balance
+closes. The route is ASSUMED: landfill or incineration without recovery would carry a burden
+(TODO the site's route; an Atlas sludge treatment entry does not exist; waste-incineration-1
+is municipal solid waste on a grate). Dewatering's electricity and polymer go with the route.
+
+## D-010 Atlas dataset written from the flowsheet (2026-12-03)
+Decision: scripts/write_dataset.py writes the dataset from the flowsheet: every amount a
+formula of parameters (the influent's mass fractions, the reactions' conversions, the
+clarifier's splits, the power E1 to E3, IPCC's effluent factor, molar masses), so the amounts
+equal the flowsheet's per m3 and core's validator re-checks each; the element balance (C, H, N,
+O, P) closes exactly and is recorded in `generation` (tier 2: flowsheet-derived). The
+effluent's constituents are emissions to surface water through their elementary flows (COD
+from the organics and the biomass, ammonium, nitrate, phosphate, water), each counted in the
+kg of its model substance with the flow's per-unit factor. `--check` fails when the dataset
+and the flowsheet differ; tests/test_utilities.py runs it.
+
+## D-011 Hazards, for the record (2026-12-03)
+Hazards for the record (not designed here; general knowledge, ASSUMED, no source read, TODO a
+sourced hazard review at the next stage): hydrogen sulfide (toxic) and methane (flammable)
+build up wherever wastewater or sludge turns anaerobic, above all in sludge thickening, storage
+and dewatering, and in sumps, wet wells and covered channels; wastewater, sludge and the
+aeration's aerosols carry pathogens (biological exposure); tanks, wet wells and chambers are
+confined spaces whose entry needs gas testing, ventilation and a permit.
+
+## Before and after, per m3 (1000 kg) of wastewater
+
+| exchange | Tier 1 (main) | Tier 2 (this entry) |
+|---|---|---|
+| electricity | 0.391 kWh | 0.236 kWh |
+| CO2, fossil | 0.713 kg | 0.210 kg |
+| N2O | not counted | 1.48 g (plant 1.37, effluent 0.11) |
+| CH4 | not counted | 1.52 g |
+| COD to water | 100 g | 46.6 g |
+| nitrogen to water | not counted | 13.7 g N (nitrate 10.2, ammonium and organic 2.5, in biomass 1.0 as COD only) |
+| phosphorus to water | not counted | 9.64 g P (as phosphate) |
+| N2 to air | none | 28.2 g |
+| waste sludge (dry) | 0.27 kg | 0.137 kg (plus 20.9 kg of water) |
+
+## Core limits
+
+- **L-1** Core's study LCI (`cheme assess lca`) takes a product of the flowsheet as its
+  functional unit. A treatment service's reference flow is a feed (the wastewater taken in),
+  so no `lca/lca.yaml` can express "per m3 treated" without a product of exactly the
+  influent's mass. Workaround: scripts/write_dataset.py writes the Atlas dataset from the
+  flowsheet (D-010); `cheme assess lca --write/--check` do not apply to this folder.
+- **L-2** Core has no activated-sludge (ASM) model; its QSDsan integration runs a project's
+  own worker (as wwtp-mle). Workaround: lumped reactions with conversions fitted to BSM1's
+  steady state (D-003); the internal recycle and the return sludge are inside R101 and S101,
+  counted only in the pumping power; no alkalinity, pH, dissolved oxygen or dissolved N2 is
+  carried, and the sludge's dewatering filtrate is not returned.
+- **L-3** One exchange has one formula and one elementary flow: the effluent biomass's
+  nitrogen (about 1 g N/m3) is counted as COD, not also as nitrogen to water.

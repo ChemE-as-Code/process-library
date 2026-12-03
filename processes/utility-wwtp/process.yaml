@@ -1,28 +1,66 @@
-# Process Atlas manifest of a library utility (process-library#45). Schema:
-# schemas/process.schema.json. A manifest-only process: its LCI dataset is lca/datasets/*.yaml,
-# written from parameters with sources or ASSUMED (see README.md). Tier 1 form, so
-# maturity stays at concept (core's cheme.lci-tier-maturity).
+# Process Atlas manifest of a library utility (process-library#45, #124). Schema:
+# schemas/process.schema.json. An engineering project at the concept stage: process/flowsheet.yaml
+# (the IWA BSM1 plant, solved by cheme process propagate) and its Atlas LCI dataset
+# lca/datasets/wwtp-activated-sludge-per-m3.yaml, written from the flowsheet by
+# scripts/write_dataset.py (DESIGN.md L-1: a treatment service's reference flow is a feed, which
+# core's study LCI cannot take as its functional unit). The product key, unit and basis are the
+# Tier 1 dataset's (product:wastewater, kg, per m3 = 1000 kg), so its ~100 consumers keep their link.
 schema: cheme-as-code/process/v1
 id: utility-wwtp
 title: "Wastewater treatment, activated sludge"
 summary: >-
-  Utility dataset: biological treatment of industrial wastewater at an ASSUMED design COD, per m3: aeration and pumping power, CO2 of the oxidised organics, residual COD, excess sludge; from COD and biomass stoichiometry with ASSUMED design parameters.
+  Utility: activated sludge with pre-denitrification, the IWA BSM1 plant and influent (COD 381,
+  TKN 54, TP 12.5 g/m3), per m3: 0.236 kWh, CO2, N2O and CH4 (IPCC 2019 defaults), the
+  effluent's COD, nitrogen and phosphorus, waste sludge to incineration (cut-off). Concept stage.
+description: |
+  The influent is lifted (5 m, ASSUMED) into two anoxic and three aerated tanks (5999 m3) with an
+  internal recycle of nitrate to the anoxic zone, fine-pore diffused aeration and a secondary
+  clarifier with return and waste sludge: BSM1's plant (Alex et al. 2008). Core has no
+  activated-sludge model, so the flowsheet carries lumped components (organics as CH2O,
+  biomass as C5H7NO2) and six lumped reactions whose conversions reproduce BSM1's steady-state
+  effluent and waste sludge (which the library's wwtp-mle reproduces with EXPOsan/QSDsan), with
+  the IPCC 2019 default N2O (0.016 kg N2O-N/kg N) and CH4 (MCF 0.03). Electricity follows BSM1's
+  aeration, pumping and mixing conventions. No phosphorus removal; sludge treatment outside the
+  boundary. See DESIGN.md for every assumption.
 families: [wastewater-treatment]
-keywords: [utility, wastewater, activated sludge, COD, aeration]
-facets: {unit_operations: [reaction], region: generic}
+keywords: [utility, wastewater, activated sludge, MLE, nitrification, denitrification, COD, aeration, N2O, BSM1]
+facets:
+  feedstock_basis: [water, electricity]
+  unit_operations: [reaction, sedimentation]
+  region: generic
+# concept: the reactions are fitted to a benchmark's steady state, not kinetics (DESIGN.md L-2)
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept flowsheet with closed mass and element balances (cheme validate, cheme process
+    propagate --check). The influent, the reaction conversions and the clarifier's splits come
+    from scripts/balance.py on the BSM1 steady state (open benchmark) and IPCC defaults; the
+    Atlas dataset is the flowsheet per m3 (scripts/write_dataset.py --check). Not reviewed.
 chemistry:
   inputs:
-    - {chemical: wastewater, role: feedstock, note: "the consumer's wastewater, free"}
+    - {chemical: wastewater, role: feedstock, note: "the consumers' wastewater, free (feed:water, feed:organics, feed:biomass, feed:nitrogen, feed:phosphorus: its constituents at the BSM1 influent)"}
+    - {chemical: air, role: feedstock, note: "aeration air, free (feed:O2: the oxygen the reactions take)"}
   outputs:
-    - {chemical: wastewater, role: main-product, inventory_key: "product:wastewater", note: "the treatment service, per kg (1 m3 = 1000 kg)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "treated effluent"}
+    - {chemical: wastewater, role: main-product, inventory_key: "product:wastewater", note: "the treatment service, per kg (1 m3 = 1000 kg), as the Tier 1 dataset"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "fossil carbon ASSUMED (a chemical site)"}
+    - {chemical: nitrous-oxide, role: emission, inventory_key: "emission:N2O", note: "IPCC 2019 default, centralised aerobic plant"}
+    - {chemical: methane, role: emission, inventory_key: "emission:CH4", note: "IPCC Bo 0.25 x MCF 0.03"}
+    - {chemical: nitrogen, role: emission, inventory_key: "emission:N2", note: "from denitrification"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "treated effluent to surface water"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-basis: {capacity: "per unit of the utility delivered (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "0.236 kWh per m3: aeration 0.179, recycle pumps and mixers 0.034, influent lift 0.023"}
+basis:
+  capacity: "18 446 m3/d of wastewater (the BSM1 plant); the LCI is per m3 (1000 kg)"
+  operating_hours_per_year: 8760
+  location: generic (not chosen)
 references:
+  - {title: "Alex, J. et al. (2008) Benchmark Simulation Model no. 1 (BSM1). Technical report LUTEDX/(TEIE-7229)/1-62, Dept. of Industrial Electrical Engineering and Automation, Lund University", url: "https://www2.iea.lth.se/publications/Reports/LTH-IEA-7229.pdf"}
+  - {title: "IPCC (2019) 2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 5 ch. 6 Wastewater treatment and discharge (default values as quoted by the US EPA Inventory of U.S. Greenhouse Gas Emissions and Sinks, 2021 ch. 9 and 2024 ch. 7)", url: "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf"}
+  - {title: "US EPA (2024) Inventory of U.S. Greenhouse Gas Emissions and Sinks 1990-2022, chapter 7 Waste", url: "https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-chapter-7-waste_04-17-2024.pdf"}
+  - {title: "QSD Group, EXPOsan 1.5.3 (exposan/bsm1, ASM1 and ASM2d branches) and QSDsan 1.5.3, open-source software", url: "https://github.com/QSD-Group/EXPOsan"}
   - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
+maintainers:
+  - {name: Artur Schweidtmann}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-wwtp, access: public}
+publication: {status: public, license: CC-BY-4.0}

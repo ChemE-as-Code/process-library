@@ -6,8 +6,8 @@ id: potassium-tert-butoxide-1
 title: Potassium tert-butoxide from potassium and dry tert-butanol, semi-batch with alcohol strip and vacuum drying (1000 t/a)
 summary: >-
   A batch plant: molten potassium is dosed into excess dry tert-butanol (hydrogen to the flare),
-  the alcohol is stripped, recycled and the solvate vacuum-dried; the azeotropic make-up from
-  tert-butanol-1 is dried on a molecular sieve. Concept stage, 831.6 kg per batch every 6.586 h
+  the alcohol is stripped, recycled and the solvate vacuum-dried; the make-up is tert-butanol-1's
+  dry tert-butanol, charged as delivered. Concept stage, 832.75 kg per batch every 6.586 h
   on a dedicated train, preliminary gate-to-gate LCI.
 description: |
   The route is the classic one: potassium metal with dry tert-butanol in excess (Wikipedia,
@@ -18,22 +18,23 @@ description: |
   azeotropic water removal (US 4 577 045 A, US 5 053 560 A) and the amalgam route (US 6 150 569
   A) are recorded as alternatives (DESIGN.md D-001). Per mol of potassium 8.6 mol of tert-butanol
   are charged (Organic Syntheses, Coll. Vol. 4, 132), so that the alkoxide stays dissolved at
-  16.6 wt% (US 4 577 045 A runs its solution at 10-18 wt%, ASSUMED to hold at 348 K). The make-up arrives as the
-  azeotrope with 11.76 wt% water (US 5 053 560 A); tert-butanol-1 counts the alcohol contained
-  and leaves out the drying past the azeotrope, so this plant dries it on a vapour-phase 3A
-  molecular sieve (ASSUMED design, a specified split from scripts/makeup_drying.py) to 0.1 wt%
-  water, which the potassium then takes to KOH. The modelled product is 99.47 wt% KOtBu, 0.23
-  wt% KOH and 0.30 wt% tert-butanol, an upper bound on the assay (the metal's sodium, moisture
-  picked up in handling and any decomposition are not modelled; no open product specification
-  was read). The modelled yield is 99.5 % on potassium (the rest is KOH) and 89.5 % on the
-  tert-butanol bought: 5.7 % of it goes to the flare (with the hydrogen and the dryer's nitrogen
-  bleed), 3.4 % with the purge,
-  1 % with the sieve's regeneration and 0.4 % with the product.
+  16.7 wt% (US 4 577 045 A runs its solution at 10-18 wt%, ASSUMED to hold at 348 K). The make-up
+  is tert-butanol-1's product, dry tert-butanol (99.96 wt%, 0.04 wt% water), charged as
+  delivered: that plant's column already dries it, so this plant has no drying of its own (issue
+  #587; until 2026-12 it took the azeotrope grade with 11.76 wt% water and dried it on a
+  molecular sieve, which counted the drying twice). The make-up's water the potassium takes to
+  KOH. The modelled product is 99.61 wt% KOtBu, 0.09 wt% KOH and 0.30 wt% tert-butanol, an upper
+  bound on the assay (the metal's sodium, moisture picked up in handling and any decomposition
+  are not modelled; no open product specification was read). The modelled yield is 99.8 % on
+  potassium (the rest is KOH) and 90.4 % on the tert-butanol bought: 5.8 % of it goes to the
+  flare (with the hydrogen and the dryer's nitrogen bleed), 3.4 % with the purge and 0.4 % with
+  the product.
 
   The batch is modelled with cheme-as-code 1.10.0: the reactor R101 is a semi-batch (reactor:
   semibatch) whose hydrogen leaves by a vent as it forms (batch.vent, core ADR 0054), saturated
-  with the alcohol's vapour through a vent condenser at 308 K, on tempered water at 303/313 K so
-  that no alcohol freezes on its tubes, whose condensate returns (vent
+  with the alcohol's vapour through a vent condenser at 308 K, on a closed hydrocarbon
+  heat-transfer loop at 303/313 K (no water near the metal; no alcohol freezes on its tubes),
+  whose condensate returns (vent
   vapour and condenser, core ADR 0062); the still is core's batch still with the charge's heat-up
   and the vessel's metal (core ADRs 0055, 0063), its reboiler and condenser duties written by the
   model (core ADRs 0059, 0061); the paddle dryer is core's dryer to a residual alcohol content
@@ -41,62 +42,62 @@ description: |
   cycle (6.586 h, R-101 the bottleneck, 1202 batches a year), sizes the vessels and checks
   R-101's jacket. Kinetics and heats of reaction are ASSUMED (no open data): the dispersed metal
   accumulates to 3.1 % and the cooling-failure temperature reaches 350.1 K against an MTT of
-  355.45 K (tert-butanol's boiling point), the gas released with the liquid's vapour 133.4 m3/h
-  against an ASSUMED vent capacity of 200 m3/h (core ADR 0058); a ten times slower rate takes the
-  MTSR to 366.9 K, above the MTT: the alcohol would boil in a cooling failure. The hydrogen and the
-  potassium's reaction with water are the plant's main hazards (DESIGN.md D-011).
+  355.45 K (tert-butanol's boiling point); core 1.12.0's largest gas release over the batch,
+  with the liquid's vapour, is 179.4 m3/h against the 400 m3/h the vent path is sized for
+  (ASSUMED, enough up to 11.3 % accumulated metal, where the MTSR reaches the MTT, and to about
+  13.5 %, not beyond, so it rests on the dosing's trip below 11.3 %); a ten times slower rate takes the MTSR to 366.9 K, above the MTT: the
+  alcohol would boil in a cooling failure. The hydrogen and the potassium's reaction with water
+  are the plant's main hazards (DESIGN.md D-011, D-015 to D-017).
 families: [oxygenates]
-keywords: [potassium tert-butoxide, potassium tert-butylate, KOtBu, potassium, tert-butanol, alkoxide, alcoholate, hydrogen, semi-batch, batch, molten metal, vent condenser, batch still, vacuum dryer, paddle dryer, molecular sieve, azeotrope, flare, fine chemicals, strong base]
+keywords: [potassium tert-butoxide, potassium tert-butylate, KOtBu, potassium, tert-butanol, alkoxide, alcoholate, hydrogen, semi-batch, batch, molten metal, vent condenser, batch still, vacuum dryer, paddle dryer, flare, fine chemicals, strong base]
 facets:
   feedstock_basis: [fossil, mineral, electricity]
   product_classes: [chemicals]
-  unit_operations: [reaction, distillation, drying, adsorption]
+  unit_operations: [reaction, distillation, drying]
   region: generic
 # Honest claim: concept is the lowest level of the manifest. Capacity, kinetics, heats of
-# reaction, the solvate's behaviour, drying and the sieve unit are assumed (DESIGN.md).
+# reaction, the solvate's behaviour and the drying are assumed (DESIGN.md).
 maturity: concept
 validation:
   status: unreviewed
   notes: >-
     Concept batch PFD with closed mass, component and element balances (cheme validate: 4 blocks,
-    15 steps). Every material stream is calculated by cheme process propagate from the feeds
-    except the sieve unit's two outlets: the semi-batch R101 from its ASSUMED rate laws with the
+    14 steps). Every material stream is calculated by cheme process propagate from the feeds: the
+    semi-batch R101 from its ASSUMED rate laws with the
     hydrogen vented, the vent's vapour and its condenser (core ADRs 0054, 0062), the still from
     Raoult's law on NIST Antoine constants, the dryer to an ASSUMED residual alcohol content, the
-    alcohol recycle converged at its tear S19 (core ADR 0060); the sieve unit A001 is a specified
-    split with its duties from scripts/makeup_drying.py (core has no adsorption model). The feeds
-    are sized by hand for 1000 t/a (the outlets scale with them); the duties of R101, its vent
+    alcohol recycle converged at its tear S19 (core ADR 0060). The feeds
+    are sized by hand for 1000 t/a (1001.4 t/a modelled since the make-up is dry) (the outlets scale with them); the duties of R101, its vent
     condenser and the still are written by the models (core ADRs 0059, 0061, 0062), the dryer's
     by core's dryer model, the other duties are hand arithmetic from the stream table. The recipe
     takes the dosing, post-reaction, warm-up, distillation and drying times from the models
     (cheme process recipe, no cheme.recipe-basis or cheme.recipe-jacket finding). Thermal
     screening (cheme process reactor-hazards): R101 dT_ad 60.2 K, accumulation 3.1 %, MTSR 350.1
     K against an MTT of 355.45 K; a cooling failure's gas release 133.4 m3/h with the liquid's
-    vapour (38.4 m3/h of hydrogen) at the end of the dosing, the largest over the batch, against
-    an ASSUMED vent capacity of 200 m3/h; no criticality class without a TD24 from calorimetry
+    vapour (38.4 m3/h of hydrogen) at the end of the dosing, and, on core 1.12.0, the largest over
+    the batch 179.4 m3/h at 0.424 h (core 1.13.0, D-018), against an ASSUMED vent capacity of 400 m3/h (D-015); no criticality class without a TD24 from calorimetry
     (never estimated): classes 1, 2 or 5 remain possible. The kinetics are assumed: at k/10 the
-    MTSR is 366.9 K and at k/100 399.9 K, above the MTT, the content boiling (a design finding:
+    MTSR is 366.9 K and at k/100 400.0 K, above the MTT, the content boiling (a design finding:
     the dosing interlocked with the hydrogen flow, emergency relief from calorimetry, DESIGN.md
     D-011). Preliminary gate-to-gate LCI with nitrogen as a per-batch consumable; the make-up
-    tert-butanol linked to tert-butanol-1 (kg of alcohol contained), nitrogen to asu-1;
+    linked to tert-butanol-1's dry tert-butanol kg for kg, its drying counted once there (D-018),
+    nitrogen to asu-1;
     potassium metal a gap with its proxy recorded; the hydrogen flared, no credit. Not reviewed.
-    Needs cheme-as-code 1.10.0.
+    Needs cheme-as-code 1.12.0 (melting point, DESIGN.md D-016).
 chemistry:
   inputs:
     - {chemical: potassium, role: feedstock, inventory_key: "feed:K", note: "feed:K: technical potassium metal (merchant), 0.348 kg/kg KOtBu, melted and dosed; no library process makes it (proxy KCl + Na recorded, D-012)"}
-    - {chemical: tert-butanol, role: feedstock, inventory_key: "feed:TBAF", note: "feed:TBAF: the tert-butanol of the azeotrope grade (tert-butanol-1, kg of alcohol contained), 0.734 kg/kg KOtBu; dried on site past the azeotrope (A-001)"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:TBAW", note: "feed:TBAW: the azeotrope grade's 11.76 wt% water, 0.098 kg/kg KOtBu, removed by the sieve unit"}
+    - {chemical: tert-butanol, role: feedstock, inventory_key: "feed:TBAF", note: "feed:TBAF: dry tert-butanol (tert-butanol-1, 99.96 wt%, 0.04 wt% water), 0.728 kg/kg KOtBu, charged as delivered (D-018)"}
     - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for inerting, blankets, the potassium's pressing, the dryer's bleed and the vent header's purge, 95.7 kg per batch, 0.115 kg/kg KOtBu (ASSUMED)"}
   outputs:
-    - {chemical: potassium-tert-butoxide, role: main-product, inventory_key: "product:KOTBU", note: "Dried potassium tert-butoxide powder to packing under nitrogen; modelled 99.47 wt% KOtBu, 0.23 wt% KOH, 0.30 wt% tert-butanol, an upper bound on the assay (the metal's sodium, handling moisture and decomposition not modelled)"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Sieve regeneration condensate, 0.104 kg/kg KOtBu, water with about 7 wt% tert-butanol, to wastewater treatment"}
+    - {chemical: potassium-tert-butoxide, role: main-product, inventory_key: "product:KOTBU", note: "Dried potassium tert-butoxide powder to packing under nitrogen; modelled 99.61 wt% KOtBu, 0.09 wt% KOH, 0.30 wt% tert-butanol, an upper bound on the assay (the metal's sodium, handling moisture and decomposition not modelled)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.325 kWh/kg KOtBu: agitators of R-101 and C-101, the paddle dryer's drive and vacuum pump, and the sieve's regeneration heater and blower (0.154 kWh) (ASSUMED)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.188 kWh (4.28 MJ)/kg KOtBu of LP steam: the still's reboiler (0.714 kWh, the charge's heat-up and the metal included), the sieve's evaporator (0.223 kWh), R-101's warm-up, the potassium melter and tank heating"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.171 kWh/kg KOtBu: agitators of R-101 and C-101, the paddle dryer's drive and vacuum pump (ASSUMED)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.964 kWh (3.47 MJ)/kg KOtBu of LP steam: the still's reboiler (0.712 kWh, the charge's heat-up and the metal included), R-101's warm-up, the potassium melter and tank heating"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.357 kWh (1.29 MJ)/kg KOtBu of MP steam to the paddle dryer at 433 K (cheme's dryer model, the vessel's metal each batch included)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.774 kWh/kg KOtBu removed by cooling water, through a closed tempered-water loop at 303/313 K that keeps every condenser wall above tert-butanol's freezing point (298.3 K, D-009): the heat of reaction and R-101's vent condenser (R101's model), the still's condenser, the dryer's vapour condenser and product cooling, the recycle cooler and the sieve's condensers"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.403 kWh/kg KOtBu removed by cooling water, through closed loops at 303/313 K that keep every condenser wall above tert-butanol's freezing point (298.3 K, D-009): R-101's hydrocarbon heat-transfer loop for the heat of reaction and R-101's vent condenser (R101's model, D-016), the tempered water for the still's condenser, the dryer's vapour condenser and product cooling and the recycle cooler"}
 basis:
-  capacity: "1000 t/a dried potassium tert-butoxide: 1202 batches/a of 831.6 kg in 7920 h on a dedicated train (126.26 kg/h year average), ASSUMED (DESIGN.md D-002, D-003, D-013)"
+  capacity: "1000 t/a dried potassium tert-butoxide (1001.4 t/a modelled): 1202.5 batches/a of 832.75 kg in 7920 h on a dedicated train (126.44 kg/h year average), ASSUMED (DESIGN.md D-002, D-003, D-013, D-018)"
   operating_hours_per_year: 7920
   location: generic fine-chemicals site with a potassium metal supply, a flare and wastewater treatment (not chosen)
 references:

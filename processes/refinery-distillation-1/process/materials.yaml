@@ -1,0 +1,59 @@
+# Components and templates of refinery-distillation-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the formula (IUPAC conventional atomic weights as
+# chemicals 1.5.2 applies them), normal_boiling_point in K (thermo 0.6.1, single values with the
+# package named, library ADR 0037).
+#
+# Crude oil is a mixture of many thousands of molecules. Core takes defined components only in a
+# flowsheet and has no petroleum pseudocomponents there (L-1, DESIGN.md D-003, core#44), so the
+# Johan Sverdrup crude is lumped into 32 defined surrogate components, a few per product cut: the
+# assay's light ends as such, then paraffin, naphthene and aromatic lumps per cut and, from the
+# kerosene down, one sulfur lump per cut and one nitrogen lump per heavy cut that carry the assay's
+# sulfur and nitrogen. Each surrogate stands for a family and belongs to one cut only, so that the
+# columns can be written as component splits; its formula sets the cut's hydrogen, sulfur and
+# nitrogen, not its boiling curve or density (D-003). The gas oil lumps are those of
+# hydrotreating-1's feed, with the same mass fractions.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: C2H6, name: "Ethane, light end of the crude", formula: C2H6, cas: 74-84-0, molar_mass: 30.069, normal_boiling_point: 184.57}
+  - {id: C3H8, name: "Propane, light end of the crude, LPG", formula: C3H8, cas: 74-98-6, molar_mass: 44.096, normal_boiling_point: 231.04}
+  - {id: IC4, name: "Isobutane, light end of the crude, LPG", formula: C4H10, cas: 75-28-5, molar_mass: 58.122, normal_boiling_point: 261.40}
+  - {id: NC4, name: "n-Butane, light end of the crude, LPG", formula: C4H10, cas: 106-97-8, molar_mass: 58.122, normal_boiling_point: 272.66}
+  - {id: NC5, name: "n-Pentane, light naphtha lump: pentanes", formula: C5H12, cas: 109-66-0, molar_mass: 72.149, normal_boiling_point: 309.21}
+  - {id: NC6, name: "n-Hexane, light naphtha lump: hexanes", formula: C6H14, cas: 110-54-3, molar_mass: 86.175, normal_boiling_point: 341.87}
+  - {id: MCP, name: "Methylcyclopentane, light naphtha lump: naphthenes", formula: C6H12, cas: 96-37-7, molar_mass: 84.159, normal_boiling_point: 344.95}
+  - {id: NC8, name: "n-Octane, heavy naphtha lump: paraffins", formula: C8H18, cas: 111-65-9, molar_mass: 114.229, normal_boiling_point: 398.79}
+  - {id: ECH, name: "Ethylcyclohexane, heavy naphtha lump: naphthenes", formula: C8H16, cas: 1678-91-7, molar_mass: 112.213, normal_boiling_point: 404.95}
+  - {id: MXY, name: "m-Xylene, heavy naphtha lump: aromatics", formula: C8H10, cas: 108-38-3, molar_mass: 106.165, normal_boiling_point: 412.21}
+  - {id: NC12, name: "n-Dodecane, kerosene lump: paraffins", formula: C12H26, cas: 112-40-3, molar_mass: 170.335, normal_boiling_point: 489.44}
+  - {id: DEC, name: "trans-Decalin, kerosene lump: naphthenes", formula: C10H18, cas: 493-02-7, molar_mass: 138.250, normal_boiling_point: 460.45}
+  - {id: TET, name: "Tetralin, kerosene lump: aromatics", formula: C10H12, cas: 119-64-2, molar_mass: 132.202, normal_boiling_point: 480.35}
+  - {id: BT, name: "Benzothiophene, kerosene lump: sulfur compounds", formula: C8H6S, cas: 95-15-8, molar_mass: 134.198, normal_boiling_point: 494.05}
+  - {id: C16, name: "n-Hexadecane, gas oil lump: paraffins, as hydrotreating-1", formula: C16H34, cas: 544-76-3, molar_mass: 226.441, normal_boiling_point: 559.90}
+  - {id: BCH, name: "Bicyclohexyl, gas oil lump: naphthenes, as hydrotreating-1", formula: C12H22, cas: 92-51-3, molar_mass: 166.303, normal_boiling_point: 512.15}
+  - {id: DB, name: "n-Decylbenzene, gas oil lump: monoaromatics, as hydrotreating-1", formula: C16H26, cas: 104-72-3, molar_mass: 218.378, normal_boiling_point: 571.15}
+  - {id: MN, name: "1-Methylnaphthalene, gas oil lump: diaromatics, as hydrotreating-1", formula: C11H10, cas: 90-12-0, molar_mass: 142.197, normal_boiling_point: 517.55}
+  - {id: PBT, name: "2-Propylbenzothiophene, gas oil lump: benzothiophenes, sulfides and thiols, as hydrotreating-1", formula: C11H12S, cas: 16587-32-9, molar_mass: 176.278, normal_boiling_point: 546.32}
+  - {id: DBT, name: "Dibenzothiophene, gas oil lump: dibenzothiophenes, as hydrotreating-1", formula: C12H8S, cas: 132-65-0, molar_mass: 184.257, normal_boiling_point: 604.75}
+  - {id: DMDBT, name: "4,6-Dimethyldibenzothiophene, gas oil lump: refractory sulfur, as hydrotreating-1", formula: C14H12S, cas: 1207-12-1, molar_mass: 212.310, normal_boiling_point: 613.15}
+  - {id: CBZ, name: "Carbazole, gas oil lump: nitrogen, as hydrotreating-1", formula: C12H9N, cas: 86-74-8, molar_mass: 167.207, normal_boiling_point: 627.75}
+  - {id: C28, name: "n-Octacosane, vacuum gas oil lump: paraffins", formula: C28H58, cas: 630-02-4, molar_mass: 394.760, normal_boiling_point: 705.15}
+  - {id: C18CH, name: "n-Octadecylcyclohexane, vacuum gas oil lump: naphthenes", formula: C24H48, cas: 4445-06-1, molar_mass: 336.638, normal_boiling_point: 682.15}
+  - {id: PHC20, name: "1-Phenyleicosane, vacuum gas oil lump: monoaromatics", formula: C26H46, cas: 2398-68-7, molar_mass: 358.643, normal_boiling_point: 702.15}
+  - {id: CHR, name: "Chrysene, vacuum gas oil lump: polyaromatics", formula: C18H12, cas: 218-01-9, molar_mass: 228.288, normal_boiling_point: 721.15}
+  - {id: BNT, name: "Benzo[b]naphtho[2,3-d]thiophene, vacuum gas oil lump: sulfur compounds", formula: C16H10S, cas: 243-46-9, molar_mass: 234.316, normal_boiling_point: 673.15}
+  - {id: BCZ, name: "11H-Benzo[a]carbazole, vacuum gas oil lump: nitrogen compounds", formula: C16H11N, cas: 239-01-0, molar_mass: 217.265, normal_boiling_point: 704.38}
+  - {id: C44, name: "n-Tetratetracontane, vacuum residue lump: paraffins and naphthenes", formula: C44H90, cas: 7098-22-8, molar_mass: 619.185, normal_boiling_point: 821.15}
+  - {id: BGP, name: "Benzo[ghi]perylene, vacuum residue lump: polyaromatics, resins and asphaltenes", formula: C22H12, cas: 191-24-2, molar_mass: 276.331, normal_boiling_point: 823.15}
+  - {id: DNT, name: "Dinaphtho[2,1-b:1',2'-d]thiophene, vacuum residue lump: sulfur compounds", formula: C20H12S, cas: 194-65-0, molar_mass: 284.374, normal_boiling_point: 819.14}
+  - {id: DBA, name: "Dibenz[a,h]acridine, vacuum residue lump: nitrogen compounds", formula: C21H13N, cas: 226-36-8, molar_mass: 279.335, normal_boiling_point: 851.32}
+  - {id: H2O, name: "Water, water and steam", formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: NACL, name: "Sodium chloride, salt in the crude's brine, removed by desalting", formula: NaCl, cas: 7647-14-5, molar_mass: 58.443, normal_boiling_point: 1738.15}
+  - {id: CH4, name: "Methane, heater fuel, natural gas taken as methane", formula: CH4, cas: 74-82-8, molar_mass: 16.042, normal_boiling_point: 111.67}
+  - {id: N2, name: "Nitrogen, combustion air", formula: N2, cas: 7727-37-9, molar_mass: 28.013, normal_boiling_point: 77.35}
+  - {id: O2, name: "Oxygen, combustion air", formula: O2, cas: 7782-44-7, molar_mass: 31.999, normal_boiling_point: 90.19}
+  - {id: AR, name: "Argon, combustion air", formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.30}
+  - {id: CO2, name: "Carbon dioxide, flue gas", formula: CO2, cas: 124-38-9, molar_mass: 44.010, normal_boiling_point: 194.67}
+templates:
+  - {id: process, title: "Crude, its cuts, water, steam and brine (32 hydrocarbon lumps, water, salt)", components: [C2H6, C3H8, IC4, NC4, NC5, NC6, MCP, NC8, ECH, MXY, NC12, DEC, TET, BT, C16, BCH, DB, MN, PBT, DBT, DMDBT, CBZ, C28, C18CH, PHC20, CHR, BNT, BCZ, C44, BGP, DNT, DBA, H2O, NACL]}
+  - {id: combustion, title: "Heater fuel, air and flue gas", components: [CH4, N2, O2, AR, CO2, H2O]}

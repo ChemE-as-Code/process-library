@@ -18,8 +18,8 @@ technology: 'Batch plant: molten potassium dosed over 3 h into 8.6 mol of dry te
   348 K (semi-batch), the hydrogen vented as it forms through a vent condenser at 308 K to the flare;
   the alkoxide solution stripped at atmospheric pressure in a batch still down to the 1:1 solvate and
   the paste vacuum-dried at 433 K in a paddle dryer on MP steam; the alcohol recycled (0.5 % purged);
-  the make-up, tert-butanol of the azeotrope grade, dried on a vapour-phase 3A molecular sieve; 831.6
-  kg per batch, 1202 batches a year on a dedicated train'
+  the make-up dry tert-butanol (99.96 wt%) charged as delivered; 832.75 kg per batch, 1202 batches a year
+  on a dedicated train'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: emission-excluded:flare-combustion
@@ -58,7 +58,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 999995.04
+  amount: 1001388.96
   unit: kg/a
   source: product:KOTBU per hour x operation.hours_per_year (7920 h/a)
 classification:
@@ -96,68 +96,46 @@ exchanges:
       K: K
     source: stream table (S1)
 - key: feed:TBAF
-  title: tert-Butanol, azeotrope grade, the alcohol contained (tert-butanol-1)
+  title: Dry tert-butanol, 99.96 wt% (tert-butanol-1)
   type: input
-  amount: 92.7064
+  amount: 92.0453
   unit: kg
   link:
-    source: flowsheet stream S3, the tert-butanol the azeotrope grade contains (D-004)
-    missing: 'linked to processes/tert-butanol-1 (lca/mappings.yaml), kg of tert-butanol contained for
-      kg: its product is tert-butanol counted as the substance in an aqueous product up to the azeotrope;
-      the water of the azeotrope grade is feed:TBAW and the drying past it is modelled here (A-001, D-004)'
+    source: flowsheet stream S3, the dry tert-butanol as delivered, its water included (D-004, D-018)
+    missing: 'linked to processes/tert-butanol-1 (lca/mappings.yaml), kg for kg of its product, dry tert-butanol
+      (99.96 wt%, 0.04 wt% water), charged as delivered: the drying is counted once, in that plant''s
+      column (D-004, D-018)'
   streams:
   - S3
-  source: flowsheet stream S3, the tert-butanol the azeotrope grade contains (D-004)
+  source: flowsheet stream S3, the dry tert-butanol as delivered, its water included (D-004, D-018)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   composition:
     fractions:
-      TBA: 1.0
+      TBA: 0.999611629
+      H2O: 0.000388371
     formulas:
       TBA: C4H10O
-    source: stream table (S3)
-- key: feed:TBAW
-  title: Water of the azeotrope grade (with the tert-butanol of tert-butanol-1)
-  type: input
-  amount: 12.3553
-  unit: kg
-  link:
-    source: flowsheet stream S4 (D-004)
-    missing: 'not mapped yet (D-012); connect to: the water of the azeotrope grade (11.76 wt%) delivered
-      with tert-butanol-1''s alcohol, which counts the alcohol contained and leaves out its water and
-      the work-up to the azeotrope; process water from the site water treatment as the nearest activity'
-  streams:
-  - S4
-  source: flowsheet stream S4 (D-004)
-  pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-  composition:
-    fractions:
-      H2O: 1.0
-    formulas:
       H2O: H2O
-    source: stream table (S4)
+    source: stream table (S3)
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 41.055099999999996
+  amount: 21.66
   unit: kWh
   link:
-    source: flowsheet energy streams P1 (R-101 agitator), P2 (C-101 agitator), P3 (DR-101's paddle drive
-      and vacuum pump) and P4 (the sieve's regeneration heater and blower), D-009
+    source: flowsheet energy streams P1 (R-101 agitator), P2 (C-101 agitator), and P3 (DR-101's paddle
+      drive and vacuum pump), D-009
     missing: 'not mapped yet (D-012); connect to: electricity, medium voltage, grid mix of the (undecided)
       site country'
   streams:
   - P1
   - P2
   - P3
-  - P4
-  source: flowsheet energy streams P1 (R-101 agitator), P2 (C-101 agitator), P3 (DR-101's paddle drive
-    and vacuum pump) and P4 (the sieve's regeneration heater and blower), D-009
+  source: flowsheet energy streams P1 (R-101 agitator), P2 (C-101 agitator), and P3 (DR-101's paddle drive
+    and vacuum pump), D-009
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -166,14 +144,13 @@ exchanges:
     kind: electricity
     source: utility of POWER in process/flowsheet.yaml
 - key: feed:LPS
-  title: LP steam 350 kPa(a) (R-101 heat-up, the still, the potassium melter, the sieve's evaporator,
-    tank heating)
+  title: LP steam 350 kPa(a) (R-101 heat-up, the still, the potassium melter, tank heating)
   type: input
-  amount: 150.0508
+  amount: 121.86850000000001
   unit: kWh
   link:
     source: flowsheet energy streams Q1 (R-101's charge warmed), Q4 (the still's reboiler), Q9 (potassium
-      melting), Q10 (the sieve's evaporator) and Q14 (tank and line heating), D-009
+      melting) and Q14 (tank and line heating), D-009
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       350 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh
       of condensing heat'
@@ -181,10 +158,9 @@ exchanges:
   - Q1
   - Q4
   - Q9
-  - Q10
   - Q14
   source: flowsheet energy streams Q1 (R-101's charge warmed), Q4 (the still's reboiler), Q9 (potassium
-    melting), Q10 (the sieve's evaporator) and Q14 (tank and line heating), D-009
+    melting) and Q14 (tank and line heating), D-009
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -198,7 +174,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1000 kPa(a) (the dryer DR-101)
   type: input
-  amount: 45.1127
+  amount: 45.1207
   unit: kWh
   link:
     source: flowsheet energy stream Q6 (the paddle dryer DR-101), D-008, D-009
@@ -221,7 +197,7 @@ exchanges:
 - key: product:KOTBU
   title: Potassium tert-butoxide powder to packing under nitrogen
   type: product
-  amount: 126.262
+  amount: 126.438
   unit: kg
   provenance: calculated
   streams:
@@ -233,15 +209,15 @@ exchanges:
   state:
     pressure: 1.01325
     temperature: 40.0
-    purity: 0.990951
+    purity: 0.993703
     basis: mole
     component: KOTBU
   composition:
     fractions:
-      K: 3.482e-06
-      TBA: 0.002999999
-      KOTBU: 0.994730459
-      KOH: 0.002266059
+      K: 3.477e-06
+      TBA: 0.002999997
+      KOTBU: 0.996116012
+      KOH: 0.000880514
     formulas:
       K: K
       TBA: C4H10O
@@ -281,7 +257,7 @@ exchanges:
 - key: product:WSOLV
   title: Alcohol purge to solvent incineration
   type: output
-  amount: 3.14247
+  amount: 3.14125
   unit: kg
   provenance: calculated
   link:
@@ -305,44 +281,15 @@ exchanges:
     formulas:
       TBA: C4H10O
     source: stream table (S22)
-- key: product:WW
-  title: Sieve regeneration condensate to wastewater treatment
-  type: output
-  amount: 13.1905
-  unit: kg
-  link:
-    source: flowsheet stream S7 (D-004, D-010)
-    missing: 'not mapped yet (D-012); connect to: treatment of a process effluent with a readily degradable
-      alcohol in an industrial wastewater treatment plant (e.g. processes/utility-wwtp), per kg'
-  streams:
-  - S7
-  source: flowsheet stream S7 (D-004, D-010)
-  pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-  treatment:
-    kind: waste
-    route: site wastewater treatment of the sieve's regeneration condensate (water with about 7 wt% tert-butanol),
-      biological treatment (D-004, D-010)
-  composition:
-    fractions:
-      H2O: 0.929717
-      TBA: 0.070283
-    formulas:
-      H2O: H2O
-      TBA: C4H10O
-    source: stream table (S7)
 - key: product:CW
   title: Tempered water return (closed loop on the site's cooling water)
   type: output
-  amount: 223.9897
+  amount: 177.4299
   unit: kWh
   link:
     source: flowsheet energy streams Q2 (the heat of reaction, R101's model), Q3 (R-101's vent condenser,
       R101's model), Q5 (the still's condenser, ST101's model), Q7 (product cooling), Q8 (the dryer's
-      vapour condenser with the vacuum pump's heat), Q11 and Q12 (the sieve's product and regeneration
-      condensers) and Q13 (the recycle cooler), D-009
+      vapour condenser with the vacuum pump's heat) and Q13 (the recycle cooler), D-009
     missing: 'not mapped yet (D-012); connect to: heat rejected to a recirculating cooling-water system
       with cooling tower (processes/utility-cooling-tower), per kWh removed'
   streams:
@@ -351,13 +298,10 @@ exchanges:
   - Q5
   - Q7
   - Q8
-  - Q11
-  - Q12
   - Q13
   source: flowsheet energy streams Q2 (the heat of reaction, R101's model), Q3 (R-101's vent condenser,
     R101's model), Q5 (the still's condenser, ST101's model), Q7 (product cooling), Q8 (the dryer's vapour
-    condenser with the vacuum pump's heat), Q11 and Q12 (the sieve's product and regeneration condensers)
-    and Q13 (the recycle cooler), D-009
+    condenser with the vacuum pump's heat) and Q13 (the recycle cooler), D-009
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -370,7 +314,7 @@ exchanges:
   title: Nitrogen for inerting R-101, blanketing C-101 and the tanks, pressing the potassium, the dryer's
     bleed and vacuum breaks and the vent header's purge
   type: input
-  amount: 14.530208008655654
+  amount: 14.530237518661858
   unit: kg
   link:
     source: 'about 76.5 Nm3 per batch x 1.2506 kg/Nm3, ASSUMED (D-012): R-101 purged with 3 volumes of
@@ -394,7 +338,7 @@ exchanges:
     the dryer''s bleed and vacuum breaks and the vent header''s purge (through the vent header to the
     site flare, unchanged (D-012))'
   type: output
-  amount: 14.530208008655654
+  amount: 14.530237518661858
   unit: kg
   link:
     source: the nitrogen leaves with the vent gas S23 (D-012)
@@ -417,8 +361,8 @@ provenance:
     vacuum drying
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:2ef48b4410c397cb3c5f1ddf1af64a783a0ab64fd04c09e5483ab23e73212b50
-    lca/lca.yaml: sha256:bac7d64bf57351654c4a415339eecd540964a926307f9ec28ca21b100232f41a
-    process.yaml: sha256:767209ce72a3094b7fae3b1e2a40329b0d6c6f89096a6598115d0bd3beb498e8
-    process/flowsheet.yaml: sha256:266e352b8064b452d19f45f847bc3e85628c0a34d375a2c9700ff14ab346b845
-    process/materials.yaml: sha256:696d328ebe2426d3a5048e2824db6bb937f018660eb304ab030dc6b76b4962f8
+    equipment/equipment-list.yaml: sha256:52a2a5a8850c8b4b4ea27dda223804fe6b128f4ae6cabfb93e554927eb2d6d84
+    lca/lca.yaml: sha256:e5d4dbb760a3584232c6e993a3dfd7d74ea294fec44d2dea70160a2b4eb3a266
+    process.yaml: sha256:5ae4f223040b90fccb8599f62c2d5c02eddea6e737017b3fcd6270c9160e1d88
+    process/flowsheet.yaml: sha256:814aaae186916f521f314fdbda9b71c61073dd0e7d1b60f7d7212a9465201377
+    process/materials.yaml: sha256:d543ad00577c1625b185bf9cfbd4080d361f5fd77c1767e5de780121fc23ded4

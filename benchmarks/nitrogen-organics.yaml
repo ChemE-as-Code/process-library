@@ -9,15 +9,133 @@
 # hypochlorite, other conditions, and are not bound either.
 #
 # Phthalimide (phthalimide-1, #161): benchmarks must be independent of the dataset
-# (docs/benchmarks.md). phthalimide-1 takes its yield and ammonia ratio from US 4,419,519, so the
+# (docs/benchmarks.md). phthalimide-1 (Tier 2 since its flowsheet; Tier 0 before) takes its
+# conversion and ammonia ratio from US 4,419,519 Example 2, so the
 # patent's anhydride range is recorded but not bound, and the ammonia KPI has no independent open
 # reference. The anhydride KPI is bound to the only other open figure found (Chemcess, a secondary
 # summary of Ullmann's): a single yield for another variant, the co-current tube with excess
 # ammonia, so the dataset sits outside it with a reason.
+#
+# Caprolactam (caprolactam-1, #464): the one open plant-scale figure is the ammonium sulfate per t
+# of caprolactam of US 3,852,273 (background): 1.7 to 1.9 t from the rearrangement in oleum and
+# 4.2 to 4.6 t in all with Raschig hydroxylamine. The total is bound; the dataset uses the
+# NO-reduction hydroxylamine of hydroxylamine-1, which forms far less salt in the oximation, so it
+# sits below the range with a reason. Its rearrangement share (1.82 t/t formed) is inside 1.7 to
+# 1.9 (tests/test_caprolactam_1.py), which no exchange expression can isolate. No open source
+# gives a plant's cyclohexanone use; the stoichiometric floor (98.145 / 113.160 = 0.867 kg/kg) is
+# a limit, not a range.
+#
+# MDI (mdi-1, #465): the LVOC BREF (2017) Table 10.11 gives one MDI plant's phosgene (0.78 kg/kg)
+# and chlorine (0.56 kg/kg) use, an example plant, not a range of plants; it is recorded as a
+# zero-width range and bound, independent of the dataset (whose phosgene ratio comes from
+# US 10 364 214 B1). No open source gives a plant's aniline use per kg of MDI; the stoichiometric
+# floor depends on the oligomer content of the MDA and is not a range.
+#
+# Paracetamol (paracetamol-1, #481): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset takes its ratios and yields from US 3 917 695 A's examples
+# (110 to 140 g of product from 109 g of 4-aminophenol, 0.78 to 0.99 kg aminophenol per kg), so
+# they are not bound; no other open figure for a plant's aminophenol use or liquor volume was
+# found. The stoichiometric floor of the aminophenol, 0.722 kg/kg, is a limit, not a range.
+#
+# 4-Aminophenol (4-aminophenol-1, #506): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset takes its ratios and selectivity from US 3 383 416 A's and
+# US 4 307 249 A's examples, so they are not bound. US 3 953 509 A's yields (about 78 % crude
+# 4-aminophenol) are for another route (sulfided catalysts at 132 to 155 C and 1.4 to 3.4 MPa)
+# and are not bound either. The stoichiometric floor of the nitrobenzene, 1.128 kg/kg, is a
+# limit, not a range.
+#
+# Hexamethylenediamine (hexamethylenediamine-1, #577): benchmarks must be independent of the
+# dataset (docs/benchmarks.md). The dataset takes its HMDA yield (99.2 %) from US 3 821 305 A
+# Example 1, so that patent is not bound. The adiponitrile KPI is bound to the continuous
+# fixed-bed yields of US 3 758 584 A (98.1 to 99.0 % over iron oxide with ammonia at about
+# 330 atm): another route, and a reactor yield, not a plant's net use with its distillation
+# losses; the stoichiometric floor is 0.931 kg/kg. No open source gives a plant's hydrogen use.
+# Nitrobenzene (nitrobenzene-1, #578): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset's yields rest on the open patents' conversions and crude
+# compositions (US 7 763 759 B2, US 9 227 909 B2), which give no plant's benzene or nitric acid
+# use per kg; no other open figure was found. The stoichiometric floors (0.6345 kg benzene and
+# 0.5118 kg HNO3 per kg) are limits, not ranges.
+# Ethanolamines (ethanolamines-1, #589): the dataset takes its reactor feed and amine split from
+# US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
+# independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
+# ethanolamines was found, so both KPIs record no_open_reference.
+# Adiponitrile (adiponitrile-1, #673): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset takes its 89 % adiponitrile yield on acrylonitrile from
+# US 4 789 442 A (Asahi, lead cathode, potassium phosphate), so that patent is not bound. The
+# acrylonitrile KPI is bound to the selectivities of US 3 898 140 A's long runs (Monsanto,
+# cadmium cathode, sodium phosphate: 87 to 89 %, Examples X and XI), which the dataset cites
+# only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
+# stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
+# (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
 kpis:
+  adn-specific-acrylonitrile:
+    title: Acrylonitrile consumption (pure) per kg of adiponitrile
+    unit: kg/kg
+    references:
+      - id: us3898140-ehd-selectivity
+        range: [1.103, 1.128]
+        basis: unallocated
+        note: "Converted from the patent's selectivities of acrylonitrile to adiponitrile in undivided cells, 87 to 89 % (Examples X and XI, 171 to 330 h): 2 x 53.064 / 108.144 / selectivity kg/kg. A cell selectivity, not a plant's net use with its off-gas, purge and residue losses, and a cadmium-cathode cell with sodium phosphates, not the dataset's lead cathode with potassium phosphate."
+        conditions: {technology: "electrohydrodimerisation of acrylonitrile in undivided cells, carbon steel anodes, cadmium cathodes, 1.76 mm gap, 1.22 m/s, 0.185 A/cm2, 55 C, US patent examples", year: 1975}
+        source:
+          citation: "US 3 898 140 A, Lester, Stewart (Monsanto), Electrolytic hydrodimerization process improvement, priority 1973-08-06"
+          url: https://patents.google.com/patent/US3898140A/en
+          locator: "Examples IX to XI"
+          kind: other
+          accessed: "2026-12-03"
+  adn-specific-electricity:
+    title: Electricity (cells, circulation and auxiliaries) per kg of adiponitrile
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity per kg of adiponitrile read (searched 2026-12-03: Google Patents US 4 789 442 A, US 3 898 140 A, US 4 306 949 A; Blanco et al. 2020, J. Electrochem. Soc. 167, 155526; Wikipedia, Adiponitrile). The patents give cell voltages (3.8 to 4.6 V) and yields, not a plant's power; a 'less than 3 kWh/kg' for a capillary-gap cell (doi:10.1007/BF00615193) was seen only in a search summary, not read. The Faraday charge is 0.496 kAh per kg of adiponitrile at full current efficiency (2 x 96485 C/mol / 108.144 g/mol)."
+  hmda-specific-adiponitrile:
+    title: Adiponitrile consumption per kg of hexamethylenediamine
+    unit: kg/kg
+    references:
+      - id: us3758584-continuous-yield
+        range: [0.940, 0.949]
+        basis: unallocated
+        note: "Converted from the patent's continuous HMDA yields on adiponitrile, 98.1 to 99.0 % (Examples 1 to 3): 108.144 / 116.208 / yield kg/kg. A reactor yield (hydrogenation only), not a plant's net use, and the high-pressure iron route, not the dataset's Raney nickel route."
+        conditions: {technology: "continuous fixed-bed hydrogenation of adiponitrile over activated iron oxide with ammonia, about 4800 psig, US patent examples", year: 1973}
+        source:
+          citation: "US 3 758 584 A, Bivens, Patton, Thomas (E. I. du Pont de Nemours), Hydrogenation of adiponitrile, priority 1970-12-23"
+          url: https://patents.google.com/patent/US3758584A/en
+          locator: "Examples 1 to 3"
+          kind: other
+          accessed: "2026-12-02"
+  hmda-specific-hydrogen:
+    title: Hydrogen consumption (fresh, with the purge) per kg of hexamethylenediamine
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of HMDA found (searched 2026-12-02: Google Patents US 3 821 305 A, US 9 446 373 B2, US 3 758 584 A, US 12 415 775 read; Wikipedia, Hexamethylenediamine). The patents give yields on adiponitrile, not the hydrogen fed or vented. The stoichiometric floor is 4 x 2.016 / 116.208 = 0.0694 kg/kg."
+  mdi-specific-phosgene:
+    title: Phosgene consumption per kg of MDI (crude, monomeric and polymeric together)
+    unit: kg/kg
+    references:
+      - id: lvoc-bref-mdi-phosgene
+        range: [0.78, 0.78]
+        basis: unallocated
+        note: "One MDI plant's raw-material use as the BREF gives it: 0.78 kg phosgene per kg of MDI (with 0.56 kg chlorine); a single example, a zero-width range, not widened. Which MDI products the kg counts is not stated; the dataset's KPI counts the crude (monomeric plus polymeric MDI)."
+        conditions: {technology: "MDA by HCl-catalysed condensation, liquid-phase phosgenation; Table 10.11 names no plant, location or year (the EU region is the BREF's scope)", region: EU}
+        source:
+          citation: "European Commission JRC (2017) Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 10.3.3, Table 10.11"
+          kind: other
+          accessed: "2026-11-19"
+  mdi-specific-aniline:
+    title: Aniline consumption per kg of MDI (crude, monomeric and polymeric together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's aniline use per kg of MDI found (searched 2026-11-19: the LVOC BREF Chapter 10 gives phosgene and chlorine only; US 10 640 455 B1 and US 7 186 857 B2 give feed rates with recycled aniline, not a net use; the ISOPA 2021 and ACC 2022 eco-profiles give no foreground inventory). The stoichiometric use depends on the MDA's oligomer content (0.744 kg/kg for the two-ring MDA alone)."
+  paracetamol-specific-aminophenol:
+    title: 4-Aminophenol consumption per kg of paracetamol
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's 4-aminophenol use per kg of paracetamol found (searched 2026-11-19: Google Patents for the preparation of N-acetyl-p-aminophenol, US 3 917 695 A, US 4 565 890 A and US 4 524 217 A read; web search for paracetamol production yields and LCI). US 3 917 695 A's examples are the dataset's own source; the stoichiometric floor is 0.722 kg/kg."
+  paracetamol-specific-wastewater:
+    title: Wastewater (mother liquor purge, wash and condensate) per kg of paracetamol
+    unit: kg/kg
+    no_open_reference: "No open source with the liquor volume of paracetamol manufacture found (searched 2026-11-19 as for paracetamol-specific-aminophenol); US 4 565 890 A says the mother liquor is saturated with the product and holds much acetic acid, no amount per kg."
   nbs-specific-bromine:
     title: Bromine consumption per kg of N-bromosuccinimide
     unit: kg/kg
@@ -81,17 +199,113 @@ kpis:
       and US 4,001,273 (full text, no utility data), the Chemcess summary (no energy figures). Searched
       the web for phthalimide energy or steam per tonne: only phthalic anhydride figures came up. Ullmann's
       chapter (later edition doi:10.1002/14356007.a20_181.pub3; Chemcess cites the earlier .pub2) is
-      licensed and was not read. The dataset's value is
-      core's Tier 0 default, ASSUMED.
+      licensed and was not read. The dataset's value is the sum of the
+      drives' ASSUMED allowances of its flowsheet (phthalimide-1 DESIGN.md D-008).
   phthalimide-specific-heat:
     title: Heat per t of phthalimide
     unit: kWh/t
     no_open_reference: >-
       No open source with a heat or steam figure for phthalimide found (2026-11-05); same search as the
       electricity KPI. The patents only state that the reaction is exothermic and that the feeds and the
-      tube are heated. The dataset's value is core's Tier 0 default, ASSUMED.
+      tube are heated. The dataset's value is its flowsheet's hot oil and LP steam, from an
+      enthalpy balance in which the reaction heat preheats the feeds (phthalimide-1 DESIGN.md D-008).
+  acn-specific-propylene:
+    title: Propylene consumption per t of acrylonitrile (SOHIO ammoxidation)
+    unit: t/t
+    references:
+      - id: ipcc-2006-acn-propylene
+        range: [1.09, 1.09]
+        basis: unallocated
+        note: >-
+          The IPCC default feedstock consumption, a single value (zero-width range, not widened),
+          from process-specific yield and consumption data of the EU LVOC BREF of 2003, about 70 %
+          primary product yield on propylene (IPCC gives no plant age for it).
+        conditions: {technology: "SOHIO direct ammoxidation of propylene, fluid bed", year: 2003}
+        source:
+          citation: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3 Industrial Processes and Product Use, chapter 3 Chemical Industry Emissions, section 3.9, text under Table 3.22"
+          url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf
+          locator: p. 3.79, text under Table 3.22
+          kind: other
+          accessed: "2026-11-19"
+  acn-direct-co2:
+    title: Process CO2 per t of acrylonitrile, secondary products recovered
+    unit: t/t
+    references:
+      - id: ipcc-2006-acn-co2-recovered
+        range: [0.79, 0.79]
+        basis: unallocated
+        note: >-
+          IPCC Table 3.22 factor for the configuration in which acetonitrile and HCN are recovered as
+          products, from the 2003 LVOC BREF; excludes the CO2 of auxiliary fuel.
+          A single value (zero-width range).
+        conditions: {technology: "SOHIO direct ammoxidation of propylene, acetonitrile and HCN recovered", year: 2003}
+        source:
+          citation: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, chapter 3, Table 3.22"
+          url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf
+          locator: p. 3.79, Table 3.22
+          kind: other
+          accessed: "2026-11-19"
+
+  caprolactam-specific-ammonium-sulfate:
+    title: Ammonium sulfate co-product per kg of caprolactam
+    unit: kg/kg
+    references:
+      - id: us3852273-raschig-total
+        range: [4.2, 4.6]
+        basis: unallocated
+        note: >-
+          The total ammonium sulfate of the conventional process with Raschig hydroxylamine (reduction of
+          ammonium nitrite with SO2): 2.5 to 2.7 t from the oximation and 1.7 to 1.9 t from the rearrangement
+          in oleum, per t of caprolactam, as the patent's background states them.
+        conditions: {technology: "hydroxylammonium sulfate by the Raschig synthesis, oximation neutralised with ammonia, Beckmann rearrangement in oleum neutralised with ammonia", year: 1971}
+        source:
+          citation: "De Rooij, A. H. (Stamicarbon) (1974) Process for preparing and recovering lactams. US Patent 3,852,273"
+          url: https://patents.google.com/patent/US3852273A/en
+          locator: Background of the invention
+          kind: other
+          accessed: "2026-11-19"
+  caprolactam-specific-cyclohexanone:
+    title: Cyclohexanone consumption per kg of caprolactam
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's cyclohexanone use per kg of caprolactam found (searched 2026-11-19: Google Patents for oximation and Beckmann rearrangement, US 4,031,139, US 4,804,754, US 7,339,056 B2 read; the LVOC BREF 2017 section 2.1.4.7.1; Wikipedia). Only the stoichiometric floor, 0.867 kg/kg, is known."
+
+  pap-specific-nitrobenzene:
+    title: Nitrobenzene consumption per kg of 4-aminophenol
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's nitrobenzene use per kg of 4-aminophenol found (searched 2026-11-19: Google Patents US 3 383 416 A, US 4 307 249 A and US 3 953 509 A read; PubChem CID 403). US 3 383 416 A's examples are the dataset's own source (Example 1(A): 73 % isolated on the nitrobenzene reacted, 79 % with the 6 % found in the filtrate by analysis; Examples 3 and 4: 73 to 78 % isolated on new nitrobenzene charged); US 3 953 509 A is another route; the stoichiometric floor is 1.128 kg/kg."
+  pap-specific-wastewater:
+    title: Ammonium sulfate liquor (mother liquor, wash and condensate) per kg of 4-aminophenol
+    unit: kg/kg
+    no_open_reference: "No open source with the liquor volume of 4-aminophenol manufacture found (searched 2026-11-19 as for pap-specific-nitrobenzene); the patents give laboratory charges (1700 g of water on 271 g of nitrobenzene, about 6.3 g per g, in US 3 383 416 A Example 1(A)), no plant figure."
+  nb-specific-benzene:
+    title: Benzene consumption per kg of nitrobenzene
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's benzene use per kg of nitrobenzene found (searched 2026-12-02: Google Patents US 4 091 042 A, US 5 313 009 A, US 7 763 759 B2, US 8 729 309 B2, US 9 227 909 B2, US 9 302 978 B1, US 12 180 135 B2 read; Wikipedia, Nitrobenzene; the LVOC BREF 2017 PDF could not be fetched in full). The patents give conversions and crude compositions, which the dataset uses, not plant consumptions; the stoichiometric floor is 0.6345 kg/kg."
+  nb-specific-nitric-acid:
+    title: Nitric acid (as HNO3) consumption per kg of nitrobenzene
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's nitric acid use per kg of nitrobenzene found (searched 2026-12-02 as for nb-specific-benzene). US 7 763 759 B2's 99.07-99.6 % conversion at the reactor outlet and its crude by-products are the dataset's own basis; the stoichiometric floor is 0.5118 kg HNO3/kg."
+
+  ethanolamines-specific-ethylene-oxide:
+    title: Ethylene oxide consumption per kg of ethanolamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ethylene oxide use per kg of ethanolamines found (searched 2026-12-02: Google Patents US 5 545 757 A and US 9 120 720 B2 read, which give the reactor's ratio, conditions and amine split but no consumption per tonne; web search for open plant figures found only student design reports and paywalled cost studies). The value follows from the split by stoichiometry: 0.783 kg/kg at 52.6/33.9/13.5 wt% MEA/DEA/TEA (0.721 kg/kg for pure MEA to 0.886 for pure TEA); that is the dataset's own source, not an independent reference."
+  ethanolamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethanolamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
 
 datasets:
+  - process: caprolactam-1
+    dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
+    conditions: {technology: "oximation with hydroxylammonium sulfate from NO reduction and ammonia, Beckmann rearrangement in oleum, neutralisation with ammonia, benzene extraction, vacuum distillation", basis: "concept balance, DESIGN.md D-004 to D-010"}
+    kpis:
+      caprolactam-specific-ammonium-sulfate:
+        expression: product:ASP / product:PROD
+        per: product:PROD
+        reference: us3852273-raschig-total
+        out_of_range_reason: "Another hydroxylamine: the reference's total is for Raschig hydroxylamine, whose oximation forms 2.5 to 2.7 t/t; the dataset takes hydroxylamine-1's NO-reduction solution, whose oximation forms 0.71 kg/kg with its free acid, so the total is 2.48 kg/kg. Its rearrangement share, 1.82 kg/kg formed, lies in the reference's 1.7 to 1.9."
+      caprolactam-specific-cyclohexanone: {expression: feed:CHNF / product:PROD, per: product:PROD}
   - process: n-bromosuccinimide-1
     dataset: n-bromosuccinimide-by-semi-batch-bromination-of-succinimide-in-aqueous-naoh-500-t-a
     conditions: {technology: "caustic bromination of succinimide, semi-batch at 278 K, reslurry wash, vacuum drying", basis: "concept balance, ASSUMED ratios (DESIGN.md D-004, D-007)"}
@@ -99,14 +313,83 @@ datasets:
       nbs-specific-bromine: {expression: feed:BR2 / product:NBS, per: product:NBS}
       nbs-specific-wastewater: {expression: product:WW / product:NBS, per: product:NBS}
   - process: phthalimide-1
-    dataset: phthalimide-pa-ammonia-continuous
-    conditions: {technology: continuous ejector and tube reactor, basis: Tier 0 screening on a patent's examples}
+    dataset: phthalimide-from-molten-phthalic-anhydride-and-ammonia-in-an-ejector-and-tube-reactor-10-kt-a
+    conditions: {technology: "continuous ejector and jacketed tube reactor at 538 K, receiver, drum flaker, off-gas water quench, centrifuge and dryer", basis: "concept balance on US 4,419,519 Example 2 (conversion, ratio, receiver split, purity), ASSUMED recovery splits and duties from an enthalpy table (DESIGN.md D-004 to D-008)"}
     kpis:
       phthalimide-specific-anhydride:
-        expression: feed:phthalic-anhydride / product:phthalimide
-        per: product:phthalimide
+        expression: feed:PA / product:PIP
+        per: product:PIP
         reference: chemcess-tube-yield
-        out_of_range_reason: "Another variant: the reference's 98 % yield is for the older co-current tube with excess ammonia and a sublimation chamber, whereas the dataset takes the ejector and tube process's 99.6 % (US 4,419,519, Examples 1 and 2; the patent's own range, 1.0085 to 1.0127 t/t, is recorded as a reference but not bound, as it is the dataset's source). So the dataset uses about 1.6 % less anhydride."
-      phthalimide-specific-ammonia: {expression: feed:ammonia / product:phthalimide, per: product:phthalimide}
-      phthalimide-specific-electricity: {expression: feed:electricity / product:phthalimide, per: product:phthalimide}
-      phthalimide-specific-heat: {expression: feed:heat / product:phthalimide, per: product:phthalimide}
+        out_of_range_reason: "Another variant: the reference's 98 % yield is for the older co-current tube with excess ammonia and a sublimation chamber, whereas the dataset takes the ejector and tube process's Example 2 of US 4,419,519 (99.62 % of the anhydride converted, the product's 0.2 wt% anhydride counted; the patent's own range, 1.0085 to 1.0127 t/t, is recorded as a reference but not bound, as it is the dataset's source, and the dataset's 1.0086 sits at its lower end). So the dataset uses about 1.8 % less anhydride."
+      phthalimide-specific-ammonia: {expression: feed:NH3 / product:PIP, per: product:PIP}
+      phthalimide-specific-electricity: {expression: feed:POWER / product:PIP, per: product:PIP}
+      phthalimide-specific-heat: {expression: (feed:HOIL + feed:LPS) / product:PIP, per: product:PIP}
+  - process: acrylonitrile-1
+    dataset: acrylonitrile-sohio-propylene-ammoxidation-15-t-h
+    conditions: {technology: "fluid-bed propylene ammoxidation over a Bi-Mo catalyst (US 6 596 897 B1 product slate), acid quench, absorption, recovery and purification, HCN and acetonitrile recovered, off-gas thermal oxidiser", basis: "concept balance, sourced selectivities and ASSUMED separator splits (DESIGN.md D-004 to D-008)"}
+    kpis:
+      acn-specific-propylene:
+        expression: feed:C3 / product:ACNP
+        per: product:ACNP
+        reference: ipcc-2006-acn-propylene
+        out_of_range_reason: "Another catalyst generation: the reference is the 2003 BREF's plant average at about 70 % yield, the dataset uses a 1997 patent catalyst at 79.7 % single-pass acrylonitrile yield (US 6 596 897 B1), so it needs about 8 % less propylene (DESIGN.md D-004)."
+      acn-direct-co2:
+        expression: emission:CO2 / product:ACNP
+        per: product:ACNP
+        reference: ipcc-2006-acn-co2-recovered
+        out_of_range_reason: "Fewer carbon oxides: the dataset's catalyst sends 11.2 % of the propylene carbon to CO and CO2 (US 6 596 897 B1), the reference rests on the 2003 BREF plants at about 70 % acrylonitrile yield; the dataset's figure also includes the support fuel's CO2 (0.014 t/t), which the reference excludes (DESIGN.md D-004, D-008)."
+  - process: mdi-1
+    dataset: mdi-and-polymeric-mdi-by-aniline-formaldehyde-condensation-and-liquid-phase-phosgenation-178-kt-a-crude-mdi
+    conditions: {technology: "aniline and formalin condensed over HCl in a cascade, neutralised with caustic soda; the MDA phosgenated as a 27.1 % solution in MCB with a 35 % phosgene solution through a mixing nozzle and tower at 384 K and 160 kPa(a); monomeric MDI distilled off the polymeric MDI", basis: "concept balance on the nameplate ratios of US 10 640 455 B1 and US 10 364 214 B1, ASSUMED separator splits and duties (DESIGN.md D-003 to D-009)"}
+    kpis:
+      mdi-specific-phosgene:
+        expression: feed:PHOSF / (product:MDIP + product:PMDIP)
+        per: product:MDIP
+        reference: lvoc-bref-mdi-phosgene
+        out_of_range_reason: "Rounding: the reference is given to two digits (0.78) and the dataset's 0.7844 kg/kg rounds to it; a zero-width range from one example plant cannot hold a value to four digits. The dataset's ratio is the independent one of US 10 364 214 B1 (2.0588 kg phosgene per kg MDA), not fitted to the BREF."
+      mdi-specific-aniline: {expression: feed:ANLF / (product:MDIP + product:PMDIP), per: product:MDIP}
+  - process: paracetamol-1
+    dataset: paracetamol-by-semi-batch-acetylation-of-4-aminophenol-in-aqueous-acetic-acid-2000-t-a
+    conditions: {technology: "acetylation of 4-aminophenol in aqueous acetic acid, semi-batch at 313 K, cooling crystallisation, centrifuge, vacuum drying, half the mother liquor recycled", basis: "concept balance, ratios from US 3 917 695 A and ASSUMED (DESIGN.md D-004, D-007)"}
+    kpis:
+      paracetamol-specific-aminophenol: {expression: feed:PAPF / product:APAP, per: product:APAP}
+      paracetamol-specific-wastewater: {expression: product:WW / product:APAP, per: product:APAP}
+  - process: 4-aminophenol-1
+    dataset: 4-aminophenol-by-batch-hydrogenation-of-nitrobenzene-in-dilute-sulfuric-acid-bamberger-route
+    conditions: {technology: "Pt/C hydrogenation of nitrobenzene in dilute sulfuric acid with the Bamberger rearrangement, semi-batch at 358 K stopped at 0.88 conversion on a recycled heel, ammonia neutralisation, aniline distillation with water fed at constant level, one crop crystallised", basis: "concept balance, ratios from US 3 383 416 A and ASSUMED (DESIGN.md D-004, D-008)"}
+    kpis:
+      pap-specific-nitrobenzene: {expression: feed:NBF / product:PAPP, per: product:PAPP}
+      pap-specific-wastewater: {expression: product:WW / product:PAPP, per: product:PAPP}
+  - process: hexamethylenediamine-1
+    dataset: hexamethylenediamine-by-low-pressure-hydrogenation-of-adiponitrile-over-raney-nickel-100-kt-a
+    conditions: {technology: "liquid-phase hydrogenation of adiponitrile over Raney nickel in HMDA-water-NaOH at 353 K and 2500 kPa(a), recycle hydrogen with purge, vacuum distillation", basis: "concept balance, the yield of US 3 821 305 A and ASSUMED splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      hmda-specific-adiponitrile: {expression: feed:ADNF / product:HMDAP, per: product:HMDAP, reference: us3758584-continuous-yield}
+      hmda-specific-hydrogen: {expression: feed:H2F / product:HMDAP, per: product:HMDAP}
+  - process: adiponitrile-1
+    dataset: adiponitrile-by-electrohydrodimerisation-of-acrylonitrile-in-undivided-cells-100-kt-a
+    conditions: {technology: "electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, emulsion electrolyte) at 328 K, 2 kA/m2 and 4.0 V, nitrogen-diluted anode gas, decantation and distillation", basis: "concept balance, the yield and cell conditions of US 4 789 442 A, an ASSUMED voltage and ASSUMED splits (DESIGN.md D-004 to D-008)"}
+    kpis:
+      adn-specific-acrylonitrile:
+        expression: 0.9979 * feed:ANF / product:ADNP
+        per: product:ADNP
+        reference: us3898140-ehd-selectivity
+        out_of_range_reason: >-
+          The reference is a cell selectivity; the dataset is the plant's net use. Its cells
+          convert 89 % of the acrylonitrile to adiponitrile (inside the range), and the plant then
+          loses 0.76 % of the acrylonitrile with the off-gas, 0.75 % with the purge and the
+          propionitrile cut, and 2 % of the adiponitrile with the distillation residue
+          (processes/adiponitrile-1/DESIGN.md D-007), which puts it 1.4 % above the range.
+      adn-specific-electricity: {expression: feed:POWER / product:ADNP, per: product:ADNP}
+  - process: nitrobenzene-1
+    dataset: nitrobenzene-by-adiabatic-mixed-acid-nitration-of-benzene-270-kt-a
+    conditions: {technology: "continuous adiabatic nitration in a pipe nitrator with mixed acid (3.2 wt% HNO3, 67.1 wt% H2SO4) from 60 wt% nitric acid, 6 % benzene excess, vacuum flash reconcentration of the acid, acid/alkaline/neutral washes, vacuum benzene stripping", basis: "concept balance, conversions and by-products after US 7 763 759 B2 and ASSUMED splits (DESIGN.md D-004 to D-008)"}
+    kpis:
+      nb-specific-benzene: {expression: feed:BZF / product:NBP, per: product:NBP}
+      nb-specific-nitric-acid: {expression: 0.6 * feed:NAF / product:NBP, per: product:NBP}
+  - process: ethanolamines-1
+    dataset: ethanolamines-mea-dea-tea-from-ethylene-oxide-and-aqueous-ammonia-100-kt-a
+    conditions: {technology: "ethylene oxide with 87 wt% aqueous ammonia at 7.6 mol/mol in a liquid-full tubular reactor, ammonia recovery in a pressure column and a stripper with vapour recompression, vacuum dewatering, vacuum MEA, DEA and TEA columns", basis: "concept balance, the reactor feed and amine split of US 5 545 757 A, ASSUMED separator splits and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+      ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}

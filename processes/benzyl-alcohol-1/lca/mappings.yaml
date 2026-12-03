@@ -1,13 +1,25 @@
-# benzyl-alcohol-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Soda ash links to the Atlas producer soda-ash-1;
-# benzyl chloride stays a reported gap: no library process makes it and the shared vocabulary has no
-# entry. The two residues stay gaps too: their treatment is not stated by the source.
+# benzyl-alcohol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml, the dataset cheme assess lca --write derives from the flowsheet (it replaced
+# the Tier 0 dataset of 2026-11-06, DESIGN.md D-011).
+#
+# Linked here: the benzyl chloride to benzyl-chloride-1 (D-013), the soda ash to soda-ash-1 (as
+# the Tier 0 dataset did), the toluene make-up to btx-1's reformate extraction (as
+# benzyl-bromide-1 links its toluene), the MP steam counted as heat delivered (kWh) and the
+# process water to the shared water entry. Electricity, cooling water and the effluent are
+# linked by the shared lci/mappings.yaml (its electricity, cooling-water and wastewater
+# proxies). Gaps: the chilled water (no shared entry) and the residue's incineration. The vent's toluene takes the shared biosphere entry TOL (Toluene, air)
+# of lci/mappings.yaml (DESIGN.md D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:sodium-carbonate":
+  "feed:SODA":
     dataset: {path: processes/soda-ash-1/lca/dataset.yaml, product: "product:SODA"}
-    source: "the Atlas producer soda-ash-1 (Solvay, light soda ash); the grade does not matter here, since the soda is dissolved to a 10.9 wt% solution"
-  "feed:steam": {use: steam-heat, source: "steam counted as heat delivered (kWh), as hda-1 and ethylbenzene-1 do; pressure not stated by the source"}
-  "feed:benzyl-chloride":
-    atlas: false
-    source: "No Atlas producer: benzyl chloride comes from side-chain chlorination of toluene, which the library does not model yet. Link it once one exists."
+    source: "the Atlas producer soda-ash-1 (Solvay, light soda ash); the grade does not matter here, since the soda is dissolved to a 10.9 wt% solution (D-003)"
+  "feed:TOLF":
+    dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:TOLUENE"}
+    source: "the Atlas producer btx-1, toluene from the solvent extraction of catalytic reformate, a co-product of btx-1's flowsheet dataset (Tier 2 since #633; toluene 99.88 wt%, mass allocation), as benzyl-bromide-1 links its toluene make-up (D-005)"
+  "feed:PW": {use: water, source: "process water for the soda solution and the washing zone, by mass: the shared entry (D-003)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the reactor column (Q2) and the two reboilers (Q4, Q6), counted as heat delivered (kWh), as hda-1 and vinyl-acetate-1 count steam (D-009)"}
+  "feed:BCLF":
+    dataset: {path: processes/benzyl-chloride-1/lca/dataset.yaml, product: "product:BNCLP"}
+    source: "the Atlas producer benzyl-chloride-1, benzyl chloride by continuous photochlorination of toluene (99.86 wt%, 0.11 wt% toluene, 0.03 wt% benzal chloride; its D-002), the merchant grade S1 takes as pure; per kg of product, its benzal chloride co-product sharing the burdens by mass and its hydrochloric acid taking none (its D-009). The liquid leaves its storage at 313 K and 300 kPa(a); S1 is pumped to 2000 kPa(a) here (D-013)"

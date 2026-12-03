@@ -1,0 +1,18 @@
+# hexamethylenediamine-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR
+# 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# The preliminary LCI links the hydrogen to hydrogen-1, the caustic soda to chlor-alkali-1 and the
+# adiponitrile to adiponitrile-1 (added with that entry), counts the MP steam as heat delivered
+# (kWh) and the demineralised water as deionised water. Electricity, cooling water and the
+# effluent are linked by the shared lci/mappings.yaml. The off-gas's thermal oxidation, the
+# incineration of the lights cut and of the residue and the Raney nickel make-up are the Atlas
+# build's gaps (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% (nitrogen the rest) at 2850 kPa(a), the grade and pressure this feed takes (D-003)"}
+  "feed:NAOH50": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-005)"}
+  "feed:ADNF": {dataset: {path: processes/adiponitrile-1/lca/dataset.yaml, product: "product:ADNP"}, source: "the Atlas producer adiponitrile-1, adiponitrile 99.998 wt% (24 ppm trimer) by electrohydrodimerisation of acrylonitrile, liquid at 313 K; this feed takes pure adiponitrile at 298 K; kg for kg (D-003, D-010; linked with the adiponitrile entry)"}
+  "feed:DW": {use: water, source: "demineralised water for the caustic dilution and the catalyst slurry by mass: the shared entry is water, deionised (D-005)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1300 kPa(a) to the three column reboilers (Q2, Q4, Q6), counted as heat delivered (kWh), D-008"}

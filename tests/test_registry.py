@@ -120,9 +120,18 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: 1:1 salt H5NO5S, while the CAS names bis(hydroxylammonium) sulfate H8N2O6S (PubChem CID 24846).
 #: Polymers (docs/registry.md, Polymers) carry the polymer's CAS and the repeat-unit formula, which
 #: the package cannot confirm: it resolves polyethylene's CAS 9002-88-4 to the monomer ethene and
+#: polystyrene's CAS 9003-53-6 to the monomer styrene (InChIKey PPBRXRYQALVLMV-UHFFFAOYSA-N), and
 #: does not hold those of polypropylene (9003-07-0) or PET (25038-59-9); each CAS is checked
-#: against the ChEBI polymer entry instead (EBI OLS, 2026-11-05).
-CHEMICALS_PACKAGE_EXCEPTIONS = {"hydroxylammonium-sulfate", "polyethylene", "polyethylene-terephthalate", "polypropylene"}
+#: against the ChEBI polymer entry instead (EBI OLS, 2026-11-05; polystyrene, CHEBI:53276,
+#: 2026-11-19). pvc-1 (#461) added two more: the package resolves polyvinyl chloride's CAS
+#: 9002-86-2 to the monomer vinyl chloride and polyvinyl alcohol's 9002-89-5 to ethenol; checked
+#: against CHEBI:53243 and CHEBI:17246 (EBI OLS, 2026-11-19). polyamide-66-1 (#521) added
+#: polyamide 66: the package does not hold its CAS 32131-17-2 ("not in the database", chemicals
+#: 1.5.2), and ChEBI has no entry for it (EBI OLS, 2026-11-19); the CAS is checked against
+#: Wikipedia's Nylon 66 infobox and PubChem Substance records instead. polyamide-6-1 (#671) added
+#: polyamide 6: the package does not hold its CAS 25038-54-4 ("not in the database", chemicals
+#: 1.5.2); checked against CHEBI:82519 (Nylon 6), which cross-references it (EBI OLS, 2026-12-03).
+CHEMICALS_PACKAGE_EXCEPTIONS = {"hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polycarbonate", "polyethylene", "polyethylene-terephthalate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride"}
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:

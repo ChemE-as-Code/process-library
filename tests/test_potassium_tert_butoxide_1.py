@@ -4,10 +4,8 @@ Fast, without core: the flowsheet's calculated streams (written by cheme process
 materials' molar masses and heat capacities, the recipe and the LCI's inventory are enough to
 check what the folder states by hand (DESIGN.md D-004 to D-012):
 
-- the charge holds 8.6 mol of tert-butanol per mol of potassium, and the make-up is the
-  azeotrope (11.76 wt% water, US 5 053 560 A);
-- the sieve unit's values in the flowsheet are scripts/makeup_drying.py's (ADR 0027), and its
-  energy closes;
+- the charge holds 8.6 mol of tert-butanol per mol of potassium, and the make-up is
+  tert-butanol-1's dry product as delivered (issue #587, D-018): no sieve unit, no water feed;
 - the hand duties (Q7, Q8, Q9, Q13) follow from the streams they name, Q1 is the recipe's
   heat-up, Q6 the dryer model's; the dryer's nitrogen bleed sets SP201's split;
 - every assumed temperature of a mixed stream is the adiabatic mix of its inlets, and R-101's
@@ -31,7 +29,6 @@ check what the folder states by hand (DESIGN.md D-004 to D-012):
 from __future__ import annotations
 
 import csv
-import importlib.util
 import math
 from pathlib import Path
 
@@ -107,45 +104,41 @@ def _cycle_h(model) -> float:
     return recipe["hours_per_year"]["value"] / batches
 
 
-def test_charge_ratio_and_azeotropic_make_up(model):
-    """D-004: 8.6 mol of tert-butanol per mol of potassium in the charge (Organic Syntheses, Coll.
-    Vol. 4, 132); the make-up's water is the azeotrope's 11.76 wt%."""
+def test_charge_ratio_and_dry_make_up(model):
+    """D-004, D-018: 8.6 mol of tert-butanol per mol of potassium in the charge (Organic Syntheses,
+    Coll. Vol. 4, 132); the make-up is tert-butanol-1's dry product with its composition."""
     ratio = _kmol(model, "S9")["TBA"] / _kmol(model, "S2")["K"]
     assert ratio == pytest.approx(8.6, abs=0.01)
-    assert _flow(model, "S4") / (_flow(model, "S3") + _flow(model, "S4")) == pytest.approx(0.1176, abs=1e-4)
     assert "8.60 kmol of tert-butanol per kmol" in _text("DESIGN.md")
+    producer = yaml.safe_load((KIT / "processes" / "tert-butanol-1" / "process" / "flowsheet.yaml").read_text(encoding="utf-8"))
+    s12 = next(s for s in producer["streams"] if s["id"] == "S12")["state"]["design"]["composition"]
+    s3 = _state(model, "S3")["composition"]
+    assert s3["basis"] == s12["basis"]
+    for comp in ("TBA", "H2O"):
+        assert s3["values"][comp] == pytest.approx(s12["values"][comp], abs=1e-6), comp
+    water = _kmol(model, "S3")["H2O"] * model[0]["H2O"]["molar_mass"] / _flow(model, "S3")
+    assert water == pytest.approx(0.0004, abs=0.00005)
     # the alkoxide's share of the solution, within US 4 577 045 A's 10-18 wt%
     s10 = _kmol(model, "S10")
     share = s10["KOTBU"] * model[0]["KOTBU"]["molar_mass"] / _flow(model, "S10")
-    assert share == pytest.approx(0.166, abs=0.001) and 0.10 < share < 0.18
-    assert "16.6 wt%" in _text("DESIGN.md") and "16.6 wt%" in _text("process.yaml")
+    assert share == pytest.approx(0.167, abs=0.001) and 0.10 < share < 0.18
+    assert "16.7 wt%" in _text("DESIGN.md") and "16.7 wt%" in _text("process.yaml")
 
 
-def _script():
-    spec = importlib.util.spec_from_file_location("makeup_drying", PROCESS / "scripts" / "makeup_drying.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def test_sieve_values_are_the_scripts(model):
-    """ADR 0027: S6, S7, Q10-Q12 and P4 cite scripts/makeup_drying.py and are its values; the
-    unit's energy closes (steam and the regeneration heater in, the two condensers out)."""
-    module = _script()
-    values = module.balance()
-    for sid in ("S6", "S7"):
-        state = _state(model, sid)
-        assert state["flow"]["source"].startswith("scripts/makeup_drying.py")
-        assert state["flow"]["value"] == pytest.approx(values[sid]["flow"], abs=1e-4), sid
-        for comp, x in values[sid]["composition"].items():
-            assert state["composition"]["values"][comp] == pytest.approx(x, abs=1e-6), (sid, comp)
-    for qid in ("Q10", "Q11", "Q12", "P4"):
-        assert _state(model, qid)["duty"]["source"].startswith("scripts/makeup_drying.py")
-        assert _duty(model, qid) == pytest.approx(values[qid]["duty"], abs=1e-4), qid
-    heater = _duty(model, "P4") - module.BLOWER_KW
-    assert _duty(model, "Q10") + heater == pytest.approx(_duty(model, "Q11") + _duty(model, "Q12"), abs=1e-3)
-    # the dried make-up's water takes potassium to KOH: WAT's extent is the water fed
+def test_no_sieve_unit_and_no_water_feed(model):
+    """Issue #587 (D-018): the drying is tert-butanol-1's, counted once; this plant has no sieve
+    unit, no water feed and no regeneration condensate, and the make-up's water is what R101
+    takes to KOH (WAT's extent is the water fed)."""
+    flowsheet = _yaml("process/flowsheet.yaml")
+    ids = {x["id"] for part in ("feeds", "products", "steps", "streams") for x in flowsheet[part]}
+    for gone in ("TBAW", "WW", "A001", "S4", "S5", "S7", "Q10", "Q11", "Q12", "P4"):
+        assert gone not in ids, gone
+    assert not (PROCESS / "scripts" / "makeup_drying.py").exists()
+    assert "A-001" not in {e["tag"] for e in _yaml("equipment/equipment-list.yaml")["equipment"]}
+    inventory = _inventory()
+    assert "feed:TBAW" not in inventory and "product:WW" not in inventory
     assert _kmol(model, "S10")["KOH"] == pytest.approx(_kmol(model, "S6")["H2O"], rel=1e-3)
+    assert "## D-018 Dry tert-butanol bought as delivered" in (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
 
 
 def test_hand_duties_follow_the_streams(model):
@@ -231,10 +224,10 @@ def test_every_energy_flow_reaches_the_lci(model):
     product = _flow(model, "S15")
     inventory = _inventory()
     expect = {
-        "product:CW": ({"Q2", "Q3", "Q5", "Q7", "Q8", "Q11", "Q12", "Q13"}, 1.774),
-        "feed:LPS": ({"Q1", "Q4", "Q9", "Q10", "Q14"}, 1.188),
+        "product:CW": ({"Q2", "Q3", "Q5", "Q7", "Q8", "Q13"}, 1.403),
+        "feed:LPS": ({"Q1", "Q4", "Q9", "Q14"}, 0.964),
         "feed:MPS": ({"Q6"}, 0.357),
-        "feed:POWER": ({"P1", "P2", "P3", "P4"}, 0.325),
+        "feed:POWER": ({"P1", "P2", "P3"}, 0.171),
     }
     for key, (ids, per_kg) in expect.items():
         node = key.split(":")[1]
@@ -255,17 +248,17 @@ def test_yield_and_assay_as_stated(model):
     product = _kmol(model, "S15")
     mass = _flow(model, "S15")
     assay = product["KOTBU"] * materials["KOTBU"]["molar_mass"] / mass
-    assert assay == pytest.approx(0.9947, abs=0.00005)
-    assert product["KOH"] * materials["KOH"]["molar_mass"] / mass == pytest.approx(0.0023, abs=0.00005)
+    assert assay == pytest.approx(0.9961, abs=0.00005)
+    assert product["KOH"] * materials["KOH"]["molar_mass"] / mass == pytest.approx(0.0009, abs=0.00005)
     on_k = product["KOTBU"] / _kmol(model, "S1")["K"]
-    assert on_k == pytest.approx(0.995, abs=0.0005)
+    assert on_k == pytest.approx(0.9982, abs=0.0005)
     on_tba = product["KOTBU"] / _kmol(model, "S3")["TBA"]
-    assert on_tba == pytest.approx(0.895, abs=0.0005)
+    assert on_tba == pytest.approx(0.904, abs=0.0005)
     for rel in ("process.yaml", "DESIGN.md", "README.md"):
         text = _text(rel)
-        assert "99.47 wt%" in text and "upper bound" in text, rel
-        assert "99.5 % on potassium" in text or "99.55 % on potassium" in text, rel
-        assert "89.5 %" in text, rel
+        assert "99.61 wt%" in text and "upper bound" in text, rel
+        assert "99.8 % on potassium" in text or "99.82 % on potassium" in text, rel
+        assert "90.4 %" in text, rel
 
 
 def _hazard() -> dict:
@@ -273,10 +266,15 @@ def _hazard() -> dict:
 
 
 def test_vent_capacity_basis_and_sensitivity_are_recorded():
-    """D-006, D-011: the vent's 200 m3/h (ASSUMED) about twice the normal wet peak, its basis in
-    the node's source, the rate sensitivity recorded as a design finding; no TD24 estimated."""
+    """D-006, D-011, D-015: the vent's 400 m3/h (ASSUMED; 200 m3/h before D-015) covers every
+    accumulation up to the 11.3 % limit (not up to the content's boiling point: k/5 exceeds it
+    without boiling, review of PR #505), so it rests on the accumulation trip; its basis in the
+    node's source, the rate sensitivity recorded as a design finding; no TD24 estimated."""
     hazard = _hazard()
-    assert hazard["vent_capacity"] == 200 and hazard["provenance"] == "assumed"
+    assert hazard["vent_capacity"] == 400 and hazard["provenance"] == "assumed"
+    assert "rests on the dosing's trip" in hazard["source"] and "1.86 times 200" not in hazard["source"]
+    assert "**The vent therefore rests on the accumulation trip of the next bullet**" in _text("DESIGN.md")
+    assert "It does not cover every accumulation up to the content's boiling point" in _text("DESIGN.md")
     assert "td24" not in hazard and "mtt" not in hazard
     # the normal peak before the vent condenser, from the recipe's rate past it
     past = 0.3817  # mol/s, cheme process recipe
@@ -321,7 +319,13 @@ def test_core_screens_the_reactor():
     gas = entry.gas_release
     assert gas["per_batch"] and gas["rate_m3_h"] == pytest.approx(133.4, abs=0.1)
     assert gas["noncondensable_m3_h"] == pytest.approx(38.36, abs=0.01)
-    assert gas["capacity_ratio"] == pytest.approx(0.67, abs=0.005)
+    assert gas["capacity_ratio"] == pytest.approx(133.4 / 400, abs=0.0005)
+    # core 1.12.0 (ADR 0069, D-015): the largest release over the batch is above the one at the
+    # end of the dosing that D-011 took as the largest; with the dry make-up (D-018) at 0.424 h
+    over = gas["largest_over_batch"]
+    assert over["rate_m3_h"] == pytest.approx(179.4, abs=0.05)
+    assert over["time_s"] / 3600 == pytest.approx(0.424, abs=0.001)
+    assert over["rate_m3_h"] / 400 == pytest.approx(0.448, abs=0.0005)
     assert not [f for f in report.findings if f.level in ("warning", "error")]
     # the largest non-condensable release over the batch is at core's worst moment
     process, _ = load(PROCESS)
@@ -339,11 +343,14 @@ def test_core_screens_the_reactor():
 
 
 def test_recipe_basis_gives_1000_t_per_year(model):
+    """D-002, D-003, D-018: the nominal 1000 t/a; the same potassium with the dry make-up makes
+    1001.4 t/a."""
     recipe = _recipe()
     rate = _flow(model, "S15")
-    assert rate * recipe["hours_per_year"]["value"] / 1000 == pytest.approx(1000, rel=0.001)
+    assert rate * recipe["hours_per_year"]["value"] / 1000 == pytest.approx(1001.4, rel=0.0005)
+    assert _yaml("process/design-basis.yaml")["capacity"]["kotbu_t_per_year"] == 1000
     batches = rate * recipe["hours_per_year"]["value"] / recipe["batch_size"]["value"]
-    assert batches == pytest.approx(1202.4, abs=0.1)  # D-003
+    assert batches == pytest.approx(1202.5, abs=0.1)  # D-003
     assert _cycle_h(model) == pytest.approx(6.586, abs=0.001)
     assert "6.586 h" in _text("DESIGN.md") and "1202 batches" in _text("process.yaml")
 
@@ -366,14 +373,15 @@ def test_downstream_links_this_product():
     dataset = _yaml("lca/dataset.yaml")
     assert any(e["key"] == "product:KOTBU" and e["unit"] == "kg" for e in dataset["exchanges"])
     mine = _yaml("lca/mappings.yaml")["exchanges"]
-    assert mine["feed:TBAF"]["dataset"]["product"] == "product:tert-butanol"
+    assert mine["feed:TBAF"]["dataset"] == {"path": "processes/tert-butanol-1/lca/dataset.yaml", "product": "product:TBAP"}
     assert "feed:K" not in mine  # potassium metal stays a gap (D-012)
 
 
-def test_requires_core_1_10_and_is_public():
-    assert _yaml("plant.yaml")["requires"] == "cheme-as-code>=1.10"
+def test_requires_core_1_12_and_is_public():
+    """tert-butanol's melting_point (D-016) needs core 1.12.0."""
+    assert _yaml("plant.yaml")["requires"] == "cheme-as-code>=1.12"
     assert _yaml("process.yaml")["publication"] == {"status": "public", "license": "CC-BY-4.0"}
-    assert "Needs cheme-as-code 1.10.0" in _text("README.md")
+    assert "Needs cheme-as-code 1.12.0" in _text("README.md")
 
 
 FREEZING_TBA = 298.3  # K, tert-butanol's fusion point (NIST WebBook, SRC-9)
@@ -394,27 +402,38 @@ def test_no_tert_butanol_condenser_on_coolant_below_its_freezing_point(model):
     # E-104 and every condensate on CW leave at or above the supply plus the minimum approach
     r101 = next(s for s in flowsheet["steps"] if s["id"] == "R101")
     assert r101["batch"]["vent"]["condenser"]["temperature"] >= supply + approach
-    for sid in ("S6", "S7", "S11", "S17", "S24"):
+    for sid in ("S6", "S11", "S17", "S24"):
         assert _temperature(model, sid) >= supply + approach, sid
     # the vent's gas is mostly hydrogen: the reason the wall follows the coolant
     assert _kmol(model, "S11")["H2"] / sum(_kmol(model, "S11").values()) > 0.85
     # every energy stream to a cooling utility goes to the tempered loop
     _, streams = model
     coolers = {s["id"] for s in streams.values() if s.get("kind") == "energy" and s["to"].startswith("CW.")}
-    assert coolers == {"Q2", "Q3", "Q5", "Q7", "Q8", "Q11", "Q12", "Q13"}
+    assert coolers == {"Q2", "Q3", "Q5", "Q7", "Q8", "Q13"}
     # the design basis: the loop for every cooling duty, the site's water for its exchanger only
     utilities = {u["name"]: u for u in _yaml("process/design-basis.yaml")["utilities"]}
     tw, site = utilities["Tempered water"], utilities["Cooling water"]
     assert tw["supply_K"] == supply and tw["return_K"] == cw["utility"]["return_temperature"]["value"]
     assert site["supply_K"] < FREEZING_TBA and "exchanger only" in site["use"]
-    for duty in ("vent condenser E-104", "the still's condenser", "E-201", "E-202", "the sieve's condensers", "R-101's jacket"):
+    for duty in ("the still's condenser", "E-201", "E-202"):
         assert duty in tw["use"], duty
-    # the equipment list puts each tert-butanol condenser and R-101's jacket on the loop
+    # D-016: R-101's jacket and its vent condenser E-104 on their own hydrocarbon loop (U-302),
+    # at the same 303/313 K, no water in the metal's vessel
+    htf = utilities["R-101 heat-transfer fluid"]
+    assert (htf["supply_K"], htf["return_K"]) == (tw["supply_K"], tw["return_K"])
+    for duty in ("vent condenser E-104", "R-101's jacket"):
+        assert duty in htf["use"], duty
+    assert "E-104" not in tw["use"] and "every cooling duty of the plant but R-101's (D-016)" in tw["use"]
+    # the equipment list puts each tert-butanol condenser and R-101's jacket on a 303/313 K loop
     equipment = {e["tag"]: e for e in _yaml("equipment/equipment-list.yaml")["equipment"]}
-    for tag in ("E-104", "E-201", "E-202", "C-101", "R-101", "A-001"):
+    for tag in ("E-201", "E-202", "C-101"):
         notes = equipment[tag]["notes"]
         assert "tempered water 303/313 K" in notes and "on cooling water" not in notes.lower(), tag
-    assert "U-301" in equipment
+    for tag in ("E-104", "R-101"):
+        notes = equipment[tag]["notes"]
+        assert "U-302's hydrocarbon heat-transfer fluid at 303/313 K" in notes, tag
+        assert "tempered water" not in notes and "on cooling water" not in notes.lower(), tag
+    assert "U-301" in equipment and "U-302" in equipment
     # the hazard review covers the frozen vent condenser, its trips and the relief for it
     design = _text("DESIGN.md")
     assert "**A blocked vent: frozen E-104.**" in design
@@ -468,10 +487,9 @@ def test_dryer_duty_is_cores_to_its_precision(model, monkeypatch):
     assert float(_inventory()["feed:MPS"]["quantity"]) == pytest.approx(_duty(model, "Q6") / _flow(model, "S15"), rel=1e-5)
 
 
-def test_dried_make_up_water_as_stated(model):
-    """Review of PR #420: D-004's water left in the dried make-up is S6's 0.1 wt%, and the KOH it
-    makes."""
-    s6 = _state(model, "S6")
-    water = _flow(model, "S6") * s6["composition"]["values"]["H2O"]
+def test_make_up_water_as_stated(model):
+    """Review of PR #420, issue #587: D-004's water in the make-up is S6's (the dry grade's
+    0.04 wt%), and the KOH it makes."""
+    water = _kmol(model, "S6")["H2O"] * model[0]["H2O"]["molar_mass"]
     assert f"then {water:.4f} kg/h" in _text("DESIGN.md")
     assert water / model[0]["H2O"]["molar_mass"] == pytest.approx(_kmol(model, "S10")["KOH"], rel=2e-3)

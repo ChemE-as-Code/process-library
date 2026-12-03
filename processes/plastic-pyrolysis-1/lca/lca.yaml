@@ -1,0 +1,173 @@
+# Goal and scope of the plastic-pyrolysis-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand. Decisions: DESIGN.md D-002 (functional unit, cut-off and
+# multi-functionality) and D-011 (the LCI).
+#
+# Preliminary gate-to-gate foreground inventory of the plant from the design case of
+# process/flowsheet.yaml. The library's cut-off model (docs/system-model.md section 3) takes the
+# sorted bales in without burden (the recycler carries the treatment from the bale on) and makes
+# the raw oil the product, the exported gas a co-product allocated by energy (LHV). This study
+# links no background, so every purchased feed carries `missing:` with the activity it should
+# connect to; in the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the caustic to
+# chlor-alkali-1 and the nitrogen to asu-1, and the shared vocabulary the electricity, the
+# process water, the cooling water and the wastewater. The char's treatment stays a gap.
+#
+# Changed from the Tier 1 entry (lca/datasets/plastic-pyrolysis-mixed-polyolefins.yaml, removed,
+# D-012): the exchanges now come from the flowsheet; the feed has a composition (water, PET, PVC,
+# inerts) instead of pure (CH2)n; the electricity is the plant's own (shredder, extruder, drives)
+# instead of a US survey's; HCl, the caustic, the scrubber bleed and the nitrogen are new.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of raw (not upgraded) pyrolysis oil made by
+  continuous thermal pyrolysis of sorted mixed polyolefin packaging waste (shredding, drying,
+  melt extrusion with dehydrochlorination, an indirectly gas-fired rotary kiln at 748 K, wax
+  reflux, condensation, caustic scrubbing of the gas), at the concept stage: which utilities,
+  reagents, residues and emissions the plant exchanges per kg of raw oil, as the foreground for
+  a study of chemical recycling under the library's cut-off model (the waste arrives
+  burden-free), with the surplus pyrolysis gas as an energy-allocated co-product.
+functional_unit: {product: OIL, amount: 1, unit: kg, source: "1 kg of raw pyrolysis oil at the oil-gas separator V302, stream S18 (0.690 kg per kg of dry feed, 1.525 kg of bales per kg), D-002"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Sorted mixed polyolefin packaging waste (DKR 323-2 type bales: 89 % PE and PP, 3 % PET, 1 % PVC, 2 % inerts, 5 % water) shredded, dried with flue-gas heat to 0.5 % water, melted in a single-screw extruder to 573 K with a degassing zone that draws off 90 % of the PVC's chlorine as HCl, pyrolysed in an indirectly gas-fired rotary kiln at 748 K; a hot condenser at 573 K returns the wax to the kiln, a water-cooled condenser gives the raw oil at 313 K; the gas and the extruder vent are scrubbed with caustic; a third of the clean gas fires the kiln (air preheated to 573 K), the rest is exported; 5 t/h of bales"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA), on facts of JRC 2026 (EUR 40766), Petrik et al. 2024 (CC BY), Genuino et al. 2023 (CC BY), the DKR 323-2 specification and IPCC 2006"
+system_model: cutoff
+allocation:
+  method: energy
+  coproducts: [OIL, GASX]
+  properties:
+    OIL: {energy: 42004, source: "kJ/kg, LHV of stream S18 (the C16H27 lump, benzoic acid and organic chlorides by the Channiwala and Parikh 2002 correlation), scripts/balance.py (D-002)"}
+    GASX: {energy: 46360, source: "kJ/kg, LHV of stream S27 (H2, C1-C3 hydrocarbons, CO2 and N2) from the ideal-gas formation enthalpies of chemicals 1.5.2, scripts/balance.py (D-002)"}
+  compare: [mass]
+  source: >-
+    D-002: the raw oil and the exported gas are co-produced fuels and feedstocks, so energy
+    content (LHV) is the physical relationship (docs/system-model.md section 2, step 2), as the
+    shared lci/mappings.yaml allocation.plastic-pyrolysis-1 decides for the Atlas database. The
+    char is a residue sent to treatment, not a co-product.
+flows:
+  # --- the waste and the air
+  - key: feed:MPO
+    free: true
+    source: "flowsheet stream S1, 5 t/h, 1.525 kg per kg of oil: sorted mixed polyolefin bales enter burden-free; under the library's cut-off model (docs/system-model.md section 3) the recycler carries the treatment from the bale on, the waste system the collection and sorting (D-002; the cut-off point is an open maintainer decision there)"
+  - {key: feed:AIR, free: true, source: "flowsheet stream S28: ambient combustion air, a resource taken without burden; its N2, O2 and argon leave with the flue gas"}
+  # --- reagents and water
+  - key: feed:N2
+    missing: "linked in the Atlas LCI to processes/asu-1 product:GANP, gaseous nitrogen, kg for kg (lca/mappings.yaml); connect to: nitrogen from an air separation unit"
+    source: "flowsheet stream S8: 10 kg per t of bales for inerting (ASSUMED, D-006)"
+  - key: feed:NAOH
+    missing: "linked in the Atlas LCI to processes/chlor-alkali-1 product:NAOH, caustic soda 50 wt%, kg for kg of solution (lca/mappings.yaml); connect to: sodium hydroxide, 50 % in H2O, per kg of solution"
+    source: "flowsheet stream S21: 1.02 mol NaOH per mol HCl (ASSUMED), D-007"
+  - key: feed:PW
+    missing: "linked in the Atlas LCI by the shared mapping of the slug water; connect to: process water, per kg"
+    source: "flowsheet stream S22: the scrubber's make-up for a bleed of 8 wt% NaCl (ASSUMED), D-007"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams Q1 to Q3: shredder (Petrik et al. 2024), extruder (the melt's enthalpy), other drives (ASSUMED), D-009"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q8 to Q10: hot condenser, oil condenser and char screw (D-005, D-006)"
+  - {key: product:AMBIENT, free: true, source: "energy streams Q5 and Q11: furnace casing and kiln losses to the surroundings (D-008)"}
+  # --- co-products: OIL (functional unit) and GASX, allocated above
+  # --- residues
+  - key: product:CHAR
+    treatment: {kind: waste, route: "landfill or incineration of the char with the inerts; its fate is not decided (D-011)"}
+    missing: "not linked (a reported gap): treatment of pyrolysis char with the bales' inerts, per kg; no shared treatment entry yet, and landfill and incineration are treated differently under cut-off (D-011)"
+    source: "flowsheet stream S12: 28.9 g per kg of dry feed, 42 g per kg of oil (D-006)"
+  - key: product:BRINE
+    treatment: {kind: waste, route: "wastewater treatment of the scrubber bleed, 8 wt% NaCl (D-007)"}
+    missing: "linked in the Atlas LCI by the shared mapping of the slug wastewater (wastewater to treatment per kg, a unit proxy that does not see the salt); connect to: treatment of saline industrial wastewater, per kg"
+    source: "flowsheet stream S24 (D-007)"
+  # --- vents
+  - key: product:STACK
+    emission: true
+    source: "flowsheet stream S32: the kiln furnace's flue gas after the air preheater and the dryer heater (D-008)"
+  - key: product:DRYV
+    emission: true
+    source: "flowsheet stream S3: the feed's moisture evaporated in the dryer (the drying air is not counted, D-004)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the carbon of the fuel gas burnt (the polyolefins' and PET's, fossil), stream S32 (D-008)"}
+  - {key: emission:HCL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "the HCl the scrubber leaves in the fuel gas (0.1 %, ASSUMED), burnt and emitted, stream S32 (D-007)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "emission estimate furnace-combustion (IPCC 2006); 0 in the flowsheet's complete combustion (D-008)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "emission estimate furnace-combustion (IPCC 2006), D-008"}
+  - {key: emission:H2O, free: true, source: "water vapour: the feed's moisture from the dryer and the water formed in the furnace; the water taken is counted at feed:PW"}
+  - {key: emission:N2, free: true, source: "atmospheric nitrogen of the combustion air and the inerting nitrogen burnt with the fuel gas"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air"}
+  # declared zeros: components of the vents' templates that the flowsheet leaves at 0 kg. Those
+  # with a CAS number are elementary (a release would be that flow); the lumps carry `missing:`
+  # (a declared zero, not a release), as npk-fertilizers-1 does; H2 and ASH are curated
+  # pass-throughs of the shared lci/mappings.yaml.
+  - {key: emission:H2, free: true, source: "declared zero: burnt completely in H201 (D-008)"}
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008); unburnt hydrocarbons not estimated (emission exclusion nox-co-pm)"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008)"}
+  - {key: emission:C3H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008)"}
+  - {key: emission:C3H8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: burnt completely in H201 (D-008)"}
+  - {key: emission:BZA, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in the design case: condensed in the oil (D-005); listed because propagate carries every component of the process template"}
+  - {key: emission:NAOH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: stays in the scrubber bleed (D-007); listed because propagate carries every component"}
+  - {key: emission:NACL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: stays in the scrubber bleed (D-007); listed because propagate carries every component"}
+  - {key: emission:PEU, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the dryer exhaust's and the flue gas's templates carry the polymers (D-005)"}
+  - {key: emission:PPU, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the vents' templates carry the polymers (D-005)"}
+  - {key: emission:PET, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the vents' templates carry the polymers (D-006)"}
+  - {key: emission:PVC, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because the vents' templates carry the polymers (D-006)"}
+  - {key: emission:PVCR, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because propagate carries every component of the process template (D-006)"}
+  - {key: emission:ASH, free: true, source: "declared zero: a template component of the vents (dust of the dryer and the shredder not modelled, an emission exclusion)"}
+  - {key: emission:OIL, missing: "0 in the design case (a declared zero, not a release; oil vapour would be NMVOC); no elementary flow named", source: "listed because propagate carries every component of the process template (D-005)"}
+  - {key: emission:WAX, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because propagate carries every component of the process template (D-005)"}
+  - {key: emission:OCL, missing: "0 in the design case (a declared zero, not a release); no elementary flow named", source: "listed because propagate carries every component of the process template (D-006)"}
+  - {key: emission:CHR, missing: "0 in the design case (a declared zero, not a release; char dust would be particulate matter); no elementary flow named", source: "listed because propagate carries every component of the process template (D-006)"}
+emission_estimates:
+  - id: furnace-combustion
+    title: Kiln furnace (H-201), CH4 and N2O of the fuel gas burnt
+    method: combustion
+    equipment: [H-201]
+    add: true
+    activity: {value: 20.663, unit: GJ, source: "fired duty 5739.7 kW (LHV) of the fuel gas S26 per hour, scripts/balance.py (D-008)"}
+    factors:
+      CH4: {value: 1.0, unit: g/GJ, source: "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.3: refinery gas in manufacturing industries and construction, 1 kg CH4/TJ, used for the pyrolysis gas as a proxy (D-008)"}
+      N2O: {value: 0.1, unit: g/GJ, source: "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.3: refinery gas, 0.1 kg N2O/TJ, proxy (D-008)"}
+    source: "D-008: IPCC defaults for the fuel category closest to a light hydrocarbon gas, as the Tier 1 entry counted them"
+emission_exclusions:
+  - {id: nox-co-pm, method: combustion, equipment: [H-201], reason: "NOx, CO and particulates of the gas burners are not estimated: no open source quantifies them for a pyrolysis plant's furnace (D-008, D-011); an open gap, not negligible by evidence"}
+  - {id: dryer-and-shredder, method: non-routine, equipment: [X-101, D-101], reason: "Dust, odour and VOC of the shredder and the dryer's exhaust air are not estimated at the concept stage (D-011)"}
+  - {id: fugitives, method: equipment-leaks, reason: "No P&ID take-off at the concept stage: fugitive hydrocarbons of the kiln seals, the condensers, the oil tanks and the gas lines are not estimated (D-011)"}
+  - {id: flare, method: flare, reason: "No continuous flaring in normal operation (the gas surplus is exported); start-up, shutdown and upset flaring is non-routine and not quantified (D-010)"}
+  - {id: brine-effluent, method: effluent, exchange: product:BRINE, reason: "The bleed goes to wastewater treatment outside the boundary; its dissolved organics are not modelled (D-007)"}
+cutoff:
+  - {id: start-up-fuel, title: "Natural gas for start-up and for the pilot burners", direction: input, unit: kg, reason: "not quantified at the concept stage; the Tier 1 entry's US survey reported 13 % of its purchased energy as natural gas without saying what for (D-008)", source: "D-011"}
+  - {id: sorting-rejects, title: "Coarse metals taken out at the shredder", direction: output, unit: kg, reason: "recyclables, burden-free under cut-off; inside the inerts' mass here (D-003)", source: "D-011"}
+carbon_accounting:
+  trace_emissions: false
+  source: "D-003: the waste's carbon is fossil (polyolefins, PET and PVC from fossil feedstocks); bio-based plastics and paper are not in the modelled feed"
+  content:
+    feed:MPO: {biogenic_fraction: 0.0, source: "D-003: fossil polymers only"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis: 8000 h/a (D-002, ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 1.0.0
+  classification: {isic: "3830", cpc: "33380"}   # ISIC Rev.4 3830 Materials recovery; CPC 2.1 33380 (the Tier 1 entry's ISIC kept)
+  modelling: {principle: attributional}
+  geography: {description: "EU feed specification (DKR 323-2) and yield basis (JRC 2026); generic site with a fuel-gas network and wastewater treatment, country not chosen; one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "the sorted bales at the plant gate (burden-free), shredding, drying, melt extrusion with dehydrochlorination, the rotary kiln and its gas-fired furnace with air preheat, char discharge and cooling, the hot condenser with wax reflux, the oil condenser, the caustic scrubber and the gas splitter"
+      - "electricity of the shredder, the extruder and the drives (ASSUMED allowance); cooling water of the condensers and the char screw; nitrogen for inerting; caustic and water of the scrubber"
+    excluded:
+      - "Collection, transport and sorting of the waste: in the waste system under cut-off (D-002)."
+      - "Upgrading of the oil (hydrotreating, fractionation) and the steam cracker (D-001)."
+      - "Natural gas for start-up and pilots; NOx, CO and particulates of the furnace; dust and VOC of the shredder and dryer; fugitives (D-008, D-011)."
+      - "Paper, PS, PA, other plastics, additives and the metals of real bales, and their fate in oil, char and gas (D-003)."
+      - "The char's treatment and the exported gas's use (a co-product here) (D-011)."
+    cutoff: "start-up fuel not quantified; recovered metals burden-free"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #647, unreviewed"

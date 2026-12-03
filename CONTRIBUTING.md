@@ -64,6 +64,10 @@ the slugs other processes already use:
   name it as `chemical: oxygen/lox`, and add the grade under the substance's `grades` if it is
   new. The graph joins by substance; the LCI export names the grade. Rules:
   [docs/registry.md](docs/registry.md).
+- **Main product.** List it under `chemistry` with `role: main-product` and its
+  `inventory_key: product:<id>`. If the process leaves the key out (state the reason), its note
+  must start with `product:<id>` so the catalog can name the LCA functional unit; a library-wide
+  test checks this ([docs/registry.md](docs/registry.md), ADR 0040).
 - **Families.** `families` take slugs of `taxonomy/families.yaml` (mapped to ISIC Rev.4). A new
   family goes there and into the `process.schema.json` enum together.
 - **Coverage.** Add the process to its entry in `coverage.yaml` (`covered_by`,
@@ -107,7 +111,9 @@ uv run scripts/check_balance_scripts.py --library . --process <id>
 ```
 
 When the script changes, update the flowsheet values it sources in the same commit; a drift
-fails the `balance-scripts` job.
+fails the `balance-scripts` job. A duty that `cheme process propagate --fill` writes for a
+conversion step (`provenance: calculated`) stays out of the script's balance output (print it as
+a cross-check instead): the checker reports it as `duplicate`, which fails the job too.
 
 #### An LCI dataset, its mappings, gaps and allocation
 
@@ -120,7 +126,12 @@ fails the `balance-scripts` job.
   ([ADR 0034](docs/adr/0034-design-case-lci-datasets.md)).
 - **Overrides for this process's exchanges** go in its own `lca/mappings.yaml`, not in the shared
   file: `use` an existing technosphere entry, a `chemical` slug, a `dataset` (an Atlas producer),
-  `atlas: false`, a `properties_reason`.
+  `atlas: false`, a `properties_reason`. A `dataset` links kg for kg; when the exchange counts one
+  component of the producer's product (pure CaO of a commercial quicklime), add `content:
+  {component, fraction}` with the component's key and mass fraction in the product's stated
+  composition: the build checks both and links 1/fraction kg of the product per kg counted
+  ([ADR 0043](docs/adr/0043-a-dataset-link-may-count-a-component.md)). Never hand-scale a link
+  by another route.
 - **Shared vocabulary** gets its own PR in `lci/mappings.yaml`: a new technosphere entry,
   biosphere identity, proxy or pass-through decision.
 - **Gaps.** An exchange without a mapping is a gap, in a public process too: the strict build
@@ -128,6 +139,17 @@ fails the `balance-scripts` job.
   preliminary. Never map to a guess to close a gap: a correct gap is better than a doubtful link
   ([ADR 0026](docs/adr/0026-public-processes-may-be-preliminary.md),
   [lci/README.md](lci/README.md) "Linking").
+- **Estimate proxies.** A feed no library entry makes but that has a sound estimate from other
+  products (a stoichiometry, a mixture) may link a shared estimate proxy in `lci/mappings.yaml`:
+  a `chemical`, a `basis` (mass, stoichiometric with its `reaction`, or non-mass with its
+  reason) and inputs that are background entries or library products (`dataset: {path,
+  product}`) with an amount per kg. The build checks the mass and a mixture's content against
+  its library product's stated composition (a content on a background entry is refused),
+  refuses a missing product and a circular link, always prefers a library producer once one
+  exists, and marks every linked exchange as an estimate with a pedigree and DQR penalty; the
+  catalog keeps such a process preliminary and `estimated`. Record the proxy and what it leaves
+  out in the consumer's `DESIGN.md`; when a part fits nothing, keep the gap
+  ([ADR 0039](docs/adr/0039-estimate-proxies-may-name-library-products.md)).
 - **No total from gaps alone.** A category whose every contribution in `lca/gaps.csv` is a gap
   (a background not linked yet; flows outside the method do not count) has no footprint: the
   catalog leaves it out of `lca.totals`, lists it in `lca.no_total` and gives the headline and
@@ -139,6 +161,13 @@ fails the `balance-scripts` job.
 - **Several outputs.** A multi-output process needs an allocation that follows the hierarchy of
   [docs/system-model.md](docs/system-model.md), often a curated `allocation:` entry in the
   mappings. Recycling or energy-recovery outputs need a `cutoff_exclusions:` decision.
+- **Outputs.** An output never links to the supply of its chemical: the build books a linked
+  output as bought in, so it refuses such a mapping and reports an output whose inventory key
+  maps to a supply as a gap ([ADR 0042](docs/adr/0042-an-output-never-links-to-a-supply.md)).
+  A waste or vent links to a treatment entry (`treatment: true` in `lci/mappings.yaml`) or a
+  cut-off exclusion; an exported utility or fuel (steam, electricity, fuel gas) is a co-product,
+  allocated by energy or exergy, and credited only in the substitution variant
+  ([docs/system-model.md](docs/system-model.md) section 2).
 
 #### Markets for the products other processes consume
 

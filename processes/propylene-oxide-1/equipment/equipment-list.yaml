@@ -1,0 +1,31 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance and the sources give. Design pressures, temperatures and materials
+# are not set yet (basic engineering); stainless steel is the usual choice where hydrogen
+# peroxide is handled (passivated, no copper, iron or other metals that decompose it), carbon
+# steel for the propylene and methanol service, to be confirmed. All values ASSUMED unless a
+# source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: Reactor, service: "Epoxidation reactor: multitubular fixed bed of titanium silicalite (TS-1) extrudates, downflow, shell cooled by a tempered-water loop",
+     notes: "Feed 88.1 t/h (1.85 mol propylene per mol H2O2, 57 wt% methanol, about 9.6 wt% H2O2) at 308 K and 2.6 MPa(a), outlet 323 K and 2.5 MPa(a) (US 6,878,836 B2: 2.5 MPa, coolant 41 to 50 degC, bed at most 60 degC; D-005). 95.8 % of the H2O2 converted, 90 % to propylene oxide (SRC-1 Example 4, D-004). Heat removed 13.5 MW (Q1, core's conversion-step duty). Catalyst not sized from kinetics: about 23 m3 at an LHSV of 5 1/h on the feed's roughly 113 m3/h, ASSUMED inside SRC-1's 1 to 20 1/h. The catalyst is regenerated in place with hot methanol (SRC-1: 100 to 200 degC, 0.5 to 48 h, every 300 h or more); a second reactor or a spare bed keeps the plant running (not modelled, D-005)."}
+  - {tag: C-101, type: Column, service: "Pre-evaporator with partial condenser and C3 stripper: propylene and oxygen as gas, crude propylene oxide with part of the methanol as condensate, methanol, water, by-products and the unreacted H2O2 at the bottom",
+     notes: "Top 300 kPa(a), the vapour at its dew point 354 K, partially condensed to 313 K on cooling water (8.66 MW, Q3); bottom 320 kPa(a) and 378 K, LP steam reboiler 11.5 MW (Q2); no reflux and at most 5 theoretical stages (US 7,141,683 B2, D-006). The C3 stripper that returns the condensate's propylene to the gas is lumped in."}
+  - {tag: K-101, type: Compressor, service: "C3 gas compressor (propylene and oxygen to the propylene condenser)",
+     notes: "10.4 t/h from 300 to 1800 kPa(a), one ideal-gas stage at 75 % isentropic efficiency, 543 kW (in P1 with the nitrogen booster, 619 kW), discharge 420 K (ASSUMED; two stages with an intercooler in a real plant, D-007)."}
+  - {tag: D-102, type: Vessel, service: "Propylene condenser and vent absorber: liquid propylene back to the reactor, oxygen with 0.5 % of the propylene to the flare",
+     notes: "1800 kPa(a), 313 K on cooling water, 1.42 MW (Q4). Its gas side is washed with chilled methanol to hold the propylene loss at 0.5 % (lumped, ASSUMED, D-007) and diluted with 2.78 t/h of nitrogen (S25) that enters with the compressed gas ahead of the condenser and absorber (D-007), so that the vent (3.11 t/h, S22) holds 8 mol% oxygen, 1.1 mol% propylene and the rest nitrogen, below the limiting oxygen concentration (D-007, D-009); without the nitrogen the uncondensed gas would be about 88 mol% oxygen."}
+  - {tag: C-102, type: Column, service: "Extractive distillation with water: propylene oxide overhead, methanol and water at the bottom",
+     notes: "Top 180 kPa(a) and 324 K, bottom 200 kPa(a) and 360 K; reflux 2 (ASSUMED in US 7,141,683 B2's 1 to 4; 25 to 100 theoretical stages, the crude fed about a third and the water about two thirds up the column, SRC-2), condenser 4.78 MW (Q6), LP steam reboiler 5.84 MW (Q5); extraction water 3.4 t/h for 15 wt% water at the bottom (D-006). Product 99.99 wt% propylene oxide, about 50 ppm(wt) methanol and 100 ppm(wt) water."}
+  - {tag: E-201, type: HeatExchanger, service: "Product cooler (cooling water)",
+     notes: "12.5 t/h of propylene oxide from 324 to 303 K, 0.15 MW (Q7); stored under nitrogen (D-009)."}
+  - {tag: R-301, type: Reactor, service: "Peroxide decomposer: the H2O2 left in the joined bottoms of C-101 and C-102 decomposed over a fixed catalyst bed",
+     notes: "68.6 t/h at 372 K, 10.5 kmol/h H2O2 decomposed to water and oxygen (DEC, conversion 1.0, ASSUMED, D-006), 0.29 MW removed to cooling water to hold the inlet temperature (Q8, core's conversion-step duty); catalyst not chosen. US 7,141,683 B2 hydrogenates this stream instead (D-006)."}
+  - {tag: V-301, type: Vessel, service: "Degassing drum: the decomposition oxygen to the vent header",
+     notes: "0.17 t/h of oxygen released (S18), ASSUMED complete, diluted with 1.69 t/h of nitrogen (S26) to 8 mol% oxygen (D-006, D-007)."}
+  - {tag: C-301, type: Column, service: "Methanol column: methanol (97 wt%) overhead back to the reactor, water with the methoxypropanols and propylene glycol at the bottom",
+     notes: "Top 200 kPa(a) and 357 K, bottom 220 kPa(a) and 395 K; reflux 2 (US 7,141,683 B2's example column: 35 stages, reflux 2, 2 bar; SRC-2); condenser 46.9 MW (Q10), LP steam reboiler 46.7 MW (Q9), the plant's largest energy user (D-008: no heat integration modelled)."}
+  - {tag: E-301, type: HeatExchanger, service: "Methanol recycle cooler (cooling water)",
+     notes: "51.4 t/h from 357 to 313 K, 1.77 MW (Q11)."}
+  - {tag: E-302, type: HeatExchanger, service: "Effluent cooler (cooling water)",
+     notes: "17.0 t/h of aqueous effluent from 395 to 313 K, 1.60 MW (Q12); a feed/effluent exchanger with C-301's feed is the obvious heat recovery (open, D-008)."}

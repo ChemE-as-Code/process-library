@@ -1,0 +1,27 @@
+# polycarbonate-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
+# Linked here: the bisphenol A, phosgene, caustic soda, phenol, hydrochloric acid, demineralised
+# water and the nitrogen consumable to their Atlas producers; the LP steam and the HTM heat to
+# shared heat entries. Electricity, cooling water and the wastewater link through the shared
+# lci/mappings.yaml by their chemical slugs in process.yaml (the wastewater's generic treatment
+# does not reflect the brine's salt load, as for mdi-1's brine). The dichloromethane make-up and
+# the triethylamine stay reported gaps: no Atlas process makes them, and the shared vocabulary has
+# no entry.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BPA": {dataset: {path: processes/bisphenol-a-1/lca/dataset.yaml, product: "product:BPAP"}, source: "the Atlas producer bisphenol-a-1, bisphenol A of 99.96 wt% over a promoted sulfonated resin with adduct crystallisation (its melt to flaking), kg for kg; S1 takes it as pure flakes (D-004)"}
+  "feed:PHOS": {dataset: {path: processes/phosgene-1/lca/dataset.yaml, product: "product:PHOSGENE"}, source: "the Atlas producer phosgene-1, liquid phosgene (35 ppm(wt) Cl2) delivered to an adjacent consumer without storage, a captive supply; its 17.3 t/h basis covers this plant's 5.5 t/h, the burden per kg is what is linked (D-004)"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it (D-004)"}
+  "feed:PHOH": {dataset: {path: processes/acetone-1/lca/dataset.yaml, product: "product:PHENOL"}, source: "the Atlas producer acetone-1, phenol from the cumene hydroperoxide process (co-product with acetone, allocated there), molten at 333 K as this feed takes it; kg for kg (D-004)"}
+  "feed:HCLA": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, per kg of acid as this exchange counts it (D-006)"}
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg: the dissolver, the washes and the water bath (D-004, D-006)"}
+  "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the blanketing needs only a few hundred kPa (D-010)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 600 kPa(a) to the pre-evaporator (Q3) and the brine stripper's reboiler (Q7), counted as the heat it delivers (kWh), D-008"}
+  "feed:HTM": {use: heat-natural-gas, source: "heat-transfer medium from a natural-gas-fired heater to the strand evaporator (Q4), counted as the heat absorbed (kWh), as pet-1 and polystyrene-1 count their hot oil; the background heat activity includes the combustion (D-008)"}
+  "feed:DCM":
+    atlas: false
+    source: "No Atlas producer of dichloromethane (chloromethane-1 makes methyl chloride only) and no shared vocabulary entry; a reported gap (D-010). Link one explicitly once it exists."
+  "consumable:triethylamine":
+    atlas: false
+    source: "No Atlas producer of triethylamine and no shared vocabulary entry; a reported gap (D-010)."

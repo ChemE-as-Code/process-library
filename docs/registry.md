@@ -21,8 +21,9 @@ and takes its molar mass from `oxygen`.
 Grade slugs may contain dots (`gox-30barg-99.5`). Substance slugs may not.
 
 Carbon dioxide has two grades: `carbon-dioxide/liquid`, liquefied merchant CO2, and
-`carbon-dioxide/dense-153bara-99.95`, the dense-phase pipeline CO2 that carbon-capture-1 makes
-(15.3 MPa, 30 degC, 99.95 mol%). The build refuses a link between them, so a consumer of merchant
+`carbon-dioxide/dense-153bara-99.95`, the dense-phase pipeline CO2 that both datasets of
+carbon-capture-1 make (MEA post-combustion capture and high-purity conditioning; 15.3 MPa,
+30 degC, 99.95 mol%). The build refuses a link between them, so a consumer of merchant
 liquid CO2 (co2-electrolysis-bpm-1, graded through `flow_grades`) is not linked to the pipeline
 product.
 
@@ -170,11 +171,14 @@ library's natural-gas consumers take it as `methane`. Crude oil and the crude di
 `atmospheric-residue`, `vacuum-gas-oil`, `vacuum-residue`) came with refinery-distillation-1,
 without a composition and with the IPCC 2006 default net calorific value of their fuel category as
 `lhv` (a category default, not a value of the cut). Catalytic-reforming-1 uses the same naphtha,
-liquefied petroleum gas and refinery fuel gas entries, and fcc-1 the liquefied petroleum gas and
-refinery fuel gas entries (their datasets use ASSUMED pseudo-formulas of their own). The products
+liquefied petroleum gas and refinery fuel gas entries (its flowsheet carries its feed and products
+as lumps by class and carbon number), and fcc-1 the liquefied petroleum gas and refinery fuel gas
+entries (its flowsheet carries them as surrogate components, the C3/C4 cut with its sourced split). The products
 of hydrotreating-1, catalytic-reforming-1, fcc-1 and hydrocracking-1 (`diesel`, `reformate`,
-`fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `hydrocracked-products`, `unconverted-oil`)
-carry the IPCC category NCV their dataset allocates by, in the same form. A typical composition is added, with its source, with the
+`fcc-gasoline`, `light-cycle-oil`, `heavy-cycle-oil`, `unconverted-oil`) carry the IPCC category NCV their dataset allocates by, in the
+same form; `hydrocracked-products`, the unsplit products of hydrocracking-1's Tier 1 dataset, keeps its
+entry, though the Tier 2 flowsheet splits them into `diesel`, `kerosene`, `naphtha` and
+`liquefied-petroleum-gas`. A typical composition is added, with its source, with the
 first process that needs one. A mixture entry may go in
 without a composition (the schema allows it), but no composition is entered without a source.
 
@@ -183,7 +187,7 @@ from `crude-c4`, `c4-raffinate` (raffinate-1; the slug avoids the `<name>-1` for
 and `c4-acetylenes-purge`, and btx-1 brought `aromatics-raffinate`, `heavy-aromatics` and `xylenes`,
 all mixtures. `reformate` got its first composition with btx-1: one typical slate of US DOE
 (2000), Table 4-1, with its source and the ASSUMED wt% reading in the entry;
-catalytic-reforming-1 keeps its own pseudo-formula. `xylenes` has a composition from the same
+catalytic-reforming-1 carries its own composition from its flowsheet. Its net gas is the grade `hydrogen/reformer-net-gas` (about 91 mol% H2), counted by the mass of the gas. `xylenes` has a composition from the same
 source (Table 4-2). A mixture may carry a `cas` when a CAS number names the mixture itself, as
 1330-20-7 does for mixed xylenes; it then has no `inchikey` or `pubchem_cid`, since those name a
 single structure, and the entry's note says so.
@@ -194,30 +198,36 @@ the same rule, although most of them are not fuels: ores and raw materials (`iro
 `heavy-fuel-oil`), metals and alloys (`crude-steel`, `steel-scrap`, `ferroalloys`), slags and
 by-products (`blast-furnace-slag`, `steelmaking-slag`, `coal-tar`) and the `prebaked-anode` are
 mixtures without a composition and without an `lhv`, and so is `cement-clinker`. Their datasets keep them outside the element
-balance or use a model formula of their own with its sources (the clinker in cement-clinker-1,
-the anode in aluminium-1).
+balance or use a model of their own with its sources (the clinker in cement-clinker-1, carried
+in its flowsheet as the four Bogue phases with free lime and the minor constituents; the anode in
+aluminium-1, carried in its flowsheet as carbon with 2.01 wt% sulfur).
 
 The energy, carbon and waste entries follow the same rule. e-fuels-1 brought
 `fischer-tropsch-fuel`, plastic-pyrolysis-1 brought `mixed-polyolefin-waste`,
 `plastic-pyrolysis-oil`, `plastic-pyrolysis-gas` and `pyrolysis-char`, and waste-incineration-1
 brought `municipal-solid-waste`. All are mixtures without a composition. The pyrolysis oil and
-gas carry the IPCC category NCV their dataset allocates by (naphtha and ethane, an ASSUMED match),
-as the refining products do. The others have no `lhv`. The incinerated waste's ultimate analysis
-is in waste-incineration-1's dataset, not in the registry, because it is one average waste built
-from separate ranges.
+gas carry an IPCC category NCV (naphtha and ethane, an ASSUMED match), as the refining products
+do; plastic-pyrolysis-1's Tier 2 dataset allocates by the LHVs of its own modelled oil and gas
+(42.0 and 46.4 MJ/kg) and gives the oil's difference as a `properties_reason`. The others have no `lhv`. The incinerated waste's ultimate analysis
+is in waste-incineration-1's flowsheet (its lumped components, process/materials.yaml, and
+DESIGN.md D-003), not in the registry, because it is one average waste built from separate ranges.
 
 ## Polymers
 
-A polymer (`polyethylene`, `polypropylene`, `polyethylene-terephthalate`) is a **substance**
-described by its repeat unit: `formula` is the repeat unit (C2H4, C3H6, C10H8O4; end groups,
-catalyst residues and additives neglected), and `molar_mass`, `elemental_composition` and
-`carbon_content` are per repeat unit, so the element balance of a polymerisation dataset can read
-the product. The polymer's own CAS number is recorded, with the `chebi` id of the ChEBI polymer
-entry that cross-references that CAS; there is no `inchikey` or `pubchem_cid`, since a polymer has
-no standard structure key. The `chemicals` package cannot confirm a polymer's CAS (it maps some to
-the monomer and lacks others), so each polymer is listed in `CHEMICALS_PACKAGE_EXCEPTIONS` in
-`tests/test_registry.py`, with the reason, instead of being checked against it. Grades (HDPE,
-LDPE, LLDPE; homopolymer and copolymer) are not split yet.
+A polymer (`polyethylene`, `polypropylene`, `polyethylene-terephthalate`, `polystyrene`,
+`polyvinyl-chloride`, `polyvinyl-alcohol`, `polyamide-66`, `polyamide-6`, `polycarbonate`) is a **substance**
+described by its repeat unit: `formula` is the repeat unit (C2H4, C3H6, C10H8O4, C8H8, C2H3Cl,
+C2H4O, C12H22N2O2, C6H11NO, C16H14O3;
+end groups, catalyst residues and additives neglected), and `molar_mass`, `elemental_composition`
+and `carbon_content` are per repeat unit, so the element balance of a polymerisation dataset can
+read the product. The polymer's own CAS number is recorded, with the `chebi` id of the ChEBI
+polymer entry that cross-references that CAS where ChEBI has one (it has none for polyamide 66,
+whose CAS is then checked against PubChem Substance records and the note says so); there is no
+`inchikey` or `pubchem_cid`, since a polymer has no standard structure key. The `chemicals`
+package cannot confirm a polymer's CAS (it maps some to the monomer and lacks others), so each
+polymer is listed in `CHEMICALS_PACKAGE_EXCEPTIONS` in `tests/test_registry.py`, with the reason,
+instead of being checked against it. Grades (HDPE, LDPE, LLDPE; homopolymer and copolymer) are
+not split yet.
 
 ## Identities and how they are verified
 
@@ -252,8 +262,36 @@ would resolve the exchange through the registry slug and link it to a background
 Atlas process, which is a change of the LCI that each process decides with its own mapping
 review. Main products carry their `inventory_key` where the process had no reason against it,
 so that the LCI export names the chemical in the reference product and the catalog labels the
-functional unit with the product's name (issue #249). The catalog build warns for a process
-without a main product.
+functional unit with the product's name (issue #249). A main product left without an
+`inventory_key` must start its note with the key, `product:<id>` followed by a character that
+cannot continue the id (a space, `,` or `:`; not a letter, digit, `_` or `-`), e.g.
+`product:GLYC, refined ...`; the catalog then names the functional unit from it
+([ADR 0040](adr/0040-functional-unit-named-from-the-main-product-note.md)), and
+`tests/test_build_catalog.py` fails a process whose LCA functional unit matches neither an
+`inventory_key` nor such a note. The catalog build warns for a process without a main product.
+
+## Feeds and products a process does not name yet
+
+`tests/test_registry_coverage.py` checks every feed (`feed:`, `input:` and `consumable:` inputs
+in kg) and every product (in kg) of each process's LCI datasets. Each must be named by the
+process's `chemistry`, with that `inventory_key` or in a note that names the key, or be listed
+in the test. A note names a key when it starts with it (or with a key list), or mentions it in a
+sentence that does not say the flow has no registry entry: "Activated carbon (feed:ACF) has no
+registry entry yet" does not name `feed:ACF`. The flows are:
+
+- `UNNAMED_REGISTRY_FLOWS`: the substance is in the registry (nitrogen for inerting, propane
+  from cumene-1, activated carbon, MDEA, DMDS, ...), but the process does not name it yet.
+  Naming it links the process to the substance's producers in the Atlas graph. That is the
+  process's own change (CONTRIBUTING.md), and its entry is then removed from the test;
+- `NO_REGISTRY_IDENTITY`: no registry identity, with the reason (a catalyst charge, a sorbent,
+  an article such as a membrane, a residue of no fixed composition sent to fuel, a natural brine).
+
+A new process whose dataset has a feed or product of neither kind fails the test, which names
+the flow: name it under `chemistry` (adding the substance to the registry if it is missing),
+or list it with its reason. An entry that is named, or whose flow is gone, fails too.
+`activated-carbon`, `n-methyldiethanolamine` and `dimethyl-disulfide` were added for this check.
+Their identifiers come from PubChem PUG REST and EBI OLS (ChEBI), queried 2026-11-19, and are
+checked as in the next section.
 
 ## Build-time checks
 

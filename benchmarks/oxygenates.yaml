@@ -1,29 +1,40 @@
-# Benchmarks of oxygenated intermediates: purified terephthalic acid, adipic acid and propylene
-# oxide. Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts
+# Benchmarks of oxygenated intermediates: purified terephthalic acid, adipic acid, propylene
+# oxide (HPPO) and propylene glycol (propylene-glycol-1: the propylene oxide KPI is bound to our
+# reading of US 2,623,909 A's examples, independent of the EP 2 108 639 A1 example the dataset's
+# glycol split is fitted to; steam and electricity have no open reference), and vinyl acetate (vinyl-acetate-1: the ethylene KPI is bound to the reactor
+# selectivity of the patent the dataset takes its own selectivity from, so it tests the plant's
+# losses beside the reactor, not new data; the acetic acid KPI has no open reference), and MTBE
+# (mtbe-1: the isobutene KPI is bound to the industrial and Nijhuis et al.'s conversions that
+# the dataset's source reports beside its own model's; the methanol KPI has no open reference), and
+# cyclohexanone (cyclohexanone-1: the phenol KPI is bound to the overall yield of the patent whose
+# per-pass figures the dataset takes, so it is partly dependent; the energy KPI is bound to the same
+# patent's net energy, independent of the dataset's own column duties). Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts
 # from the cited source, in our own form.
 #
 # terephthalic-acid-1:
-# The bound references are independent of the dataset's numbers (the dataset takes its feeds from
-# patent CN105001073A, its electricity from the MIDDEN report's Table 3 and its steam from the IEA
-# paper's best-practice value), but all three values sit outside their range, each with a reason.
-# Read them as a statement of how far the open sources disagree, not as a validation. The IEA's PTA
-# figures are recorded beside the energy KPI and not bound, because the dataset's steam is one of them.
+# The bound references are independent of the dataset's numbers: the Tier 2 flowsheet (#599) tunes
+# its conversions to patent CN105001073A's p-xylene and acetic acid, and its energy is its own
+# balance, not the MIDDEN report's or the IEA's. All three sit outside their ranges, each with a
+# reason: the acetic acid just below LBNL's (the patent's conventional plants use 38 to 40 kg/t),
+# the yield and the energy further off. The IEA's PTA figures are
+# recorded beside the energy KPI and not bound.
 #
 # adipic-acid-1:
-# Independence: the two N2O KPIs are bound to sources the datasets do not use (AP-42 for the
-# generation, the EU ETS benchmark study for the abated emission). The energy KPIs record
-# no_open_reference: the only open figures found are the IEA paper's, which the datasets use, and a
-# check against a dataset's own source would pass by construction (as bref-lvoc-vcm-ethylene in
-# chlorinated-organics.yaml). No open source with a cyclohexane or nitric acid consumption per t was
-# found.
+# The Tier 2 entry (#600) takes cyclohexanone, not cyclohexane, so aa-specific-cyclohexane is no
+# longer bound (kept for a future KA-oil entry). Independence: the two N2O KPIs are bound to
+# sources the dataset does not use for its numbers (AP-42 for the generation, the EU ETS benchmark
+# study for the abated emission); the dataset's generation follows from its own stoichiometry, its
+# abatement from the IPCC defaults. The energy KPIs record no_open_reference: the IEA paper's
+# figures cover the cyclohexane oxidation too and are discussed in the entry's DESIGN.md (D-009),
+# not bound.
 #
-# propylene-oxide-1:
-# Independence: the chlorine and propylene references (ANL 1980) and the calcium chloride references
-# are not used by the dataset, which takes the feeds and the salt from stoichiometry with the patent's
-# DCP. The effluent is bound to the patent's 43 t, not to the BREF's 40 t that the dataset uses. The
-# DCP and steam KPIs record no_open_reference: their only open figures are the dataset's own sources
-# (the patent's DCP range, the IEA paper's PO steam). The electricity reference (ANL 1980) is not used
-# by the dataset, which takes the IEA paper's Western European PO average.
+# propylene-oxide-1 (HPPO since #604; the chlorohydrin Tier 0 dataset and its KPIs were removed
+# with the route change, DESIGN.md D-001):
+# The H2O2 KPI is bound to the conversion and selectivity of US 7,141,683 B2's example, a sister
+# patent of the same applicants that the dataset does not use (it takes US 6,878,836 B2 Example 4),
+# so the check is partly independent. The steam KPI is bound to the IEA paper's propylene oxide
+# figures (route not named), which the dataset does not use, and so is the electricity KPI (out of
+# range with its reason: the plant's own drives only). The propylene KPI records no_open_reference.
 #
 # Di-tert-butyl dicarbonate (di-tert-butyl-dicarbonate-1, #160; an organic dicarbonate, an
 # oxygenate): no open source gives a plant's specific consumptions. The stoichiometric floors are
@@ -42,10 +53,38 @@
 # potassium and 0.6606 kg tert-butanol per kg) are limits, not ranges, and are not recorded as
 # references (docs/benchmarks.md).
 #
+# acetylsalicylic-acid-1 (#476; aspirin, an acetylated aromatic acid, filed among the
+# oxygenates): the salicylic acid reference is the patent example the dataset takes its charge and
+# solubility from, so it is not independent; the Dow yields are another applicant's, counted as
+# tablet-grade crystals only. The anhydride records no_open_reference.
+#
 # tert-butanol-1:
-# The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the dataset's
-# by-product rate is from another applicant's patent (Nippon Oil, US 4,180,688, Example 4). The selectivity
-# examples are laboratory tests, not plant data. No energy KPI has an open reference.
+# The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the Tier 2
+# dataset (2026-12, issue #155) takes its reactor train from Oxeno's US 7,179,948 B2 and models no
+# by-product, so it sits above the range, with its reason. The selectivity examples are laboratory
+# tests, not plant data. No energy KPI has an open reference.
+#
+# acrylic-acid-1 (#475): the propylene reference is the reactors' yield in two Mitsubishi patents'
+# examples. It is not independent of the dataset, which takes its yields from US 4 873 368 A's
+# Example 5, and it leaves out the losses of the separation (the dataset's whole-plant figure sits
+# inside it). The steam KPIs record no_open_reference (searched 2026-11-19, DESIGN.md source
+# register and D-012).
+#
+# ibuprofen-1 (#508; an aryl propionic acid, filed among the oxygenates): no open source gives a
+# plant's consumptions independent of the dataset's patents; both KPIs record no_open_reference.
+#
+# salicylic-acid-1 (#507; a hydroxy acid, filed among the oxygenates): benchmarks must be
+# independent of the dataset (docs/benchmarks.md). The dataset takes its charge, CO2 dose and
+# conversion from US 4 376 867 A, Example I, and its water from the same patent's background (8 to
+# 10 t per t of sodium salicylate), so neither binds it; the suspension route of Mohammad et al.
+# (Molecules 2024) gives a laboratory molar yield for another variant (92.68 %), not a plant's
+# consumption. The stoichiometric floor of the phenol, 0.681 kg/kg, is a limit, not a range.
+#
+# ethylene-oxide-1 (#670): the three KPIs are bound to the BREF LVOC 2017's chapter 7 ranges
+# (EU plant data from CEFIC). They are partly dependent: the dataset takes its per-pass conversion
+# and selectivity inside the same chapter's ranges, so they test the losses beside the reactor and
+# the stoichiometry, not an independent plant. No open energy figure exists (the BREF declines to
+# give one, section 7.3.4), so no energy KPI is recorded.
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -132,7 +171,7 @@ kpis:
       - id: ipcc-2006-aa-n2o-generation
         range: [270, 330]
         basis: unallocated
-        note: The default of 300 kg/t with its stated +/- 10 %, which covers feeds from pure ketone to pure alcohol. The datasets take the 300 kg/t from this source, so it is not an independent check.
+        note: The default of 300 kg/t with its stated +/- 10 %, which the GHG Protocol adipic acid tool (v2.0, 2007, p. 1) attributes to the ketone to alcohol ratio of the KA; a plant KA feed, not a pure ketone. The Tier 1 datasets took the 300 kg/t from this source; the Tier 2 dataset (2026-12-03) does not.
         conditions: {technology: "nitric acid oxidation of cyclohexanone and cyclohexanol; generation factor, before any abatement", region: global, year: 2006}
         source:
           citation: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 3 Industrial Processes and Product Use, Chapter 3 Chemical Industry Emissions"
@@ -179,8 +218,9 @@ kpis:
       No open source with an adipic acid steam figure independent of the datasets found (2026-11-05).
       The IEA information paper (Saygin et al. 2009) gives 18.5 GJ/t at best practice (Table 1, p. 14,
       estimated, footnote 2) and 25.7 GJ/t as the estimated current Western European average (Table 13,
-      p. 50), both after Chauvel and Lefebvre (1989), that is 5139 to 7139 kWh/t; the datasets take the
-      average, so binding it would be transcription only. Also read: LVOC BREF 2017 section 2.1.2.3.3, the
+      p. 50), both after Chauvel and Lefebvre (1989), that is 5139 to 7139 kWh/t, for cyclohexane to
+      adipic acid (both stages, our reading); the Tier 2 dataset (2026-12-03) has the nitric acid stage
+      only, from cyclohexanone, so the IEA figures are not its range (DESIGN.md D-009). Also read: LVOC BREF 2017 section 2.1.2.3.3, the
       EU ETS benchmark study of 2009 chapter 6 (CO2 of the steam only), EPA-450/3-91-026 and AP-42 6.2 (no
       energy figures).
   aa-specific-electricity:
@@ -189,8 +229,8 @@ kpis:
     no_open_reference: >-
       No open source with an adipic acid electricity figure independent of the datasets found
       (2026-11-05), in the same documents as aa-specific-steam. The IEA paper gives 0.5 GJ/t at best
-      practice and 1.4 GJ/t as the Western European average (139 to 389 kWh/t); the datasets take the
-      average.
+      practice and 1.4 GJ/t as the Western European average (139 to 389 kWh/t), both stages; not a
+      range for the Tier 2 dataset's nitric acid stage alone (2026-12-03).
   aa-specific-cyclohexane:
     title: Cyclohexane consumption per t of adipic acid
     unit: kg/t
@@ -203,108 +243,111 @@ kpis:
   aa-specific-nitric-acid:
     title: Nitric acid (100 % HNO3) consumption per t of adipic acid
     unit: kg/t
-    no_open_reference: >-
-      No open source with a nitric acid consumption per t of adipic acid found (2026-11-05), in the
-      same documents as aa-specific-cyclohexane. The datasets' make-up is the nitrogen of the N2O
-      and NOx only, a lower bound.
-  po-chlorohydrin-specific-chlorine:
-    title: Chlorine consumption per t of propylene oxide, chlorohydrin process
-    unit: t/t
     references:
-      - id: anl-1980-po-chlorohydrin-chlorine
-        range: [1.59, 1.59]
+      - id: us2844626-aa-nitric-acid
+        range: [500, 750]
         basis: unallocated
-        note: One value, 1.59 lb per lb of PO, recorded as a zero-width range and not widened. The report takes it from Brownstein (1976).
-        conditions: {technology: "chlorohydrin process with lime", region: US, year: 1976}
-        source: &anl
-          citation: "Gaines, L.L. and Shen, S.Y. (1980) Energy and Materials Flows in the Production of Olefins and Their Derivatives. Argonne National Laboratory, ANL/CNSV-9, for the US Department of Energy"
-          url: https://www.osti.gov/servlets/purl/7013430
-          locator: Section 4.3.2.2, Fig. 4.58, p. 154
-          kind: government
-          accessed: "2026-11-05"
-  po-chlorohydrin-specific-propylene:
-    title: Propylene consumption per t of propylene oxide, chlorohydrin process
-    unit: t/t
-    references:
-      - id: anl-1980-po-chlorohydrin-propylene
-        range: [0.94, 0.94]
-        basis: unallocated
-        note: One value, 0.94 lb per lb of PO, recorded as a zero-width range and not widened. The report takes it from Brownstein (1976).
-        conditions: {technology: "chlorohydrin process with lime", region: US, year: 1976}
-        source: *anl
-  po-chlorohydrin-calcium-chloride:
-    title: Calcium chloride in the effluent per t of propylene oxide
-    unit: t/t
-    references:
-      - id: us4560451-po-cacl2
-        range: [2.0, 2.0]
-        basis: unallocated
-        note: "'Typically 2 tons' per ton of PO, a rounded value, recorded as a zero-width range."
-        conditions: {technology: "conventional chlorohydrin process with lime slurry", region: US, year: 1983}
-        source: &patent
-          citation: "Nielsen, K.A. (Union Carbide Corp.) Electrolytic process for the production of alkene oxides. US patent 4,560,451, granted 1985-12-24"
-          url: https://patents.google.com/patent/US4560451A/en
-          locator: Description of the prior art
+        note: >-
+          The patent's stated consumption of its own process, 0.5 to 0.75 kg of 100 % HNO3 per kg
+          of adipic acid (its examples about 0.50 with cyclohexanol and 0.60 with a KA-type oil),
+          against 1.6 to 3.5 kg/kg it gives for the prior art. A 1950s process that feeds oxygen
+          to the oxidation to regenerate the nitrogen oxides, so a loose comparison for a modern
+          plant; the examples' feed figures are not fully consistent. Independent of the Tier 2
+          dataset, whose make-up follows from its own stoichiometry (stoichiometric floor for a
+          ketone feed 647 kg/t; N2 formation not modelled, so a lower bound).
+        conditions: {technology: "nitric acid oxidation of cyclohexanol or KA with oxygen regeneration of the NOx (Cu or V catalyst)", region: US, year: 1958}
+        source:
+          citation: "Kamlet, J. (The Goodyear Tire & Rubber Company) (1958) US 2,844,626 A: Process for the manufacture of adipic acid, filed 1955-05-27"
+          url: https://patents.google.com/patent/US2844626A/en
+          locator: Description and Summary (0.5 to 0.75 kg/kg; prior art 1.6 to 3.5 kg/kg), Examples I and II
           kind: other
-          accessed: "2026-11-05"
-      - id: bref-lvoc-po-chloride-salts
-        range: [2.0, 2.0]
-        basis: unallocated
-        note: "'Approximately 2 tonnes of chloride salts' per tonne of PO; the salt is not named, CaCl2 is our reading for the lime process."
-        conditions: {technology: chlorohydrin process, region: EU}
-        source: &bref
-          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
-          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
-          locator: Section 2.1.2.8, p. 29
-          kind: bref
-          accessed: "2026-11-05"
-  po-chlorohydrin-wastewater:
-    title: Waste water per t of propylene oxide, chlorohydrin process
+          accessed: "2026-12-03"
+  po-hppo-specific-hydrogen-peroxide:
+    title: Hydrogen peroxide (100 %) per t of propylene oxide, HPPO
     unit: t/t
     references:
-      - id: us4560451-po-wastewater
-        range: [43, 43]
+      - id: us7141683-hppo-h2o2
+        range: [0.636, 0.685]
         basis: unallocated
-        note: "'Typically' 43 tons per ton of PO, carrying the 2 t of calcium chloride; a single value."
-        conditions: {technology: "conventional chlorohydrin process with lime slurry", region: US, year: 1983}
-        source: *patent
-      - id: bref-lvoc-po-wastewater
-        range: [40, 40]
-        basis: unallocated
-        note: "'Approximately 40 tonnes', the dataset's own source, so not an independent check. Table 2.5 (p. 67) puts the 2011 installations in the class above 10 m3/t."
-        conditions: {technology: chlorohydrin process, region: EU}
-        source: *bref
-  po-chlorohydrin-dcp:
-    title: 1,2-Dichloropropane by-product per t of propylene oxide
+        note: "Our reading of the comparative example's tube reactor (TS-1, methanol, 25 bar): 96 % H2O2 conversion at 96 % selectivity at the start, 95 % at 90 % after 500 h; H2O2 per propylene oxide = 34.015 / 58.08 / (selectivity x conversion), the unconverted H2O2 counted as lost: 0.636 to 0.685 t/t. A laboratory reactor, not a plant's consumption."
+        conditions: {technology: "HPPO, fixed-bed tube reactor of TS-1 in methanol, 40 wt% H2O2", region: generic, year: 2002}
+        source:
+          citation: "Degussa AG and Uhde GmbH (2006) Process for the epoxidation of olefins. US Patent 7,141,683 B2 (priority 2002-05-02)"
+          url: https://patents.google.com/patent/US7141683B2/en
+          locator: Comparative example (tube reactor) and Example 1
+          kind: other
+          accessed: "2026-12-03"
+  po-hppo-specific-propylene:
+    title: Propylene per t of propylene oxide, HPPO
     unit: t/t
     no_open_reference: >-
-      No open source with a DCP figure independent of the dataset found (2026-11-05). US 4,560,451
-      (description of the prior art) gives 0.1 to 0.2 t per t for the conventional lime process, the
-      dataset's own source, whose midpoint it takes. ANL/CNSV-9 (1980, Fig. 4.58) states no by-product;
-      its chlorine and propylene figures imply about 0.58 t of by-products per t (README), which is a
-      reading, not a stated value. The LVOC BREF 2017 section 2.1.2.8 gives no DCP figure.
-  po-chlorohydrin-specific-steam:
-    title: Steam (as heat) per t of propylene oxide, chlorohydrin process
-    unit: kWh/t
-    no_open_reference: >-
-      No open source with a steam figure for the chlorohydrin process independent of the dataset found
-      (2026-11-05). The IEA information paper (Saygin et al. 2009) gives 18.0 GJ/t as the Western European
-      average for propylene oxide (Table 13, p. 51, route not named) and 14.2 GJ/t at best practice (Table
-      1, p. 15, estimated as 20 % below), that is 3944 to 5000 kWh/t; the dataset takes the average, so
-      binding it would be transcription only. ANL/CNSV-9 (1980, Fig. 4.58) shows no steam input (see
-      po-chlorohydrin-specific-electricity). The sensible heat of the brine, about 2322 kWh/t, is a lower
-      bound by first principles, not a reference. Also read: LVOC BREF 2017 section 2.1.2.8 and US 4,560,451
-      (no energy figures).
-  po-chlorohydrin-specific-electricity:
-    title: Electricity per t of propylene oxide, chlorohydrin process
+      No open source with a plant's or a pilot's propylene use per t of propylene oxide by HPPO found
+      (searched 2026-12-03: US 6,878,836 B2 and US 7,141,683 B2 report selectivities on H2O2, not on
+      propylene; web search for HPPO consumption figures, only licensed reports). The stoichiometric
+      floor is 0.7245 t/t (42.08 / 58.08), a limit, not a range.
+  po-hppo-specific-steam:
+    title: Steam (as heat) per t of propylene oxide, HPPO
     unit: kWh/t
     references:
-      - id: anl-1980-po-chlorohydrin-energy
-        range: [3990, 3990]
+      - id: iea-2009-po-steam
+        range: [3944, 5000]
         basis: unallocated
-        note: "One value, 18,700 Btu per lb of PO, the figure's only process-energy input, labelled electricity, in primary terms at the report's 33 % generating efficiency (section 4.1, p. 71). Converted to delivered electricity: 18,700 x 0.33 Btu/lb x 2.326 kJ/kg per Btu/lb / 3.6 MJ/kWh = about 3,990 kWh/t, rounded. The figure shows no separate steam input although the process is steam-heated and steam-stripped (p. 151), so it may cover all utilities. The report takes it from Brownstein (1976)."
-        conditions: {technology: "chlorohydrin process with lime", region: US, year: 1976}
-        source: *anl
+        note: "The steam for propylene oxide from the best-practice value (14.2 GJ/t, Table 1, estimated 20 % below the average) to the estimated current Western European average (18.0 GJ/t, Table 13), as kWh/t (/3.6 MJ/kWh). The route is not named, so the figures give the order only, not an HPPO range."
+        conditions: {technology: "propylene oxide, route not named", region: Western Europe, year: 2009}
+        source:
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 15, and Table 13, p. 51
+          kind: iea
+          accessed: "2026-11-05"
+  po-hppo-specific-electricity:
+    title: Electricity per t of propylene oxide, HPPO
+    unit: kWh/t
+    references:
+      - id: iea-2009-po-electricity
+        range: [222, 278]
+        basis: unallocated
+        note: "The electricity for propylene oxide from the best-practice value (0.8 GJ/t, Table 1, estimated 20 % below the average) to the estimated current Western European average (1.0 GJ/t, Table 13), as kWh/t (/3.6 MJ/kWh). The route is not named, so the figures give the order only, not an HPPO range."
+        conditions: {technology: "propylene oxide, route not named", region: Western Europe, year: 2009}
+        source:
+          citation: "Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency. IEA Information Paper, OECD/IEA, Paris"
+          url: https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf
+          locator: Table 1, p. 15, and Table 13, p. 51
+          kind: iea
+          accessed: "2026-11-05"
+  pg-specific-propylene-oxide:
+    title: Propylene oxide per t of propylene glycol (MPG), non-catalytic hydration, unallocated
+    unit: t/t
+    references:
+      - id: us2623909-pg-oxide
+        range: [0.831, 0.874]
+        basis: unallocated
+        note: "Our reading of Examples I to III (300, 400 and 500 parts water per 100 parts propylene oxide, 9.7 to 16.1 mol/mol, 125 to 150 degC, 60 min): of the hydrolysed oxide 88.5, 87.3 and 91.8 % to propylene glycol (Example III states this basis; I and II are read the same way), the rest to dipropylene glycol; oxide per propylene glycol = (58.08 / 76.09) / that share, the unconverted oxide counted as recycled. A laboratory batch with pH control, not a plant's consumption; TPG not reported."
+        conditions: {technology: "propylene oxide hydrolysed with 3 to 5 parts water by weight at autogenous pressure, pH held with methyl formate or CO2", region: generic, year: 1950}
+        source:
+          citation: "Celanese Corporation of America (1952) Hydrolysis of 1,2-propylene oxide to 1,2-propylene glycol. US Patent 2,623,909 A (filed 1950-07-12)"
+          url: https://patents.google.com/patent/US2623909A/en
+          locator: Examples I to III
+          kind: other
+          accessed: "2026-12-03"
+  pg-specific-steam:
+    title: Steam (as heat) per t of propylene glycol (MPG), non-catalytic hydration, unallocated
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant or pilot figure for the steam of a propylene glycol plant found (searched
+      2026-12-03: EP 2 108 639 A1, US 2,623,909 A, the LVOC BREF 2017 sections 2.1.2.1.7 and 7.3.4,
+      which declines to give glycol energy ranges, the US DOE chemical bandwidth study 2006, web
+      search; Ullmann and Kirk-Othmer are licensed). The only open whole-plant number is the
+      Argonne report ANL/ESD-14/9 Rev. (2015), Tables 45 and 46: 11 and 10 MMBtu of natural gas
+      per ton of propylene glycol from an Aspen simulation, the ton not defined and the fuel not
+      steam; it is not used as a range (processes/propylene-glycol-1 DESIGN.md D-012).
+  pg-specific-electricity:
+    title: Electricity per t of propylene glycol (MPG), non-catalytic hydration, unallocated
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant figure found (searched as for pg-specific-steam, 2026-12-03). The Argonne report
+      ANL/ESD-14/9 Rev. (2015), Table 45, gives 0.01 MMBtu per ton from an Aspen simulation, a
+      single simulated value with the ton not defined, not used as a range.
   boc2o-specific-potassium-tert-butoxide:
     title: Potassium tert-butoxide consumption per kg of di-tert-butyl dicarbonate
     unit: kg/kg
@@ -349,8 +392,10 @@ kpis:
       No open source independent of the dataset's with a benzyl alcohol heat or steam figure was found
       (2026-11-05). Read: US 5,750,801 and CS 216044 B1 (no energy figures), IPCC 2006 Vol. 3 ch. 2
       (process CO2 only), the EU LVOC BREF 2017 (doi:10.2760/77304; no benzyl alcohol section). Not
-      read: Ullmann's chapter on benzyl alcohol (licensed). The dataset's value is EP 0 064 486 A1,
-      Table 3, a pilot figure.
+      read: Ullmann's chapter on benzyl alcohol (licensed). The dataset's value is the concept
+      flowsheet's (reactor column from core's conversion duty, columns at ASSUMED reflux ratios);
+      EP 0 064 486 A1, Table 3, the pilot figure the Tier 0 dataset used, is its cross-check in
+      DESIGN.md, not an independent reference.
   tba-isobutene-selectivity:
     title: Selectivity of the isobutene converted to tert-butanol (molar)
     unit: "%"
@@ -373,22 +418,25 @@ kpis:
     title: Electricity per t of tert-butanol
     unit: kWh/t
     no_open_reference: >-
-      No usable open source with a tert-butanol electricity figure found (2026-11-05). Read: LVOC BREF 2017
+      No usable open source with a tert-butanol electricity figure found (2026-11-05; none in US 7,179,948 B2
+      re-read 2026-12-02). Read: LVOC BREF 2017
       section 2.1.2.1.8 (routes only, "endothermic process", no figure); patents US 7,179,948 B2,
       US 7,002,050 B2, US 7,115,787 B2, US 7,709,690 B2, US 4,180,688 A and US 4,307,257 A (no utility
       figures). Web searches for open simulation studies with reboiler duties found only abstracts
       and theses that could not be read. One abstract was read and not used: a student preliminary design
       (Universitas Muhammadiyah Surakarta, eprints.ums.ac.id/47175, 80 kt/a, bubble reactor) states 321.62 kW
       of electricity, about 32 kWh/t at 330 d/a; its isobutylene use is below stoichiometry and the route
-      differs, so it is not a reference. The dataset's value is core's Tier 0 default, ASSUMED.
+      differs, so it is not a reference. The Tier 2 dataset's value is its pumps' power from its own
+      balance (tert-butanol-1 DESIGN.md D-008); the Tier 0 dataset used core's default.
   tba-specific-heat:
     title: Heat per t of tert-butanol
     unit: kWh/t
     no_open_reference: >-
       No usable open source with a tert-butanol heat or steam figure found (2026-11-05); the same sources as
       for electricity were read. The student design named under electricity states 9388 kg/h of steam,
-      about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The dataset's value
-      is core's Tier 0 default heat from fossil fuel, ASSUMED.
+      about 0.93 t per t TBA at 330 d/a; it is not used, for the reasons given there. The Tier 2 dataset's
+      value is the LP steam to its two columns' reboilers from its own balance (tert-butanol-1 DESIGN.md
+      D-008), counted as heat delivered; the Tier 0 dataset used core's default heat from fossil fuel.
   kotbu-specific-potassium:
     title: Potassium metal consumption per kg of potassium tert-butoxide
     unit: kg/kg
@@ -396,89 +444,363 @@ kpis:
   kotbu-specific-tert-butanol:
     title: tert-Butanol consumption per kg of potassium tert-butoxide
     unit: kg/kg
-    no_open_reference: "No open source with a plant's tert-butanol use per kg of potassium tert-butoxide found (searched 2026-11-06, the sources named under kotbu-specific-potassium; US 4 577 045 A says the alcohol is recycled almost completely, without a figure). The stoichiometric floor is 0.6606 kg/kg; the losses to the vent, the purge and the sieve's regeneration are this design's ASSUMED values (potassium-tert-butoxide-1, DESIGN.md D-006, D-007)."
+    no_open_reference: "No open source with a plant's tert-butanol use per kg of potassium tert-butoxide found (searched 2026-11-06, the sources named under kotbu-specific-potassium; US 4 577 045 A says the alcohol is recycled almost completely, without a figure). The stoichiometric floor is 0.6606 kg/kg; the losses to the vent, the dryer's bleed and the purge are this design's ASSUMED values (potassium-tert-butoxide-1, DESIGN.md D-006, D-007); since D-018 the dataset counts kg of dry tert-butanol as delivered (0.04 wt% water)."
+  ma-specific-butane:
+    title: n-Butane consumption per kg of maleic anhydride (fixed bed, VPO)
+    unit: kg/kg
+    references:
+      - id: us5688970-butane
+        range: [0.970, 1.061]
+        basis: unallocated
+        note: >-
+          The butane fed per kg of MA in US 5 688 970 A's two examples of the same fixed-bed plant
+          with dibutyl phthalate recovery: 3289 kg/h for 3100 kg/h once through (Example 2, 86.5 %
+          conversion, 65 % selectivity) and 3008 kg/h with the off-gas recycled (Example 1); our
+          division. The 3100 kg/h is the MA recovered from the solvent (line 30), after the
+          absorber and the stripping (about 99.4 % of the about 3120 kg/h its conversion and
+          selectivity give in the reactor gas, our arithmetic) and before any refining; the
+          summary tables call it the MA produced.
+        conditions: {technology: "n-butane oxidation in air over VPO, fixed bed, molten-salt cooled, dibutyl phthalate absorption; once through and with off-gas recycle", capacity: "3100 kg/h of MA", year: 1997}
+        source:
+          citation: "Ruggieri, R.; Cassarino, S. (Italiana Serie Acetica Sintetica) (1997) Process to recycle exhaust gases from n-butane conversion into maleic anhydride. US patent 5,688,970 A"
+          url: https://patents.google.com/patent/US5688970A/en
+          locator: Examples 1 and 2
+          kind: other
+          accessed: "2026-11-19"
+  ma-specific-electricity:
+    title: Electricity per kg of maleic anhydride (fixed bed, VPO)
+    unit: kWh/kg
+    references:
+      - id: us5688970-compression
+        range: [0.730, 1.059]
+        basis: unallocated
+        note: >-
+          The compression power per kg of MA of US 5 688 970 A's examples: 3283 kW once through
+          (Example 2, air to 3.55 bar in two stages) and 2264 kW with the off-gas recycled
+          (Example 1), each for 3100 kg/h; our division. Compression only: the pumps, vacuum pumps
+          and fans are not in the figures.
+        conditions: {technology: "n-butane oxidation in air over VPO, fixed bed, dibutyl phthalate absorption; once through and with off-gas recycle", capacity: "3100 kg/h of MA", year: 1997}
+        source:
+          citation: "Ruggieri, R.; Cassarino, S. (Italiana Serie Acetica Sintetica) (1997) Process to recycle exhaust gases from n-butane conversion into maleic anhydride. US patent 5,688,970 A"
+          url: https://patents.google.com/patent/US5688970A/en
+          locator: Examples 1 and 2
+          kind: other
+          accessed: "2026-11-19"
+  salicylic-acid-specific-phenol:
+    title: Fresh phenol consumption per kg of salicylic acid
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's phenol use per kg of salicylic acid found (searched 2026-11-19: US 4 376 867 A read, the dataset's own source; Mohammad, Onwudili and Yuan, Molecules 29 (2024) 2527, laboratory yields only; Wikipedia, Salicylic acid). The stoichiometric floor is 0.681 kg/kg."
+  salicylic-acid-specific-wastewater:
+    title: Wastewater (mother liquor after phenol recovery, wash filtrate, condensates) per kg of salicylic acid
+    unit: kg/kg
+    no_open_reference: "No open source with the liquor volume of salicylic acid manufacture independent of the dataset found (searched 2026-11-19 as for salicylic-acid-specific-phenol); US 4 376 867 A's 8 to 10 t of water per t of sodium salicylate is the dataset's own source."
+  eh-specific-propylene:
+    title: Propylene consumption per kg of 2-ethylhexanol (oxo route, aqueous Rh hydroformylation)
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's propylene use per kg of 2-ethylhexanol found (searched 2026-11-19: US 4 684 750 A, the dataset's own source, gives the crude's composition and the yield on n-butanal, not on propylene; US 4 523 036 A and US 4 148 830 A read, no consumption per product). The stoichiometric floor at the crude's 95 % n-selectivity is 0.680 kg/kg (2 x 42.081 / 130.231 / 0.95)."
+  eh-specific-hydrogen:
+    title: Hydrogen consumption (hydrogenation) per kg of 2-ethylhexanol
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 2-ethylhexanol found (searched 2026-11-19 as for eh-specific-propylene; US 4 684 750 A gives the hydrogenation's conditions and LHSV, not its hydrogen per product). The stoichiometric floor is 0.0310 kg/kg (2 x 2.016 / 130.231)."
+  bdo-specific-acetylene:
+    title: Acetylene consumption per kg of 1,4-butanediol (Reppe route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acetylene use per kg of 1,4-butanediol found (searched 2026-12-02: US 4 117 248 A gives the ethynylation's conditions and effluent compositions, not a consumption; US 6 262 317 B1 and US 3 950 441 A the hydrogenation only; Wikipedia, 1,4-Butanediol and Acetylene, the routes without figures). The stoichiometric floor is 0.2889 kg/kg (26.038 / 90.122)."
+  bdo-specific-hydrogen:
+    title: Hydrogen consumption per kg of 1,4-butanediol (butynediol hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 1,4-butanediol found (searched 2026-12-02 as for bdo-specific-acetylene; US 6 262 317 B1 gives the hydrogen-to-butynediol ratio at the reactor inlet, at least 3:1, and the product composition, not the hydrogen per product). The stoichiometric floor is 0.0447 kg/kg (2 x 2.016 / 90.122)."
 
+  vam-specific-ethylene:
+    title: Ethylene consumption per kg of vinyl acetate (gas-phase acetoxylation)
+    unit: kg/kg
+    references:
+      - id: us8765995-ethylene-selectivity
+        range: [0.3489, 0.3585]
+        basis: unallocated
+        note: "The ethylene selectivity to vinyl acetate of Wacker's pilot tubes, 90.9 to 93.4 % over 300 to 1500 h (Tables 1 to 4, the comparative 33 mm and the 27 mm tubes), as ethylene per kg of vinyl acetate (28.054 / 86.090 = 0.3259 kg/kg at 100 %, divided by 0.934 and 0.909). A reactor's selectivity, not a plant's consumption: it leaves out the ethylene lost in the purge and the CO2 vent. Not independent of vinyl-acetate-1, which takes its selectivity (91.0 %) from the same Table 2."
+        conditions: {technology: "multitubular fixed bed, Pd/Au catalyst, 65 mol% ethylene, 150-155 C, pilot reactor with 4 and 7 tubes of 6.3 m", region: DE, year: 2014}
+        source:
+          citation: "Dafinger, W.; Holl, P.; Rudolf, G.; Schoenleben, M. (Wacker Chemie AG) (2014) Process and apparatus for preparing vinyl acetate monomer. US Patent 8,765,995 B2"
+          url: https://patents.google.com/patent/US8765995B2/en
+          locator: "Examples, Tables 1 to 4 (ethylene selectivity)"
+          kind: other
+          accessed: "2026-11-19"
+  vam-specific-acetic-acid:
+    title: Acetic acid consumption per kg of vinyl acetate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acetic acid use per kg of vinyl acetate found (searched 2026-11-19: Google Patents US 8 765 995 B2, US 8 410 307 B2, US 6 420 595 B1 and US 5 550 281 A read, which give conversions, selectivities on ethylene and oxygen and compositions but no acetic acid consumption; Wikipedia, Vinyl acetate, the routes without figures). Only the stoichiometric floor, 0.6976 kg/kg (60.052 / 86.090), is known."
+
+  eo-specific-ethylene:
+    title: Ethylene consumption per kg of ethylene oxide (oxygen-based direct oxidation)
+    unit: kg/kg
+    references:
+      - id: bref-lvoc-eo-ethylene
+        range: [0.70, 0.85]
+        basis: unallocated
+        note: "The source's raw material consumption of the oxygen-based process, 700-850 kg of ethylene per t of EO ex reactor (selectivity 75-90 %), from CEFIC data revised in 2014. Per t of EO ex reactor, not of purified EO. Partly dependent: ethylene-oxide-1 sets its conversion and selectivity inside the same chapter's ranges, so the check tests its losses beside the reactor (purge, CO2 vent, hydrolysis), not new data."
+        conditions: {technology: "direct oxidation of ethylene with oxygen over silver (EO/EG plants)", region: EU, year: 2014}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 7.3.3.1, Table 7.6, p. 375"
+          kind: bref
+          accessed: "2026-12-03"
+  eo-specific-oxygen:
+    title: Oxygen consumption per kg of ethylene oxide (oxygen-based direct oxidation)
+    unit: kg/kg
+    references:
+      - id: bref-lvoc-eo-oxygen
+        range: [0.60, 1.10]
+        basis: unallocated
+        note: "The source's oxygen consumption of the oxygen-based process, 600-1100 kg per t of EO ex reactor (CEFIC data revised in 2014). Partly dependent for the reason given for eo-specific-ethylene."
+        conditions: {technology: "direct oxidation of ethylene with oxygen over silver (EO/EG plants)", region: EU, year: 2014}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 7.3.3.1, Table 7.6, p. 375"
+          kind: bref
+          accessed: "2026-12-03"
+  eo-co2-generation:
+    title: CO2 from the combustion of ethylene per kg of ethylene oxide
+    unit: kg/kg
+    references:
+      - id: bref-lvoc-eo-co2
+        range: [0.22, 0.86]
+        basis: unallocated
+        note: "The source's maximal CO2 for a selectivity of 90 % (0.22 t/t) to 70 % (0.86 t/t) per t of EO produced in the reaction; the CO2 is vented, recovered or sold. Partly dependent: it follows from the selectivity by stoichiometry, and ethylene-oxide-1 takes its selectivity inside the same chapter's range."
+        conditions: {technology: "direct oxidation of ethylene over silver", region: EU}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 7.3.6.1, p. 377"
+          kind: bref
+          accessed: "2026-12-03"
+
+  pa-specific-o-xylene:
+    title: o-Xylene consumption per kg of phthalic anhydride (fixed-bed gas-phase oxidation)
+    unit: kg/kg
+    references:
+      - id: ap42-pa-feed-utilisation
+        range: [1.0, 1.0]
+        basis: unallocated
+        note: >-
+          AP-42 states a feed utilisation of about 1.0 lb of PA per lb of o-xylene for the plants of
+          its time (1970s, US), one rounded figure, kept as a point (the source gives no spread).
+          The dataset's 0.9495 kg/kg (1.053 kg PA per kg) is a newer catalyst's yield. Independent of phthalic-anhydride-1, whose selectivities come
+          from patents and a flowsheet paper; the dataset's CO share and condenser recovery are
+          calibrated to AP-42's emission factors, not to this utilisation.
+        conditions: {technology: "o-xylene or naphthalene oxidation over vanadium pentoxide, fixed bed (o-xylene) or fluid bed (naphthalene), switch condensers, vacuum distillation", region: US, year: 1983}
+        source:
+          citation: "US EPA (1983, reformatted 1995) AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I, section 6.5 Phthalic anhydride"
+          url: https://www.epa.gov/sites/default/files/2020-10/documents/c06s05.pdf
+          locator: "6.5.1 General, first paragraph"
+          kind: government
+          accessed: "2026-11-19"
+  pa-specific-electricity:
+    title: Electricity per kg of phthalic anhydride
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity use per kg of phthalic anhydride found (searched 2026-11-19: US EPA AP-42 section 6.5, Google Patents US 8 859 459 B2, US 7 592 293 B2, EP 0 574 855 A2, US 5 730 844 A, US 4 036 783 A and the ESCAPE-15 paper of Jara et al. 2005 read; none states a utility consumption). The dataset's value is its air blower (hand calculation) and ASSUMED pump and vacuum allowances (phthalic-anhydride-1, DESIGN.md D-010)."
+  mma-acetone-yield:
+    title: Methyl methacrylate per acetone fed (ACH-sulfo route), as a share of the stoichiometric maximum
+    unit: "%"
+    description: >-
+      Moles of MMA per mole of acetone, computed from the masses (100.1158 and 58.0791 g/mol). With
+      HCN equimolar it is the yield on ACH times the ACH unit's yield.
+    no_open_reference: >-
+      No open source independent of the dataset's was read (2026-11-19). The only open figures
+      found are the dataset's own source, US 2023/0416184 A1 (Table 4: 90.1 to 91.6 % MMA on ACH
+      in Examples A1 to A3, Table 7: 91.1 % in B1), which a check would pass by construction.
+      Read: US 9,890,105 B2 (routes, no ACH-route yield); the abstract of Darabi Mahboub et al.,
+      Chem. Soc. Rev. 47 (2018) 7703 (no figure); the full text and Ullmann's chapter were not
+      read.
+  mma-specific-natural-gas:
+    title: Natural gas (as methane) per kg of methyl methacrylate, spent acid regenerated on site
+    unit: kg/kg
+    no_open_reference: >-
+      No open source with the fuel of a spent-acid regeneration plant per kg of MMA or per kg of
+      spent acid was found (2026-11-19). Read: US 2023/0416184 A1 (thermal regeneration above
+      900 C, no fuel figure). The dataset's value comes from an adiabatic energy balance on
+      package formation enthalpies (methyl-methacrylate-1 DESIGN.md D-008), an approximation: the
+      heat loss it leaves out and the uncredited sensible heat of the 393 K spent acid act in
+      opposite directions.
+
+  acrylic-acid-specific-propylene:
+    title: Propylene consumption per kg of acrylic acid (two-stage propylene oxidation)
+    unit: kg/kg
+    references:
+      - id: mitsubishi-patents-aa-yield
+        range: [0.665, 0.699]
+        basis: unallocated
+        note: "Propylene fed per kg of acrylic acid formed in the reactors, from the acrylic acid yields on propylene of the two patents' examples: 87.8 % (US 4 873 368 A, Example 5) and 83.5 to 85.5 % (US 4 365 087 A, Example 8, day 1 and day 60, with off-gas recycle); 42.080 / 72.063 kg/kmol divided by the yield. Laboratory multitubular reactors with four tubes; the yields of the reaction only, no losses in absorption or distillation. Not independent of acrylic-acid-1, which takes its yields from US 4 873 368 A, Example 5."
+        conditions: {technology: "two-stage vapour-phase oxidation of propylene with air and steam over Mo-Bi and Mo-V (or Sb-Ni-Mo-V) oxides, 1.0 kg/cm2 gauge, 265 to 310 C; laboratory tubes", region: JP, year: 1989}
+        source:
+          citation: "Kadowaki, K.; Sarumaru, K.; Shibano, T. (Mitsubishi Petrochemical) (1989) Process for producing acrylic acid. US Patent 4,873,368 A; and (1982) Production of acrylic acid. US Patent 4,365,087 A"
+          url: https://patents.google.com/patent/US4873368A/en
+          locator: "US 4 873 368 A, Table 2 (Example 5); US 4 365 087 A, Example 8, Table 8"
+          kind: other
+          accessed: "2026-11-19"
+  acrylic-acid-specific-lp-steam:
+    title: Steam heat to the purification columns per kg of acrylic acid
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of acrylic acid found (searched 2026-11-19: Google Patents US 4 873 368 A, US 4 365 087 A and US 5 910 607 A read, which give laboratory column rates but no plant steam; the Arkema data sheet; Wikipedia; the EU LVOC BREF 2017 has no acrylic acid chapter; no IEA or open LCA report with an acrylic acid steam figure found). The dataset's value is scripts/aa_balance.py's reboiler duties (DESIGN.md D-008 to D-010)."
+  acrylic-acid-specific-hp-steam-export:
+    title: HP steam heat exported per kg of acrylic acid
+    unit: kWh/kg
+    no_open_reference: "No open source with the steam an acrylic acid plant exports per kg found (searched 2026-11-19, as for acrylic-acid-specific-lp-steam; the patents read cool the reactors with a molten nitrate salt and give no steam figure). The dataset's value is the two reactors' heat of reaction from the ideal-gas formation data (DESIGN.md D-005, D-006)."
+
+  asa-specific-salicylic-acid:
+    title: Salicylic acid consumption per kg of acetylsalicylic acid (acetylation with acetic anhydride)
+    unit: kg/kg
+    references:
+      - id: us2731492-example1-sa
+        range: [0.7678, 1.0229]
+        basis: unallocated
+        note: "Example I of the patent: 1382 kg salicylic acid per batch with acetic anhydride in acetic acid and sulfuric acid at 90-92 C, the mother liquor recycled; the first batch gives 1351 to 1621 kg of aspirin (1382 / 1621 = 0.853 and 1382 / 1351 = 1.023 kg/kg), the recycled batches 1790 to 1800 kg (0.768 to 0.772 kg/kg); the range spans both. The dataset takes its batch size, catalyst and solubility from this example but its yield from its own balance, so the reference is not independent."
+        conditions: {technology: "salicylic acid with acetic anhydride in glacial acetic acid with sulfuric acid, 90-92 C, cooled to 15-25 C, mother liquor recycled after ketene treatment; a 6000 L enamelled reactor", region: US, year: 1956}
+        source:
+          citation: "Kamlet, J. (1956) Process for the manufacture of acetylsalicylic acid. US Patent 2,731,492 A"
+          url: https://patents.google.com/patent/US2731492A/en
+          locator: "Example I"
+          kind: other
+          accessed: "2026-11-19"
+      - id: us2987539-yield-sa
+        range: [0.8244, 0.8712]
+        basis: unallocated
+        note: "The patent's overall yields of tablet-grade aspirin on the salicylic acid, 88 % without and 93 % with the salicylic acid recovered from the still residue (138.122 / 180.159 = 0.7667 kg/kg at 100 %, divided by 0.93 and 0.88); uncatalysed, at 85 C, with 30 to 70 % of the mother liquor recycled. Only the tablet-grade crystals are counted, so the range lies above a balance that counts all the aspirin."
+        conditions: {technology: "salicylic acid with excess acetic anhydride in acetic acid at 85 C, crystallised at 15 C, acetic acid and water washes, 30 to 70 % of the mother liquor recycled, the rest reacted with more salicylic acid in a second reactor for a second crop, and only the second mother liquor distilled; laboratory example of a plant process", region: US, year: 1961}
+        source:
+          citation: "Stoesser, W. C.; Surine, W. R. (The Dow Chemical Company) (1961) Process for the production of aspirin. US Patent 2,987,539 A"
+          url: https://patents.google.com/patent/US2987539A/en
+          locator: "Example, Steps 1 to 5"
+          kind: other
+          accessed: "2026-11-19"
+  asa-specific-acetic-anhydride:
+    title: Acetic anhydride consumption per kg of acetylsalicylic acid
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acetic anhydride use per kg of aspirin found (searched 2026-11-19: US 2 731 492 A read, which regenerates the anhydride from the liquor's acetic acid with ketene, so its anhydride use is not a consumption; US 2 987 539 A read, laboratory charges with the excess recycled in the liquor; US 6 278 014 B1 read, a solvent-free route). The stoichiometric floor is 0.5667 kg/kg (102.089 / 180.159), a limit, not a range of real plants."
+  mtbe-specific-isobutene:
+    title: Isobutene consumed per kg of MTBE (catalytic distillation of a C4 raffinate)
+    unit: kg/kg
+    references:
+      - id: bao-2002-isobutene-conversion
+        range: [0.6389, 0.6462]
+        basis: unallocated
+        note: "Our conversion of the isobutene conversions an open study reports for MTBE catalytic distillation columns into isobutene per kg of MTBE (56.106 / 88.148 = 0.6365 kg/kg at full conversion, divided by the conversion): 99.62 % in Bao et al.'s industrial column (0.6389), 98.5 % in Nijhuis et al.'s simulation (0.6462), both as Murat et al. (2003) report them (Tables 2 and 4). The isobutene not converted leaves with the raffinate-2."
+        conditions: {technology: "catalytic distillation of a C4 raffinate with methanol over acidic ion-exchange resin, with or without a pre-reactor", region: generic, year: 2003}
+        source: &murat-2003
+          citation: "Murat, M.N.; Mohamed, A.R.; Bhatia, S. (2003) Modeling of a reactive distillation column: methyl tertiary butyl ether (MTBE) simulation studies. IIUM Engineering Journal 4(2), 13-30"
+          url: https://journals.iium.edu.my/ejournal/index.php/iiumej/article/download/371/319/1573
+          locator: "Table 2 (Nijhuis et al.'s column), Tables 3 and 4 (Bao et al.'s industrial column)"
+          kind: peer-reviewed
+          accessed: "2026-11-19"
+  mtbe-specific-methanol:
+    title: Methanol consumed per kg of MTBE
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's methanol use per kg of MTBE found (searched 2026-11-19: Murat et al. 2003 and Svandova et al. 2007 read, which model the column with its methanol feed but not the recovery; US 4 918 243 A and US 5 336 841 A read, which recover the excess methanol and give no consumption). The stoichiometric floor is 0.3635 kg/kg (32.042 / 88.148), a limit, not a range of real plants."
+  bpa-specific-phenol:
+    title: Fresh phenol consumption per kg of bisphenol A (resin route, adduct crystallization)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's phenol use per kg of bisphenol A found (searched 2026-11-19: US 4 391 997 A, US 5 723 688 A, US 6 960 697 B2, US 4 950 806 A and US 4 950 804 A read on Google Patents, and the EU risk assessment of bisphenol A, EUR 24588 EN; none states a consumption). The stoichiometric floor is 0.8245 kg/kg (2 x 94.111 / 228.286); the dataset's excess is the cracking-still residue and the wastewater of bisphenol-a-1 (DESIGN.md D-008, D-014)."
+  bpa-specific-acetone:
+    title: Fresh acetone consumption per kg of bisphenol A (resin route, adduct crystallization)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acetone use per kg of bisphenol A found (searched 2026-11-19, the sources named under bpa-specific-phenol). The stoichiometric floor is 0.2544 kg/kg (58.079 / 228.286); bisphenol-a-1's excess is the acetone bound in the bisphenol A, the isomer and the by-products left in the cracking-still residue (the bisphenol A itself the largest share), the acetone in the wastewater and the impurities in the product (DESIGN.md D-005, D-008)."
+
+  ibuprofen-specific-isobutylbenzene:
+    title: Isobutylbenzene consumption per kg of ibuprofen (BHC route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's isobutylbenzene use per kg of ibuprofen independent of the dataset found (searched 2026-11-19: US 4 981 995 A and US 5 151 551 A, the dataset's own sources, give laboratory conversions and selectivities per step; the US EPA 1997 Green Chemistry award page gives atom utilisation, about 80 %, not a consumption). The stoichiometric floor is 0.651 kg/kg (134.222 / 206.285), a limit, not a range."
+  ibuprofen-specific-acetic-anhydride:
+    title: Acetic anhydride consumption per kg of ibuprofen (BHC route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acetic anhydride use per kg of ibuprofen found (searched 2026-11-19 as for ibuprofen-specific-isobutylbenzene); US 4 981 995 A Example 1 charges 2 mol per mol of isobutylbenzene in a laboratory batch, the dataset's own source. The stoichiometric floor is 0.495 kg/kg (102.089 / 206.285)."
+
+  chn-specific-phenol:
+    title: Phenol consumption per kg of cyclohexanone (gas-phase phenol hydrogenation)
+    unit: kg/kg
+    references:
+      - id: us10301243-phenol-to-cyclohexanone
+        range: [0.9589, 0.9686]
+        basis: unallocated
+        note: "Cap III's Examples 1 and 2 convert more than 99 % of the fresh phenol to cyclohexanone (claim 12: more than 98 mol% of the phenol charged converted into cyclohexanone). As phenol per kg of cyclohexanone: the stoichiometric 0.9589 kg/kg (94.113 / 98.145) at 100 %, 0.9686 kg/kg at 99 %. A plant-level yield statement, a bound (more than 99 %), not a measured value. Partly dependent on cyclohexanone-1, which takes its per-pass conversion and selectivity from the same examples; the overall yield there follows from its own ASSUMED separator losses."
+        conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 with Na in a shell-and-tube reactor, distillation, cyclohexanol dehydrogenation, about 12.5 t/h", region: NL, year: 2014}
+        source:
+          citation: "Tinge, J.T. et al. (Cap III BV) (2019) Process for the production of cyclohexanone from phenol. US Patent 10,301,243 B2"
+          url: https://patents.google.com/patent/US10301243B2/en
+          locator: "Examples 1 and 2 (fresh phenol converted to cyclohexanone); claim 12"
+          kind: other
+          accessed: "2026-12-02"
+  chn-specific-energy:
+    title: Steam and electricity bought per kg of cyclohexanone (gas-phase phenol hydrogenation with heat recovery from the reactor)
+    unit: kWh/kg
+    references:
+      - id: us10301243-net-energy
+        range: [0.194, 0.444]
+        basis: unallocated
+        note: "The net energy per kg of cyclohexanone of Cap III's Example 1 (catalyst about 1 week old: about 0.7 MJ/kg, about 0.3 kg steam/kg) and Example 2 (the same energy consumers and producers, catalyst about 9 months old: about 1.6 MJ/kg, about 0.7 kg steam/kg), as kWh/kg (/3.6); the plants recover the reactor's heat as steam (more than 80 %). The patent cites a prior-art design (Dimian and Bildea, not read) at about 3.4 MJ/kg (0.944 kWh/kg) and claims less than 3 MJ/kg. The patent's net energy is heat only: every energy consumer and producer in its examples is a steam consumer or producer, the reactor's steam netted; the KPI adds the dataset's electricity (0.022 kWh/kg), small against the range. Independent of cyclohexanone-1, whose duties come from its own balance with ASSUMED reflux ratios."
+        conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 with Na, reaction heat to steam, five-column distillation, cyclohexanol dehydrogenation, about 12.5 t/h", region: NL, year: 2014}
+        source:
+          citation: "Tinge, J.T. et al. (Cap III BV) (2019) Process for the production of cyclohexanone from phenol. US Patent 10,301,243 B2"
+          url: https://patents.google.com/patent/US10301243B2/en
+          locator: "Examples 1 and 2 (net energy and net steam per kg of cyclohexanone); background (prior art); claim 8"
+          kind: other
+          accessed: "2026-12-02"
 datasets:
   - process: terephthalic-acid-1
-    dataset: pta-px-air-oxidation
-    conditions: {technology: "air oxidation in acetic acid with hydropurification", basis: conceptual inventory}
+    dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
+    conditions: {technology: "air oxidation of p-xylene in acetic acid (Co/Mn/Br, 473 K, 2000 kPa(a)) with mother-liquor recycle, azeotropic dehydration, catalytic off-gas oxidation with an expander, and hydropurification over Pd/C at 558 K", basis: "concept balance after AP-42 6.11, US 5 723 656 A, US 5 961 942 A and US 3 584 039 A; conversions ASSUMED to reproduce CN105001073A's p-xylene and acetic acid; separator splits and efficiencies ASSUMED (terephthalic-acid-1 DESIGN.md D-004 to D-008)"}
     kpis:
       pta-px-yield:
-        expression: product:terephthalic-acid / feed:p-xylene * 106.168 / 166.132
+        expression: product:PTA * 0.99992 / feed:PX * 106.168 / 166.132
         reference: midden-pta-yield
-        out_of_range_reason: "The dataset's p-xylene is a whole plant's unit consumption (655 to 657 kg/t, patent CN105001073A), which includes the losses to the oxidation residue, pond solids and mother liquor and the p-xylene burnt to CO2. The reference is the yield of the reaction steps only."
+        out_of_range_reason: "97.5 %: the flowsheet's p-xylene (655 kg/t) is a whole plant's unit consumption, tuned to patent CN105001073A's conventional plants; it includes the p-xylene burnt to CO2 in the reactor (1.7 %), the intermediates purged to the residue and the p-toluic and terephthalic acid lost in the purification mother liquor (0.3 % of the acid). The reference is the yield of the reaction steps only. 0.99992 is the product's terephthalic acid mass fraction."
       pta-specific-acetic-acid:
-        expression: feed:acetic-acid / product:terephthalic-acid
-        per: product:terephthalic-acid
+        expression: feed:HAC / product:PTA
+        per: product:PTA
         reference: lbnl-pta-acetic-acid
-        out_of_range_reason: "The dataset takes 38 to 40 kg/t from patent CN105001073A, stated for a conventional 1.2 Mt/a plant of about 2015. That is at or just below the low end of the older literature range."
+        out_of_range_reason: "0.0390 t/t: the flowsheet's acetic acid burn is tuned to the midpoint of patent CN105001073A's 38 to 40 kg/t for conventional 1.2 Mt/a plants of about 2015, just below the low end of LBNL's older literature range (its 0.04 t/t lower bound)."
       pta-specific-energy:
-        expression: (feed:electricity + feed:steam) / product:terephthalic-acid
-        per: product:terephthalic-acid
+        expression: (feed:POWER + feed:HOT) / product:PTA
+        per: product:PTA
         reference: lbnl-pta-energy
-        out_of_range_reason: "The dataset's 2.95 GJ/t is final energy: one EU plant's electricity (MIDDEN report Table 3) and the IEA's best-practice steam for PTA (2.6 GJ/t; the IEA figures are recorded beside the range as iea-2009-pta-energy). LBNL does not state its basis. The IEA's Western European average in primary energy with its 1.6 GJ/t of fuel, 7.6 GJ/t, lies inside the range, so most of the gap is the primary basis and the fuel, which the dataset does not count (a plant that fires its hydropurification heaters would need it). The steam remains the main energy uncertainty of the dataset (README)."
+        out_of_range_reason: "1.47 GJ/t: the electricity and the hot-oil heat the plant buys, final energy; it needs no steam, because the reactor's overhead condensers raise about 8.0 GJ/t of LP steam, of which the plant uses 2.6 GJ/t (dehydration column, dryers, residue still, off-gas preheat) and exports 5.4 GJ/t, not netted here; the expander recovers 0.82 GJ/t of shaft power for the air compressor. LBNL does not state its basis (gross or net of recovered heat, final or primary); the IEA's best practice of 2.9 GJ/t (electricity plus steam, final, iea-2009-pta-energy) sits between. The flowsheet's energy rests on ASSUMED efficiencies and heat recovery (terephthalic-acid-1 DESIGN.md D-008)."
   - process: adipic-acid-1
-    dataset: adipic-acid-ka-nitric-catalytic-n2o-abatement
-    conditions: {technology: "cobalt-catalysed cyclohexane oxidation, nitric acid oxidation, catalytic N2O decomposition at IPCC defaults", basis: conceptual inventory}
+    dataset: adipic-acid-by-nitric-acid-oxidation-of-cyclohexanone-with-catalytic-n2o-decomposition-100-kt-a
+    conditions: {technology: "nitric acid oxidation of cyclohexanone (from cyclohexanone-1) over Cu/V, NOx absorption, catalytic N2O decomposition at the IPCC default destruction and availability, crystallisation and recrystallisation; 100 kt/a", basis: "concept balance, EPA's yield and 40:1 acid ratio, US 5,210,297's mother liquor, ASSUMED separator splits (DESIGN.md D-004 to D-010)", region: generic, year: 2026}
     kpis:
       aa-n2o-generation:
-        expression: (emission:N2O + emission:N2 * 1.57111) / product:adipic-acid
-        per: product:adipic-acid
+        expression: emission:N2O / 0.17675 / product:PROD
+        per: product:PROD
         reference: ap42-aa-n2o-uncontrolled
-        out_of_range_reason: "The datasets take the IPCC default of 300 kg/t; AP-42's 291 kg/t from two US plants is 3 % lower and inside the IPCC's +/- 10 %. The N2O destroyed is counted back from the N2 of its decomposition (44.013 / 28.014)."
-      aa-n2o-emission-abated:
-        expression: emission:N2O / product:adipic-acid
-        per: product:adipic-acid
-        reference: ecofys-2009-de-aa-co2eq
-        out_of_range_reason: "The dataset applies the IPCC defaults for catalytic destruction, 92.5 % destruction at 89 % utilisation, an overall 82 % removal; the German production of 2001 to 2007 removed about 86 to 94 % on the reading of the reference. Thermal destruction (IPCC 98.5 % at 97 %) or a higher utilisation would fall inside."
-      aa-specific-steam: {expression: feed:steam / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-electricity: {expression: feed:electricity / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-cyclohexane: {expression: feed:cyclohexane / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-nitric-acid: {expression: feed:nitric-acid * 0.59985 / product:adipic-acid, per: product:adipic-acid}
-  - process: adipic-acid-1
-    dataset: adipic-acid-ka-nitric-unabated
-    conditions: {technology: "cobalt-catalysed cyclohexane oxidation, nitric acid oxidation, no N2O abatement", basis: conceptual inventory}
-    kpis:
-      aa-n2o-generation:
-        expression: emission:N2O / product:adipic-acid
-        per: product:adipic-acid
-        reference: ap42-aa-n2o-uncontrolled
-        out_of_range_reason: "The datasets take the IPCC default of 300 kg/t; AP-42's 291 kg/t from two US plants is 3 % lower and inside the IPCC's +/- 10 %."
-      aa-specific-steam: {expression: feed:steam / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-electricity: {expression: feed:electricity / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-cyclohexane: {expression: feed:cyclohexane / product:adipic-acid, per: product:adipic-acid}
-      aa-specific-nitric-acid: {expression: feed:nitric-acid * 0.59985 / product:adipic-acid, per: product:adipic-acid}
+        out_of_range_reason: "The flowsheet generates 229 kg/t: its feed is cyclohexanone, and the main reaction is written with N2O as its only nitrogen product, 0.75 mol per mol adipic acid, the ketone's electron balance (DESIGN.md D-005); AP-42's two plants and the IPCC default (about 1 mol per mol) oxidise KA with its alcohol, which takes 8 electrons instead of 6. The generation is counted back from the emission through the share not removed, 1 - 0.89 x 0.925 = 0.17675 (D-008)."
+      aa-n2o-emission-abated: {expression: emission:N2O / product:PROD, per: product:PROD, reference: ecofys-2009-de-aa-co2eq}
+      aa-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+      aa-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
+      aa-specific-nitric-acid: {expression: feed:HNF * 0.6 / product:PROD, per: product:PROD, reference: us2844626-aa-nitric-acid}
   - process: propylene-oxide-1
-    dataset: propylene-oxide-chlorohydrin-lime
-    conditions: {technology: chlorohydrin with lime, basis: Tier 0 screening}
+    dataset: propylene-oxide-by-hppo-propylene-and-hydrogen-peroxide-over-ts-1-in-methanol-100-kt-a
+    conditions: {technology: "HPPO: propylene and 50 wt% H2O2 over TS-1 in methanol, cooled fixed-bed tube reactor, pre-evaporator, extractive distillation with water, methanol column at reflux 2; 100 kt/a", basis: "concept balance solved by core; conversion and selectivity of US 6,878,836 B2 Example 4, ASSUMED splits inside US 7,141,683 B2's ranges, no heat integration (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
     kpis:
-      po-chlorohydrin-specific-chlorine:
-        expression: feed:chlorine / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: anl-1980-po-chlorohydrin-chlorine
-        out_of_range_reason: "The dataset takes the by-product from US 4,560,451 (0.1 to 0.2 t DCP per t), newer than ANL's 1976 figures, which imply about 0.58 t of by-product per t PO (README)."
-      po-chlorohydrin-specific-propylene:
-        expression: feed:propylene / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: anl-1980-po-chlorohydrin-propylene
-        out_of_range_reason: "As for chlorine: the dataset's DCP of 0.15 t/t is the patent's, ANL's 1976 feeds imply about four times as much by-product."
-      po-chlorohydrin-calcium-chloride:
-        expression: emission:CaCl2 / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: us4560451-po-cacl2
-        out_of_range_reason: "The dataset's 1.91 t/t is the stoichiometric 1 mol CaCl2 per mol PO; the source's 2 t is a rounded typical value."
-      po-chlorohydrin-wastewater:
-        expression: output:wastewater / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: us4560451-po-wastewater
-        out_of_range_reason: "The dataset takes the LVOC BREF's newer 40 t/t (2017); the patent's 43 t of 1983 is the independent single value, 7 % higher."
-      po-chlorohydrin-dcp: {expression: output:dichloropropane / product:propylene-oxide, per: product:propylene-oxide}
-      po-chlorohydrin-specific-steam: {expression: feed:steam / product:propylene-oxide, per: product:propylene-oxide}
-      po-chlorohydrin-specific-electricity:
-        expression: feed:electricity / product:propylene-oxide
-        per: product:propylene-oxide
-        reference: anl-1980-po-chlorohydrin-energy
-        out_of_range_reason: "The dataset takes the IEA's Western European average for propylene oxide (1.0 GJ/t, route not named; ASSUMED to apply). ANL's single figure, read literally as electricity, is about 14 times higher; with no steam input shown beside it although the brine is steam-stripped, it is taken to cover all utilities, so it is not used (README)."
+      po-hppo-specific-hydrogen-peroxide: {expression: feed:HPF * 0.5 / product:POP, per: product:POP, reference: us7141683-hppo-h2o2}
+      po-hppo-specific-propylene: {expression: feed:PRF / product:POP, per: product:POP}
+      po-hppo-specific-electricity:
+        expression: feed:POWER / product:POP
+        per: product:POP
+        reference: iea-2009-po-electricity
+        out_of_range_reason: "The dataset's 58.9 kWh/t is a quarter of the IEA's best-practice figure for propylene oxide (route not named). It counts only the plant's own drives: the C3 gas compressor and nitrogen booster (49.5 kWh/t) and the pumps (9.4 kWh/t). Not in it: the chilled methanol of the vent absorber (no refrigeration modelled, D-007), the nitrogen's compression at asu-1 (in asu-1's dataset), the cooling-water pumps and fans (in the shared cooling-water proxy), and the site's other electric loads; the IEA averages cover other routes too (chlorohydrin with its brine handling, PO/SM and PO/TBA). An open input, not a validation (DESIGN.md D-008)."
+      po-hppo-specific-steam:
+        expression: feed:LPS / product:POP
+        per: product:POP
+        reference: iea-2009-po-steam
+        out_of_range_reason: "The dataset's 5126 kWh/t (18.5 GJ/t) is 2.5 % above the IEA's Western European average for propylene oxide: 73 % of it is the methanol column at reflux 2 with no heat integration (DESIGN.md D-008); a two-pressure methanol column or vapour recompression, as integrated HPPO plants use, would bring it well inside the range. The IEA figures are not route-specific."
+  - process: propylene-glycol-1
+    dataset: propylene-glycol-by-non-catalytic-hydration-of-propylene-oxide-80-kt-a-mpg
+    conditions: {technology: "non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor, four-effect evaporator (steam economy 3.2), vacuum drying column, MPG, DPG and TPG vacuum columns; 80 kt/a MPG", basis: "concept balance solved by core; glycol split from a consecutive-reaction model fitted to EP 2 108 639 A1, ASSUMED splits and refluxes, the evaporator on the FDM BREF's steam economy (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
+    kpis:
+      pg-specific-propylene-oxide: {expression: feed:POF / product:MPGP, per: product:MPGP, reference: us2623909-pg-oxide}
+      pg-specific-steam: {expression: feed:MPS / product:MPGP, per: product:MPGP}
+      pg-specific-electricity: {expression: feed:POWER / product:MPGP, per: product:MPGP}
   - process: di-tert-butyl-dicarbonate-1
     dataset: di-tert-butyl-dicarbonate-by-semi-batch-carbonation-and-phosgenation-of-potassium-tert-butoxide-in-hexane
     conditions: {technology: "potassium tert-butoxide carbonated with CO2 and phosgenated with DABCO in hexane at 278 K (one semi-batch, CO2 vent through a vent condenser), hexane strip and recycle, water wash of the melt, vacuum distillation from a paraffin heel", basis: "concept balance, ratios after the patents' examples and ASSUMED kinetics, side share, heats of solution and work-up (DESIGN.md D-004 to D-008, D-015)"}
@@ -486,33 +808,150 @@ datasets:
       boc2o-specific-potassium-tert-butoxide: {expression: feed:KOTBU / product:BOC, per: product:BOC}
       boc2o-specific-phosgene: {expression: feed:PHOS / product:BOC, per: product:BOC}
   - process: benzyl-alcohol-1
-    dataset: benzyl-alcohol-continuous-soda-hydrolysis
-    conditions: {technology: "continuous countercurrent column, 10.9 wt% soda solution, toluene as inert solvent, brine extracted", scale: pilot, basis: conceptual inventory}
+    dataset: benzyl-alcohol-by-continuous-hydrolysis-of-benzyl-chloride-with-soda-solution-10-000-t-a
+    conditions: {technology: "continuous countercurrent reactor column, 10.9 wt% soda solution, toluene as inert solvent, brine extracted, two vacuum columns", scale: "concept flowsheet scaled from a pilot example", basis: "concept balance solved by core; conversion and ether formation from EP 0 064 486 A1 Example 1, ASSUMED splits and reflux ratios (DESIGN.md D-004 to D-009)"}
     kpis:
       benzyl-alcohol-yield:
-        expression: product:benzyl-alcohol * 1.170548 / feed:benzyl-chloride
+        expression: product:BA * 1.170548 / feed:BCLF
         reference: cs216044-continuous-soda-cascade
         out_of_range_reason: >-
-          The dataset's countercurrent column with toluene as solvent converts more of the feed and forms
+          The countercurrent column with toluene as solvent converts more of the feed and forms
           less by-product (99.9 % conversion and 0.55 % dibenzyl ether, EP 0 064 486 A1 Table 1) than the
           solvent-free stirred cascade of CS 216044, whose organic layer still holds about 1.2 % benzyl
-          chloride, 7 % dibenzyl ether and 2.7 % benzaldehyde, so its yield (98.2 %) is higher. Which design
-          feature accounts for the gap is not established: CS 216044's Example 4, with chlorobenzene as inert
-          solvent, still gives 95.2 %. 1.170548 is the stoichiometric benzyl chloride per kg of alcohol
-          (126.583 / 108.140).
-      benzyl-alcohol-specific-heat: {expression: feed:steam / product:benzyl-alcohol, per: product:benzyl-alcohol}
+          chloride, 7 % dibenzyl ether and 2.7 % benzaldehyde, so its yield (98.3 % in the flowsheet, the
+          source's 98.2 %) is higher. Which design feature accounts for the gap is not established:
+          CS 216044's Example 4, with chlorobenzene as inert solvent, still gives 95.2 %. 1.170548 is the
+          stoichiometric benzyl chloride per kg of alcohol (126.583 / 108.140).
+      benzyl-alcohol-specific-heat: {expression: feed:MPS / product:BA, per: product:BA}
   - process: tert-butanol-1
-    dataset: tert-butanol-isobutene-hydration
-    conditions: {technology: continuous fixed-bed resin hydration, feed: pure isobutene (ASSUMED), basis: Tier 0 screening}
+    dataset: tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a
+    conditions: {technology: "hydration of the isobutene of a C4 raffinate (45 wt%) in four fixed beds of acidic ion-exchange resin in series at 67 to 38 degC, water between the beds, crude and near-azeotrope recycles as solubiliser, C4 column and tert-butanol column, dry product", basis: "concept balance after US 7,179,948 B2, 80 % conversion and no by-product ASSUMED, column duties on modified UNIFAC (tert-butanol-1 DESIGN.md D-004 to D-008)"}
     kpis:
       tba-isobutene-selectivity:
-        expression: product:tert-butanol * 56.108 / 74.123 / feed:isobutene
+        expression: product:TBAP * 0.99961 * 56.106 / 74.122 / feed:IBC
         reference: us4307257-tba-selectivity
-      tba-specific-electricity: {expression: feed:electricity / product:tert-butanol, per: product:tert-butanol}
-      tba-specific-heat: {expression: feed:heat / product:tert-butanol, per: product:tert-butanol}
+        out_of_range_reason: "The dataset forms no by-product: its reactor train follows US 7,179,948 B2, which reports the olefins' oligomerisation practically suppressed in its homogeneous operation at 38-70 degC, and the only losses are the 140 ppm(wt) of tert-butanol in the raffinate-2, so 99.98 %. Sumitomo's laboratory examples at 70 degC (97.3 to 99.8 %) say some by-product forms; at Nippon Oil's plant-scale dimer rate (6.9 g/kg, US 4,180,688 A, 85-91 degC), which the Tier 0 dataset used, the selectivity would be 99.1 %, inside the range (tert-butanol-1 DESIGN.md D-004). 0.99961 is the product's tert-butanol mass fraction."
+      tba-specific-electricity: {expression: feed:POWER / product:TBAP, per: product:TBAP}
+      tba-specific-heat: {expression: feed:LPS / product:TBAP, per: product:TBAP}
   - process: potassium-tert-butoxide-1
     dataset: potassium-tert-butoxide-from-potassium-and-dry-tert-butanol-by-semi-batch-alcohol-strip-and-vacuum-drying
-    conditions: {technology: "molten potassium dosed into dry tert-butanol at 348 K (semi-batch, hydrogen vent through a vent condenser), the alcohol stripped in a batch still and recycled, the solvate vacuum-dried at 433 K, the azeotropic make-up dried on a molecular sieve", basis: "concept balance, the charge ratio after Organic Syntheses, ASSUMED kinetics, losses and work-up (DESIGN.md D-004 to D-008)"}
+    conditions: {technology: "molten potassium dosed into dry tert-butanol at 348 K (semi-batch, hydrogen vent through a vent condenser), the alcohol stripped in a batch still and recycled, the solvate vacuum-dried at 433 K, the make-up dry tert-butanol as delivered", basis: "concept balance, the charge ratio after Organic Syntheses, ASSUMED kinetics, losses and work-up (DESIGN.md D-004 to D-008)"}
     kpis:
       kotbu-specific-potassium: {expression: feed:K / product:KOTBU, per: product:KOTBU}
       kotbu-specific-tert-butanol: {expression: feed:TBAF / product:KOTBU, per: product:KOTBU}
+  - process: vinyl-acetate-1
+    dataset: vinyl-acetate-monomer-by-gas-phase-acetoxylation-of-ethylene-200-kt-a
+    conditions: {technology: "gas-phase acetoxylation of ethylene over Pd/Au in a boiling-water-cooled multitubular fixed bed, acetic acid scrubbing, hot carbonate CO2 removal on a water-washed slip stream, 0.3 % purge, azeotropic and dewatering columns", basis: "concept balance, the reactor feed, conversion and selectivity of US 8 765 995 B2 Table 2, ASSUMED separator splits, purge and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      vam-specific-ethylene:
+        expression: feed:ETH / product:VAMP
+        per: product:VAMP
+        reference: us8765995-ethylene-selectivity
+        out_of_range_reason: "The reference is a reactor's selectivity; the dataset's 0.370 kg/kg adds the ethylene of the 0.3 % purge (9.1 g/kg) and of the CO2 vent (1.0 g/kg) and the vinyl acetate lost to the effluent (0.41 %), all ASSUMED (vinyl-acetate-1 DESIGN.md D-006, D-007). At the reactor alone its 91.0 % gives 0.3581 kg/kg, inside the range."
+      vam-specific-acetic-acid: {expression: feed:ACF / product:VAMP, per: product:VAMP}
+  - process: ethylene-oxide-1
+    dataset: ethylene-oxide-high-purity-by-direct-oxidation-of-ethylene-with-oxygen-over-silver-160-kt-a
+    conditions: {technology: "direct oxidation of ethylene with oxygen over silver with an ethyl chloride moderator, methane-ballasted loop, water absorption and stripping, hot carbonate CO2 removal on a slip, EO distillation to high purity", basis: "concept balance, the reactor feed of US 7 193 094 B2 Example 1, conversion and selectivity ASSUMED inside the BREF LVOC ranges, ASSUMED separator splits, purge and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      eo-specific-ethylene: {expression: feed:ETH / product:EOP, per: product:EOP, reference: bref-lvoc-eo-ethylene}
+      eo-specific-oxygen: {expression: feed:OXY / product:EOP, per: product:EOP, reference: bref-lvoc-eo-oxygen}
+      eo-co2-generation: {expression: emission:CO2 / product:EOP, per: product:EOP, reference: bref-lvoc-eo-co2}
+  - process: maleic-anhydride-1
+    dataset: maleic-anhydride-by-n-butane-oxidation-over-vpo-in-a-fixed-bed-molten-salt-cooling-with-steam-raising-dibutyl-phthalate-absorption-and-vacuum-distillation-25-kt-a
+    conditions: {technology: "n-butane oxidation in air over VPO in a molten-salt cooled fixed bed, once through, dibutyl phthalate absorption, vacuum stripping and distillation, off-gas oxidiser", basis: "concept balance, conversion and selectivity of US 7 589 217 B2 (DESIGN.md D-004 to D-010)"}
+    kpis:
+      ma-specific-butane:
+        expression: feed:BUTF / product:MAP
+        per: product:MAP
+        reference: us5688970-butane
+        out_of_range_reason: "The dataset's 1.068 kg/kg is 0.7 % above the once-through example's 1.061. At the reactor the two agree: 1.053 kg of butane per kg of MA in the gas here, about 1.054 from the patent's 86.5 % conversion and 65 % selectivity (the same per-pass yield as US 7 589 217 B2's 81 % and 69.5 %, from which the dataset's conversion and selectivity come, so the reference stays independent of the value). The gap is the losses the patent's figure leaves out: its 3100 kg/h, the MA recovered from the solvent, is about 99.4 % of its reactor's MA, the absorber's loss only, before any refining, while the dataset also loses MA with the stripper's lights and in the refining column's lights and residue (98.6 % of the reactor's MA reaches the product, D-007)."
+      ma-specific-electricity:
+        expression: feed:POWER / product:MAP
+        per: product:MAP
+        reference: us5688970-compression
+        out_of_range_reason: "The dataset's 1.072 kWh/kg includes the pumps, vacuum pumps and the oxidiser's fan (0.100 kWh/kg); its air compressor alone, 0.971 kWh/kg to 260 kPa(a) at an ASSUMED isentropic efficiency of 0.80, lies inside the range."
+  - process: phthalic-anhydride-1
+    dataset: phthalic-anhydride-by-o-xylene-oxidation-over-v2o5-tio2-5.06-t-h-about-40-kt-a
+    conditions: {technology: "o-xylene at 80 g/Nm3 in air over V2O5/TiO2 in a salt-cooled multitubular reactor raising HP steam, switch condensers, thermal pre-treatment, two vacuum columns, recuperative thermal oxidiser", basis: "concept balance, ASSUMED selectivities inside patent and paper ranges, the CO share and condenser recovery calibrated to AP-42 6.5's uncontrolled factors (DESIGN.md D-005, D-007)"}
+    kpis:
+      pa-specific-o-xylene:
+        expression: feed:OX / product:PAN
+        per: product:PAN
+        reference: ap42-pa-feed-utilisation
+        out_of_range_reason: >-
+          AP-42's 1.0 kg/kg is a rounded figure for the vanadium pentoxide catalysts of the 1970s;
+          phthalic-anhydride-1 takes the reactor yield of a newer graded catalyst (1.102 kg PA per
+          kg in the reactor gas, inside the 1.088 to 1.15 of EP 0 574 855 A2, Jara et al. 2005 and
+          US 4 036 783 A), so it needs 0.9495 kg/kg (DESIGN.md D-005).
+      pa-specific-electricity: {expression: feed:POWER / product:PAN, per: product:PAN}
+  - process: methyl-methacrylate-1
+    dataset: methyl-methacrylate-by-the-ach-sulfo-route-with-sulfuric-acid-regeneration-12.5-t-h-mma
+    conditions: {technology: "ACH-sulfo route: acetone + HCN to ACH, amidation in 98.5 wt% sulfuric acid, esterification with methanol, distillation, spent acid regenerated on site (natural-gas-fired decomposition, double-contact plant)", basis: "concept balance, the acid ratio, conditions and yield of US 2023/0416184 A1 Example A2, ASSUMED loss split, recoveries, SAR furnace and duties (DESIGN.md D-004 to D-009)"}
+    kpis:
+      mma-acetone-yield: {expression: product:MMAP * 58.0791 / 100.1158 / feed:ACEF}
+      mma-specific-natural-gas: {expression: feed:NG / product:MMAP, per: product:MMAP}
+  - process: acrylic-acid-1
+    dataset: acrylic-acid-by-two-stage-propylene-oxidation-12.5-t-h-glacial-acrylic-acid
+    conditions: {technology: "two-stage propylene oxidation with air and steam in salt-cooled multitubular reactors raising HP steam, water quench absorption, azeotropic dehydration with toluene, acetic acid and glacial acid vacuum columns; continuous, 100 kt/a", basis: "concept balance, US 4 873 368 A's yields and US 5 910 607 A's compositions, ASSUMED splits; duties from pure-component data (DESIGN.md D-004 to D-010)"}
+    kpis:
+      acrylic-acid-specific-propylene:
+        expression: feed:C3 * 0.994762 / product:PRODUCT
+        per: product:PRODUCT
+        reference: mitsubishi-patents-aa-yield
+      acrylic-acid-specific-lp-steam: {expression: feed:LPS / product:PRODUCT, per: product:PRODUCT}
+      acrylic-acid-specific-hp-steam-export: {expression: product:STMX / product:PRODUCT, per: product:PRODUCT}
+  - process: acetylsalicylic-acid-1
+    dataset: acetylsalicylic-acid-by-semi-batch-acetylation-of-salicylic-acid-with-acetic-anhydride-in-acetic-acid
+    conditions: {technology: "salicylic acid in the recycled mother liquor with sulfuric acid, acetic anhydride dosed at 358 K, cooling crystallisation to 293 K, two alternating filter-dryers with an acetic acid reslurry wash, 60 % of the liquor recycled, the rest distilled directly at 15 kPa(a) (no second-crop reactor)", basis: "concept balance, the charge and solubility after US 2 731 492 A Example I, ASSUMED kinetics, filter and dryer data (DESIGN.md D-004 to D-009)"}
+    kpis:
+      asa-specific-salicylic-acid:
+        expression: feed:SAF / product:PROD
+        per: product:PROD
+        reference: us2731492-example1-sa
+      asa-specific-acetic-anhydride: {expression: feed:AC2OF / product:PROD, per: product:PROD}
+  - process: salicylic-acid-1
+    dataset: salicylic-acid-by-batch-kolbe-schmitt-carboxylation-of-dry-sodium-phenoxide-1000-t-a
+    conditions: {technology: "one-stage Kolbe-Schmitt carboxylation of dry sodium phenoxide at 463 K in a kneader-reactor (semi-batch CO2 dosing), acidification with sulfuric acid at 328 K, two crops, centrifuge, vacuum drying, phenol recovered", basis: "concept balance, ratios from US 4 376 867 A Example I and ASSUMED (DESIGN.md D-004 to D-008)"}
+    kpis:
+      salicylic-acid-specific-phenol: {expression: feed:PHF / product:SA, per: product:SA}
+      salicylic-acid-specific-wastewater: {expression: product:WW / product:SA, per: product:SA}
+  - process: mtbe-1
+    dataset: methyl-tert-butyl-ether-by-catalytic-distillation-of-a-c4-raffinate-with-methanol-500-kt-a
+    conditions: {technology: "catalytic distillation of a C4 raffinate (35.6 mol% isobutene, the inert C4 as 1-butene) with methanol at 11 bar over acidic ion-exchange resin on 8 of 17 stages, reflux 7, water wash of the raffinate-2, low-pressure methanol column", basis: "concept balance on Murat et al. (2003) Tables 1 and 2 (99.5 % conversion, the bottoms composition, the column's duties); ASSUMED wash and methanol column splits (mtbe-1 DESIGN.md D-004 to D-008)"}
+    kpis:
+      mtbe-specific-isobutene:
+        expression: feed:IBC / product:MTBEP
+        per: product:MTBEP
+        reference: bao-2002-isobutene-conversion
+        out_of_range_reason: "The KPI is per kg of the product, 99.10 wt% MTBE with 0.90 wt% C4 (Murat et al.'s bottoms, 1.4 mol% C4): 0.634 kg/kg. Per kg of the MTBE it holds, 0.6397 kg/kg, at the dataset's 99.5 % conversion (Murat et al.'s own model), inside the range. The reference's source is also the dataset's, for its own model's conversion; the bound figures are the other two columns it reports."
+      mtbe-specific-methanol: {expression: feed:MEOH / product:MTBEP, per: product:MTBEP}
+  - process: bisphenol-a-1
+    dataset: bisphenol-a-from-phenol-and-acetone-over-a-promoted-sulfonated-resin-8.75-t-h-70-kt-a
+    conditions: {technology: "phenol and acetone (10 mol/mol) over a mercaptoamine-promoted sulfonated resin in three adiabatic fixed beds, adduct crystallization without distillation by vacuum-evaporative cooling, phenol displacement wash, melting and vacuum phenol stripping, mother liquor isomerised and recycled with a purge to a phenol-recovery still", basis: "concept balance, the laboratory conversion and selectivities of US 4 391 997 A and the crystallizer's yield, recoveries and splits ASSUMED (DESIGN.md D-005 to D-009)"}
+    kpis:
+      bpa-specific-phenol: {expression: feed:PH / product:BPAP, per: product:BPAP}
+      bpa-specific-acetone: {expression: feed:AC / product:BPAP, per: product:BPAP}
+  - process: 2-ethylhexanol-1
+    dataset: 2-ethylhexanol-by-propylene-hydroformylation-aldol-condensation-and-hydrogenation-120-kt-a
+    conditions: {technology: "propylene hydroformylation with an aqueous Rh/TPPTS catalyst at 5 MPa and 393 K, n/iso-butanal column, aldol condensation with aqueous NaOH, gas-phase Cu and liquid-phase Ni hydrogenation, three columns", basis: "concept balance, the crude, purities, caustic and overall yield of US 4 684 750 A, ASSUMED per-pass conversion, splits, purges and duties (DESIGN.md D-004 to D-009)"}
+    kpis:
+      eh-specific-propylene: {expression: feed:C3 / product:EHP, per: product:EHP}
+      eh-specific-hydrogen: {expression: feed:H2F / product:EHP, per: product:EHP}
+  - process: 1-4-butanediol-1
+    dataset: 1-4-butanediol-by-the-reppe-route-ethynylation-of-formaldehyde-hydrogenation-of-butynediol-distillation-100-kt-a
+    conditions: {technology: "Reppe route: ethynylation of formalin with acetylene over a slurried cuprous acetylide at 368 K and 140 kPa(a), hydrogenation of the butynediol over suspended Raney Ni/Mo at 3000 kPa(a), vacuum evaporation and two columns", basis: "concept balance, the ethynylation's per-pass shares of US 4 117 248 A Example 1 and the hydrogenation's n-butanol of US 6 262 317 B1 Example 5, ASSUMED acetylene excess, splits, purges and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      bdo-specific-acetylene: {expression: feed:ACET / product:BDOP, per: product:BDOP}
+      bdo-specific-hydrogen: {expression: feed:H2F / product:BDOP, per: product:BDOP}
+  - process: ibuprofen-1
+    dataset: ibuprofen-by-the-bhc-route-hf-acylation-hydrogenation-and-pd-carbonylation-3500-t-a
+    conditions: {technology: "BHC route: acylation of isobutylbenzene with acetic anhydride in anhydrous HF (semi-batch, HF recycled), Raney nickel hydrogenation, Pd-catalysed carbonylation with CO in aqueous HCl; water washes, vacuum distillation, crystallisation from hexane; batch, 3500 t/a", region: generic, year: 2026}
+    kpis:
+      ibuprofen-specific-isobutylbenzene: {expression: feed:IBBF / product:IBU, per: product:IBU}
+      ibuprofen-specific-acetic-anhydride: {expression: feed:AC2OF / product:IBU, per: product:IBU}
+  - process: cyclohexanone-1
+    dataset: cyclohexanone-by-gas-phase-hydrogenation-of-phenol-with-cyclohexanol-dehydrogenation-89.8-kt-a
+    conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 (Na) in a steam-raising multitubular reactor, hydrogen loop with purge, lights column and three vacuum columns, cyclohexanol dehydrogenation over CuO/ZnO; 89.8 kt/a", basis: "concept balance, per-pass conversion and selectivity of US 10,301,243 B2's examples, ASSUMED separator splits and reflux ratios (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      chn-specific-phenol: {expression: feed:PHF / product:PROD, per: product:PROD, reference: us10301243-phenol-to-cyclohexanone}
+      chn-specific-energy: {expression: (feed:LPS + feed:HPS + feed:POWER) / product:PROD, per: product:PROD, reference: us10301243-net-energy}

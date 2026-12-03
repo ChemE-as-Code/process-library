@@ -1,0 +1,129 @@
+# Goal and scope of the e-fuels-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
+# kg of e-kerosene, from the flowsheet's design case, the burdens shared between kerosene, diesel
+# and naphtha by energy (LHV), the library's rule for co-produced fuels (docs/system-model.md
+# section 2, step 2; lci/mappings.yaml allocation.e-fuels-1). The hydrogen stays an open gap: the
+# library has no electrolysis entry, and hydrogen-1 (steam methane reforming) is the wrong supply
+# for an e-fuel (D-003). The CO2 links in the Atlas build to carbon-capture-1's dense-phase
+# product (lca/mappings.yaml); core's study here names no background for it.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of Fischer-Tropsch e-kerosene, with e-diesel and
+  naphtha as co-products, from electrolytic hydrogen and captured CO2 by reverse water-gas shift,
+  cobalt low-temperature FT synthesis and wax hydrocracking (the DLR power-to-liquid concept of
+  König et al. 2015), at the concept stage: which feeds, utilities and emissions the plant
+  exchanges per kg of kerosene, as the foreground for a cradle-to-gate study once an electrolytic
+  hydrogen supply is in the library, with a screening carbon footprint of the synthesis plant's
+  own electricity and furnace emissions.
+functional_unit: {product: KERO, amount: 1, unit: kg, source: "1 kg of the C8-C16 cut (kerosene lump n-undecane, D-005, D-007), stream S41, 44.52 MJ/kg LHV from the formation enthalpies of process/materials.yaml; synthetic paraffinic kerosene before isomerisation, additives and certification (D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased feeds and electricity remain open
+# links instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: DE
+technology: "Power-to-liquid after König et al. (2015): CO2 let down from a 15.3 MPa pipeline, electrolytic hydrogen at 3.0 MPa, 5 mol% steam; RWGS reformer at 1173 K and 2.7 MPa at ideal-gas equilibrium, fired with the loop purge and the light ends; knock-out at 303 K; cobalt slurry FT at 498 K and 2.5 MPa, 40 % CO per pass, ASF alpha 0.85 with 12 wt% methane (Albrecht et al. 2017), internal and external tail-gas recycle; FT wax and recycled bottoms hydrocracked to extinction at 550 K and 5.0 MPa (Rojas-Michaga et al. 2022 yields); fractionation into naphtha (C5-C7), kerosene (C8-C16) and diesel (C17-C20); the surplus FT and reformer heat rejected to cooling water at a site without a heat user"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: energy
+  coproducts: [KERO, DIES, NAPH]
+  properties:
+    KERO: {energy: 44522, source: "LHV of the kerosene lump n-undecane from the formation enthalpies of process/materials.yaml (scripts/balance.py), kJ/kg (D-011)"}
+    DIES: {energy: 44255, source: "LHV of the diesel lump n-octadecane (99.98 mol% of S42), from the formation enthalpies of process/materials.yaml (scripts/balance.py), kJ/kg (D-011)"}
+    NAPH: {energy: 45102, source: "LHV of the naphtha lump n-hexane from the formation enthalpies of process/materials.yaml (scripts/balance.py), kJ/kg (D-011)"}
+  compare: [none, mass]
+  source: >-
+    D-011: energy (LHV) allocation between the three fuel cuts, the library's rule for co-produced
+    fuels (docs/system-model.md section 2, step 2); lci/mappings.yaml holds the curated rule
+    (physical-energy) for the Atlas build. Kerosene carries about 61 %, diesel 18 % and naphtha
+    21 % of the burdens; the LHVs differ by less than 2 %, so mass allocation gives almost the
+    same shares (kept in the comparison with the unallocated result). No steam or power is
+    exported, so no utility co-product is allocated (D-009).
+flows:
+  # --- raw materials
+  - key: feed:H2
+    missing: "not mapped yet (D-003, D-011); no library process makes electrolytic hydrogen (hydrogen-1 is steam methane reforming, the wrong supply for an e-fuel; chlor-alkali-1's hydrogen is a by-product). Connect to: hydrogen, gaseous, 3.0 MPa, from PEM water electrolysis on renewable electricity, at plant; a library electrolysis entry would close it. It dominates any footprint: 100 MW (LHV) of hydrogen for 61.8 MW of fuels"
+    source: "flowsheet stream S2: 3001.25 kg/h to the synthesis, 100 MW LHV (König et al. 2015, D-002)"
+  - key: feed:H2HC
+    missing: "not mapped yet, as feed:H2 (D-003, D-011): electrolytic hydrogen to the hydrocracker, the same supply"
+    source: "flowsheet stream S29, set by the design specification hc-h2 (1.5 wt% hydrogen in the hydrocracker feed, D-006)"
+  - key: feed:CO2
+    co2_source: fossil-point-source
+    missing: "linked in the Atlas build to processes/carbon-capture-1 (lca/mappings.yaml): dense-phase CO2, 99.95 mol%, 15.3 MPa, from an ammonia plant's CO2 stripper vent (fossil carbon)"
+    source: "flowsheet stream S1, set by the design specification co2 (H2/CO = 2.1 in the FT feed, D-003)"
+  - key: feed:DMW
+    missing: "linked in the Atlas build to processes/demineralised-water-1 (lca/mappings.yaml): demineralised water, kg for kg"
+    source: "flowsheet stream S48, the reformer's process steam, set by the design specification steam (5 mol% in the reformer feed, König et al. 2015 section 3.2, D-004)"
+  - key: feed:AIR
+    free: true
+    source: "combustion air of the reformer furnace, flowsheet stream S44 (D-008): ambient air carries no burden"
+  # --- utilities
+  - key: feed:POWER
+    factor: desnz-ghg-2026:electricity-gb
+    proxy: "UK grid electricity (DESNZ 2026) for the undecided site's grid (DE assumed); the Atlas build links the library's shared entry `electricity` (medium voltage, site country) instead"
+    source: "flowsheet energy streams W1 (recycle compressor K-201), W2 (hydrocracker hydrogen compressor K-301), W3 and W5 (wax pumps P-301 and P-302), W4 (combustion air fan K-101), computed in scripts/balance.py with ASSUMED efficiencies (D-009); the electrolyser's power is in the hydrogen, outside the boundary"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q9, Q11, Q12, Q13, Q14 and Q15: the reformer effluent trim cooler, the FT reaction heat not used in the plant (its steam condensed), the FT gas cooler, the hydrocracker and the fractionator (D-009); the cooling-water pumps and fans sit in the cooling-water service"
+  # --- outputs
+  - key: product:WW
+    treatment: {kind: waste, route: "reaction water of the reformer knock-out and the FT cold separator to the site's wastewater treatment; FT water carries oxygenates (alcohols, acids) that the model leaves out (L-2), so its organic load is not counted (emission exclusion ft-water-oxygenates)"}
+    missing: "not mapped in core's study; the Atlas build links the shared entry `wastewater` by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S27 (D-004, D-005)"
+  # --- emissions: the reformer furnace's flue gas
+  - key: product:FLUE
+    emission: true
+    source: "flue gas S47 of the reformer furnace H-101 to the stack (D-008)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the carbon of the loop purge and the light ends burnt in H-101, S47: carbon of the captured CO2 that does not end in the fuels; fossil, as carbon-capture-1's CO2 (D-008, D-011)"}
+  - {key: emission:N2, free: true, source: "atmospheric nitrogen of the combustion air returned"}
+  - {key: emission:O2, free: true, source: "excess oxygen of the combustion air returned"}
+  - {key: emission:AR, free: true, source: "argon of the combustion air returned"}
+  - {key: emission:H2O, free: true, source: "water vapour from combustion"}
+  - {key: emission:H2, free: true, source: "zero after complete combustion (template component)"}
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet after complete combustion (template component); real burners leave some, in the emission exclusion combustion-nox-co"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet after complete combustion (template component); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet after complete combustion (template component); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C3H8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet after complete combustion (template component); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C4H10, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet after complete combustion (template component); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C6H14, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the flowsheet after complete combustion (template component); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C11H24, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero: the fuel gas holds none (a template component; the cold separator keeps it in the oil, D-005); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C18H38, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero: the fuel gas holds none (a template component; the cold separator keeps it in the oil, D-005); an unburnt-hydrocarbon emission, not burden-free"}
+  - {key: emission:C27H56, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero: the fuel gas holds none (a template component; the cold separator keeps it in the oil, D-005); an unburnt-hydrocarbon emission, not burden-free"}
+
+# Carbon by origin (D-011): carbon-capture-1's CO2 comes from natural gas (an ammonia plant's
+# stripper vent), so the fuels' carbon and the furnace's CO2 are fossil. feed:CO2 declares
+# co2_source, so the products' carbon is reported as carbon from captured CO2 (CCU); burning the
+# fuels later emits it (outside this cradle-to-gate boundary).
+carbon_accounting:
+  trace_emissions: false
+  source: "D-011: the only carbon feed is carbon-capture-1's CO2, of fossil origin (natural gas reformed in an ammonia plant)"
+  content:
+    feed:CO2: {biogenic_fraction: 0.0, source: "carbon-capture-1: the CO2 stripper vent of a natural-gas ammonia plant, fossil carbon (its process.yaml)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED full-load equivalent with hydrogen storage between the electrolyser and the plant, as König et al. 2015 section 4 discuss); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: combustion-nox-co, method: combustion, equipment: [H-101], reason: "NOx, CO and unburnt hydrocarbons of the reformer furnace's burners are not estimated: complete combustion is modelled and no open emission factor for this low-calorific fuel gas (about 30 mol% CO2) was read (D-008)."}
+  - {id: ft-water-oxygenates, method: effluent, equipment: [V-202], reason: "The FT reaction water carries oxygenates (alcohols, acids, carbonyls; König et al. 2015 section 3.3 name the compound classes) that the n-alkane model leaves out (L-2); its organic load to the water treatment is not estimated."}
+  - {id: start-up-flaring, method: combustion, equipment: [R-101, R-201], reason: "Start-up, catalyst reduction and off-spec flaring are not estimated: continuous operation at the design point (D-002)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of hydrogen, CO, methane and hydrocarbons are not estimated at the concept stage (D-012)."}
+# Not inventoried, and not cut off (D-011, Open inputs): the catalysts. The cobalt FT catalyst
+# (cobalt is a critical raw material, never cut off: docs/system-model.md section 4), the nickel
+# RWGS reformer catalyst and the hydrocracking catalyst (a noble or base metal on an acidic
+# support). No open source read here gives their charge, life or make-up rate for this plant; an
+# amount would be a guess. Each is added as a consumable once a rate is sourced.
+dataset:
+  version: 0.2.0
+  classification: {isic: "1920"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products
+  modelling: {principle: attributional}
+  geography: {description: "Generic site in Germany at a dense-phase CO2 pipeline, next to an electrolysis plant with hydrogen storage, not chosen (DE); one design case"}
+  system_model: cutoff
+  technology_level: new
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #650, unreviewed"

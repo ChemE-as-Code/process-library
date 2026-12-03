@@ -1,0 +1,111 @@
+# Process Atlas manifest of polyamide-6-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: polyamide-6-1
+title: Polyamide 6 by hydrolytic polymerisation of caprolactam in a VK tube with extraction and monomer recovery (50 kt/a)
+summary: >-
+  Caprolactam from caprolactam-1 and acetic acid polymerise in a VK tube at atmospheric pressure
+  to a 533 K melt with 10 wt% monomer and cyclic oligomers; the chips are extracted with hot
+  water and dried in nitrogen, the extract water is evaporated and returned to the tube. Concept
+  stage, 50 kt/a, preliminary gate-to-gate LCI.
+description: |
+  Fresh molten caprolactam (caprolactam-1), 1.5 kg of acetic acid per t of chips (the chain
+  regulator, acetic-acid-1) and the recovered concentrate (90 wt% caprolactam and oligomers, its
+  water about 1.1 wt% of the tube's feed and the initiator of the chains) are fed to the top of
+  a VK tube at atmospheric pressure, as the EU POL BREF (2006, section 9.2.1.2) and
+  US 5 687 090 A describe it. The top zone heats the feed to 473 K on heat-transfer oil and
+  boils the surplus water off through a reflux column; the reaction zones take the melt to 533 K
+  (the BREF: below 300 C, 15 to 20 h). The melt leaves at the ring-chain equilibrium with
+  10 wt% extractables, 8.2 wt% caprolactam and 1.8 wt% cyclic oligomers (the BREF: 89 to 90 %
+  converted; US 5 218 080 A: 8.16 wt% lactam and 9.90 wt% extractables), and a number-average
+  molar mass of 18 000 g/mol (ASSUMED). It is cast to strands and cut under water, extracted
+  counter-currently with 1.2 kg of hot demineralised water per kg (US 5 218 080 A) to 0.45 wt%
+  extractables, and dried with hot nitrogen from 12.5 wt% water (the BREF: 12 to 13 %) to
+  0.06 wt%. The extract water, the tube's condensed vapour and the dryer's condensate are
+  concentrated in a three-effect evaporator to 90 wt% organics (US 6 093 788 A) and returned to
+  the tube (direct recovery), the condensate to the extraction with 10 % purged.
+
+  The polymer is carried per caprolactam unit with one chain-end pseudo-component per chain (a
+  water-initiated or an acetic-acid-capped chain), so the degree of polymerisation counts every
+  chain end (core#410); the VK tube is a conversion step whose conversions are hand-calculated
+  from the melt's target composition, as core has no polymer component or ring-chain
+  equilibrium. Core solves the balance with two design specifications (the caprolactam for
+  50 kt/a, the make-up water for the extraction ratio) and one tear, and writes the reaction
+  zones' duty; scripts/balance.py the other duties. See DESIGN.md for every assumption.
+families: [polymers]
+keywords: [polyamide 6, nylon 6, PA6, PA 6, polycaprolactam, caprolactam, hydrolytic polymerisation, ring-opening polymerisation, polyaddition, polycondensation, VK tube, VK column, chain regulator, acetic acid, cyclic oligomers, cyclic dimer, extractables, hot-water extraction, chip drying, nitrogen, caprolactam recovery, extract water, evaporation, direct recovery, fibres, engineering plastics]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [polymers]
+  unit_operations: [reaction, polymerisation, extraction, drying, evaporation, pelletising]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the molar mass, the acid
+# dose, the residual extractables, the moisture, the evaporator's economy and the powers are
+# assumed; the route, the melt's extractables, the extraction water ratio, the chips' water and
+# the concentrate's strength are sourced (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams). Two design specifications with one tear (S19, the evaporator feed that both
+    recycles pass): the caprolactam for 50 kt/a of dry chips (acetic acid and nitrogen at fixed
+    ratios) and the demineralised water make-up for 1.2 kg of extraction water per kg of chips
+    (US 5 218 080 A). The VK tube's reaction zones R101 are a conversion step with five net
+    reactions (ring opening to a new chain, acetic acid capping, polyaddition, cyclisation, and
+    the recycled oligomers opened); their conversions are hand-calculated so that the melt holds
+    8.2 wt% caprolactam, 1.8 wt% oligomers and 0.15 wt% water at Mn 18 000 g/mol (DP 158.7
+    counting every chain end), and scripts/balance.py prints them back. Core writes R101's duty
+    (Q2); the top zone, the condensers, the casting water, the extraction heater, the dryer, the
+    evaporator and the drives come from scripts/balance.py (checked by
+    scripts/check_balance_scripts.py). Thermal screening (cheme process reactor-hazards): R101
+    dT_ad 53.8 K, accumulation 0.084, MTSR 537.6 K against an MTT of 544 K (caprolactam's
+    boiling point); no decomposition data (TD24). Preliminary gate-to-gate LCI: caprolactam to
+    caprolactam-1 (its first consumer), acetic acid to acetic-acid-1, nitrogen to asu-1,
+    demineralised water to demineralised-water-1, the heat-transfer oil as heat from natural
+    gas, the LP steam as steam heat; power, cooling water and wastewater by the shared mappings.
+    Specific energy 0.098 kWh/kg of power, 0.097 kWh/kg of heat-transfer oil and 0.558 kWh/kg of
+    LP steam, 2.71 GJ/t together, far below the BREF's 6.5 to 7.0 GJ/t of total energy for
+    continuous PA6 (basis not stated); the gap is declared in the dataset's system boundary.
+    cheme maturity reaches no level (assumed conversions, splits and powers); the claim
+    `maturity: concept` is the lowest value of the schema, not an evidenced level. Not
+    reviewed. Needs cheme-as-code 1.13.0.
+chemistry:
+  inputs:
+    - {chemical: caprolactam, role: feedstock, inventory_key: "feed:CPLF", note: "Molten caprolactam (caprolactam-1), 0.997 kg/kg chips; the extract's caprolactam and oligomers return to the tube"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HACF", note: "Acetic acid, the chain regulator (acetic-acid-1), 1.5 g/kg (ASSUMED), bound as chain ends"}
+    - {chemical: nitrogen, role: feedstock, inventory_key: "feed:N2F", note: "Nitrogen (asu-1) for the blankets, the dryer's loop and the silos, 10 g/kg (ASSUMED)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water make-up of the extraction, 0.134 kg/kg (demineralised-water-1)"}
+  outputs:
+    - {chemical: polyamide-6, role: main-product, inventory_key: "product:PA6", note: "Dry polyamide 6 chips, Mn 18 000 g/mol (ASSUMED), 0.20 wt% caprolactam, 0.25 wt% cyclic oligomers, 0.06 wt% water, no additives, 6250 kg/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Evaporator condensate purge, 0.133 kg/kg with 0.04 wt% caprolactam, to biological wastewater treatment"}
+    - {chemical: caprolactam, role: emission, inventory_key: "emission:CL", note: "8 g/t to air from the strand casting and cutting after the scrubber (EU POL BREF 2006 Table 9.3: 6 to 10 g/t)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.098 kWh/kg: dryer blowers, conveying and silos 0.050, casting and cutting 0.020, VK pumps and heat-transfer oil circulation 0.015, evaporator 0.008, extraction pumps 0.005 (ASSUMED)"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HTM", note: "0.097 kWh/kg of heat from a natural-gas-fired heat-transfer oil heater to the VK tube (top zone 0.092, reaction zones 0.005), counted as heat absorbed"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.558 kWh/kg of LP steam heat: evaporator 0.333 (economy 2.5, ASSUMED), dryer 0.116, extraction water 0.110"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.732 kWh/kg removed: evaporator condensers 0.391, casting water 0.187, dryer condenser and cooling zone 0.148, reflux condenser 0.007"}
+basis:
+  capacity: "50 kt/a polyamide 6 chips: 6250 kg/h in 8000 h on one VK line, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic polymer site next to a caprolactam plant, with nitrogen, steam, heat-transfer oil and biological wastewater treatment (not chosen)
+references:
+  - {title: "European Commission JRC/EIPPCB (2006) Reference Document on Best Available Techniques in the Production of Polymers (POL BREF), chapter 9 Polyamides: section 9.2.1 (PA6: ring opening by water, polyaddition, chain length set by a terminator such as acetic acid; 89 to 90 % converted at equilibrium, the rest monomer and cyclic oligomers removed by counter-current hot demineralised water; chips at 12 to 13 % water dried in very pure hot nitrogen; extract water concentrated by evaporation and re-used, or depolymerised; the continuous VK column on diathermic oil below 300 C for 15 to 20 h), section 9.3.3 (wastewater with caprolactam below 0.1 %, caprolactam in the cutting fumes removed in washing towers, HTM emissions) and Tables 9.2, 9.3 and 9.5 (consumptions and emissions of continuous PA6). Mirror of INERIS AIDA", url: "https://aida.ineris.fr/sites/aida/files/documents-bref/pol_bref_1006.pdf"}
+  - {title: "US 5 218 080 A (1993) Constant composition recycle of nylon 6 polymerization wash water (facts only: about 10 % of the caprolactam unreacted and about 2.5 % cyclic oligomers; extraction at about 97 C with 1.2 L of water per kg; Table 1: 8.16 wt% lactam, 0.62 wt% cyclic dimer, 9.90 wt% extractables of a virgin polymer; recycled unhydrolysed concentrate raises the dimer)", url: "https://patents.google.com/patent/US5218080"}
+  - {title: "US 6 093 788 A (2000) Process of recovering epsilon-caprolactam from PA-6 synthesis extract water (facts only: extract water concentrated to at least 70, preferably 90 wt% solids; residual monomer and oligomers below 0.5 wt% in the chips)", url: "https://patents.google.com/patent/US6093788"}
+  - {title: "US 5 687 090 A (1997) Polymer component characterization method and process simulation apparatus (facts only: the VK tube as a vertical tube at atmospheric pressure fed at the top with caprolactam, water and stabiliser, water evaporated only in the first zone; Table III: 260 C, 1 atm, 97 wt% caprolactam and 1.0 wt% water in the feed, forward and reverse activation energies of ring opening, polycondensation and polyaddition)", url: "https://patents.google.com/patent/US5687090A/en"}
+  - {title: "Gaur, U.; Lau, S.-F.; Wunderlich, B. B.; Wunderlich, B. (1983) Heat Capacity and Other Thermodynamic Properties of Linear Macromolecules. VIII. Polyesters and Polyamides. J. Phys. Chem. Ref. Data 12(1), 65-89 (nylon 6: molten heat capacity eq. 9, equilibrium melting point 543 K and heat of fusion 26.0 kJ/mol; NIST reprint read)", doi: 10.1063/1.555678}
+  - {title: "Wikipedia, Nylon 6 and Caprolactam (accessed 2026-12-03): melting points, densities, the polymer's autoignition temperature, caprolactam's flash point, explosive limits, GHS statements and exposure limits", url: "https://en.wikipedia.org/wiki/Nylon_6"}
+  - {title: "The chemicals 1.5.2 and thermo 0.6.1 Python packages, open-source packages queried for single values (facts only, the underlying works not read; library ADR 0037): normal boiling and melting points (CRC_ORG, OPEN_NTBKM, HEOS), caprolactam's liquid heat capacity (ZABRANSKY_SPLINE_C) and latent heat (MORGAN_KOBAYASHI), acetic acid's (VDI_TABULAR, DIPPR_PERRY_8E), water's (HEOS_FIT)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polyamide-6-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

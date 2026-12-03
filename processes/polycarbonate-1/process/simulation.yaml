@@ -1,0 +1,11 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for the polymer solution, the brine
+# with its salts or the polycarbonate melt (DESIGN.md L-2). This file only records the energy mode of
+# two steps (D-006): the acid wash R201 and the brine neutralisation R401 have no cooler; their
+# neutralisation heats are below 1 kW and a few kW (scripts/balance.py prints them), so they have
+# no energy stream.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R201: {mode: adiabatic}
+  R401: {mode: adiabatic}

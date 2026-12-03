@@ -1,0 +1,59 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Ethanolamines from ethylene oxide and aqueous ammonia, issue
+# ChemE-as-Code/process-library#589. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
+# capacity is a per-unit-product normalisation for the inventory, not a claim about a
+# commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: the three ethanolamines (MEA, DEA, TEA) as formed in R-101, at the split of the reactor feed below
+  product_t_per_d: 300                  # ASSUMED (D-002): 12.5 t/h of ethanolamines formed
+  product_kg_per_h: 12500               # 100 kt/a in 8000 h; 12.47 t/h leave as products
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Ethylene oxide (high purity)
+    terminal: EOF
+    source_of_values: "9787.5 kg/h (D-002, D-003): library process ethylene-oxide-1 (product EOP, high-purity ethylene oxide 99.998 wt%); ethylene-glycol-1 is a glycols-only EO/EG plant and exports none"
+    composition_wt_percent: {EO: 100}
+    conditions: {pressure_kPa_a: 500, temperature_K: 293.15}   # from storage under nitrogen (ASSUMED); 20 C as US 5 545 757 A Example 1
+  - name: Liquid ammonia
+    terminal: NH3F
+    source_of_values: "library process ammonia-1 (product NH3, anhydrous liquid ammonia), D-003"
+    composition_wt_percent: {NH3: 100}
+    conditions: {pressure_kPa_a: 2000, temperature_K: 298.15}   # ASSUMED, pumped from the site's ammonia storage
+  - name: Demineralised make-up water
+    terminal: DMW
+    source_of_values: "the site's demineralised water: the water that leaves with the MEA product (D-006)"
+    composition_wt_percent: {H2O: 100}
+products:
+  - name: Monoethanolamine
+    terminal: MEAP
+    purity: "MEA 99.7 wt%, water 0.13 wt%, DEA 0.19 wt% (calculated from the ASSUMED splits, D-007)"
+  - name: Diethanolamine
+    terminal: DEAP
+    purity: "DEA 99.5 wt%, MEA 0.31 wt%, TEA 0.20 wt% (calculated from the ASSUMED splits, D-007)"
+  - name: Triethanolamine
+    terminal: TEAP
+    purity: "TEA 99.2 wt%, DEA 0.77 wt% (calculated from the ASSUMED splits, D-007); the 85 % commercial grade with DEA is not made here"
+  - name: TEA column residue
+    terminal: RES
+    use: "2 % of the TEA standing for the heavy ends (not modelled), to incineration (ASSUMED, D-007)"
+  - name: Ammonia column vent
+    terminal: VENT
+    use: "0.05 % of C-101's ammonia overhead with the inerts, to the site's ammonia scrubber (ASSUMED, D-005)"
+utilities:
+  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "reboilers of C-101, C-102 and C-103 (D-008)", note: ASSUMED level}
+  - {name: HP steam, pressure_kPa_a: 4000, saturation_K: 523.5, use: "reboilers of the vacuum amine columns C-201 to C-203, bottoms 460-477 K (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "R-101's jacket, the condensers and rundown coolers", note: ASSUMED (D-008)}
+  - {name: Electric power, use: "feed pumps, the ammonia vapour compressor, vacuum pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site with ethylene oxide and ammonia supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "Reactor feed: ammonia as an 87 wt% solution in water, 7.6 mol ammonia per mol ethylene oxide, the ethylene oxide fed at one point; product split 52.6/33.9/13.5 wt% MEA/DEA/TEA (US 5 545 757 A), D-004."
+  - "Ethylene oxide converted completely; by-products (glycols, higher ethoxylates) not modelled, D-004."
+  - "R-101 liquid full at 9000 kPa(a), 319 K in, 413 K out (ASSUMED inside US 5 545 757 A's 110-160 C and 50-120 bar), D-004."
+  - "ASSUMED separator splits, vent fraction, column pressures and reflux ratios (D-005 to D-008); column temperatures from thermo's vapour pressures with Raoult's law where it applies, the ammonia column's bottoms temperature ASSUMED."
+  - "No property package covers ammonia, water and the ethanolamines: the duties other than R-101's come from scripts/balance.py on constant liquid heat capacities and heats of vaporization at the condensing temperatures, ASSUMED (D-008, L-2)."

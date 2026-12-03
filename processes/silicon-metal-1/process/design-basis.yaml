@@ -1,0 +1,51 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Metallurgical-grade silicon by carbothermic reduction of quartz in a submerged-arc furnace,
+# issue ChemE-as-Code/process-library#672. The rates are the ranges of the EU Non-Ferrous Metals
+# BREF (Cusano et al. 2017, EUR 28648 EN, SRC-1) and the assumptions of Nostvold et al. (2025,
+# SRC-2). Values marked ASSUMED are engineering choices of this concept study, not owner or vendor
+# data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: refined, cast and crushed silicon lump at the product store
+  product_kg_per_h: 3000               # ASSUMED normalisation basis (D-002)
+  product_t_per_d: 72
+  operating_hours_per_year: 8000       # ASSUMED (D-002): 24 kt/a
+  turndown_percent: null               # not set at this stage
+feeds:
+  - name: Lump quartz
+    terminal: QTZ
+    source_of_values: "99.50 wt% SiO2 dry (SRC-2's assumed purity), Al2O3 0.25, CaO 0.15, Fe2O3 0.10 wt% and 1 wt% moisture ASSUMED (D-004); rate set by the product rate"
+  - name: Low-ash coal
+    terminal: COAL
+    source_of_values: "fixed carbon 58.0, volatile matter 34.0, ash 2.0, moisture 6.0 wt% as received, ASSUMED (D-004); rate set by the carbon coverage that leaves 5 % of the fixed carbon unused (SRC-2)"
+  - name: Charcoal
+    terminal: CHAR
+    source_of_values: "fixed carbon 82, volatiles 15, ash 3 wt% dry, 5 wt% moisture, ASSUMED; 300 kg/t of tapped metal ASSUMED (D-004)"
+  - name: Woodchips
+    terminal: WOOD
+    source_of_values: "45 wt% water, dry fixed carbon 16 wt%, ASSUMED; 1400 kg/t of tapped metal inside SRC-1 Table 8.7's 1000-2000 kg/t (D-004)"
+  - name: Electrode (prebaked carbon or graphite)
+    terminal: ELD
+    source_of_values: "100 kg/t (SRC-1 Table 8.7, SRC-2); 99 wt% C ASSUMED (D-004)"
+  - name: Oxygen and compressed air (ladle refining)
+    terminal: OXR
+    source_of_values: "oxygen from air separation (asu-1's GOX), mixed 1:1 by mass with air (ASSUMED), 25 mol% O2 left in the ladle gas (ASSUMED) (D-007)"
+products:
+  - name: Metallurgical-grade silicon lump
+    terminal: MGSI
+    specification: "Si 99.27, Fe 0.48, Al 0.20, Ca 0.05 wt% (Al and Ca: SRC-2's refined targets; Fe from the raw materials); silicon metal is above 96 % Si (SRC-1 section 8.1.2); the direct process of methylchlorosilanes-1 takes at least 98 % (its D-001)"
+    conditions: {temperature_K: 298.15}
+  - name: Microsilica (silica fume)
+    terminal: MSIL
+    specification: "about 98.6 wt% SiO2 and 1.4 wt% carbon in the model (alkalis and other oxides not carried, L-2); sold as a concrete and refractory additive (SRC-1 Table 8.26)"
+utilities:
+  - {name: Electricity, terminal: POWER, note: "furnace transformers at 11 400 kWh per t of tapped metal (midpoint of SRC-1 Table 8.7, D-008), plus fans, handling and crushing"}
+  - {name: Cooling water, terminal: CW, note: "electrode holders, hood, roof and charging tubes, 13 % of the furnace electricity (SRC-2, D-008); 25/40 C ASSUMED"}
+site:
+  location: generic EU site with a high-voltage grid connection (not chosen); ambient 25 C, 101.3 kPa (ASSUMED)
+assumptions:
+  - "ASSUMED: one semi-closed three-phase submerged-arc furnace of about 35 MW, without energy recovery in the base case (D-003)"
+  - "ASSUMED: silicon yield 0.86 on the charge silica (SRC-3's best pilot campaign 0.88 to 0.92; the microsilica it gives is inside SRC-1's 300-400 kg/t) (D-005)"
+  - "ASSUMED: 5 % of the fixed carbon (reductants and electrode) not used in the reduction and burnt at the charge top (SRC-2's carbon loss) (D-005)"
+  - "ASSUMED: tapping at 1600 C and hood off-gas at 750 C (SRC-2), cooled to 150 C before the bag filter (D-008)"
+  - "ASSUMED: tapping, refining and casting in batches averaged over the year (D-003)"

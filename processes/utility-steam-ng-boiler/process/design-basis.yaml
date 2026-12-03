@@ -1,0 +1,41 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Natural-gas steam boiler, a library utility (issues ChemE-as-Code/process-library#45, #122).
+# Values marked ASSUMED are choices of this concept study; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: "saturated steam at 1100 kPa(a) exported to the site MP header (D-002)"
+  steam_export_t_per_h: 20.0          # ASSUMED size inside the AP-42 small-boiler class (D-002)
+  operating_hours_per_year: 8000      # ASSUMED (D-002)
+  load: "design load only; part load, start-ups and boiler wash-outs not modelled (ASSUMED, D-002)"
+feeds:
+  - name: Demineralised water make-up
+    terminal: DMW
+    conditions: {temperature_K: 288.15, pressure_kPa_a: 300}
+    note: "From the site's demineralised water header (processes/demineralised-water-1 in the Atlas build); no condensate return (ASSUMED, D-001, D-004)."
+  - name: Natural gas
+    terminal: NG
+    conditions: {temperature_K: 288.15, pressure_kPa_a: 400}
+    note: "Taken as pure methane, LHV 50.03 MJ/kg from the formation enthalpies of process/materials.yaml (ASSUMED composition, D-006)."
+  - name: Combustion air
+    terminal: AIR
+    conditions: {temperature_K: 288.15, pressure_kPa_a: 101.325}
+    note: "Dry ambient air, 15 % excess (SRC-2, D-006)."
+products:
+  - name: MP steam
+    terminal: steam
+    grade: steam/mp-11bara
+    conditions: {pressure_kPa_a: 1100, temperature_K: 457.21, state: saturated}
+  - {name: Flue gas, terminal: STACK, items: "stack at 220 degC, 3.0 % O2 dry; NOx, CO, CH4, N2O and PM counted in the LCA by AP-42 factors (D-008)"}
+  - {name: Deaerator vent, terminal: VENT}
+  - {name: Continuous blowdown, terminal: BD, items: "4 % of the feedwater to the site wastewater treatment (D-005)"}
+utilities:
+  - {name: Electricity, terminal: POWER, note: "feed pump and forced-draught fan, medium voltage from the site grid (D-007)"}
+site:
+  description: "Generic chemical site at 15 degC ambient, country not chosen (GLO)"
+assumptions:
+  - "ASSUMED: boiler efficiency 87 % on the fuel's LHV, the EU harmonised reference value for natural-gas steam boilers built from 2016 (SRC-1), with export steam above make-up at 15 degC as the useful heat (D-003)"
+  - "ASSUMED: shell loss 1 % of the fuel's LHV input (D-003)"
+  - "ASSUMED: deaerator at 120 kPa(a), 10 % of its steam vented (SRC-3: usually 5 to 14 %) (D-004)"
+  - "ASSUMED: continuous blowdown 4 % of the feedwater, the low end of SRC-4's 4 to 8 % for demineralised make-up (D-005)"
+  - "ASSUMED: 15 % excess air (SRC-2), complete combustion in the balance (D-006)"
+  - "ASSUMED: feed pump 1250 kPa(a) at 0.60, fan 2.5 kPa at 0.65 (D-007)"

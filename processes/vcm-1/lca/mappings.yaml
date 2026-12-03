@@ -1,12 +1,18 @@
-# vcm-1's own exchange overrides for the Atlas LCI build (ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. The three feeds link to the Atlas producers on
-# main; the residues, coke, sludge and catalyst stay reported gaps (no shared treatment entry yet).
+# vcm-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>) of lca/dataset.yaml, written from the flowsheet (DESIGN.md D-011).
+#
+# Linked here: ethylene, chlorine and oxygen to the Atlas producers the Tier 1 entry already
+# linked (ethylene-1, chlor-alkali-1, asu-1 GOX), the caustic soda to chlor-alkali-1's 50 wt%
+# product, the natural gas to the shared natural-gas entry by mass. Electricity, cooling water and
+# the effluent are linked by the shared lci/mappings.yaml (its electricity, cooling-water and
+# wastewater proxies). The oxychlorination catalyst and its disposal stay gaps (no entry), as do
+# the zero-amount emission keys without a biosphere identity; lca/lca.yaml names the activity each
+# should connect to.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:ethylene": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, fossil polymer-grade ethylene from a steam cracker by pipeline, as the LVOC BREF says EDC/VCM plants are supplied (11.3.3), and as acetaldehyde-1, ethanol-1 and ethylene-glycol-1 link it. The other producer of the slug, bio-ethylene-1, makes biogenic ethylene from bio-ethanol, which the cracker-fed EU plants of the BREF data do not use, so ethylene-1 is chosen rather than left open as in ethylbenzene-1"}
-  "feed:chlorine": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas 400 kPa(a); EDC/VCM units are usually integrated with chlorine production (LVOC BREF 11.1)"}
-  "feed:oxygen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.5 mol% O2, 30 barg); its pressure is not reduced to the oxychlorination's 0.4 to 0.6 MPa"}
-  "feed:steam": {use: steam-heat, source: "steam counted as heat delivered (kWh), as hda-1 does"}
-  "feed:natural-gas":
-    atlas: false
-    source: "Pipeline natural gas: the only Atlas producer of the slug methane is hda-1's fuel gas, which is not natural gas (as styrene-1)."
+  "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene (>= 99.95 mol%) from a steam cracker, the grade both feeds take (D-003); EDC/VCM plants are supplied by pipeline from crackers (LVOC BREF 11.3.3). The other producer of the slug, bio-ethylene-1, makes biogenic ethylene from bio-ethanol, which the cracker-fed plants the BREF describes do not use, so ethylene-1 is chosen (as the Tier 1 entry and acetaldehyde-1, ethanol-1, vinyl-acetate-1 link it)"}
+  "feed:CL2": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas at 400 kPa(a), whose composition (0.81 wt% O2) the feed takes (D-003); EDC/VCM units are usually integrated with chlorine production (LVOC BREF 11.1)"}
+  "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.7 mol% O2, 31 bar(a)), let down to the oxychlorination's 800 kPa(a) (D-003)"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, kg of solution for kg of solution as both count it (D-003, D-010)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas by mass, taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas (as acetic-anhydride-1, ammonia-1)"}

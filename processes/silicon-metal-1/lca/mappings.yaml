@@ -1,0 +1,31 @@
+# silicon-metal-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml,
+# written from the flowsheet (DESIGN.md D-011).
+#
+# Linked: the furnace and auxiliary electricity to the shared high-voltage entry, the refining
+# oxygen to the Atlas producer asu-1 (GOX), the furnace cooling water to the shared cooling-water
+# service and the refining slag to the shared inert-waste landfill. The quartz, coal, charcoal,
+# woodchips and electrode stay reported gaps (CONTRIBUTING, "Gaps"): no library process makes them
+# and the shared vocabulary has no entry for them yet. The microsilica is a co-product of the
+# dataset's allocation, not an exchange to link.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:POWER": {use: electricity-high-voltage, source: "the furnace transformers take power above 24 kV, the auxiliaries are lumped with them (D-008); the grid of the site country is a placeholder for a smelter's contracted supply (D-011)"}
+  "feed:OXR": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.5 mol% O2 or more), to the refining ladle (D-007); its 31 bar(a) is not reduced to the ladle's 6 bar(a)"}
+  "product:CW": {use: cooling-water, source: "heat rejected by the furnace's electrode holders, hood, roof and charging tubes to a closed cooling-water circuit, per kWh (D-008)"}
+  "product:SLAG": {use: inert-waste-landfill, source: "refining slag (SiO2, CaO, Al2O3) to landfill, ASSUMED inert (D-007); plants also remelt it in ferrosilicon furnaces, which is not modelled"}
+  "feed:QTZ":
+    atlas: false
+    source: "Lump quartz; no supplier in the library or the shared vocabulary yet (D-011)."
+  "feed:COAL":
+    atlas: false
+    source: "Low-ash coal by mass; the registry's hard-coal has no producer and the shared vocabulary no coal entry yet (D-011)."
+  "feed:CHAR":
+    atlas: false
+    source: "Charcoal; no supplier in the library or the shared vocabulary yet (D-011)."
+  "feed:WOOD":
+    atlas: false
+    source: "Woodchips; no supplier in the library or the shared vocabulary yet (D-011)."
+  "feed:ELD":
+    atlas: false
+    source: "Carbon or graphite electrode; no supplier in the library or the shared vocabulary yet (D-011)."

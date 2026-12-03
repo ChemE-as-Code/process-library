@@ -1,0 +1,74 @@
+# Goal and scope of the utility-chiller LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008): every exchange of the chiller
+# per 1000 kWh of cold delivered as chilled water at 6 degC, the basis of the Tier 1 dataset it
+# supersedes. One hour of operation of the 1000 kW design is that basis, so lca/dataset.yaml
+# (per hour) holds the same amounts per 1000 kWh. The electricity links the shared grid entry and
+# the condenser heat the Atlas cooling tower in the library build; the R-134a make-up links its
+# background in the shared mappings; the R-134a lost is an emission to air (HFC-134a). Here, in
+# the plant's own assessment, the inputs stay gaps (`missing:` with what each connects to): never
+# zero, and no values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of cold delivered as chilled water at 6 degC by a
+  water-cooled R-134a vapour-compression chiller at the concept stage: the compressor and
+  chilled-water pump electricity, the condenser heat to cooling water and the refrigerant
+  make-up and losses (leakage, installation and end of life, annualised) per 1000 kWh of cold,
+  as the foreground of the library's chilled-water utility. No impact results in the plant's own
+  assessment: its backgrounds are linked in the Atlas build only (D-008).
+functional_unit: {product: cold, amount: 1000, unit: kWh, source: "1000 kWh of cold delivered to the consumers as chilled water supplied at 6 degC and returned at 12 degC, energy stream E3 (D-002, D-008); the basis of the superseded Tier 1 dataset"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as demineralised-water-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Water-cooled single-stage vapour-compression chiller with a semi-hermetic screw compressor, flooded evaporator and shell-and-tube condenser, R-134a; 1000 kW of cold, chilled water 12 to 6 degC, cooling water 25 to 35 degC; evaporating 4 degC, condensing 37 degC; full-load efficiency at ASHRAE 90.1 Path A's minimum for its size (0.628 kW/ton at AHRI 550/590 conditions), COP 5.46 at the design temperatures; chilled-water pump inside the boundary; 250 kg charge, 5 %/a leakage, 0.5 % lost at installation and 10 % at end of life over 20 a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - key: feed:electricity
+    missing: "linked to the shared grid entry `electricity` in the Atlas build (process.yaml inventory_key): electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams E1 (compressor, 186.4 kW) and E2 (chilled-water pump, 17.3 kW), D-003, D-004"
+  - key: feed:R134A
+    missing: "linked to the shared technosphere entry `1-1-1-2-tetrafluoroethane` in the Atlas build (lci/mappings.yaml, by the process.yaml inventory_key): refrigerant R-134a, per kg"
+    source: "flowsheet stream S7: 1.727 g/h, the annualised losses replaced (D-005)"
+  - key: product:heat-rejected
+    missing: "linked to processes/utility-cooling-tower in the Atlas build (process.yaml inventory_key, registry slug cooling-water): heat rejected to cooling water at 25/35 degC, per kWh"
+    source: "flowsheet energy stream E4: 1203.8 kW, the evaporator duty plus the compressor's electric input (D-003)"
+  - {key: product:LEAK, emission: true, source: "flowsheet stream S8: the R-134a lost to the atmosphere, 1.727 g per 1000 kWh of cold (D-005)"}
+  - key: emission:R134A
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "HFC-134a (CAS 811-97-2) to air: operating leakage 5 %/a of the 250 kg charge, 0.5 % lost at installation and 10 % not recovered at end of life, each over 20 a, from SRC-3's ranges for chillers (D-005). Core's packaged ipcc2021 method has no factor for it (L-5): a gap here, characterised by the background method in the Atlas build (lci/mappings.yaml biosphere R134A)"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 20 a service life ASSUMED (D-005)"
+# What the flowsheet does not hold (D-008), ASSUMED for the concept stage. The closed chilled-water
+# loop's inhibited make-up (some tens of kg of water a year) is left out: below the mass criterion
+# of the condenser's and evaporator's water flows, which this flowsheet carries as energy (D-008).
+consumables:
+  - id: lube-oil
+    title: Polyolester oil of the screw compressor (K-101)
+    unit: kg
+    per_year: 10
+    missing: "linked to the shared technosphere entry `lube-oil` in the Atlas build (lca/mappings.yaml): lubricating oil, as asu-1's machines; POE refrigeration oil has no own entry"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED oil inventory and change interval: wide"}
+    source: "ASSUMED (D-008): about 20 kg of oil in the compressor and its separator, half replaced a year at service; 1.25 g per 1000 kWh of cold"
+    disposal:
+      kind: recyclable
+      route: "used oil drained at service, collected for re-refining: cut-off at the point of recycling, burden-free (D-008)"
+      source: "the oil drained, its mass as charged (D-008)"
+dataset:
+  version: 0.2.0
+  uuid: e4c7c18b-1960-5523-b2f2-23b36098127b   # the Tier 1 dataset's, kept (D-008)
+  classification: {isic: "3530"}   # ISIC Rev.4 3530 Steam and air conditioning supply
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with a cooling-water system at 25/35 degC (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5), unreviewed"

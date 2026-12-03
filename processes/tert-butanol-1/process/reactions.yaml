@@ -1,0 +1,28 @@
+# Reactions of tert-butanol-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: a conversion specification, not kinetics. Isobutene and water react in the
+# homogeneous liquid (C4, water and the recycled tert-butanol as solubiliser) on a strongly
+# acidic sulfonic-acid ion-exchange resin in four fixed-bed reactors in series (US 7 179 948 B2;
+# DESIGN.md SRC-1). R101, the reactor train, converts 80 % of the isobutene it receives: the
+# middle of the 70 to 90 % the patent prefers (50 to 95 % in all) for the whole train, ASSUMED.
+# No side reaction: the patent says the oligomerisation of the olefins is practically
+# suppressed in this homogeneous, low-temperature operation; Nippon Oil's dimer rate (US 4 180
+# 688 A, 85-91 degC, two liquid phases), which the Tier 0 dataset used, is recorded in DESIGN.md
+# D-004 as an upper bound, not modelled.
+# Heat of reaction on the liquid basis at 298.15 K: the liquid formation enthalpies of chemicals
+# 1.5.2 (tert-butanol -359.4, water -285.8, isobutene -37.7 kJ/mol: the ideal-gas values of
+# process/materials.yaml less thermo 0.6.1's heats of vaporization at 298.15 K, 46.88, 43.99 and
+# 20.14 kJ/mol; chemicals' own Hfl gives -35.9 with CRC's liquid values). The ideal-gas value is
+# -53.1 kJ/mol. Negative = exothermic, kJ/kmol of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydration of isobutene to tert-butanol (acidic ion-exchange resin)
+    equation: C4H8 + H2O <=> C4H10O
+    stoichiometry: {IB: -1, H2O: -1, TBA: 1}
+    reversible: true
+    phase: liquid
+    catalyst: "strongly acidic sulfonic-acid cation-exchange resin (for example Amberlyst 35), 2 to 7 equiv H+/kg, beads 0.5 to 2 mm (US 7 179 948 B2)"
+    conversion: {key: IB, value: 0.80, provenance: assumed, source: "US 7 179 948 B2 (Oxeno, 2007), description: the isobutene conversion of the reactor train is held at 50 to 95 %, preferably 70 to 90 %; 80 % ASSUMED, the middle of the preferred range (D-004)"}
+    heat_of_reaction: {value: -35830, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K: chemicals 1.5.2 ideal-gas values (tert-butanol CRC, isobutene and water ATcT) less thermo 0.6.1 heats of vaporization (DIPPR_PERRY_8E for tert-butanol, HEOS_FIT for isobutene and water); header, D-008"}
+    sources: ["US 7 179 948 B2 (Oxeno Olefinchemie, 2007) Process for preparing tert-butanol", "US 4 180 688 A (Nippon Oil, 1979), Examples 3, 4, 6, 7 (by-product rates at 85-91 degC, not used)"]

@@ -1,0 +1,561 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Phthalimide by continuous reaction of molten phthalic anhydride with gaseous ammonia in an
+# ejector and a heated tube (BASF, US 4,419,519; DESIGN.md D-001). The anhydride melt from
+# phthalic-anhydride-1 is pumped and heated to 533 K (E101); liquid ammonia from ammonia-1 is
+# pumped, evaporated on the quench liquor (E102) and superheated to 533 K (E103). Both heaters
+# take their feed to 513 K on the tempered oil that cools the tubes' jacket and the last 20 K on
+# hot oil; the tempered oil's surplus goes to cooling water (Q1, D-008). The ejector M101 mixes them at about 1 mol per mol, and the tube R101 converts
+# 99.6 % of the anhydride at 538 K. In the receiver V101, let down to near atmospheric pressure,
+# 80 % of the phthalimide leaves as melt to the flaker X101; the rest leaves with the reaction
+# water as vapour (US 4,419,519, Examples 1 and 2). The off-gas is quenched in circulating water
+# (E201), the phthalimide crystals are centrifuged and washed (F201) and dried (D201) and join the
+# flakes (M301). The filtrate takes the reaction water, the excess ammonia and the unconverted
+# anhydride to the site wastewater treatment.
+# Where the values come from:
+# - conditions, conversion and splits: US 4,419,519 (SRC-1) and the design basis, else ASSUMED
+#   (D-002 to D-007);
+# - the feeds: one design specification (core ADR 0070): the anhydride S1 for 10 000 t/a of
+#   product, the ammonia S4 at the patent's ratio and the wash water S14 at an ASSUMED ratio
+#   following it (D-002, D-004, D-006);
+# - R101: a conversion step (IMID, D-004) whose duty core writes from the declared heat of
+#   reaction (core ADR 0059), less the feeds' preheat Q2 and Q3, on the oil cooler Q1; V101, F201, D201: component separators with a specified split
+#   (core ADR 0070); M101, M301: mixers; the pumps and exchangers: pass-through steps; all
+#   calculated by `cheme process propagate --fill`;
+# - the duties core does not write (the heaters, the receiver, the quench, the flaker, the
+#   dryer) and the temperatures of the wash and product mixing: scripts/balance.py (library
+#   ADR 0027, D-008); the drives' power: ASSUMED allowances (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Phthalimide from molten phthalic anhydride and ammonia in an ejector and tube reactor (10 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 10 000 t/a of phthalimide flakes in 8000 h (D-002)", default: true}
+tolerance: {abs: 0.05, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+specs:
+  - id: rate
+    vary:
+      stream: S1
+      initial: 1260.0
+      with: {S4: 0.115385, S14: 0.10}
+    target: {stream: S19, quantity: annual, value: 10000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "10 000 t/a of product in 8000 h, ASSUMED normalisation basis (D-002); per kg of anhydride: ammonia 0.115385 kg, the 82.5 / 715 of US 4,419,519 Example 2 (1.00349 mol per mol, D-004), and wash water 0.10 kg, about 0.5 kg per kg of centrifuge cake, ASSUMED (D-006)"
+
+feeds:
+  - {id: PA, title: "Phthalic anhydride melt (phthalic-anhydride-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3, title: "Liquid ammonia, refrigerated (ammonia-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: Demineralised water (cake wash), category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: p102, direction: out, kind: energy}
+      - {id: x101, direction: out, kind: energy}
+      - {id: e201, direction: out, kind: energy}
+      - {id: f201, direction: out, kind: energy}
+      - {id: d201, direction: out, kind: energy}
+  - id: HOIL
+    title: Hot oil 593/573 K (natural-gas-fired heater)
+    category: utility
+    utility:
+      kind: hot_oil
+      level: hot-oil circuit 593/573 K
+      supply_temperature: {value: 593.15, provenance: assumed, source: "D-008: hot oil 320 C supply, 55 K above the receiver's 538 K; the heater fired on natural gas, ASSUMED"}
+      return_temperature: {value: 573.15, provenance: assumed, source: D-008}
+      min_approach: {value: 20, provenance: assumed, source: D-008}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+      - {id: e103, direction: out, kind: energy}
+      - {id: v101, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 400 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 400, provenance: assumed, source: "design basis (D-008)"}
+      supply_temperature: {value: 416.8, provenance: given, source: "saturation at 400 kPa(a), IAPWS-97"}
+      min_approach: {value: 10, provenance: assumed, source: D-008}
+    ports:
+      - {id: d201, direction: out, kind: energy}
+products:
+  - {id: PIP, title: Phthalimide flakes to bagging, category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Filtrate to the site wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Dryer vapour to atmosphere (after the dust filter), category: off_gas, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis"}
+      min_approach: {value: 5, provenance: assumed, source: "design basis"}
+    ports: [{id: x101, direction: in, kind: energy}, {id: e201, direction: in, kind: energy}, {id: r101, direction: in, kind: energy}]
+
+blocks:
+  - id: FEED
+    title: Feed preparation (anhydride melt heating, ammonia evaporation and superheating)
+    class: ProcessStep
+    ports:
+      - {id: pa, direction: in}
+      - {id: nh3, direction: in}
+      - {id: pa_hot, direction: out}
+      - {id: nh3_gas, direction: out}
+      - {id: power_pa, direction: in, kind: energy}
+      - {id: power_nh3, direction: in, kind: energy}
+      - {id: tp_pa, direction: in, kind: energy}
+      - {id: tp_nh3, direction: in, kind: energy}
+      - {id: ho_pa, direction: in, kind: energy}
+      - {id: ho_nh3, direction: in, kind: energy}
+      - {id: q_vap, direction: in, kind: energy}
+  - id: REACT
+    title: Ejector, tube reactor and receiver
+    class: ReactingChemicals
+    ports:
+      - {id: pa, direction: in}
+      - {id: nh3, direction: in}
+      - {id: melt, direction: out}
+      - {id: offgas, direction: out}
+      - {id: hoil, direction: in, kind: energy}
+      - {id: tp_pa, direction: out, kind: energy}
+      - {id: tp_nh3, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: RECOVER
+    title: Off-gas quench, centrifuge and dryer (phthalimide recovered from the off-gas)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: offgas, direction: in}
+      - {id: wash, direction: in}
+      - {id: dry, direction: out}
+      - {id: filtrate, direction: out}
+      - {id: vent, direction: out}
+      - {id: q_vap, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: lps, direction: in, kind: energy}
+      - {id: power_quench, direction: in, kind: energy}
+      - {id: power_cf, direction: in, kind: energy}
+      - {id: power_dryer, direction: in, kind: energy}
+  - id: FLAKE
+    title: Flaking and product collection
+    class: Cooling
+    ports:
+      - {id: melt, direction: in}
+      - {id: dry, direction: in}
+      - {id: product, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy}
+
+steps:
+  # --- FEED ------------------------------------------------------------------------------------
+  - id: P101
+    block: FEED
+    title: Anhydride melt pump (heated)
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: pa}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_pa}
+  - id: E101
+    block: FEED
+    title: Anhydride melt heater (tempered oil to 513 K, hot oil to 533 K)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: pa_hot}
+      - {id: q_pre, direction: in, kind: energy, delegates: tp_pa}
+      - {id: q, direction: in, kind: energy, delegates: ho_pa}
+  - id: P102
+    block: FEED
+    title: Liquid ammonia pump
+    class: Pumping
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in, delegates: nh3}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_nh3}
+  - id: E102
+    block: FEED
+    title: Ammonia evaporator (heated by the quench liquor)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: q_vap}
+  - id: E103
+    block: FEED
+    title: Ammonia superheater (tempered oil to 513 K, hot oil to 533 K)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: nh3_gas}
+      - {id: q_pre, direction: in, kind: energy, delegates: tp_nh3}
+      - {id: q, direction: in, kind: energy, delegates: ho_nh3}
+  # --- REACT -----------------------------------------------------------------------------------
+  - id: M101
+    block: REACT
+    title: Ejector (ammonia into the anhydride melt)
+    class: Mixing
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: pa, direction: in, delegates: pa}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: out, direction: out}
+  - id: R101
+    block: REACT
+    title: Tube reactor (jacket cooled by a tempered-oil circuit)
+    class: ReactingChemicals
+    reactions: [IMID]
+    reactor: conversion
+    energy_port: cw
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: tp_e101, direction: out, kind: energy, delegates: tp_pa}
+      - {id: tp_e103, direction: out, kind: energy, delegates: tp_nh3}
+  - id: V101
+    block: REACT
+    title: Receiver (melt separated from the vapour, jacketed, near atmospheric pressure)
+    class: SeparatingByThermalProcess
+    links: [{target: equipment, ref: V-101}]
+    recovery:
+      outlets: {melt: {PI: 0.79972, PA: 0.42222, NH3: 0.0, H2O: 0.0}}
+      provenance: given
+      source: >-
+        US 4,419,519 (SRC-1), Example 2, computed by us: 567 of the 709 parts/h of phthalimide
+        leave as melt (0.79972; Example 1: 316 of 395, 0.800), the rest with the off-gas; the
+        melt's 0.2 % anhydride (1.134 parts/h) is 0.42222 of the 2.686 parts/h left unconverted;
+        the water and the excess ammonia leave as vapour (D-005)
+    ports:
+      - {id: in, direction: in}
+      - {id: melt, direction: out, delegates: melt}
+      - {id: gas, direction: out, delegates: offgas}
+      - {id: q, direction: in, kind: energy, delegates: hoil}
+  # --- RECOVER ---------------------------------------------------------------------------------
+  - id: E201
+    block: RECOVER
+    title: Off-gas quench (circulating water, liquor cooler)
+    class: Cooling
+    links: [{target: equipment, ref: C-201}, {target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: offgas}
+      - {id: out, direction: out}
+      - {id: q_nh3, direction: out, kind: energy, delegates: q_vap}
+      - {id: q_cw, direction: out, kind: energy, delegates: cw}
+      - {id: power, direction: in, kind: energy, delegates: power_quench}
+  - id: F201
+    block: RECOVER
+    title: Centrifuge with cake wash
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: F-201}]
+    recovery:
+      outlets: {cake: {PI: 0.99934, PA: 0.1830, NH3: 0.0, H2O: 0.1583}}
+      provenance: assumed
+      source: >-
+        D-006: phthalimide to the cake but what the filtrate dissolves (0.7 g per kg of water at
+        313 K, HSDB via PubChem), ASSUMED; the anhydride's share so that the recovered product
+        holds the 0.2 % of US 4,419,519 Example 2 (0.284 of the 1.552 parts/h in the off-gas,
+        0.1830); the ammonia stays in the filtrate (as ammonium salts, ASSUMED); water for a cake
+        with 15 wt% moisture, ASSUMED
+    ports:
+      - {id: slurry, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: cake, direction: out}
+      - {id: filtrate, direction: out, delegates: filtrate}
+      - {id: power, direction: in, kind: energy, delegates: power_cf}
+  - id: D201
+    block: RECOVER
+    title: Contact dryer (LP steam)
+    class: Drying
+    links: [{target: equipment, ref: D-201}]
+    recovery:
+      outlets: {vap: {H2O: 1.0, PI: 0.0, PA: 0.0, NH3: 0.0}}
+      provenance: assumed
+      source: "D-006: the cake dried to the product's moisture, taken as none (no open specification read); the dust held back by the dryer's filter, ASSUMED"
+    ports:
+      - {id: in, direction: in}
+      - {id: dry, direction: out, delegates: dry}
+      - {id: vap, direction: out, delegates: vent}
+      - {id: q, direction: in, kind: energy, delegates: lps}
+      - {id: power, direction: in, kind: energy, delegates: power_dryer}
+  # --- FLAKE -----------------------------------------------------------------------------------
+  - id: X101
+    block: FLAKE
+    title: Flaker (cooled drum)
+    class: Cooling
+    links: [{target: equipment, ref: X-101}]
+    ports:
+      - {id: in, direction: in, delegates: melt}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M301
+    block: FLAKE
+    title: Product collection (flakes and recovered phthalimide)
+    class: Mixing
+    links: [{target: equipment, ref: T-301}]
+    ports:
+      - {id: flakes, direction: in}
+      - {id: rec, direction: in, delegates: dry}
+      - {id: out, direction: out, delegates: product}
+
+streams:
+  # --- feeds -----------------------------------------------------------------------------------
+  - id: S1
+    title: Phthalic anhydride melt
+    from: PA.out
+    to: P101.in
+    template: anhydride
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "D-003: phthalic-anhydride-1's product pump (its S13 at 300 kPa(a))"}
+        temperature: {value: 433.15, provenance: assumed, source: "D-003: phthalic-anhydride-1's melt to storage at 433.15 K"}
+        phase: {value: liquid, provenance: assumed, source: "melt"}
+        composition: {basis: mole_fraction, values: {PA: 1.0}, provenance: assumed, source: "D-003: taken as pure; phthalic-anhydride-1 delivers 99.99 wt%"}
+        flow: {value: 1260.75, provenance: calculated, source: 'cheme process propagate: spec rate (S19 t/a 10000)', fingerprint: 2fc5245e273355ca}
+  - id: S2
+    title: Anhydride melt to the heater
+    from: P101.out
+    to: E101.in
+    template: anhydride
+    state:
+      design:
+        pressure: {value: 700.0, provenance: assumed, source: "D-007: pump discharge for the ejector at 495 kPa(a)"}
+        temperature: {value: 433.15, provenance: assumed, source: "D-007: the pump's heat not counted"}
+        phase: {value: liquid, provenance: assumed, source: "melt"}
+        flow: {value: 1260.75, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 124d8d7e9e5cf4e0}
+        composition: {basis: mole_fraction, values: {PA: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 124d8d7e9e5cf4e0}
+  - id: S3
+    title: Hot anhydride melt to the ejector
+    from: E101.out
+    to: M101.pa
+    template: anhydride
+    state:
+      design:
+        pressure: {value: 650.0, provenance: assumed, source: "D-007"}
+        temperature: {value: 533.15, provenance: given, source: "US 4,419,519, Examples 1 and 2: anhydride fed at 260 C"}
+        phase: {value: liquid, provenance: assumed, source: "melt"}
+        flow: {value: 1260.75, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S2', fingerprint: e7a34c2f5cfdb43a}
+        composition: {basis: mole_fraction, values: {PA: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S2', fingerprint: e7a34c2f5cfdb43a}
+  - id: S4
+    title: Liquid ammonia
+    from: NH3.out
+    to: P102.in
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 110.0, provenance: assumed, source: "D-003: ammonia-1's refrigerated product (its S60, 110 kPa(a))"}
+        temperature: {value: 240.15, provenance: assumed, source: "D-003: ammonia-1's refrigerated product (240.15 K)"}
+        phase: {value: liquid, provenance: assumed, source: "refrigerated liquid"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: taken as pure; ammonia-1 delivers 99.98 mol%"}
+        flow: {value: 145.472, provenance: calculated, source: 'cheme process propagate: spec rate (0.115385 x S1)', fingerprint: 2fc5245e273355ca}
+  - id: S5
+    title: Liquid ammonia to the evaporator
+    from: P102.out
+    to: E102.in
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 800.0, provenance: assumed, source: "D-007"}
+        temperature: {value: 240.15, provenance: assumed, source: "D-007: the pump's heat not counted"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 145.472, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S4', fingerprint: c40565fad24c13e9}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S4', fingerprint: c40565fad24c13e9}
+  - id: S6
+    title: Ammonia vapour (saturated)
+    from: E102.out
+    to: E103.in
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 750.0, provenance: assumed, source: "D-007"}
+        temperature: {value: 289.04, provenance: given, source: "saturation at 750 kPa(a), CoolProp 8.0.0 (Gao et al. 2020 equation of state)"}
+        phase: {value: vapor, provenance: assumed, source: "saturated vapour"}
+        flow: {value: 145.472, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: 0d96bdc302f93028}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: 0d96bdc302f93028}
+  - id: S7
+    title: Superheated ammonia to the ejector
+    from: E103.out
+    to: M101.nh3
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 600.0, provenance: given, source: "US 4,419,519, Example 2: ammonia at 6 bar"}
+        temperature: {value: 533.15, provenance: given, source: "US 4,419,519, Examples 1 and 2: ammonia at 260 C"}
+        phase: {value: vapor, provenance: assumed, source: "gas"}
+        flow: {value: 145.472, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S6', fingerprint: 637b72f94686fcf7}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S6', fingerprint: 637b72f94686fcf7}
+  # --- reaction --------------------------------------------------------------------------------
+  - id: S8
+    title: Ejector outlet (melt and ammonia)
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 495.0, provenance: given, source: "US 4,419,519, Example 2: ejector at 4.95 bar"}
+        temperature: {value: 533.15, provenance: given, source: "US 4,419,519, Example 2: ejector at 260 C; the reaction in the ejector is lumped into R101 (D-004)"}
+        phase: {value: two-phase, provenance: assumed, source: "melt and gas"}
+        flow: {value: 1406.22, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S7', fingerprint: 813492c4b31edcc0}
+        composition: {basis: mole_fraction, values: {PA: 0.499128, NH3: 0.500872}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S7', fingerprint: 1b9d280c58b29edb}
+  - id: S9
+    title: Tube outlet (phthalimide melt, steam)
+    from: R101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 480.0, provenance: assumed, source: "D-007: the tube's outlet, below the 4.95 bar of Example 2"}
+        temperature: {value: 538.15, provenance: given, source: "US 4,419,519, Example 2: tube at 265 C"}
+        phase: {value: two-phase, provenance: assumed, source: "melt and steam"}
+        flow: {value: 1406.22, provenance: calculated, source: 'cheme process propagate: reactor R101 from S8', fingerprint: bc40c59655fe907a}
+        composition: {basis: mole_fraction, values: {PA: 0.00187672, NH3: 0.00362072, PI: 0.497251, H2O: 0.497251}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S8', fingerprint: d3091b2798af88f7}
+  - id: S10
+    title: Phthalimide melt to the flaker
+    from: V101.melt
+    to: X101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 120.0, provenance: assumed, source: "D-005: receiver near atmospheric pressure"}
+        temperature: {value: 538.15, provenance: assumed, source: "D-005: the receiver held at the tube's 538 K on the hot-oil jacket"}
+        phase: {value: liquid, provenance: assumed, source: "melt (melting point 511 K)"}
+        flow: {value: 999.783, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: d0d8d1a1f88aaae9}
+        composition: {basis: mole_fraction, values: {PA: 0.00198866, NH3: 0.0, PI: 0.998011, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: d0d8d1a1f88aaae9}
+  - id: S11
+    title: Phthalimide flakes (solid)
+    from: X101.out
+    to: M301.flakes
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: flakes leave the drum at 50 C, ASSUMED"}
+        flow: {value: 999.783, provenance: calculated, source: 'cheme process propagate: pass-through X101 from S10', fingerprint: deab79fb20d347cd}
+        composition: {basis: mole_fraction, values: {PA: 0.00198866, NH3: 0.0, PI: 0.998011, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through X101 from S10', fingerprint: deab79fb20d347cd}
+  - id: S12
+    title: Receiver off-gas (steam, phthalimide vapour, ammonia, anhydride)
+    from: V101.gas
+    to: E201.in
+    template: process
+    state:
+      design:
+        pressure: {value: 120.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 538.15, provenance: assumed, source: D-005}
+        phase: {value: vapor, provenance: assumed, source: "D-005: vapour (the phthalimide's partial pressure is checked in D-005)"}
+        flow: {value: 406.437, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: d0d8d1a1f88aaae9}
+        composition: {basis: mole_fraction, values: {PA: 0.00180258, NH3: 0.00601903, PI: 0.165556, H2O: 0.826622}, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: d0d8d1a1f88aaae9}
+  # --- recovery --------------------------------------------------------------------------------
+  - id: S13
+    title: Quench slurry (phthalimide crystals in water)
+    from: E201.out
+    to: F201.slurry
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: quench liquor held at 40 C by its cooler, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "slurry"}
+        flow: {value: 406.437, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S12', fingerprint: 6cc613e3f6000deb}
+        composition: {basis: mole_fraction, values: {PA: 0.00180258, NH3: 0.00601903, PI: 0.165556, H2O: 0.826622}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S12', fingerprint: 6cc613e3f6000deb}
+  - id: S14
+    title: Cake wash water
+    from: DMW.out
+    to: F201.wash
+    template: water
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "site supply"}
+        temperature: {value: 298.15, provenance: assumed, source: "site supply"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "demineralised water"}
+        flow: {value: 126.075, provenance: calculated, source: 'cheme process propagate: spec rate (0.1 x S1)', fingerprint: 2fc5245e273355ca}
+  - id: S15
+    title: Filtrate to wastewater treatment
+    from: F201.filtrate
+    to: WW.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 307.66, provenance: assumed, source: "scripts/balance.py: the slurry S13 at 313.15 K and the wash water S14 at 298.15 K mixed adiabatically (D-006)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 238.153, provenance: calculated, source: 'cheme process propagate: separator F201 from S13 S14', fingerprint: 3f4baa094b932d3a}
+        composition: {basis: mole_fraction, values: {PA: 0.00115273, NH3: 0.00471127, PI: 8.55265e-05, H2O: 0.99405}, provenance: calculated, source: 'cheme process propagate: separator F201 from S13 S14', fingerprint: 3f4baa094b932d3a}
+  - id: S16
+    title: Washed cake (15 wt% water)
+    from: F201.cake
+    to: D201.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 307.66, provenance: assumed, source: "scripts/balance.py: the slurry S13 at 313.15 K and the wash water S14 at 298.15 K mixed adiabatically (D-006)"}
+        flow: {value: 294.359, provenance: calculated, source: 'cheme process propagate: separator F201 from S13 S14', fingerprint: 3f4baa094b932d3a}
+        composition: {basis: mole_fraction, values: {PA: 0.000815256, NH3: 0.0, PI: 0.40889, H2O: 0.590294}, provenance: calculated, source: 'cheme process propagate: separator F201 from S13 S14', fingerprint: 3f4baa094b932d3a}
+  - id: S17
+    title: Dryer vapour
+    from: D201.vap
+    to: VENT.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 373.15, provenance: assumed, source: "D-006: vapour leaves at 100 C, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "steam"}
+        flow: {value: 44.1403, provenance: calculated, source: 'cheme process propagate: separator D201 from S16', fingerprint: c59ac899e9d26e9c}
+        composition: {basis: mole_fraction, values: {PA: 0.0, NH3: 0.0, PI: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S16', fingerprint: c59ac899e9d26e9c}
+  - id: S18
+    title: Dried recovered phthalimide
+    from: D201.dry
+    to: M301.rec
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-006: product leaves the dryer at 80 C, ASSUMED"}
+        flow: {value: 250.219, provenance: calculated, source: 'cheme process propagate: separator D201 from S16', fingerprint: c59ac899e9d26e9c}
+        composition: {basis: mole_fraction, values: {PA: 0.00198986, NH3: 0.0, PI: 0.99801, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D201 from S16', fingerprint: c59ac899e9d26e9c}
+  - id: S19
+    title: Phthalimide product to bagging
+    from: M301.out
+    to: PIP.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        temperature: {value: 329.16, provenance: assumed, source: "scripts/balance.py: the flakes S11 at 323.15 K and the dried phthalimide S18 at 353.15 K mixed adiabatically (D-006)"}
+        flow: {value: 1250.0, provenance: calculated, source: 'cheme process propagate: mixer M301 from S11 S18', fingerprint: af95015cbe641bfc}
+        composition: {basis: mole_fraction, values: {PA: 0.0019889, NH3: 0.0, PI: 0.998011, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S11 S18', fingerprint: 279a34abb2e44369}
+  # --- energy ----------------------------------------------------------------------------------
+  - {id: Q1, title: "Tempered-oil cooler: the tubes' reaction heat not used to preheat the feeds, to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 55.5887, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S8 S9', fingerprint: 9d7cc6bcb7b99c92}}}}
+  - {id: Q2, title: Anhydride melt preheat to 513 K (tempered oil from the tubes' jacket), kind: energy, from: R101.tp_e101, to: E101.q_pre, state: {design: {duty: {value: 46.748, provenance: assumed, source: "scripts/balance.py: the anhydride melt S2 heated from 433.15 to 513.15 K on the tempered oil (liquid enthalpy of the table: CRC gas dHf, thermo ideal-gas cp less the DIPPR heat of vaporization) (D-008)"}}}}
+  - {id: Q9, title: Anhydride melt trim heat 513 to 533 K (hot oil), kind: energy, from: HOIL.e101, to: E101.q, state: {design: {duty: {value: 12.7179, provenance: assumed, source: "scripts/balance.py: the anhydride melt S2 heated from 513.15 to 533.15 K on hot oil (as Q2) (D-008)"}}}}
+  - {id: Q3, title: Ammonia superheat to 513 K (tempered oil from the tubes' jacket), kind: energy, from: R101.tp_e103, to: E103.q_pre, state: {design: {duty: {value: 22.5802, provenance: assumed, source: "scripts/balance.py: the ammonia from saturated vapour at 750 kPa(a) to 513.15 K at 600 kPa(a) on the tempered oil (CoolProp 8.0.0) (D-008)"}}}}
+  - {id: Q10, title: Ammonia superheat 513 to 533 K (hot oil), kind: energy, from: HOIL.e103, to: E103.q, state: {design: {duty: {value: 2.05093, provenance: assumed, source: "scripts/balance.py: the ammonia from 513.15 to 533.15 K at 600 kPa(a) on hot oil (CoolProp 8.0.0) (D-008)"}}}}
+  - {id: Q4, title: Receiver duty and the melt section's heat losses (hot oil), kind: energy, from: HOIL.v101, to: V101.q, state: {design: {duty: {value: 48.4711, provenance: assumed, source: "scripts/balance.py: the phthalimide and anhydride of the off-gas S12 evaporated at 538.15 K (33.47 kW; phthalimide 70.3 kJ/mol from the table) and 15 kW of heat losses of the melt section, ASSUMED (D-005, D-008)"}}}}
+  - {id: Q5, title: Ammonia evaporator duty (from the quench liquor), kind: energy, from: E201.q_nh3, to: E102.q, state: {design: {duty: {value: 57.6245, provenance: assumed, source: "scripts/balance.py: the ammonia S5 from liquid at 240.15 K and 800 kPa(a) to saturated vapour at 750 kPa(a) (CoolProp 8.0.0), heated by the quench liquor at about 313 K (D-008)"}}}}
+  - {id: Q6, title: Quench liquor cooler (rest of the quench heat to cooling water), kind: energy, from: E201.q_cw, to: CW.e201, state: {design: {duty: {value: 136.983, provenance: assumed, source: "scripts/balance.py: the off-gas S12 quenched to 313.15 K (190.6 kW: steam condensed by IAPWS-95, phthalimide desublimed, the ammonia heat of solution not counted) plus the circulation pump P4, less the ammonia evaporator Q5 (D-006, D-008)"}}}}
+  - {id: Q7, title: Flaker cooling, kind: energy, from: X101.q, to: CW.x101, state: {design: {duty: {value: 141.454, provenance: assumed, source: "scripts/balance.py: the melt S10 solidified (fusion 28.6 kJ/mol, NIST WebBook) and cooled from 538.15 to 323.15 K at thermo heat capacities (D-005, D-008)"}}}}
+  - {id: Q8, title: Dryer heating (LP steam), kind: energy, from: LPS.d201, to: D201.q, state: {design: {duty: {value: 34.5268, provenance: assumed, source: "scripts/balance.py: the cake S16 dried: its water to saturated vapour at 373.15 K (IAPWS-95) and the solid heated to 353.15 K; the dryer losses not counted (D-006, D-008)"}}}}
+  - {id: P1, title: Anhydride melt pump power, kind: energy, from: POWER.p101, to: P101.power, state: {design: {duty: {value: 1.0, provenance: assumed, source: "D-008: ASSUMED allowance (hydraulic power about 0.1 kW)"}}}}
+  - {id: P2, title: Ammonia pump power, kind: energy, from: POWER.p102, to: P102.power, state: {design: {duty: {value: 0.5, provenance: assumed, source: "D-008: ASSUMED allowance (hydraulic power about 0.04 kW)"}}}}
+  - {id: P3, title: Flaker drive power, kind: energy, from: POWER.x101, to: X101.power, state: {design: {duty: {value: 4.0, provenance: assumed, source: "D-008: ASSUMED allowance for the drum drive and the flake conveyor"}}}}
+  - {id: P4, title: Quench liquor circulation pump power, kind: energy, from: POWER.e201, to: E201.power, state: {design: {duty: {value: 4.0, provenance: assumed, source: "D-008: ASSUMED allowance"}}}}
+  - {id: P5, title: Centrifuge power, kind: energy, from: POWER.f201, to: F201.power, state: {design: {duty: {value: 11.0, provenance: assumed, source: "D-008: ASSUMED allowance for a peeler or pusher centrifuge on about 0.3 t/h of cake"}}}}
+  - {id: P6, title: Dryer drive and fan power, kind: energy, from: POWER.d201, to: D201.power, state: {design: {duty: {value: 5.0, provenance: assumed, source: "D-008: ASSUMED allowance"}}}}
+layout: {bfd: {}, pfd: {}}

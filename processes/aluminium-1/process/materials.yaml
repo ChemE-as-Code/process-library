@@ -1,0 +1,49 @@
+# Components and templates of aluminium-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the formulas with the IUPAC 2021 abridged
+# standard atomic weights (Al 26.982, C 12.011, O 15.999, F 18.998, Na 22.990, S 32.06,
+# H 1.008, N 14.007).
+#
+# An inventory basis, not a melt speciation (DESIGN.md D-004, L-1):
+# - the bath (cryolite with excess AlF3, CaF2 and dissolved alumina) is written as its neutral
+#   compounds: AlF3 (the bath's aluminium fluoride, the make-up and what the dry scrubber forms),
+#   Na3AlF6 (cryolite formed from the soda of the alumina) and Al2O3; the fluoro-aluminate ions of
+#   the melt are not components;
+# - the anode is carbon with its sulfur (the model anode C130S of the Tier 1 dataset, 2.01 wt% S,
+#   IPCC 2006 Table 4.11 default; its 0.4 wt% ash counted as carbon, D-005);
+# - LOI is the water the alumina brings (moisture and loss on ignition), kept apart from water
+#   vapour so that the bag filter can return it with the alumina (D-007);
+# - particulate fluoride (bath fume) is the bath's own AlF3 and Na3AlF6 carried into the pot gas,
+#   dust is its Al2O3 (D-007).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: Al, name: Aluminium (liquid metal), formula: Al, cas: 7429-90-5, molar_mass: 26.982}
+  - {id: Al2O3, name: "Aluminium oxide (alumina; dissolved in the bath, dust)", formula: Al2O3, cas: 1344-28-1, molar_mass: 101.961}
+  - {id: Na2O, name: Sodium oxide (soda impurity of the alumina), formula: Na2O, cas: 1313-59-3, molar_mass: 61.979}
+  - {id: LOI, name: Water bound in the alumina (moisture and loss on ignition), formula: H2O, cas: 7732-18-5, molar_mass: 18.015}
+  - {id: AlF3, name: Aluminium fluoride (bath and fluorinated alumina), formula: AlF3, cas: 7784-18-1, molar_mass: 83.976}
+  - {id: Na3AlF6, name: Cryolite (bath), formula: Na3AlF6, cas: 13775-53-6, molar_mass: 209.940}
+  - {id: C, name: Anode carbon, formula: C, cas: 7440-44-0, molar_mass: 12.011}
+  - {id: S, name: Anode sulfur, formula: S, cas: 7704-34-9, molar_mass: 32.06}
+  - {id: N2, name: Nitrogen (air), formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  - {id: O2, name: Oxygen (air), formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: CO2, name: Carbon dioxide, formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+  - {id: CO, name: Carbon monoxide, formula: CO, cas: 630-08-0, molar_mass: 28.010, normal_boiling_point: 81.6}
+  - {id: SO2, name: Sulfur dioxide, formula: SO2, cas: 7446-09-5, molar_mass: 64.058, normal_boiling_point: 263.1}
+  - {id: HF, name: Hydrogen fluoride, formula: HF, cas: 7664-39-3, molar_mass: 20.006, normal_boiling_point: 292.7}
+  - {id: H2O, name: Water vapour, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: CF4, name: Tetrafluoromethane, formula: CF4, cas: 75-73-0, molar_mass: 88.003, normal_boiling_point: 145.1}
+  - {id: C2F6, name: Hexafluoroethane, formula: C2F6, cas: 76-16-4, molar_mass: 138.010, normal_boiling_point: 194.9}
+templates:
+  - {id: alumina, title: "Smelter-grade alumina (fresh or fluorinated)", components: [Al2O3, Na2O, LOI, AlF3, Na3AlF6]}
+  - {id: anode, title: "Prebaked carbon anode (net consumption)", components: [C, S]}
+  - {id: fluoride, title: Aluminium fluoride, components: [AlF3]}
+  - {id: air, title: Air, components: [N2, O2]}
+  # every stream downstream of the feeds carries all components (propagate writes the zeros)
+  - {id: process, title: "Process streams (metal, bath, alumina, anode, pot gas)", components: [Al, Al2O3, Na2O, LOI, AlF3, Na3AlF6, C, S, N2, O2, CO2, CO, SO2, HF, H2O, CF4, C2F6]}
+# No property package covers molten cryolite, liquid aluminium or the solids (core's packages are
+# gas mixtures); the cell's duties come from core's Faraday balance, the rest from hand balances
+# (DESIGN.md D-008, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

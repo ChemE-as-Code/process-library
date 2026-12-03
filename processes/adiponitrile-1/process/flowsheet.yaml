@@ -1,0 +1,524 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathode,
+# steel anode, an emulsion of acrylonitrile in an aqueous potassium phosphate electrolyte with a
+# quaternary ammonium salt), decantation and distillation, 100 kt/a (D-001, D-002). Where the
+# values come from:
+# - the feeds: acrylonitrile as acrylonitrile-1's product, demineralised water and nitrogen
+#   (asu-1); their flows are solved by core's design specifications (`specs:`, core ADR 0070):
+#   the acrylonitrile for 100 kt/a of adiponitrile, the water for the organic phase's 12 wt% of
+#   water (US 4 789 442 A Example 1), the nitrogen for the off-gas's oxygen content (D-006);
+# - EL101 is the cell section lumped as one conversion step: the acrylonitrile's conversion and
+#   the selectivities of D-004 (US 4 789 442 A, US 3 898 140 A); its electricity and heat are core's
+#   Faraday balance (process/cells.yaml, cheme process cell);
+# - the separators' splits (`recovery:`) are ASSUMED design specifications (D-005 to D-007);
+# - the acrylonitrile recycle is torn (S13, core ADR 0060) and solved with the specifications by
+#   `cheme process propagate --fill`, which writes every flow and composition but the feeds';
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges; every other
+#   duty and power comes from scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a adiponitrile (12.5 t/h in 8000 h), undivided cells at 328 K and 2 kA/m2 (D-002, D-004)"
+    default: true
+    capacity: 12.5 t/h adiponitrile
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory (about the adiponitrile hexamethylenediamine-1 takes for its 100 kt/a), not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S13
+    initial: {flow: 10000, unit: kg/h, basis: mass_fraction, composition: {AN: 0.68, H2O: 0.30, PN: 0.02}}
+convergence: {method: wegstein, max_iterations: 200}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 14000}
+    target: {stream: S16, component: ADN, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a of adiponitrile in 8000 h, ASSUMED normalisation basis"
+  - id: water
+    vary: {stream: S2, initial: 4000}
+    target: {stream: S10, component: H2O, quantity: fraction, basis: mass, value: 0.12}
+    provenance: given
+    source: "D-005: the organic phase drawn from the cells holds about 12 wt% water (US 4 789 442 A, Example 1: about 28 wt% acrylonitrile, 50 wt% adiponitrile, 5 wt% by-products, 12 wt% water)"
+  - id: nitrogen
+    vary: {stream: S6, initial: 22000}
+    target: {stream: S7, component: O2, quantity: fraction, basis: mole, value: 0.08}
+    provenance: assumed
+    source: "D-006: the anode's oxygen diluted with nitrogen to 8 mol% O2 in the off-gas, an ASSUMED design value that makes the off-gas fuel-lean (not inert: the inerting setpoint of the gas space is below the mixture's limiting oxygen concentration with a margin, likely 3 mol% or less with hydrogen present; an open input)"
+
+feeds:
+  - {id: ANF, title: "Acrylonitrile 99.75 wt% (acrylonitrile-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DW, title: "Demineralised water make-up (the cells' water consumption and losses)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: N2F, title: "Nitrogen for the off-gas dilution (asu-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: HPS
+    title: HP steam 5000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 5000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 537.1, provenance: assumed, source: "saturation at 5000 kPa(a) (IAPWS-95), D-008"}
+    ports:
+      - {id: c201, direction: out, kind: energy}
+      - {id: c203, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 350 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 350, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 412.0, provenance: assumed, source: "saturation at 350 kPa(a) (IAPWS-95), D-008"}
+    ports:
+      - {id: c202, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: rect, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
+products:
+  - {id: ADNP, title: "Adiponitrile to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFG, title: "Off-gas (oxygen, hydrogen, nitrogen, acrylonitrile vapour) to the thermal oxidiser", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: PNCUT, title: "Propionitrile cut (with water and acrylonitrile) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: RESIDUE, title: "Distillation residue (trimer and adiponitrile) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Electrolyte purge to heavy-metal removal and biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: t101, direction: in, kind: energy}
+      - {id: el101, direction: in, kind: energy}
+      - {id: p101, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+
+blocks:
+  - id: ELY
+    title: Electrohydrodimerisation (cells, rectifiers, gas separation, decanter)
+    class: ReactingChemicals
+    ports:
+      - {id: an, direction: in}
+      - {id: dw, direction: in}
+      - {id: n2, direction: in}
+      - {id: rec, direction: in}
+      - {id: offg, direction: out}
+      - {id: ww, direction: out}
+      - {id: org, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: DIS
+    title: Distillation (lights, acrylonitrile recovery and adiponitrile columns)
+    class: Distilling
+    ports:
+      - {id: org, direction: in}
+      - {id: rec, direction: out}
+      - {id: pn, direction: out}
+      - {id: adn, direction: out}
+      - {id: res, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- cells (D-004 to D-006)
+  - id: M101
+    block: ELY
+    title: Cell feed (fresh and recovered acrylonitrile, water make-up into the circulating emulsion)
+    class: Mixing
+    ports:
+      - {id: an, direction: in, delegates: an}
+      - {id: dw, direction: in, delegates: dw}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: P101
+    block: ELY
+    title: Emulsion circulation pumps (through the cell stacks and the emulsion coolers)
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: T101
+    block: ELY
+    title: Transformer-rectifiers
+    class: ProcessStep
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: ac, direction: in, kind: energy, delegates: power}
+      - {id: dc, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy, delegates: cw1}
+  # D-004: the cell section (undivided cells, the circulating emulsion, its coolers) lumped; its
+  # electricity and heat are those of process/cells.yaml (cheme process cell)
+  - id: EL101
+    block: ELY
+    title: Undivided EHD cells (lead-alloy cathodes, steel anodes, emulsion electrolyte, cooled)
+    class: ReactingChemicals
+    reactions: [EHD, PNR, TRI, HER]
+    selectivity:
+      key: AN
+      conversion: 0.66
+      products: {ADN: 0.445, PN: 0.0695, TCH: 0.0135, H2: 0.00533333}
+      provenance: assumed
+      source: "D-004: 89 % of the acrylonitrile converted to adiponitrile (0.445 mol per mol), inside US 4 789 442 A's 88.1-89.5 % (Examples 1 to 4, Comparative Examples) and US 3 898 140 A's 87-89 % (Examples X, XI); the rest to propionitrile (6.95 %) and the trimer (4.05 % of the acrylonitrile, 0.0135 mol per mol), ASSUMED split; hydrogen from 1 % of the current (US 3 898 140 A: below 2 % hydrogen in the cell gas, 50 x %H2 / (100 - %H2) per cent of the current); the conversion 0.66 of the acrylonitrile fed to the cell section so that the organic phase holds acrylonitrile and adiponitrile at about US 4 789 442 A Example 1's 28 to 50 wt%"
+    links: [{target: equipment, ref: EL-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: dc, direction: in, kind: energy}
+      - {id: heat, direction: out, kind: energy, delegates: cw2}
+  - id: V101
+    block: ELY
+    title: Gas separator with vent condenser (anode oxygen, hydrogen, nitrile vapour)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {O2: 1.0, H2: 1.0, AN: 0.015, PN: 0.01, H2O: 0.002}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the gas disengaged from the emulsion leaves through a vent condenser at about 283 K (acrylonitrile's vapour pressure there is 7.1 kPa, thermo 0.6.1), keeping about 1.5 % of the acrylonitrile and 1 % of the propionitrile of the cells' outlet in the gas; the condensate returns to the emulsion"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: M102
+    block: ELY
+    title: Off-gas dilution with nitrogen
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: n2, direction: in, delegates: n2}
+      - {id: out, direction: out, delegates: offg}
+  - id: X101
+    block: ELY
+    title: Decanter (organic phase drawn off) and electrolyte purge (through the chelate resin)
+    class: Separating
+    recovery:
+      outlets:
+        aq: {H2O: 0.30, AN: 0.01, PN: 0.02, ADN: 0.001}
+      provenance: assumed
+      source: "D-005: ASSUMED split; part of the emulsion goes to a decanter that separates the organic phase to distillation (US 4 789 442 A); the aqueous phase goes back to the cells through a chelate resin (not a stream here), and a purge of it (30 % of the water drawn with the organic phase, about 0.1 kg per kg of adiponitrile, ASSUMED) bleeds the anode's corrosion products and the electrolyte's degradation products, with the acrylonitrile, propionitrile and adiponitrile dissolved in it"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: aq, direction: out, delegates: ww}
+      - {id: org, direction: out, delegates: org}
+  # ---------------------------------------------------------------- distillation (D-007)
+  - id: C201
+    block: DIS
+    title: Lights column (acrylonitrile, propionitrile and water overhead, vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {AN: 1.0, PN: 1.0, H2O: 1.0, ADN: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the organic phase is distilled to recover the unreacted acrylonitrile (US 4 789 442 A): the lights overhead at 25 kPa(a), crude adiponitrile at the bottom (30 kPa(a), 522 K)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: org}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: Acrylonitrile recovery column (acrylonitrile and water to the cells, propionitrile at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {AN: 0.995, H2O: 0.9, PN: 0.1}
+      provenance: assumed
+      source: "D-007: ASSUMED split; acrylonitrile (350 K) with most of the water overhead at 101 kPa(a) and back to the cells, propionitrile (370 K) at the bottom with 10 % of the water and 0.5 % of the acrylonitrile, so that propionitrile does not build up in the loop"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out, delegates: pn}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C203
+    block: DIS
+    title: Adiponitrile column (product overhead, trimer residue at the bottom, vacuum)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ADN: 0.98, TCH: 0.0005, AN: 1.0, PN: 1.0, H2O: 1.0}
+      provenance: assumed
+      source: "D-007: ASSUMED split; adiponitrile overhead at 3 kPa(a) (446 K), the trimer with 2 % of the adiponitrile to the residue through a wiped-film evaporator at the column's sump (5 kPa(a))"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E201
+    block: DIS
+    title: Product cooler
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: adn}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+
+streams:
+  - id: S1
+    title: Acrylonitrile
+    from: ANF.out
+    to: M101.an
+    template: an
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: pumped into the emulsion loop"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {AN: 0.9979, H2O: 0.0021}, provenance: assumed, source: "D-003: acrylonitrile-1's product (99.75 wt% acrylonitrile, 0.21 wt% water, 0.04 wt% acetonitrile counted as acrylonitrile here)"}
+        flow: {value: 14331.3, provenance: calculated, source: 'cheme process propagate: spec rate (S16 ADN t/a 100000)', fingerprint: acf143f6fc98516a}
+  - id: S2
+    title: Demineralised water make-up
+    from: DW.out
+    to: M101.dw
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005: demineralised water"}
+        flow: {value: 4078.85, provenance: calculated, source: 'cheme process propagate: spec water (S10 H2O mass fraction 0.12)', fingerprint: acf143f6fc98516a}
+  - id: S3
+    title: Cell feed
+    from: M101.out
+    to: P101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-004: the emulsion loop at 55 C"}
+        pressure: {value: 150, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 28199.3, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S13', fingerprint: ff7f4cb7ce76a1df}
+        composition: {basis: mole_fraction, values: {AN: 0.51644, H2O: 0.481015, ADN: 0.0, PN: 0.00254526, TCH: 0.0, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S13', fingerprint: 1a9d215664744e4b}
+  - id: S3A
+    title: Cell feed to the stacks
+    from: P101.out
+    to: EL101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-004: 55 C (US 4 789 442 A, Example 1)"}
+        pressure: {value: 400, provenance: assumed, source: "D-008: 250 kPa over the stacks and the coolers, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 28199.3, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: 13dbdcb9e6a0d8e5}
+        composition: {basis: mole_fraction, values: {AN: 0.51644, H2O: 0.481015, ADN: 0.0, PN: 0.00254526, TCH: 0.0, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: 13dbdcb9e6a0d8e5}
+  - id: S4
+    title: Cell section outlet (emulsion with the anode gas)
+    from: EL101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-004: 55 C, inside US 4 789 442 A's 20-75 C and US 3 898 140 A's 40-65 C"}
+        pressure: {value: 150, provenance: assumed, source: "D-004"}
+        flow: {value: 28199.3, provenance: calculated, source: 'cheme process propagate: reactor EL101 from S3A', fingerprint: 4fa4b323d3deb2c9}
+        composition: {basis: mole_fraction, values: {AN: 0.234106, ADN: 0.202226, PN: 0.0349771, TCH: 0.00613495, H2O: 0.398948, O2: 0.121184, H2: 0.00242368, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor EL101 from S3A', fingerprint: 40354696645401bf}
+  - id: S5
+    title: Cell gas after the vent condenser
+    from: V101.gas
+    to: M102.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-006: vent condenser outlet, ASSUMED"}
+        pressure: {value: 140, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 2396.32, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1e6d6db2058b4acc}
+        composition: {basis: mole_fraction, values: {AN: 0.0273772, ADN: 0.0, PN: 0.0027269, TCH: 0.0, H2O: 0.00622059, O2: 0.94478, H2: 0.0188956, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1e6d6db2058b4acc}
+  - id: S6
+    title: Nitrogen for the dilution
+    from: N2F.out
+    to: M102.n2
+    template: nitrogen
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: asu-1's gaseous nitrogen at the battery limit"}
+        pressure: {value: 900, provenance: assumed, source: "D-006: asu-1's product at 9 bar(a), let down"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006: asu-1's gaseous nitrogen (99.97 mol% N2, its argon and oxygen not modelled)"}
+        flow: {value: 22688.3, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S7 O2 mole fraction 0.08)', fingerprint: acf143f6fc98516a}
+  - id: S7
+    title: Off-gas to the thermal oxidiser
+    from: M102.out
+    to: OFFG.in
+    template: process
+    state:
+      design:
+        temperature: {value: 290.0, provenance: assumed, source: "D-006: the cell gas and the nitrogen mixed, ASSUMED"}
+        pressure: {value: 130, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 25084.6, provenance: calculated, source: 'cheme process propagate: mixer M102 from S5 S6', fingerprint: 7701cb6da3d72098}
+        composition: {basis: mole_fraction, values: {AN: 0.00231818, ADN: 0.0, PN: 0.000230902, TCH: 0.0, H2O: 0.000526732, O2: 0.0799998, H2: 0.0016, N2: 0.915324}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S5 S6', fingerprint: faa0fc47dc67c1f9}
+  - id: S8
+    title: Emulsion to the decanter
+    from: V101.liq
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 140, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 25803.0, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1e6d6db2058b4acc}
+        composition: {basis: mole_fraction, values: {AN: 0.264524, ADN: 0.231982, PN: 0.0397224, TCH: 0.00703765, H2O: 0.456734, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4', fingerprint: 1e6d6db2058b4acc}
+  - id: S9
+    title: Electrolyte purge
+    from: X101.aq
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 130, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 1363.42, provenance: calculated, source: 'cheme process propagate: separator X101 from S8', fingerprint: 698860982a797627}
+        composition: {basis: mole_fraction, values: {AN: 0.0188017, ADN: 0.00164887, PN: 0.00564672, TCH: 0.0, H2O: 0.973903, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S8', fingerprint: 698860982a797627}
+  - id: S10
+    title: Organic phase to distillation
+    from: X101.org
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 328.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 130, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 24439.6, provenance: calculated, source: 'cheme process propagate: separator X101 from S8', fingerprint: 698860982a797627}
+        composition: {basis: mole_fraction, values: {AN: 0.304755, ADN: 0.269694, PN: 0.0453015, TCH: 0.0081899, H2O: 0.37206, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S8', fingerprint: 698860982a797627}
+  - id: S11
+    title: Lights (acrylonitrile, propionitrile, water)
+    from: C201.top
+    to: C202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 316.0, provenance: assumed, source: "D-007: condensed at 25 kPa(a)"}
+        pressure: {value: 120, provenance: assumed, source: "D-007: pumped to C-202"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 11106.8, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: 267f891e97b5196e}
+        composition: {basis: mole_fraction, values: {AN: 0.421951, ADN: 0.000186704, PN: 0.0627226, TCH: 0.0, H2O: 0.515139, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: 267f891e97b5196e}
+  - id: S12
+    title: Crude adiponitrile
+    from: C201.bot
+    to: C203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 522.0, provenance: assumed, source: "D-007: adiponitrile's bubble point at 30 kPa(a) (thermo 0.6.1, LANDOLT)"}
+        pressure: {value: 30, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 13332.8, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: 267f891e97b5196e}
+        composition: {basis: mole_fraction, values: {AN: 0.0, ADN: 0.970513, PN: 0.0, TCH: 0.0294867, H2O: 0.0, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: 267f891e97b5196e}
+  - id: S13
+    title: Recovered acrylonitrile and water to the cells
+    from: C202.top
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 344.0, provenance: assumed, source: "D-007: the acrylonitrile-water azeotrope's condensate at 101 kPa(a), ASSUMED"}
+        pressure: {value: 200, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 9789.14, provenance: calculated, source: 'cheme process propagate: recycle C202 from S11 (tear, broyden)', fingerprint: 3b50d538ccd5866d}
+        composition: {basis: mole_fraction, values: {AN: 0.471871, ADN: 0.0, PN: 0.00704956, TCH: 0.0, H2O: 0.521079, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S11 (tear, broyden)', fingerprint: 3b50d538ccd5866d}
+  - id: S14
+    title: Propionitrile cut
+    from: C202.bot
+    to: PNCUT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 368.0, provenance: assumed, source: "D-007: the column's bottom at 110 kPa(a), ASSUMED"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1317.64, provenance: calculated, source: 'cheme process propagate: separator C202 from S11', fingerprint: dbec12c30834c82b}
+        composition: {basis: mole_fraction, values: {AN: 0.0191342, ADN: 0.0016933, PN: 0.511972, TCH: 0.0, H2O: 0.467201, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S11', fingerprint: dbec12c30834c82b}
+  - id: S15
+    title: Adiponitrile distillate
+    from: C203.top
+    to: E201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 445.9, provenance: assumed, source: "D-007: adiponitrile's bubble point at 3 kPa(a) (thermo 0.6.1, LANDOLT)"}
+        pressure: {value: 3, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12500.3, provenance: calculated, source: 'cheme process propagate: separator C203 from S12', fingerprint: 5cb1766631608e0c}
+        composition: {basis: mole_fraction, values: {AN: 0.0, ADN: 0.999984, PN: 0.0, TCH: 1.55011e-05, H2O: 0.0, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S12', fingerprint: 5cb1766631608e0c}
+  - id: S16
+    title: Adiponitrile product
+    from: E201.out
+    to: ADNP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-002: cooled to storage, above adiponitrile's 275 K melting point"}
+        pressure: {value: 200, provenance: assumed, source: "D-002"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        flow: {value: 12500.3, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S15', fingerprint: fedb88bbe25fa936}
+        composition: {basis: mole_fraction, values: {AN: 0.0, ADN: 0.999984, PN: 0.0, TCH: 1.55011e-05, H2O: 0.0, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S15', fingerprint: fedb88bbe25fa936}
+  - id: S17
+    title: Distillation residue
+    from: C203.bot
+    to: RESIDUE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 480.0, provenance: assumed, source: "D-007: the wiped-film evaporator at 5 kPa(a), ASSUMED"}
+        pressure: {value: 5, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 832.501, provenance: calculated, source: 'cheme process propagate: separator C203 from S12', fingerprint: 5cb1766631608e0c}
+        composition: {basis: mole_fraction, values: {AN: 0.0, ADN: 0.397082, PN: 0.0, TCH: 0.602918, H2O: 0.0, O2: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S12', fingerprint: 5cb1766631608e0c}
+  # ---------------------------------------------------------------- energy (D-008)
+  - {id: P1, title: AC power to the rectifiers, kind: energy, from: POWER.rect, to: T101.ac, state: {design: {duty: {value: 31293.1, provenance: assumed, source: "scripts/balance.py: P2 / 0.97, transformer-rectifier efficiency 0.97 ASSUMED (D-008)"}}}}
+  - {id: P2, title: DC power to the cells, kind: energy, from: T101.dc, to: EL101.dc, state: {design: {duty: {value: 30354.3, provenance: assumed, source: "cheme process cell (process/cells.yaml, EL101): 379 x 20.0226 kA x 4.0 V (D-004)"}}}}
+  - {id: Q1, title: Rectifier losses, kind: energy, from: T101.loss, to: CW.t101, state: {design: {duty: {value: 938.8, provenance: assumed, source: "scripts/balance.py: P1 - P2 (D-008)"}}}}
+  - {id: Q2, title: "Cell heat (to cooling water through the emulsion coolers)", kind: energy, from: EL101.heat, to: CW.el101, state: {design: {duty: {value: 26909.6, provenance: assumed, source: "cheme process cell (process/cells.yaml, EL101): P - sum(extent dH) at the isothermal 328.15 K boundary, dH at 298.15 K (D-004, D-008)"}}}}
+  - {id: P3, title: Emulsion circulation pumps, kind: energy, from: POWER.pumps, to: P101.pw, state: {design: {duty: {value: 1486.9, provenance: assumed, source: "scripts/balance.py: the emulsion flow from the oxygen formed (70.79 kmol/h) at US 4 789 442 A Example 1's Vg/Vl of 0.104 at a three-cell train's outlet, read as std L of oxygen per L of emulsion (ASSUMED), 15 256 m3/h, over 250 kPa, pump efficiency 0.75 and drive 0.95 ASSUMED (D-008)"}}}}
+  - {id: Q3, title: "Pump work dissipated in the emulsion (to cooling water)", kind: energy, from: P101.cw, to: CW.p101, state: {design: {duty: {value: 1412.5, provenance: assumed, source: "scripts/balance.py: the pumps' shaft power, dissipated in the loop and removed by the emulsion coolers (D-008)"}}}}
+  - {id: P4, title: "Vacuum systems, column and transfer pumps", kind: energy, from: POWER.aux, to: C201.pw, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: ASSUMED lump for the vacuum systems of C-201 and C-203 and the column and transfer pumps (D-008)"}}}}
+  - {id: Q4, title: C-201 reboiler, kind: energy, from: HPS.c201, to: C201.stm, state: {design: {duty: {value: 5549.5, provenance: assumed, source: "scripts/balance.py: the enthalpy balance of C-201 at reflux 0.3 ASSUMED (D-007, D-008)"}}}}
+  - {id: Q5, title: C-201 condenser, kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 4360.0, provenance: assumed, source: "scripts/balance.py: (R + 1) x the distillate condensed at 316 K (D-008)"}}}}
+  - {id: Q6, title: C-202 reboiler, kind: energy, from: LPS.c202, to: C202.stm, state: {design: {duty: {value: 7168.7, provenance: assumed, source: "scripts/balance.py: the enthalpy balance of C-202 at 1.3 times Underwood's minimum reflux for acrylonitrile/propionitrile (relative volatility 1.85), R 1.41 (D-007, D-008)"}}}}
+  - {id: Q7, title: C-202 condenser, kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 6945.3, provenance: assumed, source: "scripts/balance.py: (R + 1) x the distillate condensed at 344 K (D-008)"}}}}
+  - {id: Q8, title: C-203 reboiler and residue evaporator, kind: energy, from: HPS.c203, to: C203.stm, state: {design: {duty: {value: 2482.0, provenance: assumed, source: "scripts/balance.py: the enthalpy balance of C-203 at reflux 0.5 ASSUMED, the hot feed from C-201 flashing into the column (D-007, D-008)"}}}}
+  - {id: Q9, title: C-203 condenser, kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 2969.6, provenance: assumed, source: "scripts/balance.py: (R + 1) x the adiponitrile distillate condensed at 446 K (D-008)"}}}}
+  - {id: Q10, title: Product cooler, kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 820.9, provenance: assumed, source: "scripts/balance.py: the distillate S15 from 445.9 to 313.15 K (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

@@ -1,0 +1,31 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:propane,"Propane (C3 LPG taken as pure propane), liquid",operation,input,material,71258.7,kg/h,1.05315,kg,assumed,"missing: not mapped (an Atlas gap): no library process makes propane (natural-gas-processing-1 exports a mixed C2+ NGL); connect to: propane from natural gas liquids fractionation or a refinery, per kg",S1
+feed:AIR,Combustion air to the fired heaters,operation,input,material,172802,kg/h,2.55388,kg,assumed,free,S31
+feed:RAIR,Air to the catalyst regenerator,operation,input,material,1155.93,kg/h,0.0170837,kg,assumed,free,S35
+feed:POWER,"Electric power (machine drives, refrigeration, pumps)",operation,input,energy,45279.4,kWh/h,0.669194,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, grid mix of the (undecided) site country",P1 P2 P3 P4
+product:propylene,"Propylene, polymer grade, to storage",operation,output,material,60000.4,kg/h,1,kg,calculated,coproduct,S23
+product:H2,"Hydrogen from the PSA, to export",operation,output,material,2383.86,kg/h,0.0397307,kg,calculated,coproduct,S19
+product:FLUE,Flue gas of the fired heaters to the stacks,operation,output,material,181585,kg/h,2.68368,kg,calculated,emission,S33
+product:RVENT,Regenerator vent gas (after its scrubber) to atmosphere,operation,output,material,1247.37,kg/h,0.0184352,kg,calculated,emission,S36
+product:HPS,"HP steam raised in the heaters' convection sections, exported",operation,output,energy,18008.6,kWh/h,0.300141,kWh,calculated,coproduct,Q6
+product:AMBIENT,Heat lost from the heaters' casings to the ambient air,operation,output,energy,1863,kWh/h,0.0275337,kWh,assumed,free,Q5
+product:CW,Cooling water return,operation,output,energy,89091.5,kWh/h,1.3167,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q7 Q8 Q9 Q10 Q11 Q12
+emission:C2H4,C2H4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:C2H6,C2H6 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:C3H6,C3H6 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:C3H8,C3H8 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:CH4,CH4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:CO2,CO2 to the environment,operation,output,emission,25137.7,kg/h,0.371515,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:COKE,COKE to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S33 S36
+emission:H2,H2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S33 S36
+emission:H2O,H2O to the environment,operation,output,emission,18000.1,kg/h,0.266027,kg,calculated,free,S33 S36
+emission:N2,N2 to the environment,operation,output,emission,133440,kg/h,1.97214,kg,calculated,free,S33 S36
+emission:O2,O2 to the environment,operation,output,emission,6254.76,kg/h,0.0924405,kg,calculated,free,S33 S36
+consumable:dehydrogenation-catalyst,Platinum-tin dehydrogenation catalyst make-up,operation,input,material,1.53625,kg/h,2.27046e-05,kg,assumed,"missing: not mapped (an Atlas gap): no shared entry for a platinum-tin on alumina catalyst; should connect to its manufacture (alumina spheres, platinum, tin), the platinum never cut (docs/system-model.md section 4)",
+disposal:consumable.dehydrogenation-catalyst,Disposal: Platinum-tin dehydrogenation catalyst make-up (spent catalyst to a precious-metal refiner for its platinum (D-012)),operation,output,material,1.53625,kg/h,2.27046e-05,kg,assumed,free,consumable:dehydrogenation-catalyst
+consumable:activated-alumina,Activated alumina (dryers and guard beds),operation,input,material,109.3,kg/h,0.00161537,kg,assumed,"missing: not mapped (an Atlas gap): no shared entry for activated alumina; connect to: aluminium oxide, activated, per kg",
+disposal:consumable.activated-alumina,Disposal: Activated alumina (dryers and guard beds) (spent adsorbent to landfill (D-012)),operation,output,material,109.3,kg/h,0.00161537,kg,assumed,"missing: not mapped yet; connect to: landfill of spent alumina adsorbent, per kg",consumable:activated-alumina
+consumable:dmds,Dimethyl disulfide (sulfur injection),operation,input,material,27.295,kg/h,0.000403399,kg,assumed,"missing: not mapped (an Atlas gap): no library producer or shared entry; connect to: dimethyl disulfide, per kg",
+consumable:caustic-50,Caustic soda 50 wt% (regenerator vent scrubber),operation,input,material,127.612,kg/h,0.00188601,kg,assumed,"missing: linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution",
+consumable:phosphate,"Phosphate (boiler-water treatment, our reading)",operation,input,material,7.91625,kg/h,0.000116996,kg,assumed,"missing: not mapped (an Atlas gap): the salt is not named by the source; connect to: trisodium phosphate, per kg",
+consumable:chlorine,Chlorine (chloride make-up of the catalyst regeneration),operation,input,material,9.5125,kg/h,0.000140587,kg,assumed,"missing: linked to processes/chlor-alkali-1 (lca/mappings.yaml): chlorine gas, per kg",

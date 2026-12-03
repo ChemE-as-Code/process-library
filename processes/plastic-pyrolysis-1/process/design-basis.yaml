@@ -1,0 +1,59 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Plastic waste pyrolysis to raw pyrolysis oil, issue ChemE-as-Code/process-library#647 (upgrade
+# of the Tier 1 entry). Values marked ASSUMED are engineering choices of this concept study, not
+# owner, licensor or vendor data; every decision is in DESIGN.md. The capacity is a normalisation
+# basis for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+capacity:
+  basis: sorted mixed polyolefin packaging waste bales as received, pyrolysed on one line
+  feed_t_per_h: 5                       # ASSUMED (D-002)
+  feed_kt_per_a: 40                     # 5 t/h in 8000 h
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  oil_t_per_h: 3.279                    # scripts/balance.py: 0.690 kg per kg of dry feed (D-005)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Sorted mixed polyolefin packaging waste (bales)
+    terminal: MPO
+    source_of_values: "DKR 323-2 specification (Der Gruene Punkt 2024: purity >= 90 wt%, PET < 5 wt%, paper < 3 wt%, metals < 1 wt%); PE:PP from Petrik et al. 2024 (DKR-350); PVC, inerts and water ASSUMED; D-003"
+    composition_wt_percent: {water: 5.0, PE: 63.5, PP: 25.5, PET: 3.0, PVC: 1.0, inerts: 2.0}
+    note: "burden-free under the library's cut-off (D-002); paper, PS, PA and other plastics not modelled (D-003)"
+  - name: Nitrogen
+    terminal: N2
+    source_of_values: "ASSUMED 10 kg per t of bales for inerting (D-006)"
+  - name: Caustic soda 50 wt%
+    terminal: NAOH
+    source_of_values: "scripts/balance.py: 1.02 mol NaOH per mol HCl (ASSUMED), D-007; library process chlor-alkali-1 (product NAOH, 50 wt%)"
+  - name: Process water
+    terminal: PW
+    source_of_values: "scripts/balance.py: the scrubber bleed at 8 wt% NaCl (ASSUMED), D-007"
+products:
+  - name: Raw pyrolysis oil
+    terminal: OIL
+    use: "to upgrading (hydrotreating, fractionation) and a steam cracker, outside the boundary (D-001)"
+  - name: Pyrolysis gas exported
+    terminal: GASX
+    use: "the clean gas the kiln does not need, to a site fuel-gas network (D-007, D-011)"
+  - name: Char with the inerts
+    terminal: CHAR
+    use: "to disposal (landfill or incineration not decided, D-011)"
+  - name: Scrubber bleed
+    terminal: BRINE
+    use: "8 wt% NaCl to wastewater treatment (D-007)"
+  - name: Flue gas
+    terminal: STACK
+    use: "the kiln furnace's flue gas after the air preheater and the dryer heater (D-008)"
+utilities:
+  - {name: Electricity, use: "shredder, extruder, kiln drive, conveyors, pumps, fans", note: "D-009"}
+  - {name: Cooling water, use: "hot condenser (tempered), oil condenser, char screw", note: "25/35 degC, ASSUMED (D-009)"}
+site:
+  location: ASSUMED generic EU site with a fuel-gas network that takes the exported gas and a wastewater treatment plant
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "ASSUMED: one line of 5 t/h, 8000 h/a (D-002)"
+  - "ASSUMED: PVC 1 wt%, inerts 2 wt%, water 5 wt% of the bales; paper and other plastics left out (D-003)"
+  - "ASSUMED: dried to 0.5 wt% water; 90 % of the PVC dehydrochlorinated in the extruder (D-004, D-006)"
+  - "ASSUMED: kiln 748 K; a quarter of the polyolefin to wax per pass, 60 % of the reflux cracked per pass; sharp splits at 573 K and 313 K (D-005)"
+  - "ASSUMED: the non-condensable gas's hydrocarbons in the proportions of Petrik et al. 2024 for any polyolefin (D-005)"
+  - "ASSUMED: 10 % of the feed's LHV as the practical heat to the plastic (JRC 2026) is the heat delivered by the furnace plus the extruder's melt heat (D-008)"
+  - "ASSUMED: 3 mol% O2 in the flue gas, air preheated to 573 K, flue leaves the kiln jacket at 873 K, 2 % casing loss, dryer 70 % efficient (D-004, D-008)"
