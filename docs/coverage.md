@@ -141,7 +141,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 30 | `hydrotreating` | Hydrotreating and hydrodesulfurisation | refining | n/a, to be sourced | medium | - | sulfur-recovery | 1 | hydrotreating-1 (T1) |
 | 31 | `fcc` | Fluid catalytic cracking | refining | n/a, to be sourced | high | - | propylene-pdh | 1 | fcc-1 (T1) |
 | 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2) |
-| 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | - | 1 | adipic-acid-1 (T1) |
+| 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66 | 2 | adipic-acid-1 (T2) |
 | 34 | `acetic-acid` | Acetic acid (methanol carbonylation) | oxygenates | n/a, to be sourced | low | - | - | 1 | acetic-acid-1 (T2) |
 | 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2) |
 | 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | - | 1 | propylene-oxide-1 (T0) |
@@ -249,7 +249,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 138 | `polyamide-66` | Polyamide 66 (nylon 6,6) | polymers | n/a, to be sourced | n/a | - | - | 2 | polyamide-66-1 (T2) |
 | 139 | `methylchlorosilanes` | Methylchlorosilanes (direct process; dimethyldichlorosilane) | chlorinated-organics | 1-10 (wikipedia-direct-process) | n/a | - | tert-butyldimethylsilyl-chloride | 2 | methylchlorosilanes-1 (T2) |
 | 140 | `hexamethylenediamine` | Hexamethylenediamine (adiponitrile hydrogenation) | nitrogen-organics | n/a, to be sourced | n/a | - | polyamide-66 | 2 | hexamethylenediamine-1 (T2) |
-| 141 | `cyclohexanone` | Cyclohexanone (phenol hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | caprolactam | 2 | cyclohexanone-1 (T2) |
+| 141 | `cyclohexanone` | Cyclohexanone (phenol hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | caprolactam, adipic-acid | 2 | cyclohexanone-1 (T2) |
 | 142 | `nitrobenzene` | Nitrobenzene (mixed-acid nitration of benzene) | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, 4-aminophenol | 2 | nitrobenzene-1 (T2) |
 | 143 | `1-4-butanediol` | 1,4-Butanediol (Reppe route via butynediol) | oxygenates | 1-10 (wikipedia-1-4-butanediol) | n/a | - | tetrahydrofuran | 2 | 1-4-butanediol-1 (T2) |
 | 144 | `monoclonal-antibody` | Monoclonal antibody (therapeutic IgG by CHO fed-batch culture) | biopharmaceuticals | n/a | n/a | - | - | 2 | monoclonal-antibody-1 (T2) |

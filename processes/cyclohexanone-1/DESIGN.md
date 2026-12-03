@@ -86,6 +86,9 @@ hydrogenation the lesser-used alternative) agree with this decision, which is ma
 caprolactam, not adipic acid. Nothing here contradicts adipic-acid-1. It is not linked:
 adipic-acid-1 buys cyclohexane (`feed:cyclohexane`, a gap), not cyclohexanone or KA oil, and this
 plant makes no cyclohexane. Its KA section stays inside its own boundary.
+Update (2026-12-03, #600): adipic-acid-1 became a Tier 2 entry that takes this plant's
+cyclohexanone as its KA (its D-002) and links its feed:KAF to this dataset (product:PROD); nothing
+here changes, the link is on the consumer's side.
 
 ## D-002 Capacity and operating hours (2026-12-02)
 Decision: 11224.5 kg/h of cyclohexanone in the product stream S19 (design specification
@@ -237,7 +240,7 @@ life or loss rate; SRC-3 ran five months without replenishment, SRC-2 regenerate
 O-3).
 Linked downstream: caprolactam-1's cyclohexanone feed (feed:CHNF) now links to this entry's
 product:PROD (its lca/mappings.yaml, lca.yaml, process.yaml, README.md and D-012 updated in the
-same change). adipic-acid-1 is not linked (D-001: it buys cyclohexane).
+same change). adipic-acid-1 links its feed:KAF to product:PROD (#600, see D-001's update).
 
 ## Method and dependency table
 
