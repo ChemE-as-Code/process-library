@@ -1,35 +1,107 @@
-# Process Atlas manifest. Schema: schemas/process.schema.json. A manifest-only process: its LCI
-# dataset is lca/datasets/*.yaml, Tier 0 form, so maturity stays at concept
-# (core's cheme.lci-tier-maturity). See README.md.
+# Process Atlas manifest of benzyl-alcohol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
 schema: cheme-as-code/process/v1
 id: benzyl-alcohol-1
-title: Benzyl alcohol by continuous hydrolysis of benzyl chloride with soda solution
+title: Benzyl alcohol by continuous hydrolysis of benzyl chloride with soda solution and vacuum distillation (10 000 t/a)
 summary: >-
-  Tier 0 screening per tonne of reagent-grade benzyl alcohol: feeds, by-product, water and heat from a
-  1982 patent's pilot example, brine and CO2 by stoichiometry, electricity from core's default. No
-  flowsheet; not reviewed.
+  A continuous plant: benzyl chloride is hydrolysed with 10.9 wt% sodium carbonate solution at
+  418 K in a countercurrent reactor column with toluene as inert solvent; the CO2 is vented,
+  toluene recycled from a vacuum solvent column, and a vacuum product column gives reagent-grade
+  alcohol. Concept stage, balance solved by core, preliminary LCI.
+description: |
+  Benzyl chloride and recycled toluene (1 kg per kg) rise through a reactor column against a
+  10.9 wt% sodium carbonate solution (10 % molar excess) at 418 K and 1900 kPa(a), after
+  EP 0 064 486 A1 (Eka AB, 1982): C6H5CH2Cl + 0.5 Na2CO3 + 0.5 H2O -> C6H5CH2OH + NaCl +
+  0.5 CO2, with dibenzyl ether as the by-product. The source's Example 1 gives the conversion
+  (99.90 %) and the ether (0.55 wt% of the alcohol). The column's bottom zone extracts the
+  spent brine with the incoming toluene while its tubes heat the fresh soda solution against
+  it; cold water washes and cools the organic phase at the top. The organic phase is let down
+  in a degassing tank whose vent (the CO2, 0.207 kg per kg of product) passes a chilled
+  condenser. A vacuum solvent column takes toluene, water and unreacted benzyl chloride
+  overhead to a decanter and the toluene tank; a vacuum product column gives 99.98 wt% benzyl
+  alcohol overhead and a dibenzyl ether residue. Yield 98.3 % of theory on the benzyl chloride
+  (the source's 98.2 %). Benzyl chloride is bought in; toluene side-chain chlorination is
+  outside the boundary (DESIGN.md D-001).
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): a design
+  specification sets the benzyl chloride feed for 10 000 t/a, with the soda ash and process
+  water at the source's ratios, and a second one the toluene make-up for 1 kg of toluene per kg
+  of benzyl chloride; the recycled toluene is the tear stream, and the separators are
+  component splits (`recovery:`, ASSUMED). The reactor column's steam is written by core from
+  the heats of reaction and the liquids' heat capacities (ADR 0059); the column duties come from
+  scripts/balance.py at ASSUMED reflux ratios. Per kg of benzyl alcohol: 1.190 kg benzyl
+  chloride, 0.548 kg soda ash, 8.1 g toluene, 0.841 kWh of MP steam. It upgrades the entry's
+  Tier 0 dataset of 2026-11-06 in place (DESIGN.md D-011). See DESIGN.md for every assumption.
 families: [oxygenates]
-keywords: [benzyl alcohol, benzyl chloride, hydrolysis, sodium carbonate, soda ash, dibenzyl ether, continuous, countercurrent]
-facets: {feedstock_basis: [fossil, mineral], product_classes: [chemicals], unit_operations: [reaction, extraction, distillation], region: generic}
+keywords: [benzyl alcohol, benzyl chloride, hydrolysis, sodium carbonate, soda ash, dibenzyl ether, toluene, inert solvent, countercurrent, reactor column, extraction, degassing, vacuum distillation, continuous, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, mineral]
+  product_classes: [chemicals]
+  unit_operations: [reaction, extraction, distillation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the temperatures and the column duties' basis are assumed; the feed ratios, conversion and
+# ether formation from the patent's pilot example (DESIGN.md).
 maturity: concept
-validation: {status: unreviewed}
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 14 steps within tolerance). cheme process propagate
+    solves the benzyl chloride feed for 10 000 t/a (the soda ash, its solution water and the
+    wash water following at the ratios of EP 0 064 486 A1 Example 1) and the toluene make-up
+    for 1 kg of toluene per kg of benzyl chloride, together with the tear stream of the
+    recycled toluene (S19), the conversion reactor R101 (99.90 % conversion, 0.55 wt% dibenzyl
+    ether on the alcohol, from the same example) and six component separators with ASSUMED
+    splits checked against the example's flows and the source's grades. Propagate writes the
+    reactor column's steam from the heats of reaction (chemicals 1.5.2 formation enthalpies with
+    the CRC aqueous ions, -10.7 kJ/mol) and the liquids' heat capacities (thermo 0.6.1);
+    scripts/balance.py gives the columns' duties at ASSUMED reflux ratios (no continuous column
+    model in core), the vent condenser, the pumps and the temperatures core does not derive.
+    Preliminary gate-to-gate LCI from the flowsheet; it replaced the Tier 0 dataset. In the
+    Atlas build the soda ash is linked to soda-ash-1, the toluene to btx-1, the steam counted as
+    heat, process water, electricity, cooling water and the effluent through the shared
+    proxies, the vent's toluene to its biosphere flow (Toluene, air; no GWP factor); the benzyl
+    chloride (no library producer), the chilled water and the residue's incineration are
+    gaps. No thermal screening by core applies to a
+    conversion reactor; the hazards are reasoned in DESIGN.md D-012. cheme maturity reaches no
+    level (assumed splits); the claim `maturity: concept` is the lowest value of the schema,
+    not an evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: benzyl-chloride, role: feedstock, inventory_key: "feed:benzyl-chloride"}
-    - {chemical: sodium-carbonate, role: feedstock, inventory_key: "feed:sodium-carbonate", note: "dissolved to a 10.9 wt% solution, 10 % molar excess"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:water", note: "soda solution and wash water"}
+    - {chemical: benzyl-chloride, role: feedstock, inventory_key: "feed:BCLF", note: "Purchased benzyl chloride, 1.190 kg/kg (stoichiometric 1.1705; 98.3 % of theory to the product); no library producer yet (a gap)"}
+    - {chemical: sodium-carbonate, role: feedstock, inventory_key: "feed:SODA", note: "Light soda ash (soda-ash-1), 0.548 kg/kg, dissolved to a 10.9 wt% solution, 10 % molar excess"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water for the soda solution (4.48 kg/kg) and the washing zone (1.48 kg/kg), 5.96 kg/kg"}
+    - {chemical: toluene, role: feedstock, inventory_key: "feed:TOLF", note: "Toluene make-up (btx-1), 8.1 g/kg: the inert solvent lost to the brine, the vent and the product"}
   outputs:
-    - {chemical: benzyl-alcohol, role: main-product, inventory_key: "product:benzyl-alcohol", note: "reagent grade, at least 99.8 wt%"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:wastewater", note: "spent brine (its NaCl and excess soda are counted as emissions to water)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "CO2 of the reacted carbonate, vented at degassing"}
+    - {chemical: benzyl-alcohol, role: main-product, inventory_key: "product:BA", note: "Reagent grade (at least 99.8 wt%), modelled 99.98 wt% with 56 ppm dibenzyl ether and 10 ppm chlorine"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Spent brine with the decanter water to treatment, 6.48 kg/kg: 8.5 wt% NaCl, 0.77 wt% Na2CO3, 0.064 wt% benzyl alcohol, 0.046 wt% toluene"}
+    - {chemical: dibenzyl-ether, role: waste, inventory_key: "product:RES", note: "Product column residue to incineration, 12.1 g/kg (45 wt% dibenzyl ether, 55 wt% benzyl alcohol)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:VENT", note: "Degassing vent to atmosphere: 0.207 kg/kg CO2 of the reacted carbonate with 5.0 g/kg toluene after the vent condenser at 278 K"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "core's Tier 0 default (ASSUMED, dated)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:steam", note: "counted as heat delivered (kWh); the source gives energy without its carrier"}
-basis: {capacity: "per tonne of benzyl alcohol (the dataset's basis); no plant size"}
-publication: {status: public, license: CC-BY-4.0}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.841 kWh/kg of MP steam 1100 kPa(a): the reactor column 0.210 (cheme process propagate), the two reboilers 0.631"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.024 kWh/kg: feed pumps into the reactor column, soda conveying, vacuum and column pumps (ASSUMED drives)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.643 kWh/kg removed: the column condensers and the product cooler"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.013 kWh/kg removed by the vent condenser at 278 K"}
+basis:
+  capacity: "10 000 t/a of reagent-grade benzyl alcohol (1.25 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic chemical site with steam, cooling and chilled water and wastewater treatment (not chosen)
 references:
-  - {title: "Rantala, R. K., Hag, G. L. F. (Eka AB) (1982) Method and apparatus for the hydrolysis of alpha-chlorinated toluene compounds. European patent application EP 0 064 486 A1, Tables 1 to 3", url: "https://data.epo.org/publication-server/rest/v1.2/patents/EP0064486NWA1/document.html"}
+  - {title: "Rantala, R. K., Hag, G. L. F. (Eka AB) (1982) Method and apparatus for the hydrolysis of alpha-chlorinated toluene compounds. European patent application EP 0 064 486 A1 (reactor column with extraction, hydrolysis and washing zones, toluene as inert solvent, degassing, solvent and product columns; Example 1 in Tables 1 to 3)", url: "https://data.epo.org/publication-server/rest/v1.2/patents/EP0064486NWA1/document.html"}
   - {title: "Buysch, H.-J. et al. (Bayer AG) (1998) Process for the continuous preparation of benzyl alcohol. US patent 5,750,801 (prior art section and Example)", url: "https://patents.google.com/patent/US5750801A/en"}
   - {title: "Czechoslovak patent CS 216044 B1 (filed 1979, published 1982) Method of continuous preparation of benzyl alcohol (introduction, Examples 1 and 2; read in the machine translation of Google Patents)", url: "https://patents.google.com/patent/CS216044B1/en"}
   - {title: "IPCC (2006) 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 3, ch. 2 Mineral Industry Emissions, Table 2.1 and section 2.5", url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf"}
-repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/benzyl-alcohol-1, access: public}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): liquid formation enthalpies (CRC), aqueous-ion formation enthalpies (CRC), liquid heat capacities, heats of vaporization and vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/benzyl-alcohol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
