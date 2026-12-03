@@ -1,0 +1,186 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg TBAP",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:656d6d0fd72cd719488f4d11ab2b956402975c67b8db5f58dadfeddd63dbdb11",
+    "process/materials.yaml": "sha256:8580c6829a89d1ff7b36b329a2731e4d8dd183366283fa5791eeefceac611cb7",
+    "process/flowsheet.yaml": "sha256:a1361ec20b8d80bc55a46de1d0d1be5a582bed0552410e6a6d3e4fe365bbc759",
+    "lca/lca.yaml": "sha256:4ef8ee6e6b581d3e2d6511dcecde071c271e221297eed9bf516ba65ef295521b",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:fdd9acaee963dbc1b5b8ec6d105d1a25cdefb4fa52d14d2655e96b5b78725b75",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.13"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:IBC": "gap",
+      "feed:IBU": "none",
+      "feed:C4I": "none",
+      "feed:DMW": "gap",
+      "feed:LPS": "gap",
+      "feed:POWER": "gap",
+      "product:TBAP": "none",
+      "product:RAF2": "none",
+      "product:CW": "gap",
+      "product:TW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 6
+  },
+  "balance": {
+    "dataset": "tert-butanol-by-hydration-of-the-isobutene-of-a-c4-raffinate-over-acidic-resin-100-kt-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 29326.67,
+      "out": 29326.6,
+      "residual": 0.07,
+      "relative": 2e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 22500.797901903,
+        "out": 22500.818593691,
+        "residual": -0.020691787,
+        "relative": -1e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 4117.898143059,
+        "out": 4117.891078417,
+        "residual": 0.007064642,
+        "relative": 2e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 2707.973955037,
+        "out": 2707.890327892,
+        "residual": 0.083627145,
+        "relative": 3.1e-05,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 22500.797901903,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 8098.862129954,
+        "outputs": 14401.956463737
+      },
+      "declared_outputs": {},
+      "in": 22500.797901903,
+      "out": 22500.818593691,
+      "residual": -0.020691787,
+      "relative": -1e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 11816.1,
+        "electricity": 40.8,
+        "heat rejected": 13047.65
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:TW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:resin-replacement": {
+        "direction": "input",
+        "amount": 1.875,
+        "unit": "kg"
+      },
+      "cutoff:resin-rinse-water": {
+        "direction": "input",
+        "amount": 18.75,
+        "unit": "kg"
+      },
+      "emission-excluded:column-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# tert-Butanol by direct hydration of the isobutene of a C4 raffinate over an acidic
+# ion-exchange resin, 100 kt/a (D-001, D-002), after Oxeno's US 7 179 948 B2 (SRC-1, its
+# FIG. 3). Where the values come from:
+# - the raffinate-1 (45 wt% isobutene, the rest inert C4 as 1-butene) is the patent's laboratory
+#   raffinate I; it is booked as three feed terminals joined in M100 at the battery limit: the
+#   isobutene the train converts (IBC), the isobutene that passes it (IBU) and the inert C4
+#   (C4I), one stream physically, three exchanges for the LCI (D-003, D-010);
+# - the reactor train R-101 to R-104 (four fixed beds of resin in series, cooled between the
+#   beds, water fed between them) is one conversion step R101 with 80 % of the isobutene
+#   converted (D-004); its feed S6 is the train's total feed, not one physical stream (D-005);
+# - the C4 column C101 and the tert-butanol column C201 are component splits (`recovery:`,
+#   D-006, D-007). Part of C-101's bottoms (crude tert-butanol with water) goes back to the
+#   first reactor as the solubiliser (X101, the patent's stream 18), the rest to C-201, whose
+#   near-azeotrope with water returns to the reactors as well and whose bottoms are the dry
+#   tert-butanol product;
+# - three design specifications (core ADR 0070), solved with the two tears S10 and S13 (ADR
+#   0060): the raffinate for 100 kt/a of product (its three parts at fixed ratios), the crude
+#   recycle for 0.25 kg of tert-butanol per kg of raffinate, and the water for 1.7 wt% water in
+#   the train's effluent (D-005); `cheme process propagate --fill` writes every flow and
+#   composition but the feeds'. C-201's tert-butanol share overhead (0.236) is chosen so that
+#   its distillate lands near the azeotrope, at 88.9 wt% tert-butanol (D-007);
+# - R101's duty (Q1) is core's conversion-step duty on the liquid basis (ADR 0059); the column
+#   duties, the coolers, the pumps and the temperatures of S6, S8 to S11, S13 and S14 come from
+#   scripts/balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: tert-Butanol by hydration of the isobutene of a C4 raffinate over acidic resin (100 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a of dry tert-butanol in 8000 h (D-002)"
+    default: true
+    capacity: 12.5 t/h tert-butanol product
+    provenance: assumed
+    source: "D-002: 100 kt/a ASSUMED; no open source read here sizes a plant of this kind"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S10
+    initial: {flow: 7000, unit: kg/h, basis: mass_fraction, composition: {TBA: 0.89, H2O: 0.11}}
+  - stream: S13
+    initial: {flow: 7000, unit: kg/h, basis: mass_fraction, composition: {TBA: 0.94, H2O: 0.06}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 9460, with: {S2: 0.25, S3: 1.5277778}}
+    target: {stream: S12, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a in 8000 h, ASSUMED; S2 and S3 follow the raffinate's isobutene at the ratios of D-003 (45 wt% isobutene, 80 % of it converted: 0.25 kg passing and 55/36 kg of inert C4 per kg converted)"
+  - id: recycle
+    vary: {node: X101, port: rec, initial: 0.3, low: 0.0, high: 0.95}
+    target: {stream: S13, component: TBA, quantity: ratio, basis: mass, per: {stream: S4}, value: 0.25}
+    provenance: assumed
+    source: "D-005: 0.25 kg of tert-butanol in the crude recycle per kg of raffinate-1, ASSUMED inside the recirculation factor 0.1 to 1.7 of the recycled tert-butanol in US 7 179 948 B2; with the azeotrope recycle the first reactor's feed holds about 28 wt% tert-butanol (the patent's examples: 33 to 40 wt%)"
+  - id: water
+    vary: {stream: S5, initial: 3060}
+    target: {stream: S7, component: H2O, quantity: fraction, basis: mass, value: 0.017}
+    provenance: assumed
+    source: "D-005: 1.7 wt% water in the last reactor's effluent, ASSUMED: the highest outlet water of US 7 179 948 B2's examples according to the invention (0.52 to 1.72 wt%, Examples 1, 3, 5, 7, 8); the water fed beyond the reaction's is carried by the recycles"
+
+feeds:
+  - {id: IBC, title: "Isobutene of the C4 raffinate converted in the reactors (raffinate-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: IBU, title: "Isobutene of the C4 raffinate that passes the reactors, returned in the raffinate-2", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: C4I, title: "Inert C4 of the C4 raffinate (1-butene for the n-butenes and butanes), returned as raffinate-2", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised process water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a) (thermo 0.6.1, IAPWS), D-008"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: c4s, direction: out, kind: energy}
+      - {id: tbr, direction: out, kind: energy}
+products:
+  - {id: TBAP, title: "tert-Butanol (dry) to heated storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RAF2, title: "Raffinate-2 back to the C4 supplier", category: product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: e101, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+  - id: TW
+    title: Tempered water return (closed loop on the site's cooling water)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 303.15, provenance: assumed, source: "design basis, D-009: about 5 K above tert-butanol's melting point (298.35 K, chemicals 1.5.2), so that E-201's wall in dry tert-butanol service never runs below it, as potassium-tert-butoxide-1 does; the loop is cooled by the site's cooling water"}
+      return_temperature: {value: 313.15, provenance: assumed, source: "design basis, D-009"}
+    ports:
+      - {id: e201, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Hydration (raffinate and water feed, reactor train R-101 to R-104 with intercoolers)
+    class: ReactingChemicals
+    ports:
+      - {id: ibc, direction: in}
+      - {id: ibu, direction: in}
+      - {id: c4i, direction: in}
+      - {id: dmw, direction: in}
+      - {id: rec1, direction: in}
+      - {id: rec2, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: C4S
+    title: C4 separation (C4 column, raffinate-2 overhead, crude recycle)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: raf, direction: out}
+      - {id: rec, direction: out}
+      - {id: crude, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: TBR
+    title: tert-Butanol recovery (tert-butanol column, azeotrope recycle, product cooler)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: prod, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- hydration (D-003 to D-005)
+  - id: M100
+    block: RXN
+    title: Raffinate-1 at the battery limit (its isobutene converted and passing, its inert C4; one stream)
+    class: Mixing
+    ports:
+      - {id: ibc, direction: in, delegates: ibc}
+      - {id: ibu, direction: in, delegates: ibu}
+      - {id: c4i, direction: in, delegates: c4i}
+      - {id: out, direction: out}
+  - id: M101
+    block: RXN
+    title: Feeds of the reactor train (raffinate and recycles to R-101, water split over the beds)
+    class: Mixing
+    ports:
+      - {id: raf, direction: in}
+      - {id: wat, direction: in, delegates: dmw}
+      - {id: rec1, direction: in, delegates: rec1}
+      - {id: rec2, direction: in, delegates: rec2}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Reactor train R-101 to R-104 (fixed beds of ion-exchange resin, cooled between the beds)
+    class: ReactingChemicals
+    reactions: [HYD]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- C4 column (D-006)
+  - id: C101
+    block: C4S
+    title: C4 column (raffinate-2 overhead, crude tert-butanol at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {IB: 1.0, B1: 1.0, H2O: 0.010, TBA: 0.0001}
+      provenance: assumed
+      source: "D-006: ASSUMED split; every C4 overhead (US 7 179 948 B2: the top product is the inert C4 with a little unconverted isobutene), the raffinate-2 holding about 400 ppm(wt) water and 140 ppm(wt) tert-butanol, the rest of the water and tert-butanol at the bottom (the patent's bottoms are mainly tert-butanol and water)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out, delegates: raf}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: X101
+    block: C4S
+    title: Crude tert-butanol split (recycle to R-101, the rest to C-201)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: net, direction: out, delegates: crude}
+  - id: E101
+    block: C4S
+    title: Crude recycle cooler (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: rec}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- tert-butanol column (D-007)
+  - id: C201
+    block: TBR
+    title: tert-Butanol column (near-azeotrope overhead to the reactors, dry tert-butanol at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {IB: 1.0, B1: 1.0, H2O: 0.990, TBA: 0.236}
+      provenance: assumed
+      source: "D-007: ASSUMED split; 99 % of the water overhead, which leaves 0.04 wt% water in the product; the tert-butanol share puts the distillate near the azeotrope (88.9 wt% tert-butanol against 88.24 wt%)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E201
+    block: TBR
+    title: Product cooler (tempered water)
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+
+streams:
+  - id: S1
+    title: Isobutene of the raffinate-1 converted in the reactors
+    from: IBC.out
+    to: M100.ibc
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: liquid from storage"}
+        pressure: {value: 1400, provenance: assumed, source: "D-003: pumped to the reactors"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {IB: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 9459.9, provenance: calculated, source: 'cheme process propagate: spec rate (S12 t/a 100000)', fingerprint: 32d76e1363e49b00}
+  - id: S2
+    title: Isobutene of the raffinate-1 that passes the reactors
+    from: IBU.out
+    to: M100.ibu
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: liquid from storage"}
+        pressure: {value: 1400, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {IB: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 2364.97, provenance: calculated, source: 'cheme process propagate: spec rate (0.25 x S1)', fingerprint: 32d76e1363e49b00}
+  - id: S3
+    title: Inert C4 of the raffinate-1
+    from: C4I.out
+    to: M100.c4i
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: liquid from storage"}
+        pressure: {value: 1400, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {B1: 1.0}, provenance: assumed, source: "D-003: 1-butene for every inert C4 (US 7 179 948 B2's raffinate I: 8.2 n-butane, 2.3 isobutane, 30.3 1-butene, 14.2 2-butenes wt%)"}
+        flow: {value: 14452.6, provenance: calculated, source: 'cheme process propagate: spec rate (1.52778 x S1)', fingerprint: 32d76e1363e49b00}
+  - id: S4
+    title: Raffinate-1 to the reactor train (45 wt% isobutene)
+    from: M100.out
+    to: M101.raf
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 1400, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 26277.5, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S2 S3', fingerprint: a589bf7c432869b1}
+        composition: {basis: mole_fraction, values: {IB: 0.45, B1: 0.55, H2O: 0.0, TBA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S2 S3', fingerprint: 8384edf9e383ceb6}
+  - id: S5
+    title: Demineralised process water (fed between the beds)
+    from: DMW.out
+    to: M101.wat
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1400, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005: demineralised water"}
+        flow: {value: 3049.2, provenance: calculated, source: 'cheme process propagate: spec water (S7 H2O mass fraction 0.017)', fingerprint: 32d76e1363e49b00}
+  - id: S6
+    title: Total feed of the reactor train (raffinate, recycles and water; distributed over the beds)
+    from: M101.out
+    to: R101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 310.91, provenance: assumed, source: "scripts/balance.py: S4, S5, S10 and S13 mixed adiabatically (D-005, D-008)"}
+        pressure: {value: 1400, provenance: assumed, source: "D-005: 2 to 4 bar above the mixture's vapour pressure at the first bed's 343 K (US 7 179 948 B2)"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 40431.4, provenance: calculated, source: 'cheme process propagate: mixer M101 from S4 S5 S15 S10', fingerprint: 0f0366d6c6306b8c}
+        composition: {basis: mole_fraction, values: {IB: 0.258341, B1: 0.315751, H2O: 0.253441, TBA: 0.172468}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S4 S5 S15 S10', fingerprint: cc91676e552a2f49}
+  - id: S7
+    title: Reactor train effluent (from R-104) to C-101
+    from: R101.out
+    to: C101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: the last bed at 38 to 42 degC (US 7 179 948 B2's four-reactor plant)"}
+        pressure: {value: 1300, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 40431.4, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 4df0f49d4469fc2f}
+        composition: {basis: mole_fraction, values: {IB: 0.0651284, B1: 0.398008, H2O: 0.0589519, TBA: 0.477912}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: e9ca4b164ae178c5}
+  - id: S8
+    title: Raffinate-2 (C-101 distillate) to the battery limit
+    from: C101.top
+    to: RAF2.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.27, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-101's 600 kPa(a) top, total condenser (D-006)"}
+        pressure: {value: 600, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: total condenser"}
+        flow: {value: 16826.7, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: ef7b27f3838b424f}
+        composition: {basis: mole_fraction, values: {IB: 0.140431, B1: 0.858194, H2O: 0.00127114, TBA: 0.000103049}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: ef7b27f3838b424f}
+  - id: S9
+    title: Crude tert-butanol (C-101 bottoms)
+    from: C101.bot
+    to: X101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 411.16, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 620 kPa(a) (D-006)"}
+        pressure: {value: 620, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 23604.7, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: ef7b27f3838b424f}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.108839, TBA: 0.891161}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: ef7b27f3838b424f}
+  - id: S13
+    title: Crude tert-butanol recycle to the cooler
+    from: X101.rec
+    to: E101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 411.16, provenance: assumed, source: "scripts/balance.py: as S9 (D-005)"}
+        pressure: {value: 620, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 6764.37, provenance: calculated, source: 'cheme process propagate: recycle X101 from S9 (tear, broyden)', fingerprint: ee186cd6cae4d653}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.108837, TBA: 0.891163}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S9 (tear, broyden)', fingerprint: ee186cd6cae4d653}
+  - id: S15
+    title: Cooled crude recycle to R-101
+    from: E101.out
+    to: M101.rec2
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-005: cooled to 50 degC, below the first bed's 67 to 70 degC, ASSUMED"}
+        pressure: {value: 1400, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 6764.37, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: 1ca78090eb76515d}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.108837, TBA: 0.891163}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: 1ca78090eb76515d}
+  - id: S14
+    title: Net crude tert-butanol to C-201
+    from: X101.net
+    to: C201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 411.16, provenance: assumed, source: "scripts/balance.py: as S9 (D-007)"}
+        pressure: {value: 620, provenance: assumed, source: "D-007: let down into C-201"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 16840.3, provenance: calculated, source: 'cheme process propagate: splitter X101 from S9 S13', fingerprint: 96d3e3ca8f860774}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.108839, TBA: 0.891161}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S9', fingerprint: a193474e577167a5}
+  - id: S10
+    title: Near-azeotrope recycle (C-201 distillate) to the reactor train
+    from: C201.top
+    to: M101.rec1
+    template: mixture
+    state:
+      design:
+        temperature: {value: 357.33, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-201's 120 kPa(a) top, total condenser (D-007)"}
+        pressure: {value: 1400, provenance: assumed, source: "D-007: pumped to the reactors"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 4340.36, provenance: calculated, source: 'cheme process propagate: recycle C201 from S14 (tear, broyden)', fingerprint: ee186cd6cae4d653}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.338766, TBA: 0.661234}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S14 (tear, broyden)', fingerprint: ee186cd6cae4d653}
+  - id: S11
+    title: Dry tert-butanol (C-201 bottoms) to the product cooler
+    from: C201.bot
+    to: E201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 362.98, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 135 kPa(a) (D-007)"}
+        pressure: {value: 135, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12499.9, provenance: calculated, source: 'cheme process propagate: separator C201 from S14', fingerprint: a103101779e5a23d}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.00159603, TBA: 0.998404}, provenance: calculated, source: 'cheme process propagate: separator C201 from S14', fingerprint: a103101779e5a23d}
+  - id: S12
+    title: Dry tert-butanol product to heated storage
+    from: E201.out
+    to: TBAP.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-002: stored above tert-butanol's melting point (298.35 K, chemicals 1.5.2), ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        flow: {value: 12499.9, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S11', fingerprint: f232749aaff102b8}
+        composition: {basis: mole_fraction, values: {IB: 0.0, B1: 0.0, H2O: 0.00159603, TBA: 0.998404}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S11', fingerprint: f232749aaff102b8}
+  # energy streams: Q1 is core's conversion-step duty of R101; the rest from scripts/balance.py
+  # (D-008)
+  - {id: Q1, title: "Reactor train R-101 to R-104: intercoolers and R-101's circulation cooler", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 1591.25, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: 5c2f6138d56b1c39}}}}
+  - {id: Q2, title: "C-101 reboiler (LP steam)", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 5496.1, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q3"}}}}
+  - {id: Q3, title: "C-101 overhead condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 3094.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 1.0, ASSUMED, condensed at its bubble point"}}}}
+  - {id: Q7, title: "Crude recycle cooler E-101", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 594.4, provenance: assumed, source: "scripts/balance.py: S13 cooled to S15"}}}}
+  - {id: Q4, title: "C-201 reboiler (LP steam)", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 6320.0, provenance: assumed, source: "scripts/balance.py: C-201's energy balance with its condenser Q5"}}}}
+  - {id: Q5, title: "C-201 overhead condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 7182.6, provenance: assumed, source: "scripts/balance.py: the distillate at 1.3 times the minimum reflux, condensed at its bubble point"}}}}
+  - {id: Q6, title: "Product cooler E-201 (tempered water)", kind: energy, from: E201.cw, to: TW.e201, state: {design: {duty: {value: 584.5, provenance: assumed, source: "scripts/balance.py: S11 cooled to S12"}}}}
+  - {id: P1, title: "Pumps of the feed and C-101: raffinate, water, C-101 reflux, crude recycle", kind: energy, from: POWER.c4s, to: C101.pw, state: {design: {duty: {value: 32.5, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+  - {id: P2, title: "Pumps of C-201: reflux, recycle to the reactors, product", kind: energy, from: POWER.tbr, to: C201.pw, state: {design: {duty: {value: 8.3, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}
