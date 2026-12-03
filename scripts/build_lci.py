@@ -1285,10 +1285,13 @@ class Linker:
                 raise BuildError(f"{where}: flow identity {identity['uuid']} has no name and categories (give them in the dataset, or in lci/mappings.yaml biosphere)")
             list_unit, factor = UNIT_SCALING[identity.get("unit") or unit]
             per_unit = float(identity.get("per_unit", 1.0))
-            if unit == list_unit:
-                amount_factor = 1.0  # the amount is already in the list's unit; per_unit is per kg
-            elif unit == "kg":
+            if unit == "kg":
+                # per_unit is the list's unit per kg of the exchange: water's m3 per kg, and also a
+                # kg-to-kg conversion when the exchange counts a model substance (CH2O, H3PO4) and the
+                # flow another (COD, phosphate); equal units do not make it 1 (#695)
                 amount_factor = per_unit * factor
+            elif unit == list_unit:
+                amount_factor = 1.0  # the amount is already in the list's unit; per_unit is per kg
             else:
                 raise BuildError(
                     f"{where}: flow identity {identity['uuid']} is in {list_unit} (per_unit {per_unit:g} per kg) but the exchange is in {unit}: "

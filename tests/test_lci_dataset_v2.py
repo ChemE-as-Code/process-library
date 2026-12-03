@@ -253,6 +253,23 @@ def test_per_unit_is_not_applied_to_an_exchange_in_the_lists_unit(library: Path,
     assert _exchange(_activities(tmp_path / "m3")[H2], "resource:WATER")["amount"] == pytest.approx(in_kg)
 
 
+def test_per_unit_converts_an_exchange_in_kg_to_a_list_in_kg(library: Path, tmp_path: Path) -> None:
+    # #695: a model substance counted in kg (H3PO4, CH2O) whose flow is another substance in kg
+    # (phosphate, COD): per_unit converts kg to kg, it is not dropped because the units agree
+    assert _build(library, tmp_path).errors == []
+    plain = _exchange(_activities(tmp_path)[H2], "emission:H2")["amount"]
+    hydrogen = {"list": "biosphere3", "uuid": "b3c8e5d0-0b5d-4c8e-9a0b-6f1f1a2b3c4d", "name": "Hydrogen", "categories": ["air"], "unit": "kg"}
+    _edit(library, lambda d: next(e for e in d["exchanges"] if e["key"] == "emission:H2").update(flow=[{**hydrogen, "per_unit": 2.5}]))
+    assert _build(library, tmp_path / "factor").errors == []
+    converted = _exchange(_activities(tmp_path / "factor")[H2], "emission:H2")
+    assert converted["atlas flow uuid"] == hydrogen["uuid"] and converted["unit"] == "kilogram"
+    assert converted["amount"] == pytest.approx(2.5 * plain)
+    # per_unit 1 (the default) leaves a kg-to-kg exchange as it is
+    _edit(library, lambda d: next(e for e in d["exchanges"] if e["key"] == "emission:H2").update(flow=[hydrogen]))
+    assert _build(library, tmp_path / "one").errors == []
+    assert _exchange(_activities(tmp_path / "one")[H2], "emission:H2")["amount"] == pytest.approx(plain)
+
+
 def test_per_unit_refuses_an_exchange_in_another_unit(library: Path, tmp_path: Path) -> None:
     _edit(library, lambda d: next(e for e in d["exchanges"] if e["key"] == "resource:WATER").update(unit="MJ"))
     errors = _build(library, tmp_path).errors

@@ -24,7 +24,7 @@ from pathlib import Path
 # --- molar masses, g/mol (IUPAC 2021 standard atomic weights; as process/materials.yaml) ----
 M = {"H2O": 18.015, "CH2O": 30.026, "C5H7NO2": 113.116, "NH3": 17.031, "HNO3": 63.012, "H3PO4": 97.994,
      "O2": 31.998, "N2": 28.014, "AR": 39.948, "CO2": 44.009, "CH4": 16.043, "N2O": 44.013, "N": 14.007, "P": 30.974,
-     "FeCl3": 162.195, "FePO4": 150.815, "FeH3O3": 106.866, "HCl": 36.458}
+     "FeCl3": 162.195, "FePO4": 150.815, "FeH3O3": 106.866, "HCl": 36.458, "NaHCO3": 84.006, "NaCl": 58.44}
 COD_ORG = M["O2"] / M["CH2O"]          # g COD per g CH2O (CH2O + O2 -> CO2 + H2O)
 COD_BIO = 5 * M["O2"] / M["C5H7NO2"]   # g COD per g C5H7NO2 (C5H7NO2 + 5 O2 -> 5 CO2 + NH3 + 2 H2O)
 N_BIO = M["N"] / M["C5H7NO2"]          # g N per g C5H7NO2
@@ -48,13 +48,20 @@ TP_IN = 12.5256
 I_P_BIO, I_P_INERT = 0.02, 0.01                      # g P/g COD: ASM2d defaults in QSDsan 1.5.3 (SRC-5)
 
 # --- chemical phosphorus precipitation (D-008): ferric chloride dosed into the bioreactor ------
-# (simultaneous precipitation): 1.5 FeCl3 + H3PO4 + 1.5 H2O -> FePO4 + 0.5 Fe(OH)3 + 4.5 HCl
+# (simultaneous precipitation): 2 FeCl3 + H3PO4 + 3 H2O -> FePO4 + Fe(OH)3 + 6 HCl
 P_EFF_LIMIT = 1.0        # g total P per m3 of effluent, an ASSUMED design target: 91/271/EEC Annex I Table 2 asks
                          # 2 mg/l of BSM1's about 59 500 p.e. (1 mg/l above 100 000), the 2024/3019 recast 0.7 mg/l
-                         # (SRC-7, SRC-8; annual means), D-008
-FE_P = 1.5               # mol Fe dosed per mol P precipitated, ASSUMED: the low end of the US EPA's 1.5 to 2.0 mol
-                         # Fe per mol initial soluble P (SRC-9 p. 3-4); fixed in reaction PREC
+                         # below 150 000 p.e. or 87.5 % reduction (SRC-7, SRC-8; annual means), D-008
+FE_P = 2.0               # mol Fe dosed per mol P precipitated: the US EPA's dose "in the range of 2.0" for metal salt
+                         # added to the secondary stage for 0.5 to 1.0 mg P/l (SRC-9 p. 3-6), the top of its 1.5 to 2.0
+                         # mol Fe per mol initial soluble P for 80 to 98 % removal (p. 3-4; this plant precipitates 96 %);
+                         # fixed in reaction PREC, D-008
 S_PREC = 1.0             # share of the precipitates (FePO4, Fe(OH)3) settling to the waste sludge, ASSUMED
+# alkalinity the precipitation consumes (D-012): 2 mol HCO3- per mol FePO4 (SRC-9 Eq. 3-2: Fe(III) + H2PO4- +
+# 2 HCO3- -> FePO4 + 2 CO2) and 3 per mol Fe(OH)3 (Eq. 3-6: Fe(III) + 3 H2O -> Fe(OH)3 + 3 H+); each HCO3- leaves
+# as CO2. Carried as NaHCO3 (the cation ASSUMED, it changes no CO2): only the part consumed, of BSM1's 7.00 mol/m3
+# (SRC-1 Table 5); reaction ALK, NaHCO3 + HCl -> NaCl + CO2 + H2O
+ALK_P = 2.0 + 3.0 * (FE_P - 1.0)   # mol HCO3- (and CO2) per mol P precipitated
 
 # --- IPCC defaults (SRC-3, SRC-4) ------------------------------------------------------------
 EF_N2O_PLANT = 0.016     # kg N2O-N per kg N in the influent, centralised aerobic plant (IPCC 2019, SRC-3)
@@ -84,6 +91,7 @@ def design() -> dict:
     }
     inf["NH3"] = (tkn - inf["BIO"] * N_BIO) * M["NH3"] / M["N"]
     inf["H3PO4"] = TP_IN * M["H3PO4"] / M["P"]
+    inf["ALK"] = 0.0                                  # set below with the precipitation (D-012)
     inf["H2O"] = RHO * 1000 - sum(inf.values())      # g: the rest of 1000 kg
     r["inf"], r["tkn"], r["cod_in"] = inf, tkn, sum(INF[k] for k in ("SI", "SS", "XI", "XS", "XBH"))
     # out per m3 influent, g: BSM1 effluent and underflow
@@ -131,10 +139,16 @@ def design() -> dict:
     r["fecl3"] = FE_P * p_prec / M["P"] * M["FeCl3"]  # g FeCl3 (without water) per m3
     r["fepo4"] = p_prec / M["P"] * M["FePO4"]         # g chemical sludge per m3
     r["feoh3"] = (FE_P - 1) * p_prec / M["P"] * M["FeH3O3"]
-    r["hcl"] = 3 * FE_P * p_prec / M["P"] * M["HCl"]
+    r["alk_mol"] = ALK_P * p_prec / M["P"]           # mol HCO3- consumed per m3
+    r["alk"] = r["alk_mol"] * M["NaHCO3"]             # g NaHCO3 per m3 (influent, the part consumed)
+    r["co2_alk"] = r["alk_mol"] * M["CO2"]            # g CO2 per m3
+    r["hcl"] = (3 * FE_P - ALK_P) * p_prec / M["P"] * M["HCl"]   # g HCl left: the phosphate's own proton (H3PO4 vs H2PO4-)
+    r["nacl"] = r["alk_mol"] * M["NaCl"]
     r["split_was"]["H3PO4"] = p_was / (TP_IN - p_prec)
     r["split_was"]["FEPO4"] = r["split_was"]["FEOH3"] = S_PREC
-    r["split_was"]["HCL"] = fw
+    r["split_was"]["HCL"] = r["split_was"]["NACL"] = r["split_was"]["ALK"] = fw
+    inf["ALK"] = r["alk"]
+    inf["H2O"] = RHO * 1000 - sum(v for k, v in inf.items() if k != "H2O")
     # aeration: BSM1's aeration energy (SRC-1 section 6: valid for Degremont DP230 porous disks at
     # 4 m immersion) per kg O2 its steady state transfers gives the field efficiency
     otr_bsm1 = sum(k * v * (SO_SAT - so) for k, v, so in zip(KLA, V_AER, SO)) / 1000      # kg O2/d

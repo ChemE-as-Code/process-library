@@ -96,7 +96,7 @@ steps:
     block: BIO
     title: Bioreactor, two anoxic and three aerated tanks (6000 m3) with internal recycle
     class: ReactingChemicals
-    reactions: [GROW, DEN, NDEN, NIT, METH, OX, PREC]
+    reactions: [GROW, DEN, NDEN, NIT, METH, OX, PREC, ALK]
     reactor: conversion
     links: [{target: equipment, ref: R-101}]
     ports:
@@ -113,7 +113,7 @@ steps:
       outlets:
         gas: {O2: 1.0, N2: 1.0, AR: 1.0, CO2: 1.0, CH4: 1.0, N2O: 1.0}
       provenance: assumed
-      source: "D-003: the gases leave with the spent air; dissolved oxygen (about 0.5 to 2.4 g/m3, SRC-1 Table 6), dissolved N2 and carbonate alkalinity are not carried (L-2)"
+      source: "D-003: the gases leave with the spent air, with the CO2 the precipitation releases from the alkalinity (D-012); dissolved oxygen (about 0.5 to 2.4 g/m3, SRC-1 Table 6), dissolved N2 and dissolved CO2 are not carried (L-2)"
     links: [{target: equipment, ref: R-101}]
     ports:
       - {id: in, direction: in}
@@ -134,7 +134,7 @@ steps:
     class: SeparatingByPhysicalProcess
     recovery:
       outlets:
-        was: {BIO: 0.91601, XI: 0.916043, SUB: 0.65819, SI: 0.0208717, NH3: 0.0208717, HNO3: 0.0208717, H2O: 0.0208717, H3PO4: 0.746623, FEPO4: 1.0, FEOH3: 1.0, HCL: 0.0208717}
+        was: {BIO: 0.91601, XI: 0.916043, SUB: 0.65819, SI: 0.0208717, NH3: 0.0208717, HNO3: 0.0208717, H2O: 0.0208717, H3PO4: 0.746623, FEPO4: 1.0, FEOH3: 1.0, HCL: 0.0208717, NACL: 0.0208717, ALK: 0.0208717}
       provenance: assumed
       source: "scripts/balance.py: BSM1's underflow and discharge (SRC-1 Table 8): the waste sludge flow 385 of 18 446 m3/d carries the dissolved components and the solids at 6394 g SS/m3; phosphorus by the ASM2d default i_P of the particulates (SRC-5) on what the precipitation leaves dissolved; the iron precipitates all to the waste sludge (ASSUMED, D-008), D-003"
     links: [{target: equipment, ref: S-101}]
@@ -154,7 +154,7 @@ streams:
         temperature: {value: 293.15, provenance: assumed, source: "D-002: BSM1's 20 degC (SRC-1 section 2)"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006: from the inlet chamber"}
         flow: {value: 768583.3, provenance: assumed, source: "scripts/balance.py: BSM1's constant influent 18 446 m3/d (SRC-1 Table 5) at 1000 kg/m3 (the LCI convention), D-002"}
-        composition: {basis: mass_fraction, values: {SUB: 0.000255068, SI: 2.81511e-05, XI: 4.80446e-05, BIO: 1.99167e-05, NH3: 6.31769e-05, H3PO4: 3.96279e-05, H2O: 0.999546}, provenance: assumed, source: "scripts/balance.py: BSM1 constant influent (SRC-1 Table 5: COD 381.19 g/m3, TKN 54.43 g N/m3 with i_XB 0.08 and i_XP 0.06) as CH2O, C5H7NO2 and NH3; TP 12.5256 g P/m3 of EXPOsan 1.5.3's ASM2d influent (SRC-5) as H3PO4; D-002"}
+        composition: {basis: mass_fraction, values: {SUB: 0.000255068, SI: 2.81511e-05, XI: 4.80446e-05, BIO: 1.99167e-05, NH3: 6.31769e-05, H3PO4: 3.96279e-05, ALK: 0.000117453, H2O: 0.999429}, provenance: assumed, source: "scripts/balance.py: BSM1 constant influent (SRC-1 Table 5: COD 381.19 g/m3, TKN 54.43 g N/m3 with i_XB 0.08 and i_XP 0.06) as CH2O, C5H7NO2 and NH3; TP 12.5256 g P/m3 of EXPOsan 1.5.3's ASM2d influent (SRC-5) as H3PO4; D-002; of BSM1's alkalinity S_ALK 7.00 mol/m3 (Table 5) only the 1.40 mol/m3 the precipitation consumes, as NaHCO3 (D-012)"}
   - id: S2
     title: Influent to the bioreactor
     from: P101.out
@@ -164,8 +164,8 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 150.0, provenance: assumed, source: "D-006: after the lift, ASSUMED"}
-        flow: {value: 768583.3, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: fabf8e5a2e9317be}
-        composition: {basis: mass_fraction, values: {SUB: 0.000255068, SI: 2.81511e-05, XI: 4.80446e-05, BIO: 1.99167e-05, NH3: 6.31769e-05, H3PO4: 3.96279e-05, H2O: 0.999546}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: fabf8e5a2e9317be}
+        flow: {value: 768583.3, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: d32a8aeef33abe9d}
+        composition: {basis: mass_fraction, values: {SUB: 0.000255068, SI: 2.81511e-05, XI: 4.80446e-05, BIO: 1.99167e-05, NH3: 6.31769e-05, H3PO4: 3.96279e-05, ALK: 0.000117453, H2O: 0.999429}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: d32a8aeef33abe9d}
   - id: S3
     title: Aeration air
     from: AIR.out
@@ -197,8 +197,8 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 101.325, provenance: assumed, source: D-006}
-        flow: {value: 774122.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4 S10', fingerprint: b15f0e98ecc761d2}
-        composition: {basis: mole_fraction, values: {H2O: 0.995499, SUB: 1.72958e-06, SI: 1.68186e-05, XI: 2.87038e-05, BIO: 1.57938e-05, NH3: 3.2981e-06, HNO3: 1.33192e-05, H3PO4: 2.23788e-06, O2: 0.000787492, N2: 0.00347182, AR: 4.13117e-05, CO2: 8.57831e-05, CH4: 1.6991e-06, N2O: 5.57623e-07, FECL3: 0.0, FEPO4: 5.01639e-06, FEOH3: 2.50819e-06, HCL: 2.25738e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4 S10', fingerprint: 5fdf76408a8fe92b}
+        flow: {value: 774139.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4 S10', fingerprint: 4fa4db47f9f05a62}
+        composition: {basis: mole_fraction, values: {H2O: 0.995464, SUB: 1.72969e-06, SI: 1.68197e-05, XI: 2.87056e-05, BIO: 1.57948e-05, NH3: 3.29831e-06, HNO3: 1.33201e-05, H3PO4: 2.23803e-06, O2: 0.000787542, N2: 0.00347204, AR: 4.13144e-05, CO2: 0.000110871, CH4: 1.69921e-06, N2O: 5.57658e-07, FECL3: 0.0, FEPO4: 5.01671e-06, FEOH3: 5.01671e-06, HCL: 5.01759e-06, ALK: 0.0, NACL: 2.50827e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4 S10', fingerprint: f1ebd40f2a1a7f40}
   - id: S6
     title: Off-gas to the atmosphere
     from: X101.gas
@@ -208,8 +208,8 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 101.325, provenance: assumed, source: D-006}
-        flow: {value: 5481.36, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 56586e2f289d3024}
-        composition: {basis: mole_fraction, values: {H2O: 0.0, SUB: 0.0, SI: 0.0, XI: 0.0, BIO: 0.0, NH3: 0.0, HNO3: 0.0, H3PO4: 0.0, O2: 0.179438, N2: 0.791088, AR: 0.00941328, CO2: 0.0195465, CH4: 0.000387157, N2O: 0.00012706, FECL3: 0.0, FEPO4: 0.0, FEOH3: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 56586e2f289d3024}
+        flow: {value: 5528.64, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 52319e1a3cb8f8ab}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, SUB: 0.0, SI: 0.0, XI: 0.0, BIO: 0.0, NH3: 0.0, HNO3: 0.0, H3PO4: 0.0, O2: 0.178418, N2: 0.786593, AR: 0.0093598, CO2: 0.0251179, CH4: 0.000384957, N2O: 0.000126338, FECL3: 0.0, FEPO4: 0.0, FEOH3: 0.0, HCL: 0.0, ALK: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 52319e1a3cb8f8ab}
   - id: S7
     title: Mixed liquor to the clarifier
     from: X101.liquor
@@ -219,8 +219,8 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 101.325, provenance: assumed, source: D-006}
-        flow: {value: 768641.0, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 56586e2f289d3024}
-        composition: {basis: mole_fraction, values: {H2O: 0.999888, SUB: 1.7372e-06, SI: 1.68927e-05, XI: 2.88303e-05, BIO: 1.58634e-05, NH3: 3.31264e-06, HNO3: 1.33779e-05, H3PO4: 2.24775e-06, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0, FECL3: 0.0, FEPO4: 5.0385e-06, FEOH3: 2.51925e-06, HCL: 2.26733e-05}, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 56586e2f289d3024}
+        flow: {value: 768610.0, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 52319e1a3cb8f8ab}
+        composition: {basis: mole_fraction, values: {H2O: 0.999877, SUB: 1.73736e-06, SI: 1.68943e-05, XI: 2.88329e-05, BIO: 1.58648e-05, NH3: 3.31293e-06, HNO3: 1.33792e-05, H3PO4: 2.24795e-06, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0, FECL3: 0.0, FEPO4: 5.03895e-06, FEOH3: 5.03895e-06, HCL: 5.03984e-06, ALK: 0.0, NACL: 2.51939e-05}, provenance: calculated, source: 'cheme process propagate: separator X101 from S5', fingerprint: 52319e1a3cb8f8ab}
   - id: S8
     title: Treated effluent
     from: S101.eff
@@ -230,8 +230,8 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 101.325, provenance: assumed, source: D-006}
-        flow: {value: 752445.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: 9c6082a280715cb6}
-        composition: {basis: mole_fraction, values: {H2O: 0.999939, SUB: 6.06481e-07, SI: 1.68936e-05, XI: 2.47223e-06, BIO: 1.36084e-06, NH3: 3.31281e-06, HNO3: 1.33786e-05, H3PO4: 5.81698e-07, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0, FECL3: 0.0, FEPO4: 0.0, FEOH3: 0.0, HCL: 2.26745e-05}, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: 9c6082a280715cb6}
+        flow: {value: 752404.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: cb10113705d8099b}
+        composition: {basis: mole_fraction, values: {H2O: 0.999931, SUB: 6.06539e-07, SI: 1.68952e-05, XI: 2.47246e-06, BIO: 1.36096e-06, NH3: 3.31311e-06, HNO3: 1.33799e-05, H3PO4: 5.81752e-07, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0, FECL3: 0.0, FEPO4: 0.0, FEOH3: 0.0, HCL: 5.04011e-06, ALK: 0.0, NACL: 2.51953e-05}, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: cb10113705d8099b}
   - id: S9
     title: Waste activated sludge
     from: S101.was
@@ -241,8 +241,8 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 101.325, provenance: assumed, source: D-006}
-        flow: {value: 16195.6, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: 9c6082a280715cb6}
-        composition: {basis: mole_fraction, values: {H2O: 0.997491, SUB: 5.46513e-05, SI: 1.68522e-05, XI: 0.00126231, BIO: 0.000694538, NH3: 3.3047e-06, HNO3: 1.33458e-05, H3PO4: 8.02138e-05, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0, FECL3: 0.0, FEPO4: 0.000240825, FEOH3: 0.000120412, HCL: 2.26189e-05}, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: 9c6082a280715cb6}
+        flow: {value: 16206.2, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: cb10113705d8099b}
+        composition: {basis: mole_fraction, values: {H2O: 0.997363, SUB: 5.465e-05, SI: 1.68518e-05, XI: 0.00126227, BIO: 0.000694518, NH3: 3.3046e-06, HNO3: 1.33456e-05, H3PO4: 8.02115e-05, O2: 0.0, N2: 0.0, AR: 0.0, CO2: 0.0, CH4: 0.0, N2O: 0.0, FECL3: 0.0, FEPO4: 0.000240818, FEOH3: 0.000240818, HCL: 5.02717e-06, ALK: 0.0, NACL: 2.51306e-05}, provenance: calculated, source: 'cheme process propagate: separator S101 from S7', fingerprint: cb10113705d8099b}
   # Energy streams (D-007)
   - id: S10
     title: Ferric chloride dosing (FeCl3 without water)
@@ -253,7 +253,7 @@ streams:
       design:
         temperature: {value: 293.15, provenance: assumed, source: D-002}
         pressure: {value: 150.0, provenance: assumed, source: "D-006: dosing pump discharge, ASSUMED"}
-        flow: {value: 52.29, provenance: assumed, source: "scripts/balance.py: 1.5 mol Fe per mol P precipitated (ASSUMED) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l), after the phosphorus the biomass takes into the waste sludge; 68.0 g FeCl3 per m3, D-008"}
+        flow: {value: 69.72, provenance: assumed, source: "scripts/balance.py: 2.0 mol Fe per mol P precipitated (US EPA, SRC-9 p. 3-6) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1's about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction), after the phosphorus the biomass takes into the waste sludge; 90.7 g FeCl3 per m3, D-008"}
         composition: {basis: mass_fraction, values: {FECL3: 1.0}, provenance: assumed, source: "D-008: counted without water, the background's basis (a 40 wt-% solution in practice; its water, 0.1 kg per m3 of influent, is not carried)"}
   - id: E1
     title: Influent lift pump power

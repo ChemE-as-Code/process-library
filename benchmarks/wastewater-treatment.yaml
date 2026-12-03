@@ -7,7 +7,8 @@
 # (processes/utility-wwtp/DESIGN.md D-002, D-003): a check that the dataset's lumped model meets
 # the limits its own reference plant is judged by, not an independent validation. The phosphorus
 # KPI is the EU's limit for a plant of BSM1's size (about 59 500 p.e., D-008), which the dataset's
-# ASSUMED 1 g P/m3 design target meets. A limit is an upper bound, recorded as a range from zero.
+# ASSUMED 1 g P/m3 design target meets (ferric chloride at the US EPA design manual's 2.0 mol Fe per
+# mol P; 92 % of the influent's P removed, above the recast's 87.5 % alternative to its 0.7 mg/l). A limit is an upper bound, recorded as a range from zero.
 # The expressions convert the dataset's model substances (CH2O, C5H7NO2, NH3, HNO3, H3PO4, in kg)
 # to COD, N and P with the per-unit factors its flows use: the build reads exchange amounts, not
 # flow amounts. No KPI on electricity per m3 yet: the dataset's
@@ -68,7 +69,7 @@ kpis:
       - id: uwwtd-2024-tp-limit-10k-150k-pe
         range: [0, 0.0007]
         basis: unallocated
-        note: "Recast, Annex I Table 2 (tertiary treatment): total P 0.7 mg/l for 10 000 to below 150 000 p.e. (or 87.5 % reduction), as an annual mean, for plants in eutrophication-sensitive areas by 31 December 2045 (Article 7); 0.7 mg/l = 0.0007 g/kg at 1000 kg/m3."
+        note: "Recast, Annex I Table 2 (tertiary treatment): total P 0.7 mg/l for 10 000 to below 150 000 p.e. (or 87.5 % reduction), as an annual mean, for agglomerations of 10 000 p.e. and above discharging to eutrophication-sensitive areas by 31 December 2045 (Article 7(3); the concentration or the reduction may apply); 0.7 mg/l = 0.0007 g/kg at 1000 kg/m3."
         conditions: {technology: "urban wastewater treatment plants of 10 000 to below 150 000 p.e. in sensitive areas, tertiary treatment", region: EU, year: 2024}
         source: &uwwtd2024
           citation: "Directive (EU) 2024/3019 of the European Parliament and of the Council of 27 November 2024 concerning urban wastewater treatment (recast), OJ L, 2024/3019, 12.12.2024"
@@ -87,7 +88,7 @@ kpis:
 datasets:
   - process: utility-wwtp
     dataset: wwtp-activated-sludge-per-m3
-    conditions: {technology: "activated sludge with pre-denitrification (MLE) and simultaneous ferric chloride precipitation, the BSM1 plant at its constant influent (COD 381, TKN 54, TP 12.5 g/m3; about 59 500 p.e. by its BOD5)", basis: "concept flowsheet: lumped reactions fitted to BSM1's steady state (DESIGN.md D-002, D-003), effluent P an ASSUMED 1 g/m3 design target (D-008)"}
+    conditions: {technology: "activated sludge with pre-denitrification (MLE) and simultaneous ferric chloride precipitation, the BSM1 plant at its constant influent (COD 381, TKN 54, TP 12.5 g/m3; about 59 500 p.e. by its BOD5)", basis: "concept flowsheet: lumped reactions fitted to BSM1's steady state (DESIGN.md D-002, D-003), effluent P an ASSUMED 1 g/m3 design target reached with ferric chloride at 2.0 mol Fe per mol P (US EPA design manual 2010, D-008), the CO2 it releases from the alkalinity counted (D-012)"}
     kpis:
       wwtp-effluent-cod:
         # dissolved and particulate COD, including the effluent's biomass (L-3), per kg of effluent water:

@@ -171,6 +171,27 @@ def test_wwtp_cod_nitrogen_and_oxygen_balances() -> None:
     assert a["product:wastewater"] == 1000.0
 
 
+def test_wwtp_ferric_chloride_alkalinity_co2() -> None:
+    # #696: the ferric chloride's acid takes the influent's bicarbonate, each HCO3- leaves as CO2:
+    # 2 mol per mol FePO4 (US EPA design manual 2010 Eq. 3-2), 3 per mol Fe(OH)3 (Eq. 3-6); at the
+    # manual's 2.0 mol Fe per mol P (p. 3-6), 5 mol CO2 per mol P precipitated
+    a = _amounts(_load("utility-wwtp"))
+    p_prec = a["output:sludge-iron-phosphate"] / 150.815  # kmol P precipitated per m3
+    fe = a["feed:ferric-chloride"] / 162.195
+    assert fe / p_prec == pytest.approx(2.0, rel=1e-6)
+    assert a["output:sludge-iron-hydroxide"] / 106.866 == pytest.approx(fe - p_prec, rel=1e-6)
+    co2 = a["emission:CO2-alkalinity"] / 44.009
+    # the influent's alkalinity (S1) and the dose (S10) are rounded in the flowsheet: within 1e-4
+    assert co2 / p_prec == pytest.approx(2 + 3 * (fe / p_prec - 1), rel=1e-4)
+    assert a["emission:CO2-alkalinity"] == pytest.approx(0.0615, rel=1e-3)  # kg per m3
+    assert a["feed:alkalinity"] / 84.006 == pytest.approx(co2, rel=1e-6)  # the NaHCO3 consumed, all of it
+    assert co2 < 7.00e-3 - 4.13e-3  # less than BSM1 leaves without the precipitation (Tables 5, 8)
+    # chloride: all 3 mol per mol Fe leaves dissolved, as HCl (the phosphate's proton, 1 per P) or NaCl
+    cl = (a["emission:chloride"] + a["output:sludge-chloride"]) / 36.458 + (a["emission:chloride-alkalinity"] + a["output:sludge-sodium-chloride"]) / 58.44
+    assert cl == pytest.approx(3 * fe, rel=1e-6)
+    assert (a["emission:chloride"] + a["output:sludge-chloride"]) / 36.458 == pytest.approx(p_prec, rel=1e-3)
+
+
 def test_flare_stoichiometry() -> None:
     a, p = _amounts(_load("utility-flare")), _params(_load("utility-flare"))
     ch4_in = a["feed:gas"] + a["feed:natural-gas"]

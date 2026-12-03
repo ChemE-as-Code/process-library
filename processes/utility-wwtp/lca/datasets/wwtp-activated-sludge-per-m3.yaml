@@ -8,8 +8,9 @@ title: Industrial wastewater treatment, activated sludge, per m3
 description: 'Per 1 m3 (1000 kg) of wastewater treated in an activated-sludge plant with pre-denitrification
   (the IWA BSM1 plant at its constant influent: COD 381 g/m3, TKN 54 g N/m3, TP 12.5 g P/m3) with simultaneous
   ferric chloride precipitation to 1 g P/m3, from the concept flowsheet: electricity of the influent pumps,
-  aeration and recycles, ferric chloride, CO2, N2O and CH4 (IPCC 2019 defaults), the effluent''s water,
-  COD, ammonium, nitrate and phosphate and chloride, and the waste sludge with its chemical sludge.'
+  aeration and recycles, ferric chloride, CO2 (of the organics, and of the alkalinity the ferric chloride
+  consumes), N2O and CH4 (IPCC 2019 defaults), the effluent''s water, COD, ammonium, nitrate and phosphate
+  and chloride, and the waste sludge with its chemical sludge.'
 basis: 1 m3 (1000 kg) of wastewater treated
 boundary: 'gate-to-gate: influent pumps, bioreactor (anoxic and aerobic zones), aeration, secondary clarifier;
   waste sludge leaves to treatment and incineration with energy recovery (cut-off)'
@@ -21,7 +22,10 @@ classification:
   isic: '3700'
 system_boundary:
   included:
-  - ferric chloride dosed into the bioreactor for phosphorus precipitation (1.5 mol Fe per mol P, ASSUMED)
+  - ferric chloride dosed into the bioreactor for phosphorus precipitation (2.0 mol Fe per mol P precipitated,
+    US EPA design manual 2010)
+  - the CO2 the ferric chloride releases from the influent's bicarbonate alkalinity (5 mol per mol P precipitated,
+    US EPA design manual 2010 Eq. 3-2 and 3-6; fossil ASSUMED, D-012)
   - electricity of the influent pumps (5 m lift, ASSUMED), aeration blowers, internal recycle, return
     and waste sludge pumps and anoxic mixers (BSM1's energy conventions)
   - CO2, N2 and N2O (IPCC 2019, plant and effluent) and CH4 (IPCC 2019) of the treatment
@@ -35,9 +39,10 @@ system_boundary:
   - 'screening, grit removal, primary settling, buildings and odour control: not in the BSM1 plant'
   - biological phosphorus removal (the precipitation alone brings the effluent to 1 g P/m3, D-008); the
     ferric chloride's dosing pumps and storage; the water of its 40 wt-% solution
-  - 'the alkalinity the iron consumes and the CO2 it releases from the influent''s bicarbonate: about
-    43 g CO2 per m3 (3.5 mol per mol P precipitated, US EPA Nutrient Control Design Manual 2010 Eq. 3-2),
-    not carried (no alkalinity in the model, L-2; D-008)'
+  - 'the CO2 that nitrification releases from the influent''s bicarbonate alkalinity (net of what denitrification
+    returns): BSM1''s alkalinity falls from 7.00 to 4.13 mol/m3 without the precipitation (SRC-1 Tables
+    5 and 8), about 126 g CO2 per m3, not carried (L-2; D-012); TODO, in municipal sewage largely urea
+    carbon (biogenic)'
   - the nitrogen of the effluent's biomass as an emission of nitrogen (about 1 g N/m3; counted as COD
     only, L-3)
   - CH4 from the effluent in the receiving water (IPCC 2019 discharge factor not applied, D-005)
@@ -46,7 +51,7 @@ system_boundary:
   infrastructure: excluded
   non_routine: excluded
 uuid: e39e3a9f-0976-5521-9042-69f74cb0ef9b
-version: 0.3.0
+version: 0.4.0
 methodology_version: 1.0.0
 system_model: cutoff
 location: GLO
@@ -75,12 +80,19 @@ parameters:
   description: Influent of the design case.
   source: 'process/flowsheet.yaml, design case: stream S1, BSM1''s 18 446 m3/d (SRC-1 Table 5), D-002'
 - name: f_FECL3
-  value: 52.29
+  value: 69.72
   unit: kg/h
   description: Ferric chloride dosed (FeCl3 without water).
-  source: 'process/flowsheet.yaml, design case: stream S10 (scripts/balance.py: 1.5 mol Fe per mol P precipitated,
-    ASSUMED, for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1''s about
-    59 500 p.e.; recast 2024/3019: 0.7 mg/l)), D-008'
+  source: 'process/flowsheet.yaml, design case: stream S10 (scripts/balance.py: 2.0 mol Fe per mol P precipitated,
+    US EPA SRC-9 p. 3-6, for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for
+    BSM1''s about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction)), D-008'
+- name: r_FEP
+  value: 2.0
+  unit: mol/mol
+  description: Iron dosed per mol of phosphorus precipitated (reaction PREC).
+  source: 'process/reactions.yaml PREC: US EPA Nutrient Control Design Manual (2010) p. 3-6, a metal salt
+    dose in the range of 2.0 for secondary dosing to 0.5 to 1.0 mg P/l; p. 3-4, 1.5 to 2.0 mol per mol
+    initial soluble P for 80 to 98 % removal (SRC-9), D-008'
 - name: w_SUB
   value: 0.000255068
   unit: '1'
@@ -117,8 +129,14 @@ parameters:
   description: Mass fraction of H3PO4 in the influent.
   source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
     phosphorus, SRC-1, SRC-5), D-002'
+- name: w_ALK
+  value: 0.000117453
+  unit: '1'
+  description: Mass fraction of ALK in the influent.
+  source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
+    phosphorus, SRC-1, SRC-5), D-002; the alkalinity the precipitation consumes, as NaHCO3, D-012'
 - name: w_H2O
-  value: 0.999546
+  value: 0.999429
   unit: '1'
   description: Mass fraction of H2O in the influent.
   source: 'process/flowsheet.yaml, design case: stream S1 (scripts/balance.py on BSM1 Table 5 and EXPOsan''s
@@ -233,6 +251,13 @@ parameters:
   value: 0.0208717
   unit: '1'
   description: Share of HCL to the waste sludge.
+  source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
+    underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5; the iron precipitates
+    all to the sludge, ASSUMED, D-008), D-003'
+- name: s_NACL
+  value: 0.0208717
+  unit: '1'
+  description: Share of NACL to the waste sludge.
   source: 'process/flowsheet.yaml, design case: clarifier S101''s split (scripts/balance.py on BSM1''s
     underflow and discharge, SRC-1 Table 8; phosphorus by ASM2d''s default i_P, SRC-5; the iron precipitates
     all to the sludge, ASSUMED, D-008), D-003'
@@ -356,6 +381,18 @@ parameters:
   description: Molar mass of HCL.
   source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
     as process/materials.yaml
+- name: M_ALK
+  value: 84.006
+  unit: g/mol
+  description: Molar mass of ALK (NaHCO3).
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
+- name: M_NACL
+  value: 58.44
+  unit: g/mol
+  description: Molar mass of NACL (NaCl).
+  source: IUPAC 2021 abridged standard atomic weights (Prohaska et al. 2022, Pure Appl. Chem. 94:573),
+    as process/materials.yaml
 exchanges:
 - key: product:wastewater
   title: Wastewater treated
@@ -367,7 +404,7 @@ exchanges:
 - key: feed:water
   title: Water of the wastewater (from the consumer)
   type: input
-  amount: 999.546
+  amount: 999.429
   unit: kg
   formula: ww * w_H2O
   source: 'the consumer''s wastewater: no burden (stream S1)'
@@ -414,10 +451,22 @@ exchanges:
   free: true
   provenance: calculated
   origin: estimate
+- key: feed:alkalinity
+  title: Bicarbonate alkalinity of the wastewater that the precipitation consumes, as NaHCO3 (from the
+    consumer)
+  type: input
+  amount: 0.117453
+  unit: kg
+  formula: ww * w_ALK
+  source: 'stream S1: 5 mol HCO3- per mol P precipitated (SRC-9 Eq. 3-2 and 3-6), of BSM1''s 7.00 mol/m3
+    (SRC-1 Table 5); the cation ASSUMED sodium; no burden (D-012)'
+  free: true
+  provenance: calculated
+  origin: estimate
 - key: feed:ferric-chloride
   title: Ferric chloride for phosphorus precipitation (FeCl3 without water)
   type: input
-  amount: 0.06803426512129525
+  amount: 0.09071235349506032
   unit: kg
   formula: ww * f_FECL3 / q
   provenance: calculated
@@ -425,9 +474,10 @@ exchanges:
   link:
     factor: ferric-chloride
     source: iron(III) chloride, without water, in 40% solution state (lci/mappings.yaml ferric-chloride)
-  source: 'stream S10 per m3: simultaneous precipitation in the bioreactor at 1.5 mol Fe per mol P precipitated
-    (ASSUMED) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for BSM1''s about
-    59 500 p.e.; recast 2024/3019: 0.7 mg/l), D-008; no library process makes it'
+  source: 'stream S10 per m3: simultaneous precipitation in the bioreactor at 2.0 mol Fe per mol P precipitated
+    (US EPA, SRC-9 p. 3-6) for an effluent of 1 g P/m3, an ASSUMED design target (91/271/EEC: 2 mg/l for
+    BSM1''s about 59 500 p.e.; recast 2024/3019: 0.7 mg/l or 87.5 % reduction), D-008; no library process
+    makes it'
   pedigree: &id001
     scores:
     - 3
@@ -439,7 +489,7 @@ exchanges:
       and IPCC 2019 defaults (DESIGN.md): reliability 3 (a benchmark model''s steady state, not measurements),
       completeness 3 (one defined influent for every consumer, sludge treatment outside), temporal 4 (BSM1
       2008), geographical 4 (generic), technological 3 (MLE with simultaneous ferric chloride precipitation
-      at an ASSUMED dose)'
+      at the US EPA design manual''s dose)'
   basic_uncertainty: 1.5
 - key: feed:O2
   title: Oxygen from aeration air
@@ -472,11 +522,12 @@ exchanges:
 - key: emission:H2O
   title: Treated effluent to surface water
   type: emission
-  amount: 978.8644275945956
+  amount: 978.7671327005307
   unit: kg
   formula: (ww * w_H2O + (3 * (x_GROW * (ww * w_SUB / M_SUB) / 5) + 7 * (x_DEN * (ww * w_SUB / M_SUB)
     / 5) + 6 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_NIT * (ww * w_NH3 / M_NH3)) + (x_OX * (ww * w_SUB
-    / M_SUB)) - 1.5 * (ww * f_FECL3 / q / M_FECL3 / 1.5)) * M_H2O) * (1 - s_H2O)
+    / M_SUB)) - 3 * (r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) + (ww * w_ALK / M_ALK)) * M_H2O)
+    * (1 - s_H2O)
   cas: 7732-18-5
   provenance: calculated
   origin: estimate
@@ -606,7 +657,7 @@ exchanges:
   type: emission
   amount: 0.003097502864723116
   unit: kg
-  formula: (ww * w_H3PO4 - (ww * f_FECL3 / q / M_FECL3 / 1.5) * M_H3PO4) * (1 - s_H3PO4)
+  formula: (ww * w_H3PO4 - (ww * f_FECL3 / q / M_FECL3 / r_FEP) * M_H3PO4) * (1 - s_H3PO4)
   cas: 14265-44-2
   provenance: calculated
   origin: estimate
@@ -631,9 +682,10 @@ exchanges:
 - key: emission:chloride
   title: Chloride from the ferric chloride, in the effluent
   type: emission
-  amount: 0.04492043307594479
+  amount: 0.009984062225380444
   unit: kg
-  formula: (4.5 * (ww * f_FECL3 / q / M_FECL3 / 1.5) * M_HCL) * (1 - s_HCL)
+  formula: ((3 * r_FEP * (ww * f_FECL3 / q / M_FECL3 / r_FEP) - (ww * w_ALK / M_ALK)) * M_HCL) * (1 -
+    s_HCL)
   cas: 16887-00-6
   provenance: calculated
   origin: estimate
@@ -648,11 +700,39 @@ exchanges:
     - surface water
     unit: kg
     per_unit: 0.9723517472159746
-  source: HCl (kg) the precipitation releases, in the effluent S8 as chloride (35.45/36.458 kg per kg),
+  source: 'HCl (kg) the precipitation releases that the alkalinity does not neutralise (1 of 6 mol per
+    mol P: the phosphate''s own proton, D-012), in the effluent S8 as chloride (35.45/36.458 kg per kg),
     counted as dissolved solids as lci/mappings.yaml counts dissolved salts (the ions are not split);
-    the alkalinity it consumes is not carried (L-2); biosphere3 UUID, name and categories as lci/mappings.yaml
+    biosphere3 UUID, name and categories as lci/mappings.yaml NaCl, from ecoinvent elementary flows 3.9.xml
+    as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright (c) 2016 Chris Mutel and Paul Scherrer Institut);
+    identifiers only'
+  pedigree: *id001
+  basic_uncertainty: 1.5
+- key: emission:chloride-alkalinity
+  title: Chloride from the ferric chloride, neutralised by the alkalinity, in the effluent
+  type: emission
+  amount: 0.0800025110764821
+  unit: kg
+  formula: ((ww * w_ALK / M_ALK) * M_NACL) * (1 - s_NACL)
+  cas: 16887-00-6
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: cfecebe1-1e13-458d-85bc-d40a9f934927
+    name: Dissolved solids
+    categories:
+    - water
+    - surface water
+    unit: kg
+    per_unit: 0.6066050650239563
+  source: 'NaCl (kg) of reaction ALK in the effluent S8, counted as its chloride (35.45/58.44 kg per kg):
+    the sodium came with the influent''s alkalinity and is not a new emission (D-012); dissolved solids
+    as lci/mappings.yaml counts dissolved salts; biosphere3 UUID, name and categories as lci/mappings.yaml
     NaCl, from ecoinvent elementary flows 3.9.xml as shipped with bw2io 0.9.17 (BSD-3-Clause, Copyright
-    (c) 2016 Chris Mutel and Paul Scherrer Institut); identifiers only
+    (c) 2016 Chris Mutel and Paul Scherrer Institut); identifiers only'
   pedigree: *id001
   basic_uncertainty: 1.5
 - key: emission:CO2
@@ -680,6 +760,32 @@ exchanges:
     3.9 via bw2io 0.9.17, BSD-3-Clause)'
   pedigree: *id001
   basic_uncertainty: 1.1
+- key: emission:CO2-alkalinity
+  title: CO2 released from the bicarbonate alkalinity by the ferric chloride
+  type: emission
+  amount: 0.061531189165059647
+  unit: kg
+  formula: (ww * w_ALK / M_ALK) * M_CO2
+  cas: 124-38-9
+  provenance: calculated
+  origin: estimate
+  flow:
+  - list: ef-3.1
+    uuid: null
+  - list: biosphere3
+    uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+    name: Carbon dioxide, fossil
+    categories:
+    - air
+    unit: kg
+  source: 'reaction ALK (off-gas S6): 5 mol CO2 per mol P precipitated at 2.0 mol Fe per mol P, 2 per
+    mol FePO4 (US EPA SRC-9 Eq. 3-2) and 3 per mol Fe(OH)3 (Eq. 3-6), D-012; fossil ASSUMED: the bicarbonate
+    of a water is in part carbonate rock (half its carbon when CaCO3 dissolves with CO2) and in part soil,
+    sewer or urea CO2 (biogenic), counted fossil as the dataset''s other CO2 (D-005); biosphere3 UUID,
+    name and categories from core''s elementary-flow crosswalk (data/elementary-flows.yaml: ecoinvent
+    elementary exchanges 3.9 via bw2io 0.9.17, BSD-3-Clause)'
+  pedigree: *id001
+  basic_uncertainty: 1.2
 - key: emission:CH4
   title: Methane from the treatment
   type: emission
@@ -817,11 +923,12 @@ exchanges:
 - key: output:sludge-water
   title: Waste activated sludge, water
   type: output
-  amount: 20.866075133796176
+  amount: 20.864001136097965
   unit: kg
   formula: (ww * w_H2O + (3 * (x_GROW * (ww * w_SUB / M_SUB) / 5) + 7 * (x_DEN * (ww * w_SUB / M_SUB)
     / 5) + 6 * (x_NDEN * (ww * w_SUB / M_SUB) / 4) + (x_NIT * (ww * w_NH3 / M_NH3)) + (x_OX * (ww * w_SUB
-    / M_SUB)) - 1.5 * (ww * f_FECL3 / q / M_FECL3 / 1.5)) * M_H2O) * s_H2O
+    / M_SUB)) - 3 * (r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) + (ww * w_ALK / M_ALK)) * M_H2O)
+    * s_H2O
   source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
     the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
     The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
@@ -863,7 +970,7 @@ exchanges:
   type: output
   amount: 0.042173875866572716
   unit: kg
-  formula: ((ww * f_FECL3 / q / M_FECL3 / 1.5) * M_FEPO4) * s_FEPO4
+  formula: ((ww * f_FECL3 / q / M_FECL3 / r_FEP) * M_FEPO4) * s_FEPO4
   source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
     the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
     The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
@@ -874,9 +981,9 @@ exchanges:
 - key: output:sludge-iron-hydroxide
   title: Chemical sludge, iron(III) hydroxide (as FeH3O3)
   type: output
-  amount: 0.014941993231300467
+  amount: 0.029883986462600935
   unit: kg
-  formula: (0.5 * (ww * f_FECL3 / q / M_FECL3 / 1.5) * M_FEOH3) * s_FEOH3
+  formula: ((r_FEP - 1) * (ww * f_FECL3 / q / M_FECL3 / r_FEP) * M_FEOH3) * s_FEOH3
   source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
     the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
     The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
@@ -887,13 +994,26 @@ exchanges:
 - key: output:sludge-chloride
   title: Waste activated sludge, dissolved chloride (as HCl)
   type: output
-  amount: 0.0009575515313276073
+  amount: 0.0002128264003292245
   unit: kg
-  formula: (4.5 * (ww * f_FECL3 / q / M_FECL3 / 1.5) * M_HCL) * s_HCL
+  formula: ((3 * r_FEP * (ww * f_FECL3 / q / M_FECL3 / r_FEP) - (ww * w_ALK / M_ALK)) * M_HCL) * s_HCL
   source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
     the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
     The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
     carry a burden)'
+  free: true
+  provenance: calculated
+  origin: estimate
+- key: output:sludge-sodium-chloride
+  title: Waste activated sludge, dissolved sodium chloride (as NaCl)
+  type: output
+  amount: 0.0017053826453949004
+  unit: kg
+  formula: ((ww * w_ALK / M_ALK) * M_NACL) * s_NACL
+  source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
+    the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
+    The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
+    carry a burden); reaction ALK''s salt in the sludge''s water (D-012)'
   free: true
   provenance: calculated
   origin: estimate
@@ -902,7 +1022,7 @@ exchanges:
   type: output
   amount: 0.009127374944719399
   unit: kg
-  formula: (ww * w_H3PO4 - (ww * f_FECL3 / q / M_FECL3 / 1.5) * M_H3PO4) * s_H3PO4
+  formula: (ww * w_H3PO4 - (ww * f_FECL3 / q / M_FECL3 / r_FEP) * M_H3PO4) * s_H3PO4
   source: 'waste activated sludge S9 to thickening, dewatering and incineration with energy recovery outside
     the boundary: burden-free under the cut-off model (docs/system-model.md section 3), no energy credit.
     The route is ASSUMED (D-009), TODO the site''s route (landfill or incineration without recovery would
@@ -948,6 +1068,10 @@ generation:
     output:sludge-iron-phosphate: FePO4
     output:sludge-iron-hydroxide: FeH3O3
     output:sludge-chloride: HCl
+    feed:alkalinity: NaHCO3
+    emission:CO2-alkalinity: CO2
+    emission:chloride-alkalinity: NaCl
+    output:sludge-sodium-chloride: NaCl
   formulas:
     feed:water: H2O
     feed:organics: CH2O
@@ -976,28 +1100,35 @@ generation:
     output:sludge-iron-phosphate: FePO4
     output:sludge-iron-hydroxide: FeH3O3
     output:sludge-chloride: HCl
+    feed:alkalinity: NaHCO3
+    emission:CO2-alkalinity: CO2
+    emission:chloride-alkalinity: NaCl
+    output:sludge-sodium-chloride: NaCl
   balance:
     closed: true
     tolerance: 1.0e-06
     elements:
       C:
-      - 0.143086178
-      - 0.143086178
+      - 0.159879359
+      - 0.159879359
       Cl:
-      - 0.044609538
-      - 0.044609538
+      - 0.059479385
+      - 0.059479385
       Fe:
-      - 0.023424727
-      - 0.023424727
+      - 0.031232969
+      - 0.031232969
       H:
-      - 111.891863214
-      - 111.891863214
+      - 111.88017946
+      - 111.88017946
       N:
       - 0.054425558
       - 0.054425558
+      Na:
+      - 0.032143472
+      - 0.032143472
       O:
-      - 888.145970336
-      - 888.145970336
+      - 888.109170437
+      - 888.109170437
       P:
       - 0.012525609
       - 0.012525609
