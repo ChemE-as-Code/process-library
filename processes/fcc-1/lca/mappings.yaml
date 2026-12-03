@@ -1,14 +1,13 @@
 # fcc-1's own exchange overrides for the Atlas LCI build (ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are those of the generated dataset
 # (lca/dataset.yaml, DESIGN.md D-011). The vacuum gas oil links the Atlas producer
-# refinery-distillation-1 explicitly (its dataset on main; that entry's own upgrade may change the
-# file, and the link is then re-pointed). Electricity, cooling water and the sour water are linked
-# by the shared lci/mappings.yaml. The FCC catalyst stays a reported gap: the shared vocabulary has
+# refinery-distillation-1 explicitly (its Tier 2 dataset, lca/dataset.yaml). Electricity, cooling
+# water and the sour water are linked by the shared lci/mappings.yaml. The FCC catalyst stays a reported gap: the shared vocabulary has
 # no entry for it. The allocation between the five products and the exported steam is the curated
 # rule `fcc-1` of lci/mappings.yaml (energy).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:VGO": {dataset: {path: processes/refinery-distillation-1/lca/datasets/atmospheric-residue-vacuum-distillation.yaml, product: "product:vacuum-gas-oil"}, source: "the Atlas producer refinery-distillation-1, untreated vacuum gas oil of the vacuum unit (its cut 360 to 560 degC from the Johan Sverdrup assay); this flowsheet takes the same assay's 375-565 degC vacuum distillate (1.00 wt-% S, D-003), so the link carries one crude. No feed hydrotreater: the FCC takes the cut as it comes"}
+  "feed:VGO": {dataset: {path: processes/refinery-distillation-1/lca/dataset.yaml, product: "product:vacuum-gas-oil"}, source: "the Atlas producer refinery-distillation-1, untreated vacuum gas oil of the vacuum unit (its cut 360 to 560 degC from the Johan Sverdrup assay); this flowsheet takes the same assay's 375-565 degC vacuum distillate (1.00 wt-% S, D-003), so the link carries one crude. No feed hydrotreater: the FCC takes the cut as it comes"}
   "feed:STM":
     use: steam
     atlas: false

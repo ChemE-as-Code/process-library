@@ -62,8 +62,8 @@ absolute duties.
 
 The feed is the vacuum distillate of the crude that refinery-distillation-1 refines (SRC-2): the
 375-565 degC cut, 931 kg/m3, 1.00 wt% S, Conradson carbon 0.5 wt%, no nickel or vanadium, UOP K
-11.8. (refinery-distillation-1's Tier 1 dataset cuts its VGO at 360 to 560 degC; the assay's
-nearest cut is used.) Core cannot characterise it (SRC-7: the whole cut lies above the
+11.8. (refinery-distillation-1 cuts its VGO at 360 to 560 degC; the assay's nearest cut is
+used.) Core cannot characterise it (SRC-7: the whole cut lies above the
 correlations' boiling range) and takes no pseudocomponents in a flowsheet anyway (L-1), so the feed
 is five defined surrogates (process/materials.yaml): n-tetracosane (paraffins), perhydrophenanthrene
 (naphthenes), n-octadecylbenzene (monoaromatics), 1-n-decylnaphthalene (diaromatics) and
@@ -229,7 +229,8 @@ entry (it would leave its burden on the fuels).
 ## D-011 Preliminary gate-to-gate LCI (2026-12-03)
 
 `cheme assess lca --write` from the flowsheet (lca/lca.yaml). Links in the Atlas LCI: the vacuum gas
-oil to refinery-distillation-1 (its current Tier 1 dataset on main), the steam by mass to the
+oil to refinery-distillation-1 (its Tier 2 `lca/dataset.yaml`, `product:vacuum-gas-oil`, since the
+batch 5 integration; the Tier 1 dataset on main before), the steam by mass to the
 shared entry, electricity, cooling water and sour water by the shared mappings. Estimates per t of
 feed added to the flue gas (`emission_estimates`): NOx 0.281 kg (the midpoint of Table 3.34's
 0.107 to 0.416 kg/m3 over 931 kg/m3, about 510 mg/Nm3, inside the BREF's 300 to 700 mg/Nm3
