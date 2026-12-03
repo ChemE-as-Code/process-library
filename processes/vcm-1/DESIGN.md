@@ -101,8 +101,9 @@ ethyl chloride". The substitution's HCl and the excess ethylene leave with the D
 converted: 99.12 % to EDC (C2H4 + 2 HCl + 0.5 O2 -> EDC + H2O), 0.13 % burnt to COx (taken as CO2),
 0.25 % to **chloroethane** (C2H4 + HCl), 0.10 % to **chloral** (C2H4 + 3 HCl + 2 O2 -> C2HCl3O +
 3 H2O) and 0.40 % to other impurities, lumped as **1,1,2-trichloroethane** (C2H4 + 3 HCl + O2 ->
-C2H3Cl3 + 2 H2O); 99.0 % of the HCl is converted. Our reading is that the selectivities are on
-ethylene (the patent does not say; on HCl the EDC share would differ by 0.01 %). Restated per
+C2H3Cl3 + 2 H2O); 99.0 % of the HCl is converted. The selectivities are on ethylene: SRC-2's
+Example 3 labels each one "Selectivity of ethylene to ..." (EDC, COx, ECl, chloral, impurities;
+re-read 2026-12-03 after the review of PR #607). Restated per
 reaction as shares of the inlet HCl (process/reactions.yaml: 0.98134 to EDC, 0.00124, 0.00149
 and 0.00594 to the by-products) and, for the combustion, of the inlet ethylene (0.000225 at the
 2.863 mol per mol of the spec). The selectivity form of core is not used here because of L-1.
@@ -140,10 +141,15 @@ pumped to 2.9 MPa, evaporated and superheated to 533 K in the convection section
 
 The ideal-gas data (SRC-6) give -182.7 kJ/mol for direct chlorination and -240.1 for
 oxychlorination, within 1.5 % of SRC-1's -180 and -239. Cracking comes out at +60.0 kJ/mol against
-SRC-1's +71: ATcT's vinyl chloride (+22.1 kJ/mol) is about 13 to 15 kJ/mol lower than the older
-compilations' values, which would give about +73 to +75. Core's duties use the ATcT data; with
-SRC-1's value the coil's duty Q9 would be 11 kJ/mol x 600 kmol/h = 1.8 MW higher (10 % of Q9) and
-the natural gas about 0.19 GJ/t more. The gap is recorded, not resolved.
+SRC-1's +71. The gap is the vinyl chloride's formation enthalpy: taken consistently from one
+compilation, ATcT's values (VCM +22.1, EDC -130.09, HCl -92.173 kJ/mol) give +60.0, while CRC's
+(VCM +37.2, EDC -126.4, HCl -92.3, as `chemicals` 1.5.2 packages them) give +71.3, the BREF's
+figure; the NIST WebBook's give +62.7. The model uses ATcT's, because process/materials.yaml takes
+every formation enthalpy from ATcT where the package has it (the best-evaluated, internally
+consistent network) and mixing compilations within one reaction would be inconsistent. With
+CRC's value the coil's duty Q9 would be 11.3 kJ/mol x 600 kmol/h = 1.9 MW higher (10 % of Q9) and
+the natural gas about 0.20 GJ/t more (3.98 instead of 3.78 GJ/t, still inside SRC-1's 3.4-4.2).
+The gap is recorded, not resolved.
 
 ## D-006 Oxychlorination loop, quench, purge and water treatment (2026-12-03)
 
@@ -232,7 +238,10 @@ with HCl and water (L-2). Steam export: none is left once the columns are served
 - **VCM polyperoxides** form with oxygen (noted in pvc-1); the VCM column and storage are kept
   oxygen-free.
 - **PCDD/F** form in oxychlorination (adsorbed on the catalyst, in the heavy ends) and must be
-  destroyed in the incinerator (SRC-1 11.2.2.2, 11.2.2.6).
+  destroyed in the incinerator (SRC-1 11.2.2.2, 11.2.2.6). Burning chlorinated vents and residues
+  can also form PCDD/F **de novo** in X-501's flue gas as it cools (SRC-1 11.3.1.3, 11.4.3.5): the
+  measure is the rapid quench directly after the combustion chamber (R-501, D-010); the residual
+  PCDD/F after the scrubber are not estimated (declared exclusion `incinerator-residuals`, D-011).
 
 ## D-010 Wastes, incineration and the chlorine and HCl balance (2026-12-03)
 
@@ -310,8 +319,9 @@ is the oxygen and chlorine figures' document but no longer the dataset's input).
 against the BREF's 0.13-0.14: inside, now independent of the BREF (the oxygen follows from SRC-2's
 selectivities). Direct CO2 0.264 t/t: below IPCC's 0.294 (older plants), above the EU ETS
 best-10 % mean 0.171. A chlorine KPI is added against the BREF's 0.59 (0.595: 0.9 % above,
-explained by neutralising the incinerator's HCl). The residue KPI is re-bound to the light and
-heavy ends to the incinerator. Natural gas, electricity and steam are discussed in D-008 against
+explained by neutralising the incinerator's HCl). The residue KPI is no longer bound: the light
+and heavy ends are incinerated inside the boundary and are no exchange of the dataset (33.0 kg/t,
+inside SRC-1's 20-62 kg/t, D-004). Natural gas, electricity and steam are discussed in D-008 against
 SRC-1 Table 11.13.
 
 ## D-014 Consumers (2026-12-03)
@@ -364,7 +374,7 @@ estimates, a consumable with disposal and cut-offs.
 ## Open inputs
 
 - An open, quantified fluidised-bed oxychlorination example; the copper catalyst's loss rate for
-  the fixed bed; the selectivities' basis in SRC-2.
+  the fixed bed.
 - Cracking kinetics and by-products (acetylene, chloroprene, coke) at the chosen conversion; the
   furnace's real efficiency and decoking interval.
 - The incinerator's support fuel, its HCl recovery and its residual emissions (PCDD/F, Cl2).
