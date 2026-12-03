@@ -1,0 +1,33 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Evaporative cooling tower, a library utility (issues ChemE-as-Code/process-library#45, #123).
+# Values marked ASSUMED are choices of this concept study; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: "heat taken from the users' coolers by cooling water supplied at 25 degC and returned at 35 degC, rejected to the atmosphere (D-002, D-007)"
+  heat_rejected_MW: 10.0              # ASSUMED size (D-002)
+  operating_hours_per_year: 8000      # ASSUMED (D-002)
+  load: "design duty at one design ambient; climate-driven part load not modelled (ASSUMED, D-003)"
+feeds:
+  - name: Raw-water make-up
+    terminal: MU
+    conditions: {temperature_K: 288.15, pressure_kPa_a: 300}
+    note: "Raw surface water, counted as a water resource; pretreatment not modelled (ASSUMED, D-004)."
+  - name: Heat from the users
+    terminal: USERS
+    note: "The object of the service: 10 MW taken up by the circulating water in the users' coolers (D-007)."
+products:
+  - name: Heat rejected (the cooling service)
+    terminal: heat-rejected
+    conditions: {supply_temperature_K: 298.15, return_temperature_K: 308.15}
+  - {name: Evaporation, terminal: EVAP}
+  - {name: Drift, terminal: DRIFT, items: "below 0.01 % of the circulation with drift eliminators (BAT, SRC-1; D-005)"}
+  - {name: Blowdown, terminal: BD, items: "at 3 cycles of concentration to the site wastewater treatment (D-004)"}
+utilities:
+  - {name: Electricity, terminal: POWER, note: "circulating pumps and tower fans, medium voltage from the site grid (D-006)"}
+site:
+  description: "Generic site, design ambient 20 degC and 60 % relative humidity (ASSUMED, D-003), country not chosen (GLO)"
+assumptions:
+  - "ASSUMED: design ambient 20 degC, 60 % RH; air leaving saturated at 30 degC, 5 K below the return water (D-003)"
+  - "ASSUMED: 3 cycles of concentration, the middle of SRC-1's 2 to 4 for an open wet tower (D-004)"
+  - "ASSUMED: drift 0.01 % of the circulation, the BAT limit of SRC-1 (D-005)"
+  - "ASSUMED: circulating pumps 450 kPa at 0.75 (SRC-1), fans 5 kWe per MWth, SRC-1's year average (D-006)"

@@ -1,0 +1,182 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# An open recirculating cooling water system with a mechanical-draught wet cooling tower that
+# rejects 10 MW from the site's users, cooling water supplied at 25 degC and returned at 35 degC
+# (DESIGN.md D-001 to D-006). The product is the service: the heat taken from the users and
+# rejected to the atmosphere, kWh, energy stream Q1 to the terminal heat-rejected (D-007). The
+# users' heat enters as the energy feed USERS (free in the LCA). Where the values come from:
+# - the circulating pump's and the users' flows: core's pass-through models (`cheme process
+#   propagate --fill`) from the basin outlet S1;
+# - the water states, the tower's heat and water balance (air flow, evaporation, drift,
+#   blowdown, make-up) and the pump and fan powers: scripts/balance.py (`cheme run`, IAPWS-95
+#   and ASHRAE RP-1485 through CoolProp 8.0.0), given as ASSUMED with the script named (L-1:
+#   core has no water or humid-air properties).
+schema: cheme/process/v1
+kind: flowsheet
+title: Cooling tower evaporative 25-35
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 10 MW taken from the users, cooling water 25/35 degC, ambient 20 degC and 60 % relative humidity, air leaving saturated at 30 degC (D-002, D-003)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: MU, title: Raw-water make-up from the site's surface water intake, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: USERS
+    title: Heat from the users' coolers (process heat taken up by the cooling water)
+    category: utility
+    utility: {kind: other}
+    ports: [{id: out, direction: out, kind: energy}]
+  - id: POWER
+    title: Electricity from the site grid (medium voltage)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pump, direction: out, kind: energy}
+      - {id: fan, direction: out, kind: energy}
+products:
+  - id: heat-rejected
+    title: "Heat rejected for the users, cooling water 25/35 degC (the service)"
+    category: utility
+    utility: {kind: cooling_water, supply_temperature: {value: 298.15, provenance: given, source: "D-002"}, return_temperature: {value: 308.15, provenance: given, source: "D-002"}}
+    ports: [{id: in, direction: in, kind: energy}]
+  - {id: EVAP, title: Evaporation to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: DRIFT, title: Drift (droplets) to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: BD, title: Blowdown to the site wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: CWS
+    title: Cooling water system (users' header, circulating pumps, wet cooling tower)
+    class: Cooling
+    ports:
+      - {id: mu, direction: in}
+      - {id: heat, direction: in, kind: energy}
+      - {id: power_pump, direction: in, kind: energy}
+      - {id: power_fan, direction: in, kind: energy}
+      - {id: service, direction: out, kind: energy}
+      - {id: evap, direction: out}
+      - {id: drift, direction: out}
+      - {id: bd, direction: out}
+
+steps:
+  - id: P101
+    block: CWS
+    title: Circulating water pumps
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_pump}
+  - id: U101
+    block: CWS
+    title: Users' coolers and the supply and return headers (lumped)
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+  - id: CT101
+    block: CWS
+    title: Mechanical-draught wet cooling tower with basin, fans and drift eliminators
+    class: Cooling
+    links: [{target: equipment, ref: CT-101}]
+    ports:
+      - {id: ret, direction: in}
+      - {id: mu, direction: in, delegates: mu}
+      - {id: out, direction: out}
+      - {id: evap, direction: out, delegates: evap}
+      - {id: drift, direction: out, delegates: drift}
+      - {id: bd, direction: out, delegates: bd}
+      - {id: service, direction: out, kind: energy, delegates: service}
+      - {id: power, direction: in, kind: energy, delegates: power_fan}
+
+streams:
+  - id: S1
+    title: Cooled water from the basin to the pumps
+    from: CT101.out
+    to: P101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: given, source: "D-002: 25 degC supply"}
+        pressure: {value: 250.0, provenance: assumed, source: "D-006: pump suction at the basin, with the return header's back pressure"}
+        flow: {value: 861332.6, basis: mass, provenance: assumed, source: "scripts/balance.py: 10 MW / (h(35 degC) - h(25 degC)), IAPWS-95 (D-002)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "circulating water; its dissolved solids (3 cycles of the make-up's) and treatment chemicals are not in the balance (D-004)"}
+  - id: S2
+    title: Cooling water supply to the users
+    from: P101.out
+    to: U101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: given, source: "D-002"}
+        pressure: {value: 700.0, provenance: assumed, source: "D-006: suction plus the pump's 450 kPa (SRC-1)"}
+        flow: {value: 861332.6, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: b12f7e15fa0da11a}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: b12f7e15fa0da11a}
+  - id: S3
+    title: Cooling water return from the users to the tower
+    from: U101.out
+    to: CT101.ret
+    template: water
+    state:
+      design:
+        temperature: {value: 308.15, provenance: given, source: "D-002: 35 degC return, a 10 K range"}
+        pressure: {value: 250.0, provenance: assumed, source: "D-006: tower inlet header (lift and nozzles)"}
+        flow: {value: 861332.6, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through U101 from S2', fingerprint: d27a02c9f30abc6d}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through U101 from S2', fingerprint: d27a02c9f30abc6d}
+  - id: S4
+    title: Raw-water make-up
+    from: MU.out
+    to: CT101.mu
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-004: as the Tier 1 dataset"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-004"}
+        flow: {value: 17883.56, basis: mass, provenance: assumed, source: "scripts/balance.py: evaporation x cycles / (cycles - 1), 3 cycles (SRC-1, D-004)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "raw surface water; its dissolved solids are not in the balance (D-004)"}
+  - id: S5
+    title: Evaporation to atmosphere
+    from: CT101.evap
+    to: EVAP.in
+    template: water
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003: with the air leaving saturated at 30 degC"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003"}
+        flow: {value: 11922.37, basis: mass, provenance: assumed, source: "scripts/balance.py: the dry air flow from the tower's heat balance x its humidity pick-up, ASHRAE RP-1485 (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water vapour"}
+  - id: S6
+    title: Drift to atmosphere
+    from: CT101.drift
+    to: DRIFT.in
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        flow: {value: 86.133, basis: mass, provenance: assumed, source: "scripts/balance.py: 0.01 % of the circulating water (SRC-1, BAT with drift eliminators; D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "droplets of circulating water; their dissolved solids and biocide are not in the balance (D-005)"}
+  - id: S7
+    title: Blowdown to wastewater treatment
+    from: CT101.bd
+    to: BD.in
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-004: from the basin"}
+        pressure: {value: 250.0, provenance: assumed, source: "D-004"}
+        flow: {value: 5875.05, basis: mass, provenance: assumed, source: "scripts/balance.py: evaporation / (cycles - 1) less the drift (D-004)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "circulating water at 3 cycles; dissolved solids and treatment chemicals not in the balance (D-004)"}
+  # ---- energy streams (D-006, D-007)
+  - {id: Q0, title: Heat from the users, kind: energy, from: USERS.out, to: U101.heat, state: {design: {duty: {value: 10000.0, provenance: given, source: "D-002: the design duty, 10 MW"}}}}
+  - {id: Q1, title: "Heat rejected for the users (the service, the reference product)", kind: energy, from: CT101.service, to: heat-rejected.in, state: {design: {duty: {value: 10000.0, provenance: given, source: "D-007: the heat taken from the users, rejected to the atmosphere by evaporation and the air's sensible heat; the pumps' work rejected with it is not counted in the service (scripts/balance.py)"}}}}
+  - {id: Q3, title: Circulating pumps' power, kind: energy, from: POWER.pump, to: P101.power, state: {design: {duty: {value: 143.97, provenance: assumed, source: "scripts/balance.py: circulating flow x 450 kPa / 0.75 (SRC-1, D-006)"}}}}
+  - {id: Q4, title: Tower fans' power, kind: energy, from: POWER.fan, to: CT101.power, state: {design: {duty: {value: 50.0, provenance: assumed, source: "scripts/balance.py: 5 kWe per MWth, the year average of SRC-1 Table 3.2 (D-006)"}}}}
+layout: {bfd: {}, pfd: {}}

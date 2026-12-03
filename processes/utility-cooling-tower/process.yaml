@@ -1,31 +1,33 @@
-# Process Atlas manifest of a library utility (process-library#45). Schema:
-# schemas/process.schema.json. A manifest-only process: its LCI dataset is lca/datasets/*.yaml,
-# written from parameters with sources or ASSUMED (see README.md). Tier 1 form, so
-# maturity stays at concept (core's cheme.lci-tier-maturity).
+# Process Atlas manifest of a library utility (process-library#45, #123). Schema:
+# schemas/process.schema.json. An engineering project at the concept stage (Tier 2): flowsheet
+# with a balance solved by core and scripts/balance.py, and its LCI dataset lca/dataset.yaml
+# written by `cheme assess lca --write` (DESIGN.md). It replaced the hand-written Tier 1 dataset
+# of the same id, product and basis (lca/datasets/cooling-tower-evaporative-25-35.yaml,
+# removed; its basis is in DESIGN.md).
 schema: cheme-as-code/process/v1
 id: utility-cooling-tower
 title: "Cooling water, evaporative cooling tower, 25/35 degC"
 summary: >-
-  Utility dataset: heat rejection from cooling water (25 degC supply, 35 degC return) in a mechanical-draught wet cooling tower, per MWh rejected: make-up water, evaporation, drift, blowdown, pump and fan power from the air-side energy balance; design parameters ASSUMED.
+  Library utility: heat rejection from site cooling water (25 degC supply, 35 degC return) in an open recirculating system with a mechanical-draught wet cooling tower, per kWh of heat taken from the users. Concept flowsheet with an IAPWS-95 and humid-air balance script: evaporation from the tower's heat balance at one design ambient, drift and cycles of concentration from the EU BREF on industrial cooling systems, pump and fan power from the same BREF; water treatment chemicals not yet counted (a recorded cut-off).
 families: [utilities]
-keywords: [utility, cooling water, cooling tower, heat rejection, water use]
+keywords: [utility, cooling water, cooling tower, heat rejection, water use, evaporation, blowdown]
 facets: {feedstock_basis: [water, electricity], unit_operations: [heat-exchange], region: generic}
 maturity: concept
 validation: {status: unreviewed}
 chemistry:
   inputs:
-    - {chemical: water, role: feedstock, inventory_key: "resource:water", note: "make-up withdrawn from nature"}
+    - {chemical: water, role: feedstock, note: "feed:MU: raw surface water make-up, 1.79 kg per kWh, counted as the water resource resource:H2O (no inventory_key: the slug water links deionised water, which this is not)"}
   outputs:
-    - {chemical: cooling-water, role: main-product, inventory_key: "product:heat-rejected", note: "kWh of heat rejected"}
-    - {chemical: water, role: emission, inventory_key: "emission:H2O-evaporation"}
-    - {chemical: wastewater, role: waste, inventory_key: "output:blowdown"}
+    - {chemical: cooling-water, role: main-product, inventory_key: "product:heat-rejected", note: "kWh of heat taken from the users and rejected"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "evaporation and drift, 1.20 kg per kWh"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BD", note: "blowdown, 0.59 kg per kWh"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:electricity"}
-basis: {capacity: "per unit of the utility delivered (the dataset's basis); no plant size"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "circulating pumps and tower fans, 19.4 kWh per MWh"}
+basis: {capacity: "10 MW of heat rejected (8000 h/a); the LCI is per kWh rejected and serves any duty that needs cooling water at 25 degC or warmer"}
 publication: {status: public, license: CC-BY-4.0}
 references:
+  - {title: "European Commission (2001) Integrated Pollution Prevention and Control (IPPC), Reference Document on the application of Best Available Techniques to Industrial Cooling Systems, December 2001", url: "https://eippcb.jrc.ec.europa.eu/reference/industrial-cooling-systems"}
   - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
-  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
-  - {title: "Prohaska, T. et al. (2022) Standard atomic weights of the elements 2021 (IUPAC Technical Report), Pure Appl. Chem. 94:573"}
   - {title: "Herrmann, S., Kretzschmar, H.-J. and Gatley, D. P. (2009) Thermodynamic properties of real moist air, dry air, steam, water, and ice (ASHRAE RP-1485), HVAC&R Research 15:961"}
+  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-cooling-tower, access: public}
