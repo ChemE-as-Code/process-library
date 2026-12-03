@@ -101,7 +101,7 @@ entries:
       - {id: cryogenic, title: Cryogenic distillation, market_mix: true}
       - {id: psa-vsa, title: PSA/VSA oxygen}
       - {id: membrane, title: Membrane nitrogen}
-    feeds: [ammonia, ethylene-oxide, iron-steel, e-fuels, methanol]
+    feeds: [ammonia, ethylene-oxide, ethylene-oxide-high-purity, iron-steel, e-fuels, methanol]
     open_sources: [ipcc-2006-v3]
     tier: 2
     covered_by: [{process: asu-1, tier: 2, note: "cryogenic, 500 t/d GOX, no argon column"}]
@@ -118,7 +118,7 @@ entries:
       - {id: lpg, title: Propane and butane cracking}
       - {id: mto, title: Methanol to olefins}
       - {id: bio-ethanol, title: Bio-ethanol dehydration}
-    feeds: [ethylene-oxide, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx]
+    feeds: [ethylene-oxide, ethylene-oxide-high-purity, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx]
     open_sources: [bref-lvoc, plasticseurope-eco]
     tier: 1
     covered_by: [{process: ethylene-1, tier: 2, note: "ethane variant, 1000 kt/a ethylene; concept, unreviewed"}, {process: bio-ethylene-1, tier: 2, note: "bio-ethanol variant, the same route and process as entry bio-ethylene; concept, unreviewed"}]
@@ -275,6 +275,7 @@ entries:
     open_sources: [bref-lvoc]
     tier: 1
     covered_by: [{process: ethylene-glycol-1, tier: 2, note: "oxygen-based, glycols-only EO/EG plant (EO hydrated on site, not exported), 1200 t/d MEG; concept, unreviewed"}]
+    note: "The integrated EO/EG complex (glycols). High-purity EO as a product of its own, which other entries consume, is entry ethylene-oxide-high-purity (rank 147, ethylene-oxide-1)."
   - rank: 15
     id: polyethylene
     title: Polyethylene (HDPE, LLDPE, LDPE)
@@ -1938,7 +1939,7 @@ entries:
     volume: {band: "n/a"}
     relevance: {ghg: n/a}
     tier: 2
-    covered_by: [{process: ethanolamines-1, tier: 2, note: "ethylene oxide with 87 wt% aqueous ammonia at 7.6 mol/mol, one feed point, in a liquid-full cooled tubular reactor at 9000 kPa(a) (US 5 545 757 A: 52.6/33.9/13.5 wt% MEA/DEA/TEA), ammonia recovered in a 1800 kPa(a) column and a stripper with vapour recompression, water removed under vacuum, both recycled at tears with two design specifications, vacuum MEA, DEA and TEA columns, 100 kt/a; DEA and TEA co-products by mass allocation; ammonia from ammonia-1, ethylene oxide a gap (ethylene-glycol-1 exports none); concept, unreviewed"}]
+    covered_by: [{process: ethanolamines-1, tier: 2, note: "ethylene oxide with 87 wt% aqueous ammonia at 7.6 mol/mol, one feed point, in a liquid-full cooled tubular reactor at 9000 kPa(a) (US 5 545 757 A: 52.6/33.9/13.5 wt% MEA/DEA/TEA), ammonia recovered in a 1800 kPa(a) column and a stripper with vapour recompression, water removed under vacuum, both recycled at tears with two design specifications, vacuum MEA, DEA and TEA columns, 100 kt/a; DEA and TEA co-products by mass allocation; ammonia from ammonia-1, ethylene oxide from ethylene-oxide-1 (#670); concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria; main
       ended at 139 when the PR was opened and 140 to 144 are held by the open PRs of the same
@@ -1962,3 +1963,24 @@ entries:
       entry 145), so it merges after them and is renumbered to the next free rank if one of
       them does not land first, as the ranks must stay contiguous (tests/test_registry.py).
       Issue #590. Feeds benzyl-alcohol-1's benzyl chloride gap.
+  - rank: 147
+    id: ethylene-oxide-high-purity
+    title: Ethylene oxide, high purity (direct oxidation of ethylene with oxygen)
+    chemical: ethylene-oxide
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: medium, note: "CO2 from the combustion of ethylene in the reactor"}
+    variants:
+      - {id: oxygen-based, title: Oxygen-based direct oxidation with methane ballast, market_mix: true}
+      - {id: air-based, title: Air-based direct oxidation}
+    feeds: [ethanolamines]
+    open_sources: [bref-lvoc]
+    tier: 2
+    covered_by: [{process: ethylene-oxide-1, tier: 2, note: "oxygen-based direct oxidation over silver with an ethyl chloride moderator, methane-ballasted loop with the reactor feed of US 7 193 094 B2 Example 1 (28 mol% ethylene, 7.4 mol% oxygen, 5.2 mol% CO2), 9 % per pass at 85 % selectivity (BREF LVOC ranges), water absorption and stripping, hot carbonate CO2 removal, light ends recycled, EO distilled to 99.998 wt%; five design specifications and three tears solved by core; 160 kt/a; ethylene from ethylene-1, oxygen from asu-1; feeds ethanolamines-1; concept, unreviewed"}]
+    note: >-
+      Rank provisional: the new rank given to this entry in the 2026-12-03 afternoon wave (main
+      ended at 146; the parallel entries of the wave take 148 to 152), renumbered on merge to the
+      next free rank if needed, as the ranks must stay contiguous (tests/test_registry.py). Issue
+      #670. Rank 14 is the integrated EO/EG complex (ethylene-glycol-1, which exports no EO); this
+      entry is high-purity EO as a product other entries consume (ethanolamines-1; ethoxylates
+      and glycol ethers later).

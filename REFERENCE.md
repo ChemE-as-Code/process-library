@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 150 public process folders: 144 engineering projects (a `plant.yaml` with a process
+The table lists 151 public process folders: 145 engineering projects (a `plant.yaml` with a process
 flowsheet) and 6 library utilities (manifest and LCI dataset only); no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
@@ -93,6 +93,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`ethylbenzene-1`](processes/ethylbenzene-1/) | Ethylbenzene by liquid-phase zeolite alkylation of benzene with ethylene, with transalkylation (400 kt/a, DWSIM-simulated concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ethylene-1`](processes/ethylene-1/) | Ethylene and propylene by ethane steam cracking (1000 kt/a ethylene, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ethylene-glycol-1`](processes/ethylene-glycol-1/) | Ethylene glycol by ethylene oxide hydration (glycols-only EO/EG plant, 1200 t/d MEG) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`ethylene-oxide-1`](processes/ethylene-oxide-1/) | Ethylene oxide (high purity) by direct oxidation of ethylene with oxygen over silver, methane-ballasted recycle loop, water absorption and stripping, hot carbonate CO2 removal and EO distillation (160 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`fcc-1`](processes/fcc-1/) | Fluid catalytic cracking of vacuum gas oil, full-combustion regenerator (2.0 Mt/a, concept: lumped yields on surrogate lumps, reactor-regenerator heat balance closed) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`formaldehyde-1`](processes/formaldehyde-1/) | Formaldehyde by methanol oxidation over iron molybdate (Formox type, 20 t/h formalin 50 wt%) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`formic-acid-1`](processes/formic-acid-1/) | Formic acid 85 wt% by methanol carbonylation and methyl formate hydrolysis (50 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

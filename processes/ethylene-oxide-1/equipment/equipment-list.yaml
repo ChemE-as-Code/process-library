@@ -1,0 +1,41 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
+# set yet (basic engineering); the materials named are usual choices, to be confirmed. All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: M-101, type: StaticMixer, service: "Oxygen mixing station: pipeline oxygen injected into the cycle gas",
+     notes: "15.2 t/h of oxygen into 480 t/h of cycle gas at about 1950 kPa(a) and 331 K; the safety-critical point of the loop: the oxygen is mixed into a gas that is fuel-rich and ballasted with methane, and the mixture must stay outside the flammable range (D-009); stainless steel, oxygen-clean, with an oxygen trip valve and analysers (next stage)."}
+  - {tag: E-101, type: TubularHeatExchanger, service: "Feed/effluent exchanger, cold side: the reactor feed heated by the reactor effluent",
+     notes: "36.3 MW (Q6): the feed from 330 to 473 K, the effluent from 530 to about 400 K (scripts/balance.py, D-008); E-101 and E-102 are one exchanger with a trim cooler in the PFD's two steps."}
+  - {tag: R-101, type: TubularReactor, service: "Ethylene oxidation reactor: multitubular fixed bed of silver catalyst, boiling water on the shell",
+     notes: "1870 kPa(a) inlet (US 7 193 094 B2 Example 1), 473 K in, 530 K out, 9 % of the ethylene converted per pass at 85 % selectivity (SRC-1 ranges, D-004); 43.2 MW of reaction heat, of which 16.5 MW heat the gas and 26.7 MW raise steam at about 3600 kPa(a) on the shell (Q1 to Q4, cheme process propagate); tube count and catalyst volume not sized (no kinetics, L-3); the steam drum's pressure sets the coolant temperature and is the main control handle (skill tech-petchem-oxygenates)."}
+  - {tag: E-102, type: TubularHeatExchanger, service: "Feed/effluent exchanger, hot side, and effluent trim cooler",
+     notes: "36.3 MW to the feed (Q6) and 19.2 MW to cooling water (Q7), the effluent to 318 K into the absorber (D-005, D-008)."}
+  - {tag: C-101, type: Column, service: "EO absorber: the reactor gas scrubbed with the lean absorbent (water with about 9 wt% glycol)",
+     notes: "1700-1720 kPa(a), 650 t/h of lean absorbent at 308 K, the rich absorbent leaves at about 317 K with 3.0 wt% ethylene oxide; 0.02 % of the ethylene oxide left in the gas (ASSUMED, D-005); stages not set."}
+  - {tag: K-101, type: CentrifugalCompressor, service: "Cycle-gas compressor",
+     notes: "472 t/h from 1700 to 1970 kPa(a), 313 to 327 K, 3.15 MW electric (P1, isentropic efficiency 0.75 and drive 0.95 ASSUMED; a steam-turbine drive is the common alternative, D-008)."}
+  - {tag: K-102, type: Compressor, service: "Light-ends compressor: the stripper overhead's non-condensables back to the cycle gas",
+     notes: "0.84 t/h (24 wt% ethylene oxide) from 240 to 1700 kPa(a) in two intercooled stages, 61 kW electric (P2), 58 kW to cooling water (Q15); the ethylene oxide in this gas sets a limit on the discharge temperature (decomposition, D-009)."}
+  - {tag: C-102, type: Column, service: "CO2 removal: hot potassium carbonate absorber and atmospheric regenerator (with the solution pumps and the regenerator's condenser)",
+     notes: "Slip of 14 % of the cycle gas (66 t/h, set by the CO2 specification), 90 % of its CO2 removed (ASSUMED, D-005); regenerator steam 5.87 MW (Q2, 3.0 GJ/t CO2 ASSUMED), 4.82 MW to cooling water (Q12), 0.30 MW of pumps (P4); 7.08 t/h of vent, 99.4 wt% CO2 (SRC-1 section 7.2.2.3)."}
+  - {tag: E-201, type: PlateHeatExchanger, service: "Lean/rich exchanger, rich side: the stripper feed heated to 388 K",
+     notes: "53.7 MW (Q8, cheme process propagate on R201's liquid basis): the rich absorbent from 317 to 388 K, 15 K below the lean absorbent leaving the stripper (ASSUMED approach, D-006); 1 % of the dissolved ethylene oxide hydrolyses to glycol in the hot feed (R201, ASSUMED, D-006). E-201 and E-202 are one exchanger in the PFD's two steps."}
+  - {tag: C-201, type: Column, service: "EO stripper (desorber)",
+     notes: "250 kPa(a) top, 270 kPa(a) and 403 K bottoms; the ethylene oxide and the dissolved gases overhead with 0.5 % of the water (ASSUMED, D-006); reboiler 15.4 MW: 12.7 MW of R-101's steam (Q1) and 2.73 MW of imported MP steam (Q5)."}
+  - {tag: E-202, type: PlateHeatExchanger, service: "Lean/rich exchanger, lean side, and lean absorbent cooler",
+     notes: "The lean absorbent from 403 to 308 K: 53.7 MW to the rich side (Q8) and 16.6 MW to cooling water (Q9), D-006, D-008."}
+  - {tag: P-201, type: CentrifugalPump, service: "Lean absorbent pumps",
+     notes: "650 t/h from 270 to 1800 kPa(a), 447 kW electric (P3, efficiency 0.65 and drive 0.95 ASSUMED, D-008)."}
+  - {tag: E-203, type: TubularHeatExchanger, service: "Stripper overhead condenser",
+     notes: "5.56 MW to cooling water (Q10): the overhead from 368 to 313 K (D-007)."}
+  - {tag: V-201, type: Vessel, service: "Light-ends drum: non-condensables to K-102, EO-water condensate to the EO column",
+     notes: "240 kPa(a), 313 K; 1 % of the ethylene oxide leaves with the light ends (ASSUMED, D-007); an ethylene oxide inventory: nitrogen-purged vent connection and relief to the EO scrubber (D-009)."}
+  - {tag: C-202, type: Column, service: "EO purification column",
+     notes: "300 kPa(a) top, ethylene oxide condensed at 314 K with cooling water (6.19 MW, Q11, reflux 1.0 ASSUMED), 20.0 t/h of 99.998 wt% ethylene oxide overhead; bottoms water at 409 K back to the stripper; reboiler 6.53 MW of R-101's steam (Q3); pumps and auxiliaries 150 kW (P6), D-007."}
+  - {tag: E-204, type: HeatExchanger, service: "EO product chiller with its refrigeration unit",
+     notes: "20.0 t/h from 313 to 283 K, 0.39 MW of refrigeration at a COP of 3.0 (ASSUMED): 130 kW electric (P5), 0.52 MW to cooling water (Q14), D-007."}
+  - {tag: C-203, type: Evaporator, service: "Glycol bleed concentrator",
+     notes: "3.12 t/h of bleed (9.2 wt% MEG), 96 % of the water evaporated at atmospheric pressure (ASSUMED, D-006): 0.40 t/h of crude glycols (72 wt% MEG) and 2.72 t/h of condensate; 1.62 MW of R-101's steam (Q4), 1.89 MW to cooling water (Q13)."}

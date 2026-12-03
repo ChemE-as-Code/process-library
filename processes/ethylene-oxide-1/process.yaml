@@ -1,0 +1,105 @@
+# Process Atlas manifest of ethylene-oxide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ethylene-oxide-1
+title: Ethylene oxide (high purity) by direct oxidation of ethylene with oxygen over silver (160 kt/a)
+summary: >-
+  Ethylene and pipeline oxygen over a silver catalyst moderated with ethyl chloride, in a
+  methane-ballasted recycle loop (28 mol% ethylene, 7.4 mol% oxygen at the reactor inlet); EO
+  absorbed in water and stripped, CO2 removed from a slip by hot potassium carbonate, light ends
+  recycled, EO distilled to high purity. Concept stage, 160 kt/a, loops solved by core,
+  preliminary LCI.
+description: |
+  Ethylene oxide is made by oxidising ethylene with oxygen over a promoted silver catalyst in a
+  multitubular reactor cooled by boiling water: C2H4 + 1/2 O2 -> EO, with the total combustion
+  of ethylene to CO2 and water as the competing reaction. A chlorinated moderator (ethyl
+  chloride, a few ppmv in the cycle gas) holds the selectivity. Per pass 9 % of the ethylene
+  converts, 85 % of it to ethylene oxide (inside the BREF LVOC 2017's 8-10 % and 75-90 % for the
+  oxygen process). The reactor feed is that of Shell's US 7 193 094 B2 Example 1: 28 mol%
+  ethylene, 7.4 mol% oxygen and 5.2 mol% CO2 at 1870 kPa(a), with methane as the ballast that
+  keeps the gas outside its flammable range.
+
+  The effluent is cooled against the feed and scrubbed with water; 0.15 % of the cycle gas is
+  purged to fuel; the cycle-gas compressor sends 14 % of the gas through hot potassium carbonate,
+  which removes the CO2 the combustion makes. The rich absorbent is heated against the lean and
+  stripped; the overhead is condensed, its light ends recompressed into the loop, and the
+  ethylene oxide distilled to 99.998 wt% and chilled to storage. A little ethylene oxide
+  hydrolyses to glycol in the hot absorbent; a bleed carries it and the combustion water out and
+  is concentrated to crude glycols. The reaction heat (26.7 MW) raises steam on the reactor
+  shell that serves the stripper, the regenerator, the EO column and the concentrator; 2.7 MW of
+  MP steam are imported.
+
+  Core solves the material balance with three tears and five design specifications (the product
+  rate, the reactor feed's ethylene, oxygen and CO2, and the lean absorbent rate); R-101's duty
+  comes from propagate on the elements basis, the other duties from scripts/balance.py. Per kg of
+  ethylene oxide: 0.770 kg ethylene, 0.761 kg oxygen, 0.015 kg methane, 0.136 kWh MP steam,
+  0.212 kWh electricity, 2.74 kWh to cooling water; 0.352 kg CO2 vented. See DESIGN.md for every
+  assumption.
+families: [oxygenates]
+keywords: [ethylene oxide, EO, oxirane, direct oxidation, epoxidation, silver catalyst, ethyl chloride moderator, methane ballast, recycle gas, cycle gas, hot potassium carbonate, CO2 removal, absorber, stripper, light ends, EO purification, steam raising, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, absorption, stripping, compression, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the purge, the temperatures and the duties' basis are assumed; the reactor feed from the patent
+# and the conversion and selectivity inside the BREF's ranges (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 22 steps within tolerance; R-101 checked by elements and
+    extents). cheme process propagate solves the fresh ethylene, the oxygen, the methane
+    make-up, the CO2 slip and the glycol bleed with five design specifications (160 kt/a of
+    ethylene oxide; 28 mol% ethylene, 7.4 mol% oxygen and 5.2 mol% CO2 at the reactor inlet,
+    US 7 193 094 B2 Example 1; 650 t/h of lean absorbent, ASSUMED) together with three tear
+    streams (the cycle gas S3, the lean absorbent S21, the EO column bottoms S23), two
+    conversion steps (R101: 9 % per pass at 85 % selectivity, inside the BREF LVOC 2017 ranges;
+    R201: 1 % of the absorbed ethylene oxide to glycol, ASSUMED) and six component separators
+    with ASSUMED splits. Propagate writes R-101's duty on the elements basis from the ideal-gas
+    formation enthalpies (chemicals 1.5.2, ATcT), which give the BREF's 105 and 1323 kJ/mol,
+    and the lean/rich exchanger's duty on R201's liquid basis; scripts/balance.py gives every
+    other duty and power on an ideal-gas and constant liquid heat capacity basis (no property
+    package of core covers the loop gas or the ethylene oxide-water-glycol liquids).
+    Preliminary gate-to-gate LCI: ethylene linked to ethylene-1, oxygen to asu-1, the ballast to
+    natural gas, the steam as heat; the purge's combustion, the crude glycols' incineration, the
+    catalyst and the moderator are gaps. ethanolamines-1 now takes its ethylene oxide from this
+    dataset. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETH", note: "Polymer-grade ethylene (ethylene-1), 0.770 kg per kg of ethylene oxide"}
+    - {chemical: oxygen, role: feedstock, inventory_key: "feed:OXY", note: "Pipeline GOX 99.7 mol% O2 (asu-1, product GOXP), 0.761 kg per kg"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:MET", note: "Methane ballast make-up (natural gas taken as methane), lost with the purge and the CO2 vent, 0.015 kg per kg"}
+    - {chemical: chloroethane, role: feedstock, inventory_key: "consumable:moderator", note: "Ethyl chloride, the moderator dosed into the cycle gas (a few ppmv), ASSUMED upper bound 0.2 g per kg"}
+  outputs:
+    - {chemical: ethylene-oxide, role: main-product, inventory_key: "product:EOP", note: "High-purity ethylene oxide 99.998 wt%, 20.0 t/h, chilled to 283 K for nitrogen-blanketed storage"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:CO2V", note: "CO2 of the ethylene burnt in R-101, vented from the carbonate regenerator, 0.352 kg per kg"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Condensate of the glycol bleed concentrator to biological treatment, 0.136 kg per kg"}
+    - {chemical: ethylene-glycol, role: waste, inventory_key: "product:GLY", note: "Crude glycols (72 wt% MEG in water) to incineration (or glycol recovery), 0.020 kg per kg"}
+    - {chemical: methane, role: waste, inventory_key: "product:PURGE", note: "Inerts purge to the site fuel gas, 0.035 kg per kg (39 wt% methane, 32 wt% ethylene, 12 wt% CO2, the argon)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a) import, 0.136 kWh per kg: the rest of the EO stripper's reboiler; R-101 raises 26.7 MW (4.8 GJ/t) for the plant's own users"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.212 kWh per kg: cycle-gas and light-ends compressors, absorbent and carbonate pumps, product chiller, auxiliaries"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.74 kWh per kg removed by cooling water"}
+basis:
+  capacity: "160 kt/a of high-purity ethylene oxide (20 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic petrochemical site with ethylene, oxygen and natural gas supply (not chosen)
+references:
+  - {title: "European Commission JRC (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (JRC109279, EUR 28882 EN), chapter 7 Ethylene oxide and ethylene glycols", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"}
+  - {title: "Shell Oil Co (2007) Process and systems for the epoxidation of an olefin. US Patent 7,193,094 B2 (description and Example 1)", url: "https://patents.google.com/patent/US7193094B2/en"}
+  - {title: "NIOSH Pocket Guide to Chemical Hazards: Ethylene oxide", url: "https://www.cdc.gov/niosh/npg/npgd0275.html"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ethylene-oxide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

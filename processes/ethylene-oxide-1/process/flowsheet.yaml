@@ -1,0 +1,870 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# High-purity ethylene oxide by direct oxidation of ethylene with oxygen over silver, 160 kt/a
+# (D-001, D-002). Where the values come from:
+# - the feeds' compositions are the library producers' products (ethylene-1, asu-1) and pure
+#   methane for the ballast (D-003); their flows are solved by core's design specifications
+#   (`specs:`, core ADR 0070) for the product rate and the reactor feed of US 7 193 094 B2
+#   Example 1 (SRC-2: 28 mol% ethylene, 7.4 mol% oxygen, 5.2 mol% CO2), with the CO2 slip
+#   split solved for the CO2 and the glycol bleed split for the lean absorbent rate (D-004 to
+#   D-006);
+# - R101 and R201 convert the fractions of process/reactions.yaml (D-004, D-006); the
+#   separators' splits (`recovery:`) are ASSUMED design specifications (D-005 to D-007); the
+#   purge split X101 is ASSUMED inside SRC-1's 0.1-0.2 % (D-005);
+# - the cycle gas S3, the lean absorbent S21 and the EO column bottoms S23 are torn (core ADR
+#   0060) and solved together with the specifications by `cheme process propagate --fill`, which
+#   writes every flow and composition but the feeds' compositions;
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges (D-004 to
+#   D-007); those of the mixers' and compressors' outlets and of the absorber's rich absorbent
+#   come from scripts/balance.py (D-008);
+# - R101's duty Q1 is written by propagate on the elements basis from the ideal-gas data of
+#   process/materials.yaml, and R201's Q8 on Hess's path for a liquid step (core ADR 0059);
+#   every other duty and power comes from scripts/balance.py (D-008), which reads the propagated
+#   streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Ethylene oxide (high purity) by direct oxidation of ethylene with oxygen over silver (160 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 160 kt/a of high-purity ethylene oxide (20 t/h in 8000 h), the reactor feed of US 7 193 094 B2 Example 1 with methane ballast (D-002, D-004)"
+    default: true
+    capacity: 20 t/h ethylene oxide
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3
+    initial: {flow: 460000, unit: kg/h, basis: mole_fraction, composition: {C2H4: 0.264, C2H6: 0.01, CH4: 0.565, O2: 0.0545, AR: 0.047, CO2: 0.0546, H2O: 0.0049, EO: 0.0000001, MEG: 0.0}}
+  - stream: S21
+    initial: {flow: 650000, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.90, MEG: 0.0998, EO: 0.0002}}
+  - stream: S23
+    initial: {flow: 3300, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.99, EO: 0.006, MEG: 0.004}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 15500}
+    target: {stream: S32, component: EO, quantity: annual, value: 160000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 160 kt/a of ethylene oxide in 8000 h, ASSUMED normalisation basis"
+  - id: oxygen
+    vary: {stream: S5, initial: 15000}
+    target: {stream: S7, component: O2, quantity: fraction, basis: mole, value: 0.074}
+    provenance: given
+    source: "US 7 193 094 B2 (SRC-2) Example 1, reaction conditions 1: oxygen 7.4 mole-% in the feed to the reactor (D-004)"
+  - id: ethylene
+    vary: {stream: S2, initial: 300}
+    target: {stream: S7, component: C2H4, quantity: fraction, basis: mole, value: 0.28}
+    provenance: given
+    source: "US 7 193 094 B2 (SRC-2) Example 1, reaction conditions 1: ethylene 28 mole-% in the feed to the reactor; the methane ballast make-up holds it (D-004)"
+  - id: co2
+    vary: {node: X103, port: slip, initial: 0.14}
+    target: {stream: S7, component: CO2, quantity: fraction, basis: mole, value: 0.052}
+    provenance: given
+    source: "US 7 193 094 B2 (SRC-2) Example 1, reaction conditions 1: carbon dioxide 5.2 mole-% in the feed to the reactor; the slip to the carbonate CO2 removal holds it (D-005)"
+  - id: lean
+    vary: {node: X102, port: bleed, initial: 0.0045}
+    target: {stream: S21, quantity: flow, value: 650000, unit: kg/h}
+    provenance: assumed
+    source: "D-006: lean absorbent 650 t/h, about 3 wt% ethylene oxide in the rich absorbent, ASSUMED; the glycol bleed takes the water the combustion forms out of the loop"
+
+feeds:
+  - {id: ETH, title: "Ethylene (polymer grade, ethylene-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MET, title: "Methane ballast make-up (natural gas)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: OXY, title: "Oxygen (GOX, asu-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam import 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-008"}
+    ports:
+      - {id: c102, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k102, direction: out, kind: energy}
+      - {id: e103, direction: out, kind: energy}
+      - {id: a101, direction: out, kind: energy}
+      - {id: e104, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
+products:
+  - {id: EOP, title: High-purity ethylene oxide to chilled storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: Inerts purge to the site fuel gas, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: CO2V, title: CO2 vent of the carbonate regenerator, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: GLY, title: Crude glycols from the bleed concentrator, category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Bleed concentrator condensate to biological treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: e102, direction: in, kind: energy}
+      - {id: e103, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+      - {id: c104, direction: in, kind: energy}
+      - {id: a101, direction: in, kind: energy}
+      - {id: c105, direction: in, kind: energy}
+      - {id: e104, direction: in, kind: energy}
+      - {id: k102, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Feed mixing and ethylene oxidation reactor (steam raised on the shell)
+    class: ReactingChemicals
+    ports:
+      - {id: eth, direction: in}
+      - {id: met, direction: in}
+      - {id: oxy, direction: in}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: in, kind: energy}
+      - {id: stm1, direction: out, kind: energy}
+      - {id: stm2, direction: out, kind: energy}
+      - {id: stm3, direction: out, kind: energy}
+      - {id: stm4, direction: out, kind: energy}
+  - id: GAS
+    title: EO absorption, inerts purge, cycle-gas compression and CO2 removal
+    class: Absorbing
+    ports:
+      - {id: in, direction: in}
+      - {id: lean, direction: in}
+      - {id: lt, direction: in}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out}
+      - {id: co2, direction: out}
+      - {id: rich, direction: out}
+      - {id: fe, direction: out, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: EOR
+    title: EO desorption, light-ends removal, EO purification and glycol bleed
+    class: Distilling
+    ports:
+      - {id: rich, direction: in}
+      - {id: lean, direction: out}
+      - {id: lt, direction: out}
+      - {id: eo, direction: out}
+      - {id: ww, direction: out}
+      - {id: gly, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: stm3, direction: in, kind: energy}
+      - {id: imp, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- reaction (D-004)
+  - id: M101
+    block: RXN
+    title: Fresh ethylene and methane ballast into the cycle gas
+    class: Mixing
+    ports:
+      - {id: eth, direction: in, delegates: eth}
+      - {id: met, direction: in, delegates: met}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: M102
+    block: RXN
+    title: Oxygen mixing station
+    class: Mixing
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: oxy, direction: in, delegates: oxy}
+      - {id: out, direction: out}
+  - id: E101
+    block: RXN
+    title: Feed/effluent exchanger, cold side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: in, kind: energy, delegates: fe}
+  - id: R101
+    block: RXN
+    title: Oxidation reactor (multitubular fixed bed, silver catalyst, boiling-water shell raising steam)
+    class: ReactingChemicals
+    reactions: [EOX, COMB]
+    reactor: conversion
+    # Q1: the heat left after the steam R-101 raises for the CO2 regenerator (Q2), the EO column
+    # (Q3) and the bleed concentrator (Q4) goes to the EO stripper's reboiler (D-008)
+    energy_port: stm
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: stm, direction: out, kind: energy, delegates: stm1}
+      - {id: co2, direction: out, kind: energy, delegates: stm2}
+      - {id: c104, direction: out, kind: energy, delegates: stm3}
+      - {id: c105, direction: out, kind: energy, delegates: stm4}
+  # ---------------------------------------------------------------- cycle gas (D-005)
+  - id: E102
+    block: GAS
+    title: Feed/effluent exchanger, hot side, and effluent trim cooler
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: out, kind: energy, delegates: fe}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C101
+    block: GAS
+    title: EO absorber (water scrubbing of the reactor gas)
+    class: Absorbing
+    recovery:
+      outlets:
+        gas: {C2H4: 0.9985, C2H6: 0.9985, CH4: 0.9995, O2: 0.9997, AR: 0.9997, CO2: 0.995, H2O: 0.0025, EO: 0.0002, MEG: 0.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split; the ethylene oxide absorbed in water (SRC-1 section 7.2.2.2) down to 0.02 % left in the gas; the gas leaves near saturation with water at 313 K (about 0.4 mol%, thermo's vapour pressure); the dissolved gases (0.05-0.5 % of each) go with the rich absorbent to the stripper and back to the loop as light ends"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: lean, direction: in, delegates: lean}
+      - {id: gas, direction: out}
+      - {id: rich, direction: out, delegates: rich}
+  - id: X101
+    block: GAS
+    title: Inerts purge
+    class: SplittingMaterial
+    split: {purge: 0.0015}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  - id: K102
+    block: GAS
+    title: Light-ends compressor, two stages with intercooler and aftercooler (stripper overhead gases back to the loop)
+    class: Compressing
+    links: [{target: equipment, ref: K-102}]
+    ports:
+      - {id: in, direction: in, delegates: lt}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: M104
+    block: GAS
+    title: Light ends into the cycle gas
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: lt, direction: in}
+      - {id: out, direction: out}
+  - id: K101
+    block: GAS
+    title: Cycle-gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: X103
+    block: GAS
+    title: Slip stream to the CO2 removal
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: slip, direction: out}
+      - {id: byp, direction: out}
+  - id: A101
+    block: GAS
+    title: CO2 removal by hot potassium carbonate (absorber and regenerator)
+    class: Absorbing
+    recovery:
+      outlets:
+        vent: {CO2: 0.90, C2H4: 0.001, C2H6: 0.001, CH4: 0.0005, O2: 0.0005, AR: 0.0005}
+      provenance: assumed
+      source: "D-005: ASSUMED split; CO2 absorbed under pressure in hot potassium carbonate and stripped in an atmospheric regenerator (SRC-1 section 7.2.2.3), 90 % of the slip's CO2; the hydrocarbons co-absorbed and released with the CO2, 0.05-0.1 % (giving vent loads inside SRC-1 Table 7.4 before treatment); the water exchanged with the solution not modelled"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: co2}
+      - {id: gas, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M103
+    block: GAS
+    title: Treated slip back into the cycle gas
+    class: Mixing
+    ports:
+      - {id: slip, direction: in}
+      - {id: byp, direction: in}
+      - {id: out, direction: out, delegates: rec}
+  # ---------------------------------------------------------------- EO recovery (D-006, D-007)
+  - id: M201
+    block: EOR
+    title: Rich absorbent and EO column bottoms to the stripper
+    class: Mixing
+    ports:
+      - {id: rich, direction: in, delegates: rich}
+      - {id: c104, direction: in}
+      - {id: out, direction: out}
+  - id: R201
+    block: EOR
+    title: Lean/rich exchanger, rich side, and stripper feed (glycol formed in the hot absorbent)
+    class: ReactingChemicals
+    reactions: [HYD]
+    reactor: conversion
+    energy_port: fe
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fe, direction: in, kind: energy}
+  - id: C102
+    block: EOR
+    title: EO stripper (desorber)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {EO: 0.9995, H2O: 0.005, C2H4: 1.0, C2H6: 1.0, CH4: 1.0, O2: 1.0, AR: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the ethylene oxide and the dissolved gases stripped overhead at 250 kPa(a) with 0.5 % of the water (EO about 84 wt% of the overhead's condensables), the lean absorbent leaves the bottom at its bubble point with 0.05 % of the ethylene oxide and all the glycol (SRC-1 section 7.2.2.2: EO-free water returned to the absorber)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: imp, direction: in, kind: energy, delegates: imp}
+  - id: X102
+    block: EOR
+    title: Glycol bleed of the lean absorbent
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: bleed, direction: out}
+      - {id: lean, direction: out}
+  - id: E103
+    block: EOR
+    title: Lean/rich exchanger, lean side, lean absorbent cooler and pumps
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}, {target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: lean}
+      - {id: fe, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: C103
+    block: EOR
+    title: Stripper overhead condenser and light-ends drum
+    class: Separating
+    recovery:
+      outlets:
+        lights: {C2H4: 1.0, C2H6: 1.0, CH4: 1.0, O2: 1.0, AR: 1.0, CO2: 1.0, EO: 0.01, H2O: 0.001}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the overhead condensed at 313 K, the non-condensables with 1 % of the ethylene oxide returned to the cycle gas (SRC-1 section 7.2.2.4), the condensate to the EO column"
+    links: [{target: equipment, ref: E-203}, {target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: lights, direction: out, delegates: lt}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C104
+    block: EOR
+    title: EO purification column (high-purity EO overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {EO: 0.999, H2O: 0.0001}
+      provenance: assumed
+      source: "D-007: ASSUMED split; high-purity ethylene oxide distilled overhead at 300 kPa(a) (condensing at 313 K, thermo's vapour pressure) from the EO-water mixture (SRC-1 section 7.2.2.4), 0.1 % of the EO left in the bottoms water, which returns to the stripper"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E104
+    block: EOR
+    title: EO product chiller (refrigeration unit)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-204}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: eo}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  - id: C105
+    block: EOR
+    title: Glycol bleed concentrator (evaporator)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.96, EO: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the bleed's water evaporated at atmospheric pressure until the crude glycols hold about three quarters glycol, the condensate (with the ethylene oxide traces) to biological treatment (SRC-1 section 7.3.2.1: the purge concentrated at the EO unit)"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: ww}
+      - {id: bot, direction: out, delegates: gly}
+      - {id: stm, direction: in, kind: energy, delegates: stm3}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+
+streams:
+  - id: S1
+    title: Fresh ethylene
+    from: ETH.out
+    to: M101.eth
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 2100, provenance: assumed, source: "D-003: pipeline delivery above the loop"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {C2H4: 0.9995, C2H6: 0.0005}, provenance: assumed, source: "D-003: ethylene-1's product, C2H4 >= 99.95 mol%, ethane the impurity"}
+        flow: {value: 15396.1, provenance: calculated, source: 'cheme process propagate: spec rate (S32 EO t/a 160000)', fingerprint: d292e0d94e2a12af}
+  - id: S2
+    title: Methane ballast make-up
+    from: MET.out
+    to: M101.met
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 2100, provenance: assumed, source: "D-003"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-003: natural gas taken as pure methane (its impurities, held below the catalyst's limits, not modelled)"}
+        flow: {value: 291.726, provenance: calculated, source: 'cheme process propagate: spec ethylene (S7 C2H4 mole fraction 0.28)', fingerprint: d292e0d94e2a12af}
+  - id: S3
+    title: Cycle gas after CO2 removal
+    from: M103.out
+    to: M101.rec
+    template: gas
+    state:
+      design:
+        temperature: {value: 331.84, provenance: assumed, source: "scripts/balance.py: S18 and S20 mixed adiabatically (D-008)"}
+        pressure: {value: 1950, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 464563.0, provenance: calculated, source: 'cheme process propagate: recycle M103 from S18 S20 (tear, broyden)', fingerprint: 9ce379f241a2e090}
+        composition: {basis: mole_fraction, values: {C2H4: 0.267398, C2H6: 0.00821477, CH4: 0.568096, O2: 0.0545223, AR: 0.0428265, CO2: 0.0546606, H2O: 0.00405134, EO: 0.000229903, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M103 from S18 S20 (tear, broyden)', fingerprint: 9ce379f241a2e090}
+  - id: S4
+    title: Cycle gas with fresh ethylene and methane
+    from: M101.out
+    to: M102.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 330.8, provenance: assumed, source: "scripts/balance.py: S1, S2 and S3 mixed adiabatically (D-008)"}
+        pressure: {value: 1950, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 480251.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 82138bed97612ec4}
+        composition: {basis: mole_fraction, values: {C2H4: 0.286356, C2H6: 0.00800542, CH4: 0.553581, O2: 0.0530459, AR: 0.0416668, CO2: 0.0531804, H2O: 0.00394163, EO: 0.000223677, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: c7fd48ebaba6c7ac}
+  - id: S5
+    title: Oxygen
+    from: OXY.out
+    to: M102.oxy
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 2100, provenance: assumed, source: "D-003: let down from the 31 bar(a) pipeline"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {O2: 0.997115, AR: 0.002885}, provenance: assumed, source: "D-003: asu-1's GOX (product GOXP), the rest counted as argon"}
+        flow: {value: 15217.8, provenance: calculated, source: 'cheme process propagate: spec oxygen (S7 O2 mole fraction 0.074)', fingerprint: d292e0d94e2a12af}
+  - id: S6
+    title: Reactor feed gas
+    from: M102.out
+    to: E101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 330.25, provenance: assumed, source: "scripts/balance.py: S4 and S5 mixed adiabatically (D-008)"}
+        pressure: {value: 1930, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 495469.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5', fingerprint: 79963de4d1f3866a}
+        composition: {basis: mole_fraction, values: {C2H4: 0.28, C2H6: 0.00782773, CH4: 0.541294, O2: 0.074, AR: 0.040806, CO2: 0.052, H2O: 0.00385414, EO: 0.000218712, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5', fingerprint: 47595e9e5c139590}
+  - id: S7
+    title: Reactor feed, preheated
+    from: E101.out
+    to: R101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-004: E-101's outlet, ASSUMED 200 C, at the lower end of SRC-1's 200-300 C"}
+        pressure: {value: 1870, provenance: given, source: "US 7 193 094 B2 (SRC-2) Example 1: inlet pressure 1870 kPa (absolute)"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 495469.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S6', fingerprint: addd350f16ecf0d1}
+        composition: {basis: mole_fraction, values: {C2H4: 0.28, C2H6: 0.00782773, CH4: 0.541294, O2: 0.074, AR: 0.040806, CO2: 0.052, H2O: 0.00385414, EO: 0.000218712, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S6', fingerprint: addd350f16ecf0d1}
+  - id: S8
+    title: Reactor effluent
+    from: R101.out
+    to: E102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 530.15, provenance: assumed, source: "D-004: SRC-2 Example 1's reaction temperature 257 C taken as the gas outlet, inside SRC-1's 200-300 C"}
+        pressure: {value: 1770, provenance: assumed, source: "D-004: 100 kPa across the tubes"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 495469.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 940f884b80db706b}
+        composition: {basis: mole_fraction, values: {C2H4: 0.257558, C2H6: 0.00791247, CH4: 0.547154, O2: 0.0525124, AR: 0.0412477, CO2: 0.0602048, H2O: 0.0115377, EO: 0.021873, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 9fb8cb4d1d6d89c4}
+  - id: S9
+    title: Cooled reactor gas to the EO absorber
+    from: E102.out
+    to: C101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1720, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005: a little water condenses; carried to the absorber"}
+        flow: {value: 495469.0, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S8', fingerprint: fc641095c6d6d194}
+        composition: {basis: mole_fraction, values: {C2H4: 0.257558, C2H6: 0.00791247, CH4: 0.547154, O2: 0.0525124, AR: 0.0412477, CO2: 0.0602048, H2O: 0.0115377, EO: 0.021873, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S8', fingerprint: fc641095c6d6d194}
+  - id: S10
+    title: Absorber overhead gas
+    from: C101.gas
+    to: X101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1700, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 471514.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S9 S21', fingerprint: 2ecdd8a09a608718}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265266, C2H6: 0.00814926, CH4: 0.564093, O2: 0.0541489, AR: 0.0425332, CO2: 0.0617892, H2O: 0.00401645, EO: 4.51451e-06, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S9 S21', fingerprint: 2ecdd8a09a608718}
+  - id: S11
+    title: Inerts purge
+    from: X101.purge
+    to: PURGE.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1700, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 707.271, provenance: calculated, source: 'cheme process propagate: splitter X101 from S10', fingerprint: 09c7bfa6a41f2954}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265266, C2H6: 0.00814926, CH4: 0.564093, O2: 0.0541489, AR: 0.0425332, CO2: 0.0617892, H2O: 0.00401645, EO: 4.51451e-06, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S10', fingerprint: 200fbb017f187828}
+  - id: S12
+    title: Cycle gas to the compressor suction
+    from: X101.out
+    to: M104.gas
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 1700, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 470807.0, provenance: calculated, source: 'cheme process propagate: splitter X101 from S10 S11', fingerprint: eb6af2adab823e0b}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265266, C2H6: 0.00814926, CH4: 0.564093, O2: 0.0541489, AR: 0.0425332, CO2: 0.0617892, H2O: 0.00401645, EO: 4.51451e-06, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S10', fingerprint: 200fbb017f187828}
+  - id: S13
+    title: Light ends from the stripper overhead drum
+    from: C103.lights
+    to: K102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 240, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 837.084, provenance: calculated, source: 'cheme process propagate: separator C103 from S26', fingerprint: 60e8e2d9fa626725}
+        composition: {basis: mole_fraction, values: {C2H4: 0.315262, C2H6: 0.00968516, CH4: 0.223245, O2: 0.0128554, AR: 0.0100977, CO2: 0.245643, H2O: 0.00637008, EO: 0.176841, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S26', fingerprint: 60e8e2d9fa626725}
+  - id: S14
+    title: Compressed light ends
+    from: K102.out
+    to: M104.lt
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: K-102's aftercooler outlet, ASSUMED"}
+        pressure: {value: 1700, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 837.084, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S13', fingerprint: b92415d67ea96aa6}
+        composition: {basis: mole_fraction, values: {C2H4: 0.315262, C2H6: 0.00968516, CH4: 0.223245, O2: 0.0128554, AR: 0.0100977, CO2: 0.245643, H2O: 0.00637008, EO: 0.176841, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S13', fingerprint: b92415d67ea96aa6}
+  - id: S15
+    title: Cycle gas with the light ends
+    from: M104.out
+    to: K101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S12 and S14 mixed adiabatically (D-008)"}
+        pressure: {value: 1700, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 471644.0, provenance: calculated, source: 'cheme process propagate: mixer M104 from S12 S14', fingerprint: efc31d2efd43fde6}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265329, C2H6: 0.0081512, CH4: 0.563662, O2: 0.0540967, AR: 0.0424922, CO2: 0.0620216, H2O: 0.00401942, EO: 0.000228093, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M104 from S12 S14', fingerprint: 603ee6141adfbfb5}
+  - id: S16
+    title: Compressed cycle gas
+    from: K101.out
+    to: X103.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 326.92, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 1970, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 471644.0, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S15', fingerprint: 416f5de47b75f72f}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265329, C2H6: 0.0081512, CH4: 0.563662, O2: 0.0540967, AR: 0.0424922, CO2: 0.0620216, H2O: 0.00401942, EO: 0.000228093, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S15', fingerprint: 416f5de47b75f72f}
+  - id: S17
+    title: Slip stream to the CO2 absorber
+    from: X103.slip
+    to: A101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 326.92, provenance: assumed, source: "scripts/balance.py: K-101's discharge (D-008)"}
+        pressure: {value: 1970, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 65834.0, provenance: calculated, source: 'cheme process propagate: splitter X103 from S16', fingerprint: f35d772c76ea158d}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265329, C2H6: 0.0081512, CH4: 0.563662, O2: 0.0540967, AR: 0.0424922, CO2: 0.0620216, H2O: 0.00401942, EO: 0.000228093, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X103 from S16', fingerprint: 2fdf4b52bfb00d95}
+  - id: S18
+    title: Cycle gas bypassing the CO2 removal
+    from: X103.byp
+    to: M103.byp
+    template: gas
+    state:
+      design:
+        temperature: {value: 326.92, provenance: assumed, source: "scripts/balance.py: K-101's discharge (D-008)"}
+        pressure: {value: 1970, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 405810.0, provenance: calculated, source: 'cheme process propagate: splitter X103 from S16 S17', fingerprint: 78729905496a8edd}
+        composition: {basis: mole_fraction, values: {C2H4: 0.265329, C2H6: 0.0081512, CH4: 0.563662, O2: 0.0540967, AR: 0.0424922, CO2: 0.0620216, H2O: 0.00401942, EO: 0.000228093, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X103 from S16', fingerprint: 2fdf4b52bfb00d95}
+  - id: S19
+    title: CO2 vent of the carbonate regenerator
+    from: A101.vent
+    to: CO2V.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: after the regenerator's overhead condenser"}
+        pressure: {value: 115, provenance: assumed, source: "D-005: atmospheric regenerator (SRC-1 section 7.2.2.3)"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 7080.0, provenance: calculated, source: 'cheme process propagate: separator A101 from S17', fingerprint: 3848eb4aaf245983}
+        composition: {basis: mole_fraction, values: {C2H4: 0.00470249, C2H6: 0.000144466, CH4: 0.00499496, O2: 0.000479385, AR: 0.00037655, CO2: 0.989302, H2O: 0.0, EO: 0.0, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S17', fingerprint: 3848eb4aaf245983}
+  - id: S20
+    title: Treated slip from the CO2 absorber
+    from: A101.gas
+    to: M103.slip
+    template: gas
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-005: hot carbonate absorber overhead, ASSUMED"}
+        pressure: {value: 1950, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 58754.0, provenance: calculated, source: 'cheme process propagate: separator A101 from S17', fingerprint: 3848eb4aaf245983}
+        composition: {basis: mole_fraction, values: {C2H4: 0.280914, C2H6: 0.00862998, CH4: 0.597068, O2: 0.0573028, AR: 0.0450106, CO2: 0.00657303, H2O: 0.00425977, EO: 0.000241732, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A101 from S17', fingerprint: 3848eb4aaf245983}
+  - id: S21
+    title: Lean absorbent to the EO absorber
+    from: E103.out
+    to: C101.lean
+    template: liquid
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 1800, provenance: assumed, source: "D-006: P-201's discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 650000.0, provenance: calculated, source: 'cheme process propagate: recycle E103 from S29 (tear, broyden)', fingerprint: 9ce379f241a2e090}
+        composition: {basis: mole_fraction, values: {H2O: 0.971309, EO: 6.77843e-06, MEG: 0.0286837, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E103 from S29 (tear, broyden)', fingerprint: 9ce379f241a2e090}
+  - id: S22
+    title: Rich absorbent
+    from: C101.rich
+    to: M201.rich
+    template: liquid
+    state:
+      design:
+        temperature: {value: 316.53, provenance: assumed, source: "scripts/balance.py: the adiabatic absorber's balance, the heat of absorption of the ethylene oxide taken as its heat of condensation (D-008)"}
+        pressure: {value: 1720, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 673955.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S9 S21', fingerprint: 2ecdd8a09a608718}
+        composition: {basis: mole_fraction, values: {C2H4: 0.000238156, C2H6: 7.31642e-06, CH4: 0.000168645, O2: 9.71132e-06, AR: 7.6281e-06, CO2: 0.000185565, H2O: 0.957751, EO: 0.0134875, MEG: 0.0281442}, provenance: calculated, source: 'cheme process propagate: separator C101 from S9 S21', fingerprint: 2ecdd8a09a608718}
+  - id: S23
+    title: EO column bottoms water back to the stripper
+    from: C104.bot
+    to: M201.c104
+    template: liquid
+    state:
+      design:
+        temperature: {value: 409.15, provenance: assumed, source: "D-007: bubble point of water at 320 kPa(a) (thermo)"}
+        pressure: {value: 320, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 2995.61, provenance: calculated, source: 'cheme process propagate: recycle C104 from S30 (tear, broyden)', fingerprint: 9ce379f241a2e090}
+        composition: {basis: mole_fraction, values: {H2O: 0.997256, EO: 0.00274383, MEG: 1.15538e-18, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C104 from S30 (tear, broyden)', fingerprint: 9ce379f241a2e090}
+  - id: S24
+    title: Stripper feed before the lean/rich exchanger
+    from: M201.out
+    to: R201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 316.96, provenance: assumed, source: "scripts/balance.py: S22 and S23 mixed adiabatically (D-008)"}
+        pressure: {value: 400, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 676951.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S22 S23', fingerprint: a68adcbf141c2aa8}
+        composition: {basis: mole_fraction, values: {H2O: 0.957941, EO: 0.013436, MEG: 0.0280092, C2H4: 0.000237014, C2H6: 7.28133e-06, CH4: 0.000167836, O2: 9.66474e-06, AR: 7.59151e-06, CO2: 0.000184675}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S22 S23', fingerprint: 89236bdbdd6738da}
+  - id: S25
+    title: Hot stripper feed
+    from: R201.out
+    to: C102.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 388.15, provenance: assumed, source: "D-006: 15 K below the lean absorbent leaving the stripper, ASSUMED hot-end approach of E-201/E-202"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 676951.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S24', fingerprint: f3cd575f2cfdbc51}
+        composition: {basis: mole_fraction, values: {H2O: 0.957935, EO: 0.0133034, MEG: 0.0281473, C2H4: 0.000237046, C2H6: 7.28231e-06, CH4: 0.000167859, O2: 9.66604e-06, AR: 7.59253e-06, CO2: 0.0001847}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S24', fingerprint: d7976d30ee6bee0e}
+  - id: S26
+    title: Stripper overhead vapour
+    from: C102.top
+    to: C103.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 368.15, provenance: assumed, source: "D-006: ASSUMED, above the overhead's dew point at 250 kPa(a) (thermo's vapour pressures, Raoult's law)"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 23833.1, provenance: calculated, source: 'cheme process propagate: separator C102 from S25', fingerprint: ed08bfcac91a4883}
+        composition: {basis: mole_fraction, values: {H2O: 0.256125, EO: 0.711034, MEG: 0.0, C2H4: 0.0126759, C2H6: 0.000389416, CH4: 0.00897614, O2: 0.000516885, AR: 0.000406005, CO2: 0.0098767}, provenance: calculated, source: 'cheme process propagate: separator C102 from S25', fingerprint: ed08bfcac91a4883}
+  - id: S27
+    title: Lean absorbent from the stripper
+    from: C102.bot
+    to: X102.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-006: bubble point of the lean absorbent at 270 kPa(a) (water's, thermo; the glycol raises it slightly)"}
+        pressure: {value: 270, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 653118.0, provenance: calculated, source: 'cheme process propagate: separator C102 from S25', fingerprint: ed08bfcac91a4883}
+        composition: {basis: mole_fraction, values: {H2O: 0.97131, EO: 6.77846e-06, MEG: 0.0286837, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S25', fingerprint: ed08bfcac91a4883}
+  - id: S28
+    title: Glycol bleed
+    from: X102.bleed
+    to: C105.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 270, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 3118.02, provenance: calculated, source: 'cheme process propagate: splitter X102 from S27', fingerprint: 15957bb6d59d0199}
+        composition: {basis: mole_fraction, values: {H2O: 0.97131, EO: 6.77846e-06, MEG: 0.0286837, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S27', fingerprint: 46191eeebd13e03f}
+  - id: S29
+    title: Lean absorbent to the lean/rich exchanger
+    from: X102.lean
+    to: E103.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 270, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 650000.0, provenance: calculated, source: 'cheme process propagate: splitter X102 from S27 S28', fingerprint: 67efda923525e162}
+        composition: {basis: mole_fraction, values: {H2O: 0.97131, EO: 6.77846e-06, MEG: 0.0286837, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S27', fingerprint: 46191eeebd13e03f}
+  - id: S30
+    title: Stripper overhead condensate (EO and water) to the EO column
+    from: C103.liq
+    to: C104.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 400, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 22996.0, provenance: calculated, source: 'cheme process propagate: separator C103 from S26', fingerprint: 60e8e2d9fa626725}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0, H2O: 0.266588, EO: 0.733412, MEG: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S26', fingerprint: 60e8e2d9fa626725}
+  - id: S31
+    title: High-purity ethylene oxide from the EO column's condenser
+    from: C104.top
+    to: E104.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensing at 300 kPa(a) (EO's saturation 314 K, thermo)"}
+        pressure: {value: 400, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 20000.4, provenance: calculated, source: 'cheme process propagate: separator C104 from S30', fingerprint: 35fab4a96066d4d1}
+        composition: {basis: mole_fraction, values: {H2O: 3.63841e-05, EO: 0.999964, MEG: 0.0, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S30', fingerprint: 35fab4a96066d4d1}
+  - id: S32
+    title: High-purity ethylene oxide to chilled storage
+    from: E104.out
+    to: EOP.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-007: chilled below EO's normal boiling point (283.7 K) for nitrogen-blanketed storage (SRC-1 section 7.2.2.4)"}
+        pressure: {value: 400, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 20000.4, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S31', fingerprint: f35503a5efc987ea}
+        composition: {basis: mole_fraction, values: {H2O: 3.63841e-05, EO: 0.999964, MEG: 0.0, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S31', fingerprint: f35503a5efc987ea}
+  - id: S33
+    title: Bleed concentrator condensate
+    from: C105.top
+    to: WW.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2716.88, provenance: calculated, source: 'cheme process propagate: separator C105 from S28', fingerprint: 89d4a093e6124ded}
+        composition: {basis: mole_fraction, values: {H2O: 0.999993, EO: 7.2694e-06, MEG: 0.0, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C105 from S28', fingerprint: 89d4a093e6124ded}
+  - id: S34
+    title: Crude glycols
+    from: C105.bot
+    to: GLY.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-006: ASSUMED bubble point of the concentrate at 110 kPa(a)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 401.141, provenance: calculated, source: 'cheme process propagate: separator C105 from S28', fingerprint: 89d4a093e6124ded}
+        composition: {basis: mole_fraction, values: {H2O: 0.575283, EO: 0.0, MEG: 0.424717, C2H4: 0.0, C2H6: 0.0, CH4: 0.0, O2: 0.0, AR: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C105 from S28', fingerprint: 89d4a093e6124ded}
+  # energy streams: Q1 and Q8 written by propagate (the conversion duties of R101 and R201,
+  # core ADR 0059); the rest from scripts/balance.py (D-008)
+  - {id: Q1, title: "Steam raised in R-101 to the EO stripper's reboiler", kind: energy, from: R101.stm, to: C102.stm, state: {design: {duty: {value: 12691.1, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S7 S8', fingerprint: e4f084d74d455b09}}}}
+  - {id: Q2, title: "Steam raised in R-101 to the carbonate regenerator", kind: energy, from: R101.co2, to: A101.stm, state: {design: {duty: {value: 5866.7, provenance: assumed, source: "scripts/balance.py: 3000 kJ per kg of CO2 stripped (S19), ASSUMED"}}}}
+  - {id: Q3, title: "Steam raised in R-101 to the EO column's reboiler", kind: energy, from: R101.c104, to: C104.stm, state: {design: {duty: {value: 6528.1, provenance: assumed, source: "scripts/balance.py: C-104's balance with its condenser Q11"}}}}
+  - {id: Q4, title: "Steam raised in R-101 to the bleed concentrator", kind: energy, from: R101.c105, to: C105.stm, state: {design: {duty: {value: 1615.6, provenance: assumed, source: "scripts/balance.py: C-105's balance with its condenser Q13"}}}}
+  - {id: Q5, title: "Imported MP steam to the EO stripper's reboiler", kind: energy, from: MPS.c102, to: C102.imp, state: {design: {duty: {value: 2725.3, provenance: assumed, source: "scripts/balance.py: C-102's reboiler (S26 + S27 - S25) less R-101's Q1"}}}}
+  - {id: Q6, title: "Feed/effluent exchanger E-101/E-102", kind: energy, from: E102.fe, to: E101.fe, state: {design: {duty: {value: 36314.2, provenance: assumed, source: "scripts/balance.py: the reactor feed S6 heated to S7"}}}}
+  - {id: Q7, title: "Effluent trim cooler E-102 to cooling water", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 19225.6, provenance: assumed, source: "scripts/balance.py: S8 cooled to S9, less Q6"}}}}
+  - {id: Q8, title: "Lean/rich exchanger E-201/E-202", kind: energy, from: E103.fe, to: R201.fe, state: {design: {duty: {value: 53694.2, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S24 S25', fingerprint: 49fdc2d2f0188952}}}}
+  - {id: Q9, title: "Lean absorbent cooler to cooling water", kind: energy, from: E103.cw, to: CW.e103, state: {design: {duty: {value: 16611.4, provenance: assumed, source: "scripts/balance.py: S29 cooled to S21 with P-201's work, less Q8"}}}}
+  - {id: Q10, title: "Stripper overhead condenser E-203", kind: energy, from: C103.cw, to: CW.c103, state: {design: {duty: {value: 5561.5, provenance: assumed, source: "scripts/balance.py: S26 condensed and cooled to 313 K (S13 + S30)"}}}}
+  - {id: Q11, title: "EO column condenser", kind: energy, from: C104.cw, to: CW.c104, state: {design: {duty: {value: 6192.5, provenance: assumed, source: "scripts/balance.py: the overhead S31 at reflux 1.0 (ASSUMED) condensed at 314 K"}}}}
+  - {id: Q12, title: "Carbonate regenerator condenser and lean-solution cooler", kind: energy, from: A101.cw, to: CW.a101, state: {design: {duty: {value: 4817.7, provenance: assumed, source: "scripts/balance.py: Q2 rejected, with A-101's gas balance (S17 - S19 - S20)"}}}}
+  - {id: Q13, title: "Bleed concentrator condenser", kind: energy, from: C105.cw, to: CW.c105, state: {design: {duty: {value: 1885.9, provenance: assumed, source: "scripts/balance.py: the water vapour S33 condensed from 373 K to 318 K"}}}}
+  - {id: Q14, title: "EO product chiller's refrigeration unit to cooling water", kind: energy, from: E104.cw, to: CW.e104, state: {design: {duty: {value: 519.6, provenance: assumed, source: "scripts/balance.py: S31 chilled to S32, with the refrigeration work P5"}}}}
+  - {id: Q15, title: "K-102's intercooler and aftercooler", kind: energy, from: K102.cw, to: CW.k102, state: {design: {duty: {value: 57.5, provenance: assumed, source: "scripts/balance.py: two stages from 313 K, each cooled back to 313 K"}}}}
+  - {id: P1, title: "Cycle-gas compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 3145.0, provenance: assumed, source: "scripts/balance.py: S15 compressed to S16's pressure, ideal gas, isentropic efficiency 0.75, drive 0.95, ASSUMED"}}}}
+  - {id: P2, title: "Light-ends compressor K-102", kind: energy, from: POWER.k102, to: K102.pw, state: {design: {duty: {value: 60.6, provenance: assumed, source: "scripts/balance.py: S13 compressed to 1700 kPa(a) in two intercooled stages, efficiency 0.75, drive 0.95, ASSUMED"}}}}
+  - {id: P3, title: "Lean absorbent pumps P-201", kind: energy, from: POWER.e103, to: E103.pw, state: {design: {duty: {value: 447.4, provenance: assumed, source: "scripts/balance.py: S29 from 270 to 1800 kPa(a), 1000 kg/m3, efficiency 0.65, drive 0.95, ASSUMED"}}}}
+  - {id: P4, title: "Carbonate solution pumps of A-101", kind: energy, from: POWER.a101, to: A101.pw, state: {design: {duty: {value: 300.0, provenance: assumed, source: "scripts/balance.py: ASSUMED"}}}}
+  - {id: P5, title: "EO product chiller's refrigeration compressor", kind: energy, from: POWER.e104, to: E104.pw, state: {design: {duty: {value: 129.9, provenance: assumed, source: "scripts/balance.py: the chilling S31 to S32 at a COP of 3.0, ASSUMED"}}}}
+  - {id: P6, title: "EO column, condensate and bleed pumps, auxiliaries", kind: energy, from: POWER.aux, to: C104.pw, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

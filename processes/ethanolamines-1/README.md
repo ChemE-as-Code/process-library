@@ -39,8 +39,9 @@ Headline numbers and their caveats:
   split from 3 to 20 mol/mol.
 - MEA, DEA and TEA are co-products, allocated by mass (52.8, 33.9, 13.3 %); no open prices were
   sourced for the price-ratio test (D-010).
-- Ethylene oxide is a boundary feed and an LCI gap: the library's ethylene-glycol-1 is a
-  glycols-only EO/EG plant and exports none (D-003). Ammonia is linked to ammonia-1.
+- Ethylene oxide is linked to the library's ethylene-oxide-1 (high-purity EO by direct oxidation,
+  since #670; ethylene-glycol-1 is a glycols-only EO/EG plant and exports none, D-003). Ammonia is
+  linked to ammonia-1.
 - The separators' splits, the vent, the reflux ratios and the ammonia column's bottoms
   temperature are ASSUMED (D-005 to D-008); no property package of core covers ammonia, water and
   the amines, so every duty but R-101's comes from `scripts/balance.py` on constant heat

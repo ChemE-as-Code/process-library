@@ -7,9 +7,9 @@
 # before allocation; MEA, DEA and TEA are co-products, allocated by mass. This study links no
 # background, so every feed, utility and waste carries `missing:` with the activity it should
 # connect to, never zero, and no values from licensed databases. In the Atlas LCI
-# (scripts/build_lci.py) lca/mappings.yaml links the ammonia to ammonia-1, the steam as heat and
-# the make-up water to deionised water, and the shared lci/mappings.yaml links electricity and
-# cooling water through its proxies; there the ethylene oxide (no library producer: D-003), the
+# (scripts/build_lci.py) lca/mappings.yaml links the ethylene oxide to ethylene-oxide-1, the
+# ammonia to ammonia-1, the steam as heat and the make-up water to deionised water, and the
+# shared lci/mappings.yaml links electricity and cooling water through its proxies; there the
 # residue's incineration and the vent's scrubbing stay gaps.
 schema: cheme/lca/v1
 kind: lca
@@ -50,7 +50,7 @@ allocation:
 flows:
   # --- raw materials
   - key: feed:EOF
-    missing: "not mapped (an Atlas gap, D-003, D-010): no library entry exports ethylene oxide (ethylene-glycol-1 is a glycols-only EO/EG plant); connect to: ethylene oxide by direct oxidation of ethylene with oxygen over silver, high-purity product, per kg"
+    missing: "linked to processes/ethylene-oxide-1 (lca/mappings.yaml): high-purity ethylene oxide by direct oxidation of ethylene with oxygen over silver, per kg (D-003)"
     source: "flowsheet stream S2, 0.785 kg per kg of ethanolamines (D-002, D-003)"
   - key: feed:NH3F
     missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous liquid ammonia"

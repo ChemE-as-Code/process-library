@@ -101,6 +101,7 @@ NO_REGISTRY_IDENTITY = {
     "ethanol-1/consumable:molecular-sieve": SORBENT,
     "ethylbenzene-1/product:flux_oil": FUEL_RESIDUE,
     "ethylene-glycol-1/consumable:eo-catalyst": CATALYST,
+    "ethylene-oxide-1/consumable:eo-catalyst": CATALYST,
     "ibuprofen-1/consumable:palladium-chloride": CATALYST,
     "ibuprofen-1/consumable:raney-nickel": CATALYST,
     "hexamethylenediamine-1/consumable:raney-nickel": CATALYST,
