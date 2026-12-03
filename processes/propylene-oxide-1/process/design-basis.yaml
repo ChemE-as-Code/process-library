@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Propylene oxide by the HPPO route (propylene and hydrogen peroxide over titanium silicalite in
+# methanol), issue ChemE-as-Code/process-library#604. The reactor follows Degussa/Uhde's
+# US 6,878,836 B2 and the work-up US 7,141,683 B2 (DESIGN.md SRC-1, SRC-2); values marked ASSUMED
+# are engineering choices of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: propylene oxide from the top of the extractive distillation C-102, cooled to storage
+  product_t_per_d: 300                  # 12.5 t/h
+  product_kg_per_h: 12500               # 99.99 wt% propylene oxide; 100 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Propylene, polymer grade
+    terminal: PRF
+    source_of_values: "propylene-pdh-1's product, taken as pure propylene (D-003); flow solved for 1.85 mol propylene per mol H2O2 at the reactor"
+    composition_mol_percent: {propylene: 100}
+    conditions: {pressure_kPa_a: 2600, temperature_K: 298.15}   # ASSUMED liquid, pumped
+  - name: Hydrogen peroxide 50 wt%
+    terminal: HPF
+    source_of_values: "hydrogen-peroxide-1's 50 wt% product (D-003); flow solved for 100 kt/a of propylene oxide; stabilised and adjusted with a little ammonia as SRC-1 does (not in the balance, D-010)"
+    composition_wt_percent: {hydrogen peroxide: 50, water: 50}
+    conditions: {pressure_kPa_a: 2600, temperature_K: 298.15}   # ASSUMED
+  - name: Methanol make-up
+    terminal: MEF
+    source_of_values: "methanol-1's Grade AA methanol, taken as pure (D-003); flow solved for 57 wt% methanol at the reactor inlet"
+    composition_mol_percent: {methanol: 100}
+  - name: Demineralised water (extractant)
+    terminal: DMW
+    source_of_values: "the site's demineralised water to C-102; flow solved for 15 wt% water in its bottoms (D-006)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Propylene oxide
+    terminal: POP
+    purity: "99.99 wt% propylene oxide, about 50 ppm(wt) methanol and 100 ppm(wt) water (C-102's split, ASSUMED, D-006); no commercial specification read"
+  - name: Aqueous effluent
+    terminal: WW
+    use: "1.36 kg/kg of water with 2.4 wt% methoxypropanols, 0.9 wt% propylene glycol and 0.6 wt% methanol to the site's biological treatment (D-006, D-010)"
+  - name: Vent gas
+    terminal: VENT
+    use: "oxygen from the decomposition of hydrogen peroxide with 10 wt% propylene, diluted with nitrogen and flared (D-007, D-009)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.1, use: "reboilers of C-101 (378 K bottoms), C-102 (360 K) and C-301 (395 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); R-101 through a tempered-water loop at 40 degC or more (SRC-1), the condensers, D-102, R-301 and the coolers"}
+  - {name: Electric power, use: "K-101 and the pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site integrated with a hydrogen peroxide plant and a propylene supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 288.15
+assumptions:
+  - "One cooled fixed-bed tube reactor of TS-1 at 2.5 MPa(a), 308 to 323 K, modelled as a conversion step with US 6,878,836 B2 Example 4's H2O2 conversion (95.8 %), selectivity (90 %) and by-products (D-004, D-005)."
+  - "The H2O2 converted to none of the reported products (7.0 % of the feed) is ASSUMED to decompose to water and oxygen (D-004)."
+  - "Pre-evaporator, extractive distillation and methanol column as component splits with ASSUMED shares inside US 7,141,683 B2's ranges; their duties from scripts/balance.py on modified UNIFAC (Dortmund) bubble points (D-006, D-008, L-1, L-2)."
+  - "The H2O2 left after the reactor is decomposed in R-301 (ASSUMED) instead of hydrogenated as in US 7,141,683 B2 (D-006)."
+  - "No heat integration between the columns, the reactor coolant and the effluent (D-008)."
