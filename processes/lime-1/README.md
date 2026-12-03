@@ -47,6 +47,12 @@ PFRKs made 46 % of the EU's commercial lime in 2004, and gas was 64 % of their f
 Climate change in the folder's screening LCA: 0.944 kg CO2-eq per kg (mass allocated), all of it
 the kiln's own CO2; the upstream of limestone, gas and power comes in the Atlas build.
 
+## Hazards
+
+Quicklime reacts strongly and exothermically with water and damages eyes and skin; natural gas left
+under the lances at each reversal, CO peaks and 34 vol% CO2 in the exhaust, and the hot crossover
+channel are the process hazards (DESIGN.md D-013). No HAZOP at concept.
+
 ## How it is built
 
 - `process/flowsheet.yaml`: the stone flow is solved by core for 500 t/d of product, the air for
@@ -80,6 +86,6 @@ Eight library processes buy quicklime from lime-1, all kg for kg on `product:qui
 `lca/dataset.yaml`: alumina-1, bioethanol-1, hydrogen-fluoride-1, iron-steel-1, kraft-pulp-1,
 lactic-acid-1, titanium-dioxide-1 and waste-incineration-1. The product is now commercial quicklime
 (93.6 wt% CaO), no longer pure CaO, so the six consumers that count pure CaO understate their lime
-by about 7 %; iron-steel-1, which counts commercial burnt lime, now matches (DESIGN.md D-014).
+by about 7 %, stated in their lca/lca.yaml (a factor on the link awaits process-library#631); iron-steel-1, which counts commercial burnt lime, now matches (DESIGN.md D-014).
 Limestone links the shared limestone entry, natural gas the shared natural-gas entry by mass.
 The stack dust keys and the refractory are gaps.

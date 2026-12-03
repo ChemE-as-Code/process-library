@@ -179,7 +179,7 @@ the quicklime and the by-product lime (97.0 % to the quicklime; no open prices, 
 ratio cannot be computed: a recorded deviation, as the Tier 1 dataset had). Links (lca/mappings.yaml):
 limestone to the shared limestone entry, natural gas to the shared natural-gas entry by mass;
 electricity through the shared mapping. Stack emissions: CO2P and CO2F (fossil), and a combustion
-estimate for NOx (300 mg/Nm3, the midpoint of the shaft kilns' 100-500; a high reading, since around
+estimate for NOx (300 mg/Nm3 ASSUMED, the midpoint of the shaft kilns' 100-500; a high reading, since around
 80 % of PFRKs stay below 100), SO2 (50 mg/Nm3, the low end for gas, ASSUMED) and CO (250 mg/Nm3, the
 midpoint of the PFRK's 100-400), each converted with this kiln's own 731 Nm3 (11 % O2) per GJ of
 fuel. Gaps: the stack dust keys (no particulate identity in the crosswalk), the refractory
@@ -240,7 +240,17 @@ quicklime with 93.6 wt% CaO. Six consumers count pure CaO in their own flowsheet
 hydrogen-fluoride-1, kraft-pulp-1, lactic-acid-1, titanium-dioxide-1, waste-incineration-1), so
 kg for kg their lime burden is now understated by about 7 % (1/0.936); a mapping cannot carry a
 CaO-equivalent factor, and the consumers' flowsheets are theirs to change (they would need about
-1.07 kg of this lime per kg of CaO, with its inerts). Their mapping sources say so. iron-steel-1
+1.07 kg of this lime per kg of CaO, with its inerts).
+
+Choice (after the review of #627): the link stays kg for kg, with the gap made visible. Expressing
+lime-1's reference product as 1 kg of CaO contained in the quicklime (option A) is not possible
+cleanly in core 1.13.0: the lca.yaml functional unit and the dataset's product exchange are in kg of
+the product stream, with no component basis, and a mapping `dataset:` link has no factor or content
+(an ADR 0039 estimate proxy with `content` would be overridden by lime-1 as the library producer of
+calcium-oxide). So each of the six consumers states the understatement (about 7 %, 1.068 kg of lime
+per kg of CaO) in its lca/lca.yaml lime flow and in its mapping source, and process-library#631
+proposes a `content` on mapping `dataset:` links to relink them at 1.068 kg/kg. waste-incineration-1
+(manifest-only, rewritten in PR #628) carries the note in its mapping source only. iron-steel-1
 counts commercial burnt lime and now matches the basis (its previous 5 % overstatement is gone);
 bioethanol-1 counts "lime" kg for kg. In every consumer with a plant.yaml (alumina-1,
 bioethanol-1, hydrogen-fluoride-1, kraft-pulp-1, lactic-acid-1, titanium-dioxide-1) `cheme assess
