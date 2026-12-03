@@ -7,21 +7,26 @@
 # sulfuric-acid.yaml does). Figures per barrel are not bound either: turning them into per tonne
 # needs a density, a modelling step (docs/benchmarks.md, Units), so they are cross-checks by hand.
 #
-# Crude and vacuum distillation (refinery-distillation-1):
-# - Bound: CO2 per t against one plant of REF BREF Table 3.78 (loads calculated by the source; the
-#   datasets compute CO2 from the fuel and IPCC's refinery gas default instead).
+# Crude and vacuum distillation (refinery-distillation-1, Tier 2 since #649; the KPIs are bound to
+# the dataset written from the flowsheet, lca/dataset.yaml, which holds both units per t of crude):
+# - Bound: fuel and CO2 per t of crude against the one plant of REF BREF Table 3.78 (TOTAL
+#   Mitteldeutschland), its crude unit and vacuum unit together over its 8.5 Mt/yr of crude: fuel
+#   1138.8 + 639.5 GWh/yr (209.2 kWh/t), CO2 220 927 + 182 252 t/yr (47.4 kg/t). The dataset
+#   computes its fuel from its own energy balance, so the plant is independent of it.
 # - Transcription check by hand, not a reference: REF BREF (Barthe et al. 2015, EUR 27140 EN,
-#   doi:10.2791/010758) Table 3.77 p. 207 gives 400 to 680 MJ/t of fuel and 4 to 6 kWh/t for the
-#   atmospheric unit, 400 to 800 MJ/t and 1.5 to 4.5 kWh/t for the vacuum unit; the datasets take the
-#   midpoints, 150 kWh/t (540 MJ/t) and 5 kWh/t, 166.7 kWh/t (600 MJ/t) and 3 kWh/t.
-# - Cross-check by hand, not a reference: US DOE (2007, Energetics, "Energy and Environmental Profile
-#   of the U.S. Petroleum Refining Industry", Table 2-2 p. 42 and Tables 3-5 and 3-6 p. 53) gives 82 to
-#   186 thousand Btu per barrel of crude for atmospheric distillation (gross, desalting and steam
-#   fuel included) and 2.3 thousand Btu/bbl of electricity, 51 to 113 thousand Btu per barrel of vacuum
-#   feed and 1.2 thousand Btu/bbl of electricity. At the assay's 7.137 bbl/t (crude) and 6.491 bbl/t
-#   (969 kg/m3, residue above 375 degC), both ASSUMED for the US slate, they are about 172 to 389 kWh/t
-#   and 4.8 kWh/t, 97 to 215 kWh/t and 2.3 kWh/t. The datasets give 155 and 5 kWh/t (atmospheric; DOE
-#   also counts the boiler fuel of the steam, grid losses and desalting) and 169.7 and 3 kWh/t (vacuum).
+#   doi:10.2791/010758) Table 3.77 p. 207 gives 400 to 680 MJ/t of fuel, 4 to 6 kWh/t and 25 to 30
+#   kg/t of steam for the atmospheric unit per t of crude, 400 to 800 MJ/t, 1.5 to 4.5 kWh/t and 20
+#   to 60 kg/t for the vacuum unit per t of its feed. The dataset gives 333 MJ/t, 3.1 kWh/t and 19.3
+#   kg/t (crude unit) and 303 MJ, 2.0 kWh and 36.2 kg per t of residue (vacuum unit): the crude unit's
+#   fuel, power and steam and the vacuum unit's fuel are below, each a cut-off with its size in
+#   processes/refinery-distillation-1/lca/lca.yaml (DESIGN.md D-013). Combining the two units' ranges
+#   per t of crude needs the residue yield, a modelling step, so they are not bound.
+# - Cross-check by hand, not a reference: PRELIM v1.0 (Abella et al. 2015, Table 4, after Gary et al.
+#   2007) gives 57 to 67 MJ/bbl of fuel and 0.9 kWh/bbl for atmospheric and 32 to 42 MJ/bbl and 0.3
+#   kWh/bbl for vacuum distillation per barrel of unit feed; at the assay's 7.137 bbl/t of crude and
+#   6.491 bbl/t of residue (969 kg/m3), both ASSUMED, about 407 to 478 MJ/t and 6.4 kWh/t, 208 to 273
+#   MJ/t and 1.9 kWh/t. The superseded Tier 1 datasets (lca/datasets/*.yaml) stay in the folder only
+#   while hydrotreating-1, fcc-1 and hydrocracking-1 link them, and are not bound here.
 #
 # Catalytic reforming (catalytic-reforming-1, Tier 2 since #637; the KPIs are bound to the dataset
 # written from the flowsheet, lca/dataset.yaml):
@@ -99,68 +104,40 @@ schema: cheme-as-code/benchmarks/v1
 family: refining
 
 kpis:
-  cdu-heat-and-power:
-    title: Furnace fuel and electricity per t of crude oil, atmospheric unit
+  crude-vacuum-specific-fuel:
+    title: Heater fuel (LHV) per t of crude oil, atmospheric and vacuum units together
     unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF ranges
-      (Table 3.77) are the dataset's own source. US DOE (2007, Table 2-2) states 82 to 186 thousand
-      Btu per barrel; per tonne it needs a crude density, a modelling step (file comment).
-  cdu-specific-fuel:
-    title: Furnace fuel (LHV) per t of crude oil, atmospheric unit
-    unit: kWh/t
-    no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF range (Table 3.77,
-      400 to 680 MJ/t) is the dataset's own source. US DOE (2007) gives fuel and power together per
-      barrel only.
-  cdu-specific-electricity:
-    title: Electricity per t of crude oil, atmospheric unit
-    unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.77, 4 to 6 kWh/t) is the dataset's own source; US DOE (2007, Table 3-5) gives one
-      value per barrel (2.3 thousand Btu/bbl).
-  cdu-specific-co2:
-    title: Direct CO2 per t of crude oil, atmospheric unit
-    unit: kg/t
     references:
-      - id: bref-ref-cdu-co2-plant
-        range: [26, 26]
+      - id: bref-ref-crude-vacuum-fuel-plant
+        range: [209.2, 209.2]
         basis: unallocated
-        note: One EU plant's load (TOTAL Mitteldeutschland, 8.5 Mt/yr, 220 927 t/yr CO2), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened.
-        conditions: {technology: atmospheric crude distillation, region: EU}
+        note: "One EU plant (TOTAL Mitteldeutschland): fuel of its crude unit, 1138.8 GWh/yr, and of its vacuum unit, 639.5 GWh/yr, over its 8 500 000 t/yr of crude (Table 3.78); a zero-width range, not widened. The REF BREF's ranges per unit (Table 3.77) are not combined here (file comment)."
+        conditions: {technology: atmospheric and vacuum crude distillation, region: EU}
         source: &bref-ref
           citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
           url: https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf
           locator: Section 3.19, Table 3.78, p. 208
           kind: bref
-          accessed: "2026-11-05"
-  vdu-heat-and-power:
-    title: Furnace fuel and electricity per t of vacuum feed, vacuum unit
+          accessed: "2026-12-03"
+  crude-vacuum-specific-electricity:
+    title: Electricity per t of crude oil, atmospheric and vacuum units together
     unit: kWh/t
     no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF ranges
-      (Table 3.77) are the dataset's own source. US DOE (2007, Table 2-2) states 51 to 113 thousand
-      Btu per barrel of vacuum feed; per tonne it needs a density, a modelling step (file comment).
-  vdu-specific-electricity:
-    title: Electricity per t of vacuum feed, vacuum unit
-    unit: kWh/t
-    no_open_reference: >-
-      No open per-tonne range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.77, 1.5 to 4.5 kWh/t) is the dataset's own source; US DOE (2007, Table 3-6) gives one
-      value per barrel (1.2 thousand Btu/bbl).
-  vdu-specific-co2:
-    title: Direct CO2 per t of vacuum feed, vacuum unit
+      No open per-tonne range for both units together found (2026-12-03). The REF BREF gives 4 to 6
+      kWh per t of crude for the atmospheric and 1.5 to 4.5 kWh per t of feed for the vacuum unit
+      (Table 3.77); combining them per t of crude needs the residue yield, a modelling step, and
+      PRELIM (Table 4) gives per-barrel figures (file comment).
+  crude-vacuum-specific-co2:
+    title: Direct CO2 per t of crude oil, atmospheric and vacuum units together
     unit: kg/t
     references:
-      - id: bref-ref-vdu-co2-plant
-        range: [41, 41]
+      - id: bref-ref-crude-vacuum-co2-plant
+        range: [47.4, 47.4]
         basis: unallocated
-        note: One EU plant's load (TOTAL Mitteldeutschland, 4.5 Mt/yr of atmospheric residue, 182 252 t/yr CO2), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened.
-        conditions: {technology: vacuum distillation, region: EU}
+        note: "One EU plant's loads (TOTAL Mitteldeutschland, 220 927 t/yr CO2 from the crude unit and 182 252 t/yr from the vacuum unit, over 8 500 000 t/yr of crude), calculated by the source, which gives only limit values for this plant and none for CO2; a zero-width range, not widened."
+        conditions: {technology: atmospheric and vacuum crude distillation, region: EU}
         source:
           <<: *bref-ref
-          locator: Section 3.19, Table 3.78, p. 208
   reforming-hydrogen-yield:
     title: Net hydrogen per t of reformer feed
     unit: kg/t
@@ -373,26 +350,24 @@ kpis:
 
 datasets:
   - process: refinery-distillation-1
-    dataset: crude-atmospheric-distillation
-    conditions: {technology: "atmospheric crude distillation, desalting not included", feed: "Johan Sverdrup type crude, 28.7 API", basis: conceptual inventory}
+    dataset: crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a
+    conditions: {technology: "desalting, atmospheric and vacuum distillation, natural-gas-fired heaters, steam ejectors", feed: "Johan Sverdrup crude, 28.7 API", basis: concept flowsheet with energy balance}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "LHV of methane, chemicals/chemicals.yaml; the dataset's heater fuel is natural gas taken as methane (processes/refinery-distillation-1 DESIGN.md D-009)"
     kpis:
-      cdu-heat-and-power: {expression: (feed:fuel + feed:electricity) / feed:crude-oil}
-      cdu-specific-fuel: {expression: feed:fuel / feed:crude-oil}
-      cdu-specific-electricity: {expression: feed:electricity / feed:crude-oil}
-      cdu-specific-co2:
+      crude-vacuum-specific-fuel:
+        expression: feed:heater-fuel * const:ch4-lhv / feed:crude-oil
+        reference: bref-ref-crude-vacuum-fuel-plant
+        out_of_range_reason: "About 137 kWh/t (492 MJ/t), below the one plant's 209 kWh/t: the dataset is a clean design case without heat losses or fouling, with 280 degC of preheat and 2 % heater wall losses; the gap is the cut-off heater-losses-fouling-margin of its lca/lca.yaml (processes/refinery-distillation-1 DESIGN.md D-013)."
+      crude-vacuum-specific-electricity: {expression: feed:electricity / feed:crude-oil}
+      crude-vacuum-specific-co2:
         expression: emission:CO2 / feed:crude-oil
-        reference: bref-ref-cdu-co2-plant
-        out_of_range_reason: "The plant's value is calculated by the source for its own fuel of 482 MJ/t (1138.8 GWh/yr over 8.5 Mt/yr, Table 3.78), an implied 54 kg/GJ; the dataset burns the REF BREF midpoint of 540 MJ/t at IPCC's refinery gas default of 57.6 kg/GJ (the BREF's own hydrogen-rich fuel gas factor is 43 kg/GJ, Table 3.59). Both are about 20 % apart from one plant, not a range."
-  - process: refinery-distillation-1
-    dataset: atmospheric-residue-vacuum-distillation
-    conditions: {technology: "vacuum distillation with steam ejectors", feed: "atmospheric residue above 360 degC of the same crude", basis: conceptual inventory}
-    kpis:
-      vdu-heat-and-power: {expression: (feed:fuel + feed:electricity) / feed:atmospheric-residue}
-      vdu-specific-electricity: {expression: feed:electricity / feed:atmospheric-residue}
-      vdu-specific-co2:
-        expression: emission:CO2 / feed:atmospheric-residue
-        reference: bref-ref-vdu-co2-plant
-        out_of_range_reason: "The plant's value is calculated by the source for its own fuel of 512 MJ/t (639.5 GWh/yr over 4.5 Mt/yr, Table 3.78); the dataset burns the REF BREF midpoint of 600 MJ/t at IPCC's refinery gas default of 57.6 kg/GJ, so 34.6 kg/t. The plant's implied factor, about 80 kg/GJ, suggests a liquid fuel; one plant, not a range."
+        reference: bref-ref-crude-vacuum-co2-plant
+        out_of_range_reason: "About 27 kg/t, below the one plant's 47.4 kg/t: less fuel (the reason on crude-vacuum-specific-fuel) and natural gas at about 55 kg CO2/GJ, while the plant's loads imply about 54 kg/GJ for its crude unit and about 80 kg/GJ for its vacuum unit, which suggests a liquid fuel there (processes/refinery-distillation-1 DESIGN.md D-013)."
   - process: catalytic-reforming-1
     dataset: catalytic-reforming-of-heavy-naphtha-with-continuous-catalyst-regeneration-ccr-200-t-h-of-naphtha
     conditions: {technology: "CCR, four stacked radial-flow reactors at 515 degC inlet, 0.6 to 0.45 MPa(a), Pt-Sn/alumina; reformate of 75.8 wt% aromatics (RON about 100)", feed: "hydrotreated heavy naphtha, C6 to C9+ lumps of an industrial CCR feed (53/29/19 mol% P/N/A)", basis: "concept balance solved by core; ASSUMED conversions scaled to open yield figures (DESIGN.md D-004)"}
