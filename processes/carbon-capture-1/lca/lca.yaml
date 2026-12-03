@@ -7,15 +7,17 @@
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the capture
 # plant with its amount per kg of CO2 product, from the design case of process/flowsheet.yaml.
 # Functional unit and multi-functionality (D-011): the product is the captured CO2, conditioned
-# to the pipeline, as the library treats captured CO2 (docs/system-model.md section 2 step 4,
-# section 3; carbon-capture-1's high-purity dataset, direct-air-capture-1). The flue gas is the
-# emission of power-generation-1, which counts its stack gas as emitted: it enters here free
-# (cut-off: no burden of the power plant), and the 10 % of its CO2, the nitrogen, oxygen, argon
-# and water that pass through to the stack stay the power plant's emissions, not this plant's.
+# to the pipeline, as direct-air-capture-1 treats captured CO2. The flue gas is the emission of
+# power-generation-1, which counts its stack gas as emitted: it enters here free (cut-off: no
+# burden of the power plant), and the 10 % of its CO2, the nitrogen, oxygen, argon and water that
+# pass through to the stack stay the power plant's emissions, not this plant's. This differs
+# from this folder's high-purity dataset, which keeps its raw vent gas a reported gap because
+# ammonia-1 emits it (the co2-cutoff rule assumes the source gives the CO2 a 0 share): here the
+# captured 90 % is counted twice in a system combined with power-generation-1 (D-011).
 # Only what the capture plant adds to the depleted gas, the ammonia and the MEA, are its own
 # emissions. No capture credit and no storage are in the boundary; whether the CO2 is stored or
-# used is the user's system (ccu_rule cut-off). Whether captured CO2 should instead be a
-# treatment service of the emitter is an open maintainer decision (D-011).
+# used is the user's system (ccu_rule cut-off). Open maintainer decisions (D-011): the flue gas
+# free or a reported gap, and captured CO2 as a treatment service of the emitter instead.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -88,7 +90,7 @@ flows:
     source: "flowsheet stream S18, 4.36 g per kg of CO2: formate standing for the degradation products 1.62 g, MEA 0.53 g, NaOH 0.035 g, water 2.18 g (D-006)"
 consumables:
   - id: teg
-    title: Triethylene glycol make-up of the TEG dryer D-401
+    title: Triethylene glycol make-up of the TEG dryer DR-401
     unit: kg
     per_year: 1662540
     source: "0.9977 kg per t of CO2, the make-up of NETL (2023)'s TEG dryer on an ammonia plant's CO2 (DOE/NETL-2023/3907 Exhibit 5-7, 312 gal/d for 55.5 t/h, read in this folder's Tier 1 dataset), transferred to this dryer (ASSUMED, D-007): 0.9977 x 223.794 t/h x 7446 h"
@@ -100,7 +102,7 @@ emission_exclusions:
   - {id: co2-in-condensates, method: effluent, reason: "CO2 dissolved in the condensates (S3, S31) and in the TEG regenerator's vent is not estimated: the split fractions send all CO2 to the gas (D-005, D-007)."}
 cutoff:
   - {id: reclaimer-heat, title: "Steam of the thermal reclaimer S-302", unit: kWh, per_year: 0, reason: "Not stated by SRC-4 for a continuous operation and not estimated: the reclaimer is lumped as a separator without energy (L-3). An energy input left out, not a zero (D-010)", source: "D-006, D-010"}
-  - {id: teg-regenerator-heat, title: "Heat of the TEG regenerator of D-401", unit: kWh, per_year: 0, reason: "Not stated by NETL (2023), the dryer's source, and not estimated (L-3); an energy input left out, not a zero (D-007, D-010)", source: "D-007, D-010"}
+  - {id: teg-regenerator-heat, title: "Heat of the TEG regenerator of DR-401", unit: kWh, per_year: 0, reason: "Not stated by NETL (2023), the dryer's source, and not estimated (L-3); an energy input left out, not a zero (D-007, D-010)", source: "D-007, D-010"}
   - {id: activated-carbon, title: "Activated carbon of the solvent filter", unit: kg, per_year: 75000, reason: "IPCC (2005) gives 0.03 to 0.06 kg activated carbon per t of CO2 for amine plants (SRC-8 section 3.3.2.1); the mean 0.045 kg/t x 1.666 Mt/a = 75 t/a, 0.045 g per kg of product, 2.4 ppm of the input mass (19.0 of 7.9 million kg/h); cut off with the amount", source: "SRC-8; D-010"}
   - {id: antifoam-inhibitor, title: "Antifoam and corrosion inhibitor of the solvent", unit: kg, per_year: 0, reason: "SRC-5 ran with an antifoam; neither its dose nor a corrosion inhibitor is stated in the sources read; not estimated (D-010)", source: "SRC-5; D-010"}
   - {id: solvent-first-fill, title: "First fill of the solvent (MEA and water)", unit: kg, per_year: 0, reason: "The loop's inventory is not designed (no column or tank volumes at concept stage); its MEA would be spread over the plant's life as an initial charge (D-010)", source: "D-010"}

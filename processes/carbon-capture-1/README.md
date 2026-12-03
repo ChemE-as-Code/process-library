@@ -64,8 +64,17 @@ gas is the power plant's waste gas and enters free. `power-generation-1` already
 stack gas as emitted, so the gas that passes through, including the 10 % of the CO2 not captured,
 is not counted again here. The ammonia and MEA the plant adds are its own emissions. The CO2 is
 fossil, and no capture credit is given. Whether the CO2 is stored or used belongs to the user's
-system. Modelling capture as a treatment service of the emitter instead (ADR 0042's
-`treatment: true`) is recorded as an open maintainer decision.
+system.
+
+This differs from the high-purity dataset, which keeps its raw vent gas as a reported gap because
+`ammonia-1` emits it. Because the flue gas is free here while `power-generation-1` still emits all
+of its CO2, a system that combines the two counts the captured 90 % twice.
+
+Two open maintainer decisions are recorded:
+
+- whether the flue gas is a free input or a reported gap;
+- whether capture should be modelled as a treatment service of the emitter instead (ADR 0042's
+  `treatment: true`).
 
 ## What is weak
 

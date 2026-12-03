@@ -168,7 +168,7 @@ Decided: **six adiabatic stages at equal pressure ratio (2.074)** from 192.3 kPa
 intercooled to 313.15 K, isentropic efficiency 0.80 (ASSUMED), CO2 on CoolProp's Span-Wagner
 equation (SRC-9), the water and ammonia as ideal gas: 14.5 MW for stages 1 to 4 and 5.14 MW for 5
 and 6, **87.9 kWh per t of CO2**. After stage 4 (3557 kPa(a)) the gas is cooled, the water knocked
-out to ideal-gas saturation (V-401) and dried with **triethylene glycol to 400 ppm(mol)** (D-401,
+out to ideal-gas saturation (V-401) and dried with **triethylene glycol to 400 ppm(mol)** (DR-401,
 ASSUMED below the grade's 500 ppm); the TEG make-up, **0.9977 kg/t**, is NETL's for an ammonia
 plant's CO2 dryer (SRC-10), transferred (ASSUMED), and carried as a consumable. The aftercooler
 brings the dense CO2 to 303.15 K. The TEG regenerator's heat is not stated by SRC-10 and is not
@@ -205,21 +205,38 @@ would lower its power output; D-010) and no internal heat recovery beyond the le
 - **CO2 release.** Dense-phase CO2 at 15.3 MPa and wet CO2 between the stripper and the dryer: a
   release forms a cold, heavier-than-air cloud that displaces oxygen and is toxic at high
   concentration; it collects in low points, pits and the compressor house. Low-point gas detection,
-  ventilation and the compressor's relief to a safe location are next-stage items. Wet CO2 is
-  corrosive to carbon steel (stainless or clad below the dryer, ASSUMED).
+  ventilation and the compressor's relief to a safe location are next-stage items.
+- **Rapid depressurisation of dense-phase CO2** (blowdown, relief, a rupture) cools the fluid and
+  the pipe wall towards dry-ice temperatures (CO2's triple point is -56.6 degC at 518 kPa, CoolProp's
+  Span-Wagner equation, SRC-9; below it solid CO2 forms): a risk of low-temperature embrittlement of carbon steel and of dry ice blocking
+  the relief or blowdown path. The materials' minimum design temperature and the blowdown rate are
+  basic-engineering items.
+- **Corrosion.** Wet CO2 is corrosive to carbon steel (stainless or clad below the dryer,
+  ASSUMED). Hot rich amine and the heat-stable salts of degradation (formate and others, D-006)
+  corrode carbon steel where the solvent is hot and CO2-loaded: the lean/rich exchanger's rich
+  side, the stripper and the reboiler (stainless steel there, ASSUMED); the reclaimer and the NaOH
+  dose hold the heat-stable salts down.
 - **No flammable gas streams.** The flue gas, the depleted gas and the CO2 hold no fuel (the NGCC
   burns its gas completely, SRC-1); MEA's flash point is 85 degC (SRC-9), so the hot lean solvent
   (121 degC at the stripper bottom) is above it, but as a 30 wt% aqueous solution under CO2 and
   water vapour; a leak of hot solvent and MEA storage (TK-302, pure MEA, flammable 3.0 to 23.5
-  vol%) are the fire cases to study. MEA is corrosive to skin and eyes; nitrosamines formed from
-  NOx in the flue gas are toxic (SRC-3 measured them in the solvent).
-- **Ammonia and amine emissions** to the stack: 0.289 kg NH3/t of CO2, about 23 mg/Sm3 (dry) in the depleted gas; SRC-3's
-  permit was 100 ppmv. A water wash and a demister are the measures; aerosol (mist) episodes raise
-  the emissions tenfold (SRC-3 Table 8).
+  vol%) are the fire cases to study. MEA is corrosive to skin and eyes.
+- **Nitrosamines and nitramines**, formed from the flue gas's NOx with the amine and its
+  degradation products, are carcinogenic; SRC-3 measured nitrosamines in the solvent. They can
+  leave with the depleted gas (not estimated, D-010) and accumulate in the solvent and the
+  reclaimer waste; the water wash, NOx control at the source and the reclaimer limit them.
+- **Ammonia and amine emissions** to the stack: 0.289 kg NH3/t of CO2, about 23 mg/Sm3 (dry) in the
+  depleted gas; SRC-3's permit was 100 ppmv. A water wash and a demister are the measures; aerosol
+  (mist) episodes raise the emissions tenfold (SRC-3 Table 8).
+- **Ammonia in the CO2 product**: 26 ppm(mol) (3.3 % of the ammonia formed, SRC-2's split, D-006),
+  inside the grade's 99.95 mol% but a specification item for the pipeline and its users (the grade
+  states no NH3 limit); not removed by the TEG dryer in this design.
 - **Oxygen in the flue gas** (12 %) degrades the solvent (D-006) and corrodes; dissolved oxygen
   ends in the CO2 (SRC-2: 5-12 ppmv), not modelled.
-- **Reclaimer waste** is hazardous (amines, degradation products, caustic): incineration.
-Not done at concept stage: HAZOP, relief sizing, dispersion of a CO2 release.
+- **Reclaimer waste** is hazardous (amines, degradation products including nitrosamines,
+  caustic): incineration.
+Not done at concept stage: HAZOP, relief sizing, depressurisation and minimum design temperature,
+dispersion of a CO2 release.
 
 ## D-010 Preliminary gate-to-gate LCI (2026-12-03)
 
@@ -252,10 +269,19 @@ CO2, conditioned to the pipeline** (`product:CO2P`), and the plant carries its w
 as emitted, so the gas that passes through (the N2, O2, Ar, water and the CO2 not captured) is
 free here and not counted twice. The CO2 product's carbon is fossil (`carbon_accounting`:
 `ccu_rule: cut-off`); a consumer that releases it counts it as fossil, a storage study adds
-transport and storage. This follows this folder's high-purity dataset (a co2-cutoff product,
-section 2 step 4) and direct-air-capture-1 (CO2 as product). No capture credit is given anywhere.
+transport and storage. CO2 as the product is how direct-air-capture-1 treats captured CO2. The
+treatment of the input is **not** that of this folder's high-purity dataset, but the opposite:
+that dataset keeps its raw vent gas a reported gap (`feed:CO2-raw`, `atlas: false`), because
+ammonia-1 counts the vent as emitted and the co2-cutoff rule (docs/system-model.md section 2
+step 4) assumes the source plant gives the CO2 a 0 share instead of emitting it; here the flue
+gas is taken free while power-generation-1 still emits 100 % of its CO2. In a system that
+combines the two, the captured 90 % is therefore counted twice (once as the power plant's
+emission, once as delivered fossil CO2): CCS shows no benefit and CCU double counts; the 10 % not
+captured is counted once, by power-generation-1. Keeping `feed:FG` a reported gap, as the vent
+dataset does, would be the consistent alternative. No capture credit is given anywhere.
 
-**Open maintainer decision.** The alternative is to model capture as a **treatment service** of
+**Open maintainer decision** (both points): whether the flue gas is a free input (as here) or a
+reported gap (as the high-purity dataset's vent), and whether to model capture instead as a **treatment service** of
 the emitter: the power plant's flue gas would be an output linked to a capture entry marked
 `treatment: true` (ADR 0042), the power plant's dataset would then emit only the 10 % not
 captured, and the CO2 would leave the capture plant to transport and storage (core's `storage:`
