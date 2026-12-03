@@ -64,20 +64,26 @@
 #   Btu/bbl) and PRELIM v1.0 (note h of its energy table) 6.9 kWh/bbl; at the example's 25 degAPI feed
 #   they would be about 25 and 48 kWh/t.
 #
-# hydrocracking-1:
-# No hydrocracking KPI has a reference range yet. The only open per-tonne ranges found are those of
-# the REF BREF that hydrocracking-1 takes its midpoints from. The KPIs are per t of fresh feed (no
-# `per`), the basis the source states them on.
-# - Transcription check by hand, not a reference: REF BREF Table 3.62 p. 192 gives 260 to 400 Nm3
-#   H2/t of VGO feed (23.4 to 36.0 kg/t at 22.414 Nm3/kmol), Table 3.66 p. 195 gives 20 to 150 kWh/t
-#   and 400 to 1200 MJ/t of fuel, and section 3.13.2 p. 195 gives 50 to 110 l/t of waste water. The
-#   dataset gives 29.7 kg/t, 85 kWh/t, 800 MJ/t and 80 kg/t.
-# - A fuel KPI is not bound: the dataset counts the fuel in kg of methane, and an expression cannot
-#   turn kg into MJ (docs/benchmarks.md).
-# - Cross-check by hand: the US DOE profile of 1998 (Energetics, section 4.1.4 and Table 4-8) gives
-#   1000 to 2500 scf of hydrogen per bbl of feed and about 120 thousand Btu of fuel per bbl. At 911
-#   kg/m3 (the VGO of Sadighi et al. 2018, Int. J. Technol. 9:99, Table 1) they are about 17 to 42 kg/t
-#   of hydrogen and about 870 MJ/t of fuel. Both sources cite Meyers (1997) among others.
+# Hydrocracking (hydrocracking-1, Tier 2 since 2026-12-03):
+# - The dataset is generated from the flowsheet (core's material balance with yields fitted to UOP's
+#   single-stage recycle base case, EP 1326948 A1; scripts/balance.py's energy balance), so the REF
+#   BREF's hydrocracking ranges are now independent checks, not its source: hydrogen (Table 3.62),
+#   fuel and electricity (Table 3.66) are bound to them. The KPIs are per t of fresh feed (no `per`),
+#   the basis the source states them on.
+# - Hydrogen: Table 3.62's 260 to 400 Nm3/t is chemical consumption for feeds of 2 to 3 % S, 23.4 to
+#   36.0 kg/t at 2.016 kg per 22.414 Nm3 (our conversion); the KPI is the make-up (29.1 kg/t), which
+#   adds 4.0 kg/t lost dissolved to the 25.1 kg/t consumed; both lie inside.
+# - Sour water stays without a reference: the wash water was chosen with the BREF's 50 to 110 l/t in
+#   view (DESIGN.md D-007), so the range is not an independent check.
+# - Cross-check by hand, not a reference (per barrel; at the assay's 931 kg/m3, 0.1480 t/bbl, our
+#   arithmetic): US DOE (2007, Energetics, Table 4-10 p. 69, 2005, an average over licensed
+#   technologies including residue hydrocrackers) gives 120.0 thousand Btu/bbl of fuels (855 MJ/t),
+#   38.9 thousand Btu/bbl of electricity (77 kWh/t) and 71.8 thousand Btu/bbl of exported steam, and 2
+#   gal/bbl of sour water (Table 4-4, about 51 l/t). PRELIM v1.0 (Abella et al. 2015, Table 4 p. 31,
+#   after Gary et al. 2007) gives for a gas oil hydrocracker with less than 2000 scf/bbl of make-up
+#   hydrogen 106 MJ of fuel, 8.0 kWh and 50.0 lb of steam per bbl (716 MJ/t, 54 kWh/t, 153 kg/t); the
+#   dataset's make-up is about 1800 scf/bbl. The dataset's 856 MJ/t and 60 kWh/t lie between them; it
+#   exports no steam (lca/lca.yaml cut-off steam-export).
 schema: cheme-as-code/benchmarks/v1
 family: refining
 
@@ -295,29 +301,57 @@ kpis:
       No open range independent of the dataset found (2026-11-05). The REF BREF's sample of 20 EU FCC
       units (Table 3.37, 0.015 to 0.100 kg/t, average 0.040) is the dataset's own source.
   hc-hydrogen-consumption:
-    title: Hydrogen chemically consumed per t of fresh feed, vacuum gas oil hydrocracking
+    title: Make-up hydrogen per t of fresh feed, vacuum gas oil hydrocracking
     unit: kg/t
-    no_open_reference: >-
-      No open per-mass range independent of the dataset found (2026-11-05). The REF BREF range
-      (Table 3.62, 260 to 400 Nm3/t) is the dataset's own source. Per-barrel figures (US DOE 1998,
-      Energetics, section 4.1.4: 1000 to 2500 scf/bbl) need a feed density to become kg/t, a
-      modelling step. Searched: open reviews and course notes on VGO hydrocracking (only scf/bbl or
-      single pilot-test values, e.g. Peng et al. 2018, Front. Chem. Sci. Eng. 12:867).
+    references:
+      - id: bref-ref-hc-vgo-hydrogen
+        range: [23.4, 36.0]
+        basis: unallocated
+        note: Table 3.62 gives 260 to 400 Nm3/t of chemical hydrogen consumption for hydrocracking vacuum gas oil of 2 to 3 % S w/w (the table cites Meyers 1997 and VROM 1999); converted at 2.016 kg per 22.414 Nm3 (0 degC, 101.325 kPa, our conversion). Make-up exceeds chemical consumption by the solution losses. Independent of hydrocracking-1 since its Tier 2 upgrade (2026-12-03), whose hydrogen follows from its reactions on the surrogate feed.
+        conditions: {technology: "hydrocracking of vacuum gas oil, 2 to 3 % S in the feed", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.13, Table 3.62, p. 192
+          kind: bref
+          accessed: "2026-12-03"
   hc-specific-electricity:
     title: Electricity per t of fresh feed, hydrocracking
     unit: kWh/t
-    no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF range (Table 3.66,
-      20 to 150 kWh/t, after Sema, Sofres 1991 and VROM 1999) is the dataset's own source. Read and
-      not usable: US DOE 1998 (Energetics, Table 4-8, per bbl), DOE 2006 Energy Bandwidth (no
-      hydrocracking section), PRELIM v1.5 documentation (no values printed).
+    references:
+      - id: bref-ref-hc-electricity
+        range: [20, 150]
+        basis: unallocated
+        note: Table 3.66, hydrocracking, after Sema, Sofres 1991 and VROM 1999. Independent of hydrocracking-1 since its Tier 2 upgrade (2026-12-03), whose electricity comes from its own drives (scripts/balance.py).
+        conditions: {technology: "hydrocracking; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.13.2, Table 3.66, p. 195
+          kind: bref
+          accessed: "2026-12-03"
+  hc-specific-fuel:
+    title: Fuel fired per t of fresh feed, hydrocracking
+    unit: MJ/t
+    references:
+      - id: bref-ref-hc-fuel
+        range: [400, 1200]
+        basis: unallocated
+        note: Table 3.66, hydrocracking, after Sema, Sofres 1991 and VROM 1999 (heating value basis not stated; compared with the dataset's fuel at its LHV). Independent of hydrocracking-1 since its Tier 2 upgrade (2026-12-03).
+        conditions: {technology: "hydrocracking; source data Sema/Sofres 1991 and VROM 1999", region: EU}
+        source:
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf
+          locator: Section 3.13.2, Table 3.66, p. 195
+          kind: bref
+          accessed: "2026-12-03"
   hc-sour-water:
     title: Sour water per t of fresh feed, hydrocracking
     unit: kg/t
     no_open_reference: >-
-      No open range independent of the dataset found (2026-11-05). The REF BREF range (section
-      3.13.2, 50 to 110 l/t) is the dataset's own source; no other open source read for this entry
-      states a hydrocracker waste-water flow.
+      No independent open range found (2026-12-03). The REF BREF range (section 3.13.2, 50 to 110
+      l/t) guided the wash water the flowsheet assumes (hydrocracking-1 DESIGN.md D-007), so it is
+      not an independent check; US DOE (2007, Table 4-4) gives 2 gal/bbl, per barrel (file comment).
 
 datasets:
   - process: refinery-distillation-1
@@ -380,9 +414,16 @@ datasets:
       fcc-specific-electricity: {expression: feed:electricity / feed:vacuum-gas-oil}
       fcc-specific-particulates: {expression: emission:PM / feed:vacuum-gas-oil}
   - process: hydrocracking-1
-    dataset: hydrocracking-vgo-single-stage-recycle
-    conditions: {technology: "single-stage recycle, high pressure", feed: "vacuum gas oil, 1.0 % S w/w (surrogate, the linked crude's VGO)", basis: conceptual inventory}
+    dataset: vacuum-gas-oil-hydrocracking-single-stage-with-recycle-of-the-unconverted-oil-1.6-mt-a
+    conditions: {technology: "single-stage VGO hydrocracking with recycle of the unconverted oil, NiMo pretreat and zeolite cracking at 17 MPa, cold HP separator, steam stripper and main fractionator, 2.5 % bleed, 1.6 Mt/a; feed 1.00 wt-% S", basis: "concept balance solved by core on surrogate lumps, yields fitted to UOP's single-stage recycle base case; energy balance by scripts/balance.py, start of run, no heat losses, no steam export (DESIGN.md D-003 to D-009)", per: t of feed, region: EU, year: 2026}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "chemicals/chemicals.yaml methane lhv (the heater fuel is taken as methane, DESIGN.md D-009)"
     kpis:
-      hc-hydrogen-consumption: {expression: feed:hydrogen / feed:vacuum-gas-oil}
-      hc-specific-electricity: {expression: feed:electricity / feed:vacuum-gas-oil}
-      hc-sour-water: {expression: output:wastewater / feed:vacuum-gas-oil}
+      hc-hydrogen-consumption: {expression: feed:H2 / feed:VGO, reference: bref-ref-hc-vgo-hydrogen}
+      hc-specific-electricity: {expression: feed:POWER / feed:VGO, reference: bref-ref-hc-electricity}
+      hc-specific-fuel: {expression: feed:FUEL * const:ch4-lhv / feed:VGO, reference: bref-ref-hc-fuel}
+      hc-sour-water: {expression: product:SW / feed:VGO}

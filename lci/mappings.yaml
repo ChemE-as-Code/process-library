@@ -554,7 +554,7 @@ cutoff_exclusions:
   acid-gas-to-sulfur-recovery:
     decision: >-
       H2S in refinery or gas-plant acid gas sent to a Claus sulfur recovery unit (hydrotreating-1
-      output:hydrogen-sulfide, hydrocracking-1 output:H2S). Cut-off at the point of material
+      output:hydrogen-sulfide, hydrocracking-1 product:H2S). Cut-off at the point of material
       recovery (docs/system-model.md section 3): the acid gas leaves the treater burden-free, the
       sulfur recovery unit carries the recovery (sulfur-recovery-1 takes it as a free input and
       gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
@@ -660,9 +660,12 @@ allocation:
     method: energy
     rule: physical-energy
     reason: >-
-      The hydrocracked products, the C1-C2 gas and the unconverted-oil bleed are fuels and fuel
-      blendstocks, so energy content (LHV) is the physical relationship (hierarchy step 2). LHVs are
-      IPCC 2006 defaults per cut, the unsplit product's ASSUMED (jet kerosene), given in the dataset.
+      The diesel, kerosene, heavy and light naphtha, LPG, the hydrogen-rich off-gas to the fuel gas
+      header and the unconverted-oil bleed are co-produced fuels and fuel feedstocks, so energy
+      content (LHV) is the physical relationship (hierarchy step 2). LHVs as the study gives them
+      (lca/lca.yaml): IPCC 2006 defaults per cut, the off-gas's from its composition, the bleed's
+      ASSUMED (gas/diesel oil). The off-gas is an exported fuel, a co-product (ADR 0042); the H2S
+      goes to a cut-off exclusion, not a co-product (hydrocracking-1 DESIGN.md D-010).
   plastic-pyrolysis-1:
     method: energy
     rule: physical-energy
