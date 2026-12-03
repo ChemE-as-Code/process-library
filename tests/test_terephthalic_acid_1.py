@@ -147,9 +147,9 @@ def test_the_lci_links_its_producers():
 
 
 def test_the_consumer_links_this_product():
-    """pet-1's PTA links the new dataset kg for kg."""
+    """pet-1's PTA links the new dataset kg for kg (its Tier 2 flowsheet names the feed feed:PTA)."""
     pet = yaml.safe_load((KIT / "processes" / "pet-1" / "lca" / "mappings.yaml").read_text(encoding="utf-8"))
-    assert pet["exchanges"]["feed:terephthalic-acid"]["dataset"] == {
+    assert pet["exchanges"]["feed:PTA"]["dataset"] == {
         "path": "processes/terephthalic-acid-1/lca/dataset.yaml", "product": "product:PTA"}
 
 
