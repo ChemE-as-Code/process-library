@@ -1,0 +1,1012 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Polymer-grade bio-ethylene by catalytic dehydration of anhydrous bio-ethanol, 200 kt/a (D-001,
+# D-002), after the open process model of Arvidsson and Lundin (2011, SRC-1) of the Chematur /
+# Halcon SD design: four adiabatic gamma-alumina beds in series at 450 degC inlet and 11.4 bar with
+# steam dilution and reheating in a fired heater, quench, compression, caustic wash, drying, C2
+# splitter and stripper. Where the values come from:
+# - the ethanol S1 is bioethanol-1's anhydrous product (D-003); its flow is solved by core's design
+#   specification for 200 kt/a (`specs:`, core ADR 0070);
+# - R101 converts by the conversions per reaction of process/reactions.yaml (SRC-1 Table D1 and
+#   section 3.2.2, D-004); propagate writes its duty Q4 (the three interheaters of F-101) on the
+#   elements basis from the inlet at 723.15 K and the outlet at 648.15 K (core ADR 0059);
+# - the dilution steam is raised from the recycled process water (E-401, MP steam) at 1 kg per kg of
+#   ethanol (SRC-1 section 2.2.1), solved by the purge of X401 with the tear S24 (ADR 0060); the
+#   purge is stripped (C-401) and its organics fired (D-007);
+# - the separators' splits (`recovery:`) are ASSUMED design specifications (D-006, D-007), the
+#   caustic and the combustion air are solved by specifications (D-006, D-010);
+# - temperatures and pressures are ASSUMED design values inside SRC-1's (D-005); every duty and
+#   power but Q4, the adiabatic mixers' and exchangers' outlet temperatures and the natural gas S33
+#   come from scripts/balance.py (D-008, D-010), which reads the propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Bio-ethylene by dehydration of bio-ethanol, four adiabatic beds with steam dilution (200 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 200 kt/a of polymer-grade ethylene (25 t/h in 8000 h), steam dilution 1 kg per kg of ethanol, reactor inlet 723 K and 1140 kPa(a) (D-002, D-005)"
+    default: true
+    capacity: 25 t/h ethylene
+    provenance: assumed
+    source: "D-002: the scale of the largest plant in operation (Braskem, 200 kt/a, IEA-ETSAP and IRENA 2013) and of SRC-1's design; a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S24
+    initial: {flow: 41500, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.993, ETOH: 0.004, ACH: 0.002, C2H4: 0.001}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 41500}
+    target: {stream: S22, quantity: annual, value: 200000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 200 kt/a of polymer-grade ethylene in 8000 h, ASSUMED normalisation basis"
+  - id: dilution
+    vary: {node: X401, port: purge, initial: 0.3}
+    target: {stream: S24, component: H2O, quantity: ratio, basis: mass, per: {stream: S1, component: ETOH}, value: 1.0}
+    provenance: given
+    source: "SRC-1 section 2.2.1: steam injected into the reactor feed at a 1:1 weight proportion; taken here per kg of ethanol of the anhydrous feed (D-005)"
+  - id: caustic
+    vary: {stream: S15, initial: 170}
+    target: {stream: S15, component: NAOH, quantity: ratio, basis: mole, per: {stream: S13, component: CO2B}, value: 2.1}
+    provenance: assumed
+    source: "D-006: caustic soda in 5 % excess over 2 mol NaOH per mol CO2, ASSUMED (SRC-1 varies its NaOH for the CO2 limit, section 3.2.5, and gives no flow)"
+  - id: air
+    vary: {stream: S35, initial: 22000}
+    target: {stream: S36, component: O2, quantity: fraction, basis: mole, value: 0.025}
+    provenance: assumed
+    source: "D-010: 2.5 mol% O2 in the wet flue gas (about 3 % dry), ASSUMED, as vcm-1's cracking furnace"
+
+feeds:
+  - {id: ETF, title: "Anhydrous bio-ethanol (bioethanol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAF, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Natural gas (taken as methane) to the fuel header", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1800 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1800, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 480.26, provenance: assumed, source: "saturation at 1800 kPa(a) (thermo 0.6.1, IAPWS), D-008"}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+      - {id: e401, direction: out, kind: energy}
+      - {id: d203, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a) (thermo 0.6.1, IAPWS), D-008"}
+    ports:
+      - {id: e601, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: k501, direction: out, kind: energy}
+products:
+  - {id: ETHP, title: "Polymer-grade ethylene to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Flue gas of the fired heater to atmosphere", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Effluent (stripped process water, spent caustic, dryer water) to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: t201, direction: in, kind: energy}
+      - {id: k201, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: d203, direction: in, kind: energy}
+      - {id: k501, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Feed vaporisation, steam dilution, dehydration reactors and fired heater
+    class: ReactingChemicals
+    ports:
+      - {id: etf, direction: in}
+      - {id: dst, direction: in}
+      - {id: ng, direction: in}
+      - {id: air, direction: in}
+      - {id: lt, direction: in}
+      - {id: hv, direction: in}
+      - {id: so, direction: in}
+      - {id: eff, direction: out}
+      - {id: flue, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: lps, direction: in, kind: energy}
+      - {id: reb, direction: out, kind: energy}
+  - id: QCD
+    title: Quench, compression, caustic wash and drying
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: naoh, direction: in}
+      - {id: gas, direction: out}
+      - {id: wq, direction: out}
+      - {id: kc, direction: out}
+      - {id: sc, direction: out}
+      - {id: dw, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+  - id: CLD
+    title: Cold section (feed chiller, C2 splitter and stripper, propylene refrigeration)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out}
+      - {id: lt, direction: out}
+      - {id: hv, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: PWS
+    title: Process water, dilution steam generator, stripper and effluent
+    class: Separating
+    ports:
+      - {id: wq, direction: in}
+      - {id: kc, direction: in}
+      - {id: sc, direction: in}
+      - {id: dw, direction: in}
+      - {id: dst, direction: out}
+      - {id: so, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: reb, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- feed and reaction (D-003 to D-005)
+  - id: P101
+    block: RXN
+    title: Ethanol feed pump P-101
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in, delegates: etf}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: E103H
+    block: RXN
+    title: Ethanol preheater E-103, feed side (against the effluent before the quench)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: E101
+    block: RXN
+    title: Ethanol vaporiser E-101 (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: M101
+    block: RXN
+    title: Steam dilution of the ethanol vapour
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in, delegates: dst}
+      - {id: out, direction: out}
+  - id: E102H
+    block: RXN
+    title: Feed-effluent exchanger E-102, feed side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: F101
+    block: RXN
+    title: Fired heater F-101, feed coil (to 723 K)
+    class: HeatingInFurnace
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: R101
+    block: RXN
+    title: Dehydration reactors R-101 A-D (four adiabatic gamma-alumina beds in series, reheated in F-101)
+    class: ReactingChemicals
+    reactions: [DEH, DEEF, ACHF, ETAF, PROF, BUTF, COF, CO2F]
+    # the conversions per reaction of process/reactions.yaml: about 99.5 % of the ethanol over the
+    # four beds, by SRC-1 Table D1's selectivities (D-004); the four beds and three interheaters
+    # are one step: its duty Q4 is the heat the interheater coils of F-101 put in (D-005, L-3)
+    reactor: conversion
+    energy_port: heat
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: E102C
+    block: RXN
+    title: Feed-effluent exchanger E-102, effluent side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E103C
+    block: RXN
+    title: Ethanol preheater E-103, effluent side (partly condensed)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E104
+    block: RXN
+    title: Stripper reboiler E-104 on the effluent (partly condensed)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: eff}
+      - {id: heat, direction: out, kind: energy, delegates: reb}
+  - id: E601
+    block: RXN
+    title: C2-splitter bottoms vaporiser E-601 (LP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-601}]
+    ports:
+      - {id: in, direction: in, delegates: hv}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: lps}
+  - id: M601
+    block: RXN
+    title: Fuel gas header (C2-splitter lights and bottoms, natural gas)
+    class: Mixing
+    ports:
+      - {id: lt, direction: in, delegates: lt}
+      - {id: hv, direction: in}
+      - {id: ng, direction: in, delegates: ng}
+      - {id: out, direction: out}
+  - id: H101
+    block: RXN
+    title: Firebox of the fired heater F-101 (fuel gas, natural gas, and the stripper overhead on its own burner)
+    class: ReactingChemicals
+    reactions: [CB_CH4, CB_CH4B, CB_C2H4, CB_C2H6, CB_C3H6, CB_C4H8, CB_ETOH, CB_DEE, CB_ACH, CB_CO, CB_H2]
+    reactor: conversion
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: fuel, direction: in}
+      - {id: so, direction: in, delegates: so}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: flue}
+      - {id: coil, direction: out, kind: energy}
+      - {id: inter, direction: out, kind: energy}
+  # ---------------------------------------------------------------- quench, compression, caustic, drying (D-006)
+  - id: T201
+    block: QCD
+    title: Quench tower T-201 (circulating water cooled on cooling water)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {C2H4: 0.998, C2H6: 1.0, C3H6: 1.0, C4H8: 1.0, H2: 1.0, CO: 1.0, CH4B: 1.0, CO2B: 1.0, DEE: 0.7, ACH: 0.25, ETOH: 0.03, H2O: 0.0024}
+      provenance: assumed
+      source: "D-006: ASSUMED; the gas leaves at 313 K and 900 kPa(a) saturated with water (7.4 kPa over 900, about 0.8 mol%); the oxygenates split by an estimate of their volatility over dilute water (DESIGN.md D-006); 0.2 % of the ethylene dissolved in the net quench water"
+    links: [{target: equipment, ref: T-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: wq}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: K201
+    block: QCD
+    title: Product gas compressor K-201 (two stages, intercooled)
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: E201
+    block: QCD
+    title: Compressor aftercooler E-201
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: V201
+    block: QCD
+    title: Knock-out drum V-201
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        liq: {H2O: 0.67, ETOH: 0.6, ACH: 0.05, DEE: 0.01}
+      provenance: assumed
+      source: "D-006: ASSUMED; the water condensed between the quench's 900 and K-201's 2780 kPa(a) at 313 K (the gas saturated, 7.4 kPa over 2780, about a third of the water left), the oxygenates with it by their volatility"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: kc}
+  - id: R202
+    block: QCD
+    title: Caustic tower T-202, absorption section (CO2 to carbonate)
+    class: ReactingChemicals
+    reactions: [NEUT]
+    reactor: conversion
+    links: [{target: equipment, ref: T-202}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: out, direction: out}
+  - id: V202
+    block: QCD
+    title: Caustic tower T-202, gas and spent caustic apart
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        liq: {NAOH: 1.0, NA2CO3: 1.0, H2O: 0.7, ETOH: 0.9, ACH: 0.5}
+      provenance: assumed
+      source: "D-006: ASSUMED; the gas leaves saturated with water as it came, the caustic's water, the reaction water, most of the ethanol and half the acetaldehyde in the spent caustic"
+    links: [{target: equipment, ref: T-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: sc}
+  - id: D203
+    block: QCD
+    title: Gas dryers A-203 A/B (3A molecular sieve, regenerated with heated gas)
+    class: Adsorbing
+    recovery:
+      outlets:
+        wat: {H2O: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED; the water removed to below 1 ppm (SRC-1 section 2.2.6: close to zero), desorbed in the regeneration and condensed; the oxygenates pass"
+    links: [{target: equipment, ref: A-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: wat, direction: out, delegates: dw}
+      - {id: reg, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  # ---------------------------------------------------------------- cold section (D-007)
+  - id: E301
+    block: CLD
+    title: Feed chiller E-301 (propylene refrigerant)
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: ref, direction: out, kind: energy}
+  - id: C301
+    block: CLD
+    title: C2 splitter C-301 and stripper C-302 with their joint refrigerated condenser
+    class: Distilling
+    recovery:
+      outlets:
+        top: {C2H4: 0.990, C2H6: 0.14}
+        lights: {H2: 1.0, CO: 1.0, CH4B: 1.0, C2H4: 0.001}
+      provenance: assumed
+      source: "D-007: SRC-1 section 3.2.7 specifies 99.1 % mass recovery of ethylene in the C2 splitter and at most 0.041 mol% ethane in its distillate, and the stripper for at most 5 ppm CO; ASSUMED here: 0.1 % of the ethylene lost with the stripper's lights, so 99.0 % to the product, 14 % of the ethane with it (0.039 mol%), every heavier component to the bottoms"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: prod}
+      - {id: lights, direction: out, delegates: lt}
+      - {id: bot, direction: out, delegates: hv}
+      - {id: cond, direction: out, kind: energy}
+      - {id: reb, direction: in, kind: energy}
+  - id: K501
+    block: CLD
+    title: Propylene refrigeration compressor K-501 (condenser on cooling water, heat to C-301's reboiler)
+    class: Compressing
+    links: [{target: equipment, ref: K-501}]
+    ports:
+      - {id: chill, direction: in, kind: energy}
+      - {id: cond, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: reb, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- process water and dilution steam (D-007)
+  - id: M401
+    block: PWS
+    title: Process water (quench water and knock-out condensate)
+    class: Mixing
+    ports:
+      - {id: a, direction: in, delegates: wq}
+      - {id: b, direction: in, delegates: kc}
+      - {id: out, direction: out}
+  - id: X401
+    block: PWS
+    title: Process water split (to the dilution steam generator, purge to the stripper)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out}
+  - id: E401
+    block: PWS
+    title: Dilution steam generator E-401 (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: dst}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: C401
+    block: PWS
+    title: Process water stripper C-401 (organics overhead to the fuel header)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ETOH: 0.999, ACH: 1.0, DEE: 1.0, C2H4: 1.0, C2H6: 1.0, C3H6: 1.0, C4H8: 1.0, H2: 1.0, CO: 1.0, CH4B: 1.0, CO2B: 1.0, H2O: 0.01}
+      provenance: assumed
+      source: "D-007: ASSUMED; the purge stripped to about 10 ppm(mol) ethanol, the dissolved gases and the volatile oxygenates overhead with 1 % of the water as a wet vapour, fired on its own burner of F-101 (kept out of the fuel gas header, where its water would condense)"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: so}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: reb}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E402
+    block: PWS
+    title: Effluent cooler E-402
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: M501
+    block: PWS
+    title: Effluent (stripped water, spent caustic, dryer water)
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in, delegates: sc}
+      - {id: c, direction: in, delegates: dw}
+      - {id: out, direction: out, delegates: ww}
+
+streams:
+  # ---------------------------------------------------------------- feed and reaction
+  - id: S1
+    title: Anhydrous bio-ethanol
+    from: ETF.out
+    to: P101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {ETOH: 0.995545, H2O: 0.004455}, provenance: given, source: "D-003: bioethanol-1's product S22 (99.55 wt% ethanol, undenatured)"}
+        flow: {value: 42228.2, provenance: calculated, source: 'cheme process propagate: spec rate (S22 t/a 200000)', fingerprint: c6f301e017af7cd3}
+  - id: S2
+    title: Ethanol to the preheater
+    from: P101.out
+    to: E103H.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.41, provenance: assumed, source: "scripts/balance.py: S1 pumped"}
+        pressure: {value: 1450, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 42228.2, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: f7a251b44fce1894}
+        composition: {basis: mass_fraction, values: {ETOH: 0.995545, H2O: 0.004455}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: f7a251b44fce1894}
+  - id: S3
+    title: Ethanol vapour
+    from: E101.out
+    to: M101.a
+    template: process
+    state:
+      design:
+        temperature: {value: 445.15, provenance: assumed, source: "D-005: about 9 K above the ethanol's saturation at 1400 kPa(a) (436 K, thermo 0.6.1)"}
+        pressure: {value: 1400, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 42228.2, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S37', fingerprint: 923bccd19d27727f}
+        composition: {basis: mass_fraction, values: {ETOH: 0.995545, H2O: 0.004455}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S37', fingerprint: 923bccd19d27727f}
+  - id: S4
+    title: Steam-diluted ethanol to E-102
+    from: M101.out
+    to: E102H.in
+    template: process
+    state:
+      design:
+        temperature: {value: 457.74, provenance: assumed, source: "scripts/balance.py: S3 and S24 mixed adiabatically"}
+        pressure: {value: 1350, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S24', fingerprint: b34afa6fd8d94867}
+        composition: {basis: mole_fraction, values: {ETOH: 0.28063, H2O: 0.718276, C2H4: 0.00039692, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.05403e-05, ACH: 0.000676353, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S24', fingerprint: 33cbbc5d5cf484c1}
+  - id: S5
+    title: Preheated feed to the fired heater
+    from: E102H.out
+    to: F101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 671.15, provenance: assumed, source: "D-008: 30 K below the effluent S7 at E-102's hot end, ASSUMED"}
+        pressure: {value: 1300, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S4', fingerprint: 7c75e3826206365c}
+        composition: {basis: mole_fraction, values: {ETOH: 0.28063, H2O: 0.718276, C2H4: 0.00039692, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.05403e-05, ACH: 0.000676353, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S4', fingerprint: 7c75e3826206365c}
+  - id: S6
+    title: Reactor feed at 450 degC
+    from: F101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 723.15, provenance: given, source: "SRC-1 sections 2.2.1 and 3.2.2: the feed to each reactor heated to 450 degC"}
+        pressure: {value: 1140, provenance: given, source: "SRC-1 sections 2.2.1 and 3.2.2: 11.4 bar (Kochar et al. 1981; Braskem's reactor 11.93 bar)"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S5', fingerprint: 8d476f14ed0cfa94}
+        composition: {basis: mole_fraction, values: {ETOH: 0.28063, H2O: 0.718276, C2H4: 0.00039692, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.05403e-05, ACH: 0.000676353, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S5', fingerprint: 8d476f14ed0cfa94}
+  - id: S7
+    title: Effluent of the last bed
+    from: R101.out
+    to: E102C.in
+    template: process
+    state:
+      design:
+        temperature: {value: 701.15, provenance: given, source: "SRC-1 section 4.2.2: the reactor effluent at 428 degC to the feed-effluent exchanger (section 3.2.2: the catalyst of each bed sized for an outlet above 375 degC), D-005"}
+        pressure: {value: 950, provenance: assumed, source: "D-005: 190 kPa over the four beds and three interheater coils, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 3c9bee9d0e92b4a6}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0011002, H2O: 0.779589, C2H4: 0.216193, C2H6: 0.000589963, C3H6: 8.7402e-05, C4H8: 0.000546262, DEE: 7.28848e-05, ACH: 0.00096628, H2: 0.000343053, CO: 1.52953e-05, CH4B: 0.000255651, CO2B: 0.000240355, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 933362362153be8f}
+  - id: S8
+    title: Effluent after E-102
+    from: E102C.out
+    to: E103C.in
+    template: process
+    state:
+      design:
+        temperature: {value: 492.02, provenance: assumed, source: "scripts/balance.py: S7 after E-102 (Q2)"}
+        pressure: {value: 930, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005: above its dew point (about 440 K)"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S7', fingerprint: ba8f507b62ea7a86}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0011002, H2O: 0.779589, C2H4: 0.216193, C2H6: 0.000589963, C3H6: 8.7402e-05, C4H8: 0.000546262, DEE: 7.28848e-05, ACH: 0.00096628, H2: 0.000343053, CO: 1.52953e-05, CH4B: 0.000255651, CO2B: 0.000240355, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S7', fingerprint: ba8f507b62ea7a86}
+  - id: S38
+    title: Effluent after E-103 to the stripper reboiler E-104
+    from: E103C.out
+    to: E104.in
+    template: process
+    state:
+      design:
+        temperature: {value: 438.55, provenance: assumed, source: "scripts/balance.py: S8 after E-103 (Q18)"}
+        pressure: {value: 920, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-008: below its dew point (about 440 K at 920 kPa(a))"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: pass-through E103C from S8', fingerprint: cb36f4e4f2476734}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0011002, H2O: 0.779589, C2H4: 0.216193, C2H6: 0.000589963, C3H6: 8.7402e-05, C4H8: 0.000546262, DEE: 7.28848e-05, ACH: 0.00096628, H2: 0.000343053, CO: 1.52953e-05, CH4B: 0.000255651, CO2B: 0.000240355, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103C from S8', fingerprint: cb36f4e4f2476734}
+  - id: S40
+    title: Partly condensed effluent to the quench
+    from: E104.out
+    to: T201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 437.4, provenance: assumed, source: "scripts/balance.py: S38 after E-104 (Q15)"}
+        pressure: {value: 915, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-008"}
+        flow: {value: 84556.8, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S38', fingerprint: 5f07b26c040c37a5}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0011002, H2O: 0.779589, C2H4: 0.216193, C2H6: 0.000589963, C3H6: 8.7402e-05, C4H8: 0.000546262, DEE: 7.28848e-05, ACH: 0.00096628, H2: 0.000343053, CO: 1.52953e-05, CH4B: 0.000255651, CO2B: 0.000240355, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S38', fingerprint: 5f07b26c040c37a5}
+  - id: S37
+    title: Preheated ethanol to the vaporiser
+    from: E103H.out
+    to: E101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 418.15, provenance: assumed, source: "D-008: 18 K below the ethanol's saturation at 1400 kPa(a), and below the effluent's dew point, ASSUMED"}
+        pressure: {value: 1420, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 42228.2, provenance: calculated, source: 'cheme process propagate: pass-through E103H from S2', fingerprint: d20aac7cdf042b9d}
+        composition: {basis: mass_fraction, values: {ETOH: 0.995545, H2O: 0.004455}, provenance: calculated, source: 'cheme process propagate: pass-through E103H from S2', fingerprint: d20aac7cdf042b9d}
+  # ---------------------------------------------------------------- quench, compression, caustic, drying
+  - id: S9
+    title: Quenched gas to K-201
+    from: T201.gas
+    to: K201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: spray water cooled on cooling water"}
+        pressure: {value: 900, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 25732.1, provenance: calculated, source: 'cheme process propagate: separator T201 from S40', fingerprint: aae23007981bd0dc}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000150003, H2O: 0.00850325, C2H4: 0.980573, C2H6: 0.00268122, C3H6: 0.000397218, C4H8: 0.00248261, DEE: 0.000231869, ACH: 0.00109787, H2: 0.00155908, CO: 6.9513e-05, CH4B: 0.00116186, CO2B: 0.00109235, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S40', fingerprint: aae23007981bd0dc}
+  - id: S10
+    title: Net quench water to the process water system
+    from: T201.liq
+    to: M401.a
+    template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-006: the quench tower's bottoms, ASSUMED"}
+        pressure: {value: 930, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 58824.7, provenance: calculated, source: 'cheme process propagate: separator T201 from S40', fingerprint: aae23007981bd0dc}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00136826, H2O: 0.99712, C2H4: 0.000554367, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.80339e-05, ACH: 0.000929158, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T201 from S40', fingerprint: aae23007981bd0dc}
+  - id: S11
+    title: Compressed gas
+    from: K201.out
+    to: E201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 361.33, provenance: assumed, source: "scripts/balance.py: second stage's discharge"}
+        pressure: {value: 2800, provenance: assumed, source: "D-006: SRC-1 compresses to 27 bar for the C2 splitter at 24.5 bar"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 25732.1, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S9', fingerprint: 69742a2645a4765b}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000150003, H2O: 0.00850325, C2H4: 0.980573, C2H6: 0.00268122, C3H6: 0.000397218, C4H8: 0.00248261, DEE: 0.000231869, ACH: 0.00109787, H2: 0.00155908, CO: 6.9513e-05, CH4B: 0.00116186, CO2B: 0.00109235, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S9', fingerprint: 69742a2645a4765b}
+  - id: S12
+    title: Cooled compressed gas
+    from: E201.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: on cooling water (SRC-1: 38 degC)"}
+        pressure: {value: 2780, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 25732.1, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S11', fingerprint: 6c7646a2b5b68293}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000150003, H2O: 0.00850325, C2H4: 0.980573, C2H6: 0.00268122, C3H6: 0.000397218, C4H8: 0.00248261, DEE: 0.000231869, ACH: 0.00109787, H2: 0.00155908, CO: 6.9513e-05, CH4B: 0.00116186, CO2B: 0.00109235, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S11', fingerprint: 6c7646a2b5b68293}
+  - id: S13
+    title: Gas to the caustic tower
+    from: V201.gas
+    to: R202.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2780, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 25631.7, provenance: calculated, source: 'cheme process propagate: separator V201 from S12', fingerprint: 41f5ed029823a6dd}
+        composition: {basis: mole_fraction, values: {ETOH: 6.03539e-05, H2O: 0.00282257, C2H4: 0.986338, C2H6: 0.00269698, C3H6: 0.000399553, C4H8: 0.00249721, DEE: 0.0002309, ACH: 0.00104911, H2: 0.00156825, CO: 6.99217e-05, CH4B: 0.00116869, CO2B: 0.00109877, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S12', fingerprint: 41f5ed029823a6dd}
+  - id: S14
+    title: Knock-out condensate
+    from: V201.liq
+    to: M401.b
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2780, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 100.361, provenance: calculated, source: 'cheme process propagate: separator V201 from S12', fingerprint: 41f5ed029823a6dd}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0153997, H2O: 0.974811, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.000396738, ACH: 0.00939251, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S12', fingerprint: 41f5ed029823a6dd}
+  - id: S15
+    title: Caustic soda 50 wt%
+    from: NAF.out
+    to: R202.naoh
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 2900, provenance: assumed, source: "D-003: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "D-003: chlor-alkali-1's 50 wt% caustic soda (SRC-1 sections 2.2.5 and 3.2.5: 50 wt% NaOH)"}
+        flow: {value: 168.385, provenance: calculated, source: 'cheme process propagate: spec caustic (S15 NAOH per S13 CO2B (mole) 2.1)', fingerprint: c6f301e017af7cd3}
+  - id: S16
+    title: Caustic tower contents
+    from: R202.out
+    to: V202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the heat of absorption and neutralisation of about 1 kmol/h of CO2 (some 35 kW) warms the tower by about 1 K, not counted"}
+        pressure: {value: 2760, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 25800.1, provenance: calculated, source: 'cheme process propagate: reactor R202 from S13 S15', fingerprint: 261472413dc41bce}
+        composition: {basis: mole_fraction, values: {ETOH: 5.99741e-05, H2O: 0.00898739, C2H4: 0.980132, C2H6: 0.00268001, C3H6: 0.000397039, C4H8: 0.0024815, DEE: 0.000229447, ACH: 0.00104251, H2: 0.00155838, CO: 6.94817e-05, CH4B: 0.00116134, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.000109194, NA2CO3: 0.00109186}, provenance: calculated, source: 'cheme process propagate: reactor R202 from S13 S15', fingerprint: 19ae7ad47810ab2b}
+  - id: S17
+    title: Washed gas to the dryers
+    from: V202.gas
+    to: D203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2750, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 25562.4, provenance: calculated, source: 'cheme process propagate: separator V202 from S16', fingerprint: 811604b629f22cfe}
+        composition: {basis: mole_fraction, values: {ETOH: 6.04619e-06, H2O: 0.00271815, C2H4: 0.988103, C2H6: 0.00270181, C3H6: 0.000400268, C4H8: 0.00250168, DEE: 0.000231313, ACH: 0.000525494, H2: 0.00157105, CO: 7.00468e-05, CH4B: 0.00117079, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S16', fingerprint: 811604b629f22cfe}
+  - id: S18
+    title: Spent caustic
+    from: V202.liq
+    to: M501.b
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: let down"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 237.658, provenance: calculated, source: 'cheme process propagate: separator V202 from S16', fingerprint: 811604b629f22cfe}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00669067, H2O: 0.779821, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.064612, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0135351, NA2CO3: 0.135341}, provenance: calculated, source: 'cheme process propagate: separator V202 from S16', fingerprint: 811604b629f22cfe}
+  - id: S19
+    title: Dry gas to the cold section
+    from: D203.gas
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 2720, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 25517.8, provenance: calculated, source: 'cheme process propagate: separator D203 from S17', fingerprint: 24c76eff689740a1}
+        composition: {basis: mole_fraction, values: {ETOH: 6.06267e-06, H2O: 0.0, C2H4: 0.990796, C2H6: 0.00270917, C3H6: 0.000401359, C4H8: 0.0025085, DEE: 0.000231944, ACH: 0.000526926, H2: 0.00157533, CO: 7.02377e-05, CH4B: 0.00117398, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D203 from S17', fingerprint: 24c76eff689740a1}
+  - id: S20
+    title: Water from the dryers' regeneration
+    from: D203.wat
+    to: M501.c
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the regeneration gas cooled and its water knocked out"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 44.5912, provenance: calculated, source: 'cheme process propagate: separator D203 from S17', fingerprint: 24c76eff689740a1}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0, H2O: 1.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.0, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D203 from S17', fingerprint: 24c76eff689740a1}
+  # ---------------------------------------------------------------- cold section
+  - id: S21
+    title: Chilled gas to the C2 splitter
+    from: E301.out
+    to: C301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 253.15, provenance: assumed, source: "D-007: cooled to about its dew point at 2700 kPa(a) (SRC-1 section 3.2.7: to saturation); ethylene saturates at 252.7 K at 2500 kPa(a) (thermo 0.6.1)"}
+        pressure: {value: 2700, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 25517.8, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S19', fingerprint: cd423cdab3474326}
+        composition: {basis: mole_fraction, values: {ETOH: 6.06267e-06, H2O: 0.0, C2H4: 0.990796, C2H6: 0.00270917, C3H6: 0.000401359, C4H8: 0.0025085, DEE: 0.000231944, ACH: 0.000526926, H2: 0.00157533, CO: 7.02377e-05, CH4B: 0.00117398, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S19', fingerprint: cd423cdab3474326}
+  - id: S22
+    title: Polymer-grade ethylene (stripper bottoms)
+    from: C301.top
+    to: ETHP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 251.15, provenance: assumed, source: "D-007: saturated liquid at 2400 kPa(a) (thermo 0.6.1: 251.1 K)"}
+        pressure: {value: 2400, provenance: assumed, source: "D-007: SRC-1's C2 splitter at 24.5 bar with a -25 degC condenser"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 24999.9, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: e1559b20ff59fc97}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0, H2O: 0.0, C2H4: 0.999613, C2H6: 0.000386524, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.0, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: e1559b20ff59fc97}
+  - id: S23
+    title: Stripper lights (CO, CH4, H2) to the fuel header
+    from: C301.lights
+    to: M601.lt
+    template: process
+    state:
+      design:
+        temperature: {value: 248.15, provenance: assumed, source: "D-007: the joint condenser at -25 degC (SRC-1 section 2.2.1)"}
+        pressure: {value: 2400, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 47.0171, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: e1559b20ff59fc97}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0, H2O: 0.0, C2H4: 0.260028, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.0, H2: 0.413435, CO: 0.0184334, CH4B: 0.308103, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: e1559b20ff59fc97}
+  - id: S25
+    title: C2-splitter bottoms (ethane and heavier) to the vaporiser
+    from: C301.bot
+    to: E601.in
+    template: process
+    state:
+      design:
+        temperature: {value: 267.4, provenance: assumed, source: "D-007: its bubble point at 2500 kPa(a), Raoult's law with thermo 0.6.1's vapour pressures (our estimate)"}
+        pressure: {value: 2500, provenance: assumed, source: "D-007: SRC-1's 2.5 bar over the column"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 470.901, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: e1559b20ff59fc97}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000406295, H2O: 0.0, C2H4: 0.597591, C2H6: 0.156139, C3H6: 0.0268974, C4H8: 0.168109, DEE: 0.0155439, ACH: 0.0353124, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: e1559b20ff59fc97}
+  # ---------------------------------------------------------------- process water and dilution steam
+  - id: S26
+    title: Process water
+    from: M401.out
+    to: X401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 363.07, provenance: assumed, source: "scripts/balance.py: S10 and S14 mixed adiabatically"}
+        pressure: {value: 900, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 58925.1, provenance: calculated, source: 'cheme process propagate: mixer M401 from S10 S14', fingerprint: def2dd6607f9fe4f}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00139136, H2O: 0.997083, C2H4: 0.000553455, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.86408e-05, ACH: 0.000943089, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S10 S14', fingerprint: 62e22e7999241f17}
+  - id: S27
+    title: Process water to the dilution steam generator
+    from: X401.rec
+    to: E401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 360.0, provenance: assumed, source: "as S26"}
+        pressure: {value: 1500, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 42328.7, provenance: calculated, source: 'cheme process propagate: splitter X401 from S26 S28', fingerprint: 5863788d0cdce0b1}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00139136, H2O: 0.997083, C2H4: 0.000553455, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.86408e-05, ACH: 0.000943089, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X401 from S26', fingerprint: 78a0052ee6ceb25b}
+  - id: S24
+    title: Dilution steam
+    from: E401.out
+    to: M101.b
+    template: process
+    state:
+      design:
+        temperature: {value: 470.15, provenance: assumed, source: "D-007: about 5 K above saturation at 1400 kPa(a) (468.6 K for water, thermo 0.6.1)"}
+        pressure: {value: 1400, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 42328.6, provenance: calculated, source: 'cheme process propagate: recycle E401 from S27 (tear, broyden)', fingerprint: 6ef01bf2b367f0af}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00139136, H2O: 0.997083, C2H4: 0.000553455, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.86408e-05, ACH: 0.000943088, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E401 from S27 (tear, broyden)', fingerprint: 6ef01bf2b367f0af}
+  - id: S28
+    title: Purge to the stripper
+    from: X401.purge
+    to: C401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 360.0, provenance: assumed, source: "as S26"}
+        pressure: {value: 250, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 16596.4, provenance: calculated, source: 'cheme process propagate: splitter X401 from S26', fingerprint: 43d16ace5f41a643}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00139136, H2O: 0.997083, C2H4: 0.000553455, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 2.86408e-05, ACH: 0.000943089, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X401 from S26', fingerprint: 78a0052ee6ceb25b}
+  - id: S29
+    title: Stripper overhead (organics and water vapour) to its own burner of F-101
+    from: C401.top
+    to: H101.so
+    template: process
+    state:
+      design:
+        temperature: {value: 365.15, provenance: assumed, source: "D-007: the reflux condenser's outlet, ASSUMED"}
+        pressure: {value: 160, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 277.913, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 2a138be00adad1a7}
+        composition: {basis: mole_fraction, values: {ETOH: 0.107867, H2O: 0.773773, C2H4: 0.0429502, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.00222263, ACH: 0.0731872, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 2a138be00adad1a7}
+  - id: S30
+    title: Stripped water
+    from: C401.bot
+    to: E402.in
+    template: process
+    state:
+      design:
+        temperature: {value: 387.15, provenance: assumed, source: "D-007: boiling at 170 kPa(a) (386.9 K for water, thermo 0.6.1)"}
+        pressure: {value: 170, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 16318.5, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 2a138be00adad1a7}
+        composition: {basis: mole_fraction, values: {ETOH: 1.40952e-06, H2O: 0.999999, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.0, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 2a138be00adad1a7}
+  - id: S31
+    title: Cooled stripped water
+    from: E402.out
+    to: M501.a
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 16318.5, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S30', fingerprint: 03d0d306bc2cb33d}
+        composition: {basis: mole_fraction, values: {ETOH: 1.40952e-06, H2O: 0.999999, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.0, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S30', fingerprint: 03d0d306bc2cb33d}
+  - id: S32
+    title: Effluent to biological treatment
+    from: M501.out
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: S18, S20 and S31 mixed"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 16600.7, provenance: calculated, source: 'cheme process propagate: mixer M501 from S18 S20 S31', fingerprint: c655a6adbaed971b}
+        composition: {basis: mole_fraction, values: {ETOH: 5.55083e-05, H2O: 0.998218, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.000522581, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.000109472, NA2CO3: 0.00109464}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S18 S20 S31', fingerprint: e21876acc35d9d89}
+  # ---------------------------------------------------------------- fuel and firebox
+  - id: S39
+    title: Vaporised C2-splitter bottoms to the fuel header
+    from: E601.out
+    to: M601.hv
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-010: vaporised and warmed above the dew point of its C4s at the header pressure, ASSUMED"}
+        pressure: {value: 400, provenance: assumed, source: "D-010: let down to the fuel header"}
+        phase: {value: vapor, provenance: assumed, source: "D-010"}
+        flow: {value: 470.901, provenance: calculated, source: 'cheme process propagate: pass-through E601 from S25', fingerprint: 5970856457fd3411}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000406295, H2O: 0.0, C2H4: 0.597591, C2H6: 0.156139, C3H6: 0.0268974, C4H8: 0.168109, DEE: 0.0155439, ACH: 0.0353124, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0, CH4: 0.0, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E601 from S25', fingerprint: 5970856457fd3411}
+  - id: S33
+    title: Natural gas to the fuel header
+    from: NG.out
+    to: M601.ng
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+        pressure: {value: 400, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "D-010"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-010: natural gas taken as methane, ASSUMED"}
+        flow: {value: 491.9, provenance: assumed, source: "scripts/balance.py: the firebox's energy balance (D-010)"}
+  - id: S34
+    title: Fuel gas to the burners
+    from: M601.out
+    to: H101.fuel
+    template: process
+    state:
+      design:
+        temperature: {value: 300.86, provenance: assumed, source: "scripts/balance.py: S23, S39 and S33 mixed adiabatically"}
+        pressure: {value: 150, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "D-010"}
+        flow: {value: 1009.82, provenance: calculated, source: 'cheme process propagate: mixer M601 from S23 S39 S33', fingerprint: e4c723d8397d6241}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000115492, H2O: 0.0, C2H4: 0.188743, C2H6: 0.0443834, C3H6: 0.00764574, C4H8: 0.0477859, DEE: 0.00441844, ACH: 0.0100378, H2: 0.0300095, CO: 0.001338, CH4B: 0.0223639, CO2B: 0.0, CH4: 0.643159, CO2: 0.0, O2: 0.0, N2: 0.0, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M601 from S23 S39 S33', fingerprint: 9385f179426114bb}
+  - id: S35
+    title: Combustion air
+    from: AIR.out
+    to: H101.air
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-010: ambient; the air preheater inside F-101 is not drawn (the stack temperature is after it)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "D-010"}
+        composition: {basis: mole_fraction, values: {O2: 0.2095, N2: 0.7905}, provenance: assumed, source: "dry air, argon counted with the nitrogen (as bioethanol-1)"}
+        flow: {value: 19650.9, provenance: calculated, source: 'cheme process propagate: spec air (S36 O2 mole fraction 0.025)', fingerprint: c6f301e017af7cd3}
+  - id: S36
+    title: Flue gas to the stack
+    from: H101.out
+    to: STACK.in
+    template: process
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-010: stack temperature after the convection section and air preheater, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        phase: {value: vapor, provenance: assumed, source: "D-010"}
+        flow: {value: 20938.6, provenance: calculated, source: 'cheme process propagate: reactor H101 from S29 S34 S35', fingerprint: cc1563d3bbaeb386}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0, H2O: 0.157288, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C4H8: 0.0, DEE: 0.0, ACH: 0.0, H2: 0.0, CO: 0.0, CH4B: 0.0, CO2B: 0.0546705, CH4: 0.0, CO2: 0.0411083, O2: 0.025, N2: 0.721933, NAOH: 0.0, NA2CO3: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor H101 from S29 S34 S35', fingerprint: 76d16a071417a7d1}
+  # ---------------------------------------------------------------- energy
+  - {id: P1, title: "Ethanol feed pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 25.8, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q1, title: "Ethanol vaporiser E-101", kind: energy, from: MPS.e101, to: E101.stm, state: {design: {duty: {value: 9305.3, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q2, title: "Feed-effluent exchanger E-102", kind: energy, from: E102C.heat, to: E102H.heat, state: {design: {duty: {value: 10655.1, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q3, title: "F-101 feed coil", kind: energy, from: H101.coil, to: F101.heat, state: {design: {duty: {value: 2847.1, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q4, title: "F-101 interheater coils (R-101's duty)", kind: energy, from: H101.inter, to: R101.heat, state: {design: {duty: {value: 10353.8, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: 0c454508510a4335}}}}
+  - {id: Q5, title: "Quench tower T-201 spray-water cooler", kind: energy, from: T201.cw, to: CW.t201, state: {design: {duty: {value: 36207.3, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P4, title: "Quench circulation, process water, caustic and reflux pumps", kind: energy, from: POWER.pumps, to: T201.pw, state: {design: {duty: {value: 178.6, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P2, title: "Product gas compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 1203.8, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q6, title: "K-201 intercooler", kind: energy, from: K201.cw, to: CW.k201, state: {design: {duty: {value: 571.8, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q7, title: "Aftercooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 636.1, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q8, title: "Dryer regeneration heater (MP steam)", kind: energy, from: MPS.d203, to: D203.reg, state: {design: {duty: {value: 151.3, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q9, title: "Dryer regeneration gas cooler", kind: energy, from: D203.cw, to: CW.d203, state: {design: {duty: {value: 151.3, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q10, title: "Feed chiller E-301", kind: energy, from: E301.ref, to: K501.chill, state: {design: {duty: {value: 633.5, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q11, title: "C-301 / C-302 joint condenser at 248 K", kind: energy, from: C301.cond, to: K501.cond, state: {design: {duty: {value: 9075.1, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q12, title: "C-301 / C-302 reboilers (propylene refrigerant)", kind: energy, from: K501.reb, to: C301.reb, state: {design: {duty: {value: 6934.9, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P3, title: "Refrigeration compressor K-501", kind: energy, from: POWER.k501, to: K501.pw, state: {design: {duty: {value: 4903.5, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q13, title: "K-501 refrigerant condenser", kind: energy, from: K501.cw, to: CW.k501, state: {design: {duty: {value: 7677.1, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q14, title: "Dilution steam generator E-401", kind: energy, from: MPS.e401, to: E401.stm, state: {design: {duty: {value: 29211.6, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q15, title: "Stripper C-401 reboiler E-104, heated by the reactor effluent", kind: energy, from: E104.heat, to: C401.reb, state: {design: {duty: {value: 3062.4, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q16, title: "Stripper C-401 reflux condenser", kind: energy, from: C401.cw, to: CW.c401, state: {design: {duty: {value: 2479.7, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q17, title: "Effluent cooler E-402", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 1407.7, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q18, title: "Ethanol preheater E-103", kind: energy, from: E103C.heat, to: E103H.heat, state: {design: {duty: {value: 4427.5, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: Q19, title: "C2-splitter bottoms vaporiser E-601", kind: energy, from: LPS.e601, to: E601.stm, state: {design: {duty: {value: 49.9, provenance: assumed, source: "scripts/balance.py"}}}}

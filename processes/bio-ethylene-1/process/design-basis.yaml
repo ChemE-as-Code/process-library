@@ -1,0 +1,65 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Polymer-grade bio-ethylene by dehydration of bio-ethanol, issue
+# ChemE-as-Code/process-library#635. The reactor section follows the open process model of
+# Arvidsson and Lundin (2011) of the Chematur / Halcon SD design (DESIGN.md SRC-1); values marked
+# ASSUMED are engineering choices of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: polymer-grade ethylene from the bottoms of the stripper C-302 (lumped with C-301), liquid to storage
+  product_t_per_d: 600                  # 25 t/h
+  product_kg_per_h: 25000               # 200 kt/a, ASSUMED (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Anhydrous bio-ethanol
+    terminal: ETF
+    source_of_values: "bioethanol-1's product S22, 99.55 wt% ethanol, undenatured (D-003); flow solved for 200 kt/a of ethylene"
+    composition_wt_percent: {ethanol: 99.55, water: 0.45}
+    conditions: {pressure_kPa_a: 300, temperature_K: 298.15}   # ASSUMED, from storage
+  - name: Caustic soda 50 wt%
+    terminal: NAF
+    source_of_values: "chlor-alkali-1's 50 wt% caustic soda (SRC-1: 50 wt% NaOH); flow solved for 2.1 mol NaOH per mol CO2 (D-006)"
+    composition_wt_percent: {sodium hydroxide: 50, water: 50}
+  - name: Natural gas
+    terminal: NG
+    source_of_values: "taken as methane, ASSUMED; flow from the fired heater's energy balance (D-010)"
+    composition_mol_percent: {methane: 100}
+  - name: Combustion air
+    terminal: AIR
+    source_of_values: "dry air, argon with the nitrogen; flow solved for 2.5 mol% O2 in the flue gas, ASSUMED (D-010)"
+    composition_mol_percent: {oxygen: 20.95, nitrogen: 79.05}
+products:
+  - name: Polymer-grade ethylene
+    terminal: ETHP
+    purity: "99.96 mol% ethylene, 0.04 mol% ethane, no CO or CO2 (SRC-1 Table 2.3, after Kochar et al. 1981: 99.95 vol% ethylene, at most 5 vol-ppm CO, 10 vol-ppm CO2 and 0.05 vol% ethane); liquid at 2400 kPa(a) and 251 K, ASSUMED (D-007)"
+  - name: Effluent
+    terminal: WW
+    use: "0.66 kg/kg to the site's biological treatment: the stripped reaction water, the spent caustic and the dryers' water (D-007)"
+  - name: Flue gas
+    terminal: STACK
+    use: "the fired heater's flue gas at 433 K to atmosphere (D-010)"
+utilities:
+  - name: MP steam
+    terminal: MPS
+    conditions: {pressure_kPa_a: 1800, temperature_K: 480.26}   # ASSUMED, saturated
+    use: "ethanol vaporiser, dilution steam generator, dryers' regeneration"
+  - name: LP steam
+    terminal: LPS
+    conditions: {pressure_kPa_a: 450, temperature_K: 421.05}    # ASSUMED, saturated
+    use: "C2-splitter bottoms vaporiser"
+  - name: Cooling water
+    terminal: CW
+    conditions: {supply_K: 298.15, return_K: 308.15}           # ASSUMED
+  - name: Electric power
+    terminal: POWER
+    use: "compressor K-201, refrigeration compressor K-501, pumps"
+site:
+  location: generic site with a bio-ethanol supply, not chosen (GLO)
+  ambient_K: 298.15                     # ASSUMED
+assumptions:
+  - "ASSUMED: 200 kt/a in 8000 h (D-002)."
+  - "ASSUMED: the conversions per reaction of SRC-1's Table D1, read as fractions of the converted ethanol, with four of its stoichiometries balanced (D-004)."
+  - "ASSUMED: dilution steam 1 kg per kg of ethanol of the anhydrous feed (SRC-1: 1:1 by weight with its 93 wt% feed), raised from the recycled process water (D-005, D-007)."
+  - "ASSUMED: quench at the reactor's pressure, compression to 2800 kPa(a) in two stages (SRC-1 quenches at atmospheric pressure and compresses in three, D-006)."
+  - "ASSUMED: the separators' splits, the C2 splitter's reflux from SRC-1's condenser duty, a refrigeration COP at 60 % of Carnot's (D-006, D-007, D-008)."
+  - "ASSUMED: every by-product, the stripper's lights and the stripped organics fired in F-101 (SRC-1 vents the lights), complete combustion, flue gas at 433 K, 2 % casing loss (D-010)."
