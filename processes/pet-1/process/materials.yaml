@@ -1,0 +1,154 @@
+# Components and templates of pet-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic weights applied to the
+# formula (C 12.011, H 1.008, N 14.007, O 15.999); normal boiling and melting points in K at
+# 101.325 kPa; heat capacities in kJ/(kmol K), one constant value per component (core's model).
+#
+# The polymer (DESIGN.md D-005). PET is carried per kmol of its structural units, as the library
+# carries polyamide 66 and polystyrene (docs/registry.md, the polymer rule): a chain
+# HO-CH2CH2-O-[CO-C6H4-CO-O-CH2CH2-O]n-H is n ethylene terephthalate units C10H8O4 (PETU) plus one
+# glycol at its hydroxyl ends, written as the pseudo-component EGE (formula C2H6O2, the glycol
+# bound as hydroxyethyl ester end groups, half a glycol at each end). The comonomer isophthalic
+# acid makes ethylene isophthalate units (PEIU, the same formula as PETU); diethylene glycol formed
+# in the melt is built into the chain as a terephthalate unit with a diethylene glycol in place of
+# the glycol (DEGU, C12H12O5). Acid end groups left unesterified are counted as free terephthalic
+# or isophthalic acid in the melt (each molecule two carboxyl ends), as polyamide-66-1 counts its
+# unlinked chain ends as salt. Every chain end counts: the chains are EGE + PTA + IPA, and the
+# number-average degree of polymerisation is (PETU + PEIU + DEGU + PTA + IPA) / (EGE + PTA + IPA),
+# i.e. Mn = 2 / ([OH] + [COOH]), which the conversion steps set stage by stage (D-005, L-1).
+#
+# Property sources (DESIGN.md source register; package values are single facts with the package
+# and its method named, library ADR 0037):
+# - ethylene glycol (EG), water and acetaldehyde (AA): normal boiling points from chemicals 1.5.2
+#   (EG and water method HEOS, AA CRC_ORG), melting points chemicals 1.5.2; liquid heat
+#   capacities from thermo 0.6.1 at 440 K, the middle of the esterification and the vacuum
+#   stages (EG 189.1 and water 78.5, method HEOS_FIT; AA 98.2, method DADGOSTAR_SHAW, an
+#   estimation); heats of vaporization at the normal boiling point from thermo 0.6.1 (EG 54 563
+#   and water 40 651, HEOS_FIT; AA 25 734, DIPPR_PERRY_8E as packaged); liquid molar volumes from
+#   thermo 0.6.1's densities at 298.15 K (EG 1109.9, AA 774.4 kg/m3).
+# - terephthalic acid (PTA) and isophthalic acid (IPA): solids; heat capacity 237 kJ/(kmol K),
+#   thermo 0.6.1 method LASTOVKA_S (Lastovka's solid estimation from the formula) at about 420 K,
+#   the middle of the paste's heating from 343 to 538 K, ASSUMED representative; melting points
+#   chemicals 1.5.2 (OPEN_NTBKM); PTA crystal density 1522 kg/m3 (Wikipedia, Terephthalic acid),
+#   IPA taken alike (ASSUMED). In the melt they stand for the unesterified carboxyl ends.
+# - the structural units: melt heat capacity 2.0 kJ/(kg K) ASSUMED (no open measured value was
+#   read; Wikipedia gives 1.0 kJ/(kg K) for the solid at room temperature, D-005, L-3), i.e. 384.3
+#   per kmol of PETU or PEIU and 472.4 per kmol of DEGU; the chips' lower solid heat capacity is
+#   used in scripts/balance.py only. Molar volume from the amorphous density 1370 kg/m3
+#   (Wikipedia, Polyethylene terephthalate). EGE takes ethylene glycol's liquid values.
+# - N2, O2, CO2, water, EG and AA as ideal gases for the SSP gas oxidiser R202: formation
+#   enthalpies and entropies chemicals 1.5.2 (ATCT_G and CRC), cp/R polynomials fitted to thermo
+#   0.6.1's ideal-gas heat capacities over 298.15 to 700 K (largest deviation 0.2 %, EG).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: PTA
+    name: Terephthalic acid (in the melt, the unesterified acid ends)
+    formula: C8H6O4
+    cas: 100-21-0
+    molar_mass: 166.132
+    melting_point: 573.15
+    liquid_molar_volume: 0.10915
+    liquid_heat_capacity: 237.0
+  - id: IPA
+    name: Isophthalic acid (comonomer; in the melt, the unesterified acid ends)
+    formula: C8H6O4
+    cas: 121-91-5
+    molar_mass: 166.132
+    melting_point: 617.65
+    liquid_molar_volume: 0.10915
+    liquid_heat_capacity: 237.0
+  - id: EG
+    name: Ethylene glycol (monoethylene glycol, MEG)
+    formula: C2H6O2
+    cas: 107-21-1
+    molar_mass: 62.068
+    normal_boiling_point: 470.31
+    melting_point: 260.15
+    liquid_molar_volume: 0.05592
+    liquid_heat_capacity: 189.1
+    heat_of_vaporization: 54563
+    ideal_gas: {dHf_298: -389420.0, S_298: 303.8, cp_R: [-8.58475, 0.0726962, -2.36059e-05, -6.92246e-08, 5.43687e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC; cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-700 K (max deviation 0.2 %)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    liquid_molar_volume: 0.018015
+    liquid_heat_capacity: 78.5
+    heat_of_vaporization: 40651
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38476, -0.00364043, 1.14801e-05, -1.20249e-08, 4.88394e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC; cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-700 K (max deviation 0.003 %)"}
+  - id: AA
+    name: Acetaldehyde
+    formula: C2H4O
+    cas: 75-07-0
+    molar_mass: 44.053
+    normal_boiling_point: 293.95
+    melting_point: 148.65
+    liquid_molar_volume: 0.05689
+    liquid_heat_capacity: 98.2
+    heat_of_vaporization: 25734
+    ideal_gas: {dHf_298: -165370.0, S_298: 263.8, cp_R: [4.56417, -0.00279548, 4.99793e-05, -6.56701e-08, 2.81331e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC; cp_R fitted to thermo 0.6.1 TRCIG 298.15-700 K (max deviation 0.02 %)"}
+  - id: PETU
+    name: Polyethylene terephthalate, per ethylene terephthalate unit C10H8O4
+    formula: C10H8O4
+    cas: 25038-59-9
+    molar_mass: 192.17
+    liquid_molar_volume: 0.14027
+    liquid_heat_capacity: 384.3
+  - id: PEIU
+    name: Ethylene isophthalate unit of the copolymer (C10H8O4)
+    formula: C10H8O4
+    molar_mass: 192.17
+    liquid_molar_volume: 0.14027
+    liquid_heat_capacity: 384.3
+  - id: DEGU
+    name: Diethylene glycol terephthalate unit of the copolymer (C12H12O5)
+    formula: C12H12O5
+    molar_mass: 236.223
+    liquid_molar_volume: 0.17243
+    liquid_heat_capacity: 472.4
+  - id: EGE
+    name: Chain-end glycol (one glycol per chain as hydroxyethyl ester end groups)
+    formula: C2H6O2
+    molar_mass: 62.068
+    liquid_molar_volume: 0.05592
+    liquid_heat_capacity: 189.1
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.014
+    normal_boiling_point: 77.35
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.49018, 0.000427163, -2.86928e-06, 6.40783e-09, -3.67563e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC; cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-700 K (max deviation 0.01 %)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.98876, -0.0047192, 1.49755e-05, -1.61739e-08, 6.2123e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC; cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-700 K (max deviation 0.01 %)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.009
+    normal_boiling_point: 194.67
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.04089, 0.0114313, -1.37471e-05, 9.9994e-09, -3.22566e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC; cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-700 K (max deviation 0.01 %)"}
+templates:
+  - {id: pta, title: Purified terephthalic acid (powder), components: [PTA]}
+  - {id: ipa, title: Purified isophthalic acid (powder), components: [IPA]}
+  - {id: glycol, title: "Ethylene glycol (fresh, recovered and recycled, with water and acetaldehyde)", components: [EG, H2O, AA]}
+  - {id: water, title: Demineralised water, components: [H2O]}
+  - {id: melt, title: "Paste, oligomer, prepolymer, melt and chips (structural units, chain ends, unesterified acid, dissolved glycol, water and acetaldehyde)", components: [PTA, IPA, EG, H2O, AA, PETU, PEIU, DEGU, EGE]}
+  - {id: vapour, title: "Reaction vapours, recovered glycol, condensates and the cutter water (water, glycol, acetaldehyde; the melt's components listed at zero)", components: [H2O, EG, AA, PTA, IPA, PETU, PEIU, DEGU, EGE]}
+  - {id: air, title: Air (dry), components: [N2, O2]}
+  - {id: nitrogen, title: Nitrogen, components: [N2]}
+  - {id: gas, title: "SSP nitrogen loop gas and its purge (nitrogen, oxygen, CO2, water, glycol, acetaldehyde; the melt's components listed at zero)", components: [N2, O2, CO2, H2O, EG, AA, PTA, IPA, PETU, PEIU, DEGU, EGE]}
+# property_method is a placeholder: no benchmarked package of core covers the melt, the oligomer
+# or glycol/water vapour (`cheme process props --coverage`), so no stream property is calculated
+# (L-2).
+property_method:
+  adapter: thermo
+  status: placeholder
