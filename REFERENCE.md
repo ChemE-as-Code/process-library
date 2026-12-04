@@ -278,8 +278,12 @@ while the baseline factor is at the consumer with T&D and well-to-tank, a differ
 that a declared proxy discloses but does not bridge. A scenario missing data the baseline has
 is not comparable as well.
 
-CI (`.github/workflows/validate.yml`): every `processes/*/plant.yaml` is validated with `cheme`
-in its folder; the library job runs the tests (including the Brightway round trip) and builds
+CI (`.github/workflows/validate.yml`, on pull requests, pushes to main, weekly and by hand):
+each `processes/*/plant.yaml` is validated with `cheme` in its folder, one job per plant. A
+change checks only the plant folders it touches (and their balance scripts; the engineering
+tests when a process they name changed); a change outside `processes/` and the documentation,
+the weekly and the manual run check every plant (`scripts/ci_scope.py`). A new push to a pull
+request cancels its older run. The library job runs the tests (including the Brightway round trip) and builds
 the catalog and the LCI database, and the public catalog (`--public`: only processes with
 `publication.status: public` and a licence, placeholder footprints withheld; see CONTRIBUTING.md). Nothing is
 published. `.github/workflows/release.yml` (started by hand) drafts an LCI release with its
@@ -291,7 +295,7 @@ decision is the owner's (docs/governance.md).
 A DEXPI P&ID is 1 to 3 MB of XML (ASU-1's folder is about 14 MB), and every revision stays in
 the history, so the clone grows with each process and each P&ID change. To keep that cheap:
 
-- **Shallow clones where no history is needed.** CI checks out with `fetch-depth: 1`, except
+- **Shallow clones where no history is needed.** CI checks out with `fetch-depth: 1` (2 for the job that lists a pull request's changes), except
   the library job, which builds the catalog: its git facts (each folder's last commit, whether
   previews and snapshots are behind it) need the history, so it uses `fetch-depth: 0`. A
   catalog built from a shallow clone gives every folder the head commit. For work on one
