@@ -69,7 +69,9 @@ jobs:
     needs: discover
     if: needs.discover.outputs.plants != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # tert-butyldimethylsilyl-chloride-1 takes ~11 min for cheme validate and as long again for the
+    # LCA check on the runner (its flowsheet solve, the same with core b97a833 and cc94ad8)
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:

@@ -32,7 +32,7 @@ ISO 14067 and the TfS PCF Guideline v3: emissions, removals and the product's ca
 | PCF including biogenic CO2 emissions and removals | -4.78687 | kg CO2-eq |
 | carbon content of the product | 0.723453 | kg C |
 | biogenic carbon content of the product | 0.723453 | kg C |
-| fossil carbon content of the product | 1.11022e-16 | kg C |
+| fossil carbon content of the product | 0 | kg C |
 | carbon content of the product from captured CO2 (CCU) | 0 | kg C |
 | of which from a biogenic point source or the air (DAC) | 0 | kg C |
 | biogenic CO2 emitted in the foreground | 2.17669 | kg CO2 |
