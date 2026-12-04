@@ -56,25 +56,29 @@ def verified_data():
 
 def simulate(case, data):
     """Run native coupling, holding each inlet sample for one 15-minute interval."""
+    initial, feed = CASES[case]
+    rows = data[f"was_{feed}"]
+    blocks = (rows[a:a + WEEK + 1] for a in range(0, len(rows) - 1, WEEK))
+    return simulate_blocks(blocks, data[f"initial_{initial}"], data)
+
+
+def simulate_blocks(blocks, state, data):
+    """Carry the full native ADM1 state between seven-day inlet blocks."""
     sys.path.insert(0, str(HERE.parent))
     from model import Coupling, fixture
 
-    initial, feed = CASES[case]
     fixture_digests = json.loads((HERE.parent / "fixture-digests.json").read_bytes())
     bases = fixture("a2o", fixture_digests)
     np.testing.assert_array_equal(bases["components"], data["asm_components"])
     bases = {k: bases[k] for k in ("components", "i_N", "i_P", "i_COD", "i_C")}
-    rows = data[f"was_{feed}"]
-    state = data[f"initial_{initial}"]
     clips = []
-    for a in range(0, len(rows) - 1, WEEK):
-        inlet = rows[a:a + WEEK + 1]
+    for inlet in blocks:
         coupling = Coupling("a2o", bases | {"dry": inlet, "initial_25": state}, 25)
         np.testing.assert_array_equal(coupling.adm.IDs, data["adm_components"])
         states, mapped = coupling.replay(inlet, state)
         np.testing.assert_array_equal(states[0], state)
         result = coupling.diagnostics(inlet, states, mapped)
-        clips.append(result["dissolved_P_mgP_L"] if a == 0 else result["dissolved_P_mgP_L"][1:])
+        clips.append(result["dissolved_P_mgP_L"][1:] if clips else result["dissolved_P_mgP_L"])
         state = states[-1].copy()
     return np.concatenate(clips)
 

@@ -51,3 +51,25 @@ The peak and recovery statistics describe the gap above dry/dry, including the d
 ## Rebuild the fixture from the audited archives
 
 The normal replay uses `recovery.npz` directly. `prepare_fixture.py` verifies the frozen checksums of the non-public research archives and packs their selected arrays. With access to those archives, run `python prepare_fixture.py ARCHIVE_ROOT NEW_FIXTURE.npz` from an environment with NumPy, using the common archive parent as `ARCHIVE_ROOT`. The fixture contains locally generated numerical data and native component IDs. The replay loads it with pickle disabled. Public forcing files and third-party source code are sourced separately.
+
+## Compare rain and storm
+
+The rain extension reuses the unchanged dry control and storm cases above. It adds three cases from the public ASM2d RainInfluent scenario: rain day-14 digester state with dry WAS, dry state with rain WAS, and rain state with rain WAS. From day 14 all waterlines receive the same repeated seven-day dry influent. The [rain source record](rain-source.json) gives the rain archive origins and data hashes. The named research drivers and their full archives are non-public.
+
+Use the same `$recovery` path as above and a fresh output directory for each command. The first command builds the table and graph from archived traces. The second runs the joint rain case from its bundled day-14 liquid and gas state and the 13 weekly WAS blocks through day 105. It checks all 8,737 dissolved-P samples against the archived rain trace before writing the comparison. The other cases retain their archived trajectories. `--replay` also accepts `initial_rain_only` and `rain_sludge_only`.
+
+~~~powershell
+uv run --no-project --python 3.12 --with numpy==2.5.3 --with matplotlib==3.11.2 python "$recovery/run_rain_storm.py" --output ../a2o-adm1-rain-storm-report
+uv run --no-project --python 3.12 --with-requirements "$recovery/requirements.txt" python "$recovery/run_rain_storm.py" --replay rain --output ../a2o-adm1-rain-replay
+~~~
+
+The CSV and Markdown table include the crossed cases. The PNG overlays the joint rain and storm cases on a common time axis. The JSON records fixture hashes, package versions, metric values and which trajectory was replayed. A sustained recovery day requires no later exceedance through day 105, with at least seven days of follow-up. Outflow integrates the signed excess of dissolved inorganic phosphorus at the digester outlet relative to the dry control.
+
+| Joint case | Peak recovery excess (mg P/L) | Peak day | Half-peak day | Sustained ≤1.0 mg P/L day | Additional outflow (kg P) | Sludge-only share of extra outflow |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rain | 2.82 | 14.00 | 70.16 | 81.05 | 61.10 | 63.9% |
+| Storm | 5.02 | 33.06 | 66.28 | 91.98 | 101.74 | 80.2% |
+
+The rain case reaches its recovery-window maximum at the first sample, on day 14. The storm case reaches a later peak, when the sludge-only contrast accounts for 79.5% of the joint concentration gap. The common concentration threshold is reached earlier for rain even though rain reaches its own half-peak later. The crossed cases replace the full WAS composition. The two public forcing sequences differ in both peak flow and added volume, and the estimates apply to the modeled digester and the assumptions above.
+
+With access to the non-public archives, run `python prepare_rain_fixture.py ARCHIVE_ROOT NEW_FIXTURE.npz` to package the rain checkpoints, preserved inlet blocks and archived traces. The script checks the research protocol and archived state and inlet hashes. The public comparison and downstream replay use the bundled files directly.

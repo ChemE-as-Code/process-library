@@ -1,0 +1,40 @@
+{
+  "scope": "The default comparison reads the public, author-generated rain fixture and the unchanged #693 dry and storm fixture. --replay reruns the downstream ASM2d–ADM1 junction and digester from the bundled weekly WAS blocks and day-14 states. The upstream WAS histories require the non-public research scripts and archives.",
+  "fixture_sha256": "5ddc6e26d65777c04031a69f11bc0f5e156109e4cc7e9540545ff4b6337dd1d5",
+  "fixture_license": "CC BY 4.0, generated process data. See the repository LICENSE-DATA.",
+  "upstream_commit": "e0afa3268797a86f21f0b6e342678316e7e71934",
+  "upstream_commit_scope": "Revision of the public process-library A2/O model and parent ADM1 coupling code only. The research drivers were kept outside that repository.",
+  "public_forcing": {
+    "release": "https://github.com/wwtmodels/Activated-Sludge-Models/releases/tag/v1",
+    "rain": {
+      "locator": "ASM2d/raininfluent.mat",
+      "sha256": "47ad366be01e9c153e25dc253f72c7653753e85b84d52482cfd6b92e19cae14c"
+    },
+    "dry_sha256": "cdafafce4741809668415f69307ea44e2bfb7ce4995cc7e4a0f09e045d86de11",
+    "storm_sha256": "b6d2dc2a049a7db2053b5ff88c69244a2ab9195a445033217c5a87563cd45fd1"
+  },
+  "research_archives": {
+    "cross_folder": "a2o-adm1-post-rain-cross-20261203",
+    "protocol_sha256": "1c5fd6d911d845cd978fd28f974a6eb112bad69f0e670857d1275d5f14994cb4",
+    "rain_day14_adm1_sha256": "ee6e2ffeb84e0f170fb9d7bd6d7feb99a80c5ac6fbe821de060b0cc202e6a647",
+    "day_14_state": "run_a2o_rain_chain.py generated the checkpoint in a2o-adm1-influent-to-digester-rain-20261203/evaluation/adm1.npz. It used the #575 warm-up checkpoint and the linearly interpolated public RainInfluent, with off-event export roundoff aligned to DryInfluent.",
+    "was_blocks": "rain_waterline.py continued the saved A2/O waterline state from day 14 in seven-day blocks using the same DryInfluent sequence as the dry and storm runs. It stored the raw WAS in waterline/day-NNN/waterline.npz.",
+    "s_ip_traces": "rain_adm1.py produced the native ADM1 trajectories in {initial-only,sludge-only,rain}/day-NNN/adm1.npz. prepare_rain_fixture.py checks the recorded source hashes and joins the S_IP samples.",
+    "availability": "The named generation drivers and research archives are non-public. The bundled WAS, initial state and trajectories are author-generated model data."
+  },
+  "assumptions": "ASSUMED recovery forcing and digester settings are those in source.json, with the same dry forcing for all waterlines from day 14 through day 105. The 15-minute raw WAS values are held between samples. The phosphorus-enabled ADM1 uses zero mapped dissolved K and Mg and omits mineral precipitation. All reported quantities are conditional model results for the digester outlet.",
+  "checks": {
+    "basis": "Retrospective software regression against audited modeled trajectories. Native series and existing recovery metric tolerances come from source.json.",
+    "absolute_recovery_threshold_mgP_L": 1.0
+  },
+  "expected": {
+    "cases": {
+      "initial_rain_only": {"peak_day": 14.0, "peak_gap_mgP_L": 2.820479848621204, "half_peak_day": 28.40625, "tenth_peak_day": 60.8125, "extra_out_kgP": 22.029454256104987, "day105_gap_mgP_L": 0.031376291771181286},
+      "rain_sludge_only": {"peak_day": 45.15625, "peak_gap_mgP_L": 1.8474133325416915, "half_peak_day": 80.10416666666667, "tenth_peak_day": null, "extra_out_kgP": 39.06819458461475, "day105_gap_mgP_L": 0.3864423558742942},
+      "rain": {"peak_day": 14.0, "peak_gap_mgP_L": 2.820479848621204, "half_peak_day": 70.15625, "tenth_peak_day": null, "extra_out_kgP": 61.09753012699837, "day105_gap_mgP_L": 0.4178276113640038}
+    },
+    "common_threshold_days": {"rain": 81.05208333333333, "storm": 91.97916666666667},
+    "rain_sludge_share_at_peak_percent": 0.0,
+    "rain_sludge_share_of_extra_out_percent": 63.94398350212638
+  }
+}
