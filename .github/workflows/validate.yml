@@ -1,5 +1,20 @@
 name: validate
-on: [pull_request, push]
+# Pull requests, and pushes to main only: a push to a pull request's branch is already checked by
+# its pull_request run. A weekly and a manual run check everything (scripts/ci_scope.py).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+# A new push to a pull request cancels its superseded run (the next run checks the whole pull
+# request again). A push to main gets a group of its own commit and is never cancelled: each push
+# checks only the folders it changed.
+concurrency:
+  group: validate-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -14,20 +29,45 @@ permissions:
 # that core regenerates (cheme assess lca --write, cheme assess lca-scenarios --write); tests/test_workflows.py checks that
 # every core install carries the same commit.
 jobs:
-  # Every process folder with a plant.yaml is a plantcode project, validated on its own.
+  # Every process folder with a plant.yaml is a plantcode project, validated on its own. A change
+  # checks the folders it touches; a change outside processes/ and the docs checks every folder
+  # (scripts/ci_scope.py).
   discover:
     runs-on: ubuntu-latest
     outputs:
       plants: ${{ steps.find.outputs.plants }}
+      processes: ${{ steps.find.outputs.processes }}
+      full: ${{ steps.find.outputs.full }}
+      engineering: ${{ steps.find.outputs.engineering }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
+          # a pull request is checked out as its merge commit: parent 1 is the base it merges into
+          fetch-depth: 2
       - id: find
-        run: echo "plants=$(ls processes/*/plant.yaml | xargs -n1 dirname | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed=""
+          if [ "$EVENT" = pull_request ]; then
+            changed=$(git diff --name-only HEAD^1 HEAD) || changed="(unknown)"
+          elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+            { git fetch -q --depth=1 origin "$BEFORE" && changed=$(git diff --name-only "$BEFORE" HEAD); } || changed="(unknown)"
+          else
+            changed="(unknown)"
+          fi
+          if [ "$changed" = "(unknown)" ]; then
+            python3 scripts/ci_scope.py --library . >> "$GITHUB_OUTPUT"
+          else
+            printf '%s\n' "$changed" | python3 scripts/ci_scope.py --library . --changed - >> "$GITHUB_OUTPUT"
+          fi
+          grep -E '^(full|processes|engineering)=' "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
   validate:
     needs: discover
+    if: needs.discover.outputs.plants != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -148,8 +188,11 @@ jobs:
   # Tests that regenerate a whole process design (pytest marker engineering, ADR 0033): the #330
   # pilot skids regenerated at 1000 h and 10000 h and asserted against their frozen hand
   # expectations. They need core's props (datasheet fill) and png (rendered views) extras and take
-  # minutes, so they run here and not in the library job.
+  # minutes, so they run here and not in the library job; only on a full check or when a process
+  # they name changed (scripts/ci_scope.py).
   engineering:
+    needs: discover
+    if: needs.discover.outputs.engineering == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -169,7 +212,10 @@ jobs:
   # Balance scripts reproduce the flowsheet values that cite them (ADR 0027): every process
   # script that follows the balance-output contract is re-run with the pinned cheme and its
   # output compared with process/flowsheet.yaml; --strict: every cited script follows the contract.
+  # A change checks the processes it touches, a full check every process (scripts/ci_scope.py).
   balance-scripts:
+    needs: discover
+    if: needs.discover.outputs.processes != ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -181,9 +227,14 @@ jobs:
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
       - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@cc94ad8d5f4218596d6a57d409e76cbc33f998ef"
       - name: balance scripts reproduce the flowsheet
+        env:
+          FULL: ${{ needs.discover.outputs.full }}
+          PROCESSES: ${{ needs.discover.outputs.processes }}
         run: |
+          only=()
+          if [ "$FULL" != true ]; then for id in $PROCESSES; do only+=(--process "$id"); done; fi
           uv run --python 3.12 scripts/check_balance_scripts.py --library . --strict --jobs 4 \
-            --markdown balance-check.md --json balance-check.json
+            "${only[@]}" --markdown balance-check.md --json balance-check.json
       - name: summary
         if: always()
         run: if [ -f balance-check.md ]; then cat balance-check.md >> "$GITHUB_STEP_SUMMARY"; fi
