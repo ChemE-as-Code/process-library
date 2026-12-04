@@ -1,0 +1,111 @@
+{
+  "scope": "The default command regenerates the comparison from bundled S_IP traces. The --replay option reruns the downstream ASM2d–ADM1 junction and digester from bundled WAS and day-14 digester states. Regenerating the upstream WAS histories requires the non-public research scripts and archives.",
+  "upstream_commit": "e0afa3268797a86f21f0b6e342678316e7e71934",
+  "upstream_commit_scope": "Process-library revision of the A2/O model and the parent ADM1 coupling code used by the local research drivers. The storm and recovery drivers are non-public author scripts maintained outside the repository.",
+  "fixture_sha256": "7366424fa289ae9c3c0aad6daf4fe93ba7ea70ad08d7a1cc7ccf437b97bb8129",
+  "fixture_license": "CC BY 4.0, generated process data. See the repository LICENSE-DATA.",
+  "public_forcing": {
+    "release": "https://github.com/wwtmodels/Activated-Sludge-Models/releases/tag/v1",
+    "dry": {
+      "locator": "ASM2d/dryinfluent.mat",
+      "sha256": "cdafafce4741809668415f69307ea44e2bfb7ce4995cc7e4a0f09e045d86de11"
+    },
+    "storm": {
+      "locator": "ASM2d/storminfluent.mat",
+      "sha256": "b6d2dc2a049a7db2053b5ff88c69244a2ab9195a445033217c5a87563cd45fd1"
+    },
+    "representation": "Nominal 15-minute grid; native concentrations and flows linearly interpolated in the waterline."
+  },
+  "upstream_protocol": {
+    "warmup": "200 days of constant inputs, then 14 days of dry warm-up, followed by separate 14-day dry and storm trajectories from the shared waterline state.",
+    "waterline": "A2/O with the library ten-layer soluble and component-resolved solids transport clarifier. BDF rtol 1e-6, atol 1e-8, max_step 1/192 day.",
+    "recovery": "ASSUMED follow-on forcing. Both waterlines repeat the first seven days of the public dry influent from day 14 through day 105."
+  },
+  "fixture_provenance": {
+    "availability": "The named generation drivers and research archives are non-public. The packaged WAS histories are author-generated model inputs.",
+    "day_14_digester_states": "run_a2o_dry_chain.py and run_a2o_storm_chain.py produced the day-14 ADM1 states in the corresponding dry and storm evaluation archives.",
+    "was_and_matched_s_ip_traces": "run_recovery.py generated the dry and storm WAS histories and paired ADM1 traces for days 14–21. run_series.py invoked run_cycle.py to continue those cases through day 105. was_dry and was_storm are extracted from the archived waterline.npz files. dip_dry and dip_storm are extracted from the corresponding adm1.npz files.",
+    "crossed_s_ip_traces": "cross_recovery.py replays storm-state/dry-WAS (dip_initial_only) and dry-state/storm-WAS (dip_sludge_only) using the saved day-14 states and WAS histories.",
+    "packaging": "prepare_fixture.py verifies the local research archive checksums recorded in input-manifest.json and extracts the packaged data into recovery.npz. Rebuilding the fixture requires the non-public archives named by that script."
+  },
+  "digester": {
+    "scenario_status": "ASSUMED",
+    "temperature_C": 35,
+    "liquid_volume_m3": 7700,
+    "was_flow_m3_d": 385,
+    "HRT_d": 20,
+    "bicarbonate_mmol_L": 25,
+    "interval_min": 15,
+    "interval_rule": "Each raw WAS input sample is held until the next sample.",
+    "solver": "LSODA",
+    "rtol": 0.000001,
+    "atol": 1e-9,
+    "mineral_precipitation": "ASSUMED omission of mineral precipitation reactions, including struvite and calcium phosphate, in this phosphorus-enabled ADM1 configuration. The ASM2d WAS input has no dissolved potassium or magnesium states, and their mapped inlet concentrations are zero. The absolute digestate S_IP of about 200 mg P/L and the excess phosphorus metrics are model results conditional on these assumptions.",
+    "archive_versions": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "qsdsan": "1.5.3",
+      "exposan": "1.5.3",
+      "biosteam": "2.54.0",
+      "thermosteam": "0.54.2"
+    }
+  },
+  "checks": {
+    "basis": "Regression against the archived modeled trajectories. These software limits are retrospective. The fixed report path recalculates metrics with near-roundoff tolerance.",
+    "native_max_series_error_mgP_L": 0.005,
+    "archive": {
+      "peak_day": 1e-10,
+      "peak_gap_mgP_L": 1e-9,
+      "half_peak_day": 1e-10,
+      "tenth_peak_day": 1e-10,
+      "extra_out_kgP": 1e-8,
+      "day105_gap_mgP_L": 1e-9,
+      "sludge_share_at_storm_peak_percent": 1e-8,
+      "sludge_share_of_extra_out_percent": 1e-8
+    },
+    "native": {
+      "peak_day": 0.5,
+      "peak_gap_mgP_L": 0.005,
+      "half_peak_day": 0.2,
+      "tenth_peak_day": 0.2,
+      "extra_out_kgP": 0.05,
+      "day105_gap_mgP_L": 0.005,
+      "sludge_share_at_storm_peak_percent": 0.2,
+      "sludge_share_of_extra_out_percent": 0.2
+    }
+  },
+  "expected": {
+    "cases": {
+      "dry": {
+        "extra_out_kgP": 0,
+        "day105_gap_mgP_L": 0
+      },
+      "initial_only": {
+        "peak_day": 14.010416666666666,
+        "peak_gap_mgP_L": 2.571617702250534,
+        "half_peak_day": 28.510416666666668,
+        "tenth_peak_day": 60.90625,
+        "extra_out_kgP": 20.172606352355185,
+        "day105_gap_mgP_L": 0.02869706558686347
+      },
+      "sludge_only": {
+        "peak_day": 37.09375,
+        "peak_gap_mgP_L": 4.059997659056874,
+        "half_peak_day": 70.4375,
+        "tenth_peak_day": null,
+        "extra_out_kgP": 81.56661107576186,
+        "day105_gap_mgP_L": 0.5663971714973404
+      },
+      "storm": {
+        "peak_day": 33.0625,
+        "peak_gap_mgP_L": 5.01871197896267,
+        "half_peak_day": 66.28125,
+        "tenth_peak_day": null,
+        "extra_out_kgP": 101.73914070268458,
+        "day105_gap_mgP_L": 0.5951097032076136
+      }
+    },
+    "sludge_share_at_storm_peak_percent": 79.5475457357617,
+    "sludge_share_of_extra_out_percent": 80.17230194043654
+  }
+}

@@ -4,6 +4,8 @@ This offline benchmark replays the anaerobic digestion of sludge produced by two
 
 The bundled fixtures contain locally generated model outputs and matching initial digester states. This package reproduces the downstream coupling, including the junction and the digester integration. It starts at the simulated WAS boundary. [Source provenance](source.yaml) records the upstream waterline conditions and public forcing used to generate the fixtures. [Comparison](comparison.md) reports the archived and reproduced results.
 
+The [A2/O post-storm recovery extension](recovery/) crosses the saved digester state and sludge feed, then regenerates the long-horizon dissolved phosphorus comparison.
+
 ## Run
 
 From the repository root with Python 3.12 and uv, choose a new output directory outside this checkout.
