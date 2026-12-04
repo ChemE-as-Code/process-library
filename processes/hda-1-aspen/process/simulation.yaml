@@ -1,0 +1,197 @@
+# The Aspen Plus V14 model of hda-1 (`cheme process simulate`; schema
+# `cheme schema process-simulation`, ADR 0080). Decision D-014 in DESIGN.md. The specs carry
+# the same design basis as the DWSIM model (the sibling case ../hda-1); the Aspen-backend
+# deviations are documented inline: C201 is a reboiled column plus the separate overhead
+# condenser flash C201COND (methane is non-condensable at 800 kPa, so no Aspen column holds a
+# partial condenser for it), and C203 runs at reflux ratio 2.0. The property method is
+# Peng-Robinson (PR), resolved by the backend to Aspen's PENG-ROB; no Aspen method is
+# benchmarked by cheme-as-code, so the results are a consistency check against the DWSIM run
+# (D-014), not a validated model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: aspen
+# The decision gate's record: the user chose the backend (2026-11-20, "simulation.yaml切aspen
+# 后端"); the DWSIM basis of the same design is the sibling case ../hda-1.
+simulator_selection:
+  confirmed_by: the user, 2026-11-20, in conversation
+  reason: Aspen Plus V14 solves the same design on the licensed machine (CHEME_ASPEN_PYTHON);
+    the DWSIM cross-check of the same flowsheet is the sibling case ../hda-1 (D-014)
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 37                # the highest pressure of the flowsheet: make-up hydrogen S4, 3700 kPa(a) (D-003)
+    pressure_unit: bar(a)
+    is_polar: false                   # H2, CH4, toluene, benzene, biphenyl: nonpolar
+    is_electrolyte: false             # no ions
+    has_pseudocomponents: false       # five pure compounds with CAS numbers (materials.yaml)
+    interaction_parameters_available: false  # not checked which pairs DWSIM's PR set covers (H2 and CH4 with the aromatics); uncertain, so the conservative answer
+    liquid_liquid_expected: false     # no water; the aromatics are fully miscible
+    vapor_association_expected: false # no carboxylic acids or HF
+# D-024: first guesses of the two new tear streams (recycle gas and PSA hydrogen), from
+# scripts/hda_balance.py with the PSA; guesses only, never stream values
+guesses:
+  S28:
+    temperature: {value: 323.95, provenance: assumed}
+    pressure: {value: 3600, provenance: assumed}
+    flow: {value: 28572.77, basis: mass, provenance: assumed}
+    composition: {basis: mole_fraction, values: {H2: 0.4, CH4: 0.590361, TOL: 0.001033, BZ: 0.008605, BIPH: 0.0000001}, provenance: assumed}
+  S31:
+    temperature: {value: 323.0, provenance: assumed}
+    pressure: {value: 3250, provenance: assumed}
+    flow: {value: 163.17, basis: mass, provenance: assumed}
+    composition: {basis: mole_fraction, values: {H2: 0.999, CH4: 0.001}, provenance: assumed}
+  # The stabiliser reflux the reboiled-column conversion created; the tear solver starts it
+  # from zero otherwise and the column collapses ("COLUMN DRIES UP"). ASSUMED warm start
+  # (2026-11-17), not a design value.
+  S60:
+    temperature: {value: 313, provenance: assumed}
+    pressure: {value: 800, provenance: assumed}
+    flow: {value: 6910, basis: mass, provenance: assumed}
+    composition: {basis: mole_fraction, values: {TOL: 0.001073, BZ: 0.980913, CH4: 0.0178295, H2: 0.0001844, BIPH: 0.0}, provenance: assumed}
+specs:
+  # ---- RXN (D-004, D-007, D-010)
+  P101:
+    unit: pump        # Pumping (D-016); kept explicit
+    outlet_pressure: {value: 3600, provenance: assumed, source: D-004}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+  E101:
+    cold_outlet_temperature: {value: 840.0, provenance: assumed, source: "D-004: FEHE cold outlet"}
+    cold_pressure_drop: {value: 80, unit: kPa, provenance: assumed, source: "D-004: S5 3600 to S6 3520 kPa(a)"}
+    hot_pressure_drop: {value: 70, unit: kPa, provenance: assumed, source: "D-004: 70 kPa per exchanger side"}
+  H101:
+    unit: heater
+    outlet_temperature: {value: 895.15, provenance: assumed, source: "D-004: reactor inlet"}
+    pressure_drop: {value: 70, unit: kPa, provenance: assumed, source: "D-004: 70 kPa per heater side"}
+  R101:
+    mode: adiabatic
+    pressure_drop: {value: 70, unit: kPa, provenance: assumed, source: "D-004: inlet 3450, outlet 3380 kPa(a)"}
+  # D-021: the biphenyl equilibrium step of the same vessel; its pressure drop is in R101.
+  # Isothermal at the R101 outlet: DWSIM 9.0.5's equilibrium reactor in adiabatic mode stops with
+  # "TP Flash: One or more flash specification values are invalid" (tried with the old and the
+  # converged tear values). The step's heat (about 17 kW absorbed, 2.2 kmol/h x 15 MJ/kmol of
+  # endothermic BIPH plus DWSIM's sensible-heat differences) would cool the 47 t/h of gas by
+  # about 0.4 K if adiabatic; the duty has no energy stream (D-022).
+  R101B:
+    mode: isothermal
+    outlets: {out: vapor, liq: liquid}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-021: model step inside R-101, the vessel's drop taken in R101"}
+  E102:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-004: trim cooler outlet"}
+    pressure_drop: {value: 60, unit: kPa, provenance: assumed, source: "D-004: 60 kPa per cooler"}
+  V101:
+    temperature: {value: 313.15, provenance: assumed, source: "D-004: HP separator"}
+    pressure: {value: 3250, provenance: assumed, source: "D-004: HP separator"}
+    outlets: {vap: vapor, liq: liquid}
+  P102:
+    unit: pump        # D-022: the quench pump as its own step
+    outlet_pressure: {value: 3450, provenance: assumed, source: "D-004: quench pump discharge"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+  K101:
+    outlet_pressure: {value: 3600, provenance: assumed, source: "D-004: recycle compressor discharge"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: compressor isentropic efficiency"}
+  # ---- SEP (D-008): Fenske-Underwood-Gilliland shortcut columns. The key specs are the design
+  # targets of D-002 and D-008; where the script puts none of a key in a product, a small value
+  # is ASSUMED (the shortcut method needs a nonzero one).
+  C201:
+    # A reboiled column (CONDENSER=NONE) plus a separate overhead condenser flash (C201COND):
+    # the light key is methane, a non-condensable at 800 kPa, so no single Aspen unit holds a
+    # partial condenser for it (DSTWU: "MINIMUM REFLUX IS LESS THAN 0"; RadFrac PARTIAL-V
+    # needs a third outlet, and its liquid draw would take a third specification). cheme's
+    # conversion rule, 2026-11-17: cheme's one-tower partial-condenser model becomes
+    # [reboiled column -> flash] on the Aspen backend — the column keeps its two material
+    # outlets (vapor, bottoms), the flash makes the vapour/liquid split the DWSIM column did
+    # internally. The flash has no temperature spec: an adiabatic separator (PD, duty 0), the
+    # reflux S60 is its liquid. The reboiler configuration counts as one of Aspen's two
+    # specifications, so only the boilup ratio is written (see the worker's _column_specs).
+    unit: distillation_column
+    stages: 15
+    feed_stages: {feed: 8, reflux: 1}
+    condenser: none
+    reflux_ratio: 4.0                 # boilup ratio: 1.0 dries the column on Aspen (S60 -> 0, "COLUMN DRIES UP"); 4.0 converges (probe, 2026-11-17). ASSUMED for the Aspen backend; the DWSIM column's L/D 1 has no equivalent here
+    condenser_pressure: {value: 800, provenance: assumed, source: D-008}
+    reboiler_pressure: {value: 800, provenance: assumed, source: "D-008 (column pressure drop not stated)"}
+    reboiler_spec:
+      flow: {value: 17736.6, unit: kg/h, provenance: assumed, source: "ASSUMED from the DWSIM solution (S20); the worker notes that Aspen refuses a bottoms rate beside the reboiler configuration and holds the boilup ratio instead"}
+    outlets: {top: vapor, bot: bottoms}
+  C201COND:
+    # The stabiliser overhead condenser as its own unit: a partial condensation at the
+    # column's pressure, so the off-gas S19 (FUELGAS) and the reflux S60 separate the way the
+    # DWSIM column's internal condenser did. Temperature ASSUMED (D-008 states none): a real
+    # condenser removes heat, so the flash is NOT adiabatic — an adiabatic spec flashed the
+    # feed to mostly vapour, the reflux collapsed and the column dried up (probe 2026-11-17).
+    unit: flash
+    temperature: {value: 313, provenance: assumed, source: "ASSUMED condenser outlet temperature; probe value that converges on the Aspen backend"}
+    pressure: {value: 800, provenance: assumed, source: D-008}
+    outlets: {top: vapor, bot: liquid}
+  C202:
+    unit: shortcut_column
+    light_key: BZ
+    heavy_key: TOL
+    light_key_in_bottoms: 0.0144253   # D-008: 99.5 % benzene recovery (scripts/hda_balance.py S22 with the D-020/D-021 basis)
+    heavy_key_in_distillate: 0.001    # D-002: 99.9 mol% benzene, toluene the only impurity
+    reflux_ratio: 2.18                # D-008 rule 1.3 x Underwood minimum, on the minimum DWSIM finds at the arriving (partly flashed) feed, 1.674 (D-014)
+    condenser: total
+    condenser_pressure: {value: 150, provenance: assumed, source: D-008}
+    reboiler_pressure: {value: 170, provenance: assumed, source: D-008}
+    outlets: {top: distillate, bot: bottoms}
+  # D-022 (I-12): product cooler; the implicit distillate pump (D-010) makes up its drop, so the
+  # product leaves at the C-202 condenser pressure
+  E207:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-008: benzene product to storage at 313.15 K (design basis delivery)"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-022: the drop is made up by the distillate pump (implicit, D-010)"}
+  # C203 rigorous (D-014): DWSIM's shortcut gave biphenyl bottoms whose mole fractions add up to
+  # 1.004 (the light-key spec set directly, the rest by balance), so the column is solved stage
+  # by stage. Stage count ASSUMED from DWSIM's own shortcut estimate (5.97 theoretical stages at
+  # R 0.5, Underwood minimum 0.022) with margin.
+  C203:
+    stages: 10                        # ASSUMED: condenser and reboiler included
+    feed_stage: 5                     # ASSUMED: mid-column
+    condenser: total
+    condenser_pressure: {value: 30, provenance: assumed, source: D-008}
+    reboiler_pressure: {value: 45, provenance: assumed, source: D-008}
+    condenser_spec: {reflux_ratio: 2.0}
+    # D-008 said "at least 0.5" (Underwood minimum 0.02 at the DWSIM feed); on the Aspen
+    # backend 0.5 leaves the column in mass imbalance and 2.0 converges (RR sweep 2026-11-18:
+    # 0.5/1.0 imbalance, 2.0 clean at both 10 and 16 stages). ASSUMED deviation from D-008.
+    # D-008's 2 mol% toluene in the bottoms as a flow: the biphenyl make / 0.98 would be about
+    # 345 kg/h at the simulated make of 2.21 kmol/h (D-021). DWSIM 9.0.5's column does not
+    # converge below about 350 kg/h here (tried 341.9, 345.4 with 10 and 14 stages, 346 at R 0.5
+    # and 1.0, 349, and a reboiler temperature of 473.4 K; a mole-fraction spec failed in D-014),
+    # so the lowest flow that converges is used: 352 kg/h, about 5 mol% toluene (D-022 deviation).
+    reboiler_spec: {flow: {value: 2.4, unit: kmol/h, provenance: assumed, source: "D-008/D-022 bottoms 352 kg/h (95% BIPH + 5% TOL) expressed as a molar rate, MW ~146.6; Aspen backend: the kg/h value passes through an MW guess"}}
+    outlets: {top: distillate, bot: bottoms}
+  # ---- HRU (D-024, I-07): purge hydrogen recovery. The PSA package PK-101 is X100 (the
+  # adsorbers' pressure loss), X101 (the split) and X102 (the tail gas let-down); both outlets of
+  # a DWSIM component separator leave at its inlet temperature and pressure.
+  X100:
+    outlet_pressure: {value: 3540, provenance: assumed, source: "D-024: feed to product pressure loss 60 kPa (NETL 2022, DOE/NETL-2022/3241, Exhibit 3-4, Case 1 streams 10 and 11: 2.45 -> 2.39 MPa)"}
+  X101:
+    recovery_outlet: prod
+    # CH4 0.000508672: the fraction that gives the 99.9 mol% product at the design PSA feed
+    # (S13 of scripts/hda_balance.py, 40.0 mol% H2); the aromatics are all adsorbed and leave
+    # with the tail gas (ASSUMED)
+    recoveries: {H2: 0.75, CH4: 0.000508672, TOL: 0.0, BZ: 0.0, BIPH: 0.0}
+    basis_source: >-
+      D-024: H2 recovery 0.75 and product purity 99.9 % from Matijasevic, L., Petric, M. (2016),
+      Integration of hydrogen systems in petroleum refinery, Chem. Biochem. Eng. Q. 30(3)
+      291-304, doi:10.15255/CABEQ.2015.2337, authors' manuscript, Table 1 (p. 3, after Patel et
+      al. 2006): PSA feed H2 content > 40 vol%, purity 99.9 %, recovery 75-92 %. The purge
+      (40.0 mol% H2) sits at the table's feed limit, so the low end of the recovery range is
+      taken (ASSUMED within the published range); the 0.1 % remainder of the product is taken as
+      methane and the aromatics as fully adsorbed (ASSUMED, no vendor data)
+    operating_basis: "adsorption at 3540 kPa(a) and the K-101 discharge temperature (about 324 K) on the dry purge gas (40 mol% H2, 59 mol% CH4, about 1 mol% benzene and toluene); tail gas desorbed at 140 kPa(a); cycle average (D-024)"
+  PV101:
+    outlet_pressure: {value: 3250, provenance: assumed, source: "D-007, D-024: K-101 suction (V-101 pressure)"}
+  X102:
+    outlet_pressure: {value: 140, provenance: assumed, source: "D-024: PSA tail gas at 0.14 MPa (NETL 2022, DOE/NETL-2022/3241, Exhibit 3-4, Case 1 stream 13)"}
+  K102:
+    outlet_pressure: {value: 450, provenance: assumed, source: "D-023, D-024: the site fuel gas header, after the aftercooler (no site data, I-05); the machine discharges at 470 kPa(a), the aftercooler takes 20 kPa"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: compressor isentropic efficiency"}
+    # One adiabatic stage is a model simplification (review of PR #327): at a ratio of 3.36 and
+    # about 240 kJ/kg of head on about 3460 m3/h of suction gas the machine is more likely
+    # reciprocating (two stages with an intercooler, below the usual discharge limit of about
+    # 150 degC) or an oil-flooded screw, chosen at basic engineering (D-024). Two intercooled
+    # stages would take a little less power than the 249 kW simulated here, an upper value.
+    stages: 1
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-024: aftercooler E-103 to the separator temperature (D-004), against cooling water"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "D-024: aftercooler E-103 gas side"}

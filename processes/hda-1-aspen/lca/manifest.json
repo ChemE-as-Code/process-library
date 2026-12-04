@@ -1,0 +1,188 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg BENZENE",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "energy",
+  "inputs": {
+    "process.yaml": "sha256:8ed5f18f5400e9d4e9b025281a94ea41cd6b7f6f66d0626ef8ff5a826052dd6a",
+    "process/materials.yaml": "sha256:ec966479da5a421c8457b263acbffb87125349725c69d2073a1f027849a27a43",
+    "process/flowsheet.yaml": "sha256:f02144de2f94d413423a140ed66eacb39d5bdf240ed91a236969c89d0dad22a8",
+    "lca/lca.yaml": "sha256:50cd0d7c5ee3cc2d054fffdbe508ba0ab73c869804b2449ed35005b045b837fa",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:82ccd7c35e06c32555fd289ded730510c2b98fa64189ec73370618d1a337e344"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:de6bfd05116c982bc877e1f7a649595b80e2604ddf7cdc91de2cdb325ea61637",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.13"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 8,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:TOLF": "gap",
+      "feed:H2MU": "gap",
+      "feed:POWER": "gap",
+      "feed:FUEL": "gap",
+      "feed:MPS": "gap",
+      "feed:LPS": "gap",
+      "feed:HPS": "gap",
+      "product:BENZENE": "none",
+      "product:DIPHENYL": "none",
+      "product:FUELGAS": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.25,
+    "C": 4.0,
+    "dqr_pef": 2.5625,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 8
+  },
+  "balance": {
+    "dataset": "toluene-hydrodealkylation-to-benzene-100-kt-a-thermal-hda",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 15819.84,
+      "out": 15835.523,
+      "residual": -15.683,
+      "relative": -0.00099,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 14079.451656345,
+        "out": 14093.905373077,
+        "residual": -14.453716732,
+        "relative": -0.001026,
+        "closed": true
+      },
+      "H": {
+        "in": 1740.388343655,
+        "out": 1741.617626923,
+        "residual": -1.229283268,
+        "relative": -0.000706,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 14079.451656345,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 14093.905373077
+      },
+      "declared_outputs": {},
+      "in": 14079.451656345,
+      "out": 14093.905373077,
+      "residual": -14.453716732,
+      "relative": -0.001026,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 561.198207,
+        "heat": 3047.88,
+        "steam": 6696.7,
+        "heat rejected": 11956.827
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:FUEL": "energy: in the energy closure",
+      "feed:HPS": "energy: in the energy closure",
+      "feed:LPS": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:c203-vacuum-power": {
+        "direction": "input",
+        "amount": 15.0,
+        "unit": "kWh"
+      },
+      "cutoff:small-pumps-power": {
+        "direction": "input",
+        "amount": 15.0,
+        "unit": "kWh"
+      },
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:heater-combustion": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:no-process-effluent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}
