@@ -12,6 +12,8 @@ the tooling tests) is checked by the library job on every run. So:
 - a change only to the documentation (``docs/``, top-level Markdown, ``mkdocs.yml``,
   ``requirements-docs.txt``, the issue and pull request templates, the docs and issue-label
   workflows) checks no plant;
+- a change under ``deployments/`` (records about real plants, no engineering input) checks no
+  plant either: the library job validates them on every run;
 - any other change (the workflows, ``python/``, ``scripts/``, ``tests/``, ``chemicals/``,
   ``lci/``, the core pin, ...) checks every plant, as does a run without a change list
   (schedule, manual run, a push whose previous commit is unknown).
@@ -42,6 +44,8 @@ DOCS_ONLY = (
     re.compile(r"\.github/pull_request_template\.md"),
     re.compile(r"\.github/workflows/(docs|issue-labels)\.yml"),
 )
+#: Data outside processes/ that no plant check reads.
+NO_PLANT = (re.compile(r"deployments/[^/]+\.yaml"),)
 PROCESS = re.compile(r"processes/([^/]+)/.+")
 
 
@@ -67,7 +71,7 @@ def scope(library: Path, changed: list[str] | None) -> dict[str, object]:
             continue
         if match := PROCESS.fullmatch(path):
             ids.add(match.group(1))
-        elif not any(rule.fullmatch(path) for rule in DOCS_ONLY):
+        elif not any(rule.fullmatch(path) for rule in (*DOCS_ONLY, *NO_PLANT)):
             full = True
     if full:
         ids = {p.name for p in root.iterdir() if p.is_dir()}

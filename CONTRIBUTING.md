@@ -72,6 +72,8 @@ the slugs other processes already use:
   family goes there and into the `process.schema.json` enum together.
 - **Coverage.** Add the process to its entry in `coverage.yaml` (`covered_by`,
   [docs/coverage.md](docs/coverage.md)).
+- **Deployments.** Real plants of the product or process go in `deployments/<id>.yaml`, every
+  fact with its source ([docs/deployments.md](docs/deployments.md)).
 
 ### 4. Optional, as the process matures
 

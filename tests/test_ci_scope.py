@@ -47,6 +47,12 @@ def test_docs_only_checks_nothing(tmp_path):
     assert ci_scope.scope(lib, changed) == {"full": False, "plants": [], "processes": [], "engineering": False}
 
 
+def test_deployment_records_check_no_plant(tmp_path):
+    lib = _library(tmp_path)
+    got = ci_scope.scope(lib, ["deployments/ammonia.yaml"])
+    assert got == {"full": False, "plants": [], "processes": [], "engineering": False}
+
+
 def test_other_changes_and_unknown_check_everything(tmp_path):
     lib = _library(tmp_path)
     every = ["processes/a-1", "processes/b-1", "processes/pilot-1"]

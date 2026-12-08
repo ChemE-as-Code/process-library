@@ -1,0 +1,113 @@
+# Real plants, a sample and not a census: facts in our own words, each with its sources.
+# docs/deployments.md; ADR 0045.
+schema: cheme-as-code/deployments/v1
+id: methanol
+title: Methanol
+processes: [methanol-1]
+issue: 118
+plants:
+- id: european-energy-kasso
+  operator: European Energy
+  owner: Solar Park Kassø ApS (European Energy 51%, Mitsui & Co. 49%)
+  site:
+    name: Kassø, Aabenraa
+    country: DK
+  route: E-methanol from on-site electrolytic hydrogen and biogenic CO2
+  capacity:
+    value: 42000
+    unit: t/a
+    product: e-methanol (up to)
+  status: operating
+  dates:
+    startup: "2025-03"
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://europeanenergy.com/kasso/
+    kind: company
+    retrieved: "2026-12-08"
+    supports: [operator, owner, site, route, capacity, status, startup, scale]
+  - url: https://www.hydrocarbonengineering.com/petrochemicals/14052025/kass-e-methanol-facility-officially-inaugurated/
+    kind: press
+    published: "2025-05"
+    retrieved: "2026-12-08"
+    supports: [operator, owner, site, route, capacity, status, scale]
+  note: Inaugurated May 2025; first raw e-methanol in March 2025.
+- id: shunli-anyang
+  operator: Shunli
+  owner: Majority-owned by Henan Shuncheng Group
+  site:
+    name: Anyang, Henan
+    country: CN
+  route: CO2 from lime production plus hydrogen from coke-oven gas to methanol
+  licensor: Carbon Recycling International (ETL)
+  capacity:
+    value: 110000
+    unit: t/a
+    product: methanol
+  status: operating
+  dates:
+    startup: "2022"
+  scale: commercial
+  confidence: medium
+  sources:
+  - url: https://prnewswire.com/news-releases/milestone-in-reducing-carbon-emissions-worlds-largest-co2-to-methanol-plant-starts-production-301673397.html
+    kind: licensor
+    published: "2022-11"
+    retrieved: "2026-12-08"
+    supports: [operator, owner, site, route, licensor, capacity, status, startup, scale]
+  note: Status rests on the November 2022 start-up release.
+- id: methanex-geismar-3
+  operator: Methanex Corporation
+  site:
+    name: Geismar, Louisiana
+    country: US
+  route: Methanol synthesis based on autothermal reforming
+  same_route_as: [methanol-1]
+  licensor: Johnson Matthey
+  capacity:
+    value: 1.8
+    unit: million t/a
+    product: methanol
+  status: operating
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://www.digitalrefining.com/news/1005726/methanex-awards-methanol-plant-license-to-johnson-matthey
+    kind: press
+    published: "2019-09"
+    retrieved: "2026-12-08"
+    supports: [operator, site, route, licensor, capacity, scale]
+  - url: https://www.methanex.com/news/release/methanex-announces-the-successful-restart-of-geismar-3-2/
+    kind: company
+    published: "2025-05"
+    retrieved: "2026-12-08"
+    supports: [operator, site, capacity, status, scale]
+  note: Restarted May 2025 after an unplanned outage that began February 2025.
+- id: orsted-ornskoldsvik
+  operator: Ørsted
+  site:
+    name: Örnsköldsvik
+    country: SE
+  route: E-methanol from renewable electrolytic hydrogen and biogenic CO2
+  capacity:
+    value: 50000
+    unit: t/a
+    product: e-methanol
+  status: cancelled
+  dates:
+    fid: "2022-12"
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://hydrogen-central.com/orsted-assumes-ownership-takes-final-investment-decision-flagshipone-largest-green-e-methanol-project-in-europe/
+    kind: press
+    published: "2022-12"
+    retrieved: "2026-12-08"
+    supports: [operator, site, route, capacity, fid, scale]
+  - url: https://www.h2-tech.com/articles/2024/august-2024/hydrogen-economist/orsted-abandons-flagship-e-methanol-project/
+    kind: press
+    published: "2024-08"
+    retrieved: "2026-12-08"
+    supports: [operator, site, route, status]
+  note: FlagshipONE; cancelled August 2024 during construction. Some reports give 55,000 t/a.

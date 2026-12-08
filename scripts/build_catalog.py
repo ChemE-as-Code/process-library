@@ -28,6 +28,8 @@ byte-identical:
 - ``graph.json``: process and chemical nodes (by slug, never by grade), input/output edges
 - ``coverage.json``: when the library has a ``coverage.yaml``, the coverage roadmap with each
   entry's covering processes and how many of the top entries are covered, at which tiers
+- ``deployments.json``: when the library has ``deployments/``, the sourced plant records per
+  product or process (``deployments.py``, ADR 0045)
 - ``artifacts/<id>/<sheet>.svg``: preview drawings copied from ``--artifacts``
 - with ``--issues`` (``fetch_issues.py`` output): each process's open issues as engineering
   items (type, gate, discipline, source, status), the closed count and links to the list and to
@@ -112,6 +114,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 import benchmarks as bm
+import deployments as dp
 import reactions as rx
 import registry as reg
 import routes as rt
@@ -1099,6 +1102,16 @@ def build(
         _write(out / "processes" / f"{d['id']}.json", d)
     if (library / "coverage.yaml").is_file():
         _write(out / "coverage.json", _coverage(library / "coverage.yaml", details, taxonomy, chemicals, report))
+    if (library / "deployments").is_dir():
+        files, problems = dp.load(library, schemas / "deployments.schema.json")
+        for where, message in problems:
+            report.error(where, message)
+        _write(out / "deployments.json", {
+            "schema": CATALOG_SCHEMA,
+            "mode": "public" if public else "preview",
+            "library": library_info,
+            "deployments": dp.build(files, {d["id"] for d in details}),
+        })
     _write(out / "chemicals.json", {"schema": CATALOG_SCHEMA, "library": library_info, "chemicals": chemical_list})
     _write(out / "graph.json", {
         "schema": CATALOG_SCHEMA,
