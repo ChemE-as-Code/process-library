@@ -6,8 +6,8 @@ schema cannot say, and :func:`build` turns them into the catalog's ``deployments
 - every stated fact of a plant (operator, site, capacity, status, each date, ...) is listed in
   ``supports`` of at least one of its sources, so nothing stands without a citation;
 - ``confidence`` may not exceed what the sources carry (:func:`ceiling`);
-- each plant gets ``stale_after``: a year after its newest source was retrieved. It is a date,
-  not a flag, so the build's output does not depend on the day it runs.
+- each plant gets ``status_as_of`` and ``stale_after``, a year later. They are dates,
+  not flags, so the build's output does not depend on the day it runs.
 
 Imported from beside itself by ``build_catalog.py``.
 """
@@ -27,15 +27,23 @@ from jsonschema import Draft202012Validator
 RECORDS = ("registry", "permit", "funding")
 CONFIDENCE = ("low", "medium", "high")
 #: A plant's fields that must each be supported by a source when stated.
-FACTS = ("operator", "owner", "route", "licensor", "capacity", "status")
+FACTS = ("operator", "owner", "route", "licensor", "capacity", "status", "scale")
 STALE_DAYS = 365
 
 
+def domain(url: str) -> str:
+    """The site a URL belongs to, subdomains folded: ``news.example.co.uk`` -> ``example.co.uk``."""
+    labels = (urlsplit(url).hostname or "").split(".")
+    second = len(labels) > 2 and len(labels[-1]) == 2 and labels[-2] in ("ac", "co", "com", "gov", "net", "org")
+    return ".".join(labels[-3 if second else -2 :])
+
+
 def ceiling(sources: list[dict]) -> str:
-    """The highest ``confidence`` the sources allow: ``high`` with a public record or two sources
-    from different sites, ``medium`` with the operator's or licensor's own page, else ``low``."""
-    sites = {urlsplit(s["url"]).netloc.lower().removeprefix("www.") for s in sources}
-    if any(s["kind"] in RECORDS for s in sources) or len(sites) > 1:
+    """The highest ``confidence`` the sources allow: ``high`` with a public record, or with two
+    sites of which one is press (the operator and its partners or licensor do not corroborate each
+    other); ``medium`` with the operator's or licensor's own page; else ``low``."""
+    independent = len({domain(s["url"]) for s in sources}) > 1 and any(s["kind"] == "press" for s in sources)
+    if independent or any(s["kind"] in RECORDS for s in sources):
         return "high"
     return "medium" if any(s["kind"] in ("company", "licensor") for s in sources) else "low"
 
@@ -45,9 +53,17 @@ def stated(plant: dict) -> list[str]:
     return [*(f for f in FACTS if f in plant), "site", *plant.get("dates", {})]
 
 
+def status_as_of(sources: list[dict]) -> str:
+    """The date the status holds as of: the newest publication among the sources that support it,
+    or the retrieval date of an undated page. Re-reading an old article does not renew it."""
+    dates = [s.get("published", s["retrieved"]) for s in sources if "status" in s["supports"]]
+    return max(dates or [s["retrieved"] for s in sources])
+
+
 def stale_after(sources: list[dict]) -> str:
-    newest = max(dt.date.fromisoformat(s["retrieved"]) for s in sources)
-    return (newest + dt.timedelta(days=STALE_DAYS)).isoformat()
+    """A year after :func:`status_as_of` (a year or month counts from its first day)."""
+    year, month, day = [*map(int, status_as_of(sources).split("-")), 1, 1][:3]
+    return (dt.date(year, month, day) + dt.timedelta(days=STALE_DAYS)).isoformat()
 
 
 def load(library: Path, schema: Path) -> tuple[list[dict], list[tuple[str, str]]]:
@@ -83,10 +99,8 @@ def load(library: Path, schema: Path) -> tuple[list[dict], list[tuple[str, str]]
                 if fact not in supported:
                     problems.append((at, f"{fact} is stated but no source supports it"))
             for source in plant["sources"]:
-                try:
-                    dt.date.fromisoformat(source["retrieved"])
-                except ValueError:
-                    problems.append((at, f"retrieved {source['retrieved']!r} is not a date"))
+                if not _is_date(source["retrieved"]):
+                    problems.append((at, f"retrieved {source['retrieved']!r} is not a past date"))
                     break
             else:
                 if CONFIDENCE.index(plant["confidence"]) > CONFIDENCE.index(ceiling(plant["sources"])):
@@ -116,7 +130,12 @@ def build(files: list[dict], published: set[str]) -> list[dict]:
 
     def entry_plant(plant: dict) -> dict:
         usable = all(_is_date(s["retrieved"]) for s in plant["sources"])
-        out = {**plant, "stale_after": stale_after(plant["sources"]) if usable else None}
+        out = {**plant, "status_as_of": None, "stale_after": None}
+        if usable:
+            try:
+                out |= {"status_as_of": status_as_of(plant["sources"]), "stale_after": stale_after(plant["sources"])}
+            except (ValueError, OverflowError):  # an impossible publication date such as 2026-02-30
+                pass
         if "same_route_as" in out:
             out["same_route_as"] = [p for p in out["same_route_as"] if p in published]
         return out
@@ -147,11 +166,11 @@ def build(files: list[dict], published: set[str]) -> list[dict]:
 
 
 def _is_date(text: str) -> bool:
+    """A calendar date that is not in the future (a day's slack for time zones)."""
     try:
-        dt.date.fromisoformat(text)
+        return dt.date.fromisoformat(text) <= dt.date.today() + dt.timedelta(days=1)
     except ValueError:
         return False
-    return True
 
 
 def summary_line(entry: dict) -> str:

@@ -38,7 +38,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": ["value", "unit", "product"],
-            "properties": {"value": {"type": "number", "exclusiveMinimum": 0}, "unit": {"type": "string"}, "product": {"type": "string"}}
+            "properties": {"value": {"type": "number", "exclusiveMinimum": 0}, "unit": {"type": "string", "minLength": 1}, "product": {"type": "string", "minLength": 1}}
           },
           "status": {"enum": ["announced", "fid", "under-construction", "commissioning", "operating", "idled", "decommissioned", "cancelled"]},
           "dates": {
@@ -62,7 +62,7 @@
               "additionalProperties": false,
               "required": ["url", "kind", "retrieved", "supports"],
               "properties": {
-                "url": {"type": "string", "pattern": "^https?://"},
+                "url": {"type": "string", "pattern": "^https?://[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:\\d+)?([/?#]\\S*)?$"},
                 "kind": {"enum": ["registry", "permit", "funding", "company", "licensor", "press"]},
                 "published": {"$ref": "#/$defs/date"},
                 "retrieved": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},

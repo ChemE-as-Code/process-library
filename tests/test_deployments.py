@@ -25,7 +25,7 @@ PLANT = {
     "dates": {"startup": "2024-05"},
     "scale": "demonstration",
     "confidence": "medium",
-    "sources": [{"url": "https://example.com/news", "kind": "company", "retrieved": "2026-12-08", "supports": ["operator", "site", "route", "status", "startup"]}],
+    "sources": [{"url": "https://example.com/news", "kind": "company", "retrieved": "2026-12-08", "supports": ["operator", "site", "route", "status", "scale", "startup"]}],
 }
 
 
@@ -50,7 +50,7 @@ def test_a_complete_record_passes(tmp_path: Path) -> None:
     assert _messages(_library(tmp_path, PLANT)) == []
 
 
-@pytest.mark.parametrize("fact", ["operator", "site", "status", "startup"])
+@pytest.mark.parametrize("fact", ["operator", "site", "status", "scale", "startup"])
 def test_a_stated_fact_needs_a_source(tmp_path: Path, fact: str) -> None:
     plant = copy.deepcopy(PLANT)
     plant["sources"][0]["supports"].remove(fact)
@@ -66,10 +66,12 @@ def test_confidence_is_capped_by_the_sources(tmp_path: Path) -> None:
     assert "('low')" in _messages(_library(tmp_path, plant))[0]
 
 
-def test_two_sites_or_a_record_allow_high() -> None:
+def test_an_independent_second_site_or_a_record_allows_high() -> None:
     source = PLANT["sources"][0]
-    assert dp.ceiling([source, {**source, "url": "https://other.org/a"}]) == "high"
-    assert dp.ceiling([source, {**source, "url": "https://www.example.com/b"}]) == "medium"
+    press = {**source, "kind": "press"}
+    assert dp.ceiling([source, {**press, "url": "https://other.org/a"}]) == "high"
+    assert dp.ceiling([source, {**press, "url": "https://news.example.com/b"}]) == "medium"
+    assert dp.ceiling([source, {**source, "url": "https://partner.org/a", "kind": "licensor"}]) == "medium"
     assert dp.ceiling([{**source, "kind": "funding"}]) == "high"
 
 
@@ -100,6 +102,21 @@ def test_a_shared_plant_is_recorded_once_and_listed_in_both(tmp_path: Path) -> N
     ammonia, hydrogen = dp.build(files, set())
     assert [(p["id"], p.get("recorded_in")) for p in ammonia["plants"]] == [("other-plant", None), (PLANT["id"], "hydrogen")]
     assert [p["id"] for p in hydrogen["plants"]] == [PLANT["id"]]
+
+
+def test_staleness_counts_from_the_publication_not_the_retrieval() -> None:
+    old = {**PLANT["sources"][0], "published": "2021-07"}
+    assert dp.status_as_of([old]) == "2021-07"
+    assert dp.stale_after([old]) == "2022-07-01"
+
+
+@pytest.mark.parametrize(("field", "value"), [("url", "https://"), ("url", "https://[abc"), ("retrieved", "9999-12-31")])
+def test_bad_sources_are_reported_not_raised(tmp_path: Path, field: str, value: str) -> None:
+    plant = copy.deepcopy(PLANT)
+    plant["sources"][0][field] = value
+    library = _library(tmp_path, plant)
+    assert _messages(library)
+    dp.build(dp.load(library, SCHEMA)[0], set())
 
 
 def test_build_counts_and_dates_and_hides_unpublished_processes(tmp_path: Path) -> None:

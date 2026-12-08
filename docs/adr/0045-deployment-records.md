@@ -26,14 +26,16 @@ for all plants (hard to review); one file per product or process (taken).
    names the folders whose main conversion route it uses. A consumer shows the difference.
 2. Every stated fact of a plant is listed in `supports` of at least one source; the build refuses
    one that is not (`scripts/deployments.py`).
-3. `confidence` is capped by the sources: `high` needs a public record (registry, permit, funding)
-   or sources from two different sites, `medium` the operator's or licensor's own page, press
-   alone is `low`. Press-only records are published, marked `low`.
+3. `confidence` is capped by the sources: `high` needs a public record (registry, permit, funding,
+   including a public body's project database) or two sites of which one is press, because the
+   operator and its partners do not corroborate each other; `medium` the operator's or licensor's
+   own page; one press site alone is `low`. Press-only records are published.
 4. Capacity is as the source states it, never converted, and is not a design or LCI value.
 5. A plant is recorded once; further processes are named in `also_processes`. Pilot and
    demonstration plants are in the same files, told apart by `scale`.
-6. The catalog build writes `deployments.json` with, per plant, `stale_after` (a year after the
-   newest `retrieved`). It is a date, not a flag or a warning, so a build does not change or fail
+6. The catalog build writes `deployments.json` with, per plant, `status_as_of` (the newest
+   publication among the sources for the status, or the retrieval date of an undated page) and
+   `stale_after` (a year later). It is a date, not a flag or a warning, so a build does not change or fail
    because time passed. A public build names only published processes.
 7. A change to `deployments/` alone runs the library job but no plant job (`scripts/ci_scope.py`),
    so a status re-check is a small pull request.

@@ -36,7 +36,7 @@ plants:
         kind: company             # registry, permit, funding, company, licensor, press
         published: "2024-07"
         retrieved: "2026-12-08"
-        supports: [operator, site, route, capacity, status, fid]
+        supports: [operator, site, route, capacity, status, scale, fid]
 ```
 
 ## Rules
@@ -48,10 +48,11 @@ plants:
   product. `same_route_as` marks the plants that use a folder's main conversion route; without it,
   nothing is claimed.
 - **Confidence** is capped by the sources: `high` needs a registry, permit or funding record, or
-  two sources from different sites; `medium` the operator's or licensor's own page; press alone
-  is `low`.
-- **Staleness.** `deployments.json` gives each plant `stale_after`, a year after its newest source
-  was retrieved. Re-check it and update `retrieved` in a pull request.
+  two different sites of which one is press; `medium` the operator's or licensor's own page; one
+  press site alone is `low`.
+- **Staleness.** `deployments.json` gives each plant `status_as_of`, the newest publication among
+  the sources for its status (the retrieval date of an undated page), and `stale_after`, a year
+  later. To re-check, add the newer source, or update `retrieved` on an undated page.
 - **One record per plant.** A plant that runs several processes is recorded once and names the
   others in `also_processes`; `deployments.json` lists it in each, marked `recorded_in`.
 
