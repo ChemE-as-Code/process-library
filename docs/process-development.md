@@ -24,6 +24,9 @@ claim of readiness. Add the remaining coverage candidates as they are selected.
 
 ## Reference record
 
+A real plant (operator, site, status) goes in `deployments/<id>.yaml` ([Deployments](deployments.md)),
+not only in the issue.
+
 Append references and example plants to the relevant process issue with:
 
 - citation and link, version/date and exact table/section;
