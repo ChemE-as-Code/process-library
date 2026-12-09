@@ -86,7 +86,7 @@ jobs:
       # core and pyDEXPI are public: no credentials.
       - uses: astral-sh/setup-uv@v6
       # core v1.13.0, pinned by commit (tests/test_workflows.py)
-      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@cc94ad8d5f4218596d6a57d409e76cbc33f998ef"
+      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
       - run: cheme fmt --check
       - run: cheme validate
       # core's LCA files (lca/manifest.json, dataset.yaml, results.csv, ...) must be the run of the
@@ -152,7 +152,7 @@ jobs:
     timeout-minutes: 15
     env:
       # core v1.13.0 (the same commit as every job)
-      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@cc94ad8d5f4218596d6a57d409e76cbc33f998ef"
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         # Full history here only: the catalog records each process folder's last commit
@@ -199,7 +199,7 @@ jobs:
     timeout-minutes: 40
     env:
       # core v1.13.0 (the same commit as every job, tests/test_workflows.py)
-      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@cc94ad8d5f4218596d6a57d409e76cbc33f998ef"
+      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -227,7 +227,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       # core v1.13.0 with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
-      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@cc94ad8d5f4218596d6a57d409e76cbc33f998ef"
+      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
       - name: balance scripts reproduce the flowsheet
         env:
           FULL: ${{ needs.discover.outputs.full }}

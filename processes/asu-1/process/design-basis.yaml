@@ -1,53 +1,54 @@
 # What the plant must do. Schema: `cheme schema design_basis`.
 # Values marked ASSUMED are engineering estimates, not client data. Values marked DESIGN
 # SPECIFICATION (D-099) are fixed by the project owner; a site survey confirms them.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: GOX product to pipeline
-  gox_t_per_d: 500
+  gox: {value: 500, unit: t/d}
   gox_nm3_per_h: 14600              # 20,833 kg/h / 1.429 kg/Nm3
-  gan_nm3_per_h: 10000
-  liquid_production_kg_per_h: {lox: 600, lin: 600}     # ASSUMED, limited by expander refrigeration (D-003); refill LOX ~17 d, LIN ~21 d
-  operating_hours_per_year: 8400    # ASSUMED
-  turndown_percent: 70              # ASSUMED, MAC inlet guide vanes + GOX compressor recycle
+  gan: {value: 10000, unit: "m3{normal}/h"}
+  liquid_production: {lox: {value: 600, unit: kg/h, provenance: assumed}, lin: {value: 600, unit: kg/h, provenance: assumed}}     # ASSUMED, limited by expander refrigeration (D-003); refill LOX ~17 d, LIN ~21 d
+  operating_time: {value: 8400, unit: h/a, provenance: assumed}    # ASSUMED
+  turndown: {value: 70, unit: "%", provenance: assumed}              # ASSUMED, MAC inlet guide vanes + GOX compressor recycle
 feeds:
   - name: Atmospheric air
     design_specification: "owner decision D-099 (2026-10-24): the design air below (composition, CO2, water, conditions) and the design air rate are the design specification; a site survey confirms them"
-    composition_mol_percent: {N2: 78.084, O2: 20.9476, Ar: 0.934, CO2: 0.042}   # DESIGN SPECIFICATION (D-099): dry air of the U.S. Standard Atmosphere 1976 / ISO 2533 (minor gases ~27 ppm left out), CO2 420 ppm; the flowsheet renormalises the set (S1, D-097)
-    water_and_co2_design_specification: {H2O: "80 % RH at 30 C, 3.354 mol% (IAPWS-95, conditions below; D-058, D-097)", CO2_ppm: 420}   # DESIGN SPECIFICATION (D-099)
-    trace_contaminants_ASSUMED: {total_hydrocarbons_ppm_as_CH4: 5, C2H2_ppb: 50, N2O_ppm: 0.33}   # ASSUMED; hydrocarbon intake survey (site, below)
-    flow_nm3_per_h: 85840           # DESIGN SPECIFICATION (D-099), dry air: the sizing rate of the plant, chosen by the owner (D-066); the O2 recovery ~83 % behind it stays ASSUMED (assumptions below)
-    conditions: {pressure_bara: 1.013, temperature_degc: 30, relative_humidity_percent: 80}   # DESIGN SPECIFICATION (D-099), at the design site
+    composition: {basis: mole, unit: "%", values: {nitrogen: 78.084, oxygen: 20.9476, argon: 0.934, carbon_dioxide: 0.042}}   # DESIGN SPECIFICATION (D-099): dry air of the U.S. Standard Atmosphere 1976 / ISO 2533 (minor gases ~27 ppm left out), CO2 420 ppm; the flowsheet renormalises the set (S1, D-097)
+    water_and_co2_design_specification: {H2O: "80 % RH at 30 C, 3.354 mol% (IAPWS-95, conditions below; D-058, D-097)", CO2: {value: 420, unit: "[ppm]"}}   # DESIGN SPECIFICATION (D-099)
+    trace_contaminants_ASSUMED: {total_hydrocarbons_ppm_as_CH4: 5, C2H2: {value: 50, unit: "[ppb]", provenance: assumed}, N2O: {value: 0.33, unit: "[ppm]", provenance: assumed}}   # ASSUMED; hydrocarbon intake survey (site, below)
+    flow: {value: 85840, unit: "m3{normal}/h"}           # DESIGN SPECIFICATION (D-099), dry air: the sizing rate of the plant, chosen by the owner (D-066); the O2 recovery ~83 % behind it stays ASSUMED (assumptions below)
+    conditions: {pressure: {value: 1.013, unit: "bar{a}"}, temperature: {value: 30, unit: Cel}, relative_humidity: {value: 80, unit: "%"}}   # DESIGN SPECIFICATION (D-099), at the design site
 products:
   - name: GOX
     purity: O2 >= 99.5 mol%
-    flow_nm3_per_h: 14600
-    delivery: {pressure_barg: 30, temperature_degc: 40, battery_limit: pipeline}
+    flow: {value: 14600, unit: "m3{normal}/h"}
+    delivery: {pressure: {value: 30, unit: "bar{g}"}, temperature: {value: 40, unit: Cel}, battery_limit: pipeline}
   - name: GAN
     purity: O2 <= 10 ppm(mol)
-    flow_nm3_per_h: 10000
-    delivery: {pressure_barg: 8, temperature_degc: 40, battery_limit: pipeline}
+    flow: {value: 10000, unit: "m3{normal}/h"}
+    delivery: {pressure: {value: 8, unit: "bar{g}"}, temperature: {value: 40, unit: Cel}, battery_limit: pipeline}
   - name: LOX backup storage
     purity: O2 >= 99.5 mol%
     sizing: 2 d x 25 % of GOX = 250 t; 250 t / 1.141 t/m3 = 219 m3; tank 250 m3 working (ASSUMED margin)
-    backup_rate_nm3_per_h: 3650
+    backup_rate: {value: 3650, unit: "m3{normal}/h", provenance: assumed}
   - name: LIN backup storage
     purity: O2 <= 10 ppm(mol)
     sizing: 2 d x 50 % of GAN = 300 t; 300 t / 0.807 t/m3 = 372 m3; tank 400 m3 working (ASSUMED margin)
-    backup_rate_nm3_per_h: 5000
+    backup_rate: {value: 5000, unit: "m3{normal}/h", provenance: assumed}
   - name: Waste nitrogen (argon-rich)
     note: no argon column; argon leaves with waste N2 to TSA regeneration, evaporative cooler and vent
 utilities:
-  - {name: Cooling water, supply_degc: 25, return_degc: 35, supply_pressure_barg: 4, note: pressure ASSUMED}
-  - {name: Electric power, voltage_kv: 6.6, note: "MAC, GOX and GAN compressor motors at 6.6 kV; 400 V LV"}
-  - {name: Instrument air, pressure_barg: 6, note: "ASSUMED: dry air after TSA, backup N2 from LIN vaporizers"}
+  - {name: Cooling water, supply_temperature: {value: 25, unit: Cel, provenance: assumed}, return_temperature: {value: 35, unit: Cel, provenance: assumed}, supply_pressure: {value: 4, unit: "bar{g}", provenance: assumed}, note: pressure ASSUMED}
+  - {name: Electric power, voltage: {value: 6.6, unit: kV}, note: "MAC, GOX and GAN compressor motors at 6.6 kV; 400 V LV"}
+  - {name: Instrument air, pressure: {value: 6, unit: "bar{g}", provenance: assumed}, note: "ASSUMED: dry air after TSA, backup N2 from LIN vaporizers"}
   - {name: Steam, available: false, note: regeneration heater is electric}
   - {name: Seal and purge gas, note: dry N2 from GAN header for cold box purge and compressor seals}
 site:
   location: ASSUMED coastal industrial site
-  design_ambient_degc: 30           # DESIGN SPECIFICATION (D-099), with 80 % RH (feeds above)
-  min_ambient_degc: -5              # ASSUMED
-  atmospheric_pressure_bara: 1.013  # DESIGN SPECIFICATION (D-099)
-  elevation_m: 5                    # ASSUMED
+  design_ambient_temperature: {value: 30, unit: Cel}           # DESIGN SPECIFICATION (D-099), with 80 % RH (feeds above)
+  min_ambient_temperature: {value: -5, unit: Cel, provenance: assumed}              # ASSUMED
+  atmospheric_pressure: {value: 1.013, unit: "bar{a}"}  # DESIGN SPECIFICATION (D-099)
+  elevation: {value: 5, unit: m, provenance: assumed}                    # ASSUMED
   air_quality: ASSUMED moderate industrial; hydrocarbon intake survey required before basic engineering
   seismic_and_wind: ASSUMED per local code, not yet defined
 assumptions:
