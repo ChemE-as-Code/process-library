@@ -3,6 +3,7 @@
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
 # cheme-derived-from: process/simulation.yaml sha256:74863bd0654b70834c5844af0a51f7b1e7bbdff580ccd506f5dd7897600b5760
 # cheme-derived-from: process/flowsheet.yaml sha256:55cd2ae5678e325e705eedf0b15cce079e9c606f611e4c853f84fd12fe6d439b
+# cheme-derived-from: process/materials.yaml sha256:e1aa43b3af061ae5c0e3982cba36fd9956884476745037db75c8ca937e2fbbcd
 #
 # The header of process/simulation.yaml:
 # DWSIM simulation of the whole plant (`cheme process simulate --check`; schema `cheme schema
@@ -52,8 +53,11 @@ specs:
   C1101U:  # DCAC upper section, chilled water from C-1102 (D-067)
     outlet_temperature: {value: 12, unit: Cel, source: 'DESIGN.md 3, stream 3 (DCAC)'}
     pressure_drop: {value: 0.05, unit: bar, source: 'DESIGN.md 3, streams 2 and 3: 0.1 bar over both sections'}
+  # D-097: the TSA (D-006) as a component separator: the adsorption step takes all H2O and CO2
+  # out of the air (S4 dry, CO2 < 0.1 ppm, D-066); N2, O2 and Ar co-adsorption is neglected.
   V2101:
     unit: component_separator
+    # stated on the dry air (all N2, O2, Ar; no H2O, CO2), so its H2O and CO2 are exactly zero
     recoveries:
       nitrogen: {value: 1.0, unit: "1"}
       oxygen: {value: 1.0, unit: "1"}
@@ -63,20 +67,23 @@ specs:
     recovery_outlet: out
     basis_source: 'D-006 (the TSA removes H2O, CO2, N2O and C2H2 before the cold box) and D-066 (S4 dry air, CO2 < 0.1 ppm): removal to specification, taken as complete; co-adsorption of N2, O2 and Ar neglected (ASSUMED)'
     operating_basis: '2-bed TSA, alumina + 13X, adsorption at 5.92 bara and 12 C (S3), ~4 h cycle (ASSUMED, D-006); cycle average'
+  # D-097 (maturity-review1#3, #5): the front-end pressure drop and the heat of adsorption.
+  # V2101 drops the latent and adsorption heat of what it removes (its 100.8 kW imbalance);
+  # in the bed that heat warms the air by ~3 K, so F2101 returns it as a heater to S4's 15 C.
   F2101:
     unit: heater  # the dust F-2101 takes out is not a flowsheet component
     outlet_temperature: {value: 15, unit: Cel, source: 'ASSUMED (D-097): S3 12 C + ~3 K heat of adsorption in the TSA bed (DESIGN.md 3, stream 4)'}
     pressure_drop: {value: 0.32, unit: bar, source: 'D-079, D-089: S3 5.92 -> S4 5.6 bara (adsorber bed ~8, F-2101 ~3 kPa, DN700 lines to E-3101 21 kPa)'}
-  M2101: {}
+  M2101: {}  # the regeneration gas takes up what V2101 adsorbs (cycle average)
   E2101:
     outlet_temperature: {value: 200, unit: Cel, source: 'D-006: regeneration with waste N2 heated to 200 C (the heating step; E3 is the cycle average, D-097)'}
     pressure_drop: {value: 0, unit: bar, source: 'ASSUMED: within the RG-2001 / RG-2002 budget (D-072)'}
   X3101:
-    split:
+    split:  # ASSUMED (D-066, D-067): 18,486 of 76,560 kg/h to regeneration, none vented
       regen: {value: 0.241458, unit: "1"}
       vent: {value: 0, unit: "1"}
   X3102:
-    split:
+    split:  # ASSUMED (D-066): 14,870 of 110,870 kg/h boosted (streams 4, 4B)
       bst: {value: 0.134121, unit: "1"}
   K3101:
     outlet_pressure: {value: 8.45, unit: "bar{a}", source: 'D-061: 5.6 -> 8.45 bara, the compander balances on the shaft'}
@@ -87,6 +94,11 @@ specs:
   E3105:
     outlet_temperature: {value: 15, unit: Cel, source: 'D-067: chilled-water trim to the main air temperature'}
     pressure_drop: {value: 0, unit: bar, source: 'D-067, as E-3104'}
+  # D-097: the main heat exchanger as a multi-stream exchanger. The air leaves at the HP column
+  # feed and the expander inlet, the products at D-061's 13 C warm end; the waste N2 closes the
+  # energy balance, so the refrigeration surplus left after the heat leak (HL3101, D-103) shows
+  # at its warm end (S17).
+  # D-103: the cold-box heat in-leak, lumped on the cold waste N2 between E-3102 and E-3101
   HL3101:
     unit: heater
     duty: {value: 50, unit: kW, source: 'ASSUMED (D-103): engineering estimate for the 15 x 9 x 53 m perlite-filled, N2-purged casing CB-1: ~2,800 m2 x ~7 W/m2 conduction (loose perlite ~0.04 W/m K, ~1 m thick, ~180 K mean difference) ~20 kW, x 2.5 for the pipe and instrument penetrations, supports and purge gas; the DESIGN.md 3 concept value; the cold-box vendor confirms it (D-067)'}
@@ -109,6 +121,7 @@ specs:
     unit: expander
     outlet_pressure: {value: 1.35, unit: "bar{a}", source: 'D-061: expander 8.25 -> 1.35 bara (DESIGN.md 3, stream 6)'}
     efficiency: {value: 0.85, unit: "1", source: 'D-061: eta_s 0.85, turbo-expander'}
+  # The double column (D-059): C3101's condenser boils C3102's sump (E-3103, condenser-reboiler).
   C3101:
     stages: 40
     feed_stage: 40
@@ -132,6 +145,7 @@ specs:
     side_draws:
       gox: {stage: 59, phase: vapor, flow: {value: 20860, unit: kg/h, provenance: given, source: 'GOX product, 500 t/d'}}
     heat_integration: {condenser_of: C3101}
+  # D-066: the subcooler sized so that C3102 reboils what C3101 condenses (E-3103 balanced)
   E3102:
     outlet_temperatures:
       ln_in: {value: -185.1, unit: Cel, source: 'D-066: E-3103 balance'}
