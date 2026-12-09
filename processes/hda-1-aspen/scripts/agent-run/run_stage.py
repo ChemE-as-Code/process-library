@@ -30,6 +30,10 @@ to what is left after the ``total_cost_usd`` of every earlier ``result.json`` un
 directory, and the session is skipped when nothing is left. A stage that needs more tools
 (``npm`` for a viewer) lists them as ``extra_tools`` in ``stages.json`` or gets
 ``--extra-tool``.
+
+``--dry-run`` prints the prompt and starts nothing else: no ``claude``, no ``git`` and no
+``cheme --version``. It reads ``cheme status`` when cheme is available, because the prompt's
+THIS STAGE and FIX FIRST come from it; without cheme those two sections are placeholders.
 """
 
 from __future__ import annotations
@@ -70,6 +74,17 @@ def status(cheme: str) -> dict:
     if result.returncode != 0:
         sys.exit(f"cheme status failed: {result.stderr.strip()}")
     return json.loads(result.stdout)
+
+
+def dry_run_status(cheme: str) -> dict | None:
+    """``cheme status --json`` for a dry run: None when cheme is absent or the JSON is unusable."""
+    result = run([cheme, "status", "--json"])
+    if result.returncode != 0:
+        return None
+    try:
+        return json.loads(result.stdout)
+    except ValueError:
+        return None
 
 
 def stages_up_to(data: dict, target: str) -> list[str]:
@@ -122,8 +137,23 @@ def fix_first(stage_id: str, plan: dict[str, dict], data: dict, out_root: Path) 
     if previous:
         review = out_root / previous / "review.json"
         if review.is_file():
-            carry = json.loads(review.read_text(encoding="utf-8")).get("carry_over") or []
+            # hda-1-aspen: unreadable JSON must not crash the run; warn and carry nothing
+            try:
+                carried = json.loads(review.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as error:
+                print(
+                    f"warning: {review} is unreadable ({error}); FIX FIRST omits its carry_over",
+                    file=sys.stderr,
+                )
+                carried = {}
+            carry = (carried.get("carry_over") if isinstance(carried, dict) else None) or []
             lines += [f"{i}) {item}" for i, item in enumerate(carry, 1)]
+        else:
+            print(
+                f"warning: the previous review {review} is missing; "
+                "FIX FIRST omits its carry_over",
+                file=sys.stderr,
+            )
     for row in data["reviews"]["open"]:
         lines.append(f"- open review finding {row['id']} ({row['severity']}): {row['finding']}")
     return "\n".join(lines) or "nothing"
@@ -198,6 +228,11 @@ def launch(
         *tools,
     ]
     shown = [c if c != prompt else "<prompt.txt>" for c in command]
+    if args.dry_run:
+        # hda-1-aspen: return before any cheme/git call: --dry-run starts nothing
+        print(prompt)
+        print(f"\n(dry run: would run {' '.join(shown)}; prompt in {out / 'prompt.txt'})")
+        return 0
     meta = {
         "stage": args.stage,
         "mode": args.mode,
@@ -208,10 +243,6 @@ def launch(
         "cheme": run([tool("CHEME", "cheme"), "--version"]).stdout.strip(),
         "head": run(["git", "rev-parse", "HEAD"]).stdout.strip(),
     }
-    if args.dry_run:
-        print(prompt)
-        print(f"\n(dry run: would run {' '.join(shown)}; prompt in {out / 'prompt.txt'})")
-        return 0
     result, log = out / "result.json", out / "stderr.log"
     with result.open("w", encoding="utf-8") as stdout, log.open("w", encoding="utf-8") as stderr:
         code = subprocess.run(command, stdout=stdout, stderr=stderr, check=False).returncode
@@ -238,7 +269,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--plan", type=Path, default=HERE / "stages.json")
     parser.add_argument("--spec", type=Path, default=HERE / "spec.md")
     parser.add_argument("--out", type=Path, help="Output directory (default build/agent-run).")
-    parser.add_argument("--dry-run", action="store_true", help="Print the prompt, run nothing.")
+    parser.add_argument("--dry-run",
+        action="store_true",
+        help="Print the prompt; start no agent and run no git/cheme --version.",)
     parser.add_argument(
         "--total-cap",
         type=float,
@@ -259,11 +292,35 @@ def main(argv: list[str] | None = None) -> int:
     stage = plan[args.stage]
     spec = args.spec.read_text(encoding="utf-8").strip()
     out_root = args.out or Path("build") / "agent-run"
-    data = status(tool("CHEME", "cheme"))
-    if args.mode == "stage":
-        budget = args.budget or float(stage.get("budget_usd", 5))
+    if args.dry_run:
+        # hda-1-aspen: --dry-run must also work without cheme. Read cheme status only when the
+        # binary is there; otherwise the two repository-derived prompt sections are placeholders.
+        cheme = os.environ.get("CHEME") or shutil.which("cheme")
+        data = dry_run_status(cheme) if cheme else None
+        if data is None:
+            print(
+                "dry run: cheme status unavailable; THIS STAGE and FIX FIRST are placeholders",
+                file=sys.stderr,
+            )
+            data = {
+                "plant": {"stages": [stage["target"]]},
+                "sheets": [],
+                "next_sheet": None,
+                "gates": {},
+                "validation": {"errors": 0, "warnings": 0, "not_on_pid": {}},
+                "reviews": {"open": []},
+            }
     else:
-        budget = args.budget or float(stage.get("review_budget_usd", 2))
+        data = status(tool("CHEME", "cheme"))
+    # hda-1-aspen: --budget 0 is a value, not "unset" (it used to fall back to stages.json)
+    if args.mode == "stage":
+        budget = args.budget if args.budget is not None else float(stage.get("budget_usd", 5))
+    else:
+        budget = (
+            args.budget
+            if args.budget is not None
+            else float(stage.get("review_budget_usd", 2))
+        )
     out = out_root / args.stage / ("review" if args.mode == "review" else "")
     if args.total_cap is not None:
         left = args.total_cap - spent(out_root, out / "result.json")

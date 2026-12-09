@@ -13,6 +13,23 @@ non-condensable at 800 kPa), and C203 runs at reflux ratio 2.0. `../hda-1` keeps
 cross-check of the same flowsheet (D-014); no Aspen property method is benchmarked, so this
 case's values are a consistency check against it, not a validation.
 
+## Divergences from `../hda-1`
+
+This case is a copy of `../hda-1` with the backend switched, so three sets of files differ on
+purpose:
+
+- `process/simulation.yaml`, `process/simulation-run.json`, `process/flowsheet.yaml` and the
+  BFD/PFD: `simulator: aspen` and its converged run record (see above).
+- `scripts/hda_balance.py` and `scripts/agent-run/run_stage.py`: the review fixes marked
+  `hda-1-aspen:` in the code (single-phase and non-convergence guards in the balance script;
+  `--budget 0`, a true `--dry-run` and unreadable-`review.json` handling in the stage runner).
+  The converged balance output is unchanged. `../hda-1` keeps the original scripts, so the
+  two copies can be reconciled deliberately rather than silently.
+- `checks/status.json`: the concept-stage sign-off is inherited from `../hda-1` (`signed_by:
+  Artur Schweidtmann`, commit on `stage/hda-1-concept-closeout`). It records that case's
+  concept close-out of the shared design basis (D-001..D-024); it is not a sign-off of this
+  Aspen variant, which has had no independent review of its own.
+
 A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineering lists as
 YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).

@@ -221,10 +221,26 @@ def downstream(st, sep_liq_guess=None):
         res = flash(qin, T=T_SEP, P=P_SEP)
         vap = vec(res.gas.zs, tot(qin) * res.VF) if res.gas else scale(qin, 0)
         liq = {c: qin[c] - vap[c] for c in C}
+        # hda-1-aspen: refuse a materially negative split; the flash round-off within 1e-6
+        # kmol/h passes as before (zs() clips it), so a converged run keeps its old numbers.
+        if min(liq.values()) < -1e-6:
+            worst = min(liq, key=liq.get)
+            raise ValueError(
+                f"downstream(): the quench trial flash at {T_SEP:g} K, {P_SEP:g} kPa leaves a "
+                f"negative {worst} flow ({liq[worst]:.3g} kmol/h): the separator split is not "
+                "physical"
+            )
         ql_new = scale(liq, phi)
-        if max(abs(ql_new[c] - ql[c]) for c in C) < 1e-9:
+        change = max(abs(ql_new[c] - ql[c]) for c in C)
+        if change < 1e-9:
             break
         ql = ql_new
+    else:
+        # hda-1-aspen: no silent exit after 200 sweeps (fsolve would continue on a stale state)
+        raise ValueError(
+            "downstream(): the quench-liquid fixed point did not converge in 200 iterations "
+            f"(last change {change:.3g} kmol/h)"
+        )
     st.update(quench=ql, qmix=qin, sep_res=res, sep_vap=vap, sep_liq=liq)
     # PSA (D-024): the purge is the fraction beta of the K-101 discharge, which carries the PSA
     # hydrogen returned to the suction: P_H2 = REC beta (V_H2 + P_H2)
@@ -250,19 +266,43 @@ def stabiliser(feed):
     for _ in range(50):
         trial = add(scale(arom, 1.0), light)
         res = flash(trial, T=T_C201_COND, P=P_C201)
+        # hda-1-aspen: a single-phase trial flash has no gas/liquid0; the K route needs both
+        if res.gas is None or res.liquid0 is None:
+            raise ValueError(
+                f"stabiliser(): the C-201 condenser trial flash at {T_C201_COND:g} K, "
+                f"{P_C201:g} kPa is single-phase; the K-value route needs vapour and liquid"
+            )
+        z_gas, z_liq = res.gas.zs, res.liquid0.zs
+        if min(z_liq) <= 0.0:
+            raise ValueError(
+                "stabiliser(): the C-201 trial flash leaves a zero liquid mole fraction, so a "
+                "K-value is undefined"
+            )
         # K of the aromatics from the liquid-vapour split of the trial flash
-        ks = {c: (res.gas.zs[i] / res.liquid0.zs[i]) for i, c in enumerate(C)}
+        ks = {c: (z_gas[i] / z_liq[i]) for i, c in enumerate(C)}
         y_arom = {c: ks[c] * xr[C.index(c)] for c in AROM}
         y_light = 1 - sum(y_arom.values())
+        if y_light <= 0.0:
+            # hda-1-aspen: y_light <= 0 made v_tot negative or infinite
+            raise ValueError(
+                f"stabiliser(): the aromatics sum to {1 - y_light:.6f} in the C-201 vapour, so "
+                f"the light-key fraction y_light = {y_light:.3g} <= 0 is not physical"
+            )
         v_tot = tot(light) / y_light
         new = dict(light)
         for c in AROM:
             new[c] = v_tot * y_arom[c]
-        if max(abs(new[c] - vap[c]) for c in C) < 1e-10:
+        change = max(abs(new[c] - vap[c]) for c in C)
+        if change < 1e-10:
             break
         vap = new
         bot = {c: feed[c] - vap[c] for c in C}
         xr = zs({c: (bot[c] if c in AROM else 0.0) for c in C})
+    else:
+        raise ValueError(
+            "stabiliser(): the C-201 reflux fixed point did not converge in 50 iterations "
+            f"(last change {change:.3g} kmol/h)"
+        )
     bot = {c: feed[c] - vap[c] if c in AROM else 0.0 for c in C}
     return vap, bot
 
