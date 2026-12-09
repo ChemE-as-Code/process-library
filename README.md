@@ -27,7 +27,7 @@
   <em>Ammonia design from the library, footprint from ASU-1. AI-generated research output, concept stage.</em>
 </p>
 
-51 processes, 182 recorded agent runs in 43 of them, about US$650 of recorded agent cost; 49 at
+51 processes, 186 recorded agent runs in 44 of them, about US$660 of recorded agent cost; 50 at
 concept stage and 1 at screening, none independently reviewed. The figure counts recorded runs only
 (`processes/*/runs/*/run.yaml`), with costs as the runs reported them: one run records no cost, and
 agent work outside a recorded run is not included.
