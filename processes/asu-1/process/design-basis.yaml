@@ -1,7 +1,7 @@
 # What the plant must do. Schema: `cheme schema design_basis`.
 # Values marked ASSUMED are engineering estimates, not client data. Values marked DESIGN
 # SPECIFICATION (D-099) are fixed by the project owner; a site survey confirms them.
-provenance: specified  # cheme migrate: the owner's requirements; ASSUMED values say so
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: GOX product to pipeline
   gox: {value: 500, unit: t/d}
@@ -38,15 +38,15 @@ products:
   - name: Waste nitrogen (argon-rich)
     note: no argon column; argon leaves with waste N2 to TSA regeneration, evaporative cooler and vent
 utilities:
-  - {name: Cooling water, supply: {value: 25, unit: Cel, provenance: assumed}, return: {value: 35, unit: Cel, provenance: assumed}, supply_pressure: {value: 4, unit: "bar{g}", provenance: assumed}, note: pressure ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 25, unit: Cel, provenance: assumed}, return_temperature: {value: 35, unit: Cel, provenance: assumed}, supply_pressure: {value: 4, unit: "bar{g}", provenance: assumed}, note: pressure ASSUMED}
   - {name: Electric power, voltage: {value: 6.6, unit: kV}, note: "MAC, GOX and GAN compressor motors at 6.6 kV; 400 V LV"}
   - {name: Instrument air, pressure: {value: 6, unit: "bar{g}", provenance: assumed}, note: "ASSUMED: dry air after TSA, backup N2 from LIN vaporizers"}
   - {name: Steam, available: false, note: regeneration heater is electric}
   - {name: Seal and purge gas, note: dry N2 from GAN header for cold box purge and compressor seals}
 site:
   location: ASSUMED coastal industrial site
-  design_ambient: {value: 30, unit: Cel}           # DESIGN SPECIFICATION (D-099), with 80 % RH (feeds above)
-  min_ambient: {value: -5, unit: Cel, provenance: assumed}              # ASSUMED
+  design_ambient_temperature: {value: 30, unit: Cel}           # DESIGN SPECIFICATION (D-099), with 80 % RH (feeds above)
+  min_ambient_temperature: {value: -5, unit: Cel, provenance: assumed}              # ASSUMED
   atmospheric_pressure: {value: 1.013, unit: "bar{a}"}  # DESIGN SPECIFICATION (D-099)
   elevation: {value: 5, unit: m, provenance: assumed}                    # ASSUMED
   air_quality: ASSUMED moderate industrial; hydrocarbon intake survey required before basic engineering
