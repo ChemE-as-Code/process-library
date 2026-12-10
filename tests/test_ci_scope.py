@@ -102,6 +102,29 @@ def test_slow_plants_first_and_in_parts(tmp_path, monkeypatch):
     ]
 
 
+def test_marker_inside_a_string_does_not_count(tmp_path):
+    lib = _library(tmp_path)
+    (lib / "tests" / "test_scope.py").write_text("FIXTURE = 'x = pytest.mark.engineering'\n")
+    assert ci_scope.scope(lib, ["tests/test_scope.py"])["engineering"] is False
+    (lib / "tests" / "test_deco.py").write_text("import pytest\n\n@pytest.mark.engineering\ndef test_x():\n    pass\n")
+    assert ci_scope.scope(lib, ["tests/test_deco.py"])["engineering"] is True
+    (lib / "tests" / "test_mod.py").write_text("import pytest\npytestmark = [pytest.mark.engineering]\n")
+    assert ci_scope.scope(lib, ["tests/test_mod.py"])["engineering"] is True
+
+
+def test_library_matrix_fits_one_github_matrix():
+    """GitHub expands at most 256 jobs from one matrix; a full run must stay below it."""
+    every = ci_scope.scope(KIT, None)["plants"]
+    assert len(ci_scope.validate_matrix(every)) <= 256, "split the validate matrix (two jobs)"
+
+
+def test_this_repository_engineering_trigger():
+    """Editing this test module (which names the marker only inside a string) does not run the
+    engineering job; the real engineering module does."""
+    assert ci_scope.scope(KIT, ["tests/test_ci_scope.py"])["engineering"] is False
+    assert ci_scope.scope(KIT, ["tests/test_co2_electrolysis_bpm_skids.py"])["engineering"] is True
+
+
 def test_slow_plants_exist():
     library = KIT / "processes"
     assert all((library / pid / "plant.yaml").is_file() for pid in ci_scope.SLOW), "a SLOW plant is gone"

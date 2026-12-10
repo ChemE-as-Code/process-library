@@ -3,8 +3,9 @@
 # ///
 """Decide which process folders the validate workflow checks for a change.
 
-Each plant is validated in a job of its own (``validate.yml``), about 150 jobs for the whole
-library. A change to one process folder needs only that folder's job: ``cheme validate`` and
+Each plant is validated in a job of its own (``validate.yml``), about 175 plants and 190 jobs
+for the whole library in December 2026 (GitHub allows 256 jobs in one matrix,
+``tests/test_ci_scope.py``). A change to one process folder needs only that folder's job: ``cheme validate`` and
 the LCA checks read the plant folder alone, and what crosses folders (catalog, LCI database,
 the tooling tests) is checked by the library job on every run. So:
 
@@ -67,6 +68,9 @@ NO_PLANT = (
 )
 PROCESS = re.compile(r"processes/([^/]+)/.+")
 TEST_MODULE = re.compile(r"tests/test_[^/]+\.py")
+#: The engineering marker applied in a module: at the start of a line (a decorator, an
+#: assignment `engineering = pytest.mark.engineering`, `pytestmark = [...]`), not inside a string.
+MARKER = re.compile(r"^[ \t]*(?:@|\w+[ \t]*=[ \t]*\[?[ \t]*)pytest\.mark\.engineering\b", re.M)
 
 #: Minutes of each plant's validate job on the runner, when one takes more than 5 (validate run
 #: 48573425515, core 067587f, 2026-12-10: validate, LCA check, gates): these start first and
@@ -91,7 +95,7 @@ def engineering_processes(library: Path) -> set[str]:
     named: set[str] = set()
     for module in sorted((library / "tests").glob("test_*.py")):
         text = module.read_text(encoding="utf-8")
-        if "pytest.mark.engineering" in text:
+        if MARKER.search(text):
             named |= {i for i in ids if re.search(rf"(?<![a-z0-9-]){re.escape(i)}(?![a-z0-9-])", text)}
     return named
 
@@ -132,7 +136,7 @@ def _engineering_test_input(library: Path, path: str) -> bool:
     if not TEST_MODULE.fullmatch(path):
         return True
     module = library / path
-    return module.is_file() and "pytest.mark.engineering" in module.read_text(encoding="utf-8")
+    return module.is_file() and bool(MARKER.search(module.read_text(encoding="utf-8")))
 
 
 def validate_matrix(plants: list[str]) -> list[dict[str, str]]:

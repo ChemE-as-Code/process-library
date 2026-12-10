@@ -36,8 +36,9 @@ permissions:
 # every core install carries the same commit.
 jobs:
   # Every process folder with a plant.yaml is a plantcode project, validated on its own. A change
-  # checks the folders it touches; a change outside processes/ and the docs checks every folder
-  # (scripts/ci_scope.py).
+  # checks the folders it touches; a registry, data or test change none; any other change outside
+  # processes/ and the docs every folder (scripts/ci_scope.py, ADR 0046). --no-renames: a file
+  # moved out of a plant lists its old path too, so that plant is checked.
   discover:
     runs-on: ubuntu-latest
     outputs:
@@ -59,9 +60,9 @@ jobs:
         run: |
           changed=""
           if [ "$EVENT" = pull_request ]; then
-            changed=$(git diff --name-only HEAD^1 HEAD) || changed="(unknown)"
+            changed=$(git diff --name-only --no-renames HEAD^1 HEAD) || changed="(unknown)"
           elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
-            { git fetch -q --depth=1 origin "$BEFORE" && changed=$(git diff --name-only "$BEFORE" HEAD); } || changed="(unknown)"
+            { git fetch -q --depth=1 origin "$BEFORE" && changed=$(git diff --name-only --no-renames "$BEFORE" HEAD); } || changed="(unknown)"
           else
             changed="(unknown)"
           fi
@@ -214,8 +215,8 @@ jobs:
   # Tests that regenerate a whole process design (pytest marker engineering, ADR 0033): the #330
   # pilot skids regenerated at 1000 h and 10000 h and asserted against their frozen hand
   # expectations. They need core's props (datasheet fill) and png (rendered views) extras and take
-  # minutes, so they run here and not in the library job; only on a full check or when a process
-  # they name changed (scripts/ci_scope.py).
+  # minutes, so they run here and not in the library job; only on a full check, when a process
+  # they name changed, or when their test modules or test support files changed (scripts/ci_scope.py).
   engineering:
     needs: discover
     if: needs.discover.outputs.engineering == 'true'

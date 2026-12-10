@@ -61,6 +61,10 @@ the three changes below.
 - A registry change is no longer seen by a plant's `cheme validate`. Should core or a plant
   ever read a library registry, `NO_PLANT` must lose that path, or plants will pass CI on a
   registry they were not checked against.
+- The changed paths are listed with `--no-renames`: a file moved out of a plant folder into a
+  registry path names that plant too, so it is still checked.
+- A full run is about 190 jobs; GitHub expands at most 256 from one matrix
+  (`test_library_matrix_fits_one_github_matrix` fails before the workflow would).
 - `SLOW` is measured by hand and goes stale: a plant that grows past 5 minutes is not split
   until it is added. A plant removed from the library fails `test_slow_plants_exist`.
 - A split plant's job names carry the part, `validate (processes/<id>, lca)`; nothing requires
