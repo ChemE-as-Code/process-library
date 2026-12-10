@@ -85,6 +85,12 @@
 # and selectivity inside the same chapter's ranges, so they test the losses beside the reactor and
 # the stoichiometry, not an independent plant. No open energy figure exists (the BREF declines to
 # give one, section 7.3.4), so no energy KPI is recorded.
+#
+# isophorone-1:
+# The acetone KPI is bound to our reading of DE 1 095 818's comparative test II, the example the
+# dataset takes its per-pass yields from, so it is partly dependent: it tests what the plant's
+# recycles and hydrolysis make of those yields, not the yields. Steam and electricity have no open
+# reference.
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -746,6 +752,33 @@ kpis:
           locator: "Examples 1 and 2 (net energy and net steam per kg of cyclohexanone); background (prior art); claim 8"
           kind: other
           accessed: "2026-12-02"
+  ip-specific-acetone:
+    title: Acetone per t of isophorone, liquid-phase condensation with alkali, unallocated
+    unit: t/t
+    references:
+      - id: de1095818-ip-acetone
+        range: [1.261, 1.617]
+        basis: unallocated
+        note: "Our reading of comparative test II (80 parts acetone, 20 parts water, 0.04 parts NaOH, 220 degC, about 30 min; 28 % of the acetone converted, of it 78 % to isophorone, 9 % to mesityl oxide and 13 % to higher condensates): the lower end is the stoichiometric floor, 3 x 58.08 / 138.21; the upper end the consumption at the 78 % yield on converted acetone, 1.261 / 0.78, with the unconverted acetone recycled but the mesityl oxide neither recycled nor the condensates hydrolysed. A plant that recycles the mesityl oxide and hydrolyses the condensates should lie between. A 1958 patent example, not a plant's consumption; machine-translated OCR text."
+        conditions: {technology: "liquid-phase self-condensation of acetone with below 0.1 wt% NaOH and about 20 wt% water at 220 degC in a pulsed packed reactor", region: DE, year: 1958}
+        source:
+          citation: "Bergwerksgesellschaft Hibernia AG (1960) Verfahren zur Herstellung von Isophoron. German Patent DE 1 095 818 B (filed 1958-09-15)"
+          url: https://patents.google.com/patent/DE1095818B/en
+          locator: "comparative test II (Vergleichsversuch II)"
+          kind: other
+          accessed: "2026-12-10"
+  ip-specific-steam:
+    title: Steam (as heat) per t of isophorone, liquid-phase condensation with alkali, unallocated
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant or pilot figure for the steam of an isophorone plant found (searched
+      2026-12-10: DE 1 095 818 B, US 3,497,558 A, US 8,889,914 B2, US 8,884,066 B2, US 9,035,102 B2,
+      web search; the encyclopedias are licensed). The patents give conditions and recoveries, no
+      energy (processes/isophorone-1 DESIGN.md D-012).
+  ip-specific-electricity:
+    title: Electricity per t of isophorone, liquid-phase condensation with alkali, unallocated
+    unit: kWh/t
+    no_open_reference: "No open plant figure found (searched as for ip-specific-steam, 2026-12-10)."
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -955,3 +988,10 @@ datasets:
     kpis:
       chn-specific-phenol: {expression: feed:PHF / product:PROD, per: product:PROD, reference: us10301243-phenol-to-cyclohexanone}
       chn-specific-energy: {expression: (feed:LPS + feed:HPS + feed:POWER) / product:PROD, per: product:PROD, reference: us10301243-net-energy}
+  - process: isophorone-1
+    dataset: isophorone-by-liquid-phase-condensation-of-acetone-with-potassium-hydroxide-40-kt-a
+    conditions: {technology: "liquid-phase self-condensation of acetone with 0.06 wt% KOH and about 20 wt% water, adiabatic reactor to 493 K at 5.0 MPa(a), acetone recycle, hydrolysis of the higher condensates heated by a 3.7 MPa(a) wastewater column, decanter, light-ends and vacuum isophorone columns; 40 kt/a", basis: "concept balance solved by core; per-pass yields of DE 1 095 818 comparative test II, the process stages of US 8,889,914 B2, ASSUMED splits and refluxes, no heat integration (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      ip-specific-acetone: {expression: feed:ACEF / product:IPP, per: product:IPP, reference: de1095818-ip-acetone}
+      ip-specific-steam: {expression: (feed:MPS + feed:HPS) / product:IPP, per: product:IPP}
+      ip-specific-electricity: {expression: feed:POWER / product:IPP, per: product:IPP}
