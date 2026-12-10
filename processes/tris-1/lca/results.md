@@ -83,14 +83,14 @@ Counted as fossil (no biogenic fraction declared): feed:FORMALIN, feed:NMF, feed
 | product:CW (output) | operation | 8.79015 kWh | assumed | factor:cooling-water-kwh |
 | product:CHW (output) | operation | 2.32313 kWh | calculated | factor:chilled-water-kwh |
 | product:BRINE (output) | operation | 0.39834 kWh | calculated | factor:brine-kwh |
-| emission:CH2O (output) | operation | 4.09825e-05 kg | calculated | free |
+| emission:CH2O (output) | operation | 4.09825e-05 kg | calculated | elementary:air, fossil |
 | emission:DHN (output) | operation | 0 kg | calculated | free |
 | emission:H2 (output) | operation | 0 kg | calculated | free |
 | emission:H2O (output) | operation | 0.0038742 kg | calculated | free |
-| emission:MEOH (output) | operation | 0.250644 kg | calculated | free |
+| emission:MEOH (output) | operation | 0.250644 kg | calculated | elementary:air, fossil |
 | emission:MTRIS (output) | operation | 0 kg | calculated | free |
 | emission:NI (output) | operation | 0 kg | calculated | free |
-| emission:NM (output) | operation | 8.80443e-08 kg | calculated | free |
+| emission:NM (output) | operation | 8.80443e-08 kg | calculated | elementary:air, fossil |
 | emission:SER (output) | operation | 0 kg | calculated | free |
 | emission:TNM (output) | operation | 0 kg | calculated | free |
 | emission:TRIS (output) | operation | 0 kg | calculated | free |
@@ -108,7 +108,7 @@ Counted as fossil (no biogenic fraction declared): feed:FORMALIN, feed:NMF, feed
 | transport:inbound-road (input) | operation | 1.49703 tkm | assumed | factor:desnz-ghg-2026:lorry-hgv-gb |
 
 Co-products are listed with what is made alongside one functional unit.
-Without burden (free): feed:NIF, product:VENT, emission:CH2O, emission:DHN, emission:H2, emission:H2O, emission:MEOH, emission:MTRIS, emission:NI, emission:NM, emission:SER, emission:TNM, emission:TRIS, emission:TRIS_S.
+Without burden (free): feed:NIF, product:VENT, emission:DHN, emission:H2, emission:H2O, emission:MTRIS, emission:NI, emission:SER, emission:TNM, emission:TRIS, emission:TRIS_S.
 
 ## Gaps (baseline)
 
@@ -130,6 +130,16 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | disposal:consumable.activated-carbon | 0.0200084 kg | declared missing: no background available (not mapped yet; connect to: incineration of spent activated carbon, per kg) |
 | climate-change | consumable:raney-nickel | 0.00154231 kg | declared missing: no background available (not mapped yet; connect to: Raney nickel catalyst (nickel-aluminium alloy leached with sodium hydroxide)) |
 | climate-change | disposal:consumable.raney-nickel | 0.00154231 kg | declared missing: no background available (not mapped yet; connect to: treatment of spent nickel catalyst, per kg) |
+
+## Outside the methods (baseline)
+
+Elementary flows a method does not list contribute nothing to that category by the method's definition; they are no gaps.
+
+| category | flow | quantity | method |
+|---|---|---|---|
+| climate-change | emission:CH2O | 4.09825e-05 kg | ipcc2021-gwp100: CAS 50-00-0, air, fossil |
+| climate-change | emission:MEOH | 0.250644 kg | ipcc2021-gwp100: CAS 67-56-1, air, fossil |
+| climate-change | emission:NM | 8.80443e-08 kg | ipcc2021-gwp100: CAS 75-52-5, air, fossil |
 
 ## Boundary check
 

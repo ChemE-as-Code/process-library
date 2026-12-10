@@ -74,7 +74,7 @@ Counted as fossil (no biogenic fraction declared): feed:TRISF, feed:ETOHF.
 | product:EAIR (output) | operation | 0.113903 kg | calculated | emission |
 | product:CW (output) | operation | 3.25543 kWh | assumed | factor:cooling-water-kwh |
 | product:BRINE (output) | operation | 0.103121 kWh | calculated | factor:brine-kwh |
-| emission:ETOH (output) | operation | 0.111537 kg | calculated | free |
+| emission:ETOH (output) | operation | 0.111537 kg | calculated | elementary:air, fossil |
 | emission:H2O (output) | operation | 0.00236626 kg | calculated | free |
 | emission:HCL (output) | operation | 0 kg | calculated | free |
 | emission:TRIS (output) | operation | 0 kg | calculated | free |
@@ -89,7 +89,7 @@ Counted as fossil (no biogenic fraction declared): feed:TRISF, feed:ETOHF.
 | transport:inbound-road (input) | operation | 0.853341 tkm | assumed | factor:desnz-ghg-2026:lorry-hgv-gb |
 
 Co-products are listed with what is made alongside one functional unit.
-Without burden (free): emission:ETOH, emission:H2O, emission:HCL, emission:TRIS, emission:TRISHCL, emission:TRISHCL_S, emission:TRIS_S.
+Without burden (free): emission:H2O, emission:HCL, emission:TRIS, emission:TRISHCL, emission:TRISHCL_S, emission:TRIS_S.
 
 ## Gaps (baseline)
 
@@ -103,6 +103,14 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | product:EINC | 0.113908 kg | declared missing: no background available (the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates)) |
 | climate-change | consumable:activated-carbon | 0.00294171 kg | declared missing: no background available (not mapped yet; connect to: activated carbon from coal or coconut shell) |
 | climate-change | disposal:consumable.activated-carbon | 0.00294171 kg | declared missing: no background available (not mapped yet; connect to: incineration of spent activated carbon, per kg) |
+
+## Outside the methods (baseline)
+
+Elementary flows a method does not list contribute nothing to that category by the method's definition; they are no gaps.
+
+| category | flow | quantity | method |
+|---|---|---|---|
+| climate-change | emission:ETOH | 0.111537 kg | ipcc2021-gwp100: CAS 64-17-5, air, fossil |
 
 ## Boundary check
 
