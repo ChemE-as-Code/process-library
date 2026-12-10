@@ -11,7 +11,7 @@ ASU-1 studies: `H-01` main air compressor and precooling (P-01), `H-02` front-en
 (TSA, P-02), `H-03` cold box (P-03), `H-04` products, storage and backup supply (P-04).
 
 There is no study until you start one: `cheme safety hazop init H-01 --title "..." --input
-pid/P-01.xml --input control/cause-effect.yaml`. A new study is a draft and has no judgements.
+pid/P-01.dexpi.yaml --input control/cause-effect.yaml`. A new study is a draft and has no judgements.
 
 ## The study file
 
@@ -23,7 +23,7 @@ title: Feed vessel and transfer pump
 scope: what the study covers, and what it does not
 modes: [{id: normal, title: Normal operation}]
 analysed:                        # the files analysed, at the revision analysed (cheme safety hazop stamp)
-  - {path: pid/P-01.xml, revision: 'sha256:...', relation: analyses}
+  - {path: pid/P-01.dexpi.yaml, revision: 'sha256:...', relation: analyses}
 risk_matrix: safety/risk-matrix.yaml
 assessment_basis: how risk is ranked (initial before safeguards, residual with them)
 nodes:

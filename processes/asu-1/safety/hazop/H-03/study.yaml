@@ -28,7 +28,7 @@ modes:
   - {id: maintenance, title: Maintenance, description: "Isolation, purging, work at or inside the cold box casing, perlite removal."}
   - {id: power-fail, title: Power failure, description: "Total or partial loss of power, and of instrument air where it follows; the cold box held cold."}
 analysed:
-  - {path: pid/P-03.xml, revision: 'sha256:235e98f0603f8cfca6becdf4f1e4778aa4f23ea23b0d06ee05b04acb459c9cb9', relation: analyses}
+  - {path: pid/P-03.dexpi.yaml, revision: 'sha256:27403b80a6ecb82723c00f2ac63fb9043bafcde742aacc17f0350547c3424916', relation: analyses}
   - {path: control/cause-effect.yaml, revision: 'sha256:d9d0e70a70f47a0f2da6cc190d3b7d1b3b9427dcb4d61b724c6e3f67c6755b54', relation: analyses}
   - {path: control/instrument-list.yaml, revision: 'sha256:3295b455c03f97c7272fdd4b39bee1b5e05295211ab6205a909f6d7a0d453368', relation: analyses}
   - {path: equipment/equipment-list.yaml, revision: 'sha256:7dd6ae258db62812479ac0e0e7c520b82a46de4f02ee2020db2f5d4013870490', relation: analyses}
@@ -37,6 +37,7 @@ analysed:
   - {path: process/design-basis.yaml, revision: 'sha256:4f0fdd7e51029eafcf48243fd59f36669968a4b82652571a3fac69998f747f2e', relation: analyses}
   - {path: process/flowsheet.yaml, revision: 'sha256:55cd2ae5678e325e705eedf0b15cce079e9c606f611e4c853f84fd12fe6d439b', relation: analyses}
   - {path: control/loops.yaml, revision: 'sha256:15d7fb57f188a0436b405b61f1e8f7abca433b99f40494a90081ed66448e4ebe', relation: analyses}
+  - {path: pid/P-03.drawing.dexpi.yaml, revision: 'sha256:75b494c8702c8fd7f922e28f3c0d5f69633f7a0dad43fea44300b5c2f1186e82', relation: analyses}
 risk_matrix: safety/risk-matrix.yaml
 assessment_basis: >-
   IEC 61882 guide words applied to the parameters of each node's design intent, in every mode
@@ -62,6 +63,16 @@ notes: >-
   instrument and control, mechanical, safety, and the MAC / cold box / TSA suppliers as
   needed). No session has been held: every node, scenario, safeguard, rating and action in
   this file is a proposal by an agent (status proposed, by agent).
+
+  Re-stamped 2026-12-10 for a notation change only, not after a team reassessment: the
+  analysed sheet pid/P-03.xml was converted to pyDEXPI's YAML notation (pid/P-03.dexpi.yaml
+  with its drawing pid/P-03.drawing.dexpi.yaml) by `cheme pid yaml export --replace`, a
+  lossless conversion under ADR 0094 of cheme-as-code (core #486). It was verified by round
+  trip: pyDEXPI's round-trip check passed, and the YAML imported back gives the original XML
+  byte for byte apart from the pyDEXPI version comment; validate (apart from
+  hazop-input-changed), the layout model, the layout report and the gates are unchanged. No
+  node, deviation, scenario, safeguard, rating or action of this study changed; the other
+  analysed inputs keep their revisions.
 nodes:
   # ---------------------------------------------------------------- N1 booster
   - id: H03-N1

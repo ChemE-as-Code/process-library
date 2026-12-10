@@ -19,9 +19,11 @@ concurrency:
 permissions:
   contents: read
 
-# core v1.13.0 cc94ad8 (core main 2026-12-03, after the v1.13.0 release b97a833): block balances
-# solved by non-negative least squares over dependent reactions (core #426), compositions summing to
-# 1 within rounding (#427), CF4/C2F6/HFC-134a climate factors (#428). Keep the version and short SHA together: the NBS regression
+# core v1.13.0 328f25a (core main 2026-12-10, after the v1.13.0 release b97a833): a sheet in pyDEXPI's
+# YAML notation keeps its stem and gives the same layout model and findings as its XML, and
+# `cheme pid yaml export --replace` (core #486, ADR 0094); earlier: block balances solved by
+# non-negative least squares (core #426), compositions summing to 1 within rounding (#427),
+# CF4/C2F6/HFC-134a climate factors (#428). Keep the version and short SHA together: the NBS regression
 # test reads this version note. The installed source is pinned by full SHA in every URL below.
 # This retains the generator 7 and offpage-lint support. An unpinned
 # install turned validate red when core changed its generated LCA records (#91). Bump the pin
@@ -86,7 +88,7 @@ jobs:
       # core and pyDEXPI are public: no credentials.
       - uses: astral-sh/setup-uv@v6
       # core v1.13.0, pinned by commit (tests/test_workflows.py)
-      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
+      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@328f25a0ea338660fbe55d7c53d3d422027048bd"
       - run: cheme fmt --check
       - run: cheme validate
       # core's LCA files (lca/manifest.json, dataset.yaml, results.csv, ...) must be the run of the
@@ -152,7 +154,7 @@ jobs:
     timeout-minutes: 15
     env:
       # core v1.13.0 (the same commit as every job)
-      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@328f25a0ea338660fbe55d7c53d3d422027048bd"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         # Full history here only: the catalog records each process folder's last commit
@@ -199,7 +201,7 @@ jobs:
     timeout-minutes: 40
     env:
       # core v1.13.0 (the same commit as every job, tests/test_workflows.py)
-      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
+      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@328f25a0ea338660fbe55d7c53d3d422027048bd"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -227,7 +229,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       # core v1.13.0 with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
-      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@4ff57a087db8e8401e68fae6020bdb73e3c79286"
+      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@328f25a0ea338660fbe55d7c53d3d422027048bd"
       - name: balance scripts reproduce the flowsheet
         env:
           FULL: ${{ needs.discover.outputs.full }}
