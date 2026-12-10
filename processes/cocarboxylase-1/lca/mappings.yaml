@@ -1,10 +1,18 @@
 # cocarboxylase-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. The MP and LP steam are counted as heat
-# delivered (kWh), as ibuprofen-1 does. The shared lci/mappings.yaml links the water, electricity,
-# cooling water and waste water; the other purchased inputs (thiamine, phosphoric acid, P2O5, caustic
-# soda, hydrochloric acid, methanol, the extractant) are gaps in the Atlas build (CONTRIBUTING,
-# "Gaps"), never mapped to a guess (DESIGN.md D-014).
+# delivered (kWh), as ibuprofen-1 does. Library producers are linked kg for kg where the grade
+# is the one the feed takes (thiamine chloride hydrochloride 99.6 wt% and the 33 wt% hydrochloric
+# acid; methanol); the links of thiamine-1 resolve once that process is on main. The shared
+# lci/mappings.yaml links the water, electricity, cooling water and waste water. Phosphoric acid,
+# P2O5, the dilute caustic solutions and the extractant stay gaps in the Atlas build
+# (CONTRIBUTING, "Gaps"): processes/phosphoric-acid-1 makes wet-process merchant acid of 54 wt% P2O5
+# (not the purified 85 % grade), and the caustic solutions are 10, 1.5 and 20 wt% of chlor-alkali-1's
+# 50 wt% product (DESIGN.md D-014).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:THIAF": {dataset: {path: processes/thiamine-1/lca/dataset.yaml, product: "product:THCL"}, source: "the Atlas producer thiamine-1, thiamine chloride hydrochloride 99.6 wt%; this feed counts 99 wt% with 1 wt% water, kg for kg (D-014)"}
+  "feed:HCLR": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, the grade this make-up takes; kg for kg (D-017)"}
+  "feed:HCLT": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, the grade the pH trim takes; kg for kg (D-017)"}
+  "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, grade AA methanol; kg for kg (D-014)"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the melt vessel, counted as heat delivered (kWh), D-013"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the evaporators, the recovery column, the dryer and the quench, counted as heat delivered (kWh), D-013"}

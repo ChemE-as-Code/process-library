@@ -4,31 +4,31 @@
 # choices of this concept study; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
 capacity:
-  basis: dried cocarboxylase tetrahydrate (14.4 wt% crystal water, 0.5 wt% free volatiles) to packing at the battery limit, non-sterile bulk, before any parenteral fill and finish
+  basis: dried cocarboxylase tetrahydrate (14.4 wt% crystal water, 0.25 wt% free volatiles) to packing at the battery limit, non-sterile bulk, before any parenteral fill and finish
   product_t_per_year: 2.0               # design brief of the issue (D-002)
   operating_hours_per_year: 7920        # ASSUMED (D-002): 330 days of 24 h, batch operation
   batch_kg: 6.59867                     # ASSUMED (D-004): one batch of dried product every 26 h
   batches_per_year: 304.6               # from the recipe (process/recipe.yaml), 26 h cycle, the 24 h vacuum drying the bottleneck
 feeds:
-  - name: Thiamine chloride hydrochloride (purchased; thiamine-1 once it exists)
-    source_of_values: "ASSUMED 1 wt% water; the hygroscopic water of the feed consumes P2O5 (D-005)"
+  - name: Thiamine chloride hydrochloride (purchased; made by thiamine-1)
+    source_of_values: "ASSUMED 1 wt% water as humidity pick-up of the dried salt (thiamine-1 gives 0.18 wt%); the water of the feed consumes P2O5 (D-005)"
     composition: "thiamine chloride hydrochloride 99 wt%, water 1 wt%"
   - name: Phosphoric acid 85 wt% and phosphorus pentoxide (melt)
-    source_of_values: "US 5,047,223 Ex.1A: 250 g acid and 200 g P2O5 per 200 g thiamine, acid strength ASSUMED 85 wt% (D-005)"
+    source_of_values: "US 5,047,223 Ex.1A: 250 g acid and 200 g P2O5 per 200 g thiamine (US 2,991,284 Ex.1 uses 89 % acid and 2.25 and 1.75 kg per kg), acid strength ASSUMED 85 wt% (D-005)"
   - name: Quench water, deionised water for the columns
     source_of_values: "US 5,047,223 Ex.1B (2 parts per part of melt) and Ex.1D, E (3 L bed, 20 L of water); cycles ASSUMED (D-007, D-010)"
   - name: Tri-n-octylamine / methyl isobutyl carbinol 75:25 (make-up of the circulating extractant)
     source_of_values: "US 5,047,223 Ex.1C; losses ASSUMED (D-008)"
-  - name: Sodium hydroxide (10 wt% back-extraction, 1.5 wt% resin regeneration, 20 wt% absorber and neutralisation) and hydrochloric acid 10 wt% (resin strip)
+  - name: Sodium hydroxide (10 wt% back-extraction, 1.5 wt% resin regeneration, 20 wt% absorber) and hydrochloric acid 33 wt% (make-up of the 10 wt% strip acid, pH trim of the effluent)
     source_of_values: "US 5,047,223 Ex.1E for the resin regenerants; the rest ASSUMED (D-008, D-010)"
   - name: Methanol (make-up of the antisolvent, 90 % recovered)
     source_of_values: "US 5,047,223 Ex.1D (4 volumes); recovery ASSUMED (D-011, D-012)"
 products:
   - name: Cocarboxylase tetrahydrate
-    purity: "model: crystals of the pure tetrahydrate with 0.5 wt% free volatiles and the 0.5 wt% of the cut's TMP and salts dissolved in the cake liquor; the specification (HPLC at least 98 %, TMP and thiamine specified, low endotoxin) is not modelled (L-6)"
+    purity: "model: crystals of the pure tetrahydrate with 0.25 wt% free volatiles (about 2500 ppm methanol, below the ICH Q3C class 2 limit of 3000 ppm) and the 0.5 % of the cut's TMP and salts dissolved in the cake liquor; the specification (HPLC at least 98 %, TMP and thiamine specified, low endotoxin) is not modelled (L-6)"
     delivery: {temperature_K: 298.15, pressure_kPa_a: 101.325, battery_limit: packing under nitrogen (not in the boundary)}
   - name: Neutralised effluent
-    note: "1055 kg/kg, 2.56 kg/kg of phosphorus (as disodium phosphate), 13 kg/kg of chlorine (as NaCl), 0.10 kg/kg of nitrogen and 0.057 kg/kg of sulfur as thiamine esters, to waste-water treatment"
+    note: "856 kg/kg, phosphate buffer at about pH 7, 2.56 kg/kg of phosphorus, 1.2 kg/kg of chlorine (as NaCl), 0.10 kg/kg of nitrogen and 0.057 kg/kg of sulfur as thiamine esters; P about 3 g/L needs on-site precipitation before waste-water treatment"
   - name: Clean condensate of the diphosphate cut
     note: "22.7 kg/kg water, reused on the site (ASSUMED)"
 utilities:

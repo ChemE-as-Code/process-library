@@ -9,31 +9,29 @@ summary: >-
   hydrolyses, extracts the phosphate, separates the diphosphate on ion-exchange resins and crystallises
   the tetrahydrate with methanol; the monophosphate is recycled. Concept stage, 2 t/a.
 description: |
-  Thiamine chloride hydrochloride (a purchased input; the library's thiamine-1 once it exists) is
-  dosed over 2.5 h into a melt of polyphosphoric acid made from 85 % phosphoric acid and P2O5 (1.25 kg
-  of acid and 1.0 kg of P2O5 per kg of thiamine units, US 5,047,223 Example 1A) at 403 K; the HCl
-  leaves as a gas and is absorbed in caustic soda. The melt is a statistical mixture of the mono-,
-  di-, tri- and tetraphosphate esters (HPLC area shares 37 : 34 : 15 : 13, taken here as mole shares).
-  It is run into two parts of water and held 1 h at 343 K, which cleaves the tri- and tetraphosphates
-  (a first-order cascade fitted to the 1 h and 3.5 h points of the patent). The phosphoric acid
-  (about 3 kg per kg of product of the P in the feed ends in the effluent) is extracted into 75 wt%
-  trioctylamine in methyl isobutyl carbinol and the extractant regenerated with NaOH. A weak-base
-  resin takes the rest of the phosphoric acid; a strong-acid resin (5 cycles a batch, bed loaded as
-  the example's 3 L per 200 g of thiamine) gives a first cut of the polyphosphates, the thiamine
-  diphosphate cut and, stripped with 10 % HCl, the monophosphate, which is evaporated to a syrup and
-  returned to the next melt (re-esterified to the same ester distribution). The diphosphate cut is
-  evaporated to about 40 wt%, crystallised with four volumes of methanol at 278 K (an assumed 76 %
-  yield), filtered, washed and vacuum-dried at 298 K, so that the four crystal waters stay. The
-  methanol is recovered by distillation (90 %).
+  Thiamine chloride hydrochloride (a purchased input, made by the library's thiamine-1) is dosed over 2.5 h at 403 K into a melt of
+  polyphosphoric acid made from 85 % phosphoric acid and P2O5 (ratios of US 5,047,223 Example 1A: 1.25 kg of acid and 1.0 kg of P2O5 per kg
+  of thiamine units; the order of addition and the temperature of US 2,991,284 Example 1: P2O5 first, thiamine into the cooled melt). The
+  recycled thiamine monophosphate (TMP) syrup is dried first, before any P2O5 is dosed. The HCl leaves as a gas and is absorbed in caustic
+  soda. The melt is a statistical mixture of the mono-, di-, tri- and tetraphosphate esters (HPLC area shares 37 : 34 : 15 : 13, read here as
+  mole shares of thiamine units, DESIGN.md D-005). It is run into two parts of water and held 1 h at 343 K, which cleaves the tri- and
+  tetraphosphates (a first-order cascade fitted to the 1 h and 3.5 h points of the patent). The phosphoric acid (2.3 kg of P per kg of
+  product is extracted, 7.4 kg of H3PO4) is taken into 75 wt% trioctylamine in methyl isobutyl carbinol and the extractant regenerated with
+  NaOH. A weak-base resin takes the rest of the phosphoric acid; a strong-acid resin (5 cycles a batch, a 1.0 m high bed loaded as the
+  example's 3 L per 200 g of thiamine) gives a first cut of the polyphosphates, the thiamine diphosphate cut and, stripped with 10 % HCl, the
+  monophosphate, which is evaporated to a syrup and returned to the next melt (re-esterified to the same ester distribution). The
+  condensate of that evaporator (about 10 wt% HCl) is recycled as strip acid with a small 33 % HCl make-up. The diphosphate cut is evaporated
+  to about 40 wt%, crystallised with four volumes of methanol at 278 K (an assumed 76 % yield), filtered, washed and vacuum-dried at 298 K
+  to 0.25 wt% free volatiles (about 2500 ppm methanol), so that the four crystal waters stay. The methanol is recovered by distillation
+  (90 %). The effluent is neutralised to the phosphate buffer (about pH 7); its phosphorus needs chemical precipitation (ferric chloride,
+  counted as a consumable).
 
-  The flowsheet is calculated by cheme-as-code (core main after 1.14.0, DESIGN.md): conversion
-  steps, an assumed-kinetics semi-batch phosphorylation and batch hydrolysis, specified-yield
-  columns (`cheme process columns`), component separators, an imposed-yield crystalliser, filter and
-  hydrate-retaining dryer, three recycles torn and seven design specifications. The recipe gives a
-  26 h cycle (the 24 h vacuum drying the bottleneck; 305 batches a year) and sizes the melt vessel
-  (0.16 m3) and the resin beds (13 L and 84 L). The semi-batch phosphorylation has a screened
-  adiabatic rise of 8.6 K (an assumed heat of reaction) and an MTSR of 403.4 K against an MTT of 448 K;
-  the P2O5 dissolution (about 140 K adiabatic, by hand) is not screened by core. No TD24 is sourced.
+  The flowsheet is calculated by cheme-as-code (the library's pinned core 1.14.0, DESIGN.md): conversion steps, an assumed-kinetics
+  semi-batch phosphorylation and batch hydrolysis, specified-yield columns (`cheme process columns`), component separators, an
+  imposed-yield crystalliser, filter and hydrate-retaining dryer, three recycles torn and seven design specifications. The recipe gives a
+  26 h cycle (the 24 h vacuum drying the bottleneck; 305 batches a year) and sizes the melt vessel (0.08 m3) and the resin beds (13 L and
+  84 L). The semi-batch phosphorylation has a screened adiabatic rise of 8.6 K (an assumed heat of reaction) and an MTSR of 403.4 K against an MTT of
+  448 K; the P2O5 dissolution (about 200 K adiabatic on the dried charge, by hand) is not screened by core. No TD24 is sourced.
 families: [nitrogen-organics]
 keywords: [cocarboxylase, thiamine diphosphate, thiamine pyrophosphate, ThDP, thiamine monophosphate, polyphosphoric acid, phosphorylation, vitamin B1, ion exchange, antisolvent crystallisation, hydrate, trioctylamine, batch, pharmaceuticals, active pharmaceutical ingredient, phosphate]
 facets:
@@ -54,36 +52,37 @@ validation:
     the batch hydrolysis R201 (ASSUMED rate laws and heats), the conversion steps, the specified-
     yield columns C401 and C402, the separators (ASSUMED recoveries), the imposed-yield
     crystalliser, the filter and the dryer are calculated by cheme process propagate; the duties of
-    the evaporators, the recovery column and the cooler are hand arithmetic. The recipe's year-average
-    rate agrees with the flowsheet. Thermal screening: R102 dT_ad 8.6 K, MTSR 403.4 K, MTT 448 K
+    the evaporators, the recovery column and the cooler are hand arithmetic, and so are the make-up flows of the strip acid.
+    The recipe's year-average rate agrees with the flowsheet. Thermal screening: R102 dT_ad 8.6 K, MTSR 403.4 K, MTT 448 K
     (no criticality class without a TD24); the P2O5 dissolution is not screened. Preliminary
     cradle-to-gate screening carbon footprint (partial: thiamine, hydrochloric acid, methanol,
-    extractant and resin are gaps; phosphoric acid, P2O5 and caustic soda are proxies of published
-    single values). Not reviewed. Needs core main after 1.14.0 (`cheme process columns`, antisolvent
-    crystallisation, hydrate dryer).
+    extractant and resin are gaps in the core run; phosphoric acid, P2O5 and caustic soda are proxies of published
+    single values). The recycle of the TMP is an assumption (impurity build-up not modelled). Not reviewed; reproducible
+    with the library's pinned core 1.14.0.
 chemistry:
   inputs:
-    - {chemical: thiamine-chloride-hydrochloride, role: feedstock, inventory_key: "feed:THIAF", note: "Thiamine chloride hydrochloride, 1 wt% water (purchased; thiamine-1 once it exists), 1.29 kg/kg product including the TMP recycle"}
+    - {chemical: thiamine-chloride-hydrochloride, role: feedstock, inventory_key: "feed:THIAF", note: "Thiamine chloride hydrochloride, 1 wt% water (purchased; thiamine-1), 1.29 kg/kg product including the TMP recycle"}
     - {chemical: phosphoric-acid, role: feedstock, inventory_key: "feed:H3PF", note: "Phosphoric acid 85 wt%, 4.35 kg/kg"}
     - {chemical: phosphorus-pentoxide, role: feedstock, inventory_key: "feed:P2O5F", note: "Phosphorus pentoxide, 3.48 kg/kg (counted as P2O5)"}
     - {chemical: water, role: feedstock, inventory_key: "feed:QWF", note: "Quench water, 22.2 kg/kg"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DIWF", note: "Deionised water of the resin columns, 757 kg/kg (equilibration, washes, elution, rinses)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:HCLW", note: "Deionised water that makes up the strip acid, 2.3 kg/kg"}
     - {chemical: trioctylamine, role: feedstock, inventory_key: "feed:ORGF", note: "Extractant make-up, trioctylamine and methyl isobutyl carbinol 75:25, 0.066 kg/kg (the circulating inventory is not counted)"}
     - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHX", note: "Sodium hydroxide 10 wt% of the back-extraction, 63 kg/kg"}
     - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHC", note: "Sodium hydroxide 1.5 wt% of the weak-base resin regeneration, 16 kg/kg"}
-    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLR", note: "Hydrochloric acid 10 wt% of the strong-acid resin strip, 134 kg/kg"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLR", note: "Hydrochloric acid 33 wt%, the make-up of the strip acid (the evaporator condensate is recycled), 2.0 kg/kg"}
     - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "Methanol make-up of the crystallisation, 1.2 kg/kg (90 % recovered)"}
     - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHS", note: "Sodium hydroxide 20 wt% of the HCl off-gas absorber, 5.4 kg/kg"}
-    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHT", note: "Sodium hydroxide 20 wt% of the effluent neutralisation, 71 kg/kg"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLT", note: "Hydrochloric acid 33 wt% for the pH trim of the effluent, 1.0 kg/kg"}
   outputs:
-    - {chemical: cocarboxylase-tetrahydrate, role: main-product, inventory_key: "product:PROD", note: "Dried cocarboxylase tetrahydrate (14.4 wt% crystal water, 0.5 wt% free volatiles), to packing"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised effluent, 1055 kg/kg, carrying 2.56 kg/kg of phosphorus as disodium phosphate and 13 kg/kg of chlorine as NaCl, to waste-water treatment"}
+    - {chemical: cocarboxylase-tetrahydrate, role: main-product, inventory_key: "product:PROD", note: "Dried cocarboxylase tetrahydrate (14.4 wt% crystal water, 0.25 wt% free volatiles, about 2500 ppm methanol), to packing"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised effluent (phosphate buffer, pH about 7), 856 kg/kg, carrying 2.56 kg/kg of phosphorus and 1.2 kg/kg of chlorine, to on-site phosphorus precipitation and waste-water treatment"}
     - {chemical: water, role: co-product, inventory_key: "product:COND", note: "Clean evaporator condensate of the diphosphate cut, 22.7 kg/kg, reused on the site (ASSUMED)"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "6.7 kWh/kg: agitators, pumps and vacuum pumps (ASSUMED year averages)"}
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "122 kWh/kg of LP steam 350 kPa(a): the evaporators (mostly the HCl strip eluate), the recovery column, the dryer and the quench"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "3.2 kWh/kg of MP steam 1100 kPa(a): the melt"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "19 kWh/kg of heat rejected to cooling water"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "15 kWh/kg of heat rejected to cooling water"}
     - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "109 kWh/kg of heat removed at 278 K (the vacuum condensers and the crystalliser)"}
 basis:
   capacity: "2 t/a dried cocarboxylase tetrahydrate: 6.6 kg per batch every 26 h, 305 batches a year in 7920 h on a dedicated train, ASSUMED (DESIGN.md D-002, D-004)"
@@ -95,8 +94,8 @@ references:
   - {title: "Beijing Jingwei Xinkang (2011) CN101787048B: preparation of cocarboxylase (pilot batch of 20 kg of thiamine, Example 4; specification of the tetrahydrate)", url: "https://patents.google.com/patent/CN101787048B/en"}
   - {title: "Hangzhou Demo (2007) CN1887891A: preparation of cocarboxylase tetrahydrate (drying at 25 C or less under vacuum)", url: "https://patents.google.com/patent/CN1887891A/en"}
   - {title: "Pinchukova, N. A. et al. (2013) Synthesis of cocarboxylase: process intensification via microwave irradiation. East.-Eur. J. Enterp. Technol. 6/6(66), 20-26", doi: 10.15587/1729-4061.2013.19203}
-  - {title: "Euro Chlor (2022, updated September 2022) Eco-profile of the European chlor-alkali industry: caustic soda 0.66 kg CO2 per kg (100 % basis)", url: "https://eurochlor.org/news/2022-eco-profile-study-now-updated-with-improved-data"}
-  - {title: "Carbon footprint analysis of phosphoric acid production by the wet process at PT Petrokimia Gresik. E3S Web Conf. 517, 08005 (2024)", doi: 10.1051/e3sconf/202451708005}
+  - {title: "Euro Chlor (September 2022 update) Eco-profile of the European chlor-alkali industry, Table 11: caustic soda 0.66 kg CO2-eq per kg NaOH (100 % basis, EF method)", url: "https://eurochlor.org/app/uploads/2022/09/Eco_profile-study-update-September-2022.pdf"}
+  - {title: "Alimatun et al. (2024) Carbon footprint analysis of phosphoric acid production using the wet process at PT Petrokimia Gresik. E3S Web Conf. 517, 08005 (CC BY 4.0): 1378.25 kg CO2 per t of P2O5", doi: 10.1051/e3sconf/202451708005}
   - {title: "thermo 0.6.1 and chemicals 1.5.2 (Caleb Bell and contributors, MIT): formation enthalpies, boiling points, each with its method and underlying work (DESIGN.md SRC-8) (package values, library ADR 0037)", url: "https://github.com/CalebBell/thermo"}
 lca:
   source: auto

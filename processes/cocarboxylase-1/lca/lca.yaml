@@ -24,7 +24,7 @@ allocation:
   source: "one product: the TMP co-product is recycled to the phosphorylation in the base case, so no allocation is needed (D-014); the sensitivity with TMP sold is in lca/README.md"
 flows:
   # raw materials
-  - {key: "feed:THIAF", missing: "thiamine chloride hydrochloride is a purchased input; thiamine-1 (issue #1408) is not in the library yet. Connect to: processes/thiamine-1 once it exists (product thiamine chloride hydrochloride); no proxy is linked (D-014)", source: "flowsheet stream S_THIA (D-005)"}
+  - {key: "feed:THIAF", missing: "linked to processes/thiamine-1 (lca/mappings.yaml): thiamine chloride hydrochloride 99.6 wt% of the Grewe route, kg for kg; the link resolves in the Atlas build, core leaves it a gap, and thiamine-1 has no climate total yet (every contribution a gap, sited in China): the link adds structure, not a number (D-014)", source: "flowsheet stream S_THIA (D-005)"}
   - {key: "feed:H3PF", factor: "h3po4-85-proxy", proxy: "wet-process P2O5 of one plant stands for the P2O5 content of 85 % phosphoric acid; a lower bound, purified acid is higher (D-014)", source: "flowsheet stream S_H3P (D-005)"}
   - {key: "feed:P2O5F", factor: "p2o5-proxy", proxy: "wet-process P2O5 of one plant stands for merchant P2O5 made from white phosphorus; a lower bound that leaves out the furnace and the P4 combustion (D-014)", source: "flowsheet stream S_P2O5 (D-005)"}
   - {key: "feed:QWF", factor: "water-di", proxy: "mains water for process water", source: "flowsheet stream S_QW (D-007)"}
@@ -33,9 +33,10 @@ flows:
   - {key: "feed:NAOHX", factor: "naoh-10", proxy: "Euro Chlor 2022 caustic soda at 10 wt%", source: "flowsheet stream S_NX (D-008)"}
   - {key: "feed:NAOHC", factor: "naoh-1.5", proxy: "Euro Chlor 2022 caustic soda at 1.5 wt%", source: "flowsheet stream S_NC (D-010)"}
   - {key: "feed:NAOHS", factor: "naoh-20", proxy: "Euro Chlor 2022 caustic soda at 20 wt%", source: "flowsheet stream S_NS (D-008)"}
-  - {key: "feed:NAOHT", factor: "naoh-20", proxy: "Euro Chlor 2022 caustic soda at 20 wt%", source: "flowsheet stream S_NT (D-008)"}
-  - {key: "feed:HCLR", missing: "hydrochloric acid 10 wt%: no background in this study. Connect to: processes/hydrogen-chloride-1 (hydrochloric acid 33 wt%, diluted), a co-product acid of chlorine chemistry (D-014)", source: "flowsheet stream S_HR (D-010)"}
-  - {key: "feed:MEOHF", missing: "methanol make-up: no background in this study. Connect to: processes/methanol-1 (D-014)", source: "flowsheet stream S_MEF (D-011)"}
+  - {key: "feed:HCLT", missing: "linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%, kg for kg; core leaves it a gap (D-014)", source: "flowsheet stream S_NT, the pH trim of the effluent (D-017)"}
+  - {key: "feed:HCLR", missing: "linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%, kg for kg; core leaves it a gap and hydrogen-chloride-1 has no climate total (D-014)", source: "flowsheet stream S_HRF, the make-up of the strip acid (D-017)"}
+  - {key: "feed:HCLW", factor: "water-di", proxy: "mains water for deionised water", source: "flowsheet stream S_HRW (D-017)"}
+  - {key: "feed:MEOHF", missing: "linked to processes/methanol-1 (lca/mappings.yaml): methanol, kg for kg; core leaves it a gap and methanol-1 has no climate total (D-014)", source: "flowsheet stream S_MEF (D-011)"}
   # utilities
   - {key: "feed:POWER", factor: "desnz-ghg-2026:electricity-gb", proxy: "UK grid factor stands for the German site (screening, D-014)", source: "flowsheet energy streams PR101 to PC701 (D-013)"}
   - {key: "feed:MPS", factor: "steam-heat", proxy: "gas-boiler steam at 90 % efficiency, UK gas factor", source: "flowsheet energy streams Q2 and Q3 (D-013)"}
@@ -66,12 +67,23 @@ consumables:
     source: "the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles x 0.7 kg/L (D-010)"
     missing: "not mapped yet (D-014); connect to: weak-base polystyrene anion resin"
     disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", missing: "not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg"}
+  - id: ferric-chloride
+    title: Ferric chloride for the precipitation of the effluent's phosphate (90 % P removal)
+    unit: kg
+    per_batch: 119.2
+    source: "ASSUMED 1.5 mol Fe per mol of P removed, 90 % of the effluent's 2.56 kg P per kg of crystals (82.7 mol/kg): 111.7 mol Fe/kg x 162.2 g/mol = 18.1 kg FeCl3 per kg x 6.58 kg of crystals a batch; adds 11.9 kg Cl per kg of crystals to the effluent and about 15 kg of dry FePO4 / Fe(OH)3 sludge per kg (D-017); the removal is on-site chemical precipitation, not in the flowsheet"
+    missing: "not mapped yet (D-017); connect to: ferric chloride solution for waste-water phosphorus removal (processes/ has none; lci/mappings.yaml has a ferric-chloride entry)"
+    disposal:
+      kind: waste
+      route: "the phosphate sludge (FePO4 and Fe(OH)3, about 15 kg dry per kg of crystals) to landfill or incineration, the mass counted as the FeCl3 charged (D-017)"
+      source: "as charged"
+      missing: "not mapped yet (D-017); connect to: disposal of an iron-phosphate sludge, per kg"
 operation:
   hours_per_year: 7920
   life_years: 20
   source: "design basis operating_hours_per_year 7920 (ASSUMED, the recipe's hours); 20 a service life ASSUMED"
 emission_exclusions:
-  - {id: vessel-vents, method: storage-tank, equipment: [R101, R102, R201, EX301, CR601, D601], reason: "No P&ID yet: the nitrogen pad displaced from the melt and quench vessels, the extractor's MIBC vapour and the methanol vapour of the crystalliser and the dryer's vacuum pump exhaust are not estimated beyond the losses the balance counts (open for basic engineering, D-014)."}
+  - {id: vessel-vents, method: storage-tank, equipment: [R-101, R-201, X-301, CR-601, DR-601, T-801, T-402], reason: "No P&ID yet: the nitrogen pad displaced from the melt and quench vessels, the extractor's MIBC vapour and the methanol vapour of the crystalliser and the dryer's vacuum pump exhaust are not estimated beyond the losses the balance counts (open for basic engineering, D-014)."}
 dataset:
   version: 0.1.0
   classification: {isic: "2100"}

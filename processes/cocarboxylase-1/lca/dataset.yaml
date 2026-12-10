@@ -21,7 +21,7 @@ technology: 'Batch plant: polyphosphoric acid melt from 85 % phosphoric acid and
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: emission-excluded:vessel-vents
-  title: storage-tank emissions of R101, R102, R201, EX301, CR601, D601
+  title: storage-tank emissions of R-101, R-201, X-301, CR-601, DR-601, T-801, T-402
   direction: output
   reason: 'No P&ID yet: the nitrogen pad displaced from the melt and quench vessels, the extractor''s
     MIBC vapour and the methanol vapour of the crystalliser and the dryer''s vacuum pump exhaust are not
@@ -37,7 +37,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 2010.0564
+  amount: 2005.0034400000002
   unit: kg/a
   source: product:PROD per hour x operation.hours_per_year (7920 h/a)
 classification:
@@ -51,7 +51,7 @@ exchanges:
 - key: feed:H3PF
   title: Phosphoric acid 85 wt% (merchant)
   type: input
-  amount: 1.0975
+  amount: 1.09816
   unit: kg
   link:
     factor: h3po4-85-proxy
@@ -97,15 +97,16 @@ exchanges:
       P2O5: P2O5
     source: stream table (S_P2O5)
 - key: feed:THIAF
-  title: Thiamine chloride hydrochloride (purchased; thiamine-1 once it exists)
+  title: Thiamine chloride hydrochloride (purchased; made by thiamine-1)
   type: input
   amount: 0.326541
   unit: kg
   link:
     source: flowsheet stream S_THIA (D-005)
-    missing: 'thiamine chloride hydrochloride is a purchased input; thiamine-1 (issue #1408) is not in
-      the library yet. Connect to: processes/thiamine-1 once it exists (product thiamine chloride hydrochloride);
-      no proxy is linked (D-014)'
+    missing: 'linked to processes/thiamine-1 (lca/mappings.yaml): thiamine chloride hydrochloride 99.6
+      wt% of the Grewe route, kg for kg; the link resolves in the Atlas build, core leaves it a gap, and
+      thiamine-1 has no climate total yet (every contribution a gap, sited in China): the link adds structure,
+      not a number (D-014)'
   streams:
   - S_THIA
   source: flowsheet stream S_THIA (D-005)
@@ -124,7 +125,7 @@ exchanges:
 - key: feed:QWF
   title: Quench water (process water)
   type: input
-  amount: 5.60943
+  amount: 5.61059
   unit: kg
   link:
     factor: water-di
@@ -146,7 +147,7 @@ exchanges:
 - key: feed:ORGF
   title: Tri-n-octylamine / methyl isobutyl carbinol make-up (75:25 by mass)
   type: input
-  amount: 0.0166421
+  amount: 0.0166456
   unit: kg
   link:
     source: flowsheet stream S_ORGF (D-008)
@@ -171,7 +172,7 @@ exchanges:
 - key: feed:NAOHX
   title: Sodium hydroxide 10 wt% for the back-extraction
   type: input
-  amount: 15.9986
+  amount: 16.0031
   unit: kg
   link:
     factor: naoh-10
@@ -195,7 +196,7 @@ exchanges:
 - key: feed:DIWF
   title: Deionised water for the ion-exchange columns
   type: input
-  amount: 191.0848
+  amount: 191.0879
   unit: kg
   link:
     factor: water-di
@@ -218,7 +219,7 @@ exchanges:
 - key: feed:NAOHC
   title: Sodium hydroxide 1.5 wt% (weak-base resin regenerant)
   type: input
-  amount: 4.15466
+  amount: 4.15585
   unit: kg
   link:
     factor: naoh-1.5
@@ -240,37 +241,38 @@ exchanges:
       NAOH: NaOH
     source: stream table (S_NC)
 - key: feed:HCLR
-  title: Hydrochloric acid 10 wt% (cation resin strip)
+  title: Hydrochloric acid 33 wt% (make-up of the strip acid)
   type: input
-  amount: 33.7535
+  amount: 0.51141
   unit: kg
   link:
-    source: flowsheet stream S_HR (D-010)
-    missing: 'hydrochloric acid 10 wt%: no background in this study. Connect to: processes/hydrogen-chloride-1
-      (hydrochloric acid 33 wt%, diluted), a co-product acid of chlorine chemistry (D-014)'
+    source: flowsheet stream S_HRF, the make-up of the strip acid (D-017)
+    missing: 'linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%, kg
+      for kg; core leaves it a gap and hydrogen-chloride-1 has no climate total (D-014)'
   streams:
-  - S_HR
-  source: flowsheet stream S_HR (D-010)
+  - S_HRF
+  source: flowsheet stream S_HRF, the make-up of the strip acid (D-017)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.9
-      HCL: 0.1
+      H2O: 0.67
+      HCL: 0.33
     formulas:
       H2O: H2O
       HCL: HCl
-    source: stream table (S_HR)
+    source: stream table (S_HRF)
 - key: feed:MEOHF
   title: Methanol make-up
   type: input
-  amount: 0.304625
+  amount: 0.304054
   unit: kg
   link:
     source: flowsheet stream S_MEF (D-011)
-    missing: 'methanol make-up: no background in this study. Connect to: processes/methanol-1 (D-014)'
+    missing: 'linked to processes/methanol-1 (lca/mappings.yaml): methanol, kg for kg; core leaves it
+      a gap and methanol-1 has no climate total (D-014)'
   streams:
   - S_MEF
   source: flowsheet stream S_MEF (D-011)
@@ -308,29 +310,29 @@ exchanges:
       H2O: H2O
       NAOH: NaOH
     source: stream table (S_NS)
-- key: feed:NAOHT
-  title: Sodium hydroxide 20 wt% for the effluent neutralisation
+- key: feed:HCLT
+  title: Hydrochloric acid 33 wt% for the effluent pH trim
   type: input
-  amount: 17.8985
+  amount: 0.252054
   unit: kg
   link:
-    factor: naoh-20
-    source: flowsheet stream S_NT (D-008)
-    proxy: Euro Chlor 2022 caustic soda at 20 wt%
+    source: flowsheet stream S_NT, the pH trim of the effluent (D-017)
+    missing: 'linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%, kg
+      for kg; core leaves it a gap (D-014)'
   streams:
   - S_NT
-  source: flowsheet stream S_NT (D-008)
+  source: flowsheet stream S_NT, the pH trim of the effluent (D-017)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.8
-      NAOH: 0.2
+      H2O: 0.67
+      HCL: 0.33
     formulas:
       H2O: H2O
-      NAOH: NaOH
+      HCL: HCl
     source: stream table (S_NT)
 - key: feed:POWER
   title: Electric power
@@ -388,7 +390,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 350 kPa(a) (also heats the warm-water loops of the vacuum units)
   type: input
-  amount: 30.904500000000002
+  amount: 30.904700000000002
   unit: kWh
   link:
     factor: steam-heat
@@ -411,10 +413,32 @@ exchanges:
     pressure: 3.5
     level: LP
     source: utility of LPS in process/flowsheet.yaml
+- key: feed:HCLW
+  title: Deionised water to make up the strip acid
+  type: input
+  amount: 0.56869
+  unit: kg
+  link:
+    factor: water-di
+    source: flowsheet stream S_HRW (D-017)
+    proxy: mains water for deionised water
+  streams:
+  - S_HRW
+  source: flowsheet stream S_HRW (D-017)
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      H2O: 1.0
+    formulas:
+      H2O: H2O
+    source: stream table (S_HRW)
 - key: product:PROD
   title: Cocarboxylase tetrahydrate to packing
   type: product
-  amount: 0.253795
+  amount: 0.253157
   unit: kg
   provenance: calculated
   streams:
@@ -426,16 +450,16 @@ exchanges:
   state:
     pressure: 1.01325
     temperature: 25.0
-    purity: 0.927603
+    purity: 0.962532
     basis: mole
     component: THDP4W
   composition:
     fractions:
-      H2O: 1.6762e-05
+      H2O: 8.381e-06
       TMP: 0.0
       THDP: 6.0e-09
-      THDP4W: 0.994999995
-      MEOH: 0.004983238
+      THDP4W: 0.997499993
+      MEOH: 0.00249162
     formulas:
       H2O: H2O
       TMP: C12H17N4O4PS
@@ -446,7 +470,7 @@ exchanges:
 - key: product:WW
   title: Neutralised process effluent to wastewater treatment
   type: output
-  amount: 266.522
+  amount: 216.213
   unit: kg
   provenance: calculated
   link:
@@ -466,20 +490,21 @@ exchanges:
       and methanol) to the site's biological waste-water treatment with phosphorus removal (D-014)
   composition:
     fractions:
-      H2O: 0.966203466
-      PPA: 6.604e-06
-      THIA: 1.213e-06
-      TMP: 0.000184945
-      THDP: 0.000397666
-      TTP: 9.8017e-05
-      TETP: 3.327e-06
-      THDP4W: 4.761e-06
-      TOA: 4.6831e-05
-      MIBC: 1.561e-05
-      MEOH: 0.001138219
-      NAOH: 0.000499942
-      NACL: 0.020720255
-      NA2HPO4: 0.010679143
+      H2O: 0.982157759
+      PPA: 8.141e-06
+      THIA: 1.495e-06
+      TMP: 0.000227979
+      THDP: 0.000490192
+      TTP: 0.000120822
+      TETP: 4.101e-06
+      THDP4W: 5.869e-06
+      TOA: 5.774e-05
+      MIBC: 1.9247e-05
+      MEOH: 0.001403349
+      NAOH: 9.93e-07
+      NACL: 0.002385477
+      NA2HPO4: 0.012838615
+      NAH2PO4: 0.000278223
     formulas:
       H2O: H2O
       PPA: H4P2O7
@@ -495,11 +520,12 @@ exchanges:
       NAOH: NaOH
       NACL: NaCl
       NA2HPO4: HNa2O4P
+      NAH2PO4: H2NaO4P
     source: stream table (S_WW)
 - key: product:COND
   title: Clean evaporator condensate (water)
   type: output
-  amount: 5.72148
+  amount: 5.72146
   unit: kg
   provenance: calculated
   free: true
@@ -520,7 +546,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 4.9241045
+  amount: 3.8353192
   unit: kWh
   link:
     factor: cooling-water-heat
@@ -546,7 +572,7 @@ exchanges:
 - key: product:CHW
   title: Chilled water return
   type: output
-  amount: 27.564708
+  amount: 27.5647078
   unit: kWh
   link:
     factor: chilled-water-heat
@@ -568,14 +594,14 @@ exchanges:
 - key: consumable:strong-acid-resin
   title: Strong-acid cation resin of C-402 used up
   type: input
-  amount: 0.06441512433860105
+  amount: 0.06441480848922124
   unit: kg
   link:
     source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
       x 0.8 kg/L (D-010)'
     missing: 'not mapped yet (D-014); connect to: sulfonated polystyrene-divinylbenzene cation resin'
   source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
-    x 0.8 kg/L (D-010); 16.1038 L of bed loaded per h of flows (TMP at 45 g/L x 0.8) over 200 cycles x
+    x 0.8 kg/L (D-010); 16.1037 L of bed loaded per h of flows (TMP at 45 g/L x 0.8) over 200 cycles x
     0.8 kg/L (cheme process columns, C402, case design)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
@@ -584,7 +610,7 @@ exchanges:
 - key: disposal:consumable.strong-acid-resin
   title: 'Disposal: Strong-acid cation resin of C-402 used up (spent resin to incineration (D-014))'
   type: output
-  amount: 0.06441512433860105
+  amount: 0.06441480848922124
   unit: kg
   link:
     source: as used
@@ -602,14 +628,14 @@ exchanges:
 - key: consumable:weak-base-resin
   title: Weak-base anion resin of C-401 used up
   type: input
-  amount: 0.007163201598548456
+  amount: 0.0071652636128555465
   unit: kg
   link:
     source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
       x 0.7 kg/L (D-010)'
     missing: 'not mapped yet (D-014); connect to: weak-base polystyrene anion resin'
   source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
-    x 0.7 kg/L (D-010); 2.04663 L of bed loaded per h of flows (H3PO4 at 60 g/L x 0.8) over 200 cycles
+    x 0.7 kg/L (D-010); 2.04722 L of bed loaded per h of flows (H3PO4 at 60 g/L x 0.8) over 200 cycles
     x 0.7 kg/L (cheme process columns, C401, case design)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
@@ -618,7 +644,7 @@ exchanges:
 - key: disposal:consumable.weak-base-resin
   title: 'Disposal: Weak-base anion resin of C-401 used up (spent resin to incineration (D-014))'
   type: output
-  amount: 0.007163201598548456
+  amount: 0.0071652636128555465
   unit: kg
   link:
     source: as used
@@ -633,6 +659,48 @@ exchanges:
   treatment:
     kind: waste
     route: spent resin to incineration (D-014)
+- key: consumable:ferric-chloride
+  title: Ferric chloride for the precipitation of the effluent's phosphate (90 % P removal)
+  type: input
+  amount: 4.584615384615385
+  unit: kg
+  link:
+    source: 'ASSUMED 1.5 mol Fe per mol of P removed, 90 % of the effluent''s 2.56 kg P per kg of crystals
+      (82.7 mol/kg): 111.7 mol Fe/kg x 162.2 g/mol = 18.1 kg FeCl3 per kg x 6.58 kg of crystals a batch;
+      adds 11.9 kg Cl per kg of crystals to the effluent and about 15 kg of dry FePO4 / Fe(OH)3 sludge
+      per kg (D-017); the removal is on-site chemical precipitation, not in the flowsheet'
+    missing: 'not mapped yet (D-017); connect to: ferric chloride solution for waste-water phosphorus
+      removal (processes/ has none; lci/mappings.yaml has a ferric-chloride entry)'
+  source: 'ASSUMED 1.5 mol Fe per mol of P removed, 90 % of the effluent''s 2.56 kg P per kg of crystals
+    (82.7 mol/kg): 111.7 mol Fe/kg x 162.2 g/mol = 18.1 kg FeCl3 per kg x 6.58 kg of crystals a batch;
+    adds 11.9 kg Cl per kg of crystals to the effluent and about 15 kg of dry FePO4 / Fe(OH)3 sludge per
+    kg (D-017); the removal is on-site chemical precipitation, not in the flowsheet; 119.2 kg per batch
+    x 304.615 batches in 7920 h (process/recipe.yaml, case design, bottleneck DRY)'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: disposal:consumable.ferric-chloride
+  title: 'Disposal: Ferric chloride for the precipitation of the effluent''s phosphate (90 % P removal)
+    (the phosphate sludge (FePO4 and Fe(OH)3, about 15 kg dry per kg of crystals) to landfill or incineration,
+    the mass counted as the FeCl3 charged (D-017))'
+  type: output
+  amount: 4.584615384615385
+  unit: kg
+  link:
+    source: as charged
+    missing: 'not mapped yet (D-017); connect to: disposal of an iron-phosphate sludge, per kg'
+  streams:
+  - consumable:ferric-chloride
+  source: as charged
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: the phosphate sludge (FePO4 and Fe(OH)3, about 15 kg dry per kg of crystals) to landfill or
+      incineration, the mass counted as the FeCl3 charged (D-017)
 allocation:
   coproducts:
   - PROD
@@ -643,8 +711,8 @@ provenance:
   plant: Cocarboxylase tetrahydrate from thiamine chloride hydrochloride (2 t/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:dd5842cd29a68065a6d8a5bd4e53c81d86eb09c16598ca4146dbdd143f1f7d76
-    lca/lca.yaml: sha256:399aa1eb1068c67443e06f393213b44e5caa2cf97750696b50c23fe1533eeeb4
-    process.yaml: sha256:f01be479a0c1c7c9de820c5645d2d1c1f1d183ae17899a5aea6e26a886fd2fa8
-    process/flowsheet.yaml: sha256:df056c4a7662164f0e21159f1979a2ba817c28ca665d523dfcee3d215d326934
-    process/materials.yaml: sha256:7bd69e99ee58f343f850323d027c0be30da4039a00e3a28172ee756cee6cb7d1
+    equipment/equipment-list.yaml: sha256:f23f5f7370f7697c55c2f043f47bdff048f05f66eef9b404fc552a52fa9a86cf
+    lca/lca.yaml: sha256:dd66fd0adde61dcac7cfa72dc5f4b0e1696fec25979810bbb9db4a778d9e5fec
+    process.yaml: sha256:adf2ffd5ce86e1b96eb5dc184f15ed6bca2896cf6cf8e6b2a65605a1e277e132
+    process/flowsheet.yaml: sha256:631609b3a4e5c88809443bbbd918766c703ad8e83c7377adea61aef3e7255c16
+    process/materials.yaml: sha256:115db6f948e5b2ba6b87f3e5c4b24a28970eea8ed2e3ebd12978a766221f062c

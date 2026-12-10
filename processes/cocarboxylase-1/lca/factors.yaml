@@ -14,21 +14,21 @@ sources:
     provider: Euro Chlor (via its news page of the study)
     version: September 2022 update
     url: https://eurochlor.org/news/2022-eco-profile-study-now-updated-with-improved-data
-    licence: "numerical value quoted as a fact with this citation; no table or text copied; terms of the report not checked, to be confirmed before publication (DESIGN.md D-014)"
+    licence: "one numerical value quoted as a fact with its citation (Table 11); no table or text copied; the report states no licence terms (DESIGN.md D-014)"
     publication: public
     geography: EU
     year: 2022
-    method: "cradle to gate, caustic soda on a 100 % basis, 0.66 kg CO2 per kg as the news page states it"
+    method: "cradle to gate, caustic soda in solution but excluding water (the 100 % basis), 0.66 kg CO2-eq per kg NaOH, EF climate-change method (not IPCC 2021), mass allocation, European 2019 grid"
   - id: gresik-2024
     title: Carbon footprint analysis of phosphoric acid production by the wet process at PT Petrokimia Gresik
     provider: E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005
-    version: 2024 paper, value as quoted by a search summary of the paper (the full text was not opened)
+    version: 2024 paper, abstract read in full
     url: https://www.e3s-conferences.org/10.1051/e3sconf/202451708005
-    licence: "numerical value quoted as a fact with this citation; no table or text copied; to be confirmed against the paper before publication (DESIGN.md D-014)"
+    licence: "CC BY 4.0 (Crossref licence of the paper); one numerical value quoted with attribution (DESIGN.md D-014)"
     publication: public
     geography: ID
     year: 2024
-    method: "one wet-process plant in Indonesia, raw-material factors estimated from literature; about 1378 kg CO2 per tonne of P2O5"
+    method: "one wet-process plant in Indonesia, CO2 only, coal-fired captive power, 36.8 % of it the sea transport of the rock; 1378.25 kg CO2 per tonne of P2O5"
   - id: own-derivation
     title: Arithmetic of cocarboxylase-1 on published or assumed numbers (DESIGN.md D-014)
     provider: ChemE-as-Code process library
@@ -83,20 +83,20 @@ factors:
   - id: p2o5-proxy
     title: Phosphorus pentoxide, proxied by wet-process P2O5 of one plant
     unit: kg
-    values: {climate-change: 1.378}
+    values: {climate-change: 1.37825}
     status: PROXY
-    source: "Gresik 2024: about 1378 kg CO2 per tonne of P2O5 for a wet-process plant"
+    source: "Gresik 2024: 1378.25 kg CO2 per tonne of P2O5 for a wet-process plant"
     source_id: gresik-2024
     year: 2024
     location: ID
-    basis: "the P2O5 content of wet-process acid stands for merchant P2O5; the purchased material is made from white phosphorus (an electric-furnace route), whose footprint is higher, so this proxy is a lower bound that leaves out the furnace and the P4 combustion"
+    basis: "the P2O5 content of wet-process acid stands for merchant P2O5; the purchased material is made from white phosphorus (an electric-furnace route), whose footprint is higher, so this proxy is a lower bound that leaves out the furnace and the P4 combustion; unrepresentative in kind as well as in size (fertiliser-grade acid, CO2 only, coal-fired power, 37 % sea transport of the rock); the library's phosphoric-acid-1 is not linked because it makes the 54 wt% P2O5 wet-process acid, not the purified 85 % grade"
     validity: "none beyond a lower bound; replace with a thermal-route dataset"
   - id: h3po4-85-proxy
     title: Phosphoric acid 85 wt%, proxied by wet-process P2O5
     unit: kg
-    values: {climate-change: 0.8483}
+    values: {climate-change: 0.8484}
     status: PROXY
-    source: "0.85 kg H3PO4 per kg x 0.7242 kg P2O5 per kg H3PO4 (141.945 / 2 / 97.995) x 1.378 kg CO2 per kg P2O5 (Gresik 2024) = 0.8483"
+    source: "0.85 kg H3PO4 per kg x 0.7242 kg P2O5 per kg H3PO4 (141.945 / 2 / 97.995) x 1.37825 kg CO2 per kg P2O5 (Gresik 2024) = 0.8484"
     source_id: gresik-2024
     year: 2024
     location: ID
