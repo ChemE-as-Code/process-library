@@ -13,7 +13,7 @@ C, H, N, O, P, S, Cl, Na over the plant boundary to better than 5e-6.
 
 ## Sources
 
-- SRC-1 BASF (1991) US 5,047,223 (EP 0 385 379), Examples 1 to 3, claims and description (full text read on Google Patents, 2026-12-10, and
+- SRC-1 BASF (1991) US 5,047,223 (EP 0 385 378), Examples 1 to 3, claims and description (full text read on Google Patents, 2026-12-10, and
   re-read by the review): melt, hydrolysis, extraction, ion exchange, TMP recycle. Example 1A adds the thiamine to the phosphoric acid at 100 C
   for 1 h and then adds the P2O5 at 120 C (the order of the patent); the model keeps its ratios (1.25 kg acid and 1.0 kg P2O5 per kg thiamine)
   but the order and the temperature of SRC-2 (P2O5 first, thiamine into the cooled melt at 130 C). The percentages of the melt and the
@@ -199,7 +199,7 @@ Elements per kg of crystals: P 2.686 in (0.125 in the product, 2.56 to the efflu
 `scripts/sensitivity.py` (scratch copies, rerun with core, table in lca/README.md). The five assumptions that drive the results: (1) the resin cycle
 volumes (strip, rinse, equilibration) and the cycles, scaled from the example's bed ratios; (2) the HCl strip evaporation duty (hand arithmetic, no HCl
 recovery by distillation); (3) the TMP recycle and its recoveries (thiamine 1.29 against 3.5 kg/kg without it); (4) the crystallisation yield and the cut
-yield (61 % over both is sourced, the split is not); (5) the thiamine's footprint (35 % of the best estimate, D-019) and the proxy factors of phosphoric acid, ferric chloride and caustic soda.
+yield (61 % over both is sourced, the split is not); (5) the thiamine's footprint (35.7 % of the best estimate, D-019) and the proxy factors of phosphoric acid, ferric chloride and caustic soda.
 
 ## D-017 HCl strip acid recycled, effluent neutralised to the buffer, phosphorus precipitated
 Decision (review F2, F6): the condensate of E-502 (about 9.8 wt% HCl, 95 % of the strip's HCl) is the next strip acid: a tank M402 mixes it with 33 wt% HCl
@@ -212,7 +212,7 @@ removal, 18.1 kg FeCl3 per kg of product, about 15 kg of dry sludge, 12 kg of ch
 The back-extract (S_PHAQ, about 15 wt% Na2HPO4) is a candidate for sale or crystallisation instead. Below the 20 wt% azeotrope the condensate strength drifts over a batch, so M402 is a hold tank.
 
 ## D-018 E-502: single effect kept as the base, two and three effects and MVR simulated (2026-12-10)
-E-502 (the TMP strip eluate, 34.3 kg/h at 10 wt% HCl, 32.7 kg/h of vapour) takes 23.6 of the 30.3 kW of LP steam and condenses the same heat on chilled water:
+E-502 (the TMP strip eluate, 34.3 kg/h at 10 wt% HCl, 32.7 kg/h of vapour) takes 23.6 of the 30.9 kW of LP steam and condenses the same heat on chilled water:
 26.5 kg CO2e per kg of product, 46 % of the library result. Core has no multiple-effect or vapour-recompression model (skill unit-ops-evaporation) and its
 `process pinch` needs a recorded simulation run, which this plant cannot have (L-7), so `scripts/evaporator_options.py` writes the hand models on core's data
 (stream table, core's HCl-H2O electrolyte route for the feed's water activity 0.862 at 298 K, IAPWS-95 water from `chemicals`) to
@@ -225,7 +225,7 @@ E-502 (the TMP strip eluate, 34.3 kg/h at 10 wt% HCl, 32.7 kg/h of vapour) takes
 | three effects | 40.7 | 2.0 | 10.0 | -16.5 |
 | MVR at 333 K, 8 K driving difference, isentropic 0.70 (ASSUMED), 69 kWh per t of water, COP 10.5 | 17.0 (trim) | 9.2 | 5.7 | -20.8 |
 
-The economies (1.18, 0.73 and 0.52 kg steam per kg water) match SRC-13's 1.1 to 1.2, 0.6 to 0.7 and 0.4 t/t; the MVR's 69 kWh/t and COP 10.5 sit above SRC-13's 10 to 15 kWh/t for
+The economies (1.18, 0.73 and 0.52, as heat over the latent heat of water at 303 K; about 1.34, 0.83 and 0.59 as LP-steam mass at 350 kPa) are at or above SRC-13's 1.1 to 1.2 (or 1.2 to 1.4), 0.6 to 0.7 and 0.4 t/t, so they are not optimistic; the MVR's 69 kWh/t and COP 10.5 sit above SRC-13's 10 to 15 kWh/t for
 dairy because the acid's boiling-point rise (up to 10.6 K at the azeotrope, SRC-12) raises the lift. Three effects leave 12 K per effect between 353 and 313 K (falling film).
 Decision: the single-effect batch evaporator stays the base case. Multiple effects and MVR are standard for large continuous duties (SRC-13), but E-502 handles
 33 kg/h of vapour a year on average, batch-wise, in hot HCl service (graphite or fluoropolymer; no open case of MVR on hydrochloric acid was found), and the

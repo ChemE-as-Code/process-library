@@ -64,7 +64,7 @@ Decision: one dedicated train (library ADR 0035). Fermenter occupancy 214 h: ste
 staggered give a batch every 13.375 h and 628 batches in 8400 h (350 days ASSUMED). The seed stages
 are 25 h and 71 h (SRC-1's examples) on 3 vessels of 1 m3 and 6 of 10 m3 (`cheme process recipe`).
 The downstream procedures all fit the cadence: extraction and clarification 12 h, cyanidation 3 h,
-resin 16.7 h on two columns in parallel (8.4 h each), alumina 13.4 h (84 %, the bottleneck beside the
+resin 16.7 h on two columns in parallel (8.4 h each), alumina 13.4 h (100 %, the bottleneck beside the
 fermenters), crystallisation 12 h, drying 10 h (ASSUMED). `cheme.recipe-basis` is clean: 15.6425 kg x 628 batches / 8400 h
 equals the flowsheet's product stream.
 
@@ -83,7 +83,7 @@ are spectators: in reality part of them is consumed, which would lower the sugar
 mg/L at 120 m3 (abstract only: nothing but the titre comes from it); the medium composition is from a third patent (SRC-1); the molasses
 case of Xia et al. 2015 (181.75 mg/L) is 15 % below the design titre (SRC-3b), and SRC-1 gives 140-160 mg/L on beet molasses and 163 mg/L in its
 beet-molasses comparative example, 24-34 % below it: the design titre is not a beet-molasses figure, and the sensitivity's
-0.163 kg/m3 case gives 3367 kg CO2e per kg (+25 %). No single run supplies titre, cells, medium and aeration
+0.163 kg/m3 case gives 4144 kg CO2e per kg (+26 %). No single run supplies titre, cells, medium and aeration
 together. Y_x/s 0.5 kg/kg is high for a molasses medium, so the sugar may be understated.
 A fermentation kinetics set for this strain is not published (the dossier found only mu_max 0.081 per h, SRC-2). The model is therefore three yield stages, not kinetics:
 growth at Y_x/s 0.5 kg cells per kg sucrose to 29 kg/m3, product formation at Y_p/s 0.01 kg per kg
@@ -105,7 +105,7 @@ correlation, the broth's viscosity and the blending of a 7 m deep vessel gives t
 P/V put back through the SAME correlation. The "276 against 125" is therefore circular (it restates the factor 3 as 2.2 times headroom) and is no independent margin. The factor
 3 and the unverified constants are the weak points; the dossier's 1.0-1.5 kW/m3 would add 8-17 MWh a batch (but the sensitivity covers aeration
 and the compressor, which are larger).
-**Air compressor (about 26 % of the climate result).** The discharge pressure of 250 kPa(a) is the head space (150 kPa(a)) plus the static head of a 7.4 m liquid
+**Air compressor (about 21 % of the climate result).** The discharge pressure of 250 kPa(a) is the head space (150 kPa(a)) plus the static head of a 7.4 m liquid
 column (about 75 kPa) plus about 25 kPa for the sparger and the sterile filter; the isentropic efficiency is 0.75 (ASSUMED); the work is that of core's fermenter module (ideal gas, kappa 1.4). The
 electricity of the production fermenter is then 31.0 MWh a batch (agitation 11.1, compressors 19.9) = 1.39 MWh per kg of corrinoid formed (core's per-kg-product is the broth's corrinoid).
 The flowsheet computes the same terms in `b12_build.py` (its compressor work for the production fermenter, 20.2 MWh, is 1.5 % above core's): with the seed train (the air
@@ -171,10 +171,10 @@ The waste sludge goes to incineration with energy recovery outside the boundary 
 recovering that nitrogen (ammonia stripping to ammonium sulfate) or anammox would cut it, and a measured N2O factor would settle it. **Still not designed:** the cobalt (11 mg/L) is ASSUMED to leave with the iron sludge, which then needs disposal as a hazardous waste, and it would inhibit the digester upstream;
 the sulfate would still form H2S in the digester. The effluent figures stay inventory; the treatment is a costed screening, not a design.
 **Site heat on the plant's own biogas.** The digester's methane (123 kmol a batch, 126 kg per kg of product) supplies all the site heat. `b12_build.py` sends 79 % of it (100 kg per kg) to the boiler, sized at an ASSUMED 90 % efficiency for all the heat;
-core calculates the boiler's duty from the ideal-gas formation enthalpies of the gases (a gas-phase step, `cheme chemistry thermo` data, flue gas at 420 K): 1283 kWh per kg of product, 12.81 kWh per kg of methane (92.2 % of the LHV; radiation and blowdown losses of 1-3 % not modelled),
+core calculates the boiler's duty from the ideal-gas formation enthalpies of the gases (a gas-phase step, `cheme chemistry thermo` data, flue gas at 420 K): 1282 kWh per kg of product, 12.81 kWh per kg of methane (92.2 % of the LHV; radiation and blowdown losses of 1-3 % not modelled),
 and that is what the model delivers. Before 2026-12-10 the gases carried a water-like liquid heat capacity of 4.18 kJ/(kg K), four times an ideal gas's, which overstated the flue-gas loss and understated the duty at 72.5 % of the LHV. The flowsheet's heat, the sterilisation and extraction (4.4 and 13.3 GJ a batch), the acetone column reboiler (37.3 GJ) and the dryer,
-takes 977 kWh per kg. The finishing suite's air heating and the steam-in-place (D-009; 96 and 179 kWh per kg, 275 kWh in all) are covered by the 306 kWh of boiler heat the flowsheet does not use (consumable gmp-sip-heat-boiler, no burden); no surplus biogas is fired and no steam is purchased. With radiation and blowdown losses of 2 % the spare heat is still about 280 kWh, so this holds.
-The boiler's share is still sized at the ASSUMED 90 %, so 31 kWh per kg of its heat goes unused while surplus biogas is flared; sizing it from the calculated duty would move methane from the flare to the boiler, with no carbon effect.
+takes 977 kWh per kg. The finishing suite's air heating and the steam-in-place (D-009; 96 and 179 kWh per kg, 275 kWh in all) are covered by the 305 kWh of boiler heat the flowsheet does not use (consumable gmp-sip-heat-boiler, no burden); no surplus biogas is fired and no steam is purchased. With radiation and blowdown losses of 2 % the spare heat is still about 280 kWh, so this holds.
+The boiler's share is still sized at the ASSUMED 90 %, so 30 kWh per kg of its heat goes unused while surplus biogas is flared; sizing it from the calculated duty would move methane from the flare to the boiler, with no carbon effect.
 The surplus biogas, about 19 % of the methane (24.1 kg per kg), is flared on site (consumable surplus-biogas-flared, booked as the 335 kWh of its methane's LHV so the waste gas is no PMI input): 2 % of its methane left unburnt (ASSUMED: US EPA AP-42 ch. 13.5's 98 % destruction for a properly operated flare; 0.5-10 % in the sensitivity; 13.0 kg CO2e) and its share of the fossil carbon (12.0 kg CO2, D-011), 25.0 kg CO2e per kg of product; no heat is credited (cut-off, ADR 0007).
 1.5 % of the digester methane is lost as fugitive biogas (ASSUMED, range 1-2 %; 1.9 kg of methane per kg of product) and the boiler leaves 1 % unburnt.
 The purchased coal-steam case (`B12_STEAM=purchased`) is a sensitivity; with no boiler the biogas is flared on site and charged the same way, so that case keeps all the fossil carbon. Spent biomass is inactivated by the acid heat extraction and digested (the design basis of issue #1406), with no credit. wwtp-adm1 was not reused: it is a BSM2 sludge benchmark of 178 m3/d
@@ -226,7 +226,7 @@ hazards that matter are qualitative and listed as open items: HCN release if the
 - L-4 Other corrinoids, pigments and impurities are not modelled: the product's dried-basis assay of 99.7 % is optimistic.
 - L-5 GMP HVAC, WFI and clean steam are counted by hand (D-009); no layout, equipment list or P&IDs are built; no cost estimate.
 - L-6 No property package covers the broth (placeholder method); densities are assumed, the reactor-hazard screen is empty (D-014).
-- L-7 The digester is conversion steps, no kinetics or inhibition (cobalt, cyanate, ammonia, sulfate); the effluent treatment is NOT demonstrated (D-010); the surplus biogas is fired for the GMP heat and carries no credit.
+- L-7 The digester is conversion steps, no kinetics or inhibition (cobalt, cyanate, ammonia, sulfate); the effluent treatment is NOT demonstrated (D-010); the surplus biogas is flared on site and carries no credit.
 - L-8 LCA: climate change only, ASSUMED proxies for the molasses, cobalt, DMBI, betaine and most other inputs, no ecoinvent or Agribalyse data; no land use, no water-scarcity, eutrophication or toxicity; the water side is inventory only (D-011).
 - L-9 The stream compositions are stored to six digits; the block balances use an absolute tolerance of 0.2 kg/h (2e-5 of the largest block flow) for that reason.
 - L-10 The acid release is modelled as acid dosing, a heat step and neutralisation; any corrinoid loss at pH 4 beyond the 94 % clarification yield and the sulfate's effect on the digester are not modelled.

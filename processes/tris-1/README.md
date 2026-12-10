@@ -36,7 +36,7 @@ after an independent review (2026-12-10); not reviewed as a whole. The salt is
 
 ## How it is modelled
 
-The flowsheet (`process/flowsheet.yaml`) is calculated by cheme-as-code 1.14.0 (core commit 067587fa): two semi-batch
+The flowsheet (`process/flowsheet.yaml`) is calculated by cheme-as-code 1.15.0 (core commit 62510ece): two semi-batch
 reactors from assumed rate laws, hydrogen fed on demand with a kLa-limited uptake, filters, imposed-yield and
 solubility-based crystallisers (the solubility of tris in water-methanol is Table 2 of Schindler, Robinson and Bates 1968),
 core's dryer, component separators for the evaporators and the columns, four recycles and five design specifications that
@@ -62,8 +62,8 @@ cheme assess lca --check
 cheme run scripts/kla_check.py
 cheme process reactor-uncertainty R101   # and R201: the spread from the rate laws' ASSUMED uncertainty
 # the columns and the pinch target need core's props extra:
-uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/columns.py
-uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/heat_integration.py
+uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed" cheme run scripts/columns.py
+uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed" cheme run scripts/heat_integration.py
 cheme run scripts/lca_chain.py && cheme run scripts/lca_sensitivity.py
 ```
 
@@ -72,6 +72,6 @@ cheme run scripts/lca_chain.py && cheme run scripts/lca_sensitivity.py
 Kinetics, the kLa, the crystallisers' yields, the separations, the fate of the excess formaldehyde and the batch times
 are assumed (the rate laws with an ASSUMED factor-of-3 uncertainty); the columns are simulated on the methanol-water part
 only (DWSIM's rigorous column does not converge with the solutes, DESIGN.md D-015); no TD24 for the nitro compounds (calorimetry is the first open
-item); the nitromethane of the LCA links to nitromethane-1 (a stoichiometric placeholder in the screening chain until it
-merges); the residual nickel, oxalate, endotoxin and the compendial specification are not modelled. No P&IDs, layout,
+item); the nitromethane of the LCA links to nitromethane-1 (on main; the screening chain's base case still uses a stoichiometric
+placeholder, nitromethane-1 enters as a sensitivity); the residual nickel, oxalate, endotoxin and the compendial specification are not modelled. No P&IDs, layout,
 HAZOP or cost estimate yet.
