@@ -67,6 +67,11 @@
 # only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
 # stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
 # (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
+# Nitromethane and co-products (nitromethane-1, #1407): the four-product mix of the dataset takes its split from the
+# vapour-phase case of US 8,410,323 B2 (20.4 wt% nitromethane), so that patent is recorded but not bound; the
+# independent figure is the commercial process's "about 25 wt%" (WO2009129099A1, background). The propane use is bound
+# to the consumptions of US 4,260,838 (NO2 route, another nitrating agent, 10 bar). The nitric acid use has no open
+# plant figure: US 2,418,241 gives one acid-nitrogen split (37 % to nitroalkanes), not a use per kg.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -304,6 +309,40 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's oxidant use per kg of thiamine found (searched 2026-12-10 as for thiamine-specific-acrylonitrile). US 11 834 425 B2 gives a molar ratio of 1 : 1.05 in Example 1 (range 1 : 0.9 to 5, preferred 1 : 1.2 to 4), which cannot give the sulfate; the element balance of the sulfate-forming oxidation needs 3 mol, as Yoshida and Udoki (Yakugaku Zasshi 72, 1952, 966) use (0.30 kg/kg of 100 % H2O2 at full yield; thiamine-1: 0.80 kg/kg of the 50 wt% solution with 5 % excess)."
 
+  nm-specific-propane:
+    title: Propane consumption (fresh) per kg of nitroalkanes (the four products together)
+    unit: kg/kg
+    references:
+      - id: us4260838-propane-per-nitroalkane
+        range: [0.82, 1.95]
+        basis: unallocated
+        note: "Propane consumed per kg of nitroparaffins produced in the patent's runs: 1.95 in the control run without 2-nitropropane recycle, 0.82 in a run with recycle (Example 2). Propane is consumed here, as the net of the recycle."
+        conditions: {technology: "gas-phase nitration of propane with NO2 (not nitric acid), 10 bar, 5.5 to 8.2 s, 300 to 340 C, laboratory reactor with air", year: 1981}
+        source:
+          citation: "US 4,260,838 A, Process of making nitroparaffins by nitration in the gaseous phase, granted 1981"
+          url: https://patents.google.com/patent/US4260838
+          locator: "Example 2, consumption figures"
+          kind: other
+          accessed: "2026-12-10"
+  nm-share-of-nitroalkanes:
+    title: Nitromethane share of the four nitroalkanes made (mass)
+    unit: kg/kg
+    references:
+      - id: wo2009129099-commercial-share
+        range: [0.25, 0.25]
+        basis: unallocated
+        note: "The commercial vapour-phase process: nitromethane is about 25 weight percent of the four primary products (background statement); a single figure, a zero-width range, not widened. The vapour-phase case of US 8,410,323 B2 (20.4 wt% in the crude) is the dataset's own source and is not bound."
+        conditions: {technology: "commercial vapour-phase nitration of propane with nitric acid, four products in essentially fixed relative concentrations", year: 2009}
+        source:
+          citation: "WO2009129099A1 / US 8,519,199 B2, Angus Chemical, Process for the manufacture of nitropropanes, background"
+          url: https://patents.google.com/patent/US8519199B2/en
+          locator: "Background, third paragraph"
+          kind: other
+          accessed: "2026-12-10"
+  nm-specific-nitric-acid:
+    title: Nitric acid (as 60 wt% solution) consumption per kg of nitroalkanes (the four together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's nitric acid use per kg of nitroalkanes found (searched 2026-12-10: Google Patents US 2,418,241, US 8,410,323 B2, US 8,519,199 B2, US 3,272,874, US 2,153,065, US 4,260,838 read; web search for the yield on nitric acid of vapour-phase propane nitration). US 2,418,241 states that about 37 mol% of the acid is converted to nitroalkanes and about 57 % is reduced to NO (recoverable); the net use depends on the NO recovery."
 
 datasets:
   - process: caprolactam-1
@@ -409,3 +448,18 @@ datasets:
     kpis:
       thiamine-specific-acrylonitrile: {expression: feed:ACNF / product:THCL, per: product:THCL}
       thiamine-specific-hydrogen-peroxide: {expression: feed:H2O2F / product:THCL, per: product:THCL}
+  - process: nitromethane-1
+    dataset: nitromethane-and-co-products-by-vapour-phase-propane-nitration-concept-625-kg-h-nitromethane
+    conditions: {technology: "vapour-phase nitration of propane with 70 wt% nitric acid at 370 C and 1.3 MPa, propane recycle with recovery, NOx recovery to recycled acid, four-product distillation", basis: "concept balance, DESIGN.md D-003 to D-007"}
+    kpis:
+      nm-specific-propane:
+        expression: feed:C3 / (product:NM + product:NE + product:NP2 + product:NP1)
+        per: product:NM
+        reference: us4260838-propane-per-nitroalkane
+        out_of_range_reason: "Another nitrating agent and laboratory runs: the dataset's 0.79 kg/kg is net of a complete propane recycle (99.8 % recovery) at 12.8 % per-pass conversion, below the patent's lowest run with 2-nitropropane recycle (0.82)."
+      nm-share-of-nitroalkanes:
+        expression: product:NM / (product:NM + product:NE + product:NP2 + product:NP1)
+        per: product:NM
+        reference: wo2009129099-commercial-share
+        out_of_range_reason: "The dataset takes the 20.4 wt% crude of US 8,410,323 B2's vapour-phase case (20.8 % of the products after purification), below the commercial process's about 25 wt%; the share is a design input, and mass allocation makes the burden per kg independent of it (DESIGN.md D-003, D-008)."
+      nm-specific-nitric-acid: {expression: feed:HNO3 / (product:NM + product:NE + product:NP2 + product:NP1), per: product:NM}

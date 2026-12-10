@@ -724,6 +724,23 @@ allocation:
       LHVs from the formation enthalpies of the flowsheet's lumps (n-undecane, n-octadecane,
       n-hexane), given in the study (processes/e-fuels-1/lca/lca.yaml, DESIGN.md D-011). About
       61 % to kerosene, 18 % to diesel and 21 % to naphtha; no steam or power is exported.
+  nitromethane-1:
+    method: mass
+    rule: deviation
+    reason: >-
+      Nitromethane, nitroethane, 2-nitropropane and 1-nitropropane are made in a fixed mix by one
+      vapour-phase reaction and share the reactor, quench, recovery loops and the first columns, so
+      subdivision (hierarchy step 1) is impossible; no sector rule or dominant substitute applies. No open
+      price per kg is available for the four (docs/registry.md, Missing prices), so the price ratio of the
+      WBCSD rule (step 3) cannot be evaluated; it is ASSUMED to be 5 or below (all four are specialty
+      solvents and intermediates), for which the TfS PCF Guideline v3 (5.2.9) takes physical allocation and
+      prioritises mass in doubt (its footnote 2). Mass is stated as a deviation because the ratio is not
+      confirmed by prices. With mass allocation every kg of the four carries the same burden, so the
+      nitromethane burden does not depend on the uncertain split of the product mix. Energy (LHV)
+      allocation (nitromethane 41.5 % lower) and allocation by moles of product (nitrogen-bearing flows,
+      TfS 5.2.9.4, 31 % higher) are computed in the study as sensitivities. Same method as the study
+      (nitromethane-1 DESIGN.md D-008). Economic allocation is the open question once prices are sourced.
+
   waste-incineration-1:
     method: exergy
     rule: deviation
