@@ -124,6 +124,7 @@ NO_REGISTRY_IDENTITY = {
     "isobutene-1/product:FUELGAS": FUEL_RESIDUE,
     "isobutene-1/product:HEAVIES": FUEL_RESIDUE,
     "lime-1/consumable:refractory-lining": ARTICLE,
+    "linear-alkylbenzene-1/product:AROX": "rejected aromatics to fuel: the PEP extract of C10-C13 alkylaromatics (hexylbenzene surrogate, D-009), a mixture, not one substance",
     "lng-terminal-1/feed:INVDRAW": "LNG drawn from the terminal's own tank inventory, not a supply",
     "lng-terminal-1/feed:SHIPVAP": "vapour returned from the carrier the terminal loads, not a supply",
     "maleic-anhydride-1/consumable:vpo-catalyst": CATALYST,
