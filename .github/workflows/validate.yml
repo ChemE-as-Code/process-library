@@ -19,11 +19,12 @@ concurrency:
 permissions:
   contents: read
 
-# core v1.14.0 067587f (the v1.14.0 release, 2026-12-10): reads UCUM units and the shared provenance
-# words (ADR 0096) and the equipment, line, instrument and special-item lists in either format
-# (ADR 0095; the library's lists are not migrated); BFD/PFD and layout models rebuilt for the new
-# generator code, LCA run manifests and scenario records rewritten for the new version (on
-# linux/amd64; only their software version changed). Earlier: a sheet in pyDEXPI's YAML notation keeps its stem and gives the same
+# core v1.15.0 62510ec (the v1.15.0 release, 2026-12-10): a described line end of a shared line
+# list gets the boundary its words name, review records of one date are ordered by round, every
+# written file is LF, Aspen Plus as an experimental worker (ADR 0097); LCA run manifests and
+# scenario records rewritten for the new version (on linux/amd64; only their software version
+# changed). Earlier: core v1.14.0 067587f reads UCUM units and the shared provenance words
+# (ADR 0096) and the lists in either format (ADR 0095). Before that: a sheet in pyDEXPI's YAML notation keeps its stem and gives the same
 # layout model and findings as its XML, and `cheme pid yaml export --replace` (core 328f25a,
 # #486, ADR 0094); block balances solved by
 # non-negative least squares (core #426), compositions summing to 1 within rounding (#427),
@@ -99,8 +100,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      # core v1.14.0, pinned by commit (tests/test_workflows.py)
-      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a"
+      # core v1.15.0, pinned by commit (tests/test_workflows.py)
+      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed"
       - if: matrix.part == 'all' || matrix.part == 'validate'
         run: cheme fmt --check
       - if: matrix.part == 'all' || matrix.part == 'validate'
@@ -174,8 +175,8 @@ jobs:
     # ADR 0046).
     timeout-minutes: 30
     env:
-      # core v1.14.0 (the same commit as every job)
-      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a"
+      # core v1.15.0 (the same commit as every job)
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         # Full history here only: the catalog records each process folder's last commit
@@ -223,8 +224,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      # core v1.14.0 (the same commit as every job, tests/test_workflows.py)
-      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a"
+      # core v1.15.0 (the same commit as every job, tests/test_workflows.py)
+      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -254,9 +255,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      # core v1.14.0 with the property extras the balance scripts import (thermo,
+      # core v1.15.0 with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
-      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a"
+      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed"
       - name: balance scripts reproduce the flowsheet
         env:
           FULL: ${{ needs.discover.outputs.full }}
