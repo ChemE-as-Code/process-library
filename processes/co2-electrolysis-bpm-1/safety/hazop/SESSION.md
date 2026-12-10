@@ -545,6 +545,21 @@ re-stamped:
 Worst residual bands now: H-01 **15 high, 41 medium, 23 low** (79 scenarios, 55 actions, 61
 safeguards); H-02 **25 high, 41 medium, 29 low** (95 scenarios, 58 actions, 69 safeguards).
 
+#### 3.6.3 The lists in the shared format: an agent reassessment, no change (2026-12-10)
+
+PR #1557 rewrote the equipment, line and instrument lists in the shared format (core ADR 0095)
+and the design basis in the shared notation, and regenerated the flowsheet. An agent (Claude),
+not the team, then checked the five changed inputs against both studies on 2026-12-10:
+- **Lists.** Through core's reader, every entry and field is equal, apart from three tank
+  fingerprints. Every number and unit is equal.
+- **Design basis.** bar(a) is now written bar{a}, with the same value 5.0, and there is a
+  `provenance: specified` header.
+- **Flowsheet.** It is identical apart from the run fingerprints.
+
+No node, deviation, cause, consequence, safeguard, rating or action changed. The studies were
+re-stamped. The notes of each study list what was checked. For the team, this is a
+bookkeeping step, not a session item.
+
 ### 3.7 Hazards judged not applicable, or only partly
 
 The spec's list of hazards to examine is covered in both studies, except:
