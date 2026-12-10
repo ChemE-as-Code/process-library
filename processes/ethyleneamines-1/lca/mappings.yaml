@@ -1,0 +1,16 @@
+# ethyleneamines-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Linked here: the MEA, the ammonia and the hydrogen to their Atlas producers and the HP and MP
+# steam counted as heat delivered (kWh). Electricity, cooling water and the wastewater are linked
+# by the shared lci/mappings.yaml. The loop purge's flaring is a gap; lca/lca.yaml names the
+# activity it should connect to (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MEAF": {dataset: {path: processes/ethanolamines-1/lca/dataset.yaml, product: "product:MEAP"}, source: "the Atlas producer ethanolamines-1, monoethanolamine 99.7 wt% from ethylene oxide and aqueous ammonia, the grade this feed takes, kg for kg (D-003)"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia, the feed this plant takes (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), the delivery pressure K-101 takes (D-003)"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to the reboilers of C-101 and C-103, counted as heat delivered (kWh), D-009"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to E-102 and the reboilers of C-201 to C-205, counted as heat delivered (kWh), D-009"}

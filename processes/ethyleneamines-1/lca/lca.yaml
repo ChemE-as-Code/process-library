@@ -1,0 +1,101 @@
+# Goal and scope of the ethyleneamines-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of ethylenediamine from the design case of process/flowsheet.yaml,
+# before allocation; EDA, PIP, DETA, AEEA and the heavy amines are co-products, allocated by
+# mass. This study links no background, so every feed, utility and waste carries `missing:` with
+# the activity it should connect to, never zero, and no values from licensed databases. In the
+# Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the MEA to ethanolamines-1, the
+# ammonia to ammonia-1, the hydrogen to hydrogen-1 and the steam as heat, and the shared
+# lci/mappings.yaml links electricity, cooling water and the wastewater through its proxies;
+# there the loop purge's flaring stays a gap.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of ethylenediamine, piperazine,
+  diethylenetriamine, aminoethylethanolamine and a TETA-rich heavy-amine cut made by reductive
+  amination of monoethanolamine with ammonia and hydrogen over a fixed-bed nickel-rhenium
+  catalyst, with hydrogen and ammonia recovery and recycle, pressure dewatering, MEA recycle and
+  five refining columns, at the concept stage: which raw materials, utilities, wastes and
+  emissions the plant exchanges per kg of each ethyleneamine, as the foreground for a
+  cradle-to-gate study with the library's MEA, ammonia and hydrogen.
+functional_unit: {product: EDAP, amount: 1, unit: kg, source: "1 kg of ethylenediamine (modelled 99.75 wt%) at the plant gate to storage, stream S27 (D-002, D-008); PIP (S29), DETA (S33), AEEA (S35) and the heavy amines (S36) are co-products allocated by mass (D-011)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Reductive amination of monoethanolamine with ammonia (10 mol/mol) and hydrogen (4 mol%) over a fixed-bed nickel-rhenium catalyst, adiabatic, 443 K and 12.6 MPa(a), 44 % MEA conversion per pass (US 5 750 790 A, Example 41); feed-effluent exchange, high-pressure separator with recycle gas and purge; ammonia column at 2000 kPa(a) with vent recompression and a flash stripper with vapour recompression; EDA dewatering at 850 kPa(a); EDA, piperazine, MEA recycle, DETA and AEEA columns; about 50 kt/a of amines in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [EDAP, PIPP, DETAP, AEEAP, HVYP]
+  source: >-
+    D-011: mass allocation between the five amine products (70.8, 5.8, 10.5, 10.1 and 2.8 % of
+    the product mass). They come from one reactor, whose split is set for all of them at once by
+    the catalyst, the ammonia ratio and the conversion, and one separation train, so no product
+    can be singled out as the cause of a feed or a utility and subdivision is not possible; the
+    reaction water and the purge are wastes. The amines are chemically similar products sold by
+    mass; no open, dated prices were sourced.
+  deviation: >-
+    The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
+    allocation. No open, dated prices of EDA, PIP, DETA, AEEA and TETA were sourced in this run
+    (open input, DESIGN.md I-05), so the ratio is not shown; mass is used as the physical basis
+    for similar co-products of one reactor and train, as ethanolamines-1 and methylamines-1 do,
+    and is to be checked against the price ratio once prices are sourced (the higher amines are
+    commonly priced above EDA, which would shift burden away from EDA).
+flows:
+  # --- raw materials
+  - key: feed:MEAF
+    missing: "linked to processes/ethanolamines-1 (lca/mappings.yaml): monoethanolamine 99.7 wt% from ethylene oxide and aqueous ammonia, per kg (D-003)"
+    source: "flowsheet stream S1, 1.080 kg per kg of amines (D-002, D-003)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous liquid ammonia"
+    source: "flowsheet stream S2, 0.221 kg per kg of amines (D-003, D-005)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% at 2850 kPa(a)"
+    source: "flowsheet stream S3, 0.50 g per kg of amines: the purge's hydrogen (D-003, D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P6 (feed pumps, K-101 to K-104, vacuum systems and pumps), 0.170 kWh per kg of amines (D-009)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q4 and Q7: the reboilers of C-101 and C-103, 3.79 kWh per kg of amines (D-009)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q2, Q9, Q11, Q13, Q15 and Q17: the feed trim heater and the reboilers of C-201 to C-205, 1.01 kWh per kg of amines (D-009)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3, Q5, Q8, Q10, Q12, Q14, Q16 and Q18: E-103 with the compressor coolers, the condensers and the rundown coolers, 5.04 kWh per kg of amines (D-009)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the reaction water with 0.24 wt% EDA (its nitrogen to nitrification and denitrification)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its amine load (processes/utility-wwtp)"
+    source: "flowsheet stream S25, 0.30 kg per kg of amines (D-007)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the loop purge (hydrogen with ammonia) burnt in the site's fuel gas system or flare (its ammonia to NOx and N2O, not modelled)"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: flaring or combustion of a hydrogen-ammonia vent gas, per kg (processes/utility-flare)"
+    source: "flowsheet stream S15, 1.3 g per kg of amines (ASSUMED 2 % of the separator gas, D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ammonia, hydrogen and the amines from flanges, seals and valves are not estimated at the concept stage (D-011)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the MEA, ammonia and product tanks (ammonia under pressure, the amines under nitrogen) is not estimated; the vents go to a scrubber (D-011)."}
+  - {id: vacuum-vents, method: non-routine, equipment: [C-203, C-204, C-205], reason: "The vacuum pumps' exhaust (air leaked in, traces of the amines) is not modelled; ASSUMED to a scrubber (D-011)."}
+  - {id: catalyst-change, method: non-routine, equipment: [R-101], reason: "The nickel-rhenium catalyst's make-up and spent-catalyst recovery are not counted: no open figure for its life was found (D-011, I-04)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with MEA, ammonia and hydrogen supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1435, unreviewed"

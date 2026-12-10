@@ -1,0 +1,107 @@
+# Process Atlas manifest of ethyleneamines-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ethyleneamines-1
+title: Ethyleneamines (EDA, piperazine, DETA, AEEA, TETA) by reductive amination of monoethanolamine (50 kt/a)
+summary: >-
+  Monoethanolamine, ammonia (10 mol/mol) and hydrogen over a fixed-bed nickel-rhenium catalyst
+  at 443 K and 12.6 MPa(a) give 71 wt% EDA with DETA, AEEA, piperazine and TETA; hydrogen,
+  ammonia and MEA are recycled. Concept stage, about 50 kt/a.
+description: |
+  Monoethanolamine (MEA) is aminated with ammonia over a supported nickel-rhenium catalyst in the
+  presence of hydrogen: the metal takes hydrogen from the alcohol, the aldehyde condenses with
+  ammonia or an amine and the imine is hydrogenated back, so hydrogen is not consumed. Ammonia
+  gives ethylenediamine (EDA); MEA reacting with itself and with the products gives
+  aminoethylethanolamine (AEEA), diethylenetriamine (DETA), piperazine (PIP) by ring closure and
+  heavier linear and cyclic amines. The base case is Union Carbide's US 5 750 790 A, Example 41:
+  ammonia and MEA at 10 mol/mol, 170 C and 1814 psig, 44.08 % MEA conversion, the amines formed
+  70.86 wt% EDA, 5.73 PIP, 10.50 DETA, 9.61 AEEA, 0.68 aminoethylpiperazine, 0.28
+  hydroxyethylpiperazine, 1.10 TETA and 1.23 unidentified others (carried as TETA). The
+  ethylene dichloride route, still the larger share of world capacity, was not taken as the base
+  case: the open sources give no complete, consistent set of its feed ratio, conversion and
+  split, and it brings a sodium chloride brine (DESIGN.md D-001).
+
+  The feed (6.76 t/h of fresh MEA with 8.57 t/h recycled, 42.7 t/h of ammonia, 4 mol% hydrogen)
+  is pumped to 12.95 MPa(a), heated against the effluent and on MP steam to 443 K and passes an
+  adiabatic bed (7.7 K rise). The cooled effluent leaves 67 % of the hydrogen in a high-pressure
+  separator (recycle gas, 2 % purged); an ammonia column at 2000 kPa(a) takes 41 t/h of liquid
+  ammonia overhead with the dissolved hydrogen, whose vent is recompressed; a flash stripper at
+  450 kPa(a) takes the rest of the ammonia, recompressed into the column. A dewatering column at
+  850 kPa(a), above the pressure where the EDA-water azeotrope vanishes, sends the reaction water
+  to treatment; EDA (99.75 wt%), piperazine (98.9 wt%, molten), the MEA recycle, DETA (98.4 wt%),
+  AEEA (92.7 wt%, technical) and a TETA-rich heavy cut are distilled off. Core solves the material
+  balance with five tears and two design specifications; scripts/balance.py gives every
+  temperature it does not derive and every duty on a Peng-Robinson basis. Per kg of amines:
+  1.080 kg MEA, 0.221 kg ammonia, 0.5 g hydrogen, 3.79 kWh HP and 1.01 kWh MP steam (mostly the
+  ammonia column), 5.04 kWh to cooling water, 0.17 kWh electricity. The five amines are
+  co-products, allocated by mass. See DESIGN.md for every assumption.
+families: [nitrogen-organics]
+keywords: [ethyleneamines, ethylenediamine, EDA, diethylenetriamine, DETA, triethylenetetramine, TETA, piperazine, aminoethylethanolamine, AEEA, aminoethylpiperazine, monoethanolamine, reductive amination, nickel-rhenium catalyst, ammonia recovery, hydrogen recycle, EDA-water azeotrope, pressure distillation, vacuum distillation, recycle, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression, separation, heat-exchange]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the purge, the column pressures and refluxes and the property basis of the duties are assumed;
+# the reactor feed, conditions, conversion and amine split come from the patent (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 22 steps within tolerance). cheme process propagate
+    solves the fresh ammonia and the make-up hydrogen with two design specifications (10 mol
+    ammonia per mol MEA, US 5 750 790 A; 4 mol% hydrogen, ASSUMED inside US 4 400 539 A and
+    US 11 492 324 B2) together with five tear streams (the recycle gas S14, the recompressed vent
+    S20, the recycle ammonia S19, the recompressed stripper overhead S23 and the recycle MEA S31),
+    the conversion step R101 given by its selectivities (the patent's Example 41 split at 44.08 %
+    conversion) and ten component separators with ASSUMED splits (the two high-pressure flashes
+    from a Peng-Robinson flash). scripts/balance.py gives the temperatures core does not derive
+    and every duty and power on a Peng-Robinson basis with the ideal-gas formation enthalpies
+    (thermo 0.6.1, chemicals 1.5.2); the plant's energy balance closes within 54 kW of 30.1 MW of
+    steam. Reactor-hazard screen: worst-case adiabatic rise 44 K, MTSR 487 K below an ASSUMED MTT
+    of 498 K, no TD24. Preliminary gate-to-gate LCI: MEA linked to ethanolamines-1, ammonia to
+    ammonia-1, hydrogen to hydrogen-1, the steam as heat; the purge's flaring a gap. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: ethanolamine, role: feedstock, inventory_key: "feed:MEAF", note: "Monoethanolamine (ethanolamines-1), 1.080 kg per kg of amines"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Anhydrous liquid ammonia (ammonia-1), 0.221 kg per kg of amines"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Make-up hydrogen (hydrogen-1), 0.50 g per kg of amines: the loop purge's hydrogen; the reaction borrows and returns hydrogen"}
+  outputs:
+    - {chemical: ethylenediamine, role: main-product, inventory_key: "product:EDAP", note: "Ethylenediamine 99.75 wt% (0.21 wt% water), 4.43 t/h, 70.8 % of the products"}
+    - {chemical: piperazine, role: co-product, inventory_key: "product:PIPP", note: "Piperazine 98.9 wt%, molten, 0.36 t/h, 5.8 % of the products, allocated by mass"}
+    - {chemical: diethylenetriamine, role: co-product, inventory_key: "product:DETAP", note: "Diethylenetriamine 98.4 wt%, 0.66 t/h, 10.5 % of the products, allocated by mass"}
+    - {chemical: aminoethylethanolamine, role: co-product, inventory_key: "product:AEEAP", note: "Aminoethylethanolamine 92.7 wt% with 6.0 wt% aminoethylpiperazine (technical grade), 0.63 t/h, 10.1 % of the products, allocated by mass"}
+    - {chemical: triethylenetetramine, role: co-product, inventory_key: "product:HVYP", note: "Heavy amines, 84 wt% TETA (with the source's unidentified heavier amines), 9 wt% hydroxyethylpiperazine, 7 wt% AEEA; 0.17 t/h, 2.8 % of the products, allocated by mass"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with 0.24 wt% EDA to biological treatment, 0.30 kg per kg of amines"}
+    - {chemical: hydrogen, role: waste, note: "Hydrogen with ammonia in the loop purge product:PURGE to the site's fuel gas or flare, 1.3 g per kg of amines"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "HP steam 4000 kPa(a), 3.79 kWh per kg of amines: the reboilers of the ammonia column (21.0 MW) and the dewatering column"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 1.01 kWh per kg: the feed trim heater and the reboilers of the five refining columns"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.170 kWh per kg: high-pressure feed pumps, four compressors, vacuum systems"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "5.04 kWh per kg removed by cooling water: the effluent and compressor coolers, the column condensers and rundown coolers"}
+basis:
+  capacity: "about 50 kt/a of ethyleneamines (6.26 t/h in 8000 h; 6.76 t/h of fresh MEA), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with MEA, ammonia and hydrogen supply (not chosen)
+references:
+  - {title: "King, S. W. (Union Carbide Chemicals and Plastics Technology; priority 1993-12-22, granted 1998-05-12) US 5 750 790 A: Reductive amination catalysts (Table I: MEA amination at 1814 psig, NH3:MEA 10, 160-180 C, MEA conversion and crude amine composition per catalyst; Example 41 the base case)", url: "https://patents.google.com/patent/US5750790A/en"}
+  - {title: "Gibson, C. A.; Winters, J. R. (Union Carbide, granted 1983-08-23) US 4 400 539 A: Process for the manufacture of ethylenediamine (EO and ammonia to MEA, then amination over Ni-Re-B: 150-215 C, about 2250 psia, hydrogen 2-15 mol%, catalyst bed kept free of liquid; ammonia and hydrogen flashed and recycled, water distilled, piperazine recovered, MEA recycled)", url: "https://patents.google.com/patent/US4400539A/en"}
+  - {title: "Ma, L.; Yan, L.; Lu, A.-H.; Ding, Y. (2018) Effect of Re promoter on the structure and catalytic performance of Ni-Re/Al2O3 catalysts for the reductive amination of monoethanolamine. RSC Advances 8, 8152-8163 (trickle bed, MEA:NH3 1:10; Table 4: conversion and selectivities incl. a pilot run at 175 C and 17.5 MPa; reaction network)", doi: 10.1039/c7ra12891f}
+  - {title: "Luyken, H. (BASF; priority 2017-10-27, granted 2022-11-08) US 11 492 324 B2: Method for the production of ethyleneamines (MEA amination 150-250 bar, 160-210 C, NH3:MEA 6-20, conversion 40-60 %, 0.3-0.6 kg/(kg h), H2 0.05-0.5 wt%; ammonia removal above 10 bar with bottoms below 200 C; EDA dewatering column at 7-9 bar, Example 2 at 8.5 bar)", url: "https://patents.google.com/patent/US11492324"}
+  - {title: "Luyken, H. et al. (BASF; priority 2014-03-13, granted 2017-11-28) US 9 828 329 B2: Method for the distillative purification of EDA (the EDA-water azeotrope, 82 % EDA at about 118 C at atmospheric pressure, no longer exists above 4.8 bar; dewatering column above 4.8 to 20 bar, Example 2 at 5.4 bar)", url: "https://patents.google.com/patent/US9828329"}
+  - {title: "Petraitis, D. M. et al. (Union Carbide Chemicals and Plastics Technology; priority 2008-10-06, granted 2012-05-29) US 8 188 318 B2: Method of manufacturing ethyleneamines (the EDC and MEA routes described and compared; EDC route up to about 140 C and 2000 psig with NaOH neutralisation and salt removal; a typical RA product mix)", url: "https://patents.google.com/patent/US8188318B2/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation enthalpies and entropies, ideal-gas heat capacities, vapour pressures, critical constants, the Peng-Robinson equation of state with ChemSep interaction parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ethyleneamines-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
