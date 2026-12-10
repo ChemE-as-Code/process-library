@@ -15,11 +15,11 @@ location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: Aluminium hydroxide (12 wt% moisture) repulped in water and digested with 98.5 wt% sulfuric
-  acid (hydrate 2 % short of stoichiometric) in two stirred, acid-proof lined digesters in series at the
-  boil (388 K, atmospheric); the heat of reaction boils off 0.14 t of water per t of melt, condensed on
-  cooling water and reused for dilution; the melt (17.5 wt% Al2O3) solidified on a water-cooled steel
-  belt, crushed and screened, or diluted to liquid alum (8.3 wt% Al2O3) and cooled; 36 kt/a solid and
-  72 kt/a liquid in 8000 h; no waste stream
+  acid (acid limiting, hydrate in a 2.2 % excess) in two stirred, acid-proof lined digesters in series
+  at the boil (388 K, atmospheric); the heat of reaction boils off 0.14 t of water per t of melt, condensed
+  on cooling water and reused for dilution; the melt (17.5 wt% Al2O3) solidified on a water-cooled steel
+  belt, crushed and screened, or diluted to liquid alum (8.3 wt% Al2O3), its unreacted hydrate dissolved
+  with a small acid trim, and cooled; 36 kt/a solid and 72 kt/a liquid in 8000 h; no waste stream
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:sodium-chlorate
@@ -66,14 +66,14 @@ technology_level: current
 system_boundary:
   included:
   - hydrate repulping with live steam, the two digesters, the vapour condenser, the cooling belt, crusher
-    and screens, the liquid alum dilution and cooler
+    and screens, the liquid alum dilution, acid trim and cooler
   - the process duties of LP steam and cooling water, and the process drives (agitators, pumps, belt,
     crusher)
   excluded:
   - The heat of the digestion is a balance on the NBS formation enthalpies with an ASSUMED interpolation
-    for the 14-hydrate; 13.6 % of it is left after the evaporation that UNIDO's figures fix and is counted
-    as the melt's enthalpy carried to the cooling water (L-2). The heat of dilution of the melt to liquid
-    alum is left out (L-2).
+    for the 14-hydrate; 13.6 % of it (209 of 1531 kW) is left after the evaporation that UNIDO's figures
+    fix and is counted as the melt's enthalpy carried to the cooling water (L-2). The heat of dilution
+    of the melt to liquid alum is left out (L-2).
   - The electricity is UNIDO's 10 kWh per t of product (1991, a 36 kt/a batch plant); its split between
     the digestion and the solid line is ASSUMED, and the site's other loads are not counted (D-007).
   - Sodium chlorate (about 0.1 g/kg) and the hydrate's trace iron (cutoff); acid mist, crusher dust, fugitive
@@ -95,9 +95,9 @@ modelling:
     in the liquid alum (9000 kg/h at 8.300 wt%), shares 0.51298 and 0.48702. Both products are the same
     aluminium sulfate from one melt and differ only in the water they carry; their use (coagulant and
     paper sizing) and their trade are dosed and priced by the alumina or the dry alum they contain, so
-    the Al2O3 content is the physical relationship (the liquid alum''s dilution and cooling are its own,
-    but small: no feed but water). Mass would load each kg of liquid alum like a kg of solid holding twice
-    its alumina.'
+    the Al2O3 content is the physical relationship (the liquid alum''s dilution, trim and cooling are
+    its own, but small: water and 5.3 g/kg of acid). Mass would load each kg of liquid alum like a kg
+    of solid holding twice its alumina.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #1430, unreviewed'
@@ -184,16 +184,16 @@ exchanges:
 - key: feed:DWF
   title: Process water to the liquid alum dilution
   type: input
-  amount: 3499.56
+  amount: 3451.52
   unit: kg
   link:
-    source: 'flowsheet stream S13, 0.7776 kg per kg of solid product: the liquid alum''s dilution water
+    source: 'flowsheet stream S13, 0.7670 kg per kg of solid product: the liquid alum''s dilution water
       besides the reused condensate (D-006)'
     missing: 'linked in the Atlas LCI by the shared mapping of process water; connect to: process water
       at the plant, per kg'
   streams:
   - S13
-  source: 'flowsheet stream S13, 0.7776 kg per kg of solid product: the liquid alum''s dilution water
+  source: 'flowsheet stream S13, 0.7670 kg per kg of solid product: the liquid alum''s dilution water
     besides the reused condensate (D-006)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -205,6 +205,33 @@ exchanges:
     formulas:
       H2O: H2O
     source: stream table (S13)
+- key: feed:ACL
+  title: Sulfuric acid 98.5 wt% to the liquid alum trim
+  type: input
+  amount: 48.0396
+  unit: kg
+  provenance: calculated
+  link:
+    source: 'flowsheet stream S18, 0.0107 kg per kg of solid product before allocation: the liquid alum''s
+      acid trim, 1.501 mol H2SO4 per mol of the melt''s unreacted hydrate (D-006)'
+    missing: 'linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass
+      of the acid; connect otherwise to: sulfuric acid, 98.5 wt%, at the plant gate'
+  streams:
+  - S18
+  source: 'flowsheet stream S18, 0.0107 kg per kg of solid product before allocation: the liquid alum''s
+    acid trim, 1.501 mol H2SO4 per mol of the melt''s unreacted hydrate (D-006)'
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      H2SO4: 0.985
+      H2O: 0.015
+    formulas:
+      H2SO4: H2O4S
+      H2O: H2O
+    source: stream table (S18)
 - key: feed:LPS
   title: LP steam 400 kPa(a), direct injection
   type: input
@@ -298,27 +325,27 @@ exchanges:
     phase: liquid
     pressure: 1.01325
     temperature: 35.0
-    purity: 0.979742
+    purity: 0.980078
     basis: mole
     component: H2O
   composition:
     fractions:
-      ATH: 0.002786494
-      ALS: 0.272398928
-      H2O: 0.724814578
+      H2SO4: 2.228e-06
+      ALS: 0.278511141
+      H2O: 0.721486631
     formulas:
-      ATH: AlH3O3
+      H2SO4: H2O4S
       ALS: Al2O12S3
       H2O: H2O
     source: stream table (S15)
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 1454.3
+  amount: 1471.6
   unit: kWh
   link:
     source: flowsheet energy streams Q04 (vapour condenser), Q05 (cooling belt) and Q06 (liquid alum cooler),
-      0.3232 kWh per kg of solid product before allocation (D-007)
+      0.3270 kWh per kg of solid product before allocation (D-007)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -327,7 +354,7 @@ exchanges:
   - Q05
   - Q06
   source: flowsheet energy streams Q04 (vapour condenser), Q05 (cooling belt) and Q06 (liquid alum cooler),
-    0.3232 kWh per kg of solid product before allocation (D-007)
+    0.3270 kWh per kg of solid product before allocation (D-007)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -348,22 +375,24 @@ allocation:
     17.485 wt%) and 747.0 kg/h in the liquid alum (9000 kg/h at 8.300 wt%), shares 0.51298 and 0.48702.
     Both products are the same aluminium sulfate from one melt and differ only in the water they carry;
     their use (coagulant and paper sizing) and their trade are dosed and priced by the alumina or the
-    dry alum they contain, so the Al2O3 content is the physical relationship (the liquid alum''s dilution
-    and cooling are its own, but small: no feed but water). Mass would load each kg of liquid alum like
-    a kg of solid holding twice its alumina.'
+    dry alum they contain, so the Al2O3 content is the physical relationship (the liquid alum''s dilution,
+    trim and cooling are its own, but small: water and 5.3 g/kg of acid). Mass would load each kg of liquid
+    alum like a kg of solid holding twice its alumina.'
   deviation: 'The library hierarchy (docs/system-model.md section 2) names exergy and energy as the physical
     relationships of step 2 and otherwise the WBCSD price ratio. Neither fits two hydration states of
     one salt: exergy and energy would rest on the water content, and no open, dated prices of the two
-    grades were sourced (open input, D-011). The shares follow the Al2O3 content, the basis on which both
-    forms are dosed and traded.'
+    grades were sourced (open input, D-011). The WBCSD test would likely give mass allocation: per kg
+    the two forms should be priced roughly by their alumina, a ratio near 2, below 5 (our estimate, not
+    a sourced price). The shares follow the Al2O3 content, the basis on which both forms are dosed and
+    traded.'
 provenance:
   generator: cheme assess lca
   plant: Aluminium sulfate, solid and liquid, from aluminium hydroxide and sulfuric acid (36 kt/a solid,
     72 kt/a liquid)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:46431160a5d91296774d34756e2a5c9a89168cdb7a82d70615003527eeef52ad
-    lca/lca.yaml: sha256:ec33e8e8bcf78a7cfad50a33302684a260b71a6fd65ec6cdc36dc89933086284
-    process.yaml: sha256:9637521c93edbda4f7d4d66e3068b774dc707082c052d69351a306250a8b70b8
-    process/flowsheet.yaml: sha256:c74717a754d0979fb0307f4e72e0055691a3d59b172bbeacf6b4aa63173e6900
+    equipment/equipment-list.yaml: sha256:ed8e50e381445836a53a62b8a017705cf306b755e92b7f27ba837027a240aa39
+    lca/lca.yaml: sha256:1bd18b10605a2e29a053bfca414bb8dee03a31f57d4bad24b67cc8427348ac70
+    process.yaml: sha256:786a92889d38bafd6b53c11246abebd1fb4b8877aa52c68274ad0589b6e57532
+    process/flowsheet.yaml: sha256:acbc2a5066d0caf6a38b9fbd56c10c4e03d8f7c31eb4286a9c5326e9ce5b9986
     process/materials.yaml: sha256:e19e991afa6fa3535370142094e2eed21bf7b7130c91b68d72075cea0f00edfb

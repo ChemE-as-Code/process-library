@@ -204,6 +204,8 @@ balance-output contract (ADR 0027).
   dosing into a cold, unstirred charge (accumulation), relief. SRC-4 controls its liquid alum
   reaction by water addition below about 380 K. No TD24: no decomposition data were found in the
   open sources read; never estimated.
+- **Acid trim R401** (liquid alum): the same screen gives an adiabatic rise of 2.1 K (MTSR 333.8 K
+  against an MTT of 373 K, the dilute liquor's boiling point, ASSUMED): no finding.
 - **Hot melt** (388 K) on the belt and in the lines: burns; lines traced and drained.
 - **Dust** of hydrate and of the crushed product: nuisance dust; the crusher's dust filter.
 Open items: HAZOP, relief and vent sizing, materials (lead or acid-proof brick linings, SRC-1).
