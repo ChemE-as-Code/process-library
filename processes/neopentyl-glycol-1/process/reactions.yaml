@@ -1,0 +1,116 @@
+# Reactions of neopentyl-glycol-1 (DESIGN.md D-004 to D-006). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics (L-1).
+#
+# The conversions are chosen so that the plant reproduces the overall yields of Eastman's
+# continuous process, US 4 855 515 A (SRC-1): neopentyl glycol 90.6 mol% on the isobutyraldehyde
+# consumed (isobutanol 7.1 %, carboxylic salts 2.3 %) and 87 mol% on the formaldehyde consumed
+# (methanol 8.3 %, salts 3.7 %). Per 100 mol of isobutyraldehyde consumed this model takes
+# (DESIGN.md D-004, D-005):
+#   aldol (ALD) 96.0 mol to hydroxypivaldehyde (HPA), 4.0 mol isobutyraldehyde slip past the
+#   stripper C-101 hydrogenated to isobutanol (HIB);
+#   crossed Cannizzaro (CANN) 1.55 mol HPA to NPG and formic acid (the formate salts on HCHO);
+#   Tishchenko ester (TISH) 4.6 mol HPA to 2.3 mol HPHP, saponified to NPG and sodium
+#   hydroxypivalate (SAP; the 2.3 % carboxylic salts on IBAL);
+#   retro-aldol in the hydrogenation (RETRO) about 3.1 mol HPA to isobutanol and methanol;
+#   the formaldehyde not converted in the aldol hydrogenated to methanol (HFA).
+# The step conversions below are the fractions of each step's inlet that give these numbers
+# with the recycles of the flowsheet (the propagated yields are in DESIGN.md D-008).
+#
+# Heats of reaction at 298.15 K, J/mol, liquid organics and water, gaseous hydrogen,
+# formaldehyde dissolved in water. Formation enthalpies from `chemicals` 1.5.2 (SRC-12), kJ/mol:
+# liquid isobutyraldehyde -247.3 and isobutanol -334.7 (CRC), formic acid -425.0 (CRC), water
+# -285.825 and methanol -238.4 (ATcT), NaOH -416.88 (the package's liquid value, used for the
+# dissolved caustic as in 2-ethylhexanol-1); gas formaldehyde -109.16 (ATcT) less its heat of
+# solution in water, 62.0 (ASSUMED, as formaldehyde-1 and 1-4-butanediol-1), so -171.16
+# dissolved. Hydroxypivaldehyde, neopentyl glycol and the ester have only gas values packaged
+# (HPA -393.09 Joback, NPG -447.0 Yaws, HPHP -888.97 Joback) less thermo's Morgan-Kobayashi
+# heats of vaporization at 298.15 K (62.63, 86.84, 153.86), so liquid -455.72, -533.84 and
+# -1042.83: estimates, ASSUMED. Check: the NIST WebBook gives solid NPG -551.0 kJ/mol (SRC-10);
+# with its transition (about 13) and fusion (about 4.5 kJ/mol) heats the liquid is about -533.5,
+# within 0.4 kJ/mol of the value used. The two salt-forming reactions take an ASSUMED heat of
+# neutralisation of -56 kJ/mol (a strong base on a carboxylic acid); the salts' formation
+# enthalpies in scripts/balance.py are defined from it. Negative = exothermic.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ALD
+    title: Aldol addition of isobutyraldehyde and formaldehyde to hydroxypivaldehyde
+    equation: (CH3)2CHCHO + HCHO -> HOCH2C(CH3)2CHO
+    stoichiometry: {IBAL: -1, HCHO: -1, HPA: 1}
+    phase: liquid
+    catalyst: triethylamine, homogeneous (about 4 mol per 100 mol formaldehyde, SRC-1)
+    conversion: {key: HCHO, value: 0.9312, provenance: assumed, source: "D-004: 96.0 of the 103.1 mol formaldehyde fed per 100 mol isobutyraldehyde consumed, so that the plant reproduces the yields of US 4 855 515 A (SRC-1), header"}
+    heat_of_reaction: {value: -37260, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid HPA -455.72 (estimate) - isobutyraldehyde -247.3 - dissolved formaldehyde -171.16 kJ/mol"}
+    sources: ["US 4 855 515 A (Eastman, 1989), Detailed Description and FIG. 1", "US 3 808 280 A (BASF, 1974), Examples 1-2", "EP 0 935 594 B1 (LG Chem), Example 1"]
+  - id: CANN
+    title: Crossed Cannizzaro reaction of hydroxypivaldehyde with formaldehyde (amine-catalysed side reaction)
+    equation: HOCH2C(CH3)2CHO + HCHO + H2O -> HOCH2C(CH3)2CH2OH + HCOOH
+    stoichiometry: {HPA: -1, HCHO: -1, H2O: -1, NPG: 1, FA: 1}
+    phase: liquid
+    catalyst: triethylamine (the formic acid is bound as its formate)
+    conversion: {key: HCHO, value: 0.216, provenance: assumed, source: "D-004: 1.55 mol formate per 100 mol isobutyraldehyde consumed (US 4 855 515 A: 3.7 % of the formaldehyde to salts, less the 2.3 % hydroxypivalate on isobutyraldehyde), as a fraction of the formaldehyde left after ALD in the same vessel (R102 step)"}
+    heat_of_reaction: {value: -46135, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid NPG -533.84 + formic acid -425.0 - HPA -455.72 - dissolved formaldehyde -171.16 - water -285.825 kJ/mol"}
+    sources: ["US 4 855 515 A (Eastman, 1989): formate salts formed in the aldol", "US 3 808 280 A (BASF, 1974): amine formate among the by-products"]
+  - id: TISH
+    title: Tishchenko ester of hydroxypivaldehyde (hydroxypivalyl hydroxypivalate)
+    equation: 2 HOCH2C(CH3)2CHO -> HOCH2C(CH3)2COOCH2C(CH3)2CH2OH
+    stoichiometry: {HPA: -2, HPHP: 1}
+    phase: liquid
+    catalyst: triethylamine
+    conversion: {key: HPA, value: 0.0479, provenance: assumed, source: "D-004: 4.6 mol HPA per 96.0 formed to the ester, so that the saponified ester gives US 4 855 515 A's 2.3 % carboxylic salts on isobutyraldehyde (SRC-1); inside the 1-7.5 wt% ester of the crudes of US 7 368 612 B2 and EP 0 935 594 B1 (SRC-3, SRC-4)"}
+    heat_of_reaction: {value: -131390, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid HPHP -1042.83 - 2 x HPA -455.72 kJ/mol (Joback-based estimates)"}
+    sources: ["US 7 368 612 B2 (MGC), Reference Examples 1 and 3", "EP 0 935 594 B1 (LG Chem), Table 1"]
+  - id: RETRO
+    title: Retro-aldol of hydroxypivaldehyde with hydrogenation of its fragments (side reaction)
+    equation: HOCH2C(CH3)2CHO + 2 H2 -> (CH3)2CHCH2OH + CH3OH
+    stoichiometry: {HPA: -1, H2: -2, IBOL: 1, MEOH: 1}
+    phase: mixed
+    catalyst: manganese-promoted copper chromite (SRC-1)
+    conversion: {key: HPA, value: 0.034, provenance: assumed, source: "D-005: so that the isobutanol reaches US 4 855 515 A's 7.1 % on isobutyraldehyde (SRC-1); the hydrogenation's NPG selectivity is then 96.6 %, inside the 96.5-97.8 % of US 4 250 337 A (SRC-6) and below the 98-100 % of the newer catalysts of US 9 353 032 B2 (SRC-5)"}
+    heat_of_reaction: {value: -117380, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid isobutanol -334.7 + methanol -238.4 - HPA -455.72 kJ/mol"}
+    sources: ["US 9 133 083 B2 (OXEA): isobutanol from the retro-aldol and IBAL hydrogenation", "US 4 855 515 A (Eastman), example outlet"]
+  - id: HYD
+    title: Hydrogenation of hydroxypivaldehyde to neopentyl glycol
+    equation: HOCH2C(CH3)2CHO + H2 -> HOCH2C(CH3)2CH2OH
+    stoichiometry: {HPA: -1, H2: -1, NPG: 1}
+    phase: mixed
+    catalyst: manganese-promoted copper chromite (CuO/CuCr2O4/MnO2), two trickle beds (SRC-1)
+    conversion: {key: HPA, value: 0.998, provenance: given, source: "US 4 855 515 A (SRC-1): 0.2 % hydroxypivaldehyde left after the second bed; applied to the HPA left after RETRO (R202 step)"}
+    heat_of_reaction: {value: -78120, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid NPG -533.84 - HPA -455.72 kJ/mol (estimates)"}
+    sources: ["US 4 855 515 A (Eastman, 1989), Example and claim 2", "US 9 353 032 B2 (OXEA), Example 6", "EP 0 935 594 B1 (LG Chem), Example 2"]
+  - id: HIB
+    title: Hydrogenation of isobutyraldehyde to isobutanol
+    equation: (CH3)2CHCHO + H2 -> (CH3)2CHCH2OH
+    stoichiometry: {IBAL: -1, H2: -1, IBOL: 1}
+    phase: mixed
+    catalyst: copper chromite (SRC-1)
+    conversion: {key: IBAL, value: 1.0, provenance: assumed, source: "D-005: the isobutyraldehyde left in the crude is hydrogenated completely, as aldehydes are in the sources (SRC-1, SRC-5)"}
+    heat_of_reaction: {value: -87400, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid isobutanol -334.7 - isobutyraldehyde -247.3 kJ/mol (CRC)"}
+    sources: ["US 9 133 083 B2 (OXEA), Examples 2-3"]
+  - id: HFA
+    title: Hydrogenation of the residual formaldehyde to methanol
+    equation: HCHO + H2 -> CH3OH
+    stoichiometry: {HCHO: -1, H2: -1, MEOH: 1}
+    phase: mixed
+    catalyst: copper chromite (SRC-1)
+    conversion: {key: HCHO, value: 1.0, provenance: assumed, source: "D-005: US 4 855 515 A (SRC-1) reports methanol as the formaldehyde's by-product (8.3 %); complete hydrogenation ASSUMED"}
+    heat_of_reaction: {value: -67240, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid methanol -238.4 (ATcT) - dissolved formaldehyde -171.16 kJ/mol"}
+    sources: ["US 4 855 515 A (Eastman, 1989): methanol on formaldehyde"]
+  - id: NEUT
+    title: The amine formate split by caustic soda (sodium formate, the amine freed)
+    equation: HCOOH + NaOH -> HCOONa + H2O
+    stoichiometry: {FA: -1, NAOH: -1, NAFO: 1, H2O: 1}
+    phase: liquid
+    catalyst: none
+    conversion: {key: FA, value: 1.0, provenance: assumed, source: "D-006: US 4 855 515 A (SRC-1) adds caustic in the base of column D2 to free the amine; US 3 808 280 A (SRC-7) at pH 12-13; complete ASSUMED"}
+    heat_of_reaction: {value: -56000, provenance: assumed, source: "D-006: ASSUMED heat of neutralisation of a carboxylic acid by a strong base"}
+    sources: ["US 4 855 515 A (Eastman, 1989), FIG. 3, column D2", "US 3 808 280 A (BASF, 1974)"]
+  - id: SAP
+    title: Saponification of the ester by caustic soda (neopentyl glycol and sodium hydroxypivalate)
+    equation: HOCH2C(CH3)2COOCH2C(CH3)2CH2OH + NaOH -> HOCH2C(CH3)2CH2OH + HOCH2C(CH3)2COONa
+    stoichiometry: {HPHP: -1, NAOH: -1, NPG: 1, NAHPV: 1}
+    phase: liquid
+    catalyst: none
+    conversion: {key: HPHP, value: 0.95, provenance: assumed, source: "D-006: US 4 855 515 A (SRC-1) saponifies the esters with caustic in column D2; 95 % ASSUMED, the rest to the heavies"}
+    heat_of_reaction: {value: -56000, provenance: assumed, source: "D-006: ASSUMED, the ester hydrolysis about thermoneutral plus the heat of neutralisation"}
+    sources: ["US 4 855 515 A (Eastman, 1989), FIG. 3, column D2"]

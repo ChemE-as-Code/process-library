@@ -1,0 +1,11 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core covers the aqueous formaldehyde, amine,
+# hydroxyaldehyde and glycol liquids (DESIGN.md L-2).
+# This file only records the energy mode of R201, the first conversion step of R-201: the
+# side reactions take place in the same bed as the main hydrogenation (R202), and the step is
+# adiabatic; its outlet temperature (S12) is that of scripts/balance.py, and the bed's whole
+# heat leaves through R202's energy streams (Q3, Q5, Q6), D-009.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R201: {mode: adiabatic}

@@ -1,0 +1,59 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
+# set yet (basic engineering); materials named are usual choices, to be confirmed. All values
+# ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: "Aldol reactors: two recirculating loop reactors in series with external coolers, 363 K, 170 kPa(a), about 1 h"
+    note: "As US 4 855 515 A (SRC-1): 90 C, 10 psig, about 170 kPa(a), 33 + 27 min. 16.2 t/h of feed, isobutyraldehyde : formaldehyde : triethylamine 1.1 : 1 : 0.04 mol. Heat 0.68 MW to cooling water (Q1, Q2). Volume not sized. Stainless steel (formate, formaldehyde; to be confirmed)."
+  - id: c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: "Isobutyraldehyde and amine stripper, 40 kPa(a): the unreacted aldehyde and free amine overhead to R-101"
+    note: "78 % of the isobutyraldehyde, 60 % of the amine, half the methanol and 3 % of the water overhead (ASSUMED, D-004); bottoms 353 K, inside the 40-80 C of US 7 368 612 B2 (SRC-3). Reboiler 0.20 MW on R-201's LP steam (Q3), condenser 0.35 MW (Q4); vacuum pump in P3."
+  - id: p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: "Hydrogenation feed pump: the crude hydroxypivaldehyde from 45 to 3700 kPa(a)"
+    note: "14.8 t/h, 24 kW (P1: efficiency 0.65, drive 0.95, ASSUMED)."
+  - id: r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: "Hydrogenation reactor: two trickle beds of manganese-promoted copper chromite in series with product recycle, 3600 kPa(a), 433-443 K"
+    note: "As US 4 855 515 A (SRC-1): CuO/CuCr2O4/MnO2 (45-47/45-47/2-8 %), 160-170 C, 500 psig; first bed WHSV 1.0 1/h with 9:1 product recycle, second bed WHSV 0.1 1/h; about 15 t of catalyst in the first bed and 150 t in the second for 14.8 t/h of feed (ASSUMED scale-up of the WHSV). Heat 1.28 MW: LP steam 300 kPa(a) for C-101 (Q3) and C-302 (Q5), 0.25 MW to a trim cooler (Q6). Stainless steel (to be confirmed)."
+  - id: v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: "High-pressure separator with the effluent cooler E-201"
+    note: "The effluent cooled from 438 to 323 K, 1.43 MW to cooling water (Q7); a feed-effluent exchanger is a next-stage option (D-009)."
+  - id: k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: "Hydrogen cycle-gas compressor: from 3450 to 3700 kPa(a)"
+    note: "0.52 t/h (about 250 kmol/h), 14 kW (P2: isentropic efficiency 0.75, drive 0.95, ASSUMED); 2 % of the cycle gas purged to the fuel gas (X201, ASSUMED, D-005)."
+  - id: c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: "Dewatering column, 30 kPa(a) top, with the caustic treatment in its base: water, methanol, isobutanol and the freed amine overhead"
+    note: "As columns D2, D3 and D5 of US 4 855 515 A (SRC-1), lumped: caustic soda splits the amine formate and saponifies the ester in the base (378 K on LP steam, Q8, 0.55 MW); reflux 0.3 (ASSUMED); reboiler 3.30 MW on MP steam (Q9), condenser 3.17 MW (Q10). Vacuum pump in P3."
+  - id: c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: "Amine recovery column, 110 kPa(a): amine overhead to R-101, methanol-isobutanol side cut, water bottoms"
+    note: "98 % of the amine recovered (ASSUMED, D-007); reflux 2 (ASSUMED); reboiler 0.84 MW on R-201's LP steam (Q5), condenser and coolers 0.94 MW (Q11)."
+  - id: e303
+    TagName: E-303
+    type: Evaporator
+    EquipmentDescription: "Salt evaporator (wiped film), 10 kPa(a): the glycol and esters evaporated off the sodium salts"
+    note: "As column D4 of US 4 855 515 A (SRC-1); 98.5 % of the glycol overhead (ASSUMED); 2.09 MW of MP steam (Q12), its condenser 2.15 MW (Q13). Vacuum pump in P3."
+  - id: c304
+    TagName: C-304
+    type: Column
+    EquipmentDescription: "Neopentyl glycol column, 12 kPa(a) top: the product overhead, the heavy esters as residue"
+    note: "As column D6 of US 4 855 515 A (SRC-1) and the 124 mbar, 146-148 C of US 4 250 337 A (SRC-6); reflux 1 (ASSUMED); reboiler 4.23 MW on MP steam (Q14), condenser 4.29 MW (Q15); the product leaves molten at 413 K to the flaker (outside the boundary). Vacuum pump in P3."
