@@ -5,27 +5,28 @@
 # capacity is one reactor train at the chlorine rate of a published patent example, a
 # normalisation basis for the inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: allyl chloride from the allyl chloride column's top, cooled to storage
-  product_t_per_d: 54.8                 # 2.285 t/h; follows from the chlorine of US 6 011 186 A, Example 1 (D-002)
+  product: {value: 54.8, unit: t/d, provenance: calculated}               # 2.285 t/h; follows from the chlorine of US 6 011 186 A, Example 1 (D-002)
   product_kg_per_h: 2285                # about 18.3 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Propylene
     terminal: C3F
     source_of_values: "library process propylene-pdh-1 (polymer-grade propylene, 99.6 mol% with 0.39 mol% propane), delivered as vapour at 700 kPa(a), D-003"
-    composition_wt_percent: {propylene: 99.59, propane: 0.41}
-    conditions: {pressure_kPa_a: 700, temperature_K: 303.15}
+    composition_wt: {propylene: {value: 99.59, unit: "%"}, propane: {value: 0.41, unit: "%"}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}"}, temperature: {value: 303.15, unit: K}}
   - name: Chlorine gas
     terminal: CL2
     source_of_values: "library process chlor-alkali-1 (dry chlorine, 400 kPa(a), 313 K); taken free of oxygen, as vaporised liquid chlorine (ASSUMED, D-003)"
-    composition_wt_percent: {chlorine: 100}
-    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}
+    composition_wt: {chlorine: {value: 100, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
   - name: Demineralised water
     terminal: DMW
     source_of_values: "the site's demineralised water for the HCl absorber, set by the acid's 32 wt% (D-006)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
 products:
   - name: Allyl chloride
     terminal: ALCP
@@ -46,13 +47,13 @@ products:
     terminal: WW
     use: "water with the HCl slip of the absorber to wastewater treatment (D-006)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "reboilers of C-101, C-201 and C-202, chlorine heater (D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "reboilers of C-101, C-201 and C-202, chlorine heater (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
   - {name: Electric power, use: "the refrigeration units of C-101 (233 K) and D-101 (278 K), the recycle compressor K-101 and the pumps (D-006, D-008)"}
 site:
   location: ASSUMED generic site with propylene and chlorine by pipe, a thermal oxidiser with HCl recovery and a fuel-gas header, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Chlorinator chlorine rate, ratio, preheats, outlet and pressure of US 6 011 186 A, Example 1 (SRC-1), not its feed composition (the recycle brings 7.9 mol% propane, D-005): 2536 kg/h chlorine, propene : chlorine 4.2 mol/mol, propene preheat 340 C, chlorine 70 C, outlet 505 C, 3.2 bar(a); all the chlorine converted (SRC-2), D-004, D-005."
   - "Selectivities of the same example; its unnamed 2.73 mol% others split 0.79 to 1-chloropropene and 1.94 to 2,3-dichloropropene in the light and heavy proportion of US 4 319 062 A, Table II (ASSUMED), D-004."
