@@ -141,7 +141,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 30 | `hydrotreating` | Hydrotreating and hydrodesulfurisation | refining | n/a, to be sourced | medium | - | sulfur-recovery | 2 | hydrotreating-1 (T2) |
 | 31 | `fcc` | Fluid catalytic cracking | refining | n/a, to be sourced | high | - | propylene-pdh | 2 | fcc-1 (T2) |
 | 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2) |
-| 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66 | 2 | adipic-acid-1 (T2) |
+| 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66, 1-6-hexanediol | 2 | adipic-acid-1 (T2) |
 | 34 | `acetic-acid` | Acetic acid (methanol carbonylation) | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2) |
 | 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2) |
 | 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | propylene-glycol | 2 | propylene-oxide-1 (T2) |
@@ -260,6 +260,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 149 | `silicon-metal` | Silicon metal (metallurgical grade, submerged-arc furnace) | inorganic-chemicals | 1-10 (usgs-mcs-2025-silicon) | medium | - | methylchlorosilanes | 2 | silicon-metal-1 (T2) |
 | 150 | `polycarbonate` | Bisphenol A polycarbonate | polymers | 1-10 (wikipedia-polycarbonate) | n/a | interfacial, melt-transesterification | - | 2 | polycarbonate-1 (T2) |
 | 151 | `propylene-glycol` | Propylene glycol (MPG, with DPG and TPG, by propylene oxide hydration) | oxygenates | 1-10 (wikipedia-propylene-glycol) | n/a | - | - | 2 | propylene-glycol-1 (T2) |
+| 152 | `1-6-hexanediol` | 1,6-Hexanediol (adipic acid esterification and dimethyl adipate hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | 1-6-hexanediol-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

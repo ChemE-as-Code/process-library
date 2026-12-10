@@ -1,0 +1,112 @@
+# Reactions of 1-6-hexanediol-1 (DESIGN.md D-004, D-005). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics (L-1).
+#
+# Esterification (R101): adipic acid with methanol over a sulfonic-acid ion exchanger, as BASF's
+# US 8 124 815 B2 / US 8 236 996 B2 (Example 1: "complete esterification" over Amberlite IR 120;
+# methanol at least equimolar to the carboxyl groups, preferably in excess). Two consecutive
+# steps through the half ester monomethyl adipate (MMA). The residual MMA is taken from the
+# esterification example of BASF's US 6 008 418 A (a C6 acid mixture with methanol, mass
+# ratio 1.5, product acid number about 10 mg KOH/g): 10 mg KOH/g is 0.178 mmol of acid per g,
+# 2.85 wt% MMA in an MMA/DMA ester, so 3.1 mol% of the C6 esters stay half esters. Here 96.9 %
+# of the adipic acid goes to DMA (E1) and 3.1 % to MMA (E2) per pass, and 96.9 % of the MMA
+# recycled from C-103 goes to DMA (E3): ASSUMED transfer of that example to pure adipic acid.
+#
+# Hydrogenation (R201), after BASF's US 8 124 815 B2 Example 1 (gas phase, 60 bar,
+# 195-210 C, copper catalyst, 0.15 kg ester per l catalyst and h): DMA converted 99.9 %; the
+# crude 68 wt% HDO, 0.5 wt% methyl 6-hydroxycaproate (MHC), 0.06 wt% the HDO ester of
+# 6-hydroxycaproic acid (HHHC), 0.3 wt% hexanol and 0.1 wt% DMA (about 30 wt% methanol).
+# Converted to moles per 100 g: HDO 0.575421, MHC 0.003420, HHHC 0.000258 (two C6 units each),
+# hexanol 0.002936, DMA left 0.000574; C6 units 0.582868. So of the DMA entering: 0.98722 to
+# HDO (H1), 0.00587 to MHC (H2), 0.00504 to hexanol (H3), 0.00089 to HHHC (H4), 0.00099
+# unconverted. The traces of MMA that C-103 lets through are hydrogenated completely (H5,
+# ASSUMED). The 5-ring by-products of US 6 407 294 B1 (2-methylcyclopentanol and others,
+# 0.2-1.7 %) are not in Example 1's crude and are not modelled (L-4).
+#
+# Heats of reaction at 298.15 K, J/mol, negative = exothermic (D-008). Esterification on the
+# liquid states (adipic acid dissolved, counted as a liquid: CRC solid -994.3 kJ/mol plus its
+# heat of fusion 36.30 kJ/mol from `chemicals` 1.5.2, so -958.0; DMA liquid -862.8 (NIST
+# WebBook as packaged); methanol -238.4, water -285.825 (ATcT); MMA ASSUMED the mean of adipic
+# acid and DMA, -910.4): nearly thermoneutral, as Tsai et al. (2010) found the equilibrium
+# conversion nearly independent of temperature (SRC-6). Hydrogenation on the gas states (R201
+# is a gas-phase reactor): methanol -200.7, water -241.822 (ATcT), HDO -461.2 and hexanol
+# -315.9 (CRC); DMA -796.24 and MMA -814.38 as liquid plus thermo's Morgan-Kobayashi heat of
+# vaporization at 298.15 K (66.56, 96.02); MHC -628.72 and HHHC -889.22 by the group argument
+# of D-008 (ASSUMED).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: E1
+    title: Esterification of adipic acid to dimethyl adipate
+    equation: HOOC(CH2)4COOH + 2 CH3OH -> CH3OOC(CH2)4COOCH3 + 2 H2O
+    stoichiometry: {AA: -1, MEOH: -2, DMA: 1, H2O: 2}
+    phase: liquid
+    reversible: true
+    catalyst: sulfonic-acid cation exchanger, fixed bed (US 8 124 815 B2 Example 1, Amberlite IR 120)
+    conversion: {key: AA, value: 0.969, provenance: assumed, source: "D-004: the adipic acid to DMA per pass, the rest to the half ester (E2): 3.1 mol% MMA from the acid number of US 6 008 418 A's esterification example (about 10 mg KOH/g), header"}
+    heat_of_reaction: {value: 350, provenance: assumed, source: "D-008: liquid states, DMA -862.8 + 2 x water -285.825 - adipic acid (dissolved) -958.0 - 2 x methanol -238.4 kJ/mol (chemicals 1.5.2)"}
+    sources: ["US 8 124 815 B2 (BASF), Example 1", "US 6 008 418 A (BASF), Example, stage 2"]
+  - id: E2
+    title: Esterification of adipic acid to the half ester (monomethyl adipate)
+    equation: HOOC(CH2)4COOH + CH3OH -> HOOC(CH2)4COOCH3 + H2O
+    stoichiometry: {AA: -1, MEOH: -1, MMA: 1, H2O: 1}
+    phase: liquid
+    reversible: true
+    catalyst: sulfonic-acid cation exchanger
+    conversion: {key: AA, value: 0.031, provenance: assumed, source: "D-004: 3.1 mol% of the C6 esters as half ester, from the acid number of about 10 mg KOH/g of US 6 008 418 A's esterified mixture, header"}
+    heat_of_reaction: {value: 175, provenance: assumed, source: "D-008: liquid states, MMA -910.4 (ASSUMED mean of adipic acid and DMA) + water - adipic acid - methanol"}
+    sources: ["US 6 008 418 A (BASF), Example, stage 2"]
+  - id: E3
+    title: Esterification of the recycled half ester to dimethyl adipate
+    equation: HOOC(CH2)4COOCH3 + CH3OH -> CH3OOC(CH2)4COOCH3 + H2O
+    stoichiometry: {MMA: -1, MEOH: -1, DMA: 1, H2O: 1}
+    phase: liquid
+    reversible: true
+    catalyst: sulfonic-acid cation exchanger
+    conversion: {key: MMA, value: 0.969, provenance: assumed, source: "D-004: the recycled MMA esterified as far as the fresh acid (E1), ASSUMED"}
+    heat_of_reaction: {value: 175, provenance: assumed, source: "D-008: liquid states, DMA + water - MMA - methanol"}
+    sources: ["Tsai, Y.-T. et al. (2010) J. Taiwan Inst. Chem. Eng. 41, 414-420, doi:10.1016/j.jtice.2009.12.001 (abstract: two consecutive reversible steps through monomethyl adipate)"]
+  - id: H1
+    title: Hydrogenation of dimethyl adipate to 1,6-hexanediol
+    equation: CH3OOC(CH2)4COOCH3 + 4 H2 -> HO(CH2)6OH + 2 CH3OH
+    stoichiometry: {DMA: -1, H2: -4, HDO: 1, MEOH: 2}
+    phase: vapor
+    catalyst: copper catalyst, fixed bed, gas phase (US 8 124 815 B2; US 6 407 294 B1 CuO/Mn2O3/Al2O3)
+    conversion: {key: DMA, value: 0.98722, provenance: assumed, source: "D-005: HDO in the crude of US 8 124 815 B2 Example 1 (68 wt%) as a molar share of the C6 units, header"}
+    heat_of_reaction: {value: -66360, provenance: assumed, source: "D-008: gas states, HDO -461.2 + 2 x methanol -200.7 - DMA -796.24 kJ/mol"}
+    sources: ["US 8 124 815 B2 (BASF), Example 1"]
+  - id: H2
+    title: Partial hydrogenation of dimethyl adipate to methyl 6-hydroxyhexanoate
+    equation: CH3OOC(CH2)4COOCH3 + 2 H2 -> HO(CH2)5COOCH3 + CH3OH
+    stoichiometry: {DMA: -1, H2: -2, MHC: 1, MEOH: 1}
+    phase: vapor
+    catalyst: copper catalyst
+    conversion: {key: DMA, value: 0.00587, provenance: assumed, source: "D-005: 0.5 wt% methyl 6-hydroxycaproate in the crude of US 8 124 815 B2 Example 1, header"}
+    heat_of_reaction: {value: -33180, provenance: assumed, source: "D-008: gas states, MHC -628.72 (ASSUMED) + methanol - DMA"}
+    sources: ["US 8 124 815 B2 (BASF), Example 1"]
+  - id: H3
+    title: Hydrogenolysis of dimethyl adipate to 1-hexanol (side reaction)
+    equation: CH3OOC(CH2)4COOCH3 + 5 H2 -> CH3(CH2)5OH + 2 CH3OH + H2O
+    stoichiometry: {DMA: -1, H2: -5, HEXOL: 1, MEOH: 2, H2O: 1}
+    phase: vapor
+    catalyst: copper catalyst
+    conversion: {key: DMA, value: 0.00504, provenance: assumed, source: "D-005: 0.3 wt% hexanol in the crude of US 8 124 815 B2 Example 1, header"}
+    heat_of_reaction: {value: -162880, provenance: assumed, source: "D-008: gas states, hexanol -315.9 + 2 x methanol + water -241.822 - DMA"}
+    sources: ["US 8 124 815 B2 (BASF), Example 1"]
+  - id: H4
+    title: C12 heavies (6-hydroxyhexyl 6-hydroxyhexanoate) from dimethyl adipate
+    equation: 2 CH3OOC(CH2)4COOCH3 + 6 H2 -> HO(CH2)5COO(CH2)6OH + 4 CH3OH
+    stoichiometry: {DMA: -2, H2: -6, HHHC: 1, MEOH: 4}
+    phase: vapor
+    catalyst: copper catalyst
+    conversion: {key: DMA, value: 0.00089, provenance: assumed, source: "D-005: 0.06 wt% of the HDO ester of 6-hydroxycaproic acid in the crude of US 8 124 815 B2 Example 1 (two C6 units each), header"}
+    heat_of_reaction: {value: -99540, provenance: assumed, source: "D-008: gas states, HHHC -889.22 (ASSUMED) + 4 x methanol - 2 x DMA"}
+    sources: ["US 8 124 815 B2 (BASF), Example 1", "US 6 407 294 B1 (BASF): 6-hydroxyhexyl 6-hydroxycaproate as the main C12 ester"]
+  - id: H5
+    title: Hydrogenation of the residual half ester to 1,6-hexanediol
+    equation: HOOC(CH2)4COOCH3 + 4 H2 -> HO(CH2)6OH + CH3OH + H2O
+    stoichiometry: {MMA: -1, H2: -4, HDO: 1, MEOH: 1, H2O: 1}
+    phase: vapor
+    catalyst: copper catalyst
+    conversion: {key: MMA, value: 1.0, provenance: assumed, source: "D-005: the traces of MMA in the DMA feed hydrogenated completely, ASSUMED (the acid group over copper is not sourced)"}
+    heat_of_reaction: {value: -89340, provenance: assumed, source: "D-008: gas states, HDO + methanol + water - MMA -814.38"}
+    sources: ["US 8 236 996 B2 (BASF): adipic acid and its esters hydrogenated to HDO"]

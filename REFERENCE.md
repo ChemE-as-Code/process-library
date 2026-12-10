@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 156 public process folders: 156 engineering projects (a `plant.yaml` with a process
+The table lists 157 public process folders: 157 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -37,6 +37,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | id | process | design maturity | engineering project |
 |---|---|---|---|
 | [`1-4-butanediol-1`](processes/1-4-butanediol-1/) | 1,4-Butanediol by the Reppe route: acetylene and formaldehyde to butynediol, hydrogenation, distillation (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`1-6-hexanediol-1`](processes/1-6-hexanediol-1/) | 1,6-Hexanediol from adipic acid via dimethyl adipate: esterification, gas-phase hydrogenation, distillation (30 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`2-ethylhexanol-1`](processes/2-ethylhexanol-1/) | 2-Ethylhexanol by propylene hydroformylation with an aqueous Rh/TPPTS catalyst, n/iso-butanal column, aldol condensation with aqueous caustic, gas-phase Cu and liquid-phase Ni hydrogenation and three columns (120 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`4-aminophenol-1`](processes/4-aminophenol-1/) | 4-Aminophenol by semi-batch Pt/C hydrogenation of nitrobenzene in dilute sulfuric acid with the Bamberger rearrangement, stopped at 88 % on a recycled nitrobenzene/catalyst heel, strip, ammonia neutralisation, aniline still, one crop crystallised, centrifuge and vacuum dryer (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`acetaldehyde-1`](processes/acetaldehyde-1/) | Acetaldehyde by the one-stage Wacker oxidation of ethylene (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

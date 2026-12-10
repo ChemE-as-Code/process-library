@@ -1,0 +1,114 @@
+# Process Atlas manifest of 1-6-hexanediol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: 1-6-hexanediol-1
+title: "1,6-Hexanediol from adipic acid via dimethyl adipate: esterification, gas-phase hydrogenation, distillation (30 kt/a)"
+summary: >-
+  Adipic acid esterified with methanol over an acidic ion exchanger, the dimethyl adipate
+  distilled and hydrogenated in the gas phase over a copper catalyst at 6 MPa, the methanol
+  recycled and the hexanediol vacuum-distilled to 99.9 wt%. Concept stage, 30 kt/a, loops
+  solved by core's design specifications, preliminary LCI linked to the library's adipic acid,
+  methanol and hydrogen.
+description: |
+  Adipic acid crystals (from adipic-acid-1) are dissolved in recycled methanol, 1.5 kg per kg of
+  acid as in the esterification example of BASF's US 6 008 418 A, and esterified at 383 K over a
+  sulfonic-acid cation exchanger, as BASF's US 8 124 815 B2 describes: 96.9 % of the acid to
+  dimethyl adipate (DMA) per pass, the rest to the half ester, which is recycled. A stripping
+  column takes off the methanol and the water, a methanol column returns the methanol, and a
+  vacuum column distils the DMA at 1.8 kPa(a) and 388 K (the patent's 18 mbar and 115 C).
+
+  The DMA is vaporised into a hydrogen cycle gas and hydrogenated in an adiabatic fixed bed of a
+  copper catalyst at 6000 kPa(a) and 473-481 K, after US 8 124 815 B2 Example 1 (60 bar,
+  195-210 C, 99.9 % conversion): 98.7 % of the DMA to 1,6-hexanediol, 0.6 % to methyl
+  6-hydroxyhexanoate, 0.5 % to hexanol and 0.1 % to C12 esters, the example's crude as molar
+  shares. Fresh hydrogen is 4.5 mol per mol of DMA (the same example); the cycle gas holds
+  349 mol of hydrogen per mol of DMA at the inlet, a ratio chosen so that the reactor outlet
+  stays below 0.64 of its hexanediol dew point (the patent's 80 mol per mol would not keep the
+  feed in the gas phase by the vapour pressures used here). A feed/effluent exchanger recovers
+  12.8 MW. The methanol released is distilled off and returned to the esterification; a
+  light-ends column and a hexanediol column at 10 kPa(a) give 99.91 wt% hexanediol, delivered
+  molten at 333 K.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): design
+  specifications set the adipic acid for 30 kt/a, the methanol make-up for the 1.5 kg/kg ratio
+  and the fresh hydrogen, solved with four tear streams (two methanol recycles, the half-ester
+  recycle and the hydrogen cycle gas). The separators are component splits (`recovery:`,
+  ASSUMED). R-101's duty is core's conversion duty; scripts/balance.py gives every other duty on
+  a formation-enthalpy basis and closes the plant's energy balance. Per kg of hexanediol:
+  1.268 kg adipic acid, 0.031 kg methanol, 0.080 kg hydrogen, 2.75 kWh steam (LP, MP and HP),
+  0.315 kWh electricity; 97.4 % yield on adipic acid, an upper bound of the modelled losses (no
+  open plant figure). See DESIGN.md for every assumption.
+families: [oxygenates]
+keywords: ["1,6-hexanediol", hexanediol, HDO, hexane-1,6-diol, adipic acid, dimethyl adipate, esterification, methanol, ion exchanger, ester hydrogenation, gas-phase hydrogenation, copper catalyst, hydrogen cycle gas, vacuum distillation, design specification, recycle, polyurethane, polyester]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, heat-exchange, distillation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the purge, the hydrogen ratio at the reactor inlet, the temperatures and the duties' basis are
+# assumed; the reactors' conditions and shares from the patents' examples (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate:
+    3 blocks and 22 steps within tolerance; cheme assess lca --balance: mass, C, H, N, O closed
+    to 0.00 %). cheme process propagate solves the feeds with three design specifications
+    (30 kt/a of 1,6-hexanediol; 1.5 kg of methanol per kg of adipic acid at the esterification,
+    US 6 008 418 A's example ratio; 4.5 mol of fresh hydrogen per mol of DMA, US 8 124 815 B2
+    Example 1) together with four tear streams (S8, S11, S26, S28), the conversion reactors
+    R101 (96.9 % of the acid to DMA, 3.1 % to the half ester, from that example's acid number,
+    ASSUMED transfer) and R201 (the shares of US 8 124 815 B2 Example 1's crude) and seven
+    component separators with ASSUMED splits. R-101's duty is core's conversion duty;
+    scripts/balance.py gives every other duty and power on a formation-enthalpy basis
+    (chemicals 1.5.2 and thermo 0.6.1; DMA, the half esters and the C12 ester partly estimated,
+    ASSUMED) and closes the plant's energy balance within 0.01 kW; no property package of core
+    covers these esters and diols. Preliminary gate-to-gate LCI; in the Atlas build the adipic
+    acid, methanol and hydrogen are linked to adipic-acid-1, methanol-1 and hydrogen-1, the
+    steam counted as heat, and electricity, cooling water and the effluent through the shared
+    proxies; the purge, the light ends and the residue are the gaps. The catalysts' replacement
+    is an open input (no open rate). Core's thermal screening of R-201 needs ideal-gas entropies
+    no open source gives for the esters; the script's screening (7.5 K design rise, about 165 K
+    without the cycle gas) is in DESIGN.md D-009. Not reviewed. Needs cheme-as-code 1.14.0.
+chemistry:
+  inputs:
+    - {chemical: adipic-acid, role: feedstock, inventory_key: "feed:AAF", note: "Adipic acid crystals 99.87 wt% (adipic-acid-1), 1.268 kg/kg; 97.4 % of it ends in the product (an upper bound, D-010)"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "Methanol make-up grade AA (methanol-1), 0.031 kg/kg: the methanol lost to the light ends, the water and the purge; the esterification's methanol is recycled from the hydrogenation"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% at 2850 kPa(a) (hydrogen-1), 0.0798 kg/kg; 88 % of it is consumed by the reactions, the rest leaves with the purge"}
+  outputs:
+    - {chemical: hexane-1-6-diol, role: main-product, inventory_key: "product:HDOP", note: "1,6-Hexanediol, modelled 99.91 wt% with 0.07 wt% methyl 6-hydroxyhexanoate, molten at 333 K to storage"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Esterification water to biological treatment, 0.314 kg/kg with 0.4 wt% methanol"}
+  # The light ends (product:LIGHTS, 43 g/kg: 62 wt% methanol with hexanol, esters and some
+  # hexanediol), the residue (product:RESID, 11 g/kg: 92 wt% hexanediol with the C12 esters) and
+  # the hydrogen purge (product:PURGE, 10.6 g/kg: 84 wt% hydrogen, 10 wt% nitrogen) carry no
+  # chemical slug on purpose: they are wastes to treatment, and named `methanol` or `hydrogen`
+  # the Atlas build would link them to the background's production of that substance as if
+  # they were bought (DESIGN.md D-010). They stay gaps.
+  utilities:
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a) 1.298 kWh/kg (R-101's feed heater, C-101, C-102; feed:LPS), MP steam 2000 kPa(a) 0.535 kWh/kg (C-103, C-301; feed:MPS), HP steam 4000 kPa(a) 0.914 kWh/kg (E-202, C-302, C-303; feed:HPS), all counted as heat delivered"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.315 kWh/kg: the cycle-gas compressor K-202 (950 kW), the make-up compressor K-201, the feed pumps, the vacuum and column pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.30 kWh/kg removed by cooling water: the condensers, the effluent cooler and the coolers"}
+basis:
+  capacity: "30 kt/a 1,6-hexanediol (3.75 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with adipic acid, methanol and hydrogen supply (not chosen)
+references:
+  - {title: "Pinkos, R. (BASF SE) US 8 124 815 B2: Process for preparing 1,6-hexanediol (adipic acid esterified with methanol over Amberlite IR 120, DMA distilled at 18 mbar; gas-phase hydrogenation at 60 bar and 195-210 C over a copper catalyst, 0.15 kg/(l h), 4.5 mol fresh hydrogen per mol DMA; Example 1's crude composition; fractionation at 100 mbar to 99.9 % hexanediol)", url: "https://patents.google.com/patent/US8124815B2/en"}
+  - {title: "Pinkos, R. (BASF SE, priority 2009-11-26) US 8 236 996 B2: Process for preparing 1,6-hexanediol (the same example; esterification with at least 2 mol alcohol per carboxyl group preferred, water removed by distillation; gas phase 5-100 bar, liquid phase 100-330 bar)", url: "https://patents.google.com/patent/US8236996B2/en"}
+  - {title: "BASF, US 6 008 418 A: Process for preparing 1,6-hexanediol with a level of purity over 99% (the cyclohexane-oxidation acid route: esterification example with methanol at a mass ratio of 1.5 and an acid number of about 10 mg KOH/g; distillation conditions; liquid-phase hydrogenation at 220 bar)", url: "https://patents.google.com/patent/US6008418A/en"}
+  - {title: "BASF, US 6 407 294 B1: Method for producing 1,6-hexanediol (gas-phase hydrogenation of DMA over CuO/Mn2O3/Al2O3 at 15-100 bar and 170-220 C, hydrogen to ester 1:80 to 1:520; C12 esters and 5-ring by-products against the ratio)", url: "https://patents.google.com/patent/US6407294B1/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, NIST WebBook as packaged, Joback), heats of vaporization, heat capacities, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Wikipedia: 1,6-Hexanediol (made by hydrogenation of adipic acid or its esters; melting point 42 C, boiling point 250 C, flash point 102 C; uses), read 2026-12-10", url: "https://en.wikipedia.org/wiki/1,6-Hexanediol"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/1-6-hexanediol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
