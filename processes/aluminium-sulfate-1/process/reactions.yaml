@@ -1,0 +1,40 @@
+# Reactions of aluminium-sulfate-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: a conversion specification, not kinetics. Aluminium hydroxide (Bayer hydrate)
+# dissolves in strong sulfuric acid at the boil (UNIDO 1991, section 2.4.2.2: the repulped
+# hydrate and concentrated acid boiled in a lined digester; US 4 332 778 A: 110 to 125 degC for
+# several hours to complete digestion):
+#
+#   2 Al(OH)3 + 3 H2SO4 -> Al2(SO4)3 + 6 H2O        (US EPA 817-F-22-011, Figure 1)
+#
+# The acid is the key and is converted completely: the hydrate is fed 2 % short of the
+# stoichiometric acid (1.467 instead of 1.5 mol H2SO4 per mol Al(OH)3, UNIDO 1991 Table 4.1-4),
+# so the product holds no free acid and about 0.4 wt% of its Al2O3 as undissolved or basic alumina
+# (UNIDO 1991 Table 2.4-2: free acid 0.00 %, alkalinity 0.2 to 0.4 % as Al2O3 in the Almasfuzito
+# product).
+#
+# Heat of reaction, negative = exothermic, kJ/kmol of extent at 298.15 K, from the NBS tables
+# (Wagman et al. 1982; Table 29:Al pp. 2-127 and 2-129, sulfur and water tables), to the
+# crystalline 14-hydrate with the water that hydrates it:
+#   2 Al(OH)3 (gibbsite, -1293.34 each: Al2O3.3H2O -2586.67) + 3 H2SO4 (l, -813.989)
+#   + 8 H2O (l, -285.830) -> Al2(SO4)3.14H2O (cr)
+# The 14-hydrate is not in the tables; its formation enthalpy is interpolated linearly in the water
+# between the 6-hydrate (-5311.71) and the 18-hydrate (-8878.9): -297.27 per water, -7689.84
+# kJ/mol (our interpolation, ASSUMED, D-004). Result: -374.56 kJ/mol. For comparison, to the
+# anhydrous crystalline salt (-3440.84) it is -127.2 kJ/mol and to the salt at infinite dilution
+# (ai, -3791.0) -477.3 kJ/mol. The product leaves the digester as a hot melt, not as crystals:
+# its enthalpy of melting is not in the open sources read; scripts/balance.py shows what is left
+# of the heat after the evaporation that UNIDO's figures fix (D-007, L-2).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DIG
+    title: Digestion of aluminium hydroxide in sulfuric acid to aluminium sulfate
+    equation: 2 Al(OH)3 + 3 H2SO4 -> Al2(SO4)3 + 6 H2O
+    stoichiometry: {ATH: -2, H2SO4: -3, ALS: 1, H2O: 6}
+    phase: liquid
+    conversion: {key: H2SO4, value: 1.0, provenance: given, source: "UNIDO 1991 (ID/WG workshop Budapest, document 20020) Table 2.4-2: free acid 0.00 % in the Almasfuzito product made from hydrate and acid, and Table 4.1-4: the acid 2 % short of the hydrate's stoichiometric need, so it is the key and fully converted (D-004)"}
+    heat_of_reaction: {value: -374560, temperature: 298.15, provenance: calculated, source: "NBS tables (Wagman et al. 1982): gibbsite Al2O3.3H2O -2586.67, H2SO4(l) -813.989, H2O(l) -285.830, Al2(SO4)3.14H2O(cr) -7689.84 kJ/mol interpolated between the 6- and 18-hydrates (ASSUMED); to the crystalline 14-hydrate with 8 of the 6 + 8 waters bound, D-004"}
+    sources:
+      - "US EPA (2022) Aluminum Sulfate Supply Chain Profile, EPA 817-F-22-011, Figure 1"
+      - "UNIDO (1991) Workshop on co-products and by-products of the Bayer alumina production, Budapest, section 2.4 and Tables 2.4-2, 4.1-3, 4.1-4"
+      - "Wagman, D.D. et al. (1982) The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11, Suppl. 2"

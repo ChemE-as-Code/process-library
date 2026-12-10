@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Aluminium sulfate, solid (iron-free "dry alum") and liquid (liquid alum), from aluminium
+# hydroxide and sulfuric acid, issue ChemE-as-Code/process-library#1430. The process follows the
+# open sources of DESIGN.md (SRC-1 to SRC-6): the UNIDO 1991 Budapest workshop on co-products of
+# the Bayer process (route, product grades, the specific consumptions of a 36 kt/a hydrate plant),
+# US 4 332 778 A and US 10 954 135 B2 (digestion temperatures, liquid alum grade) and the US EPA
+# supply chain profile (route, markets). Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+capacity:
+  basis: solid aluminium sulfate from the screens to the silos, and liquid alum to storage
+  product_t_per_d: 108                  # solid, 4.5 t/h; liquid alum 216 t/d (9.0 t/h) besides
+  product_kg_per_h: 4500                # solid, 17.5 wt% Al2O3; 36 kt/a as UNIDO 1991 Table 4.1-3 (D-002)
+  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Aluminium hydroxide (Bayer hydrate)
+    terminal: HYD
+    source_of_values: "UNIDO 1991 section 2.4.3.2 and Table 4.1-1: adhesive moisture 11-12 %, Al2O3 57.5-58.5 %, Fe 0.013-0.015 %; taken as 88 wt% Al(OH)3 and 12 wt% water, the iron left out (D-003)"
+    composition_wt_percent: {aluminium hydroxide: 88, water: 12}
+    conditions: {pressure_kPa_a: 101.325, temperature_K: 298.15}
+  - name: Sulfuric acid 98.5 wt%
+    terminal: ACF
+    source_of_values: "sulfuric-acid-1's 98.5 wt% product (313 K); UNIDO 1991 Table 4.1-1 asks 98.0-98.5 % with at most 0.004 % Fe; 1.648 kg per kg of hydrate (UNIDO Table 4.1-4, D-003)"
+    composition_wt_percent: {sulfuric acid: 98.5, water: 1.5}
+    conditions: {pressure_kPa_a: 300, temperature_K: 313.15}   # pumped, ASSUMED
+  - name: Process water to the repulper
+    terminal: PWF
+    source_of_values: "UNIDO 1991 Table 4.1-4: 0.332 m3 per t of product, with the 0.003 t of live steam's condensate, 1.102 kg per kg of hydrate (D-003)"
+    composition_wt_percent: {water: 100}
+  - name: Process water to the liquid alum dilution
+    terminal: DWF
+    source_of_values: "solved for 8.3 wt% Al2O3 in the liquid alum together with the digester condensate (D-006)"
+    composition_wt_percent: {water: 100}
+products:
+  - name: Solid aluminium sulfate (iron-free dry alum)
+    terminal: PROD
+    purity: "17.5 wt% Al2O3 (17.1 % water-soluble, 0.38 % as unreacted hydrate), no free acid, about 14 water per Al2(SO4)3, crushed and screened, at 313 K. UNIDO 1991 Table 2.4-2: at least 17.0 % Al2O3, at most 0.01 % free acid and 0.035 % Fe (Hungarian grade I); the Almasfuzito product 17.0-17.5 % Al2O3, 0.2-0.4 % alkalinity as Al2O3, 0.004-0.006 % Fe (D-001, D-006)"
+  - name: Liquid alum
+    terminal: LIQ
+    purity: "8.3 wt% Al2O3 (about 48 % as the 14-hydrate), no free acid, at 308 K. US 10 954 135 B2 Table 1: 8.0 to 8.4 % Al2O3, 48 to 49 % dry alum (D-006)"
+utilities:
+  - {name: LP steam, pressure_kPa_a: 400, saturation_K: 416.8, use: "live steam into the hydrate repulper, 0.003 t per t of melt (UNIDO 1991 Table 4.1-4)", note: "level given by UNIDO; the use as start-up and trim heat ASSUMED"}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-007); the vapour condenser, the cooling belt and the liquid alum cooler"}
+  - {name: Electric power, use: "10 kWh per t of solid product (UNIDO 1991 Table 4.1-4): agitators and pumps, the belt, crusher, screens and elevators (D-007)"}
+site:
+  location: ASSUMED generic site with a hydrate and an acid supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_K: 298.15
+assumptions:
+  - "Continuous digestion in two stirred, acid-proof lined digesters in series at the boil (388 K, atmospheric), modelled as one conversion step; the acid is converted completely and the hydrate fed 2 % short of the acid's stoichiometric need (UNIDO 1991 Tables 2.4-2 and 4.1-4; D-004). UNIDO's plant ran batches (27 a day); continuous digestion in series-connected reactors is the practice UNIDO names for the ore route (D-002)."
+  - "The water the heat of reaction boils off is the difference between UNIDO's inputs and its product, 0.140 t per t (D-005); the heat balance shows 13.6 % of the heat of reaction left over, which the melt carries to the belt and the cooler (L-2)."
+  - "One melt for both forms: the solid by solidification on a water-cooled steel belt (UNIDO 1991 section 2.4.4), the liquid by dilution of the same melt with the condensate and water (US 10 954 135 B2 background: react, dilute, cool). 36 kt/a solid as UNIDO's case study, 72 kt/a liquid ASSUMED (D-002, D-006)."
+  - "No iron removal, no insoluble residue: the hydrate route needs neither (UNIDO 1991 section 2.4.2.2); the 0.6 kg of sodium chlorate per 6.2 t batch of UNIDO's Table 4.1-3 (about 0.1 g/kg) is left out (D-003)."
+  - "Inventory basis without speciation: aluminium sulfate, unreacted hydrate and water; no basic sulfates, no ions (L-1). Liquid heat capacities from the NBS tables and thermo 0.6.1; the melt's enthalpy of melting and the heat of dilution to liquid alum are not modelled (L-2)."

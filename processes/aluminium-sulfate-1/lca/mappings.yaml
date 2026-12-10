@@ -1,0 +1,14 @@
+# aluminium-sulfate-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the 98.5 wt% sulfuric acid to sulfuric-acid-1 (by mass of the acid, the same grade)
+# and the LP steam counted as heat delivered (kWh). Electricity, cooling water and process water
+# are linked by the shared lci/mappings.yaml. The aluminium hydroxide stays a reported gap (no
+# library producer, D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ACF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt% counted by mass of the acid, the strength this plant takes (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 400 kPa(a), saturated, injected into the hydrate repulper (Q00), counted as the heat it delivers (kWh), D-007"}

@@ -51,6 +51,7 @@ sources:
   wikipedia-1-4-butanediol: "Wikipedia, 1,4-Butanediol (read 2026-12-02): worldwide production of about one million tonnes per year; almost half dehydrated to tetrahydrofuran"
   wikipedia-polycarbonate: "Wikipedia, Polycarbonate (read 2026-12-03): approximately one billion kilograms produced annually (no year given); the main material made from bisphenol A and phosgene, diphenyl carbonate an alternative route"
   wikipedia-propylene-glycol: "Wikipedia, Propylene glycol (read 2026-12-03): mainly produced from propylene oxide, 2.16 million tonnes a year according to a 2018 source"
+  epa-alum-2022: "US EPA (2022) Aluminum Sulfate Supply Chain Profile, EPA 817-F-22-011: US production about 796 M kg (2019), made from aluminium hydroxide or bauxite and sulfuric acid"
 
 entries:
   # --- 1-10 ----------------------------------------------------------------------------------
@@ -2058,3 +2059,21 @@ entries:
       after batch 8, batch 9 adds 150 and 151; the pull request had proposed 152), so the ranks
       stay contiguous (tests/test_registry.py). Issue #678. No library plant consumes propylene
       glycol yet; propylene-oxide-1 forms a little in its effluent and does not recover it.
+  - rank: 152
+    id: aluminium-sulfate
+    title: Aluminium sulfate (solid and liquid alum, from aluminium hydroxide)
+    chemical: aluminium-sulfate
+    family: inorganic-chemicals
+    volume: {band: "n/a", note: "no world figure sourced; the United States alone made about 0.8 Mt in 2019 (epa-alum-2022), most of it liquid alum"}
+    relevance: {ghg: low, note: "the digestion needs almost no fuel (UNIDO 1991 Table 4.1-4: 3 kg of steam and 10 kWh per t of product); the burden lies in the hydrate and the acid"}
+    variants:
+      - {id: hydroxide, title: "Aluminium hydroxide (Bayer hydrate) with sulfuric acid (iron-free grades)", market_mix: true}
+      - {id: bauxite-clay, title: "Bauxite or calcined clay with sulfuric acid (iron-bearing grades, an insoluble residue)", market_mix: true}
+    feeds: []
+    tier: 2
+    covered_by: [{process: aluminium-sulfate-1, tier: 2, note: "hydroxide variant: Bayer hydrate (12 % moisture) and 98.5 wt% sulfuric acid in UNIDO 1991 Table 4.1-4's ratios, continuous lined digesters at the boil (388 K) with the heat of reaction boiling off 0.14 t of water per t, the melt (17.5 % Al2O3) solidified on a cooling belt and crushed (36 kt/a) or diluted to liquid alum at 8.3 % Al2O3 (72 kt/a); allocated by Al2O3; three design specifications; acid from sulfuric-acid-1, the hydrate an LCI gap; bauxite variant not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (main
+      ended at 151). Issue #1430. A clean-room entry from open sources (UNIDO 1991, US EPA, US
+      patents, NBS tables). Its hydrate is the gibbsite alumina-1 makes and calcines; no library
+      entry sells it yet.

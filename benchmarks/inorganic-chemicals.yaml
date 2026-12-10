@@ -394,6 +394,51 @@ kpis:
         source:
           <<: *bref-nfm-si
           locator: Section 8.2.2.2, Table 8.18, p. 831
+  # Aluminium sulfate (aluminium-sulfate-1, #1430): the one open source with a plant's specific
+  # consumptions found is the hydrate variant of UNIDO's 1991 case study of a 36 kt/a plant
+  # (Table 4.1-4, per t of 17 % Al2O3 product). Independence: none for the hydrate, the acid and
+  # the electricity, whose ratios the dataset takes from the same table (aluminium-sulfate-1
+  # DESIGN.md D-003, D-007); the KPIs check the transcription and the per-product basis. The
+  # stoichiometric floors are 0.296 kg Al(OH)3 (dry) and 0.495 kg H2SO4 per kg of 17.5 % product.
+  alum-specific-hydrate:
+    title: Aluminium hydroxide (12 wt% moisture) per kg of aluminium sulfate, 17 % Al2O3 equivalent
+    unit: kg/kg
+    references:
+      - id: unido-1991-alum-hydrate
+        range: [0.3035, 0.3045]
+        basis: unallocated
+        note: One plant's design figure (a pre-feasibility study), a single value printed as 0.304 t/t; the range is its rounding. Not independent of aluminium-sulfate-1, whose hydrate ratio is this figure.
+        conditions: {technology: "batch digestion of Bayer hydrate with 98.5 % acid, tray or belt solidification", product: "aluminium sulfate, 17 % Al2O3", capacity: "36 kt/a", year: 1991}
+        source: &unido-1991-alum
+          citation: "UNIDO (1991) Workshop on co-products and by-products of the Bayer alumina production, Budapest, 25 November - 6 December 1991, UNIDO Open Archive document 20020, section 4.1.12 (case study: setting up of an aluminium sulphate plant)"
+          url: https://downloads.unido.org/ot/48/04/4804520/20001-_20020.pdf
+          locator: Table 4.1-4 Specific consumptions, ATH column (printed p. 305)
+          kind: government
+          accessed: "2026-12-10"
+  alum-specific-sulfuric-acid:
+    title: Sulfuric acid (98.5 wt%) per kg of aluminium sulfate, 17 % Al2O3 equivalent
+    unit: kg/kg
+    references:
+      - id: unido-1991-alum-acid
+        range: [0.5005, 0.5015]
+        basis: unallocated
+        note: One plant's design figure, a single value printed as 0.501 t/t; the range is its rounding. Not independent of aluminium-sulfate-1, whose acid ratio is this figure.
+        conditions: {technology: "batch digestion of Bayer hydrate with 98.5 % acid", product: "aluminium sulfate, 17 % Al2O3", capacity: "36 kt/a", year: 1991}
+        source:
+          <<: *unido-1991-alum
+          locator: Table 4.1-4 Specific consumptions, ATH column (printed p. 305)
+  alum-specific-electricity:
+    title: Electricity per t of aluminium sulfate, 17 % Al2O3 equivalent
+    unit: kWh/t
+    references:
+      - id: unido-1991-alum-electricity
+        range: [9.95, 10.05]
+        basis: unallocated
+        note: One plant's design figure for the solid product (crushed), a single value printed as 10.0 kWh/t; the range is its rounding. Not independent of aluminium-sulfate-1, whose power is this figure.
+        conditions: {technology: "batch digestion of Bayer hydrate with 98.5 % acid, tray or belt solidification, crushing", product: "aluminium sulfate, 17 % Al2O3", capacity: "36 kt/a", year: 1991}
+        source:
+          <<: *unido-1991-alum
+          locator: Table 4.1-4 Specific consumptions, ATH column (printed p. 305)
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -484,3 +529,19 @@ datasets:
         per: product:MGSI
         reference: bref-nfm-si-co2
         out_of_range_reason: "About 5040 kg/t of tapped metal, a third below the BREF's single value of 7500 kg/t, which the BREF (p. 830) says is not representative of the industry: the model burns only the carbon its stated charge carries (1.17 t coal and charcoal, 1.40 t woodchips, 0.10 t electrode per t, 46 % biogenic), at the middle of the BREF's own ranges in Table 8.7; the upper ends of those ranges (1.5 t reducing agent at the model's 77 wt% C, 2.0 t woodchips at 27.5 wt% C as received, 0.10 t electrode) carry about 1.8 t C, 6.6 t CO2/t (our arithmetic). The source gives the figure without its charge (D-010)."
+  - process: aluminium-sulfate-1
+    dataset: aluminium-sulfate-solid-and-liquid-from-aluminium-hydroxide-and-sulfuric-acid-36-kt-a-solid-72-kt-a-liquid
+    conditions: {technology: "continuous digestion of Bayer hydrate (12 % moisture) with 98.5 % acid at the boil, belt solidification and dilution to liquid alum", basis: "concept balance by core with UNIDO 1991 Table 4.1-4's ratios (aluminium-sulfate-1 DESIGN.md D-003 to D-007)"}
+    constants:
+      liquid-alum-equivalent:
+        value: 0.474692
+        unit: kg/kg
+        provenance: calculated
+        source: "Al2O3 of the liquid alum over that of the solid product, 8.300 / 17.485 wt% (processes/aluminium-sulfate-1/process/flowsheet.yaml S15 and S11, scripts/balance.py): one kg of liquid alum counts as 0.4747 kg of 17.5 % product, so that both forms are per t of melt as UNIDO's table is"
+    kpis:
+      alum-specific-hydrate: {expression: feed:HYD / (product:PROD + product:LIQ * const:liquid-alum-equivalent), reference: unido-1991-alum-hydrate}
+      alum-specific-sulfuric-acid: {expression: feed:ACF / (product:PROD + product:LIQ * const:liquid-alum-equivalent), reference: unido-1991-alum-acid}
+      alum-specific-electricity:
+        expression: feed:POWER / (product:PROD + product:LIQ * const:liquid-alum-equivalent)
+        reference: unido-1991-alum-electricity
+        out_of_range_reason: "7.57 kWh per t of 17.5 % equivalent: the solid takes UNIDO's 10 kWh/t, but the liquid alum's share of the melt takes only the digestion's half (5 kWh/t), as it is not solidified or crushed; the split is ASSUMED (aluminium-sulfate-1 DESIGN.md D-007)"
