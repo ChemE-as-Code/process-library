@@ -4,13 +4,14 @@
 # marked ASSUMED are engineering choices of this concept study, not client or licensor data;
 # ranges cited as "BREF" are from the EU LVOC BREF 2017 (Falcke et al., EUR 28882 EN,
 # doi:10.2760/77304), chapter 12; every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: H2O2 (100 %) contained in the 50 wt% product to storage
-  h2o2_t_per_a: 50000                  # ASSUMED (D-002): a mid-size single train, not a client figure
-  operating_hours_per_year: 8000       # ASSUMED (D-002)
+  h2o2: {value: 50000, unit: t/a, provenance: assumed}                  # ASSUMED (D-002): a mid-size single train, not a client figure
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002)
   h2o2_kg_per_h: 6250.0                # = 50 000 t/a / 8000 h
-  product_kg_per_h: 12500.0            # 50 wt% solution
-  turndown_percent: 50                 # ASSUMED, not checked
+  product: {value: 12500.0, unit: kg/h}            # 50 wt% solution
+  turndown: {value: 50, unit: "%", provenance: assumed}                 # ASSUMED, not checked
 feeds:
   - name: Hydrogen (boundary feed)
     source_of_values: "ASSUMED (D-003): pure H2 at 500 kPa(a), 313 K from a hydrogen plant outside the boundary (library process hydrogen-1, or a by-product H2 such as chlor-alkali-1)"
@@ -24,18 +25,18 @@ feeds:
 products:
   - name: Hydrogen peroxide, 50 wt% aqueous solution (technical grade)
     purity: "50.0 wt% H2O2; residual organics ~100 mg/kg (DIBC, TMB: ASSUMED, D-008); stabilisers not modelled (D-002)"
-    delivery: {pressure_kPa_a: 300, temperature_K: 303.15, battery_limit: product storage (outside the boundary)}
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}, battery_limit: product storage (outside the boundary)}
   - name: Treated oxidiser off-gas (N2, O2, Ar, water, residual VOC) to atmosphere
   - name: Hydrogenation vent (H2 with solvent vapour) to atmosphere
   - name: Aqueous effluent (dryer water, ejector and adsorber condensate) to biological waste water treatment outside the boundary
   - name: Spent activated alumina with degraded quinone and solvent, to disposal outside the boundary
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-010)"}
-  - {name: LP steam, pressure_kPa_a: 350, saturation_K: 411.0, use: "concentrator reboiler (indirect), adsorber regeneration and WS dryer ejector (direct)", note: "ASSUMED level (D-010)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010)"}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 411.0, unit: K, provenance: assumed}, use: "concentrator reboiler (indirect), adsorber regeneration and WS dryer ejector (direct)", note: "ASSUMED level (D-010)"}
   - {name: Electric power, use: "air compressor, WS pumps, auxiliary pumps, vacuum pump", note: "ASSUMED electric drives (D-010)"}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "ASSUMED working solution: 2-ethylanthraquinone 14 wt% in 60:40 (mass) 1,2,4-trimethylbenzene : diisobutylcarbinol, 0.15 wt% water, 930 kg/m3; 'anthra' system, no tetrahydro derivatives modelled (D-004)."

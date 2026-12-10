@@ -1,0 +1,90 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:7acecc3fd84ee5ead497354610998b5e265dd6d53ba3dff8ae8e8dcd9e67c07a
+#
+# The header of process/materials.yaml:
+# Components and templates of sulfur-recovery-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula, as the `chemicals` package gives them),
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas data: `cheme chemistry thermo <CAS> --fit 298.15,2200` (core 1.13.0 with chemicals
+# 1.5.2 and thermo 0.6.1; ethane --fit 298.15,1500, it burns in R-101 and never reaches the
+# furnace's heat): formation enthalpies CRC (H2S, SO2), TRC (S8), ATcT (H2O, CO2, C2H6, CH4),
+# entropies CRC and NIST WebBook, heat capacities fitted to thermo's TRC ideal-gas correlations or
+# WebBook Shomate equations up to 2200 K, because the furnace's intermediate states reach about
+# 1700 K. Single values with the package named (library ADR 0037; DESIGN.md SRC-6). R-103's,
+# the incinerator's and the converters' energy, which `cheme process propagate` writes on the
+# elements basis, rests on these data (DESIGN.md D-008).
+#
+# Sulfur (D-004): elemental sulfur is one component, S8, in the vapour as in the liquid. Below
+# about 700 K the vapour is mainly S8 and S6; at the furnace's temperature it is mainly S2,
+# which the model does not carry (the furnace is a lumped conversion step whose outlet is the
+# waste heat boiler's, L-2). The liquid sulfur of the condensers and the pit is the same
+# component; its enthalpy (fusion, liquid heat capacity) is in scripts/balance.py, which gives the
+# condenser duties, because a separator's latent heat is outside core's duty models (L-3).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen_sulfide
+    Label: Hydrogen sulfide
+    CASRegistryNumber: 7783-06-4
+    MolecularFormula: H2S
+    MolecularWeight: {value: 34.081, unit: kg/kmol}
+    NormalBoilingPoint: {value: 212.8, unit: K}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.064, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.1, unit: K}
+  - id: s8
+    Label: 'Sulfur (as S8; vapour in the process gas, liquid from the condensers)'
+    CASRegistryNumber: 10544-50-0
+    MolecularFormula: S8
+    MolecularWeight: {value: 256.52, unit: kg/kmol}
+    NormalBoilingPoint: {value: 717.8, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.7, unit: K}
+  - id: c2h6
+    Label: Ethane (the hydrocarbons of the acid gas)
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: ch4
+    Label: Methane (natural gas to the incinerator)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}

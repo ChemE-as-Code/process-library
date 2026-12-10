@@ -4,45 +4,46 @@
 # ASSUMED = an engineering choice of this concept study, not client or licensor data. Facts
 # from BREF = EC JRC (2007) BAT Reference Document LVIC-AAF, chapter 8 (urea), with table and
 # printed page. Every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: prilled urea to storage (product stream incl. its biuret and moisture)
-  product_t_per_d: 2000                # ASSUMED (D-002): a single-train size, chosen, not a client figure
+  product: {value: 2000, unit: t/d, provenance: assumed}                # ASSUMED (D-002): a single-train size, chosen, not a client figure
   product_kg_per_h: 83333.3            # = 2000 t/d / 24 h
-  operating_hours_per_year: 8000       # ASSUMED (D-002)
-  turndown_percent: 60                 # ASSUMED, not checked
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                 # ASSUMED, not checked
 feeds:
   - name: Liquid ammonia (from the ammonia plant, outside the boundary)
     source_of_values: ASSUMED (D-004)
     composition: "NH3 100 % in the model (water and oil traces not modelled, D-004)"
-    conditions: {pressure_kPa_a: 2200, temperature_K: 293.15}   # ASSUMED: warm liquid ammonia from the ammonia plant
+    conditions: {pressure: {value: 2200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 293.15, unit: K, provenance: assumed}}   # ASSUMED: warm liquid ammonia from the ammonia plant
     flow: from the balance, stream S1 (565.3 kg/t urea; BREF Table 8.3 reports 567 kg/t for CO2 stripping)
   - name: CO2 (from the ammonia plant's CO2 removal, outside the boundary)
     source_of_values: ASSUMED (D-004)
-    composition_mol_percent: {CO2: 98.5, H2O: 0.5, N2: 1.0}    # ASSUMED; N2 stands for all inerts (H2, CH4, Ar not modelled)
-    conditions: {pressure_kPa_a: 160, temperature_K: 313.15}   # ASSUMED battery limit after the ammonia plant's knock-out
+    composition: {basis: mole, unit: "%", values: {carbon_dioxide: 98.5, water: 0.5, nitrogen: 1.0}}    # ASSUMED; N2 stands for all inerts (H2, CH4, Ar not modelled)
+    conditions: {pressure: {value: 160, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED battery limit after the ammonia plant's knock-out
     hydrogen_removal: "not modelled; an H2 combustion step in the CO2 is a basic-engineering choice. HAZARD: H2 in the CO2 with the passivation O2 can form flammable H2/O2 mixtures in the HP scrubber and LP vents; H2 content, removal and vent safeguards are open input O-8 for basic engineering and the HAZOP (D-004)"
     flow: "from the balance, stream S3 (731.8 kg CO2/t urea; BREF Table 8.3 reports 733 kg/t)"
   - name: Passivation air
     composition: ambient air, Ar lumped into N2
     rate: "0.6 mol% O2 in the CO2 (ASSUMED, D-004)"
   - name: Prilling air
-    conditions: {temperature_K: 303.15, humidity_kg_per_kg_dry_air: 0.015}   # ASSUMED (D-007)
+    conditions: {temperature: {value: 303.15, unit: K, provenance: assumed}, humidity_kg_per_kg_dry_air: 0.015}   # ASSUMED (D-007)
 products:
   - name: Prilled urea, fertiliser grade
     purity: "urea 98.9 wt%, biuret 0.8 wt%, water 0.3 wt% (ASSUMED design grade, D-003); total N 46.5 wt% (>= 46.0); biuret below the 1.2 % BREF section 8.2.1 names for fertiliser urea"
-    delivery: {pressure_kPa_a: 101.325, temperature_K: 343.15, battery_limit: prilling tower outlet to storage (product cooling, screening, storage outside the boundary)}
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 343.15, unit: K, provenance: assumed}, battery_limit: prilling tower outlet to storage (product cooling, screening, storage outside the boundary)}
   - name: Treated process condensate
     use: "re-use as boiler feed water make-up (BREF Table 8.9 names this use) at 1 ppm(wt) NH3 and urea (BAT for new plants, BREF Table 8.20, p. 362)"
   - name: LP absorber vent and scrubbed prilling exhaust
     use: "to atmosphere: NH3 70 g/t from the LP absorber (BREF Table 8.10); prilling exhaust dust 35 and NH3 30 mg/Nm3, within the BAT levels 15-55 and 3-35 mg/Nm3 (BREF section 8.5, p. 362) (D-009)"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 2400, saturation_K: 494.9, use: "HP stripper, 2nd evaporator, hydrolyser", total: "0.8 t/t urea (BREF Table 8.5, CO2 stripping with electric CO2 compression, 24 bar)", note: D-010}
-  - {name: LP steam, pressure_kPa_a: 450, use: "raised in the HP carbamate condenser, used in the LP rectifier heater, 1st evaporator and desorber 2; net import/export zero ASSUMED", note: D-010}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-010)"}
+  - {name: MP steam, pressure: {value: 2400, unit: "kPa{a}"}, saturation_temperature: {value: 494.9, unit: K}, use: "HP stripper, 2nd evaporator, hydrolyser", total: "0.8 t/t urea (BREF Table 8.5, CO2 stripping with electric CO2 compression, 24 bar)", note: D-010}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "raised in the HP carbamate condenser, used in the LP rectifier heater, 1st evaporator and desorber 2; net import/export zero ASSUMED", note: D-010}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010)"}
   - {name: Electric power, use: "CO2 compressor, HP pumps, prilling fan", note: "electric CO2 compressor ASSUMED (D-010)"}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15
+  design_ambient_temperature: {value: 303.15, unit: K}
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Synthesis: 14000 kPa(a), 453 K, N/C 2.8 at the reactor inlet (BREF Table 8.14, CO2 stripping example); H2O/CO2 0.45 ASSUMED (D-005)."

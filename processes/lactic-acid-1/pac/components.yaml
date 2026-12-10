@@ -1,0 +1,119 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:0aafe474d61b62e5287816cea52a462b138023362baae60eeaafbbebac9d93cd
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Lactic acid by batch fermentation of glucose with lime, acidulation with sulfuric acid to
+# gypsum, and purification by esterification with ethanol, ester distillation and hydrolysis
+# (DESIGN.md D-001). Lumps (D-004): BIO is the cell mass, carried with the formula CH2O (a
+# glucose equivalent, so that the growth reaction balances; the nitrogen it takes from the
+# nutrients is not carried, limit L-3); NUT is the solids of corn steep liquor (protein and the
+# rest, no formula: a spectator that leaves with the cell mass and the residue). Dissolved salts
+# are carried as neutral salts (calcium lactate, calcium acetate), an inventory basis, not a
+# speciation. Lactic acid is one isomer lump (L-lactic acid, the fermentation product; its
+# optical purity is not modelled).
+#
+# Molar masses from the IUPAC 2021 abridged standard atomic weights applied to the formulas; CAS
+# numbers from PubChem. Normal boiling points from chemicals 1.5.2 `Tb` (single values, facts
+# with their source, library ADR 0037): water 373.12 (method HEOS, CoolProp's reference
+# equation as bundled), ethanol 351.57 (HEOS), acetic acid 391.05 (CRC_ORG, the CRC Handbook
+# table as packaged, not read here), ethyl lactate 427.15 (COMMON_CHEMISTRY, CAS Common
+# Chemistry as packaged, not read here). Lactic acid decomposes before it boils at 1 atm; its
+# boiling point is not used (D-009).
+#
+# liquid_heat_capacity, kJ/(kmol K), used by propagate for the conversion duties (D-009):
+# - water 75.33, ethanol 122.02 at 323.15 K: thermo 0.6.1 method HEOS_FIT (fits to CoolProp's
+#   reference equations of state as bundled by thermo; not read);
+# - acetic acid 135.55 at 323.15 K: thermo 0.6.1 method VDI_TABULAR (the VDI Heat Atlas table as
+#   bundled by thermo, ADR 0037; not read);
+# - sulfuric acid 138.9: thermo 0.6.1 method CRCSTD (the CRC Handbook's standard-state table as
+#   packaged; not read);
+# - CaO 42.10 and Ca(OH)2 87.48 (solids at 298.15 K): thermo 0.6.1 method WEBBOOK_SHOMATE (the
+#   NIST WebBook's Shomate coefficients as packaged; not read); gypsum 195.81 (solid at
+#   298.15 K): thermo 0.6.1 method PERRY151 (Perry's Chemical Engineers' Handbook table 2-151 as
+#   packaged; not read);
+# - thermo 0.6.1 has no heat capacity of lactic acid, ethyl lactate, glucose or the calcium
+#   salts. ASSUMED (D-009): lactic acid and ethyl lactate at acetic acid's 2.257 kJ/(kg K) above
+#   (203.3 and 266.6); glucose, the calcium salts, the cell mass and the CSL solids, which are
+#   dissolved or suspended in water, at water's 4.181 kJ/(kg K) (so the broth's heat capacity is
+#   water's per kg).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: glucose_dextrose_dissolved
+    Label: Glucose (dextrose; dissolved)
+    CASRegistryNumber: 50-99-7
+    MolecularFormula: C6H12O6
+    MolecularWeight: {value: 180.156, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: lactic_acid_l_lactic_acid
+    Label: Lactic acid (L-lactic acid)
+    CASRegistryNumber: 79-33-4
+    MolecularFormula: C3H6O3
+    MolecularWeight: {value: 90.078, unit: kg/kmol}
+  - id: calcium_lactate_dissolved
+    Label: Calcium lactate (dissolved)
+    CASRegistryNumber: 814-80-2
+    MolecularFormula: C6H10CaO6
+    MolecularWeight: {value: 218.218, unit: kg/kmol}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: calcium_acetate_dissolved
+    Label: Calcium acetate (dissolved)
+    CASRegistryNumber: 62-54-4
+    MolecularFormula: C4H6CaO4
+    MolecularWeight: {value: 158.166, unit: kg/kmol}
+  - id: calcium_oxide_quicklime
+    Label: Calcium oxide (quicklime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: calcium_hydroxide_hydrated_lime
+    Label: Calcium hydroxide (hydrated lime)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: CaH2O2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: bio
+    Label: 'Cell mass (lump with the formula CH2O, a glucose equivalent)'
+    MolecularFormula: CH2O
+    MolecularWeight: {value: 30.026, unit: kg/kmol}
+  - id: nut
+    Label: 'Corn steep liquor solids (protein and other nutrients; lump, no formula)'
+    MolecularWeight: {value: 100.0, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.072, unit: kg/kmol}
+  - id: gypsum_calcium_sulfate_dihydrate
+    Label: Gypsum (calcium sulfate dihydrate)
+    CASRegistryNumber: 10101-41-4
+    MolecularFormula: CaH4O6S
+    MolecularWeight: {value: 172.164, unit: kg/kmol}
+  - id: ethanol
+    Label: Ethanol
+    CASRegistryNumber: 64-17-5
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 351.57, unit: K}
+  - id: ethyl_lactate
+    Label: Ethyl lactate
+    CASRegistryNumber: 97-64-3
+    MolecularFormula: C5H10O3
+    MolecularWeight: {value: 118.132, unit: kg/kmol}
+    NormalBoilingPoint: {value: 427.15, unit: K}

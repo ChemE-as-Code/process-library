@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:bb5cf9ee565992dc4be6349ecdab338cd19c694709efb663ba77643faece1cfe
+# cheme-derived-from: process/flowsheet.yaml sha256:8318df1f4678da4e581348fe7bc3af365a0391e9a16e5c57f15be4cd35b32bd7
+# cheme-derived-from: process/materials.yaml sha256:5d4aa2b37004e322e8eb7e5c120ad1383f46f2b65184e2bc0d3f1aee47a4dc8d
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers the polymers, the oil and wax lumps, the
+# char and the salts (DESIGN.md L-2).
+# This file only records the energy mode of the caustic scrubber C401: adiabatic, the
+# neutralisation heat and the vent's sensible heat leave with the bleed and the clean gas
+# (scripts/balance.py leaves them out, D-007).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 5 t/h of sorted mixed polyolefin bales as received (40 kt/a in 8000 h), kiln at 748 K, the gas surplus exported (D-002)'
+    default: true
+
+specs:
+  C401: {}

@@ -4,34 +4,213 @@
 # below, two-phase 10 m/s, liquid 1.5 m/s; gas density ideal gas with an ASSUMED
 # compressibility (0.6 for the loop gas at 313 K, 0.9 at reactor temperature); inside diameter
 # taken as the DN, rounded up. Pressure classes come with the pipe specs.
-schema: cheme/lines/v1
+schema: pac/line-list/0.2
 lines:
-  - {number: ET-101, from: B/L, to: ET-102, nominal_diameter: DN50, fluid: Ethylene, notes: "S1 fresh ethylene, 7300 kPa(a), joins the cycle gas (M101)"}
-  - {number: PG-102, from: ET-101, to: E-101, nominal_diameter: DN200, fluid: Cycle gas, notes: "S2, process water injected before E-101 (M102)"}
-  - {number: PG-103, from: PG-102, to: E-101, nominal_diameter: DN300, fluid: Wet reactor feed, notes: "S3, two-phase"}
-  - {number: PG-104, from: E-101, to: E-102, nominal_diameter: DN400, fluid: Wet reactor feed, notes: "S4, two-phase, 477 K"}
-  - {number: PG-105, from: E-102, to: R-101, nominal_diameter: DN350, fluid: Reactor feed, notes: "S5, 513 K"}
-  - {number: PG-106, from: R-101, to: E-101, nominal_diameter: DN350, fluid: Reactor effluent, notes: "S6, 541 K, acid carry-over (D-007)"}
-  - {number: PG-107, from: E-101, to: E-103, nominal_diameter: DN300, fluid: Reactor effluent, notes: "S7, two-phase"}
-  - {number: PG-108, from: E-103, to: V-101, nominal_diameter: DN300, fluid: Reactor effluent, notes: "S8, two-phase, caustic injection point (D-007)"}
-  - {number: PG-109, from: V-101, to: C-101, nominal_diameter: DN200, fluid: Cycle gas, notes: "S9"}
-  - {number: PG-110, from: C-101, to: K-101, nominal_diameter: DN200, fluid: Cycle gas, notes: "S11 scrubbed gas, S14 recycle after the purge take-off"}
-  - {number: FG-111, from: PG-110, to: B/L, nominal_diameter: DN25, fluid: Purge gas, notes: "S13 loop purge to the fuel-gas header"}
-  - {number: PG-112, from: K-101, to: PG-102, nominal_diameter: DN200, fluid: Cycle gas, notes: "S15 compressed recycle gas"}
-  - {number: CE-113, from: V-101, to: V-102, nominal_diameter: DN125, fluid: Crude ethanol, notes: "S10, let-down valve before V-102"}
-  - {number: CE-114, from: C-101, to: V-102, nominal_diameter: DN40, fluid: Crude ethanol, notes: "S12 scrubber bottoms, let-down valve"}
-  - {number: FG-115, from: V-102, to: K-102, nominal_diameter: DN80, fluid: Flash gas, notes: "S16, 300 kPa(a)"}
-  - {number: FG-116, from: K-102, to: PG-102, nominal_diameter: DN25, fluid: Flash gas, notes: "S34 recompressed flash gas"}
-  - {number: CE-201, from: V-102, to: E-201, nominal_diameter: DN125, fluid: Crude ethanol, notes: "S18"}
-  - {number: CE-202, from: E-201, to: C-201, nominal_diameter: DN125, fluid: Crude ethanol, notes: "S35, 370 K"}
-  - {number: FG-203, from: C-201, to: B/L, nominal_diameter: DN50, fluid: Light-ends off-gas, notes: "S19 to the fuel-gas header"}
-  - {number: CE-204, from: C-201, to: C-202, nominal_diameter: DN125, fluid: Crude ethanol, notes: "S21 stripped crude"}
-  - {number: EV-205, from: C-202, to: V-301, nominal_diameter: DN350, fluid: Hydrous ethanol vapour, notes: "S22, 200 kPa(a)"}
-  - {number: PW-206, from: C-202, to: E-201, nominal_diameter: DN100, fluid: Process water, notes: "S24 bottoms, 398 K"}
-  - {number: PW-207, from: E-201, to: P-101, nominal_diameter: DN100, fluid: Process water, notes: "S36, S26 after the blowdown take-off, S29 with the make-up water"}
-  - {number: WW-208, from: PW-207, to: B/L, nominal_diameter: DN40, fluid: Wastewater, notes: "S25 blowdown to wastewater treatment"}
-  - {number: PW-209, from: B/L, to: PW-207, nominal_diameter: DN50, fluid: Demineralised water, notes: "S28 make-up water"}
-  - {number: PW-210, from: P-101, to: PG-102, nominal_diameter: DN100, fluid: Process water, notes: "S30, S31 reactor process water, 7300 kPa(a)"}
-  - {number: PW-211, from: PW-210, to: C-101, nominal_diameter: DN40, fluid: Process water, notes: "S20 scrubber wash water"}
-  - {number: EP-301, from: V-301, to: B/L, nominal_diameter: DN80, fluid: Anhydrous ethanol, notes: "S23 product to storage, after the product condenser"}
-  - {number: CE-302, from: V-301, to: C-202, nominal_diameter: DN40, fluid: Regeneration condensate, notes: "S27"}
+  - id: ln_et_101
+    LineNumber: ET-101
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    service: Ethylene
+    note: 'S1 fresh ethylene, 7300 kPa(a), joins the cycle gas (M101)'
+    x-cheme: {from: B/L, to: ET-102}
+  - id: ln_pg_102
+    LineNumber: PG-102
+    NominalDiameterRepresentation: DN200
+    from: ln_et_101
+    to: eq_e101
+    service: Cycle gas
+    note: 'S2, process water injected before E-101 (M102)'
+  - id: ln_pg_103
+    LineNumber: PG-103
+    NominalDiameterRepresentation: DN300
+    from: ln_pg_102
+    to: eq_e101
+    service: Wet reactor feed
+    note: 'S3, two-phase'
+  - id: ln_pg_104
+    LineNumber: PG-104
+    NominalDiameterRepresentation: DN400
+    from: eq_e101
+    to: eq_e102
+    service: Wet reactor feed
+    note: 'S4, two-phase, 477 K'
+  - id: ln_pg_105
+    LineNumber: PG-105
+    NominalDiameterRepresentation: DN350
+    from: eq_e102
+    to: eq_r101
+    service: Reactor feed
+    note: 'S5, 513 K'
+  - id: ln_pg_106
+    LineNumber: PG-106
+    NominalDiameterRepresentation: DN350
+    from: eq_r101
+    to: eq_e101
+    service: Reactor effluent
+    note: 'S6, 541 K, acid carry-over (D-007)'
+  - id: ln_pg_107
+    LineNumber: PG-107
+    NominalDiameterRepresentation: DN300
+    from: eq_e101
+    to: eq_e103
+    service: Reactor effluent
+    note: 'S7, two-phase'
+  - id: ln_pg_108
+    LineNumber: PG-108
+    NominalDiameterRepresentation: DN300
+    from: eq_e103
+    to: eq_v101
+    service: Reactor effluent
+    note: 'S8, two-phase, caustic injection point (D-007)'
+  - id: ln_pg_109
+    LineNumber: PG-109
+    NominalDiameterRepresentation: DN200
+    from: eq_v101
+    to: eq_c101
+    service: Cycle gas
+    note: S9
+  - id: ln_pg_110
+    LineNumber: PG-110
+    NominalDiameterRepresentation: DN200
+    from: eq_c101
+    to: eq_k101
+    service: Cycle gas
+    note: 'S11 scrubbed gas, S14 recycle after the purge take-off'
+  - id: ln_fg_111
+    LineNumber: FG-111
+    NominalDiameterRepresentation: DN25
+    from: ln_pg_110
+    to: battery_limit
+    service: Purge gas
+    note: S13 loop purge to the fuel-gas header
+    x-cheme: {to: B/L}
+  - id: ln_pg_112
+    LineNumber: PG-112
+    NominalDiameterRepresentation: DN200
+    from: eq_k101
+    to: ln_pg_102
+    service: Cycle gas
+    note: S15 compressed recycle gas
+  - id: ln_ce_113
+    LineNumber: CE-113
+    NominalDiameterRepresentation: DN125
+    from: eq_v101
+    to: eq_v102
+    service: Crude ethanol
+    note: 'S10, let-down valve before V-102'
+  - id: ln_ce_114
+    LineNumber: CE-114
+    NominalDiameterRepresentation: DN40
+    from: eq_c101
+    to: eq_v102
+    service: Crude ethanol
+    note: 'S12 scrubber bottoms, let-down valve'
+  - id: ln_fg_115
+    LineNumber: FG-115
+    NominalDiameterRepresentation: DN80
+    from: eq_v102
+    to: eq_k102
+    service: Flash gas
+    note: 'S16, 300 kPa(a)'
+  - id: ln_fg_116
+    LineNumber: FG-116
+    NominalDiameterRepresentation: DN25
+    from: eq_k102
+    to: ln_pg_102
+    service: Flash gas
+    note: S34 recompressed flash gas
+  - id: ln_ce_201
+    LineNumber: CE-201
+    NominalDiameterRepresentation: DN125
+    from: eq_v102
+    to: eq_e201
+    service: Crude ethanol
+    note: S18
+  - id: ln_ce_202
+    LineNumber: CE-202
+    NominalDiameterRepresentation: DN125
+    from: eq_e201
+    to: eq_c201
+    service: Crude ethanol
+    note: 'S35, 370 K'
+  - id: ln_fg_203
+    LineNumber: FG-203
+    NominalDiameterRepresentation: DN50
+    from: eq_c201
+    to: battery_limit
+    service: Light-ends off-gas
+    note: S19 to the fuel-gas header
+    x-cheme: {to: B/L}
+  - id: ln_ce_204
+    LineNumber: CE-204
+    NominalDiameterRepresentation: DN125
+    from: eq_c201
+    to: eq_c202
+    service: Crude ethanol
+    note: S21 stripped crude
+  - id: ln_ev_205
+    LineNumber: EV-205
+    NominalDiameterRepresentation: DN350
+    from: eq_c202
+    to: eq_v301
+    service: Hydrous ethanol vapour
+    note: 'S22, 200 kPa(a)'
+  - id: ln_pw_206
+    LineNumber: PW-206
+    NominalDiameterRepresentation: DN100
+    from: eq_c202
+    to: eq_e201
+    service: Process water
+    note: 'S24 bottoms, 398 K'
+  - id: ln_pw_207
+    LineNumber: PW-207
+    NominalDiameterRepresentation: DN100
+    from: eq_e201
+    to: eq_p101
+    service: Process water
+    note: 'S36, S26 after the blowdown take-off, S29 with the make-up water'
+  - id: ln_ww_208
+    LineNumber: WW-208
+    NominalDiameterRepresentation: DN40
+    from: ln_pw_207
+    to: battery_limit
+    service: Wastewater
+    note: S25 blowdown to wastewater treatment
+    x-cheme: {to: B/L}
+  - id: ln_pw_209
+    LineNumber: PW-209
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: ln_pw_207
+    service: Demineralised water
+    note: S28 make-up water
+    x-cheme: {from: B/L}
+  - id: ln_pw_210
+    LineNumber: PW-210
+    NominalDiameterRepresentation: DN100
+    from: eq_p101
+    to: ln_pg_102
+    service: Process water
+    note: 'S30, S31 reactor process water, 7300 kPa(a)'
+  - id: ln_pw_211
+    LineNumber: PW-211
+    NominalDiameterRepresentation: DN40
+    from: ln_pw_210
+    to: eq_c101
+    service: Process water
+    note: S20 scrubber wash water
+  - id: ln_ep_301
+    LineNumber: EP-301
+    NominalDiameterRepresentation: DN80
+    from: eq_v301
+    to: battery_limit
+    service: Anhydrous ethanol
+    note: 'S23 product to storage, after the product condenser'
+    x-cheme: {to: B/L}
+  - id: ln_ce_302
+    LineNumber: CE-302
+    NominalDiameterRepresentation: DN40
+    from: eq_v301
+    to: eq_c202
+    service: Regeneration condensate
+    note: S27

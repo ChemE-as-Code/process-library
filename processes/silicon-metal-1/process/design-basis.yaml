@@ -5,11 +5,12 @@
 # SRC-2). Values marked ASSUMED are engineering choices of this concept study, not owner or vendor
 # data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: refined, cast and crushed silicon lump at the product store
-  product_kg_per_h: 3000               # ASSUMED normalisation basis (D-002)
+  product: {value: 3000, unit: kg/h, provenance: assumed}               # ASSUMED normalisation basis (D-002)
   product_t_per_d: 72
-  operating_hours_per_year: 8000       # ASSUMED (D-002): 24 kt/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002): 24 kt/a
   turndown_percent: null               # not set at this stage
 feeds:
   - name: Lump quartz
@@ -34,7 +35,7 @@ products:
   - name: Metallurgical-grade silicon lump
     terminal: MGSI
     specification: "Si 99.27, Fe 0.48, Al 0.20, Ca 0.05 wt% (Al and Ca: SRC-2's refined targets; Fe from the raw materials); silicon metal is above 96 % Si (SRC-1 section 8.1.2); the direct process of methylchlorosilanes-1 takes at least 98 % (its D-001)"
-    conditions: {temperature_K: 298.15}
+    conditions: {temperature: {value: 298.15, unit: K}}
   - name: Microsilica (silica fume)
     terminal: MSIL
     specification: "about 98.6 wt% SiO2 and 1.4 wt% carbon in the model (alkalis and other oxides not carried, L-2); sold as a concrete and refractory additive (SRC-1 Table 8.26)"

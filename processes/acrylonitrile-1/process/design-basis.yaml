@@ -3,23 +3,24 @@
 # marked ASSUMED are engineering choices of this concept study, not client or licensor data; every
 # decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: acrylonitrile product to storage (stream S27 of process/flowsheet.yaml, incl. its water and acetonitrile traces)
-  product_kg_per_h: 15000.0           # ASSUMED (D-002): 120 kt/a, the capacity of the open whole-plant design of Li, Dimian and Kiss (2025)
+  product: {value: 15000.0, unit: kg/h, provenance: assumed}           # ASSUMED (D-002): 120 kt/a, the capacity of the open whole-plant design of Li, Dimian and Kiss (2025)
   product_t_per_a: 120000
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 60                # ASSUMED, not checked (fluid-bed velocity limits)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked (fluid-bed velocity limits)
 feeds:
   - name: Propylene (boundary feed, from processes/propylene-pdh-1)
     source_of_values: "ASSUMED (D-003): taken as pure propylene; EPA-450/4-84-007a (p. 16) gives refinery grade of 90+ % purity as acceptable"
-    conditions: {pressure_kPa_a: 350, temperature_K: 298.15}   # ASSUMED, vaporised at the battery limit
+    conditions: {pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, vaporised at the battery limit
     flow: set by the product rate (spec SP-RATE)
   - name: Ammonia (boundary feed, from processes/ammonia-1)
     source_of_values: "ASSUMED (D-003): pure; 1.2 mol per mol propylene (US 6 596 897 B1 test feed; Li et al. 2025)"
-    conditions: {pressure_kPa_a: 350, temperature_K: 298.15}   # ASSUMED, vaporised at the battery limit
+    conditions: {pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, vaporised at the battery limit
   - name: Process air
     source_of_values: "ASSUMED (D-003): dry air N2 78.12 / O2 20.95 / Ar 0.93 mol%; 9.8 mol per mol propylene (US 6 596 897 B1)"
-    conditions: {pressure_kPa_a: 101.325, temperature_K: 298.15}
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
   - name: Sulfuric acid 98.5 wt% (from processes/sulfuric-acid-1)
     source_of_values: "ASSUMED (D-005): 5 % excess over the unconverted ammonia (spec SP-ACID)"
   - name: Natural gas (support fuel of the thermal oxidiser, taken as methane)
@@ -27,7 +28,7 @@ feeds:
 products:
   - name: Acrylonitrile
     purity: "modelled 99.75 wt% (water 0.21, acetonitrile 0.04 wt%); target above 99.5 wt% ASSUMED (Li et al. 2025: 99.4 wt%; EPA-450/4-84-007a p. 19: 99+ %). Stabiliser (MEHQ) dosing not modelled"
-    delivery: {pressure_kPa_a: 300, temperature_K: 303.15, battery_limit: "product tanks (outside the boundary)"}
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}, battery_limit: "product tanks (outside the boundary)"}
   - name: Hydrogen cyanide co-product
     purity: "modelled 99.7 wt% (D-007); used on site or by an adjacent plant (e.g. processes/sodium-cyanide-1 consumes HCN)"
   - name: Acetonitrile co-product
@@ -38,13 +39,13 @@ products:
     use: to the site header, 4100 kPa(a) (D-009)
 utilities:
   - {name: Electric power, use: "air compressor, absorber water chiller, pumps", note: "ASSUMED electric drives (D-009)"}
-  - {name: LP steam, pressure_kPa_a: 700, use: "column reboilers", note: "lump scaled from Li et al. (2025) base case (D-009), ASSUMED"}
-  - {name: HP steam raised, pressure_kPa_a: 4100, use: export, note: "ASSUMED level (D-009); reactor coils, effluent boiler, oxidiser boiler"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-009): the library cooling tower utility-cooling-tower, 25/35 C (Li et al. 2025 use 20-25 C)"}
+  - {name: LP steam, pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, use: "column reboilers", note: "lump scaled from Li et al. (2025) base case (D-009), ASSUMED"}
+  - {name: HP steam raised, pressure: {value: 4100, unit: "kPa{a}", provenance: assumed}, use: export, note: "ASSUMED level (D-009); reactor coils, effluent boiler, oxidiser boiler"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009): the library cooling tower utility-cooling-tower, 25/35 C (Li et al. 2025 use 20-25 C)"}
   - {name: Refrigeration, note: "absorber lean water to 278 K; electric chiller COP 4.0 ASSUMED (D-009)"}
 site:
   location: ASSUMED generic site (not chosen), integrated with propylene, ammonia and sulfuric acid supply
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Route: SOHIO propylene ammoxidation in a fluidised bed over a multicomponent bismuth molybdate catalyst (D-001)."

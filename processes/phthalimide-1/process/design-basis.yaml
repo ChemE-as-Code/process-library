@@ -4,39 +4,40 @@
 # choices of this concept study, not client or licensor data; every decision is in DESIGN.md.
 # The capacity is a normalisation basis for the inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: phthalimide flakes (with the dried phthalimide recovered from the off-gas) to bagging
-  phthalimide_t_per_year: 10000          # ASSUMED (D-002): normalisation basis, no plant size read
-  product_kg_per_h: 1250
-  operating_hours_per_year: 8000         # ASSUMED (D-002), continuous
+  phthalimide: {value: 10000, unit: t/a, provenance: assumed}          # ASSUMED (D-002): normalisation basis, no plant size read
+  product: {value: 1250, unit: kg/h}
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}         # ASSUMED (D-002), continuous
 feeds:
   - name: Phthalic anhydride melt (phthalic-anhydride-1)
     source_of_values: "library process phthalic-anhydride-1 (product PAN: 99.99 wt% melt at 433.15 K, 300 kPa(a)), taken as pure (D-003)"
     composition: "phthalic anhydride 100 %"
-    conditions: {temperature_K: 433.15, pressure_kPa_a: 300}
+    conditions: {temperature: {value: 433.15, unit: K}, pressure: {value: 300, unit: "kPa{a}"}}
   - name: Liquid ammonia (ammonia-1, refrigerated)
     source_of_values: "library process ammonia-1 (product NH3: 99.98 mol% at 240.15 K, 110 kPa(a)), taken as pure (D-003)"
     composition: "ammonia 100 %"
-    conditions: {temperature_K: 240.15, pressure_kPa_a: 110}
+    conditions: {temperature: {value: 240.15, unit: K}, pressure: {value: 110, unit: "kPa{a}"}}
   - name: Demineralised water (cake wash)
     source_of_values: "ASSUMED 0.10 kg per kg of anhydride, about 0.5 kg per kg of dry cake (D-006)"
 products:
   - name: Phthalimide flakes
     purity: "99.8 wt% phthalimide, 0.2 wt% phthalic anhydride (US 4,419,519 Example 2's melt and recovered product, D-005); colour, ash and residual moisture not modelled"
-    delivery: {temperature_K: 329.16, pressure_kPa_a: 101.325, battery_limit: product hopper T-301 (bagging outside the boundary)}
+    delivery: {temperature: {value: 329.16, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: product hopper T-301 (bagging outside the boundary)}
   - name: Filtrate to wastewater treatment
     note: "the reaction water, the wash water, the excess ammonia, the unconverted anhydride not in the product and the phthalimide the water dissolves (D-006)"
   - name: Dryer vapour
     note: "water vapour of the recovered cake, vented after the dryer's dust filter (D-006)"
 utilities:
   - {name: Electric power, use: "melt and ammonia pumps, flaker, quench circulation, centrifuge, dryer (allowances, D-008)"}
-  - {name: Hot oil, supply_K: 593.15, return_K: 573.15, use: "the receiver's jacket and the feeds' last 20 K to 533 K; a natural-gas-fired heater (D-008)", note: ASSUMED}
-  - {name: Tempered oil (internal circuit), supply_K: 508.15, return_K: 528.15, use: "the tubes' jacket; preheats the anhydride and the ammonia to 513 K, the rest of the reaction heat to cooling water in its oil cooler (D-008)", note: ASSUMED}
-  - {name: LP steam, pressure_kPa_a: 400, use: "the contact dryer D-201 (D-008)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the flaker drum, the quench liquor cooler and the tempered-oil cooler (D-008)", note: ASSUMED}
+  - {name: Hot oil, supply_temperature: {value: 593.15, unit: K, provenance: assumed}, return_temperature: {value: 573.15, unit: K, provenance: assumed}, use: "the receiver's jacket and the feeds' last 20 K to 533 K; a natural-gas-fired heater (D-008)", note: ASSUMED}
+  - {name: Tempered oil (internal circuit), supply_temperature: {value: 508.15, unit: K, provenance: assumed}, return_temperature: {value: 528.15, unit: K, provenance: assumed}, use: "the tubes' jacket; preheats the anhydride and the ammonia to 513 K, the rest of the reaction heat to cooling water in its oil cooler (D-008)", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, use: "the contact dryer D-201 (D-008)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the flaker drum, the quench liquor cooler and the tempered-oil cooler (D-008)", note: ASSUMED}
 site:
   location: ASSUMED generic chemical site with phthalic anhydride and ammonia supply, hot oil and wastewater treatment, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: the continuous ejector and tube process of US 4,419,519 (BASF): anhydride melt and ammonia at about 1 mol per mol, 260 C into the ejector, 265 C in the tube at about 5 bar, the melt separated in a receiver and flaked, the off-gas absorbed in water and its phthalimide recovered (D-001)."

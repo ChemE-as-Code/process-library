@@ -45,6 +45,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -238,7 +239,7 @@ def test_water_ingress_and_the_sources_hcl_are_open_items(streams):
     pcl3 = streams["S3"]["flow"]["value"] * cycle / MW["PCL3"]
     assert pcl3 * 0.06 * 96 == pytest.approx(38.6, abs=0.1)
     assert "38.6 kg a batch" in design
-    equipment = _text("equipment/equipment-list.yaml")
+    equipment = plant_lists.text(PROCESS, "equipment", "equipment/equipment-list.yaml")
     assert "anti-suck-back" in equipment and "scrubber's water flow" in equipment
 
 
@@ -665,7 +666,7 @@ def test_r101s_jacket_and_peak_duty_are_the_recipes_wherever_stated():
     vessel = next(v for v in result.vessels if v.procedure == "REACT")
     area, removable, peak = f"{vessel.jacket_area:.2f}", f"{vessel.removable:.2f}", f"{vessel.peak_duty:.2f}"
     assert (area, removable, peak) == ("4.89", "13.36", "9.84")
-    r101 = next(e for e in _load("equipment/equipment-list.yaml")["equipment"] if e["tag"] == "R-101")
+    r101 = next(e for e in plant_lists.entries(PROCESS, "equipment") if e["tag"] == "R-101")
     assert f"jacket {area} m2 at the charge" in r101["notes"]
     assert f"removes {removable} kW against R101's peak {peak} kW (cheme process recipe)" in r101["notes"]
     design = _text("DESIGN.md")

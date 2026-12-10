@@ -4,22 +4,23 @@
 # marked ASSUMED are engineering choices of this concept study, not owner, licensor or vendor data
 # (DESIGN.md).
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: liquid sulfur from the four condensers to the pit and on to storage
-  product_t_per_d: 100                  # 4.167 t/h; the REF BREF's reference SRU size, ASSUMED (D-002)
+  product: {value: 100, unit: t/d, provenance: assumed}                  # 4.167 t/h; the REF BREF's reference SRU size, ASSUMED (D-002)
   product_kg_per_h: 4166.67
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Acid gas from the amine regenerators
     terminal: AG
     source_of_values: "REF BREF Annex 8.6 B.4 case 2, the typical refinery acid gas (90 % H2S, 0.5 % hydrocarbons as ethane, 9.5 % inerts as CO2, dry), saturated with water at 318.15 K and 170 kPa(a) (D-003); flow solved for 100 t/d of sulfur. No sour water stripper gas (no NH3, D-003)"
     composition_mol_percent: {hydrogen sulfide: 84.92, carbon dioxide: 8.964, ethane: 0.472, water: 5.644}
-    conditions: {pressure_kPa_a: 170, temperature_K: 318.15}   # ASSUMED
+    conditions: {pressure: {value: 170, unit: "kPa{a}", provenance: assumed}, temperature: {value: 318.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Air
     terminal: AIR
     source_of_values: "dry ambient air (D-003); the three flows solved by the furnace, oxidation and incinerator air specifications"
-    composition_mol_percent: {nitrogen: 78.08, oxygen: 20.95, argon: 0.93, carbon dioxide: 0.04}
+    composition: {basis: mole, unit: "%", values: {nitrogen: 78.08, oxygen: 20.95, argon: 0.93, carbon_dioxide: 0.04}}
   - name: Natural gas to the incinerator
     terminal: FG
     source_of_values: "taken as methane; flow from scripts/balance.py for a 973 K incinerator (D-007)"
@@ -38,13 +39,13 @@ products:
     terminal: LPS
     use: "export of the four sulfur condensers (D-008)"
 utilities:
-  - {name: HP steam, pressure_kPa_a: 4500, saturation_K: 530.6, use: "raised in the waste heat boiler; the reheaters H-201, H-202 and H-301 use part of it", note: ASSUMED level}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.1, use: "raised in the sulfur condensers from boiler feed water at 378 K", note: ASSUMED level}
+  - {name: HP steam, pressure: {value: 4500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 530.6, unit: K, provenance: assumed}, use: "raised in the waste heat boiler; the reheaters H-201, H-202 and H-301 use part of it", note: ASSUMED level}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.1, unit: K, provenance: assumed}, use: "raised in the sulfur condensers from boiler feed water at 378 K", note: ASSUMED level}
   - {name: Electric power, use: "the blowers K-101 and K-301 and the sulfur pump P-501 (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic EU refinery, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "The furnace as three conversion steps in series (hydrocarbons, H2S burnt with the remaining oxygen, the Claus reaction of the furnace with the waste heat boiler), sulfur as S8 vapour (D-004, D-005, L-2)."
   - "The Claus conversions and the selective oxidation's yield are set so that the stages give their sourced recoveries: the thermal stage 67.1 % (AP-42 and SRC-3: 65 to 70 %), 95.2 % after the two Claus stages (REF BREF Table 4.82: 95 to 96.5 % typical for two reactors at the normal ratio; SRC-3: 1 to 2 % less with excess H2S), 98.5 % for the whole chain (REF BREF Table 4.89 median) (D-006)."

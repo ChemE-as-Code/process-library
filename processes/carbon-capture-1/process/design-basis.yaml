@@ -5,27 +5,28 @@
 # gas (SRC-2 to SRC-5). Values marked ASSUMED are engineering choices of this concept study, not
 # owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: CO2 captured from the whole stack gas of power-generation-1, delivered dense phase to the pipeline
-  product_t_per_d: 5370                 # 223.8 t/h of CO2 product
+  product: {value: 5370, unit: t/d}                 # 223.8 t/h of CO2 product
   product_kg_per_h: 223794              # 99.96 mol% CO2, 400 ppm(mol) water, 26 ppm(mol) NH3 (S30)
-  operating_hours_per_year: 7446        # power-generation-1's 85 % capacity factor (D-002)
-  capture_rate_percent: 90              # ASSUMED, NETL Case B31B.90 and EBTF's reference (D-003)
+  operating_time: {value: 7446, unit: h/a}        # power-generation-1's 85 % capacity factor (D-002)
+  capture_rate: {value: 90, unit: "%", provenance: assumed}              # ASSUMED, NETL Case B31B.90 and EBTF's reference (D-003)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Flue gas
     terminal: FG
     source_of_values: "power-generation-1's stack gas S4 = NETL Case B31A Exhibit 5-8 stream 4 (SRC-1): 3,927,398 kg/h at 83 degC and 102 kPa(a)"
-    composition_mol_percent: {nitrogen: 74.29, oxygen: 12.00, argon: 0.88, carbon dioxide: 4.08, water: 8.75}
-    conditions: {pressure_kPa_a: 102.0, temperature_K: 356.15}
+    composition: {basis: mole, unit: "%", values: {nitrogen: 74.29, oxygen: 12.00, argon: 0.88, carbon_dioxide: 4.08, water: 8.75}}
+    conditions: {pressure: {value: 102.0, unit: "kPa{a}"}, temperature: {value: 356.15, unit: K}}
   - name: MEA make-up
     terminal: MEAF
     source_of_values: "ethanolamines-1's MEA (99.7 wt%) taken as pure (D-006); flow solved for SRC-2's rich loading, 1.6 kg per t of CO2 at the design point (SRC-3)"
-    composition_wt_percent: {monoethanolamine: 100}
+    composition_wt: {monoethanolamine: {value: 100, unit: "%"}}
   - name: Caustic soda 50 wt%
     terminal: NAOHF
     source_of_values: "chlor-alkali-1's 50 wt% caustic; SRC-4's reclaimer dose, 0.0348 kg NaOH per t of CO2 (D-006)"
-    composition_wt_percent: {sodium hydroxide: 50, water: 50}
+    composition_wt: {sodium hydroxide: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
 products:
   - name: CO2 to the pipeline
     terminal: CO2P
@@ -43,13 +44,13 @@ products:
     terminal: RW
     use: "4.36 kg per t of CO2 to hazardous-waste incineration (D-006)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 400, saturation_K: 416.76, use: "stripper reboiler (394 K bottoms); SRC-7's reference at 4.0 bar", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); DCC, absorber and wash, stripper condenser, lean cooler, compressor coolers"}
+  - {name: LP steam, pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 416.76, unit: K, provenance: assumed}, use: "stripper reboiler (394 K bottoms); SRC-7's reference at 4.0 bar", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); DCC, absorber and wash, stripper condenser, lean cooler, compressor coolers"}
   - {name: Electric power, use: "flue gas blower, CO2 compressor, solvent and circulation pumps (electric drives ASSUMED, D-007)"}
 site:
   location: "ASSUMED: next to power-generation-1's NGCC (NETL's generic Midwestern US site), with a CO2 pipeline"
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Absorber, stripper, reclaimer, knock-out and dryer as component splits derived from SRC-2's loadings, 90 % capture and water saturation at the stated temperatures (D-005, L-1)."
   - "Reboiler duty from SRC-2's measured specific reboiler duty, 3.62 GJ per t of CO2 at 83.4 % capture on 3.7 vol% CO2, applied at 90 % capture on 4.1 mol% CO2 (D-005)."

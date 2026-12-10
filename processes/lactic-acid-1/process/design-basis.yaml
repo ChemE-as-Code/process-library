@@ -4,16 +4,17 @@
 # engineering choices of this concept study, not client or licensor data; every decision is in
 # DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: lactic acid (as 100 %) in an 88 wt% aqueous solution at the battery limit to storage
-  lactic_acid_t_per_year: 100000         # D-002: the order of SRC-2's scenario I (100 945 t/a recovered); ASSUMED
-  operating_hours_per_year: 8000         # ASSUMED (D-002)
+  lactic_acid: {value: 100000, unit: t/a, provenance: assumed}         # D-002: the order of SRC-2's scenario I (100 945 t/a recovered); ASSUMED
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}         # ASSUMED (D-002)
   lactic_acid_kg_per_h: 12500            # 100 000 t / 8000 h; the 88 wt% product about 14 190 kg/h
 feeds:
   - name: Glucose syrup 70 wt% (dextrose; no library producer)
     source_of_values: "D-004: bought-in sugar, ASSUMED 70 wt% glucose in water; SRC-1 and SRC-2 ferment lignocellulosic sugars, of which only the fermentation and separation parameters are used"
     composition: "glucose 70 wt%, water 30 wt%"
-    conditions: {temperature_K: 323.15, pressure_kPa_a: 300}
+    conditions: {temperature: {value: 323.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
   - name: Corn steep liquor (no library producer)
     source_of_values: "D-005: SRC-1's 10 g/L, taken per litre of broth (ASSUMED; SRC-1 doses it per litre of its sugar feed), modelled as 50 % water, 25 % protein, 25 % lactic acid (SRC-1)"
   - name: Quicklime (lime-1)
@@ -27,7 +28,7 @@ feeds:
 products:
   - name: Lactic acid 88 wt%
     purity: "88 wt% lactic acid in water (SRC-2 p. 5; SRC-1's product flash), modelled 88.1 wt% lactic acid, 0.6 wt% ethyl lactate, 0.1 wt% acetic acid, the rest water; optical purity, colour, sugars and metals not modelled (limit L-2)"
-    delivery: {temperature_K: 313.15, pressure_kPa_a: 300, battery_limit: product storage}
+    delivery: {temperature: {value: 313.15, unit: K}, pressure: {value: 300, unit: "kPa{a}"}, battery_limit: product storage}
   - name: Gypsum filter cake (waste)
     note: "about 1.61 kg per kg of lactic acid (1.42 kg per kg of the 88 wt% product), the solved stream S13 at 20 wt% moisture (SRC-1's moisture), with the lactic acid its liquid carries (D-007); to disposal or use, not credited"
   - name: Cell mass cake (waste)
@@ -38,12 +39,12 @@ products:
     note: "the evaporator's condensate (with the acetic acid) and the hydrolysis-water purge, to the site's biological treatment (D-008)"
 utilities:
   - {name: Electric power, use: "agitators of the fermenters, centrifuges, filter, pumps, vacuum pumps (D-009)", note: ASSUMED}
-  - {name: LP steam, pressure_kPa_a: 450, use: "the evaporator, the esterifier, the ethanol column, the hydrolysis, the stripper, the product concentrator (D-009)", note: ASSUMED}
-  - {name: MP steam, pressure_kPa_a: 1000, use: "the ester column's reboiler (D-008, D-009)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "fermenters, slaker, acidulation, condensers, product cooler", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "the evaporator, the esterifier, the ethanol column, the hydrolysis, the stripper, the product concentrator (D-009)", note: ASSUMED}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, use: "the ester column's reboiler (D-008, D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "fermenters, slaker, acidulation, condensers, product cooler", note: ASSUMED}
 site:
   location: ASSUMED generic site beside a corn wet mill or sugar refinery, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: batch fermentation of glucose at 323 K, pH 5 to 6 held with lime; calcium lactate acidulated with sulfuric acid, gypsum filtered; purification by esterification with ethanol, ester distillation and hydrolysis (SRC-1, SRC-2), D-001."

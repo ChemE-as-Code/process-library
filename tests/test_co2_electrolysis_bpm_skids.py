@@ -45,6 +45,7 @@ import sys
 from pathlib import Path
 
 import lca_formulas as lf
+import plant_lists
 import pytest
 import skid_formulas as f
 import yaml
@@ -283,7 +284,7 @@ def assert_e9(records: dict[int, dict], items: dict) -> None:
 def assert_e8(root: Path, record: dict) -> None:
     """The layout and the datasheets carry the sizes `cheme process stack --write` wrote: the
     plant-model geometry of T-101, T-201, T-202 and every stack is the calculated one."""
-    listed = {e["tag"]: e for e in _yaml(root / "equipment" / "equipment-list.yaml")["equipment"]}
+    listed = {e["tag"]: e for e in plant_lists.entries(root, "equipment")}
     model = {e["tag"]: e for e in _yaml(root / "layout" / "plant-model.yaml")["equipment"]}
     stacks = {t for t in listed if t[:5] in ("E-101", "E-201")}  # E-101A to D, E-201A to D
     checked = set()
@@ -334,7 +335,7 @@ MODEL_OUTPUTS = (
 
 
 def _dn25_lines(root: Path) -> set[str]:
-    lines = _yaml(root / "piping" / "line-list.yaml")["lines"]
+    lines = plant_lists.entries(root, "lines")
     return {ln["number"] for ln in lines if int(str(ln["nominal_diameter"]).upper().removeprefix("DN")) >= 25}
 
 
@@ -462,7 +463,7 @@ def assert_e10(root: Path, records: dict[int, dict], docs: dict[int, dict]) -> N
     equipment traced, and the frozen hand values of results/expected-lca.yaml met."""
     items = _lca_items()
     cells_cfg = {s["id"]: s for s in _yaml(root / "process" / "cells.yaml")["stacks"]}
-    listed = {e["tag"]: e for e in _yaml(root / "equipment" / "equipment-list.yaml")["equipment"]}
+    listed = {e["tag"]: e for e in plant_lists.entries(root, "equipment")}
     for h, doc in docs.items():
         rec = records[h]
         assert doc["duration_h"] == h and doc["schema"] == "process-library/skid-lca/1"
@@ -587,7 +588,7 @@ def test_design_basis_is_what_the_stacks_and_duties_carry():
     assert duties["D-A"]["reservoir"]["size"] == "to_horizon"
     # the product and compressor discharge pressures of the flowsheet follow the design basis
     flowsheet = {s["id"]: s for s in _yaml(PROCESS / "process" / "flowsheet.yaml")["streams"]}
-    to_kpa = {"bar(a)": 100.0, "bar": 100.0, "kPa(a)": 1.0, "kPa": 1.0}
+    to_kpa = {"bar(a)": 100.0, "bar{a}": 100.0, "bar": 100.0, "kPa(a)": 1.0, "kPa": 1.0}
     product = basis["product"]["pressure"]["value"] * to_kpa[basis["product"]["pressure"]["unit"]]
     loss = basis["psa_pressure_loss"]["value"] * to_kpa[basis["psa_pressure_loss"]["unit"]]
     for n in (1, 2):
@@ -820,7 +821,7 @@ def test_committed_ranking_states_whether_it_changes():
     assert bec["skid_with_more_construction"] == "A" and bec["can_reverse"] is True
     assert bec["kg_co2e_per_skid_life"] > 0
     assert rel(bec["kg_co2e_per_skid_life"], diff * co_life, 1e-9)
-    weights = {e["tag"]: e["dimensions"]["weight"] * 1000.0 for e in _yaml(PROCESS / "equipment" / "equipment-list.yaml")["equipment"]}
+    weights = {e["tag"]: e["dimensions"]["weight"] * 1000.0 for e in plant_lists.entries(PROCESS, "equipment")}
     extra = weights["T-101"] - weights["T-201"] - weights["T-202"]
     assert rel(bec["extra_tank_mass_kg"], extra, 1e-9) and bec["weights_assumed"] is True
     assert rel(bec["kg_co2e_per_kg_extra_tank_mass"], diff * co_life / extra, 1e-9)

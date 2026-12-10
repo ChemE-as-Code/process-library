@@ -1,0 +1,67 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:8993f8c737d19e3e28f653f2b68db9272817babd78172dd7e5f23fcebfdffec6
+#
+# The header of process/materials.yaml:
+# Components and templates of ethanolamines-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-4), single facts with the package named, not
+# open data (library ADR 0037); no table copied:
+# - normal boiling points: as the `chemicals` 1.5.2 package gives them (CRC Handbook values and
+#   the HEOS reference fits packaged there);
+# - liquid_heat_capacity: the mean over the reactor's range (about 300 to 413 K) of thermo 0.6.1's
+#   liquid heat capacities (HEOS fits for ethylene oxide, ammonia, water, MEA and DEA;
+#   ZABRANSKY_SPLINE_C for TEA), rounded, ASSUMED. Ammonia's rises steeply towards its critical
+#   point (405.6 K): 85 kJ/(kmol K) at 320 K, 145 at 400 K; 110 is taken for the reactor, where
+#   it is diluted in water and amines (DESIGN.md D-008, L-2). Ethylene oxide is taken at its
+#   feed temperature (it does not leave the reactor).
+# These heat capacities and the liquid heats of reaction of process/reactions.yaml give R101's
+# duty on Hess's path through 298.15 K (core ADR 0059: a liquid conversion step).
+#
+# No ideal-gas data: R101 is a liquid step, and the vapours of the columns and the compressor
+# are handled by scripts/balance.py (D-008). By-products (ethylene glycol from water, the
+# higher ethoxylates of TEA, the morpholine-type ethers) are not modelled; the TEA column's
+# residue stands in for the heavies (D-004, D-007).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethylene_oxide
+    Label: Ethylene oxide
+    CASRegistryNumber: 75-21-8
+    MolecularFormula: C2H4O
+    MolecularWeight: {value: 44.053, unit: kg/kmol}
+    NormalBoilingPoint: {value: 283.66, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: monoethanolamine_2_aminoethanol
+    Label: Monoethanolamine (2-aminoethanol)
+    CASRegistryNumber: 141-43-5
+    MolecularFormula: C2H7NO
+    MolecularWeight: {value: 61.084, unit: kg/kmol}
+    NormalBoilingPoint: {value: 443.56, unit: K}
+  - id: diethanolamine
+    Label: Diethanolamine
+    CASRegistryNumber: 111-42-2
+    MolecularFormula: C4H11NO2
+    MolecularWeight: {value: 105.137, unit: kg/kmol}
+    NormalBoilingPoint: {value: 541.23, unit: K}
+  - id: triethanolamine
+    Label: Triethanolamine
+    CASRegistryNumber: 102-71-6
+    MolecularFormula: C6H15NO3
+    MolecularWeight: {value: 149.190, unit: kg/kmol}
+    NormalBoilingPoint: {value: 623.15, unit: K}

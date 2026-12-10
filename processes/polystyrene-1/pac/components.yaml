@@ -1,0 +1,66 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:5a7bbbc109126b66a366275b13ef59bbf0ca1bf5cc031a44022533b08cd4c164
+#
+# The header of process/materials.yaml:
+# Components and templates of polystyrene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at
+# 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-4, SRC-1, SRC-5):
+# - normal boiling points, densities, liquid heat capacities at 298.15 K and heats of
+#   vaporization at the normal boiling point of styrene, ethylbenzene and water: the CRC
+#   Handbook tables as packaged in the `chemicals` 1.5.2 package (CRC_organic_data,
+#   CRC_standard_data, Hvap_data_CRC), not the printed handbook: single facts with the package
+#   named (library ADR 0037). Styrene: Tb 418.45 K, 901.6 kg/m3, Cp(l) 182.0 J/(mol K),
+#   dHvap(Tb) 38.70 kJ/mol; ethylbenzene: Tb 409.35 K, 862.6 kg/m3, Cp(l) 183.2 J/(mol K),
+#   dHvap(Tb) 35.57 kJ/mol; water: Tb 373.12 K, Cp(l) 75.3 J/(mol K), dHvap(Tb) 40.65 kJ/mol.
+# - polystyrene (PS) is written per mole of its repeat unit C8H8 (the registry's polymer rule,
+#   docs/registry.md): molar mass 104.152 kg/kmol, the same as the monomer's, so that the
+#   polymerisation STY -> PS is one kmol of repeat units per kmol of styrene converted and the
+#   element balance closes; the chain's own molar mass (EU POL BREF section 4.2.1.1: 200 000
+#   to 300 000 g/mol) does not enter a mass balance. Its density 1045 kg/m3 is the pure
+#   polymer's of the POL BREF (section 4.2.1.1). Its liquid_heat_capacity, 182.0 kJ/(kmol K)
+#   (1.747 kJ/(kg K)), is ASSUMED equal to the liquid monomer's per repeat unit (D-006): no
+#   open measured heat capacity of the polystyrene melt was read; Wikipedia's 1.3 kJ/(kg K)
+#   (SRC-5) is the glassy solid's near room temperature, below the glass transition (about
+#   373 K), where the melt's is higher. PS is non-volatile: it never leaves with a vapour.
+# - liquid heat capacities are taken as constant at their 298.15 K values (core's conversion
+#   model uses one value per component, L-2); between 300 and 513 K the liquids' heat capacities
+#   rise, so the sensible heats are underestimated by roughly 15 to 25 % (D-006).
+# - the devolatilisers' and condenser's heats need vapour data that core's separators do not
+#   use: scripts/ps_balance.py takes the ideal-gas heat capacities of styrene and ethylbenzene
+#   from the `thermo` 0.6.1 package (styrene: method JOBACK, Joback and Reid 1987; ethylbenzene:
+#   method HEOS_FIT, thermo's fit to REFPROP's Helmholtz equation of state) and the heats of
+#   vaporization at temperature from the values here with Watson's correlation and the critical
+#   temperatures of `chemicals` 1.5.2 (styrene 635.0 K, method CRC, the CRC Handbook's critical
+#   constants; ethylbenzene 617.12 K, method HEOS, REFPROP's equation of state), D-008, SRC-4.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: styrene
+    Label: Styrene
+    CASRegistryNumber: 100-42-5
+    MolecularFormula: C8H8
+    MolecularWeight: {value: 104.152, unit: kg/kmol}
+    NormalBoilingPoint: {value: 418.45, unit: K}
+  - id: ethylbenzene
+    Label: Ethylbenzene
+    CASRegistryNumber: 100-41-4
+    MolecularFormula: C8H10
+    MolecularWeight: {value: 106.168, unit: kg/kmol}
+    NormalBoilingPoint: {value: 409.35, unit: K}
+  - id: polystyrene_per_repeat_unit_c8h8
+    Label: Polystyrene (per repeat unit C8H8)
+    CASRegistryNumber: 9003-53-6
+    MolecularFormula: C8H8
+    MolecularWeight: {value: 104.152, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
