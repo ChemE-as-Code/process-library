@@ -34,8 +34,8 @@ been reviewed.
 | Molasses / process water / fresh acetone | 2.0 t / 7.5 t / 81 kg |
 | Electricity / heat | 2.14 MWh (fermenters 2.10 MWh with the seed train) / 1.25 MWh from the plant's own biogas (0.98 MWh process heat, 0.28 MWh finishing-suite air and steam-in-place) and 0.80 kWh of purchased gas steam |
 | Cobalt chloride hexahydrate / sodium cyanide | 0.56 kg (0.139 kg Co) / 0.061 kg |
-| PMI (cyanocobalamin basis) | 10 820 kg/kg (water 8 888, reagents 1 847, solvent 84) |
-| Climate change, cradle-to-gate | 2.69 t CO2-eq (2689.3 kg): a screening, UNVALIDATED number dominated by assumed values (the flowsheet's grid electricity 42 %, molasses 23 %, fossil CO2 of the acetone carbon 7 %), no surplus-biogas credit; one-at-a-time sensitivity 1.90-3.40 t (`lca/sensitivity.md`); no published B12 LCA exists |
+| PMI (cyanocobalamin basis) | 10 826 kg/kg (water 8 892, reagents 1 847, solvent 84); 10 414 per kg of dried product |
+| Climate change, cradle-to-gate | 2.69 t CO2-eq (2689.3 kg): a screening, UNVALIDATED number dominated by assumed values (the flowsheet's grid electricity 42 %, molasses 23 %, fossil CO2 of the acetone, DMBI and cyanide carbon 7 %), no surplus-biogas credit; one-at-a-time sensitivity 1.90-3.40 t (`lca/sensitivity.md`); no published B12 LCA exists |
 | Cobalt to the effluent | 0.097 kg (70 % of the cobalt fed), carbon and cobalt balances closed (`checks/balances.md`) |
 
 ## Files

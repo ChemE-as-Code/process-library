@@ -166,17 +166,19 @@ core's calculated boiler duty (flue gas at 420 K) is 1009 kWh per kg of product,
 takes 977 kWh per kg. The finishing suite's air heating and the steam-in-place (D-009; 96 and 179 kWh per kg, 275 kWh in all) are booked in `lca/lca.yaml` as three consumables: the 32 kWh of boiler heat the flowsheet does not use (no burden),
 the surplus biogas, about 19 % of the methane (24 kg per kg), all of it fired at the boiler's 10.07 kWh per kg for 243 kWh (the factor heat-surplus-biogas carries its 1 % unburnt methane, 6.5 kg CO2e per kg of product, and the fossil CO2 of the acetone carbon in it, 12.0 kg: D-011), and a shortfall of 0.80 kWh of purchased natural-gas steam (0.2 kg CO2e).
 No surplus biogas is left to export, so there is no credit (cut-off, ADR 0007). 1.5 % of the digester methane is lost as fugitive biogas (ASSUMED, range 1-2 %; 1.9 kg of methane per kg of product) and the boiler leaves 1 % unburnt.
-The purchased coal-steam case (`B12_STEAM=purchased`) is a sensitivity; with no boiler the unburnt biogas leaves the boundary with its share of the fossil carbon (cut-off), so that case leaves out about 50 kg of fossil CO2 per kg. Spent biomass is inactivated by the acid heat extraction and digested (the design basis of issue #1406), with no credit. wwtp-adm1 was not reused: it is a BSM2 sludge benchmark of 178 m3/d
+The purchased coal-steam case (`B12_STEAM=purchased`) is a sensitivity; with no boiler the unburnt biogas leaves the boundary with its share of the fossil carbon (cut-off), so that case leaves out about 60 kg of the base case's 185 kg of fossil CO2 per kg (its emission is 124 kg, and no surplus heat is charged). Spent biomass is inactivated by the acid heat extraction and digested (the design basis of issue #1406), with no credit. wwtp-adm1 was not reused: it is a BSM2 sludge benchmark of 178 m3/d
 with a QSDsan worker and no COD-to-biogas coefficients or LCI.
 
 ## D-011 LCA boundary and method
 Functional unit 1 kg of dried product as sold, cradle-to-gate (farming and mining to the plant gate, unpackaged), attributional cut-off. One product, no allocation;
 spent biomass is digested without credit and the surplus biogas is fired on site for the GMP heat (D-010), so no biogas is credited. Fossil and biogenic carbon are traced by core's carbon accounting (`carbon_accounting`, zero-zero biogenic method; ISO 14067, TfS PCF Guideline v3): the carbon of the
-molasses, corn steep liquor and betaine is biogenic (617 kg C per kg of product in), the acetone, cyanide and DMBI are fossil (50.8 kg C). The acetone lost to the
-effluent is taken as fully digested (ASSUMED: it is readily biodegradable anaerobically), so the effluent's residual organics are declared biogenic, the product's
-DMBI and cyanide carbon (10 of the 63 carbons of cyanocobalamin) fossil, and the rest of the fossil carbon leaves through the biogas: core splits the CO2 and CH4
-emissions by that share (10.3 % of the gas carbon is fossil), 173 kg of fossil CO2 per kg of product, and the 12.0 kg in the surplus biogas fired for the GMP heat are
-charged in its factor (D-010): 185 kg of fossil CO2 and 0.3 kg of fossil methane in all, the 50.7 kg of fossil carbon not in the product. Climate
+molasses, corn steep liquor and betaine is biogenic (617 kg C per kg of product in), the acetone, cyanide and DMBI are fossil (50.8 kg C). The product's
+DMBI and cyanide carbon (10 of the 63 carbons of cyanocobalamin) is declared fossil. The effluent is declared biogenic: its fossil residue (the 10 % of the
+acetone the digester leaves and the DMBI, about 5.4 kg C) is charged as fossil CO2 as if the aerobic polishing mineralised it (ASSUMED). All the other fossil
+carbon is charged through the gas. Core's carbon trace is one well-mixed pool, so every CO2 and CH4 emission gets the same fossil share, 10.3 % of the gas carbon:
+173 kg of fossil CO2 per kg of product, with 12.0 kg more in the surplus biogas fired for the GMP heat, charged in its factor (D-010). Physically the acetone
+carbon reaches only the digester gas, so the emitted share is too high and the surplus-biogas share too low (about 150 and 35 kg). The total is the same:
+185 kg of fossil CO2 and 0.3 kg of fossil methane, the 50.7 kg of fossil carbon not in the product. Climate
 change is the only category with a packaged method (IPCC 2021 GWP100). **The water side is inventory only:** process water (7.5 t per kg), the effluent's ~20 constituents (cobalt, cyanate, COD, nitrogen, phosphate, sulfate, dissolved corrinoids) have no packaged characterisation and are free flows,
 and CH4 and CO2 emissions carry no subcompartment. The dataset has no classification.cpc and no flow identities (info findings of `cheme assess lca`).
 

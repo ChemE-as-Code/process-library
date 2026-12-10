@@ -140,10 +140,11 @@ CH4_LEFT = max(CH4_SURPLUS * HOURS - (FROM_SURPLUS / YIELD if YIELD else 0.0), 0
 CREDIT_LEFT = CH4_LEFT * 50.0 / 3.6 * 0.90 * (94.6 / 1000 * 3.6 / 0.85) / PROD_YEAR   # hypothetical coal-steam credit, kg CO2e per kg, NOT in the result
 # Fossil carbon (D-011): the acetone make-up, the DMBI and the cyanide. The DMBI and the cyanide
 # carbon (9 + 1 of the 63 carbons of cyanocobalamin, 9 of the 62 of hydroxocobalamin) partly leave
-# in the product; the acetone lost to the effluent is digested (ASSUMED complete: acetone is readily
-# biodegradable anaerobically), so the effluent's residual organics are the molasses' and biogenic,
-# and the rest of the fossil carbon leaves through the biogas: the stack, the fugitive gas and the
-# surplus biogas fired for the GMP heat, whose fossil CO2 is charged to that heat.
+# in the product. The effluent is declared biogenic: its fossil residue (the 10 % of the acetone the
+# digester leaves, the DMBI) is charged as fossil CO2 as if mineralised in the aerobic polishing
+# (ASSUMED). The rest of the fossil carbon is charged through the gas: core's single well-mixed pool
+# gives every CO2 and CH4 emission the same fossil share (the stack, the off-gas, the fugitive gas),
+# and the surplus biogas fired for the GMP heat carries its share in that heat's factor.
 FOSSIL_SHARE = {"ACE": 1.0, "DMBI": 1.0, "NACN": 1.0, "NACNO": 1.0, "B12": 10 / 63, "B12S": 10 / 63, "HOCBL": 9 / 62}
 _C_IN = sum(_carbon_kgh(f["id"])[0] for f in _FS["feeds"])
 _FOSSIL_IN = sum(_carbon_kgh(n)[0] for n in ("ACEF", "DMBF", "NACNF"))
@@ -241,7 +242,7 @@ BIOGENIC = {
     "NACNF": (0.0, "sodium cyanide from natural-gas HCN: fossil"),
     "ACEF": (0.0, "acetone of the cumene route: fossil; the make-up replaces the acetone lost to the effluent, which the digester and the boiler turn into CO2 (D-010)"),
     "B12P": (round(B12P_BIOGENIC, 4), "the DMBI and the cyanide carbon of the corrinoids (10 of 63 carbons of cyanocobalamin) and the residual acetone are fossil, the rest from the sugar"),
-    "EFF": (1.0, "ASSUMED: the acetone is fully digested, the residual organics are the molasses' (D-011)"),
+    "EFF": (1.0, "ASSUMED: the effluent's residual organics are counted as the molasses'; its fossil residue (the 10 % of the acetone the digester leaves and the DMBI, about 5.4 kg C per kg of product) is charged as fossil CO2, as the aerobic polishing would mineralise it (D-011)"),
 }
 CARBON = {}
 for key in [k for k, _, _ in FLOWS if k.startswith("feed:") and k != "feed:POWER"] + ["feed:AIRF", "feed:AIRB", "product:B12P", "product:BGX", "product:EFF"]:
@@ -310,7 +311,7 @@ factors = [
     fac("electricity-site", "Electricity, site grid (base case China 2025; EU 2024 by B12_REGION=EU)", "kWh", EL, "PROXY", "Ember (CC BY 4.0): China 2025 525 gCO2e/kWh (Global Electricity Review 2026, which revises the EU to 211 for 2024 and 210 for 2025), EU 2024 213 gCO2/kWh (European Electricity Review 2025), generation-based, no transmission loss", "national mean, one year; generation basis", "Ember, https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions and https://ember-energy.org/latest-insights/european-electricity-review-2025/five-years-of-progress/ (CC BY 4.0), checked 2026-12-10", "CN"),
     fac("heat-site", "Heat from purchased steam, site (base case coal boiler, EU variant gas boiler)", "kWh", HEAT, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factors (coal 94.6 t CO2/TJ, natural gas 56.1) at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, mining, transport and methane leakage upstream are not included", "an industrial boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("heat-biogas", "Heat from the plant's own biogas boiler", "kWh", 0.0, "ASSUMED", "the CO2 of the biogas combustion is biogenic and reported separately; the digester's fugitive methane is counted as its own emission", "internal heat of the plant's own boiler", "D-010"),
-    fac("heat-surplus-biogas", "Heat from the surplus biogas fired on site, per kWh", "kWh", F_SURPLUS_HEAT, "ESTIMATE", f"the boiler's unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / {YIELD:.2f} kWh per kg of methane fired (core's calculated boiler duty), plus the fossil CO2 of the acetone carbon in the biogas ({100 * FOSSIL_GAS:.2f} % of its carbon, D-011): {F_SURPLUS_FOSSIL:.5f} kg CO2 per kWh; the rest of the CO2 is biogenic","the plant's own biogas boiler", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
+    fac("heat-surplus-biogas", "Heat from the surplus biogas fired on site, per kWh", "kWh", F_SURPLUS_HEAT, "ESTIMATE", f"the boiler's unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / {YIELD:.2f} kWh per kg of methane fired (core's calculated boiler duty), plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the biogas ({100 * FOSSIL_GAS:.2f} % of its carbon, one well-mixed pool, D-011): {F_SURPLUS_FOSSIL:.5f} kg CO2 per kWh; the rest of the CO2 is biogenic","the plant's own biogas boiler", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
     fac("heat-gas-steam", "Heat from purchased natural-gas steam, per kWh", "kWh", HEAT_GAS, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factor of natural gas 56.1 t CO2/TJ at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, upstream supply and methane leakage not included", "an industrial gas boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("effluent-treatment", "Aerobic polishing of the digester effluent, per kg", "kg", 0.0, "ASSUMED", "its aeration electricity is the consumable aerobic-polish (0.5 kWh per kg of COD); the discharge and any metal, nitrogen or phosphorus removal are not modelled", "the treatment is NOT demonstrated for this effluent (D-010)", "D-010"),
     fac("sulfuric-acid", "Sulfuric acid 98 wt%, per kg", "kg", 0.18, "ASSUMED", "sulfur-burning route, order of magnitude; the library's sulfuric-acid-1 is the Atlas mapping", "typical", "ASSUMED"),

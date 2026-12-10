@@ -149,7 +149,7 @@ def test_the_fossil_carbon_leaves_as_fossil_co2():
     surplus = float(rows["consumable:gmp-sip-heat-surplus"]["quantity"])
     import re
 
-    per_kwh = float(re.search(r"fossil CO2 of the acetone carbon.*?: ([\d.]+) kg CO2 per kWh", factors["heat-surplus-biogas"]["basis"]).group(1))
+    per_kwh = float(re.search(r"fossil CO2 of the acetone, DMBI and cyanide carbon.*?: ([\d.]+) kg CO2 per kWh", factors["heat-surplus-biogas"]["basis"]).group(1))
     carbon_out = (co2 + surplus * per_kwh) * 12.011 / 44.01 + ch4 * 12.011 / 16.043
     assert carbon_out == pytest.approx(fossil_in - fossil_out, rel=0.01)
     assert fossil_in == pytest.approx(50.83, rel=0.01)
