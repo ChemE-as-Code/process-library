@@ -1,0 +1,113 @@
+# Components and templates of glycine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (as the chemicals
+# package 1.5.2 gives it for the CAS number), normal_boiling_point in K at 101.325 kPa (chemicals
+# 1.5.2, Tb; the solutes that decompose before they boil have none).
+#
+# The liquors are written as molecular species in water and methanol, an inventory basis and
+# not a speciation: no ions, no zwitterion, no ammonium glycinate or ammonium iminodiacetate, no
+# pH (DESIGN.md L-2). Dissolved (GLY, NH4CL) and crystalline (GLY_s, NH4CL_s, phase: solid,
+# core ADR 0025) glycine and ammonium chloride are separate components: the crystallizers form
+# the solids from the dissolved species.
+#
+# liquid_heat_capacity, kJ/(kmol K), the constants of core's liquid-basis duty of the conversion
+# step R101 (ADR 0059), of the crystallizers and of scripts/glycine_balance.py (DESIGN.md D-009):
+# - water and methanol: thermo 0.6.1 HeatCapacityLiquid at 298.15 K (water 75.33; methanol
+#   81.21), single values with the package named (library ADR 0037);
+# - ammonia is a gas where it meets the reactor (vaporised in E101): its ideal-gas heat capacity
+#   at 320 K (thermo 0.6.1 HeatCapacityGas, 36.16), so that core's liquid-basis duty counts it as
+#   a gas, as the heat of reaction does (the convention of ammonium-sulfate-1);
+# - ammonium chloride (dissolved and crystals): CRC's standard solid value (chemicals 1.5.2,
+#   CRCSTD, 84.1);
+# - glycine, monochloroacetic acid, hexamethylenetetramine and iminodiacetic acid: no open value
+#   read; ASSUMED by Kopp's rule with the element contributions C 10.89, H 7.56, N 18.74, O 13.42,
+#   Cl 24.69 J/(mol K) (our estimate, DESIGN.md D-009). They are a small part of every liquor's
+#   heat capacity, so the duties depend little on them.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: MCA
+    name: Monochloroacetic acid (chloroacetic acid)
+    formula: C2H3ClO2
+    cas: 79-11-8
+    inchikey: FOCAUTSVDIKZOP-UHFFFAOYSA-N
+    molar_mass: 94.497
+    normal_boiling_point: 462.26
+    liquid_heat_capacity: 96.0
+  - id: NH3
+    name: Ammonia
+    formula: H3N
+    cas: 7664-41-7
+    inchikey: QGZKDVFQNNGYKY-UHFFFAOYSA-N
+    molar_mass: 17.031
+    normal_boiling_point: 239.83
+    liquid_heat_capacity: 36.16
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    liquid_heat_capacity: 75.33
+  - id: MEOH
+    name: Methanol
+    formula: CH4O
+    cas: 67-56-1
+    inchikey: OKKJLVBELUTLKV-UHFFFAOYSA-N
+    molar_mass: 32.042
+    normal_boiling_point: 337.63
+    liquid_heat_capacity: 81.21
+  - id: GLY
+    name: Glycine (dissolved)
+    formula: C2H5NO2
+    cas: 56-40-6
+    inchikey: DHMQDGOQFOQNFH-UHFFFAOYSA-N
+    molar_mass: 75.067
+    liquid_heat_capacity: 105.2
+  - id: GLY_s
+    name: Glycine, crystals
+    formula: C2H5NO2
+    cas: 56-40-6
+    inchikey: DHMQDGOQFOQNFH-UHFFFAOYSA-N
+    molar_mass: 75.067
+    phase: solid
+    liquid_heat_capacity: 105.2
+  - id: NH4CL
+    name: Ammonium chloride (dissolved)
+    formula: ClH4N
+    cas: 12125-02-9
+    inchikey: NLXLAEXVIDQMFP-UHFFFAOYSA-N
+    molar_mass: 53.491
+    liquid_heat_capacity: 84.1
+  - id: NH4CL_s
+    name: Ammonium chloride, crystals
+    formula: ClH4N
+    cas: 12125-02-9
+    inchikey: NLXLAEXVIDQMFP-UHFFFAOYSA-N
+    molar_mass: 53.491
+    phase: solid
+    liquid_heat_capacity: 84.1
+  - id: HMT
+    name: Hexamethylenetetramine (dissolved catalyst)
+    formula: C6H12N4
+    cas: 100-97-0
+    inchikey: VKYKSIONXSXAKP-UHFFFAOYSA-N
+    molar_mass: 140.186
+    liquid_heat_capacity: 231.0
+  - id: IDA
+    name: Iminodiacetic acid (by-product, dissolved)
+    formula: C4H7NO4
+    cas: 142-73-4
+    inchikey: NBZBKCUXIYYUSX-UHFFFAOYSA-N
+    molar_mass: 133.103
+    liquid_heat_capacity: 168.9
+templates:
+  - id: mixture
+    title: Process streams (chloroacetic acid, ammonia, glycine, ammonium chloride, catalyst, by-product, water, methanol)
+    components: [MCA, NH3, H2O, MEOH, GLY, GLY_s, NH4CL, NH4CL_s, HMT, IDA]
+# property_method is a placeholder: no packaged property method of core covers these aqueous
+# electrolyte and methanol liquors (DESIGN.md L-2). The duties come from core's conversion-step,
+# crystallizer and dryer models on the constants above and from scripts/glycine_balance.py.
+property_method:
+  adapter: thermo
+  status: placeholder

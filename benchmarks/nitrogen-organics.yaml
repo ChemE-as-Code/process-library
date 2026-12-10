@@ -67,6 +67,11 @@
 # only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
 # stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
 # (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
+# Glycine (glycine-1, #1443): benchmarks must be independent of the dataset (docs/benchmarks.md).
+# The dataset takes its reaction ratios, methanol and yields from US 3 215 736 and US 3 510 515,
+# so they are not bound. CN 1136035 A gives a yield "above 80 %" for its batch recipe, a bound,
+# not a range of plants, so it is not recorded as one. The stoichiometric floor of the MCA,
+# 1.259 kg/kg, is a limit, not a range. No open figure for a plant's steam per kg of glycine.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -295,6 +300,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
 
+  glycine-specific-mca:
+    title: Monochloroacetic acid consumption (as 100 % MCA) per kg of glycine
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's MCA use per kg of glycine found (searched 2026-12-10: Google Patents US 3 215 736, US 3 510 515, US 5 155 264, CN 1136035 A and CN 111362819 A read; web search for glycine production consumptions). US 3 215 736's and US 3 510 515's examples are the dataset's own sources; CN 1136035 A gives only a yield above 80 %. The stoichiometric floor is 1.259 kg/kg."
+  glycine-specific-steam:
+    title: Steam heat per kg of glycine
+    unit: kWh/kg
+    no_open_reference: "No open source with a glycine plant's steam or heat use found (searched 2026-12-10 as for glycine-specific-mca); the patents read give the methanol volumes and say the methanol is recovered by distillation, without a duty."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -393,3 +407,9 @@ datasets:
     kpis:
       ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
       ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+  - process: glycine-1
+    dataset: glycine-by-ammonolysis-of-monochloroacetic-acid-with-hexamethylenetetramine-10-kt-a-concept
+    conditions: {technology: "continuous ammonolysis of a 75 wt% MCA solution with ammonia gas and 0.15 mol HMT per mol at 343 K, methanol precipitation at 293 K (3.5 kg methanol per kg water), methanol column, vacuum evaporative NH4Cl crystallizer, HMT liquor recycled with a 15 % purge", basis: "concept balance, the recipe of US 3 215 736 A, a mother liquor recycle after US 3 510 515 A and ASSUMED splits (DESIGN.md D-003 to D-009)"}
+    kpis:
+      glycine-specific-mca: {expression: 0.75 * feed:MCAF / product:PROD, per: product:PROD}
+      glycine-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}

@@ -1,0 +1,844 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Glycine by ammonolysis of monochloroacetic acid (MCA) with hexamethylenetetramine (HMT) as
+# catalyst, 10 kt/a, continuous (DESIGN.md D-001 to D-003): a 75 wt% MCA solution and gaseous
+# ammonia react at 343 K and about pH 7 in a cooled stirred reactor with the recycled HMT liquor
+# and dilution water; the glycine is precipitated from the liquor by methanol at 293 K (the
+# ammonium chloride stays dissolved), centrifuged, washed with methanol and dried; the methanol is
+# distilled off the mother liquor and recycled; the ammonium chloride is crystallised from the
+# column bottoms in a vacuum evaporative crystallizer, centrifuged and dried as a co-product; its
+# mother liquor, with the HMT, returns to the reactor and a part is purged; the evaporator's
+# condensate gives the dilution water (US 3,215,736 Example II and general description;
+# US 3,510,515 for the HMT mother-liquor recycle; CN 111362819 A for the methanol rectification
+# and ammonium chloride recovery; DESIGN.md SRC-1 to SRC-3). Where the values come from:
+# - R101 is a conversion step (MCA fully converted, 0.95 to glycine and 0.05 to iminodiacetic
+#   acid, D-004); its heat is core's conversion-step duty (ADR 0059) on Q02;
+# - CR201 is core's crystallizer on an imposed yield (glycine in methanol-water, D-005), CR401
+#   core's evaporative crystallizer on the solubility of ammonium chloride in water (D-007);
+#   CF201 and CF401 are core's centrifuges, DR201 and DR401 core's dryers, T301 a component
+#   separator (D-006);
+# - six design specifications (ADR 0070) solved with two tears, the reactor feed S05 and the
+#   recovered methanol S18 (ADR 0060). `cheme process propagate --fill` writes every flow and
+#   composition but the feeds' fixed compositions; the temperatures of the mixed streams and the
+#   duties core does not derive come from scripts/glycine_balance.py (D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Glycine by ammonolysis of monochloroacetic acid with hexamethylenetetramine (10 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 10 kt/a of dried glycine in 8000 h (D-002)"
+    default: true
+    capacity: 1.25 t/h glycine
+    provenance: assumed
+    source: "D-002: 10 kt/a ASSUMED, a single continuous train; 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S05
+    initial: {flow: 5940, unit: kg/h, basis: mass_fraction, composition: {MCA: 0.2818, NH3: 0.1015, H2O: 0.4582, MEOH: 0.0015, GLY: 0.0082, NH4CL: 0.0394, HMT: 0.0627, IDA: 0.0467}}
+  - stream: S18
+    initial: {flow: 10950, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.0159, MEOH: 0.9841}}
+convergence: {method: wegstein, max_iterations: 400, tolerance: {abs: 0.001, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S01, initial: 2231}
+    target: {stream: S14, quantity: annual, value: 10000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 10 kt/a of dried glycine in 8000 h, ASSUMED"
+  - id: ammonia
+    vary: {stream: S02, initial: 596}
+    target: {stream: S05, component: NH3, quantity: ratio, basis: mole, per: {stream: S05, component: MCA}, value: 1.985}
+    provenance: assumed
+    source: "D-003: ammonia as the reactions consume it (2 mol per mol MCA to glycine, 1.5 to iminodiacetic acid: 0.95 x 2 + 0.05 x 1.5 = 1.975) and 0.01 mol per mol MCA free ammonia at the reactor outlet (the liquor held near neutral), ASSUMED; the free ammonia stays in the liquor and leaves with the purge; in the plant the ammonia is dosed on pH 6 to 7 (US 3,215,736 Examples I and II), which the model does not represent (L-2)"
+  - id: catalyst
+    vary: {stream: S04, initial: 65}
+    target: {stream: S05, component: HMT, quantity: ratio, basis: mole, per: {stream: S05, component: MCA}, value: 0.15}
+    provenance: given
+    source: "US 3,215,736 (description of FIG. 1 and Example I): the glycine yield is highest at about 0.15 mol HMT per mol MCA; the make-up S04 replaces what the purge, the salt and the product take out of the recycled liquor (D-006)"
+  - id: dilution
+    vary: {node: SP402, port: dil, initial: 0.784}
+    target: {stream: S06, component: NH4CL, quantity: ratio, basis: mass, per: {stream: S06, component: H2O}, value: 0.43}
+    provenance: assumed
+    source: "D-003: 0.43 kg of ammonium chloride per kg of water in the reactor liquor, the ratio of US 3,215,736 Example I (our derivation: about 4.85 mol NH4Cl, 259 g, in about 598 g of water from the MCA solution and the 28 Be ammonia), below the solubility of about 0.60 kg/kg at 343 K (D-007); the evaporator condensate is the dilution water"
+  - id: methanol
+    vary: {stream: S07, initial: 4.2}
+    target: {stream: S09, component: MEOH, quantity: ratio, basis: mass, per: {stream: S09, component: H2O}, value: 3.5}
+    provenance: assumed
+    source: "D-005: methanol at 3.5 kg per kg of water in the crystallizer feed, our reading of US 3,215,736's 2 to 3 volumes of methanol per volume of reaction liquor (2.5 volumes, liquor about 1.2 kg/L) and inside CN 111362819 A's 75 to 82 wt% methanol of its glycine extraction; the make-up S07 replaces the methanol losses"
+  - id: wash
+    vary: {node: SP301, port: wash, initial: 0.062}
+    target: {stream: S11, quantity: ratio, basis: mass, per: {stream: S12, component: GLY_s}, value: 0.545}
+    provenance: given
+    source: "US 3,215,736 Example II: the glycine cake washed with 200 L of methanol per 290 kg of glycine (0.545 kg/kg at 0.79 kg/L); here the recovered methanol (D-005)"
+
+feeds:
+  - {id: MCAF, title: "Monochloroacetic acid, 75 wt% aqueous solution", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NHF, title: "Liquid ammonia (refrigerated)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HMTF, title: "Hexamethylenetetramine make-up (catalyst)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MEF, title: "Methanol make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-009"}
+      min_approach: {value: 10, provenance: assumed, source: D-009}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+      - {id: dr201, direction: out, kind: energy}
+      - {id: t301, direction: out, kind: energy}
+      - {id: cr401, direction: out, kind: energy}
+      - {id: dr401, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: rxn, direction: out, kind: energy}
+      - {id: pre, direction: out, kind: energy}
+      - {id: amc, direction: out, kind: energy}
+products:
+  - {id: PROD, title: "Glycine, dried crystals, to packing", category: product, ports: [{id: in, direction: in}]}
+  - {id: SALT, title: "Ammonium chloride, dried crystals (co-product)", category: product, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Liquor purge (ammonium chloride, catalyst, iminodiacetic acid) to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Surplus evaporator condensate to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+      - {id: t301, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+  - id: CHW
+    title: Chilled water return
+    category: utility
+    utility:
+      kind: refrigerant
+      level: chilled water 7 C
+      supply_temperature: {value: 280.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 285.15, provenance: assumed, source: "design basis, D-009"}
+      min_approach: {value: 5, provenance: assumed, source: D-009}
+    ports:
+      - {id: cr201, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Ammonolysis (ammonia vaporiser, reactor feed, stirred reactor at 343 K)
+    class: ReactingChemicals
+    ports:
+      - {id: mca, direction: in}
+      - {id: nh3, direction: in}
+      - {id: hmt, direction: in}
+      - {id: rec, direction: in}
+      - {id: dil, direction: in}
+      - {id: liq, direction: out}
+      - {id: steam, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: PRE
+    title: Glycine precipitation with methanol, centrifuging, washing and drying
+    class: Crystallizing
+    ports:
+      - {id: liq, direction: in}
+      - {id: mk, direction: in}
+      - {id: rec, direction: in}
+      - {id: wash, direction: in}
+      - {id: prod, direction: out}
+      - {id: ml, direction: out}
+      - {id: vap, direction: out}
+      - {id: chw, direction: out, kind: energy}
+      - {id: steam, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: MRC
+    title: Methanol recovery (dryer vapour condenser, methanol column)
+    class: Distilling
+    ports:
+      - {id: ml, direction: in}
+      - {id: vap, direction: in}
+      - {id: rec, direction: out}
+      - {id: wash, direction: out}
+      - {id: bot, direction: out}
+      - {id: steam, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: AMC
+    title: Ammonium chloride recovery (vacuum evaporative crystallizer, centrifuge, dryer) and liquor recycle
+    class: Crystallizing
+    ports:
+      - {id: bot, direction: in}
+      - {id: rec, direction: out}
+      - {id: dil, direction: out}
+      - {id: purge, direction: out}
+      - {id: salt, direction: out}
+      - {id: ww, direction: out}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: steam2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- ammonolysis (D-003, D-004)
+  - id: E101
+    block: RXN
+    title: Ammonia vaporiser E-101 (LP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in, delegates: nh3}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: steam}
+  - id: M101
+    block: RXN
+    title: Reactor feed (MCA solution, ammonia gas, HMT make-up, recycled liquor, dilution water)
+    class: Mixing
+    ports:
+      - {id: mca, direction: in, delegates: mca}
+      - {id: nh3, direction: in}
+      - {id: hmt, direction: in, delegates: hmt}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: dil, direction: in, delegates: dil}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Ammonolysis reactor R-101 (stirred, cooled, 343 K, pH about 7)
+    class: ReactingChemicals
+    reactions: [AMM, IDAF]
+    reactor: conversion
+    energy_port: heat
+    links: [{target: equipment, ref: R-101}]
+    hazard:
+      mtt: 373.0
+      provenance: assumed
+      source: "D-010: the boiling point of the aqueous liquor at about atmospheric pressure (the salts raise it a few K), ASSUMED; no calorimetry of the liquor or of HMT's decomposition is known to this study (TD24 not given)"
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: liq}
+      - {id: heat, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- glycine precipitation (D-005)
+  - id: M201
+    block: PRE
+    title: Crystallizer feed (reactor liquor, recovered methanol, methanol make-up)
+    class: Mixing
+    ports:
+      - {id: liq, direction: in, delegates: liq}
+      - {id: mk, direction: in, delegates: mk}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: CR201
+    block: PRE
+    title: Glycine crystallizer CR-201 (methanol drown-out, cooled to 293 K)
+    class: Crystallizing
+    energy_port: heat
+    links: [{target: equipment, ref: CR-201}]
+    crystallizer:
+      solute: GLY
+      solvent: H2O
+      crystal: GLY_s
+      basis: yield
+      temperature: 293.15
+      yield: {value: 0.96, provenance: assumed, source: "D-005: 0.96 of the dissolved glycine crystallises, our derivation from US 3,215,736 Example II (91.5 % isolated yield over an assumed 0.95 in the reaction); the ammonium chloride stays dissolved (Example I: under 0.12 % NH4Cl in the glycine), ASSUMED for this liquor (L-5)"}
+      spectators: [MEOH, NH4CL, HMT, IDA, NH3, MCA]
+      energy:
+        heat_capacity: 2.62
+        heat_of_crystallization: 0.0
+        provenance: assumed
+        source: "D-005, D-009: heat capacity of the methanol-water liquor, 2.62 kJ/(kg K) on the liquid basis of materials.yaml (scripts/glycine_balance.py prints it), ASSUMED constant; heat of crystallization left out as the heats of solution are (L-4)"
+      outlets: {slurry: slurry}
+    ports:
+      - {id: in, direction: in}
+      - {id: slurry, direction: out}
+      - {id: heat, direction: out, kind: energy, delegates: chw}
+  - id: CF201
+    block: PRE
+    title: Glycine centrifuge CF-201 (methanol wash)
+    class: Filtering
+    links: [{target: equipment, ref: CF-201}]
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.10, basis: mass_fraction}
+      outlets: {cake: cake, filtrate: ml}
+      provenance: assumed
+      source: "D-005: all the crystals to the cake, ASSUMED (fines through the screen would redissolve in the column bottoms, not modelled, L-6); 10 wt% liquid in the cake, US 3,510,515 (the centrifuge run so that the cake holds less than 10 % mother liquor)"
+      wash: {port: wash, efficiency: 0.8, provenance: assumed, source: "D-005: displacement wash efficiency 0.8 per unit wash ratio, ASSUMED; the wash ratio from the design specification wash (US 3,215,736 Example II)"}
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: cake, direction: out}
+      - {id: ml, direction: out, delegates: ml}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: DR201
+    block: PRE
+    title: Glycine dryer DR-201 (steam-heated, vapour to the condenser)
+    class: Drying
+    links: [{target: equipment, ref: DR-201}]
+    dryer:
+      volatiles: [MEOH, H2O]
+      residual_moisture: {value: 0.002, basis: mass_fraction, provenance: assumed, source: "D-005: 0.2 wt% volatiles in the dried glycine, ASSUMED"}
+      temperature: 353.15
+      energy:
+        heat_capacity: 1.45
+        latent_heat: {MEOH: 1110.0, H2O: 2310.0}
+        efficiency: 0.6
+        port: heat
+        provenance: assumed
+        source: "D-005: wet-cake heat capacity about 1.45 kJ/(kg K) (glycine by Kopp's rule 1.40, with about 10 wt% methanol), ASSUMED; latent heats at about 353 K, thermo 0.6.1 (methanol about 35.6 kJ/mol, water 41.6 kJ/mol); 60 % of the steam's heat to the cake, ASSUMED"
+      outlets: {product: prod, vapour: vap}
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: heat, direction: in, kind: energy, delegates: steam}
+  # ---------------------------------------------------------------- methanol recovery (D-006)
+  - id: E202
+    block: MRC
+    title: Dryer vapour condenser E-202
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in, delegates: vap}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: M301
+    block: MRC
+    title: Column feed (mother liquor and wash filtrate, dryer condensate)
+    class: Mixing
+    ports:
+      - {id: ml, direction: in, delegates: ml}
+      - {id: cnd, direction: in}
+      - {id: out, direction: out}
+  - id: T301
+    block: MRC
+    title: Methanol column T-301 (reboiler on LP steam, condenser on cooling water)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEOH: 0.999, H2O: 0.06}
+      provenance: assumed
+      source: "D-006: 99.9 % of the methanol overhead, 6 % of the water overhead, giving about 98.4 wt% methanol in the distillate (CN 1136035 A recycles 95 % methanol), ASSUMED; the salts, glycine, HMT, iminodiacetic acid and the little free ammonia (held as ammonium salts in the liquor, L-2) to the bottoms (CN 111362819 A: rectification, top 60 to 70 degC, bottom 95 to 110 degC)"
+    links: [{target: equipment, ref: T-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: reb, direction: in, kind: energy, delegates: steam}
+      - {id: cnd, direction: out, kind: energy, delegates: cw2}
+  - id: SP301
+    block: MRC
+    title: Recovered methanol to the crystallizer and to the centrifuge wash
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out, delegates: rec}
+      - {id: wash, direction: out, delegates: wash}
+  # ---------------------------------------------------------------- ammonium chloride recovery (D-006, D-007)
+  - id: CR401
+    block: AMC
+    title: Ammonium chloride evaporative crystallizer CR-401 (vacuum, 323 K, forced circulation on LP steam)
+    class: Crystallizing
+    energy_port: heat
+    links: [{target: equipment, ref: CR-401}]
+    crystallizer:
+      solute: NH4CL
+      solvent: H2O
+      crystal: NH4CL_s
+      basis: solubility
+      temperature: 323.15
+      solubility:
+        unit: kg/kg_solvent
+        points: [[273.15, 0.294], [298.15, 0.383], [313.15, 0.4544], [373.15, 0.7408]]
+        measured_in: pure_solvent
+        salting_out: {coefficients: {GLY: 0.0, HMT: 0.0, IDA: 0.0, MEOH: 0.0, NH3: 0.0, MCA: 0.0}, provenance: assumed, source: "D-007: no open data on the solubility of ammonium chloride in this liquor; the other solutes taken as without effect, ASSUMED (L-5)"}
+        provenance: given
+        source: "Wikipedia, Ammonium chloride (read 2026-12-10), solubility in water 294, 383.0, 454.4 and 740.8 g/L at 0, 25, 40 and 100 degC, read as g per kg of water (D-007); interpolated linearly by core to 0.502 kg/kg at 323.15 K"
+      evaporation: {solvent_fraction: 0.80, provenance: assumed, source: "D-007: 80 % of the feed's water evaporated, ASSUMED, so that the condensate covers the reactor's dilution water and the mother liquor holds the catalyst for the recycle"}
+      spectators: [GLY, HMT, IDA, MEOH, NH3, MCA]
+      energy:
+        heat_capacity: 3.08
+        heat_of_crystallization: 0.0
+        latent_heat: 2382.0
+        provenance: assumed
+        source: "D-007, D-009: feed liquor heat capacity 3.08 kJ/(kg K) on the liquid basis of materials.yaml (scripts/glycine_balance.py prints it), ASSUMED constant; latent heat of water at 323.15 K, 42.91 kJ/mol (thermo 0.6.1); heat of crystallization left out as the heats of solution are (L-4)"
+      outlets: {slurry: slurry, vapour: vap}
+    ports:
+      - {id: in, direction: in, delegates: bot}
+      - {id: slurry, direction: out}
+      - {id: vap, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam1}
+  - id: CF401
+    block: AMC
+    title: Ammonium chloride centrifuge CF-401
+    class: Filtering
+    links: [{target: equipment, ref: CF-401}]
+    solid_separation:
+      solid_recovery: 1.0
+      cake_liquid: {value: 0.05, basis: mass_fraction}
+      outlets: {cake: cake, filtrate: ml}
+      provenance: assumed
+      source: "D-007: all the crystals (fines not modelled, L-6) and 5 wt% liquid in the cake, ASSUMED (no wash: the cake's liquor dries onto the salt, L-6)"
+    ports:
+      - {id: in, direction: in}
+      - {id: cake, direction: out}
+      - {id: ml, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: DR401
+    block: AMC
+    title: Ammonium chloride dryer DR-401 (steam-heated)
+    class: Drying
+    links: [{target: equipment, ref: DR-401}]
+    dryer:
+      volatiles: [H2O, MEOH]
+      residual_moisture: {value: 0.005, basis: mass_fraction, provenance: assumed, source: "D-007: 0.5 wt% water in the dried salt, ASSUMED"}
+      temperature: 373.15
+      energy:
+        heat_capacity: 1.75
+        latent_heat: {H2O: 2257.0, MEOH: 1100.0}
+        efficiency: 0.6
+        port: heat
+        provenance: assumed
+        source: "D-007: wet-cake heat capacity about 1.75 kJ/(kg K) (ammonium chloride 1.57 from CRC's 84.1 J/(mol K), with 5 wt% liquor), ASSUMED; latent heat of water at 373.15 K (thermo 0.6.1, 40.65 kJ/mol); 60 % of the steam's heat to the cake, ASSUMED"
+      outlets: {product: prod, vapour: vap}
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: salt}
+      - {id: vap, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam2}
+  - id: SP401
+    block: AMC
+    title: Mother liquor to the reactor (catalyst recycle) and purge
+    class: SplittingMaterial
+    split: {purge: 0.15}
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out, delegates: rec}
+      - {id: purge, direction: out, delegates: purge}
+  - id: M401
+    block: AMC
+    title: Crystallizer and dryer vapours
+    class: Mixing
+    ports:
+      - {id: cr, direction: in}
+      - {id: dr, direction: in}
+      - {id: out, direction: out}
+  - id: E401
+    block: AMC
+    title: Evaporator surface condenser E-401 (cooling water, vacuum pump)
+    class: Cooling
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: SP402
+    block: AMC
+    title: Condensate to the reactor (dilution water) and surplus
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: dil, direction: out, delegates: dil}
+      - {id: ww, direction: out, delegates: ww}
+
+streams:
+  # ---------------------------------------------------------------- ammonolysis
+  - id: S01
+    title: MCA solution 75 wt% from the dissolver
+    from: MCAF.out
+    to: M101.mca
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-003: kept above its crystallisation point, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: D-003}
+        phase: {value: liquid, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {MCA: 0.75, H2O: 0.25}, provenance: given, source: "US 3,215,736 Example I: the MCA dissolved in one third of its weight of water; the technical acid's di- and acetic acid impurities left out (D-003, L-3)"}
+        flow: {value: 2220.14, provenance: calculated, source: 'cheme process propagate: spec rate (S14 t/a 10000)', fingerprint: 949a47fbc7b83d02}
+  - id: S02
+    title: Liquid ammonia from storage
+    from: NHF.out
+    to: E101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 240.15, provenance: assumed, source: "D-003: refrigerated liquid ammonia (as ammonia-1 delivers it), pumped"}
+        pressure: {value: 800, provenance: assumed, source: D-003}
+        phase: {value: liquid, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: taken as pure ammonia"}
+        flow: {value: 593.22, provenance: calculated, source: 'cheme process propagate: spec ammonia (S05 NH3 per S05 MCA (mole) 1.985)', fingerprint: 949a47fbc7b83d02}
+  - id: S03
+    title: Ammonia gas to the reactor
+    from: E101.out
+    to: M101.nh3
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003: vaporised and slightly superheated, ASSUMED"}
+        pressure: {value: 600, provenance: assumed, source: D-003}
+        phase: {value: vapor, provenance: assumed, source: "D-003: gaseous ammonia sparged into the reactor (US 3,215,736 Example II)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S02', fingerprint: 3cbce78fed623430}
+        flow: {value: 593.22, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S02', fingerprint: 3cbce78fed623430}
+  - id: S04
+    title: HMT make-up
+    from: HMTF.out
+    to: M101.hmt
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-003}
+        pressure: {value: 101.3, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {HMT: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
+        flow: {value: 64.9281, provenance: calculated, source: 'cheme process propagate: spec catalyst (S05 HMT per S05 MCA (mole) 0.15)', fingerprint: 949a47fbc7b83d02}
+  - id: S05
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 319.1, provenance: assumed, source: "scripts/glycine_balance.py: the reactor feed mixed on the liquid basis of materials.yaml, the temperature core's duty of R101 takes for its feed (D-009)"}
+        pressure: {value: 200, provenance: assumed, source: D-003}
+        phase: {value: two-phase, provenance: assumed, source: "D-003: liquor with the ammonia gas sparged"}
+        flow: {value: 5899.02, provenance: calculated, source: 'cheme process propagate: recycle M101 from S01 S03 S04 S24 S30 (tear, broyden)', fingerprint: f03ca1ca053074ca}
+        composition: {basis: mole_fraction, values: {MCA: 0.0826971, NH3: 0.164154, H2O: 0.70728, MEOH: 0.00132339, GLY: 0.00268025, GLY_s: 0.0, NH4CL: 0.0197297, NH4CL_s: 0.0, HMT: 0.0124046, IDA: 0.00973081}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S01 S03 S04 S24 S30 (tear, broyden)', fingerprint: f03ca1ca053074ca}
+  - id: S06
+    title: Reactor liquor (glycine and ammonium chloride in water)
+    from: R101.out
+    to: M201.liq
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: given, source: "US 3,215,736 Example II: 60 to 70 degC; US 3,510,515: 70 to 85 degC; 70 degC chosen (D-003)"}
+        pressure: {value: 200, provenance: assumed, source: D-003}
+        phase: {value: liquid, provenance: assumed, source: D-003}
+        flow: {value: 5899.02, provenance: calculated, source: 'cheme process propagate: reactor R101 from S05', fingerprint: 1ee65d45130ce266}
+        composition: {basis: mole_fraction, values: {MCA: 9.65634e-18, NH3: 0.000901804, H2O: 0.771043, MEOH: 0.0014427, GLY: 0.0885667, GLY_s: 0.0, NH4CL: 0.111661, NH4CL_s: 0.0, HMT: 0.0135229, IDA: 0.0128619}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S05', fingerprint: 14127a5d02255ce7}
+  # ---------------------------------------------------------------- glycine precipitation
+  - id: S07
+    title: Methanol make-up
+    from: MEF.out
+    to: M201.mk
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-005}
+        pressure: {value: 300, provenance: assumed, source: D-005}
+        phase: {value: liquid, provenance: assumed, source: D-005}
+        composition: {basis: mass_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-005: taken as pure"}
+        flow: {value: 4.16242, provenance: calculated, source: 'cheme process propagate: spec methanol (S09 MEOH per S09 H2O (mass) 3.5)', fingerprint: 949a47fbc7b83d02}
+  - id: S08
+    title: Recovered methanol to the crystallizer
+    from: SP301.rec
+    to: M201.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006: the distillate subcooled in the column's condenser, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 10220.3, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S18 S11', fingerprint: 6982e6a9caf0cc23}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.027931, MEOH: 0.972069, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S18', fingerprint: 5237b8b0dd57a9ec}
+  - id: S09
+    title: Crystallizer feed
+    from: M201.out
+    to: CR201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.36, provenance: assumed, source: "scripts/glycine_balance.py: the reactor liquor and the methanol mixed on the liquid basis (D-009)"}
+        pressure: {value: 150, provenance: assumed, source: D-005}
+        phase: {value: liquid, provenance: assumed, source: D-005}
+        flow: {value: 16123.5, provenance: calculated, source: 'cheme process propagate: mixer M201 from S06 S07 S08', fingerprint: 94d99c3322877f60}
+        composition: {basis: mole_fraction, values: {MCA: 3.64009e-18, NH3: 0.000339947, H2O: 0.30805, MEOH: 0.606185, GLY: 0.0333864, GLY_s: 0.0, NH4CL: 0.0420921, NH4CL_s: 0.0, HMT: 0.00509764, IDA: 0.00484847}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S06 S07 S08', fingerprint: b71ff86191dcf4e0}
+  - id: S10
+    title: Glycine slurry to the centrifuge
+    from: CR201.slurry
+    to: CF201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 293.15, provenance: given, source: "US 3,215,736 Example II: cooled to 15 to 20 degC with the methanol"}
+        pressure: {value: 150, provenance: assumed, source: D-005}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: slurry"}
+        flow: {value: 16123.5, provenance: calculated, source: 'cheme process propagate: crystallizer CR201 from S09', fingerprint: 6068a13369aa7cf4}
+        composition: {basis: mole_fraction, values: {GLY: 0.00133546, H2O: 0.30805, GLY_s: 0.032051, MEOH: 0.606185, NH4CL: 0.0420921, HMT: 0.00509764, IDA: 0.00484847, NH3: 0.000339947, MCA: 3.64009e-18}, provenance: calculated, source: 'cheme process propagate: crystallizer CR201 from S09', fingerprint: 6068a13369aa7cf4}
+  - id: S11
+    title: Methanol wash to the centrifuge
+    from: SP301.wash
+    to: CF201.wash
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: D-006}
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 679.887, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S18', fingerprint: 5dadaf1c04f3e1b0}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.027931, MEOH: 0.972069, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S18', fingerprint: 5237b8b0dd57a9ec}
+  - id: S12
+    title: Washed glycine cake to the dryer
+    from: CF201.cake
+    to: DR201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 295.15, provenance: assumed, source: "D-005: the cake after the wash, ASSUMED"}
+        pressure: {value: 101.3, provenance: assumed, source: D-005}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: wet cake"}
+        flow: {value: 1386.11, provenance: calculated, source: 'cheme process propagate: solid-separation CF201 from S10 S11', fingerprint: 853a11487ebf8573}
+        composition: {basis: mole_fraction, values: {GLY_s: 0.791429, NH4CL_s: 0.0, MCA: 3.12277e-22, NH3: 2.91635e-08, H2O: 0.00584969, MEOH: 0.202716, GLY: 1.14567e-07, NH4CL: 3.61101e-06, HMT: 4.37318e-07, IDA: 4.15942e-07}, provenance: calculated, source: 'cheme process propagate: solid-separation CF201 from S10 S11', fingerprint: 853a11487ebf8573}
+  - id: S13
+    title: Mother liquor and wash filtrate to the methanol column
+    from: CF201.ml
+    to: M301.ml
+    template: mixture
+    state:
+      design:
+        temperature: {value: 293.65, provenance: assumed, source: "D-006: the filtrate and the wash filtrate together, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 15417.3, provenance: calculated, source: 'cheme process propagate: solid-separation CF201 from S10 S11', fingerprint: 853a11487ebf8573}
+        composition: {basis: mole_fraction, values: {MCA: 3.63669e-18, NH3: 0.000339629, H2O: 0.308683, MEOH: 0.637654, GLY: 0.00133421, GLY_s: 0.0, NH4CL: 0.0420528, NH4CL_s: 0.0, HMT: 0.00509288, IDA: 0.00484394}, provenance: calculated, source: 'cheme process propagate: solid-separation CF201 from S10 S11', fingerprint: 853a11487ebf8573}
+  - id: S14
+    title: Dried glycine to packing
+    from: DR201.prod
+    to: PROD.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled before packing, ASSUMED"}
+        pressure: {value: 101.3, provenance: assumed, source: D-005}
+        flow: {value: 1250.01, provenance: calculated, source: 'cheme process propagate: dryer DR201 from S12', fingerprint: ed6aef71f7921c9f}
+        composition: {basis: mole_fraction, values: {MCA: 3.92705e-22, NH3: 3.66746e-08, H2O: 0.000132686, MEOH: 0.00459811, GLY: 1.44074e-07, GLY_s: 0.995263, NH4CL: 4.54103e-06, NH4CL_s: 0.0, HMT: 5.4995e-07, IDA: 5.23069e-07}, provenance: calculated, source: 'cheme process propagate: dryer DR201 from S12', fingerprint: ed6aef71f7921c9f}
+  - id: S15
+    title: Dryer vapour (methanol and water)
+    from: DR201.vap
+    to: E202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: D-005}
+        pressure: {value: 101.3, provenance: assumed, source: D-005}
+        phase: {value: vapor, provenance: assumed, source: D-005}
+        flow: {value: 136.104, provenance: calculated, source: 'cheme process propagate: dryer DR201 from S12', fingerprint: ed6aef71f7921c9f}
+        composition: {basis: mole_fraction, values: {H2O: 0.0280472, MEOH: 0.971953}, provenance: calculated, source: 'cheme process propagate: dryer DR201 from S12', fingerprint: ed6aef71f7921c9f}
+  # ---------------------------------------------------------------- methanol recovery
+  - id: S16
+    title: Dryer condensate to the column feed
+    from: E202.out
+    to: M301.cnd
+    template: mixture
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: D-006}
+        pressure: {value: 101.3, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 136.104, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S15', fingerprint: 5229c164afa4c81d}
+        composition: {basis: mole_fraction, values: {H2O: 0.0280472, MEOH: 0.971953}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S15', fingerprint: 5229c164afa4c81d}
+  - id: S17
+    title: Methanol column feed
+    from: M301.out
+    to: T301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 293.77, provenance: assumed, source: "scripts/glycine_balance.py: the filtrate and the dryer condensate mixed on the liquid basis (D-009)"}
+        pressure: {value: 200, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 15553.4, provenance: calculated, source: 'cheme process propagate: mixer M301 from S13 S16', fingerprint: d743a1a615da4f4a}
+        composition: {basis: mole_fraction, values: {MCA: 3.6068e-18, NH3: 0.000336838, H2O: 0.306377, MEOH: 0.640401, GLY: 0.00132324, GLY_s: 0.0, NH4CL: 0.0417072, NH4CL_s: 0.0, HMT: 0.00505102, IDA: 0.00480413}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S13 S16', fingerprint: 52a01af627cc5ced}
+  - id: S18
+    title: Recovered methanol (distillate)
+    from: T301.top
+    to: SP301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006: condensed at about 338 K (CN 111362819 A: top 60 to 70 degC) and subcooled, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 10900.2, provenance: calculated, source: 'cheme process propagate: recycle T301 from S17 (tear, broyden)', fingerprint: f03ca1ca053074ca}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.027931, MEOH: 0.972069, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle T301 from S17 (tear, broyden)', fingerprint: f03ca1ca053074ca}
+  - id: S19
+    title: Column bottoms to the ammonium chloride crystallizer
+    from: T301.bot
+    to: CR401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 378.15, provenance: given, source: "CN 111362819 A: rectification bottom 95 to 110 degC; 105 degC chosen (D-006)"}
+        pressure: {value: 130, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 4653.2, provenance: calculated, source: 'cheme process propagate: separator T301 from S17', fingerprint: c83849d4020c391d}
+        composition: {basis: mole_fraction, values: {MCA: 1.05506e-17, NH3: 0.000985318, H2O: 0.842441, MEOH: 0.0018733, GLY: 0.00387074, GLY_s: 0.0, NH4CL: 0.122002, NH4CL_s: 0.0, HMT: 0.0147752, IDA: 0.014053}, provenance: calculated, source: 'cheme process propagate: separator T301 from S17', fingerprint: c83849d4020c391d}
+  # ---------------------------------------------------------------- ammonium chloride recovery
+  - id: S20
+    title: Ammonium chloride slurry to the centrifuge
+    from: CR401.slurry
+    to: CF401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-007}
+        pressure: {value: 12.4, provenance: assumed, source: "D-007: about the vapour pressure of water at 323 K (12.35 kPa, thermo 0.6.1), the salts' boiling-point rise left out"}
+        phase: {value: two-phase, provenance: assumed, source: "D-007: slurry"}
+        flow: {value: 2481.27, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S19', fingerprint: 22fe7cea856a2768}
+        composition: {basis: mole_fraction, values: {NH4CL: 0.0873898, H2O: 0.516759, NH4CL_s: 0.286795, GLY: 0.0118717, HMT: 0.0453161, IDA: 0.043101, MEOH: 0.00574548, NH3: 0.00302201, MCA: 3.23591e-17}, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S19', fingerprint: 22fe7cea856a2768}
+  - id: S21
+    title: Crystallizer vapour to the condenser
+    from: CR401.vap
+    to: M401.cr
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-007}
+        pressure: {value: 12.4, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 2171.93, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S19', fingerprint: 22fe7cea856a2768}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S19', fingerprint: 22fe7cea856a2768}
+  - id: S22
+    title: Ammonium chloride cake to the dryer
+    from: CF401.cake
+    to: DR401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-007}
+        pressure: {value: 101.3, provenance: assumed, source: D-007}
+        phase: {value: two-phase, provenance: assumed, source: "D-007: wet cake"}
+        flow: {value: 941.874, provenance: calculated, source: 'cheme process propagate: solid-separation CF401 from S20', fingerprint: 58bc338f031f9473}
+        composition: {basis: mole_fraction, values: {GLY_s: 0.0, NH4CL_s: 0.931256, MCA: 3.11903e-18, NH3: 0.000291285, H2O: 0.0498093, MEOH: 0.000553795, GLY: 0.00114429, NH4CL: 0.00842332, HMT: 0.00436793, IDA: 0.00415442}, provenance: calculated, source: 'cheme process propagate: solid-separation CF401 from S20', fingerprint: 58bc338f031f9473}
+  - id: S23
+    title: Ammonium chloride mother liquor (with the catalyst)
+    from: CF401.ml
+    to: SP401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 1539.4, provenance: calculated, source: 'cheme process propagate: solid-separation CF401 from S20', fingerprint: 58bc338f031f9473}
+        composition: {basis: mole_fraction, values: {MCA: 4.53714e-17, NH3: 0.00423722, H2O: 0.724559, MEOH: 0.00805586, GLY: 0.0166456, GLY_s: 0.0, NH4CL: 0.122531, NH4CL_s: 0.0, HMT: 0.0635387, IDA: 0.0604328}, provenance: calculated, source: 'cheme process propagate: solid-separation CF401 from S20', fingerprint: 58bc338f031f9473}
+  - id: S24
+    title: Mother liquor to the reactor (HMT recycle)
+    from: SP401.rec
+    to: M101.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-006}
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 1308.49, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S23 S25', fingerprint: 25174f398e8a4971}
+        composition: {basis: mole_fraction, values: {MCA: 4.53714e-17, NH3: 0.00423722, H2O: 0.724559, MEOH: 0.00805586, GLY: 0.0166456, GLY_s: 0.0, NH4CL: 0.122531, NH4CL_s: 0.0, HMT: 0.0635387, IDA: 0.0604328}, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S23', fingerprint: 4a6dcacba535c77a}
+  - id: S25
+    title: Liquor purge to wastewater treatment
+    from: SP401.purge
+    to: PURGE.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-006}
+        pressure: {value: 300, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 230.91, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S23', fingerprint: fcdb767695199aa4}
+        composition: {basis: mole_fraction, values: {MCA: 4.53714e-17, NH3: 0.00423722, H2O: 0.724559, MEOH: 0.00805586, GLY: 0.0166456, GLY_s: 0.0, NH4CL: 0.122531, NH4CL_s: 0.0, HMT: 0.0635387, IDA: 0.0604328}, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S23', fingerprint: 4a6dcacba535c77a}
+  - id: S26
+    title: Dried ammonium chloride to bagging
+    from: DR401.prod
+    to: SALT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-007: cooled, ASSUMED"}
+        pressure: {value: 101.3, provenance: assumed, source: D-007}
+        flow: {value: 930.088, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S22', fingerprint: 2e1c8d978afaad7e}
+        composition: {basis: mole_fraction, values: {MCA: 3.23589e-18, NH3: 0.000302198, H2O: 0.0146205, MEOH: 0.000162555, GLY: 0.00118716, GLY_s: 0.0, NH4CL: 0.00873891, NH4CL_s: 0.966147, HMT: 0.00453158, IDA: 0.00431007}, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S22', fingerprint: 2e1c8d978afaad7e}
+  - id: S27
+    title: Salt dryer vapour
+    from: DR401.vap
+    to: M401.dr
+    template: mixture
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: D-007}
+        pressure: {value: 101.3, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 11.7863, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S22', fingerprint: 2e1c8d978afaad7e}
+        composition: {basis: mole_fraction, values: {H2O: 0.989004, MEOH: 0.010996}, provenance: calculated, source: 'cheme process propagate: dryer DR401 from S22', fingerprint: 2e1c8d978afaad7e}
+  - id: S28
+    title: Vapours to the condenser
+    from: M401.out
+    to: E401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 323.42, provenance: assumed, source: "scripts/glycine_balance.py: the two vapours mixed on their ideal-gas heat capacities (D-009)"}
+        pressure: {value: 12.4, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 2183.72, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S27', fingerprint: 926579145c0ed95a}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.999941, MEOH: 5.88482e-05, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S27', fingerprint: fcaaa09b13faea00}
+  - id: S29
+    title: Condensate
+    from: E401.out
+    to: SP402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-007: condensed at about 323 K under vacuum, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 2183.72, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S28', fingerprint: acb5c6d5f3c2c6cd}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.999941, MEOH: 5.88482e-05, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S28', fingerprint: acb5c6d5f3c2c6cd}
+  - id: S30
+    title: Dilution water to the reactor
+    from: SP402.dil
+    to: M101.dil
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 1712.25, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S29', fingerprint: c8445d5f0cf18c8e}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.999941, MEOH: 5.88482e-05, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S29', fingerprint: e05d036f9515f9e5}
+  - id: S31
+    title: Surplus condensate to wastewater treatment
+    from: SP402.ww
+    to: WW.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 471.47, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S29 S30', fingerprint: 206b75eaab4bcd5e}
+        composition: {basis: mole_fraction, values: {MCA: 0.0, NH3: 0.0, H2O: 0.999941, MEOH: 5.88482e-05, GLY: 0.0, GLY_s: 0.0, NH4CL: 0.0, NH4CL_s: 0.0, HMT: 0.0, IDA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S29', fingerprint: e05d036f9515f9e5}
+  # energy streams: Q02 is core's conversion-step duty of R101; Q03, Q04, Q08 and Q09 are core's
+  # crystallizer and dryer models; the rest from scripts/glycine_balance.py (D-009)
+  - {id: Q01, title: "LP steam to the ammonia vaporiser E-101", kind: energy, from: LPS.e101, to: E101.q, state: {design: {duty: {value: 239.3, provenance: assumed, source: "scripts/glycine_balance.py: S02 heated to saturation at 800 kPa(a) (291 K), vaporised (20.35 kJ/mol) and superheated to S03, thermo 0.6.1 constants"}}}}
+  - {id: Q02, title: "Heat of reaction of R-101 to cooling water", kind: energy, from: R101.heat, to: CW.r101, state: {design: {duty: {value: 1068.69, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S05 S06', fingerprint: bc4a69ee40919a03}}}}
+  - {id: Q03, title: "Glycine crystallizer CR-201 to chilled water", kind: energy, from: CR201.heat, to: CHW.cr201, state: {design: {duty: {value: 295.822, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR201 from S09', fingerprint: 0b3182a79979de28}}}}
+  - {id: Q04, title: "LP steam to the glycine dryer DR-201", kind: energy, from: LPS.dr201, to: DR201.heat, state: {design: {duty: {value: 125.1, provenance: assumed, source: "cheme process crystallizers (DR201, core's dryer model): the cake heated from 295.15 to 353.15 K and its methanol and water evaporated, over the dryer's efficiency of 0.6 (D-005)"}}}}
+  - {id: Q05, title: "Dryer vapour condenser E-202 to cooling water", kind: energy, from: E202.cw, to: CW.e202, state: {design: {duty: {value: 46.1, provenance: assumed, source: "scripts/glycine_balance.py: S15 cooled to 338 K, condensed and subcooled to S16"}}}}
+  - {id: Q06, title: "LP steam to the methanol column reboiler", kind: energy, from: LPS.t301, to: T301.reb, state: {design: {duty: {value: 7461.4, provenance: assumed, source: "scripts/glycine_balance.py: the column's balance on the liquid basis, condenser duty plus the sensible heat of distillate and bottoms less that of the feed"}}}}
+  - {id: Q07, title: "Methanol column condenser to cooling water", kind: energy, from: T301.cnd, to: CW.t301, state: {design: {duty: {value: 7052.8, provenance: assumed, source: "scripts/glycine_balance.py: reflux ratio 1.0 (ASSUMED, D-006) on the distillate, condensed at 338 K and subcooled to S18"}}}}
+  - {id: Q08, title: "LP steam to the ammonium chloride crystallizer CR-401", kind: energy, from: LPS.cr401, to: CR401.heat, state: {design: {duty: {value: 1218.14, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR401 from S19', fingerprint: 99d423f607e47065}}}}
+  - {id: Q09, title: "LP steam to the ammonium chloride dryer DR-401", kind: energy, from: LPS.dr401, to: DR401.heat, state: {design: {duty: {value: 50.3, provenance: assumed, source: "cheme process crystallizers (DR401, core's dryer model): the cake heated from 323.15 to 373.15 K and its water evaporated, over the dryer's efficiency of 0.6 (D-007)"}}}}
+  - {id: Q10, title: "Evaporator condenser E-401 to cooling water", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 1457.8, provenance: assumed, source: "scripts/glycine_balance.py: S28 condensed at 323 K (water 42.91 kJ/mol, thermo 0.6.1) and subcooled to S29"}}}}
+  - {id: P1, title: "Reactor agitator and feed pumps", kind: energy, from: POWER.rxn, to: R101.pw, state: {design: {duty: {value: 3.4, provenance: assumed, source: "scripts/glycine_balance.py: reactor agitation 1 kW/m3 over 0.5 h residence and the feed and transfer pumps, ASSUMED allowances"}}}}
+  - {id: P2, title: "Glycine crystallizer agitator, centrifuge, dryer fan and column pumps", kind: energy, from: POWER.pre, to: CF201.pw, state: {design: {duty: {value: 48.9, provenance: assumed, source: "scripts/glycine_balance.py: crystallizer agitation, centrifuge 3 kWh/t of cake, dryer fan and conveyors 15 kWh/t, column feed and reflux pumps, ASSUMED allowances"}}}}
+  - {id: P3, title: "Evaporator circulation pump, vacuum pump, salt centrifuge and dryer", kind: energy, from: POWER.amc, to: CF401.pw, state: {design: {duty: {value: 62.2, provenance: assumed, source: "scripts/glycine_balance.py: forced-circulation pump 30 kW, vacuum pump 15 kW, centrifuge, dryer and pumps, ASSUMED allowances"}}}}
+layout: {bfd: {}, pfd: {}}

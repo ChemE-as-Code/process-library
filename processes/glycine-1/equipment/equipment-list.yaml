@@ -1,0 +1,30 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set
+# yet (basic engineering). The reactor liquor holds chloroacetic acid and ammonium chloride at
+# 343 K, both corrosive to carbon steel: glass-lined or high-alloy wetted parts are expected, to be
+# confirmed (DESIGN.md D-010). All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: E-101, type: HeatExchanger, service: "Ammonia vaporiser and superheater on LP steam",
+     notes: "0.59 t/h of liquid ammonia at 240 K vaporised at 291 K (800 kPa(a)) and superheated to 303 K, 0.24 MW (Q01). Low-temperature carbon steel on the ammonia side; a steam-heated vaporiser needs protection against freezing of the condensate (to be designed)."}
+  - {tag: R-101, type: Vessel, service: "Ammonolysis reactor: stirred, jacketed and coil-cooled tank, ammonia gas sparged on pH",
+     notes: "5.9 t/h of feed, 343 K, about 200 kPa(a); 30 min residence (about 2.6 m3 of liquor; US 3,215,736 FIG. 3 describes 8 to 20 min at 75 degC continuous), ASSUMED. Heat of reaction 1.17 MW, 1.07 MW to cooling water (Q02, core's conversion-step duty). pH held at 6 to 7 with ammonia (US 3,215,736). Glass-lined or alloy, to be selected."}
+  - {tag: CR-201, type: Crystallizer, service: "Glycine crystallizer: methanol drown-out of the reactor liquor, cooled to 293 K on chilled water",
+     notes: "16.1 t/h of feed (3.5 kg methanol per kg water) at 318 K cooled to 293 K, 0.30 MW to chilled water (Q03, core's crystallizer model); 1.25 t/h of glycine crystals at an imposed yield of 0.96 (D-005). One hour residence, ASSUMED. Flammable methanol: inerted, the area classified (D-010)."}
+  - {tag: CF-201, type: Centrifuge, service: "Glycine centrifuge with a methanol displacement wash",
+     notes: "16.1 t/h of slurry, 1.39 t/h of cake with 10 wt% liquid (US 3,510,515: under 10 % mother liquor), 0.68 t/h of methanol wash (US 3,215,736 Example II: 0.545 kg/kg). Inerted (methanol)."}
+  - {tag: DR-201, type: Dryer, service: "Glycine dryer, steam-heated, vapour to the condenser E-202",
+     notes: "1.39 t/h of wet cake to 0.2 wt% volatiles at 353 K, 0.14 t/h of methanol and water evaporated; 0.13 MW of LP steam (Q04, core's dryer model at 60 % efficiency, ASSUMED). Inerted or under vacuum (methanol)."}
+  - {tag: E-202, type: HeatExchanger, service: "Dryer vapour condenser on cooling water",
+     notes: "0.14 t/h of methanol-water vapour condensed, 46 kW (Q05)."}
+  - {tag: T-301, type: Column, service: "Methanol recovery column with reboiler on LP steam and condenser on cooling water",
+     notes: "15.6 t/h of feed; 10.9 t/h of distillate at about 98.4 wt% methanol, reflux ratio 1.0, ASSUMED (D-006); bottoms 4.7 t/h at about 378 K (CN 111362819 A: top 60 to 70 degC, bottom 95 to 110 degC). Reboiler 7.46 MW (Q06), condenser 7.05 MW (Q07). Stages not designed (a component split, D-006)."}
+  - {tag: CR-401, type: Crystallizer, service: "Ammonium chloride evaporative crystallizer: forced circulation, vacuum, 323 K, heated on LP steam",
+     notes: "4.7 t/h of column bottoms, 2.17 t/h of water evaporated at about 12 kPa(a), 0.89 t/h of crystals from the saturated liquor (Wikipedia solubility data, D-007); 1.22 MW of LP steam (Q08, core's crystallizer model). Chloride service: alloy or lined, to be selected."}
+  - {tag: CF-401, type: Centrifuge, service: "Ammonium chloride centrifuge",
+     notes: "2.48 t/h of slurry, 0.94 t/h of cake with 5 wt% liquor, ASSUMED; the mother liquor (1.54 t/h) to the reactor and the purge (D-006, D-007)."}
+  - {tag: DR-401, type: Dryer, service: "Ammonium chloride dryer, steam-heated",
+     notes: "0.94 t/h of wet cake to 0.5 wt% water at 373 K; 50 kW of LP steam (Q09, core's dryer model at 60 % efficiency, ASSUMED). Ammonium chloride sublimes and decomposes well above this (about 611 K), so 373 K is safe (D-010)."}
+  - {tag: E-401, type: HeatExchanger, service: "Surface condenser of the evaporator vapour on cooling water, with a liquid-ring vacuum pump",
+     notes: "2.18 t/h of vapour condensed at about 323 K, 1.46 MW (Q10); vacuum pump 15 kW allowance (part of P3)."}
