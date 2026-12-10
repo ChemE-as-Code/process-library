@@ -7,8 +7,8 @@ Cradle-to-gate, kg CO2-eq per kg of dried cyanocobalamin, one parameter changed 
 | base case | 2761 | +0 % | 1122 | 605 | 265 | 162 | yes |
 | titre 0.17 kg/m3 (-20 %) | 3332 | +21 % | 1410 | 738 | 265 | 162 | yes |
 | titre 0.25 kg/m3 (+17 %) | 2435 | -12 % | 959 | 529 | 265 | 162 | yes |
-| downstream yields x 0.90 (overall 0.54) | 2396 | -13 % | 909 | 516 | 295 | 180 | yes |
-| downstream yields x 1.05 (overall 0.73) | 2964 | +7 % | 1238 | 654 | 252 | 155 | yes |
+| downstream yields x 0.90 at the base titre (overall 0.54) | 3067 | +11 % | 1247 | 672 | 295 | 180 | yes |
+| downstream yields x 1.05 at the base titre (overall 0.73) | 2629 | -5 % | 1069 | 576 | 252 | 155 | yes |
 | EU27 grid and natural-gas steam | 1812 | -34 % | 447 | 605 | 156 | 162 | yes |
 | aeration 0.8 vvm (twice) | 3471 | +26 % | 1825 | 605 | 265 | 162 | yes |
 | aeration 0.25 vvm | 2494 | -10 % | 859 | 605 | 265 | 162 | yes |
