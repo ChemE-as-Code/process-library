@@ -28,7 +28,7 @@ the limits hit.
 Headline numbers and their caveats:
 - Per kg of TMP: 0.610 kg n-butyraldehyde, 1.609 kg formalin 50 wt%, 0.745 kg caustic soda
   50 wt%, 0.022 kg formic acid 85 wt%; 0.604 kg sodium formate co-produced, 0.117 kg heavy
-  residue (di-TMP and formals), 0.046 kg methanol cut, 2.03 kg aqueous effluent; 5.86 kWh of
+  residue (di-TMP and formals), 0.046 kg methanol cut, 2.03 kg aqueous effluent; 5.87 kWh of
   steam (MP, LP, HP), 6.25 kWh to cooling water, 0.028 kWh of electricity.
 - The reactor's feed ratios, temperatures and yield, the formalin's 20 wt%, the concentrate's
   44.5 wt% water and 20 wt% formate and the extraction's ratios are the patent's; the by-product

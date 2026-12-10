@@ -34,7 +34,7 @@ in this work.
 | SRC-6 | US 5 948 943 A, C. Supplee, R. W. Laurel, G. C. Seaman (Hoechst Celanese), filed 1997-10-16: Process improvement to produce low color trimethylolpropane, https://patents.google.com/patent/US5948943 | condensation and crossed Cannizzaro in caustic, sodium formate co-product; extraction with ethyl acetate; four columns: solvent stripper, vacuum flasher (about 6 mm Hg, base 205-215 C) taking the heavies (DTMP, the bis-monolinear formal), concentration and finishing columns at about 1 mm Hg; by-products named: 2-ethyl-1,3-propanediol, the monocyclic and linear formals of TMP, neopentyl glycol, DTMP; TMP above 98-99 % | read (Google Patents); patent, facts only | D-004, D-007 |
 | SRC-7 | US 8 921 618 B2, K. A. Windhorst, O. T. Cortez, D. K. Raff (Oxea Bishop), priority 2012-09-17: Recovery of trimethylolpropane from purification residue, https://patents.google.com/patent/US8921618 | the Cannizzaro TMP process with ethyl acetate extraction and distillation; residues of 11-16 % TMP, 15 % di-TMP, 54-59 % bis-TMP linear formal, about 6 % dimethylolbutyraldehyde, 9 % unknowns (dry basis) | read (Google Patents); patent, facts only | D-004, D-007 (what the heavies stand for) |
 | SRC-8 | PubChem (PUG REST) CIDs 6510, 261, 2723810, 8857, 90038; ChEBI (OLS) | formulas, InChIKeys, IUPAC names of TMP, butanal, sodium formate, ethyl acetate, di-TMP; CHEBI:183310, 15743, 62965, 27750 (di-TMP has none) | read 2026-12-10 | registry, materials |
-| SRC-9 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | liquid heat capacities near 350 K, kJ/(kmol K): water 75.6, methanol 94.1 (HEOS fits), ethyl acetate 185.7 (Zabransky), NaOH 87.5 (WEBBOOK_SHOMATE), n-butanal 163.7 (CRCSTD); Dadgostar-Shaw estimates for formaldehyde 52.0, formic acid 68.5, TMP 273.6, di-TMP 511.2; sodium formate solid 82.7 (CRCSTD). Heats of vaporization, kJ/mol: water 40.65 (HEOS), methanol 35.28, ethyl acetate 32.23, formic acid 22.07, n-butanal 31.06, formaldehyde 23.06 (DIPPR Perry 8E at the normal boiling points), TMP 87.47 at 433 K (Morgan-Kobayashi, an estimate). Normal boiling points (TMP 562.0 K, di-TMP 488.2 K, an estimate below TMP's, not used). TMP's vapour pressure 0.67 kPa at 433 K and 0.24 kPa at 415 K (Landolt), consistent with SRC-1's 3 mm Hg at 142 C. Formation enthalpies (gas formaldehyde -109.16, solid TMP -750.9, solid sodium formate -666.5, liquid butanal -239.2, liquid NaOH -416.88 kJ/mol): the cross-check of D-004 | open-source packages queried 2026-12-10; single values, facts only, with their source; not open data (library ADR 0037); the underlying works were not read here | materials, reactions, scripts/balance.py |
+| SRC-9 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | liquid heat capacities near 350 K, kJ/(kmol K): water 75.6, methanol 94.1 (HEOS fits), ethyl acetate 185.7 (Zabransky), NaOH 87.5 (WEBBOOK_SHOMATE), n-butanal 163.7 (CRCSTD); Dadgostar-Shaw estimates for formaldehyde 52.0, formic acid 68.5, TMP 273.6, di-TMP 511.2; sodium formate solid 82.7 (CRCSTD). Heats of vaporization, kJ/mol: water 40.65 (HEOS), methanol 35.28, ethyl acetate 32.23, formic acid 22.07, n-butanal 31.06, formaldehyde 23.06 (DIPPR Perry 8E at the normal boiling points), TMP 87.47 at 433 K (Morgan-Kobayashi, an estimate). Normal boiling points (TMP 562.0 K, di-TMP 488.2 K, an estimate below TMP's, not used). TMP's vapour pressure 0.67 kPa at 433 K, 0.43 kPa at 425 K and 0.24 kPa at 415 K (Landolt): SRC-1's 3 mm Hg (0.40 kPa) at 142 C (415 K) is about 9 K below where SRC-9 puts it, so C-302's head is taken at 425 K (D-007). Formation enthalpies (gas formaldehyde -109.16, solid TMP -750.9, solid sodium formate -666.5, liquid butanal -239.2, liquid NaOH -416.88 kJ/mol): the cross-check of D-004 | open-source packages queried 2026-12-10; single values, facts only, with their source; not open data (library ADR 0037); the underlying works were not read here | materials, reactions, scripts/balance.py |
 | SRC-10 | Wikipedia, Trimethylolpropane, https://en.wikipedia.org/wiki/Trimethylolpropane | about 200 000 t a year made by the two-step aldol and Cannizzaro route with NaOH; melting point 58 C, boiling point 289 C; mainly used for alkyd resins | read 2026-12-10 | coverage volume, D-007 |
 | SRC-11 | processes/formaldehyde-1, chlor-alkali-1, formic-acid-1, 2-ethylhexanol-1 (this library) | the feeds' grades: formalin 50.0 wt% with 0.28 wt% methanol at 333 K and 300 kPa(a); caustic soda 50 wt%; formic acid 85 wt%; n-butanal is made and converted inside 2-ethylhexanol-1, not sold | library, internal | D-003, D-011 |
 | SRC-12 | Ullmann's Encyclopedia of Industrial Chemistry, "Alcohols, Polyhydric" (doi:10.1002/14356007.a01_305.pub2), named in issue #1420 | - | not read (licensed; clean-room build) | none |
@@ -172,8 +172,8 @@ not modelled (L-5).
 
 C-301 dewaters the crude TMP at 20 kPa(a) (SRC-1: water evaporated under subatmospheric
 pressure): all water, solvent, formaldehyde and methanol and 0.05 % of the TMP overhead (ASSUMED).
-C-302 distils the TMP at 0.4 kPa(a) and 415 K overhead (SRC-1: 3 mm Hg and 142 C; TMP's vapour
-pressure, SRC-9, gives 0.24 kPa at 415 K) with a base at 478 K (SRC-6: 205-215 C), reflux 0.5
+C-302 distils the TMP at 0.4 kPa(a) and 425 K overhead, where TMP's vapour pressure (SRC-9) is
+0.43 kPa (SRC-1 distils at 3 mm Hg, 0.40 kPa, and 142 C; SRC-9 puts 0.40 kPa near 424 K) with a base at 478 K (SRC-6: 205-215 C), reflux 0.5
 (ASSUMED): 98.85 % of the TMP and 0.3 % of the heavies overhead (ASSUMED), so the residue keeps
 10 wt% TMP as SRC-5's residue (10.0 %). Product 99.97 wt% TMP (SRC-6: above 98-99 %). The
 residue, 0.117 kg/kg with 89 wt% heavies and 1.3 wt% formate, is 11.7 % of the TMP (SRC-4:
@@ -207,12 +207,12 @@ strippers without reflux; C-301 and C-302 run at reflux 0.5 (ASSUMED).
 | Q9, Q10 | 6609.1, 6424.1 | C-202 reboiler on LP steam 400 kPa(a) (50.6 t/h of solvent boiled off), condenser and solvent cooler |
 | Q12 | 88.2 | C-203's condenser |
 | Q13, Q14 | 141.6, 52.7 | C-301 reboiler (MP steam), condenser |
-| Q15, Q16 | 1353.7, 1358.3 | C-302 reboiler on HP steam 3000 kPa(a), condenser |
-| Q17 | 204.0 | E-301: the product from 415 to 343 K |
+| Q15, Q16 | 1382.1, 1358.3 | C-302 reboiler on HP steam 3000 kPa(a), condenser |
+| Q17 | 232.3 | E-301: the product from 425 to 343 K |
 | Q19 | 6520.2 | the crystalliser's vapour condensed, the crystals cooled |
 | P1, P2, P3 | 60, 40, 40 | pumps, the vacuum pumps of C-301 and C-302, the formate centrifuge, dryer fan and conveyors (ASSUMED allowances) |
 
-Per kg of TMP: 4.27 kWh of MP steam, 1.32 kWh of LP steam, 0.27 kWh of HP steam (5.86 kWh,
+Per kg of TMP: 4.27 kWh of MP steam, 1.32 kWh of LP steam, 0.28 kWh of HP steam (5.87 kWh,
 21.1 MJ, of steam in all), 6.25 kWh to cooling water and 0.028 kWh of electricity. The steam is
 dominated by SRC-1's eightfold formaldehyde excess (C-101 boils up 6.2 kg of dilute formalin per
 kg of TMP) and the solvent ratio (C-202 boils off 10 kg of ethyl acetate per kg of TMP). Lower

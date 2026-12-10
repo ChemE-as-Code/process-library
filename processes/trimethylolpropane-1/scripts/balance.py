@@ -64,7 +64,7 @@ HVAP = {"H2O": 40651.0, "MEOH": 35281.0, "ETAC": 32228.0, "HCOOH": 22074.0, "NBA
 # nothing the bottoms must be kept from but the water and solvent they are meant to take
 REFLUX = {"C101": 0.0, "C202": 0.0, "C203": 0.0, "C301": 0.5, "C302": 0.5}
 TOP_K = {"C101": 398.15, "C202": 345.15, "C203": 345.15, "C301": 333.15,
-         "C302": 415.15}
+         "C302": 425.15}
 E102_VAPOUR_K = 373.15  # the evaporator's vapour at atmospheric pressure (water)
 E401_VAPOUR_K = 373.15  # the crystalliser's vapour (water)
 SRC1_OUTLET_K = 331.15  # US 3 183 274 A, example 1: 58 C at the adiabatic reactor's outlet

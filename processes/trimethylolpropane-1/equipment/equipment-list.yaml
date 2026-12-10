@@ -3,33 +3,86 @@
 # with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
 # (basic engineering); materials named are usual choices, to be confirmed. All values ASSUMED
 # unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: E-101, type: HeatExchanger, service: "Reactor feed cooler: the mixed feed (formalin, condensate, caustic, n-butyraldehyde) to 301 K",
-     notes: "63.2 t/h from 346 to 301 K, 2.96 MW to cooling water (Q5); a 3 K approach to the cooling water's 298 K, tight (D-004). Stainless steel (to be confirmed)."}
-  - {tag: R-101, type: Vessel, service: "Aldol and crossed Cannizzaro reactor: adiabatic, 301 to 333 K, about 1 h",
-     notes: "As US 3 183 274 A (SRC-1): butyraldehyde premixed with the formaldehyde, the caustic added with complete mixing within a minute, adiabatic rise to 50-60 C, one hour in all. 63.2 t/h, about 60 m3/h, so about 60 m3 of liquid hold-up (one hour; ASSUMED as a vessel or a cascade of two, D-004). Holds the Cannizzaro step R102. Stainless steel (to be confirmed)."}
-  - {tag: V-101, type: Vessel, service: "Neutraliser: formic acid dosed into the reactor effluent to pH about 6, static mixer and hold-up",
-     notes: "As SRC-1 (pH 5.5-6.8); 0.11 t/h of 85 wt% formic acid (S11, D-005); adiabatic, 0.5 K."}
-  - {tag: C-101, type: Column, service: "Formaldehyde stripping column at 300 kPa(a), fed on top: excess formaldehyde and methanol overhead as 20 wt% formalin",
-     notes: "As SRC-1 (15-30 psig, down to about 0.1 % formaldehyde, 98 % of the excess recovered as 20 % solution). Reboiler 21.2 MW on MP steam (Q1); its 30.9 t/h overhead condenses at about 398 K in the heaters of E-102 (9.32 MW, Q2), C-203 (0.78 MW, Q11) and the crystalliser CR-401 (5.73 MW, Q18), the rest, 0.93 MW, in a trim condenser (Q3), D-008."}
-  - {tag: C-102, type: Column, service: "Methanol column at 150 kPa(a): the methanol cut taken from the recovered formalin",
-     notes: "Fed hot with C-101's condensate, no reboiler; condenser 0.64 MW (Q7); 0.23 t/h cut (S16), the bottoms returned to R-101 (S5, D-005)."}
-  - {tag: E-102, type: Evaporator, service: "Evaporator at atmospheric pressure, base 383 K: the liquor to 44.5 wt% water, with its condenser",
-     notes: "As SRC-1 (to a 110 C base, 44.5 % water, 20.0 % sodium formate, reproduced); 16.5 t/h of water evaporated on C-101's overhead (9.32 MW, Q2), condensed and cooled to 313 K (11.5 MW, Q4) and reused as dilution water (S6, D-005)."}
-  - {tag: E-201, type: HeatExchanger, service: "Extractor feed cooler", notes: "15.9 t/h from 383 to 333 K, 0.63 MW (Q8)."}
-  - {tag: C-201, type: Column, service: "Countercurrent extraction tower (packed), ethyl acetate and wash water, about 50 C",
-     notes: "As SRC-1 (a 12 ft tower with Berl saddles at 50-53 C, 3.24 parts ethyl acetate and 0.18 part water per part of feed): 15.9 t/h of feed, 51.4 t/h of solvent, 2.9 t/h of wash water; adiabatic at 324 K (D-006). The number of stages is not set."}
-  - {tag: C-202, type: Column, service: "Solvent stripper on the extract (atmospheric, fed on top) with overhead decanter",
-     notes: "SRC-1 steam-distils the solvent; here a reboiler, 6.61 MW on LP steam (Q9); condenser 6.42 MW (Q10); 50.6 t/h of ethyl acetate recovered (S23), the decanted water to C-203 (D-006)."}
-  - {tag: C-203, type: Column, service: "Raffinate stripper (atmospheric, fed on top): the dissolved ethyl acetate back to the solvent",
-     notes: "0.77 t/h of ethyl acetate recovered (S26); reboiler 0.78 MW on C-101's overhead (Q11), condenser 0.09 MW (Q12), D-006, D-008."}
-  - {tag: C-301, type: Column, service: "Dewatering column at 20 kPa(a): water and solvent off the crude TMP",
-     notes: "Reboiler 0.14 MW on MP steam (Q13), condenser 0.05 MW (Q14); vacuum pump on P2 (D-007)."}
-  - {tag: C-302, type: Column, service: "TMP column at 0.4 kPa(a) head (415 K), base 478 K: pure TMP overhead, heavy residue at the bottom",
-     notes: "As SRC-1 (TMP distilled at 3 mm Hg and 142 C) and US 5 948 943 A (base 205-215 C at about 1-6 mm Hg); reflux 0.5 (ASSUMED); reboiler 1.35 MW on HP steam (Q15), condenser 1.36 MW (Q16). Vacuum with a booster on P2; a falling-film or wiped-film reboiler keeps the TMP's residence time short (to be chosen, D-007)."}
-  - {tag: E-301, type: HeatExchanger, service: "Product cooler: TMP kept molten", notes: "5.0 t/h from 415 to 343 K, 0.20 MW (Q17); TMP melts at 331 K (PubChem/Wikipedia: 58 C); the tank and lines heat-traced, flaking is outside the boundary."}
-  - {tag: CR-401, type: Crystallizer, service: "Evaporative crystalliser at atmospheric pressure (388 K) with centrifuge and dryer: sodium formate",
-     notes: "13.1 t/h of formate liquor; 9.4 t/h of water evaporated on C-101's overhead (5.73 MW, Q18; a 10 K approach, tight), condensed and cooled (6.52 MW, Q19); 3.0 t/h of dried crystals (S35), 5 % of the formate purged with the mother liquor (S36, ASSUMED, D-009). Centrifuge, dryer fan and conveyors 40 kW (P3, ASSUMED)."}
-  - {tag: P-001, type: CentrifugalPump, service: "Feed, transfer, reflux and extractor pumps together", notes: "60 kW (P1, ASSUMED allowance: about 300 m3/h lifted by about 400 kPa at 0.60 x 0.95, D-008)."}
-  - {tag: P-301, type: LiquidRingVacuumPump, service: "Vacuum pumps of C-301 (20 kPa(a)) and C-302 (0.4 kPa(a), with a booster)", notes: "40 kW (P2, ASSUMED allowance, D-008)."}
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Reactor feed cooler: the mixed feed (formalin, condensate, caustic, n-butyraldehyde) to 301 K'
+    note: '63.2 t/h from 346 to 301 K, 2.96 MW to cooling water (Q5); a 3 K approach to the cooling water''s 298 K, tight (D-004). Stainless steel (to be confirmed).'
+  - id: eq_r101
+    TagName: R-101
+    type: Vessel
+    EquipmentDescription: 'Aldol and crossed Cannizzaro reactor: adiabatic, 301 to 333 K, about 1 h'
+    note: 'As US 3 183 274 A (SRC-1): butyraldehyde premixed with the formaldehyde, the caustic added with complete mixing within a minute, adiabatic rise to 50-60 C, one hour in all. 63.2 t/h, about 60 m3/h, so about 60 m3 of liquid hold-up (one hour; ASSUMED as a vessel or a cascade of two, D-004). Holds the Cannizzaro step R102. Stainless steel (to be confirmed).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Neutraliser: formic acid dosed into the reactor effluent to pH about 6, static mixer and hold-up'
+    note: 'As SRC-1 (pH 5.5-6.8); 0.11 t/h of 85 wt% formic acid (S11, D-005); adiabatic, 0.5 K.'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Formaldehyde stripping column at 300 kPa(a), fed on top: excess formaldehyde and methanol overhead as 20 wt% formalin'
+    note: 'As SRC-1 (15-30 psig, down to about 0.1 % formaldehyde, 98 % of the excess recovered as 20 % solution). Reboiler 21.2 MW on MP steam (Q1); its 30.9 t/h overhead condenses at about 398 K in the heaters of E-102 (9.32 MW, Q2), C-203 (0.78 MW, Q11) and the crystalliser CR-401 (5.73 MW, Q18), the rest, 0.93 MW, in a trim condenser (Q3), D-008.'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Methanol column at 150 kPa(a): the methanol cut taken from the recovered formalin'
+    note: 'Fed hot with C-101''s condensate, no reboiler; condenser 0.64 MW (Q7); 0.23 t/h cut (S16), the bottoms returned to R-101 (S5, D-005).'
+  - id: eq_e102
+    TagName: E-102
+    type: Evaporator
+    EquipmentDescription: 'Evaporator at atmospheric pressure, base 383 K: the liquor to 44.5 wt% water, with its condenser'
+    note: 'As SRC-1 (to a 110 C base, 44.5 % water, 20.0 % sodium formate, reproduced); 16.5 t/h of water evaporated on C-101''s overhead (9.32 MW, Q2), condensed and cooled to 313 K (11.5 MW, Q4) and reused as dilution water (S6, D-005).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Extractor feed cooler
+    note: '15.9 t/h from 383 to 333 K, 0.63 MW (Q8).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Countercurrent extraction tower (packed), ethyl acetate and wash water, about 50 C'
+    note: 'As SRC-1 (a 12 ft tower with Berl saddles at 50-53 C, 3.24 parts ethyl acetate and 0.18 part water per part of feed): 15.9 t/h of feed, 51.4 t/h of solvent, 2.9 t/h of wash water; adiabatic at 324 K (D-006). The number of stages is not set.'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: 'Solvent stripper on the extract (atmospheric, fed on top) with overhead decanter'
+    note: 'SRC-1 steam-distils the solvent; here a reboiler, 6.61 MW on LP steam (Q9); condenser 6.42 MW (Q10); 50.6 t/h of ethyl acetate recovered (S23), the decanted water to C-203 (D-006).'
+  - id: eq_c203
+    TagName: C-203
+    type: Column
+    EquipmentDescription: 'Raffinate stripper (atmospheric, fed on top): the dissolved ethyl acetate back to the solvent'
+    note: '0.77 t/h of ethyl acetate recovered (S26); reboiler 0.78 MW on C-101''s overhead (Q11), condenser 0.09 MW (Q12), D-006, D-008.'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Dewatering column at 20 kPa(a): water and solvent off the crude TMP'
+    note: 'Reboiler 0.14 MW on MP steam (Q13), condenser 0.05 MW (Q14); vacuum pump on P2 (D-007).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: 'TMP column at 0.4 kPa(a) head (425 K), base 478 K: pure TMP overhead, heavy residue at the bottom'
+    note: 'As SRC-1 (TMP distilled at 3 mm Hg and 142 C) and US 5 948 943 A (base 205-215 C at about 1-6 mm Hg); reflux 0.5 (ASSUMED); reboiler 1.38 MW on HP steam (Q15), condenser 1.36 MW (Q16). Vacuum with a booster on P2; a falling-film or wiped-film reboiler keeps the TMP''s residence time short (to be chosen, D-007).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: 'Product cooler: TMP kept molten'
+    note: '5.0 t/h from 425 to 343 K, 0.23 MW (Q17); TMP melts at 331 K (PubChem/Wikipedia: 58 C); the tank and lines heat-traced, flaking is outside the boundary.'
+  - id: eq_cr401
+    TagName: CR-401
+    type: Crystallizer
+    EquipmentDescription: 'Evaporative crystalliser at atmospheric pressure (388 K) with centrifuge and dryer: sodium formate'
+    note: '13.1 t/h of formate liquor; 9.4 t/h of water evaporated on C-101''s overhead (5.73 MW, Q18; a 10 K approach, tight), condensed and cooled (6.52 MW, Q19); 3.0 t/h of dried crystals (S35), 5 % of the formate purged with the mother liquor (S36, ASSUMED, D-009). Centrifuge, dryer fan and conveyors 40 kW (P3, ASSUMED).'
+  - id: eq_p001
+    TagName: P-001
+    type: CentrifugalPump
+    EquipmentDescription: 'Feed, transfer, reflux and extractor pumps together'
+    note: '60 kW (P1, ASSUMED allowance: about 300 m3/h lifted by about 400 kPa at 0.60 x 0.95, D-008).'
+  - id: eq_p301
+    TagName: P-301
+    type: LiquidRingVacuumPump
+    EquipmentDescription: 'Vacuum pumps of C-301 (20 kPa(a)) and C-302 (0.4 kPa(a), with a booster)'
+    note: '40 kW (P2, ASSUMED allowance, D-008).'
