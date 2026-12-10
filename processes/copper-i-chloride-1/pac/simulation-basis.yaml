@@ -1,0 +1,27 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:ffe1644af62c7dceddfb78fa648f068181cae6b084cf7bb0097b8f31c0c87e24
+# cheme-derived-from: process/flowsheet.yaml sha256:345c3f2a9a294d2ef5b5754be5342eaed29e825f7273ef02aa7b7f5a1803b763
+# cheme-derived-from: process/materials.yaml sha256:1ac3d2737a02e34504143f6b943504862053bfb473eeebbab5c2f66bde0a68bc
+#
+# The header of process/simulation.yaml:
+# Simulation specs of copper-i-chloride-1 (`cheme schema process-simulation`). The flowsheet is
+# not solved in DWSIM: no property package covers the copper(I) chloro complexes in a sodium
+# chloride brine, and a semi-batch is not coupled to DWSIM (core ADR 0050). Only the heat
+# boundary is declared: the dilution precipitation CR101 (P-101) and the acid reslurry wash W101
+# are core crystallizers (DESIGN.md D-006, D-007) without an energy: block: the heat of
+# precipitation of CuCl from its chloro complexes is not known openly, so they have no utility
+# energy port (adiabatic, DESIGN.md D-009).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 300 t/a dried CuCl, year averages of the batches in 7920 h on a dedicated train (D-002, D-003)'
+    default: true
+
+specs:
+  CR101: {}
+  W101: {}

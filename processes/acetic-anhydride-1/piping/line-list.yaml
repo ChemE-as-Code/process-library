@@ -6,28 +6,173 @@
 # combustion air and flue gas ducts 15 m/s, liquid 1.5 m/s; ideal-gas density, liquid about
 # 1050 kg/m3; inside diameter taken as the DN, DN25 the smallest. Pressure classes come with
 # the pipe specs.
-schema: cheme/lines/v1
+schema: pac/line-list/0.2
 lines:
-  - {number: AA-101, from: B/L, to: V-101, nominal_diameter: DN50, fluid: Acetic acid, notes: "S1 fresh glacial acid (split SP101 to S2 and S3)"}
-  - {number: AA-102, from: AA-101, to: V-101, nominal_diameter: DN40, fluid: Acetic acid, notes: "S2 fresh acid to the cracker"}
-  - {number: AA-103, from: AA-101, to: T-301, nominal_diameter: DN40, fluid: Acetic acid, notes: "S3 fresh acid to the absorbers"}
-  - {number: CH-104, from: B/L, to: V-101, nominal_diameter: DN25, fluid: Triethyl phosphate, notes: "S4"}
-  - {number: AA-105, from: V-101, to: E-101, nominal_diameter: DN40, fluid: Acetic acid, notes: "S5 cracker feed"}
-  - {number: AV-106, from: E-101, to: F-101, nominal_diameter: DN300, fluid: Acetic acid vapour, notes: "S6, 45 kPa(a)"}
-  - {number: KG-107, from: F-101, to: E-102, nominal_diameter: DN600, fluid: Cracked gas, notes: "S7/S9, 973 K, 36 kPa(a); NH3 injected at the coil outlet"}
-  - {number: NH-108, from: B/L, to: KG-107, nominal_diameter: DN25, fluid: Ammonia, notes: "S8"}
-  - {number: KG-109, from: E-102, to: V-102, nominal_diameter: DN450, fluid: Cracked gas and condensate, notes: "S10, two-phase, 268 K"}
-  - {number: KG-110, from: V-102, to: T-301, nominal_diameter: DN350, fluid: Ketene gas, notes: "S11, 27 kPa(a)"}
-  - {number: DA-111, from: V-102, to: C-401, nominal_diameter: DN25, fluid: Dilute acetic acid, notes: "S12"}
-  - {number: VG-112, from: T-301, to: K-301, nominal_diameter: DN150, fluid: Vent gas, notes: "S15, 25 kPa(a)"}
-  - {number: VG-113, from: K-301, to: F-101, nominal_diameter: DN65, fluid: Vent gas, notes: "S17 to the burners"}
-  - {number: CA-114, from: T-301, to: C-201, nominal_diameter: DN50, fluid: Crude acetic anhydride, notes: "S16"}
-  - {number: AA-115, from: C-201, to: T-301, nominal_diameter: DN25, fluid: Acetic acid, notes: "S25 recycle acid"}
-  - {number: AN-116, from: C-201, to: C-202, nominal_diameter: DN40, fluid: Acetic anhydride, notes: "S18"}
-  - {number: AN-117, from: C-202, to: B/L, nominal_diameter: DN40, fluid: Acetic anhydride, notes: "S19 product to storage"}
-  - {number: RS-118, from: C-202, to: B/L, nominal_diameter: DN25, fluid: Residue, notes: "S20 to incineration"}
-  - {number: AA-119, from: C-401, to: V-101, nominal_diameter: DN25, fluid: Acetic acid, notes: "S21 recovered acid"}
-  - {number: WW-120, from: C-401, to: B/L, nominal_diameter: DN25, fluid: Wastewater, notes: "S22"}
-  - {number: NG-121, from: B/L, to: F-101, nominal_diameter: DN50, fluid: Natural gas, notes: "S30"}
-  - {number: AI-122, from: ATM, to: F-101, nominal_diameter: DN400, fluid: Combustion air, notes: "S31 (duct)"}
-  - {number: FG-123, from: F-101, to: ATM, nominal_diameter: DN500, fluid: Flue gas, notes: "S32 to stack (duct)"}
+  - id: ln_aa_101
+    LineNumber: AA-101
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: eq_v101
+    service: Acetic acid
+    note: S1 fresh glacial acid (split SP101 to S2 and S3)
+    x-cheme: {from: B/L}
+  - id: ln_aa_102
+    LineNumber: AA-102
+    NominalDiameterRepresentation: DN40
+    from: ln_aa_101
+    to: eq_v101
+    service: Acetic acid
+    note: S2 fresh acid to the cracker
+  - id: ln_aa_103
+    LineNumber: AA-103
+    NominalDiameterRepresentation: DN40
+    from: ln_aa_101
+    to: eq_t301
+    service: Acetic acid
+    note: S3 fresh acid to the absorbers
+  - id: ln_ch_104
+    LineNumber: CH-104
+    NominalDiameterRepresentation: DN25
+    from: battery_limit
+    to: eq_v101
+    service: Triethyl phosphate
+    note: S4
+    x-cheme: {from: B/L}
+  - id: ln_aa_105
+    LineNumber: AA-105
+    NominalDiameterRepresentation: DN40
+    from: eq_v101
+    to: eq_e101
+    service: Acetic acid
+    note: S5 cracker feed
+  - id: ln_av_106
+    LineNumber: AV-106
+    NominalDiameterRepresentation: DN300
+    from: eq_e101
+    to: eq_f101
+    service: Acetic acid vapour
+    note: 'S6, 45 kPa(a)'
+  - id: ln_kg_107
+    LineNumber: KG-107
+    NominalDiameterRepresentation: DN600
+    from: eq_f101
+    to: eq_e102
+    service: Cracked gas
+    note: 'S7/S9, 973 K, 36 kPa(a); NH3 injected at the coil outlet'
+  - id: ln_nh_108
+    LineNumber: NH-108
+    NominalDiameterRepresentation: DN25
+    from: battery_limit
+    to: ln_kg_107
+    service: Ammonia
+    note: S8
+    x-cheme: {from: B/L}
+  - id: ln_kg_109
+    LineNumber: KG-109
+    NominalDiameterRepresentation: DN450
+    from: eq_e102
+    to: eq_v102
+    service: Cracked gas and condensate
+    note: 'S10, two-phase, 268 K'
+  - id: ln_kg_110
+    LineNumber: KG-110
+    NominalDiameterRepresentation: DN350
+    from: eq_v102
+    to: eq_t301
+    service: Ketene gas
+    note: 'S11, 27 kPa(a)'
+  - id: ln_da_111
+    LineNumber: DA-111
+    NominalDiameterRepresentation: DN25
+    from: eq_v102
+    to: eq_c401
+    service: Dilute acetic acid
+    note: S12
+  - id: ln_vg_112
+    LineNumber: VG-112
+    NominalDiameterRepresentation: DN150
+    from: eq_t301
+    to: eq_k301
+    service: Vent gas
+    note: 'S15, 25 kPa(a)'
+  - id: ln_vg_113
+    LineNumber: VG-113
+    NominalDiameterRepresentation: DN65
+    from: eq_k301
+    to: eq_f101
+    service: Vent gas
+    note: S17 to the burners
+  - id: ln_ca_114
+    LineNumber: CA-114
+    NominalDiameterRepresentation: DN50
+    from: eq_t301
+    to: eq_c201
+    service: Crude acetic anhydride
+    note: S16
+  - id: ln_aa_115
+    LineNumber: AA-115
+    NominalDiameterRepresentation: DN25
+    from: eq_c201
+    to: eq_t301
+    service: Acetic acid
+    note: S25 recycle acid
+  - id: ln_an_116
+    LineNumber: AN-116
+    NominalDiameterRepresentation: DN40
+    from: eq_c201
+    to: eq_c202
+    service: Acetic anhydride
+    note: S18
+  - id: ln_an_117
+    LineNumber: AN-117
+    NominalDiameterRepresentation: DN40
+    from: eq_c202
+    to: battery_limit
+    service: Acetic anhydride
+    note: S19 product to storage
+    x-cheme: {to: B/L}
+  - id: ln_rs_118
+    LineNumber: RS-118
+    NominalDiameterRepresentation: DN25
+    from: eq_c202
+    to: battery_limit
+    service: Residue
+    note: S20 to incineration
+    x-cheme: {to: B/L}
+  - id: ln_aa_119
+    LineNumber: AA-119
+    NominalDiameterRepresentation: DN25
+    from: eq_c401
+    to: eq_v101
+    service: Acetic acid
+    note: S21 recovered acid
+  - id: ln_ww_120
+    LineNumber: WW-120
+    NominalDiameterRepresentation: DN25
+    from: eq_c401
+    to: battery_limit
+    service: Wastewater
+    note: S22
+    x-cheme: {to: B/L}
+  - id: ln_ng_121
+    LineNumber: NG-121
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: eq_f101
+    service: Natural gas
+    note: S30
+    x-cheme: {from: B/L}
+  - id: ln_ai_122
+    LineNumber: AI-122
+    NominalDiameterRepresentation: DN400
+    from: atmosphere
+    to: eq_f101
+    service: Combustion air
+    note: S31 (duct)
+  - id: ln_fg_123
+    LineNumber: FG-123
+    NominalDiameterRepresentation: DN500
+    from: eq_f101
+    to: atmosphere
+    service: Flue gas
+    note: S32 to stack (duct)

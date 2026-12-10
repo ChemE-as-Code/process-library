@@ -6,45 +6,118 @@
 # The plant is a single-use train: the bioreactors, mixers, hold vessels and the transfer
 # tubing are bags and assemblies, so most of these items are the stainless or polymer hardware
 # that holds them (D-003, D-012).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: T-101, type: Tank, service: "Medium preparation tank (chemically defined powder dissolved in water for injection, warmed to 310.15 K)",
-     notes: "About 490 L of water for injection and 14.9 kg of powder per batch (D-004); 0.8 m3 single-use mixer in a stainless jacketed holder, hot-water loop from LP steam (Q1 0.074 kW year average); the basal charge and the fed-batch feed are prepared in it."}
-  - {tag: F-101, type: Filter, service: "0.2 um sterilising filtration of the medium into the bioreactors"}
-  - {tag: T-102, type: Tank, service: "pH-control base preparation (1 M sodium hydroxide)",
-     notes: "10.5 L per batch (D-005); 50 L vessel."}
-  - {tag: T-103, type: Tank, service: "Process buffer preparation and hold (the averaged chromatography buffer)",
-     notes: "5305 L per batch in the model's one averaged buffer (D-008); in a real plant seven recipes in their own 500 to 2000 L single-use mixers and hold bags, which this concept does not split (limit L-9)."}
-  - {tag: F-102, type: Filter, service: "0.2 um filtration of the process buffer"}
-  - {tag: T-104, type: Tank, service: "Formulation and diafiltration buffer preparation (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80)",
-     notes: "502 L per batch, 7 diavolumes of the UF/DF (D-008); 1 m3 single-use mixer."}
-  - {tag: F-103, type: Filter, service: "0.2 um filtration of the formulation buffer"}
-  - {tag: R-101, type: StirredTankReactor, service: "Seed bioreactor N-1 (single-use, 50 L working volume); the vial thaw, flask and N-2 stages are lumped into it",
-     notes: "50 L of culture per batch, 15 d (SRC-1); four trains, one per production bioreactor (D-003); sparged with sterile air at 0.01 vvm, jacket on cooling water (Q2 0.009 kW year average); exhaust filter heated against condensation."}
-  - {tag: R-102A, type: StirredTankReactor, service: "Production bioreactor A (single-use, 500 L working volume, fed batch at 310.15 K and pH 7.0)",
-     notes: "500 L of culture per batch at a harvest titre of 6.6 g/L (SRC-1), 14 d culture, 536 h of occupancy per batch, the plant's bottleneck (cycle 134 h over the four units, D-003); 750 L bag in a stainless holder; sparged with sterile air 0.01 vvm and oxygen on demand (the oxygen enrichment is not modelled, D-005); pH held with 1 M sodium hydroxide; jacket on cooling water, Q3 2.67 kW year average, which is the metabolic heat plus the agitator power P1 (D-009)."}
-  - {tag: R-102B, type: StirredTankReactor, service: "Production bioreactor B (as R-102A, staggered)"}
-  - {tag: R-102C, type: StirredTankReactor, service: "Production bioreactor C (as R-102A, staggered)"}
-  - {tag: R-102D, type: StirredTankReactor, service: "Production bioreactor D (as R-102A, staggered)"}
-  - {tag: S-201, type: Centrifuge, service: "Disc-stack centrifuge (hermetic, single-use bowl insert): cell removal from the harvest broth",
-     notes: "515 kg of broth per batch in about 2 h; 92 % antibody yield and 5 % solid carry-over at the source's 10 % biomass content (SRC-1, D-007); drive and feed pump 8 kW while running (P2 0.119 kW year average)."}
-  - {tag: F-201, type: Filter, service: "Depth filtration of the centrate",
-     notes: "1.9 m2 at SRC-1's capacity of 250 L/m2; the 480 L pass in 1.3 h at its 200 L/(m2 h) flux; 95 % antibody yield (SRC-1, D-007); capsules discarded after one batch (lca/lca.yaml consumable)."}
-  - {tag: F-202, type: Filter, service: "0.2 um sterilising filtration of the clarified harvest"}
-  - {tag: C-301, type: Column, service: "Protein A affinity chromatography column (capture)",
-     notes: "50 L packed bed, 4 cycles per batch at a dynamic binding capacity of 15 g/L (SRC-2), 3000 g of capacity against the 2884 g loaded; 19 column volumes of buffer per cycle, 3800 L per batch; resin life 100 cycles (SRC-1), so 2 L of resin per batch (lca/lca.yaml consumable, D-012)."}
-  - {tag: V-301, type: Vessel, service: "Low-pH virus inactivation hold vessel (pH 3.5, 60 min, then neutralised with 1 M Tris)",
-     notes: "420 L per batch; 500 L single-use mixer with pH control (D-007)."}
-  - {tag: F-301, type: Filter, service: "Depth and 0.2 um filtration after the neutralisation (turbidity)"}
-  - {tag: C-401, type: Column, service: "Cation-exchange chromatography column (bind and elute polishing)",
-     notes: "65 L packed bed, one cycle at a binding capacity of 40 g/L (SRC-2); 21 column volumes of buffer, 1365 L per batch; resin life 100 cycles (D-008)."}
-  - {tag: C-402, type: Column, service: "Anion-exchange chromatography column (flow-through polishing)",
-     notes: "10 L packed bed, 10 column volumes of buffer, 100 L per batch, ASSUMED (D-008); a membrane adsorber would replace it in a single-use plant."}
-  - {tag: F-501, type: Filter, service: "Virus filtration (20 nm parvovirus-retentive filter) with its buffer flush and integrity test",
-     notes: "180 L per batch in about 3 h; 98 % antibody yield, ASSUMED; the validated virus clearance is not modelled (limit L-4)."}
-  - {tag: X-501, type: Package, service: "Ultrafiltration and diafiltration skid (30 kDa membrane): 7 diavolumes against the formulation buffer, then concentration",
-     notes: "700 L of feed per batch to 43 L of retentate at about 48 g/L; 97 % antibody yield (SRC-2); single-use flow path and cassettes; skid and buffer pumps 3 kW over the downstream batch (P3 1.07 kW year average, D-009)."}
-  - {tag: V-501, type: Vessel, service: "Formulation vessel (adjustment to the target concentration and polysorbate level)",
-     notes: "48 kg of drug substance per batch; 100 L single-use mixer."}
-  - {tag: F-502, type: Filter, service: "0.2 um sterile filtration into the drug-substance containers",
-     notes: "2 % of the batch lost here, in the release samples and in the line's hold-up, ASSUMED (D-008)."}
+  - id: eq_t101
+    TagName: T-101
+    type: Tank
+    EquipmentDescription: 'Medium preparation tank (chemically defined powder dissolved in water for injection, warmed to 310.15 K)'
+    note: 'About 490 L of water for injection and 14.9 kg of powder per batch (D-004); 0.8 m3 single-use mixer in a stainless jacketed holder, hot-water loop from LP steam (Q1 0.074 kW year average); the basal charge and the fed-batch feed are prepared in it.'
+  - id: eq_f101
+    TagName: F-101
+    type: Filter
+    EquipmentDescription: 0.2 um sterilising filtration of the medium into the bioreactors
+  - id: eq_t102
+    TagName: T-102
+    type: Tank
+    EquipmentDescription: pH-control base preparation (1 M sodium hydroxide)
+    note: 10.5 L per batch (D-005); 50 L vessel.
+  - id: eq_t103
+    TagName: T-103
+    type: Tank
+    EquipmentDescription: Process buffer preparation and hold (the averaged chromatography buffer)
+    note: '5305 L per batch in the model''s one averaged buffer (D-008); in a real plant seven recipes in their own 500 to 2000 L single-use mixers and hold bags, which this concept does not split (limit L-9).'
+  - id: eq_f102
+    TagName: F-102
+    type: Filter
+    EquipmentDescription: 0.2 um filtration of the process buffer
+  - id: eq_t104
+    TagName: T-104
+    type: Tank
+    EquipmentDescription: 'Formulation and diafiltration buffer preparation (20 mM histidine, 8 wt% sucrose, 0.02 wt% polysorbate 80)'
+    note: '502 L per batch, 7 diavolumes of the UF/DF (D-008); 1 m3 single-use mixer.'
+  - id: eq_f103
+    TagName: F-103
+    type: Filter
+    EquipmentDescription: 0.2 um filtration of the formulation buffer
+  - id: eq_r101
+    TagName: R-101
+    type: StirredTankReactor
+    EquipmentDescription: 'Seed bioreactor N-1 (single-use, 50 L working volume); the vial thaw, flask and N-2 stages are lumped into it'
+    note: '50 L of culture per batch, 15 d (SRC-1); four trains, one per production bioreactor (D-003); sparged with sterile air at 0.01 vvm, jacket on cooling water (Q2 0.009 kW year average); exhaust filter heated against condensation.'
+  - id: eq_r102a
+    TagName: R-102A
+    type: StirredTankReactor
+    EquipmentDescription: 'Production bioreactor A (single-use, 500 L working volume, fed batch at 310.15 K and pH 7.0)'
+    note: '500 L of culture per batch at a harvest titre of 6.6 g/L (SRC-1), 14 d culture, 536 h of occupancy per batch, the plant''s bottleneck (cycle 134 h over the four units, D-003); 750 L bag in a stainless holder; sparged with sterile air 0.01 vvm and oxygen on demand (the oxygen enrichment is not modelled, D-005); pH held with 1 M sodium hydroxide; jacket on cooling water, Q3 2.67 kW year average, which is the metabolic heat plus the agitator power P1 (D-009).'
+  - id: eq_r102b
+    TagName: R-102B
+    type: StirredTankReactor
+    EquipmentDescription: 'Production bioreactor B (as R-102A, staggered)'
+  - id: eq_r102c
+    TagName: R-102C
+    type: StirredTankReactor
+    EquipmentDescription: 'Production bioreactor C (as R-102A, staggered)'
+  - id: eq_r102d
+    TagName: R-102D
+    type: StirredTankReactor
+    EquipmentDescription: 'Production bioreactor D (as R-102A, staggered)'
+  - id: eq_s201
+    TagName: S-201
+    type: Centrifuge
+    EquipmentDescription: 'Disc-stack centrifuge (hermetic, single-use bowl insert): cell removal from the harvest broth'
+    note: '515 kg of broth per batch in about 2 h; 92 % antibody yield and 5 % solid carry-over at the source''s 10 % biomass content (SRC-1, D-007); drive and feed pump 8 kW while running (P2 0.119 kW year average).'
+  - id: eq_f201
+    TagName: F-201
+    type: Filter
+    EquipmentDescription: Depth filtration of the centrate
+    note: '1.9 m2 at SRC-1''s capacity of 250 L/m2; the 480 L pass in 1.3 h at its 200 L/(m2 h) flux; 95 % antibody yield (SRC-1, D-007); capsules discarded after one batch (lca/lca.yaml consumable).'
+  - id: eq_f202
+    TagName: F-202
+    type: Filter
+    EquipmentDescription: 0.2 um sterilising filtration of the clarified harvest
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: Protein A affinity chromatography column (capture)
+    note: '50 L packed bed, 4 cycles per batch at a dynamic binding capacity of 15 g/L (SRC-2), 3000 g of capacity against the 2884 g loaded; 19 column volumes of buffer per cycle, 3800 L per batch; resin life 100 cycles (SRC-1), so 2 L of resin per batch (lca/lca.yaml consumable, D-012).'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'Low-pH virus inactivation hold vessel (pH 3.5, 60 min, then neutralised with 1 M Tris)'
+    note: 420 L per batch; 500 L single-use mixer with pH control (D-007).
+  - id: eq_f301
+    TagName: F-301
+    type: Filter
+    EquipmentDescription: Depth and 0.2 um filtration after the neutralisation (turbidity)
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: Cation-exchange chromatography column (bind and elute polishing)
+    note: '65 L packed bed, one cycle at a binding capacity of 40 g/L (SRC-2); 21 column volumes of buffer, 1365 L per batch; resin life 100 cycles (D-008).'
+  - id: eq_c402
+    TagName: C-402
+    type: Column
+    EquipmentDescription: Anion-exchange chromatography column (flow-through polishing)
+    note: '10 L packed bed, 10 column volumes of buffer, 100 L per batch, ASSUMED (D-008); a membrane adsorber would replace it in a single-use plant.'
+  - id: eq_f501
+    TagName: F-501
+    type: Filter
+    EquipmentDescription: Virus filtration (20 nm parvovirus-retentive filter) with its buffer flush and integrity test
+    note: '180 L per batch in about 3 h; 98 % antibody yield, ASSUMED; the validated virus clearance is not modelled (limit L-4).'
+  - id: eq_x501
+    TagName: X-501
+    type: Package
+    EquipmentDescription: 'Ultrafiltration and diafiltration skid (30 kDa membrane): 7 diavolumes against the formulation buffer, then concentration'
+    note: '700 L of feed per batch to 43 L of retentate at about 48 g/L; 97 % antibody yield (SRC-2); single-use flow path and cassettes; skid and buffer pumps 3 kW over the downstream batch (P3 1.07 kW year average, D-009).'
+  - id: eq_v501
+    TagName: V-501
+    type: Vessel
+    EquipmentDescription: Formulation vessel (adjustment to the target concentration and polysorbate level)
+    note: 48 kg of drug substance per batch; 100 L single-use mixer.
+  - id: eq_f502
+    TagName: F-502
+    type: Filter
+    EquipmentDescription: 0.2 um sterile filtration into the drug-substance containers
+    note: '2 % of the batch lost here, in the release samples and in the line''s hold-up, ASSUMED (D-008).'

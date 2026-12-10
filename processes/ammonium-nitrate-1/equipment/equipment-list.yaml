@@ -6,37 +6,86 @@
 # zinc or their alloys may touch ammonium nitrate (they catalyse its decomposition, EFMA BAT
 # Booklet No. 6 section 6.1), to be confirmed. All values ASSUMED unless a source is named
 # (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: E-101, type: HeatExchanger, service: "Ammonia vaporiser and superheater, heated by the condensing vapour of the vacuum evaporator",
-     notes: "13.3 t/h of liquid ammonia at 240 K, vaporised at 287 K (saturation at 700 kPa(a)) and superheated to 320 K, 5.50 MW (Q01) from E-204 (D-003, D-008). EFMA Booklet No. 6 section 1: waste heat must supply the ammonia's latent heat as far as practicable."}
-  - {tag: E-102, type: HeatExchanger, service: "Nitric acid preheater, heated by the condensing vapour of the vacuum evaporator",
-     notes: "81.6 t/h of 60 wt% acid from 313 to 333 K, 1.24 MW (Q02) from E-204 (D-003). Stainless steel for hot nitric acid."}
-  - {tag: R-101, type: Reactor, service: "Pressure neutraliser: single-stage, free-boiling vessel with a forced circulation loop through the heating bundle of E-201",
-     notes: "Ammonia gas and 60 wt% acid, 0.05 % ammonia excess (D-003), 400 kPa(a) and 453 K at most (LVIC-AAF BREF section 9.2.2: 180 degC, 76 %, 4 bar; the temperature limit for safety, D-009). Heat of reaction 22.4 MW (104 MJ/kmol, US 4,645,656 A, D-004): 7.27 MW boil 13.0 t/h of process steam (Q03), 6.99 MW leave through the loop to E-201 (Q04, core's conversion-step duty), the rest heats the feeds to 453 K. Loop circulation 10 times the solution made, ASSUMED. pH and temperature control with independent trips and a water drench (EFMA Booklet No. 6 section 2.1.1, D-009)."}
-  - {tag: D-101, type: Vessel, service: "Neutraliser separator: process steam with demister from the 76 wt% solution",
-     notes: "400 kPa(a), 453 K; 13.0 t/h of process steam with about 460 ppm(wt) ammonia and 290 ppm(wt) ammonium nitrate droplets (EFMA: a few hundred ppm with careful design, D-005); 81.8 t/h of 76 wt% solution. A wire-mesh or fibre-pad demister is part of it (LVIC-AAF BREF section 9.2.4)."}
-  - {tag: E-201, type: Evaporator, service: "Vacuum evaporator, two falling-film stages: the first heated by the process steam (E-203), the second by the neutraliser loop",
-     notes: "86.2 t/h of 76 wt% solution with the scrubber liquor and the RO concentrate to 65.7 t/h of 95 wt% at 30 kPa(a) and 423 K (D-005); 20.5 t/h of vapour; 10.97 MW, 6.99 MW from the loop (Q04) and 3.98 MW from the process steam (Q11). Falling film for the small hold-up and short residence time (LVIC-AAF BREF section 9.2.3). Temperatures ASSUMED: no vapour-liquid equilibrium of ammonium nitrate solutions is modelled (L-2)."}
-  - {tag: E-204, type: HeatExchanger, service: "Vacuum condenser of E-201: vaporises the ammonia (E-101), preheats the acid (E-102), rest on cooling water",
-     notes: "20.5 t/h of vapour condensed near 342 K (saturation at 30 kPa(a)), 14.0 MW: 5.50 MW to E-101, 1.24 MW to E-102, 7.27 MW to cooling water (Q06). A LiBr absorption chiller on such low-grade heat is a BREF technique (section 9.4.2), not modelled."}
-  - {tag: E-202, type: Evaporator, service: "Final concentrator: falling film on saturated MP steam to a 99.7 wt% melt",
-     notes: "65.7 t/h of 95 wt% solution to 62.6 t/h of 99.7 wt% melt at 448 K, 3.10 t/h of vapour; 2.59 MW of MP steam 1200 kPa(a), saturated (Q07; saturated steam at a controlled temperature, LVIC-AAF BREF section 9.2.3, D-009). The air-swept or vacuum variant is not chosen (30 kPa(a) ASSUMED)."}
-  - {tag: E-205, type: HeatExchanger, service: "Condenser of the final concentrator (cooling water)",
-     notes: "3.10 t/h, 2.14 MW (Q08)."}
-  - {tag: E-203, type: HeatExchanger, service: "Process steam condenser: heats the first stage of E-201, rest on cooling water",
-     notes: "13.0 t/h of process steam at 400 kPa(a) condensed near 417 K and subcooled to 413 K, 7.88 MW: 3.98 MW to E-201 (Q11), 3.90 MW to cooling water (Q05). Clean-steam generation for export (LVIC-AAF BREF Table 9.8, 4 bar neutraliser) is the alternative use of this heat (D-008)."}
-  - {tag: R-201, type: Vessel, service: "Condensate neutralisation: the condensates' free ammonia with nitric acid",
-     notes: "36.6 t/h of joined condensate at 366 K, 0.39 kmol/h of ammonia neutralised with 43 kg/h of 60 wt% acid (1.05 mol per mol, D-006); a stirred tank with pH control, its 10 kW of neutralisation heat to cooling water (Q12)."}
-  - {tag: E-206, type: HeatExchanger, service: "Condensate cooler to the membranes (cooling water)",
-     notes: "36.6 t/h from 366 to 313 K, 2.27 MW (Q09)."}
-  - {tag: C-202, type: Filter, service: "Reverse osmosis of the process condensate: permeate to the prill tower scrubber and to the effluent, concentrate to the evaporator",
-     notes: "36.6 t/h at 3 MPa(a) (ASSUMED), 90 % of the water to the permeate, 99 % of the ammonium nitrate to the concentrate (ASSUMED; EFMA Booklet No. 6 section 2.1.3 and section 8.3 iii, concentrate 5 to 30 % of the flow; D-006). Permeate about 11 mg/kg ammonium nitrate."}
-  - {tag: PT-101, type: Tower, service: "Prill tower: melt sprayed from a rotating perforated bucket, cooled by rising air",
-     notes: "62.6 t/h of 99.7 wt% melt at 448 K with 0.04 wt% dosed ammonia; prills leave at 373 K; 458 t/h of air (356 000 Nm3/h) from 298 to 333 K take 4.51 MW, the heat of fusion and of the I/II crystal transition at 125 degC included (D-007). Height about 60 to 70 m and 2 mm prills (the library's fertilizer skill, not from an open plant source). 1.6 kg/t of dust and fume before abatement (AP-42, D-007)."}
-  - {tag: S-301, type: Scrubber, service: "Prill tower air abatement: wet scrubber acidified with nitric acid and irrigated glass-fibre candle filters",
-     notes: "The whole tower air (ASSUMED; EFMA describes a shroud that treats about 30 %); 0.40 t/h of permeate as scrubbing water; the cleaned air at 15 mg/Nm3 ammonium nitrate and 10 mg/Nm3 ammonia (EFMA Booklet No. 6 section 8.1.1, D-007). Fans 0.64 MW at 4 kPa (P1, ASSUMED; a low-end pressure drop for candle filters, D-007)."}
-  - {tag: R-301, type: Vessel, service: "Scrubber liquor neutralisation: the liquor's free ammonia with nitric acid",
-     notes: "0.51 t/h of liquor, 1.26 kmol/h of ammonia neutralised with 139 kg/h of 60 wt% acid (1.05 mol per mol, D-007); its 35 kW to cooling water (Q13); the 30 wt% liquor recycled to E-201."}
-  - {tag: E-301, type: HeatExchanger, service: "Prill cooler: bulk-flow plate heat exchanger on cooling water",
-     notes: "62.5 t/h of prills from 373 to 313 K, 2.11 MW (Q10) with the II/III crystal transition at 84 degC; no air and no dust (BAT, LVIC-AAF BREF section 9.5 and 9.2.6)."}
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Ammonia vaporiser and superheater, heated by the condensing vapour of the vacuum evaporator'
+    note: '13.3 t/h of liquid ammonia at 240 K, vaporised at 287 K (saturation at 700 kPa(a)) and superheated to 320 K, 5.50 MW (Q01) from E-204 (D-003, D-008). EFMA Booklet No. 6 section 1: waste heat must supply the ammonia''s latent heat as far as practicable.'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Nitric acid preheater, heated by the condensing vapour of the vacuum evaporator'
+    note: '81.6 t/h of 60 wt% acid from 313 to 333 K, 1.24 MW (Q02) from E-204 (D-003). Stainless steel for hot nitric acid.'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Pressure neutraliser: single-stage, free-boiling vessel with a forced circulation loop through the heating bundle of E-201'
+    note: 'Ammonia gas and 60 wt% acid, 0.05 % ammonia excess (D-003), 400 kPa(a) and 453 K at most (LVIC-AAF BREF section 9.2.2: 180 degC, 76 %, 4 bar; the temperature limit for safety, D-009). Heat of reaction 22.4 MW (104 MJ/kmol, US 4,645,656 A, D-004): 7.27 MW boil 13.0 t/h of process steam (Q03), 6.99 MW leave through the loop to E-201 (Q04, core''s conversion-step duty), the rest heats the feeds to 453 K. Loop circulation 10 times the solution made, ASSUMED. pH and temperature control with independent trips and a water drench (EFMA Booklet No. 6 section 2.1.1, D-009).'
+  - id: eq_d101
+    TagName: D-101
+    type: Vessel
+    EquipmentDescription: 'Neutraliser separator: process steam with demister from the 76 wt% solution'
+    note: '400 kPa(a), 453 K; 13.0 t/h of process steam with about 460 ppm(wt) ammonia and 290 ppm(wt) ammonium nitrate droplets (EFMA: a few hundred ppm with careful design, D-005); 81.8 t/h of 76 wt% solution. A wire-mesh or fibre-pad demister is part of it (LVIC-AAF BREF section 9.2.4).'
+  - id: eq_e201
+    TagName: E-201
+    type: Evaporator
+    EquipmentDescription: 'Vacuum evaporator, two falling-film stages: the first heated by the process steam (E-203), the second by the neutraliser loop'
+    note: '86.2 t/h of 76 wt% solution with the scrubber liquor and the RO concentrate to 65.7 t/h of 95 wt% at 30 kPa(a) and 423 K (D-005); 20.5 t/h of vapour; 10.97 MW, 6.99 MW from the loop (Q04) and 3.98 MW from the process steam (Q11). Falling film for the small hold-up and short residence time (LVIC-AAF BREF section 9.2.3). Temperatures ASSUMED: no vapour-liquid equilibrium of ammonium nitrate solutions is modelled (L-2).'
+  - id: eq_e204
+    TagName: E-204
+    type: HeatExchanger
+    EquipmentDescription: 'Vacuum condenser of E-201: vaporises the ammonia (E-101), preheats the acid (E-102), rest on cooling water'
+    note: '20.5 t/h of vapour condensed near 342 K (saturation at 30 kPa(a)), 14.0 MW: 5.50 MW to E-101, 1.24 MW to E-102, 7.27 MW to cooling water (Q06). A LiBr absorption chiller on such low-grade heat is a BREF technique (section 9.4.2), not modelled.'
+  - id: eq_e202
+    TagName: E-202
+    type: Evaporator
+    EquipmentDescription: 'Final concentrator: falling film on saturated MP steam to a 99.7 wt% melt'
+    note: '65.7 t/h of 95 wt% solution to 62.6 t/h of 99.7 wt% melt at 448 K, 3.10 t/h of vapour; 2.59 MW of MP steam 1200 kPa(a), saturated (Q07; saturated steam at a controlled temperature, LVIC-AAF BREF section 9.2.3, D-009). The air-swept or vacuum variant is not chosen (30 kPa(a) ASSUMED).'
+  - id: eq_e205
+    TagName: E-205
+    type: HeatExchanger
+    EquipmentDescription: Condenser of the final concentrator (cooling water)
+    note: '3.10 t/h, 2.14 MW (Q08).'
+  - id: eq_e203
+    TagName: E-203
+    type: HeatExchanger
+    EquipmentDescription: 'Process steam condenser: heats the first stage of E-201, rest on cooling water'
+    note: '13.0 t/h of process steam at 400 kPa(a) condensed near 417 K and subcooled to 413 K, 7.88 MW: 3.98 MW to E-201 (Q11), 3.90 MW to cooling water (Q05). Clean-steam generation for export (LVIC-AAF BREF Table 9.8, 4 bar neutraliser) is the alternative use of this heat (D-008).'
+  - id: eq_r201
+    TagName: R-201
+    type: Vessel
+    EquipmentDescription: 'Condensate neutralisation: the condensates'' free ammonia with nitric acid'
+    note: '36.6 t/h of joined condensate at 366 K, 0.39 kmol/h of ammonia neutralised with 43 kg/h of 60 wt% acid (1.05 mol per mol, D-006); a stirred tank with pH control, its 10 kW of neutralisation heat to cooling water (Q12).'
+  - id: eq_e206
+    TagName: E-206
+    type: HeatExchanger
+    EquipmentDescription: Condensate cooler to the membranes (cooling water)
+    note: '36.6 t/h from 366 to 313 K, 2.27 MW (Q09).'
+  - id: eq_c202
+    TagName: C-202
+    type: Filter
+    EquipmentDescription: 'Reverse osmosis of the process condensate: permeate to the prill tower scrubber and to the effluent, concentrate to the evaporator'
+    note: '36.6 t/h at 3 MPa(a) (ASSUMED), 90 % of the water to the permeate, 99 % of the ammonium nitrate to the concentrate (ASSUMED; EFMA Booklet No. 6 section 2.1.3 and section 8.3 iii, concentrate 5 to 30 % of the flow; D-006). Permeate about 11 mg/kg ammonium nitrate.'
+  - id: eq_pt101
+    TagName: PT-101
+    type: Tower
+    EquipmentDescription: 'Prill tower: melt sprayed from a rotating perforated bucket, cooled by rising air'
+    note: '62.6 t/h of 99.7 wt% melt at 448 K with 0.04 wt% dosed ammonia; prills leave at 373 K; 458 t/h of air (356 000 Nm3/h) from 298 to 333 K take 4.51 MW, the heat of fusion and of the I/II crystal transition at 125 degC included (D-007). Height about 60 to 70 m and 2 mm prills (the library''s fertilizer skill, not from an open plant source). 1.6 kg/t of dust and fume before abatement (AP-42, D-007).'
+  - id: eq_s301
+    TagName: S-301
+    type: Scrubber
+    EquipmentDescription: 'Prill tower air abatement: wet scrubber acidified with nitric acid and irrigated glass-fibre candle filters'
+    note: 'The whole tower air (ASSUMED; EFMA describes a shroud that treats about 30 %); 0.40 t/h of permeate as scrubbing water; the cleaned air at 15 mg/Nm3 ammonium nitrate and 10 mg/Nm3 ammonia (EFMA Booklet No. 6 section 8.1.1, D-007). Fans 0.64 MW at 4 kPa (P1, ASSUMED; a low-end pressure drop for candle filters, D-007).'
+  - id: eq_r301
+    TagName: R-301
+    type: Vessel
+    EquipmentDescription: 'Scrubber liquor neutralisation: the liquor''s free ammonia with nitric acid'
+    note: '0.51 t/h of liquor, 1.26 kmol/h of ammonia neutralised with 139 kg/h of 60 wt% acid (1.05 mol per mol, D-007); its 35 kW to cooling water (Q13); the 30 wt% liquor recycled to E-201.'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: 'Prill cooler: bulk-flow plate heat exchanger on cooling water'
+    note: '62.5 t/h of prills from 373 to 313 K, 2.11 MW (Q10) with the II/III crystal transition at 84 degC; no air and no dust (BAT, LVIC-AAF BREF section 9.5 and 9.2.6).'

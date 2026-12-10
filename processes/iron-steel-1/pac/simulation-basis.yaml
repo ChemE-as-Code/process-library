@@ -1,0 +1,34 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:ccf31449af0f2a28b3008acfd0d502c8daed296f3c087a6f6ce31d02833e822e
+# cheme-derived-from: process/flowsheet.yaml sha256:96f3ff366920c09f622ab71455b58ed82a22985dbe0f71d9b5bde7902b69ce43
+# cheme-derived-from: process/materials.yaml sha256:8febd07f93faf215d40d5b4de0144481fcbc6bdccfc185039956e278210cd660
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package covers the ores, slags, metal and carbon of the works (DESIGN.md
+# L-1). This file only records the energy mode of the reacting steps (D-009): the sinter strand,
+# the blast furnace, the converter, the flare, the ladle heaters, the hot stoves' combustion and the
+# power plant boiler exchange no heat with a utility in core's model; their heats are in
+# scripts/balance.py, which gives the stoves' heat Q1, the generation P1 and the residual losses.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 500 t/h of crude (liquid) steel cast into slabs, 8000 h/a (4.0 Mt/a), one blast furnace and its converters, year averages (D-002, D-003)'
+    default: true
+
+specs:
+  SN1: {}
+  BF1: {}
+  BF2: {}
+  BF3: {}
+  BOF1: {}
+  BOF2: {}
+  FLR: {}
+  LH: {}
+  HSB: {}
+  PP: {}

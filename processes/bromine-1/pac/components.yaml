@@ -1,0 +1,79 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:a9cc5420684c8a799a6d41e7b9ef0e7386d850c8eafe2a03b04ceafc985a085f
+#
+# The header of process/materials.yaml:
+# Components and templates of bromine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol (from IUPAC standard atomic weights, the same values
+# as scripts/balance.py so that the element balances close), normal_boiling_point in K at
+# 101.325 kPa where the substance boils.
+#
+# The brine is an electrolyte solution (Na+, Ca2+, Cl-, Br-, about 31 wt-% salts): its salts are
+# carried as neutral formula units (NaCl, CaCl2, NaBr), the hydrochloric acid formed by the side
+# reaction as HCl and the sulfur as a suspended solid. No ChemE-as-Code property method covers
+# this brine (NaCl-H2O only), so stream properties are not filled (DESIGN.md D-006).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_chloride
+    Label: Sodium chloride
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: calcium_chloride
+    Label: Calcium chloride
+    CASRegistryNumber: 10043-52-4
+    MolecularFormula: CaCl2
+    MolecularWeight: {value: 110.984, unit: kg/kmol}
+  - id: nabr
+    Label: 'Sodium bromide (the brine''s bromide, as NaBr)'
+    CASRegistryNumber: 7647-15-6
+    MolecularFormula: NaBr
+    MolecularWeight: {value: 102.894, unit: kg/kmol}
+  - id: hydrogen_sulfide_dissolved
+    Label: Hydrogen sulfide (dissolved)
+    CASRegistryNumber: 7783-06-4
+    MolecularFormula: H2S
+    MolecularWeight: {value: 34.081, unit: kg/kmol}
+    NormalBoilingPoint: {value: 212.8, unit: K}
+  - id: bromine
+    Label: Bromine
+    CASRegistryNumber: 7726-95-6
+    MolecularFormula: Br2
+    MolecularWeight: {value: 159.808, unit: kg/kmol}
+    NormalBoilingPoint: {value: 331.9, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.906, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.11, unit: K}
+  - id: hcl
+    Label: Hydrogen chloride (as hydrochloric acid in the tail brine)
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.461, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.1, unit: K}
+  - id: s
+    Label: 'Sulfur (suspended, from H2S oxidation)'
+    CASRegistryNumber: 7704-34-9
+    MolecularFormula: S
+    MolecularWeight: {value: 32.065, unit: kg/kmol}
+  - id: calcium_hydroxide_hydrated_lime
+    Label: Calcium hydroxide (hydrated lime)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: Ca(OH)2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.079, unit: kg/kmol}

@@ -2,32 +2,89 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
 # No sizes, design pressures, temperatures or materials yet (basic engineering); the duties are in
 # process/flowsheet.yaml. All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: R-101, type: Reactor, service: "Direct chlorination reactor, high-temperature (HTC): ethylene and chlorine in boiling EDC with FeCl3 at 393 K and 250 kPa(a)",
-     notes: "Its heat distils the EDC: it covers the heavy-ends column C-302's reboiler beyond R-201's steam (Q1), the rest to its condenser on cooling water (Q20), D-004, D-008. Carbon steel is possible in the anhydrous HTC (LVOC BREF 11.2.2.1)."}
-  - {tag: E-101, type: HeatExchanger, service: "Direct chlorination condenser and vent knock-out (V-101 in the flowsheet)", notes: "Cooling water (Q11); the vent to the incinerator X-501 (D-006)."}
-  - {tag: E-201, type: HeatExchanger, service: "Oxychlorination feed preheater to 423 K on R-201's MP steam (Q3)"}
-  - {tag: R-201, type: Reactor, service: "Oxychlorination reactor: multitubular fixed bed of CuCl2/KCl on alumina, boiling-water shell raising MP steam, 761 to 421 kPa(a), 423 K in, 503 K out",
-     notes: "Feed, conversion and selectivities of US 6 180 841 B1 Example 3 (D-004); 17.3 MW to MP steam (D-008). Oxygen and ethylene kept outside the flammable range by the ethylene excess (D-009)."}
-  - {tag: E-202, type: HeatExchanger, service: "Oxychlorination effluent cooler to 383 K on cooling water (Q12)"}
-  - {tag: C-201, type: Column, service: "Quench tower, staged condensers to 253 K (cooling water, then refrigeration) and decanter (V-201 in the flowsheet)",
-     notes: "Quench water takes the unconverted HCl and most of the chloral; the condensers down to -20 C (LVOC BREF 11.4.1.1.3); refrigeration power P2 (D-006, D-008)."}
-  - {tag: K-201, type: Compressor, service: "Recycle-gas compressor, 380 to 800 kPa(a), 80 mol% ethylene (P1)"}
-  - {tag: V-202, type: Vessel, service: "Neutraliser of the acidic quench water with 50 wt% caustic (R202 in the flowsheet)"}
-  - {tag: C-202, type: Column, service: "Wastewater stripper: chlorinated organics overhead to C-301, the water to the effluent (Q6, R-201's steam)"}
-  - {tag: C-301, type: Column, service: "Light-ends and azeotropic drying column with overhead decanter, 150 to 200 kPa(a)",
-     notes: "Reboiler on R-201's steam (Q4), condenser on cooling water (Q14); the lights (chloroethane, chloroprene) to X-501, the water to the effluent (D-007)."}
-  - {tag: C-302, type: Column, service: "Heavy-ends column, pure dry EDC overhead at 110 kPa(a), reflux ratio 0.8 (ASSUMED)",
-     notes: "Reboiler on R-101's heat (Q1) and R-201's remaining steam (Q2); condenser on cooling water (Q15); the heavies with 0.3 % of the EDC to X-501 (D-007)."}
-  - {tag: P-301, type: Pump, service: "EDC feed pump to the cracker, 110 to 2900 kPa(a) (in P4)"}
-  - {tag: F-401, type: Furnace, service: "EDC cracking furnace: convection section evaporating and superheating the EDC to 533 K (E401), radiant coil to 773 K at 2.3 MPa(a) (R401), natural-gas firebox (H401)",
-     notes: "Absorbs 33.9 MW (Q9 18.6 MW in the coil, Q10 15.2 MW in the convection section) at 90.8 % on the LHV (scripts/balance.py); the LVOC BREF gives 10-20 MW per furnace, so two or three furnaces in practice (D-008). Periodic decoking (D-010)."}
-  - {tag: E-402, type: HeatExchanger, service: "Cracked-gas quench (cold EDC) and cooler to 323 K (Q16)"}
-  - {tag: C-401, type: Column, service: "HCl column at 1200 kPa(a), refrigerated condenser at about 241 K (P3), HCl overhead to R-201",
-     notes: "Reboiler on R-201's steam (Q8), D-007, D-008."}
-  - {tag: C-402, type: Column, service: "VCM column at 600 kPa(a), VCM overhead to storage, unconverted EDC at the bottom to C-301",
-     notes: "Reboiler on R-201's steam (Q5), condenser on cooling water (Q18)."}
-  - {tag: X-501, type: Furnace, service: "Liquid and gas incinerator at 1373 K: DC vent, oxychlorination purge, light and heavy residues, natural-gas support fuel",
-     notes: "D-010; LVOC BREF 11.2.2.6 and 11.4.3.5."}
-  - {tag: C-501, type: Column, service: "Flue-gas quench and caustic scrubber (R501, V501 in the flowsheet), brine to the effluent", notes: "Q19 to cooling water, D-010."}
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Direct chlorination reactor, high-temperature (HTC): ethylene and chlorine in boiling EDC with FeCl3 at 393 K and 250 kPa(a)'
+    note: 'Its heat distils the EDC: it covers the heavy-ends column C-302''s reboiler beyond R-201''s steam (Q1), the rest to its condenser on cooling water (Q20), D-004, D-008. Carbon steel is possible in the anhydrous HTC (LVOC BREF 11.2.2.1).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Direct chlorination condenser and vent knock-out (V-101 in the flowsheet)
+    note: Cooling water (Q11); the vent to the incinerator X-501 (D-006).
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Oxychlorination feed preheater to 423 K on R-201's MP steam (Q3)
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Oxychlorination reactor: multitubular fixed bed of CuCl2/KCl on alumina, boiling-water shell raising MP steam, 761 to 421 kPa(a), 423 K in, 503 K out'
+    note: 'Feed, conversion and selectivities of US 6 180 841 B1 Example 3 (D-004); 17.3 MW to MP steam (D-008). Oxygen and ethylene kept outside the flammable range by the ethylene excess (D-009).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: Oxychlorination effluent cooler to 383 K on cooling water (Q12)
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Quench tower, staged condensers to 253 K (cooling water, then refrigeration) and decanter (V-201 in the flowsheet)'
+    note: 'Quench water takes the unconverted HCl and most of the chloral; the condensers down to -20 C (LVOC BREF 11.4.1.1.3); refrigeration power P2 (D-006, D-008).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Recycle-gas compressor, 380 to 800 kPa(a), 80 mol% ethylene (P1)'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: Neutraliser of the acidic quench water with 50 wt% caustic (R202 in the flowsheet)
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: 'Wastewater stripper: chlorinated organics overhead to C-301, the water to the effluent (Q6, R-201''s steam)'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Light-ends and azeotropic drying column with overhead decanter, 150 to 200 kPa(a)'
+    note: 'Reboiler on R-201''s steam (Q4), condenser on cooling water (Q14); the lights (chloroethane, chloroprene) to X-501, the water to the effluent (D-007).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: 'Heavy-ends column, pure dry EDC overhead at 110 kPa(a), reflux ratio 0.8 (ASSUMED)'
+    note: Reboiler on R-101's heat (Q1) and R-201's remaining steam (Q2); condenser on cooling water (Q15); the heavies with 0.3 % of the EDC to X-501 (D-007).
+  - id: eq_p301
+    TagName: P-301
+    type: Pump
+    EquipmentDescription: 'EDC feed pump to the cracker, 110 to 2900 kPa(a) (in P4)'
+  - id: eq_f401
+    TagName: F-401
+    type: Furnace
+    EquipmentDescription: 'EDC cracking furnace: convection section evaporating and superheating the EDC to 533 K (E401), radiant coil to 773 K at 2.3 MPa(a) (R401), natural-gas firebox (H401)'
+    note: 'Absorbs 33.9 MW (Q9 18.6 MW in the coil, Q10 15.2 MW in the convection section) at 90.8 % on the LHV (scripts/balance.py); the LVOC BREF gives 10-20 MW per furnace, so two or three furnaces in practice (D-008). Periodic decoking (D-010).'
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: Cracked-gas quench (cold EDC) and cooler to 323 K (Q16)
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'HCl column at 1200 kPa(a), refrigerated condenser at about 241 K (P3), HCl overhead to R-201'
+    note: 'Reboiler on R-201''s steam (Q8), D-007, D-008.'
+  - id: eq_c402
+    TagName: C-402
+    type: Column
+    EquipmentDescription: 'VCM column at 600 kPa(a), VCM overhead to storage, unconverted EDC at the bottom to C-301'
+    note: 'Reboiler on R-201''s steam (Q5), condenser on cooling water (Q18).'
+  - id: eq_x501
+    TagName: X-501
+    type: Furnace
+    EquipmentDescription: 'Liquid and gas incinerator at 1373 K: DC vent, oxychlorination purge, light and heavy residues, natural-gas support fuel'
+    note: D-010; LVOC BREF 11.2.2.6 and 11.4.3.5.
+  - id: eq_c501
+    TagName: C-501
+    type: Column
+    EquipmentDescription: 'Flue-gas quench and caustic scrubber (R501, V501 in the flowsheet), brine to the effluent'
+    note: 'Q19 to cooling water, D-010.'

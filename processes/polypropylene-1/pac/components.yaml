@@ -1,0 +1,87 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:da4980ecedd9508cef6628eda8e7bea728837441eb4773a9e1c0abcfc82110b8
+#
+# The header of process/materials.yaml:
+# Components and templates of polypropylene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at
+# 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6, SRC-7):
+# - ideal-gas and critical data: `cheme chemistry thermo 115-07-1 74-98-6 1333-74-0 7732-18-5
+#   7727-37-9 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT and CRC
+#   formation enthalpies and entropies, heat capacities fitted to thermo's TRC and HEOS ideal-gas
+#   correlations, HEOS critical constants), single values with the package named (library ADR
+#   0037).
+# - normal boiling points: chemicals 1.5.2 (Tb). liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1
+#   HeatCapacityLiquid (method HEOS_FIT) at 328.15 K, the middle of the loops' 313 to 343 K
+#   (propylene 135.77, propane 141.16, water 75.36); one constant value per component is all a
+#   conversion step takes (L-3). Near its critical temperature (364.2 K) propylene's liquid heat
+#   capacity rises steeply (thermo: 112.3 at 298 K, 155.0 at 343 K), so the feed's warming in
+#   the loops is uncertain by about +/-15 % (D-006). Hydrogen and nitrogen are dissolved or gas
+#   wherever they occur: their value is the ideal-gas heat capacity at 328.15 K (thermo
+#   HeatCapacityGas, HEOS_FIT), as propylene-oxide-1 does for its oxygen and nitrogen.
+# - liquid_molar_volume: thermo 0.6.1 VolumeLiquid (HEOS_FIT) at 298.15 K for propylene, propane
+#   and water.
+# - heats of vaporization at the normal boiling point: thermo 0.6.1 EnthalpyVaporization
+#   (HEOS_FIT). scripts/balance.py takes the heats of vaporization and vapour pressures at
+#   temperature from the same fits (D-007).
+# - polypropylene (PP) is written per mole of its repeat unit C3H6 (the registry's polymer rule,
+#   docs/registry.md): molar mass 42.081 kg/kmol, the same as the monomer's, so that the
+#   polymerisation PROP -> PP is one kmol of repeat units per kmol of propylene and the element
+#   balance closes. Its liquid_heat_capacity, 92.60 kJ/(kmol K) (2.20 kJ/(kg K)), is Gaur and
+#   Wunderlich's recommended heat capacity of amorphous and molten polypropylene, Cp = 0.151291 T
+#   + 42.9561 J/(mol K) (NIST JPCRD 10 (1981) 1051, eq. 9, valid 260 to 600 K), at 328.15 K; the
+#   semicrystalline powder's is lower below the melt (D-006). Its molar volume is that of a
+#   semicrystalline isotactic powder of 900 kg/m3 (ASSUMED between the same paper's amorphous
+#   855.4 and crystalline 946 kg/m3). PP is non-volatile: it never leaves with a vapour.
+# - HEND is the hydrogen bound in the chain ends (one H2 per chain transferred to hydrogen, D-005):
+#   formula H2, a pseudo-component that stays with the polymer, so that the number-average degree
+#   of polymerisation is PP / HEND (mol/mol) and the hydrogen consumed by chain transfer is a
+#   stream of the balance (core#410, L-1). Its heat capacity is hydrogen's ideal-gas value (its
+#   flow is about 32 g per t of polymer, so the value does not matter).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: propylene_propene
+    Label: Propylene (propene)
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.53, unit: K}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.097, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: pp
+    Label: Polypropylene (per repeat unit C3H6)
+    CASRegistryNumber: 9003-07-0
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+  - id: hend
+    Label: Hydrogen bound in the polymer's chain ends (one H2 per chain)
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}

@@ -4,33 +4,34 @@
 # (SRC-2). Values marked ASSUMED are engineering choices of this concept study, not owner or vendor
 # data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: grey Portland cement clinker leaving the grate cooler to the clinker silo
-  product_t_per_d: 3000                 # CEMCAP D3.2 Table 3.1 (SRC-2), D-002
+  product: {value: 3000, unit: t/d}                 # CEMCAP D3.2 Table 3.1 (SRC-2), D-002
   product_kg_per_h: 125000              # CEMCAP D3.2 Table 3.8
-  operating_hours_per_year: 8000        # ASSUMED (D-002); CEMCAP runs > 330 d/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002); CEMCAP runs > 330 d/a
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Limestone (crushed)
     terminal: LST
     source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
     composition_wt_percent_dry: {CaCO3: 93.0, MgCO3: 1.5, SiO2: 3.5, Al2O3: 1.0, Fe2O3: 0.5, minor_oxides: 0.38, organic_carbon: 0.12}
-    moisture_wt_percent: 6               # CEMCAP D3.2 section 3.2.1
+    moisture_wt: {value: 6, unit: "%", provenance: assumed}               # CEMCAP D3.2 section 3.2.1
   - name: Clay and shale (crushed)
     terminal: CLY
     source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
     composition_wt_percent_dry: {SiO2: 62, Al2O3: 17, Fe2O3: 7, CaCO3: 6, MgCO3: 2, minor_oxides: 6}
-    moisture_wt_percent: 6
+    moisture_wt: {value: 6, unit: "%", provenance: assumed}
   - name: Sand (silica corrective)
     terminal: SND
     source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
     composition_wt_percent_dry: {SiO2: 95, Al2O3: 2.5, Fe2O3: 1.0, CaCO3: 0.5, minor_oxides: 1.0}
-    moisture_wt_percent: 6
+    moisture_wt: {value: 6, unit: "%", provenance: assumed}
   - name: Iron ore (iron corrective)
     terminal: IRO
     source_of_values: "ASSUMED composition inside the CLM BREF Table 1.8 ranges (D-003)"
     composition_wt_percent_dry: {Fe2O3: 80, SiO2: 12, Al2O3: 3, CaCO3: 1, minor_oxides: 4}
-    moisture_wt_percent: 6
+    moisture_wt: {value: 6, unit: "%", provenance: assumed}
   - name: Coal (bituminous, ground)
     terminal: COAL
     source_of_values: "CEMCAP D3.2 Table 3.3 (SRC-2): LHV 27,150 kJ/kg; C 69.0, H 4.0, O 9.0, N 0.48, S 0.50, moisture 0.50, ash 16.5 wt%"
@@ -41,7 +42,7 @@ products:
   - name: Grey Portland cement clinker
     terminal: CLK
     specification: "the oxides of the CEMCAP raw meal with the coal ash (LSF about 0.95, silica ratio 2.6, alumina ratio 1.8); free lime 0.7 wt% (CEMCAP D3.2 Table 3.2); phases by the Bogue calculation (D-005)"
-    conditions: {temperature_K: 388.15}  # CEMCAP D3.2 Table 3.8: 115 C
+    conditions: {temperature: {value: 388.15, unit: K}}  # CEMCAP D3.2 Table 3.8: 115 C
 utilities:
   - {name: Electricity, terminal: POWER, note: "70 kWh/t clinker for raw meal preparation, fuel preparation and the kiln line (CSI/ECRA 2017 Annex II), split ASSUMED (D-009)"}
 site:

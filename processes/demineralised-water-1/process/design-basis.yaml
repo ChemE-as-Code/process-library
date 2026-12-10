@@ -4,17 +4,18 @@
 # Values marked ASSUMED are engineering choices of this concept study, not client or vendor
 # data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: demineralised water at the battery limit to the site's header
-  demineralised_water_m3_per_h: 50          # ASSUMED (D-002): 50 000 kg/h, a mid-size site demin plant
-  operating_hours_per_year: 8000            # ASSUMED (D-002)
+  demineralised_water: {value: 50, unit: m3/h, provenance: assumed}          # ASSUMED (D-002): 50 000 kg/h, a mid-size site demin plant
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}            # ASSUMED (D-002)
   demineralised_water_m3_per_year: 400000   # from the two above
 feeds:
   - name: Raw water (fresh surface water, clarified)
     terminal: RAW
     source_of_values: "ASSUMED (D-002): 500 mg/kg dissolved solids, lumped as NaCl; suspended solids removed by the filters, not carried; SDI below 5 after the filters (SRC-1 p. 100 Table 22, surface water with conventional pretreatment)"
     composition: "water 99.95 wt-%, dissolved solids 0.05 wt-% (as NaCl)"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Hydrochloric acid 33 wt-% (hydrogen-chloride-1)
     terminal: HCL
     source_of_values: "D-005, D-006: regeneration at 100 g HCl per L of cation resin (SRC-2) and the trim acid of the neutralisation (SRC-5)"
@@ -27,7 +28,7 @@ products:
   - name: Demineralised water
     terminal: DEMIN
     purity: "conductivity below 1 uS/cm (SRC-3: a mixed bed on RO permeate, limited by the permeate's CO2, may exceed 0.1 uS/cm but not 1 uS/cm; below 0.1 uS/cm would need CO2 removal ahead of the beds, D-001, D-002); modelled about 0.02 mg/kg residual salt as NaCl; silica and CO2 not modelled (L-2)"
-    delivery: {temperature_K: 298.15, pressure_kPa_a: 500, battery_limit: site demineralised water header}
+    delivery: {temperature: {value: 298.15, unit: K}, pressure: {value: 500, unit: "kPa{a}"}, battery_limit: site demineralised water header}
   - name: Wastewater discharged to surface water under the site's permit
     terminal: WW
     note: "filter backwash and rinse, RO concentrate (about 2000 mg/kg salt) and the neutralised regeneration effluent, pH 6 to 9 (SRC-5), mixed in a sump; no organics (D-006)"

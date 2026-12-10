@@ -20,7 +20,9 @@ Commands used: ``cheme process cell --json``, ``cheme process stack [--write] --
 (scripts/_lca.py, #331) ``cheme assess lca --write [--case C]``, ``--json``, ``--balance
 --json``, ``cheme assess lca-scenarios --write`` and ``cheme assess lca-cases --json``. The generated layout
 model ``layout/plant-model.yaml`` (schema ``cheme schema layout_model``) is read here too, for
-the envelope check: core checks containment in a structure in plan only.
+the envelope check: core checks containment in a structure in plan only. The equipment and line
+lists are read through core's one list reader (:func:`listed`, core ADR 0095), in-process, since
+they may be in cheme-as-code's format or the shared one and no command prints them as JSON.
 """
 
 from __future__ import annotations
@@ -261,6 +263,28 @@ def model_trays_over(model: dict[str, Any], footprint: list[float]) -> list[dict
 def validate_findings(report: dict[str, Any]) -> list[dict[str, Any]]:
     """Findings with level, rule, file, line, message, id and whether they are accepted."""
     return list(report.get("findings") or [])
+
+
+# -- the lists (equipment/equipment-list.yaml, piping/line-list.yaml) ----------------------------
+
+
+def listed(root: Path, kind: str) -> list[dict[str, Any]]:
+    """The entries of the plant's list of *kind* (``equipment``, ``lines``) as dicts of
+    cheme-as-code's fields, read through core in either list format (core ADR 0095): what a
+    cheme-format list's YAML gives, its default values left out."""
+    from chemeascode.foundation.workspace import Workspace
+
+    found = Workspace(root).parsed_lists((kind,)).get(kind)
+    if found is None:
+        raise CoreError(f"the {kind} list does not read (cheme validate says why)")
+    return [e.model_dump(by_alias=True, exclude_defaults=True) for e in getattr(found, kind)]
+
+
+def shared_list(root: Path, rel: str) -> bool:
+    """Whether the list file *rel* is written in the shared format (``schema: pac/...``)."""
+    from chemeascode.foundation.plant_lists import shared_format
+
+    return shared_format((root / rel).read_text(encoding="utf-8")) is not None
 
 
 # -- the layout model (layout/plant-model.yaml) -------------------------------------------------

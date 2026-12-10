@@ -1,0 +1,123 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:25ad73682ed400b84a61a1a3ae35edf812ddb5223fb6fad05cfc5e0b824bee8e
+#
+# The header of process/materials.yaml:
+# Components and templates of oxalyl-chloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-5, SRC-6):
+# - normal boiling points, densities, heat capacities and heats of vaporization from the CRC
+#   Handbook tables as packaged in the `chemicals` 1.5.2 package (CRC_organic_data,
+#   CRC_inorganic_data, CRC_standard_data, Hvap_data_CRC), not the printed handbook: single
+#   facts with the package named (library ADR 0037);
+# - Antoine constants from the NIST Chemistry WebBook, SRD 69, log10(P/bar) = A - B/(T/K + C),
+#   each fitted by NIST (phosphorus trichloride and phosphoryl chloride to Stull 1947, water to
+#   Stull 1947);
+# - oxalyl chloride: no Antoine fit was found openly (NIST WebBook C79378 gives none). Its line
+#   is a Clausius-Clapeyron line (C = 0) through the normal boiling point 336.65 K (CRC via
+#   chemicals 1.5.2) with NIST's heat of vaporization of 32 +/- 4 kJ/mol (Walker and Prophet,
+#   1967) taken as constant: B = 32000 / (8.314 ln 10) = 1671.6 K, A = log10(1.01325) + B /
+#   336.65 = 4.9711, ASSUMED (it gives 18.6 kPa at 293 K); DESIGN.md D-007;
+# - chlorine: Antoine constants fitted by us (least squares, 240 to 345 K, within 0.2 %) to the
+#   DIPPR-form vapour-pressure equation of Perry's Chemical Engineers' Handbook, 8th ed., as
+#   packaged in chemicals 1.5.2 (Psat_data_Perrys2_8, C1 71.334, C2 -3855.0, C3 -8.5171, C4
+#   0.012378, C5 1): a single fact with that source (Perry's not read here), ASSUMED
+#   (D-007). Chlorine is only a trace in the liquids (D-005).
+# The liquid data the semi-batches R101 and R102 need (D-005):
+# - liquid_molar_volume, m3/kmol, at 333.15 K: the molar mass over the CRC density near 298 K
+#   (phosphorus trichloride 1574, phosphoryl chloride 1645, oxalyl chloride 1478.5 at 293 K,
+#   2,4-lutidine 930.9 kg/m3), raised by 3.5 % for the 35 K above it (ASSUMED, a thermal
+#   expansion of about 0.1 %/K usual for these liquids); the suspended solids (phosphorus
+#   pentachloride 2100, anhydrous oxalic acid 1900 kg/m3, CRC) at their solid density, their
+#   volume in the slurry; dissolved chlorine at its liquid molar volume near its boiling point,
+#   0.0453 m3/kmol (1565 kg/m3, ASSUMED). Ideal mixing.
+# - liquid_heat_capacity, kJ/(kmol K): phosphoryl chloride 138.8, 2,4-lutidine 184.8 (CRC);
+#   oxalic acid (solid) 91.0 (CRC); phosphorus trichloride 120, phosphorus pentachloride (solid)
+#   150, oxalyl chloride 150 and dissolved chlorine 67, ASSUMED (no open measured value found;
+#   oxalyl chloride as two -COCl groups, each about acetyl chloride's 117 less its methyl group).
+# - phosphorus pentachloride and oxalic acid are solids in the slurry (phase: solid): non-volatile
+#   in the stills, and in the semi-batches carried as part of the reacting suspension, their rates
+#   pseudo-homogeneous (DESIGN.md D-005, L-1).
+# - HCl, CO and CO2 leave as they form (batch.vent, core ADR 0054) and are never charged or
+#   dosed; their liquid data below are placeholders core asks for (L-3).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: phosphorus_trichloride
+    Label: Phosphorus trichloride
+    CASRegistryNumber: 7719-12-2
+    MolecularFormula: PCl3
+    MolecularWeight: {value: 137.324, unit: kg/kmol}
+    NormalBoilingPoint: {value: 349.15, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.900, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.11, unit: K}
+  - id: phosphorus_pentachloride
+    Label: Phosphorus pentachloride
+    CASRegistryNumber: 10026-13-8
+    MolecularFormula: PCl5
+    MolecularWeight: {value: 208.224, unit: kg/kmol}
+  - id: pocl3
+    Label: Phosphoryl chloride (phosphorus oxychloride)
+    CASRegistryNumber: 10025-87-3
+    MolecularFormula: Cl3OP
+    MolecularWeight: {value: 153.323, unit: kg/kmol}
+    NormalBoilingPoint: {value: 378.65, unit: K}
+  - id: oxalic_acid_anhydrous
+    Label: Oxalic acid (anhydrous)
+    CASRegistryNumber: 144-62-7
+    MolecularFormula: C2H2O4
+    MolecularWeight: {value: 90.034, unit: kg/kmol}
+  - id: oxalyl_chloride
+    Label: Oxalyl chloride
+    CASRegistryNumber: 79-37-8
+    MolecularFormula: C2Cl2O2
+    MolecularWeight: {value: 126.92, unit: kg/kmol}
+    NormalBoilingPoint: {value: 336.65, unit: K}
+  - id: lut
+    Label: '2,4-Dimethylpyridine (2,4-lutidine, catalyst)'
+    CASRegistryNumber: 108-47-4
+    MolecularFormula: C7H9N
+    MolecularWeight: {value: 107.156, unit: kg/kmol}
+    NormalBoilingPoint: {value: 431.55, unit: K}
+  # HCl, CO and CO2 leave as they form and are never in a liquid; the semi-batch R101 asks a
+  # liquid volume and heat capacity of every component its charge lists, even at 0 (the heel
+  # comes from R102's liquid outlet, which lists them at 0; L-3): the liquids' values near
+  # their boiling points (HCl 1191, CO 789, CO2 1180 kg/m3), ASSUMED, never used with a share.
+  # Their ideal-gas data let the vent condenser E-102's duty count the gases cooled from 333 to
+  # 283 K (core ADR 0062; without them the model leaves that term out, D-010)
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.15, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: phosphoric_acid
+    Label: Phosphoric acid
+    CASRegistryNumber: 7664-38-2
+    MolecularFormula: H3O4P
+    MolecularWeight: {value: 97.994, unit: kg/kmol}
