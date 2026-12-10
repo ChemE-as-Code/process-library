@@ -528,7 +528,7 @@ exchanges:
 - key: feed:AIRB
   title: Combustion air of the biogas boiler (ambient air)
   type: input
-  amount: 2607.88
+  amount: 2606.96
   unit: kg
   free: true
   streams:
@@ -614,7 +614,7 @@ exchanges:
 - key: product:STACK
   title: Boiler flue gas
   type: output
-  amount: 2969.81
+  amount: 2968.76
   unit: kg
   provenance: calculated
   streams:
@@ -626,11 +626,11 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.0876871
-      O2: 0.048768074
-      N2: 0.673613681
-      CO2: 0.18953676
-      CH4: 0.000394386
+      H2O: 0.08768709
+      O2: 0.04876818
+      N2: 0.673613606
+      CO2: 0.189536739
+      CH4: 0.000394385
     formulas:
       H2O: H2O
       O2: O2
@@ -641,16 +641,17 @@ exchanges:
 - key: product:BGX
   title: Surplus biogas (fired for the finishing-suite air heating and the steam-in-place, D-010)
   type: output
-  amount: 87.0862
+  amount: 87.2142
   unit: kg
   provenance: calculated
   free: true
   streams:
   - S69
   source: 'surplus biogas, 19 % of the digester methane (24.1 kg of methane per kg of product): fired
-    for the finishing-suite air heating and the steam-in-place, booked as the consumable gmp-sip-heat-surplus
-    with its unburnt methane; the 0.00 kg per kg left leaves the boundary without credit or burden (cut-off,
-    D-010)'
+    for the finishing-suite air heating and the steam-in-place where the boiler''s spare heat falls short
+    (consumable gmp-sip-heat-surplus, 0.00 kWh per kg), the rest, 24.13 kg of methane per kg, flared on
+    site (consumable surplus-biogas-flared): both charged with their unburnt methane and their share of
+    the fossil carbon, no credit (D-010)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -668,19 +669,23 @@ exchanges:
       CH4: CH4
     source: stream table (S69)
 - key: product:EFF
-  title: Digester effluent to aerobic polishing and discharge
+  title: Digester effluent to activated-sludge treatment and discharge
   type: output
   amount: 10459.3
   unit: kg
   provenance: calculated
   link:
     factor: effluent-treatment
-    source: 'digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids
-      are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows'
+    source: 'digester effluent (D-010): 432 kg COD, 70.9 kg N, 3.13 kg P and 0.097 kg Co per kg of product;
+      the treatment''s N2O and CH4 are the factor effluent-treatment, its aeration and ferric chloride
+      the consumables effluent-aeration and effluent-ferric-chloride; its waste sludge goes to incineration
+      with energy recovery outside the boundary (cut-off, as utility-wwtp)'
   streams:
   - S67
-  source: 'digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids
-    are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows'
+  source: 'digester effluent (D-010): 432 kg COD, 70.9 kg N, 3.13 kg P and 0.097 kg Co per kg of product;
+    the treatment''s N2O and CH4 are the factor effluent-treatment, its aeration and ferric chloride the
+    consumables effluent-aeration and effluent-ferric-chloride; its waste sludge goes to incineration
+    with energy recovery outside the boundary (cut-off, as utility-wwtp)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -690,12 +695,12 @@ exchanges:
     biogenic_fraction: 1.0
     source: 'carbon from the stream compositions'' formulas (flowsheet); ASSUMED: the effluent''s residual
       organics are counted as the molasses''; its fossil residue (the 10 % of the acetone the digester
-      leaves and the DMBI, about 5.4 kg C per kg of product) is charged as fossil CO2, as the aerobic
-      polishing would mineralise it (D-011)'
+      leaves and the DMBI, about 5.4 kg C per kg of product) is charged as fossil CO2, as the activated-sludge
+      treatment would mineralise it (D-011)'
   treatment:
     kind: waste
-    route: aerobic polishing and discharge of the digester effluent; the treatment train is NOT demonstrated
-      for 11 mg/L of cobalt, 1 g/L of sulfate and 48 g/L of COD (D-010)
+    route: activated-sludge treatment of the digester effluent (nitrification, pre-denitrification, ferric
+      chloride for phosphorus) and discharge; the cobalt and the sulfate are not treated as designed (D-010)
   composition:
     fractions:
       H2O: 0.918969701
@@ -770,7 +775,7 @@ exchanges:
 - key: product:BGSTEAM
   title: Heat of the biogas boiler to the sterilisers and extraction heater (internal)
   type: output
-  amount: 1179.57
+  amount: 1499.47
   unit: kWh
   provenance: calculated
   free: true
@@ -788,7 +793,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 7421.707200000001
+  amount: 7423.6284000000005
   unit: kWh
   link:
     factor: cooling-water
@@ -965,7 +970,7 @@ exchanges:
 - key: emission:CH4
   title: CH4 to the environment, fossil
   type: emission
-  amount: 0.3483278383443051
+  amount: 0.3482850298028171
   unit: kg
   provenance: calculated
   link:
@@ -1005,7 +1010,7 @@ exchanges:
 - key: emission:CH4.biogenic
   title: CH4 to the environment, biogenic
   type: emission
-  amount: 3.035725149857299
+  amount: 3.0353520675144074
   unit: kg
   provenance: calculated
   link:
@@ -1046,7 +1051,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment, fossil
   type: emission
-  amount: 202.47368765408274
+  amount: 202.45319634598982
   unit: kg
   provenance: calculated
   link:
@@ -1086,7 +1091,7 @@ exchanges:
 - key: emission:CO2.biogenic
   title: CO2 to the environment, biogenic
   type: emission
-  amount: 1764.5861115134135
+  amount: 1764.4075269373807
   unit: kg
   provenance: calculated
   link:
@@ -1238,7 +1243,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 1128.5815767461638
+  amount: 1128.4894764750218
   unit: kg
   provenance: calculated
   free: true
@@ -1349,7 +1354,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 38743.893458505285
+  amount: 38743.18594277431
   unit: kg
   provenance: calculated
   free: true
@@ -1571,7 +1576,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 10292.968902592853
+  amount: 10292.918010369976
   unit: kg
   provenance: calculated
   free: true
@@ -1668,15 +1673,15 @@ exchanges:
 - key: consumable:gmp-sip-heat-boiler
   title: 'Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use'
   type: input
-  amount: 37.04720238095238
+  amount: 321.8029404761905
   unit: kWh
   link:
     factor: heat-biogas
-    source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired
-      (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2
+    source: core's calculated boiler duty, 1282.2 kWh per kg of product from 100.12 kg of methane fired
+      (12.81 kWh/kg, 92.2 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2
       kWh of finishing-suite air heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
-  source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired
-    (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh
+  source: core's calculated boiler duty, 1282.2 kWh per kg of product from 100.12 kg of methane fired
+    (12.81 kWh/kg, 92.2 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh
     of finishing-suite air heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -1685,15 +1690,15 @@ exchanges:
 - key: consumable:gmp-sip-heat-surplus
   title: 'Finishing-suite air heating and steam-in-place: surplus biogas fired'
   type: input
-  amount: 283.8243690476191
+  amount: 0.0
   unit: kWh
   link:
     factor: heat-surplus-biogas
-    source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at
-      the boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0
+    source: the surplus biogas (24.13 kg of methane per kg of product, flowsheet stream S69) fired at
+      the boiler's 12.81 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0
       kWh of steam-in-place per kg of product (D-009) (D-010)
-  source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at the
-    boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of
+  source: the surplus biogas (24.13 kg of methane per kg of product, flowsheet stream S69) fired at the
+    boiler's 12.81 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of
     steam-in-place per kg of product (D-009) (D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -1702,7 +1707,7 @@ exchanges:
 - key: consumable:gmp-sip-heat-purchased
   title: 'Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall'
   type: input
-  amount: 0.9313690476190476
+  amount: 0.0
   unit: kWh
   link:
     factor: heat-gas-steam
@@ -1710,6 +1715,21 @@ exchanges:
       biogas do not cover (D-010)
   source: the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas
     do not cover (D-010)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:surplus-biogas-flared
+  title: Surplus biogas the site heat does not need, flared on site (kWh of its methane, LHV)
+  type: input
+  amount: 392.20785714285716
+  unit: kWh
+  link:
+    factor: flare-surplus-biogas
+    source: 'the surplus biogas (flowsheet stream S69) less what is fired for the finishing-suite heat:
+      24.13 kg of methane per kg of product at 13.896 kWh/kg; flared, no heat credited (D-010)'
+  source: 'the surplus biogas (flowsheet stream S69) less what is fired for the finishing-suite heat:
+    24.13 kg of methane per kg of product at 13.896 kWh/kg; flared, no heat credited (D-010)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -1740,15 +1760,35 @@ exchanges:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
-- key: consumable:aerobic-polish
-  title: Aeration of the aerobic polishing of the digester effluent
+- key: consumable:effluent-aeration
+  title: Aeration, recycle pumps and mixers of the effluent's activated-sludge treatment (nitrification
+    and denitrification)
   type: input
-  amount: 252.42242857142855
+  amount: 308.19425
   unit: kWh
   link:
     factor: electricity-site
-    source: ASSUMED 0.5 kWh per kg COD x 6752.3 kg COD per batch (flowsheet stream S67)
-  source: ASSUMED 0.5 kWh per kg COD x 6752.3 kg COD per batch (flowsheet stream S67)
+    source: '364.5 kg O2 per kg of product: COD 431.7 kg x (1 - 0.35 to sludge) - 2.86 x 49.1 kg N denitrified
+      + 4.57 x the same nitrified, at 1.386 kg O2/kWh, plus 0.057 kWh/m3 for 8.94 m3 (utility-wwtp D-007''s
+      conventions; removal 85 % ASSUMED; flowsheet stream S67, D-010)'
+  source: '364.5 kg O2 per kg of product: COD 431.7 kg x (1 - 0.35 to sludge) - 2.86 x 49.1 kg N denitrified
+    + 4.57 x the same nitrified, at 1.386 kg O2/kWh, plus 0.057 kWh/m3 for 8.94 m3 (utility-wwtp D-007''s
+    conventions; removal 85 % ASSUMED; flowsheet stream S67, D-010)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:effluent-ferric-chloride
+  title: Ferric chloride for the effluent's phosphorus precipitation (anhydrous basis)
+  type: input
+  amount: 11.012392857142858
+  unit: kg
+  link:
+    factor: ferric-chloride
+    source: 2 mol Fe per mol P x 90 % of 3.13 kg P per kg of product (US EPA 2010 design ratio as utility-wwtp
+      D-008; removal ASSUMED, D-010)
+  source: 2 mol Fe per mol P x 90 % of 3.13 kg P per kg of product (US EPA 2010 design ratio as utility-wwtp
+    D-008; removal ASSUMED, D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -1827,7 +1867,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:878f15a8d477d30b22de3b09770070c2ed299d9bbc5a1a975e45c7827e5e0448
-    process.yaml: sha256:2084a5f4c6f32bd3d3cd2cc6f42954310326acf70d31daa85c83f19639334059
-    process/flowsheet.yaml: sha256:66464a9325e7077fe920033019dff58f2ab9850ac9bb183452442329812cc0f5
-    process/materials.yaml: sha256:138955cf55b55fdc24e90a38c965de15f4429e78656a1af4c0a0303cef396eb0
+    lca/lca.yaml: sha256:7f31bca84d6de7213b11844b36a9fc8b058973f3a6132aa5d3e88b4b9910097c
+    process.yaml: sha256:33ff6b5c0d48596d5ca31de8e0e81102386bcf06741f70d2606c4fed1897c952
+    process/flowsheet.yaml: sha256:cb961c3fa04d53e5820ad84a4189e2e19050897ac2c9ce640a9641996aa3cef1
+    process/materials.yaml: sha256:f95744e0d6cbbddf3be4c95bad4365c50a531e2c3f457b2014a7884ccbe6dbaa

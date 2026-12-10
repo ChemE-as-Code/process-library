@@ -87,7 +87,7 @@ for el, name in (("Co", "Cobalt"), ("C", "Carbon"), ("N", "Nitrogen"), ("P", "Ph
                   f"carbon of the product {element_kg(rows[('out', 'B12P')], 'C') / prod_kgh:.5g}.", ""]
 co_in = sum(element_kg(v, "Co") for (d, n), v in rows.items() if d == "in")
 co_prod = element_kg(rows[("out", "B12P")], "Co")
-lines += [f"Cobalt: {100 * co_prod / co_in:.1f} % of the cobalt fed leaves in the product, {100 * (1 - co_prod / co_in):.1f} % in the digester effluent (EFF), i.e. {element_kg(rows[('out', 'EFF')], 'Co') / prod_kgh:.4g} kg Co per kg of product as an emission to water or sludge before the polishing's removal (not credited, not modelled).", ""]
+lines += [f"Cobalt: {100 * co_prod / co_in:.1f} % of the cobalt fed leaves in the product, {100 * (1 - co_prod / co_in):.1f} % in the digester effluent (EFF), i.e. {element_kg(rows[('out', 'EFF')], 'Co') / prod_kgh:.4g} kg Co per kg of product to the activated-sludge treatment, ASSUMED to leave with its iron sludge (D-010, D-013).", ""]
 eff = rows[("out", "EFF")]
 eff_kgh = sum(eff.values())
 rho = 1000.0          # kg/m3 ASSUMED
@@ -108,7 +108,7 @@ lines += ["## Digester effluent (stream to EFF), concentrations at an ASSUMED 10
           f"| sodium sulfate | {1e6 * eff.get('NA2SO4', 0) / eff_kgh:.0f} | {eff.get('NA2SO4', 0) / prod_kgh:.4g} |",
           f"| dissolved cyanocobalamin and hydroxocobalamin | {1e6 * (eff.get('B12', 0) + eff.get('HOCBL', 0)) / eff_kgh:.1f} | {(eff.get('B12', 0) + eff.get('HOCBL', 0)) / prod_kgh:.4g} |",
           f"| cyanate | {1e6 * eff.get('NACNO', 0) / eff_kgh:.1f} | {eff.get('NACNO', 0) / prod_kgh:.4g} |", "",
-          "The treatment of this effluent is NOT demonstrated: cobalt at this concentration inhibits methanogens (tolerated range 0.05-1 mg/L) and exceeds any discharge limit; the sulfate would be reduced to H2S in the digester; the real plant of CN109354348A needs Fenton, UF/RO and evaporation. The model digests it as is and polishes it with aeration electricity only (D-010).", ""]
+          "The treatment of this effluent is NOT demonstrated: cobalt at this concentration inhibits methanogens (tolerated range 0.05-1 mg/L) and exceeds any discharge limit; the sulfate would be reduced to H2S in the digester; the real plant of CN109354348A needs Fenton, UF/RO and evaporation. The model digests it as is and treats it in a screening activated-sludge plant (nitrification, denitrification, ferric chloride; aeration, chemical, N2O and CH4 counted, D-010).", ""]
 (ROOT / "checks").mkdir(exist_ok=True)
 Path(ROOT / "checks/balances.md").write_bytes(("\n".join(lines) + "\n").encode())
 print("\n".join(lines))
