@@ -1,0 +1,194 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PROD",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "shares",
+  "inputs": {
+    "process.yaml": "sha256:786a92889d38bafd6b53c11246abebd1fb4b8877aa52c68274ad0589b6e57532",
+    "process/materials.yaml": "sha256:e19e991afa6fa3535370142094e2eed21bf7b7130c91b68d72075cea0f00edfb",
+    "process/flowsheet.yaml": "sha256:acbc2a5066d0caf6a38b9fbd56c10c4e03d8f7c31eb4286a9c5326e9ce5b9986",
+    "lca/lca.yaml": "sha256:1bd18b10605a2e29a053bfca414bb8dee03a31f57d4bad24b67cc8427348ac70",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:dded1fa3f56bd515294823471cfa69fa217a43067190e05848ee34d93171c2e5",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 8,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:HYD": "gap",
+      "feed:ACF": "gap",
+      "feed:PWF": "gap",
+      "feed:DWF": "gap",
+      "feed:ACL": "gap",
+      "feed:LPS": "gap",
+      "feed:POWER": "gap",
+      "product:PROD": "none",
+      "product:LIQ": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.625,
+    "C": 4.0,
+    "dqr_pef": 2.6562,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 8
+  },
+  "balance": {
+    "dataset": "aluminium-sulfate-solid-and-liquid-from-aluminium-hydroxide-and-sulfuric-acid-36-kt-a-solid-72-kt-a-liquid",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 13499.9796,
+      "out": 13499.96,
+      "residual": 0.0196,
+      "relative": 1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "Al": {
+        "in": 811.769432006,
+        "out": 811.792761807,
+        "residual": -0.0233298,
+        "relative": -2.9e-05,
+        "closed": true
+      },
+      "H": {
+        "in": 939.319482536,
+        "out": 939.327263932,
+        "residual": -0.007781396,
+        "relative": -8e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 10318.258279722,
+        "out": 10318.260913562,
+        "residual": -0.002633841,
+        "relative": -0.0,
+        "closed": true
+      },
+      "S": {
+        "in": 1430.632405736,
+        "out": 1430.579056199,
+        "residual": 0.053349537,
+        "relative": 3.7e-05,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 19.25,
+        "electricity": 66.4,
+        "heat rejected": 1471.6
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:hydrate-iron": {
+        "direction": "input",
+        "amount": 0.37375,
+        "unit": "kg"
+      },
+      "cutoff:sodium-chlorate": {
+        "direction": "input",
+        "amount": 0.84875,
+        "unit": "kg"
+      },
+      "emission-excluded:acid-mist": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:crusher-dust": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

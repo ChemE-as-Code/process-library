@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 156 public process folders: 156 engineering projects (a `plant.yaml` with a process
+The table lists 157 public process folders: 157 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -52,6 +52,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`adiponitrile-1`](processes/adiponitrile-1/) | Adiponitrile by electrohydrodimerisation of acrylonitrile in undivided cells (lead-alloy cathodes, steel anodes, emulsion electrolyte), nitrogen-diluted anode gas, decantation and distillation; the feed of hexamethylenediamine-1 (100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`alumina-1`](processes/alumina-1/) | Alumina by the Bayer process (3000 t/d smelter-grade alumina, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`aluminium-1`](processes/aluminium-1/) | Primary aluminium by Hall-Heroult electrolysis in point-feed prebake cells (one 350 kA potline on core's electrochemical cell), dry alumina scrubbing with the fluoride returned to the cells, holding furnaces and casting of ingot; anodes bought in | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`aluminium-sulfate-1`](processes/aluminium-sulfate-1/) | Aluminium sulfate, solid and liquid, from aluminium hydroxide and sulfuric acid (36 kt/a solid, 72 kt/a liquid alum) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonia-1`](processes/ammonia-1/) | Ammonia from natural gas (1500 t/d, steam reforming with air-fed secondary reformer, Haber-Bosch loop) | concept (calculation maturity: not recorded; not reviewed) | yes (DEXPI P&IDs (14), BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonia-cracking-1`](processes/ammonia-cracking-1/) | Hydrogen by catalytic ammonia cracking in a fired tubular cracker with PSA purification, the tail gas the only fuel (200 t/d) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`ammonium-hydroxide-1`](processes/ammonium-hydroxide-1/) | Ammonium hydroxide (aqueous ammonia, 25 wt% NH3) by absorbing liquid ammonia in demineralised water (20 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
