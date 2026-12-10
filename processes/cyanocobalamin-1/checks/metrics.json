@@ -1,0 +1,779 @@
+{
+  "case": "design",
+  "product": "B12P",
+  "component": "B12S",
+  "basis": "kg per kg of product",
+  "product_kg_h": 1.12501,
+  "pmi": 10826.2,
+  "pmi_by_class": {
+    "reagents": 1846.98,
+    "solvents": 84.401,
+    "water": 8892.07,
+    "consumables": 2.76822,
+    "unclassified": 0.0
+  },
+  "cef": 10825.2,
+  "sef": 1848.74,
+  "solvent_intensity": 84.401,
+  "water_intensity": 8892.07,
+  "solvent_fate": {
+    "recovered": 0.0,
+    "incinerated": 0.0,
+    "other_waste": 8.43979,
+    "emitted": 0.0,
+    "in_product": 0.00286462,
+    "unknown": 0.0
+  },
+  "inputs_kg_h": {
+    "reagents": 2077.86,
+    "solvents": 94.9517,
+    "water": 10003.6,
+    "consumables": 3.11427,
+    "unclassified": 0.0
+  },
+  "classes": [
+    {
+      "component": "H2O",
+      "pmi_class": "water",
+      "rule": "formula H2O",
+      "kg_h": 10003.6
+    },
+    {
+      "component": "SUC",
+      "pmi_class": "reagents",
+      "rule": "declared pmi_class reagent",
+      "kg_h": 1179.65
+    },
+    {
+      "component": "NSM",
+      "pmi_class": "reagents",
+      "rule": "reactant of AN_NSM",
+      "kg_h": 401.083
+    },
+    {
+      "component": "ASH",
+      "pmi_class": "reagents",
+      "rule": "declared pmi_class reagent",
+      "kg_h": 273.26
+    },
+    {
+      "component": "CSLO",
+      "pmi_class": "reagents",
+      "rule": "reactant of AN_CSLO",
+      "kg_h": 120.465
+    },
+    {
+      "component": "BET",
+      "pmi_class": "reagents",
+      "rule": "reactant of BETM",
+      "kg_h": 19.6262
+    },
+    {
+      "component": "DMBI",
+      "pmi_class": "reagents",
+      "rule": "reactant of PROD",
+      "kg_h": 0.706542
+    },
+    {
+      "component": "COCL",
+      "pmi_class": "reagents",
+      "rule": "reactant of PROD",
+      "kg_h": 0.653839
+    },
+    {
+      "component": "DAP",
+      "pmi_class": "reagents",
+      "rule": "reactant of PROD",
+      "kg_h": 15.7009
+    },
+    {
+      "component": "NH3",
+      "pmi_class": "reagents",
+      "rule": "reactant of GROWS",
+      "kg_h": 31.0965
+    },
+    {
+      "component": "NACN",
+      "pmi_class": "reagents",
+      "rule": "reactant of CNC",
+      "kg_h": 0.0712724
+    },
+    {
+      "component": "NAOH",
+      "pmi_class": "reagents",
+      "rule": "declared pmi_class reagent",
+      "kg_h": 27.6886
+    },
+    {
+      "component": "H2O2",
+      "pmi_class": "reagents",
+      "rule": "reactant of CD",
+      "kg_h": 0.0154336
+    },
+    {
+      "component": "ACE",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 94.9517
+    },
+    {
+      "component": "H2SO4",
+      "pmi_class": "reagents",
+      "rule": "reactant of NEUT",
+      "kg_h": 7.83892
+    }
+  ],
+  "consumables_kg_h": {
+    "resin-adsorbent": 0.596909,
+    "alumina-adsorbent": 2.51736
+  },
+  "excluded": [
+    "BGS",
+    "POWER",
+    "AIRF",
+    "AIRB"
+  ],
+  "steps": [
+    {
+      "block": "MED",
+      "title": "Medium preparation and continuous sterilisation",
+      "pmi": 8266.82,
+      "by_class": {
+        "reagents": 1787.68,
+        "solvents": 0.0,
+        "water": 6479.14,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [],
+      "cumulative_pmi": 8266.82
+    },
+    {
+      "block": "SEED",
+      "title": "Seed train (1 m3 and 10 m3)",
+      "pmi": 2.49404,
+      "by_class": {
+        "reagents": 0.623509,
+        "solvents": 0.0,
+        "water": 1.87053,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "MED"
+      ],
+      "cumulative_pmi": 8269.31
+    },
+    {
+      "block": "FERM",
+      "title": "Production fermenter (120 m3)",
+      "pmi": 108.07,
+      "by_class": {
+        "reagents": 27.0176,
+        "solvents": 0.0,
+        "water": 81.0528,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "MED",
+        "SEED"
+      ],
+      "cumulative_pmi": 8377.38
+    },
+    {
+      "block": "EXT",
+      "title": "Heat extraction and cooling",
+      "pmi": 7.11009,
+      "by_class": {
+        "reagents": 6.96788,
+        "solvents": 0.0,
+        "water": 0.142202,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "FERM",
+        "MED",
+        "SEED"
+      ],
+      "cumulative_pmi": 8384.49
+    },
+    {
+      "block": "CLAR",
+      "title": "Clarification (decanter and ceramic UF)",
+      "pmi": 0.0,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "EXT",
+        "FERM",
+        "MED",
+        "SEED"
+      ],
+      "cumulative_pmi": 8384.49
+    },
+    {
+      "block": "CYAN",
+      "title": "Cyanidation",
+      "pmi": 66.67,
+      "by_class": {
+        "reagents": 21.3775,
+        "solvents": 0.0,
+        "water": 45.2925,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "EXT",
+        "FERM",
+        "MED",
+        "SEED"
+      ],
+      "cumulative_pmi": 8451.16
+    },
+    {
+      "block": "RES",
+      "title": "Resin adsorption and elution",
+      "pmi": 1322.64,
+      "by_class": {
+        "reagents": 3.29777,
+        "solvents": 19.6567,
+        "water": 1299.69,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CRYS",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "POL",
+        "SEED",
+        "SOLV"
+      ],
+      "cumulative_pmi": 10823.4
+    },
+    {
+      "block": "POL",
+      "title": "Alumina polish",
+      "pmi": 1014.81,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 29.9355,
+        "water": 984.871,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CRYS",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "RES",
+        "SEED",
+        "SOLV"
+      ],
+      "cumulative_pmi": 10823.4
+    },
+    {
+      "block": "CRYS",
+      "title": "Antisolvent crystallisation, filtration and drying",
+      "pmi": 34.8087,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 34.8087,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "POL",
+        "RES",
+        "SEED",
+        "SOLV"
+      ],
+      "cumulative_pmi": 10823.4
+    },
+    {
+      "block": "SOLV",
+      "title": "Solvent recovery",
+      "pmi": 0.0,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CRYS",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "POL",
+        "RES",
+        "SEED"
+      ],
+      "cumulative_pmi": 10823.4
+    },
+    {
+      "block": "CND",
+      "title": "Cyanide destruction",
+      "pmi": 0.0274373,
+      "by_class": {
+        "reagents": 0.0137187,
+        "solvents": 0.0,
+        "water": 0.0137187,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CRYS",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "POL",
+        "RES",
+        "SEED",
+        "SOLV"
+      ],
+      "cumulative_pmi": 10823.4
+    },
+    {
+      "block": "WWT",
+      "title": "Anaerobic treatment (digester and biogas separation)",
+      "pmi": 0.0,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CND",
+        "CRYS",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "POL",
+        "RES",
+        "SEED",
+        "SOLV"
+      ],
+      "cumulative_pmi": 10823.4
+    },
+    {
+      "block": "BLR",
+      "title": "Biogas boiler",
+      "pmi": 0.0,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CLAR",
+        "CND",
+        "CRYS",
+        "CYAN",
+        "EXT",
+        "FERM",
+        "MED",
+        "POL",
+        "RES",
+        "SEED",
+        "SOLV",
+        "WWT"
+      ],
+      "cumulative_pmi": 10823.4
+    }
+  ],
+  "atom_economy": [
+    {
+      "reaction": "GROWS",
+      "by_product": {
+        "X": 0.308559,
+        "CO2": 0.450805,
+        "H2O": 0.240637
+      },
+      "desired": null
+    },
+    {
+      "reaction": "GROW",
+      "by_product": {
+        "X": 0.308559,
+        "CO2": 0.450805,
+        "H2O": 0.240637
+      },
+      "desired": null
+    },
+    {
+      "reaction": "MAINT",
+      "by_product": {
+        "CO2": 0.727148,
+        "H2O": 0.272852
+      },
+      "desired": null
+    },
+    {
+      "reaction": "PROD",
+      "by_product": {
+        "HOCBL": 0.00473255,
+        "NH4CL": 0.000376031,
+        "CO2": 0.721956,
+        "H2O": 0.272935
+      },
+      "desired": null
+    },
+    {
+      "reaction": "BETM",
+      "by_product": {
+        "CO2": 0.711806,
+        "NH3": 0.0550923,
+        "H2O": 0.233101
+      },
+      "desired": null
+    },
+    {
+      "reaction": "CNC",
+      "by_product": {
+        "B12": 0.971336,
+        "NAOH": 0.0286638
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT",
+      "by_product": {
+        "NA2SO4": 0.797659,
+        "H2O": 0.202341
+      },
+      "desired": null
+    },
+    {
+      "reaction": "CD",
+      "by_product": {
+        "NACNO": 0.783009,
+        "H2O": 0.216991
+      },
+      "desired": null
+    },
+    {
+      "reaction": "AN_SUC",
+      "by_product": {
+        "CH4": 0.267152,
+        "CO2": 0.732848
+      },
+      "desired": null
+    },
+    {
+      "reaction": "AN_BET",
+      "by_product": {
+        "CH4": 0.314203,
+        "CO2": 0.574613,
+        "NH3": 0.111184
+      },
+      "desired": null
+    },
+    {
+      "reaction": "AN_ACE",
+      "by_product": {
+        "CH4": 0.421657,
+        "CO2": 0.578343
+      },
+      "desired": null
+    },
+    {
+      "reaction": "AN_X",
+      "by_product": {
+        "CH4": 0.257311,
+        "CO2": 0.638629,
+        "NH3": 0.10406
+      },
+      "desired": null
+    },
+    {
+      "reaction": "AN_NSM",
+      "by_product": {
+        "CH4": 0.208412,
+        "CO2": 0.682389,
+        "NH3": 0.109198
+      },
+      "desired": null
+    },
+    {
+      "reaction": "AN_CSLO",
+      "by_product": {
+        "CH4": 0.251609,
+        "CO2": 0.668471,
+        "NH3": 0.0799208
+      },
+      "desired": null
+    },
+    {
+      "reaction": "BOIL",
+      "by_product": {
+        "CO2": 0.549844,
+        "H2O": 0.450156
+      },
+      "desired": null
+    }
+  ],
+  "rme": [],
+  "findings": [
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable gmp-fans is in kWh, not a mass: not counted in the PMI",
+      "line": 263,
+      "ids": [
+        "gmp-fans"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:gmp-fans"
+    },
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable gmp-sip-heat-boiler is in kWh, not a mass: not counted in the PMI",
+      "line": 269,
+      "ids": [
+        "gmp-sip-heat-boiler"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:gmp-sip-heat-boiler"
+    },
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable gmp-sip-heat-surplus is in kWh, not a mass: not counted in the PMI",
+      "line": 276,
+      "ids": [
+        "gmp-sip-heat-surplus"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:gmp-sip-heat-surplus"
+    },
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable gmp-sip-heat-purchased is in kWh, not a mass: not counted in the PMI",
+      "line": 283,
+      "ids": [
+        "gmp-sip-heat-purchased"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:gmp-sip-heat-purchased"
+    },
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable gmp-cool is in kWh, not a mass: not counted in the PMI",
+      "line": 289,
+      "ids": [
+        "gmp-cool"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:gmp-cool"
+    },
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable wfi is in kWh, not a mass: not counted in the PMI",
+      "line": 295,
+      "ids": [
+        "wfi"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:wfi"
+    },
+    {
+      "file": "lca/lca.yaml",
+      "level": "warning",
+      "rule": "cheme.metrics-consumable",
+      "message": "consumable aerobic-polish is in kWh, not a mass: not counted in the PMI",
+      "line": 301,
+      "ids": [
+        "aerobic-polish"
+      ],
+      "hint": "give it in kg (a volume times its sourced density)",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "lca/lca.yaml#metrics-consumable:aerobic-polish"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step SD101 forms CO2, H2O, X: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 642,
+      "ids": [
+        "SD101"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:SD101"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step F101 forms CO2, H2O, HOCBL, NH3, NH4CL, X: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 687,
+      "ids": [
+        "F101"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:F101"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step R201 forms B12, H2O, NA2SO4, NAOH: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 932,
+      "ids": [
+        "R201"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:R201"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step R301 forms H2O, NACNO: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1351,
+      "ids": [
+        "R301"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:R301"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step AN401 forms CH4, CO2, NH3: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1396,
+      "ids": [
+        "AN401"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:AN401"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step BG101 forms CO2, H2O: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1454,
+      "ids": [
+        "BG101"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:BG101"
+    }
+  ],
+  "inputs": {
+    "lca/lca.yaml": "sha256:7322f303cea28bab9303cc49d5c4233f86adaf7fdce3d55f87e114ab8cc45d4e",
+    "plant.yaml": "sha256:5dfbc31fdc29f46e3aa0c1b354b4d74eb310e27a1bc192c12ba62f518edf648c",
+    "process/flowsheet.yaml": "sha256:66464a9325e7077fe920033019dff58f2ab9850ac9bb183452442329812cc0f5",
+    "process/materials.yaml": "sha256:138955cf55b55fdc24e90a38c965de15f4429e78656a1af4c0a0303cef396eb0",
+    "process/reactions.yaml": "sha256:5d383b76b669786c846942e24ea9c0610cf151a501e871b11f8dcaf8cfdc5eb0",
+    "process/recipe.yaml": "sha256:8d0b506a25a2b9379d3161a9664718b83fc37cab1c2d3a9d539093d6653da9ba"
+  }
+}
