@@ -516,6 +516,14 @@ kpis:
     title: Hydrogen consumption per kg of 1,4-butanediol (butynediol hydrogenation)
     unit: kg/kg
     no_open_reference: "No open source with a plant's hydrogen use per kg of 1,4-butanediol found (searched 2026-12-02 as for bdo-specific-acetylene; US 6 262 317 B1 gives the hydrogen-to-butynediol ratio at the reactor inlet, at least 3:1, and the product composition, not the hydrogen per product). The stoichiometric floor is 0.0447 kg/kg (2 x 2.016 / 90.122)."
+  hdo-specific-adipic-acid:
+    title: Adipic acid consumption per kg of 1,6-hexanediol (esterification and ester hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's adipic acid use per kg of 1,6-hexanediol found (searched 2026-12-10: US 8 124 815 B2 and US 8 236 996 B2 give a laboratory example with about 90 % yield after a batch distillation, US 6 008 418 A claims above 95 % on its own C6 acid mixture, Wikipedia names the route without figures; no producer consumption figure). The stoichiometric floor is 1.2367 kg/kg (146.142 / 118.176)."
+  hdo-specific-hydrogen:
+    title: Hydrogen consumption per kg of 1,6-hexanediol (dimethyl adipate hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 1,6-hexanediol found (searched 2026-12-10 as for hdo-specific-adipic-acid; US 8 124 815 B2 Example 1 gives 4.5 mol of fresh hydrogen per mol of DMA at laboratory scale, the basis of this entry's spec, so not an independent reference). The stoichiometric floor is 0.0682 kg/kg (4 x 2.016 / 118.176)."
 
   vam-specific-ethylene:
     title: Ethylene consumption per kg of vinyl acetate (gas-phase acetoxylation)
@@ -976,6 +984,12 @@ datasets:
     kpis:
       bdo-specific-acetylene: {expression: feed:ACET / product:BDOP, per: product:BDOP}
       bdo-specific-hydrogen: {expression: feed:H2F / product:BDOP, per: product:BDOP}
+  - process: 1-6-hexanediol-1
+    dataset: 1-6-hexanediol-from-adipic-acid-esterification-with-methanol-gas-phase-hydrogenation-of-dimethyl-adipate-distillation-30-kt-a
+    conditions: {technology: "adipic acid esterified with methanol over a sulfonic-acid ion exchanger, DMA distilled and hydrogenated in the gas phase over a copper catalyst at 6000 kPa(a) and 473-481 K, methanol recycled, vacuum distillation", basis: "concept balance, the hydrogenation's shares and fresh hydrogen of US 8 124 815 B2 Example 1, the esterification's half ester from US 6 008 418 A's acid number, ASSUMED splits, purge and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      hdo-specific-adipic-acid: {expression: feed:AAF / product:HDOP, per: product:HDOP}
+      hdo-specific-hydrogen: {expression: feed:H2F / product:HDOP, per: product:HDOP}
   - process: ibuprofen-1
     dataset: ibuprofen-by-the-bhc-route-hf-acylation-hydrogenation-and-pd-carbonylation-3500-t-a
     conditions: {technology: "BHC route: acylation of isobutylbenzene with acetic anhydride in anhydrous HF (semi-batch, HF recycled), Raney nickel hydrogenation, Pd-catalysed carbonylation with CO in aqueous HCl; water washes, vacuum distillation, crystallisation from hexane; batch, 3500 t/a", region: generic, year: 2026}
