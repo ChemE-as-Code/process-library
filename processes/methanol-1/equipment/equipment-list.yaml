@@ -5,85 +5,243 @@
 # value of the balance (scripts/loop_balance.py) + 10 % (at least + 2 bar) and + 25 K; one
 # design pressure for the whole HP loop. Sizes, dimensions and weights come at basic
 # engineering (datasheets).
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
   # ---- make-up gas compression (block CMP), sheet P-01
-  - {tag: V-103, type: Vessel, service: Make-up gas suction knock-out drum, sheet: P-01,
-     design_pressure_barg: 28, design_temperature_degc: 65, material: CS,
-     notes: "Added with the P&IDs (D-016, D-017): protects K-101 against liquid from the front end (the make-up gas is dry by D-004, ASSUMED; a reformer upset or condensate carry-over is the case). Design: 2600 kPa(a) + 10 %, 313 K + 25 K (D-012), ASSUMED. On every K-101 stop (the C&E trips and the run status YS-117, I-102) XV-116 isolates the loop and XV-110 the front end, so the suction side (V-103, SG-130, K-101 suction) sees the settle-out of the K-101 discharge volume through the fail-open UV-104 and the seat leakage of CV-103 / XV-116 and of XV-110: PSV-115 on V-103 (D-022). Open: whether the settle-out pressure exceeds 28 barg and the suction side should rather be designed for it (I-10), and the front end's maximum pressure at the battery limit against 28 barg (I-15). Size not calculated."}
-  - {tag: K-101, type: CentrifugalCompressor, service: Make-up synthesis gas compressor, sheet: P-01,
-     design_pressure_barg: 82, design_temperature_degc: 210, material: CS,
-     notes: "2600 -> 7550 kPa(a), 131.5 t/h; ~14.1 MW shaft at isentropic efficiency 0.75 (D-010, ASSUMED). One casing in the PFD; discharge 456 K: intercooling and the number of casings are a basic-engineering choice (D-010). Electric variable-speed drive ASSUMED (D-017). Nozzles N1 (suction) and N2 (discharge) are the process connections; N3 (speed pick-up of SIC-113) and N4 (speed pick-up of the run status YS-117) are instrument connections on the machine, drawn as DEXPI instrument nozzles (D-022 item 7)."}
-  - {tag: E-101, type: TubularHeatExchanger, service: Make-up gas aftercooler, sheet: P-01,
-     design_pressure_barg: 82, design_temperature_degc: 210, material: CS,
-     notes: "456 -> 313 K, ~14.5 MW to cooling water (D-009). Gas in the tubes, cooling water in the shell (D-017). ASSUMED."}
+  - id: eq_v103
+    TagName: V-103
+    type: Vessel
+    EquipmentDescription: Make-up gas suction knock-out drum
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 28, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-017): protects K-101 against liquid from the front end (the make-up gas is dry by D-004, ASSUMED; a reformer upset or condensate carry-over is the case). Design: 2600 kPa(a) + 10 %, 313 K + 25 K (D-012), ASSUMED. On every K-101 stop (the C&E trips and the run status YS-117, I-102) XV-116 isolates the loop and XV-110 the front end, so the suction side (V-103, SG-130, K-101 suction) sees the settle-out of the K-101 discharge volume through the fail-open UV-104 and the seat leakage of CV-103 / XV-116 and of XV-110: PSV-115 on V-103 (D-022). Open: whether the settle-out pressure exceeds 28 barg and the suction side should rather be designed for it (I-10), and the front end''s maximum pressure at the battery limit against 28 barg (I-15). Size not calculated.'
+  - id: eq_k101
+    TagName: K-101
+    type: CentrifugalCompressor
+    EquipmentDescription: Make-up synthesis gas compressor
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 82, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 210, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '2600 -> 7550 kPa(a), 131.5 t/h; ~14.1 MW shaft at isentropic efficiency 0.75 (D-010, ASSUMED). One casing in the PFD; discharge 456 K: intercooling and the number of casings are a basic-engineering choice (D-010). Electric variable-speed drive ASSUMED (D-017). Nozzles N1 (suction) and N2 (discharge) are the process connections; N3 (speed pick-up of SIC-113) and N4 (speed pick-up of the run status YS-117) are instrument connections on the machine, drawn as DEXPI instrument nozzles (D-022 item 7).'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: Make-up gas aftercooler
+    sheet: P-01
+    UpperLimitDesignPressure: {value: 82, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 210, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '456 -> 313 K, ~14.5 MW to cooling water (D-009). Gas in the tubes, cooling water in the shell (D-017). ASSUMED.'
   # ---- synthesis loop (block SYN), sheets P-02 and P-03
-  - {tag: K-102, type: CentrifugalCompressor, service: Recycle circulator, sheet: P-02,
-     design_pressure_barg: 89, design_temperature_degc: 75, material: CS,
-     notes: "7500 -> 8150 kPa(a), 597 t/h (S4); ~4.8 MW shaft (Q3, DWSIM, D-014) at isentropic efficiency 0.75 (D-010, ASSUMED). Often on the make-up compressor's shaft; separate here (D-010). Electric drive ASSUMED."}
-  - {tag: E-102, type: TubularHeatExchanger, service: Converter feed/effluent exchanger, sheet: P-02,
-     design_pressure_barg: 89, design_temperature_degc: 280, material: "CS (hydrogen service: materials per the HP hydrogen rules, open input)",
-     notes: "Feed 323 -> 498 K, effluent 528 -> 372 K, ~98 MW (DWSIM, D-014; the script's 96 MW in D-006); effluent starts to condense in it (vapour fraction 0.97 at the outlet in the script, D-006). Feed in the tubes, effluent in the shell; a cold bypass TV-205 sets the converter inlet temperature (D-018). ASSUMED."}
-  - {tag: R-101, type: TubularHeatExchanger, service: "Methanol converter (boiling-water, catalyst in the tubes)", sheet: P-02,
-     design_pressure_barg: 89, design_temperature_degc: 280, material: "tubes CS / low-alloy (hydrogen service, open input); shell CS",
-     notes: "Isothermal steam-raising converter on Cu/ZnO/Al2O3 (CU_ZNO), outlet 528 K / 7900 kPa(a), ~65.4 MW to MP steam at 2800 kPa(a) (Q4, DWSIM, D-014) (shell design 30 barg, 260 C; D-003). Shell side on natural circulation with the steam drum V-104 (D-018). Catalyst volume and tube count not sized: no kinetics chosen (D-005). Listed as a tubular exchanger because DEXPI has no tubular-reactor class in this list; ASSUMED."}
-  - {tag: V-104, type: Vessel, service: Converter steam drum, sheet: P-02,
-     design_pressure_barg: 30, design_temperature_degc: 260, material: CS,
-     notes: "Added with the P&IDs (D-016, D-018): separates the steam raised in the R-101 shell (natural circulation, riser SW-232, downcomer BW-233), takes the boiler feed water and the continuous blowdown. Design as the R-101 shell (D-003), ASSUMED. Size and circulation ratio not calculated."}
-  - {tag: E-103, type: TubularHeatExchanger, service: Loop cooler / condenser, sheet: P-03,
-     design_pressure_barg: 89, design_temperature_degc: 125, material: CS,
-     notes: "373 -> 313 K, ~57 MW to cooling water; air cooler plus trim cooler is the usual alternative (D-009). ASSUMED."}
-  - {tag: V-101, type: Vessel, service: HP separator (crude methanol), sheet: P-03,
-     design_pressure_barg: 89, design_temperature_degc: 65, material: CS,
-     notes: "313 K, 7500 kPa(a); gas 476 t/h (S10), liquid 121 t/h (S13) (DWSIM, D-014; D-008). Carries the loop relief valve PSV-302 (D-019). ASSUMED."}
+  - id: eq_k102
+    TagName: K-102
+    type: CentrifugalCompressor
+    EquipmentDescription: Recycle circulator
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 89, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '7500 -> 8150 kPa(a), 597 t/h (S4); ~4.8 MW shaft (Q3, DWSIM, D-014) at isentropic efficiency 0.75 (D-010, ASSUMED). Often on the make-up compressor''s shaft; separate here (D-010). Electric drive ASSUMED.'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: Converter feed/effluent exchanger
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 89, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 280, unit: Cel}
+    MaterialOfConstructionCode: 'CS (hydrogen service: materials per the HP hydrogen rules, open input)'
+    note: 'Feed 323 -> 498 K, effluent 528 -> 372 K, ~98 MW (DWSIM, D-014; the script''s 96 MW in D-006); effluent starts to condense in it (vapour fraction 0.97 at the outlet in the script, D-006). Feed in the tubes, effluent in the shell; a cold bypass TV-205 sets the converter inlet temperature (D-018). ASSUMED.'
+  - id: eq_r101
+    TagName: R-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Methanol converter (boiling-water, catalyst in the tubes)'
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 89, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 280, unit: Cel}
+    MaterialOfConstructionCode: 'tubes CS / low-alloy (hydrogen service, open input); shell CS'
+    note: 'Isothermal steam-raising converter on Cu/ZnO/Al2O3 (CU_ZNO), outlet 528 K / 7900 kPa(a), ~65.4 MW to MP steam at 2800 kPa(a) (Q4, DWSIM, D-014) (shell design 30 barg, 260 C; D-003). Shell side on natural circulation with the steam drum V-104 (D-018). Catalyst volume and tube count not sized: no kinetics chosen (D-005). Listed as a tubular exchanger because DEXPI has no tubular-reactor class in this list; ASSUMED.'
+  - id: eq_v104
+    TagName: V-104
+    type: Vessel
+    EquipmentDescription: Converter steam drum
+    sheet: P-02
+    UpperLimitDesignPressure: {value: 30, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 260, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-018): separates the steam raised in the R-101 shell (natural circulation, riser SW-232, downcomer BW-233), takes the boiler feed water and the continuous blowdown. Design as the R-101 shell (D-003), ASSUMED. Size and circulation ratio not calculated.'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: Loop cooler / condenser
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 89, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 125, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '373 -> 313 K, ~57 MW to cooling water; air cooler plus trim cooler is the usual alternative (D-009). ASSUMED.'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: HP separator (crude methanol)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 89, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '313 K, 7500 kPa(a); gas 476 t/h (S10), liquid 121 t/h (S13) (DWSIM, D-014; D-008). Carries the loop relief valve PSV-302 (D-019). ASSUMED.'
   # ---- purification (block PUR), sheets P-03 to P-05
-  - {tag: V-102, type: Vessel, service: LP flash drum (let-down), sheet: P-03,
-     design_pressure_barg: 10, design_temperature_degc: 70, material: CS,
-     notes: "600 kPa(a); gas blow-by from V-101 is a relief case (PSV-311, LZ-306 / XV-306, D-008, D-019). ASSUMED."}
-  - {tag: C-201, type: ProcessColumn, service: Topping column (light ends), sheet: P-04,
-     design_pressure_barg: 5, design_temperature_degc: 180, material: CS,
-     notes: "Top 150 kPa(a), bottom 200 kPa(a); stages not calculated: the shortcut gives no usable number (negative minimum reflux), a rigorous column is needed (D-008, D-014). Design 5 barg and full vacuum (loss of reboiler heat with the condenser running, D-022). ASSUMED."}
-  - {tag: E-201, type: TubularHeatExchanger, service: Topping column condenser, sheet: P-04,
-     design_pressure_barg: 5, design_temperature_degc: 120, material: CS,
-     notes: "~13 MW to cooling water at an ASSUMED reflux of 0.3 kmol per kmol feed (D-008). Partial condenser: the off-gas leaves V-201 (D-020). Process side 5 barg and full vacuum (D-022), ASSUMED."}
-  - {tag: V-201, type: Vessel, service: Topping column reflux drum, sheet: P-04,
-     design_pressure_barg: 5, design_temperature_degc: 120, material: CS,
-     notes: "Added with the P&IDs (D-016, D-020): separates the off-gas (FG-116) from the condensed reflux. Design as C-201 (5 barg and full vacuum), ASSUMED. Size not calculated."}
-  - {tag: P-201A, type: CentrifugalPump, service: Topping column reflux pump, sheet: P-04,
-     design_pressure_barg: 10, design_temperature_degc: 120, material: CS,
-     notes: "Added with the P&IDs (D-016, D-020); P-201B the installed spare. Reflux about 37 t/h (0.3 kmol/kmol feed, D-008). Design ASSUMED, head not calculated."}
-  - {tag: P-201B, type: CentrifugalPump, service: Topping column reflux pump (spare), sheet: P-04,
-     design_pressure_barg: 10, design_temperature_degc: 120, material: CS,
-     notes: "Installed spare of P-201A (D-016, D-020). ASSUMED."}
-  - {tag: E-202, type: TubularHeatExchanger, service: Topping column reboiler, sheet: P-04,
-     design_pressure_barg: 5, design_temperature_degc: 180, material: CS,
-     notes: "~18.0 MW from LP steam 450 kPa(a) (Q6, DWSIM, D-014; D-008, D-009); thermosyphon ASSUMED (D-020). Process side 5 barg and full vacuum (open to the C-201 sump, D-022); steam side 6 barg ASSUMED and full vacuum: with TV-402 closed the steam left in the steam side condenses to vacuum (at about 2.4 kg/m3 that is only about 0.3 % of the steam-side volume as condensate, so it goes to vacuum without flooding), and the check valve CV-439 stops condensate being drawn back from the header into it. The steam side floods in normal operation instead: at low load, with TV-402 throttled (or a closed TV-402 passing), the steam-side pressure falls below the condensate header pressure, ST-439 stalls and condensate backs up over the tubes, which takes heating surface and makes TIC-402 sluggish (D-022; condensate draining and the stall point, I-14)."}
-  - {tag: P-202A, type: CentrifugalPump, service: Topping column bottoms pump (feed to C-202), sheet: P-04,
-     design_pressure_barg: 10, design_temperature_degc: 180, material: CS,
-     notes: "Added with the P&IDs: the pump between the columns that D-008 left open (CM-117, 117.6 t/h); P-202B the installed spare (D-016, D-020). Design ASSUMED, head not calculated."}
-  - {tag: P-202B, type: CentrifugalPump, service: Topping column bottoms pump (spare), sheet: P-04,
-     design_pressure_barg: 10, design_temperature_degc: 180, material: CS,
-     notes: "Installed spare of P-202A (D-016, D-020). ASSUMED."}
-  - {tag: C-202, type: ProcessColumn, service: Refining column, sheet: P-05,
-     design_pressure_barg: 5, design_temperature_degc: 180, material: CS,
-     notes: "Top 110 kPa(a), bottom 200 kPa(a); Grade AA overhead, water bottoms; a fusel-oil side draw is usual but not modelled (no by-products, D-005, D-008); shortcut (DWSIM, D-014): minimum reflux 0.725, minimum stages 17.0, 27.3 theoretical stages at reflux ratio 1.5, a rigorous column still to come. Design 5 barg and full vacuum (D-022). ASSUMED."}
-  - {tag: E-203, type: TubularHeatExchanger, service: Refining column condenser and product cooler, sheet: P-05,
-     design_pressure_barg: 5, design_temperature_degc: 120, material: CS,
-     notes: "~84.5 MW to cooling water at reflux ratio 1.5 (ASSUMED, D-008): the condenser duty Q9 (DWSIM, D-014), plus about 2 MW of product subcooling from 340 to 313 K, a hand estimate that is no flowsheet value (D-014); heat integration with the converter steam or a pressure-staged column pair is a basic-engineering option (D-008). Total condenser (D-020); process side 5 barg and full vacuum (D-022), ASSUMED."}
-  - {tag: V-202, type: Vessel, service: Refining column reflux drum, sheet: P-05,
-     design_pressure_barg: 5, design_temperature_degc: 120, material: CS,
-     notes: "Added with the P&IDs (D-016, D-020): reflux and product surge, vented to the LP flare header on the column pressure (PIC-504). Design as C-202 (5 barg and full vacuum), ASSUMED. Size not calculated."}
-  - {tag: P-203A, type: CentrifugalPump, service: Refining column reflux and product pump, sheet: P-05,
-     design_pressure_barg: 10, design_temperature_degc: 120, material: CS,
-     notes: "Added with the P&IDs (D-016, D-020); P-203B the installed spare. Reflux 156 t/h plus product 104 t/h (reflux ratio 1.5, D-008). Design ASSUMED, head not calculated."}
-  - {tag: P-203B, type: CentrifugalPump, service: Refining column reflux and product pump (spare), sheet: P-05,
-     design_pressure_barg: 10, design_temperature_degc: 120, material: CS,
-     notes: "Installed spare of P-203A (D-016, D-020). ASSUMED."}
-  - {tag: E-204, type: TubularHeatExchanger, service: Refining column reboiler, sheet: P-05,
-     design_pressure_barg: 5, design_temperature_degc: 180, material: CS,
-     notes: "~83.2 MW from LP steam 450 kPa(a) (Q8, DWSIM, D-014; D-008, D-009); thermosyphon ASSUMED (D-020). Process side 5 barg and full vacuum (open to the C-202 sump, D-022); steam side 6 barg ASSUMED and full vacuum: with TV-502 closed the steam left in the steam side condenses to vacuum (about 0.3 % of the steam-side volume as condensate, no flooding), and the check valve CV-542 stops condensate being drawn back from the header into it. The steam side floods in normal operation instead: at low load, with TV-502 throttled (or a closed TV-502 passing), the steam-side pressure falls below the condensate header pressure, ST-542 stalls and condensate backs up over the tubes, which takes heating surface and makes TIC-502 sluggish (D-022; condensate draining and the stall point, I-14). ASSUMED."}
-  - {tag: P-204A, type: CentrifugalPump, service: Refining column bottoms water pump, sheet: P-05,
-     design_pressure_barg: 10, design_temperature_degc: 180, material: CS,
-     notes: "Added with the P&IDs (D-016, D-020); P-204B the installed spare. Bottoms water 13.8 t/h to the battery limit. Design ASSUMED, head not calculated."}
-  - {tag: P-204B, type: CentrifugalPump, service: Refining column bottoms water pump (spare), sheet: P-05,
-     design_pressure_barg: 10, design_temperature_degc: 180, material: CS,
-     notes: "Installed spare of P-204A (D-016, D-020). ASSUMED."}
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: LP flash drum (let-down)
+    sheet: P-03
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 70, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '600 kPa(a); gas blow-by from V-101 is a relief case (PSV-311, LZ-306 / XV-306, D-008, D-019). ASSUMED.'
+  - id: eq_c201
+    TagName: C-201
+    type: ProcessColumn
+    EquipmentDescription: Topping column (light ends)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Top 150 kPa(a), bottom 200 kPa(a); stages not calculated: the shortcut gives no usable number (negative minimum reflux), a rigorous column is needed (D-008, D-014). Design 5 barg and full vacuum (loss of reboiler heat with the condenser running, D-022). ASSUMED.'
+  - id: eq_e201
+    TagName: E-201
+    type: TubularHeatExchanger
+    EquipmentDescription: Topping column condenser
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '~13 MW to cooling water at an ASSUMED reflux of 0.3 kmol per kmol feed (D-008). Partial condenser: the off-gas leaves V-201 (D-020). Process side 5 barg and full vacuum (D-022), ASSUMED.'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: Topping column reflux drum
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-020): separates the off-gas (FG-116) from the condensed reflux. Design as C-201 (5 barg and full vacuum), ASSUMED. Size not calculated.'
+  - id: eq_p201a
+    TagName: P-201A
+    type: CentrifugalPump
+    EquipmentDescription: Topping column reflux pump
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-020); P-201B the installed spare. Reflux about 37 t/h (0.3 kmol/kmol feed, D-008). Design ASSUMED, head not calculated.'
+  - id: eq_p201b
+    TagName: P-201B
+    type: CentrifugalPump
+    EquipmentDescription: Topping column reflux pump (spare)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Installed spare of P-201A (D-016, D-020). ASSUMED.'
+  - id: eq_e202
+    TagName: E-202
+    type: TubularHeatExchanger
+    EquipmentDescription: Topping column reboiler
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '~18.0 MW from LP steam 450 kPa(a) (Q6, DWSIM, D-014; D-008, D-009); thermosyphon ASSUMED (D-020). Process side 5 barg and full vacuum (open to the C-201 sump, D-022); steam side 6 barg ASSUMED and full vacuum: with TV-402 closed the steam left in the steam side condenses to vacuum (at about 2.4 kg/m3 that is only about 0.3 % of the steam-side volume as condensate, so it goes to vacuum without flooding), and the check valve CV-439 stops condensate being drawn back from the header into it. The steam side floods in normal operation instead: at low load, with TV-402 throttled (or a closed TV-402 passing), the steam-side pressure falls below the condensate header pressure, ST-439 stalls and condensate backs up over the tubes, which takes heating surface and makes TIC-402 sluggish (D-022; condensate draining and the stall point, I-14).'
+  - id: eq_p202a
+    TagName: P-202A
+    type: CentrifugalPump
+    EquipmentDescription: Topping column bottoms pump (feed to C-202)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs: the pump between the columns that D-008 left open (CM-117, 117.6 t/h); P-202B the installed spare (D-016, D-020). Design ASSUMED, head not calculated.'
+  - id: eq_p202b
+    TagName: P-202B
+    type: CentrifugalPump
+    EquipmentDescription: Topping column bottoms pump (spare)
+    sheet: P-04
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Installed spare of P-202A (D-016, D-020). ASSUMED.'
+  - id: eq_c202
+    TagName: C-202
+    type: ProcessColumn
+    EquipmentDescription: Refining column
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Top 110 kPa(a), bottom 200 kPa(a); Grade AA overhead, water bottoms; a fusel-oil side draw is usual but not modelled (no by-products, D-005, D-008); shortcut (DWSIM, D-014): minimum reflux 0.725, minimum stages 17.0, 27.3 theoretical stages at reflux ratio 1.5, a rigorous column still to come. Design 5 barg and full vacuum (D-022). ASSUMED.'
+  - id: eq_e203
+    TagName: E-203
+    type: TubularHeatExchanger
+    EquipmentDescription: Refining column condenser and product cooler
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '~84.5 MW to cooling water at reflux ratio 1.5 (ASSUMED, D-008): the condenser duty Q9 (DWSIM, D-014), plus about 2 MW of product subcooling from 340 to 313 K, a hand estimate that is no flowsheet value (D-014); heat integration with the converter steam or a pressure-staged column pair is a basic-engineering option (D-008). Total condenser (D-020); process side 5 barg and full vacuum (D-022), ASSUMED.'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: Refining column reflux drum
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-020): reflux and product surge, vented to the LP flare header on the column pressure (PIC-504). Design as C-202 (5 barg and full vacuum), ASSUMED. Size not calculated.'
+  - id: eq_p203a
+    TagName: P-203A
+    type: CentrifugalPump
+    EquipmentDescription: Refining column reflux and product pump
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-020); P-203B the installed spare. Reflux 156 t/h plus product 104 t/h (reflux ratio 1.5, D-008). Design ASSUMED, head not calculated.'
+  - id: eq_p203b
+    TagName: P-203B
+    type: CentrifugalPump
+    EquipmentDescription: Refining column reflux and product pump (spare)
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 120, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Installed spare of P-203A (D-016, D-020). ASSUMED.'
+  - id: eq_e204
+    TagName: E-204
+    type: TubularHeatExchanger
+    EquipmentDescription: Refining column reboiler
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '~83.2 MW from LP steam 450 kPa(a) (Q8, DWSIM, D-014; D-008, D-009); thermosyphon ASSUMED (D-020). Process side 5 barg and full vacuum (open to the C-202 sump, D-022); steam side 6 barg ASSUMED and full vacuum: with TV-502 closed the steam left in the steam side condenses to vacuum (about 0.3 % of the steam-side volume as condensate, no flooding), and the check valve CV-542 stops condensate being drawn back from the header into it. The steam side floods in normal operation instead: at low load, with TV-502 throttled (or a closed TV-502 passing), the steam-side pressure falls below the condensate header pressure, ST-542 stalls and condensate backs up over the tubes, which takes heating surface and makes TIC-502 sluggish (D-022; condensate draining and the stall point, I-14). ASSUMED.'
+  - id: eq_p204a
+    TagName: P-204A
+    type: CentrifugalPump
+    EquipmentDescription: Refining column bottoms water pump
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Added with the P&IDs (D-016, D-020); P-204B the installed spare. Bottoms water 13.8 t/h to the battery limit. Design ASSUMED, head not calculated.'
+  - id: eq_p204b
+    TagName: P-204B
+    type: CentrifugalPump
+    EquipmentDescription: Refining column bottoms water pump (spare)
+    sheet: P-05
+    UpperLimitDesignPressure: {value: 10, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 180, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Installed spare of P-204A (D-016, D-020). ASSUMED.'

@@ -3,34 +3,86 @@
 # with the duties the balance gives (per hour of the 300 kt/a design case, 37.5 t/h of pellets).
 # Volumes, design pressures, temperatures and materials are not set yet (basic engineering). All
 # values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: K-101, type: Compressor, service: "Ethylene feed compressor, 1900 to 4400 kPa(a), with the ethylene purification beds upstream",
-     notes: "37.2 t/h; 1.09 MW (P1, isentropic efficiency 0.75 ASSUMED); no aftercooler, the loop takes its heat (D-008)."}
-  - {tag: R-101, type: Reactor, service: "Loop reactor: vertical jacketed pipe loop in isobutane, 373 K, 4100 kPa(a), Ziegler-Natta catalyst",
-     notes: "POL BREF: 90-110 degC, 3-4.5 MPa, 15-100 m3 loops, up to 350 kt/a; 39.3 MW to the cooling-water jackets (Q1, core); residence time and volume not sized (D-004)."}
-  - {tag: P-101, type: Pump, service: "Loop circulation pump (in-line axial), slurry at 6 to 10 m/s (POL BREF)",
-     notes: "1.5 MW (P2, ASSUMED, D-008)."}
-  - {tag: V-201, type: Vessel, service: "Flash tank at 150 kPa(a) with the steam-traced flash line",
-     notes: "0.46 MW of LP steam (Q2) to leave gas and powder at 343 K (D-006)."}
-  - {tag: C-201, type: Vessel, service: "Purge column: counter-current nitrogen sweep of the powder",
-     notes: "10 kg nitrogen per t of polymer, once through (ASSUMED, D-006)."}
-  - {tag: V-203, type: Package, service: "Vent recovery unit on the purge-column gas: compressor, condenser, chiller, membrane",
-     notes: "95 % of the isobutane and 1-butene recovered (ASSUMED); 69 kW (P7), 0.13 MW to cooling water (Q5) (D-006)."}
-  - {tag: K-201, type: Compressor, service: "Recycle gas compressor, two stages with an intercooler, 150 to 1450 kPa(a)",
-     notes: "24.5 t/h of flash gas; 1.09 MW (P3, ASSUMED efficiency 0.75) (D-008)."}
-  - {tag: E-202, type: HeatExchanger, service: "Recycle condenser (and K-201's intercooler) on cooling water",
-     notes: "3.30 MW (Q3) (D-008)."}
-  - {tag: V-202, type: Vessel, service: "Recycle condensate drum, 313 K, 1400 kPa(a)", notes: "D-006"}
-  - {tag: C-301, type: Column, service: "Lights column: hydrogen, ethylene and ethane overhead from the uncondensed recycle gas; refrigerated partial condenser",
-     notes: "0.90 t/h feed; reboiler 56 kW LP steam (Q4), refrigeration 50 kW (P4), reflux 1 mol/mol ASSUMED; stages not designed (D-006, L-5)."}
-  - {tag: K-301, type: Compressor, service: "Lights recycle compressor, 1400 to 4400 kPa(a)", notes: "0.43 t/h; 19 kW (P5) (D-008)."}
-  - {tag: P-201, type: CentrifugalPump, service: "Diluent recycle pump, 1400 to 4400 kPa(a)", notes: "24.4 t/h; 58 kW (P6) (D-008)."}
-  - {tag: V-204, type: Vessel, service: "Diluent treaters (alumina and molecular sieve beds, two in turn) removing water and catalyst poisons",
-     notes: "POL BREF section 3.2.3.1.2; regeneration not modelled (D-006)."}
-  - {tag: X-301, type: Package, service: "Extruder with melt pump, underwater pelletiser, pellet water loop and centrifugal dryer",
-     notes: "37.6 t/h of powder melted to 493 K; 6.71 MW (P8, from the polymer's enthalpy rise over a drive efficiency of 0.93, ASSUMED); pellet water cooler 6.22 MW (Q6) (D-008)."}
-  - {tag: T-401, type: Silo, service: "Blending and degassing silos with air sweep and pneumatic conveying",
-     notes: "0.2 kg air per kg of pellets (ASSUMED); 0.40 MW (P9) (D-006)."}
-  - {tag: X-401, type: Flare, service: "Elevated flare for the lights purge and the vent recovery off-gas",
-     notes: "0.64 t/h of gas; 98 % combustion efficiency ASSUMED (D-007)."}
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Ethylene feed compressor, 1900 to 4400 kPa(a), with the ethylene purification beds upstream'
+    note: '37.2 t/h; 1.09 MW (P1, isentropic efficiency 0.75 ASSUMED); no aftercooler, the loop takes its heat (D-008).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Loop reactor: vertical jacketed pipe loop in isobutane, 373 K, 4100 kPa(a), Ziegler-Natta catalyst'
+    note: 'POL BREF: 90-110 degC, 3-4.5 MPa, 15-100 m3 loops, up to 350 kt/a; 39.3 MW to the cooling-water jackets (Q1, core); residence time and volume not sized (D-004).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Loop circulation pump (in-line axial), slurry at 6 to 10 m/s (POL BREF)'
+    note: '1.5 MW (P2, ASSUMED, D-008).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: Flash tank at 150 kPa(a) with the steam-traced flash line
+    note: 0.46 MW of LP steam (Q2) to leave gas and powder at 343 K (D-006).
+  - id: eq_c201
+    TagName: C-201
+    type: Vessel
+    EquipmentDescription: 'Purge column: counter-current nitrogen sweep of the powder'
+    note: '10 kg nitrogen per t of polymer, once through (ASSUMED, D-006).'
+  - id: eq_v203
+    TagName: V-203
+    type: Package
+    EquipmentDescription: 'Vent recovery unit on the purge-column gas: compressor, condenser, chiller, membrane'
+    note: '95 % of the isobutane and 1-butene recovered (ASSUMED); 69 kW (P7), 0.13 MW to cooling water (Q5) (D-006).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Recycle gas compressor, two stages with an intercooler, 150 to 1450 kPa(a)'
+    note: '24.5 t/h of flash gas; 1.09 MW (P3, ASSUMED efficiency 0.75) (D-008).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: Recycle condenser (and K-201's intercooler) on cooling water
+    note: 3.30 MW (Q3) (D-008).
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: 'Recycle condensate drum, 313 K, 1400 kPa(a)'
+    note: D-006
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Lights column: hydrogen, ethylene and ethane overhead from the uncondensed recycle gas; refrigerated partial condenser'
+    note: '0.90 t/h feed; reboiler 56 kW LP steam (Q4), refrigeration 50 kW (P4), reflux 1 mol/mol ASSUMED; stages not designed (D-006, L-5).'
+  - id: eq_k301
+    TagName: K-301
+    type: Compressor
+    EquipmentDescription: 'Lights recycle compressor, 1400 to 4400 kPa(a)'
+    note: 0.43 t/h; 19 kW (P5) (D-008).
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: 'Diluent recycle pump, 1400 to 4400 kPa(a)'
+    note: 24.4 t/h; 58 kW (P6) (D-008).
+  - id: eq_v204
+    TagName: V-204
+    type: Vessel
+    EquipmentDescription: 'Diluent treaters (alumina and molecular sieve beds, two in turn) removing water and catalyst poisons'
+    note: POL BREF section 3.2.3.1.2; regeneration not modelled (D-006).
+  - id: eq_x301
+    TagName: X-301
+    type: Package
+    EquipmentDescription: 'Extruder with melt pump, underwater pelletiser, pellet water loop and centrifugal dryer'
+    note: '37.6 t/h of powder melted to 493 K; 6.71 MW (P8, from the polymer''s enthalpy rise over a drive efficiency of 0.93, ASSUMED); pellet water cooler 6.22 MW (Q6) (D-008).'
+  - id: eq_t401
+    TagName: T-401
+    type: Silo
+    EquipmentDescription: Blending and degassing silos with air sweep and pneumatic conveying
+    note: 0.2 kg air per kg of pellets (ASSUMED); 0.40 MW (P9) (D-006).
+  - id: eq_x401
+    TagName: X-401
+    type: Flare
+    EquipmentDescription: Elevated flare for the lights purge and the vent recovery off-gas
+    note: 0.64 t/h of gas; 98 % combustion efficiency ASSUMED (D-007).

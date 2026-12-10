@@ -1,0 +1,96 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:4f0b7b1a1a6a743e4875ec46f960638aeb1bbd6cc0f03b9af64196420042edc3
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Dry-grind corn ethanol (DESIGN.md D-001, D-004). Corn is NONCONVENTIONAL: it is represented by
+# LUMPED model components with a nominal formula so that the elements balance, not by molecular
+# identities, following SRC-1's simplified corn (70 % starch, 18 % suspended and 12 % dissolved
+# non-fermentables, dry basis):
+# - STARCH: anhydroglucose unit C6H10O5 (the alpha-glucan of the kernel);
+# - NFS: suspended non-fermentables (fibre, protein, oil), lumped as C6H10O5 (ASSUMED nominal
+#   formula: the protein's nitrogen and the oil's lower oxygen content are not represented, L-2);
+# - NFD: dissolved non-fermentables (soluble protein, sugars, ash), lumped as C6H10O5 (ASSUMED,
+#   L-2);
+# - CO2B: biogenic CO2 from the fermentation (carbon from the corn), kept apart from the fossil
+#   CO2 of the dryer's natural gas burner, for the LCI (D-012).
+# No CAS is given for lumped components. Molar masses from the IUPAC 2021 abridged standard
+# atomic weights applied to the formula. Normal boiling points from the `chemicals` 1.5.2 package
+# (DESIGN.md SRC-3): water, ethanol, methane, oxygen and nitrogen by its `HEOS` method (the
+# CoolProp reference equations of state as packaged), acetic acid by `CRC_ORG` (the CRC Handbook's
+# organic table as packaged; the handbook not read here).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.124, unit: K}
+  - id: starch
+    Label: Starch (anhydroglucose unit; lumped model component)
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: nfs
+    Label: 'Suspended non-fermentables of corn (fibre, protein, oil; lumped as hexosan)'
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: nfd
+    Label: 'Dissolved non-fermentables of corn (soluble protein, sugars, ash; lumped as hexosan)'
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: glucose_dissolved
+    Label: Glucose (dissolved)
+    CASRegistryNumber: 50-99-7
+    MolecularFormula: C6H12O6
+    MolecularWeight: {value: 180.156, unit: kg/kmol}
+  - id: ethanol
+    Label: Ethanol
+    CASRegistryNumber: 64-17-5
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 351.57, unit: K}
+  - id: glycerol
+    Label: Glycerol
+    CASRegistryNumber: 56-81-5
+    MolecularFormula: C3H8O3
+    MolecularWeight: {value: 92.094, unit: kg/kmol}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: co2b
+    Label: Carbon dioxide (biogenic carbon from the corn)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: co2
+    Label: Carbon dioxide (fossil carbon from natural gas)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: natural_gas_as_methane
+    Label: Natural gas (as methane)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.667, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.188, unit: K}
+  - id: n2
+    Label: Nitrogen (with the argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.355, unit: K}

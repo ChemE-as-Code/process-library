@@ -34,6 +34,7 @@ import importlib.util
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -405,7 +406,7 @@ def test_the_recipe_basis_vessel_and_jackets():
     assert f"{solved.peak_cooling_duty:.2f} kW/m3 x {solved.volume * hours:.2f} m3 = 134.4 kW" in design
     assert f"{area:.2f} m2 (at R101's charge, {solved.charge_volume * hours:.2f} m3" in design
     assert "153.1 kW (0.88)" in design
-    assert f"R102's peak {vessel.peak_duty:.1f} kW" in _text("equipment/equipment-list.yaml")
+    assert f"R102's peak {vessel.peak_duty:.1f} kW" in plant_lists.text(PROCESS, "equipment", "equipment/equipment-list.yaml")
 
 
 def test_the_stills_jackets_and_c201s_cooling_by_hand(balance, sheet, streams):
@@ -484,7 +485,7 @@ def test_lca_technology_text_carries_the_recipes_batch():
     assert f"{batch:.1f} kg per batch, {result.batches_per_year:.1f} batches a year" in technology
     assert f"Per batch: multiply by {batch:.1f} kg." in (PROCESS / "lca" / "lca.yaml").read_text(encoding="utf-8")
     basis = _load("process/design-basis.yaml")["capacity"]
-    assert basis["batch_kg"] == batch and basis["batches_per_year"] == int(result.batches_per_year)
+    assert plant_lists.basis_value(basis, "batch_kg", "batch") == batch and basis["batches_per_year"] == int(result.batches_per_year)
     for rel in ("README.md", "DESIGN.md"):
         assert f"{result.batches_per_year:.1f} batches a year of {batch:.1f} kg" in _text(rel), rel
     assert f"{result.cycle_time:.2f} h" in _text("README.md")

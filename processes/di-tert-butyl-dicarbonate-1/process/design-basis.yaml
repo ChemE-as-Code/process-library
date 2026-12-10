@@ -3,25 +3,26 @@
 # ChemE-as-Code/process-library#160. Values marked ASSUMED are engineering choices of this
 # concept study, not client or licensor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: distilled Boc2O melt to heated storage at the battery limit
-  boc2o_t_per_year: 500                # ASSUMED (D-002): a fine-chemical batch scale, no open market figure used
-  operating_hours_per_year: 7920       # ASSUMED (D-002): 330 days of 24 h, batch operation
-  batch_kg: 655.71                     # ASSUMED (D-003): one batch of distilled product every 10.39 h
+  boc2o: {value: 500, unit: t/a, provenance: assumed}                # ASSUMED (D-002): a fine-chemical batch scale, no open market figure used
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}       # ASSUMED (D-002): 330 days of 24 h, batch operation
+  batch: {value: 655.71, unit: kg, provenance: assumed}                     # ASSUMED (D-003): one batch of distilled product every 10.39 h
   batches_per_year: 762.5              # from the recipe (process/recipe.yaml, D-003)
 feeds:
   - name: Potassium tert-butoxide (merchant solid)
     source_of_values: ASSUMED (D-004)
     composition: "KOtBu 100 % (its tert-butanol and KOH not modelled)"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Liquid phosgene (phosgene-1)
     source_of_values: "ASSUMED (D-004): 0.49 mol per mol of the alkoxide"
     composition: "phosgene 100 % (phosgene-1's 35 ppm(wt) Cl2 not modelled)"
-    conditions: {temperature_K: 253.15, pressure_kPa_a: 340}
+    conditions: {temperature: {value: 253.15, unit: K, provenance: assumed}, pressure: {value: 340, unit: "kPa{a}", provenance: assumed}}
   - name: Carbon dioxide gas (merchant)
     source_of_values: "ASSUMED (D-004): 1.3 mol per mol of the alkoxide"
     composition: "CO2 100 %, dry"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 150}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 150, unit: "kPa{a}", provenance: assumed}}
   - name: n-Hexane make-up (merchant)
     source_of_values: "ASSUMED (D-004): about 5 kg of hexane per kg of carbonate in the charge, the recycle's hexane counted"
     composition: "n-hexane 100 % (its isomers not modelled)"
@@ -36,7 +37,7 @@ feeds:
 products:
   - name: Di-tert-butyl dicarbonate (Boc2O)
     purity: "99.98 wt% Boc2O, 0.016 wt% water, 0.004 wt% tert-butanol in the model (D-008): an upper bound, since di-tert-butyl carbonate, the tricarbonate and the other by-products are not modelled"
-    delivery: {temperature_K: 303.15, pressure_kPa_a: 101.325, battery_limit: heated vented storage above the 296 K melting point, dry}
+    delivery: {temperature: {value: 303.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: heated vented storage above the 296 K melting point, dry}
   - name: Wash brine to wastewater treatment
     note: "about 17 wt% KCl with tert-butanol, DABCO and the unreacted carbonate (D-007, D-010)"
   - name: Waste solvent to incineration
@@ -47,14 +48,14 @@ products:
     note: "CO2 with isobutene, hexane and water vapour, 451 g per kg of product, and the nitrogen (D-007, D-012)"
 utilities:
   - {name: Electric power, use: "agitators of R-101, V-201 and C-301, the vacuum pumps, the scrubber (D-009)"}
-  - {name: LP steam, pressure_kPa_a: 350, use: "the hot-water circuits of V-201 (321 K), C-301 (368 K), E-201 and the tempered water of E-102 and DG101 (D-009)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the main-cut condenser and product cooler (through a tempered loop above Boc2O's melting point), the scrubber", note: ASSUMED}
-  - {name: Chilled water, supply_K: 278.15, return_K: 283.15, use: "the strips' condensers, the forerun's condenser after the vacuum pump", note: ASSUMED}
-  - {name: Chilled brine, supply_K: 258.15, return_K: 263.15, use: "R-101's jacket and its vent condenser", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "the hot-water circuits of V-201 (321 K), C-301 (368 K), E-201 and the tempered water of E-102 and DG101 (D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the main-cut condenser and product cooler (through a tempered loop above Boc2O's melting point), the scrubber", note: ASSUMED}
+  - {name: Chilled water, supply_temperature: {value: 278.15, unit: K, provenance: assumed}, return_temperature: {value: 283.15, unit: K, provenance: assumed}, use: "the strips' condensers, the forerun's condenser after the vacuum pump", note: ASSUMED}
+  - {name: Chilled brine, supply_temperature: {value: 258.15, unit: K, provenance: assumed}, return_temperature: {value: 263.15, unit: K, provenance: assumed}, use: "R-101's jacket and its vent condenser", note: ASSUMED}
   - {name: Nitrogen, use: "inerting R-101, sweeping the CO2 out of the slurry in the degassing, purging the phosgene line, breaking the vacuums, blanketing the tanks (per batch, lca/lca.yaml)", note: ASSUMED}
 site:
   location: ASSUMED generic fine-chemicals site with a captive phosgene unit and a thermal oxidiser, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: the one-pot phosgene route of EP 0 256 559 A2 (alkoxide carbonated with CO2, then phosgene with DABCO, no tricarbonate isolated), in hexane instead of the example's THF (ASSUMED, within the claimed solvents; D-001)."

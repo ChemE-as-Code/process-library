@@ -32,6 +32,7 @@ import csv
 import math
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -134,7 +135,7 @@ def test_no_sieve_unit_and_no_water_feed(model):
     for gone in ("TBAW", "WW", "A001", "S4", "S5", "S7", "Q10", "Q11", "Q12", "P4"):
         assert gone not in ids, gone
     assert not (PROCESS / "scripts" / "makeup_drying.py").exists()
-    assert "A-001" not in {e["tag"] for e in _yaml("equipment/equipment-list.yaml")["equipment"]}
+    assert "A-001" not in {e["tag"] for e in plant_lists.entries(PROCESS, "equipment")}
     inventory = _inventory()
     assert "feed:TBAW" not in inventory and "product:WW" not in inventory
     assert _kmol(model, "S10")["KOH"] == pytest.approx(_kmol(model, "S6")["H2O"], rel=1e-3)
@@ -348,7 +349,7 @@ def test_recipe_basis_gives_1000_t_per_year(model):
     recipe = _recipe()
     rate = _flow(model, "S15")
     assert rate * recipe["hours_per_year"]["value"] / 1000 == pytest.approx(1001.4, rel=0.0005)
-    assert _yaml("process/design-basis.yaml")["capacity"]["kotbu_t_per_year"] == 1000
+    assert plant_lists.basis_value(_yaml("process/design-basis.yaml")["capacity"], "kotbu_t_per_year", "kotbu") == 1000
     batches = rate * recipe["hours_per_year"]["value"] / recipe["batch_size"]["value"]
     assert batches == pytest.approx(1202.5, abs=0.1)  # D-003
     assert _cycle_h(model) == pytest.approx(6.586, abs=0.001)
@@ -413,19 +414,24 @@ def test_no_tert_butanol_condenser_on_coolant_below_its_freezing_point(model):
     # the design basis: the loop for every cooling duty, the site's water for its exchanger only
     utilities = {u["name"]: u for u in _yaml("process/design-basis.yaml")["utilities"]}
     tw, site = utilities["Tempered water"], utilities["Cooling water"]
-    assert tw["supply_K"] == supply and tw["return_K"] == cw["utility"]["return_temperature"]["value"]
-    assert site["supply_K"] < FREEZING_TBA and "exchanger only" in site["use"]
+    assert plant_lists.basis_value(tw, "supply_K", "supply_temperature") == supply
+    assert plant_lists.basis_value(tw, "return_K", "return_temperature") == cw["utility"]["return_temperature"]["value"]
+    assert plant_lists.basis_value(site, "supply_K", "supply_temperature") < FREEZING_TBA and "exchanger only" in site["use"]
     for duty in ("the still's condenser", "E-201", "E-202"):
         assert duty in tw["use"], duty
     # D-016: R-101's jacket and its vent condenser E-104 on their own hydrocarbon loop (U-302),
     # at the same 303/313 K, no water in the metal's vessel
     htf = utilities["R-101 heat-transfer fluid"]
-    assert (htf["supply_K"], htf["return_K"]) == (tw["supply_K"], tw["return_K"])
+    def supply_return(u):
+        return (plant_lists.basis_value(u, "supply_K", "supply_temperature"),
+                plant_lists.basis_value(u, "return_K", "return_temperature"))
+
+    assert supply_return(htf) == supply_return(tw)
     for duty in ("vent condenser E-104", "R-101's jacket"):
         assert duty in htf["use"], duty
     assert "E-104" not in tw["use"] and "every cooling duty of the plant but R-101's (D-016)" in tw["use"]
     # the equipment list puts each tert-butanol condenser and R-101's jacket on a 303/313 K loop
-    equipment = {e["tag"]: e for e in _yaml("equipment/equipment-list.yaml")["equipment"]}
+    equipment = {e["tag"]: e for e in plant_lists.entries(PROCESS, "equipment")}
     for tag in ("E-201", "E-202", "C-101"):
         notes = equipment[tag]["notes"]
         assert "tempered water 303/313 K" in notes and "on cooling water" not in notes.lower(), tag

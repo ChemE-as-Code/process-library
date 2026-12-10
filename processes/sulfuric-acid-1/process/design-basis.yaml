@@ -3,39 +3,40 @@
 # ChemE-as-Code/process-library#175. Values marked ASSUMED are engineering choices of this concept
 # study, not client or licensor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: H2SO4 (100 % basis) in the 98.5 wt% product acid to storage
-  h2so4_t_per_d: 1000                 # ASSUMED (D-002): a common single-train size, not a client figure
-  product_kg_per_h: 42301.2           # 98.5 wt% acid = 1000 t/d / 24 h / 0.985
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 50                # ASSUMED, not checked
+  h2so4: {value: 1000, unit: t/d, provenance: assumed}                 # ASSUMED (D-002): a common single-train size, not a client figure
+  product: {value: 42301.2, unit: kg/h}           # 98.5 wt% acid = 1000 t/d / 24 h / 0.985
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Molten elemental sulfur (bright, from a sulfur recovery unit or melter outside the boundary)
     source_of_values: ASSUMED (D-003)
     composition: "S 100 % (ASSUMED): carbon (bitumen), ash, water and H2S of commercial sulfur neglected; to be specified (open input, D-003)"
-    conditions: {temperature_K: 413.15, pressure: "pumped to the burner guns"}
+    conditions: {temperature: {value: 413.15, unit: K, provenance: assumed}, pressure: "pumped to the burner guns"}
   - name: Atmospheric air
     source_of_values: ASSUMED site (D-004)
-    conditions: {temperature_K: 298.15, relative_humidity: 0.60, pressure_kPa_a: 101.325}
-    composition_dry_mol_percent: {N2: 78.12, O2: 20.95, Ar: 0.93}   # CO2 (0.04 %) lumped into N2
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, relative_humidity: 0.60, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
+    composition_dry: {basis: mole, unit: "%", values: {nitrogen: 78.12, oxygen: 20.95, argon: 0.93}}   # CO2 (0.04 %) lumped into N2
   - name: Process (dilution) water
     quality: demineralised or condensate quality (ASSUMED, D-007); flow set by the water balance
 products:
   - name: Sulfuric acid 98.5 wt%
     purity: "98.5 wt% H2SO4 (case brief); impurities (Fe, SO2, NOx, colour) not modelled"
-    delivery: {temperature_K: 313.15, battery_limit: acid storage tanks (outside the boundary)}
+    delivery: {temperature: {value: 313.15, unit: K}, battery_limit: acid storage tanks (outside the boundary)}
   - name: HP steam export
-    conditions: {pressure_kPa_a: 4100, temperature_K: 673.15}   # ASSUMED (D-008)
+    conditions: {pressure: {value: 4100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 673.15, unit: K, provenance: assumed}}   # ASSUMED (D-008)
     note: raised from boiler feed water supplied at 4600 kPa(a), 378.15 K by the site (D-008)
   - name: Tail gas to stack
     note: "SO2 and SO3/H2SO4 mist explicit in the stream and the LCI (D-009); no tail-gas scrubber in the base case"
 utilities:
   - {name: Electric power, use: main air blower and acid pumps (electric drives ASSUMED, D-010)}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: acid coolers, note: ASSUMED}
-  - {name: Boiler feed water, supply_K: 378.15, pressure_kPa_a: 4600, use: steam raising, note: "ASSUMED, from the site deaerator and feed pumps outside the boundary (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: acid coolers, note: ASSUMED}
+  - {name: Boiler feed water, supply_temperature: {value: 378.15, unit: K, provenance: assumed}, pressure: {value: 4600, unit: "kPa{a}", provenance: assumed}, use: steam raising, note: "ASSUMED, from the site deaerator and feed pumps outside the boundary (D-008)"}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   relative_humidity: 0.60             # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:

@@ -454,6 +454,9 @@ def co2_solvent_rate():
 
 def list_update(rows):
     text = LIST.read_text()
+    if re.search(r"^schema: *['\"]?pac/equipment-list/", text, re.M):
+        LIST.write_text(shared_list_update(text, rows))
+        return
     # a rerun replaces what an earlier run wrote
     text = re.sub(r'(design_pressure_barg: [0-9.]+, )?design_temperature_degc: -?[0-9.]+, material: "[^"]*", ', "", text)
     for tag, (p, t, m) in rows.items():
@@ -468,6 +471,30 @@ def list_update(rows):
             raise SystemExit(f"{tag}: {n} matches in the equipment list")
         text = new
     LIST.write_text(text)
+
+
+def shared_list_update(text, rows):
+    """list_update for the equipment list in the shared format (core ADR 0095): the item's
+    UpperLimitDesignPressure, its design temperature (LowerLimitDesignTemperature below 0 C, as
+    core maps cheme-as-code's one design temperature) and MaterialOfConstructionCode, after its
+    sheet."""
+    keys = ("UpperLimitDesignPressure", "UpperLimitDesignTemperature", "LowerLimitDesignTemperature",
+            "MaterialOfConstructionCode")
+    # a rerun replaces what an earlier run wrote
+    text = re.sub(r"^    (" + "|".join(keys) + r"): .*\n", "", text, flags=re.M)
+    for tag, (p, t, m) in rows.items():
+        pat = re.compile(r"(^    TagName: " + re.escape(tag) + r"\n(?:    (?!sheet: ).*\n)*?    sheet: .*\n)", re.M)
+        parts = []
+        if p is not None:
+            parts.append(f'    UpperLimitDesignPressure: {{value: {p:g}, unit: "bar{{g}}"}}\n')
+        limit = "Lower" if t < 0 else "Upper"
+        parts.append(f"    {limit}LimitDesignTemperature: {{value: {t:g}, unit: Cel}}\n")
+        parts.append("    MaterialOfConstructionCode: '" + m.replace("'", "''") + "'\n")
+        new, n = pat.subn(lambda mo: mo.group(1) + "".join(parts), text)
+        if n != 1:
+            raise SystemExit(f"{tag}: {n} matches in the equipment list")
+        text = new
+    return text
 
 
 def inputs():

@@ -1,0 +1,23 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:e0c8d28eb363ac0f3a8d3eb3101992ee7a4ebed61f3d4d796b09d9bac9106642
+# cheme-derived-from: process/flowsheet.yaml sha256:d64d137b3002bc01f41b3cdd0a71ff226892313ad3cc69b80780081dea05d94f
+# cheme-derived-from: process/materials.yaml sha256:2c101a440c9f100dc6c90c1260468c4604ce941e4dc831d41db3240f64ca855a
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not a simulation model yet (DESIGN.md D-012): no property package of cheme-as-code covers
+# ethylene / water / ethanol at loop pressure. This file only records that the
+# hydration reactor is adiabatic (D-003): no utility serves R-101.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 12 500 kg/h anhydrous ethanol, 5 % ethylene conversion per pass, water/ethylene 0.35 (D-003, D-004)'
+    default: true
+
+specs:
+  R101: {}

@@ -1,0 +1,113 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:bb39c6bec62fc0013407bbc029cb50f3bda74572bbf60db1ef3aee5aaae9f9bd
+#
+# The header of process/materials.yaml:
+# Components and templates of polyethylene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formula (C 12.011, H 1.008, N 14.007, O 15.999); normal boiling and
+# melting points in K at 101.325 kPa; heat capacities in kJ/(kmol K), one constant value per
+# component (core's model).
+#
+# The polymer (DESIGN.md D-005). HDPE is carried per structural unit, as the library carries
+# polyamide 66, polystyrene and PET (docs/registry.md, the polymer rule): an ethylene unit PEU
+# (C2H4, the registry's repeat unit of polyethylene), a 1-butene unit PBU (C4H8, the comonomer
+# built in as an ethyl branch) and one pseudo-component per chain, HEND (formula H2: the hydrogen
+# a chain takes up when hydrogen ends it, chain transfer to hydrogen on the Ziegler-Natta
+# catalyst, so that a chain is H-(C2H4)n-H). Every chain is taken as ended by hydrogen
+# (ASSUMED, D-005), so the number of chains is HEND, the number-average degree of polymerisation
+# (PEU + PBU) / HEND and Mn the polymer's mass over HEND. The element balance closes exactly with
+# these formulas.
+#
+# Property sources (DESIGN.md source register; package values are single facts with the package
+# and its method named, library ADR 0037):
+# - molar masses, normal boiling points (HEOS; CO2 YAWS, its sublimation point) and melting
+#   points (OPEN_NTBKM, CRC_INORG) from chemicals 1.5.2;
+# - liquid heat capacities at 340 K, the middle between the cold recycle (313 K) and the loop
+#   (373 K), from thermo 0.6.1 (HEOS_FIT): isobutane 161.4, 1-butene 145.1. Ethylene, ethane
+#   and hydrogen are above their critical temperatures in the loop; dissolved in the diluent they
+#   are given their ideal-gas heat capacity at 340 K (thermo 0.6.1 HEOS_FIT: 47.0, 57.7, 29.1),
+#   ASSUMED, and the polymerisation heat is written from the gaseous monomer (reactions.yaml, L-3);
+# - heats of vaporization at the normal boiling point (thermo 0.6.1, HEOS_FIT) and liquid molar
+#   volumes from thermo 0.6.1's saturated-liquid densities at 298.15 K (isobutane 552.0,
+#   1-butene 589.5 kg/m3);
+# - the polymer units: solid heat capacity 2.3 kJ/(kg K), ASSUMED inside Wikipedia's 1.331 to
+#   2.4 kJ/(kg K) for HDPE (the powder in the loop at 373 K is below the 405 K melting point),
+#   i.e. 64.5 per kmol of PEU and 129.0 per kmol of PBU; molar volume from Wikipedia's 961 kg/m3.
+#   HEND takes hydrogen's values;
+# - ideal-gas data of every gas the flare burns or emits: formation enthalpies chemicals 1.5.2
+#   ATCT_G, entropies CRC (YAWS for 1-butene and isobutane), cp/R polynomials fitted to thermo
+#   0.6.1's ideal-gas heat capacities (HEOS_FIT) over 298.15 to 2000 K (largest deviation given
+#   per component).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.38, unit: K}
+  - id: c2h6
+    Label: 'Ethane (impurity of the ethylene, and from its hydrogenation)'
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.070, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: hydrogen_chain_transfer_agent
+    Label: Hydrogen (chain-transfer agent)
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: c4h8
+    Label: 1-Butene (comonomer)
+    CASRegistryNumber: 106-98-9
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.108, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.84, unit: K}
+  - id: isobutane_diluent
+    Label: Isobutane (diluent)
+    CASRegistryNumber: 75-28-5
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.124, unit: kg/kmol}
+    NormalBoilingPoint: {value: 261.40, unit: K}
+  - id: peu
+    Label: 'Polyethylene, per ethylene unit C2H4'
+    CASRegistryNumber: 9002-88-4
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+  - id: pbu
+    Label: '1-Butene unit of the copolymer (C4H8, an ethyl branch)'
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.108, unit: kg/kmol}
+  - id: hend
+    Label: Chain-end hydrogen (one H2 per chain ended by hydrogen)
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

@@ -3,11 +3,12 @@
 # Values marked ASSUMED are engineering choices of this concept study, not client or vendor data;
 # every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: methane-rich waste gas flared at the routine flow, the reference flow of the LCI dataset (1 kg of gas flared)
-  waste_gas_routine_kg_per_h: 500          # ASSUMED (D-002): inside AP-42's 450-900 kg/h of normal process blowdowns
-  waste_gas_tip_sizing_kg_per_h: 2000      # ASSUMED (D-002): the largest routine flow; emergency relief is not this flare's design case
-  availability_hours_per_year: 8760        # the pilots and the purge run whenever the flare can receive gas (SRC-2 eq. 1.8, 1.9)
+  waste_gas_routine: {value: 500, unit: kg/h, provenance: assumed}          # ASSUMED (D-002): inside AP-42's 450-900 kg/h of normal process blowdowns
+  waste_gas_tip_sizing: {value: 2000, unit: kg/h, provenance: assumed}      # ASSUMED (D-002): the largest routine flow; emergency relief is not this flare's design case
+  availability_time: {value: 8760, unit: h/a}        # the pilots and the purge run whenever the flare can receive gas (SRC-2 eq. 1.8, 1.9)
 feeds:
   - name: Waste gas from the site's flare header
     terminal: WG

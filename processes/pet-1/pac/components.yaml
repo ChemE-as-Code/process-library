@@ -1,0 +1,113 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:81ed48d44316990dc66fe16adb8f00332c535b41628ba0548a64da1063199600
+#
+# The header of process/materials.yaml:
+# Components and templates of pet-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic weights applied to the
+# formula (C 12.011, H 1.008, N 14.007, O 15.999); normal boiling and melting points in K at
+# 101.325 kPa; heat capacities in kJ/(kmol K), one constant value per component (core's model).
+#
+# The polymer (DESIGN.md D-005). PET is carried per kmol of its structural units, as the library
+# carries polyamide 66 and polystyrene (docs/registry.md, the polymer rule): a chain
+# HO-CH2CH2-O-[CO-C6H4-CO-O-CH2CH2-O]n-H is n ethylene terephthalate units C10H8O4 (PETU) plus one
+# glycol at its hydroxyl ends, written as the pseudo-component EGE (formula C2H6O2, the glycol
+# bound as hydroxyethyl ester end groups, half a glycol at each end). The comonomer isophthalic
+# acid makes ethylene isophthalate units (PEIU, the same formula as PETU); diethylene glycol formed
+# in the melt is built into the chain as a terephthalate unit with a diethylene glycol in place of
+# the glycol (DEGU, C12H12O5). Acid end groups left unesterified are counted as free terephthalic
+# or isophthalic acid in the melt (each molecule two carboxyl ends), as polyamide-66-1 counts its
+# unlinked chain ends as salt. Every chain end counts: the chains are EGE + PTA + IPA, and the
+# number-average degree of polymerisation is (PETU + PEIU + DEGU + PTA + IPA) / (EGE + PTA + IPA),
+# i.e. Mn = 2 / ([OH] + [COOH]), which the conversion steps set stage by stage (D-005, L-1).
+#
+# Property sources (DESIGN.md source register; package values are single facts with the package
+# and its method named, library ADR 0037):
+# - ethylene glycol (EG), water and acetaldehyde (AA): normal boiling points from chemicals 1.5.2
+#   (EG and water method HEOS, AA CRC_ORG), melting points chemicals 1.5.2; liquid heat
+#   capacities from thermo 0.6.1 at 440 K, the middle of the esterification and the vacuum
+#   stages (EG 189.1 and water 78.5, method HEOS_FIT; AA 98.2, method DADGOSTAR_SHAW, an
+#   estimation); heats of vaporization at the normal boiling point from thermo 0.6.1 (EG 54 563
+#   and water 40 651, HEOS_FIT; AA 25 734, DIPPR_PERRY_8E as packaged); liquid molar volumes from
+#   thermo 0.6.1's densities at 298.15 K (EG 1109.9, AA 774.4 kg/m3).
+# - terephthalic acid (PTA) and isophthalic acid (IPA): solids; heat capacity 237 kJ/(kmol K),
+#   thermo 0.6.1 method LASTOVKA_S (Lastovka's solid estimation from the formula) at about 420 K,
+#   the middle of the paste's heating from 343 to 538 K, ASSUMED representative; melting points
+#   chemicals 1.5.2 (OPEN_NTBKM); PTA crystal density 1522 kg/m3 (Wikipedia, Terephthalic acid),
+#   IPA taken alike (ASSUMED). In the melt they stand for the unesterified carboxyl ends.
+# - the structural units: melt heat capacity 2.0 kJ/(kg K) ASSUMED (no open measured value was
+#   read; Wikipedia gives 1.0 kJ/(kg K) for the solid at room temperature, D-005, L-3), i.e. 384.3
+#   per kmol of PETU or PEIU and 472.4 per kmol of DEGU; the chips' lower solid heat capacity is
+#   used in scripts/balance.py only. Molar volume from the amorphous density 1370 kg/m3
+#   (Wikipedia, Polyethylene terephthalate). EGE takes ethylene glycol's liquid values.
+# - N2, O2, CO2, water, EG and AA as ideal gases for the SSP gas oxidiser R202: formation
+#   enthalpies and entropies chemicals 1.5.2 (ATCT_G and CRC), cp/R polynomials fitted to thermo
+#   0.6.1's ideal-gas heat capacities over 298.15 to 700 K (largest deviation 0.2 %, EG).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: pta
+    Label: 'Terephthalic acid (in the melt, the unesterified acid ends)'
+    CASRegistryNumber: 100-21-0
+    MolecularFormula: C8H6O4
+    MolecularWeight: {value: 166.132, unit: kg/kmol}
+  - id: ipa
+    Label: 'Isophthalic acid (comonomer; in the melt, the unesterified acid ends)'
+    CASRegistryNumber: 121-91-5
+    MolecularFormula: C8H6O4
+    MolecularWeight: {value: 166.132, unit: kg/kmol}
+  - id: eg
+    Label: 'Ethylene glycol (monoethylene glycol, MEG)'
+    CASRegistryNumber: 107-21-1
+    MolecularFormula: C2H6O2
+    MolecularWeight: {value: 62.068, unit: kg/kmol}
+    NormalBoilingPoint: {value: 470.31, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: acetaldehyde
+    Label: Acetaldehyde
+    CASRegistryNumber: 75-07-0
+    MolecularFormula: C2H4O
+    MolecularWeight: {value: 44.053, unit: kg/kmol}
+    NormalBoilingPoint: {value: 293.95, unit: K}
+  - id: petu
+    Label: 'Polyethylene terephthalate, per ethylene terephthalate unit C10H8O4'
+    CASRegistryNumber: 25038-59-9
+    MolecularFormula: C10H8O4
+    MolecularWeight: {value: 192.17, unit: kg/kmol}
+  - id: peiu
+    Label: Ethylene isophthalate unit of the copolymer (C10H8O4)
+    MolecularFormula: C10H8O4
+    MolecularWeight: {value: 192.17, unit: kg/kmol}
+  - id: degu
+    Label: Diethylene glycol terephthalate unit of the copolymer (C12H12O5)
+    MolecularFormula: C12H12O5
+    MolecularWeight: {value: 236.223, unit: kg/kmol}
+  - id: ege
+    Label: Chain-end glycol (one glycol per chain as hydroxyethyl ester end groups)
+    MolecularFormula: C2H6O2
+    MolecularWeight: {value: 62.068, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}

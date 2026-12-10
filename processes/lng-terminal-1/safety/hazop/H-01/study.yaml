@@ -69,7 +69,7 @@ analysed:
   - {path: control/cause-effect.yaml, revision: 'sha256:cdadc6e40f88e0d8046656c39a9843a7cb3bdc1e432cfae854e197be0534a93b', relation: analyses}
   - {path: control/loops.yaml, revision: 'sha256:378d0e7b9e278dea5e998ca1db0b457b55c945324a1a2883a64b9ce407b2c11c', relation: analyses}
   - {path: control/sequences.yaml, revision: 'sha256:6c6506a1710f28621999e3c8a36dde3b3dc6f2d7b20ac227db7f97702986b8ad', relation: analyses}
-  - {path: piping/special-items.yaml, revision: 'sha256:c5f07c1e0d9a0c04bf5d7b34262533f336705c31d802d48bef53ff16a2b73ee6', relation: analyses}
+  - {path: piping/special-items.yaml, revision: 'sha256:320aff10bff86b6b5c452cde9a2d852711eb73876b8f9d9cd465def5c3411c68', relation: analyses}
 risk_matrix: safety/risk-matrix.yaml
 assessment_basis: >-
   Each scenario is rated per category before its safeguards (initial): severity is the credible
@@ -123,6 +123,16 @@ notes: >-
   safeguard-crediting). Tanks T-2101 and T-3101 are identical (D-019): scenarios name T-2101
   with the T-3101 tags in brackets; the team may split them. Setpoints, set pressures and
   closure times quoted are ASSUMED values from DESIGN.md and the control files.
+
+  Re-stamped 2026-12-10 for a list format change only, not after a team reassessment: the
+  analysed list piping/special-items.yaml was rewritten in place in the shared list format by
+  `cheme migrate --to plant-formats --write`, a lossless list format migration under ADR 0095 of
+  cheme-as-code (core v1.14.0). It was verified by the migration's model read-back (every value
+  of the shared lists reads back as the old lists read) and its comment check (every comment
+  lands once); the parsed lists, validate (apart from hazop-input-changed), the equipment
+  estimate, the layout report and the datasheets are unchanged. No node, deviation, scenario,
+  safeguard, rating or action of this study changed; the other analysed inputs keep their
+  revisions.
 nodes:
   - id: N1
     title: Rundown header LNG-1001 from the train battery limit to the tank fill valves

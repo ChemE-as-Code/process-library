@@ -805,7 +805,7 @@ class Run:
     def layout_and_datasheets(self) -> None:
         # the model first: a draft takes the tanks' tangent lengths from it
         build = _core.layout_build(self.root)
-        equipment = self.load("equipment/equipment-list.yaml")["equipment"]
+        equipment = _core.listed(self.root, "equipment")
         redrafted = self.redraft_datasheets(equipment)
         written = next((ln for ln in build.splitlines() if ln.startswith("wrote ")), "")
         # the model's findings are taken from cheme validate in step 13, which applies the
@@ -1365,11 +1365,17 @@ class Run:
         dimensions.weight (a targeted edit of the value; the key is written by hand once), so
         the model and core's lifting study carry it. The tanks' weights follow their sizes."""
         basis = self.load(_lifting.BASIS)
-        equipment = self.load("equipment/equipment-list.yaml")["equipment"]
+        equipment = _core.listed(self.root, "equipment")
         try:
             weights = _lifting.item_weights(equipment, basis)
         except _lifting.BasisError as exc:
             raise Refused(str(exc)) from exc
+        # the weight's place in the list: cheme-as-code's dimensions.weight, or the shared
+        # list's dimensions."dry weight".value (t, core ADR 0095)
+        if _core.shared_list(self.root, "equipment/equipment-list.yaml"):
+            place = ("TagName", ["dimensions", "dry weight", "value"])
+        else:
+            place = ("tag", ["dimensions", "weight"])
         changes = []
         for item in equipment:
             dims = item.get("dimensions") or {}
@@ -1380,7 +1386,7 @@ class Run:
                 )
             want = weights[item["tag"]]["weight_t"]
             if not _same(dims["weight"], want):
-                changes.append((["equipment", ("tag", item["tag"]), "dimensions", "weight"], want))
+                changes.append((["equipment", (place[0], item["tag"]), *place[1]], want))
         self.edit("equipment/equipment-list.yaml", changes)
         self.summary["weights"] = weights
         print(f"[21] item weights from {_lifting.BASIS}: {len(changes)} written into the equipment list")
@@ -1537,7 +1543,7 @@ class Run:
         report = _core.layout_report(self.root)
         dn = {
             line["number"]: _dn(line.get("nominal_diameter"))
-            for line in self.load("piping/line-list.yaml")["lines"]
+            for line in _core.listed(self.root, "lines")
         }
         big, small = [], {}
         for line in report["lines"]:

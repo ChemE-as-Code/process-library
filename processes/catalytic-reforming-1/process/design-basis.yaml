@@ -5,19 +5,20 @@
 # SRC-2); values marked ASSUMED are engineering choices of this concept study, not owner, licensor
 # or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: hydrotreated heavy naphtha to the reformer (the plant is sized on its feed)
-  feed_t_per_d: 4800                    # 200 t/h, about 40 kbbl/d at 750 kg/m3; ASSUMED (D-002)
+  feed: {value: 4800, unit: t/d, provenance: assumed}                    # 200 t/h, about 40 kbbl/d at 750 kg/m3; ASSUMED (D-002)
   feed_kg_per_h: 200000
-  product_kg_per_h: 176200              # C5+ reformate, follows from the balance
-  operating_hours_per_year: 8000        # ASSUMED (D-002); a CCR runs years between turnarounds
+  product: {value: 176200, unit: kg/h}              # C5+ reformate, follows from the balance
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002); a CCR runs years between turnarounds
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Hydrotreated heavy naphtha
     terminal: NAP
     source_of_values: "the C6+ lumps of the reactor-1 inlet of an industrial CCR (SRC-1, supplementary Table S6), renormalised: 53.4 mol% paraffins, 29.5 mol% naphthenes, 18.7 mol% aromatics; MW 111.1; sulfur, nitrogen and water below the reformer's limits after the naphtha hydrotreater, ASSUMED (D-003)"
     composition_mol_percent: {C6-paraffins: 0.38, C7-paraffins: 18.05, C8-paraffins: 14.88, C9+-paraffins: 18.48, C6-naphthenes: 0.83, C7-naphthenes: 11.90, C8-naphthenes: 8.53, C9+-naphthenes: 8.22, benzene: 0.31, toluene: 6.48, C8-aromatics: 6.67, C9+-aromatics: 5.27}
-    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}   # ASSUMED, from the hydrotreater
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED, from the hydrotreater
   - name: Regeneration air
     terminal: AIR
     source_of_values: "flow solved for half of the air's oxygen left in the regenerator vent (ASSUMED, D-007)"
@@ -48,12 +49,12 @@ products:
     use: "water with the HCl of the chloriding agent to the refinery waste water treatment (D-007)"
 utilities:
   - {name: Fired heat, use: "charge heater, three interheaters and the stabiliser reboiler, refinery fuel gas in practice", note: "counted as heat absorbed (D-008)"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED for every cooler (D-008); real units cool the effluent and the reformate mostly in air coolers"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED for every cooler (D-008); real units cool the effluent and the reformate mostly in air coolers"}
   - {name: Electric power, use: "recycle and net gas compressors (electric drives ASSUMED; often steam turbines), pumps, regeneration blowers"}
 site:
   location: ASSUMED generic refinery site with a naphtha hydrotreater upstream, a hydrogen header, an LPG plant and a fuel gas system, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "The naphtha is the C6+ part of SRC-1's reactor-1 inlet, carried as twelve lumps, each one real compound (D-003, L-1): ASSUMED representatives."
   - "Four stacked adiabatic radial-flow reactors at 515 degC inlet (SRC-1) and the outlet pressures of SRC-2; overall conversions per lump ASSUMED and scaled to two open yield figures, their split over the reactors ASSUMED (D-004, D-005)."

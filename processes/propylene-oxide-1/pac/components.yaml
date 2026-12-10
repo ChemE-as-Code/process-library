@@ -1,0 +1,85 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:9e03a6064013df07bbfb766015c031b412f494b78ba56b6dd3e89f1c55084082
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 115-07-1 75-56-9 67-56-1 7732-18-5
+# 7722-84-1 7782-44-7 107-98-2 57-55-6 7727-37-9 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and
+# thermo 0.6.1: ATcT, CRC and NIST WebBook formation enthalpies, CRC, WebBook and Yaws
+# entropies, heat capacities fitted to thermo's TRC ideal-gas correlations, HEOS and IUPAC
+# critical constants), single values with the package named (library ADR 0037; DESIGN.md
+# SRC-7). chemicals has no ideal-gas entropy for 1-methoxy-2-propanol and only a Joback
+# (group-contribution) formation enthalpy, so MP carries no ideal_gas block; no step here needs
+# its ideal-gas data (every reaction gives its heat_of_reaction, D-004).
+# Normal boiling points: chemicals (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 320 K, inside the
+# reactor's 310-323 K (HEOS_FIT for propylene, propylene oxide, methanol and water; the 2023 fit
+# for hydrogen peroxide; ZABRANSKY_SPLINE_C for propylene glycol; DADGOSTAR_SHAW, an estimate,
+# for 1-methoxy-2-propanol). Oxygen is a gas at every point of the plant: its value is the
+# ideal-gas heat capacity at 320 K (thermo HeatCapacityGas), so that core's liquid-basis duty of
+# the conversion steps counts its sensible heat as a gas (D-008); so is nitrogen's (it is only
+# in the vents).
+# MP is 1-methoxy-2-propanol and stands for both methoxypropanol isomers (1-methoxy-2-propanol
+# and 2-methoxy-1-propanol), which the source reports together (US 6,878,836 B2, D-004).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: propylene_propene
+    Label: Propylene (propene)
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.080, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.53, unit: K}
+  - id: propylene_oxide_methyloxirane
+    Label: Propylene oxide (methyloxirane)
+    CASRegistryNumber: 75-56-9
+    MolecularFormula: C3H6O
+    MolecularWeight: {value: 58.079, unit: kg/kmol}
+    NormalBoilingPoint: {value: 307.27, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: hydrogen_peroxide
+    Label: Hydrogen peroxide
+    CASRegistryNumber: 7722-84-1
+    MolecularFormula: H2O2
+    MolecularWeight: {value: 34.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 423.35, unit: K}
+  - id: o2
+    Label: Oxygen (from the decomposition of hydrogen peroxide)
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: mp
+    Label: Methoxypropanols (1-methoxy-2-propanol for both isomers)
+    CASRegistryNumber: 107-98-2
+    MolecularFormula: C4H10O2
+    MolecularWeight: {value: 90.121, unit: kg/kmol}
+    NormalBoilingPoint: {value: 393.15, unit: K}
+  - id: propylene_glycol_1_2_propanediol
+    Label: 'Propylene glycol (1,2-propanediol)'
+    CASRegistryNumber: 57-55-6
+    MolecularFormula: C3H8O2
+    MolecularWeight: {value: 76.094, unit: kg/kmol}
+    NormalBoilingPoint: {value: 460.45, unit: K}
+  - id: nitrogen_vent_dilution
+    Label: Nitrogen (vent dilution)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}

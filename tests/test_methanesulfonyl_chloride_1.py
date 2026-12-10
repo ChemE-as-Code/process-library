@@ -35,6 +35,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -121,10 +122,11 @@ def test_dose_keeps_the_sources_ratio(model):
 def test_recipe_gives_the_capacity(model):
     basis = _yaml("process/design-basis.yaml")["capacity"]
     recipe = _yaml("process/recipe.yaml")
-    assert recipe["batch_size"]["value"] == basis["batch_kg"]
-    assert basis["batch_kg"] * basis["batches_per_year"] == pytest.approx(1.0e6, rel=1e-3)
+    batch = plant_lists.basis_value(basis, "batch_kg", "batch")
+    assert recipe["batch_size"]["value"] == batch
+    assert batch * basis["batches_per_year"] == pytest.approx(1.0e6, rel=1e-3)
     assert _state(model, "S10")["flow"]["value"] * 7920 == pytest.approx(1.0e6, rel=1e-4)
-    assert basis["batch_kg"] == pytest.approx(_state(model, "S10")["flow"]["value"] * CYCLE, rel=1e-3)
+    assert batch == pytest.approx(_state(model, "S10")["flow"]["value"] * CYCLE, rel=1e-3)
 
 
 def test_yield_and_assay_follow_and_carry_their_caveats(model):
@@ -321,7 +323,7 @@ def test_vacuum_pump_after_condenser(model):
     product = _state(model, "S10")["flow"]["value"]
     assert cooling / CYCLE / 3600 / product == pytest.approx(0.0013, abs=0.00005)  # kWh per kg
     assert "about 5.7 MJ a batch, 0.17 kW, 0.0013 kWh per kg of product" in design
-    equipment = {e["tag"]: e for e in _yaml("equipment/equipment-list.yaml")["equipment"]}
+    equipment = {e["tag"]: e for e in plant_lists.entries(PROCESS, "equipment")}
     assert "about 53 kg a batch" in equipment["E-106"]["notes"]
     assert "about 0.17 kW year average" in equipment["E-106"]["notes"]
     links = {link["ref"] for link in _step(model, "ST101")["links"]}
