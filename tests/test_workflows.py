@@ -20,6 +20,22 @@ def test_core_pinned_to_one_commit():
     assert len(refs) == 1, f"core pinned to different commits: {refs}"
 
 
+def test_uv_pinned_to_one_version():
+    """setup-uv without a version asks the GitHub API for the latest uv in every job; an outage
+    of that API failed eight validate jobs of one run (#1701)."""
+    import yaml
+
+    versions = {}
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for job in yaml.safe_load(path.read_text())["jobs"].values():
+            for step in job.get("steps", []):
+                if str(step.get("uses", "")).startswith("astral-sh/setup-uv@"):
+                    version = (step.get("with") or {}).get("version")
+                    assert version and re.fullmatch(r"\d+\.\d+\.\d+", str(version)), f"{path.name}: uv not pinned"
+                    versions.setdefault(str(version), []).append(path.name)
+    assert len(versions) == 1, f"uv pinned to different versions: {versions}"
+
+
 def test_lca_files_checked_per_plant():
     """A stale LCA run manifest withholds a public footprint (#422, ADR 0038): the per-plant job
     checks the LCA files wherever lca/lca.yaml exists, and a failure fails the job."""

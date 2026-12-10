@@ -178,7 +178,7 @@ def test_registry_coverage_benchmarks_and_reference():
     assert {"acrolein", "methanethiol", "methionine", "hydrogen-cyanide", "potassium-hydroxide"} <= chems
     cov = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))["entries"]
     entry = next(e for e in cov if e["id"] == "methionine")
-    assert entry["rank"] == 166 and entry["covered_by"][0]["process"] == "dl-methionine-1"
+    assert entry["rank"] == 167 and entry["covered_by"][0]["process"] == "dl-methionine-1"
     bench = (KIT / "benchmarks" / "nitrogen-organics.yaml").read_text(encoding="utf-8")
     assert "process: dl-methionine-1" in bench
     assert "[`dl-methionine-1`](processes/dl-methionine-1/)" in (KIT / "REFERENCE.md").read_text(encoding="utf-8")

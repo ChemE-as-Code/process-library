@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 173 public process folders: 173 engineering projects (a `plant.yaml` with a process
+The table lists 174 public process folders: 174 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -87,6 +87,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`cocarboxylase-1`](processes/cocarboxylase-1/) | Cocarboxylase tetrahydrate by polyphosphoric acid phosphorylation of thiamine, ion exchange and crystallisation (2 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`copper-i-chloride-1`](processes/copper-i-chloride-1/) | Copper(I) chloride by semi-batch chlorination of copper in brine, dilution precipitation and filter-drying (300 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`cumene-1`](processes/cumene-1/) | Cumene by zeolite alkylation of benzene with propylene (272 kt/a, transalkylation, LP steam export) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, DWSIM simulation, LCI dataset) |
+| [`cyanocobalamin-1`](processes/cyanocobalamin-1/) | Cyanocobalamin (vitamin B12) by aerobic fed-batch fermentation on molasses (9.8 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`cyclohexanone-1`](processes/cyclohexanone-1/) | Cyclohexanone by gas-phase hydrogenation of acetone-1's phenol over Pd/Al2O3 in a steam-raising multitubular reactor, hydrogen loop with purge, vacuum distillation and dehydrogenation of the cyclohexanol cut over CuO/ZnO; the feed of caprolactam-1 (89.8 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`demineralised-water-1`](processes/demineralised-water-1/) | Demineralised water by media filtration, two-stage reverse osmosis and mixed-bed ion exchange regenerated with HCl and NaOH (50 m3/h site utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`di-tert-butyl-dicarbonate-1`](processes/di-tert-butyl-dicarbonate-1/) | Di-tert-butyl dicarbonate (Boc2O) by semi-batch carbonation and phosgenation of potassium tert-butoxide in hexane with a CO2 vent through a vent condenser, hexane strip, wash and vacuum distillation (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
@@ -296,11 +297,14 @@ that a declared proxy discloses but does not bridge. A scenario missing data the
 is not comparable as well.
 
 CI (`.github/workflows/validate.yml`, on pull requests, pushes to main, weekly and by hand):
-each `processes/*/plant.yaml` is validated with `cheme` in its folder, one job per plant. A
+each `processes/*/plant.yaml` is validated with `cheme` in its folder, one job per plant, the
+slowest first and the slowest few in three parallel parts (validate, LCA checks, gates). A
 change checks only the plant folders it touches (and their balance scripts; the engineering
-tests when a process they name changed); a change outside `processes/` and the documentation,
-the weekly and the manual run check every plant (`scripts/ci_scope.py`). A new push to a pull
-request cancels its older run. The library job runs the tests (including the Brightway round trip) and builds
+tests when a process they name or their test modules changed); a change to the registries
+(`chemicals/`, `coverage.yaml`, `lci/`, `markets/`, `taxonomy/`) or `tests/` checks no plant;
+any other change outside `processes/` and the documentation, the weekly and the manual run
+check every plant (`scripts/ci_scope.py`, ADR 0046). A new push to a pull
+request cancels its older run. The library job runs the tests on all cores (including the Brightway round trip) and builds
 the catalog and the LCI database, and the public catalog (`--public`: only processes with
 `publication.status: public` and a licence, placeholder footprints withheld; see CONTRIBUTING.md). Nothing is
 published. `.github/workflows/release.yml` (started by hand) drafts an LCI release with its
