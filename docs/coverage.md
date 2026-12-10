@@ -260,6 +260,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 149 | `silicon-metal` | Silicon metal (metallurgical grade, submerged-arc furnace) | inorganic-chemicals | 1-10 (usgs-mcs-2025-silicon) | medium | - | methylchlorosilanes | 2 | silicon-metal-1 (T2) |
 | 150 | `polycarbonate` | Bisphenol A polycarbonate | polymers | 1-10 (wikipedia-polycarbonate) | n/a | interfacial, melt-transesterification | - | 2 | polycarbonate-1 (T2) |
 | 151 | `propylene-glycol` | Propylene glycol (MPG, with DPG and TPG, by propylene oxide hydration) | oxygenates | 1-10 (wikipedia-propylene-glycol) | n/a | - | - | 2 | propylene-glycol-1 (T2) |
+| 152 | `ethyleneamines` | Ethyleneamines (EDA, piperazine, DETA, AEEA, TETA by reductive amination of monoethanolamine) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | ethyleneamines-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

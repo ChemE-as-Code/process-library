@@ -67,6 +67,10 @@
 # only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
 # stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
 # (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
+# Ethyleneamines (ethyleneamines-1, #1435): the dataset takes its reactor feed, conversion and
+# amine split from US 5 750 790 A, Example 41, and its MEA and ammonia use follow from that split
+# by stoichiometry, so the patent is not an independent reference; no open plant figure for the
+# MEA or ammonia use per tonne of ethyleneamines was found, so both KPIs record no_open_reference.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -294,6 +298,14 @@ kpis:
     title: Ammonia consumption per kg of ethanolamines (MEA, DEA and TEA together)
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
+  ethyleneamines-specific-mea:
+    title: Monoethanolamine consumption per kg of ethyleneamines (EDA, PIP, DETA, AEEA and heavy amines together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's MEA use per kg of ethyleneamines found (searched 2026-12-10: Google Patents US 5 750 790 A, US 4 400 539 A, US 8 188 318 B2 and US 11 492 324 B2 read, which give the reactor's conditions, conversions and amine splits but no consumption per tonne; RSC Advances 2018, 8, 8152 gives selectivities only). The value follows from the split by stoichiometry: 1.080 kg/kg at the dataset's split (1.016 kg/kg for pure EDA, 1.17 to 1.18 for pure AEEA or DETA, 1.42 for pure piperazine); that is the dataset's own source, not an independent reference."
+  ethyleneamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethyleneamines (EDA, PIP, DETA, AEEA and heavy amines together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethyleneamines found (searched 2026-12-10 as for ethyleneamines-specific-mea). The stoichiometric use at the dataset's split is 0.220 kg/kg (0.283 for pure EDA, none for piperazine and AEEA); the ammonia lost with the purge is a design assumption, not a measured figure."
 
 datasets:
   - process: caprolactam-1
@@ -393,3 +405,9 @@ datasets:
     kpis:
       ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
       ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+  - process: ethyleneamines-1
+    dataset: ethyleneamines-eda-pip-deta-aeea-teta-by-reductive-amination-of-monoethanolamine-50-kt-a
+    conditions: {technology: "reductive amination of MEA with ammonia (10 mol/mol) and hydrogen over a fixed-bed nickel-rhenium catalyst at 443 K and 12.6 MPa(a), hydrogen and ammonia recycle, EDA dewatering under pressure, EDA, piperazine, MEA recycle, DETA and AEEA columns", basis: "concept balance, the reactor feed, conversion and amine split of US 5 750 790 A, Example 41, ASSUMED separator splits and duties (DESIGN.md D-004 to D-009)"}
+    kpis:
+      ethyleneamines-specific-mea: {expression: feed:MEAF / (product:EDAP + product:PIPP + product:DETAP + product:AEEAP + product:HVYP), per: product:EDAP}
+      ethyleneamines-specific-ammonia: {expression: feed:NH3F / (product:EDAP + product:PIPP + product:DETAP + product:AEEAP + product:HVYP), per: product:EDAP}
