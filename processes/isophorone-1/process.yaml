@@ -1,0 +1,107 @@
+# Process Atlas manifest of isophorone-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: isophorone-1
+title: Isophorone by liquid-phase self-condensation of acetone with potassium hydroxide (40 kt/a)
+summary: >-
+  Continuous isophorone plant: acetone condensed with 0.06 wt% dissolved KOH at 493 K and
+  5.0 MPa(a), 28 % per pass, the acetone and mesityl oxide recycled; the higher condensates
+  hydrolysed back to acetone with the vapour of a high-pressure wastewater column, the crude
+  decanted and distilled. Concept stage, balance solved by core, preliminary LCI.
+description: |
+  Acetone condenses with itself under base catalysis: two acetone give diacetone alcohol and,
+  with the loss of water, mesityl oxide; a third acetone closes the ring to isophorone
+  (3,5,5-trimethylcyclohex-2-en-1-one), and further acetone gives higher condensates (xylitones,
+  isoxylitones, tetralones). The liquid-phase process with less than 1 wt% NaOH or KOH at 150 to
+  250 degC and 5 to 50 bar is the one Evonik's patents describe (US 8,889,914 B2,
+  US 8,884,066 B2, US 9,035,102 B2) and the one this entry models.
+
+  The reactor feed holds about 80 wt% acetone, 20 wt% water and 0.06 wt% KOH (US 3,497,558 A,
+  Example I); it is heated to 442 K and reacts adiabatically to 493 K at 5.0 MPa(a). 28 % of the
+  acetone reacts per pass, of it 78 % to isophorone, 9 % to mesityl oxide and 13 % to higher
+  condensates: the 220 degC example of DE 1 095 818 (Hibernia, 1960). A low-boiler column takes
+  the acetone, the mesityl oxide and most of the water back to the reactor, where 75 % of the
+  recycled mesityl oxide takes up a third acetone (ASSUMED). The bottoms go to a hydrolysis at
+  about 510 K and 3.6 MPa(a) (US 9,035,102 B2's example conditions), heated by the vapour of a
+  wastewater column at 3.7 MPa(a); 20 % of the higher condensates split back into acetone, set so
+  that the residue is that patent's 0.12 kg per kg of isophorone. The hydrolysate is cooled to
+  323 K and decanted; the organic phase is topped in a light-ends column and distilled under
+  vacuum to 99.96 wt% isophorone, the residue to incineration. The aqueous phase with the KOH
+  goes to the wastewater column, which returns all the isophorone and 75 % of the water as vapour
+  to the hydrolysis; flashing its bottoms returns a further quarter of their water to the reactor
+  (US 8,889,914 B2, Example). The rest, with the spent KOH, is the wastewater.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): two design
+  specifications set the fresh acetone for 40 kt/a and the KOH for 0.06 wt% in the
+  reactor feed, with two tears (the reactor feed and the wastewater column's vapour). The
+  temperatures and duties come from a balance script on modified UNIFAC bubble points and thermo
+  heat capacities. Per kg of isophorone: 1.418 kg acetone (88.9 % of theory), 3.7 g of
+  KOH, 2.11 kWh MP and 1.24 kWh HP steam (12.1 GJ/t, no heat integration), 0.026 kWh
+  electricity, 3.63 kWh to cooling water; 0.121 kg residue and 0.301 kg wastewater. See DESIGN.md
+  for every assumption. The vapour-phase route over solid bases is not covered.
+families: [oxygenates]
+keywords: [isophorone, "3,5,5-trimethylcyclohex-2-en-1-one", acetone, aldol condensation, self-condensation, mesityl oxide, diacetone alcohol, higher condensates, xylitones, potassium hydroxide, hydrolysis, wastewater column, distillation, isophorone diisocyanate, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The per-pass conversion and yields
+# come from a 1960 patent example; the mesityl oxide recycle conversion, the splits, refluxes and
+# the capacity are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 5 blocks and 18 steps within tolerance). cheme process propagate
+    solves the feeds with two design specifications (40 kt/a of isophorone; 0.06 wt% KOH in the
+    reactor feed, US 3,497,558 A) together with two tears (the reactor feed S3 and the wastewater
+    column's vapour S11), the conversion steps R101 (DE 1 095 818's per-pass conversion and
+    yields), R102 (75 % of the mesityl oxide, ASSUMED) and R201 (20 % of the higher condensates,
+    set to US 9,035,102 B2's residue) and six component separators with ASSUMED splits inside
+    what US 8,889,914 B2 and US 8,884,066 B2 state. scripts/balance.py gives every duty and power
+    on modified UNIFAC bubble points and thermo 0.6.1 heat capacities (single facts; no property
+    package of core covers these liquids), the reactor's adiabatic inlet, the two-phase
+    hydrolysis and the flash (its adiabatic fraction 0.234 against the patent's 0.25), and
+    closes the plant's energy balance. Higher condensates lumped as one C12H18O compound with an
+    isomer's properties. Preliminary gate-to-gate LCI, one product: acetone linked to acetone-1,
+    steam as heat; the KOH linked through its slug; the residue's incineration is a gap. cheme maturity
+    reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the
+    schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.14.0.
+chemistry:
+  inputs:
+    - {chemical: acetone, role: feedstock, inventory_key: "feed:ACEF", note: "Acetone (acetone-1, cumene hydroperoxide route), 1.418 kg per kg of isophorone, 88.9 % of the stoichiometric 1.261 kg/kg"}
+    - {chemical: potassium-hydroxide, role: feedstock, inventory_key: "feed:KOHF", note: "Potassium hydroxide counted as 100 % KOH, 3.7 g per kg of isophorone, dissolved in the recycled flash water: the catalyst, spent with the wastewater"}
+  outputs:
+    - {chemical: isophorone, role: main-product, inventory_key: "product:IPP", note: "Isophorone 99.96 wt% (0.04 wt% higher condensates), 5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Flash liquid of the wastewater column with 1.2 wt% KOH to biological treatment, 0.301 kg per kg of isophorone"}
+  utilities:
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); the Atlas link is lca/mappings.yaml's steam-heat (D-011).
+    - {chemical: steam, role: utility, note: "MP steam 1500 kPa(a), feed heater and C-101 (feed:MPS, 2.11 kWh/kg); HP steam 6000 kPa(a), C-301, C-302 and C-401 (feed:HPS, 1.24 kWh/kg); both in kWh of heat delivered"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.026 kWh/kg: the pumps and C-302's vacuum system"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.63 kWh/kg removed by cooling water: the condensers, the hydrolysate cooler and the product and water coolers"}
+basis:
+  capacity: "40 kt/a of isophorone (5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site, not chosen
+references:
+  - {title: "Bergwerksgesellschaft Hibernia AG (1960) DE 1 095 818 B, Verfahren zur Herstellung von Isophoron: 150-250 degC, below 0.1 wt% alkali, below 20 wt% water; comparative test II (80 parts acetone, 20 parts water, 0.04 parts NaOH, 220 degC, about 30 min): 28 % acetone converted, of it 78 % to isophorone, 9 % mesityl oxide, 13 % higher condensates", url: "https://patents.google.com/patent/DE1095818B/en"}
+  - {title: "Gulf Oil Canada Ltd (1970) US 3,497,558 A, Autocondensation of acetone: Examples I, II and IV (0.06 wt% KOH, 2 wt% water, 215-220 degC; product compositions of mesityl oxide, isophorone, higher condensates, water and acetone)", url: "https://patents.google.com/patent/US3497558A/en"}
+  - {title: "Evonik Degussa GmbH (2014) US 8,889,914 B2, Method for producing isophorone: liquid phase 100-250 degC, 5-50 bar, below 1 wt% NaOH or KOH, below 40 wt% water; hydrolysis 210-260 degC; wastewater column at 20-60 bar whose vapour feeds the hydrolysis, flash of its bottoms; Example (phase ratio, 75 and 25 wt% of the water)", url: "https://patents.google.com/patent/US8889914B2/en"}
+  - {title: "Evonik Degussa GmbH (2014) US 8,884,066 B2, Process for preparing isophorone in the presence of at least one defoamer in the wastewater column in the workup section: the process stages (reaction, workup into three fractions, hydrolysis, wastewater column, flash)", url: "https://patents.google.com/patent/US8884066B2/en"}
+  - {title: "Evonik Degussa GmbH (2015) US 9,035,102 B2, Hydrolysis of the residues obtained in the production of isophorone to recover isophorone and acetone: Example (residue 0.12 kg per kg isophorone; hydrolysis at 240 degC and 36 bar)", url: "https://patents.google.com/patent/US9035102B2/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, heats of vaporization, vapour pressures, liquid volumes, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/isophorone-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

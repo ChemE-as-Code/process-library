@@ -586,7 +586,7 @@ entries:
     family: oxygenates
     volume: {band: "n/a"}
     relevance: {ghg: low}
-    feeds: [bisphenol-a, polycarbonate]
+    feeds: [bisphenol-a, polycarbonate, isophorone]
     open_sources: [bref-lvoc]
     tier: 0
     covered_by: [{process: acetone-1, tier: 2, note: "cumene hydroperoxide route, phenol and acetone; cumene bought in (no benzene alkylation step); concept, unreviewed; cumene itself is in cumene-1 (concept plant, simulated flowsheet), which makes no phenol so does not cover this entry"}]
@@ -2058,3 +2058,22 @@ entries:
       after batch 8, batch 9 adds 150 and 151; the pull request had proposed 152), so the ranks
       stay contiguous (tests/test_registry.py). Issue #678. No library plant consumes propylene
       glycol yet; propylene-oxide-1 forms a little in its effluent and does not recover it.
+  - rank: 152
+    id: isophorone
+    title: Isophorone (self-condensation of acetone)
+    chemical: isophorone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: liquid-phase-alkali, title: "Liquid-phase condensation with dissolved KOH or NaOH, hydrolysis of the higher condensates"}
+      - {id: vapour-phase-solid-base, title: "Vapour-phase condensation over solid bases (Mg/Al oxides, hydrotalcites)"}
+    feeds: []
+    tier: 2
+    covered_by: [{process: isophorone-1, tier: 2, note: "liquid-phase-alkali variant: acetone with 0.06 wt% KOH and about 20 wt% water, adiabatic reactor to 493 K at 5.0 MPa(a), 28 % per pass with the 78/9/13 % isophorone, mesityl oxide and higher-condensate yields of DE 1 095 818, acetone and mesityl oxide recycled, hydrolysis of the condensates heated by a 3.7 MPa(a) wastewater column (the stages of US 8,889,914 B2), decanter, light-ends and vacuum columns; two design specifications and two tears solved by core; 1.418 kg acetone per kg, residue 0.12 kg/kg (US 9,035,102 B2), 40 kt/a; acetone from acetone-1, the KOH solution a gap; vapour-phase variant not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (main
+      ended at 151), so the ranks stay contiguous (tests/test_registry.py). Issue #1415. The feed
+      of isophorone nitrile, isophorone diamine and isophorone diisocyanate; no library entry
+      consumes it yet. MIBK (#1350) and hexylene glycol, the other products of the acetone aldol
+      chain, are separate entries.

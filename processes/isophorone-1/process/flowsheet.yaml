@@ -1,0 +1,723 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Isophorone by the liquid-phase self-condensation of acetone with dissolved potassium
+# hydroxide, with hydrolysis of the higher condensates and a wastewater column whose vapour
+# feeds the hydrolysis (the scheme of US 8,889,914 B2 and US 8,884,066 B2), 40 kt/a of
+# isophorone (D-001, D-002). Where the values come from:
+# - R101 is the condensation reactor (493 K, 5.0 MPa(a)) as one conversion step with the
+#   per-pass conversion and yields of DE 1 095 818 comparative test II (28 % of the acetone;
+#   78/9/13 % to isophorone, mesityl oxide, higher condensates); R102, a second conversion step
+#   of the same vessel, turns 75 % of the recycled mesityl oxide into isophorone, ASSUMED (D-004);
+# - R201 is the hydrolysis (513 K, US 9,035,102 B2's Example conditions), 20 % of the higher
+#   condensates back to acetone, ASSUMED so that the residue is that patent's 0.12 kg per kg
+#   isophorone (D-006);
+# - the columns, the decanter and the flash are component splits (`recovery:`), ASSUMED inside
+#   what the patents state (D-005 to D-007); the wastewater column returns virtually all the
+#   isophorone and 75 % of the water to the hydrolysis, and the flash of its bottoms a further
+#   25 % of the bottoms water to the reactor (US 8,889,914 B2, Example);
+# - two design specifications (core ADR 0070) with two tears (ADR 0060), S3 (the reactor feed
+#   with every recycle to it) and S11 (the wastewater column's vapour): the fresh acetone for
+#   40 kt/a of isophorone and the KOH for 0.06 wt% KOH in the reactor feed.
+#   `cheme process propagate --fill` writes every flow and composition but the feeds';
+# - the temperatures core does not derive (mixers, the adiabatic reactor's inlet, bubble points)
+#   and every duty and power come from scripts/balance.py (D-008, D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Isophorone by liquid-phase condensation of acetone with potassium hydroxide (40 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 40 kt/a of isophorone in 8000 h (D-002), the per-pass yields of DE 1 095 818 comparative test II (D-004)"
+    default: true
+    capacity: 5 t/h isophorone product
+    provenance: assumed
+    source: "D-002: 40 kt/a of isophorone ASSUMED, a normalisation basis for the inventory, not a commercial plant claim; 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3
+    initial: {flow: 33000, unit: kg/h, basis: mass_fraction, composition: {ACE: 0.7474, H2O: 0.20, MO: 0.04, IP: 0.012, KOH: 0.0006}}
+  - stream: S11
+    initial: {flow: 6600, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.95, IP: 0.03, ACE: 0.02}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 7250}
+    target: {stream: S20, component: IP, quantity: annual, value: 40000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 40 kt/a of isophorone (as the IP in the product) in 8000 h, ASSUMED"
+  - id: catalyst
+    vary: {stream: S2, initial: 19}
+    target: {stream: S3, component: KOH, quantity: fraction, basis: mass, value: 0.0006}
+    provenance: given
+    source: "US 3,497,558 A (SRC-3), Example I: 0.06 wt% KOH in the acetone fed to the 215-220 degC condensation; inside the below 0.1 wt% of DE 1 095 818 (SRC-2) and the below 1 wt% of US 8,889,914 B2 (SRC-4) (D-004)"
+
+feeds:
+  - {id: ACEF, title: "Fresh acetone (from acetone-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: KOHF, title: "Potassium hydroxide (counted as 100 % KOH)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 471.44, provenance: assumed, source: "saturation at 1500 kPa(a) (thermo 0.6.1, IAPWS), D-009"}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+  - id: HPS
+    title: HP steam 6000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 6000, provenance: assumed, source: "design basis, D-009: the wastewater column at 3.7 MPa(a) boils at about 520 K and C-301's bottoms at about 502 K"}
+      supply_temperature: {value: 548.7, provenance: assumed, source: "saturation at 6000 kPa(a) (thermo 0.6.1, IAPWS), D-009"}
+    ports:
+      - {id: c301, direction: out, kind: energy}
+      - {id: c302, direction: out, kind: energy}
+      - {id: c401, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pumps, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: vacuum, direction: out, kind: energy}
+products:
+  - {id: IPP, title: "Isophorone to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Distillation residue (higher condensates) to incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Wastewater (with the spent KOH) to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Condensation (feed mixing, feed pump, feed heater, adiabatic reactor R-101)
+    class: ReactingChemicals
+    ports:
+      - {id: ace, direction: in}
+      - {id: koh, direction: in}
+      - {id: rec1, direction: in}
+      - {id: rec2, direction: in}
+      - {id: rec3, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: ACR
+    title: Acetone recovery (low-boiler column C-101; acetone, mesityl oxide and water back to the reactor)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: HYD
+    title: Hydrolysis of the higher condensates and phase separation (R-201, E-201, V-201)
+    class: ReactingChemicals
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: in}
+      - {id: org, direction: out}
+      - {id: aq, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: PUR
+    title: Isophorone purification (light-ends column C-301, isophorone column C-302, product cooler)
+    class: Distilling
+    ports:
+      - {id: org, direction: in}
+      - {id: rec, direction: out}
+      - {id: ip, direction: out}
+      - {id: res, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: WWT
+    title: Wastewater column C-401 (vapour to the hydrolysis) and bottoms flash F-401 (water to the reactor)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: aq, direction: in}
+      - {id: vap, direction: out}
+      - {id: rec, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- condensation (D-003, D-004)
+  - id: M101
+    block: RXN
+    title: Reactor feed (fresh acetone, KOH solution, recycled acetone and water)
+    class: Mixing
+    ports:
+      - {id: ace, direction: in, delegates: ace}
+      - {id: koh, direction: in, delegates: koh}
+      - {id: rec1, direction: in, delegates: rec1}
+      - {id: rec2, direction: in, delegates: rec2}
+      - {id: rec3, direction: in, delegates: rec3}
+      - {id: out, direction: out}
+  - id: P101
+    block: RXN
+    title: Reactor feed pump P-101
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: E101
+    block: RXN
+    title: Feed heater E-101 (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  # D-004: the condensation of DE 1 095 818 comparative test II, per pass on the inlet acetone
+  - id: R101
+    block: RXN
+    title: Condensation reactor R-101 (liquid phase, dissolved KOH, adiabatic, outlet 493 K)
+    class: ReactingChemicals
+    reactions: [IPF, MOF, HCF]
+    reactor: conversion
+    conversion: {IPF: 0.2184, MOF: 0.0252, HCF: 0.0364}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  # D-004: the recycled mesityl oxide takes up a third acetone in the same vessel, ASSUMED 75 %
+  - id: R102
+    block: RXN
+    title: Condensation reactor R-101, recycled mesityl oxide to isophorone (second conversion step)
+    class: ReactingChemicals
+    reactions: [MOIP]
+    reactor: conversion
+    conversion: {MOIP: 0.75}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+  # ---------------------------------------------------------------- acetone recovery (D-005)
+  - id: C101
+    block: ACR
+    title: Low-boiler column C-101 (acetone, mesityl oxide and part of the water overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACE: 0.999, MO: 0.99, H2O: 0.70, IP: 0.002}
+      provenance: assumed
+      source: "D-005: ASSUMED split; US 8,884,066 B2 (SRC-6) takes acetone, water and the low boilers overhead and returns them to the reactor, the isophorone, the higher condensates and water to the hydrolysis; the water share is chosen so that the reactor feed holds about 20 wt% water, the 80:20 acetone-to-water feed of DE 1 095 818 comparative test II"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- hydrolysis (D-006)
+  - id: P201
+    block: HYD
+    title: Hydrolysis feed pump P-201
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M201
+    block: HYD
+    title: Hydrolysis feed (C-101 bottoms and the wastewater column's vapour)
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: vap, direction: in, delegates: vap}
+      - {id: out, direction: out}
+  - id: R201
+    block: HYD
+    title: Hydrolysis reactor R-201 (about 510 K, 3.6 MPa(a), aqueous KOH; heated by C-401's vapour)
+    class: ReactingChemicals
+    reactions: [HYDR]
+    reactor: conversion
+    conversion: {HYDR: 0.20}
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E201
+    block: HYD
+    title: Hydrolysate cooler E-201 (to 323 K)
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V201
+    block: HYD
+    title: Decanter V-201 (organic isophorone phase, aqueous KOH phase)
+    class: Separating
+    recovery:
+      outlets:
+        aq: {H2O: 0.97, KOH: 1.0, ACE: 0.6, MO: 0.1, IP: 0.016}
+      provenance: assumed
+      source: "D-006: ASSUMED split; US 8,889,914 B2 (SRC-4), Example: the hydrolysate cooled to 40-60 degC separates into an organic and an aqueous phase holding about 1 wt% isophorone, about 4 % of the isophorone; the catalyst goes with the water"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out, delegates: org}
+      - {id: aq, direction: out, delegates: aq}
+  # ---------------------------------------------------------------- purification (D-007)
+  - id: C301
+    block: PUR
+    title: Light-ends column C-301 (acetone and water overhead to the reactor)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACE: 1.0, MO: 1.0, H2O: 1.0, IP: 0.002}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the organic phase is neutralised and distilled (US 8,884,066 B2, SRC-6); its acetone, mesityl oxide and water go back to the reactor with 0.2 % of the isophorone"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in, delegates: org}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C302
+    block: PUR
+    title: Isophorone column C-302 (vacuum; isophorone overhead, residue at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {IP: 0.99, HC: 0.004}
+      provenance: assumed
+      source: "D-007: ASSUMED split: 99 % of the isophorone overhead with 0.4 % of the higher condensates, for an isophorone of about 99.9 wt%; the bottoms are the residue of US 9,035,102 B2 (SRC-5)"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: E301
+    block: PUR
+    title: Isophorone product cooler E-301
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ip}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  # ---------------------------------------------------------------- wastewater (D-006)
+  - id: C401
+    block: WWT
+    title: Wastewater column C-401 (3.7 MPa(a); vapour of water and isophorone to the hydrolysis)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.75, ACE: 1.0, MO: 1.0, IP: 1.0}
+      provenance: assumed
+      source: "D-006: US 8,889,914 B2 (SRC-4), Example: the wastewater distillation returns virtually all the isophorone and 75 wt% of the water as vapour to the hydrolysis; taken as given, the acetone and mesityl oxide with it (ASSUMED)"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in, delegates: aq}
+      - {id: top, direction: out, delegates: vap}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: F401
+    block: WWT
+    title: Bottoms flash F-401 (to 300 kPa(a); water vapour to the reactor)
+    class: SeparatingByFlash
+    recovery:
+      outlets:
+        vap: {H2O: 0.25}
+      provenance: assumed
+      source: "D-006: US 8,889,914 B2 (SRC-4), Example: flashing the column bottoms recovers a further 25 wt% of the water, read here as a quarter of the bottoms' water; scripts/balance.py checks it against the adiabatic flash from 3.7 MPa(a) to 300 kPa(a)"
+    links: [{target: equipment, ref: F-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: E401
+    block: WWT
+    title: Flash vapour condenser E-401
+    class: Cooling
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: rec}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E402
+    block: WWT
+    title: Wastewater cooler E-402
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ww}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+
+streams:
+  # ---------------------------------------------------------------- feeds
+  - id: S1
+    title: Fresh acetone
+    from: ACEF.out
+    to: M101.ace
+    template: liquid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {ACE: 1.0}, provenance: assumed, source: "D-003: acetone-1's product taken as pure acetone"}
+        flow: {value: 7090.82, provenance: calculated, source: 'cheme process propagate: spec rate (S20 IP t/a 40000)', fingerprint: 04ddd5db0def6370}
+  - id: S2
+    title: Potassium hydroxide (dissolved in the recycled flash water)
+    from: KOHF.out
+    to: M101.koh
+    template: liquid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {KOH: 1.0}, provenance: assumed, source: "D-003: counted as 100 % KOH, dissolved in the flash condensate S24 that US 8,889,914 B2 (SRC-4) uses to dilute the catalyst; US 3,497,558 A (SRC-3) doses it as 25-50 wt% solution"}
+        flow: {value: 18.6582, provenance: calculated, source: 'cheme process propagate: spec catalyst (S3 KOH mass fraction 0.0006)', fingerprint: 04ddd5db0def6370}
+  # ---------------------------------------------------------------- condensation
+  - id: S3
+    title: Mixed reactor feed
+    from: M101.out
+    to: P101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 334.91, provenance: assumed, source: "scripts/balance.py: adiabatic mixing (D-009)"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 31097.0, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S17 S2 S24 S8 (tear, broyden)', fingerprint: ee81b54fecc72cb3}
+        composition: {basis: mole_fraction, values: {ACE: 0.559435, H2O: 0.437589, MO: 0.00234963, IP: 0.000191678, HC: 0.0, KOH: 0.000434792}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S17 S2 S24 S8 (tear, broyden)', fingerprint: ee81b54fecc72cb3}
+  - id: S4
+    title: Pumped reactor feed
+    from: P101.out
+    to: E101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 334.91, provenance: assumed, source: "scripts/balance.py: as S3, the pump's heat left out (D-009)"}
+        pressure: {value: 5200, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 31097.0, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: 4a045f1caf9e7b7a}
+        composition: {basis: mole_fraction, values: {ACE: 0.559435, H2O: 0.437589, MO: 0.00234963, IP: 0.000191678, HC: 0.0, KOH: 0.000434792}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: 4a045f1caf9e7b7a}
+  - id: S5
+    title: Heated reactor feed
+    from: E101.out
+    to: R101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 442.18, provenance: assumed, source: "scripts/balance.py: R-101's adiabatic inlet for an outlet of 493.15 K (D-004, D-009)"}
+        pressure: {value: 5100, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 31097.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 76f269105bb2cba7}
+        composition: {basis: mole_fraction, values: {ACE: 0.559435, H2O: 0.437589, MO: 0.00234963, IP: 0.000191678, HC: 0.0, KOH: 0.000434792}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 76f269105bb2cba7}
+  - id: S6
+    title: Condensation product (the acetone reactions)
+    from: R101.out
+    to: R102.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 493.15, provenance: assumed, source: "D-004: an internal state of R-101; the outlet temperature of the vessel"}
+        pressure: {value: 5000, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 31097.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: b7ab760986562df4}
+        composition: {basis: mole_fraction, values: {ACE: 0.402793, H2O: 0.541364, MO: 0.00939851, IP: 0.0409185, HC: 0.00509086, KOH: 0.000434792}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 8e7714ee3f4d0384}
+  - id: S7
+    title: Reactor effluent to the low-boiler column
+    from: R102.out
+    to: C101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 493.15, provenance: given, source: "DE 1 095 818 (SRC-2), comparative test II: 220 degC (D-004)"}
+        pressure: {value: 5000, provenance: assumed, source: "D-004: 5.0 MPa(a), inside the 5-50 bar of US 8,889,914 B2 (SRC-4) and above the effluent's bubble pressure (scripts/balance.py)"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: one liquid phase under pressure"}
+        flow: {value: 31097.0, provenance: calculated, source: 'cheme process propagate: reactor R102 from S6', fingerprint: ea25bd5cce5fb2a8}
+        composition: {basis: mole_fraction, values: {ACE: 0.395744, H2O: 0.548413, MO: 0.00234963, IP: 0.0479674, HC: 0.00509086, KOH: 0.000434792}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S6', fingerprint: 74e47f209ca109ce}
+  # ---------------------------------------------------------------- acetone recovery
+  - id: S8
+    title: Recycled acetone, mesityl oxide and water (C-101 distillate)
+    from: C101.top
+    to: M101.rec1
+    template: liquid
+    state:
+      design:
+        temperature: {value: 344.71, provenance: assumed, source: "scripts/balance.py: bubble point at C-101's head (D-005)"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: pumped to the feed tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 23037.2, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 8dcd81cec24960ba}
+        composition: {basis: mole_fraction, values: {ACE: 0.505781, H2O: 0.491121, MO: 0.00297589, IP: 0.000122732, HC: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 8dcd81cec24960ba}
+  - id: S9
+    title: C-101 bottoms (isophorone, higher condensates, water, KOH)
+    from: C101.bot
+    to: P201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 380.22, provenance: assumed, source: "scripts/balance.py: bubble point at C-101's bottom (D-005)"}
+        pressure: {value: 180, provenance: assumed, source: "D-005: C-101 bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 8059.79, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 8dcd81cec24960ba}
+        composition: {basis: mole_fraction, values: {ACE: 0.00181251, H2O: 0.753521, MO: 0.000107613, IP: 0.219252, HC: 0.0233162, KOH: 0.00199135}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 8dcd81cec24960ba}
+  # ---------------------------------------------------------------- hydrolysis
+  - id: S10
+    title: Pumped C-101 bottoms to the hydrolysis
+    from: P201.out
+    to: M201.liq
+    template: liquid
+    state:
+      design:
+        temperature: {value: 380.22, provenance: assumed, source: "scripts/balance.py: as S9 (D-009)"}
+        pressure: {value: 3800, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 8059.79, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S9', fingerprint: a32535db303239f4}
+        composition: {basis: mole_fraction, values: {ACE: 0.00181251, H2O: 0.753521, MO: 0.000107613, IP: 0.219252, HC: 0.0233162, KOH: 0.00199135}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S9', fingerprint: a32535db303239f4}
+  - id: S11
+    title: Wastewater column vapour (water and isophorone) to the hydrolysis
+    from: C401.top
+    to: M201.vap
+    template: liquid
+    state:
+      design:
+        temperature: {value: 520.48, provenance: assumed, source: "scripts/balance.py: dew point at C-401's head (D-006)"}
+        pressure: {value: 3700, provenance: assumed, source: "D-006: C-401's head, inside the 20-60 bar of US 8,889,914 B2 (SRC-4), above the hydrolysis"}
+        phase: {value: vapor, provenance: assumed, source: "D-006: US 8,889,914 B2: the vapours go directly to the hydrolysis"}
+        flow: {value: 6320.13, provenance: calculated, source: 'cheme process propagate: recycle C401 from S16 (tear, broyden)', fingerprint: ee81b54fecc72cb3}
+        composition: {basis: mole_fraction, values: {ACE: 0.0152832, H2O: 0.982936, MO: 5.95286e-06, IP: 0.00177489, HC: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C401 from S16 (tear, broyden)', fingerprint: ee81b54fecc72cb3}
+  - id: S12
+    title: Hydrolysis feed
+    from: M201.out
+    to: R201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 511.79, provenance: assumed, source: "scripts/balance.py: S10 and S11 mixed adiabatically; the mixture boils at 3.6 MPa(a), so its bubble point (D-006, D-009)"}
+        pressure: {value: 3600, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006: the vapour brings more heat than the liquid takes up; part stays vapour (scripts/balance.py)"}
+        flow: {value: 14379.9, provenance: calculated, source: 'cheme process propagate: mixer M201 from S10 S11', fingerprint: d8866446e57aaaae}
+        composition: {basis: mole_fraction, values: {ACE: 0.0108058, H2O: 0.906683, MO: 3.97424e-05, IP: 0.0740595, HC: 0.00774979, KOH: 0.000661881}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S10 S11', fingerprint: 4062b09a94840c2a}
+  - id: S13
+    title: Hydrolysate
+    from: R201.out
+    to: E201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 511.54, provenance: assumed, source: "scripts/balance.py: R-201 adiabatic, its bubble point at 3.6 MPa(a); US 9,035,102 B2 (SRC-5), Example: hydrolysis at 240 degC and 36 bar (D-006)"}
+        pressure: {value: 3600, provenance: given, source: "US 9,035,102 B2 (SRC-5), Example: 36 bar (D-006)"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006: boiling at the hydrolysis pressure (scripts/balance.py)"}
+        flow: {value: 14379.9, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: dca771caca48e5c9}
+        composition: {basis: mole_fraction, values: {ACE: 0.0170056, H2O: 0.902033, MO: 3.97424e-05, IP: 0.0740595, HC: 0.00619983, KOH: 0.000661881}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: 73e9a735340f489f}
+  - id: S14
+    title: Cooled hydrolysate to the decanter
+    from: E201.out
+    to: V201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: given, source: "US 8,889,914 B2 (SRC-4), Example: cooled to about 40-60 degC before the phase separation (D-006)"}
+        pressure: {value: 3500, provenance: assumed, source: "D-006: US 8,889,914 B2 prefers the hydrolysis pressure for the phase separation"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: two liquid phases"}
+        flow: {value: 14379.9, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S13', fingerprint: 074ebe90257b72a9}
+        composition: {basis: mole_fraction, values: {ACE: 0.0170056, H2O: 0.902033, MO: 3.97424e-05, IP: 0.0740595, HC: 0.00619983, KOH: 0.000661881}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S13', fingerprint: 074ebe90257b72a9}
+  - id: S15
+    title: Organic phase (crude isophorone)
+    from: V201.org
+    to: C301.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 3500, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 6061.16, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 1586aed1454a845a}
+        composition: {basis: mole_fraction, values: {ACE: 0.060211, H2O: 0.239534, MO: 0.000316607, IP: 0.645059, HC: 0.0548787, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 1586aed1454a845a}
+  - id: S16
+    title: Aqueous phase (KOH, about 1 wt% isophorone) to the wastewater column
+    from: V201.aq
+    to: C401.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 3800, provenance: assumed, source: "D-006: pumped to the column"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 8318.74, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 1586aed1454a845a}
+        composition: {basis: mole_fraction, values: {ACE: 0.0115029, H2O: 0.986411, MO: 4.48041e-06, IP: 0.00133587, HC: 0.0, KOH: 0.00074618}, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 1586aed1454a845a}
+  # ---------------------------------------------------------------- purification
+  - id: S17
+    title: C-301 distillate (acetone and water) to the reactor
+    from: C301.top
+    to: M101.rec2
+    template: liquid
+    state:
+      design:
+        temperature: {value: 339.81, provenance: assumed, source: "scripts/balance.py: bubble point at C-301's head (D-007)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to the feed tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 455.331, provenance: calculated, source: 'cheme process propagate: separator C301 from S15', fingerprint: cd66e59f908e2a36}
+        composition: {basis: mole_fraction, values: {ACE: 0.199803, H2O: 0.794865, MO: 0.00105062, IP: 0.0042811, HC: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S15', fingerprint: cd66e59f908e2a36}
+  - id: S18
+    title: Dry crude isophorone to the isophorone column
+    from: C301.bot
+    to: C302.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 502.33, provenance: assumed, source: "scripts/balance.py: bubble point at C-301's bottom (D-007)"}
+        pressure: {value: 130, provenance: assumed, source: "D-007: C-301 bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 5605.83, provenance: calculated, source: 'cheme process propagate: separator C301 from S15', fingerprint: cd66e59f908e2a36}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.0, MO: 0.0, IP: 0.92145, HC: 0.0785499, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S15', fingerprint: cd66e59f908e2a36}
+  - id: S19
+    title: Isophorone distillate
+    from: C302.top
+    to: E301.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 405.15, provenance: assumed, source: "scripts/balance.py: bubble point at C-302's head (D-007)"}
+        pressure: {value: 10, provenance: assumed, source: "D-007: C-302's head, ASSUMED vacuum to keep the bottoms below the HP steam"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 5002.21, provenance: calculated, source: 'cheme process propagate: separator C302 from S18', fingerprint: 4933d990415c0749}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.0, MO: 0.0, IP: 0.999656, HC: 0.00034431, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S18', fingerprint: 4933d990415c0749}
+  - id: S20
+    title: Isophorone product
+    from: E301.out
+    to: IPP.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-002: to storage at 40 degC"}
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        flow: {value: 5002.21, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S19', fingerprint: b3dcfc604bfde20d}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.0, MO: 0.0, IP: 0.999656, HC: 0.00034431, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S19', fingerprint: b3dcfc604bfde20d}
+  - id: S21
+    title: Distillation residue to incineration
+    from: C302.bot
+    to: RES.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 452.1, provenance: assumed, source: "scripts/balance.py: bubble point at C-302's bottom (D-007)"}
+        pressure: {value: 15, provenance: assumed, source: "D-007: C-302 bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 603.623, provenance: calculated, source: 'cheme process propagate: separator C302 from S18', fingerprint: 4933d990415c0749}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.0, MO: 0.0, IP: 0.105369, HC: 0.894631, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S18', fingerprint: 4933d990415c0749}
+  # ---------------------------------------------------------------- wastewater
+  - id: S22
+    title: Wastewater column bottoms (water and KOH)
+    from: C401.bot
+    to: F401.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 519.71, provenance: assumed, source: "scripts/balance.py: bubble point at C-401's bottom (D-006)"}
+        pressure: {value: 3750, provenance: assumed, source: "D-006: C-401 bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1998.62, provenance: calculated, source: 'cheme process propagate: separator C401 from S16', fingerprint: 92d1d7989ea52133}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.996983, MO: 0.0, IP: 0.0, HC: 0.0, KOH: 0.00301671}, provenance: calculated, source: 'cheme process propagate: separator C401 from S16', fingerprint: 92d1d7989ea52133}
+  - id: S23
+    title: Flash vapour (water)
+    from: F401.vap
+    to: E401.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 406.67, provenance: assumed, source: "scripts/balance.py: water's saturation at 300 kPa(a) (D-006)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: flash pressure, ASSUMED; below the column's as US 8,889,914 B2 (SRC-4) asks"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 494.99, provenance: calculated, source: 'cheme process propagate: separator F401 from S22', fingerprint: d972f0103b4b146a}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 1.0, MO: 0.0, IP: 0.0, HC: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F401 from S22', fingerprint: d972f0103b4b146a}
+  - id: S24
+    title: Flash condensate (water) to the reactor
+    from: E401.out
+    to: M101.rec3
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensed and cooled"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: US 8,889,914 B2 (SRC-4) returns the flash water to the reaction, e.g. to dilute the catalyst"}
+        flow: {value: 494.99, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S23', fingerprint: f1414bf6884811e9}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 1.0, MO: 0.0, IP: 0.0, HC: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S23', fingerprint: f1414bf6884811e9}
+  - id: S25
+    title: Flash liquid (wastewater with KOH)
+    from: F401.liq
+    to: E402.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 406.67, provenance: assumed, source: "scripts/balance.py: as S23 (D-006)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1503.63, provenance: calculated, source: 'cheme process propagate: separator F401 from S22', fingerprint: d972f0103b4b146a}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.995982, MO: 0.0, IP: 0.0, HC: 0.0, KOH: 0.00401824}, provenance: calculated, source: 'cheme process propagate: separator F401 from S22', fingerprint: d972f0103b4b146a}
+  - id: S26
+    title: Wastewater to biological treatment
+    from: E402.out
+    to: WW.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: cooled to 40 degC"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1503.63, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S25', fingerprint: 7a8b531e41e4675e}
+        composition: {basis: mole_fraction, values: {ACE: 0.0, H2O: 0.995982, MO: 0.0, IP: 0.0, HC: 0.0, KOH: 0.00401824}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S25', fingerprint: 7a8b531e41e4675e}
+  # ---------------------------------------------------------------- energy: every duty and power from scripts/balance.py (D-009)
+  - {id: Q1, title: "Feed heater E-101 (MP steam)", kind: energy, from: MPS.e101, to: E101.stm, state: {design: {duty: {value: 2617.2, provenance: assumed, source: "scripts/balance.py: S4 heated to R-101's adiabatic inlet temperature (D-009)"}}}}
+  - {id: Q2, title: "C-101 reboiler (MP steam)", kind: energy, from: MPS.c101, to: C101.stm, state: {design: {duty: {value: 7926.5, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q3, the feed S7 entering at 493 K (D-005, D-009)"}}}}
+  - {id: Q3, title: "C-101 condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 11609.0, provenance: assumed, source: "scripts/balance.py: the distillate's heat of vaporization at reflux ratio 1 (ASSUMED) at its bubble point (D-005, D-009)"}}}}
+  - {id: Q4, title: "Hydrolysate cooler and condenser E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 4645.6, provenance: assumed, source: "scripts/balance.py: the two-phase hydrolysate S13 condensed and cooled to 323.15 K (D-006, D-009)"}}}}
+  - {id: Q5, title: "C-301 reboiler (HP steam)", kind: energy, from: HPS.c301, to: C301.stm, state: {design: {duty: {value: 1011.7, provenance: assumed, source: "scripts/balance.py: C-301's energy balance with its condenser Q6 (D-007, D-009)"}}}}
+  - {id: Q6, title: "C-301 condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 375.2, provenance: assumed, source: "scripts/balance.py: reflux ratio 1 (ASSUMED) at the distillate's bubble point (D-007, D-009)"}}}}
+  - {id: Q7, title: "C-302 reboiler (HP steam)", kind: energy, from: HPS.c302, to: C302.stm, state: {design: {duty: {value: 386.2, provenance: assumed, source: "scripts/balance.py: C-302's energy balance with its condenser Q8 (D-007, D-009)"}}}}
+  - {id: Q8, title: "C-302 condenser", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 729.0, provenance: assumed, source: "scripts/balance.py: reflux ratio 0.5 (ASSUMED) at the distillate's bubble point at 10 kPa(a) (D-007, D-009)"}}}}
+  - {id: Q9, title: "Isophorone product cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 266.5, provenance: assumed, source: "scripts/balance.py: S19 cooled to 313.15 K (D-009)"}}}}
+  - {id: Q10, title: "C-401 reboiler (HP steam)", kind: energy, from: HPS.c401, to: C401.stm, state: {design: {duty: {value: 4811.9, provenance: assumed, source: "scripts/balance.py: the aqueous phase S16 from 323 K to the vapour S11 at its dew point and the bottoms S22 at their bubble point, 3.7 MPa(a) (D-006, D-009)"}}}}
+  - {id: Q11, title: "Flash vapour condenser E-401", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 351.6, provenance: assumed, source: "scripts/balance.py: S23 condensed and cooled to 313.15 K (D-006, D-009)"}}}}
+  - {id: Q12, title: "Wastewater cooler E-402", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 163.1, provenance: assumed, source: "scripts/balance.py: S25 cooled to 313.15 K (D-006, D-009)"}}}}
+  - {id: P3, title: "Hydrolysis feed pump P-201", kind: energy, from: POWER.p201, to: P201.pw, state: {design: {duty: {value: 14.3, provenance: assumed, source: "scripts/balance.py: S9 lifted from 180 to 3800 kPa(a), V dP over an efficiency of 0.65, ASSUMED (D-009)"}}}}
+  - {id: P1, title: "Pumps (reactor feed P-101, aqueous phase, recycles, refluxes, product and residue)", kind: energy, from: POWER.pumps, to: P101.pw, state: {design: {duty: {value: 90.7, provenance: assumed, source: "scripts/balance.py: V dP over an efficiency of 0.65, ASSUMED (D-009)"}}}}
+  - {id: P2, title: "C-302's vacuum system", kind: energy, from: POWER.vacuum, to: C302.pw, state: {design: {duty: {value: 25.0, provenance: assumed, source: "scripts/balance.py: an allowance of 25 kW for a liquid-ring vacuum pump at 10 kPa(a), ASSUMED (D-009)"}}}}
+layout: {bfd: {}, pfd: {}}
