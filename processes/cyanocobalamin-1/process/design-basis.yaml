@@ -1,0 +1,51 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Cyanocobalamin (vitamin B12) by aerobic fed-batch fermentation, issue process-library#1406.
+# Values marked ASSUMED are engineering choices of this concept study, not plant data; every
+# decision is in DESIGN.md. Nothing here is a validated GMP process.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: dried crystalline cyanocobalamin as sold (96.2 wt% cyanocobalamin, 3.5 wt% water, 0.3 wt% acetone), unpackaged, at the plant gate
+  product: {value: 9824, unit: kg/a}            # 628.04 batches x 15.64 kg; 9.45 t/a as cyanocobalamin (D-002)
+  batches_per_year: {value: 628.04, unit: "1/a"}             # 16 fermenters x 8400 h / 214 h occupancy (D-003)
+  operating_time: {value: 8400, unit: h/a, provenance: assumed}       # 350 days ASSUMED
+  product_per_batch: {value: 15.64, unit: kg}
+feeds:
+  - name: Beet molasses 80 Brix (no library process)
+    source_of_values: "D-004: carries the 15.6 t of sucrose a batch needs (14.5 t consumed, 0.5 t residual at harvest, 0.14 t in the seed), 50 wt% sucrose ASSUMED; 31.6 t per batch"
+  - name: Corn steep liquor, betaine, 5,6-dimethylbenzimidazole, cobalt chloride hexahydrate, diammonium phosphate, mineral salts
+    source_of_values: "D-004: 31 mL/L, 2.5 g/L, 90 mg/L (CN102453740B), cobalt for 45 % incorporation, 2 g/L and 1.5 g/L (ASSUMED) of the final 105 m3"
+  - name: Sulfuric acid 98 wt% (sulfuric-acid-1) and sodium hydroxide 32 wt% (chlor-alkali-1)
+    source_of_values: "D-006: acid to pH 4 for the release (0.0196 mol H+ per kg of broth, mineral buffers by cheme chemistry speciation x 2 ASSUMED), sodium hydroxide to neutralise it and to take the extract to pH 10.5"
+  - name: Ammonium hydroxide 25 wt% (ammonium-hydroxide-1)
+    source_of_values: "D-004, D-005: the nitrogen of the cells, the corrinoid and the 0.41 g/L residual ammonia, net of the betaine's nitrogen"
+  - name: Sterile compressed air
+    source_of_values: "D-005: 0.4 vvm on the final volume over 190 h (ASSUMED; the patents' aeration is unusable), core fermenter check"
+  - name: Sodium cyanide, sodium hydroxide, hydrogen peroxide, acetone, process water
+    source_of_values: "D-006 to D-008: 1.25 mol cyanide per mol corrinoid (US5026640A), pH 10.5 (ASSUMED), 1.5 mol peroxide per mol cyanide left, acetone make-up as the loss of a recovery column of 95 % (ASSUMED), buffers from the column volumes"
+products:
+  - name: Crystalline cyanocobalamin, dried
+    purity: "96.2 wt% as sold, 99.7 wt% on the dried basis in the model (other corrinoids and process impurities are not modelled); EFSA specification: at least 96.0 % dried basis, loss on drying up to 12 %, acetone up to 0.5 % (EFSA 2023)"
+    delivery: {temperature: {value: 323.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: "packing line (outside the boundary)"}
+  - name: Surplus biogas
+    note: "74 kg per kg of product, about 19 % of the digester's methane (a further 1.5 % is lost as fugitive biogas); exported or flared outside the boundary, not credited (D-010)"
+  - name: Digester effluent
+    note: "8.9 t per kg of product, to aerobic polishing and discharge (NOT demonstrated, D-010); cobalt 11 mg/L, COD 48 g/L, nitrogen 7.9 g/L, phosphorus 350 mg/L, sulfate 1.0 g/L (D-013)"
+  - name: Fermenter and seed off-gas
+    note: "41.8 t per kg of product, 1.35 t of biogenic carbon dioxide, through the exhaust filters"
+utilities:
+  - {name: Electric power, use: "fermenter agitators and air compressors (core's fermenter model), downstream drives, GMP and WFI overheads in the LCA", note: ASSUMED}
+  - {name: LP steam 450 kPa(a) from the plant's own biogas boiler, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "all site heat (D-010); purchased steam is the sensitivity case", note: ASSUMED}
+  - {name: Cooling water 298 K supply, 308 K return, use: "fermenter jackets and coils, broth cooler, acetone condenser", note: ASSUMED}
+  - {name: Chilled water 275 K, use: "the crystalliser", note: ASSUMED}
+  - {name: Clean utilities (WFI, clean steam, classified-room HVAC), use: "the finishing suite from cyanidation to packing (grade D, 20 air changes per hour) and the steam-in-place; counted by hand in lca/lca.yaml (D-009, limit L-5)", note: "ASSUMED, open input"}
+site:
+  location: ASSUMED Chinese site (grid and coal steam in the base-case LCA factors), not chosen
+  design_ambient_temperature: {value: 298.15, unit: K}
+  atmospheric_pressure: {value: 101.325, unit: "kPa{a}"}
+assumptions:
+  - "Route: aerobic fed batch of Ensifer adhaerens at 303 K for 190 h to 0.2135 kg/m3 as cyanocobalamin (0.2132 as the hydroxocobalamin the broth holds) and 29 kg/m3 of cells (CN101748177B), 16 x 120 m3 fermenters at 105 m3 (D-001, D-005)."
+  - "No kinetic parameter set of the strain is published: the culture is three yield stages (growth, product formation, maintenance) with ASSUMED Y_x/s 0.5, Y_p/s 0.01 and m_s 0.02 (D-005)."
+  - "Downstream yields: heat extraction and clarification 94 %, cyanidation 99 %, resin 86 % (US4657859A: 77.7-88 % per stage), alumina 92 %, crystallisation 92 %, filter and dryer 99 %: overall 67 % (the dossier's 60-75 %); all but the resin's ASSUMED (D-006 to D-008)."
+  - "Columns are the stated-capacity model of core (ADR 0083): resin 10 g/L, alumina 6 g/L, both ASSUMED; the buffers follow from the column volumes (D-007)."
+  - "The effluent treatment is conversion steps at ASSUMED removals; wwtp-adm1 (a BSM2 sludge benchmark without a COD-to-biogas model) was not reused (D-010)."

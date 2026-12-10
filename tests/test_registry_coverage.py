@@ -77,6 +77,9 @@ FUEL_RESIDUE = "a residue or off-gas of no fixed composition sent to fuel; no re
 
 #: Feeds and products without a registry identity, each with the reason.
 NO_REGISTRY_IDENTITY = {
+    "cyanocobalamin-1/feed:SALF": "the fermentation medium's mineral salts and trace metals (magnesium, potassium, zinc and others), a lump, not one substance",
+    "cyanocobalamin-1/consumable:resin-adsorbent": SORBENT,
+    "cyanocobalamin-1/consumable:alumina-adsorbent": SORBENT,
     "4-aminophenol-1/consumable:catalyst-pt-c": CATALYST,
     "4-aminophenol-1/consumable:surfactant": "a dimethylalkylamine oxide surfactant of mixed alkyl chains (C8 to C20, mostly dodecyl), not one substance",
     "acrylonitrile-1/consumable:ammox-catalyst": CATALYST,

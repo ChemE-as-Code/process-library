@@ -37,12 +37,14 @@ permissions:
 # every core install carries the same commit.
 jobs:
   # Every process folder with a plant.yaml is a plantcode project, validated on its own. A change
-  # checks the folders it touches; a change outside processes/ and the docs checks every folder
-  # (scripts/ci_scope.py).
+  # checks the folders it touches; a registry, data or test change none; any other change outside
+  # processes/ and the docs every folder (scripts/ci_scope.py, ADR 0046). --no-renames: a file
+  # moved out of a plant lists its old path too, so that plant is checked.
   discover:
     runs-on: ubuntu-latest
     outputs:
       plants: ${{ steps.find.outputs.plants }}
+      matrix: ${{ steps.find.outputs.matrix }}
       processes: ${{ steps.find.outputs.processes }}
       full: ${{ steps.find.outputs.full }}
       engineering: ${{ steps.find.outputs.engineering }}
@@ -59,9 +61,9 @@ jobs:
         run: |
           changed=""
           if [ "$EVENT" = pull_request ]; then
-            changed=$(git diff --name-only HEAD^1 HEAD) || changed="(unknown)"
+            changed=$(git diff --name-only --no-renames HEAD^1 HEAD) || changed="(unknown)"
           elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
-            { git fetch -q --depth=1 origin "$BEFORE" && changed=$(git diff --name-only "$BEFORE" HEAD); } || changed="(unknown)"
+            { git fetch -q --depth=1 origin "$BEFORE" && changed=$(git diff --name-only --no-renames "$BEFORE" HEAD); } || changed="(unknown)"
           else
             changed="(unknown)"
           fi
@@ -72,9 +74,13 @@ jobs:
           fi
           grep -E '^(full|processes|engineering)=' "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
+  # One job per plant, slowest first; a slow plant (ci_scope.py SLOW) in three parallel parts,
+  # each running only its steps: validate (fmt, validate), lca (the LCA checks) and gates
+  # (ADR 0046). part `all` runs every step.
   validate:
     needs: discover
     if: needs.discover.outputs.plants != '[]'
+    name: validate (${{ matrix.plant }}${{ matrix.part != 'all' && format(', {0}', matrix.part) || '' }})
     runs-on: ubuntu-latest
     # tert-butyldimethylsilyl-chloride-1 takes ~11 min for cheme validate and as long again for the
     # LCA check on the runner (its flowsheet solve, the same with core b97a833 and cc94ad8)
@@ -82,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plant: ${{ fromJson(needs.discover.outputs.plants) }}
+        include: ${{ fromJson(needs.discover.outputs.matrix) }}
     defaults:
       run:
         working-directory: ${{ matrix.plant }}
@@ -92,14 +98,19 @@ jobs:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
       # core and pyDEXPI are public: no credentials.
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       # core v1.15.0, pinned by commit (tests/test_workflows.py)
       - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed"
-      - run: cheme fmt --check
-      - run: cheme validate
+      - if: matrix.part == 'all' || matrix.part == 'validate'
+        run: cheme fmt --check
+      - if: matrix.part == 'all' || matrix.part == 'validate'
+        run: cheme validate
       # core's LCA files (lca/manifest.json, dataset.yaml, results.csv, ...) must be the run of the
       # committed inputs with the pinned core: a stale run manifest withholds the footprint from the
       # public Atlas (scripts/publication.py lca_withheld, #422, ADR 0038)
       - name: LCA files current
+        if: matrix.part == 'all' || matrix.part == 'lca'
         shell: bash
         run: if [ -f lca/lca.yaml ]; then cheme assess lca --check; fi
       # A case dataset (lca/datasets/<id>-<case>.yaml, core ADR 0045) is not seen by the plain
@@ -109,6 +120,7 @@ jobs:
       # the cases: list items (block or flow style) and their default flag. shell: bash runs the
       # step with -eo pipefail, so a pipeline that may find nothing ends in || true.
       - name: LCA case datasets current
+        if: matrix.part == 'all' || matrix.part == 'lca'
         shell: bash
         run: |
           [ -f lca/lca.yaml ] && [ -f process/flowsheet.yaml ] && [ -d lca/datasets ] || exit 0
@@ -137,11 +149,13 @@ jobs:
           done
       # core's per-scenario LCA records (lca/scenarios/<id>.json) must be current
       - name: LCA scenario records current
+        if: matrix.part == 'all' || matrix.part == 'lca'
         run: if [ -d lca/scenarios ]; then cheme assess lca-scenarios --check; fi
       # Stage gates report progress (e.g. no design review recorded yet); they do not fail the build.
       # Bound this optional report separately: check can repeat expensive validation and otherwise
       # exhaust the whole job's timeout even with continue-on-error. A timeout is not a gate pass.
       - name: Engineering-step gates (informational)
+        if: matrix.part == 'all' || matrix.part == 'gates'
         run: |
           status=0
           timeout --kill-after=30s 5m cheme check --no-write || status=$?
@@ -156,7 +170,9 @@ jobs:
   # the tooling's tests, including the Brightway round trip.
   library:
     runs-on: ubuntu-latest
-    # 10-13 min on main in Dec 2026 and growing with each process; 15 cut off PR merge runs.
+    # 10-13 min on main in Dec 2026 (10 of them the tests, run serially) and growing with each
+    # process; 15 cut off PR merge runs. The tests now run on the runner's four cores (pytest-xdist,
+    # ADR 0046).
     timeout-minutes: 30
     env:
       # core v1.15.0 (the same commit as every job)
@@ -171,8 +187,10 @@ jobs:
       # The benchmarks (benchmarks/, docs/benchmarks.md) convert units through core's
       # foundation.units.
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       - name: tooling tests
-        run: uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering"
+        run: uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering" -n auto
         env:
           ATLAS_REQUIRE_BRIGHTWAY: "1"
           ATLAS_REQUIRE_CORE: "1"
@@ -198,8 +216,8 @@ jobs:
   # Tests that regenerate a whole process design (pytest marker engineering, ADR 0033): the #330
   # pilot skids regenerated at 1000 h and 10000 h and asserted against their frozen hand
   # expectations. They need core's props (datasheet fill) and png (rendered views) extras and take
-  # minutes, so they run here and not in the library job; only on a full check or when a process
-  # they name changed (scripts/ci_scope.py).
+  # minutes, so they run here and not in the library job; only on a full check, when a process
+  # they name changed, or when their test modules or test support files changed (scripts/ci_scope.py).
   engineering:
     needs: discover
     if: needs.discover.outputs.engineering == 'true'
@@ -213,6 +231,8 @@ jobs:
         with:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       - name: engineering regeneration tests
         # the library job's test dependencies too: pytest collects every module of tests/
         run: uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m engineering
@@ -233,6 +253,8 @@ jobs:
         with:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       # core v1.15.0 with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
       - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed"
