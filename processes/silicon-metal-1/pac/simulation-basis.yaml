@@ -1,0 +1,27 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:625f82682a4e6756c559957b2f38a89bdaf8861e6b81d309f23f4307c26b0926
+# cheme-derived-from: process/flowsheet.yaml sha256:536d4d72ecc4f4bd4ff2436991dea490b2566ce80b9747d6c23fabd0bd92412b
+# cheme-derived-from: process/materials.yaml sha256:d16842a62fb0a86205d0811b14b77cc4ca1bf3cf6b4675aa97b8e1f7d04737f8
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package covers the quartz, the fuels, the liquid silicon and the slags
+# (DESIGN.md L-1). This file only records the energy mode of the reacting steps (D-008): the
+# furnace reaction zone, the hood combustion and the ladle exchange no heat with a utility in
+# core's model; their heats, the furnace electricity, the cooling water and the losses are in
+# scripts/balance.py.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 3000 kg/h of refined, cast and crushed silicon (99 wt% Si class), 8000 h/a (24 kt/a), one semi-closed submerged-arc furnace of about 35 MW, year averages (D-002, D-003)'
+    default: true
+
+specs:
+  R101: {}
+  R102: {}
+  R201: {}

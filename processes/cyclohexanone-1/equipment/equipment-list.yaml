@@ -4,36 +4,137 @@
 # operating value + 10 % (at least + 2 bar; vacuum columns also for full vacuum) and + 25 K.
 # Sizes, dimensions and weights come at basic engineering (datasheets). Materials are first
 # choices (D-010), an open input.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
   # ---- Hydrogenation and hydrogen loop (block HYD)
-  - {tag: V-101, type: Vessel, service: "Phenol feed vessel (fresh phenol, process water, recycle phenol)", design_pressure_barg: 6, design_temperature_degc: 125, material: "SS 304L",
-     notes: "Heated and insulated: phenol melts at 41 C. 12.0 t/h out. ASSUMED."}
-  - {tag: E-101, type: TubularHeatExchanger, service: "Phenol evaporator and superheater (into the hydrogen)", design_pressure_barg: 6, design_temperature_degc: 175, material: "SS 304L",
-     notes: "2.87 MW of R-101's 650 kPa(a) steam (Q2, scripts/balance.py); the outlet at 423 K, 12 K below the steam. ASSUMED."}
-  - {tag: R-101, type: Vessel, service: "Hydrogenation reactor (multitubular, Pd/Al2O3 with Na, boiling water on the shell)", design_pressure_barg: 6, design_temperature_degc: 195, material: "CS shell, SS 304L tubes",
-     notes: "Gas phase, 423 to 443 K, 370 kPa(a) (US 8,772,550 B2: 25 mm tubes, 2.4 m of catalyst, steam at 6.5 bar); 4.22 MW raised as LP steam (Q1 + Q2, core's conversion-step duty). Catalyst volume not sized (no space velocity adopted; US 5,395,976's examples load 1.0 g phenol per ml of catalyst and hour, about 12 m3 for the 11.7 t/h of phenol fed, an indication only). ASSUMED."}
-  - {tag: E-102, type: TubularHeatExchanger, service: Reactor effluent condenser, design_pressure_barg: 6, design_temperature_degc: 195, material: "SS 304L",
-     notes: "2.82 MW to cooling water (Q3); a feed/effluent exchanger is not modelled (open item O-4). ASSUMED."}
-  - {tag: D-101, type: Vessel, service: Loop gas separator, design_pressure_barg: 6, design_temperature_degc: 65, material: "SS 304L", notes: "313 K, 330 kPa(a); 12.5 t/h crude, 2.0 t/h gas. ASSUMED."}
-  - {tag: K-101, type: Compressor, service: Recycle gas compressor, design_pressure_barg: 6, design_temperature_degc: 90, material: CS,
-     notes: "2.0 t/h (90 mol% H2) from 330 to 400 kPa(a), 86 kW (P1, efficiency 0.75 ASSUMED). ASSUMED."}
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Phenol feed vessel (fresh phenol, process water, recycle phenol)'
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 125, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: 'Heated and insulated: phenol melts at 41 C. 12.0 t/h out. ASSUMED.'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: Phenol evaporator and superheater (into the hydrogen)
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 175, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '2.87 MW of R-101''s 650 kPa(a) steam (Q2, scripts/balance.py); the outlet at 423 K, 12 K below the steam. ASSUMED.'
+  - id: eq_r101
+    TagName: R-101
+    type: Vessel
+    EquipmentDescription: 'Hydrogenation reactor (multitubular, Pd/Al2O3 with Na, boiling water on the shell)'
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 195, unit: Cel}
+    MaterialOfConstructionCode: 'CS shell, SS 304L tubes'
+    note: 'Gas phase, 423 to 443 K, 370 kPa(a) (US 8,772,550 B2: 25 mm tubes, 2.4 m of catalyst, steam at 6.5 bar); 4.22 MW raised as LP steam (Q1 + Q2, core''s conversion-step duty). Catalyst volume not sized (no space velocity adopted; US 5,395,976''s examples load 1.0 g phenol per ml of catalyst and hour, about 12 m3 for the 11.7 t/h of phenol fed, an indication only). ASSUMED.'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: Reactor effluent condenser
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 195, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: 2.82 MW to cooling water (Q3); a feed/effluent exchanger is not modelled (open item O-4). ASSUMED.
+  - id: eq_d101
+    TagName: D-101
+    type: Vessel
+    EquipmentDescription: Loop gas separator
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '313 K, 330 kPa(a); 12.5 t/h crude, 2.0 t/h gas. ASSUMED.'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Recycle gas compressor
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 90, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '2.0 t/h (90 mol% H2) from 330 to 400 kPa(a), 86 kW (P1, efficiency 0.75 ASSUMED). ASSUMED.'
   # ---- Distillation (block DIS)
-  - {tag: T-201, type: Tank, service: Crude tank (hydrogenation and dehydrogenation crudes), design_pressure_barg: 3, design_temperature_degc: 65, material: "SS 304L", notes: "Nitrogen-blanketed. ASSUMED."}
-  - {tag: C-201, type: Column, service: "Lights column (water overhead, decanted)", design_pressure_barg: 3, design_temperature_degc: 165, material: "SS 304L",
-     notes: "50 kPa(a) top (US 10,301,243 B2: below 0.2 MPa); reflux 2 ASSUMED; reboiler 1.04 MW LP steam (Q4). Stages not set. ASSUMED."}
-  - {tag: C-202, type: Column, service: "Cyclohexanone column (vacuum)", design_pressure_barg: 3, design_temperature_degc: 150, material: "SS 304L",
-     notes: "10 kPa(a) top (US 10,301,243 B2: below 0.1 MPa, packed); reflux 2 ASSUMED; reboiler 3.46 MW (Q1 from R-101, Q6 imported); product 99.95 wt%. Stages not set. ASSUMED."}
-  - {tag: C-203, type: Column, service: "Cyclohexanol column (vacuum)", design_pressure_barg: 3, design_temperature_degc: 160, material: "SS 304L",
-     notes: "10 kPa(a) top; reflux 3 ASSUMED; reboiler 0.76 MW LP steam (Q8). ASSUMED."}
-  - {tag: C-204, type: Column, service: "Phenol recovery column (vacuum)", design_pressure_barg: 3, design_temperature_degc: 205, material: "SS 304L",
-     notes: "10 kPa(a) top, bottoms about 450 K (ASSUMED); reflux 1 ASSUMED; reboiler 0.31 MW HP steam (Q10); the condenser on tempered water above phenol's melting point. ASSUMED."}
+  - id: eq_t201
+    TagName: T-201
+    type: Tank
+    EquipmentDescription: Crude tank (hydrogenation and dehydrogenation crudes)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: Nitrogen-blanketed. ASSUMED.
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Lights column (water overhead, decanted)'
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 165, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '50 kPa(a) top (US 10,301,243 B2: below 0.2 MPa); reflux 2 ASSUMED; reboiler 1.04 MW LP steam (Q4). Stages not set. ASSUMED.'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: Cyclohexanone column (vacuum)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '10 kPa(a) top (US 10,301,243 B2: below 0.1 MPa, packed); reflux 2 ASSUMED; reboiler 3.46 MW (Q1 from R-101, Q6 imported); product 99.95 wt%. Stages not set. ASSUMED.'
+  - id: eq_c203
+    TagName: C-203
+    type: Column
+    EquipmentDescription: Cyclohexanol column (vacuum)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 160, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: 10 kPa(a) top; reflux 3 ASSUMED; reboiler 0.76 MW LP steam (Q8). ASSUMED.
+  - id: eq_c204
+    TagName: C-204
+    type: Column
+    EquipmentDescription: Phenol recovery column (vacuum)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 205, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '10 kPa(a) top, bottoms about 450 K (ASSUMED); reflux 1 ASSUMED; reboiler 0.31 MW HP steam (Q10); the condenser on tempered water above phenol''s melting point. ASSUMED.'
   # ---- Dehydrogenation (block DHY)
-  - {tag: E-301, type: TubularHeatExchanger, service: Cyclohexanol evaporator and superheater, design_pressure_barg: 6, design_temperature_degc: 265, material: "SS 304L",
-     notes: "1.37 t/h to 513 K, 0.31 MW HP steam (Q12). ASSUMED."}
-  - {tag: R-301, type: Vessel, service: "Dehydrogenation reactor (multitubular, CuO/ZnO with Na, steam heated)", design_pressure_barg: 3, design_temperature_degc: 265, material: "CS shell, SS 304L tubes",
-     notes: "Gas phase at 513 K and 170 kPa(a) (US 4,670,605: 220 to 260 C, WHSV 0.5 to 1.5 h-1, about 0.9 to 2.7 t of catalyst for the 1.37 t/h fed, an indication only); 0.13 MW HP steam (Q13, core's conversion-step duty). ASSUMED."}
-  - {tag: E-302, type: TubularHeatExchanger, service: Dehydrogenation effluent condenser, design_pressure_barg: 3, design_temperature_degc: 265, material: "SS 304L", notes: "0.33 MW to cooling water (Q14). ASSUMED."}
-  - {tag: D-301, type: Vessel, service: Hydrogen separator, design_pressure_barg: 3, design_temperature_degc: 65, material: "SS 304L", notes: "313 K, 160 kPa(a). ASSUMED."}
-  - {tag: K-301, type: Compressor, service: "Dehydrogenation hydrogen compressor (to the loop)", design_pressure_barg: 6, design_temperature_degc: 190, material: CS,
-     notes: "19 kg/h from 160 to 400 kPa(a), 8 kW (P2), discharge 436 K without an aftercooler (ASSUMED). ASSUMED."}
+  - id: eq_e301
+    TagName: E-301
+    type: TubularHeatExchanger
+    EquipmentDescription: Cyclohexanol evaporator and superheater
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 265, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '1.37 t/h to 513 K, 0.31 MW HP steam (Q12). ASSUMED.'
+  - id: eq_r301
+    TagName: R-301
+    type: Vessel
+    EquipmentDescription: 'Dehydrogenation reactor (multitubular, CuO/ZnO with Na, steam heated)'
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 265, unit: Cel}
+    MaterialOfConstructionCode: 'CS shell, SS 304L tubes'
+    note: 'Gas phase at 513 K and 170 kPa(a) (US 4,670,605: 220 to 260 C, WHSV 0.5 to 1.5 h-1, about 0.9 to 2.7 t of catalyst for the 1.37 t/h fed, an indication only); 0.13 MW HP steam (Q13, core''s conversion-step duty). ASSUMED.'
+  - id: eq_e302
+    TagName: E-302
+    type: TubularHeatExchanger
+    EquipmentDescription: Dehydrogenation effluent condenser
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 265, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: 0.33 MW to cooling water (Q14). ASSUMED.
+  - id: eq_d301
+    TagName: D-301
+    type: Vessel
+    EquipmentDescription: Hydrogen separator
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: '313 K, 160 kPa(a). ASSUMED.'
+  - id: eq_k301
+    TagName: K-301
+    type: Compressor
+    EquipmentDescription: Dehydrogenation hydrogen compressor (to the loop)
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 190, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '19 kg/h from 160 to 400 kPa(a), 8 kW (P2), discharge 436 K without an aftercooler (ASSUMED). ASSUMED.'

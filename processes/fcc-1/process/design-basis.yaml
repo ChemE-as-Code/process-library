@@ -3,19 +3,20 @@
 # upgrade of fcc-1. Values marked ASSUMED are engineering choices of this concept study, not
 # owner, licensor or vendor data (DESIGN.md).
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: fresh vacuum gas oil fed to the unit (the LCI's functional unit is 1 kg of FCC gasoline)
-  product_t_per_d: 2829                 # stabilised gasoline, 117.9 t/h from the balance (S24)
+  product: {value: 2829, unit: t/d}                 # stabilised gasoline, 117.9 t/h from the balance (S24)
   product_kg_per_h: 117878
-  feed_t_per_h: 250.0                   # 2.0 Mt/a of vacuum gas oil in 8000 h, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  feed: {value: 250.0, unit: t/h, provenance: assumed}                   # 2.0 Mt/a of vacuum gas oil in 8000 h, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Vacuum gas oil
     terminal: VGO
     source_of_values: "Johan Sverdrup crude, 375-565 degC vacuum distillate: 1.00 wt-% S, 931 kg/m3 at 15 degC, Conradson carbon 0.5 wt-%, Ni and V 0 mg/kg, total nitrogen 0.17 wt-%, UOP K 11.8 (TotalEnergies assay, SRC-2); 12.5 wt-% H ASSUMED (PRELIM's FCC feed, SRC-4); five surrogate lumps (D-003)"
-    composition_wt_percent: {paraffins (n-tetracosane): 31.19, naphthenes (perhydrophenanthrene): 31.19, monoaromatics (n-octadecylbenzene): 18.95, diaromatics (1-n-decylnaphthalene): 11.37, "sulfur lump (benzo[b]naphtho[2,1-d]thiophene)": 7.31}
-    conditions: {pressure_kPa_a: 400, temperature_K: 363.15}   # ASSUMED
+    composition_wt: {paraffins (n-tetracosane): {value: 31.19, unit: "%", provenance: assumed}, naphthenes (perhydrophenanthrene): {value: 31.19, unit: "%", provenance: assumed}, monoaromatics (n-octadecylbenzene): {value: 18.95, unit: "%", provenance: assumed}, diaromatics (1-n-decylnaphthalene): {value: 11.37, unit: "%", provenance: assumed}, "sulfur lump (benzo[b]naphtho[2,1-d]thiophene)": {value: 7.31, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 363.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: MP steam (dispersion, catalyst stripping, side strippers)
     terminal: STM
     source_of_values: "1000 kPa(a), 523 K; 25 + 20 + 15 kg/t of feed, ASSUMED, 60 kg/t in all, the midpoint of the REF BREF's 30 to 90 kg/t (SRC-1 Table 3.33, D-006)"
@@ -46,14 +47,14 @@ products:
     use: "condensed steam with H2S and NH3 to the sour water stripper, 60 kg/t of feed (D-007)"
 utilities:
   - {name: Electric power, use: "main air blower K-101, wet gas compressor K-201, charge pump, air cooler fans and pumps (electric drives ASSUMED, D-008)"}
-  - {name: MP steam, pressure_kPa_a: 1000, use: "dispersion, catalyst stripping and side stripper steam, by mass", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 315.15, use: "product coolers, wet gas compressor coolers, gas plant condensers", note: "17 K rise, the REF BREF's basis"}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, use: "dispersion, catalyst stripping and side stripper steam, by mass", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K}, return_temperature: {value: 315.15, unit: K}, use: "product coolers, wet gas compressor coolers, gas plant condensers", note: "17 K rise, the REF BREF's basis"}
   - {name: Air cooling, use: "fractionator overhead condenser and top pumparound"}
   - {name: Boiler feed water, use: "to the waste heat boiler and the slurry steam generator (counted in the exported steam's enthalpy, not as an input)"}
 site:
   location: ASSUMED generic EU refinery, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "The vacuum gas oil is five defined surrogate lumps and each product cut a few surrogates, because core takes no pseudocomponents in a flowsheet (D-003, L-1)."
   - "The riser is one lumped conversion step that reproduces the product slate of an open worked example of the Gary et al. correlations at 72 vol% conversion for a 25 degAPI, K 12.0 feed (SRC-3), not this feed's own yields (D-004, L-2)."

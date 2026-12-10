@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:3cd7fc96675f8cbcf68d53bf9098dfd372a3e40c12be86135377e2a72a57a917
+# cheme-derived-from: process/flowsheet.yaml sha256:d5e17ec54ce7030185fa568adecad0a18adffe3958940981e633308f8b49fa33
+# cheme-derived-from: process/materials.yaml sha256:569a658cf5489b224f73888f6ffed9e8242a347a597f2b70484137dd1153fc54
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not run yet (DESIGN.md D-006, D-012): no property package is qualified by core for aniline,
+# nitrobenzene and water with hydrogen (polar, liquid-liquid), so `cheme process
+# simulate` is not used at this stage. The file records what is decided already: the
+# hydrogenation reactor R-101 is adiabatic (D-003), so it exchanges no heat with a utility (its
+# outlet temperature comes from the energy balance; cheme process reactors: duty -0.8 kW).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 25 t/h aniline (99.95 wt%), adiabatic Pd/alumina reactor, H2/NB 60 mol/mol at the inlet (D-002, D-005)'
+    default: true
+
+specs:
+  R101: {}

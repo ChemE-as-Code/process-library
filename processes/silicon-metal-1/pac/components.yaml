@@ -1,0 +1,136 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:d16842a62fb0a86205d0811b14b77cc4ca1bf3cf6b4675aa97b8e1f7d04737f8
+#
+# The header of process/materials.yaml:
+# Components and templates of silicon-metal-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formulas; normal boiling points in K at 101.325 kPa where the component
+# boils.
+#
+# Model basis (DESIGN.md D-004, L-1, L-2):
+# - quartz, the ashes, the microsilica and the refining slag are carried as their oxides (SiO2,
+#   Al2O3, Fe2O3, CaO; phase: solid). The alkalis and MgO of the ashes are counted as CaO and the
+#   TiO2, P and B of the quartz are not carried (L-2);
+# - the metal is SI with the dissolved FE, AL and CA (liquid in the furnace and the ladle, solid as
+#   product); tramp elements (Ti, P, B, C, O) are not carried (L-2);
+# - the reductants are carried by their proximate analysis: C is their fixed carbon (and the
+#   electrode carbon), VOLC the volatile matter of the coal and VOLW that of the woodchips and the
+#   charcoal, each a lump of C, H and O whose formula closes the stated ultimate analysis (D-004);
+#   the coal's nitrogen is N2 and its sulfur S. One C for fossil and biogenic carbon: the LCI
+#   traces the origin by carbon pool (lca/lca.yaml carbon_accounting, D-011);
+# - SIO is the silicon monoxide gas that leaves the reaction zone and burns to amorphous silica
+#   (microsilica) at the charge top;
+# - air is N2, O2 and AR.
+# No property package covers these solids, melts and lumps (L-1): the energy balances of the
+# furnace, the hood, the ladle and the casting are scripts/balance.py, with the NASA Glenn data
+# Cantera ships (DESIGN.md D-008).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: sio2
+    Label: Silicon dioxide (quartz; ash silica; microsilica; slag silica)
+    CASRegistryNumber: 7631-86-9
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: silicon_the_metal
+    Label: Silicon (the metal)
+    CASRegistryNumber: 7440-21-3
+    MolecularFormula: Si
+    MolecularWeight: {value: 28.085, unit: kg/kmol}
+  - id: fe2o3
+    Label: 'Iron(III) oxide (in the quartz, the ashes and the electrode)'
+    CASRegistryNumber: 1309-37-1
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: iron_dissolved_in_the_silicon
+    Label: Iron (dissolved in the silicon)
+    CASRegistryNumber: 7439-89-6
+    MolecularFormula: Fe
+    MolecularWeight: {value: 55.845, unit: kg/kmol}
+  - id: al2o3
+    Label: Aluminium oxide (quartz and ash; furnace and refining slag)
+    CASRegistryNumber: 1344-28-1
+    MolecularFormula: Al2O3
+    MolecularWeight: {value: 101.960, unit: kg/kmol}
+  - id: al
+    Label: Aluminium (dissolved in the silicon)
+    CASRegistryNumber: 7429-90-5
+    MolecularFormula: Al
+    MolecularWeight: {value: 26.982, unit: kg/kmol}
+  - id: cao
+    Label: 'Calcium oxide (quartz and ash, with the ash alkalis and MgO; slags)'
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: calcium_dissolved_in_the_silicon
+    Label: Calcium (dissolved in the silicon)
+    CASRegistryNumber: 7440-70-2
+    MolecularFormula: Ca
+    MolecularWeight: {value: 40.078, unit: kg/kmol}
+  - id: c
+    Label: 'Carbon (fixed carbon of coal, charcoal and woodchips; electrode carbon; soot)'
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: volc
+    Label: 'Volatile matter of the coal (lumped C, H, O)'
+    MolecularFormula: C100H365O46
+    MolecularWeight: {value: 2304.974, unit: kg/kmol}
+  - id: volw
+    Label: 'Volatile matter of woodchips and charcoal (lumped C, H, O)'
+    MolecularFormula: C100H214O96
+    MolecularWeight: {value: 2952.716, unit: kg/kmol}
+  - id: s
+    Label: Sulfur (of the coal and the charcoal)
+    CASRegistryNumber: 7704-34-9
+    MolecularFormula: S
+    MolecularWeight: {value: 32.060, unit: kg/kmol}
+  - id: h2o
+    Label: Water (moisture of the raw materials; combustion water)
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sio
+    Label: Silicon monoxide (gas leaving the reaction zone)
+    CASRegistryNumber: 10097-28-6
+    MolecularFormula: SiO
+    MolecularWeight: {value: 44.084, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.058, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.13, unit: K}
+  - id: nitrogen_air_the_coal_s_nitrogen
+    Label: Nitrogen (air; the coal's nitrogen)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen_air_refining_oxygen
+    Label: Oxygen (air; refining oxygen)
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon_of_the_air
+    Label: Argon (of the air)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}

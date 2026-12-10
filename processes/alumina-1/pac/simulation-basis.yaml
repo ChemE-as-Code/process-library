@@ -1,0 +1,31 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:c0e640912e079e1e164cf43e497d73db69e97a818aeb04845575909aa63aa1c2
+# cheme-derived-from: process/flowsheet.yaml sha256:521c0670306f87257a0848ad78e9bb3dd7c7932a48ab88379645fd33eceec3f8
+# cheme-derived-from: process/materials.yaml sha256:1d4eb6f6dc1f087a297bbb80c72a219401b79d8bad6dd3fb51c8747f8d7095db
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: DWSIM and the phase routes refuse caustic aluminate
+# electrolytes and the solids of this process (DESIGN.md D-006). This file only
+# records which reactor steps exchange no heat with a utility of their own (D-007):
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 3000 t/d smelter-grade alumina (99.0 wt% Al2O3), 8400 h/a, Guinean gibbsitic bauxite (D-002, D-003)'
+    default: true
+
+specs:
+  # the slaking heat warms the milk of lime (353 K); no cooler
+  M101: {}
+  # pre-desilication tanks hold the mill discharge at 373 K; the heat comes with the spent
+  # liquor heated in E101; tank losses not counted (D-007)
+  R101: {}
+  # digesters fed at 418 K by E202 (MP steam), which carries the dissolution heat; insulated
+  R201: {}
+  # fired by the natural gas S34, a material feed; wall losses inside the 2.8 GJ/t (D-008)
+  R601: {}

@@ -3,29 +3,106 @@
 # Design pressure and temperature are ASSUMED concept values (DESIGN.md D-012): the highest
 # operating value + 10 % (at least + 2 bar) and + 25 K. Sizes come at basic engineering. Materials
 # are first choices for hot nitric acid (D-012), an open input.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
   # ---- Oxidation, bleaching, absorption (block OXI)
-  - {tag: R-101, type: Vessel, service: "Oxidation reactors in series (nitric acid, Cu/V)", design_pressure_barg: 6, design_temperature_degc: 95, material: "SS 304L (nitric acid grade)",
-     notes: "780 t/h of liquor from 313 to 343 K, 0.3 to 0.4 MPa(a); 1.98 MW to cooling water (Q1, core's conversion-step duty). Runaway above 150 C (AP-42 6.2.2): temperature trips and the large acid ratio (D-013). ASSUMED."}
-  - {tag: K-101, type: Compressor, service: Process air compressor, design_pressure_barg: 4, design_temperature_degc: 210, material: CS,
-     notes: "3.3 t/h air to 330 kPa(a), 154 kW (P1, efficiency 0.75 ASSUMED). ASSUMED."}
-  - {tag: C-101, type: Column, service: "Bleacher (NOx stripping with air)", design_pressure_barg: 3, design_temperature_degc: 95, material: "SS 304L (nitric acid grade)", notes: "290 kPa(a), 345 K. ASSUMED."}
-  - {tag: C-102, type: Column, service: "NOx absorber (NO to nitric acid)", design_pressure_barg: 3, design_temperature_degc: 95, material: "SS 304L (nitric acid grade)",
-     notes: "270 kPa(a), cooled to 313 K, 0.87 MW to cooling water (Q2); 95 % of the NO recovered as 54 wt% acid. ASSUMED."}
+  - id: eq_r101
+    TagName: R-101
+    type: Vessel
+    EquipmentDescription: 'Oxidation reactors in series (nitric acid, Cu/V)'
+    UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 95, unit: Cel}
+    MaterialOfConstructionCode: SS 304L (nitric acid grade)
+    note: '780 t/h of liquor from 313 to 343 K, 0.3 to 0.4 MPa(a); 1.98 MW to cooling water (Q1, core''s conversion-step duty). Runaway above 150 C (AP-42 6.2.2): temperature trips and the large acid ratio (D-013). ASSUMED.'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Process air compressor
+    UpperLimitDesignPressure: {value: 4, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 210, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '3.3 t/h air to 330 kPa(a), 154 kW (P1, efficiency 0.75 ASSUMED). ASSUMED.'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: Bleacher (NOx stripping with air)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 95, unit: Cel}
+    MaterialOfConstructionCode: SS 304L (nitric acid grade)
+    note: '290 kPa(a), 345 K. ASSUMED.'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: NOx absorber (NO to nitric acid)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 95, unit: Cel}
+    MaterialOfConstructionCode: SS 304L (nitric acid grade)
+    note: '270 kPa(a), cooled to 313 K, 0.87 MW to cooling water (Q2); 95 % of the NO recovered as 54 wt% acid. ASSUMED.'
   # ---- N2O abatement (block ABT)
-  - {tag: R-301, type: Vessel, service: "Catalytic N2O decomposition reactor with feed-effluent exchanger and waste-heat boiler", design_pressure_barg: 3, design_temperature_degc: 850, material: "SS 321 / alloy (high temperature)",
-     notes: "5.9 t/h tail gas with 39 mol% N2O; 92.5 % destroyed; 0.99 MW raised as steam for C-201 (Q3). Dilution of the feed by recycled product gas to hold the bed temperature not modelled (D-008). ASSUMED."}
-  - {tag: S-301, type: Vessel, service: Stack, design_pressure_barg: 0.5, design_temperature_degc: 225, material: "SS 304L", notes: "ASSUMED."}
+  - id: eq_r301
+    TagName: R-301
+    type: Vessel
+    EquipmentDescription: Catalytic N2O decomposition reactor with feed-effluent exchanger and waste-heat boiler
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 850, unit: Cel}
+    MaterialOfConstructionCode: SS 321 / alloy (high temperature)
+    note: 5.9 t/h tail gas with 39 mol% N2O; 92.5 % destroyed; 0.99 MW raised as steam for C-201 (Q3). Dilution of the feed by recycled product gas to hold the bed temperature not modelled (D-008). ASSUMED.
+  - id: eq_s301
+    TagName: S-301
+    type: Vessel
+    EquipmentDescription: Stack
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 225, unit: Cel}
+    MaterialOfConstructionCode: SS 304L
+    note: ASSUMED.
   # ---- Water removal, crystallisation, mother liquor (block CRY)
-  - {tag: C-201, type: Column, service: "Water column (vacuum, water overhead)", design_pressure_barg: 3, design_temperature_degc: 105, material: "SS 304L (nitric acid grade)",
-     notes: "10 kPa(a) top (ASSUMED); reflux 0.5 ASSUMED; reboiler 17.7 MW (Q3 from R-301, Q4 LP steam). ASSUMED."}
-  - {tag: K-201, type: Vessel, service: "Cooling crystalliser and centrifuges (crude adipic acid)", design_pressure_barg: 3, design_temperature_degc: 105, material: "SS 304L (nitric acid grade)",
-     notes: "760 t/h from 350 to 313 K, 17.8 MW to cooling water (Q6). ASSUMED."}
-  - {tag: E-202, type: Vessel, service: "Purge evaporator (nitric acid recovery, US 5,210,297 step a)", design_pressure_barg: 3, design_temperature_degc: 155, material: "SS 304L / titanium",
-     notes: "100 to 150 mbar, to 403 K; 0.40 MW LP steam (Q7). ASSUMED."}
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Water column (vacuum, water overhead)'
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 105, unit: Cel}
+    MaterialOfConstructionCode: SS 304L (nitric acid grade)
+    note: '10 kPa(a) top (ASSUMED); reflux 0.5 ASSUMED; reboiler 17.7 MW (Q3 from R-301, Q4 LP steam). ASSUMED.'
+  - id: eq_k201
+    TagName: K-201
+    type: Vessel
+    EquipmentDescription: Cooling crystalliser and centrifuges (crude adipic acid)
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 105, unit: Cel}
+    MaterialOfConstructionCode: SS 304L (nitric acid grade)
+    note: '760 t/h from 350 to 313 K, 17.8 MW to cooling water (Q6). ASSUMED.'
+  - id: eq_e202
+    TagName: E-202
+    type: Vessel
+    EquipmentDescription: 'Purge evaporator (nitric acid recovery, US 5,210,297 step a)'
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 155, unit: Cel}
+    MaterialOfConstructionCode: SS 304L / titanium
+    note: '100 to 150 mbar, to 403 K; 0.40 MW LP steam (Q7). ASSUMED.'
   # ---- Recrystallisation and drying (block PUR)
-  - {tag: V-401, type: Vessel, service: Dissolver, design_pressure_barg: 3, design_temperature_degc: 115, material: "SS 316L", notes: "363 K, 2.31 MW LP steam (Q9). ASSUMED."}
-  - {tag: K-401, type: Vessel, service: "Recrystalliser and centrifuge", design_pressure_barg: 3, design_temperature_degc: 115, material: "SS 316L", notes: "363 to 303 K, 2.31 MW to cooling water (Q10). ASSUMED."}
-  - {tag: D-401, type: Dryer, service: "Dryer and cooler", design_pressure_barg: 0.5, design_temperature_degc: 150, material: "SS 316L",
-     notes: "0.42 MW LP steam (Q11), fans 63 kW (P3); baghouse on the vent (AP-42 6.2.3). Adipic acid dust is combustible (D-013). ASSUMED."}
+  - id: eq_v401
+    TagName: V-401
+    type: Vessel
+    EquipmentDescription: Dissolver
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 115, unit: Cel}
+    MaterialOfConstructionCode: SS 316L
+    note: '363 K, 2.31 MW LP steam (Q9). ASSUMED.'
+  - id: eq_k401
+    TagName: K-401
+    type: Vessel
+    EquipmentDescription: Recrystalliser and centrifuge
+    UpperLimitDesignPressure: {value: 3, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 115, unit: Cel}
+    MaterialOfConstructionCode: SS 316L
+    note: '363 to 303 K, 2.31 MW to cooling water (Q10). ASSUMED.'
+  - id: eq_d401
+    TagName: D-401
+    type: Dryer
+    EquipmentDescription: Dryer and cooler
+    UpperLimitDesignPressure: {value: 0.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 150, unit: Cel}
+    MaterialOfConstructionCode: SS 316L
+    note: '0.42 MW LP steam (Q11), fans 63 kW (P3); baghouse on the vent (AP-42 6.2.3). Adipic acid dust is combustible (D-013). ASSUMED.'
