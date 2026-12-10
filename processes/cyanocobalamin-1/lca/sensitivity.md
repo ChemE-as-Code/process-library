@@ -2,33 +2,35 @@
 
 Cradle-to-gate, kg CO2-eq per kg of dried cyanocobalamin, one parameter changed at a time on the whole pipeline. Every background factor is an ASSUMED proxy (lca/factors.yaml), so the table says how much the result moves, not which value is right.
 
-Methane is the flowsheet's fugitive and unburnt methane, fossil and biogenic; fossil CO2 is the emission of the acetone, DMBI and cyanide carbon (the 12 kg in the surplus biogas fired are in its heat factor, D-011).
+Methane is the flowsheet's fugitive and unburnt methane, fossil and biogenic; fossil CO2 is the emission of the acetone, DMBI and cyanide carbon (the 12 kg in the surplus biogas fired or flared are in their factors, D-011); effluent treatment is its N2O and CH4, aeration and ferric chloride (D-010).
 
-| case | kg CO2-eq per kg | change | electricity | molasses | purchased steam | acetone | fossil CO2 | methane | balance closed |
-|---|---|---|---|---|---|---|---|---|---|
-| base case (site heat on own biogas) | 2689 | +0 % | 1123 | 605 | 0 | 155 | 173 | 79 | yes |
-| purchased coal steam instead of own biogas | 3095 | +15 % | 1123 | 605 | 502 | 155 | 124 | 52 | yes |
-| titre 0.17 kg/m3 (-20 %) | 3249 | +21 % | 1411 | 738 | 0 | 155 | 172 | 91 | yes |
-| titre 0.25 kg/m3 (+17 %) | 2375 | -12 % | 959 | 529 | 8 | 155 | 174 | 72 | yes |
-| titre 0.163 kg/m3 (-24 %, beet molasses in SRC-1's comparative example) | 3367 | +25 % | 1471 | 766 | 0 | 155 | 172 | 93 | yes |
-| downstream yields x 0.90 at the base titre (overall 0.54) | 2988 | +11 % | 1248 | 672 | 0 | 172 | 192 | 88 | yes |
-| downstream yields x 1.05 at the base titre (overall 0.73) | 2561 | -5 % | 1070 | 576 | 0 | 148 | 165 | 75 | yes |
-| Y_p/s 0.005 kg/kg | 2787 | +4 % | 1123 | 691 | 0 | 155 | 173 | 80 | yes |
-| Y_p/s 0.03 kg/kg | 2628 | -2 % | 1123 | 548 | 6 | 155 | 173 | 78 | yes |
-| maintenance m_s 0.01 kg/(kg h) | 2547 | -5 % | 1123 | 472 | 13 | 155 | 173 | 77 | yes |
-| maintenance m_s 0.04 kg/(kg h) | 2993 | +11 % | 1123 | 871 | 0 | 155 | 173 | 83 | yes |
-| EU27 grid (213 g/kWh) and gas steam | 1904 | -29 % | 456 | 605 | 0 | 155 | 173 | 79 | yes |
-| aeration 0.8 vvm (twice) | 3401 | +26 % | 1826 | 605 | 2 | 155 | 173 | 79 | yes |
-| aeration 0.25 vvm | 2423 | -10 % | 860 | 605 | 0 | 155 | 173 | 79 | yes |
-| compressor discharge 200 kPa(a) | 2497 | -7 % | 933 | 605 | 0 | 155 | 173 | 79 | yes |
-| compressor discharge 300 kPa(a) | 2856 | +6 % | 1288 | 605 | 0 | 155 | 173 | 79 | yes |
-| compressor efficiency 0.65 | 2798 | +4 % | 1231 | 605 | 0 | 155 | 173 | 79 | yes |
-| compressor efficiency 0.80 | 2645 | -2 % | 1079 | 605 | 0 | 155 | 173 | 79 | yes |
-| molasses factor 0.10 kg CO2e/kg | 2286 | -15 % | 1123 | 202 | 0 | 155 | 173 | 79 | yes |
-| molasses factor 0.60 kg CO2e/kg | 3295 | +23 % | 1123 | 1210 | 0 | 155 | 173 | 79 | yes |
-| cobalt 19 kg CO2e/kg Co | 2689 | -0 % | 1123 | 605 | 0 | 155 | 173 | 79 | yes |
-| cobalt 28 kg CO2e/kg Co | 2690 | +0 % | 1123 | 605 | 0 | 155 | 173 | 79 | yes |
-| acetone recovery 0.90 | 3011 | +12 % | 1123 | 605 | 0 | 310 | 311 | 96 | yes |
-| acetone recovery 0.98 | 2531 | -6 % | 1123 | 605 | 64 | 62 | 75 | 69 | yes |
-| methane slip 1 % | 2672 | -1 % | 1123 | 605 | 0 | 155 | 173 | 62 | yes |
-| methane slip 2 % | 2708 | +1 % | 1123 | 605 | 2 | 155 | 173 | 96 | yes |
+| case | kg CO2-eq per kg | change | electricity | molasses | purchased steam | acetone | fossil CO2 | methane | effluent treatment | balance closed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| base case (site heat on own biogas) | 3312 | +0 % | 1123 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| purchased coal steam instead of own biogas | 3841 | +16 % | 1123 | 605 | 502 | 155 | 124 | 52 | 730 | yes |
+| titre 0.17 kg/m3 (-20 %) | 4024 | +22 % | 1411 | 738 | 0 | 155 | 172 | 91 | 901 | yes |
+| titre 0.25 kg/m3 (+17 %) | 2906 | -12 % | 959 | 529 | 0 | 155 | 174 | 72 | 632 | yes |
+| titre 0.163 kg/m3 (-24 %, beet molasses in SRC-1's comparative example) | 4174 | +26 % | 1471 | 766 | 0 | 155 | 172 | 93 | 938 | yes |
+| downstream yields x 0.90 at the base titre (overall 0.54) | 3680 | +11 % | 1248 | 672 | 0 | 172 | 192 | 88 | 811 | yes |
+| downstream yields x 1.05 at the base titre (overall 0.73) | 3154 | -5 % | 1070 | 576 | 0 | 148 | 165 | 75 | 695 | yes |
+| Y_p/s 0.005 kg/kg | 3456 | +4 % | 1123 | 691 | 0 | 155 | 173 | 80 | 781 | yes |
+| Y_p/s 0.03 kg/kg | 3216 | -3 % | 1123 | 548 | 0 | 155 | 173 | 78 | 695 | yes |
+| maintenance m_s 0.01 kg/(kg h) | 3088 | -7 % | 1123 | 472 | 0 | 155 | 173 | 77 | 649 | yes |
+| maintenance m_s 0.04 kg/(kg h) | 3760 | +14 % | 1123 | 871 | 0 | 155 | 173 | 83 | 891 | yes |
+| EU27 grid (213 g/kWh) and gas steam | 2508 | -24 % | 456 | 605 | 0 | 155 | 173 | 79 | 643 | yes |
+| aeration 0.8 vvm (twice) | 4021 | +21 % | 1826 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| aeration 0.25 vvm | 3046 | -8 % | 860 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| compressor discharge 200 kPa(a) | 3119 | -6 % | 933 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| compressor discharge 300 kPa(a) | 3479 | +5 % | 1288 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| compressor efficiency 0.65 | 3421 | +3 % | 1231 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| compressor efficiency 0.80 | 3268 | -1 % | 1079 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| molasses factor 0.10 kg CO2e/kg | 2909 | -12 % | 1123 | 202 | 0 | 155 | 173 | 79 | 730 | yes |
+| molasses factor 0.60 kg CO2e/kg | 3917 | +18 % | 1123 | 1210 | 0 | 155 | 173 | 79 | 730 | yes |
+| cobalt 19 kg CO2e/kg Co | 3311 | -0 % | 1123 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| cobalt 28 kg CO2e/kg Co | 3313 | +0 % | 1123 | 605 | 0 | 155 | 173 | 79 | 730 | yes |
+| acetone recovery 0.90 | 3697 | +12 % | 1123 | 605 | 0 | 310 | 311 | 96 | 736 | yes |
+| acetone recovery 0.98 | 3082 | -7 % | 1123 | 605 | 0 | 62 | 75 | 69 | 726 | yes |
+| methane slip 1 % | 3295 | -1 % | 1123 | 605 | 0 | 155 | 173 | 62 | 730 | yes |
+| methane slip 2 % | 3329 | +1 % | 1123 | 605 | 0 | 155 | 173 | 96 | 730 | yes |
+| effluent N2O 0.00016 kg N2O-N/kg N (IPCC 2019 low) | 2830 | -15 % | 1123 | 605 | 0 | 155 | 173 | 79 | 248 | yes |
+| effluent N2O 0.045 kg N2O-N/kg N (IPCC 2019 high) | 4194 | +27 % | 1123 | 605 | 0 | 155 | 173 | 79 | 1612 | yes |

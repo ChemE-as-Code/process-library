@@ -126,7 +126,7 @@ def test_the_stated_headline_is_the_lca_result():
     assert f"({stated} kg)" in (PROCESS / "README.md").read_text(encoding="utf-8")
     assert f"{stated} kg CO2-eq" in _yaml("process.yaml")["description"]
     # the sensitivity range quoted in DESIGN.md is the one lca/sensitivity.md reports
-    low, high = re.search(r"sensitivity spans (\d+) \(EU27.*? to (\d+) kg CO2-eq", design).groups()
+    low, high = re.search(r"sensitivity spans (\d+) \(.*? to (\d+) kg CO2-eq", design).groups()
     sens = (PROCESS / "lca" / "sensitivity.md").read_text(encoding="utf-8")
     values = [float(ln.split("|")[2]) for ln in sens.splitlines() if re.match(r"\| .+? \| \d+ \| [+-]", ln)]
     assert len(values) >= 20
@@ -135,7 +135,8 @@ def test_the_stated_headline_is_the_lca_result():
 
 def test_the_fossil_carbon_leaves_as_fossil_co2():
     # D-011: the acetone, DMBI and cyanide carbon not in the product leaves as fossil CO2 (the
-    # emission, and the surplus biogas fired for the GMP heat, charged in its factor) and CH4
+    # emission, and the surplus biogas fired for the GMP heat or flared, charged in their
+    # factors) and CH4
     rows = {r["key"]: r for r in _results()}
     factors = {f["id"]: f for f in _yaml("lca/factors.yaml")["factors"]}
     lca = _yaml("lca/lca.yaml")
@@ -147,10 +148,12 @@ def test_the_fossil_carbon_leaves_as_fossil_co2():
     co2 = float(rows["emission:CO2"]["quantity"])
     ch4 = float(rows["emission:CH4"]["quantity"])
     surplus = float(rows["consumable:gmp-sip-heat-surplus"]["quantity"])
+    flared = float(rows["consumable:surplus-biogas-flared"]["quantity"])
     import re
 
     per_kwh = float(re.search(r"fossil CO2 of the acetone, DMBI and cyanide carbon.*?: ([\d.]+) kg CO2 per kWh", factors["heat-surplus-biogas"]["basis"]).group(1))
-    carbon_out = (co2 + surplus * per_kwh) * 12.011 / 44.01 + ch4 * 12.011 / 16.043
+    per_kg = float(re.search(r": ([\d.]+) kg CO2 per kg of methane", factors["flare-surplus-biogas"]["basis"]).group(1))
+    carbon_out = (co2 + surplus * per_kwh + flared * per_kg) * 12.011 / 44.01 + ch4 * 12.011 / 16.043
     assert carbon_out == pytest.approx(fossil_in - fossil_out, rel=0.01)
     assert fossil_in == pytest.approx(50.83, rel=0.01)
 
@@ -176,6 +179,48 @@ def test_the_stated_electricity_is_the_inventorys():
     readme = (PROCESS / "README.md").read_text(encoding="utf-8")
     assert f"| Electricity / heat | {mwh:.2f} MWh" in readme
     assert f"{mwh:.2f} MWh of electricity" in _yaml("process.yaml")["description"]
+
+
+def test_the_boiler_duty_is_the_ideal_gas_combustion():
+    # D-010: the boiler's duty is core's, on ideal-gas data of the gases (no water-like liquid
+    # heat capacity on them, which once put it at 72.5 % of the LHV): about 92 % with the flue gas
+    # at 420 K
+    mats = {m["id"]: m for m in _yaml("process/materials.yaml")["components"]}
+    for gas in ("O2", "N2", "CO2", "CH4"):
+        assert "liquid_heat_capacity" not in mats[gas] and mats[gas]["ideal_gas"]["cp_R"], gas
+    assert mats["H2O"]["ideal_gas"]["dHf_298"] == pytest.approx(-241822.0)
+    for sid in ("S68", "S70", "S71"):  # biogas, combustion air, flue gas
+        assert _stream(sid)["phase"]["value"] == "vapor", sid
+    biogas = _stream("S68")
+    comp = biogas["composition"]["values"]  # mole fractions
+    mass = sum(x * mats[k]["molar_mass"] for k, x in comp.items())
+    ch4_kmol = biogas["flow"]["value"] / mass * comp["CH4"]
+    lhv_kw = 0.99 * ch4_kmol * 802.6e3 / 3600  # burn-out 0.99 (reaction BOIL)
+    duty = _stream("S72")["duty"]["value"]
+    assert 0.88 < duty / lhv_kw < 0.96
+
+
+def test_the_effluent_treatment_counts_its_n2o():
+    # D-010: IPCC 2019's 0.016 kg N2O-N per kg N treated and 0.005 per kg N discharged (85 %
+    # removed), x 273; the CH4 of the COD is the rest of the factor, about a tenth
+    mats = {m["id"]: m["molar_mass"] for m in _yaml("process/materials.yaml")["components"]}
+    sys.path.insert(0, str(PROCESS / "scripts"))
+    try:
+        import b12_calc as c
+    finally:
+        sys.path.pop(0)
+    eff = _stream("S67")
+    comp = eff["composition"]["values"]
+    if eff["composition"]["basis"] == "mole_fraction":
+        total = sum(x * mats[k] for k, x in comp.items())
+        comp = {k: x * mats[k] / total for k, x in comp.items()}
+    n_kgh = sum(eff["flow"]["value"] * w / mats[k] * c.atoms(c.F.get("B12" if k == "B12S" else k) or "").get("N", 0) * 14.007 for k, w in comp.items() if c.F.get("B12" if k == "B12S" else k))
+    n_per_kg = n_kgh / _stream("S58")["flow"]["value"]
+    assert n_per_kg == pytest.approx(70.9, rel=0.01)
+    n2o = (0.016 * n_per_kg + 0.005 * 0.15 * n_per_kg) * 44.013 / 28.014
+    rows = {r["key"]: float(r["impact"]) for r in _results()}
+    assert rows["product:EFF"] - n2o * 273.0 == pytest.approx(0.1 * rows["product:EFF"], rel=0.15)
+    assert f"{n2o:.2f} kg N2O per kg of product" in (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
 
 
 def test_the_coverage_entry_points_at_the_folder():

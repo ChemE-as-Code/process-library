@@ -161,8 +161,8 @@ flows:
   source: heat of the biogas boiler used inside the plant (internal)
 - key: product:BGX
   free: true
-  source: 'surplus biogas, 19 % of the digester methane (24.1 kg of methane per kg of product): fired for the finishing-suite air heating and the steam-in-place, booked as the consumable gmp-sip-heat-surplus with its unburnt
-    methane; the 0.00 kg per kg left leaves the boundary without credit or burden (cut-off, D-010)'
+  source: 'surplus biogas, 19 % of the digester methane (24.1 kg of methane per kg of product): fired for the finishing-suite air heating and the steam-in-place where the boiler''s spare heat falls short (consumable gmp-sip-heat-surplus,
+    0.00 kWh per kg), the rest, 24.10 kg of methane per kg, flared on site (consumable surplus-biogas-flared): both charged with their unburnt methane and their share of the fossil carbon, no credit (D-010)'
 - key: product:VENT
   emission: true
   source: fermenter and seed off-gas
@@ -176,8 +176,9 @@ flows:
   factor: effluent-treatment
   treatment:
     kind: waste
-    route: aerobic polishing and discharge of the digester effluent; the treatment train is NOT demonstrated for 11 mg/L of cobalt, 1 g/L of sulfate and 48 g/L of COD (D-010)
-  source: 'digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows'
+    route: activated-sludge treatment of the digester effluent (nitrification, pre-denitrification, ferric chloride for phosphorus) and discharge; the cobalt and the sulfate are not treated as designed (D-010)
+  source: 'digester effluent (D-010): 432 kg COD, 70.9 kg N, 3.13 kg P and 0.097 kg Co per kg of product; the treatment''s N2O and CH4 are the factor effluent-treatment, its aeration and ferric chloride the consumables effluent-aeration
+    and effluent-ferric-chloride; its waste sludge goes to incineration with energy recovery outside the boundary (cut-off, as utility-wwtp)'
 - key: emission:CO2
   elementary:
     compartment: air
@@ -270,23 +271,29 @@ consumables:
 - id: gmp-sip-heat-boiler
   title: 'Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use'
   unit: kWh
-  per_year: 311196.5
-  source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh of finishing-suite air
+  per_year: 2703144.7
+  source: core's calculated boiler duty, 1282.6 kWh per kg of product from 100.15 kg of methane fired (12.81 kWh/kg, 92.2 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh of finishing-suite air
     heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
   factor: heat-biogas
 - id: gmp-sip-heat-surplus
   title: 'Finishing-suite air heating and steam-in-place: surplus biogas fired'
   unit: kWh
-  per_year: 2384124.7
-  source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at the boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of steam-in-place per
+  per_year: 0.0
+  source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at the boiler's 12.81 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of steam-in-place per
     kg of product (D-009) (D-010)
   factor: heat-surplus-biogas
 - id: gmp-sip-heat-purchased
   title: 'Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall'
   unit: kWh
-  per_year: 7823.5
+  per_year: 0.0
   source: the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas do not cover (D-010)
   factor: heat-gas-steam
+- id: surplus-biogas-flared
+  title: Surplus biogas the site heat does not need, flared on site (kg of its methane)
+  unit: kg
+  per_year: 236731.1
+  source: the surplus biogas (flowsheet stream S69) less what is fired for the finishing-suite heat; flared, no heat credited (D-010)
+  factor: flare-surplus-biogas
 - id: gmp-cool
   title: Cooling and humidification of the finishing suite's air
   unit: kWh
@@ -299,12 +306,19 @@ consumables:
   per_year: 376822.4
   source: ASSUMED 20 m3 per batch x 0.03 kWh/kg
   factor: electricity-site
-- id: aerobic-polish
-  title: Aeration of the aerobic polishing of the digester effluent
+- id: effluent-aeration
+  title: Aeration, recycle pumps and mixers of the effluent's activated-sludge treatment (nitrification and denitrification)
   unit: kWh
-  per_year: 2120348.4
-  source: ASSUMED 0.5 kWh per kg COD x 6752.3 kg COD per batch (flowsheet stream S67)
+  per_year: 2724573.3
+  source: '383.7 kg O2 per kg of product: COD 431.7 kg x (1 - 0.35 to sludge) - 2.86 x 60.3 kg N denitrified + 4.57 x the same nitrified, at 1.386 kg O2/kWh, plus 0.057 kWh/m3 for 8.94 m3 (utility-wwtp D-007''s conventions;
+    removal 85 % ASSUMED; flowsheet stream S67, D-010)'
   factor: electricity-site
+- id: effluent-ferric-chloride
+  title: Ferric chloride for the effluent's phosphorus precipitation (anhydrous basis)
+  unit: kg
+  per_year: 289552.5
+  source: 2 mol Fe per mol P x 90 % of 3.13 kg P per kg of product (US EPA 2010 design ratio as utility-wwtp D-008; removal ASSUMED, D-010)
+  factor: ferric-chloride
 - id: resin-adsorbent
   title: Macroporous adsorbent resin consumed by AD201
   unit: kg

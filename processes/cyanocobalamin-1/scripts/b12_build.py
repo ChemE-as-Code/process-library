@@ -64,7 +64,20 @@ CAS = {"H2O": "7732-18-5", "O2": "7782-44-7", "N2": "7727-37-9", "CO2": "124-38-
        "DMBI": "582-60-5", "COCL": "7791-13-1", "DAP": "7783-28-0", "NH4CL": "12125-02-9",
        "HOCBL": "13422-51-0", "B12": "68-19-9", "NACN": "143-33-9",
        "NAOH": "1310-73-2", "NACNO": "917-61-3", "H2SO4": "7664-93-9", "NA2SO4": "7757-82-6", "H2O2": "7722-84-1", "ACE": "67-64-1"}
-CP = {"H2O": 75.29}  # kJ/(kmol K); all others water-like per kg, set below
+CP = {"H2O": 75.29}  # kJ/(kmol K); the liquids and solids water-like per kg, set below
+# Ideal-gas data of the gases (`cheme chemistry thermo`, core 067587f with the props extra: chemicals,
+# dHf_298 ATcT, S_298 CRC, cp_R Poling 5th ed.). The permanent gases carry no liquid heat capacity:
+# core then warms them as ideal gases wherever they appear (a water-like 4.18 kJ/(kg K) overstated
+# the boiler's flue-gas loss about fourfold, D-010).
+_IG_SRC = "chemicals (via cheme chemistry thermo): dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"
+IDEAL_GAS = {
+    "CH4": (-74534.0, 186.3, [4.568, -0.008975, 3.631e-05, -3.407e-08, 1.091e-11]),
+    "O2": (0.0, 205.2, [3.63, -0.001794, 6.58e-06, -6e-09, 1.79e-12]),
+    "N2": (0.0, 191.6, [3.539, -0.000261, 7e-08, 1.57e-09, -9.9e-13]),
+    "CO2": (-393474.0, 213.8, [3.259, 0.001356, 1.502e-05, -2.374e-08, 1.056e-11]),
+    "H2O": (-241822.0, 188.8, [4.395, -0.004186, 1.405e-05, -1.564e-08, 6.32e-12]),
+}
+GASES = ("O2", "N2", "CO2", "CH4")
 
 
 def materials():
@@ -105,7 +118,12 @@ def materials():
             e["pmi_class"] = "reagent"
         if k == "ACE":
             e["pmi_class"] = "solvent"
-        e["liquid_heat_capacity"] = 75.29 if k == "H2O" else round(4.181 * e["molar_mass"], 3)
+        if k not in GASES:
+            e["liquid_heat_capacity"] = 75.29 if k == "H2O" else round(4.181 * e["molar_mass"], 3)
+        if k in IDEAL_GAS:
+            h, s, cp = IDEAL_GAS[k]
+            e["ideal_gas"] = {"dHf_298": h, "S_298": s, "cp_R": cp, "temperature_range": [50.0, 1000.0],
+                              "provenance": "given", "source": _IG_SRC}
         comps.append(e)
     return {"schema": "cheme/process/v1", "kind": "materials", "components": comps,
             "templates": [{"id": "process", "title": "Every component", "components": [x["id"] for x in comps]}],
@@ -141,10 +159,10 @@ MED_KG = None
 def reactions(conv):
     R = []
 
-    def add(id_, title, st, key, v, vsrc, heat, hsrc, cat="", kind=None):
+    def add(id_, title, st, key, v, vsrc, heat, hsrc, cat="", kind=None, phase="liquid"):
         st = {k_: n_ for k_, n_ in st.items() if abs(n_) > 1e-9}
         r = {"id": id_, "title": title, "equation": eqn(st), "stoichiometry": {k: float(f"{v_:.12g}") for k, v_ in st.items()},
-             "phase": "liquid",
+             "phase": phase,
              "conversion": {"key": key, "value": float(f"{v:.6g}"), "provenance": "assumed", "source": vsrc},
              "heat_of_reaction": {"value": float(f"{heat:.6g}"), "provenance": "assumed", "source": hsrc},
              "sources": ["DESIGN.md"]}
@@ -186,7 +204,8 @@ def reactions(conv):
             0.0, "D-009: ASSUMED 0 (mesophilic, near thermoneutral)", "mesophilic anaerobic granular sludge, 308 K")
     add("BOIL", "Combustion of biogas methane in the on-site boiler", {"CH4": -1.0, "O2": -2.0, "CO2": 1.0, "H2O": 2.0}, "CH4", 0.99,
         "D-010: 99 % burn-out ASSUMED", -802300.0,
-        "D-009: lower heating value of methane, -802.3 kJ/mol (NIST Chemistry WebBook formation enthalpies: CH4 -74.6, CO2 -393.5, H2O(g) -241.8 kJ/mol)")
+        "D-009: lower heating value of methane, -802.3 kJ/mol (NIST Chemistry WebBook formation enthalpies: CH4 -74.6, CO2 -393.5, H2O(g) -241.8 kJ/mol); "
+        "core computes the boiler's duty from the ideal-gas formation data instead (a gas-phase step, D-010)", phase="vapor")
     return {"schema": "cheme/reactions/v1", "kind": "reactions", "reactions": R}
 
 
@@ -373,7 +392,7 @@ def product(id_, title, cat="product", utility=None):
     PRODUCTS[id_] = {"id": id_, "title": title, "category": cat, **({"utility": utility} if utility else {})}
 
 
-def S(frm, to, title, kg=None, T=None, P=None, kind=None, duty=None, flow_kgh=None, comp=None, src="", nofl=False):
+def S(frm, to, title, kg=None, T=None, P=None, kind=None, duty=None, flow_kgh=None, comp=None, src="", nofl=False, vapour=False):
     n = len(STREAMS) + 1
     d = {"id": fid(n), "title": title, "from": frm, "to": to}
     if kind:
@@ -381,6 +400,8 @@ def S(frm, to, title, kg=None, T=None, P=None, kind=None, duty=None, flow_kgh=No
     else:
         d["template"] = "process"
     state = {}
+    if vapour:
+        state["phase"] = {"value": "vapor", "provenance": "assumed", "source": "a gas at near-ambient pressure, its water as steam (D-010)"}
     if T:
         state["temperature"] = val(T, "assumed", "design basis, D-009")
     if P:
@@ -657,10 +678,10 @@ S("MX401.out", "AN401.in", "Digester feed", T=308.15, P=101.325)
 S("AN401.out", "GS401.in", "Digester contents", T=308.15, P=101.325)
 S("GS401.gas", "SPB.in", "Biogas", T=308.15, P=101.325)
 S("GS401.liq", "EFF.in", "Digester effluent", T=308.15, P=101.325)
-S("SPB.bg", "BG101.in", "Biogas to the boiler", T=308.15, P=101.325)
+S("SPB.bg", "BG101.in", "Biogas to the boiler", T=308.15, P=101.325, vapour=True)
 S("SPB.ex", "BGX.in", "Surplus biogas", T=308.15, P=101.325)
-S("AIRB.out", "BG101.air", "Boiler combustion air", AIRB_KG, 293.15, 101.325, src="30 % excess air on the methane burned for the steriliser and extraction heat (D-010)")
-S("BG101.out", "STACK.in", "Flue gas", T=420.0, P=101.325)
+S("AIRB.out", "BG101.air", "Boiler combustion air", AIRB_KG, 293.15, 101.325, src="30 % excess air on the methane burned for the steriliser and extraction heat (D-010)", vapour=True)
+S("BG101.out", "STACK.in", "Flue gas", T=420.0, P=101.325, vapour=True)
 # energy streams
 S("BG101.q", "BGSTEAM.in", "Boiler heat (calculated from the combustion)", kind="energy")
 S(f"{HEAT}.st101", "ST101.heat", "Steriliser heat", kind="energy", duty=kw(Q_ST), src=f"medium {mass_med:.6g} kg per batch x 3.9 kJ/(kg K) x 91 K x 10 % (90 % regenerative recovery ASSUMED), year average (D-009)")

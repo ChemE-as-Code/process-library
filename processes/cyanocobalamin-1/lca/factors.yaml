@@ -70,13 +70,13 @@ factors:
   title: Heat from the surplus biogas fired on site, per kWh
   unit: kWh
   values:
-    climate-change: 0.0762098
+    climate-change: 0.0599299
   status: ESTIMATE
   source: D-010; IPCC AR6 WG1 ch. 7 Table 7.15
   year: 2026
   location: GLO
-  basis: 'the boiler''s unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / 10.07 kWh per kg of methane fired (core''s calculated boiler duty), plus the fossil CO2 of the acetone,
-    DMBI and cyanide carbon in the biogas (10.29 % of its carbon, one well-mixed pool, D-011): 0.04940 kg CO2 per kWh; the rest of the CO2 is biogenic'
+  basis: 'the boiler''s unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / 12.81 kWh per kg of methane fired (core''s calculated boiler duty), plus the fossil CO2 of the acetone,
+    DMBI and cyanide carbon in the biogas (10.29 % of its carbon, one well-mixed pool, D-011): 0.03885 kg CO2 per kWh; the rest of the CO2 is biogenic'
   validity: the plant's own biogas boiler
 - id: heat-gas-steam
   source_id: b12-concept-assumptions
@@ -92,16 +92,44 @@ factors:
   validity: an industrial gas boiler; understates the cradle-to-gate burden
 - id: effluent-treatment
   source_id: b12-concept-assumptions
-  title: Aerobic polishing of the digester effluent, per kg
+  title: 'Activated-sludge treatment of the digester effluent: its own N2O and CH4, per kg of effluent'
   unit: kg
   values:
-    climate-change: 0.0
-  status: ASSUMED
-  source: D-010
+    climate-change: 0.0633352
+  status: ESTIMATE
+  source: D-010; IPCC 2019 Refinement Vol. 5 ch. 6; utility-wwtp DESIGN D-005
   year: 2026
   location: GLO
-  basis: its aeration electricity is the consumable aerobic-polish (0.5 kWh per kg of COD); the discharge and any metal, nitrogen or phosphorus removal are not modelled
-  validity: the treatment is NOT demonstrated for this effluent (D-010)
+  basis: 'N2O 1.867 kg per kg of product (0.016 kg N2O-N per kg of the 70.9 kg N treated and 0.005 per kg of the 10.6 kg N discharged, IPCC 2019 Refinement) x 273, plus CH4 2.10 kg (0.25 kg CH4/kg COD x MCF 0.03 x the COD
+    not leaving in the sludge) x 27.0 (biogenic), over 8944 kg of effluent per kg of product: 566.4 kg CO2e per kg of product; the method of utility-wwtp D-005; the alkalinity the nitrification and the ferric chloride consume
+    is the digester''s bicarbonate (biogenic CO2, not charged); the sludge is cut off as in utility-wwtp'
+  validity: 'this effluent''s loads; the N2O factor spans 0.00016-0.045 (scripts/sensitivity.py); the cobalt (about 11 mg/L) and the sulfate are not treated as designed: the cobalt is ASSUMED to leave with the iron sludge'
+- id: ferric-chloride
+  source_id: b12-concept-assumptions
+  title: Ferric chloride (anhydrous basis), per kg
+  unit: kg
+  values:
+    climate-change: 0.6
+  status: ASSUMED
+  source: ASSUMED (D-010)
+  year: 2026
+  location: GLO
+  basis: 'the 0.66 kg of chlorine it carries at about 0.8 kg CO2e per kg of membrane chlor-alkali chlorine (electricity, mass allocation), plus the iron and the dissolution: an order of magnitude, no open dataset checked;
+    range 0.3-1.5'
+  validity: any ferric chloride solution, counted as FeCl3
+- id: flare-surplus-biogas
+  source_id: b12-concept-assumptions
+  title: Surplus biogas flared on site, per kg of its methane
+  unit: kg
+  values:
+    climate-change: 1.03751
+  status: ESTIMATE
+  source: D-010; IPCC AR6 WG1 ch. 7 Table 7.15
+  year: 2026
+  location: GLO
+  basis: '2 % of the methane left unburnt by an enclosed flare (ASSUMED) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100), plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the surplus biogas (10.29 % of
+    its carbon, one well-mixed pool, D-011): 0.49751 kg CO2 per kg of methane; no heat credited'
+  validity: the plant's own surplus biogas
 - id: sulfuric-acid
   source_id: b12-concept-assumptions
   title: Sulfuric acid 98 wt%, per kg
