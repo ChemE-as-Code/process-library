@@ -96,6 +96,8 @@ jobs:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
       # core and pyDEXPI are public: no credentials.
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       # core v1.14.0, pinned by commit (tests/test_workflows.py)
       - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a"
       - if: matrix.part == 'all' || matrix.part == 'validate'
@@ -183,6 +185,8 @@ jobs:
       # The benchmarks (benchmarks/, docs/benchmarks.md) convert units through core's
       # foundation.units.
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       - name: tooling tests
         run: uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering" -n auto
         env:
@@ -225,6 +229,8 @@ jobs:
         with:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       - name: engineering regeneration tests
         # the library job's test dependencies too: pytest collects every module of tests/
         run: uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m engineering
@@ -245,6 +251,8 @@ jobs:
         with:
           fetch-depth: 1  # the files only, no history (see "Repository size" in README.md)
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
       # core v1.14.0 with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
       - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a"

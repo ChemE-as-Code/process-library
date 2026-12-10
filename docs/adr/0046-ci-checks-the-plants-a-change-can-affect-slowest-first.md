@@ -48,6 +48,9 @@ the three changes below.
   (`tests/test_ci_scope.py`).
 - The library job runs the tooling tests on all the runner's cores (`pytest -n auto`,
   pytest-xdist).
+- Every `astral-sh/setup-uv` step pins one uv version (`tests/test_workflows.py`). Unpinned,
+  each job asks the GitHub API for the latest release; an outage of that API failed eight
+  validate jobs of #1585's run 48582416402 before any check ran.
 
 ## Consequences
 
