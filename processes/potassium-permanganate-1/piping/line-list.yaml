@@ -4,21 +4,114 @@
 # KOH-manganate liquors and slurries (D-010). Solid streams go by conveyor and have no line
 # (S1 ore, S5 oxidised cake, S7 lime, S12 residue, S18 wet crystals, S20 product). Sizes come at
 # basic engineering.
+schema: pac/line-list/0.2
 lines:
-  - {number: KO-201, from: B/L, to: R-201, fluid: KOH solution, notes: "S2 KOH make-up, 50 wt%"}
-  - {number: AI-202, from: B/L, to: R-201, fluid: Air, notes: "S3 roaster air (blower)"}
-  - {number: KC-203, from: E-601, to: R-201, fluid: KOH concentrate, notes: "S4 50 wt% KOH, ~413 K; traced"}
-  - {number: OG-204, from: R-201, to: B/L, fluid: Roaster off-gas, notes: "S6 to the dust scrubber and stack"}
-  - {number: ML-301, from: S-601, to: M-301, fluid: Mother liquor, notes: "S8 to the leach"}
-  - {number: PW-302, from: B/L, to: M-301, fluid: Process water, notes: "S9"}
-  - {number: SL-303, from: M-301, to: F-301, fluid: Leach slurry, notes: "S10"}
-  - {number: CD-304, from: E-601, to: F-301, fluid: Condensate, notes: "S11 residue wash"}
-  - {number: ML-305, from: F-301, to: EL-401, fluid: Manganate liquor, notes: "S13 cell feed"}
-  - {number: CL-401, from: EL-401, to: X-501, fluid: Cell liquor, notes: "S14 with KMnO4 crystals"}
-  - {number: HG-402, from: EL-401, to: B/L, fluid: Hydrogen, notes: "S15 cathode gas to the diluted vent"}
-  - {number: OX-403, from: EL-401, to: B/L, fluid: Oxygen, notes: "S16 anode gas to vent"}
-  - {number: SL-501, from: X-501, to: C-501, fluid: Crystal slurry, notes: "S17"}
-  - {number: ML-502, from: C-501, to: S-601, fluid: Mother liquor, notes: "S19"}
-  - {number: VA-503, from: DR-501, to: B/L, fluid: Dryer exhaust, notes: "S21 vapour to atmosphere (dust filter not modelled)"}
-  - {number: ML-601, from: S-601, to: E-601, fluid: Mother liquor, notes: "S22 to the KOH evaporator"}
-  - {number: PG-602, from: S-601, to: B/L, fluid: Mother-liquor purge, notes: "S23 to effluent treatment"}
+  - id: ln_ko_201
+    LineNumber: KO-201
+    from: battery_limit
+    to: eq_r201
+    service: KOH solution
+    note: 'S2 KOH make-up, 50 wt%'
+    x-cheme: {from: B/L}
+  - id: ln_ai_202
+    LineNumber: AI-202
+    from: battery_limit
+    to: eq_r201
+    service: Air
+    note: S3 roaster air (blower)
+    x-cheme: {from: B/L}
+  - id: ln_kc_203
+    LineNumber: KC-203
+    from: eq_e601
+    to: eq_r201
+    service: KOH concentrate
+    note: 'S4 50 wt% KOH, ~413 K; traced'
+  - id: ln_og_204
+    LineNumber: OG-204
+    from: eq_r201
+    to: battery_limit
+    service: Roaster off-gas
+    note: S6 to the dust scrubber and stack
+    x-cheme: {to: B/L}
+  - id: ln_ml_301
+    LineNumber: ML-301
+    to: eq_m301
+    service: Mother liquor
+    note: S8 to the leach
+    x-cheme: {from: S-601}
+  - id: ln_pw_302
+    LineNumber: PW-302
+    from: battery_limit
+    to: eq_m301
+    service: Process water
+    note: S9
+    x-cheme: {from: B/L}
+  - id: ln_sl_303
+    LineNumber: SL-303
+    from: eq_m301
+    to: eq_f301
+    service: Leach slurry
+    note: S10
+  - id: ln_cd_304
+    LineNumber: CD-304
+    from: eq_e601
+    to: eq_f301
+    service: Condensate
+    note: S11 residue wash
+  - id: ln_ml_305
+    LineNumber: ML-305
+    from: eq_f301
+    to: eq_el401
+    service: Manganate liquor
+    note: S13 cell feed
+  - id: ln_cl_401
+    LineNumber: CL-401
+    from: eq_el401
+    to: eq_x501
+    service: Cell liquor
+    note: S14 with KMnO4 crystals
+  - id: ln_hg_402
+    LineNumber: HG-402
+    from: eq_el401
+    to: battery_limit
+    service: Hydrogen
+    note: S15 cathode gas to the diluted vent
+    x-cheme: {to: B/L}
+  - id: ln_ox_403
+    LineNumber: OX-403
+    from: eq_el401
+    to: battery_limit
+    service: Oxygen
+    note: S16 anode gas to vent
+    x-cheme: {to: B/L}
+  - id: ln_sl_501
+    LineNumber: SL-501
+    from: eq_x501
+    to: eq_c501
+    service: Crystal slurry
+    note: S17
+  - id: ln_ml_502
+    LineNumber: ML-502
+    from: eq_c501
+    service: Mother liquor
+    note: S19
+    x-cheme: {to: S-601}
+  - id: ln_va_503
+    LineNumber: VA-503
+    from: eq_dr501
+    to: battery_limit
+    service: Dryer exhaust
+    note: S21 vapour to atmosphere (dust filter not modelled)
+    x-cheme: {to: B/L}
+  - id: ln_ml_601
+    LineNumber: ML-601
+    to: eq_e601
+    service: Mother liquor
+    note: S22 to the KOH evaporator
+    x-cheme: {from: S-601}
+  - id: ln_pg_602
+    LineNumber: PG-602
+    to: battery_limit
+    service: Mother-liquor purge
+    note: S23 to effluent treatment
+    x-cheme: {from: S-601, to: B/L}

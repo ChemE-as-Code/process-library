@@ -29,6 +29,7 @@ import json
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -218,7 +219,7 @@ def test_vacuum_columns_have_their_pumps(duties):
     # C-102 (its vent and leaks) and C-401 to C-403 (leaks), D-009
     leak = _balance().VACUUM_LEAK_KW
     assert duties["P4"] > leak and duties["P5"] == pytest.approx(3 * leak)
-    equipment = {e["tag"]: e for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    equipment = {e["tag"]: e for e in plant_lists.entries(PROCESS, "equipment")}
     assert equipment["P-102"]["type"] == equipment["P-401"]["type"] == "LiquidRingVacuumPump"
 
 
@@ -245,7 +246,7 @@ def test_heat_capacities_recorded(comps):
 
 def test_equipment_purge_matches_s24(streams, comps):
     purge = sum(_kg(streams["S24"], comps).values()) / 1000
-    v201 = {e["tag"]: e for e in _load("equipment/equipment-list.yaml")["equipment"]}["V-201"]
+    v201 = {e["tag"]: e for e in plant_lists.entries(PROCESS, "equipment")}["V-201"]
     assert f"{purge:.1f} t/h" in v201["notes"]
 
 

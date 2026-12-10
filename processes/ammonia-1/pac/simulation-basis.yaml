@@ -1,0 +1,230 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:7d4394e154e91f690ff08bca65ce3d98c0121c8bb8279876103cb5518d1092c2
+# cheme-derived-from: process/flowsheet.yaml sha256:9a24445b2fb5034071e28ffba7da05a7091f0cac1bca406f0f21f8ad7432f7bc
+# cheme-derived-from: process/materials.yaml sha256:33b016063379c48850ce29dcf67e2caff8530e4a01564773a1543bf53ce5142e
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of ammonia-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decisions D-024 (simulation scope and model) and D-025 (property package) in DESIGN.md.
+# Every spec repeats a design choice of DESIGN.md (source given) or is ASSUMED with its reason.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 155, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for a polar mixture at 155 bar without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as their executable substitute (it loses the polar mixing rule). The section brief (runs/plan.md S2, process-library#304) prescribes a cubic equation of state for the syngas and the synthesis loop; Peng-Robinson is used on that basis, to be confirmed by the reviewer (D-025). Known weak spots: NH3 condensation with dissolved H2/N2/CH4/Ar at 263 K and 147 bar (separator, let-down, flash) and CO2 solubility in the process condensate, both with DWSIM''s own kij.'
+
+cases:
+  - id: design
+    description: 'Design case: 1500 t/d contained NH3 as refrigerated liquid, representative pipeline natural gas approved by the owner (D-040)'
+    default: true
+
+exclude: [H101, U801, K701]
+
+tear_streams: [S4, S9, S27, S44, S46, S48, S88]
+
+specs:
+  # ---- REF (D-007; pressure drops ASSUMED in D-007; mixers take no pressure drop in DWSIM, so
+  # the drop the concept balance gave a mixer is put on the next item)
+  E101: {}
+  D101:
+    unit: heater  # the desulfuriser takes no heat; sulfur is not balanced (D-004)
+    duty: {value: 0, unit: kW, source: 'D-004: adsorber, adiabatic'}
+    pressure_drop: {value: 50, unit: kPa, source: D-007}
+  E102: {}
+  R100:
+    pressure_drop: {value: 100, unit: kPa, source: D-007}
+  E103: {}
+  R101:
+    outlet_temperature: {value: 1083.15, unit: K, source: D-007}
+    pressure_drop: {value: 600, unit: kPa, source: D-007}
+  # K-101: four stages of equal pressure ratio (101.325 -> 3600 kPa(a), ratio 2.4415), the
+  # first three intercooled to 313 K (core's intercooled machine also cools its last stage),
+  # the fourth uncooled to E-104 (D-016, D-024)
+  K101:
+    outlet_pressure: {value: 1474.6, unit: "kPa{a}", source: 'D-024: 101.325 kPa x 2.4415^3, equal stage ratios to 3600 kPa(a) (D-007)'}
+    efficiency: {value: 0.78, unit: "1", source: 'D-016: isentropic efficiency per stage'}
+    stages: 3
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-012: process coolers to 313 K'}
+  K101D:
+    outlet_pressure: {value: 3600, unit: "kPa{a}", source: D-007}
+    efficiency: {value: 0.78, unit: "1", source: 'D-016: isentropic efficiency per stage'}
+  E104: {}
+  R102A:
+    pressure_drop: {value: 50, unit: kPa, source: D-007}
+  R102B:
+    # DWSIM's adiabatic equilibrium reactor fails its flash at this inlet (1560 K); the bed is run
+    # at the adiabatic outlet temperature of the concept balance and its duty is the check (D-024)
+    outlet_temperature: {value: 1272.81, unit: K, source: 'D-007: adiabatic outlet of the concept balance (scripts/plant_balance.py) on the D-040 feed gas'}
+    pressure_drop: {value: 50, unit: kPa, source: D-007}
+  E105:
+    outlet_temperature: {value: 643.15, unit: K, source: 'D-008: HTS inlet'}
+    pressure_drop: {value: 50, unit: kPa, source: D-007}
+  K102:
+    outlet_pressure: {value: 106.3, unit: "kPa{a}", source: D-014}
+    efficiency: {value: 0.70, unit: "1", source: D-014}
+  E106: {}
+  E107:
+    # the concept balance's duty (D-014); the stack temperature is the result and S66's assumed
+    # 423 K the check (D-024)
+    duty: {value: -2723.2, unit: kW, source: 'D-014: convection heat left after the process coils in the concept balance (scripts/plant_balance.py, D-040 feed gas; 589.5 kW on the D-004 gas)'}
+    pressure_drop: {value: 0.5, unit: kPa, source: D-014}
+  K103:
+    outlet_pressure: {value: 105, unit: "kPa{a}", source: D-014}
+    efficiency: {value: 0.70, unit: "1", source: D-014}
+  # ---- SHF (D-008, D-009)
+  # The adiabatic equilibrium beds (R102B, R201, R202, R501) run at their adiabatic outlet
+  # temperature, and their duty, about 0, is the check: DWSIM 9.0.5's equilibrium reactor in
+  # adiabatic mode fails its flash through core v1.0.0 (D-024)
+  R201:
+    outlet_temperature: {value: 717.1, unit: K, source: 'D-008: adiabatic outlet of the concept balance (D-040 feed gas)'}
+    pressure_drop: {value: 50, unit: kPa, source: D-008}
+  E201:
+    # ASSUMED: E-201 cools the HTS effluent to the temperature from which E-401 can bring the
+    # methanator feed to 553 K (D-010) while cooling it to the LTS inlet, 478 K (D-008); first
+    # value from the concept balance's split of that heat (11.8 MW steam, 14.9 MW methanator feed)
+    outlet_temperature: {value: 611.2, unit: K, source: 'D-024: from the concept balance''s E-201/E-401 duty split (D-010)'}
+    pressure_drop: {value: 25, unit: kPa, source: 'D-008: 50 kPa shared by E-201 and E-401'}
+  E401: {}
+  R202:
+    outlet_temperature: {value: 507.35, unit: K, source: 'D-008: adiabatic outlet of the concept balance (D-040 feed gas)'}
+    pressure_drop: {value: 50, unit: kPa, source: D-008}
+  E202:
+    # the regeneration heat of D-009 (1.0 MJ/kg CO2) at the concept balance's CO2 flow
+    duty: {value: -20213.7, unit: kW, source: 'D-009: 1.0 MJ/kg CO2 x 72.8 t/h CO2 removed (concept balance, D-040 feed gas)'}
+    pressure_drop: {value: 50, unit: kPa, source: D-009}
+  E203:
+    outlet_temperature: {value: 313.15, unit: K, source: D-012}
+    pressure_drop: {value: 50, unit: kPa, source: D-009}
+  # ---- CO2R (D-009): a specified split, not a solvent model
+  P301:
+    outlet_pressure: {value: 3100, unit: "kPa{a}", source: 'D-024: make-up water pumped to the absorber pressure'}
+    efficiency: {value: 0.75, unit: "1", source: 'D-009: solvent pump efficiency 0.75'}
+  C301:
+    recovery_outlet: gas
+    recoveries:
+      hydrogen: {value: 1.0, unit: "1"}
+      nitrogen: {value: 1.0, unit: "1"}
+      methane: {value: 1.0, unit: "1"}
+      carbon_monoxide: {value: 1.0, unit: "1"}
+      argon: {value: 1.0, unit: "1"}
+      carbon_dioxide: {value: 0.002287, unit: "1"}
+      water: {value: 0.176850, unit: "1"}
+    basis_source: 'D-009 (ASSUMED): 500 ppmv CO2 slip in the treated gas, co-absorption of H2, N2, CH4, CO and Ar neglected, treated gas and CO2 water-saturated at 313 K; the CO2 and water fractions are those of the concept balance at the design flows (scripts/plant_balance.py)'
+    operating_basis: 'absorber at 3100 kPa(a) and 313 K, regenerator at 150 kPa(a); aMDEA, regeneration 1.0 MJ/kg CO2 (D-009)'
+  # ---- MET (D-010)
+  R401:
+    pressure_drop: {value: 50, unit: kPa, source: D-010}
+  E402:
+    outlet_temperature: {value: 313.15, unit: K, source: D-012}
+    pressure_drop: {value: 50, unit: kPa, source: D-010}
+  X401:
+    recovery_outlet: gas
+    recoveries:
+      hydrogen: {value: 1.0, unit: "1"}
+      nitrogen: {value: 1.0, unit: "1"}
+      methane: {value: 1.0, unit: "1"}
+      argon: {value: 1.0, unit: "1"}
+      carbon_monoxide: {value: 1.0, unit: "1"}
+      carbon_dioxide: {value: 1.0, unit: "1"}
+      ammonia: {value: 1.0, unit: "1"}
+      water: {value: 0.0, unit: "1"}
+    basis_source: 'D-010 (ASSUMED): the molecular sieve removes all water; co-adsorption neglected; regeneration not modelled (I-05)'
+    operating_basis: 'adsorption at 2900 kPa(a) and 313 K, water-saturated feed from V-401 (D-010)'
+  # ---- SYN (D-011, D-016, D-017)
+  K501:
+    outlet_pressure: {value: 14600, unit: "kPa{a}", source: D-011}
+    efficiency: {value: 0.78, unit: "1", source: D-016}
+    stages: 3
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-012, D-016: intercoolers and aftercooler to 313 K'}
+  K502:
+    outlet_pressure: {value: 15500, unit: "kPa{a}", source: D-011}
+    efficiency: {value: 0.78, unit: "1", source: D-016}
+  E501: {}
+  R501:
+    # adiabatic as designed, but DWSIM's adiabatic equilibrium reactor fails its flash here too
+    # (core v1.0.1, run of 2026-10-29: "TP Flash: one or more flash specification values are
+    # invalid"); run at the outlet temperature of D-011 and its duty is the check (D-024, D-026)
+    outlet_temperature: {value: 703.15, unit: K, source: 'D-011: converter outlet'}
+    pressure_drop: {value: 300, unit: kPa, source: D-011}
+  E502:
+    outlet_temperature: {value: 532.6, unit: K, source: 'D-026: retuned so that the converter runs adiabatic (D-011: overall adiabatic converter); concept balance 547.21 K'}
+    pressure_drop: {value: 100, unit: kPa, source: D-011}
+  E503:
+    outlet_temperature: {value: 313.15, unit: K, source: D-012}
+    pressure_drop: {value: 100, unit: kPa, source: D-011}
+  E505: {}
+  E504:
+    outlet_temperature: {value: 263.15, unit: K, source: 'D-011: chiller to 263 K'}
+    pressure_drop: {value: 50, unit: kPa, source: D-011}
+  V501: {}
+    # outlets (not carried): adiabatic at the chiller outlet, 14,700 kPa(a)
+  # the let-downs are valves and the vessels flash adiabatically at their inlet: a DWSIM vessel
+  # given a pressure holds the inlet temperature (OverrideP), which is no let-down (D-026)
+  LV501:
+    outlet_pressure: {value: 2500, unit: "kPa{a}", source: 'D-011: let-down pressure'}
+  V502: {}
+  # Product flash and flash gas (D-017, D-026): V-701 flashes the let-down liquid and the
+  # returned liquids adiabatically at the product pressure; the flash gas is compressed in
+  # two intercooled stages to the receiver pressure and condensed against cooling water; the
+  # receiver gas is chilled to 258 K and its inerts are the vent to the HRU
+  V701: {}
+    # adiabatic as designed, but an adiabatic let-down to 110 kPa(a) fails DWSIM's PH flash for
+    # this mixture ("Unable to calculate PV Flash with P = 110000 and VF = 0.01", run of
+    # 2026-10-29); run at the temperature of the adiabatic flash instead and its duty Q26 (about
+    # 0) is the check, as for the adiabatic beds (D-024, D-026). At the design basis's 240.15 K
+    # the drum would need 3.0 MW of heat: the inerts carry NH3 vapour at its saturation pressure
+  K702:
+    outlet_pressure: {value: 1700, unit: "kPa{a}", source: 'D-017: receiver and vent chiller at 1700 kPa(a)'}
+    efficiency: {value: 0.78, unit: "1", source: 'D-016: isentropic efficiency per stage'}
+    stages: 2
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-017: condensing at 313 K against cooling water (D-012)'}
+  V702: {}
+    # outlets (not carried): adiabatic at the condenser outlet
+  E702:
+    outlet_temperature: {value: 258.15, unit: K, source: 'D-017: vent chiller at 258 K'}
+  V703: {}
+    # outlets (not carried): adiabatic at the vent chiller outlet
+  # ---- PGR (D-013, D-026): X-601 as specified splits, not a model of the wash or the cold box
+  X601:
+    recovery_outlet: nh3
+    recoveries:
+      ammonia: {value: 0.99, unit: "1"}
+      hydrogen: {value: 0.0, unit: "1"}
+      nitrogen: {value: 0.0, unit: "1"}
+      methane: {value: 0.0, unit: "1"}
+      argon: {value: 0.0, unit: "1"}
+    basis_source: 'D-013 (ASSUMED, I-08): the NH3 wash and distillation recover 99 % of the NH3 as anhydrous liquid; no vendor data'
+    operating_basis: 'HRU feed at the vent pressure, 1700 kPa(a), about 255 K: purge, let-down gas and refrigeration vent mixed (D-026)'
+  E601:
+    outlet_temperature: {value: 240.15, unit: K, source: 'D-013: recovered NH3 chilled to the product temperature'}
+    # the let-down to the product pressure is taken in the chiller step (a cooler takes no
+    # outlet pressure): 1700 -> 110 kPa(a)
+    pressure_drop: {value: 1590, unit: kPa, source: 'D-013: recovered NH3 let down to the product pressure, 110 kPa(a), from the HRU at 1700 kPa(a) (D-026)'}
+  X602:
+    recovery_outlet: h2
+    recoveries:
+      hydrogen: {value: 0.90, unit: "1"}
+      nitrogen: {value: 0.25, unit: "1"}
+      argon: {value: 0.15, unit: "1"}
+      methane: {value: 0.05, unit: "1"}
+      ammonia: {value: 0.0, unit: "1"}
+    basis_source: 'D-013 (ASSUMED, I-08): cryogenic separation recovering 90 % H2, 25 % N2, 15 % Ar, 5 % CH4 to the H2-rich gas; no vendor data'
+    operating_basis: 'washed purge gas at 1700 kPa(a), NH3-free to 1 % of the feed''s NH3 (D-013, D-026)'
+  K601:
+    outlet_pressure: {value: 2850, unit: "kPa{a}", source: 'D-011: K-501 suction pressure (D-026: compressor inside X-601)'}
+    efficiency: {value: 0.78, unit: "1", source: 'D-016: isentropic efficiency per stage'}

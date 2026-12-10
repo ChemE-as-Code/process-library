@@ -1,0 +1,105 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:8d3b6292dc505bf76fcd6fd50ca6a5949d9e83fc4aadd5645a2c22f6990670f7
+# cheme-derived-from: process/flowsheet.yaml sha256:33dffce85c1387788c3dcfcda35f7667212d651fd2e7a4c539f223de01a42f12
+# cheme-derived-from: process/materials.yaml sha256:4ffa73372b3e1f2ffd8417285e785a80a582d4c2df3a5ec6e796b6904e0c3f24
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of methanol-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-013 in DESIGN.md (simulation scope, specs and property package); first run D-014
+# (process/simulation-run.json). Every spec repeats a design choice of DESIGN.md (D-003 to
+# D-010) or the value of the independent balance scripts/loop_balance.py (D-006), ASSUMED,
+# with its source.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 81.5, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture at 81.5 bar(a) without interaction parameters; the DWSIM route runs none of them. methods.yml names Peng-Robinson as the executable substitute for PR-MHV2 (it loses the polar mixing rule) and RKS for PSRK and RKS-MHV2. One property package serves the whole flowsheet (simulation.yaml takes no package per unit), and the loop with its supercritical H2, CO, CO2, CH4 and N2 sets it. For the columns alone (C-201, C-202 at 110-200 kPa(a)) the same facts at 2 bar(a) recommend NRTL with interaction parameters known (UNIFAC without), so methanol-water VLE under PR with DWSIM''s own kij is the known weak spot of this model, as are the methanol and water condensation in E-103 / V-101 at 75 bar and CO2 solubility in the crude. Neither package is qualified here: methods.yml benchmarks DWSIM PR for nitrogen, oxygen and argon only and DWSIM NRTL for ethanol-water bubble points at 101.3 kPa only, not methanol-water. PR is used on that basis, as in the balance script (D-006), so that the run checks the script; to be confirmed by the reviewer (D-013).'
+
+cases:
+  - id: design
+    description: 'Design case: make-up gas of D-004 sized for 2500 t/d Grade AA methanol (2490 t/d simulated, D-014), recycle ratio 4 (D-007)'
+    default: true
+
+tear_streams: [S12, S6]
+
+specs:
+  # ---- CMP (D-010): one casing, no intercooling in the PFD; shaft power (no drive_efficiency:
+  # the design basis states no motor efficiency, Q1/Q3 carry the script's shaft power)
+  K101:
+    outlet_pressure: {value: 7550, unit: "kPa{a}", source: D-010}
+    efficiency: {value: 0.75, unit: "1", source: 'D-010: isentropic efficiency'}
+  E101:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-009: process coolers to 313.15 K'}
+    pressure_drop: {value: 50, unit: kPa, source: 'D-003: 7550 -> 7500 kPa(a)'}
+  # ---- SYN (D-003, D-005, D-007); the junction M-101 takes no spec, the purge split is on
+  # the step SPL (D-007)
+  K102:
+    outlet_pressure: {value: 8150, unit: "kPa{a}", source: D-003}
+    efficiency: {value: 0.75, unit: "1", source: 'D-010: isentropic efficiency'}
+  E102: {}
+  R101:
+    # Boiling-water converter (D-003): cooled, so run at its outlet temperature and the duty
+    # (heat to MP steam, Q4) is a result. Not adiabatic, so core #58 (DWSIM's adiabatic
+    # equilibrium reactor fails its flash) does not apply; never switch this to adiabatic
+    # without that fix. The 10 K approach comes from the step (D-005). reactions.yaml gives no
+    # equilibrium_constant, so DWSIM takes ln K from its own formation data: a difference to
+    # cheme's S7 (formation data of materials.yaml) is the check, not an error to silence.
+    outlet_temperature: {value: 528.15, unit: K, source: 'D-003: converter outlet'}
+    pressure_drop: {value: 200, unit: kPa, source: 'D-003: 8100 -> 7900 kPa(a)'}
+  E103:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-008: HP separator temperature'}
+    pressure_drop: {value: 300, unit: kPa, source: 'D-003: 7800 -> 7500 kPa(a)'}
+  V101: {}
+    # outlets (not carried): adiabatic at the cooler outlet, 313.15 K and 7500 kPa(a) (D-008)
+  # ---- PUR (D-008)
+  V102: {}
+    # The let-down to 600 kPa(a) is isenthalpic (D-008), but the flowsheet has no valve before
+    # the drum, and a DWSIM vessel given only a pressure holds its inlet temperature (found in
+    # ammonia-1, decision 26 of its DESIGN.md). So the drum is run at the script's adiabatic
+    # flash temperature and its duty (about 0) is the check, as ammonia-1 does for V-701.
+  C201:
+    # Topping column as a Fenske-Underwood-Gilliland shortcut with a partial condenser: the
+    # off-gas S16 is its vapour distillate (D-008). Keys: CO2, the heaviest dissolved gas, and
+    # methanol. The balance sends every dissolved gas overhead (D-008); the shortcut needs a
+    # nonzero light key in the bottoms, 1e-6 stands for that (ASSUMED, D-013). The methanol in
+    # the off-gas is the script's S16 (methanol at its vapour pressure at 313.15 K and 150
+    # kPa(a)). Reflux: D-008 fixes L = 0.3 kmol per kmol feed; the shortcut takes L/D. D-013
+    # took D from the script (33.80 kmol/h, L/D 36.09); the first run (D-014) gives
+    # F = 4065.2 kmol/h (S15) and D = 58.75 kmol/h (S16: DWSIM's PR dissolves about twice the
+    # script's CO2 in the crude), so D-008's L = 1219.6 kmol/h is L/D = 20.76 (ASSUMED, D-008,
+    # re-translated in D-014). The shortcut's partial-condenser temperature is not physical
+    # (69 K, D-014): S16 keeps D-008's 313.15 K.
+    # light_key_in_bottoms (not carried): ASSUMED (D-013): "no dissolved gas in the bottoms" of D-008
+    # heavy_key_in_distillate (not carried): scripts/loop_balance.py, S16 methanol mole fraction (D-008)
+    reflux_ratio: {value: 20.76, unit: "1"}  # ASSUMED, D-008: 0.3 kmol reflux per kmol feed, as L/D on the D-014 run (D-014)
+    condenser: partial
+    condenser_pressure: {value: 150, unit: "kPa{a}", source: D-008}
+    reboiler_pressure: {value: 200, unit: "kPa{a}", source: D-008}
+  C202:
+    # Refining column as a shortcut (D-008: stages and minimum reflux not yet calculated; the
+    # shortcut prints both, the first numbers of a rigorous column later). Keys methanol and
+    # water at the D-008 product and bottoms specifications as mole fractions (S18 0.05 wt%
+    # water, S19 100 ppm(wt) methanol). The distillate leaves at its bubble point at
+    # 110 kPa(a): the flowsheet's S18 (313.15 K, 300 kPa(a), subcooled and pumped, D-008) has
+    # no product cooler or pump step, so S18's temperature and pressure will deviate (D-013).
+    # light_key_in_bottoms (not carried): D-008: 100 ppm(wt) methanol in S19, as mole fraction
+    # heavy_key_in_distillate (not carried): D-008: 0.05 wt% water in S18, as mole fraction
+    reflux_ratio: {value: 1.5, unit: "1"}  # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 110, unit: "kPa{a}", source: D-008}
+    reboiler_pressure: {value: 200, unit: "kPa{a}", source: D-008}

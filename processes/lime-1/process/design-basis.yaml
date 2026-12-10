@@ -4,25 +4,26 @@
 # study, not owner, licensor or vendor data; every decision is in DESIGN.md. The capacity is a
 # normalisation basis for the inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: screened high-calcium quicklime (lump and pebble lime) from one PFRK, to the product bunkers
-  product_t_per_d: 500                  # ASSUMED (D-002), inside the BREF's 100-600 t/d for PFRKs
+  product: {value: 500, unit: t/d, provenance: assumed}                  # ASSUMED (D-002), inside the BREF's 100-600 t/d for PFRKs
   product_kg_per_h: 20833               # 500 t/d
-  operating_hours_per_year: 8000        # ASSUMED (D-002): a PFRK runs in campaigns of years
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002): a PFRK runs in campaigns of years
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Limestone, crushed and screened (kiln feed)
     terminal: STONE
     source_of_values: "CLM BREF 2013 Table 6.29 (p. 442): the stone of a Hungarian lime plant as oxides, turned into minerals on a dry basis (D-004); 2 wt% moisture ASSUMED"
     composition_wt_percent_dry: {CaCO3: 97.306, MgCO3: 1.904, SiO2_and_minor_inerts: 0.43, Al2O3: 0.27, Fe2O3: 0.09}
-    moisture_wt_percent: 2.0            # ASSUMED (D-004)
+    moisture_wt: {value: 2.0, unit: "%", provenance: assumed}            # ASSUMED (D-004)
     size_mm: "30 to about 100, size ratio at most 2:1 (ASSUMED inside the PFRK's 10-200 mm and 'minimum 30 mm, ratio no greater than 2:1', CLM BREF p. 205-206)"
-    conditions: {pressure_kPa_a: 101.325, temperature_K: 298.15}
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
   - name: Natural gas (fuel)
     terminal: FUEL
     source_of_values: "the site's pipeline natural gas, taken as methane (ASSUMED, D-007)"
-    composition_mol_percent: {CH4: 100}
-    conditions: {pressure_kPa_a: 400, temperature_K: 298.15}   # ASSUMED, at the kiln's gas station
+    composition: {basis: mole, unit: "%", values: {methane_natural_gas: 100}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, at the kiln's gas station
   - name: Air (combustion, lance and cooling air)
     terminal: AIR
     source_of_values: "dry air of the U.S. Standard Atmosphere 1976 without its CO2 (D-007)"
@@ -42,7 +43,7 @@ utilities:
 site:
   location: ASSUMED generic EU site next to its limestone quarry, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15            # ASSUMED: the lower end of the furnace model's NASA data
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED: the lower end of the furnace model's NASA data
 assumptions:
   - "Limestone of the CLM BREF's Hungarian example (Table 6.29) with CaCO3 by difference and 2 wt% moisture (ASSUMED), D-004."
   - "98 % of the CaCO3 calcined (1.5 wt% residual CO2, the FGD grade the BREF names), all MgCO3 decomposed (ASSUMED), D-006."

@@ -41,6 +41,7 @@ import csv
 import math
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -608,7 +609,7 @@ def test_still_vessels_sized_by_the_recipe_without_metal():
         assert "jacket" not in vessel and "metal_heat_capacity" not in vessel, pid
     assert "metal_heat_capacity" not in procedures["REACT"]["vessel"]
     vessels = {v.procedure: v for v in recipe_report(PROCESS).vessels}
-    equipment = {e["tag"]: e for e in _yaml("equipment/equipment-list.yaml")["equipment"]}
+    equipment = {e["tag"]: e for e in plant_lists.entries(PROCESS, "equipment")}
     design = _text("DESIGN.md")
     for pid, tag in (("WORKUP", "V-201"), ("DISTIL", "C-301")):
         v = vessels[pid]

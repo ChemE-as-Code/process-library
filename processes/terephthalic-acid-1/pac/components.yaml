@@ -1,0 +1,122 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:aa9bfe8e87d8ace1574b864c2bae5aa957eb7ed63e3d893fd5ba84a5f9e0abce
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 106-42-3 64-19-7 7732-18-5 7782-44-7
+# 7727-37-9 124-38-9 630-08-0 79-20-9 74-83-9 10035-10-6 1333-74-0 1310-73-2 7647-15-6 --fit
+# 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1), single values with the package
+# named (library ADR 0037; DESIGN.md SRC-9). Terephthalic acid, 4-carboxybenzaldehyde and
+# p-toluic acid have no ideal-gas heat capacity or formation data in the packages: they are
+# solids or solutes everywhere in this plant and never enter a gas-phase step.
+# Normal boiling points: chemicals (Tb); terephthalic acid sublimes, its Tb is chemicals' value.
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 420 K, between the
+# oxidation feed (about 400 K) and the reactor (473 K) (HEOS_FIT for p-xylene and water,
+# VDI_TABULAR for acetic acid, ZABRANSKY_SPLINE for methyl acetate). For the three aromatic acids,
+# which are solids or dissolved, it holds thermo's HeatCapacitySolid instead (LASTOVKA_S at 420 K
+# for terephthalic acid and 4-carboxybenzaldehyde, CRCSTD at 298 K for p-toluic acid): core's
+# conversion-step duty takes the field as the condensed-phase heat capacity (DESIGN.md D-008,
+# L-3). The gases (O2, N2, CO2, CO, methyl bromide, HBr, H2) have none: core takes their
+# ideal-gas enthalpy. Sodium hydroxide and sodium bromide appear only in the caustic scrubber,
+# which has no energy stream.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: p_xylene
+    Label: p-Xylene
+    CASRegistryNumber: 106-42-3
+    MolecularFormula: C8H10
+    MolecularWeight: {value: 106.165, unit: kg/kmol}
+    NormalBoilingPoint: {value: 411.47, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen_with_the_air_s_argon
+    Label: Nitrogen (with the air's argon)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: ta
+    Label: 'Terephthalic acid (benzene-1,4-dicarboxylic acid)'
+    CASRegistryNumber: 100-21-0
+    MolecularFormula: C8H6O4
+    MolecularWeight: {value: 166.131, unit: kg/kmol}
+    NormalBoilingPoint: {value: 832.0, unit: K}
+  - id: cba
+    Label: 4-Carboxybenzaldehyde (4-formylbenzoic acid)
+    CASRegistryNumber: 619-66-9
+    MolecularFormula: C8H6O3
+    MolecularWeight: {value: 150.131, unit: kg/kmol}
+  - id: pt
+    Label: p-Toluic acid (4-methylbenzoic acid)
+    CASRegistryNumber: 99-94-5
+    MolecularFormula: C8H8O2
+    MolecularWeight: {value: 136.148, unit: kg/kmol}
+    NormalBoilingPoint: {value: 547.7, unit: K}
+  - id: methyl_acetate
+    Label: Methyl acetate
+    CASRegistryNumber: 79-20-9
+    MolecularFormula: C3H6O2
+    MolecularWeight: {value: 74.079, unit: kg/kmol}
+    NormalBoilingPoint: {value: 329.85, unit: K}
+  - id: methyl_bromide_bromomethane
+    Label: Methyl bromide (bromomethane)
+    CASRegistryNumber: 74-83-9
+    MolecularFormula: CH3Br
+    MolecularWeight: {value: 94.939, unit: kg/kmol}
+    NormalBoilingPoint: {value: 276.55, unit: K}
+  - id: hbr
+    Label: 'Hydrogen bromide (the bromide promoter, as HBr)'
+    CASRegistryNumber: 10035-10-6
+    MolecularFormula: HBr
+    MolecularWeight: {value: 80.912, unit: kg/kmol}
+    NormalBoilingPoint: {value: 206.77, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: sodium_hydroxide
+    Label: Sodium hydroxide
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_bromide
+    Label: Sodium bromide
+    CASRegistryNumber: 7647-15-6
+    MolecularFormula: NaBr
+    MolecularWeight: {value: 102.894, unit: kg/kmol}

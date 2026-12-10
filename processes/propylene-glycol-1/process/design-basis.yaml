@@ -4,22 +4,23 @@
 # library, coverage rank 152). Values marked ASSUMED are engineering choices of this concept
 # study, not owner, licensor or vendor data (DESIGN.md).
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: propylene glycol from the top of the MPG column C-301, cooled to storage
-  product_t_per_d: 240                  # 10 t/h
+  product: {value: 240, unit: t/d}                  # 10 t/h
   product_kg_per_h: 10000               # 99.85 wt% MPG; 80 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Propylene oxide
     terminal: POF
     source_of_values: "propylene-oxide-1's 99.99 wt% product, taken as pure (D-003); flow solved for 80 kt/a of MPG"
-    composition_wt_percent: {propylene oxide: 100}
-    conditions: {pressure_kPa_a: 300, temperature_K: 298.15}   # ASSUMED, from storage under nitrogen
+    composition_wt: {propylene oxide: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, from storage under nitrogen
   - name: Demineralised make-up water
     terminal: DMW
     source_of_values: "the site's demineralised water; flow solved for 15 mol water per mol propylene oxide at the reactor inlet (D-003)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
 products:
   - name: Propylene glycol (MPG)
     terminal: MPGP
@@ -37,13 +38,13 @@ products:
     terminal: WW
     use: "0.5 % of the recycle water (0.019 kg per kg of MPG with 0.13 wt% MPG), ASSUMED, to biological treatment; purges light by-products (D-005)"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "feed heater E-101, the evaporator's first effect and the reboilers (bottoms up to 442 K)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); the last effect's condenser, the column condensers and the product coolers"}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "feed heater E-101, the evaporator's first effect and the reboilers (bottoms up to 442 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); the last effect's condenser, the column condensers and the product coolers"}
   - {name: Electric power, use: "pumps and the vacuum systems (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site beside a propylene oxide plant, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Non-catalytic hydration at 15 mol water per mol propylene oxide (ASSUMED; ANL/ESD-14/9 gives about 15), 423 K inlet, adiabatic, complete conversion (ASSUMED, D-003, D-004)."
   - "Glycol split from a consecutive-reaction model with one relative rate fitted to EP 2 108 639 A1's comparative example (D-004)."

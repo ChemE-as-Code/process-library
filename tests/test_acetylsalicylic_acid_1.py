@@ -30,6 +30,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -130,7 +131,7 @@ def test_recipe_basis_and_capacity(streams):
     batches = rate * recipe["hours_per_year"]["value"] / batch
     assert batches == pytest.approx(754.9, abs=0.1)
     capacity = rate * recipe["hours_per_year"]["value"] / 1000
-    assert capacity == pytest.approx(_yaml("process/design-basis.yaml")["capacity"]["asa_t_per_year"], abs=0.1)
+    assert capacity == pytest.approx(plant_lists.basis_value(_yaml("process/design-basis.yaml")["capacity"], "asa_t_per_year", "asa"), abs=0.1)
     stated = f"{capacity:.0f} t/a"
     assert stated == "1291 t/a"
     for text in (_text("process.yaml"), _text("README.md"), _text("DESIGN.md"), " ".join((KIT / "REFERENCE.md").read_text(encoding="utf-8").split())):

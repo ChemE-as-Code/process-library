@@ -1,0 +1,28 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:38198c88615e34450ac526982a0e69f5102a3ec1f873d9c49add43a1b8805104
+# cheme-derived-from: process/flowsheet.yaml sha256:d6ae2c8941cf0518da833a2994a693168cfbb9293617e70a933a7ff26ac41b89
+# cheme-derived-from: process/materials.yaml sha256:efcb9fec5e627687abbbbae976b1a400d1bc363bc8e5f278a8f63ec925428035
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: DWSIM and the phase routes refuse NH3-CO2-NaCl-H2O
+# electrolytes and the solids of this process (DESIGN.md D-007). This file only
+# records which reactor steps exchange no heat with a utility (D-008):
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 1000 t/d light soda ash (99.5 wt% Na2CO3), 8000 h/a (D-002)'
+    default: true
+
+specs:
+  # fired by the coke charged with the limestone (a material feed), wall losses to ambient
+  R101: {}
+  # the slaking heat warms the milk of lime (353 K); no cooler
+  M101: {}
+  # heated by live steam S23, a material feed of the LP steam utility
+  D601: {}

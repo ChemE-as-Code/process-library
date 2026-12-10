@@ -37,6 +37,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -402,7 +403,7 @@ def test_r101_vessel_and_jacket_as_the_recipe_gives():
     stated = "(3.64 m3 at the end of the dosing, 73 %); its jacket (U 300 W/(m2 K) glass-lined, 10.6 m2 wetted at the charge) removes 158 kW against the model's peak 57.8 kW"
     assert stated in _text("DESIGN.md")
     assert "peak 57.8 kW against 158 kW" in _text("DESIGN.md")
-    r101 = next(e for e in _yaml("equipment/equipment-list.yaml")["equipment"] if e["tag"] == "R-101")
+    r101 = next(e for e in plant_lists.entries(PROCESS, "equipment") if e["tag"] == "R-101")
     assert "3.64 m3" in r101["notes"] and "10.6 m2" in r101["notes"]
     assert "removes 158 kW against the model's peak 57.8 kW" in r101["notes"]
 
@@ -425,7 +426,7 @@ def test_liquor_concentration_and_fines_as_stated(model):
     fines = _kg(model, "S34")
     assert fines["CU"] * CYCLE_H == pytest.approx(0.30, abs=0.01)
     assert sum(fines.values()) * CYCLE_H == pytest.approx(0.60, abs=0.01)
-    x101 = next(e for e in _yaml("equipment/equipment-list.yaml")["equipment"] if e["tag"] == "X-101")
+    x101 = next(e for e in plant_lists.entries(PROCESS, "equipment") if e["tag"] == "X-101")
     assert "about 0.3 kg of copper fines a batch (0.6 kg wet with liquor)" in x101["notes"]
 
 

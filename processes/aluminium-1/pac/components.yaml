@@ -1,0 +1,117 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:36be71836cba8545d478f6ba7bc21d2260c5ccaadebe3252ce2cf04f6c7d53a9
+#
+# The header of process/materials.yaml:
+# Components and templates of aluminium-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the formulas with the IUPAC 2021 abridged
+# standard atomic weights (Al 26.982, C 12.011, O 15.999, F 18.998, Na 22.990, S 32.06,
+# H 1.008, N 14.007).
+#
+# An inventory basis, not a melt speciation (DESIGN.md D-004, L-1):
+# - the bath (cryolite with excess AlF3, CaF2 and dissolved alumina) is written as its neutral
+#   compounds: AlF3 (the bath's aluminium fluoride, the make-up and what the dry scrubber forms),
+#   Na3AlF6 (cryolite formed from the soda of the alumina) and Al2O3; the fluoro-aluminate ions of
+#   the melt are not components;
+# - the anode is carbon with its sulfur (the model anode C130S of the Tier 1 dataset, 2.01 wt% S,
+#   IPCC 2006 Table 4.11 default; its 0.4 wt% ash counted as carbon, D-005);
+# - LOI is the water the alumina brings (moisture and loss on ignition), kept apart from water
+#   vapour so that the bag filter can return it with the alumina (D-007);
+# - particulate fluoride (bath fume) is the bath's own AlF3 and Na3AlF6 carried into the pot gas,
+#   dust is its Al2O3 (D-007).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: aluminium_liquid_metal
+    Label: Aluminium (liquid metal)
+    CASRegistryNumber: 7429-90-5
+    MolecularFormula: Al
+    MolecularWeight: {value: 26.982, unit: kg/kmol}
+  - id: al2o3
+    Label: 'Aluminium oxide (alumina; dissolved in the bath, dust)'
+    CASRegistryNumber: 1344-28-1
+    MolecularFormula: Al2O3
+    MolecularWeight: {value: 101.961, unit: kg/kmol}
+  - id: na2o
+    Label: Sodium oxide (soda impurity of the alumina)
+    CASRegistryNumber: 1313-59-3
+    MolecularFormula: Na2O
+    MolecularWeight: {value: 61.979, unit: kg/kmol}
+  - id: loi
+    Label: Water bound in the alumina (moisture and loss on ignition)
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+  - id: alf3
+    Label: Aluminium fluoride (bath and fluorinated alumina)
+    CASRegistryNumber: 7784-18-1
+    MolecularFormula: AlF3
+    MolecularWeight: {value: 83.976, unit: kg/kmol}
+  - id: cryolite_bath
+    Label: Cryolite (bath)
+    CASRegistryNumber: 13775-53-6
+    MolecularFormula: Na3AlF6
+    MolecularWeight: {value: 209.940, unit: kg/kmol}
+  - id: anode_carbon
+    Label: Anode carbon
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: anode_sulfur
+    Label: Anode sulfur
+    CASRegistryNumber: 7704-34-9
+    MolecularFormula: S
+    MolecularWeight: {value: 32.06, unit: kg/kmol}
+  - id: nitrogen_air
+    Label: Nitrogen (air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen_air
+    Label: Oxygen (air)
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.058, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.1, unit: K}
+  - id: hydrogen_fluoride
+    Label: Hydrogen fluoride
+    CASRegistryNumber: 7664-39-3
+    MolecularFormula: HF
+    MolecularWeight: {value: 20.006, unit: kg/kmol}
+    NormalBoilingPoint: {value: 292.7, unit: K}
+  - id: water_vapour
+    Label: Water vapour
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: tetrafluoromethane
+    Label: Tetrafluoromethane
+    CASRegistryNumber: 75-73-0
+    MolecularFormula: CF4
+    MolecularWeight: {value: 88.003, unit: kg/kmol}
+    NormalBoilingPoint: {value: 145.1, unit: K}
+  - id: hexafluoroethane
+    Label: Hexafluoroethane
+    CASRegistryNumber: 76-16-4
+    MolecularFormula: C2F6
+    MolecularWeight: {value: 138.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.9, unit: K}

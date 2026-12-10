@@ -1,0 +1,167 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:a21b750d78c44ac80b73d5ac4ce73d1af5d1aa28c13797e27c10cc372328d51a
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Bleached softwood kraft pulp mill (DESIGN.md D-003, D-004). Wood and black liquor are
+# NONCONVENTIONAL: they are represented by LUMPED model components with a nominal formula so
+# that elements balance, not by molecular identities (issue #180 asks to qualify this):
+# - CELL and HEMI: anhydrohexose units C6H10O5 (cellulose; hemicellulose lumped as hexosan,
+#   softwood galactoglucomannan dominates; the xylan share is not represented);
+# - LIG: lignin as the coniferyl alcohol unit C10H12O3 (guaiacyl lignin of softwood); its
+#   methoxyl and interunit chemistry are not represented;
+# - EXTR: extractives as abietic acid C20H30O2 (resin acids; fatty acids and turpentine are
+#   lumped in it, D-001);
+# - NaLIG, NaOXL, NaISA, NaEXT: dissolved black liquor organics as sodium lignate, oxidised
+#   lignate, glucoisosaccharinate (end product of alkaline carbohydrate peeling) and resin soap;
+# - OXL: oxidised lignin fragments in the bleach plant effluent (C10H12O4);
+# - ASH: wood ash and non-process elements as SiO2 (leaves with the dregs);
+# - CO2B: biogenic CO2 (carbon from the wood), kept apart from fossil CO2 for the LCI (D-012).
+# No CAS is given for lumped components. Molar masses from IUPAC standard atomic weights.
+# Dissolved salts are carried as neutral formula units (no speciation).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: cell
+    Label: Cellulose (anhydroglucose unit; lumped model component)
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: hemi
+    Label: Hemicellulose (anhydrohexose unit; lumped model component)
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: lig
+    Label: Lignin (coniferyl alcohol unit; lumped model component)
+    MolecularFormula: C10H12O3
+    MolecularWeight: {value: 180.203, unit: kg/kmol}
+  - id: extr
+    Label: Wood extractives (as abietic acid; lumped model component)
+    MolecularFormula: C20H30O2
+    MolecularWeight: {value: 302.458, unit: kg/kmol}
+  - id: ash
+    Label: Wood ash and non-process elements (as silica; lumped)
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: na2s
+    Label: Sodium sulfide (dissolved; in smelt)
+    CASRegistryNumber: 1313-82-2
+    MolecularFormula: Na2S
+    MolecularWeight: {value: 78.04, unit: kg/kmol}
+  - id: na2co3
+    Label: Sodium carbonate (dissolved; in smelt)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.986, unit: kg/kmol}
+  - id: na2so4
+    Label: Sodium sulfate (dissolved; saltcake make-up; recovery boiler dust)
+    CASRegistryNumber: 7757-82-6
+    MolecularFormula: Na2SO4
+    MolecularWeight: {value: 142.036, unit: kg/kmol}
+  - id: nalig
+    Label: Sodium lignate (dissolved; lumped model component)
+    MolecularFormula: C10H11NaO3
+    MolecularWeight: {value: 202.185, unit: kg/kmol}
+  - id: naoxl
+    Label: Oxidised sodium lignate from the O2 stage (dissolved; lumped)
+    MolecularFormula: C10H11NaO4
+    MolecularWeight: {value: 218.184, unit: kg/kmol}
+  - id: naisa
+    Label: Sodium glucoisosaccharinate (carbohydrate degradation products; lumped)
+    MolecularFormula: C6H11NaO6
+    MolecularWeight: {value: 202.138, unit: kg/kmol}
+  - id: naext
+    Label: Resin soap (sodium abietate; lumped)
+    MolecularFormula: C20H29NaO2
+    MolecularWeight: {value: 324.44, unit: kg/kmol}
+  - id: oxl
+    Label: Oxidised lignin fragments in bleach effluent (lumped)
+    MolecularFormula: C10H12O4
+    MolecularWeight: {value: 196.202, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.44, unit: kg/kmol}
+  - id: clo2
+    Label: Chlorine dioxide (aqueous solution)
+    CASRegistryNumber: 10049-04-4
+    MolecularFormula: ClO2
+    MolecularWeight: {value: 67.448, unit: kg/kmol}
+  - id: hydrogen_peroxide
+    Label: Hydrogen peroxide
+    CASRegistryNumber: 7722-84-1
+    MolecularFormula: H2O2
+    MolecularWeight: {value: 34.014, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.072, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen_with_argon_of_the_air
+    Label: Nitrogen (with argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: carbon_dioxide_fossil_carbon
+    Label: Carbon dioxide (fossil carbon)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: co2b
+    Label: Carbon dioxide (biogenic carbon from the wood)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.058, unit: kg/kmol}
+  - id: nitrogen_oxides_as_no2
+    Label: Nitrogen oxides (as NO2)
+    CASRegistryNumber: 10102-44-0
+    MolecularFormula: NO2
+    MolecularWeight: {value: 46.005, unit: kg/kmol}
+  - id: natural_gas_as_methane
+    Label: Natural gas (as methane)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: calcium_oxide_burnt_lime
+    Label: Calcium oxide (burnt lime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: calcium_hydroxide_slaked_lime
+    Label: Calcium hydroxide (slaked lime)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: CaH2O2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: calcium_carbonate_lime_mud
+    Label: Calcium carbonate (lime mud)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}

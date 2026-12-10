@@ -1,0 +1,35 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:a3a99edee51199ce8890febf4b580d461c70fffc51a0584ca57bec2babb8ae3c
+# cheme-derived-from: process/flowsheet.yaml sha256:c2ef96a6754647a7c3772b3b18caaf6cb54338b160bdf306d532e782452249f4
+# cheme-derived-from: process/materials.yaml sha256:b29af67226a80504a9cccf29a4a20b359ea722baac1ec54e964adec678882491
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers concentrated nitrate-phosphate liquors
+# with solids (an electrolyte with solids, DESIGN.md L-2).
+# This file only records the energy mode of the reaction steps that have no energy stream of
+# their own (D-008): their heat is counted in the energy stream of the step they share a vessel
+# or a balance with, by scripts/balance.py:
+# - R301 (CNTH dissolver) and R303 (carbonate neutraliser): in Q04 of R302 (the conversion's
+#   balance, from the dissolver feed S27 to the neutral slurry S32);
+# - R401 and R402 (neutraliser first and second stage): in Q07 of R403 (the neutraliser's balance,
+#   from the feed S41 to the vapour S45 and the slurry S46);
+# - H501 (direct-fired air heater): adiabatic, its combustion heat heats the air to 593 K, which
+#   sets the air and the gas (the spherodiser's balance).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 50 t/h of NPK 15-15-15 (1200 t/d, 400 kt/a in 8000 h), model Khouribga rock (D-002, D-003)'
+    default: true
+
+specs:
+  R301: {}
+  R303: {}
+  R401: {}
+  R402: {}
+  H501: {}

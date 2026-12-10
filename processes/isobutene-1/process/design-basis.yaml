@@ -4,27 +4,28 @@
 # from the open patent literature (US 8,633,345 B2, cited per value in DESIGN.md); no plant or
 # licensor data are used. Values marked ASSUMED are engineering choices of this concept study,
 # not client or licensor data; every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Isobutene product stream to storage (incl. its impurities)
-  product_t_per_a: 50000              # ASSUMED (D-002): a single train of typical size, not a client figure
+  product: {value: 50000, unit: t/a, provenance: assumed}              # ASSUMED (D-002): a single train of typical size, not a client figure
   product_kg_per_h: 6250.0            # = 50 kt/a / 8000 h
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 60                # ASSUMED, not checked
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Fresh MTBE (boundary feed from an MTBE unit or a terminal, outside the boundary)
     source_of_values: ASSUMED (D-003)
-    composition_mol_percent: {MTBE: 100.0}   # ASSUMED: pure; technical MTBE carries ~1 wt% methanol, MSBE, TBA, C8 and C5 (US 8,633,345 B2, Table 2), not modelled (D-003)
-    conditions: {pressure_kPa_a: 300, temperature_K: 303.15}   # ASSUMED battery limit
+    composition: {basis: mole, unit: "%", values: {methyl_tert_butyl_ether: 100.0}}   # ASSUMED: pure; technical MTBE carries ~1 wt% methanol, MSBE, TBA, C8 and C5 (US 8,633,345 B2, Table 2), not modelled (D-003)
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}   # ASSUMED battery limit
     flow: set by the product rate through the balance (D-006); stream S1 of process/flowsheet.yaml
     link: "MTBE is made from isobutene (C4 raffinate) and methanol; methanol-1 of this library makes the methanol, no library process makes MTBE yet"
   - name: Demineralised water (wash-water make-up)
     source_of_values: ASSUMED (D-007)
-    conditions: {pressure_kPa_a: 500, temperature_K: 298.15}
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
     flow: stream S23
 products:
   - name: Isobutene
     purity: "99.97 wt% isobutene; MTBE ~180 ppm(w), DME ~60 ppm(w), methanol ~26 ppm(w), water ~8 ppm(w) (D-002, D-007). ASSUMED target >= 99.9 wt%, the purity US 8,633,345 B2 states as achievable; linear butenes and C5 are outside the model (pure MTBE feed)"
-    delivery: {pressure_kPa_a: 1500, temperature_K: 313.15, battery_limit: product storage (outside the boundary)}
+    delivery: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: product storage (outside the boundary)}
   - name: Methanol co-product
     purity: "99.55 wt% methanol, 0.45 wt% water (S30, D-007); US 8,633,345 B2 Example 2 reports a similar grade (about 99 wt%) from its methanol column"
     use: returned to an MTBE synthesis or sold (outside the boundary, D-008)
@@ -35,15 +36,15 @@ products:
   - name: Wash-water purge
     use: site wastewater treatment (outside the boundary, D-008)
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "C-201, C-301, C-402, C-403 reboilers", note: ASSUMED level (D-009)}
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "C-101 reboiler", note: ASSUMED level (D-009)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "C-201, C-301, C-402, C-403 reboilers", note: ASSUMED level (D-009)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "C-101 reboiler", note: ASSUMED level (D-009)}
   - {name: Fired heat (natural gas), use: "H-101: feed superheat and reactor heating (hot oil)", note: "ASSUMED purchased natural gas; burning the DME vents and heavy ends there is the usual alternative (D-009)"}
   - {name: Electric power, use: pumps, note: ASSUMED electric drives (D-009)}
   - {name: Demineralised water, use: wash-water make-up, note: ASSUMED (D-007)}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15            # ASSUMED
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "ASSUMED gas-phase cracking over an acidic silica-alumina type catalyst in a heated multitubular reactor at 553 K, 900 kPa(a) inlet (inside 150-500 C and 0.05-2 MPa of US 8,633,345 B2; D-004)."

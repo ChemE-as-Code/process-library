@@ -26,12 +26,15 @@ import math
 from pathlib import Path
 
 import yaml
+from chemeascode.foundation.workspace import Workspace
 from thermo import Chemical
 
 ROOT = Path(".")
 FS = yaml.safe_load((ROOT / "process" / "flowsheet.yaml").read_text())
 MAT = yaml.safe_load((ROOT / "process" / "materials.yaml").read_text())
-EQ = {e["tag"]: e for e in yaml.safe_load((ROOT / "equipment" / "equipment-list.yaml").read_text())["equipment"]}
+# the equipment list through cheme-as-code (either list format, core ADR 0095), as dicts
+EQ = {e.tag: e.model_dump(by_alias=True, exclude_defaults=True)
+      for e in Workspace.find(ROOT).parsed_lists(("equipment",))["equipment"].equipment}
 STREAMS = {s["id"]: s for s in FS["streams"]}
 MW = {c["id"]: c["molar_mass"] for c in MAT["components"]}
 CAS = {c["id"]: c["cas"] for c in MAT["components"]}
@@ -137,7 +140,7 @@ def main():
                                  ("E-502", "S43", "MP steam side, U-801 (PSV-2210)", 49.5)]:
         mw, k, rho, p, t = gas(sid)
         print(f"{ex} into the {low}: {sid} {p:.1f} bar(a), {t:.1f} K, M {mw:.2f}, k {k:.3f}; "
-              f"low/high design pressure {low_dp} / {EQ[ex]['design_pressure_barg']} barg = "
+              f"low/high design pressure {low_dp} / {EQ[ex]['design_pressure_barg']:g} barg = "
               f"{low_dp / EQ[ex]['design_pressure_barg']:.2f}; tube ID {di * 1000:.2f} mm (ASSUMED), "
               f"two bores {area * 1e4:.2f} cm2: {choked_orifice(area, sid):.0f} kg/h")
 

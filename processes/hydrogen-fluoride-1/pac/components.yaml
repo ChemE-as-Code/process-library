@@ -1,0 +1,134 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:2c4a4c6d14b4583b4ca6060611fded94a338800a63090f9eae7889a11d66118d
+#
+# The header of process/materials.yaml:
+# Components and templates of hydrogen-fluoride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol from the formula
+# with the IUPAC 2021 abridged standard atomic weights (Ca 40.078, F 18.998, S 32.06, O 15.999,
+# H 1.008, Si 28.085, C 12.011, Fe 55.845, Na 22.990, N 14.007); normal_boiling_point in K at 101.325 kPa
+# from the chemicals 1.5.2 package (method CRC_INORG, or HEOS for water and SO2; single values,
+# library ADR 0037; DESIGN.md SRC-4).
+#
+# The solids are separate components with phase: solid (core ADR 0025). The acid spar is written
+# as CaF2 with lumped impurities (DESIGN.md D-004): SiO2, CaCO3, Fe2O3 for the iron and aluminium
+# oxides, and stearic acid for the flotation fatty acids (BREF LVIC-AAF 2007, Table 6.2). The
+# residual H2SO4 that the anhydrite carries is written as H2SO4, not as a sorbed phase. The
+# fluosilicic acid and the scrubber effluent are neutral species in water, an inventory basis and
+# not a speciation (L-3).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: caf2
+    Label: Calcium fluoride (acid-grade fluorspar)
+    CASRegistryNumber: 7789-75-5
+    MolecularFormula: CaF2
+    MolecularWeight: {value: 78.074, unit: kg/kmol}
+  - id: sio2
+    Label: Silica (spar impurity; precipitated silica in the fluosilicic acid)
+    CASRegistryNumber: 7631-86-9
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: calcium_carbonate_spar_impurity
+    Label: Calcium carbonate (spar impurity)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: fe2o3
+    Label: 'Iron and aluminium oxides (spar impurity), as Fe2O3'
+    CASRegistryNumber: 1309-37-1
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: c18h36o2
+    Label: 'Flotation fatty acids (spar), as stearic acid'
+    CASRegistryNumber: 57-11-4
+    MolecularFormula: C18H36O2
+    MolecularWeight: {value: 284.484, unit: kg/kmol}
+  - id: calcium_sulfate_anhydrite
+    Label: Calcium sulfate (anhydrite)
+    CASRegistryNumber: 7778-18-9
+    MolecularFormula: CaSO4
+    MolecularWeight: {value: 136.134, unit: kg/kmol}
+  - id: fe2so43
+    Label: Iron(III) sulfate (from the spar's oxides)
+    CASRegistryNumber: 10028-22-5
+    MolecularFormula: Fe2S3O12
+    MolecularWeight: {value: 399.858, unit: kg/kmol}
+  - id: cao
+    Label: Quicklime (anhydrite neutralisation)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.072, unit: kg/kmol}
+    NormalBoilingPoint: {value: 610.15, unit: K}
+  - id: so3
+    Label: Sulfur trioxide (as oleum's free SO3)
+    CASRegistryNumber: 7446-11-9
+    MolecularFormula: SO3
+    MolecularWeight: {value: 80.057, unit: kg/kmol}
+    NormalBoilingPoint: {value: 317.65, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: hydrogen_fluoride
+    Label: Hydrogen fluoride
+    CASRegistryNumber: 7664-39-3
+    MolecularFormula: HF
+    MolecularWeight: {value: 20.006, unit: kg/kmol}
+    NormalBoilingPoint: {value: 293.15, unit: K}
+  - id: silicon_tetrafluoride
+    Label: Silicon tetrafluoride
+    CASRegistryNumber: 7783-61-1
+    MolecularFormula: SiF4
+    MolecularWeight: {value: 104.077, unit: kg/kmol}
+    NormalBoilingPoint: {value: 187.15, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.058, unit: kg/kmol}
+    NormalBoilingPoint: {value: 263.14, unit: K}
+  - id: fluorosilicic_acid_dissolved
+    Label: Fluorosilicic acid (dissolved)
+    CASRegistryNumber: 16961-83-4
+    MolecularFormula: H2SiF6
+    MolecularWeight: {value: 144.089, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_sulfite_dissolved
+    Label: Sodium sulfite (dissolved)
+    CASRegistryNumber: 7757-83-7
+    MolecularFormula: Na2SO3
+    MolecularWeight: {value: 126.037, unit: kg/kmol}
+  - id: ch4
+    Label: Methane (natural gas to the burners)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+  - id: oxygen_combustion_air
+    Label: Oxygen (combustion air)
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+  - id: nitrogen_combustion_air
+    Label: Nitrogen (combustion air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}

@@ -20,13 +20,15 @@ Method (all parameters ASSUMED, chosen in this design, not taken from a source):
 - lift_weight (the heaviest single lift where the item is erected in parts): ASSUMED module
   sizes stated per item below.
 
-Run: `cheme run scripts/estimate_weights.py` (or python3; needs PyYAML only).
+Run: `cheme run scripts/estimate_weights.py` (reads the equipment list through cheme-as-code, in
+either list format, core ADR 0095).
 """
 
 import math
 import re
 
 import yaml
+from chemeascode.foundation.workspace import Workspace
 
 S = 138e6
 E = 1.0
@@ -98,7 +100,9 @@ def shell_weight(item: dict) -> float:
 
 
 def main() -> None:
-    items = yaml.safe_load(open("equipment/equipment-list.yaml"))["equipment"]
+    # the equipment list through cheme-as-code (either list format, core ADR 0095), as dicts
+    equipment = Workspace.find().parsed_lists(("equipment",))["equipment"].equipment
+    items = [e.model_dump(by_alias=True, exclude_defaults=True) for e in equipment]
     for item in items:
         d = item.get("dimensions") or {}
         tag = item["tag"]

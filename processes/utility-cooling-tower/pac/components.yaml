@@ -1,0 +1,21 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b341bcc913fa665292d033b356aebfe6bea7f3edca667227c5767e66e5b2d109
+#
+# The header of process/materials.yaml:
+# Components and templates of utility-cooling-tower. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# Water only: the circulating water's dissolved solids, treatment chemicals and the humid air are
+# not in the flowsheet (D-003, D-004); core has no property package for water or humid air (L-1),
+# so scripts/balance.py evaluates them (IAPWS-95 and ASHRAE RP-1485 through CoolProp 8.0.0).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

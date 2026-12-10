@@ -1,0 +1,100 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:9d280f3928d651d36b668bd06027d10ee4722e3cc3528955c7a5c51d09a0615a
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# One-stage Wacker oxidation of ethylene to acetaldehyde (DESIGN.md D-001, D-004). The catalyst
+# solution (PdCl2, CuCl2/CuCl, HCl in water) stays inside the reactor and regenerator and is
+# not a stream component; the HCl make-up that replaces the chlorine leaving in the chlorinated
+# by-products is. The chlorinated aldehydes (mono-, di- and trichloroacetaldehyde) are lumped as
+# 2-chloroacetaldehyde (CAC), the "minor products" as crotonaldehyde, ethyl chloride and methyl
+# chloride (D-004). Argon stands for all inerts of the oxygen feed (D-003). Identities: PubChem;
+# ideal_gas data: `cheme chemistry thermo` (chemicals package: ATcT, CRC, Yaws formation
+# enthalpies; Poling, TRCIG or Joback heat capacities, each named in its source).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.0532, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.4, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.6, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.9988, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.0095, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.01528, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: acetaldehyde
+    Label: Acetaldehyde
+    CASRegistryNumber: 75-07-0
+    MolecularFormula: C2H4O
+    MolecularWeight: {value: 44.0526, unit: kg/kmol}
+    NormalBoilingPoint: {value: 293.3, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.1, unit: K}
+  # stands for all chlorinated acetaldehydes (D-004)
+  - id: cac
+    Label: 2-Chloroacetaldehyde (lumped chlorinated aldehydes)
+    CASRegistryNumber: 107-20-0
+    MolecularFormula: C2H3ClO
+    MolecularWeight: {value: 78.4977, unit: kg/kmol}
+    NormalBoilingPoint: {value: 358.0, unit: K}
+  - id: crotonaldehyde_trans_2_butenal
+    Label: Crotonaldehyde (trans-2-butenal)
+    CASRegistryNumber: 123-73-9
+    MolecularFormula: C4H6O
+    MolecularWeight: {value: 70.0898, unit: kg/kmol}
+    NormalBoilingPoint: {value: 375.4, unit: K}
+  - id: chloroethane_ethyl_chloride
+    Label: Chloroethane (ethyl chloride)
+    CASRegistryNumber: 75-00-3
+    MolecularFormula: C2H5Cl
+    MolecularWeight: {value: 64.5141, unit: kg/kmol}
+    NormalBoilingPoint: {value: 285.5, unit: K}
+  - id: chloromethane_methyl_chloride
+    Label: Chloromethane (methyl chloride)
+    CASRegistryNumber: 74-87-3
+    MolecularFormula: CH3Cl
+    MolecularWeight: {value: 50.4875, unit: kg/kmol}
+    NormalBoilingPoint: {value: 249.1, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.4609, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.1, unit: K}
