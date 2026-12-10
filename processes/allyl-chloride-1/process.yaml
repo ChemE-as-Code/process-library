@@ -1,0 +1,114 @@
+# Process Atlas manifest of allyl-chloride-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: allyl-chloride-1
+title: Allyl chloride by high-temperature chlorination of propylene with HCl recovery (one reactor train, 18 kt/a)
+summary: >-
+  A continuous plant: propylene and chlorine react in the gas at 505 C in an adiabatic jet-mixed
+  reactor, the propylene and HCl are separated from the chlorides, the HCl absorbed to 32 wt%
+  acid and the dried propylene recycled; allyl chloride is distilled from the light chlorides
+  and the crude dichloropropenes. Concept stage, balance solved by core, preliminary LCI.
+description: |
+  Propylene (fresh and recycled, 4.2 mol per mol of chlorine) is preheated to 613 K against the
+  reactor effluent and meets chlorine (343 K) in an adiabatic jet-mixed loop reactor with a pipe
+  reactor at 3.2 bar(a): above about 400 C the chlorine substitutes an allylic hydrogen,
+  C3H6 + Cl2 -> CH2=CH-CH2Cl + HCl, in a free-radical chain; side reactions give 2- and
+  1-chloropropene, 1,2-dichloropropane by addition and the dichloropropenes by further
+  substitution. The reactor runs at the conditions and with the product distribution of
+  US 6 011 186 A, Example 1 (505 C outlet, 89.4 mol% of the converted propylene to allyl
+  chloride); all the chlorine reacts and 22.5 % of the propylene per pass. The effluent heats the
+  feed and is cooled on cooling water; a prefractionator with a refrigerated condenser at 233 K
+  takes the propylene and HCl overhead, a water absorber turns the HCl into 32 wt% hydrochloric
+  acid, and the propylene is chilled, dried on molecular sieves, compressed and recycled, with a
+  small purge for the propane of the feed. The chlorides pass a lights column (2- and
+  1-chloropropene to a thermal oxidiser) and an allyl chloride column, whose bottoms, mostly
+  1,3-dichloropropene with 2,3-dichloropropene and 1,2-dichloropropane, are the raw material of
+  1,3-dichloropropene soil fumigant.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): design specifications
+  set the fresh propylene for the patent's propene : chlorine ratio, the purge for 10 mol%
+  propane in the recycle and the absorber water for 32 wt% acid, with the recycle propylene torn.
+  The capacity follows from the patent example's 2536 kg/h of chlorine. Every duty comes from
+  scripts/balance.py on ideal-gas formation enthalpies and heat capacities: the adiabatic
+  reactor's outlet from the patent's preheats comes out at 793 K against the patent's 778 K. Per
+  kg of allyl chloride: 0.649 kg propylene, 1.110 kg chlorine, 1.215 kg water; out 1.755 kg of 32
+  wt% acid, 0.121 kg of crude dichlorides, 0.062 kg of light chlorides and 0.013 kg of purge gas.
+  See DESIGN.md for every assumption.
+families: [chlorinated-organics]
+keywords: [allyl chloride, 3-chloropropene, propylene, propene, chlorine, high-temperature chlorination, hot chlorination, substitutive chlorination, free-radical chlorination, adiabatic reactor, jet-mixed loop reactor, prefractionator, HCl absorption, hydrochloric acid, propylene recycle, "1,3-dichloropropene", "1,2-dichloropropane", dichloropropene, epichlorohydrin, design specification, recycle, continuous]
+facets:
+  feedstock_basis: [fossil, mineral, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, heat-exchange, distillation, absorption, compression, adsorption]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity follows from a patent
+# example; the separators' splits, the purge, the temperatures but the reactor's and the duties'
+# basis are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 13 steps within tolerance). cheme process propagate
+    solves the feeds with three design specifications (the propene : chlorine ratio of 4.2 of
+    US 6 011 186 A, Example 1; 10 mol% propane in the recycle propylene, ASSUMED; 32 wt%
+    hydrochloric acid, ASSUMED grade) together with the tear of the recycle propylene S18, the
+    conversion reactor R101 (all the chlorine converted with the same example's selectivities,
+    its unnamed others split by US 4 319 062 A's commercial cuts, ASSUMED) and six component
+    separators with ASSUMED splits. scripts/balance.py gives every duty and power on ideal-gas
+    formation enthalpies and heat capacities (chemicals 1.5.2 and thermo 0.6.1; Joback and Yaws
+    estimates for the dichloropropenes), Raoult's law with thermo's vapour pressures, 1.3 times
+    Underwood's minimum reflux and the NBS tables' heat of solution of HCl; it checks the
+    adiabatic reactor (793 K computed against the patent's 778 K, 96 kW or 8 % of the reaction
+    heat unclosed) and the absorber's water split. No energy balance by core: no property
+    package covers the chlorinated C3 components or HCl-water. The reactor-hazard screen of core
+    does not apply (two inlets); a hand screening is in DESIGN.md D-011. Preliminary
+    gate-to-gate LCI; in the Atlas build propylene and chlorine are linked to propylene-pdh-1
+    and chlor-alkali-1, the steam counted as heat, the absorber water as deionised water,
+    electricity, cooling water and wastewater through the shared proxies; the light chlorides'
+    and the purge's treatment are the gaps. The allyl chloride and the crude dichlorides share
+    the burdens by mass, the hydrochloric acid takes none (D-009). cheme maturity reaches no
+    level (assumed splits); the claim `maturity: concept` is the lowest value of the schema,
+    not an evidenced level. Not reviewed. Needs cheme-as-code 1.14.
+chemistry:
+  inputs:
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:C3F", note: "Polymer-grade propylene (propylene-pdh-1), 0.649 kg/kg unallocated with its 0.41 wt% propane; 84.9 % of the propylene ends in the product"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Chlorine gas (chlor-alkali-1), taken free of oxygen, 1.110 kg/kg unallocated; all of it reacts, 41.7 % of its atoms end in the product"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the HCl absorber, 1.215 kg/kg"}
+  outputs:
+    - {chemical: allyl-chloride, role: main-product, inventory_key: "product:ALCP", note: "Allyl chloride, modelled 99.80 wt% (0.18 wt% 1-chloropropene), to storage"}
+    - {chemical: 1-3-dichloropropene, role: co-product, inventory_key: "product:HEAVY", note: "Crude dichlorides (50 wt% 1,3-dichloropropene, 26 wt% 2,3-dichloropropene and heavy others, 19 wt% 1,2-dichloropropane, 4 wt% allyl chloride), 0.121 kg/kg, for 1,3-dichloropropene fumigant; shares the burdens by mass with the product (DESIGN.md D-009)"}
+    - {chemical: hydrogen-chloride, role: co-product, inventory_key: "product:HCLAQ", note: "Hydrochloric acid 32 wt%, 1.755 kg/kg (0.562 kg HCl), allocated no burden (DESIGN.md D-009)"}
+    # no inventory_key: the registry has no chlorinated vent-gas entry and flare-gas would link
+    # the treatment of a fuel gas; their treatment stays a gap (D-010)
+    - {chemical: flare-gas, role: waste, note: "product:LIGHTS: light chlorides (2-chloropropene, propylene, allyl chloride, 1-chloropropene) to the site's thermal oxidiser with HCl recovery, 62 g/kg; product:PURGE: propylene purge with the feed's propane to the site's fuel-gas header, 13 g/kg"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Dryer condensate (water with 1.3 wt% HCl) to wastewater treatment, 22 g/kg"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.506 kWh/kg of LP steam 450 kPa(a) to the three reboilers and the chlorine heater"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.206 kWh/kg: C-101's refrigeration (0.134), the recycle compressor (0.060), the dryer's chiller and the pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.528 kWh/kg removed by cooling water: the effluent cooler (0.499), C-101's condenser with its refrigeration, the absorber, the dryer's chiller and the column condensers"}
+basis:
+  capacity: "about 18.3 kt/a allyl chloride (2.285 t/h in 8000 h), one reactor train at the chlorine rate of US 6 011 186 A, Example 1 (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with propylene and chlorine by pipe, a thermal oxidiser with HCl recovery and a fuel-gas header (not chosen)
+references:
+  - {title: "Wang, H.; Peenstra, J.; Rek, P. J. M.; Tromp, P. J. J.; Van Mourik, A. (Shell Oil Co., 2000) US 6 011 186 A: Process for manufacturing allylhalide and equipment to be used therefor (Example 1: loop and pipe reactor, propene 6300 kg/h, chlorine 2536 kg/h, propene : chlorine 4.2, preheats 340 and 70 C, outlet 505 C, 3.2 bar(a), selectivities on propene converted)", url: "https://patents.google.com/patent/US6011186A/en"}
+  - {title: "Dow Chemical Co. (1999) US 6 004 517 A: Process to make allyl chloride and reactor useful in that process (chlorine conversion usually about 100 %, propylene conversion 20-35 %; Table 1: selectivities at 444-504 C and propylene : chlorine 3-4)", url: "https://patents.google.com/patent/US6004517A/en"}
+  - {title: "Boozalis, T. S.; Ivy, J. B.; Willis, G. G. (Dow Chemical Co., 1982) US 4 319 062 A: Allyl chloride process (Table I: yields against temperature 431-528 C; Table II: a commercial plant's lights and heavies cuts per lb of allyl chloride and their compositions)", url: "https://patents.google.com/patent/US4319062A/en"}
+  - {title: "Muthusamy, D. (Shell Oil Co., 1992) US 5 118 889 A: Process for preparing allyl chloride (product recovery: HCl and propylene removed in a fractionating column, propylene recycled, HCl absorbed in water; two-column distillation of the chlorides; heavy-ends composition; preheat against propylene : chlorine ratio)", url: "https://patents.google.com/patent/US5118889A/en"}
+  - {title: "Brown, D.; Colton, J. W. (Scientific Design Co., 1963) US 3 085 117 A: Recovery of products in allyl chloride preparation (fractionator with dry propylene reflux, HCl absorber with 32 % acid, propylene chilled to -40 C, HCl in the recycle propylene does not interfere; prior art: caustic and alumina drying)", url: "https://patents.google.com/patent/US3085117A/en"}
+  - {title: "PubChem CID 7850, Allyl chloride (National Library of Medicine): HSDB Methods of Manufacturing (high-temperature chlorination of propene at 300-600 C), GHS classification, flash point", url: "https://pubchem.ncbi.nlm.nih.gov/compound/7850"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, NIST WebBook, API TDB; Joback and Yaws estimates), Poling et al. and TRC ideal-gas heat capacities, vapour pressures, liquid heat capacities and heats of vaporization; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "Allyl Compounds. Ullmann's Encyclopedia of Industrial Chemistry (route reference lead of the issue, not read or used in this build)", doi: 10.1002/14356007.a01_425}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/allyl-chloride-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

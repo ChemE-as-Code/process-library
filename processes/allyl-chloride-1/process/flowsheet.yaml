@@ -1,0 +1,593 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Allyl chloride by high-temperature chlorination of propylene, one reactor train of the size of
+# US 6 011 186 A's Example 1 (D-001, D-002). Where the values come from:
+# - the chlorine feed S2 is the example's 2536 kg/h (SRC-1); the fresh propylene's grade is
+#   propylene-pdh-1's polymer grade (D-003);
+# - the feeds' other flows are solved by core's design specifications (`specs:`, core ADR 0070):
+#   the fresh propylene for the example's propene : chlorine of 4.2 mol/mol at the reactor, the
+#   purge for 10 mol% propane in the recycle propylene (ASSUMED), the absorber water for 32 wt%
+#   hydrochloric acid (ASSUMED grade);
+# - R101 converts all the chlorine with the selectivities of process/reactions.yaml (SRC-1,
+#   D-004); the separators' splits (`recovery:`) are ASSUMED design specifications (D-006, D-007),
+#   A101's water to the gas from water's vapour pressure (scripts/balance.py checks it);
+# - the recycle propylene is torn (S18, core ADR 0060) and solved together with the
+#   specifications by `cheme process propagate --fill`, which writes every flow and composition
+#   but the feeds' compositions;
+# - temperatures and pressures: the reactor's from SRC-1 (propene preheat 340 C, chlorine 70 C,
+#   outlet 505 C, 3.2 bar(a)); the others ASSUMED design values (D-005 to D-007), the columns' at
+#   the bubble points of their compositions (thermo 0.6.1, Raoult's law) and the mixer's and the
+#   compressor's from scripts/balance.py;
+# - every duty and power comes from scripts/balance.py (D-008): no property package of core
+#   covers the chlorinated C3 components (L-2), and the reactor is adiabatic (no duty).
+schema: cheme/process/v1
+kind: flowsheet
+title: Allyl chloride by high-temperature chlorination of propylene (one reactor train)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: one adiabatic chlorinator at the conditions of US 6 011 186 A, Example 1 (2536 kg/h chlorine, propene : chlorine 4.2, 505 C), about 18.5 kt/a allyl chloride in 8000 h (D-002)"
+    default: true
+    capacity: 2.31 t/h allyl chloride
+    provenance: given
+    source: "SRC-1, US 6 011 186 A, Example 1: the chlorine rate of one loop reactor; the capacity follows from it (D-002)"
+tolerance: {abs: 0.5, rel: 0.002}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S18
+    initial: {flow: 5400, unit: kg/h, basis: mass_fraction, composition: {C3H6: 0.89, C3H8: 0.105, HCL: 0.004, CP2: 0.001}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.001, rel: 1.0e-6}}
+specs:
+  - id: ratio
+    vary: {stream: S1, initial: 1500}
+    target: {stream: S4, component: C3H6, quantity: ratio, basis: mole, per: {stream: S5, component: CL2}, value: 4.2}
+    provenance: given
+    source: "US 6 011 186 A, Example 1 (SRC-1): propene / chlorine molar ratio 4.2 at the reactor (6300 kg/h propene, 2536 kg/h chlorine); D-005"
+  - id: inerts
+    vary: {node: X101, port: purge, initial: 0.01}
+    target: {stream: S14, component: C3H8, quantity: fraction, basis: mole, value: 0.10}
+    provenance: assumed
+    source: "D-006: the purge holds the propane of the fresh propylene at 10 mol% in the recycle propylene, ASSUMED (a compromise between the propylene purged and the reactor's dilution)"
+  - id: acid
+    vary: {stream: S11, initial: 2800}
+    target: {stream: S12, component: HCL, quantity: fraction, basis: mass, value: 0.32}
+    provenance: assumed
+    source: "D-006: hydrochloric acid of 32 wt%, the strength of US 3 085 117 A's absorber condensate (SRC-5) and the merchant grade chlor-alkali-1 buys, ASSUMED product grade"
+
+feeds:
+  - {id: C3F, title: "Polymer-grade propylene (propylene-pdh-1), vapour", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CL2, title: "Chlorine gas (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water for the HCl absorber", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-008"}
+    ports:
+      - {id: e103, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: d101, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: ALCP, title: Allyl chloride to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: HEAVY, title: "Crude dichlorides (1,3-dichloropropene with 1,2-dichloropropane; co-product)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: HCLAQ, title: "Hydrochloric acid 32 wt% (co-product)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: LIGHTS, title: Light chlorides to the site's thermal oxidiser, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: Propylene purge to the site's fuel-gas header, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Dryer condensate to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: e104, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: a101, direction: in, kind: energy}
+      - {id: d101, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Propylene preheat, chlorination and effluent cooling
+    class: ReactingChemicals
+    ports:
+      - {id: c3, direction: in}
+      - {id: cl2, direction: in}
+      - {id: rec, direction: in}
+      - {id: crude, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: REC
+    title: Prefractionation, HCl absorption and propylene recycle
+    class: Separating
+    ports:
+      - {id: feed, direction: in}
+      - {id: water, direction: in}
+      - {id: rec, direction: out}
+      - {id: crude, direction: out}
+      - {id: acid, direction: out}
+      - {id: purge, direction: out}
+      - {id: ww, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: DIS
+    title: Distillation (lights column, allyl chloride column)
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: lights, direction: out}
+      - {id: product, direction: out}
+      - {id: heavy, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- chlorination (D-004, D-005)
+  - id: M101
+    block: RXN
+    title: Fresh propylene into the recycle propylene
+    class: Mixing
+    ports:
+      - {id: c3, direction: in, delegates: c3}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: E101
+    block: RXN
+    title: Propylene preheater (cold side of the feed-effluent exchanger)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hot, direction: in, kind: energy}
+  - id: E103
+    block: RXN
+    title: Chlorine heater on LP steam
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in, delegates: cl2}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: R101
+    block: RXN
+    title: Adiabatic chlorinator (jet-mixed loop with a pipe reactor)
+    class: ReactingChemicals
+    reactions: [ALC, CP2, CP1, DCP, D13, D23]
+    reactor: conversion
+    selectivity: {key: CL2, conversion: 1.0, products: {ALC: 0.845905, CP2: 0.026597, CP1: 0.007478, DCP: 0.013062, D13: 0.035116, D23: 0.018363}, provenance: given, source: "US 6 011 186 A, Example 1 (SRC-1): selectivities per propene converted, restated per chlorine in process/reactions.yaml, the unnamed others split as there (ASSUMED); all the chlorine reacts (SRC-2), D-004"}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: cl2, direction: in}
+      - {id: out, direction: out}
+  - id: E102
+    block: RXN
+    title: Effluent side of the feed-effluent exchanger
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hot, direction: out, kind: energy}
+  - id: E104
+    block: RXN
+    title: Effluent cooler and condenser on cooling water
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: crude}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- recovery (D-006)
+  - id: C101
+    block: REC
+    title: Prefractionator (propylene and HCl overhead, refrigerated condenser)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {C3H6: 0.995, C3H8: 0.995, HCL: 0.998, CP2: 0.02}
+      provenance: assumed
+      source: "D-006: ASSUMED split; the organic chlorides to the bottoms, the propylene and HCl overhead (SRC-4, SRC-5), 0.5 % of the propylene and 0.2 % of the HCl dissolved in the bottoms to the lights column, 2 % of the 2-chloropropene in the overhead gas at 233 K, the allyl chloride's (below 0.01 mol% in the gas under the propylene reflux, D-006) left out"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: feed}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: crude}
+      - {id: reb, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: A101
+    block: REC
+    title: HCl absorber (adiabatic absorber with a cooled acid circuit)
+    class: Absorbing
+    recovery:
+      outlets:
+        acid: {HCL: 0.999, H2O: 0.98221}
+      provenance: assumed
+      source: "D-006: ASSUMED 99.9 % of the HCl absorbed; the rest of the water leaves with the gas, saturated at 308.15 K and 270 kPa(a) over the fresh water (scripts/balance.py checks the share); propylene, propane and 2-chloropropene dissolved in the acid not modelled"
+    links: [{target: equipment, ref: A-101}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in, delegates: water}
+      - {id: acid, direction: out, delegates: acid}
+      - {id: vent, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: D101
+    block: REC
+    title: Propylene chiller and molecular-sieve dryer
+    class: Separating
+    recovery:
+      outlets:
+        cond: {H2O: 1.0, HCL: 0.5}
+      provenance: assumed
+      source: "D-006: ASSUMED; the gas chilled to 278 K and dried on molecular sieves (US 3 085 117 A's background, SRC-5), all the water and half the HCl slip leave with the condensate; the other half stays in the recycle (SRC-5: HCl in the recycle propylene does not interfere)"
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: cond, direction: out, delegates: ww}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: X101
+    block: REC
+    title: Purge take-off to the fuel-gas header
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  - id: K101
+    block: REC
+    title: Recycle propylene compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: rec}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+  # ---------------------------------------------------------------- distillation (D-007)
+  - id: C201
+    block: DIS
+    title: Lights column (300 kPa(a), partial condenser)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {C3H6: 1.0, C3H8: 1.0, HCL: 1.0, CP2: 1.0, CP1: 0.8, ALC: 0.01}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the propylene, HCl and 2-chloropropene overhead, 80 % of the 1-chloropropene (relative volatility to allyl chloride about 1.3, thermo 0.6.1) with 1 % of the allyl chloride (SRC-4: low boilers overhead in the first column)"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out, delegates: lights}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: Allyl chloride column (130 kPa(a))
+    class: Distilling
+    recovery:
+      outlets:
+        top: {CP1: 1.0, ALC: 0.995, D23: 0.004, DCP: 0.003, D13: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED split; allyl chloride overhead (SRC-4: allyl chloride from the second column, the heavy ends as bottoms), 0.5 % of it left in the heavies; relative volatility allyl chloride / 2,3-dichloropropene about 4.4 (thermo 0.6.1)"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: product}
+      - {id: bot, direction: out, delegates: heavy}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+
+streams:
+  - id: S1
+    title: Fresh propylene
+    from: C3F.out
+    to: M101.c3
+    template: propylene
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003: vaporised at the battery limit"}
+        pressure: {value: 700, provenance: assumed, source: "D-005: the pressure of the propylene jets"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {C3H6: 0.9961, C3H8: 0.0039}, provenance: assumed, source: "D-003: propylene-pdh-1's polymer-grade propylene, 99.6 mol% propylene with 0.39 mol% propane"}
+        flow: {value: 1482.76, provenance: calculated, source: 'cheme process propagate: spec ratio (S4 C3H6 per S5 CL2 (mole) 4.2)', fingerprint: ab14df20b57c7fa2}
+  - id: S2
+    title: Chlorine gas
+    from: CL2.out
+    to: E103.in
+    template: chlorine
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: chlor-alkali-1's chlorine at 40 C"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: chlor-alkali-1's chlorine at 400 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {CL2: 1.0}, provenance: assumed, source: "D-003: taken free of oxygen (vaporised liquid chlorine)"}
+        flow: {value: 2536, provenance: given, source: "US 6 011 186 A, Example 1 (SRC-1): 2536 kg/h of chlorine to the loop and pipe reactors (D-002)"}
+  - id: S3
+    title: Propylene to the preheater
+    from: M101.out
+    to: E101.in
+    template: propylene
+    state:
+      design:
+        temperature: {value: 326.65, provenance: assumed, source: "scripts/balance.py: the fresh propylene S1 and the recycle S18 mixed adiabatically"}
+        pressure: {value: 700, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 6894.25, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S18', fingerprint: edfb923e50da8cb8}
+        composition: {basis: mole_fraction, values: {C3H6: 0.920519, C3H8: 0.0792553, CL2: 0.0, HCL: 0.000107382, ALC: 0.0, CP2: 0.00011828, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S18', fingerprint: ee30495a0986186b}
+  - id: S4
+    title: Preheated propylene to the chlorinator
+    from: E101.out
+    to: R101.in
+    template: propylene
+    state:
+      design:
+        temperature: {value: 613.15, provenance: given, source: "US 6 011 186 A, Example 1 (SRC-1): propene preheat 340 C"}
+        pressure: {value: 680, provenance: assumed, source: "D-005: upstream of the propylene jets"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 6894.25, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: 7e64491a910afbed}
+        composition: {basis: mole_fraction, values: {C3H6: 0.920519, C3H8: 0.0792553, CL2: 0.0, HCL: 0.000107382, ALC: 0.0, CP2: 0.00011828, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: 7e64491a910afbed}
+  - id: S5
+    title: Warmed chlorine to the chlorinator
+    from: E103.out
+    to: R101.cl2
+    template: chlorine
+    state:
+      design:
+        temperature: {value: 343.15, provenance: given, source: "US 6 011 186 A, Example 1 (SRC-1): chlorine preheat 70 C"}
+        pressure: {value: 380, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 2536.0, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S2', fingerprint: 37850d45ef7c6059}
+        composition: {basis: mass_fraction, values: {CL2: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S2', fingerprint: 37850d45ef7c6059}
+  - id: S6
+    title: Chlorinator effluent
+    from: R101.out
+    to: E102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 778.15, provenance: given, source: "US 6 011 186 A, Example 1 (SRC-1): reactor outlet 505 C"}
+        pressure: {value: 320, provenance: given, source: "US 6 011 186 A, Example 1 (SRC-1): reaction pressure 3.2 bar(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 9430.25, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: 4eeaecbdc0d7d9b1}
+        composition: {basis: mole_fraction, values: {C3H6: 0.586257, C3H8: 0.0651605, CL2: 0.0, HCL: 0.177928, ALC: 0.152427, CP2: 0.00488986, CP1: 0.00134749, DCP: 0.00235369, D13: 0.00632769, D23: 0.0033089, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: e149f52f22ebe32d}
+  - id: S7
+    title: Effluent after the feed-effluent exchanger
+    from: E102.out
+    to: E104.in
+    template: process
+    state:
+      design:
+        temperature: {value: 573.17, provenance: assumed, source: "scripts/balance.py: the effluent after giving Q1 to the propylene (D-005)"}
+        pressure: {value: 315, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 9430.25, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S6', fingerprint: 7e71c19762f6c018}
+        composition: {basis: mole_fraction, values: {C3H6: 0.586257, C3H8: 0.0651605, HCL: 0.177928, CP2: 0.00488986, H2O: 0.0, CL2: 0.0, ALC: 0.152427, CP1: 0.00134749, DCP: 0.00235369, D13: 0.00632769, D23: 0.0033089}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S6', fingerprint: 7e71c19762f6c018}
+  - id: S8
+    title: Cooled effluent to the prefractionator
+    from: E104.out
+    to: C101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 C on cooling water (SRC-4: cooled in stages to about 10-50 C)"}
+        pressure: {value: 305, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005: at 313 K and 305 kPa(a) the chlorides stay in the gas with the propylene (dew point 306.7 K, scripts/balance.py: Raoult with thermo 0.6.1's vapour pressures); C-101's condenser condenses them"}
+        flow: {value: 9430.25, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S7', fingerprint: 025c923684aef86e}
+        composition: {basis: mole_fraction, values: {C3H6: 0.586257, C3H8: 0.0651605, HCL: 0.177928, CP2: 0.00488986, H2O: 0.0, CL2: 0.0, ALC: 0.152427, CP1: 0.00134749, DCP: 0.00235369, D13: 0.00632769, D23: 0.0033089}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S7', fingerprint: 025c923684aef86e}
+  - id: S9
+    title: Propylene and HCl overhead to the absorber
+    from: C101.top
+    to: A101.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 233.15, provenance: assumed, source: "D-006: the refrigerated partial condenser's outlet, -40 C as US 3 085 117 A's propylene chiller (SRC-5); propylene condensed there is the column's reflux"}
+        pressure: {value: 290, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006: the gas of the partial condenser"}
+        flow: {value: 6726.68, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: b537f7e04b010458}
+        composition: {basis: mole_fraction, values: {C3H6: 0.706351, C3H8: 0.0785085, CL2: 0.0, HCL: 0.215023, ALC: 0.0, CP2: 0.000118423, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: b537f7e04b010458}
+  - id: S10
+    title: Crude chlorides to the lights column
+    from: C101.bot
+    to: C201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 356.11, provenance: assumed, source: "scripts/balance.py: bubble point of the chlorides at 310 kPa(a), Raoult with thermo 0.6.1's vapour pressures (D-006)"}
+        pressure: {value: 310, provenance: assumed, source: "D-006: C-101's bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2703.57, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: b537f7e04b010458}
+        composition: {basis: mole_fraction, values: {C3H6: 0.01683, C3H8: 0.0018706, CL2: 0.0, HCL: 0.00204316, ALC: 0.875163, CP2: 0.0275137, CP1: 0.00773665, DCP: 0.0135138, D13: 0.0363306, D23: 0.0189981, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: b537f7e04b010458}
+  - id: S11
+    title: Demineralised water to the absorber
+    from: DMW.out
+    to: A101.water
+    template: acid
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 400, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
+        flow: {value: 2777.48, provenance: calculated, source: 'cheme process propagate: spec acid (S12 HCL mass fraction 0.32)', fingerprint: ab14df20b57c7fa2}
+  - id: S12
+    title: Hydrochloric acid 32 wt% to storage
+    from: A101.acid
+    to: HCLAQ.in
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: the acid circuit's cooler outlet"}
+        pressure: {value: 280, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 4011.87, provenance: calculated, source: 'cheme process propagate: separator A101 from S9 S11', fingerprint: 47109064f76205e1}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CL2: 0.0, HCL: 0.188662, ALC: 0.0, CP2: 0.0, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.811338}, provenance: calculated, source: 'cheme process propagate: separator A101 from S9 S11', fingerprint: 47109064f76205e1}
+  - id: S13
+    title: Wet propylene from the absorber
+    from: A101.vent
+    to: D101.in
+    template: acid
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: the absorber's top on the fresh water"}
+        pressure: {value: 270, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 5492.29, provenance: calculated, source: 'cheme process propagate: separator A101 from S9 S11', fingerprint: 47109064f76205e1}
+        composition: {basis: mole_fraction, values: {C3H6: 0.88082, C3H8: 0.0979001, CL2: 0.0, HCL: 0.000268134, ALC: 0.0, CP2: 0.000147673, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.0208644}, provenance: calculated, source: 'cheme process propagate: separator A101 from S9 S11', fingerprint: 47109064f76205e1}
+  - id: S14
+    title: Dried propylene
+    from: D101.gas
+    to: X101.in
+    template: propylene
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-006: the chiller's outlet"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 5442.24, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: 2338a56ced9157f7}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.000136943, C3H6: 0.899712, C3H8: 0.0999999, CP2: 0.00015084, CL2: 0.0, ALC: 0.0, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: 2338a56ced9157f7}
+  - id: S15
+    title: Dryer condensate
+    from: D101.cond
+    to: WW.in
+    template: acid
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: the sieves' regeneration water taken with it"}
+        flow: {value: 50.0539, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: 2338a56ced9157f7}
+        composition: {basis: mole_fraction, values: {H2O: 0.993615, HCL: 0.00638461, C3H6: 0.0, C3H8: 0.0, CP2: 0.0, CL2: 0.0, ALC: 0.0, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S13', fingerprint: 2338a56ced9157f7}
+  - id: S16
+    title: Propylene purge to the fuel-gas header
+    from: X101.purge
+    to: PURGE.in
+    template: propylene
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 30.7528, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14', fingerprint: 9d8d0c1ca33dd744}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.000136943, C3H6: 0.899712, C3H8: 0.0999999, CP2: 0.00015084, CL2: 0.0, ALC: 0.0, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14', fingerprint: ba59b354aba3aa0f}
+  - id: S17
+    title: Recycle propylene to the compressor
+    from: X101.out
+    to: K101.in
+    template: propylene
+    state:
+      design:
+        temperature: {value: 278.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 250, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 5411.49, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14 S16', fingerprint: 7d530dca5f205fa7}
+        composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.000136943, C3H6: 0.899712, C3H8: 0.0999999, CP2: 0.00015084, CL2: 0.0, ALC: 0.0, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14', fingerprint: ba59b354aba3aa0f}
+  - id: S18
+    title: Recycle propylene
+    from: K101.out
+    to: M101.rec
+    template: propylene
+    state:
+      design:
+        temperature: {value: 332.81, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 (D-006)"}
+        pressure: {value: 700, provenance: assumed, source: "D-005: the propylene jets' pressure, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 5411.49, provenance: calculated, source: 'cheme process propagate: recycle K101 from S17 (tear, broyden)', fingerprint: 7e4482a06af76306}
+        composition: {basis: mole_fraction, values: {C3H6: 0.899712, C3H8: 0.1, CL2: 0.0, HCL: 0.000136943, ALC: 0.0, CP2: 0.000150841, CP1: 0.0, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S17 (tear, broyden)', fingerprint: 7e4482a06af76306}
+  - id: S19
+    title: Light chlorides to the thermal oxidiser
+    from: C201.top
+    to: LIGHTS.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: vapour distillate of the partial condenser on cooling water"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 142.231, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: ae88b3a55c0ef491}
+        composition: {basis: mole_fraction, values: {C3H6: 0.266304, C3H8: 0.0295988, CL2: 0.0, HCL: 0.0323293, ALC: 0.138479, CP2: 0.435354, CP1: 0.0979347, DCP: 0.0, D13: 0.0, D23: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: ae88b3a55c0ef491}
+  - id: S20
+    title: Lights column bottoms to the allyl chloride column
+    from: C201.bot
+    to: C202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.43, provenance: assumed, source: "scripts/balance.py: bubble point at 320 kPa(a), Raoult with thermo 0.6.1's vapour pressures (D-007)"}
+        pressure: {value: 320, provenance: assumed, source: "D-007: C-201's bottom"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 2561.34, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: ae88b3a55c0ef491}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CL2: 0.0, HCL: 0.0, ALC: 0.924862, CP2: 0.0, CP1: 0.00165172, DCP: 0.0144255, D13: 0.0387815, D23: 0.0202798, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S10', fingerprint: ae88b3a55c0ef491}
+  - id: S21
+    title: Allyl chloride to storage
+    from: C202.top
+    to: ALCP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-007: condensed at its bubble point at 130 kPa(a) and cooled to storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 2285.35, provenance: calculated, source: 'cheme process propagate: separator C202 from S20', fingerprint: 1fb64a13f62007d5}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CL2: 0.0, HCL: 0.0, ALC: 0.998053, CP2: 0.0, CP1: 0.00179139, DCP: 4.69359e-05, D13: 2.10304e-05, D23: 8.79786e-05, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S20', fingerprint: 1fb64a13f62007d5}
+  - id: S22
+    title: Crude dichlorides (allyl chloride column bottoms)
+    from: C202.bot
+    to: HEAVY.in
+    template: process
+    state:
+      design:
+        temperature: {value: 374.45, provenance: assumed, source: "scripts/balance.py: bubble point at 150 kPa(a), Raoult with thermo 0.6.1's vapour pressures; to the heavies tank without a cooler (D-007)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 275.99, provenance: calculated, source: 'cheme process propagate: separator C202 from S20', fingerprint: 1fb64a13f62007d5}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CL2: 0.0, HCL: 0.0, ALC: 0.0593109, CP2: 0.0, CP1: 0.0, DCP: 0.184465, D13: 0.497158, D23: 0.259066, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S20', fingerprint: 1fb64a13f62007d5}
+  # ---------------------------------------------------------------- energy streams (scripts/balance.py, D-008)
+  - {id: Q1, title: "Feed-effluent exchanger E-101 (effluent heat to the propylene)", kind: energy, from: E102.hot, to: E101.hot, state: {design: {duty: {value: 1186.9, provenance: assumed, source: "scripts/balance.py: S3 heated to the patent's 613.15 K preheat (D-005)"}}}}
+  - {id: Q2, title: "Chlorine heater E-103", kind: energy, from: LPS.e103, to: E103.stm, state: {design: {duty: {value: 10.2, provenance: assumed, source: "scripts/balance.py: S2 warmed to the patent's 343.15 K (D-005)"}}}}
+  - {id: Q3, title: "Effluent cooler E-104", kind: energy, from: E104.cw, to: CW.e104, state: {design: {duty: {value: 1140.4, provenance: assumed, source: "scripts/balance.py: S7 cooled to 313.15 K (D-005)"}}}}
+  - {id: Q4, title: "C-101 reboiler", kind: energy, from: LPS.c101, to: C101.reb, state: {design: {duty: {value: 73.3, provenance: assumed, source: "scripts/balance.py: a boil-up of 0.3 kmol per kmol of bottoms, ASSUMED (D-006)"}}}}
+  - {id: P1, title: "Refrigeration of C-101's condenser (233 K)", kind: energy, from: POWER.c101, to: C101.pw, state: {design: {duty: {value: 306.2, provenance: assumed, source: "scripts/balance.py: the condenser duty at a coefficient of performance of 1.5, ASSUMED (D-006)"}}}}
+  - {id: Q5, title: "C-101 condenser, heat rejected with the refrigeration's", kind: energy, from: C101.cond, to: CW.c101, state: {design: {duty: {value: 765.4, provenance: assumed, source: "scripts/balance.py: the column's energy balance plus P1 (D-006)"}}}}
+  - {id: Q6, title: "HCl absorber A-101 cooling", kind: energy, from: A101.cw, to: CW.a101, state: {design: {duty: {value: 344.2, provenance: assumed, source: "scripts/balance.py: the HCl's integral heat of solution to 32 wt% acid (-61.56 kJ/mol, NBS tables) and the streams' enthalpies (D-006)"}}}}
+  - {id: P2, title: "Chiller of the dryer D-101", kind: energy, from: POWER.d101, to: D101.pw, state: {design: {duty: {value: 26.1, provenance: assumed, source: "scripts/balance.py: the chill duty at a coefficient of performance of 4, ASSUMED (D-006)"}}}}
+  - {id: Q7, title: "Dryer chiller, heat rejected with the chiller's power", kind: energy, from: D101.cw, to: CW.d101, state: {design: {duty: {value: 130.3, provenance: assumed, source: "scripts/balance.py: S13 chilled to 278.15 K with its water condensed, plus P2 (D-006)"}}}}
+  - {id: P3, title: "Recycle propylene compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 136.0, provenance: assumed, source: "scripts/balance.py: 250 to 700 kPa(a), isentropic efficiency 0.75, drive 0.95, ASSUMED (D-006)"}}}}
+  - {id: Q8, title: "C-201 reboiler", kind: energy, from: LPS.c201, to: C201.reb, state: {design: {duty: {value: 808.1, provenance: assumed, source: "scripts/balance.py: the column's energy balance at R = 1.3 Rmin (Underwood in King's form, 1-chloropropene/allyl chloride, relative volatility 1.31) (D-007)"}}}}
+  - {id: Q9, title: "C-201 partial condenser", kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 798.9, provenance: assumed, source: "scripts/balance.py: the reflux condensed at R = 1.3 Rmin (D-007)"}}}}
+  - {id: Q10, title: "C-202 reboiler", kind: energy, from: LPS.c202, to: C202.reb, state: {design: {duty: {value: 265.9, provenance: assumed, source: "scripts/balance.py: the column's energy balance at R = 1.3 Rmin (Underwood, relative volatility 4.30) (D-007)"}}}}
+  - {id: Q11, title: "C-202 condenser and product cooler", kind: energy, from: C202.cond, to: CW.c202, state: {design: {duty: {value: 311.8, provenance: assumed, source: "scripts/balance.py: the top vapour (R + 1) D condensed at 325.4 K and the product cooled to 308.15 K (D-007)"}}}}
+  - {id: P4, title: "Liquid pumps", kind: energy, from: POWER.pumps, to: C202.pw, state: {design: {duty: {value: 2.4, provenance: assumed, source: "scripts/balance.py: water, acid, crude, column bottoms and product to 300 kPa at 50 % efficiency, ASSUMED (D-008)"}}}}

@@ -131,7 +131,11 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: Wikipedia's Nylon 66 infobox and PubChem Substance records instead. polyamide-6-1 (#671) added
 #: polyamide 6: the package does not hold its CAS 25038-54-4 ("not in the database", chemicals
 #: 1.5.2); checked against CHEBI:82519 (Nylon 6), which cross-references it (EBI OLS, 2026-12-03).
-CHEMICALS_PACKAGE_EXCEPTIONS = {"hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polycarbonate", "polyethylene", "polyethylene-terephthalate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride"}
+#: allyl-chloride-1 (#1428) added 1,3-dichloropropene: its CAS 542-75-6 names the cis/trans
+#: mixture, which PubChem gives the unspecified InChIKey UOORRWUZONOOLO-UHFFFAOYSA-N (CID 24883,
+#: PUG REST, 2026-12-10); the package resolves the CAS to the trans isomer's key
+#: (UOORRWUZONOOLO-OWOJBTEDSA-N, the CAS of which is 10061-02-6).
+CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polycarbonate", "polyethylene", "polyethylene-terephthalate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride"}
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:
