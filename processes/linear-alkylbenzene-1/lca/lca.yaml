@@ -1,0 +1,77 @@
+# Goal and scope of the linear-alkylbenzene-1 preliminary LCI. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json,
+# results); never edit those by hand.
+#
+# A cradle-to-gate study with the foreground inventory only (DESIGN.md D-015): every exchange
+# comes from the balanced flowsheet (process/flowsheet.yaml, design case). The purchased
+# n-paraffins have no library producer and no background chosen, and the benzene supplier is not
+# decided: both stay gaps, so no impact result is claimed (process.yaml lca.source none). The
+# library's LCI build links what lca/mappings.yaml and the shared lci/mappings.yaml name (fired
+# heat as heat from natural gas, steam as heat, electricity and cooling water by their shared
+# entries). No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary cradle-to-gate life cycle inventory of linear alkylbenzene (LAB) made from
+  purchased C10-C13 n-paraffins and benzene by Pacol-type dehydrogenation, DeFine-type diolefin
+  hydrogenation, PEP-type aromatics removal and Detal-type solid-acid alkylation, at the concept
+  stage (issue #1417), foreground inventory only: the exchanges per kg of LAB at the plant gate,
+  with their provenance; the upstream is a gap until background datasets are chosen. Not an
+  impact assessment (D-015).
+functional_unit: {product: LAB, amount: 1, unit: kg, source: "1 kg of linear alkylbenzene to storage, stream S32 (D-002)"}
+boundary: cradle-to-gate
+case: design
+location: GLO
+year: 2026
+technology: "Pt-Sn/alumina dehydrogenation of C10-C13 n-paraffins at 485 C and about 0.2 MPa with hydrogen recycle (11.6 % conversion per pass), Pd selective hydrogenation of the diolefins, light-ends stripping, adsorptive aromatics removal, liquid-phase benzene alkylation on fluorided silica-alumina at 135 C with 20 mol benzene per mol olefin, benzene, paraffin and LAB columns; 100 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+# system_model unset (cut-off, the Atlas default): the exported dataset is allocated by energy
+# among the five outputs (D-015).
+allocation:
+  method: energy
+  coproducts: [LAB, HEAVY, NETGAS, LIGHTS, AROX]
+  source: >-
+    D-015 (agent proposal, for the LCA practitioner to confirm): energy (LHV) allocation as the
+    exported default, as hda-1 does: the library's LCI export takes one activity per co-product,
+    so only a proportional method; every output is a hydrocarbon fuel or feedstock. Mass
+    allocation is computed for comparison.
+  deviation: >-
+    The WBCSD price-ratio rule cannot be applied: no prices are set at the concept stage. LAB
+    takes about 87 % of the energy and 88 % of the mass, so the choice moves its share little;
+    the hydrogen-rich net gas has three times the LHV per kg of the liquids (D-015).
+  compare: [mass]
+  # LHV per kg, ideal gas at 298.15 K, from the formation enthalpies of process/materials.yaml
+  # (the heavy alkylate's group-increment estimate, D-005) and CO2(g) -393.51, H2O(g) -241.826
+  # kJ/mol (CODATA key values); the mixtures by their flowsheet compositions. Calculated, D-015.
+  properties:
+    LAB: {energy: 42735, source: "LHV of S32 (1-phenyldodecane surrogate) from formation enthalpies, gas basis (D-015)"}
+    HEAVY: {energy: 43133, source: "LHV of S33 (96.5 mol% didodecylbenzene, 3.5 mol% LAB) from formation enthalpies, gas basis; the dialkylbenzene's by group increments (D-005, D-015)"}
+    NETGAS: {energy: 107362, source: "LHV of S14 (99.07 mol% H2, 0.93 mol% propane) from formation enthalpies (D-015)"}
+    LIGHTS: {energy: 48734, source: "LHV of S18 (H2, propane, benzene) from formation enthalpies, gas basis (D-015)"}
+    AROX: {energy: 42175, source: "LHV of S20 (hexylbenzene surrogate) from formation enthalpies, gas basis (D-015)"}
+flows:
+  - {key: feed:PAR, missing: "no background chosen and no library producer: linear C10-C13 n-paraffins of 98+ % purity, from kerosene by molecular-sieve adsorption (Molex-type) after hydrotreating, or from Fischer-Tropsch wax; per kg (D-003)", source: "fresh n-paraffins S1, 0.796 kg per kg LAB (D-003)"}
+  - {key: feed:BZF, missing: "supplier not decided (lca/mappings.yaml atlas: false): benzene, per kg; hda-1, btx-1 and styrene-1's by-product are library candidates", source: "fresh benzene S22, 0.336 kg per kg LAB (D-003)"}
+  - {key: feed:POWER, missing: "background: electricity, medium voltage, market for the site's grid (site not chosen), per kWh; the shared entry `electricity` links it", source: "recycle gas compressor K-101 and the pumps P-201 and P-401 (P1 to P3, D-012)"}
+  - {key: feed:FUEL, missing: "linked as heat from natural gas (lca/mappings.yaml), per kWh absorbed: the charge heater H-101 and the hot-oil heater of the four reboilers, refinery fuel gas or natural gas in practice; the background carries the combustion", source: "Q2, Q5, Q8, Q10, Q12 (D-007, D-008, D-011, D-013)"}
+  - {key: feed:LPS, missing: "background: steam 450 kPa(a), counted as heat delivered (kWh); the shared entry `steam-heat` links it (lca/mappings.yaml)", source: "E-201 DeFine feed heater, Q4 (D-008)"}
+  - {key: feed:MPS, missing: "background: steam 1500 kPa(a), counted as heat delivered (kWh); the shared entry `steam-heat` links it (lca/mappings.yaml)", source: "E-401 alkylation feed heater, Q7 (D-010)"}
+  - {key: product:CW, missing: "background: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed; the shared entry `cooling-water` links it", source: "Q3, Q6, Q9, Q11, Q13 (D-007, D-008, D-011)"}
+emission_exclusions:
+  - {id: heater-combustion, method: combustion, equipment: [H-101], reason: "the charge heater's and the hot-oil heater's combustion emissions belong to the purchased-heat background of feed:FUEL (heat from natural gas, per kWh absorbed, combustion included); counting them here would double count (D-013)", source: "D-013"}
+  - {id: fugitive-leaks, method: equipment-leaks, reason: "fugitive benzene, hydrogen and hydrocarbons from flanges, seals, valves and the compressor are not estimated, not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist at the concept stage (DESIGN.md open item O-06)", source: "DESIGN.md O-06"}
+  - {id: storage-tanks, method: storage-tank, reason: "the n-paraffin, benzene, LAB and heavy alkylate tanks are outside the battery limit (design basis): their breathing losses belong to the storage, not to this boundary", source: "design basis"}
+  - {id: no-process-effluent, method: effluent, reason: "no process water is fed or formed: the Detal catalyst is regenerated with benzene (not modelled, D-010), and the vacuum columns are taken with dry vacuum pumps (ASSUMED, D-011); a steam-ejector condensate would be a wastewater exchange to add", source: "D-010, D-011"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 34110 hydrocarbons and their derivatives
+  modelling: {principle: attributional}
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1417, unreviewed"

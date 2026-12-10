@@ -1,0 +1,103 @@
+# Reactions of linear-alkylbenzene-1 (DESIGN.md D-005, D-007, D-008, D-010). Schema
+# cheme/reactions/v1. Heats of reaction in kJ per kmol of extent as written, at 298.15 K, ideal
+# gas: from the formation enthalpies of process/materials.yaml where both sides have them
+# (provenance calculated); where the diolefin or the heavy alkylate takes part, a
+# group-increment estimate (provenance assumed, D-005): dHf(dodecadiene) = dHf(dodecene) +
+# [dHf(dodecene) - dHf(dodecane)] = -41 400 kJ/kmol, and dHf(didodecylbenzene) = dHf(LAB) +
+# [dHf(LAB) - dHf(benzene)] = -441 180 kJ/kmol.
+# No rate law: the three reactors are conversion reactors with the per-pass conversions and
+# selectivities of the sources named (selectivity: entries of process/flowsheet.yaml), a sourced
+# conversion model, not kinetics.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # --- Pacol-type dehydrogenation (R-101) ----------------------------------------------------
+  - id: DEHYD
+    equation: C12H26 -> C12H24 + H2
+    stoichiometry: {NC12: -1.0, C12E: 1.0, H2: 1.0}
+    reversible: true
+    heat_of_reaction:
+      value: 124000.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-165400 + 0 + 289400 kJ/kmol)"
+    catalyst: platinum on alumina with tin and alkali promoters (Pt-Sn-K-Mg/Al2O3 in He et al. 2015; Pt 0.01-2 wt% with alkali in EP 0 589 511 B1)
+    sources:
+      - "He et al. (2015) Chem. Eng. J., doi:10.1016/j.cej.2015.04.050 (abstract): industrial PACOL plant, 72-day run, conversion 11.6 %, mono-olefin selectivity 94.1 %"
+      - "EP 0 589 511 B1 (Condea Augusta, 1997), Example 1: 485 C, 2.0 kg/cm2, LHSV 21 h-1, H2/paraffin 8 mol/mol; effluent 85.0 % paraffin, 11.9 % mono-olefin, 0.6 % diolefin, 2.5 % aromatics"
+      - "US 5 324 880 A (Monsanto, 1994): conversion per pass 5-15 % preferred, endothermic, equilibrium favoured by low pressure"
+      - "US 7 737 312 B2 (Sasol, 2010), description: Pacol at 400-500 C and 300 kPa(a), conversion limited to 10-15 %"
+  - id: DIDEHYD
+    equation: C12H26 -> C12H22 + 2 H2
+    stoichiometry: {NC12: -1.0, C12DE: 1.0, H2: 2.0}
+    reversible: false
+    heat_of_reaction:
+      value: 248000.0
+      provenance: assumed
+      source: "group-increment estimate of dHf(dodecadiene) = -41 400 kJ/kmol (header), D-005"
+    catalyst: as DEHYD (side reaction)
+    sources: ["EP 0 589 511 B1, Example 1: 0.6 wt% diolefins in the dehydrogenation effluent"]
+  - id: AROM
+    equation: C12H26 -> C12H18 + 4 H2
+    stoichiometry: {NC12: -1.0, ARO: 1.0, H2: 4.0}
+    reversible: false
+    heat_of_reaction:
+      value: 234800.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-54600 + 289400 kJ/kmol)"
+    catalyst: as DEHYD (dehydrocyclisation side reaction)
+    sources: ["EP 0 589 511 B1, Example 1: aromatics 0.25 % in the feed, 2.5 % in the effluent; US 5 324 880 A: aromatics rise across the bed"]
+  - id: CRACK
+    equation: C12H26 + 3 H2 -> 4 C3H8 (cracked light ends, lumped as propane)
+    stoichiometry: {NC12: -1.0, H2: -3.0, C3H8: 4.0}
+    reversible: false
+    heat_of_reaction:
+      value: -128160.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (4 x -104390 + 289400 kJ/kmol)"
+    catalyst: as DEHYD (hydrocracking side reaction)
+    sources: ["EP 0 589 511 B1, mass balances: hydrogen and light hydrocarbons 65 parts per 1000 parts LAB (no split)"]
+  # --- DeFine-type selective hydrogenation (R-201) -------------------------------------------
+  - id: DEFINE
+    equation: C12H22 + H2 -> C12H24
+    stoichiometry: {C12DE: -1.0, H2: -1.0, C12E: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -124000.0
+      provenance: assumed
+      source: "group-increment estimate of dHf(dodecadiene), D-005"
+    catalyst: palladium on alumina (0.25 wt% Pd in EP 0 589 511 B1, Example 3)
+    sources: ["EP 0 589 511 B1, Example 3: 80 C, 3 kg/cm2, LHSV 3, H2/diolefin 1.15 mol/mol; diolefins not measurable at the outlet; general: conversion up to 100 %, selectivity up to 90 %"]
+  - id: DEFINE2
+    equation: C12H22 + 2 H2 -> C12H26
+    stoichiometry: {C12DE: -1.0, H2: -2.0, NC12: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -248000.0
+      provenance: assumed
+      source: "group-increment estimate of dHf(dodecadiene), D-005"
+    catalyst: as DEFINE (over-hydrogenation)
+    sources: ["EP 0 589 511 B1: selectivity up to 90 %, the rest taken as over-hydrogenation to paraffin (D-008)"]
+  # --- Detal-type alkylation on fluorided silica-alumina (R-401) -----------------------------
+  - id: ALK
+    equation: C6H6 + C12H24 -> C18H30
+    stoichiometry: {BZ: -1.0, C12E: -1.0, LAB: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -96780.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-179000 - 83180 + 165400 kJ/kmol)"
+    catalyst: fluorided amorphous silica-alumina (75:25 SiO2:Al2O3 with 2.5 wt% F in US 5 196 574 A, catalyst G)
+    sources:
+      - "US 5 196 574 A (UOP, 1993): 80-140 C, 200-1000 psig, LHSV 0.3-6 h-1, benzene/olefin 5-30 (8-20 preferred); olefin conversion at least 98 %, monoalkylbenzene selectivity at least 85 %, linearity at least 90 %; Example 4, catalyst G at 135 C, 500 psig, 25:1: linearity 92.6 %, selectivity 91.5 %"
+      - "US 7 737 312 B2 (Sasol, 2010): Detal above 100 C, LAB linearity above 92 %"
+      - "Shokri, A., Karimi, S. (2022) Russ. J. Appl. Chem. 94(11) 1546-1559, doi:10.1134/S1070427221110094, Table 2: Detal LAB content 95 wt%, linearity 94-95 %"
+  - id: DIALK
+    equation: C6H6 + 2 C12H24 -> C30H54 (dialkylbenzene, heavy alkylate)
+    stoichiometry: {BZ: -1.0, C12E: -2.0, HAB: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -193560.0
+      provenance: assumed
+      source: "group-increment estimate of dHf(didodecylbenzene) = -441 180 kJ/kmol (header), D-005"
+    catalyst: as ALK (consecutive alkylation)
+    sources: ["US 5 196 574 A, Example 4: about 8.5 % of the alkylate not monoalkylbenzene, taken as dialkylbenzene (D-010); EP 0 589 511 B1: heavy alkylate mostly alkyl-polyalkylbenzenes"]

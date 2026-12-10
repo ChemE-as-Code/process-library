@@ -1,4 +1,4 @@
-# Benchmarks of aromatics: cumene and BTX extraction. Schema: schemas/benchmarks.schema.json;
+# Benchmarks of aromatics: cumene, BTX extraction and linear alkylbenzene. Schema: schemas/benchmarks.schema.json;
 # rules: docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # btx-1: since the Tier 2 upgrade (process-library#633) its energy is calculated from the
@@ -89,6 +89,52 @@ kpis:
           kind: bref
           accessed: "2026-11-05"
 
+  lab-paraffin-consumption:
+    title: n-Paraffin feed per mass of linear alkylbenzene
+    unit: kg/kg
+    references:
+      - id: shokri-2022-lab-detal-paraffin
+        range: [0.78, 0.78]
+        basis: unallocated
+        note: One value for the Detal process (the same for HF), recorded as a zero-width range and not widened. The table gives no unit; reading it as t per t of LAB is ours, consistent with the stoichiometry. The paraffin's carbon number and purity are not stated.
+        conditions: {technology: "Pacol dehydrogenation with Detal solid-acid alkylation", region: n/a}
+        source:
+          citation: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559, doi:10.1134/S1070427221110094 (PMC8867685)"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8867685
+          locator: Table 3 (comparison of the HF and Detal processes)
+          kind: peer-reviewed
+          accessed: "2026-12-10"
+  lab-benzene-consumption:
+    title: Benzene feed per mass of linear alkylbenzene
+    unit: kg/kg
+    references:
+      - id: shokri-2022-lab-detal-benzene
+        range: [0.33, 0.33]
+        basis: unallocated
+        note: One value for the Detal process (the same for HF), recorded as a zero-width range and not widened; t per t of LAB is our reading of the table.
+        conditions: {technology: "Pacol dehydrogenation with Detal solid-acid alkylation", region: n/a}
+        source:
+          citation: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559, doi:10.1134/S1070427221110094 (PMC8867685)"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8867685
+          locator: Table 3 (comparison of the HF and Detal processes)
+          kind: peer-reviewed
+          accessed: "2026-12-10"
+  lab-specific-electricity:
+    title: Electricity per t of linear alkylbenzene
+    unit: kWh/t
+    references:
+      - id: shokri-2022-lab-detal-electricity
+        range: [281, 281]
+        basis: unallocated
+        note: One value for the Detal process (HF 283), recorded as a zero-width range and not widened; per t of LAB is our reading of the table's per-tonne utilities. The complex the figure covers (with or without paraffin extraction) is not stated.
+        conditions: {technology: "Pacol dehydrogenation with Detal solid-acid alkylation", region: n/a}
+        source:
+          citation: "Shokri, A., Karimi, S. (2022) A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry. Russian Journal of Applied Chemistry 94(11) 1546-1559, doi:10.1134/S1070427221110094 (PMC8867685)"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8867685
+          locator: Table 3 (comparison of the HF and Detal processes)
+          kind: peer-reviewed
+          accessed: "2026-12-10"
+
 datasets:
   # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
   # replaces the pilot's Tier 0 dataset cumene-zeolite-alkylation.
@@ -119,3 +165,12 @@ datasets:
         expression: feed:POWER / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-electricity
         out_of_range_reason: "The flowsheet counts the pumps only (4.0 kWh/t on catalytic-reforming-1's reformate, #648); air coolers, vacuum pumps, instrument air and the reboiler furnace's fans are an lca.yaml cut-off of about 400 kW (8.5 kWh/t, ASSUMED), which would bring it to about 12.5 kWh/t, at the low end of the BREF's 11 to 72 (btx-1 D-007, D-010)."
+  # processes/linear-alkylbenzene-1 DESIGN.md D-016: the flowsheet-derived dataset; the
+  # references are one review's Detal column, not independent plant data.
+  - process: linear-alkylbenzene-1
+    dataset: linear-alkylbenzene-by-n-paraffin-dehydrogenation-and-solid-acid-benzene-alkylation-100-kt-a-concept
+    conditions: {technology: Pacol-type dehydrogenation with DeFine and PEP steps and Detal-type fluorided silica-alumina alkylation, basis: conceptual design (flowsheet solved by core)}
+    kpis:
+      lab-paraffin-consumption: {expression: feed:PAR / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-paraffin, out_of_range_reason: "0.796 against the review's 0.78: the design uses a C12 surrogate (LAB 246 kg/kmol against about 240 for a C10-C13 product) and an ASSUMED 9.5 % heavy alkylate (D-004, D-010, D-016)"}
+      lab-benzene-consumption: {expression: feed:BZF / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-benzene, out_of_range_reason: "0.336 against the review's 0.33: the C12 surrogate's higher molar mass lowers benzene per kg of LAB, the ASSUMED dialkylate raises it (D-004, D-016)"}
+      lab-specific-electricity: {expression: feed:POWER / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-electricity, out_of_range_reason: "211 kWh/t against the review's 281: the flowsheet counts the recycle compressor and two feed pumps only; vacuum, reflux and transfer pumps, air coolers and the adsorber's desorbent loop are not counted (D-012, open item O-05)"}
