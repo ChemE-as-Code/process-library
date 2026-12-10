@@ -38,6 +38,7 @@ import re
 from itertools import pairwise
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -261,7 +262,7 @@ def test_jacket_check_takes_the_heat_of_solution():
     assert vessel.peak_duty < vessel.removable
     design = _text("DESIGN.md")
     assert "the model's peak duty of 31.65 kW" in design
-    notes = _yaml("equipment/equipment-list.yaml")["equipment"][0]["notes"]
+    notes = plant_lists.entries(PROCESS, "equipment")[0]["notes"]
     assert "peak duty 31.65 kW against 34.35 kW" in notes
 
 

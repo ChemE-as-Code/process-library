@@ -505,7 +505,7 @@ def build(root: Path, record: dict, scope: dict[str, Any], core: dict[str, Any])
     molar = _molar_masses(root)
     flowsheet = _load(root, "process/flowsheet.yaml")
     cells_cfg = {s["id"]: s for s in _load(root, "process/cells.yaml")["stacks"]}
-    listed = {e["tag"]: e for e in _load(root, "equipment/equipment-list.yaml")["equipment"]}
+    listed = {e["tag"]: e for e in _core.listed(root, "equipment")}
     datasets = {"A": _load(root, "lca/dataset.yaml"), "B": yaml.safe_load(case_dataset_path(root).read_text(encoding="utf-8"))}
     manifest = json.loads((root / "lca" / "manifest.json").read_text(encoding="utf-8"))
     lca = core["lca"]

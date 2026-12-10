@@ -27,6 +27,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -197,7 +198,7 @@ def test_the_lca_links_and_inventory():
 
 def test_the_equipment_list_matches_the_flowsheet(sheet, streams):
     duty = {s["id"]: s["state"]["design"]["duty"]["value"] for s in sheet["streams"] if s.get("kind") == "energy"}
-    notes = {e["tag"]: " ".join(e.get("notes", "").split()) for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    notes = {e["tag"]: " ".join(e.get("notes", "").split()) for e in plant_lists.entries(PROCESS, "equipment")}
     assert f"{streams['S40']['flow']['value'] / 1000:.2f} t/h quicklime" in notes["M-401"]
     assert f"about {duty['Q1'] / 1000:.1f} MW" in notes["R-101"]
     # the quench heat (7.87 MW, printed by scripts/energy_balance.py) is part of Q3
