@@ -1,0 +1,26 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the sizes the balance gives. Design pressures, temperatures and materials are not set yet
+# (basic engineering); formate liquors and formic acid usually call for stainless steel wetted
+# parts, to be confirmed. All values ASSUMED unless a source is named (DESIGN.md).
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: Reactor, service: "Reactor cascade R-101 A-D: stirred, jacketed and coil-cooled tanks in series; acetaldehyde and caustic soda dosed in parts to the first stages (US 3,410,915 A)",
+     notes: "24.8 t/h of feed at 15 wt% formaldehyde; 312 to 323 K, about 200 kPa(a); residence time about 1.5 h (US 3,410,915 A: 1 to 1.5 h), about 35 m3 of liquid in all, not sized; 1.33 MW to cooling water (Q1) (D-005, D-009)."}
+  - {tag: V-102, type: Vessel, service: "Neutraliser: formic acid 85 wt% to pH about 6", notes: "39 kg/h of formic acid (D-005)."}
+  - {tag: C-201, type: Column, service: "Dealdehyding column: the excess formaldehyde and the methanol stripped with part of the water",
+     notes: "Atmospheric, overhead 11.6 t/h of vapour with 8 wt% formaldehyde; reboiler 8.29 MW on LP steam (Q2). Stages not counted: no model for formaldehyde-water-methanol in core (D-006, L-1)."}
+  - {tag: C-202, type: Column, service: "Overhead condensation in the first effect of E-301, trim condenser and methanol column (methanol-rich distillate, dilute formaldehyde recycle)",
+     notes: "3.78 MW of the overhead's heat to E-301 (Q3), 3.99 MW to cooling water (Q4); 0.20 t/h of distillate with 64 wt% methanol (D-006)."}
+  - {tag: E-301, type: Evaporator, service: "Two-effect evaporator, first effect heated by the C-201 overhead vapour, last effect under vacuum",
+     notes: "23.4 t/h in, 10.9 t/h of water out, concentrate 12.6 t/h at about 70 wt% dry matter; last-effect condenser 4.37 MW (Q5) (D-006, D-008)."}
+  - {tag: CR-401, type: Vessel, service: "Crude crystalliser: vacuum-cooled to 308 K (US 7,569,736 B2: 25 to 50 C)", notes: "0.49 MW of cooling (Q6), heat of crystallisation not counted (D-006, L-2)."}
+  - {tag: Z-401, type: Centrifuge, service: "Crude pentaerythritol centrifuge", notes: "4.7 t/h of wet cake (D-006)."}
+  - {tag: E-402, type: HeatExchanger, service: "Dissolver heater: the crude cake dissolved in water at 45 wt% dry matter and heated to 368 K", notes: "0.58 MW on LP steam (Q7) (D-006)."}
+  - {tag: F-402, type: Filter, service: "Activated-carbon treatment vessel and polishing filter", notes: "Carbon dosed and filtered off; its rate is an LCA consumable, ASSUMED (D-010)."}
+  - {tag: CR-403, type: Vessel, service: "Recrystalliser: cooled to 343 K (US 7,569,736 B2: about 60 to 80 C at 6 mol formaldehyde per mol acetaldehyde)", notes: "0.21 MW of cooling (Q8) (D-006)."}
+  - {tag: Z-403, type: Centrifuge, service: "Pentaerythritol centrifuge", notes: "2.7 t/h of wet cake (D-006)."}
+  - {tag: D-404, type: Dryer, service: "Pentaerythritol dryer, steam-heated", notes: "0.22 t/h of water evaporated; 0.17 MW of LP steam (Q9) (D-008)."}
+  - {tag: E-501, type: Evaporator, service: "Formate evaporator-crystalliser, atmospheric, single effect, with its condenser", notes: "7.8 t/h in, 2.7 t/h of water out; 2.09 MW of LP steam (Q10), condenser 1.85 MW (Q11) (D-006, D-008)."}
+  - {tag: Z-501, type: Centrifuge, service: "Sodium formate centrifuge (hot)", notes: "1.85 t/h of wet cake (D-006)."}
+  - {tag: D-504, type: Dryer, service: "Sodium formate dryer, steam-heated", notes: "0.11 t/h of water evaporated; 0.05 MW of LP steam (Q12) (D-008)."}
