@@ -41,7 +41,7 @@ Headline numbers and their caveats:
   number of US 6 008 418 A's example. The splits, the purge and the refluxes are ASSUMED
   (D-004 to D-007).
 - The cycle gas holds 349 mol of hydrogen per mol of DMA at the reactor inlet, chosen so that
-  the outlet stays at 0.64 of its hexanediol dew point. The example's 80 mol per mol would, by
+  the hexanediol's partial pressure at the outlet stays at 0.64 of its vapour pressure. The example's 80 mol per mol would, by
   the vapour pressures used here, not keep the feed in the gas phase (D-005).
 - Hazards: hydrogen at 6 MPa; losing the cycle gas while DMA keeps coming would heat the bed by
   about 165 K, so a cycle-compressor trip stops the DMA feed (D-009).
