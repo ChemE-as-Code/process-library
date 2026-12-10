@@ -1,0 +1,175 @@
+# Reactions of cocarboxylase-1. Schema cheme/reactions/v1.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+- id: PPA_FORM
+  title: Polyphosphoric acid from 85 % phosphoric acid and P2O5 (taken as pyrophosphoric acid)
+  equation: P2O5 + 1.04527 H3PO4 + 1.47736 H2O -> 1.52264 H4P2O7
+  stoichiometry: {P2O5: -1, H3PO4: -1.045274771, H2O: -1.4773626145, PPA: 1.5226373855}
+  phase: liquid
+  conversion: {key: P2O5, value: 1.0, provenance: assumed, source: 'the P2O5 dissolves completely (US 2,991,284 Ex.1, US 5,047,223 Ex.1A add it to the acid); lump stoichiometry fitted to the 85 % acid and the 1.0 kg P2O5 per kg thiamine of US 5,047,223
+      Ex.1A (D-005)'}
+  heat_of_reaction: {value: -141000, provenance: assumed, source: 'ASSUMED hand value: P2O5(s) + 1.0525 H3PO4(l) + 1.4766 H2O(l) -> 1.5262 H4P2O7(l) from chemicals 1.5.2 Hfs (P4O10 -3009.94 kJ/mol, per P2O5 -1505.0), Hfl (H3PO4 -1271.7, H4P2O7 -2231.7,
+      H2O -285.825 kJ/mol); mixing heats of the acids not counted (D-005)'}
+- id: E_TMP
+  title: Thiamine to thiamine monophosphate (melt)
+  equation: C12H18Cl2N4OS + H4P2O7 -> C12H17N4O4PS + 2 HCl + H3PO4
+  stoichiometry: {THIA: -1, PPA: -1, TMP: 1, HCL: 2, H3PO4: 1}
+  phase: liquid
+  heat_of_reaction: {value: 0, provenance: assumed, source: 'ASSUMED 0: no thermochemical data for the thiamine phosphates; the HCl is released as a gas (D-005, L-2)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 85960.0, Ea: 60000}
+    orders: {THIA: 1}
+    temperature_range: [373.15, 433.15]
+    provenance: assumed
+    source: 'ASSUMED: pseudo first order in thiamine in the large acid excess, half-life 3 min at 403 K for the sum, shares set to the melt distribution of US 5,047,223 Ex.1A (D-005)'
+  sources: ['US 5,047,223 Ex.1A, US 2,991,284 Ex.1']
+- id: E_THDP
+  title: Thiamine to thiamine diphosphate (melt)
+  equation: C12H18Cl2N4OS + H4P2O7 -> C12H18N4O7P2S + 2 HCl + H2O
+  stoichiometry: {THIA: -1, PPA: -1, THDP: 1, HCL: 2, H2O: 1}
+  phase: liquid
+  heat_of_reaction: {value: 0, provenance: assumed, source: 'ASSUMED 0: no thermochemical data for the thiamine phosphates; the HCl is released as a gas (D-005, L-2)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 77870.0, Ea: 60000}
+    orders: {THIA: 1}
+    temperature_range: [373.15, 433.15]
+    provenance: assumed
+    source: 'ASSUMED: pseudo first order in thiamine in the large acid excess, half-life 3 min at 403 K for the sum, shares set to the melt distribution of US 5,047,223 Ex.1A (D-005)'
+  sources: ['US 5,047,223 Ex.1A, US 2,991,284 Ex.1']
+- id: E_TTP
+  title: Thiamine to thiamine triphosphate (melt)
+  equation: C12H18Cl2N4OS + 2 H4P2O7 -> C12H19N4O10P3S + 2 HCl + H3PO4 + H2O
+  stoichiometry: {THIA: -1, PPA: -2, TTP: 1, HCL: 2, H3PO4: 1, H2O: 1}
+  phase: liquid
+  heat_of_reaction: {value: 0, provenance: assumed, source: 'ASSUMED 0: no thermochemical data for the thiamine phosphates; the HCl is released as a gas (D-005, L-2)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 34660.0, Ea: 60000}
+    orders: {THIA: 1}
+    temperature_range: [373.15, 433.15]
+    provenance: assumed
+    source: 'ASSUMED: pseudo first order in thiamine in the large acid excess, half-life 3 min at 403 K for the sum, shares set to the melt distribution of US 5,047,223 Ex.1A (D-005)'
+  sources: ['US 5,047,223 Ex.1A, US 2,991,284 Ex.1']
+- id: E_TETP
+  title: Thiamine to thiamine tetraphosphate (melt)
+  equation: C12H18Cl2N4OS + 2 H4P2O7 -> C12H20N4O13P4S + 2 HCl + 2 H2O
+  stoichiometry: {THIA: -1, PPA: -2, TETP: 1, HCL: 2, H2O: 2}
+  phase: liquid
+  heat_of_reaction: {value: 0, provenance: assumed, source: 'ASSUMED 0: no thermochemical data for the thiamine phosphates; the HCl is released as a gas (D-005, L-2)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 30270.0, Ea: 60000}
+    orders: {THIA: 1}
+    temperature_range: [373.15, 433.15]
+    provenance: assumed
+    source: 'ASSUMED: pseudo first order in thiamine in the large acid excess, half-life 3 min at 403 K for the sum, shares set to the melt distribution of US 5,047,223 Ex.1A (D-005)'
+  sources: ['US 5,047,223 Ex.1A, US 2,991,284 Ex.1']
+- id: T_THDP
+  title: Recycled TMP to thiamine diphosphate
+  equation: C12H17N4O4PS + H4P2O7 -> C12H18N4O7P2S + H3PO4
+  stoichiometry: {TMP: -1, PPA: -1, THDP: 1, H3PO4: 1}
+  phase: liquid
+  conversion: {key: TMP, value: 0.3404, provenance: assumed, source: 'the recycled TMP is brought to the same ester distribution as fresh thiamine in the melt: it keeps the TMP share and the rest goes to ThDP, TTP and TETP in the shares of US 5,047,223
+      Ex.1A, taken as mol shares (D-005)'}
+  heat_of_reaction: {value: 0, provenance: assumed, source: ASSUMED 0 (D-005)}
+- id: T_TTP
+  title: Recycled TMP to thiamine triphosphate
+  equation: C12H17N4O4PS + 2 H4P2O7 -> C12H19N4O10P3S + 2 H3PO4
+  stoichiometry: {TMP: -1, PPA: -2, TTP: 1, H3PO4: 2}
+  phase: liquid
+  conversion: {key: TMP, value: 0.15152, provenance: assumed, source: 'the recycled TMP is brought to the same ester distribution as fresh thiamine in the melt: it keeps the TMP share and the rest goes to ThDP, TTP and TETP in the shares of US 5,047,223
+      Ex.1A, taken as mol shares (D-005)'}
+  heat_of_reaction: {value: 0, provenance: assumed, source: ASSUMED 0 (D-005)}
+- id: T_TETP
+  title: Recycled TMP to thiamine tetraphosphate
+  equation: C12H17N4O4PS + 3 H4P2O7 -> C12H20N4O13P4S + 3 H3PO4
+  stoichiometry: {TMP: -1, PPA: -3, TETP: 1, H3PO4: 3}
+  phase: liquid
+  conversion: {key: TMP, value: 0.13232, provenance: assumed, source: 'the recycled TMP is brought to the same ester distribution as fresh thiamine in the melt: it keeps the TMP share and the rest goes to ThDP, TTP and TETP in the shares of US 5,047,223
+      Ex.1A, taken as mol shares (D-005)'}
+  heat_of_reaction: {value: 0, provenance: assumed, source: ASSUMED 0 (D-005)}
+- id: H_TETP
+  title: Thiamine tetraphosphate to triphosphate
+  equation: C12H20N4O13P4S + H2O -> C12H19N4O10P3S + H3PO4
+  stoichiometry: {TETP: -1, H2O: -1, TTP: 1, H3PO4: 1}
+  phase: liquid
+  heat_of_reaction: {value: -25000, provenance: assumed, source: 'ASSUMED -25 kJ/mol, the order of magnitude of a phosphoanhydride hydrolysis; no value read (D-007)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 2208000000.0, Ea: 80000}
+    orders: {TETP: 1}
+    temperature_range: [313.15, 373.15]
+    provenance: assumed
+    source: ASSUMED first-order cascade fitted to the HPLC points of US 5,047,223 Ex.1B (1 h) and Ex.3 (3.5 h) at 70 C (DESIGN.md D-007); the activation energy 80 kJ/mol is ASSUMED
+- id: H_TTP
+  title: Thiamine triphosphate to diphosphate
+  equation: C12H19N4O10P3S + H2O -> C12H18N4O7P2S + H3PO4
+  stoichiometry: {TTP: -1, H2O: -1, THDP: 1, H3PO4: 1}
+  phase: liquid
+  heat_of_reaction: {value: -25000, provenance: assumed, source: 'ASSUMED -25 kJ/mol, the order of magnitude of a phosphoanhydride hydrolysis; no value read (D-007)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 1216000000.0, Ea: 80000}
+    orders: {TTP: 1}
+    temperature_range: [313.15, 373.15]
+    provenance: assumed
+    source: ASSUMED first-order cascade fitted to the HPLC points of US 5,047,223 Ex.1B (1 h) and Ex.3 (3.5 h) at 70 C (DESIGN.md D-007); the activation energy 80 kJ/mol is ASSUMED
+- id: H_THDP
+  title: Thiamine diphosphate to monophosphate
+  equation: C12H18N4O7P2S + H2O -> C12H17N4O4PS + H3PO4
+  stoichiometry: {THDP: -1, H2O: -1, TMP: 1, H3PO4: 1}
+  phase: liquid
+  heat_of_reaction: {value: -25000, provenance: assumed, source: 'ASSUMED -25 kJ/mol, the order of magnitude of a phosphoanhydride hydrolysis; no value read (D-007)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 318900000.0, Ea: 80000}
+    orders: {THDP: 1}
+    temperature_range: [313.15, 373.15]
+    provenance: assumed
+    source: ASSUMED first-order cascade fitted to the HPLC points of US 5,047,223 Ex.1B (1 h) and Ex.3 (3.5 h) at 70 C (DESIGN.md D-007); the activation energy 80 kJ/mol is ASSUMED
+- id: H_PPA
+  title: Pyrophosphoric acid to orthophosphoric acid
+  equation: H4P2O7 + H2O -> 2 H3PO4
+  stoichiometry: {PPA: -1, H2O: -1, H3PO4: 2}
+  phase: liquid
+  heat_of_reaction: {value: -25000, provenance: assumed, source: 'ASSUMED -25 kJ/mol, the order of magnitude of a phosphoanhydride hydrolysis; no value read (D-007)'}
+  rate:
+    form: power_law
+    basis: volume
+    driving: concentration
+    k: {A: 2717000000.0, Ea: 80000}
+    orders: {PPA: 1}
+    temperature_range: [313.15, 373.15]
+    provenance: assumed
+    source: ASSUMED first-order cascade fitted to the HPLC points of US 5,047,223 Ex.1B (1 h) and Ex.3 (3.5 h) at 70 C (DESIGN.md D-007); the activation energy 80 kJ/mol is ASSUMED
+- id: NEUT_P
+  title: Disodium phosphate from phosphoric acid and sodium hydroxide
+  equation: H3PO4 + 2 NaOH -> Na2HPO4 + 2 H2O
+  stoichiometry: {H3PO4: -1, NAOH: -2, NA2HPO4: 1, H2O: 2}
+  phase: liquid
+  conversion: {key: H3PO4, value: 1.0, provenance: assumed, source: sodium hydroxide fed in slight excess (D-008)}
+  heat_of_reaction: {value: -110000, provenance: assumed, source: 'ASSUMED about -55 kJ per mol of NaOH, a strong acid-base neutralisation of the order; not read (D-008)'}
+- id: NEUT_HCL
+  title: Hydrogen chloride neutralised by sodium hydroxide
+  equation: HCl + NaOH -> NaCl + H2O
+  stoichiometry: {HCL: -1, NAOH: -1, NACL: 1, H2O: 1}
+  phase: liquid
+  conversion: {key: HCL, value: 1.0, provenance: assumed, source: sodium hydroxide fed in slight excess (D-008)}
+  heat_of_reaction: {value: -57000, provenance: assumed, source: 'ASSUMED -57 kJ/mol, the textbook heat of neutralisation of a strong acid; not read (D-008)'}
