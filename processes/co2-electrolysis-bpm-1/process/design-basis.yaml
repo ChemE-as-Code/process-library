@@ -3,7 +3,6 @@
 # purity and pressure at the skid boundary, pH threshold, run duration) is set in #330
 # (DESIGN.md D-001).
 schema: cheme/design_basis/v1
-provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   reference_cell:
     provenance: given
@@ -33,7 +32,7 @@ capacity:
       rate: {value: 0.100, unit: kg/h, provenance: assumed, source: "DESIGN.md D-008: ASSUMED pilot duty, CO delivered at the skid boundary; 28 cells of 100 cm2 on a 48 V bus (about 3.0 kW DC)"}
       recovery: {value: 0.90, provenance: assumed, source: "DESIGN.md D-008, D-012: ASSUMED share of the CO formed that the gas conditioning (PSA X-x31) delivers"}
       purity: {value: 0.99, unit: mol/mol, basis: dry, provenance: assumed, source: "DESIGN.md D-008: ASSUMED >= 0.99 mol CO dry, reached by the black-box PSA X-x31"}
-      pressure: {value: 5.0, unit: "bar{a}", provenance: assumed, source: "DESIGN.md D-008: ASSUMED; the feed compressor K-x31 delivers it plus psa_pressure_loss"}
+      pressure: {value: 5.0, unit: bar(a), provenance: assumed, source: "DESIGN.md D-008: ASSUMED; the feed compressor K-x31 delivers it plus psa_pressure_loss"}
     # the pressure loss across the PSA X-x31: the compressor K-x31 discharges at the product
     # pressure plus this (scripts/skid_balance.py writes both into process/flowsheet.yaml)
     psa_pressure_loss: {value: 1.0, unit: bar, provenance: assumed, source: "ASSUMED pressure loss of the PSA package (DESIGN.md D-012); TBD vendor"}
