@@ -716,6 +716,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's acetic anhydride use per kg of ibuprofen found (searched 2026-11-19 as for ibuprofen-specific-isobutylbenzene); US 4 981 995 A Example 1 charges 2 mol per mol of isobutylbenzene in a laboratory batch, the dataset's own source. The stoichiometric floor is 0.495 kg/kg (102.089 / 206.285)."
 
+  thiamine-specific-acrylonitrile:
+    title: Acrylonitrile consumption per kg of thiamine chloride hydrochloride (Grewe diamine route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acrylonitrile use per kg of thiamine found independent of the dataset (searched 2026-12-10: the patents the dataset rests on, US 5 434 291 A, US 3 954 756 A, US 4 716 243 A, US 11 834 425 B2, give laboratory examples per step; the market data of the issue give volumes and prices only). The stoichiometric floor is 0.157 kg/kg (one mole of acrylonitrile per mole of thiamine, 53.06 / 337.26); thiamine-1's 0.40 kg/kg is that over its 0.79 amination selectivity and the yields of the later steps."
+  thiamine-specific-hydrogen-peroxide:
+    title: Hydrogen peroxide (50 wt%) per kg of thiamine chloride hydrochloride
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's oxidant use per kg of thiamine found (searched 2026-12-10 as for thiamine-specific-acrylonitrile). US 11 834 425 B2 states 1.05 mol per mol of thiothiamine without naming its basis; the element balance of the sulfate-forming oxidation needs 3 mol (0.30 kg/kg of 100 % H2O2 at full yield, thiamine-1: 0.80 kg/kg of the 50 wt% solution with 5 % excess and 0.70 overall yield)."
+
   chn-specific-phenol:
     title: Phenol consumption per kg of cyclohexanone (gas-phase phenol hydrogenation)
     unit: kg/kg
@@ -949,6 +958,12 @@ datasets:
     kpis:
       ibuprofen-specific-isobutylbenzene: {expression: feed:IBBF / product:IBU, per: product:IBU}
       ibuprofen-specific-acetic-anhydride: {expression: feed:AC2OF / product:IBU, per: product:IBU}
+  - process: thiamine-1
+    dataset: thiamine-chloride-hydrochloride-by-the-grewe-diamine-route-2000-t-a
+    conditions: {technology: "Grewe diamine route from acrylonitrile (aminopropionitrile, enamine, acetamidine, hydrolysis), chloroketone from acetylbutyrolactone, CS2 thiazole build-up, H2O2 oxidation, ethanolic HCl; continuous year-average balance, 2000 t/a", basis: "concept mass balance by conversions and recoveries, ASSUMED yields and solvents", region: CN, year: 2026}
+    kpis:
+      thiamine-specific-acrylonitrile: {expression: feed:ACNF / product:THCL, per: product:THCL}
+      thiamine-specific-hydrogen-peroxide: {expression: feed:H2O2F / product:THCL, per: product:THCL}
   - process: cyclohexanone-1
     dataset: cyclohexanone-by-gas-phase-hydrogenation-of-phenol-with-cyclohexanol-dehydrogenation-89.8-kt-a
     conditions: {technology: "gas-phase hydrogenation of phenol over Pd/Al2O3 (Na) in a steam-raising multitubular reactor, hydrogen loop with purge, lights column and three vacuum columns, cyclohexanol dehydrogenation over CuO/ZnO; 89.8 kt/a", basis: "concept balance, per-pass conversion and selectivity of US 10,301,243 B2's examples, ASSUMED separator splits and reflux ratios (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
