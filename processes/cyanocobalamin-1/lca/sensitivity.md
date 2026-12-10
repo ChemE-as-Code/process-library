@@ -4,28 +4,28 @@ Cradle-to-gate, kg CO2-eq per kg of dried cyanocobalamin, one parameter changed 
 
 | case | kg CO2-eq per kg | change | electricity | molasses | purchased steam | acetone | methane | balance closed |
 |---|---|---|---|---|---|---|---|---|
-| base case (site heat on own biogas) | 2489 | +0 % | 1115 | 605 | 0 | 155 | 78 | yes |
-| purchased coal steam instead of own biogas | 2963 | +19 % | 1115 | 605 | 391 | 155 | 51 | yes |
-| titre 0.17 kg/m3 (-20 %) | 3048 | +22 % | 1401 | 738 | 0 | 155 | 90 | yes |
-| titre 0.25 kg/m3 (+17 %) | 2170 | -13 % | 953 | 529 | 0 | 155 | 71 | yes |
-| downstream yields x 0.90 at the base titre (overall 0.54) | 2765 | +11 % | 1239 | 672 | 0 | 172 | 87 | yes |
-| downstream yields x 1.05 at the base titre (overall 0.73) | 2370 | -5 % | 1062 | 576 | 0 | 148 | 74 | yes |
-| Y_p/s 0.005 kg/kg | 2588 | +4 % | 1115 | 691 | 0 | 155 | 80 | yes |
-| Y_p/s 0.03 kg/kg | 2423 | -3 % | 1116 | 548 | 0 | 155 | 77 | yes |
-| maintenance m_s 0.01 kg/(kg h) | 2335 | -6 % | 1115 | 472 | 0 | 155 | 76 | yes |
-| maintenance m_s 0.04 kg/(kg h) | 2796 | +12 % | 1115 | 871 | 0 | 155 | 83 | yes |
-| EU27 grid (213 g/kWh) and gas steam | 1708 | -31 % | 453 | 605 | 0 | 155 | 78 | yes |
-| aeration 0.8 vvm (twice) | 3195 | +28 % | 1814 | 605 | 0 | 155 | 78 | yes |
-| aeration 0.25 vvm | 2224 | -11 % | 854 | 605 | 0 | 155 | 78 | yes |
-| compressor discharge 200 kPa(a) | 2297 | -8 % | 926 | 605 | 0 | 155 | 78 | yes |
-| compressor discharge 300 kPa(a) | 2655 | +7 % | 1280 | 605 | 0 | 155 | 78 | yes |
-| compressor efficiency 0.65 | 2597 | +4 % | 1223 | 605 | 0 | 155 | 78 | yes |
-| compressor efficiency 0.80 | 2445 | -2 % | 1072 | 605 | 0 | 155 | 78 | yes |
-| molasses factor 0.10 kg CO2e/kg | 2085 | -16 % | 1115 | 202 | 0 | 155 | 78 | yes |
-| molasses factor 0.60 kg CO2e/kg | 3094 | +24 % | 1115 | 1210 | 0 | 155 | 78 | yes |
-| cobalt 19 kg CO2e/kg Co | 2488 | -0 % | 1115 | 605 | 0 | 155 | 78 | yes |
-| cobalt 28 kg CO2e/kg Co | 2489 | +0 % | 1115 | 605 | 0 | 155 | 78 | yes |
-| acetone recovery 0.90 | 2664 | +7 % | 1115 | 605 | 0 | 310 | 94 | yes |
-| acetone recovery 0.98 | 2383 | -4 % | 1115 | 605 | 0 | 62 | 68 | yes |
-| methane slip 1 % | 2472 | -1 % | 1115 | 605 | 0 | 155 | 61 | yes |
-| methane slip 2 % | 2506 | +1 % | 1115 | 605 | 0 | 155 | 95 | yes |
+| base case (site heat on own biogas) | 2495 | +0 % | 1115 | 605 | 0 | 155 | 78 | yes |
+| purchased coal steam instead of own biogas | 2963 | +19 % | 1115 | 605 | 502 | 155 | 51 | yes |
+| titre 0.17 kg/m3 (-20 %) | 3055 | +22 % | 1401 | 738 | 0 | 155 | 90 | yes |
+| titre 0.25 kg/m3 (+17 %) | 2183 | -13 % | 953 | 529 | 8 | 155 | 71 | yes |
+| downstream yields x 0.90 at the base titre (overall 0.54) | 2773 | +11 % | 1239 | 672 | 0 | 172 | 87 | yes |
+| downstream yields x 1.05 at the base titre (overall 0.73) | 2377 | -5 % | 1062 | 576 | 0 | 148 | 74 | yes |
+| Y_p/s 0.005 kg/kg | 2594 | +4 % | 1115 | 691 | 0 | 155 | 80 | yes |
+| Y_p/s 0.03 kg/kg | 2434 | -2 % | 1116 | 548 | 6 | 155 | 77 | yes |
+| maintenance m_s 0.01 kg/(kg h) | 2353 | -6 % | 1115 | 472 | 13 | 155 | 76 | yes |
+| maintenance m_s 0.04 kg/(kg h) | 2803 | +12 % | 1115 | 871 | 0 | 155 | 83 | yes |
+| EU27 grid (213 g/kWh) and gas steam | 1715 | -31 % | 453 | 605 | 0 | 155 | 78 | yes |
+| aeration 0.8 vvm (twice) | 3203 | +28 % | 1814 | 605 | 2 | 155 | 78 | yes |
+| aeration 0.25 vvm | 2231 | -11 % | 854 | 605 | 0 | 155 | 78 | yes |
+| compressor discharge 200 kPa(a) | 2304 | -8 % | 926 | 605 | 0 | 155 | 78 | yes |
+| compressor discharge 300 kPa(a) | 2661 | +7 % | 1280 | 605 | 0 | 155 | 78 | yes |
+| compressor efficiency 0.65 | 2604 | +4 % | 1223 | 605 | 0 | 155 | 78 | yes |
+| compressor efficiency 0.80 | 2451 | -2 % | 1072 | 605 | 0 | 155 | 78 | yes |
+| molasses factor 0.10 kg CO2e/kg | 2092 | -16 % | 1115 | 202 | 0 | 155 | 78 | yes |
+| molasses factor 0.60 kg CO2e/kg | 3101 | +24 % | 1115 | 1210 | 0 | 155 | 78 | yes |
+| cobalt 19 kg CO2e/kg Co | 2495 | -0 % | 1115 | 605 | 0 | 155 | 78 | yes |
+| cobalt 28 kg CO2e/kg Co | 2496 | +0 % | 1115 | 605 | 0 | 155 | 78 | yes |
+| acetone recovery 0.90 | 2670 | +7 % | 1115 | 605 | 0 | 310 | 94 | yes |
+| acetone recovery 0.98 | 2448 | -2 % | 1115 | 605 | 64 | 62 | 68 | yes |
+| methane slip 1 % | 2478 | -1 % | 1115 | 605 | 0 | 155 | 61 | yes |
+| methane slip 2 % | 2514 | +1 % | 1115 | 605 | 2 | 155 | 95 | yes |

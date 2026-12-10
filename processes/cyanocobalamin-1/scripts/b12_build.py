@@ -429,7 +429,7 @@ del FEEDS["PLACEHOLDER"]
 product("B12P", "Cyanocobalamin crystals, dried (product)")
 product("VENT", "Fermenter and seed off-gas through the exhaust filters", "off_gas")
 product("STACK", "Boiler flue gas", "off_gas")
-product("BGX", "Surplus biogas (flared or exported; no credit in the cut-off model)", "off_gas")
+product("BGX", "Surplus biogas (fired for the finishing-suite air heating and the steam-in-place, D-010)", "off_gas")
 product("EFF", "Digester effluent to aerobic polishing and discharge", "wastewater")
 product("FUG", "Fugitive biogas (1.5 % of the digester methane, ASSUMED)", "off_gas")
 product("BGSTEAM", "Heat of the biogas boiler to the sterilisers and extraction heater (internal)", "utility",

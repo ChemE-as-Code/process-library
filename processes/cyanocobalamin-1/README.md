@@ -24,7 +24,7 @@ been reviewed.
 | Neutralisation and cyanidation | sodium hydroxide back to pH 10.5, sodium cyanide 1.25 mol per mol, closed tank; residual cyanide destroyed with alkaline peroxide |
 | Purification | resin (86 %), alumina (92 %), crystallisation (92 %), filter and dryer (99 %): 67 % overall from the broth |
 | Solvent | 70 wt% aqueous acetone eluent, 3.5 kg of acetone per kg of water as antisolvent, 95 % recovered: 81 kg fresh per kg of product |
-| Effluent | digester (biogas fired for ALL site heat, 1.5 % fugitive, a fifth surplus without credit), aerobic polishing; the treatment is NOT demonstrated for 11 mg/L of cobalt and 1 g/L of sulfate |
+| Effluent | digester (its biogas fired for all the site heat: the boiler for the process heat, the surplus fifth of the methane for the finishing-suite air and steam-in-place; 1.5 % fugitive; no credit), aerobic polishing; the treatment is NOT demonstrated for 11 mg/L of cobalt and 1 g/L of sulfate |
 | Plant | 16 fermenters staggered, a batch every 13.375 h, 628 batches in 8400 h |
 
 ## Per kg of dried product (96.2 wt% cyanocobalamin)
@@ -32,10 +32,10 @@ been reviewed.
 | | |
 |---|---|
 | Molasses / process water / fresh acetone | 2.0 t / 7.5 t / 81 kg |
-| Electricity / heat | 2.12 MWh (fermenters 1.98 MWh) / 0.98 MWh from the plant's own biogas, no purchased steam |
+| Electricity / heat | 2.12 MWh (fermenters 2.08 MWh with the seed train) / 1.25 MWh from the plant's own biogas (0.98 MWh process heat, 0.28 MWh finishing-suite air and steam-in-place) and 0.76 kWh of purchased gas steam |
 | Cobalt chloride hexahydrate / sodium cyanide | 0.56 kg (0.139 kg Co) / 0.061 kg |
 | PMI (cyanocobalamin basis) | 10 820 kg/kg (water 8 888, reagents 1 847, solvent 84) |
-| Climate change, cradle-to-gate | 2.49 t CO2-eq: a screening, UNVALIDATED number dominated by assumed values (grid x aeration 45 %, molasses 24 %); no published B12 LCA exists; see `lca/sensitivity.md` |
+| Climate change, cradle-to-gate | 2.50 t CO2-eq (2495.4 kg): a screening, UNVALIDATED number dominated by assumed values (grid x aeration 45 %, molasses 24 %), no surplus-biogas credit; one-at-a-time sensitivity 1.72-3.20 t (`lca/sensitivity.md`); no published B12 LCA exists |
 | Cobalt to the effluent | 0.097 kg (70 % of the cobalt fed), carbon and cobalt balances closed (`checks/balances.md`) |
 
 ## Files

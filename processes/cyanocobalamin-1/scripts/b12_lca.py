@@ -38,19 +38,33 @@ HEAT_KWH = c.GMP_HEAT_KWH_YEAR              # 1.23 kJ/(m3 K) (ASHRAE via ADR 009
 COOL_KWH = 0.3 * FAN_KWH                    # cooling and humidification, ASSUMED
 WFI_M3_BATCH, WFI_KWH_KG = 20.0, 0.03       # WFI per batch, vapour compression, both ASSUMED
 SIP_KWH_BATCH = c.SIP_KWH_BATCH                      # steam-in-place of one 120 m3 fermenter and its lines, ASSUMED (3 t of steel x 0.5 kJ/kgK x 120 K plus condensate losses, 10 GJ)
-def _eff_cod():
-    """COD (kg per batch) of the digester effluent read from the solved flowsheet."""
-    fs = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text())
-    mats = {x["id"]: x["molar_mass"] for x in yaml.safe_load((ROOT / "process/materials.yaml").read_text())["components"]}
-    sid = b.IDX["GS401.liq"]
-    st = [x for x in fs["streams"] if x["id"] == sid][0]["state"]["design"]
+_FS = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text())
+_MATS = {x["id"]: x["molar_mass"] for x in yaml.safe_load((ROOT / "process/materials.yaml").read_text())["components"]}
+
+
+def _state(sid):
+    return [x for x in _FS["streams"] if x["id"] == sid][0]["state"]["design"]
+
+
+def _kgh(port):
+    """kg/h by component of the solved stream at `port` (block.port)."""
+    st = _state(b.IDX[port])
     f, cc = st["flow"]["value"], st["composition"]
     v = cc["values"]
     if cc["basis"] == "mole_fraction":
-        t = sum(x * mats[k] for k, x in v.items())
-        kg = {k: f * x * mats[k] / t for k, x in v.items()}
-    else:
-        kg = {k: f * x for k, x in v.items()}
+        t = sum(x * _MATS[k] for k, x in v.items())
+        return {k: f * x * _MATS[k] / t for k, x in v.items()}
+    return {k: f * x for k, x in v.items()}
+
+
+def _kw(port):
+    return _state(b.IDX[port])["duty"]["value"]
+
+
+def _eff_cod():
+    """COD (kg per batch) of the digester effluent read from the solved flowsheet."""
+    mats = _MATS
+    kg = _kgh("GS401.liq")
     cod = 0.0
     for k, m in kg.items():
         form = c.F.get("B12" if k == "B12S" else k)
@@ -66,20 +80,59 @@ POLISH_KWH_KG_COD = 0.5                     # aerobic polishing aeration, ASSUME
 RES_KG_CO = 4.0
 
 HEATF = "heat-biogas" if c.STEAM == "biogas" else "heat-site"
+# ---- who supplies the finishing-suite air heating and the steam-in-place (D-010) ---------------
+# b12_build.py sizes the boiler's share of the biogas at an ASSUMED 90 % efficiency for all site heat,
+# but core's calculated boiler duty (BG101.q, flue gas at 420 K) is lower, and it is what the model
+# delivers. The boiler heat the flowsheet does not use, then the surplus biogas fired at the same kWh
+# per kg of methane, supply the GMP air heating and the steam-in-place; any shortfall is purchased
+# natural-gas steam.
+LHV_KWH_KG = 802.3 / 16.043 / 3.6                 # kWh per kg CH4 (802.3 kJ/mol, as b12_build.LHV)
+UNBURNT = 0.01                                    # share of the methane left unburnt (reaction BOIL, conversion 0.99)
+GWP_CH4_BIO = 27.0                                # kg CO2e per kg biogenic CH4, IPCC AR6 GWP100 (as ipcc2021-gwp100)
+CH4_DIGESTER, CH4_FIRED, CH4_SURPLUS = _kgh("SPB.in")["CH4"], _kgh("SPB.bg")["CH4"], _kgh("SPB.ex")["CH4"]   # kg/h
+Q_BOILER = _kw("BG101.q")                                                      # kW, core's conversion duty
+Q_USED = sum(_kw(p) for p in b.IDX if p.startswith("BGS.")) if c.STEAM == "biogas" else 0.0
+YIELD = Q_BOILER / CH4_FIRED if CH4_FIRED > 0 else 0.0                         # kWh of heat per kg CH4 fired
+EFF_CALC = YIELD / LHV_KWH_KG
+DEMAND = HEAT_KWH + SIP_KWH_BATCH * BATCHES                                     # kWh/a
+EXCESS = (Q_BOILER - Q_USED) * HOURS                                           # kWh/a the flowsheet does not use (negative: a deficit)
+FROM_BOILER = min(max(EXCESS, 0.0), DEMAND)
+NEED = DEMAND - FROM_BOILER + max(-EXCESS, 0.0)
+FROM_SURPLUS = min(YIELD * CH4_SURPLUS * HOURS, NEED)
+PURCHASED = NEED - FROM_SURPLUS
+CH4_LEFT = CH4_SURPLUS * HOURS - (FROM_SURPLUS / YIELD if YIELD else 0.0)        # kg/a of methane still surplus
+CREDIT_LEFT = CH4_LEFT * 50.0 / 3.6 * 0.90 * (94.6 / 1000 * 3.6 / 0.85) / PROD_YEAR   # hypothetical coal-steam credit, kg CO2e per kg, NOT in the result
+F_SURPLUS_HEAT = UNBURNT * GWP_CH4_BIO / YIELD if YIELD else 0.0               # kg CO2e per kWh: the unburnt methane of the surplus fired
+_dem = f"{HEAT_KWH / PROD_YEAR:.1f} kWh of finishing-suite air heating and {SIP_KWH_BATCH * BATCHES / PROD_YEAR:.1f} kWh of steam-in-place per kg of product (D-009)"
+_eff = (f"core's calculated boiler duty, {Q_BOILER * HOURS / PROD_YEAR:.1f} kWh per kg of product from {CH4_FIRED * HOURS / PROD_YEAR:.2f} kg of methane fired "
+        f"({YIELD:.2f} kWh/kg, {100 * EFF_CALC:.1f} % of the LHV)")
+if c.STEAM == "biogas":
+    GMP_SUPPLY = [
+        {"id": "gmp-sip-heat-boiler", "title": "Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use", "unit": "kWh", "per_year": round(FROM_BOILER, 1),
+         "source": f"{_eff}, less its {Q_USED * HOURS / PROD_YEAR:.1f} kWh of flowsheet heat; first part of the {_dem} (D-010)", "factor": "heat-biogas"},
+        {"id": "gmp-sip-heat-surplus", "title": "Finishing-suite air heating and steam-in-place: surplus biogas fired", "unit": "kWh", "per_year": round(FROM_SURPLUS, 1),
+         "source": f"the surplus biogas ({CH4_SURPLUS * HOURS / PROD_YEAR:.2f} kg of methane per kg of product, flowsheet stream S69) fired at the boiler's {YIELD:.2f} kWh/kg; second part of the {_dem} (D-010)",
+         "factor": "heat-surplus-biogas"},
+        {"id": "gmp-sip-heat-purchased", "title": "Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall", "unit": "kWh", "per_year": round(PURCHASED, 1),
+         "source": "the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas do not cover (D-010)", "factor": "heat-gas-steam"},
+    ]
+else:
+    GMP_SUPPLY = [
+        {"id": "gmp-heat", "title": "Heating of the outdoor air of the finishing suite", "unit": "kWh", "per_year": round(HEAT_KWH, 1),
+         "source": "ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate is a cold-continental placeholder)", "factor": HEATF},
+        {"id": "sip-steam", "title": "Steam-in-place of the fermenter and its lines", "unit": "kWh", "per_year": round(SIP_KWH_BATCH * BATCHES, 1),
+         "source": "ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)", "factor": HEATF},
+    ]
 consumables = [
     {"id": "gmp-fans", "title": "Fans of the finishing suite's air handling (grade D, 20 air changes per hour)", "unit": "kWh", "per_year": round(FAN_KWH, 1),
      "source": f"ASSUMED: {GMP_AREA_M2:.0f} m2 x {GMP_H_M:.0f} m x 20 /h = {AIR_M3S:.1f} m3/s, SFP 1500 W/(m3/s) on supply and extract, {HOURS:g} h (D-009, core ADR 0093 method by hand: its command needs a 3D layout)",
      "factor": "electricity-site"},
-    {"id": "gmp-heat", "title": "Heating of the outdoor air of the finishing suite", "unit": "kWh", "per_year": round(HEAT_KWH, 1),
-     "source": "ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate is a cold-continental placeholder)",
-     "factor": HEATF},
+    *GMP_SUPPLY,
     {"id": "gmp-cool", "title": "Cooling and humidification of the finishing suite's air", "unit": "kWh", "per_year": round(COOL_KWH, 1),
      "source": "ASSUMED 30 % of the fan electricity", "factor": "electricity-site"},
     {"id": "wfi", "title": "Water for injection (vapour compression) for the finishing steps and the cleaning rinses", "unit": "kWh",
      "per_year": round(WFI_M3_BATCH * 1000 * WFI_KWH_KG * BATCHES, 1),
      "source": f"ASSUMED {WFI_M3_BATCH:g} m3 per batch x {WFI_KWH_KG} kWh/kg", "factor": "electricity-site"},
-    {"id": "sip-steam", "title": "Steam-in-place of the fermenter and its lines", "unit": "kWh", "per_year": round(SIP_KWH_BATCH * BATCHES, 1),
-     "source": "ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)", "factor": HEATF},
     {"id": "aerobic-polish", "title": "Aeration of the aerobic polishing of the digester effluent", "unit": "kWh", "per_year": round(COD_KG_BATCH * POLISH_KWH_KG_COD * BATCHES, 1),
      "source": f"ASSUMED {POLISH_KWH_KG_COD} kWh per kg COD x {COD_KG_BATCH} kg COD per batch (flowsheet stream S67)", "factor": "electricity-site"},
 ]
@@ -106,11 +159,13 @@ if c.STEAM != "biogas":
     FLOWS.append(("feed:LPS", "heat-site", "purchased steam to the acetone column, the dryer, the steriliser and the extraction heater"))
 for key, fac, src in FLOWS:
     flows.append({"key": key, "factor": fac, "source": "flowsheet " + src})
-flows += ([{"key": "feed:BGS", "free": True, "source": "heat of the plant's own biogas boiler for the sterilisation, the extraction, the acetone column, the dryer, the finishing-suite air and the steam-in-place: internal, no burden of its own (the biogas carbon is biogenic, D-010)"}] if c.STEAM == "biogas" else []) + [
+flows += ([{"key": "feed:BGS", "free": True, "source": "heat of the plant's own biogas boiler for the sterilisation, the extraction, the acetone column and the dryer: internal, no burden of its own (the biogas carbon is biogenic, D-010); the finishing-suite air heating and the steam-in-place are the consumables gmp-sip-heat-*"}] if c.STEAM == "biogas" else []) + [
     {"key": "feed:AIRF", "free": True, "source": "ambient air, resource without burden (the compressor power is in feed:POWER)"},
     {"key": "feed:AIRB", "free": True, "source": "ambient combustion air of the biogas boiler"},
     {"key": "product:BGSTEAM", "free": True, "source": "heat of the biogas boiler used inside the plant (internal)"},
-    {"key": "product:BGX", "free": True, "source": "surplus biogas (about 80 % of the methane) to upgrading or a flare outside the boundary; cut-off: no credit and no burden (D-010)"},
+    {"key": "product:BGX", "free": True, "source": (f"surplus biogas, {100 * CH4_SURPLUS / CH4_DIGESTER:.0f} % of the digester methane ({CH4_SURPLUS * HOURS / PROD_YEAR:.1f} kg of methane per kg of product): fired for the finishing-suite air heating "
+                                                     f"and the steam-in-place, booked as the consumable gmp-sip-heat-surplus with its unburnt methane; the {CH4_LEFT / PROD_YEAR:.2f} kg per kg left leaves the boundary without credit or burden (cut-off, D-010)")
+                                                    if c.STEAM == "biogas" else "biogas not fired by the idle boiler, to upgrading or a flare outside the boundary; cut-off: no credit and no burden (D-010)"},
     {"key": "product:VENT", "emission": True, "source": "fermenter and seed off-gas"},
     {"key": "product:STACK", "emission": True, "source": "boiler flue gas"},
     {"key": "product:FUG", "emission": True, "source": "fugitive biogas: 1.5 % of the digester methane (ASSUMED, range 1-2 %), biogenic"},
@@ -178,6 +233,8 @@ factors = [
     fac("electricity-site", "Electricity, site grid (base case China 2025; EU 2024 by B12_REGION=EU)", "kWh", EL, "PROXY", "Ember (CC BY 4.0): China 2025 525 gCO2e/kWh (Global Electricity Review 2026, which revises the EU to 211 for 2024 and 210 for 2025), EU 2024 213 gCO2/kWh (European Electricity Review 2025), generation-based, no transmission loss", "national mean, one year; generation basis", "Ember, https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions and https://ember-energy.org/latest-insights/european-electricity-review-2025/five-years-of-progress/ (CC BY 4.0), checked 2026-12-10", "CN"),
     fac("heat-site", "Heat from purchased steam, site (base case coal boiler, EU variant gas boiler)", "kWh", HEAT, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factors (coal 94.6 t CO2/TJ, natural gas 56.1) at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, mining, transport and methane leakage upstream are not included", "an industrial boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("heat-biogas", "Heat from the plant's own biogas boiler", "kWh", 0.0, "ASSUMED", "the CO2 of the biogas combustion is biogenic and reported separately; the digester's fugitive methane is counted as its own emission", "internal heat of the plant's own boiler", "D-010"),
+    fac("heat-surplus-biogas", "Heat from the surplus biogas fired on site, per kWh", "kWh", F_SURPLUS_HEAT, "ESTIMATE", f"the boiler's unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / {YIELD:.2f} kWh per kg of methane fired (core's calculated boiler duty); the CO2 is biogenic", "the plant's own biogas boiler", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
+    fac("heat-gas-steam", "Heat from purchased natural-gas steam, per kWh", "kWh", HEAT_GAS, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factor of natural gas 56.1 t CO2/TJ at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, upstream supply and methane leakage not included", "an industrial gas boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("effluent-treatment", "Aerobic polishing of the digester effluent, per kg", "kg", 0.0, "ASSUMED", "its aeration electricity is the consumable aerobic-polish (0.5 kWh per kg of COD); the discharge and any metal, nitrogen or phosphorus removal are not modelled", "the treatment is NOT demonstrated for this effluent (D-010)", "D-010"),
     fac("sulfuric-acid", "Sulfuric acid 98 wt%, per kg", "kg", 0.18, "ASSUMED", "sulfur-burning route, order of magnitude; the library's sulfuric-acid-1 is the Atlas mapping", "typical", "ASSUMED"),
     fac("water-kg", "Process water, per kg", "kg", 0.0001913, "PROXY", "desnz-ghg-2026:water-supply-gb, 0.1913 kg CO2e per m3 over 1000 kg/m3: the demineralisation is not counted", "mains water standing for demineralised water", "DESNZ 2026 (OGL v3)", "GB", "desnz-ghg-2026"),
@@ -213,3 +270,7 @@ wt(ROOT / "lca/factors.yaml", "# Characterised factors of cyanocobalamin-1 (GENE
                                        "# Every number is a PROXY, ESTIMATE or ASSUMED value with its basis: no licensed database content (DESIGN.md D-012).\n"
                                        + yaml.dump(fact, Dumper=D, sort_keys=False, width=220))
 print("written", round(AIR_M3S, 1), "m3/s", round(FAN_KWH), round(HEAT_KWH), PROD_YEAR)
+print(f"GMP+SIP heat {DEMAND / PROD_YEAR:.2f} kWh/kg: boiler spare {FROM_BOILER / PROD_YEAR:.2f}, surplus biogas {FROM_SURPLUS / PROD_YEAR:.2f}, purchased gas steam {PURCHASED / PROD_YEAR:.2f}; "
+      f"boiler {Q_BOILER * HOURS / PROD_YEAR:.1f} kWh/kg from {CH4_FIRED * HOURS / PROD_YEAR:.2f} kg CH4 = {YIELD:.3f} kWh/kg ({100 * EFF_CALC:.1f} % LHV), flowsheet heat {Q_USED * HOURS / PROD_YEAR:.1f}; "
+      f"surplus CH4 {CH4_SURPLUS * HOURS / PROD_YEAR:.3f} kg/kg ({100 * CH4_SURPLUS / CH4_DIGESTER:.1f} %), left {CH4_LEFT / PROD_YEAR:.3f} kg/kg, hypothetical coal-steam credit {CREDIT_LEFT:.2f} kg CO2e/kg; "
+      f"heat-surplus-biogas {F_SURPLUS_HEAT:.5f} kg CO2e/kWh")

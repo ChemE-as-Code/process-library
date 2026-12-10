@@ -48,6 +48,9 @@ CASES = [
 ]
 
 
+PURCHASED_HEAT = ("feed:LPS", "consumable:gmp-heat", "consumable:sip-steam", "consumable:gmp-sip-heat-purchased")   # purchased steam of the flowsheet and of the GMP and steam-in-place heat
+
+
 def run(args, cwd, env):
     r = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True)
     if r.returncode not in (0, 1):
@@ -87,7 +90,7 @@ def main():
              "| case | kg CO2-eq per kg | change | electricity | molasses | purchased steam | acetone | methane | balance closed |", "|---|---|---|---|---|---|---|---|---|"]
     for r in res:
         by = r["by"]
-        lines.append(f"| {r['name']} | {r['total']:.0f} | {100 * (r['total'] / base - 1):+.0f} % | {by.get('feed:POWER', 0):.0f} | {by.get('feed:MOLF', 0):.0f} | {by.get('feed:LPS', 0):.0f} | {by.get('feed:ACEF', 0):.0f} | {by.get('emission:CH4', 0):.0f} | {'yes' if r['balance_ok'] else 'NO'} |")
+        lines.append(f"| {r['name']} | {r['total']:.0f} | {100 * (r['total'] / base - 1):+.0f} % | {by.get('feed:POWER', 0):.0f} | {by.get('feed:MOLF', 0):.0f} | {sum(by.get(k, 0) for k in PURCHASED_HEAT):.0f} | {by.get('feed:ACEF', 0):.0f} | {by.get('emission:CH4', 0):.0f} | {'yes' if r['balance_ok'] else 'NO'} |")
     Path(ROOT / "lca/sensitivity.md").write_bytes(("\n".join(lines) + "\n").encode())
     print("\n".join(lines))
 

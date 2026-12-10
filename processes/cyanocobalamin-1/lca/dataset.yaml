@@ -405,9 +405,9 @@ exchanges:
   - S74
   - S85
   - S87
-  source: 'heat of the plant''s own biogas boiler for the sterilisation, the extraction, the acetone column,
-    the dryer, the finishing-suite air and the steam-in-place: internal, no burden of its own (the biogas
-    carbon is biogenic, D-010)'
+  source: 'heat of the plant''s own biogas boiler for the sterilisation, the extraction, the acetone column
+    and the dryer: internal, no burden of its own (the biogas carbon is biogenic, D-010); the finishing-suite
+    air heating and the steam-in-place are the consumables gmp-sip-heat-*'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -569,7 +569,7 @@ exchanges:
       CH4: CH4
     source: stream table (S71)
 - key: product:BGX
-  title: Surplus biogas (flared or exported; no credit in the cut-off model)
+  title: Surplus biogas (fired for the finishing-suite air heating and the steam-in-place, D-010)
   type: output
   amount: 87.1002
   unit: kg
@@ -577,8 +577,10 @@ exchanges:
   free: true
   streams:
   - S69
-  source: 'surplus biogas (about 80 % of the methane) to upgrading or a flare outside the boundary; cut-off:
-    no credit and no burden (D-010)'
+  source: 'surplus biogas, 19 % of the digester methane (24.1 kg of methane per kg of product): fired
+    for the finishing-suite air heating and the steam-in-place, booked as the consumable gmp-sip-heat-surplus
+    with its unburnt methane; the 0.00 kg per kg left leaves the boundary without credit or burden (cut-off,
+    D-010)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1425,17 +1427,51 @@ exchanges:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
-- key: consumable:gmp-heat
-  title: Heating of the outdoor air of the finishing suite
+- key: consumable:gmp-sip-heat-boiler
+  title: 'Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use'
   type: input
-  amount: 112.45714285714286
+  amount: 37.042702380952385
   unit: kWh
   link:
     factor: heat-biogas
-    source: 'ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the
-      climate is a cold-continental placeholder)'
-  source: 'ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate
-    is a cold-continental placeholder)'
+    source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired
+      (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2
+      kWh of finishing-suite air heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
+  source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired
+    (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh
+    of finishing-suite air heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:gmp-sip-heat-surplus
+  title: 'Finishing-suite air heating and steam-in-place: surplus biogas fired'
+  type: input
+  amount: 283.86894047619046
+  unit: kWh
+  link:
+    factor: heat-surplus-biogas
+    source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at
+      the boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0
+      kWh of steam-in-place per kg of product (D-009) (D-010)
+  source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at the
+    boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of
+    steam-in-place per kg of product (D-009) (D-010)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:gmp-sip-heat-purchased
+  title: 'Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall'
+  type: input
+  amount: 0.891297619047619
+  unit: kWh
+  link:
+    factor: heat-gas-steam
+    source: the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus
+      biogas do not cover (D-010)
+  source: the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas
+    do not cover (D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -1462,19 +1498,6 @@ exchanges:
     factor: electricity-site
     source: ASSUMED 20 m3 per batch x 0.03 kWh/kg
   source: ASSUMED 20 m3 per batch x 0.03 kWh/kg
-  pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-- key: consumable:sip-steam
-  title: Steam-in-place of the fermenter and its lines
-  type: input
-  amount: 209.3457976190476
-  unit: kWh
-  link:
-    factor: heat-biogas
-    source: ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)
-  source: ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -1566,7 +1589,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:b367b488a69cb64f0a34530c9174ce1cb7342307b109aef5ade61d896a0ff5ac
-    process.yaml: sha256:d57e1b88f83b90f08229a43661e1045c2d628e6376f0852014271854c3a742de
-    process/flowsheet.yaml: sha256:09fa4a1009788ada2486c5a400e1e8c1204498bbb13ac70c1f3d425b7cbba022
+    lca/lca.yaml: sha256:e682648f5614f845f93677157ecc1a4403b49ca2404974cd45740ae3c1edf267
+    process.yaml: sha256:e1b7579860b33f874ee478d3ab7a80adb6fc8063bf3bad5a5281e221baa7deb7
+    process/flowsheet.yaml: sha256:122c52d08a7a2a74c3653e28b6fef7986fe0ad2bc2b3a23abc2df74de0967299
     process/materials.yaml: sha256:138955cf55b55fdc24e90a38c965de15f4429e78656a1af4c0a0303cef396eb0

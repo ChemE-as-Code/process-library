@@ -76,8 +76,8 @@ flows:
   source: flowsheet crystalliser
 - key: feed:BGS
   free: true
-  source: 'heat of the plant''s own biogas boiler for the sterilisation, the extraction, the acetone column, the dryer, the finishing-suite air and the steam-in-place: internal, no burden of its own (the biogas carbon is biogenic,
-    D-010)'
+  source: 'heat of the plant''s own biogas boiler for the sterilisation, the extraction, the acetone column and the dryer: internal, no burden of its own (the biogas carbon is biogenic, D-010); the finishing-suite air heating
+    and the steam-in-place are the consumables gmp-sip-heat-*'
 - key: feed:AIRF
   free: true
   source: ambient air, resource without burden (the compressor power is in feed:POWER)
@@ -89,7 +89,8 @@ flows:
   source: heat of the biogas boiler used inside the plant (internal)
 - key: product:BGX
   free: true
-  source: 'surplus biogas (about 80 % of the methane) to upgrading or a flare outside the boundary; cut-off: no credit and no burden (D-010)'
+  source: 'surplus biogas, 19 % of the digester methane (24.1 kg of methane per kg of product): fired for the finishing-suite air heating and the steam-in-place, booked as the consumable gmp-sip-heat-surplus with its unburnt
+    methane; the 0.00 kg per kg left leaves the boundary without credit or burden (cut-off, D-010)'
 - key: product:VENT
   emission: true
   source: fermenter and seed off-gas
@@ -194,12 +195,26 @@ consumables:
   per_year: 448000.0
   source: 'ASSUMED: 800 m2 x 4 m x 20 /h = 17.8 m3/s, SFP 1500 W/(m3/s) on supply and extract, 8400 h (D-009, core ADR 0093 method by hand: its command needs a 3D layout)'
   factor: electricity-site
-- id: gmp-heat
-  title: Heating of the outdoor air of the finishing suite
+- id: gmp-sip-heat-boiler
+  title: 'Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use'
   unit: kWh
-  per_year: 944640.0
-  source: 'ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate is a cold-continental placeholder)'
+  per_year: 311158.7
+  source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh of finishing-suite air
+    heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
   factor: heat-biogas
+- id: gmp-sip-heat-surplus
+  title: 'Finishing-suite air heating and steam-in-place: surplus biogas fired'
+  unit: kWh
+  per_year: 2384499.1
+  source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at the boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of steam-in-place per
+    kg of product (D-009) (D-010)
+  factor: heat-surplus-biogas
+- id: gmp-sip-heat-purchased
+  title: 'Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall'
+  unit: kWh
+  per_year: 7486.9
+  source: the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas do not cover (D-010)
+  factor: heat-gas-steam
 - id: gmp-cool
   title: Cooling and humidification of the finishing suite's air
   unit: kWh
@@ -212,12 +227,6 @@ consumables:
   per_year: 376822.4
   source: ASSUMED 20 m3 per batch x 0.03 kWh/kg
   factor: electricity-site
-- id: sip-steam
-  title: Steam-in-place of the fermenter and its lines
-  unit: kWh
-  per_year: 1758504.7
-  source: ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)
-  factor: heat-biogas
 - id: aerobic-polish
   title: Aeration of the aerobic polishing of the digester effluent
   unit: kWh
