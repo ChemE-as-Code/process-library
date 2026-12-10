@@ -1,0 +1,69 @@
+# Components and templates of neopentyl-glycol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa
+# as the `chemicals` 1.5.2 package gives it (the salts: none, they do not boil; the decomposition
+# or melting point is not a boiling point).
+#
+# Property sources (DESIGN.md source register SRC-12): every value is a single fact as the
+# `chemicals` 1.5.2 or `thermo` 0.6.1 package gives it, with the package and its method named,
+# not open data (library ADR 0037); no table is copied. liquid_heat_capacity, kJ/(kmol K), is
+# the constant scripts/balance.py uses (D-009):
+# - measured values as thermo packages them: water 75.6 and methanol 94.1 (HEOS fits at 350 K),
+#   isobutanol 229.4 and triethylamine 256.9 (Zabransky splines at 350 K);
+# - thermo packages no measured liquid heat capacity of isobutyraldehyde, dissolved
+#   formaldehyde, formic acid, hydroxypivaldehyde, neopentyl glycol or the ester: their values
+#   are thermo's Dadgostar-Shaw estimates at 350 K (an estimation method, so ASSUMED);
+# - the dissolved salts and caustic take water's molar value times 1.2, ASSUMED (they are below
+#   2 wt% of any stream).
+# heat_of_vaporization, kJ/kmol, constant (the column condensers and reboilers of
+# scripts/balance.py and the MTT of `cheme process reactor-hazards`): thermo 0.6.1 at the normal
+# boiling point (HEOS fits for water and methanol, DIPPR Perry 8E for formaldehyde, formic acid
+# and triethylamine, VDI PPDS for isobutanol, Morgan-Kobayashi estimates for isobutyraldehyde,
+# hydroxypivaldehyde and the ester); neopentyl glycol the NIST WebBook's 79.4 kJ/mol at 415 K
+# (SRC-10), near C-304's top. The salts and the dissolved caustic do not evaporate.
+# No benchmarked property package of core covers these aqueous, amine and glycol liquids
+# (DESIGN.md L-2).
+#
+# Modelling choices (DESIGN.md D-004 to D-007):
+# - HCHO is the formaldehyde of the formalin; in water it is mostly methylene glycol and its
+#   oligomers, not separate components (its heat of solution is in scripts/balance.py).
+# - FA is the formic acid of the crossed Cannizzaro reaction; in the plant it is bound to the
+#   amine as triethylammonium formate until the caustic frees the amine (D-006). The salt is
+#   not a component: TEA and FA are carried separately.
+# - HPHP, hydroxypivalyl hydroxypivalate (the Tishchenko ester of hydroxypivaldehyde, the
+#   "NPG ester" of the sources), stands for every heavy ester.
+# - NAHPV, sodium hydroxypivalate, is the salt the caustic forms from the ester (D-006);
+#   NAFO, sodium formate, the salt of the formic acid. NAHPV has no CAS number of its own in
+#   PubChem as read (its acid, hydroxypivalic acid, is 4835-90-9).
+# - HPHP's normal boiling point, 664.5 K, is the estimate `chemicals` packages (no measured
+#   value); it only orders the heavies in the columns.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: IBAL, name: "Isobutyraldehyde (2-methylpropanal)", formula: C4H8O, cas: 78-84-2, molar_mass: 72.107, normal_boiling_point: 337.25, liquid_heat_capacity: 151.3, heat_of_vaporization: 32920}
+  - {id: HCHO, name: Formaldehyde (dissolved), formula: CH2O, cas: 50-00-0, molar_mass: 30.026, normal_boiling_point: 254.05, liquid_heat_capacity: 52.0, heat_of_vaporization: 23070}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.6, heat_of_vaporization: 40650}
+  - {id: MEOH, name: Methanol, formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 94.1, heat_of_vaporization: 35280}
+  - {id: TEA, name: Triethylamine, formula: C6H15N, cas: 121-44-8, molar_mass: 101.193, normal_boiling_point: 361.95, liquid_heat_capacity: 256.9, heat_of_vaporization: 30850}
+  - {id: HPA, name: "Hydroxypivaldehyde (3-hydroxy-2,2-dimethylpropanal)", formula: C5H10O2, cas: 597-31-9, molar_mass: 102.133, normal_boiling_point: 446.15, liquid_heat_capacity: 204.7, heat_of_vaporization: 47060}
+  - {id: NPG, name: "Neopentyl glycol (2,2-dimethylpropane-1,3-diol)", formula: C5H12O2, cas: 126-30-7, molar_mass: 104.149, normal_boiling_point: 480.15, liquid_heat_capacity: 220.0, heat_of_vaporization: 79400}
+  - {id: HPHP, name: "Hydroxypivalyl hydroxypivalate (3-hydroxy-2,2-dimethylpropyl 3-hydroxy-2,2-dimethylpropanoate; stands for the heavy esters)", formula: C10H20O4, cas: 1115-20-4, molar_mass: 204.266, normal_boiling_point: 664.5, liquid_heat_capacity: 409.4, heat_of_vaporization: 79040}
+  - {id: IBOL, name: "Isobutanol (2-methylpropan-1-ol)", formula: C4H10O, cas: 78-83-1, molar_mass: 74.123, normal_boiling_point: 380.99, liquid_heat_capacity: 229.4, heat_of_vaporization: 41810}
+  - {id: FA, name: Formic acid (as the amine's formate in the plant), formula: CH2O2, cas: 64-18-6, molar_mass: 46.025, normal_boiling_point: 374.15, liquid_heat_capacity: 68.5, heat_of_vaporization: 22070}
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37}
+  - {id: N2, name: Nitrogen (the inerts of the hydrogen), formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.35}
+  - {id: NAOH, name: Sodium hydroxide (dissolved), formula: NaOH, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 90.7}
+  - {id: NAFO, name: Sodium formate (dissolved), formula: CHNaO2, cas: 141-53-7, molar_mass: 68.007, liquid_heat_capacity: 90.7}
+  - {id: NAHPV, name: "Sodium hydroxypivalate (sodium 3-hydroxy-2,2-dimethylpropanoate, dissolved)", formula: C5H9NaO3, molar_mass: 140.114, liquid_heat_capacity: 90.7}
+templates:
+  - id: liquid
+    title: Aqueous aldol and hydrogenation liquors, crude and product (the gases at zero where none is dissolved)
+    components: [IBAL, HCHO, H2O, MEOH, TEA, HPA, NPG, HPHP, IBOL, FA, NAOH, NAFO, NAHPV, H2, N2]
+  - id: gas
+    title: Hydrogen with its inerts
+    components: [H2, N2, IBAL, HCHO, H2O, MEOH, TEA, HPA, NPG, HPHP, IBOL, FA, NAOH, NAFO, NAHPV]
+# property_method is a placeholder: no benchmarked package of core covers the aqueous
+# formaldehyde, amine, hydroxyaldehyde and glycol liquids (DESIGN.md L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

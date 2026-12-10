@@ -1,0 +1,107 @@
+# Goal and scope of the neopentyl-glycol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of neopentyl glycol from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the isobutyraldehyde to 2-ethylhexanol-1,
+# the formalin to formaldehyde-1, the hydrogen to hydrogen-1, the caustic soda to chlor-alkali-1
+# and the steam as heat, and the shared lci/mappings.yaml links electricity, cooling water and
+# the effluent's treatment through its proxies; there the triethylamine, the purge, the
+# methanol-isobutanol cut, the salt residue and the heavy ends stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of neopentyl glycol made by aldol addition of
+  isobutyraldehyde and formaldehyde with triethylamine and hydrogenation of the
+  hydroxypivaldehyde over copper chromite, with caustic treatment and distillation, at the
+  concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per kg
+  of neopentyl glycol, as the foreground for a cradle-to-gate study with the library's
+  isobutyraldehyde, formaldehyde, hydrogen and caustic soda.
+functional_unit: {product: NPGP, amount: 1, unit: kg, source: "1 kg of neopentyl glycol (modelled 99.76 wt%), molten at the plant gate to the flaker, stream S28 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Aldol addition of isobutyraldehyde to 50 wt% formalin with triethylamine (1.1 : 1 : 0.04 mol) in two recirculating loop reactors at 363 K and about 1 h, the unreacted isobutyraldehyde and free amine stripped at 40 kPa(a) and recycled; hydrogenation of the crude hydroxypivaldehyde over manganese-promoted copper chromite in two trickle beds at 433-443 K and 3600 kPa(a) with product recycle (US 4 855 515 A); caustic soda splits the amine formate and saponifies the ester, the amine is recovered and recycled, water, methanol and isobutanol taken off, the glycol evaporated off the sodium salts and distilled at 12 kPa(a); 80 kt/a in 8000 h; neopentyl glycol formed 90.5 % on the isobutyraldehyde and 87.6 % on the formaldehyde fed (the patent: 90.6 and 87 %), 88.2 % and 85.4 % in the product"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:IBAL
+    missing: "linked to processes/2-ethylhexanol-1 (lca/mappings.yaml): isobutanal 99.9 wt%, the oxo co-product, kg for kg"
+    source: "flowsheet stream S1, 0.783 kg/kg (D-003, D-004)"
+  - key: feed:FORM
+    missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% by methanol oxidation over iron molybdate, per kg of solution"
+    source: "flowsheet stream S2, 0.674 kg of 50 wt% formalin per kg (D-003, D-004)"
+  - key: feed:TEAF
+    missing: "not mapped (an Atlas gap, D-010): no library process makes triethylamine; connect to: triethylamine from ethanol and ammonia, per kg"
+    source: "flowsheet stream S3, 0.36 g/kg, the amine lost with the effluent (D-004, D-007)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
+    source: "flowsheet stream S9, 0.0235 kg/kg (D-003, D-005)"
+  - key: feed:NAOH
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution"
+    source: "flowsheet stream S18, 0.0324 kg/kg of 50 wt% solution (D-006)"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q8 (the caustic treatment vessel R-301), 0.055 kWh/kg; R-201's LP steam covers C-101 and C-302 inside the plant (D-009)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q9 (C-301), Q12 (E-303) and Q14 (C-304), 0.959 kWh/kg (D-009)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (P-201), P2 (K-201) and P3 (the circulation, column and vacuum pumps, an allowance), 0.0158 kWh/kg (D-009)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q2, Q4, Q6, Q7, Q10, Q11, Q13 and Q15: the reactor coolers, the condensers, R-201's trim cooler and the effluent cooler, 1.32 kWh/kg (D-009)"
+  # --- wastes to treatment and to the site's fuel
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of C-302's water bottoms (the water of the formalin, the caustic and the reactions, with 0.18 wt% methanol, 0.32 wt% isobutanol, 0.29 wt% glycol and 0.1 wt% amine)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
+    source: "flowsheet stream S25, 0.350 kg/kg (D-007)"
+  - key: product:OFFGAS
+    treatment: {kind: waste, route: "the hydrogen loop's purge (70 wt% hydrogen, 30 wt% nitrogen) to the site's fuel gas"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a hydrogen-rich off-gas in the site's boiler with its heat recovered, per kg"
+    source: "flowsheet stream S15, 0.0011 kg/kg (D-005)"
+  - key: product:LIGHTS
+    treatment: {kind: waste, route: "C-302's methanol-isobutanol cut (61 wt% isobutanol, 35 wt% methanol, 4 wt% water) burnt as liquid fuel on site; an isobutanol recovery is an option of the next stage"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a waste alcohol fuel in the site's boiler with heat recovery (or sale as crude isobutanol), per kg"
+    source: "flowsheet stream S24, 0.089 kg/kg (D-007)"
+  - key: product:SALT
+    treatment: {kind: waste, route: "E-303's residue (55 wt% sodium hydroxypivalate, 19 wt% sodium formate, 25 wt% glycol) to an incinerator with heat recovery; the sodium leaves as ash or carbonate"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of a salt-bearing organic residue (hazardous waste incineration), per kg"
+    source: "flowsheet stream S27, 0.061 kg/kg (D-006, D-007)"
+  - key: product:HEAVY
+    treatment: {kind: waste, route: "C-304's residue (83 wt% glycol, 17 wt% esters) to an incinerator or the site's boiler with heat recovery"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: incineration of a non-halogenated liquid organic residue with heat recovery, per kg"
+    source: "flowsheet stream S29, 0.012 kg/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of isobutyraldehyde, formaldehyde, triethylamine, hydrogen and methanol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the isobutyraldehyde, formalin, amine and crude tanks (nitrogen-blanketed, vented to a scrubber or the fuel gas, ASSUMED) is not estimated (D-010)."}
+  - {id: vacuum-vents, method: non-routine, equipment: [C-101, C-301, E-303, C-304], reason: "The vacuum pumps' vents (the air leaking in with the vapour it carries) are not estimated: no P&ID and no leak rates at the concept stage (D-010)."}
+consumables:
+  - id: copper-chromite
+    title: "Hydrogenation catalyst (Mn-promoted copper chromite) of R-201, replaced"
+    unit: t
+    per_year: 326
+    missing: "not mapped (an Atlas gap, D-010): no library process makes copper chromite catalyst; connect to: copper chromite catalyst from copper and chromium salts, calcined, per kg (with its disposal as a chromium-bearing waste)"
+    source: "A bounding guess, ASSUMED (DESIGN.md D-010): R-201's 163 t (SRC-1's WHSV 1.0 and 0.1 1/h on 14.8 t/h of feed) replaced every 4000 h, the time over which US 3 808 280 A saw no activity loss for its cobalt-copper-manganese catalyst (a lower bound of a life, for a different catalyst, so this overstates the replacement): 163 t x 8000/4000 = 326 t/a, 4.1 g per kg of NPG. Its disposal is not inventoried."
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with isobutyraldehyde, formaldehyde, hydrogen and steam supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1419, unreviewed"

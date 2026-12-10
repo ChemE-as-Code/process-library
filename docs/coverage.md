@@ -268,6 +268,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 157 | `glycine` | Glycine (ammonolysis of monochloroacetic acid; Strecker and hydantoin routes) | nitrogen-organics | <1 (wikipedia-glycine) | n/a | mca-hmt, strecker, hydantoin | - | 2 | glycine-1 (T2) |
 | 158 | `pentaerythritol` | Pentaerythritol (from acetaldehyde and formaldehyde, sodium formate co-product) | oxygenates | n/a | n/a | sodium-hydroxide, calcium-hydroxide | - | 2 | pentaerythritol-1 (T2) |
 | 159 | `trimethylolpropane` | Trimethylolpropane (TMP) | oxygenates | <1 (wikipedia-trimethylolpropane) | n/a | cannizzaro, hydrogenation | - | 2 | trimethylolpropane-1 (T2) |
+| 160 | `neopentyl-glycol` | Neopentyl glycol (aldol addition of isobutyraldehyde and formaldehyde, hydrogenation) | oxygenates | <1 (molecules-2021-npg) | n/a | hydrogenation, cannizzaro | - | 2 | neopentyl-glycol-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

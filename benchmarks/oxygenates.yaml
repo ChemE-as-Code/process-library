@@ -58,6 +58,9 @@
 # solubility from, so it is not independent; the Dow yields are another applicant's, counted as
 # tablet-grade crystals only. The anhydride records no_open_reference.
 #
+# neopentyl-glycol-1 (#1419): no open source gives a plant's consumptions independent of the
+# dataset's patent; both KPIs record no_open_reference with the stoichiometric floor.
+#
 # tert-butanol-1:
 # The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the Tier 2
 # dataset (2026-12, issue #155) takes its reactor train from Oxeno's US 7,179,948 B2 and models no
@@ -531,6 +534,14 @@ kpis:
     title: Hydrogen consumption per kg of 1,6-hexanediol (dimethyl adipate hydrogenation)
     unit: kg/kg
     no_open_reference: "No open source with a plant's hydrogen use per kg of 1,6-hexanediol found (searched 2026-12-10 as for hdo-specific-adipic-acid; US 8 124 815 B2 Example 1 gives 4.5 mol of fresh hydrogen per mol of DMA at laboratory scale, the basis of this entry's spec, so not an independent reference). The stoichiometric floor is 0.0682 kg/kg (4 x 2.016 / 118.176)."
+  npg-specific-isobutyraldehyde:
+    title: Isobutyraldehyde consumption per kg of neopentyl glycol (aldol-hydrogenation route)
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's isobutyraldehyde use per kg of neopentyl glycol found (searched 2026-12-10: US 4 855 515 A, the dataset's own source, gives yields on isobutyraldehyde, not a consumption per product; EP 0 935 594 B1, US 7 368 612 B2, US 9 353 032 B2, US 4 250 337 A and US 3 808 280 A give conditions and compositions; the Molecules 2021 review none). The stoichiometric floor is 0.6923 kg/kg (72.107 / 104.149)."
+  npg-specific-hydrogen:
+    title: Hydrogen consumption per kg of neopentyl glycol (hydroxypivaldehyde hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of neopentyl glycol found (searched 2026-12-10 as for npg-specific-isobutyraldehyde; US 4 250 337 A gives a cycle and fresh gas rate of a laboratory unit, not per product). The stoichiometric floor is 0.0194 kg/kg (2.016 / 104.149)."
 
   vam-specific-ethylene:
     title: Ethylene consumption per kg of vinyl acetate (gas-phase acetoxylation)
@@ -1137,3 +1148,9 @@ datasets:
           (DESIGN.md D-006, D-007), so 0.610 kg/kg at the 90 % reactor yield of US 3 183 274 A,
           just above the range's top (0.609 at 88.3 %).
       tmp-specific-sodium-formate: {expression: product:NAFOP / product:TMPP, per: product:TMPP}
+  - process: neopentyl-glycol-1
+    dataset: neopentyl-glycol-by-aldol-addition-of-isobutyraldehyde-and-formaldehyde-and-hydrogenation-80-kt-a
+    conditions: {technology: "aldol addition of isobutyraldehyde to 50 wt% formalin with triethylamine at 363 K, hydrogenation over Mn-promoted copper chromite at 433-443 K and 3600 kPa(a), caustic treatment, amine recovery, salt evaporation, vacuum distillation; 80 kt/a", basis: "concept balance, conversions fitted to the overall yields of US 4 855 515 A, ASSUMED splits, hydrogen ratio and purge (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      npg-specific-isobutyraldehyde: {expression: feed:IBAL / product:NPGP, per: product:NPGP}
+      npg-specific-hydrogen: {expression: feed:H2F / product:NPGP, per: product:NPGP}
