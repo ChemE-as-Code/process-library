@@ -295,6 +295,16 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
 
+  thiamine-specific-acrylonitrile:
+    title: Acrylonitrile consumption per kg of thiamine chloride hydrochloride (Grewe diamine route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acrylonitrile use per kg of thiamine found independent of the dataset (searched 2026-12-10: the patents the dataset rests on, US 5 434 291 A, US 3 954 756 A, US 4 716 243 A, US 11 834 425 B2, give laboratory examples per step; the market data of the issue give volumes and prices only). The stoichiometric floor is 0.157 kg/kg (one mole of acrylonitrile per mole of thiamine, 53.06 / 337.26); thiamine-1's 0.58 kg/kg is that over its 0.79 amination selectivity, the 0.65 formylation derived from the no-CO example and the yields of the later steps."
+  thiamine-specific-hydrogen-peroxide:
+    title: Hydrogen peroxide (50 wt%) per kg of thiamine chloride hydrochloride
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's oxidant use per kg of thiamine found (searched 2026-12-10 as for thiamine-specific-acrylonitrile). US 11 834 425 B2 gives a molar ratio of 1 : 1.05 in Example 1 (range 1 : 0.9 to 5, preferred 1 : 1.2 to 4), which cannot give the sulfate; the element balance of the sulfate-forming oxidation needs 3 mol, as Yoshida and Udoki (Yakugaku Zasshi 72, 1952, 966) use (0.30 kg/kg of 100 % H2O2 at full yield; thiamine-1: 0.80 kg/kg of the 50 wt% solution with 5 % excess)."
+
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -393,3 +403,9 @@ datasets:
     kpis:
       ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
       ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+  - process: thiamine-1
+    dataset: thiamine-chloride-hydrochloride-by-the-grewe-diamine-route-2000-t-a
+    conditions: {technology: "Grewe diamine route from acrylonitrile (aminopropionitrile, enamine, acetamidine, hydrolysis), chloroketone from acetylbutyrolactone, CS2 thiazole build-up, H2O2 oxidation, ethanolic HCl; continuous year-average balance, 2000 t/a", basis: "concept mass balance by conversions and recoveries, ASSUMED yields and solvents", region: CN, year: 2026}
+    kpis:
+      thiamine-specific-acrylonitrile: {expression: feed:ACNF / product:THCL, per: product:THCL}
+      thiamine-specific-hydrogen-peroxide: {expression: feed:H2O2F / product:THCL, per: product:THCL}
