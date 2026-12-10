@@ -38,8 +38,10 @@ Headline numbers and their caveats:
 - The yields are one row of a laboratory table (SRC-1, Table I), read with an ASSUMED
   interpretation of its columns (D-004). An ideal-gas equilibrium model was rejected: it misses
   the equilibrium slate an open source reports by a factor of two (D-004).
-- The recycle of unwanted amines that equilibrium-controlled plants use is not modelled: no open
-  source gives the reactor's response to it (D-004, O-1).
+- This is a fixed-slate case: the plant sells the reactor's own split (39/49/12 wt%) and does not
+  recycle unwanted amines to the reactor, which equilibrium-controlled plants do to set their
+  slate. No open source gives the reactor's response to a recycled amine, so a real plant's split
+  would differ from this one (D-004, O-1).
 - MEA, DEA and TEA are co-products, allocated by mass (39.3, 49.2, 11.5 %); no open prices were
   sourced for the price-ratio test (D-010). Ethanol, ammonia and hydrogen are linked to
   ethanol-1, ammonia-1 and hydrogen-1.
