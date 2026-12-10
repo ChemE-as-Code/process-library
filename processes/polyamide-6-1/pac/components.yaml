@@ -1,0 +1,91 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:ff06d59fa37ea2e9564e087a9c1d534f069e49b0dfc4890ad1fd34c6f97bce6a
+#
+# The header of process/materials.yaml:
+# Components and templates of polyamide-6-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formula (C 12.011, H 1.008, N 14.007, O 15.999); normal boiling and
+# melting points in K at 101.325 kPa; heat capacities in kJ/(kmol K), one constant value per
+# component (core's model, L-3).
+#
+# The polymer (DESIGN.md D-005, L-1). Polyamide 6 is carried per structural unit, as the library
+# carries polyamide 66, PET and the polyolefins (docs/registry.md, the polymer rule): one
+# caprolactam unit PA6U (C6H11NO, -NH(CH2)5CO-, the registry's repeat unit of polyamide-6) and
+# one pseudo-component per chain for its two ends:
+# - WEND (formula H2O): the H on the amine end and the OH on the carboxyl end of a chain
+#   H-[NH(CH2)5CO]n-OH that water opened (hydrolytic initiation);
+# - ACEND (formula C2H4O2): the acetyl end CH3CO- and the carboxyl OH of a chain
+#   CH3CO-[NH(CH2)5CO]n-OH capped by the acetic acid chain regulator.
+# Every chain carries exactly one of the two, so the number of chains is WEND + ACEND, the
+# number-average degree of polymerisation PA6U / (WEND + ACEND) and Mn the polymer's mass over
+# (WEND + ACEND): every chain end is counted (core#410). The element balance closes exactly with
+# these formulas. The cyclic oligomers (dimer to about nonamer, no ends) are lumped as one
+# component CYD with the cyclic dimer's formula (C12H22N2O2, 1,8-diazacyclotetradecane-2,9-dione):
+# their mass is right, their mole count is that of dimers (D-005).
+#
+# Property sources (DESIGN.md source register; package values are single facts with the package
+# and its method named, library ADR 0037):
+# - normal boiling and melting points from chemicals 1.5.2 (caprolactam and acetic acid CRC_ORG
+#   and OPEN_NTBKM, water HEOS and OPEN_NTBKM);
+# - liquid heat capacities at 508 K, the middle of the VK tube's reaction zones (483 to 533 K),
+#   the only step whose duty core calculates (R101): caprolactam 308.4 J/(mol K) (thermo 0.6.1,
+#   ZABRANSKY_SPLINE_C); acetic acid 147.0 at 400 K (thermo 0.6.1, VDI_TABULAR, the highest
+#   temperature it stays liquid near; ACEND takes it); water 75.5 (WEND takes it; water's own
+#   value matters little in the melt, 0.15 wt%);
+# - polyamide 6 (PA6U): the recommended heat capacity of molten (and amorphous) nylon 6 of Gaur,
+#   Lau, Wunderlich and Wunderlich (1983, J. Phys. Chem. Ref. Data 12, 65, eq. 9: Cp = 0.1526 T +
+#   223.95 J/(mol K), 313 to 600 K) at 508 K: 301.5 kJ/(kmol K); the same equation, the
+#   equilibrium melting point 543 K and heat of fusion 26.0 kJ/mol (Table 15) are used by
+#   scripts/balance.py for the pellets;
+# - the cyclic oligomers CYD: twice the polymer unit's value, ASSUMED (no open value read);
+# - heats of vaporization at the normal boiling point: water 40651 (thermo 0.6.1 HEOS_FIT),
+#   caprolactam 52753 (thermo 0.6.1, MORGAN_KOBAYASHI, an estimation method), acetic acid 23921
+#   (thermo 0.6.1, DIPPR_PERRY_8E); scripts/balance.py takes them at its own temperatures from
+#   thermo.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: caprolactam_monomer
+    Label: Caprolactam (monomer)
+    CASRegistryNumber: 105-60-2
+    MolecularFormula: C6H11NO
+    MolecularWeight: {value: 113.160, unit: kg/kmol}
+    NormalBoilingPoint: {value: 543.95, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: acetic_acid_chain_regulator
+    Label: Acetic acid (chain regulator)
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: pa6u
+    Label: 'Polyamide 6, per caprolactam unit C6H11NO'
+    CASRegistryNumber: 25038-54-4
+    MolecularFormula: C6H11NO
+    MolecularWeight: {value: 113.160, unit: kg/kmol}
+  - id: wend
+    Label: 'Chain ends of a water-initiated chain (H- and -OH, one H2O per chain)'
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+  - id: acend
+    Label: 'Chain ends of an acetic-acid-capped chain (CH3CO- and -OH, one C2H4O2 per chain)'
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+  - id: cyd
+    Label: 'Cyclic oligomers of caprolactam, lumped as the cyclic dimer C12H22N2O2'
+    MolecularFormula: C12H22N2O2
+    MolecularWeight: {value: 226.320, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}

@@ -3,25 +3,26 @@
 # ChemE-as-Code/process-library#163. Values marked ASSUMED are engineering choices of this
 # concept study, not client or licensor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: distilled iodomethane to storage at the battery limit
-  iodomethane_t_per_year: 500          # ASSUMED (D-002): a fine-chemical batch scale, no open market figure used
-  operating_hours_per_year: 7920       # ASSUMED (D-002): 330 days of 24 h, batch operation
-  batch_kg: 1465.15                    # ASSUMED (D-003): one batch of distilled product every 23.2 h
+  iodomethane: {value: 500, unit: t/a, provenance: assumed}          # ASSUMED (D-002): a fine-chemical batch scale, no open market figure used
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}       # ASSUMED (D-002): 330 days of 24 h, batch operation
+  batch: {value: 1465.15, unit: kg, provenance: assumed}                    # ASSUMED (D-003): one batch of distilled product every 23.2 h
   batches_per_year: 341.3              # from the recipe (process/recipe.yaml, D-003)
 feeds:
   - name: Methanol (methanol-1)
     source_of_values: "methanol-1's product: 0.999111 mol methanol, 500 ppm water by mass (D-004); 3.319 mol per mol of iodine (CN 114195616 B, Example 1)"
     composition: "methanol 99.95 wt%, water 0.05 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
   - name: Red phosphorus (merchant; no library producer)
     source_of_values: "ASSUMED 100 % (the patent's 98.5-99 % grade, impurities not modelled); 0.8496 mol per mol of iodine (CN 114195616 B, Example 1; D-004)"
     composition: "phosphorus (red) 100 %"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Iodine (iodine-1)
     source_of_values: "iodine-1's product: 99.8 wt% I2, 0.2 wt% water (D-004); dosed as a solid through a closed feeder"
     composition: "iodine 99.8 wt%, water 0.2 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
   - name: Sodium thiosulfate solution, 5 wt% (merchant thiosulfate in process water)
     source_of_values: ASSUMED (D-008)
   - name: Process water (washes)
@@ -29,7 +30,7 @@ feeds:
 products:
   - name: Iodomethane
     purity: "specification CN 114195616 B Examples 1-3, 99.5 to 99.7 %; the model gives 99.86 wt%, 0.14 wt% methanol and 0.2 ppm water (core batch rectification on an ideal liquid, above the source, D-010, D-016); the source gives water below 80-200 ppm"
-    delivery: {temperature_K: 283.15, pressure_kPa_a: 101.325, battery_limit: dark storage under nitrogen}
+    delivery: {temperature: {value: 283.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: dark storage under nitrogen}
   - name: Phosphorous acid residue to treatment
     note: "phosphorous acid with methanol, unreacted red phosphorus, 1.2 mol% iodomethane and some iodine; 0.31 kg per kg of product; its use or treatment is not described by the source (D-007, D-013)"
   - name: Final still residue to hazardous-waste incineration
@@ -38,14 +39,14 @@ products:
     note: "water with methanol, sodium thiosulfate, iodide and tetrathionate and dissolved iodomethane, 0.76 kg per kg of product (D-008)"
 utilities:
   - {name: Electric power, use: "agitators of R-101, V-102 and C-104, the iodine feeder, the loop and transfer pumps, the vent fan (D-011)"}
-  - {name: LP steam, pressure_kPa_a: 350, use: "the pressurised hot-water loops of R-101 and C-104 at 363.15/358.15 K (D-011)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the overhead condenser E-101, the column's condenser, the residues' cooling", note: ASSUMED}
-  - {name: Chilled water, supply_K: 278.15, return_K: 283.15, use: "R-101's jacket during the dosing", note: ASSUMED}
-  - {name: Chilled brine, supply_K: 258.15, return_K: 263.15, use: "the vent condenser E-102 and the product subcooler E-105", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "the pressurised hot-water loops of R-101 and C-104 at 363.15/358.15 K (D-011)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the overhead condenser E-101, the column's condenser, the residues' cooling", note: ASSUMED}
+  - {name: Chilled water, supply_temperature: {value: 278.15, unit: K, provenance: assumed}, return_temperature: {value: 283.15, unit: K, provenance: assumed}, use: "R-101's jacket during the dosing", note: ASSUMED}
+  - {name: Chilled brine, supply_temperature: {value: 258.15, unit: K, provenance: assumed}, return_temperature: {value: 263.15, unit: K, provenance: assumed}, use: "the vent condenser E-102 and the product subcooler E-105", note: ASSUMED}
   - {name: Nitrogen, use: "inerting R-101 and the phosphorus tank, blanketing the work-up (per batch, lca/lca.yaml)", note: ASSUMED}
 site:
   location: ASSUMED generic fine-chemicals site with methanol and iodine supply, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route of CN 114195616 B (Examples 1-3): red phosphorus and methanol, iodine, the reaction at total reflux at 39-45 C, the crude distilled off up to 90 C, washed with sodium thiosulfate solution and water, dried over calcium chloride and a 4A molecular sieve, distilled (D-001)."

@@ -6,11 +6,12 @@
 # values marked ASSUMED are engineering choices of this concept study, not owner, licensor or
 # vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: polycarbonate pellets from the strand pelletiser P-301 to the silos
-  product_t_per_d: 300                  # 12.5 t/h
+  product: {value: 300, unit: t/d}                  # 12.5 t/h
   product_kg_per_h: 12500               # 100 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Bisphenol A
@@ -20,11 +21,11 @@ feeds:
   - name: Phosgene
     terminal: PHOS
     source_of_values: "phosgene-1's liquid phosgene taken as pure, 1.15 mol per mol of bisphenol A (PBL/TNO MIDDEN 2021: 15 mol% excess; US 6 613 868 B2: 1.12 to 1.22 of the theoretical) (D-004)"
-    composition_mol_percent: {phosgene: 100}
+    composition: {basis: mole, unit: "%", values: {phosgene: 100}}
   - name: Caustic soda 50 wt%
     terminal: NAOH
     source_of_values: "chlor-alkali-1's product; 2.1 mol NaOH per mol of bisphenol A in the dissolver (US 8 106 144 B2, example 1a), the rest in the reactors for 0.03 wt% free NaOH in the brine (ASSUMED) (D-004)"
-    composition_wt_percent: {sodium hydroxide: 50, water: 50}
+    composition_wt: {sodium hydroxide: {value: 50, unit: "%", provenance: assumed}, water: {value: 50, unit: "%", provenance: assumed}}
   - name: Phenol (chain terminator)
     terminal: PHOH
     source_of_values: "acetone-1's phenol, 4.5 mol% of the bisphenol A (US 5 043 203 A, example 1) (D-004)"
@@ -36,24 +37,24 @@ feeds:
   - name: Hydrochloric acid 33 wt%
     terminal: HCLA
     source_of_values: "hydrogen-chloride-1's product, for an acid wash at 0.6 wt% HCl (US 8 106 144 B2: 0.5 to 1.0 wt%) (D-006)"
-    composition_wt_percent: {hydrogen chloride: 33, water: 67}
+    composition_wt: {hydrogen chloride: {value: 33, unit: "%"}, water: {value: 67, unit: "%"}}
   - name: Demineralised water
     terminal: DMW
     source_of_values: "the dissolver (for 15 wt% bisphenol A), the acid wash, the water washes and the pelletiser's water bath, at fixed ratios (D-004, D-006, D-007)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
 products:
   - name: Polycarbonate pellets
     terminal: PC
     purity: "Bisphenol A homopolycarbonate, phenyl carbonate end-capped: about 43 bisphenol A units per chain (Mn about 11 200 g/mol, every chain end counted), 80 ppm phenolic OH, 0.5 ppm dichloromethane (all from the ASSUMED conversions and splits, D-005); a general-purpose moulding grade (US 5 043 203 A reports Mw 21 800 to 23 000 at 4.5 mol% phenol)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 600, saturation_K: 431.98, use: "the pre-evaporator and the brine stripper's reboiler", note: "ASSUMED level (D-008)"}
-  - {name: Heat-transfer medium, supply_K: 603.15, return_K: 583.15, use: "the strand evaporator", note: "ASSUMED, natural-gas-fired HTM heater (D-008)"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 303.15, note: "ASSUMED (D-008); reactors, solvent condensers, pelletiser and extruder barrel, brine cooler"}
+  - {name: LP steam, pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 431.98, unit: K, provenance: assumed}, use: "the pre-evaporator and the brine stripper's reboiler", note: "ASSUMED level (D-008)"}
+  - {name: Heat-transfer medium, supply_temperature: {value: 603.15, unit: K, provenance: assumed}, return_temperature: {value: 583.15, unit: K, provenance: assumed}, use: "the strand evaporator", note: "ASSUMED, natural-gas-fired HTM heater (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 303.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); reactors, solvent condensers, pelletiser and extruder barrel, brine cooler"}
   - {name: Electric power, use: "dissolver, reactor loop pump and agitators, wash centrifuges, extruder, pelletiser, vacuum pumps, vent refrigeration, pumps (D-008)"}
 site:
   location: ASSUMED generic site integrated with a chlor-alkali, phosgene and bisphenol A complex, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Bisphenol A dissolved at 15 wt% with 2.1 mol NaOH per mol (US 8 106 144 B2, example 1a); phosgene 1.15 mol per mol, phenol 4.5 mol% (D-004)."
   - "The pump loop and tubular reactor lumped as one conversion step at 309 K (99.995 % of the bisphenol A and 99.7 % of the phenol built in), the catalysed residence reactors as a second one (the excess phosgene hydrolysed); conversions ASSUMED (D-005)."

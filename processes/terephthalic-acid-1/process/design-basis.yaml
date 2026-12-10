@@ -4,26 +4,27 @@
 # 6.11, US 5 723 656 A, US 5 961 942 A and US 3 584 039 A (DESIGN.md source register); values
 # marked ASSUMED are engineering choices of this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dry purified terephthalic acid from the PTA dryer D-401 to the silos
-  product_t_per_d: 3000                 # 125 t/h
+  product: {value: 3000, unit: t/d}                 # 125 t/h
   product_kg_per_h: 125000              # 1000 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: p-Xylene
     terminal: PX
     source_of_values: "commercial p-xylene taken as pure (D-003); flow solved for 1000 kt/a of PTA"
-    composition_mol_percent: {p-xylene: 100}
-    conditions: {pressure_kPa_a: 2200, temperature_K: 298.15}   # ASSUMED, pumped from storage
+    composition: {basis: mole, unit: "%", values: {p_xylene: 100}}
+    conditions: {pressure: {value: 2200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped from storage
   - name: Acetic acid (make-up)
     terminal: HAC
     source_of_values: "glacial acetic acid (acetic-acid-1's product); flow solved for 3.5 kg acetic acid per kg p-xylene in the reactor feed (ASSUMED, D-005)"
-    composition_mol_percent: {acetic acid: 100}
+    composition: {basis: mole, unit: "%", values: {acetic_acid: 100}}
   - name: Hydrobromic acid 48 wt% (bromide promoter make-up)
     terminal: HBRA
     source_of_values: "flow solved for 800 ppm(wt) HBr in the reactor feed (ASSUMED, D-004); cobalt and manganese acetates are bought per year outside the flowsheet (lca/lca.yaml consumables, D-010)"
-    composition_wt_percent: {hydrogen bromide: 48, water: 52}
+    composition_wt: {hydrogen bromide: {value: 48, unit: "%", provenance: assumed}, water: {value: 52, unit: "%", provenance: assumed}}
   - name: Process air
     terminal: AIR
     source_of_values: "flow solved for 3.0 mol% O2 in the off-gas after the high-pressure absorber (US 5 961 942 A's typical oxidation effluent gas, taken as that gas)"
@@ -31,19 +32,19 @@ feeds:
   - name: Demineralised water for the high-pressure absorber
     terminal: SCW
     source_of_values: "0.15 kg per kg p-xylene, ASSUMED (D-005)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
   - name: Demineralised water for the purification
     terminal: DMW
     source_of_values: "2.6 t per t PTA to the purification slurry, the midpoint of CN 105001073 A's 2.2 to 3.0 t/t of demineralised water for conventional plants, ASSUMED all to the purification (D-006)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
   - name: Hydrogen
     terminal: H2
     source_of_values: "about 3 times what the 4-carboxybenzaldehyde takes (inside US 3 584 039 A's 1 to 5 mol excess), ASSUMED; hydrogen-1's product"
-    composition_mol_percent: {hydrogen: 100}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 100}}
   - name: Caustic soda 50 wt%
     terminal: NAOH
     source_of_values: "about 1.2 times the HBr the catalytic oxidiser forms, ASSUMED (D-007); chlor-alkali-1's product"
-    composition_wt_percent: {sodium hydroxide: 50, water: 50}
+    composition_wt: {sodium hydroxide: {value: 50, unit: "%", provenance: assumed}, water: {value: 50, unit: "%", provenance: assumed}}
 products:
   - name: Purified terephthalic acid
     terminal: PTA
@@ -52,14 +53,14 @@ products:
     terminal: LPX
     use: "LP steam 500 kPa(a) raised in the oxidation reactor's overhead condensers, beyond the plant's own LP users; to the site (D-008)"
 utilities:
-  - {name: LP steam (own), pressure_kPa_a: 500, saturation_K: 425.0, use: "raised from the reactor overhead; the dehydration column, the residue still, both dryers and the off-gas preheat to 413 K", note: ASSUMED level}
-  - {name: Hot oil, supply_K: 603.15, return_K: 573.15, use: "the off-gas preheat above 413 K and the hydrogenation feed's final heater", note: "ASSUMED, natural-gas-fired heater (D-008)"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); trim condensers, crystallisers' flash condensers, the dehydration column's condenser, the purification crystallisers' remaining flash"}
+  - {name: LP steam (own), pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 425.0, unit: K, provenance: assumed}, use: "raised from the reactor overhead; the dehydration column, the residue still, both dryers and the off-gas preheat to 413 K", note: ASSUMED level}
+  - {name: Hot oil, supply_temperature: {value: 603.15, unit: K, provenance: assumed}, return_temperature: {value: 573.15, unit: K, provenance: assumed}, use: "the off-gas preheat above 413 K and the hydrogenation feed's final heater", note: "ASSUMED, natural-gas-fired heater (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); trim condensers, crystallisers' flash condensers, the dehydration column's condenser, the purification crystallisers' remaining flash"}
   - {name: Electric power, use: "the air compressor's motor beside the expander, pumps, agitators, filters, dryers (D-008)"}
 site:
   location: ASSUMED generic site with a p-xylene supply (aromatics complex) and a steam header that takes LP steam, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Oxidation at 473 K and 2000 kPa(a) (AP-42 6.11) as one conversion step: 99.85 % of the fresh p-xylene converted in a pass, 97.3 % of it to terephthalic acid; the recycled intermediates partly oxidised (OX5, OX6); acetic acid burnt to CO and CO2 and converted to methyl acetate and methyl bromide at ASSUMED fractions that reproduce CN 105001073 A's 655 kg p-xylene and 40 kg acetic acid per t and US 5 961 942 A's off-gas (D-004)."
   - "The overhead condensers, crystallisers, filters, dryers, absorber, residue still and dehydration column are component splits with ASSUMED shares (D-005); the dehydration column's duty from the n-propyl acetate/water heteroazeotrope at 1.3 times the minimum boil-up, ASSUMED (D-008)."

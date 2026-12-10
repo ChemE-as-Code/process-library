@@ -3,48 +3,124 @@
 # after the process concept of König et al. (2015) and the flowsheet. Duties from
 # process/flowsheet.yaml (core or scripts/balance.py). Design pressures, temperatures, materials
 # and sizes are not set yet (basic engineering). All values ASSUMED unless a source is named.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
   # --- syngas section (SYN)
-  - {tag: E-100, type: HeatExchanger, service: "CO2 let-down valve and heater (FT steam), dense CO2 at 15.3 MPa to gas at 2.9 MPa(a)",
-     notes: "1.49 MW (Q10): isenthalpic let-down from 303.15 K would end at about 266 K (Span-Wagner, CoolProp), so the CO2 is heated to 313.15 K with steam from the FT reactor (D-003). The pipeline side rated for 15.3 MPa; relief on the low-pressure side for a failed-open let-down valve (D-012)."}
-  - {tag: E-106, type: HeatExchanger, service: "Process steam generator: demineralised water to steam at 3.0 MPa(a), 523 K, heated by the reformer effluent (part of the E-103 train)",
-     notes: "1.76 MW (Q8), 2.31 t/h of steam: 5 mol% in the reformer feed against coking (König et al. 2015 section 3.2, D-004)."}
-  - {tag: E-101, type: TubularHeatExchanger, service: "Reformer feed-effluent exchanger: feed 327 to 653 K against the effluent 1173 to 880 K",
-     notes: "8.14 MW (Q5). Hot side syngas with 20 mol% steam at 1173 K: metal dusting is the known risk of CO-rich gas between about 700 and 1100 K; materials are a basic-engineering decision (D-012)."}
-  - {tag: H-101, type: Furnace, service: "RWGS reformer furnace: radiant section with the catalyst tubes R-101, convection coils E-102 (feed superheater), E-303 (fractionator feed heater) and E-105 (air preheater)",
-     notes: "Fired with the loop purge and the fractionator's light ends only (4.77 t/h, 24.0 MW LHV, about 30 mol% CO2); radiant heat 15.3 MW (Q1) with a bridgewall of about 1283 K, convection 6.0 + 1.40 + 3.37 MW, stack 428 K, 2 mol% O2 in the wet flue gas (D-008)."}
-  - {tag: R-101, type: TubularReactor, service: "RWGS reformer tubes (nickel catalyst) in the radiant section of H-101",
-     notes: "Feed 873 K, outlet 1173.15 K and 2.7 MPa(a) at ideal-gas equilibrium of RWGS and methane reforming (König et al. 2015 section 3.2: 900 C, Gibbs reactor); the recycled C2+ to methane in the inlet zone (R101A in the flowsheet, 0.68 MW released). 70 % of the feed CO2 converted per pass, 5.1 mol% methane at the outlet (D-004)."}
-  - {tag: E-103, type: TubularHeatExchanger, service: "Reformer effluent heat recovery train: hydrocracker feed heater E-301, process steam generator E-106, FT feed trim heater E-201",
-     notes: "3.45 MW in all (Q6 to Q8), effluent 880 to 749 K (D-009)."}
-  - {tag: E-104, type: TubularHeatExchanger, service: "Reformer effluent trim cooler (cooling water) to 303 K",
-     notes: "17.5 MW (Q9) from 749 K, condensing the reaction water: heat a site with a steam user would recover (D-009)."}
-  - {tag: V-101, type: Separator, service: "Reformer knock-out drum (reaction water) at 303 K and 2.6 MPa(a)",
-     notes: "9.77 t/h of water; the syngas leaves saturated (König et al. 2015 section 3.2: knock-out at 30 C), D-004."}
-  - {tag: K-101, type: Fan, service: "Combustion air fan of H-101",
-     notes: "31.9 t/h of air to 106 kPa(a), 48 kW (W4, isentropic efficiency 0.75 ASSUMED), D-008."}
+  - id: eq_e100
+    TagName: E-100
+    type: HeatExchanger
+    EquipmentDescription: 'CO2 let-down valve and heater (FT steam), dense CO2 at 15.3 MPa to gas at 2.9 MPa(a)'
+    note: '1.49 MW (Q10): isenthalpic let-down from 303.15 K would end at about 266 K (Span-Wagner, CoolProp), so the CO2 is heated to 313.15 K with steam from the FT reactor (D-003). The pipeline side rated for 15.3 MPa; relief on the low-pressure side for a failed-open let-down valve (D-012).'
+  - id: eq_e106
+    TagName: E-106
+    type: HeatExchanger
+    EquipmentDescription: 'Process steam generator: demineralised water to steam at 3.0 MPa(a), 523 K, heated by the reformer effluent (part of the E-103 train)'
+    note: '1.76 MW (Q8), 2.31 t/h of steam: 5 mol% in the reformer feed against coking (König et al. 2015 section 3.2, D-004).'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Reformer feed-effluent exchanger: feed 327 to 653 K against the effluent 1173 to 880 K'
+    note: '8.14 MW (Q5). Hot side syngas with 20 mol% steam at 1173 K: metal dusting is the known risk of CO-rich gas between about 700 and 1100 K; materials are a basic-engineering decision (D-012).'
+  - id: eq_h101
+    TagName: H-101
+    type: Furnace
+    EquipmentDescription: 'RWGS reformer furnace: radiant section with the catalyst tubes R-101, convection coils E-102 (feed superheater), E-303 (fractionator feed heater) and E-105 (air preheater)'
+    note: 'Fired with the loop purge and the fractionator''s light ends only (4.77 t/h, 24.0 MW LHV, about 30 mol% CO2); radiant heat 15.3 MW (Q1) with a bridgewall of about 1283 K, convection 6.0 + 1.40 + 3.37 MW, stack 428 K, 2 mol% O2 in the wet flue gas (D-008).'
+  - id: eq_r101
+    TagName: R-101
+    type: TubularReactor
+    EquipmentDescription: RWGS reformer tubes (nickel catalyst) in the radiant section of H-101
+    note: 'Feed 873 K, outlet 1173.15 K and 2.7 MPa(a) at ideal-gas equilibrium of RWGS and methane reforming (König et al. 2015 section 3.2: 900 C, Gibbs reactor); the recycled C2+ to methane in the inlet zone (R101A in the flowsheet, 0.68 MW released). 70 % of the feed CO2 converted per pass, 5.1 mol% methane at the outlet (D-004).'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Reformer effluent heat recovery train: hydrocracker feed heater E-301, process steam generator E-106, FT feed trim heater E-201'
+    note: '3.45 MW in all (Q6 to Q8), effluent 880 to 749 K (D-009).'
+  - id: eq_e104
+    TagName: E-104
+    type: TubularHeatExchanger
+    EquipmentDescription: Reformer effluent trim cooler (cooling water) to 303 K
+    note: '17.5 MW (Q9) from 749 K, condensing the reaction water: heat a site with a steam user would recover (D-009).'
+  - id: eq_v101
+    TagName: V-101
+    type: Separator
+    EquipmentDescription: Reformer knock-out drum (reaction water) at 303 K and 2.6 MPa(a)
+    note: '9.77 t/h of water; the syngas leaves saturated (König et al. 2015 section 3.2: knock-out at 30 C), D-004.'
+  - id: eq_k101
+    TagName: K-101
+    type: Fan
+    EquipmentDescription: Combustion air fan of H-101
+    note: '31.9 t/h of air to 106 kPa(a), 48 kW (W4, isentropic efficiency 0.75 ASSUMED), D-008.'
   # --- FT section (FTS)
-  - {tag: E-204, type: TubularHeatExchanger, service: "FT feed-effluent exchanger: FT feed 323 to 478 K against the FT overhead gas 498 to 375 K",
-     notes: "12.0 MW (Q16), condensing hot side (water and oil), D-009."}
-  - {tag: E-201, type: HeatExchanger, service: "FT feed trim heater to 498 K (reformer effluent heat, part of the E-103 train)",
-     notes: "1.65 MW (Q6), D-009."}
-  - {tag: R-201, type: Reactor, service: "FT slurry bubble column with cobalt catalyst, cooled by boiling water in internal tubes; wax withdrawn through internal filters (V-201)",
-     notes: "498.15 K and 2.5 MPa (König et al. 2015 section 2); 158 t/h feed with 50 mol% H2 + CO at H2/CO = 2.1; 40 % CO per pass (Albrecht et al. 2017), 22.9 MW of reaction heat (Q10 + Q11) to steam, of which 1.49 MW heats E-100 and the rest is condensed (D-005, D-009). Catalyst charge not sized (no open rate read)."}
-  - {tag: E-202, type: TubularHeatExchanger, service: "FT overhead gas trim cooler (cooling water) to 313 K",
-     notes: "7.91 MW (Q12), D-005."}
-  - {tag: V-202, type: Separator, service: "FT cold separator, three-phase (gas, light oil, FT water) at 313 K and 2.45 MPa(a)",
-     notes: "König et al. 2015 section 3.3: flashes at 70 and 40 C; here one at 40 C. 8.85 t/h FT water, 4.31 t/h oil (D-005)."}
-  - {tag: K-201, type: CentrifugalCompressor, service: "Recycle compressor, 2.45 to 2.9 MPa(a)",
-     notes: "144 t/h of tail gas, 1.06 MW (W1, isentropic efficiency 0.75, drive 0.95 ASSUMED); the 0.3 MPa loop pressure drop of König et al. 2015 section 3 rounded up (D-005, D-009)."}
+  - id: eq_e204
+    TagName: E-204
+    type: TubularHeatExchanger
+    EquipmentDescription: 'FT feed-effluent exchanger: FT feed 323 to 478 K against the FT overhead gas 498 to 375 K'
+    note: '12.0 MW (Q16), condensing hot side (water and oil), D-009.'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'FT feed trim heater to 498 K (reformer effluent heat, part of the E-103 train)'
+    note: '1.65 MW (Q6), D-009.'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'FT slurry bubble column with cobalt catalyst, cooled by boiling water in internal tubes; wax withdrawn through internal filters (V-201)'
+    note: '498.15 K and 2.5 MPa (König et al. 2015 section 2); 158 t/h feed with 50 mol% H2 + CO at H2/CO = 2.1; 40 % CO per pass (Albrecht et al. 2017), 22.9 MW of reaction heat (Q10 + Q11) to steam, of which 1.49 MW heats E-100 and the rest is condensed (D-005, D-009). Catalyst charge not sized (no open rate read).'
+  - id: eq_e202
+    TagName: E-202
+    type: TubularHeatExchanger
+    EquipmentDescription: FT overhead gas trim cooler (cooling water) to 313 K
+    note: '7.91 MW (Q12), D-005.'
+  - id: eq_v202
+    TagName: V-202
+    type: Separator
+    EquipmentDescription: 'FT cold separator, three-phase (gas, light oil, FT water) at 313 K and 2.45 MPa(a)'
+    note: 'König et al. 2015 section 3.3: flashes at 70 and 40 C; here one at 40 C. 8.85 t/h FT water, 4.31 t/h oil (D-005).'
+  - id: eq_k201
+    TagName: K-201
+    type: CentrifugalCompressor
+    EquipmentDescription: 'Recycle compressor, 2.45 to 2.9 MPa(a)'
+    note: '144 t/h of tail gas, 1.06 MW (W1, isentropic efficiency 0.75, drive 0.95 ASSUMED); the 0.3 MPa loop pressure drop of König et al. 2015 section 3 rounded up (D-005, D-009).'
   # --- upgrading (UPG)
-  - {tag: P-301, type: CentrifugalPump, service: "Wax pump to the hydrocracker, 2.5 to 5.3 MPa(a)", notes: "0.83 t/h at 498 K (D-006)."}
-  - {tag: K-301, type: ReciprocatingCompressor, service: "Hydrocracker hydrogen compressor, 3.0 to 5.3 MPa(a)", notes: "15.8 kg/h, 5 kW (W2), D-006."}
-  - {tag: E-301, type: HeatExchanger, service: "Hydrocracker feed heater to 550 K (reformer effluent heat, part of the E-103 train)", notes: "0.04 MW (Q7), D-006."}
-  - {tag: R-301, type: Reactor, service: "Wax hydrocracker, fixed bed, mild middle-distillate mode",
-     notes: "550.15 K and 5.0 MPa (Rojas-Michaga et al. 2022: 277 C, 50 bar), complete wax conversion to 50 % jet, 30 % diesel, 15 % gasoline and 5 % light gas by mass; 1.5 wt% hydrogen in the feed (D-006)."}
-  - {tag: E-302, type: HeatExchanger, service: "Hydrocracker effluent cooler (cooling water) to 313 K", notes: "0.21 MW (Q14), D-006."}
-  - {tag: V-301, type: Separator, service: "Hydrocracker separator at 313 K and 4.9 MPa(a); the gas (96 mol% H2) to the reformer feed", notes: "D-006."}
-  - {tag: T-301, type: Column, service: "Product fractionator: light ends (to fuel gas), naphtha, kerosene, diesel and wax bottoms (to P-302)",
-     notes: "Feed heated to 573 K in E-303 (1.40 MW, H-101's convection); condensers and product coolers 1.27 MW (Q15); sharp cuts on the lumps ASSUMED, no column model (D-007, L-1)."}
-  - {tag: P-302, type: CentrifugalPump, service: "Fractionator bottoms (unconverted wax) pump back to the hydrocracker", notes: "0.21 t/h (D-006)."}
+  - id: eq_p301
+    TagName: P-301
+    type: CentrifugalPump
+    EquipmentDescription: 'Wax pump to the hydrocracker, 2.5 to 5.3 MPa(a)'
+    note: 0.83 t/h at 498 K (D-006).
+  - id: eq_k301
+    TagName: K-301
+    type: ReciprocatingCompressor
+    EquipmentDescription: 'Hydrocracker hydrogen compressor, 3.0 to 5.3 MPa(a)'
+    note: '15.8 kg/h, 5 kW (W2), D-006.'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: 'Hydrocracker feed heater to 550 K (reformer effluent heat, part of the E-103 train)'
+    note: '0.04 MW (Q7), D-006.'
+  - id: eq_r301
+    TagName: R-301
+    type: Reactor
+    EquipmentDescription: 'Wax hydrocracker, fixed bed, mild middle-distillate mode'
+    note: '550.15 K and 5.0 MPa (Rojas-Michaga et al. 2022: 277 C, 50 bar), complete wax conversion to 50 % jet, 30 % diesel, 15 % gasoline and 5 % light gas by mass; 1.5 wt% hydrogen in the feed (D-006).'
+  - id: eq_e302
+    TagName: E-302
+    type: HeatExchanger
+    EquipmentDescription: Hydrocracker effluent cooler (cooling water) to 313 K
+    note: '0.21 MW (Q14), D-006.'
+  - id: eq_v301
+    TagName: V-301
+    type: Separator
+    EquipmentDescription: Hydrocracker separator at 313 K and 4.9 MPa(a); the gas (96 mol% H2) to the reformer feed
+    note: D-006.
+  - id: eq_t301
+    TagName: T-301
+    type: Column
+    EquipmentDescription: 'Product fractionator: light ends (to fuel gas), naphtha, kerosene, diesel and wax bottoms (to P-302)'
+    note: 'Feed heated to 573 K in E-303 (1.40 MW, H-101''s convection); condensers and product coolers 1.27 MW (Q15); sharp cuts on the lumps ASSUMED, no column model (D-007, L-1).'
+  - id: eq_p302
+    TagName: P-302
+    type: CentrifugalPump
+    EquipmentDescription: Fractionator bottoms (unconverted wax) pump back to the hydrocracker
+    note: 0.21 t/h (D-006).

@@ -1,0 +1,27 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:ecb6e55ff3367b94ccb8d13308ea8e003181084803141c9041e62e01ed2b7bcf
+# cheme-derived-from: process/flowsheet.yaml sha256:c16830fb6bb19b74c8d7d053ba11cb0ead62878858d8e5561e1bce2c2b4487ce
+# cheme-derived-from: process/materials.yaml sha256:36be71836cba8545d478f6ba7bc21d2260c5ccaadebe3252ce2cf04f6c7d53a9
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package covers molten cryolite, liquid aluminium and the alumina solids
+# (DESIGN.md L-1, L-2). This file only records the energy mode of the reaction steps without an
+# energy port (D-008): the anode, bath and crust chemistry R201 and the CO burn-out R202 release
+# their heat into the pot gas and the pot room air (part of the cells' heat balance, D-008); the
+# dry scrubber A301's heat of adsorption warms the pot gas by well under 1 K and leaves with it.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: one potline of 160 PFPB cells at 350 kA and 4.30 V, 17 853 kg/h of liquid metal, cast to unalloyed ingot (D-002)'
+    default: true
+
+specs:
+  A301: {}
+  R201: {}
+  R202: {}

@@ -5,29 +5,81 @@
 # service, with attention to the acids that sulfolane degradation forms in the solvent loop, to
 # be confirmed. Duties are scripts/balance.py's (D-007). All values ASSUMED unless a source is
 # named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: C-101, type: Column, service: "Reformate splitter: C6-C8 heart cut overhead to the extraction, C9+ aromatics at the bottom",
-     notes: "Feed 100 t/h of reformate at 313 K. Top 200 kPa(a) and 411 K, bottom 230 kPa(a) and 478 K; reflux 0.78 (1.3 x Underwood's minimum, D-007); condenser and heart-cut cooler 13.9 MW (Q2) on cooling water; fired reboiler (H-101 lumped) 18.5 MW absorbed (Q1); bottoms 27.4 t/h of C9+ aromatics. Usually a refinery column (LVOC BREF 4.2.2.3.1)."}
-  - {tag: E-201, type: Column, service: "Extractor (rotating-disc or sieve-tray contactor, ASSUMED) with the extractive stripper C-202 lumped in: aromatics into lean sulfolane, raffinate overhead, rich solvent to solvent recovery",
-     notes: "Heart cut 72.6 t/h with 218 t/h of lean solvent (3.0 kg/kg, US 5,176,821 Table I). Extractor about 85 to 99 degC and 620 to 900 kPa(a), stripper bottom 441 K, after US 4,058,454's example (D-004). The stripper's overhead (light non-aromatics with some aromatics) returns to the extractor inside this step."}
-  - {tag: W-202, type: Column, service: "Raffinate wash column: water washes the dissolved sulfolane out of the raffinate; the water stripper returns it to the recovery column",
-     notes: "Raffinate 24.9 t/h at 311 K and 515 kPa(a) (US 4,058,454: 100 degF, 60 psig). The water circuit (wash column, water stripper, recovery column overhead receiver) is closed and not modelled (L-3)."}
-  - {tag: C-203, type: Column, service: "Solvent recovery column under vacuum: aromatics extract overhead, lean solvent at the bottom",
-     notes: "Top 38 kPa(a) and 336 K, bottom 60 kPa(a) and 443 K (US 4,058,454: 283 and 450 mmHg, 145 and 337 degF). Extract 47.7 t/h. The extraction section's heat, 16.2 MW of MP steam (Q3, US 5,176,821), is put on this column for the stripper, the recovery column, the water stripper and the regenerator together; 17.7 MW rejected (Q4). Vacuum by steam ejectors (not counted, D-007)."}
-  - {tag: V-205, type: Vessel, service: "Solvent regenerator (vacuum vaporiser on a 1 % slipstream of the lean solvent): sulfolane back to the loop, residue (sludge) to disposal",
-     notes: "2.2 t/h slipstream; 1.35 kg/h of residue as a year average, unloaded every 2 to 10 weeks (LVOC BREF 4.3.6.4; D-006)."}
-  - {tag: E-301, type: HeatExchanger, service: "Clay treater feed heater (MP steam)", notes: "Extract from 336 to 448 K, 3.04 MW (Q5); 448 K ASSUMED (D-005)."}
-  - {tag: R-301, type: Vessel, service: "Clay treaters A/B: olefin traces reacted on clay to heavy boilers (one in service, one reloaded)",
-     notes: "Liquid phase at 448 K and about 1450 kPa(a), ASSUMED. Clay 0.377 kg per t of benzene, toluene and xylenes (LVOC BREF Table 4.5, BB2 midpoint; lca/lca.yaml consumable). Its olefin removal is not in the balance (D-005)."}
-  - {tag: C-401, type: Column, service: "Benzene column: benzene overhead, toluene and heavier at the bottom",
-     notes: "Top 130 kPa(a) and 362 K, bottom 160 kPa(a) and 412 K; benzene is 1.9 wt% of the feed (D-003), so the reflux is high: 28.3 (1.3 x Underwood's minimum of 21.8) on 0.89 t/h of benzene; condenser 2.80 MW (Q7), MP steam reboiler 1.73 MW (Q6), the hot clay-treated feed bringing the rest. Benzene 99.86 wt%."}
-  - {tag: D-401, type: Vessel, service: "Benzene column distillate receiver with water boot (water drained to wastewater treatment)", notes: "14 kg/h of water, 0.3 kg per t of extract (LVOC BREF 4.3.2.2)."}
-  - {tag: E-401, type: HeatExchanger, service: "Benzene rundown cooler (cooling water)", notes: "362 to 313 K, 0.02 MW (Q8)."}
-  - {tag: C-402, type: Column, service: "Toluene column: toluene overhead, xylenes and heavier at the bottom",
-     notes: "Top 120 kPa(a) and 390 K, bottom 150 kPa(a) and 428 K; reflux 2.17 (1.3 x Underwood's minimum); condenser 7.22 MW (Q10), MP steam reboiler 7.15 MW (Q9). Toluene 99.88 wt%."}
-  - {tag: E-402, type: HeatExchanger, service: "Toluene rundown cooler (cooling water)", notes: "390 to 313 K, 0.92 MW (Q11)."}
-  - {tag: C-403, type: Column, service: "Xylenes column under slight vacuum: mixed xylenes overhead, heavy aromatics at the bottom",
-     notes: "Top 60 kPa(a) and 394 K, bottom 80 kPa(a) and 425 K, ASSUMED so that MP steam reboils it (the BREF's xylenes columns are often fired and under pressure, 4.2.2.3.1); reflux 0.95; condenser 4.43 MW (Q13), reboiler 3.96 MW (Q12). Mixed xylenes 99.86 wt%."}
-  - {tag: E-403, type: HeatExchanger, service: "Mixed xylenes rundown cooler (cooling water)", notes: "394 to 313 K, 0.99 MW (Q14)."}
-  - {tag: E-501, type: HeatExchanger, service: "C9+ aromatics rundown cooler (cooling water)", notes: "477 to 313 K, 2.81 MW (Q15)."}
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Reformate splitter: C6-C8 heart cut overhead to the extraction, C9+ aromatics at the bottom'
+    note: 'Feed 100 t/h of reformate at 313 K. Top 200 kPa(a) and 411 K, bottom 230 kPa(a) and 478 K; reflux 0.78 (1.3 x Underwood''s minimum, D-007); condenser and heart-cut cooler 13.9 MW (Q2) on cooling water; fired reboiler (H-101 lumped) 18.5 MW absorbed (Q1); bottoms 27.4 t/h of C9+ aromatics. Usually a refinery column (LVOC BREF 4.2.2.3.1).'
+  - id: eq_e201
+    TagName: E-201
+    type: Column
+    EquipmentDescription: 'Extractor (rotating-disc or sieve-tray contactor, ASSUMED) with the extractive stripper C-202 lumped in: aromatics into lean sulfolane, raffinate overhead, rich solvent to solvent recovery'
+    note: 'Heart cut 72.6 t/h with 218 t/h of lean solvent (3.0 kg/kg, US 5,176,821 Table I). Extractor about 85 to 99 degC and 620 to 900 kPa(a), stripper bottom 441 K, after US 4,058,454''s example (D-004). The stripper''s overhead (light non-aromatics with some aromatics) returns to the extractor inside this step.'
+  - id: eq_w202
+    TagName: W-202
+    type: Column
+    EquipmentDescription: 'Raffinate wash column: water washes the dissolved sulfolane out of the raffinate; the water stripper returns it to the recovery column'
+    note: 'Raffinate 24.9 t/h at 311 K and 515 kPa(a) (US 4,058,454: 100 degF, 60 psig). The water circuit (wash column, water stripper, recovery column overhead receiver) is closed and not modelled (L-3).'
+  - id: eq_c203
+    TagName: C-203
+    type: Column
+    EquipmentDescription: 'Solvent recovery column under vacuum: aromatics extract overhead, lean solvent at the bottom'
+    note: 'Top 38 kPa(a) and 336 K, bottom 60 kPa(a) and 443 K (US 4,058,454: 283 and 450 mmHg, 145 and 337 degF). Extract 47.7 t/h. The extraction section''s heat, 16.2 MW of MP steam (Q3, US 5,176,821), is put on this column for the stripper, the recovery column, the water stripper and the regenerator together; 17.7 MW rejected (Q4). Vacuum by steam ejectors (not counted, D-007).'
+  - id: eq_v205
+    TagName: V-205
+    type: Vessel
+    EquipmentDescription: 'Solvent regenerator (vacuum vaporiser on a 1 % slipstream of the lean solvent): sulfolane back to the loop, residue (sludge) to disposal'
+    note: '2.2 t/h slipstream; 1.35 kg/h of residue as a year average, unloaded every 2 to 10 weeks (LVOC BREF 4.3.6.4; D-006).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Clay treater feed heater (MP steam)
+    note: 'Extract from 336 to 448 K, 3.04 MW (Q5); 448 K ASSUMED (D-005).'
+  - id: eq_r301
+    TagName: R-301
+    type: Vessel
+    EquipmentDescription: 'Clay treaters A/B: olefin traces reacted on clay to heavy boilers (one in service, one reloaded)'
+    note: 'Liquid phase at 448 K and about 1450 kPa(a), ASSUMED. Clay 0.377 kg per t of benzene, toluene and xylenes (LVOC BREF Table 4.5, BB2 midpoint; lca/lca.yaml consumable). Its olefin removal is not in the balance (D-005).'
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'Benzene column: benzene overhead, toluene and heavier at the bottom'
+    note: 'Top 130 kPa(a) and 362 K, bottom 160 kPa(a) and 412 K; benzene is 1.9 wt% of the feed (D-003), so the reflux is high: 28.3 (1.3 x Underwood''s minimum of 21.8) on 0.89 t/h of benzene; condenser 2.80 MW (Q7), MP steam reboiler 1.73 MW (Q6), the hot clay-treated feed bringing the rest. Benzene 99.86 wt%.'
+  - id: eq_d401
+    TagName: D-401
+    type: Vessel
+    EquipmentDescription: Benzene column distillate receiver with water boot (water drained to wastewater treatment)
+    note: '14 kg/h of water, 0.3 kg per t of extract (LVOC BREF 4.3.2.2).'
+  - id: eq_e401
+    TagName: E-401
+    type: HeatExchanger
+    EquipmentDescription: Benzene rundown cooler (cooling water)
+    note: '362 to 313 K, 0.02 MW (Q8).'
+  - id: eq_c402
+    TagName: C-402
+    type: Column
+    EquipmentDescription: 'Toluene column: toluene overhead, xylenes and heavier at the bottom'
+    note: 'Top 120 kPa(a) and 390 K, bottom 150 kPa(a) and 428 K; reflux 2.17 (1.3 x Underwood''s minimum); condenser 7.22 MW (Q10), MP steam reboiler 7.15 MW (Q9). Toluene 99.88 wt%.'
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: Toluene rundown cooler (cooling water)
+    note: '390 to 313 K, 0.92 MW (Q11).'
+  - id: eq_c403
+    TagName: C-403
+    type: Column
+    EquipmentDescription: 'Xylenes column under slight vacuum: mixed xylenes overhead, heavy aromatics at the bottom'
+    note: 'Top 60 kPa(a) and 394 K, bottom 80 kPa(a) and 425 K, ASSUMED so that MP steam reboils it (the BREF''s xylenes columns are often fired and under pressure, 4.2.2.3.1); reflux 0.95; condenser 4.43 MW (Q13), reboiler 3.96 MW (Q12). Mixed xylenes 99.86 wt%.'
+  - id: eq_e403
+    TagName: E-403
+    type: HeatExchanger
+    EquipmentDescription: Mixed xylenes rundown cooler (cooling water)
+    note: '394 to 313 K, 0.99 MW (Q14).'
+  - id: eq_e501
+    TagName: E-501
+    type: HeatExchanger
+    EquipmentDescription: C9+ aromatics rundown cooler (cooling water)
+    note: '477 to 313 K, 2.81 MW (Q15).'

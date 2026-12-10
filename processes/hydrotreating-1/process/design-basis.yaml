@@ -3,23 +3,24 @@
 # Tier 2 upgrade of hydrotreating-1. Values marked ASSUMED are engineering choices of this concept
 # study, not owner, licensor or vendor data (DESIGN.md).
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: straight-run gas oil fed to the unit (the LCI's functional unit is 1 kg of ULSD)
-  product_t_per_d: 4434                 # ULSD, 184.8 t/h from the balance (S36)
+  product: {value: 4434, unit: t/d}                 # ULSD, 184.8 t/h from the balance (S36)
   product_kg_per_h: 184770
-  feed_t_per_h: 187.5                   # 1.5 Mt/a of gas oil in 8000 h, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  feed: {value: 187.5, unit: t/h, provenance: assumed}                   # 1.5 Mt/a of gas oil in 8000 h, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Straight-run gas oil
     terminal: GO
     source_of_values: "Johan Sverdrup crude, 230-375 degC TBP cut: 0.49 wt-% S, 877 kg/m3 at 15 degC, UOP K 11.5, cetane index 45.0 (TotalEnergies assay, SRC-2); a third of the sulfur in dibenzothiophenes (Miki et al. 2002, SRC-6); 130 mg/kg N ASSUMED; eight surrogate lumps (D-003)"
     composition_wt_percent: {paraffins (n-hexadecane): 33.1, naphthenes (bicyclohexyl): 33.1, monoaromatics (n-decylbenzene): 20.6, diaromatics (1-methylnaphthalene): 10.3, benzothiophenes (2-propylbenzothiophene): 1.80, dibenzothiophene: 0.65, 4,6-dimethyldibenzothiophene: 0.33, carbazole: 0.16}
-    conditions: {pressure_kPa_a: 400, temperature_K: 333.15}   # ASSUMED
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 333.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Make-up hydrogen
     terminal: H2
     source_of_values: "hydrogen-1's PSA product, 99.9 mol-% H2 at 2850 kPa(a) and 313 K (D-006); flow solved for 250 Nm3 H2/m3 of oil in the treat gas"
-    composition_mol_percent: {hydrogen: 99.9, nitrogen: 0.1}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, nitrogen: 0.1}}
   - name: Wash water
     terminal: WW
     source_of_values: "35 kg/t of feed, the midpoint of the REF BREF's 30 to 40 kg/t (SRC-1 Table 3.63), ASSUMED deaerated (D-007)"
@@ -47,14 +48,14 @@ products:
     use: "wash water, stripping steam and ejector condensate with NH3 and H2S to the sour water stripper, 52 kg/t of feed (D-007)"
 utilities:
   - {name: Electric power, use: "charge pump P-101, recycle and make-up compressors K-101 and K-102, air cooler fans (electric drives ASSUMED, D-008)"}
-  - {name: MP steam, pressure_kPa_a: 1000, use: "stripping steam to C-102 and motive steam of the drier's ejectors, by mass", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "stripper overhead and ejector condensers, product cooler", note: ASSUMED}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, use: "stripping steam to C-102 and motive steam of the drier's ejectors, by mass", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "stripper overhead and ejector condensers, product cooler", note: ASSUMED}
   - {name: Air cooling, use: "reactor effluent air cooler E-102, make-up compressor coolers"}
   - {name: Fuel, use: "reactor charge heater F-101 (natural gas or refinery fuel gas)"}
 site:
   location: ASSUMED generic EU refinery, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "The gas oil is eight defined surrogate lumps (four hydrocarbon types, three sulfur lumps, one nitrogen lump), because core takes no pseudocomponents in a flowsheet and refuses this cut's characterisation (D-003, L-1); ASSUMED type split fitted to 12.8 wt-% H."
   - "One conversion step for both reactor beds; the conversions are set for about 10 mg/kg S and 60 % diaromatic saturation (D-004, L-2), ASSUMED."

@@ -1,0 +1,148 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:e4d25c6d3d7d83824910933b1691cad187b42d9f53fcf570cc3f4de49118900a
+# cheme-derived-from: process/flowsheet.yaml sha256:89a7cbb111d2c1fb86be6ad8b73836a6cc77b7f12bb7e39c1ff3196a2e583a15
+# cheme-derived-from: process/materials.yaml sha256:77ea0d40431b4d81b0e3bb0a784ce60d3e291a34c98a1a9c03770f9e1ee1e013
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of styrene-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-012 in DESIGN.md. Every spec repeats a design choice of DESIGN.md (source given)
+# or is ASSUMED with its reason. No property package is qualified by core for aromatics with
+# water, hydrogen and flue gas (core methods.yml benchmarks only N2/O2/Ar and ethanol-water;
+# core#315): the results are a cross-check of scripts/sm_balance.py on a second implementation,
+# not a validated model.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 11, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: true
+      vapor_association_expected: false
+    substitution: 'The selection recommends PSRK or Peng-Robinson/RKS with Huron-Vidal or Wong-Sandler mixing rules, none of which the DWSIM route runs; core''s contract names Peng-Robinson as their substitute (loses the polar mixing rule). At the separator''s own pressure (45 kPa(a)) the tree recommends UNIFAC-LL, which the DWSIM route does not run at all. Peng-Robinson is used as a recorded substitution for an unqualified cross-check only (D-012): the water/aromatics split is not taken from it but specified at the decanter X-101 from aqueous solubilities (D-008). Not approved by an engineer; the run is not evidence for the property model.'
+
+cases:
+  - id: design
+    description: 'Design case: 37.5 t/h styrene, steam/EB 1.3 kg/kg, EB conversion 0.40 per bed in two adiabatic beds at 893 K inlet (D-002, D-004, D-005)'
+    default: true
+
+exclude: [K101, E104, V102]
+
+tear_streams: [S10, S12, S16, S32]
+
+specs:
+  # ---- RXN (D-004, D-009)
+  VL101:
+    unit: valve
+    outlet_pressure: {value: 95, unit: "kPa{a}", source: 'D-004: EB feed let-down'}
+  VL102:
+    unit: valve
+    outlet_pressure: {value: 150, unit: "kPa{a}", source: 'D-004: main steam let-down to the superheater'}
+  E101: {}
+  H101A: {}
+  E102: {}
+  H101B: {}
+  R101:
+    pressure_drop: {value: 10, unit: kPa, source: 'D-004: radial bed'}
+  R102:
+    pressure_drop: {value: 10, unit: kPa, source: 'D-004: radial bed'}
+  B101: {}
+  # ---- REC (D-007, D-008)
+  E103:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-007: condenser outlet'}
+    pressure_drop: {value: 7, unit: kPa, source: D-007}
+  # D-008, D-012: V-101 and V-102 are specified vapour/liquid splits, not DWSIM flashes. A first
+  # run flashed V-101 with Peng-Robinson's two-phase (VLE) flash: it returned pure water as the
+  # liquid and left all the aromatics in the "vapour" (no second liquid phase), and the
+  # compressor downstream then failed. The splits are the vapour recoveries of the script's
+  # immiscible-liquid flash (313.15 K; 45 and 300 kPa(a)), design case.
+  V101:
+    unit: component_separator
+    recovery_outlet: vap
+    recoveries:
+      hydrogen: {value: 1.0, unit: "1"}
+      methane: {value: 1.0, unit: "1"}
+      ethylene: {value: 1.0, unit: "1"}
+      nitrogen: {value: 1.0, unit: "1"}
+      oxygen: {value: 1.0, unit: "1"}
+      carbon_dioxide: {value: 1.0, unit: "1"}
+      water: {value: 0.0171377, unit: "1"}
+      benzene: {value: 0.310323, unit: "1"}
+      toluene: {value: 0.127104, unit: "1"}
+      ethylbenzene: {value: 0.0503661, unit: "1"}
+      styrene: {value: 0.0339356, unit: "1"}
+      biphenyl_tar_proxy_d_005: {value: 0.00026776, unit: "1"}
+    basis_source: 'DESIGN.md D-008: scripts/sm_balance.py, flash with water and the aromatics as immiscible liquids (Raoult''s law in the organic phase, thermo vapour pressures), the light gases all in the vapour'
+    operating_basis: '313.15 K, 45 kPa(a), the design-case effluent of scripts/sm_balance.py'
+  # K101, E104, V102: excluded (see exclude above); their values are the script's.
+  # D-008: decanter as a specified split. Water, the light gases and the air components go to the
+  # condensate; of each aromatic the dissolved share from its aqueous solubility (PubChem/HSDB,
+  # 25 C: benzene 1790, toluene 526, EB 169, styrene 300 mg/L) times its mole fraction in the
+  # organic phase, as scripts/sm_balance.py computes it for the design case.
+  X101:
+    unit: component_separator
+    recovery_outlet: water
+    recoveries:
+      water: {value: 1.0, unit: "1"}
+      hydrogen: {value: 1.0, unit: "1"}
+      methane: {value: 1.0, unit: "1"}
+      ethylene: {value: 1.0, unit: "1"}
+      nitrogen: {value: 1.0, unit: "1"}
+      oxygen: {value: 1.0, unit: "1"}
+      carbon_dioxide: {value: 1.0, unit: "1"}
+      benzene: {value: 0.0031537, unit: "1"}
+      toluene: {value: 0.0007856, unit: "1"}
+      ethylbenzene: {value: 0.0002191, unit: "1"}
+      styrene: {value: 0.0003964, unit: "1"}
+      biphenyl_tar_proxy_d_005: {value: 0.0, unit: "1"}
+    basis_source: 'DESIGN.md D-008: ideal immiscible liquids, aqueous solubilities of PubChem (HSDB) at 25 C times the organic mole fractions (scripts/sm_balance.py); water in the organic phase and light gases in it are not modelled'
+    operating_basis: '313.15 K, 45 kPa(a), the design-case organic composition of scripts/sm_balance.py'
+  # ---- FRAC (D-008): Fenske-Underwood-Gilliland shortcut columns, total condensers. Reflux
+  # 1.3 x the script's Underwood minimum (saturated-liquid feed).
+  P201:
+    outlet_pressure: {value: 150, unit: "kPa{a}", source: 'D-010: P-201 discharge'}
+    efficiency: {value: 0.65, unit: "1", source: 'D-010: pump efficiency'}
+  C301:
+    unit: shortcut_column
+    reflux_ratio: {value: 29.86, unit: "1"}
+    condenser: total
+    condenser_pressure: {value: 50, unit: "kPa{a}", source: D-008}
+    reboiler_pressure: {value: 65, unit: "kPa{a}", source: D-008}
+  C304:
+    unit: shortcut_column
+    reflux_ratio: {value: 2.91, unit: "1"}
+    condenser: total
+    condenser_pressure: {value: 45, unit: "kPa{a}", source: D-008}
+    reboiler_pressure: {value: 60, unit: "kPa{a}", source: D-008}
+  C302:
+    unit: shortcut_column
+    reflux_ratio: {value: 11.55, unit: "1"}  # D-008 rule 1.3 x Rmin on DWSIM's Underwood minimum (8.884); the script's minimum is 6.75 (D-012)
+    condenser: total
+    condenser_pressure: {value: 10, unit: "kPa{a}", source: D-008}
+    reboiler_pressure: {value: 25, unit: "kPa{a}", source: D-008}
+  P302:
+    outlet_pressure: {value: 300, unit: "kPa{a}", source: 'D-010: P-302 discharge'}
+    efficiency: {value: 0.65, unit: "1", source: 'D-010: pump efficiency'}
+  # C303 rigorous (D-012): DWSIM's shortcut gave tar mole fractions that add up to 1.014 (the
+  # light-key spec set directly, the rest by balance), as hda-1's C-203. Stages ASSUMED from the
+  # shortcut's 6.2 theoretical stages at R 0.5 with margin; the bottoms flow is the script's tar
+  # (30 wt% styrene, D-008); the styrene content of the simulated tar is the check.
+  C303:
+    stages: 10  # ASSUMED: condenser and reboiler included
+    feed_stage: 5  # ASSUMED: mid-column
+    condenser: total
+    condenser_pressure: {value: 8, unit: "kPa{a}", source: D-008}
+    reboiler_pressure: {value: 12, unit: "kPa{a}", source: D-008}
+    reflux_ratio: {value: 0.5, unit: "1"}  # D-008 floor (Underwood minimum about 0.04)
+    reboiler_spec:
+      flow: {value: 334.1, unit: kg/h, source: 'scripts/sm_balance.py: tar 8.91 kg/t at 37.5 t/h (D-008, D-012)'}

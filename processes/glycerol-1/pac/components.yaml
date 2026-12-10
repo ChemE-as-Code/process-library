@@ -1,0 +1,68 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:cba6fff9e2e7999ff162aa17714aee49b5300c7551c67dbcfead08d3a1448cab
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Crude glycerol refining (D-001). Lumps (D-004): the fatty matter of the crude glycerol
+# (soaps, methyl esters, mono-, di- and triglycerides; the "fat" of Thompson & He 2006 Table 6)
+# is carried as one component with the formula of methyl oleate; the residual catalyst as
+# sodium methoxide, as charged (Thompson & He 2006 Table 1). Dissolved salts are carried as
+# neutral NaCl, NaOH and HCl: an inventory basis, not a speciation.
+# Molar masses from IUPAC 2021 standard atomic weights; CAS numbers from PubChem.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: glycerol
+    Label: Glycerol
+    CASRegistryNumber: 56-81-5
+    MolecularFormula: C3H8O3
+    MolecularWeight: {value: 92.094, unit: kg/kmol}
+    NormalBoilingPoint: {value: 563.0, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.8, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: naome
+    Label: Sodium methoxide (residual catalyst)
+    CASRegistryNumber: 124-41-4
+    MolecularFormula: CH3NaO
+    MolecularWeight: {value: 54.024, unit: kg/kmol}
+  - id: fame
+    Label: Fatty matter (lump with the formula of methyl oleate)
+    CASRegistryNumber: 112-62-9
+    MolecularFormula: C19H36O2
+    MolecularWeight: {value: 296.495, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: hydrogen_chloride_dissolved
+    Label: Hydrogen chloride (dissolved)
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.461, unit: kg/kmol}
+  - id: nacl
+    Label: Sodium chloride (dissolved or crystals)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: activated_carbon
+    Label: Activated carbon
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}

@@ -4,21 +4,22 @@
 # Methanol and ammonia are boundary feeds (made by methanol-1 and ammonia-1 in this library).
 # Values marked ASSUMED are engineering choices of this concept study, not client, licensor or
 # literature data; every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Net anhydrous methylamines to storage (MMA + DMA + TMA)
-  product_kg_per_h: 8000              # ASSUMED (D-002): 2.0 t/h MMA + 4.4 t/h DMA + 1.6 t/h TMA
+  product: {value: 8000, unit: kg/h, provenance: assumed}              # ASSUMED (D-002): 2.0 t/h MMA + 4.4 t/h DMA + 1.6 t/h TMA
   product_t_per_a: 64000              # = 8000 kg/h x 8000 h/a
-  operating_hours_per_year: 8000      # ASSUMED
-  product_slate_wt_percent: {MMA: 25, DMA: 55, TMA: 20}   # ASSUMED (D-002): DMA-led market; set by the recycle of MMA and TMA
-  turndown_percent: 60                # ASSUMED, not checked
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED
+  product_slate_wt: {MMA: {value: 25, unit: "%", provenance: assumed}, DMA: {value: 55, unit: "%", provenance: assumed}, TMA: {value: 20, unit: "%", provenance: assumed}}   # ASSUMED (D-002): DMA-led market; set by the recycle of MMA and TMA
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Methanol (boundary feed, e.g. methanol-1 Grade AA)
     source_of_values: "ASSUMED pure methanol (D-003); Grade AA allows 0.10 wt% water, not modelled"
-    conditions: {pressure_kPa_a: 300, temperature_K: 303.15}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}
     flow: stoichiometric, set by the product slate (stream S1 of process/flowsheet.yaml)
   - name: Anhydrous liquid ammonia (boundary feed, e.g. ammonia-1)
     source_of_values: ASSUMED pure ammonia (D-003)
-    conditions: {pressure_kPa_a: 1500, temperature_K: 298.15}
+    conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
     flow: stoichiometric, set by the product slate (stream S2)
 products:
   - name: Anhydrous monomethylamine, dimethylamine and trimethylamine (liquefied, to pressurised storage)
@@ -27,13 +28,13 @@ products:
   - name: Process wastewater (reaction water)
     use: "to biological wastewater treatment (outside the boundary); 100 ppm(wt) methanol ASSUMED (D-008), amines and caustic not modelled"
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "feed vaporiser, C-101 and C-103 reboilers", note: ASSUMED level (D-009)}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "C-102, C-104 and C-105 reboilers", note: ASSUMED level (D-009)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "feed vaporiser, C-101 and C-103 reboilers", note: ASSUMED level (D-009)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "C-102, C-104 and C-105 reboilers", note: ASSUMED level (D-009)}
   - {name: Electric power, use: feed and recycle pumps, note: ASSUMED electric drives (D-010)}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15            # ASSUMED
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Converter: adiabatic fixed bed of amorphous silica-alumina, inlet 625 K / 2200 kPa(a), outlet 713 K / 2000 kPa(a); window 350-450 C and 150-350 psig from US 3,387,032 A and US 4,283,254 A (D-004)."

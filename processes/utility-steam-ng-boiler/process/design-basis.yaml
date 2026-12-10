@@ -2,29 +2,30 @@
 # Natural-gas steam boiler, a library utility (issues ChemE-as-Code/process-library#45, #122).
 # Values marked ASSUMED are choices of this concept study; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: "saturated steam at 1100 kPa(a) exported to the site MP header (D-002)"
-  steam_export_t_per_h: 20.0          # ASSUMED size inside the AP-42 small-boiler class (D-002)
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
+  steam_export: {value: 20.0, unit: t/h, provenance: assumed}          # ASSUMED size inside the AP-42 small-boiler class (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
   load: "design load only; part load, start-ups and boiler wash-outs not modelled (ASSUMED, D-002)"
 feeds:
   - name: Demineralised water make-up
     terminal: DMW
-    conditions: {temperature_K: 288.15, pressure_kPa_a: 300}
+    conditions: {temperature: {value: 288.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
     note: "From the site's demineralised water header (processes/demineralised-water-1 in the Atlas build); no condensate return (ASSUMED, D-001, D-004)."
   - name: Natural gas
     terminal: NG
-    conditions: {temperature_K: 288.15, pressure_kPa_a: 400}
+    conditions: {temperature: {value: 288.15, unit: K, provenance: assumed}, pressure: {value: 400, unit: "kPa{a}", provenance: assumed}}
     note: "Taken as pure methane, LHV 50.03 MJ/kg from the formation enthalpies of process/materials.yaml (ASSUMED composition, D-006)."
   - name: Combustion air
     terminal: AIR
-    conditions: {temperature_K: 288.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 288.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
     note: "Dry ambient air, 15 % excess (SRC-2, D-006)."
 products:
   - name: MP steam
     terminal: steam
     grade: steam/mp-11bara
-    conditions: {pressure_kPa_a: 1100, temperature_K: 457.21, state: saturated}
+    conditions: {pressure: {value: 1100, unit: "kPa{a}"}, temperature: {value: 457.21, unit: K}, state: saturated}
   - {name: Flue gas, terminal: STACK, items: "stack at 220 degC, 3.0 % O2 dry; NOx, CO, CH4, N2O and PM counted in the LCA by AP-42 factors (D-008)"}
   - {name: Deaerator vent, terminal: VENT}
   - {name: Continuous blowdown, terminal: BD, items: "4 % of the feedwater to the site wastewater treatment (D-005)"}
