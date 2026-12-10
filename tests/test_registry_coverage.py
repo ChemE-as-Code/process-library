@@ -97,6 +97,8 @@ NO_REGISTRY_IDENTITY = {
     "co2-electrolysis-bpm-1/consumable:cathode-gde-ag": ARTICLE,
     "co2-electrolysis-bpm-1/consumable:cathode-gdl-carbon": ARTICLE,
     "co2-electrolysis-bpm-1/consumable:membrane-bpm": ARTICLE,
+    "cocarboxylase-1/consumable:strong-acid-resin": SORBENT,
+    "cocarboxylase-1/consumable:weak-base-resin": SORBENT,
     "cumene-1/product:HEAVY": FUEL_RESIDUE,
     "ethanol-1/consumable:hydration-catalyst": CATALYST,
     "ethanol-1/consumable:molecular-sieve": SORBENT,
