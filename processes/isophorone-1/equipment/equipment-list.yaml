@@ -4,28 +4,81 @@
 # are not set yet (basic engineering); hot aqueous KOH at up to 520 K calls for an alloy
 # resistant to caustic stress-corrosion cracking, to be chosen. All values ASSUMED unless a
 # source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: P-101, type: Pump, service: "Reactor feed pump: acetone, KOH and the recycles to the reactor",
-     notes: "31.1 t/h from 300 to 5200 kPa(a) at 335 K (P1 with the other pumps, efficiency 0.65, ASSUMED)."}
-  - {tag: E-101, type: HeatExchanger, service: "Feed heater (MP steam 1500 kPa(a))",
-     notes: "31.1 t/h from 335 to 442 K, 2.62 MW (Q1, D-009)."}
-  - {tag: R-101, type: Reactor, service: "Condensation reactor: liquid phase, dissolved KOH, adiabatic",
-     notes: "Inlet 442 K, outlet 493 K at 5.0 MPa(a) (bubble pressure of the effluent 3.37 MPa(a)); 1.52 MW of reaction heat; 28 % of the acetone per pass (DE 1 095 818, D-004). Residence time not sized: DE 1 095 818 gives about 30 min at 220 degC, US 3,497,558 A 5 to 30 min at 215-220 degC."}
-  - {tag: C-101, type: Column, service: "Low-boiler column: acetone, mesityl oxide and 70 % of the water overhead to the reactor",
-     notes: "Head 150 kPa(a) and 345 K, bottom 180 kPa(a) and 380 K; reflux 1 (ASSUMED); condenser 11.6 MW (Q3), MP steam reboiler 7.9 MW (Q2) (D-005)."}
-  - {tag: P-201, type: Pump, service: "Hydrolysis feed pump", notes: "8.1 t/h from 180 to 3800 kPa(a), 14 kW (P3)."}
-  - {tag: R-201, type: Reactor, service: "Hydrolysis of the higher condensates (aqueous KOH), adiabatic, heated by C-401's vapour",
-     notes: "About 511 K and 3.6 MPa(a), two-phase (US 9,035,102 B2: 240 degC, 36 bar); 20 % of the higher condensates back to acetone (D-006). US 8,884,066 B2 prefers a reactive distillation column."}
-  - {tag: E-201, type: HeatExchanger, service: "Hydrolysate cooler and condenser (cooling water)", notes: "14.5 t/h from 511 K (two-phase) to 323 K, 4.65 MW (Q4); a heat-integration candidate (D-009)."}
-  - {tag: V-201, type: Vessel, service: "Decanter: organic isophorone phase and aqueous KOH phase", notes: "323 K, 3.5 MPa(a); organic 6.1 t/h, aqueous 8.4 t/h with about 1 wt% isophorone (D-006)."}
-  - {tag: C-301, type: Column, service: "Light-ends column: acetone, mesityl oxide and water overhead to the reactor",
-     notes: "Head 110 kPa(a) and 340 K, bottom 130 kPa(a) and 502 K; reflux 1 (ASSUMED); condenser 0.38 MW, HP steam reboiler 1.01 MW (D-007)."}
-  - {tag: C-302, type: Column, service: "Isophorone column (vacuum): isophorone overhead, residue at the bottom",
-     notes: "Head 10 kPa(a) and 405 K, bottom 15 kPa(a) and 452 K; reflux 0.5 (ASSUMED); condenser 0.73 MW, HP steam reboiler 0.39 MW; liquid-ring vacuum pump 25 kW (ASSUMED) (D-007)."}
-  - {tag: E-301, type: HeatExchanger, service: "Isophorone product cooler (cooling water)", notes: "5.0 t/h from 405 to 313 K, 0.27 MW (Q9)."}
-  - {tag: C-401, type: Column, service: "Wastewater column at 3.7 MPa(a): vapour of all the isophorone and 75 % of the water to the hydrolysis",
-     notes: "Vapour 520 K, bottom 3.75 MPa(a) and 520 K; HP steam reboiler 4.81 MW (Q10). US 8,889,914 B2: 20-60 bar, vapour 200-300 degC; US 8,884,066 B2 doses a defoamer to its feed (not modelled) (D-006)."}
-  - {tag: F-401, type: Vessel, service: "Bottoms flash to 300 kPa(a): water vapour to the reactor", notes: "2.0 t/h; 25 % of the water flashed (US 8,889,914 B2), the adiabatic flash gives 23.4 % (scripts/balance.py)."}
-  - {tag: E-401, type: HeatExchanger, service: "Flash vapour condenser (cooling water)", notes: "0.50 t/h of steam condensed and cooled to 313 K, 0.35 MW (Q11)."}
-  - {tag: E-402, type: HeatExchanger, service: "Wastewater cooler (cooling water)", notes: "1.50 t/h from 407 to 313 K, 0.16 MW (Q12)."}
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Reactor feed pump: acetone, KOH and the recycles to the reactor'
+    note: '31.1 t/h from 300 to 5200 kPa(a) at 335 K (P1 with the other pumps, efficiency 0.65, ASSUMED).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Feed heater (MP steam 1500 kPa(a))
+    note: '31.1 t/h from 335 to 442 K, 2.62 MW (Q1, D-009).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Condensation reactor: liquid phase, dissolved KOH, adiabatic'
+    note: 'Inlet 442 K, outlet 493 K at 5.0 MPa(a) (bubble pressure of the effluent 3.37 MPa(a)); 1.52 MW of reaction heat; 28 % of the acetone per pass (DE 1 095 818, D-004). Residence time not sized: DE 1 095 818 gives about 30 min at 220 degC, US 3,497,558 A 5 to 30 min at 215-220 degC.'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Low-boiler column: acetone, mesityl oxide and 70 % of the water overhead to the reactor'
+    note: 'Head 150 kPa(a) and 345 K, bottom 180 kPa(a) and 380 K; reflux 1 (ASSUMED); condenser 11.6 MW (Q3), MP steam reboiler 7.9 MW (Q2) (D-005).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: Hydrolysis feed pump
+    note: '8.1 t/h from 180 to 3800 kPa(a), 14 kW (P3).'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Hydrolysis of the higher condensates (aqueous KOH), adiabatic, heated by C-401''s vapour'
+    note: 'About 511 K and 3.6 MPa(a), two-phase (US 9,035,102 B2: 240 degC, 36 bar); 20 % of the higher condensates back to acetone (D-006). US 8,884,066 B2 prefers a reactive distillation column.'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Hydrolysate cooler and condenser (cooling water)
+    note: '14.5 t/h from 511 K (two-phase) to 323 K, 4.65 MW (Q4); a heat-integration candidate (D-009).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'Decanter: organic isophorone phase and aqueous KOH phase'
+    note: '323 K, 3.5 MPa(a); organic 6.1 t/h, aqueous 8.4 t/h with about 1 wt% isophorone (D-006).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Light-ends column: acetone, mesityl oxide and water overhead to the reactor'
+    note: 'Head 110 kPa(a) and 340 K, bottom 130 kPa(a) and 502 K; reflux 1 (ASSUMED); condenser 0.38 MW, HP steam reboiler 1.01 MW (D-007).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: 'Isophorone column (vacuum): isophorone overhead, residue at the bottom'
+    note: 'Head 10 kPa(a) and 405 K, bottom 15 kPa(a) and 452 K; reflux 0.5 (ASSUMED); condenser 0.73 MW, HP steam reboiler 0.39 MW; liquid-ring vacuum pump 25 kW (ASSUMED) (D-007).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Isophorone product cooler (cooling water)
+    note: '5.0 t/h from 405 to 313 K, 0.27 MW (Q9).'
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'Wastewater column at 3.7 MPa(a): vapour of all the isophorone and 75 % of the water to the hydrolysis'
+    note: 'Vapour 520 K, bottom 3.75 MPa(a) and 520 K; HP steam reboiler 4.81 MW (Q10). US 8,889,914 B2: 20-60 bar, vapour 200-300 degC; US 8,884,066 B2 doses a defoamer to its feed (not modelled) (D-006).'
+  - id: eq_f401
+    TagName: F-401
+    type: Vessel
+    EquipmentDescription: 'Bottoms flash to 300 kPa(a): water vapour to the reactor'
+    note: '2.0 t/h; 25 % of the water flashed (US 8,889,914 B2), the adiabatic flash gives 23.4 % (scripts/balance.py).'
+  - id: eq_e401
+    TagName: E-401
+    type: HeatExchanger
+    EquipmentDescription: Flash vapour condenser (cooling water)
+    note: '0.50 t/h of steam condensed and cooled to 313 K, 0.35 MW (Q11).'
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: Wastewater cooler (cooling water)
+    note: '1.50 t/h from 407 to 313 K, 0.16 MW (Q12).'
