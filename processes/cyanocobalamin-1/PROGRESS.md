@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-10 | all | review fixes F1-F18: acid release and neutralisation (D-006), all site heat on the plant's own biogas with 1.5 % fugitive methane (D-010), compressor basis and the circular kLa margin stated (D-005), Y_p/s, m_s, compressor and slip in the sensitivity, effluent concentrations and 'not demonstrated' (D-010), factors upgraded (Ember, IPCC 2006, ESIG/OSPA, Cobalt Institute), citations corrected, coverage.yaml entry and tests/test_cyanocobalamin_1.py, shared plant formats (cheme migrate), LF output | independent review of c06cbfdf; everything at the pinned core 067587fa |
 | 2026-12-10 | lca/, scripts/b12_lca.py, scripts/sensitivity.py, checks/ | screening LCA (climate change, ASSUMED proxy factors), the sensitivity of the result, PMI, cobalt and carbon balances | LCI and LCA of the issue's checklist (D-011 to D-013) |
 | 2026-12-10 | process/recipe.yaml | batch recipe: 16 fermenters, 628 batches, 13.375 h cadence, seed train | batch basis (D-003) |
 | 2026-12-10 | scripts/b12_calc.py, b12_build.py, process/ | the batch arithmetic, components, reactions, flowsheet with fermenter, two columns, crystalliser, dryer, solvent loop, digester | balanced PFD (D-004 to D-010) |

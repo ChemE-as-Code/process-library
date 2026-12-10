@@ -2,9 +2,10 @@
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys.
 # Linked here (DESIGN.md D-012): the inputs a library process makes. The molasses, corn steep
 # liquor, betaine, DMBI, cobalt chloride, phosphate and the salts have no library producer: they
-# are gaps of the Atlas build, with the proxy factors of lca/factors.yaml for the local screening.
+# are gaps of the Atlas build, with the proxy factors of lca/factors.yaml for the local screening. The base case buys no steam (the
+# plant's own biogas boiler covers all site heat, feed:BGS is free); the purchased-steam case is a sensitivity of the local screening only.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:NACNF": {dataset: {path: processes/sodium-cyanide-1/lca/dataset.yaml, product: "product:NACN"}, source: "the Atlas producer sodium-cyanide-1 (solid sodium cyanide), kg for kg (D-012); its product key is to be checked"}
   "feed:ACEF": {dataset: {path: processes/acetone-1/lca/dataset.yaml, product: "product:ACETONE"}, source: "the Atlas producer acetone-1, kg for kg (D-012); its product key is to be checked"}
-  "feed:LPS": {use: steam-heat, source: "LP steam to the acetone column and the dryer, counted as heat delivered (kWh), D-009"}
+  "feed:ACIDF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, kg for kg of the 98 wt% acid (D-006)"}

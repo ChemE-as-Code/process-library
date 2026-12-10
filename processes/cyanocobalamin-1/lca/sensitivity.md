@@ -2,19 +2,30 @@
 
 Cradle-to-gate, kg CO2-eq per kg of dried cyanocobalamin, one parameter changed at a time on the whole pipeline. Every background factor is an ASSUMED proxy (lca/factors.yaml), so the table says how much the result moves, not which value is right.
 
-| case | kg CO2-eq per kg | change | electricity | molasses | steam | acetone | balance closed |
-|---|---|---|---|---|---|---|---|
-| base case | 2761 | +0 % | 1122 | 605 | 265 | 162 | yes |
-| titre 0.17 kg/m3 (-20 %) | 3332 | +21 % | 1410 | 738 | 265 | 162 | yes |
-| titre 0.25 kg/m3 (+17 %) | 2435 | -12 % | 959 | 529 | 265 | 162 | yes |
-| downstream yields x 0.90 at the base titre (overall 0.54) | 3067 | +11 % | 1247 | 672 | 295 | 180 | yes |
-| downstream yields x 1.05 at the base titre (overall 0.73) | 2629 | -5 % | 1069 | 576 | 252 | 155 | yes |
-| EU27 grid and natural-gas steam | 1812 | -34 % | 447 | 605 | 156 | 162 | yes |
-| aeration 0.8 vvm (twice) | 3471 | +26 % | 1825 | 605 | 265 | 162 | yes |
-| aeration 0.25 vvm | 2494 | -10 % | 859 | 605 | 265 | 162 | yes |
-| molasses factor 0.10 kg CO2e/kg | 2357 | -15 % | 1122 | 202 | 265 | 162 | yes |
-| molasses factor 0.60 kg CO2e/kg | 3366 | +22 % | 1122 | 1210 | 265 | 162 | yes |
-| cobalt 8 kg CO2e/kg Co | 2760 | -0 % | 1122 | 605 | 265 | 162 | yes |
-| cobalt 40 kg CO2e/kg Co | 2764 | +0 % | 1122 | 605 | 265 | 162 | yes |
-| acetone recovery 0.90 | 2909 | +5 % | 1122 | 605 | 251 | 325 | yes |
-| acetone recovery 0.98 | 2672 | -3 % | 1122 | 605 | 273 | 65 | yes |
+| case | kg CO2-eq per kg | change | electricity | molasses | purchased steam | acetone | methane | balance closed |
+|---|---|---|---|---|---|---|---|---|
+| base case (site heat on own biogas) | 2465 | +0 % | 1115 | 605 | 0 | 155 | 78 | yes |
+| purchased coal steam instead of own biogas | 2939 | +19 % | 1115 | 605 | 391 | 155 | 51 | yes |
+| titre 0.17 kg/m3 (-20 %) | 3018 | +22 % | 1401 | 738 | 0 | 155 | 90 | yes |
+| titre 0.25 kg/m3 (+17 %) | 2149 | -13 % | 953 | 529 | 0 | 155 | 71 | yes |
+| downstream yields x 0.90 at the base titre (overall 0.54) | 2739 | +11 % | 1239 | 672 | 0 | 172 | 87 | yes |
+| downstream yields x 1.05 at the base titre (overall 0.73) | 2347 | -5 % | 1062 | 576 | 0 | 148 | 74 | yes |
+| Y_p/s 0.005 kg/kg | 2564 | +4 % | 1115 | 691 | 0 | 155 | 80 | yes |
+| Y_p/s 0.03 kg/kg | 2399 | -3 % | 1116 | 548 | 0 | 155 | 77 | yes |
+| maintenance m_s 0.01 kg/(kg h) | 2311 | -6 % | 1115 | 472 | 0 | 155 | 76 | yes |
+| maintenance m_s 0.04 kg/(kg h) | 2773 | +12 % | 1115 | 871 | 0 | 155 | 83 | yes |
+| EU27 grid (213 g/kWh) and gas steam | 1684 | -32 % | 453 | 605 | 0 | 155 | 78 | yes |
+| aeration 0.8 vvm (twice) | 3171 | +29 % | 1814 | 605 | 0 | 155 | 78 | yes |
+| aeration 0.25 vvm | 2200 | -11 % | 854 | 605 | 0 | 155 | 78 | yes |
+| compressor discharge 200 kPa(a) | 2273 | -8 % | 926 | 605 | 0 | 155 | 78 | yes |
+| compressor discharge 300 kPa(a) | 2631 | +7 % | 1280 | 605 | 0 | 155 | 78 | yes |
+| compressor efficiency 0.65 | 2573 | +4 % | 1223 | 605 | 0 | 155 | 78 | yes |
+| compressor efficiency 0.80 | 2421 | -2 % | 1072 | 605 | 0 | 155 | 78 | yes |
+| molasses factor 0.10 kg CO2e/kg | 2061 | -16 % | 1115 | 202 | 0 | 155 | 78 | yes |
+| molasses factor 0.60 kg CO2e/kg | 3070 | +25 % | 1115 | 1210 | 0 | 155 | 78 | yes |
+| cobalt 11 kg CO2e/kg Co | 2463 | -0 % | 1115 | 605 | 0 | 155 | 78 | yes |
+| cobalt 28 kg CO2e/kg Co | 2465 | +0 % | 1115 | 605 | 0 | 155 | 78 | yes |
+| acetone recovery 0.90 | 2640 | +7 % | 1115 | 605 | 0 | 310 | 94 | yes |
+| acetone recovery 0.98 | 2359 | -4 % | 1115 | 605 | 0 | 62 | 68 | yes |
+| methane slip 1 % | 2448 | -1 % | 1115 | 605 | 0 | 155 | 61 | yes |
+| methane slip 2 % | 2482 | +1 % | 1115 | 605 | 0 | 155 | 95 | yes |

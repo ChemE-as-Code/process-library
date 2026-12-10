@@ -33,7 +33,7 @@ F = {
     "H2O": "H2O", "O2": "O2", "N2": "N2", "CO2": "CO2", "CH4": "CH4", "NH3": "H3N",
     "SUC": "C12H22O11", "BET": "C5H11NO2", "DMBI": "C9H10N2", "COCL": "Cl2CoH12O6",
     "DAP": "H9N2O4P", "NH4CL": "H4NCl", "X": "CH1.8O0.5N0.2",
-    "HOCBL": "C62H89CoN13O15P", "B12": "C63H88CoN14O14P", "NACN": "CNNa", "NAOH": "HNaO",
+    "H2SO4": "H2O4S", "NA2SO4": "Na2O4S", "HOCBL": "C62H89CoN13O15P", "B12": "C63H88CoN14O14P", "NACN": "CNNa", "NAOH": "HNaO",
     "NACNO": "CNNaO", "H2O2": "H2O2", "ACE": "C3H6O",
 }
 LUMPS = {  # ultimate analyses of the ash-free organic dry matter, ASSUMED (D-005)
@@ -77,7 +77,25 @@ V0, VF, V_SEED = 70.0, 105.0, 10.0
 RHO_BROTH = 1040.0             # kg/m3 ASSUMED
 X0, XF = 1.0, 29.0             # kg dry cells/m3 (29 g/L: CN101748177B)
 ASH_CELL = 0.05
-YXS, YPS, MS = 0.50, 0.010, 0.020  # kg cells/kg sucrose, kg HOCbl/kg sucrose, kg/(kg cells h); ASSUMED
+YXS = 0.50                                          # kg cells/kg sucrose, ASSUMED
+YPS = float(os.environ.get('B12_YPS', '0.010'))      # kg HOCbl/kg sucrose, ASSUMED (sensitivity runs override)
+MS = float(os.environ.get('B12_MS', '0.020'))        # kg/(kg cells h), ASSUMED (sensitivity runs override)
+# air compressor (D-005): discharge = 150 kPa(a) head space + about 75 kPa static head of a 7.4 m liquid column
+# + about 25 kPa of sparger and sterile filter = 250 kPa(a); isentropic efficiency 0.75 (ASSUMED)
+P_DISCH = float(os.environ.get('B12_P_DISCH', '250'))
+ETA_C = float(os.environ.get('B12_ETA_C', '0.75'))
+# site heat: all on the plant's own biogas where it covers it ('biogas') or purchased steam ('purchased', a sensitivity case)
+STEAM = os.environ.get('B12_STEAM', 'biogas')
+CH4_SLIP = float(os.environ.get('B12_CH4_SLIP', '0.015'))   # fugitive share of the digester methane (1-2 %, ASSUMED)
+# acid release of the corrinoids (D-006): sources release at pH 3-4, 110 C, 10 min (US4657859A Ex. 1 and 3)
+ORG_BUF = 2.0                # factor on the mineral buffer demand for the organic buffers of the broth, ASSUMED
+ACID_MOL_KG = 0.00979 * 2 * ORG_BUF / 2   # mol H+ per kg of broth to pH 4: cheme chemistry speciation, NH3 0.0245 + phosphate 0.015 mol/kg gives 0.00979
+BASE_MOL_KG = 0.0300 * ORG_BUF            # mol NaOH per kg of extract from pH 7.2 to 10.5, same call
+# GMP and steam-in-place heat of the finishing suite and the fermenters (hand estimate, D-009)
+GMP_AREA_M2, GMP_H_M, ACH, HDH = 800.0, 4.0, 20.0, 86400.0
+AIR_M3S = GMP_AREA_M2 * GMP_H_M * ACH / 3600
+GMP_HEAT_KWH_YEAR = 1.23 * AIR_M3S * 3600 * HDH * 0.5 / 3600
+SIP_KWH_BATCH = 2800.0
 PROFILE = [(24, 0.04), (36, 0.26), (40, 0.40), (30, 0.30), (60, 0.0)]   # h, share of growth
 RES_SUGAR = 5.0                # kg/m3 sucrose left at harvest, ASSUMED
 NH3_RES = 0.41                 # kg NH3/m3 (NH4+ 430 mg/L, CN101748177B holds 400-450)
@@ -137,6 +155,7 @@ MA = {"SUC": -1.0, "O2": -12.0, "CO2": 12.0, "H2O": 11.0}
 BM = {"BET": -1.0, "O2": -6.0, "CO2": 5.0, "NH3": 1.0, "H2O": 4.0}
 CN = {"HOCBL": -1.0, "NACN": -1.0, "B12": 1.0, "NAOH": 1.0}
 CD = {"NACN": -1.0, "H2O2": -1.0, "NACNO": 1.0, "H2O": 1.0}   # cyanide destruction
+NE = {"H2SO4": -1.0, "NAOH": -2.0, "NA2SO4": 1.0, "H2O": 2.0}   # neutralisation of the release acid
 n_hoc = hocbl_kg / M["HOCBL"]                  # kmol HOCbl formed in the fermenter
 ext_prod = n_hoc
 ext_growth_kg_x = grown * (1 - ASH_CELL)       # kg ash-free cells formed overall

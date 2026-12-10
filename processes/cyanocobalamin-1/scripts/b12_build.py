@@ -20,6 +20,10 @@ FY = c.F_YEAR
 SRC = "scripts/b12_build.py"
 
 
+def wt(path, text):
+    Path(path).write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+
+
 class Dumper(yaml.SafeDumper):
     pass
 
@@ -51,22 +55,22 @@ NAMES = {
     "HOCBL": "Hydroxocobalamin (the corrinoid pool of the broth, counted as HOCbl)",
     "B12": "Cyanocobalamin (dissolved)", "B12S": "Cyanocobalamin (crystal)",
     "NACN": "Sodium cyanide (dissolved)", "NAOH": "Sodium hydroxide (dissolved)",
-    "NACNO": "Sodium cyanate (dissolved)", "H2O2": "Hydrogen peroxide", "ACE": "Acetone",
+    "NACNO": "Sodium cyanate (dissolved)", "H2SO4": "Sulfuric acid", "NA2SO4": "Sodium sulfate (dissolved)", "H2O2": "Hydrogen peroxide", "ACE": "Acetone",
     "NSM": "Molasses non-sugar organics (lump)", "CSLO": "Corn steep liquor organic solids (lump)",
     "ASH": "Mineral salts and ash of molasses, corn steep liquor and salts (lump, no formula)",
 }
 CAS = {"H2O": "7732-18-5", "O2": "7782-44-7", "N2": "7727-37-9", "CO2": "124-38-9",
        "CH4": "74-82-8", "NH3": "7664-41-7", "SUC": "57-50-1", "BET": "107-43-7",
        "DMBI": "582-60-5", "COCL": "7791-13-1", "DAP": "7783-28-0", "NH4CL": "12125-02-9",
-       "HOCBL": "13422-51-0", "B12": "68-19-9", "B12S": "68-19-9", "NACN": "143-33-9",
-       "NAOH": "1310-73-2", "NACNO": "917-61-3", "H2O2": "7722-84-1", "ACE": "67-64-1"}
+       "HOCBL": "13422-51-0", "B12": "68-19-9", "NACN": "143-33-9",
+       "NAOH": "1310-73-2", "NACNO": "917-61-3", "H2SO4": "7664-93-9", "NA2SO4": "7757-82-6", "H2O2": "7722-84-1", "ACE": "67-64-1"}
 CP = {"H2O": 75.29}  # kJ/(kmol K); all others water-like per kg, set below
 
 
 def materials():
     comps = []
     for k in ["H2O", "SUC", "NSM", "CSLO", "ASH", "NH3", "BET", "DMBI", "COCL", "DAP", "NH4CL", "X",
-              "HOCBL", "B12", "B12S", "NACN", "NAOH", "NACNO", "H2O2", "ACE", "O2", "N2", "CO2", "CH4"]:
+              "HOCBL", "B12", "B12S", "NACN", "NAOH", "NACNO", "H2O2", "H2SO4", "NA2SO4", "ACE", "O2", "N2", "CO2", "CH4"]:
         e = {"id": k, "name": NAMES[k]}
         f = c.F.get("B12" if k == "B12S" else k)
         if k in ("NSM", "CSLO"):
@@ -168,6 +172,9 @@ def reactions(conv):
     add("CNC", "Cyanidation of hydroxocobalamin to cyanocobalamin", c.CN, "HOCBL", c.Y_CN,
         "D-006: conversion of the corrinoid pool 99 % at 1.25 mol NaCN per mol (US5026640A claims 1.1-2.0, 1.25 preferred; conversion ASSUMED)",
         0.0, "D-009: ASSUMED 0 (a ligand exchange; the neutralisation heat is small)", "pH 10.5, 303 K, 20 min")
+    add("NEUT", "Neutralisation of the release acid with sodium hydroxide", c.NE, "H2SO4", 1.0,
+        "D-006: the release acid is neutralised completely before the cyanidation (ASSUMED)", -1.0e5,
+        "D-009: ASSUMED -100 MJ/kmol H2SO4 (strong acid with strong base, order of -57 kJ per mol of water formed; dilute)")
     add("CD", "Cyanide destruction: alkaline hydrogen peroxide oxidises cyanide to cyanate", c.CD, "NACN", 0.999,
         "D-006: 99.9 % conversion ASSUMED (detection limit target of the effluent)", -4.0e5,
         "D-009: ASSUMED -400 MJ/kmol (order of the CN- + H2O2 oxidation, not sourced)")
@@ -290,14 +297,19 @@ COMP_IDS = [x["id"] for x in materials()["components"]]
 DISSOLVED = [k for k in COMP_IDS if k not in GASES + ("X",)]
 CF_RET = {k: 1 - c.Y_CLAR_CAKE for k in DISSOLVED} | {"X": 0.99}          # to the cake
 UF_RET = {k: 1 - c.Y_CLAR_UF for k in DISSOLVED} | {"X": 1.0}
-cake, centrate = split(BROTH, CF_RET)
+ACID_KMOL = c.ACID_MOL_KG * total(BROTH) / 1000 / 2          # kmol H2SO4 to pH 4 (speciation, D-006)
+ACIDF = {"H2SO4": ACID_KMOL * c.M["H2SO4"] * 0.98 / 0.98, "H2O": ACID_KMOL * c.M["H2SO4"] * 0.02 / 0.98}
+BROTH_A = mix(BROTH, ACIDF)
+cake, centrate = split(BROTH_A, CF_RET)
 ret, perm = split(centrate, UF_RET)
 HOC_PERM = perm["HOCBL"]
 NACN_KG = 1.25 * HOC_PERM / c.M["HOCBL"] * c.M["NACN"]
-NAOH_SOL = 62.5   # kg of 32 wt% NaOH solution per batch: 20 kg NaOH (pH 10.5 against the broth's buffer, ASSUMED)
+NAOH_KMOL = 2 * perm["H2SO4"] / c.M["H2SO4"] + c.BASE_MOL_KG * total(perm) / 1000   # neutralise the acid, then pH 10.5 (D-006)
+NAOH_SOL = NAOH_KMOL * c.M["NAOH"] / 0.32            # kg of 32 wt% solution per batch
 NAOH_F = {"NAOH": NAOH_SOL * 0.32, "H2O": NAOH_SOL * 0.68}
 cy_in = mix(perm, {"NACN": NACN_KG}, NAOH_F)
-cy_out = react(cy_in, c.CN, "HOCBL", c.Y_CN)
+cy_neut = react(cy_in, c.NE, "H2SO4", 1.0)
+cy_out = react(cy_neut, c.CN, "HOCBL", c.Y_CN, cy_in)
 # resin column AD201
 AD = dict(DBC=10.0, LR=0.85, cycles=4, H=40.0, u=480.0, life=200, rho_b=0.65)
 RHO_E70 = 860.0
@@ -402,7 +414,7 @@ for f_, t_ in [("MOLF", "Beet molasses 80 Brix (no library process)"), ("CSLF", 
                ("NACNF", "Sodium cyanide (sodium-cyanide-1)"), ("NAOHF", "Sodium hydroxide 32 wt% (chlor-alkali-1), cyanidation pH"),
                ("CIPNF", "Sodium hydroxide 1 wt% cleaning solution for the resin bed (made up from chlor-alkali-1)"),
                ("H2O2F", "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1), cyanide destruction"),
-               ("ACEF", "Acetone make-up (acetone-1)"), ("PLACEHOLDER", "x")]:
+               ("ACEF", "Acetone make-up (acetone-1)"), ("ACIDF", "Sulfuric acid 98 wt% (sulfuric-acid-1), release acid"), ("PLACEHOLDER", "x")]:
     feed(f_, t_)
 feed("LPS", "LP steam 450 kPa(a), purchased (utility-steam-ng-boiler)", "utility",
      UT("steam", level="LP", pressure=val(450, "assumed", "design basis, D-009"),
@@ -419,6 +431,7 @@ product("VENT", "Fermenter and seed off-gas through the exhaust filters", "off_g
 product("STACK", "Boiler flue gas", "off_gas")
 product("BGX", "Surplus biogas (flared or exported; no credit in the cut-off model)", "off_gas")
 product("EFF", "Digester effluent to aerobic polishing and discharge", "wastewater")
+product("FUG", "Fugitive biogas (1.5 % of the digester methane, ASSUMED)", "off_gas")
 product("BGSTEAM", "Heat of the biogas boiler to the sterilisers and extraction heater (internal)", "utility",
         UT("steam", level="LP"))
 product("CW", "Cooling water return", "utility",
@@ -459,12 +472,13 @@ S("SD101.out", "SV101.in", "Seed broth with its gas", T=303.15, P=P0)
 S("SV101.gas", "VENT.seed", "Seed off-gas", T=303.15, P=P0)
 S("SV101.liq", "F101.inoc", "Inoculum (10 m3 seed broth)", T=303.15, P=P0)
 S("AMHF.prod", "F101.nh3", "Ammonium hydroxide to the fermenter", AMHP, 293.15, 200.0, src="nitrogen of growth and product plus 0.41 g/L residual (D-005)")
-S("AIRF.prod", "F101.air", "Air to the fermenter", AIR_P, 303.15, 250.0, src="0.4 vvm on 105 m3 over 190 h (D-005)")
+S("AIRF.prod", "F101.air", "Air to the fermenter", AIR_P, 303.15, c.P_DISCH, src="0.4 vvm on 105 m3 over 190 h (D-005)")
 S("F101.out", "FV101.in", "Broth with its gas", T=303.15, P=P0)
 S("FV101.gas", "VENT.prod", "Fermenter off-gas", T=303.15, P=P0)
-S("FV101.liq", "HT101.in", "Fermentation broth", T=303.15, P=P0)
+S("FV101.liq", "AC101.broth", "Fermentation broth", T=303.15, P=P0)
 # ---- extraction heat treatment, clarification (D-006)
-step("HT101", "EXT", "Extraction: broth heated to 383 K (hold tube 10 min) with regenerative heat exchange", "ExchangingThermalEnergy")
+step("AC101", "EXT", "Release acid mixer (sulfuric acid to pH 4)", "Mixing")
+step("HT101", "EXT", "Extraction at pH 4: broth heated to 383 K (hold tube 10 min) with regenerative heat exchange", "ExchangingThermalEnergy")
 step("E101", "EXT", "Broth cooler", "Cooling")
 step("CF101", "CLAR", "Decanter centrifuge (cell removal)", "SeparatingMechanically",
      {"recovery": {"outlets": {"cake": CF_RET}, "provenance": "assumed",
@@ -479,9 +493,9 @@ S("CF101.centrate", "UF101.in", "Centrate", T=303.15, P=P0)
 S("UF101.ret", "MX401.ret", "UF retentate", T=303.15, P=101.325)
 S("UF101.perm", "R201.in", "Clarified extract", T=303.15, P=P0)
 # ---- cyanidation
-step("R201", "CYAN", "Cyanidation tank (closed, vented through the caustic scrubber)", "ReactingChemicals", {"reactions": ["CNC"]})
+step("R201", "CYAN", "Neutralisation and cyanidation tank (closed, vented through the caustic scrubber)", "ReactingChemicals", {"reactions": ["NEUT", "CNC"]})
 S("NACNF.out", "R201.cn", "Sodium cyanide", {"NACN": NACN_KG}, 293.15, 101.325, src="1.25 mol per mol of corrinoid (US5026640A claim 1.1-2.0, 1.25 preferred) (D-006)")
-S("NAOHF.out", "R201.oh", "Sodium hydroxide 32 wt%", NAOH_F, 293.15, 101.325, src="pH 10.5 against the extract's buffer, ASSUMED (D-006)")
+S("NAOHF.out", "R201.oh", "Sodium hydroxide 32 wt%", NAOH_F, 293.15, 101.325, src="neutralises the release acid and takes the extract to pH 10.5 (D-006)")
 S("R201.out", "AD201.load", "Cyanidated extract", T=303.15, P=P0)
 # ---- resin adsorption and elution (D-007)
 step("AD201", "RES", "Macroporous-resin adsorption column (2 in parallel): load, wash, elute with 70 wt% acetone", "Adsorbing", {"column": {
@@ -593,10 +607,16 @@ Q_E101 = Q_HT
 DIST_KG = REC_ACE / 0.97
 Q_REB = DIST_KG * 1500.0 / 1000                               # 1500 kJ/kg distillate ASSUMED (reflux 1.5 + water boil-up)
 Q_CON = DIST_KG * 2.5 * 520.0 / 1000
-Q_DR = 30.0
+Q_DR = 0.1391 * 3.6 / FY                                      # MJ per batch, the dryer model's duty
+Q_GMPSIP = (c.GMP_HEAT_KWH_YEAR / c.BATCHES + c.SIP_KWH_BATCH) * 3.6   # MJ per batch: finishing-suite air and steam-in-place (D-009)
+HEAT = "BGS" if c.STEAM == "biogas" else "LPS"          # where the site heat comes from (D-010)
 Q_CR = total(cr_in) * 2.2 * (293.15 - 278.15) / 1000
-CH4_BG = (Q_ST + Q_HT) / BOILER_EFF / LHV
-FB = min(1.0, CH4_BG / ch4)
+if c.STEAM == "biogas":
+    CH4_BG = (Q_ST + Q_HT + Q_REB + Q_DR + Q_GMPSIP) / BOILER_EFF / LHV      # kmol CH4 a batch fired for all site heat
+    FB = min(1.0 - c.CH4_SLIP - 0.005, CH4_BG / ch4)
+else:
+    FB = 1e-4                                                                  # purchased-steam case: the boiler idles
+    CH4_BG = FB * ch4
 BG_O2 = 1.3 * 2.0 * CH4_BG * c.M["O2"]
 AIRB_KG = {"O2": BG_O2, "N2": BG_O2 / c.Y_O2_AIR_MASS * (1 - c.Y_O2_AIR_MASS)}
 # gassed shaft power from the required kLa (D-005): core's fermenter report gives the required kLa
@@ -614,8 +634,8 @@ _vs = (c.VVM * c.VF / 60.0) * (303.15 / 273.15) * (101.325 / _p_mid) / _area
 KLA_DECLARED_1H = 3600 * 0.002 * (PV_KW_M3 * 1000) ** 0.7 * _vs ** 0.2
 DRIVE = 0.9
 R_GAS = 8.314
-ETA_C, KAPPA = 0.75, 1.4
-W_COMP = R_GAS * 298.15 / ((KAPPA - 1) / KAPPA) * ((250.0 / 101.325) ** ((KAPPA - 1) / KAPPA) - 1) / ETA_C   # kJ/kmol
+ETA_C, KAPPA = c.ETA_C, 1.4
+W_COMP = R_GAS * 298.15 / ((KAPPA - 1) / KAPPA) * ((c.P_DISCH / 101.325) ** ((KAPPA - 1) / KAPPA) - 1) / ETA_C   # kJ/kmol
 KWH_COMP = W_COMP * (c.AIR_KMOL + AIR_S_KMOL) / 3600
 KWH_AGIT = PV_KW_M3 * c.VF * c.T_FERM / DRIVE + 1.0 * c.V_SEED * 60.0 / DRIVE
 KWH_USP = KWH_COMP + KWH_AGIT
@@ -643,8 +663,8 @@ S("AIRB.out", "BG101.air", "Boiler combustion air", AIRB_KG, 293.15, 101.325, sr
 S("BG101.out", "STACK.in", "Flue gas", T=420.0, P=101.325)
 # energy streams
 S("BG101.q", "BGSTEAM.in", "Boiler heat (calculated from the combustion)", kind="energy")
-S("BGS.st101", "ST101.heat", "Steriliser heat", kind="energy", duty=kw(Q_ST), src=f"medium {mass_med:.6g} kg per batch x 3.9 kJ/(kg K) x 91 K x 10 % (90 % regenerative recovery ASSUMED), year average (D-009)")
-S("BGS.ht101", "HT101.heat", "Extraction heat", kind="energy", duty=kw(Q_HT), src=f"broth {c.BROTH_KG:.6g} kg per batch x 3.8 kJ/(kg K) x 80 K x 40 % (60 % recovery ASSUMED) (D-009)")
+S(f"{HEAT}.st101", "ST101.heat", "Steriliser heat", kind="energy", duty=kw(Q_ST), src=f"medium {mass_med:.6g} kg per batch x 3.9 kJ/(kg K) x 91 K x 10 % (90 % regenerative recovery ASSUMED), year average (D-009)")
+S(f"{HEAT}.ht101", "HT101.heat", "Extraction heat", kind="energy", duty=kw(Q_HT), src=f"broth {c.BROTH_KG:.6g} kg per batch x 3.8 kJ/(kg K) x 80 K x 40 % (60 % recovery ASSUMED) (D-009)")
 S("E101.cw", "CW.e101", "Broth cooler", kind="energy", duty=kw(Q_E101), src="equal to the extraction heat (D-009)")
 S("SD101.cw", "CW.sd101", "Seed fermenter cooling (calculated)", kind="energy")
 S("F101.cw", "CW.f101", "Fermenter cooling (calculated)", kind="energy")
@@ -653,10 +673,16 @@ S("POWER.r201", "R201.power", "Cyanidation tank agitator", kind="energy", duty=k
 S("POWER.dsp", "CF101.power", "Downstream drives, pumps and vacuum", kind="energy", duty=kwh_to_kw(KWH_DSP), src="470 kWh per batch ASSUMED, lumped on the decanter (D-009)")
 for _n, _k in (("PM101", 10.0), ("PM102", 10.0), ("R301", 10.0), ("AN401", 150.0)):
     S(f"POWER.{_n.lower()}", f"{_n}.power", f"{_n} drive", kind="energy", duty=kwh_to_kw(_k), src=f"{_k:g} kWh per batch ASSUMED (D-009)")
-S("LPS.col601", "COL601.reb", "Acetone column reboiler", kind="energy", duty=kw(Q_REB), src=f"{DIST_KG:.6g} kg of distillate per batch x 1500 kJ/kg ASSUMED (D-009)")
+S(f"{HEAT}.col601", "COL601.reb", "Acetone column reboiler", kind="energy", duty=kw(Q_REB), src=f"{DIST_KG:.6g} kg of distillate per batch x 1500 kJ/kg ASSUMED (D-009)")
 S("COL601.con", "CW.col601", "Acetone column condenser", kind="energy", duty=kw(Q_CON), src="distillate x (1 + 1.5) x 520 kJ/kg latent heat of acetone, reflux 1.5 ASSUMED (D-009)")
-S("LPS.dr501", "DR501.heat", "Dryer heat", kind="energy", duty=0.1391, src="the dryer model's own duty from `cheme process crystallizers` (cheme.process-dryer-duty): sensible, evaporation, efficiency 0.6 (D-009)")
+S(f"{HEAT}.dr501", "DR501.heat", "Dryer heat", kind="energy", duty=0.1391, src="the dryer model's own duty from `cheme process crystallizers` (cheme.process-dryer-duty): sensible, evaporation, efficiency 0.6 (D-009)")
 S("CR501.chw", "CHW.cr501", "Crystalliser cooling (calculated)", kind="energy")
+# release acid and the fugitive methane (appended so that the stream numbers above stay)
+S("ACIDF.out", "AC101.acid", "Sulfuric acid 98 wt%", ACIDF, 293.15, 101.325, src=f"{ACID_KMOL:.4g} kmol H2SO4 a batch: pH 4 for 109 t of broth at {c.ACID_MOL_KG:.4f} mol H+/kg (mineral buffers by cheme chemistry speciation x 2 for the organic buffers, ASSUMED) (D-006)")
+S("AC101.out", "HT101.in", "Acidified broth", T=303.15, P=P0)
+S("SPB.fug", "FUG.in", "Fugitive biogas of the digester and the gas system", T=308.15, P=101.325)
+for _hn in (("LPS" if HEAT == "BGS" else "BGS"),):
+    FEEDS.pop(_hn, None)
 
 # design specifications and tears ----------------------------------------------------------------
 LOADID = IDX["R201.out"]
@@ -684,7 +710,7 @@ H2O_COL = (ad_tail["H2O"] + ad_cut["H2O"] + E2_MASS * 0.3 + 3 * BED_PL + anti_ac
 DIST_H2O = 0.95 * (DT - ACE_PROD_LOSS) * 0.03 / 0.97 / H2O_COL
 STEPS["COL601"]["recovery"] = {"outlets": {"dist": {"ACE": RECOV_COL, "H2O": float(f"{DIST_H2O:.5g}")}}, "provenance": "assumed",
                                "source": f"{SRC}: 95 % of the acetone to the distillate with 3 wt% water, nothing else (D-008, ASSUMED recovery)"}
-STEPS["SPB"]["split"] = {"bg": float(f"{FB:.5g}")}
+STEPS["SPB"]["split"] = {"bg": float(f"{FB:.5g}"), "fug": c.CH4_SLIP}
 STEPS["F101"]["fermenter"] = {
     "organism": "Ensifer adhaerens (Pseudomonas denitrificans), aerobic corrinoid producer",
     "mode": "fed-batch", "duration": c.T_FERM, "volume": {"initial": c.V0, "final": c.VF}, "temperature": 303.15, "pressure": P0,
@@ -694,7 +720,7 @@ STEPS["F101"]["fermenter"] = {
                "source": "D-005: Y_x/s 0.5 kg/kg, Y_p/s 0.01 kg/kg and m_s 0.02 kg/(kg h) ASSUMED: no kinetic or yield parameter set of this strain is published (dossier section 9); the titre and the 29 g/L cells are sourced (Li 2008; CN101748177B)"},
     "profile": [[h, s] for h, s in c.PROFILE], "trace_elements": ["Co", "P", "Cl"],
     "oxygen": {"saturation": 0.05, "provenance": "assumed", "source": "D-005: dissolved oxygen held at 5 % of air saturation, between the 8-10 % growth and the < 2 % production stages of the 120 m3 staging (Li et al. 2012 as quoted by the dossier)"},
-    "air": {"vvm": c.VVM, "discharge_pressure": 250.0, "efficiency": ETA_C, "provenance": "assumed", "source": "D-005: 0.4 vvm ASSUMED (the patents' aeration is unusable; core fermenter reports the oxygen transfer)"},
+    "air": {"vvm": c.VVM, "discharge_pressure": c.P_DISCH, "efficiency": ETA_C, "provenance": "assumed", "source": "D-005: 0.4 vvm ASSUMED (the patents' aeration is unusable; core fermenter reports the oxygen transfer)"},
     "agitation": {"power_per_volume": PV_KW_M3, "drive_efficiency": DRIVE, "provenance": "assumed", "source": "D-005: derived from the required kLa, see DESIGN.md"},
     "cooling": {"ua": 150.0, "delta_t": 12.0, "provenance": "assumed", "source": "D-005: jacket and internal coils, ASSUMED"},
     "provenance": "assumed", "source": "D-005"}
@@ -761,10 +787,10 @@ def write_all():
             e["vapour_pressure"] = {"a": 4.42448, "b": 1312.253, "c": -32.445, "temperature_range": [259.16, 507.6], "provenance": "assumed",
                                     "source": "Antoine form of the NIST Chemistry WebBook for acetone (Ambrose et al. 1974); constants recalled and NOT checked against the page: ASSUMED"}
             e["normal_boiling_point"] = 329.2
-    (ROOT / "process/materials.yaml").write_text(
+    wt(ROOT / "process/materials.yaml", 
         "# Components of cyanocobalamin-1 (GENERATED by scripts/b12_build.py; edit the script, DESIGN.md D-004/D-005).\n"
         + yaml.dump(mats, Dumper=Dumper, sort_keys=False, width=200, allow_unicode=True))
-    (ROOT / "process/reactions.yaml").write_text(
+    wt(ROOT / "process/reactions.yaml", 
         "# Reactions of cyanocobalamin-1 (GENERATED by scripts/b12_build.py, element-closed by b12_calc.solve_reaction; DESIGN.md D-005).\n"
         + yaml.dump(reactions(conv), Dumper=Dumper, sort_keys=False, width=200, allow_unicode=True))
     feeds, prods, blocks, steps, streams = build_flowsheet()
@@ -775,16 +801,22 @@ def write_all():
           "tolerance": {"abs": 0.2, "rel": 0.005},
           "tears": TEARS, "convergence": {"method": "wegstein", "max_iterations": 300, "tolerance": {"abs": 1.0e-6, "rel": 1.0e-8}},
           "feeds": feeds, "products": prods, "blocks": blocks, "steps": steps, "streams": streams}
-    (ROOT / "process/flowsheet.yaml").write_text(
+    wt(ROOT / "process/flowsheet.yaml", 
         "# GENERATED by scripts/b12_build.py (library ADR 0027): the boundary feeds, the reactions' conversions and the specified recoveries\n"
         "# are the script's batch arithmetic; `cheme process propagate --fill` solves the rest. See DESIGN.md.\n"
         + yaml.dump(fs, Dumper=Dumper, sort_keys=False, width=200, allow_unicode=True))
+
+
+def write_balance_output():
     out = os.environ.get("BALANCE_OUTPUT")
     if out:
-        Path(out).write_text(json.dumps({"contract": "balance-output/1", "script": "scripts/b12_build.py",
-                                         "cases": {"design": BAL}}, indent=1))
+        wt(out, json.dumps({"contract": "balance-output/1", "script": "scripts/b12_build.py",
+                            "cases": {"design": BAL}}, indent=1))
 
 
 if __name__ == "__main__":
+    if os.environ.get("BALANCE_OUTPUT"):
+        write_balance_output()          # the library's checker re-runs the script: write nothing else
+        raise SystemExit(0)
     write_all()
     print("written; batches/a", c.BATCHES, "boiler share", FB, "CH4 kmol", ch4, "Q_ST,Q_HT,Q_REB MJ", Q_ST, Q_HT, Q_REB)

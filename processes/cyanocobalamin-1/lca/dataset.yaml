@@ -18,14 +18,6 @@ technology: Aerobic fed-batch fermentation of Ensifer adhaerens (Pseudomonas den
   t/a
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
-- key: emission-excluded:effluent-polish
-  title: effluent emissions of product:EFF
-  direction: output
-  reason: 'The digester effluent is released as its components with no estimate of the aerobic polishing''s
-    residual COD, nitrogen, phosphate and cobalt: these are reported as inventory (free flows) and, for
-    the cobalt, balanced in DESIGN.md D-013; the polishing''s aeration is the consumable aerobic-polish.
-    Not claimed negligible: the effluent carries 0.3 kg of cobalt per kg of product (D-013) and its COD
-    is 430 kg per kg of product (D-012).'
 - key: emission-excluded:hcn-vents
   title: equipment-leaks emissions of R201, AD201
   direction: output
@@ -48,7 +40,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 9823.548
+  amount: 9823.632000000001
   unit: kg/a
   source: product:B12P per hour x operation.hours_per_year (8400 h/a)
 classification:
@@ -114,7 +106,7 @@ exchanges:
 - key: feed:WATP
   title: Process water (demineralised, demineralised-water-1 proxy)
   type: input
-  amount: 8798.641
+  amount: 8798.645999999999
   unit: kg
   link:
     factor: water-kg
@@ -289,7 +281,7 @@ exchanges:
 - key: feed:NAOHF
   title: Sodium hydroxide 32 wt% (chlor-alkali-1), cyanidation pH
   type: input
-  amount: 4.6729
+  amount: 74.933
   unit: kg
   link:
     factor: naoh-32
@@ -312,7 +304,7 @@ exchanges:
 - key: feed:CIPNF
   title: Sodium hydroxide 1 wt% cleaning solution for the resin bed (made up from chlor-alkali-1)
   type: input
-  amount: 371.001
+  amount: 371.002
   unit: kg
   provenance: calculated
   link:
@@ -379,39 +371,43 @@ exchanges:
     formulas:
       ACE: C3H6O
     source: stream table (S34, S44, S53)
-- key: feed:LPS
-  title: LP steam 450 kPa(a), purchased (utility-steam-ng-boiler)
+- key: feed:ACIDF
+  title: Sulfuric acid 98 wt% (sulfuric-acid-1), release acid
   type: input
-  amount: 775.0601
-  unit: kWh
+  amount: 7.9989
+  unit: kg
   link:
-    factor: heat-site
-    source: flowsheet steam to the acetone column and the dryer
+    factor: sulfuric-acid
+    source: flowsheet release acid
   streams:
-  - S85
-  - S87
-  source: flowsheet steam to the acetone column and the dryer
+  - S89
+  source: flowsheet release acid
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
-  carrier:
-    kind: steam
-    temperature: 147.95
-    pressure: 4.5
-    level: LP
-    source: utility of LPS in process/flowsheet.yaml
+  composition:
+    fractions:
+      H2O: 0.02
+      H2SO4: 0.98
+    formulas:
+      H2O: H2O
+      H2SO4: H2O4S
+    source: stream table (S89)
 - key: feed:BGS
   title: Steam from the on-site biogas boiler (internal, D-010)
   type: input
-  amount: 367.41720000000004
+  amount: 1142.4773000000002
   unit: kWh
   free: true
   streams:
   - S73
   - S74
-  source: 'steam from the plant''s own biogas boiler: internal, no burden of its own (the biogas carbon
-    is biogenic, D-010)'
+  - S85
+  - S87
+  source: 'heat of the plant''s own biogas boiler for the sterilisation, the extraction, the acetone column,
+    the dryer, the finishing-suite air and the steam-in-place: internal, no burden of its own (the biogas
+    carbon is biogenic, D-010)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -471,7 +467,7 @@ exchanges:
 - key: feed:AIRB
   title: Combustion air of the biogas boiler (ambient air)
   type: input
-  amount: 654.349
+  amount: 2607.8
   unit: kg
   free: true
   streams:
@@ -492,7 +488,7 @@ exchanges:
 - key: product:B12P
   title: Cyanocobalamin crystals, dried (product)
   type: product
-  amount: 1.16947
+  amount: 1.16948
   unit: kg
   provenance: calculated
   streams:
@@ -509,10 +505,10 @@ exchanges:
     component: H2O
   composition:
     fractions:
-      H2O: 0.035244264
+      H2O: 0.035244266
       B12: 2.7685e-05
-      B12S: 0.961972322
-      ACE: 0.002755729
+      B12S: 0.961972367
+      ACE: 0.002755682
     formulas:
       H2O: H2O
       B12: C63H88CoN14O14P
@@ -548,7 +544,7 @@ exchanges:
 - key: product:STACK
   title: Boiler flue gas
   type: output
-  amount: 745.159
+  amount: 2969.72
   unit: kg
   provenance: calculated
   streams:
@@ -560,11 +556,11 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.087684647
-      O2: 0.048773221
-      N2: 0.673617005
-      CO2: 0.189530752
-      CH4: 0.000394375
+      H2O: 0.087686556
+      O2: 0.048769343
+      N2: 0.673614311
+      CO2: 0.189535407
+      CH4: 0.000394384
     formulas:
       H2O: H2O
       O2: O2
@@ -575,7 +571,7 @@ exchanges:
 - key: product:BGX
   title: Surplus biogas (flared or exported; no credit in the cut-off model)
   type: output
-  amount: 365.038
+  amount: 87.1002
   unit: kg
   provenance: calculated
   free: true
@@ -598,39 +594,50 @@ exchanges:
 - key: product:EFF
   title: Digester effluent to aerobic polishing and discharge
   type: output
-  amount: 10381.1
+  amount: 10459.3
   unit: kg
   provenance: calculated
+  link:
+    factor: effluent-treatment
+    source: 'digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids
+      are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows'
   streams:
   - S67
-  source: 'released to the environment: counted by its emission:* exchanges'
+  source: 'digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids
+    are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: aerobic polishing and discharge of the digester effluent; the treatment train is NOT demonstrated
+      for 11 mg/L of cobalt, 1 g/L of sulfate and 48 g/L of COD (D-010)
   composition:
     fractions:
-      H2O: 0.921018856
-      SUC: 0.00018906
-      NSM: 0.027045255
-      CSLO: 0.004641704
-      ASH: 0.026322908
-      NH3: 0.003956531
-      BET: 3.7812e-05
-      DMBI: 5.0646e-05
-      COCL: 3.4641e-05
-      DAP: 0.001496731
-      NH4CL: 1.2744e-05
-      X: 0.010417083
-      HOCBL: 1.1004e-05
-      B12: 4.0916e-05
-      B12S: 1.095e-06
+      H2O: 0.918969591
+      SUC: 0.000187644
+      NSM: 0.026842939
+      CSLO: 0.004607011
+      ASH: 0.026125992
+      NH3: 0.003926943
+      BET: 3.7529e-05
+      DMBI: 5.0267e-05
+      COCL: 3.4382e-05
+      DAP: 0.001485532
+      NH4CL: 1.2648e-05
+      X: 0.010339191
+      HOCBL: 1.0922e-05
+      B12: 4.061e-05
+      B12S: 1.086e-06
       NACN: 1.0e-09
-      NAOH: 0.000505865
-      NACNO: 1.892e-06
-      H2O2: 4.97e-07
-      ACE: 0.00091463
-      CO2: 0.00330013
+      NAOH: 0.002076546
+      NACNO: 1.878e-06
+      H2O2: 4.93e-07
+      H2SO4: 4.4368e-05
+      NA2SO4: 0.001021181
+      ACE: 0.000907788
+      CO2: 0.003275458
     formulas:
       H2O: H2O
       SUC: C12H22O11
@@ -651,13 +658,36 @@ exchanges:
       NAOH: HNaO
       NACNO: CNNaO
       H2O2: H2O2
+      H2SO4: H2O4S
+      NA2SO4: Na2O4S
       ACE: C3H6O
       CO2: CO2
     source: stream table (S67)
+- key: product:FUG
+  title: Fugitive biogas (1.5 % of the digester methane, ASSUMED)
+  type: output
+  amount: 6.83779
+  unit: kg
+  provenance: calculated
+  streams:
+  - S91
+  source: 'released to the environment: counted by its emission:* exchanges'
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      CO2: 0.676386463
+      CH4: 0.323613537
+    formulas:
+      CO2: CO2
+      CH4: CH4
+    source: stream table (S91)
 - key: product:BGSTEAM
   title: Heat of the biogas boiler to the sterilisers and extraction heater (internal)
   type: output
-  amount: 295.956
+  amount: 1179.52
   unit: kWh
   provenance: calculated
   free: true
@@ -697,7 +727,7 @@ exchanges:
 - key: product:CHW
   title: Chilled water return (crystalliser)
   type: output
-  amount: 2.0625
+  amount: 2.06251
   unit: kWh
   provenance: calculated
   link:
@@ -717,7 +747,7 @@ exchanges:
 - key: emission:ACE
   title: ACE to the environment
   type: emission
-  amount: 9.494864705331358
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -726,8 +756,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: acetone residue of the column bottoms
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -737,11 +768,11 @@ exchanges:
       ACE: 1.0
     formulas:
       ACE: C3H6O
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:ASH
   title: ASH to the environment
   type: emission
-  amount: 273.26073723556965
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -749,8 +780,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'mineral salts: neither a climate nor a modelled impact flow here'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -760,11 +792,11 @@ exchanges:
       ASH: 1.0
     formulas:
       ASH: ''
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:B12
   title: B12 to the environment
   type: emission
-  amount: 0.4247520893308491
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -773,8 +805,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: corrinoid losses of the effluent (carry cobalt)
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -784,21 +817,21 @@ exchanges:
       B12: 1.0
     formulas:
       B12: C63H88CoN14O14P
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:B12S
   title: B12S to the environment
   type: emission
-  amount: 0.011363699791817948
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
-  cas: 68-19-9
   streams:
   - S16
   - S21
   - S71
-  - S67
-  source: crystal fines to the effluent
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -808,11 +841,11 @@ exchanges:
       B12S: 1.0
     formulas:
       B12S: C63H88CoN14O14P
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:BET
   title: BET to the environment
   type: emission
-  amount: 0.3925262040136005
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -821,8 +854,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: betaine
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -832,17 +866,18 @@ exchanges:
       BET: 1.0
     formulas:
       BET: C5H11NO2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:CH4
   title: CH4 to the environment
   type: emission
-  amount: 0.2938721629427589
+  amount: 3.3840103067059335
   unit: kg
   provenance: calculated
   link:
     elementary:
       origin: biogenic
-    source: unburnt methane of the boiler (1 % of the burned methane, D-010)
+    source: methane of the fugitive biogas (1.5 % of the digester methane, ASSUMED, 1-2 %) and the boiler's
+      unburnt 1 %, biogenic (D-010)
   cas: 74-82-8
   flow:
   - list: ef-3.1
@@ -856,8 +891,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: unburnt methane of the boiler (1 % of the burned methane, D-010)
+  - S91
+  source: methane of the fugitive biogas (1.5 % of the digester methane, ASSUMED, 1-2 %) and the boiler's
+    unburnt 1 %, biogenic (D-010)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -867,18 +903,18 @@ exchanges:
       CH4: 1.0
     formulas:
       CH4: CH4
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 1575.0432015367771
+  amount: 1967.0457551016107
   unit: kg
   provenance: calculated
   link:
     elementary:
       origin: biogenic
-    source: 'CO2 of the culture, the boiler and the dissolved CO2 of the effluent: biogenic carbon of
-      the sugar and the biomass (ISO 14067, TfS v3: reported separately)'
+    source: 'CO2 of the culture, the boiler, the fugitive biogas and the dissolved CO2 of the effluent:
+      biogenic carbon of the sugar and the biomass (ISO 14067, TfS v3: reported separately)'
   cas: 124-38-9
   flow:
   - list: ef-3.1
@@ -892,9 +928,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'CO2 of the culture, the boiler and the dissolved CO2 of the effluent: biogenic carbon of the
-    sugar and the biomass (ISO 14067, TfS v3: reported separately)'
+  - S91
+  source: 'CO2 of the culture, the boiler, the fugitive biogas and the dissolved CO2 of the effluent:
+    biogenic carbon of the sugar and the biomass (ISO 14067, TfS v3: reported separately)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -904,11 +940,11 @@ exchanges:
       CO2: 1.0
     formulas:
       CO2: CO2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:COCL
   title: COCL to the environment
   type: emission
-  amount: 0.3596121781266636
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -917,9 +953,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'cobalt of the effluent as CoCl2.6H2O: the cobalt emission to water, balanced in DESIGN.md D-013
-    (not characterised: no toxicity method packaged)'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -929,11 +965,11 @@ exchanges:
       COCL: 1.0
     formulas:
       COCL: Cl2CoH12O6
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:CSLO
   title: CSLO to the environment
   type: emission
-  amount: 48.18599205095949
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -941,8 +977,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'CSL organics: COD in the aerobic-polish consumable'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -952,11 +989,11 @@ exchanges:
       CSLO: 1.0
     formulas:
       CSLO: CH1.854O0.667N0.152
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:DAP
   title: DAP to the environment
   type: emission
-  amount: 15.537714008260997
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -965,8 +1002,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: phosphate of the effluent, reported not characterised
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -976,11 +1014,11 @@ exchanges:
       DAP: 1.0
     formulas:
       DAP: H9N2O4P
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:DMBI
   title: DMBI to the environment
   type: emission
-  amount: 0.5257562829143541
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -989,8 +1027,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: DMBI
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1000,11 +1039,11 @@ exchanges:
       DMBI: 1.0
     formulas:
       DMBI: C9H10N2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 10490.073690123041
+  amount: 1123.9503565841724
   unit: kg
   provenance: calculated
   free: true
@@ -1013,7 +1052,7 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
+  - S91
   source: water vapour and water
   pedigree:
     scores: [3, 4, 1, 3, 3]
@@ -1024,11 +1063,11 @@ exchanges:
       H2O: 1.0
     formulas:
       H2O: H2O
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:H2O2
   title: H2O2 to the environment
   type: emission
-  amount: 0.0051548927505782795
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1037,8 +1076,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: peroxide residue
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1048,11 +1088,36 @@ exchanges:
       H2O2: 1.0
     formulas:
       H2O2: H2O2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
+- key: emission:H2SO4
+  title: H2SO4 to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  free: true
+  cas: 7664-93-9
+  streams:
+  - S16
+  - S21
+  - S71
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      H2SO4: 1.0
+    formulas:
+      H2SO4: H2O4S
+    source: stream table (S16, S21, S71, S91)
 - key: emission:HOCBL
   title: HOCBL to the environment
   type: emission
-  amount: 0.11423345732871897
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1061,8 +1126,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: uncyanidated corrinoid in the effluent (carries cobalt)
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1072,11 +1138,11 @@ exchanges:
       HOCBL: 1.0
     formulas:
       HOCBL: C62H89CoN13O15P
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 37049.7020783592
+  amount: 38548.19619534931
   unit: kg
   provenance: calculated
   free: true
@@ -1085,7 +1151,7 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
+  - S91
   source: nitrogen
   pedigree:
     scores: [3, 4, 1, 3, 3]
@@ -1096,11 +1162,36 @@ exchanges:
       N2: 1.0
     formulas:
       N2: N2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
+- key: emission:NA2SO4
+  title: NA2SO4 to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  free: true
+  cas: 7757-82-6
+  streams:
+  - S16
+  - S21
+  - S71
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      NA2SO4: 1.0
+    formulas:
+      NA2SO4: Na2O4S
+    source: stream table (S16, S21, S71, S91)
 - key: emission:NACN
   title: NACN to the environment
   type: emission
-  amount: 1.4824710523566275e-05
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1109,8 +1200,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: cyanide left after the destruction (0.1 % of the dose)
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1120,11 +1212,11 @@ exchanges:
       NACN: 1.0
     formulas:
       NACN: CNNa
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:NACNO
   title: NACNO to the environment
   type: emission
-  amount: 0.01964468855529753
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1133,9 +1225,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: cyanate left after the cyanide destruction (nitrogen and carbon of the effluent; hydrolyses
-    to ammonia and carbonate)
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1145,11 +1237,11 @@ exchanges:
       NACNO: 1.0
     formulas:
       NACNO: CNNaO
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:NAOH
   title: NAOH to the environment
   type: emission
-  amount: 5.251437107859185
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1158,8 +1250,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: sodium hydroxide, neutralised in the effluent
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1169,11 +1262,11 @@ exchanges:
       NAOH: 1.0
     formulas:
       NAOH: HNaO
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:NH3
   title: NH3 to the environment
   type: emission
-  amount: 41.073145573407515
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1182,8 +1275,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'ammonia and ammonium: nitrogen of the effluent, reported not characterised'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1193,11 +1287,11 @@ exchanges:
       NH3: 1.0
     formulas:
       NH3: H3N
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:NH4CL
   title: NH4CL to the environment
   type: emission
-  amount: 0.13229550388580733
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1206,8 +1300,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: ammonium chloride
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1217,11 +1312,11 @@ exchanges:
       NH4CL: 1.0
     formulas:
       NH4CL: H4NCl
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:NSM
   title: NSM to the environment
   type: emission
-  amount: 280.7594991077524
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1229,8 +1324,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'non-sugar organics: COD in the aerobic-polish consumable'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1240,11 +1336,11 @@ exchanges:
       NSM: 1.0
     formulas:
       NSM: CH1.936O0.807N0.225
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 10125.083982924829
+  amount: 10233.571472658206
   unit: kg
   provenance: calculated
   free: true
@@ -1253,7 +1349,7 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
+  - S91
   source: oxygen of the off-gas and the flue gas
   pedigree:
     scores: [3, 4, 1, 3, 3]
@@ -1264,11 +1360,11 @@ exchanges:
       O2: 1.0
     formulas:
       O2: O2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:SUC
   title: SUC to the environment
   type: emission
-  amount: 1.9626497378990782
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1277,8 +1373,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'residual sugar: COD of the effluent, in the aerobic-polish consumable'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1288,11 +1385,11 @@ exchanges:
       SUC: 1.0
     formulas:
       SUC: C12H22O11
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: emission:X
   title: X to the environment
   type: emission
-  amount: 108.14078154476404
+  amount: 0.0
   unit: kg
   provenance: calculated
   free: true
@@ -1300,8 +1397,9 @@ exchanges:
   - S16
   - S21
   - S71
-  - S67
-  source: 'biomass in the effluent: COD in the aerobic-polish consumable'
+  - S91
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml
+    pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -1311,7 +1409,7 @@ exchanges:
       X: 1.0
     formulas:
       X: CH1.8O0.5N0.2
-    source: stream table (S16, S21, S71, S67)
+    source: stream table (S16, S21, S71, S91)
 - key: consumable:gmp-fans
   title: Fans of the finishing suite's air handling (grade D, 20 air changes per hour)
   type: input
@@ -1333,7 +1431,7 @@ exchanges:
   amount: 112.45714285714286
   unit: kWh
   link:
-    factor: heat-site
+    factor: heat-biogas
     source: 'ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the
       climate is a cold-continental placeholder)'
   source: 'ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate
@@ -1374,7 +1472,7 @@ exchanges:
   amount: 209.3457976190476
   unit: kWh
   link:
-    factor: heat-site
+    factor: heat-biogas
     source: ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)
   source: ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)
   pedigree:
@@ -1397,7 +1495,7 @@ exchanges:
 - key: consumable:resin-adsorbent
   title: Macroporous adsorbent resin consumed by AD201
   type: input
-  amount: 0.5969081985587501
+  amount: 0.5969091913685828
   unit: kg
   link:
     factor: resin-polymer
@@ -1412,7 +1510,7 @@ exchanges:
 - key: disposal:consumable.resin-adsorbent
   title: 'Disposal: Macroporous adsorbent resin consumed by AD201 (incineration with energy recovery)'
   type: output
-  amount: 0.5969081985587501
+  amount: 0.5969091913685828
   unit: kg
   link:
     factor: incineration-kg
@@ -1430,12 +1528,12 @@ exchanges:
 - key: consumable:alumina-adsorbent
   title: Chromatographic alumina consumed by PL401
   type: input
-  amount: 2.5173542125271866
+  amount: 2.5173617540980313
   unit: kg
   link:
     factor: alumina-activated
     source: bed loaded over the life of 100 cycles (core column model), ASSUMED
-  source: bed loaded over the life of 100 cycles (core column model), ASSUMED; 279.706 L of bed loaded
+  source: bed loaded over the life of 100 cycles (core column model), ASSUMED; 279.707 L of bed loaded
     per h of flows (B12 at 6 g/L x 0.8) over 100 cycles x 0.9 kg/L (cheme process columns, PL401, case
     design)
   pedigree:
@@ -1445,7 +1543,7 @@ exchanges:
 - key: disposal:consumable.alumina-adsorbent
   title: 'Disposal: Chromatographic alumina consumed by PL401 (landfill of spent alumina, ASSUMED)'
   type: output
-  amount: 2.5173542125271866
+  amount: 2.5173617540980313
   unit: kg
   link:
     factor: landfill-kg
@@ -1468,7 +1566,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:0f62af4b984c42d663f27a1d340805651029851bbdee60dc301464c8a7e36fa1
-    process.yaml: sha256:a36a3bf73823eae2241b37363bcb1ff96275686dfd003d866e3d27232cb1e15b
-    process/flowsheet.yaml: sha256:22af681aaf7e13c8da8fbfcaaeb40ce87ede37a96b5c8de05be1f03073aa98f7
-    process/materials.yaml: sha256:1feda80308c21dc6aabfd33c2a6d9d020048912eff39551f100b7300a0afc3a3
+    lca/lca.yaml: sha256:b367b488a69cb64f0a34530c9174ce1cb7342307b109aef5ade61d896a0ff5ac
+    process.yaml: sha256:9660c35c304fa559753087bd5c501f46ab04c517f84b4017970f90be0a1204a4
+    process/flowsheet.yaml: sha256:09fa4a1009788ada2486c5a400e1e8c1204498bbb13ac70c1f3d425b7cbba022
+    process/materials.yaml: sha256:138955cf55b55fdc24e90a38c965de15f4429e78656a1af4c0a0303cef396eb0

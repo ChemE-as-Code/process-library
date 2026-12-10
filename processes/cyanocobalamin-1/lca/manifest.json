@@ -5,14 +5,14 @@
   "boundary": "cradle-to-gate",
   "allocation": "none",
   "inputs": {
-    "process.yaml": "sha256:a36a3bf73823eae2241b37363bcb1ff96275686dfd003d866e3d27232cb1e15b",
-    "process/materials.yaml": "sha256:1feda80308c21dc6aabfd33c2a6d9d020048912eff39551f100b7300a0afc3a3",
-    "process/flowsheet.yaml": "sha256:22af681aaf7e13c8da8fbfcaaeb40ce87ede37a96b5c8de05be1f03073aa98f7",
-    "lca/lca.yaml": "sha256:0f62af4b984c42d663f27a1d340805651029851bbdee60dc301464c8a7e36fa1",
-    "lca/factors.yaml": "sha256:b8fa12cc29c9c955532489f50d924c3d52b61a6c4ada81e1d7273508262111b2"
+    "process.yaml": "sha256:9660c35c304fa559753087bd5c501f46ab04c517f84b4017970f90be0a1204a4",
+    "process/materials.yaml": "sha256:138955cf55b55fdc24e90a38c965de15f4429e78656a1af4c0a0303cef396eb0",
+    "process/flowsheet.yaml": "sha256:09fa4a1009788ada2486c5a400e1e8c1204498bbb13ac70c1f3d425b7cbba022",
+    "lca/lca.yaml": "sha256:b367b488a69cb64f0a34530c9174ce1cb7342307b109aef5ade61d896a0ff5ac",
+    "lca/factors.yaml": "sha256:de87bc06576bfa0f596f881363d850b36fa62cb017adfd460c1d89355efc14d2"
   },
-  "results": "sha256:1a5b256e817e01731ca6cfc48dd1b3c18a2311c1e0548ffbc818728da49580fc",
-  "mapping": "sha256:a1f33700ab0bb5d90d92f95fc32a0fcefff3eec9f1b4667990f4468fe203c161",
+  "results": "sha256:a008e613b5422dc96adc82ec93ba4530fbc0a4e76ed01e3f30bcb8509646e821",
+  "mapping": "sha256:6173164e2bf476f89ca457adb9400cda36cac9dad2976464572e7d63f0604736",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -47,17 +47,6 @@
         "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
         "checksum": "sha256:a9a455ab396dae226d510c7be6233748416d490c41a5d20f3dc7a0c45feecd5e",
         "publication": "public"
-      },
-      {
-        "id": "ember-2025",
-        "title": "Ember Yearly Electricity Data (global): emissions intensity of generation",
-        "provider": "Ember",
-        "version": "release of 2026-09-15 (downloaded 2026-10-25), data year 2025",
-        "url": "https://ember-energy.org/data/yearly-electricity-data/",
-        "licence": "CC-BY-4.0",
-        "attribution": "Ember (2026), Yearly Electricity Data (release 2026-09-15), https://ember-energy.org/data/yearly-electricity-data/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); subset, converted to kg CO2e/kWh.",
-        "checksum": "sha256:91d30fb170dac8a62130f7b39e11ecbb301f902e08400e9561510882eadcd701",
-        "publication": "public"
       }
     ]
   },
@@ -90,7 +79,7 @@
       "feed:WATP": "PROXY",
       "feed:BETF": "ASSUMED",
       "feed:DMBF": "ASSUMED",
-      "feed:COF": "ASSUMED",
+      "feed:COF": "ESTIMATE",
       "feed:DAPF": "ASSUMED",
       "feed:SALF": "ASSUMED",
       "feed:AMHF": "ASSUMED",
@@ -98,8 +87,8 @@
       "feed:NAOHF": "ASSUMED",
       "feed:CIPNF": "ASSUMED",
       "feed:H2O2F": "ASSUMED",
-      "feed:ACEF": "ASSUMED",
-      "feed:LPS": "ASSUMED",
+      "feed:ACEF": "PROXY",
+      "feed:ACIDF": "ASSUMED",
       "feed:BGS": "none",
       "feed:POWER": "PROXY",
       "feed:AIRF": "none",
@@ -108,7 +97,8 @@
       "product:VENT": "none",
       "product:STACK": "none",
       "product:BGX": "none",
-      "product:EFF": "none",
+      "product:EFF": "ASSUMED",
+      "product:FUG": "none",
       "product:BGSTEAM": "none",
       "product:CW": "ESTIMATE",
       "product:CHW": "ESTIMATE",
@@ -125,8 +115,10 @@
       "emission:DMBI": "none",
       "emission:H2O": "none",
       "emission:H2O2": "none",
+      "emission:H2SO4": "none",
       "emission:HOCBL": "none",
       "emission:N2": "none",
+      "emission:NA2SO4": "none",
       "emission:NACN": "none",
       "emission:NACNO": "none",
       "emission:NAOH": "none",
@@ -153,14 +145,14 @@
     "GeR": 3.0,
     "TiR": 1.0,
     "dqr": 2.3333,
-    "P": 3.9962,
+    "P": 3.9668,
     "C": 4.0,
-    "dqr_pef": 2.749,
+    "dqr_pef": 2.7417,
     "primary_share": 0.0,
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 30
+    "exchanges": 31
   },
   "balance": {
     "dataset": "cyanocobalamin-vitamin-b12-by-aerobic-fed-batch-fermentation-10-t-a",
@@ -173,74 +165,81 @@
       "lci-carbon-origin": "not-assessable"
     },
     "problems": [
-      "element balance not assessable: no composition for feed:MOLF (no readable formula for ASH), feed:CSLF (no readable formula for ASH), feed:SALF (no readable formula for ASH), emission:ASH (no readable formula for ASH), consumable:resin-adsorbent (no composition), disposal:consumable.resin-adsorbent (no composition), consumable:alumina-adsorbent (no composition), disposal:consumable.alumina-adsorbent (no composition)",
-      "carbon balance not assessable: no composition for feed:MOLF (no readable formula for ASH), feed:CSLF (no readable formula for ASH), feed:SALF (no readable formula for ASH), emission:ASH (no readable formula for ASH), consumable:resin-adsorbent (no composition), disposal:consumable.resin-adsorbent (no composition), consumable:alumina-adsorbent (no composition), disposal:consumable.alumina-adsorbent (no composition)"
+      "element balance not assessable: no composition for feed:MOLF (no readable formula for ASH), feed:CSLF (no readable formula for ASH), feed:SALF (no readable formula for ASH), product:EFF (no readable formula for ASH), emission:ASH (no readable formula for ASH), consumable:resin-adsorbent (no composition), disposal:consumable.resin-adsorbent (no composition), consumable:alumina-adsorbent (no composition), disposal:consumable.alumina-adsorbent (no composition)",
+      "carbon balance not assessable: no composition for feed:MOLF (no readable formula for ASH), feed:CSLF (no readable formula for ASH), feed:SALF (no readable formula for ASH), product:EFF (no readable formula for ASH), emission:ASH (no readable formula for ASH), consumable:resin-adsorbent (no composition), disposal:consumable.resin-adsorbent (no composition), consumable:alumina-adsorbent (no composition), disposal:consumable.alumina-adsorbent (no composition)"
     ],
     "mass": {
       "unit": "kg",
-      "in": 60395.097993011,
-      "out": 60395.170732411,
-      "residual": -0.0727394,
-      "relative": -1e-06,
+      "in": 62426.814001545,
+      "out": 62426.831740945,
+      "residual": -0.0177394,
+      "relative": -0.0,
       "closed": true
     },
     "mass_unassessable": null,
     "elements": {
       "C": {
         "in": 69.509429861,
-        "out": 780.906918198,
-        "residual": -711.397488337,
-        "relative": -0.910989,
+        "out": 577.194090318,
+        "residual": -507.684660458,
+        "relative": -0.879574,
         "closed": false
       },
       "Cl": {
         "in": 0.194841125,
-        "out": 0.19484209,
-        "residual": -9.64e-07,
-        "relative": -5e-06,
-        "closed": true
+        "out": 0.0,
+        "residual": 0.194841125,
+        "relative": 1.0,
+        "closed": false
       },
       "Co": {
         "in": 0.161954472,
-        "out": 0.161954781,
-        "residual": -3.09e-07,
-        "relative": -2e-06,
-        "closed": true
+        "out": 0.048917337,
+        "residual": 0.113037135,
+        "relative": 0.697956,
+        "closed": false
       },
       "H": {
-        "in": 1055.085898094,
-        "out": 1243.089018502,
-        "residual": -188.003120407,
-        "relative": -0.151239,
+        "in": 1061.178784418,
+        "out": 133.790723235,
+        "residual": 927.388061184,
+        "relative": 0.873923,
         "closed": false
       },
       "N": {
-        "in": 37081.125372301,
-        "out": 37132.822937336,
-        "residual": -51.697565035,
-        "relative": -0.001392,
+        "in": 38579.617634401,
+        "out": 38548.358966496,
+        "residual": 31.258667905,
+        "relative": 0.00081,
         "closed": true
       },
       "Na": {
-        "in": 3.025427442,
-        "out": 3.025444246,
-        "residual": -1.6803e-05,
-        "relative": -6e-06,
-        "closed": true
+        "in": 15.948640023,
+        "out": 0.0,
+        "residual": 15.948640023,
+        "relative": 1.0,
+        "closed": false
       },
       "O": {
-        "in": 19516.075429678,
-        "out": 20954.911911514,
-        "residual": -1438.836481837,
-        "relative": -0.068663,
+        "in": 20027.720504034,
+        "out": 12704.999062645,
+        "residual": 7322.721441389,
+        "relative": 0.365629,
         "closed": false
       },
       "P": {
         "in": 3.682677626,
-        "out": 3.682706098,
-        "residual": -2.8472e-05,
-        "relative": -8e-06,
-        "closed": true
+        "out": 0.025709969,
+        "residual": 3.656967657,
+        "relative": 0.993019,
+        "closed": false
+      },
+      "S": {
+        "in": 2.562564639,
+        "out": 0.0,
+        "residual": 2.562564639,
+        "relative": 1.0,
+        "closed": false
       }
     },
     "no_composition": {
@@ -251,7 +250,8 @@
       "emission:ASH": "no readable formula for ASH",
       "feed:CSLF": "no readable formula for ASH",
       "feed:MOLF": "no readable formula for ASH",
-      "feed:SALF": "no readable formula for ASH"
+      "feed:SALF": "no readable formula for ASH",
+      "product:EFF": "no readable formula for ASH"
     },
     "carbon": {
       "unit": "kg C",
@@ -261,17 +261,17 @@
         "atmospheric": 0.0
       },
       "outputs": {
-        "products": 0.63008703,
-        "outputs": 155.828107099,
-        "emissions": 624.448724069
+        "products": 0.630092413,
+        "outputs": 37.181496978,
+        "emissions": 539.382500927
       },
       "declared_outputs": {
-        "biogenic": 430.083085915
+        "biogenic": 539.382500927
       },
       "in": 69.509429861,
-      "out": 780.906918198,
-      "residual": -711.397488337,
-      "relative": -0.910989,
+      "out": 577.194090318,
+      "residual": -507.684660458,
+      "relative": -0.879574,
       "closed": false,
       "mismatched": [
         "biogenic"
@@ -283,12 +283,12 @@
       "inputs": {
         "steam": 1142.4773,
         "electricity": 2484.833522,
-        "heat rejected": 7406.3072
+        "heat rejected": 7406.30721
       },
       "outputs": {
-        "steam exported": 295.956
+        "steam exported": 1179.52
       },
-      "closure": 0.026823,
+      "closure": 0.106902,
       "unclassified": [
         "consumable:gmp-fans",
         "consumable:gmp-heat",
@@ -307,21 +307,15 @@
       "consumable:sip-steam": "energy: in the energy closure",
       "consumable:wfi": "energy: in the energy closure",
       "feed:BGS": "energy: in the energy closure",
-      "feed:LPS": "energy: in the energy closure",
       "feed:POWER": "energy: in the energy closure",
       "product:BGSTEAM": "energy: in the energy closure",
       "product:CHW": "energy: in the energy closure",
       "product:CW": "energy: in the energy closure",
-      "product:EFF": "counted by its emission:* or resource:* exchanges",
+      "product:FUG": "counted by its emission:* or resource:* exchanges",
       "product:STACK": "counted by its emission:* or resource:* exchanges",
       "product:VENT": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
-      "emission-excluded:effluent-polish": {
-        "direction": "output",
-        "amount": null,
-        "unit": "kg"
-      },
       "emission-excluded:filters-hvac-cleaning": {
         "direction": "output",
         "amount": null,

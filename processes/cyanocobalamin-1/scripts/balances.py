@@ -38,6 +38,8 @@ def comp_kgh(s):
 def element_kg(comp, el):
     tot = 0.0
     for k, kg in comp.items():
+        if k in ("N2", "O2"):        # air: not a process flow of any element balance here (D-013)
+            continue
         f = FORM.get(k)
         if not f or el not in c.atoms(f):
             continue
@@ -86,6 +88,27 @@ for el, name in (("Co", "Cobalt"), ("C", "Carbon"), ("N", "Nitrogen"), ("P", "Ph
 co_in = sum(element_kg(v, "Co") for (d, n), v in rows.items() if d == "in")
 co_prod = element_kg(rows[("out", "B12P")], "Co")
 lines += [f"Cobalt: {100 * co_prod / co_in:.1f} % of the cobalt fed leaves in the product, {100 * (1 - co_prod / co_in):.1f} % in the digester effluent (EFF), i.e. {element_kg(rows[('out', 'EFF')], 'Co') / prod_kgh:.4g} kg Co per kg of product as an emission to water or sludge before the polishing's removal (not credited, not modelled).", ""]
+eff = rows[("out", "EFF")]
+eff_kgh = sum(eff.values())
+rho = 1000.0          # kg/m3 ASSUMED
+vol_m3h = eff_kgh / rho
+cod = 0.0
+for k, kg in eff.items():
+    f = FORM.get(k)
+    if not f or k in ("H2O", "CO2", "CH4", "NH3", "NACNO", "COCL", "NH4CL", "DAP", "NAOH", "ASH", "O2", "N2", "H2SO4", "NA2SO4"):
+        continue
+    a = c.atoms(f)
+    cod += kg / M[k] * (a.get("C", 0) + a.get("H", 0) / 4 - a.get("O", 0) / 2 - 0.75 * a.get("N", 0)) * 31.998
+lines += ["## Digester effluent (stream to EFF), concentrations at an ASSUMED 1000 kg/m3", "",
+          f"Flow {eff_kgh / prod_kgh:.4g} kg per kg of product ({eff_kgh:.5g} kg/h, {vol_m3h:.4g} m3/h).", "", "| constituent | mg/L | kg per kg of product |", "|---|---|---|",
+          f"| cobalt | {1e6 * element_kg(eff, 'Co') / eff_kgh:.3g} | {element_kg(eff, 'Co') / prod_kgh:.4g} |",
+          f"| COD (organics only) | {1e6 * cod / eff_kgh:.0f} | {cod / prod_kgh:.4g} |",
+          f"| nitrogen (all forms) | {1e6 * element_kg(eff, 'N') / eff_kgh:.0f} | {element_kg(eff, 'N') / prod_kgh:.4g} |",
+          f"| phosphorus | {1e6 * element_kg(eff, 'P') / eff_kgh:.0f} | {element_kg(eff, 'P') / prod_kgh:.4g} |",
+          f"| sodium sulfate | {1e6 * eff.get('NA2SO4', 0) / eff_kgh:.0f} | {eff.get('NA2SO4', 0) / prod_kgh:.4g} |",
+          f"| dissolved cyanocobalamin and hydroxocobalamin | {1e6 * (eff.get('B12', 0) + eff.get('HOCBL', 0)) / eff_kgh:.1f} | {(eff.get('B12', 0) + eff.get('HOCBL', 0)) / prod_kgh:.4g} |",
+          f"| cyanate | {1e6 * eff.get('NACNO', 0) / eff_kgh:.1f} | {eff.get('NACNO', 0) / prod_kgh:.4g} |", "",
+          "The treatment of this effluent is NOT demonstrated: cobalt at this concentration inhibits methanogens (tolerated range 0.05-1 mg/L) and exceeds any discharge limit; the sulfate would be reduced to H2S in the digester; the real plant of CN109354348A needs Fenton, UF/RO and evaporation. The model digests it as is and polishes it with aeration electricity only (D-010).", ""]
 (ROOT / "checks").mkdir(exist_ok=True)
-(ROOT / "checks/balances.md").write_text("\n".join(lines) + "\n")
+Path(ROOT / "checks/balances.md").write_bytes(("\n".join(lines) + "\n").encode())
 print("\n".join(lines))

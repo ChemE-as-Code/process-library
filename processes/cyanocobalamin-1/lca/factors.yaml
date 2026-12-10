@@ -27,30 +27,66 @@ sources:
   notes: Order-of-magnitude screening values restated in our own form; replace with sourced datasets before any decision relies on them
 factors:
 - id: electricity-site
-  source_id: ember-2025
-  title: Electricity, site grid (base case China; EU27 variant by B12_REGION=EU)
+  source_id: b12-concept-assumptions
+  title: Electricity, site grid (base case China 2025; EU 2024 by B12_REGION=EU)
   unit: kWh
   values:
-    climate-change: 0.528278
+    climate-change: 0.525
   status: PROXY
-  source: Ember 2026 (CC BY 4.0), packaged profile ember-2025
+  source: Ember, https://ember-energy.org/data/yearly-electricity-data/ (CC BY 4.0), values as quoted by the entry's reviewer
   year: 2026
   location: CN
-  basis: ember-2025:electricity-cn, life-cycle intensity of generation (no T&D losses)
-  validity: China national mean 2025; generation basis, no transmission loss
+  basis: 'Ember Yearly Electricity Data (CC BY 4.0): China 2025 525 g CO2e/kWh, EU 2024 213 g CO2e/kWh, generation-based, no transmission loss; vintage as stated'
+  validity: national mean, one year; generation basis
 - id: heat-site
   source_id: b12-concept-assumptions
-  title: Heat from steam, site (base case China, coal boiler)
+  title: Heat from purchased steam, site (base case coal boiler, EU variant gas boiler)
   unit: kWh
   values:
-    climate-change: 0.4
-  status: ASSUMED
-  source: ASSUMED, replace with a measured site value
+    climate-change: 0.400659
+  status: ESTIMATE
+  source: IPCC 2006 Vol. 2 ch. 2 Table 2.2
   year: 2026
   location: GLO
-  basis: 'coal at (EU variant: natural gas 0.21252 kWh-fuel factor of DESNZ over 0.9 boiler efficiency); coal at 0.34 kg CO2/kWh fuel (combustion) over a boiler efficiency of 0.85 = 0.40 kg CO2e per kWh of heat; the mining
-    and transport upstream are not included'
-  validity: a coal-fired industrial boiler; order of magnitude only
+  basis: 'IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factors (coal 94.6 t CO2/TJ, natural gas 56.1) at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, mining, transport and methane leakage upstream are
+    not included'
+  validity: an industrial boiler; understates the cradle-to-gate burden
+- id: heat-biogas
+  source_id: b12-concept-assumptions
+  title: Heat from the plant's own biogas boiler
+  unit: kWh
+  values:
+    climate-change: 0.0
+  status: ASSUMED
+  source: D-010
+  year: 2026
+  location: GLO
+  basis: the CO2 of the biogas combustion is biogenic and reported separately; the digester's fugitive methane is counted as its own emission
+  validity: internal heat of the plant's own boiler
+- id: effluent-treatment
+  source_id: b12-concept-assumptions
+  title: Aerobic polishing of the digester effluent, per kg
+  unit: kg
+  values:
+    climate-change: 0.0
+  status: ASSUMED
+  source: D-010
+  year: 2026
+  location: GLO
+  basis: its aeration electricity is the consumable aerobic-polish (0.5 kWh per kg of COD); the discharge and any metal, nitrogen or phosphorus removal are not modelled
+  validity: the treatment is NOT demonstrated for this effluent (D-010)
+- id: sulfuric-acid
+  source_id: b12-concept-assumptions
+  title: Sulfuric acid 98 wt%, per kg
+  unit: kg
+  values:
+    climate-change: 0.18
+  status: ASSUMED
+  source: ASSUMED
+  year: 2026
+  location: GLO
+  basis: sulfur-burning route, order of magnitude; the library's sulfuric-acid-1 is the Atlas mapping
+  validity: typical
 - id: water-kg
   source_id: desnz-ghg-2026
   title: Process water, per kg
@@ -116,13 +152,14 @@ factors:
   title: Cobalt(II) chloride hexahydrate, per kg
   unit: kg
   values:
-    climate-change: 3.708
-  status: ASSUMED
-  source: ASSUMED
+    climate-change: 5.8092
+  status: ESTIMATE
+  source: Cobalt Institute (2019) cobalt LCA; Int J LCA (2021) doi 10.1007/s11367-021-01965-3; values as quoted in the review of this entry, not read
   year: 2026
   location: GLO
-  basis: 15 kg CO2e per kg cobalt (ASSUMED, a mid value of the wide published range for refined cobalt) x 0.2472 kg Co per kg salt
-  validity: cobalt from the copper-cobalt or nickel-cobalt route; range 8-40 kg CO2e/kg Co in the sensitivity
+  basis: central 23.5 kg CO2e per kg cobalt (between the Cobalt Institute 2019 CoSO4.7H2O value of 4.0 per kg, about 19 per kg Co, and its 28.2 per kg cobalt metal; Int J LCA 2021 doi 10.1007/s11367-021-01965-3 gives 11-20.4
+    per kg CoSO4) x 0.2472 kg Co per kg salt; the chloride route is not published
+  validity: refined cobalt chemicals; range 11-28 per kg Co in the sensitivity
 - id: diammonium-phosphate
   source_id: b12-concept-assumptions
   title: Diammonium phosphate, per kg
@@ -169,7 +206,8 @@ factors:
   source: processes/sodium-cyanide-1/lca/results.md
   year: 2026
   location: GLO
-  basis: processes/sodium-cyanide-1 (this library), climate-change result per kg of solid sodium cyanide; PARTIAL (its own gaps), unreviewed
+  basis: processes/sodium-cyanide-1 (this library), climate-change result per kg of solid sodium cyanide; KNOWN PARTIAL (nine of its flows are gaps) and probably too low (2-4 kg CO2e per kg is the usual order for cyanide from
+    natural-gas HCN), unreviewed
   validity: Andrussow HCN route
 - id: naoh-32
   source_id: b12-concept-assumptions
@@ -212,13 +250,13 @@ factors:
   title: Acetone, per kg
   unit: kg
   values:
-    climate-change: 2.0
-  status: ASSUMED
-  source: ASSUMED
+    climate-change: 1.91
+  status: PROXY
+  source: ESIG/OSPA (2021)
   year: 2026
   location: GLO
-  basis: cumene route co-product with phenol, mass allocation ASSUMED; the library's acetone-1 has no total
-  validity: typical
+  basis: 'ESIG/OSPA eco-profile of acetone (Sphera, November 2021): 1.91 kg CO2e per kg as quoted in the review of this entry, not read'
+  validity: European cumene route
 - id: resin-polymer
   source_id: b12-concept-assumptions
   title: Macroporous styrene-DVB adsorbent, per kg
@@ -272,7 +310,7 @@ factors:
   title: Cooling water system, per kWh of heat rejected
   unit: kWh
   values:
-    climate-change: 0.00528278
+    climate-change: 0.00525
   status: ESTIMATE
   source: ASSUMED x ember-2025:electricity-cn
   year: 2026
@@ -284,7 +322,7 @@ factors:
   title: Chilled water, per kWh of cold
   unit: kWh
   values:
-    climate-change: 0.13207
+    climate-change: 0.13125
   status: ESTIMATE
   source: ASSUMED x ember-2025:electricity-cn
   year: 2026

@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BATCHES, HOURS, PROD_YEAR = c.BATCHES, c.HOURS, 1.16947 * c.HOURS     # kg/a of dried product (flowsheet S58)
 
 
+def wt(path, text):
+    Path(path).write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+
+
 class D(yaml.SafeDumper):
     pass
 
@@ -26,34 +30,56 @@ D.add_representer(dict, lambda d, data: d.represent_mapping("tag:yaml.org,2002:m
 D.ignore_aliases = lambda self, data: True
 
 # ---- what the flowsheet does not carry ---------------------------------------------------------
-GMP_AREA_M2, GMP_H_M = 800.0, 4.0           # finishing suite: cyanidation to packing, grade D/C
-ACH = 20.0                                  # air changes per hour (FDA 2004 floor for ISO 8 as quoted by core ADR 0093)
-AIR_M3S = GMP_AREA_M2 * GMP_H_M * ACH / 3600
+GMP_AREA_M2, GMP_H_M, ACH, AIR_M3S = c.GMP_AREA_M2, c.GMP_H_M, c.ACH, c.AIR_M3S   # finishing suite: cyanidation to packing, grade D/C, 20 air changes per hour (FDA 2004 floor, core ADR 0093)
 SFP = 1500.0                                # W per m3/s per fan (core ADR 0093 fixture value, ASSUMED)
 FAN_KWH = SFP * AIR_M3S * 2 * HOURS / 1000
-HDH = 86400.0                               # K h per year below 18 C, cold continental climate, ASSUMED
-HEAT_KWH = 1.23 * AIR_M3S * 3600 * HDH * 0.5 / 3600    # 1.23 kJ/(m3 K) (ASHRAE via ADR 0093), 50 % heat recovery ASSUMED
+HDH = c.HDH                                 # K h per year below 18 C, cold continental climate, ASSUMED
+HEAT_KWH = c.GMP_HEAT_KWH_YEAR              # 1.23 kJ/(m3 K) (ASHRAE via ADR 0093), 50 % heat recovery ASSUMED
 COOL_KWH = 0.3 * FAN_KWH                    # cooling and humidification, ASSUMED
 WFI_M3_BATCH, WFI_KWH_KG = 20.0, 0.03       # WFI per batch, vapour compression, both ASSUMED
-SIP_KWH_BATCH = 2800.0                      # steam-in-place of one 120 m3 fermenter and its lines, ASSUMED (3 t of steel x 0.5 kJ/kgK x 120 K plus condensate losses, 10 GJ)
-COD_KG_BATCH = 6752.3                       # of the digester effluent S67 (scripts: element-based COD of its organics)
+SIP_KWH_BATCH = c.SIP_KWH_BATCH                      # steam-in-place of one 120 m3 fermenter and its lines, ASSUMED (3 t of steel x 0.5 kJ/kgK x 120 K plus condensate losses, 10 GJ)
+def _eff_cod():
+    """COD (kg per batch) of the digester effluent read from the solved flowsheet."""
+    fs = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text())
+    mats = {x["id"]: x["molar_mass"] for x in yaml.safe_load((ROOT / "process/materials.yaml").read_text())["components"]}
+    sid = b.IDX["GS401.liq"]
+    st = [x for x in fs["streams"] if x["id"] == sid][0]["state"]["design"]
+    f, cc = st["flow"]["value"], st["composition"]
+    v = cc["values"]
+    if cc["basis"] == "mole_fraction":
+        t = sum(x * mats[k] for k, x in v.items())
+        kg = {k: f * x * mats[k] / t for k, x in v.items()}
+    else:
+        kg = {k: f * x for k, x in v.items()}
+    cod = 0.0
+    for k, m in kg.items():
+        form = c.F.get("B12" if k == "B12S" else k)
+        if not form or k in ("H2O", "CO2", "CH4", "NH3", "NACNO", "COCL", "NH4CL", "DAP", "NAOH", "ASH", "O2", "N2", "H2SO4", "NA2SO4"):
+            continue
+        a = c.atoms(form)
+        cod += m / mats[k] * (a.get("C", 0) + a.get("H", 0) / 4 - a.get("O", 0) / 2 - 0.75 * a.get("N", 0)) * 31.998
+    return cod / c.F_YEAR
+
+
+COD_KG_BATCH = round(_eff_cod(), 1)          # of the digester effluent, element-based COD of its organics
 POLISH_KWH_KG_COD = 0.5                     # aerobic polishing aeration, ASSUMED
 RES_KG_CO = 4.0
 
+HEATF = "heat-biogas" if c.STEAM == "biogas" else "heat-site"
 consumables = [
     {"id": "gmp-fans", "title": "Fans of the finishing suite's air handling (grade D, 20 air changes per hour)", "unit": "kWh", "per_year": round(FAN_KWH, 1),
      "source": f"ASSUMED: {GMP_AREA_M2:.0f} m2 x {GMP_H_M:.0f} m x 20 /h = {AIR_M3S:.1f} m3/s, SFP 1500 W/(m3/s) on supply and extract, {HOURS:g} h (D-009, core ADR 0093 method by hand: its command needs a 3D layout)",
      "factor": "electricity-site"},
     {"id": "gmp-heat", "title": "Heating of the outdoor air of the finishing suite", "unit": "kWh", "per_year": round(HEAT_KWH, 1),
      "source": "ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate is a cold-continental placeholder)",
-     "factor": "heat-site"},
+     "factor": HEATF},
     {"id": "gmp-cool", "title": "Cooling and humidification of the finishing suite's air", "unit": "kWh", "per_year": round(COOL_KWH, 1),
      "source": "ASSUMED 30 % of the fan electricity", "factor": "electricity-site"},
     {"id": "wfi", "title": "Water for injection (vapour compression) for the finishing steps and the cleaning rinses", "unit": "kWh",
      "per_year": round(WFI_M3_BATCH * 1000 * WFI_KWH_KG * BATCHES, 1),
      "source": f"ASSUMED {WFI_M3_BATCH:g} m3 per batch x {WFI_KWH_KG} kWh/kg", "factor": "electricity-site"},
     {"id": "sip-steam", "title": "Steam-in-place of the fermenter and its lines", "unit": "kWh", "per_year": round(SIP_KWH_BATCH * BATCHES, 1),
-     "source": "ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)", "factor": "heat-site"},
+     "source": "ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)", "factor": HEATF},
     {"id": "aerobic-polish", "title": "Aeration of the aerobic polishing of the digester effluent", "unit": "kWh", "per_year": round(COD_KG_BATCH * POLISH_KWH_KG_COD * BATCHES, 1),
      "source": f"ASSUMED {POLISH_KWH_KG_COD} kWh per kg COD x {COD_KG_BATCH} kg COD per batch (flowsheet stream S67)", "factor": "electricity-site"},
 ]
@@ -72,37 +98,30 @@ FLOWS = [
     ("feed:AMHF", "ammonium-hydroxide-25", "S13, S18"), ("feed:NACNF", "sodium-cyanide", "S29"),
     ("feed:NAOHF", "naoh-32", "S30"), ("feed:CIPNF", "naoh-1", "resin cleaning"),
     ("feed:H2O2F", "h2o2-50", "S62"), ("feed:ACEF", "acetone", "make-up streams"),
-    ("feed:POWER", "electricity-site", "energy streams from POWER"), ("feed:LPS", "heat-site", "steam to the acetone column and the dryer"),
+    ("feed:POWER", "electricity-site", "energy streams from POWER"), ("feed:ACIDF", "sulfuric-acid", "release acid"),
     ("product:CW", "cooling-water", "heat rejected to cooling water"), ("product:CHW", "chilled-water", "crystalliser"),
 ]
 flows = []
+if c.STEAM != "biogas":
+    FLOWS.append(("feed:LPS", "heat-site", "purchased steam to the acetone column, the dryer, the steriliser and the extraction heater"))
 for key, fac, src in FLOWS:
     flows.append({"key": key, "factor": fac, "source": "flowsheet " + src})
-flows += [
+flows += ([{"key": "feed:BGS", "free": True, "source": "heat of the plant's own biogas boiler for the sterilisation, the extraction, the acetone column, the dryer, the finishing-suite air and the steam-in-place: internal, no burden of its own (the biogas carbon is biogenic, D-010)"}] if c.STEAM == "biogas" else []) + [
     {"key": "feed:AIRF", "free": True, "source": "ambient air, resource without burden (the compressor power is in feed:POWER)"},
     {"key": "feed:AIRB", "free": True, "source": "ambient combustion air of the biogas boiler"},
-    {"key": "feed:BGS", "free": True, "source": "steam from the plant's own biogas boiler: internal, no burden of its own (the biogas carbon is biogenic, D-010)"},
     {"key": "product:BGSTEAM", "free": True, "source": "heat of the biogas boiler used inside the plant (internal)"},
     {"key": "product:BGX", "free": True, "source": "surplus biogas (about 80 % of the methane) to upgrading or a flare outside the boundary; cut-off: no credit and no burden (D-010)"},
     {"key": "product:VENT", "emission": True, "source": "fermenter and seed off-gas"},
     {"key": "product:STACK", "emission": True, "source": "boiler flue gas"},
-    {"key": "product:EFF", "emission": True, "source": "digester effluent to aerobic polishing and discharge (D-010)"},
-    {"key": "emission:CO2", "elementary": {"compartment": "air", "origin": "biogenic"}, "source": "CO2 of the culture, the boiler and the dissolved CO2 of the effluent: biogenic carbon of the sugar and the biomass (ISO 14067, TfS v3: reported separately)"},
-    {"key": "emission:CH4", "elementary": {"compartment": "air", "origin": "biogenic"}, "source": "unburnt methane of the boiler (1 % of the burned methane, D-010)"},
+    {"key": "product:FUG", "emission": True, "source": "fugitive biogas: 1.5 % of the digester methane (ASSUMED, range 1-2 %), biogenic"},
+    {"key": "product:EFF", "factor": "effluent-treatment", "treatment": {"kind": "waste", "route": "aerobic polishing and discharge of the digester effluent; the treatment train is NOT demonstrated for 11 mg/L of cobalt, 1 g/L of sulfate and 48 g/L of COD (D-010)"}, "source": "digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows"},
+    {"key": "emission:CO2", "elementary": {"compartment": "air", "origin": "biogenic"}, "source": "CO2 of the culture, the boiler, the fugitive biogas and the dissolved CO2 of the effluent: biogenic carbon of the sugar and the biomass (ISO 14067, TfS v3: reported separately)"},
+    {"key": "emission:CH4", "elementary": {"compartment": "air", "origin": "biogenic"}, "source": "methane of the fugitive biogas (1.5 % of the digester methane, ASSUMED, 1-2 %) and the boiler's unburnt 1 %, biogenic (D-010)"},
 ]
 for comp, why in (("H2O", "water vapour and water"), ("O2", "oxygen of the off-gas and the flue gas"), ("N2", "nitrogen")):
     flows.append({"key": f"emission:{comp}", "free": True, "source": why})
-for comp, why in (("ASH", "mineral salts: neither a climate nor a modelled impact flow here"), ("SUC", "residual sugar: COD of the effluent, in the aerobic-polish consumable"),
-                  ("NSM", "non-sugar organics: COD in the aerobic-polish consumable"), ("CSLO", "CSL organics: COD in the aerobic-polish consumable"),
-                  ("X", "biomass in the effluent: COD in the aerobic-polish consumable"), ("NH3", "ammonia and ammonium: nitrogen of the effluent, reported not characterised"),
-                  ("DAP", "phosphate of the effluent, reported not characterised"), ("NH4CL", "ammonium chloride"), ("NAOH", "sodium hydroxide, neutralised in the effluent"),
-                  ("BET", "betaine"), ("DMBI", "DMBI"), ("ACE", "acetone residue of the column bottoms"), ("H2O2", "peroxide residue"),
-                  ("NACNO", "cyanate left after the cyanide destruction (nitrogen and carbon of the effluent; hydrolyses to ammonia and carbonate)"),
-                  ("NACN", "cyanide left after the destruction (0.1 % of the dose)"),
-                  ("COCL", "cobalt of the effluent as CoCl2.6H2O: the cobalt emission to water, balanced in DESIGN.md D-013 (not characterised: no toxicity method packaged)"),
-                  ("B12", "corrinoid losses of the effluent (carry cobalt)"), ("B12S", "crystal fines to the effluent"), ("HOCBL", "uncyanidated corrinoid in the effluent (carries cobalt)")):
-    flows.append({"key": f"emission:{comp}", "free": True, "source": why})
-
+for comp in ("ACE", "ASH", "B12", "B12S", "BET", "COCL", "CSLO", "DAP", "DMBI", "H2O2", "H2SO4", "HOCBL", "NA2SO4", "NACN", "NACNO", "NAOH", "NH3", "NH4CL", "NSM", "SUC", "X"):
+    flows.append({"key": f"emission:{comp}", "free": True, "source": "declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent's constituents are reported in checks/balances.md, not as emission flows"})
 lca = {
     "schema": "cheme/lca/v1", "kind": "lca",
     "goal": "Cradle-to-gate screening life cycle assessment of 1 kg of crystalline cyanocobalamin (vitamin B12, dried, unpackaged) by aerobic fed-batch fermentation, "
@@ -127,8 +146,6 @@ lca = {
     "operation": {"hours_per_year": HOURS, "life_years": 20,
                   "source": "design basis 8400 h; 20 a service life ASSUMED"},
     "emission_exclusions": [
-        {"id": "effluent-polish", "method": "effluent", "exchange": "product:EFF",
-         "reason": "The digester effluent is released as its components with no estimate of the aerobic polishing's residual COD, nitrogen, phosphate and cobalt: these are reported as inventory (free flows) and, for the cobalt, balanced in DESIGN.md D-013; the polishing's aeration is the consumable aerobic-polish. Not claimed negligible: the effluent carries 0.3 kg of cobalt per kg of product (D-013) and its COD is 430 kg per kg of product (D-012)."},
         {"id": "hcn-vents", "method": "equipment-leaks", "equipment": ["R201", "AD201"],
          "reason": "Hydrogen cyanide from the cyanidation tank and the resin flow-through is not estimated: the tank is closed and held at pH 10.5 (3.7 % of the free cyanide as HCN at that pH (97.5 % at pH 7.5, 0.4 % at 11.5), `cheme chemistry speciation`), vented to a caustic-peroxide scrubber that is not in the flowsheet. An open input, not a zero (D-006)."},
         {"id": "filters-hvac-cleaning", "method": "equipment-leaks", "reason": "Filters, gloves, laboratory chemicals, packaging and the cleaning-in-place chemicals other than the resin's caustic are outside the boundary (cut-off below 1 %, ASSUMED, D-012)."},
@@ -138,7 +155,7 @@ lca = {
                 "system_model": "cutoff", "technology_level": "current", "review": {"type": "none"},
                 "data_generator": "ChemE-as-Code agent session (Claude Sonnet 5.5), unreviewed"},
 }
-(ROOT / "lca/lca.yaml").write_text("# Goal and scope of cyanocobalamin-1 (GENERATED by scripts/b12_lca.py; DESIGN.md D-011, D-012). Schema: `cheme schema lca`.\n"
+wt(ROOT / "lca/lca.yaml", "# Goal and scope of cyanocobalamin-1 (GENERATED by scripts/b12_lca.py; DESIGN.md D-011, D-012). Schema: `cheme schema lca`.\n"
                                    + yaml.dump(lca, Dumper=D, sort_keys=False, width=220))
 
 
@@ -149,29 +166,34 @@ def fac(id_, title, unit, v, status, basis, validity, source, loc="GLO", sid="b1
 
 import os
 EU = os.environ.get('B12_REGION') == 'EU'
-EL_CN, EL_EU = 0.528278, 0.210536
-NG_HEAT = 0.21252 / 0.9
+EL_CN, EL_EU = 0.525, 0.213        # kg CO2e/kWh: Ember Yearly Electricity Data, China 2025 (525 g/kWh) and EU 2024 (213 g/kWh), generation-based, as quoted in the review of this entry
+HEAT_COAL = 94.6 / 1000 * 3.6 / 0.85      # IPCC 2006 Vol. 2 ch. 2 Table 2.2: 94.6 t CO2/TJ (other bituminous coal), 85 % boiler = 0.4007 kg CO2/kWh heat, combustion only
+HEAT_GAS = 56.1 / 1000 * 3.6 / 0.85       # same table: 56.1 t CO2/TJ natural gas = 0.2376 kg CO2/kWh heat, combustion only
 EL = EL_EU if EU else EL_CN
-HEAT = NG_HEAT if EU else 0.40
+HEAT = HEAT_GAS if EU else HEAT_COAL
 F_MOL = float(os.environ.get('B12_F_MOL', '0.30'))
-F_CO = float(os.environ.get('B12_F_CO', '15.0'))
+F_CO = float(os.environ.get('B12_F_CO', '23.5'))   # kg CO2e per kg Co (central; Cobalt Institute 2019: CoSO4.7H2O 4.0 per kg = about 19 per kg Co, cobalt metal 28.2; Int J LCA 2021, doi 10.1007/s11367-021-01965-3: 11-20.4 per kg CoSO4)
+F_ACE = float(os.environ.get('B12_F_ACE', '1.91'))  # ESIG/OSPA eco-profile of acetone (Sphera, Nov 2021)
 factors = [
-    fac("electricity-site", "Electricity, site grid (base case China; EU27 variant by B12_REGION=EU)", "kWh", EL, "PROXY", "ember-2025:electricity-cn, life-cycle intensity of generation (no T&D losses)", "China national mean 2025; generation basis, no transmission loss", "Ember 2026 (CC BY 4.0), packaged profile ember-2025", "CN", "ember-2025"),
-    fac("heat-site", "Heat from steam, site (base case China, coal boiler)", "kWh", HEAT, "ASSUMED", "coal at (EU variant: natural gas 0.21252 kWh-fuel factor of DESNZ over 0.9 boiler efficiency); coal at 0.34 kg CO2/kWh fuel (combustion) over a boiler efficiency of 0.85 = 0.40 kg CO2e per kWh of heat; the mining and transport upstream are not included", "a coal-fired industrial boiler; order of magnitude only", "ASSUMED, replace with a measured site value"),
+    fac("electricity-site", "Electricity, site grid (base case China 2025; EU 2024 by B12_REGION=EU)", "kWh", EL, "PROXY", "Ember Yearly Electricity Data (CC BY 4.0): China 2025 525 g CO2e/kWh, EU 2024 213 g CO2e/kWh, generation-based, no transmission loss; vintage as stated", "national mean, one year; generation basis", "Ember, https://ember-energy.org/data/yearly-electricity-data/ (CC BY 4.0), values as quoted by the entry's reviewer", "CN"),
+    fac("heat-site", "Heat from purchased steam, site (base case coal boiler, EU variant gas boiler)", "kWh", HEAT, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factors (coal 94.6 t CO2/TJ, natural gas 56.1) at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, mining, transport and methane leakage upstream are not included", "an industrial boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
+    fac("heat-biogas", "Heat from the plant's own biogas boiler", "kWh", 0.0, "ASSUMED", "the CO2 of the biogas combustion is biogenic and reported separately; the digester's fugitive methane is counted as its own emission", "internal heat of the plant's own boiler", "D-010"),
+    fac("effluent-treatment", "Aerobic polishing of the digester effluent, per kg", "kg", 0.0, "ASSUMED", "its aeration electricity is the consumable aerobic-polish (0.5 kWh per kg of COD); the discharge and any metal, nitrogen or phosphorus removal are not modelled", "the treatment is NOT demonstrated for this effluent (D-010)", "D-010"),
+    fac("sulfuric-acid", "Sulfuric acid 98 wt%, per kg", "kg", 0.18, "ASSUMED", "sulfur-burning route, order of magnitude; the library's sulfuric-acid-1 is the Atlas mapping", "typical", "ASSUMED"),
     fac("water-kg", "Process water, per kg", "kg", 0.0001913, "PROXY", "desnz-ghg-2026:water-supply-gb, 0.1913 kg CO2e per m3 over 1000 kg/m3: the demineralisation is not counted", "mains water standing for demineralised water", "DESNZ 2026 (OGL v3)", "GB", "desnz-ghg-2026"),
     fac("beet-molasses", "Beet molasses (80 Brix), per kg", "kg", F_MOL, "ASSUMED", "order of magnitude of a sugar-beet co-product with an economic allocation; range 0.1-0.6 in the sensitivity", "any beet molasses; the cane molasses of China is higher in land use, lower in processing", "ASSUMED: no open dataset was found; replace with the licensed value"),
     fac("corn-steep-liquor", "Corn steep liquor (50 wt% solids), per kg", "kg", 0.50, "ASSUMED", "co-product of corn wet milling, ASSUMED", "typical", "ASSUMED"),
     fac("betaine", "Betaine, per kg", "kg", 3.0, "ASSUMED", "chromatographic recovery from beet-sugar vinasse, ASSUMED", "typical", "ASSUMED"),
     fac("dmbi", "5,6-Dimethylbenzimidazole, per kg", "kg", 10.0, "ASSUMED", "multi-step fine chemical, ASSUMED (a few percent of the product's burden)", "typical", "ASSUMED"),
-    fac("cobalt-chloride-hexahydrate", "Cobalt(II) chloride hexahydrate, per kg", "kg", F_CO * 0.2472, "ASSUMED", "15 kg CO2e per kg cobalt (ASSUMED, a mid value of the wide published range for refined cobalt) x 0.2472 kg Co per kg salt", "cobalt from the copper-cobalt or nickel-cobalt route; range 8-40 kg CO2e/kg Co in the sensitivity", "ASSUMED"),
+    fac("cobalt-chloride-hexahydrate", "Cobalt(II) chloride hexahydrate, per kg", "kg", F_CO * 0.2472, "ESTIMATE", "central 23.5 kg CO2e per kg cobalt (between the Cobalt Institute 2019 CoSO4.7H2O value of 4.0 per kg, about 19 per kg Co, and its 28.2 per kg cobalt metal; Int J LCA 2021 doi 10.1007/s11367-021-01965-3 gives 11-20.4 per kg CoSO4) x 0.2472 kg Co per kg salt; the chloride route is not published", "refined cobalt chemicals; range 11-28 per kg Co in the sensitivity", "Cobalt Institute (2019) cobalt LCA; Int J LCA (2021) doi 10.1007/s11367-021-01965-3; values as quoted in the review of this entry, not read"),
     fac("diammonium-phosphate", "Diammonium phosphate, per kg", "kg", 1.6, "ASSUMED", "fertiliser-grade DAP, ASSUMED", "typical", "ASSUMED"),
     fac("mineral-salts", "Mineral salts and trace metals lump, per kg", "kg", 1.0, "ASSUMED", "mixed inorganic salts, ASSUMED", "typical", "ASSUMED"),
     fac("ammonium-hydroxide-25", "Ammonium hydroxide 25 wt%, per kg", "kg", 0.60, "ASSUMED", "2.4 kg CO2e per kg ammonia (ASSUMED) x 0.25; the library's ammonium-hydroxide-1 reports 0.0007, a partial result with gaps, not used", "typical", "ASSUMED"),
-    fac("sodium-cyanide", "Sodium cyanide, per kg", "kg", 0.4927, "PROXY", "processes/sodium-cyanide-1 (this library), climate-change result per kg of solid sodium cyanide; PARTIAL (its own gaps), unreviewed", "Andrussow HCN route", "processes/sodium-cyanide-1/lca/results.md"),
+    fac("sodium-cyanide", "Sodium cyanide, per kg", "kg", 0.4927, "PROXY", "processes/sodium-cyanide-1 (this library), climate-change result per kg of solid sodium cyanide; KNOWN PARTIAL (nine of its flows are gaps) and probably too low (2-4 kg CO2e per kg is the usual order for cyanide from natural-gas HCN), unreviewed", "Andrussow HCN route", "processes/sodium-cyanide-1/lca/results.md"),
     fac("naoh-32", "Sodium hydroxide 32 wt%, per kg", "kg", 0.35, "ASSUMED", "1.1 kg CO2e per kg NaOH (ASSUMED, chlor-alkali on a fossil-heavy grid) x 0.32; processes/chlor-alkali-1 reports 0.0011 (partial)", "typical", "ASSUMED"),
     fac("naoh-1", "Sodium hydroxide 1 wt% solution, per kg", "kg", 0.011, "ASSUMED", "1.1 kg CO2e per kg NaOH x 0.01", "typical", "ASSUMED"),
     fac("h2o2-50", "Hydrogen peroxide 50 wt%, per kg", "kg", 0.60, "ASSUMED", "1.2 kg CO2e per kg H2O2 (ASSUMED) x 0.5", "typical", "ASSUMED"),
-    fac("acetone", "Acetone, per kg", "kg", 2.0, "ASSUMED", "cumene route co-product with phenol, mass allocation ASSUMED; the library's acetone-1 has no total", "typical", "ASSUMED"),
+    fac("acetone", "Acetone, per kg", "kg", F_ACE, "PROXY", "ESIG/OSPA eco-profile of acetone (Sphera, November 2021): 1.91 kg CO2e per kg as quoted in the review of this entry, not read", "European cumene route", "ESIG/OSPA (2021)"),
     fac("resin-polymer", "Macroporous styrene-DVB adsorbent, per kg", "kg", 4.0, "ASSUMED", "polystyrene resin with a crosslinker and processing, ASSUMED", "typical", "ASSUMED"),
     fac("alumina-activated", "Chromatographic alumina, per kg", "kg", 0.45, "ESTIMATE", "processes/alumina-1 (this library) 0.1536 kg CO2e per kg smelter-grade alumina plus 0.3 ASSUMED for activation and sizing", "typical", "processes/alumina-1/lca/results.md plus ASSUMED"),
     fac("incineration-kg", "Incineration of a polymer waste, per kg", "kg", 2.5, "ASSUMED", "fossil carbon of the polymer burned, 0.85 kg C/kg x 3.67 less nothing credited, ASSUMED", "styrene polymer", "ASSUMED"),
@@ -187,7 +209,7 @@ fact = {"schema": "cheme/lca/v1", "kind": "lca_factors", "include": ["ember-2025
                      "geography": "GLO", "year": 2026, "method": "ASSUMED engineering values and proxies, each with its basis; no licensed database content",
                      "notes": "Order-of-magnitude screening values restated in our own form; replace with sourced datasets before any decision relies on them"}],
         "factors": factors}
-(ROOT / "lca/factors.yaml").write_text("# Characterised factors of cyanocobalamin-1 (GENERATED by scripts/b12_lca.py). Climate change only: the packaged methods have no other category.\n"
+wt(ROOT / "lca/factors.yaml", "# Characterised factors of cyanocobalamin-1 (GENERATED by scripts/b12_lca.py). Climate change only: the packaged methods have no other category.\n"
                                        "# Every number is a PROXY, ESTIMATE or ASSUMED value with its basis: no licensed database content (DESIGN.md D-012).\n"
                                        + yaml.dump(fact, Dumper=D, sort_keys=False, width=220))
 print("written", round(AIR_M3S, 1), "m3/s", round(FAN_KWH), round(HEAT_KWH), PROD_YEAR)

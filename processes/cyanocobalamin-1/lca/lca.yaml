@@ -65,24 +65,25 @@ flows:
 - key: feed:POWER
   factor: electricity-site
   source: flowsheet energy streams from POWER
-- key: feed:LPS
-  factor: heat-site
-  source: flowsheet steam to the acetone column and the dryer
+- key: feed:ACIDF
+  factor: sulfuric-acid
+  source: flowsheet release acid
 - key: product:CW
   factor: cooling-water
   source: flowsheet heat rejected to cooling water
 - key: product:CHW
   factor: chilled-water
   source: flowsheet crystalliser
+- key: feed:BGS
+  free: true
+  source: 'heat of the plant''s own biogas boiler for the sterilisation, the extraction, the acetone column, the dryer, the finishing-suite air and the steam-in-place: internal, no burden of its own (the biogas carbon is biogenic,
+    D-010)'
 - key: feed:AIRF
   free: true
   source: ambient air, resource without burden (the compressor power is in feed:POWER)
 - key: feed:AIRB
   free: true
   source: ambient combustion air of the biogas boiler
-- key: feed:BGS
-  free: true
-  source: 'steam from the plant''s own biogas boiler: internal, no burden of its own (the biogas carbon is biogenic, D-010)'
 - key: product:BGSTEAM
   free: true
   source: heat of the biogas boiler used inside the plant (internal)
@@ -95,19 +96,25 @@ flows:
 - key: product:STACK
   emission: true
   source: boiler flue gas
-- key: product:EFF
+- key: product:FUG
   emission: true
-  source: digester effluent to aerobic polishing and discharge (D-010)
+  source: 'fugitive biogas: 1.5 % of the digester methane (ASSUMED, range 1-2 %), biogenic'
+- key: product:EFF
+  factor: effluent-treatment
+  treatment:
+    kind: waste
+    route: aerobic polishing and discharge of the digester effluent; the treatment train is NOT demonstrated for 11 mg/L of cobalt, 1 g/L of sulfate and 48 g/L of COD (D-010)
+  source: 'digester effluent (D-010): its cobalt, nitrogen, phosphorus, sulfate, COD and dissolved corrinoids are reported in checks/balances.md and DESIGN.md D-010, D-013, not as characterised emission flows'
 - key: emission:CO2
   elementary:
     compartment: air
     origin: biogenic
-  source: 'CO2 of the culture, the boiler and the dissolved CO2 of the effluent: biogenic carbon of the sugar and the biomass (ISO 14067, TfS v3: reported separately)'
+  source: 'CO2 of the culture, the boiler, the fugitive biogas and the dissolved CO2 of the effluent: biogenic carbon of the sugar and the biomass (ISO 14067, TfS v3: reported separately)'
 - key: emission:CH4
   elementary:
     compartment: air
     origin: biogenic
-  source: unburnt methane of the boiler (1 % of the burned methane, D-010)
+  source: methane of the fugitive biogas (1.5 % of the digester methane, ASSUMED, 1-2 %) and the boiler's unburnt 1 %, biogenic (D-010)
 - key: emission:H2O
   free: true
   source: water vapour and water
@@ -117,63 +124,69 @@ flows:
 - key: emission:N2
   free: true
   source: nitrogen
-- key: emission:ASH
-  free: true
-  source: 'mineral salts: neither a climate nor a modelled impact flow here'
-- key: emission:SUC
-  free: true
-  source: 'residual sugar: COD of the effluent, in the aerobic-polish consumable'
-- key: emission:NSM
-  free: true
-  source: 'non-sugar organics: COD in the aerobic-polish consumable'
-- key: emission:CSLO
-  free: true
-  source: 'CSL organics: COD in the aerobic-polish consumable'
-- key: emission:X
-  free: true
-  source: 'biomass in the effluent: COD in the aerobic-polish consumable'
-- key: emission:NH3
-  free: true
-  source: 'ammonia and ammonium: nitrogen of the effluent, reported not characterised'
-- key: emission:DAP
-  free: true
-  source: phosphate of the effluent, reported not characterised
-- key: emission:NH4CL
-  free: true
-  source: ammonium chloride
-- key: emission:NAOH
-  free: true
-  source: sodium hydroxide, neutralised in the effluent
-- key: emission:BET
-  free: true
-  source: betaine
-- key: emission:DMBI
-  free: true
-  source: DMBI
 - key: emission:ACE
   free: true
-  source: acetone residue of the column bottoms
-- key: emission:H2O2
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:ASH
   free: true
-  source: peroxide residue
-- key: emission:NACNO
-  free: true
-  source: cyanate left after the cyanide destruction (nitrogen and carbon of the effluent; hydrolyses to ammonia and carbonate)
-- key: emission:NACN
-  free: true
-  source: cyanide left after the destruction (0.1 % of the dose)
-- key: emission:COCL
-  free: true
-  source: 'cobalt of the effluent as CoCl2.6H2O: the cobalt emission to water, balanced in DESIGN.md D-013 (not characterised: no toxicity method packaged)'
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
 - key: emission:B12
   free: true
-  source: corrinoid losses of the effluent (carry cobalt)
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
 - key: emission:B12S
   free: true
-  source: crystal fines to the effluent
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:BET
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:COCL
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:CSLO
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:DAP
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:DMBI
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:H2O2
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:H2SO4
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
 - key: emission:HOCBL
   free: true
-  source: uncyanidated corrinoid in the effluent (carries cobalt)
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NA2SO4
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NACN
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NACNO
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NAOH
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NH3
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NH4CL
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:NSM
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:SUC
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
+- key: emission:X
+  free: true
+  source: 'declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent''s constituents are reported in checks/balances.md, not as emission flows'
 consumables:
 - id: gmp-fans
   title: Fans of the finishing suite's air handling (grade D, 20 air changes per hour)
@@ -186,7 +199,7 @@ consumables:
   unit: kWh
   per_year: 944640.0
   source: 'ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate is a cold-continental placeholder)'
-  factor: heat-site
+  factor: heat-biogas
 - id: gmp-cool
   title: Cooling and humidification of the finishing suite's air
   unit: kWh
@@ -204,7 +217,7 @@ consumables:
   unit: kWh
   per_year: 1758504.7
   source: ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)
-  factor: heat-site
+  factor: heat-biogas
 - id: aerobic-polish
   title: Aeration of the aerobic polishing of the digester effluent
   unit: kWh
@@ -238,11 +251,6 @@ operation:
   life_years: 20
   source: design basis 8400 h; 20 a service life ASSUMED
 emission_exclusions:
-- id: effluent-polish
-  method: effluent
-  exchange: product:EFF
-  reason: 'The digester effluent is released as its components with no estimate of the aerobic polishing''s residual COD, nitrogen, phosphate and cobalt: these are reported as inventory (free flows) and, for the cobalt, balanced
-    in DESIGN.md D-013; the polishing''s aeration is the consumable aerobic-polish. Not claimed negligible: the effluent carries 0.3 kg of cobalt per kg of product (D-013) and its COD is 430 kg per kg of product (D-012).'
 - id: hcn-vents
   method: equipment-leaks
   equipment:

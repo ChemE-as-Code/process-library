@@ -6,29 +6,30 @@ Basis: year-average flows of the solved flowsheet, per kg of dried product (B12P
 
 | | node | kg per kg product | share |
 |---|---|---|---|
-| in | COF | 0.13849 | 100.0 % |
+| in | COF | 0.13848 | 100.0 % |
 | out | B12P | 0.041828 | 30.2 % |
-| out | EFF | 0.096657 | 69.8 % |
+| out | EFF | 0.096656 | 69.8 % |
 
-In 0.13849, out 0.13849 kg Co per kg of product; residual -2.64e-07 (-0.000 % of the input).
+In 0.13848, out 0.13848 kg Co per kg of product; residual -2.88e-07 (-0.000 % of the input).
 
 ## Carbon
 
 | | node | kg per kg product | share |
 |---|---|---|---|
-| in | ACEF | 50.372 | 7.5 % |
+| in | ACEF | 50.371 | 7.5 % |
 | in | BETF | 8.6032 | 1.3 % |
-| in | CSLF | 46.373 | 6.9 % |
+| in | CSLF | 46.372 | 6.9 % |
 | in | DMBF | 0.44673 | 0.1 % |
 | in | MOLF | 561.93 | 84.2 % |
 | in | NACNF | 0.014936 | 0.0 % |
 | out | B12P | 0.53878 | 0.1 % |
-| out | BGX | 133.25 | 20.0 % |
+| out | BGX | 31.793 | 4.8 % |
 | out | EFF | 174.19 | 26.1 % |
-| out | STACK | 33.147 | 5.0 % |
-| out | VENT | 326.62 | 48.9 % |
+| out | FUG | 2.4959 | 0.4 % |
+| out | STACK | 132.11 | 19.8 % |
+| out | VENT | 326.61 | 48.9 % |
 
-In 667.74, out 667.74 kg C per kg of product; residual -0.000162 (-0.000 % of the input).
+In 667.74, out 667.74 kg C per kg of product; residual -0.00216 (-0.000 % of the input).
 
 Carbon in by origin: biogenic 616.91 kg C per kg (molasses, corn steep liquor, betaine), fossil or synthetic 50.833 (acetone make-up, cyanide, DMBI); carbon of the product 0.53878.
 
@@ -38,17 +39,15 @@ Carbon in by origin: biogenic 616.91 kg C per kg (molasses, corn steep liquor, b
 |---|---|---|---|
 | in | AMHF | 21.869 | 30.8 % |
 | in | BETF | 2.0066 | 2.8 % |
-| in | CSLF | 8.22 | 11.6 % |
+| in | CSLF | 8.2199 | 11.6 % |
 | in | DAPF | 2.8481 | 4.0 % |
 | in | DMBF | 0.11577 | 0.2 % |
-| in | MOLF | 35.999 | 50.6 % |
+| in | MOLF | 35.998 | 50.6 % |
 | in | NACNF | 0.017418 | 0.0 % |
-| out | B12P | 0.13918 | 0.0 % |
-| out | EFF | 70.936 | 0.2 % |
-| out | STACK | 429.21 | 1.4 % |
-| out | VENT | 31252 | 98.4 % |
+| out | B12P | 0.13918 | 0.2 % |
+| out | EFF | 70.936 | 99.8 % |
 
-In 71.075, out 31752 kg N per kg of product; residual -3.17e+04 (-44573.510 % of the input).
+In 71.075, out 71.075 kg N per kg of product; residual -0.000145 (-0.000 % of the input).
 
 ## Phosphorus
 
@@ -56,9 +55,25 @@ In 71.075, out 31752 kg N per kg of product; residual -3.17e+04 (-44573.510 % of
 |---|---|---|---|
 | in | DAPF | 3.149 | 100.0 % |
 | out | B12P | 0.021984 | 0.7 % |
-| out | EFF | 3.1271 | 99.3 % |
+| out | EFF | 3.127 | 99.3 % |
 
-In 3.149, out 3.149 kg P per kg of product; residual -2.43e-05 (-0.001 % of the input).
+In 3.149, out 3.149 kg P per kg of product; residual -5.57e-06 (-0.000 % of the input).
 
 Cobalt: 30.2 % of the cobalt fed leaves in the product, 69.8 % in the digester effluent (EFF), i.e. 0.09666 kg Co per kg of product as an emission to water or sludge before the polishing's removal (not credited, not modelled).
+
+## Digester effluent (stream to EFF), concentrations at an ASSUMED 1000 kg/m3
+
+Flow 8944 kg per kg of product (10459 kg/h, 10.46 m3/h).
+
+| constituent | mg/L | kg per kg of product |
+|---|---|---|
+| cobalt | 10.8 | 0.09666 |
+| COD (organics only) | 48268 | 431.7 |
+| nitrogen (all forms) | 7931 | 70.94 |
+| phosphorus | 350 | 3.127 |
+| sodium sulfate | 1021 | 9.133 |
+| dissolved cyanocobalamin and hydroxocobalamin | 51.5 | 0.4609 |
+| cyanate | 1.9 | 0.0168 |
+
+The treatment of this effluent is NOT demonstrated: cobalt at this concentration inhibits methanogens (tolerated range 0.05-1 mg/L) and exceeds any discharge limit; the sulfate would be reduced to H2S in the digester; the real plant of CN109354348A needs Fenton, UF/RO and evaporation. The model digests it as is and polishes it with aeration electricity only (D-010).
 

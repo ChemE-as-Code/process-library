@@ -1,7 +1,7 @@
 # Cyanocobalamin (vitamin B12) by aerobic fed-batch fermentation (concept)
 
 A concept design of a plant that makes 9.8 t/a of dried crystalline cyanocobalamin: sixteen
-120 m3 aerobic fed-batch fermenters on beet molasses, heat extraction of the corrinoids, cyanidation,
+120 m3 aerobic fed-batch fermenters on beet molasses, acid and heat release of the corrinoids, neutralisation and cyanidation,
 decanter and ceramic ultrafiltration, macroporous-resin adsorption and acetone elution, an alumina
 polish, antisolvent crystallisation with acetone, vacuum drying, acetone recovery, cyanide destruction
 and anaerobic treatment of the effluent with a biogas boiler. Issue
@@ -20,11 +20,11 @@ been reviewed.
 |---|---|
 | Medium | beet molasses (sucrose 15.6 t a batch), corn steep liquor, betaine, DMBI, cobalt chloride, phosphate; continuous sterilisation |
 | Fermentation | seed 1 m3 and 10 m3, then 105 m3 fed batch at 303 K, 190 h, 29 kg/m3 of cells, 0.2135 kg/m3 of cyanocobalamin (0.4 vvm, 0.5 kW/m3 gassed, kLa 276 per h against 125 required, peak OUR 36 mmol/(L h)) |
-| Extraction and clarification | 383 K for 10 min, decanter, ceramic UF: 94 % of the corrinoid kept |
-| Cyanidation | sodium cyanide 1.25 mol per mol, pH 10.5, closed tank; residual cyanide destroyed with alkaline peroxide |
+| Release and clarification | pH 4 (sulfuric acid), 383 K for 10 min, decanter, ceramic UF: 94 % of the corrinoid kept |
+| Neutralisation and cyanidation | sodium hydroxide back to pH 10.5, sodium cyanide 1.25 mol per mol, closed tank; residual cyanide destroyed with alkaline peroxide |
 | Purification | resin (86 %), alumina (92 %), crystallisation (92 %), filter and dryer (99 %): 67 % overall from the broth |
 | Solvent | 70 wt% aqueous acetone eluent, 3.5 kg of acetone per kg of water as antisolvent, 95 % recovered: 81 kg fresh per kg of product |
-| Effluent | digester (biogas, a fifth burned for the sterilisation and extraction heat), aerobic polishing |
+| Effluent | digester (biogas fired for ALL site heat, 1.5 % fugitive, a fifth surplus without credit), aerobic polishing; the treatment is NOT demonstrated for 11 mg/L of cobalt and 1 g/L of sulfate |
 | Plant | 16 fermenters staggered, a batch every 13.375 h, 628 batches in 8400 h |
 
 ## Per kg of dried product (96.2 wt% cyanocobalamin)
@@ -32,10 +32,10 @@ been reviewed.
 | | |
 |---|---|
 | Molasses / process water / fresh acetone | 2.0 t / 7.5 t / 81 kg |
-| Electricity | 2.12 MWh (fermenters 1.98 MWh); purchased steam heat 0.66 MWh |
+| Electricity / heat | 2.12 MWh (fermenters 1.98 MWh) / 0.98 MWh from the plant's own biogas, no purchased steam |
 | Cobalt chloride hexahydrate / sodium cyanide | 0.56 kg (0.139 kg Co) / 0.061 kg |
-| PMI (cyanocobalamin basis) | 10 750 kg/kg (water 8 845, reagents 1 820, solvent 84) |
-| Climate change, cradle-to-gate, ASSUMED proxy factors | 2.76 t CO2-eq (China grid and coal steam; see `lca/sensitivity.md`) |
+| PMI (cyanocobalamin basis) | 10 820 kg/kg (water 8 888, reagents 1 847, solvent 84) |
+| Climate change, cradle-to-gate | 2.46 t CO2-eq: a screening, UNVALIDATED number dominated by assumed values (grid x aeration 45 %, molasses 25 %); no published B12 LCA exists; see `lca/sensitivity.md` |
 | Cobalt to the effluent | 0.097 kg (70 % of the cobalt fed), carbon and cobalt balances closed (`checks/balances.md`) |
 
 ## Files
@@ -48,9 +48,10 @@ the LCA files (`b12_lca.py`), the element balances and the sensitivity; `lca/` t
 `lca/lca.yaml`, `lca/factors.yaml` are generated: change the scripts.
 
 ```sh
+python scripts/b12_build.py && python scripts/b12_lca.py     # generated files
 cheme process propagate --fill && cheme process streams     # balances
 cheme process fermenter && cheme process columns && cheme process recipe
 cheme assess lca --check && cheme assess metrics --component B12S
 ```
 
-Needs cheme-as-code core 2513faf or later (the fermenter, column, lump, recipe and metrics features).
+Reproduces with the library's pinned core, cheme 1.14.0 (commit 067587fa); the scripts need numpy and PyYAML (the cheme environment has them).
