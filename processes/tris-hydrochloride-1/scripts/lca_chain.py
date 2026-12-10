@@ -1,7 +1,7 @@
 """The cradle-to-gate screening chain of tris-hydrochloride-1 (DESIGN.md D-009): tris-1 and the library's upstream entries linked into the study.
 
-Run with `cheme run scripts/lca_chain.py` (about 5 minutes) with the pinned core (cheme-as-code 1.14.0 at
-067587fa5985952c087d02f14ed36b61f40fc86a; the script calls the `cheme` on the PATH). Why a script: core resolves a `dataset:` background
+Run with `cheme run scripts/lca_chain.py` (about 5 minutes) with the pinned core (cheme-as-code 1.15.0 at
+62510eceaaff5962f8890e5f7daca8c0dc36a9ed; the script calls the `cheme` on the PATH). Why a script: core resolves a `dataset:` background
 only inside the study's own folder, and the library's datasets (hydrogen-1, formaldehyde-1, ...) leave their own
 inputs (natural gas, power, steam, water, cooling water) without a background: linked from lca/lca.yaml alone, they
 are all gaps and the footprint has no total (the library's rule, ADR 0029). This script builds, in build/chain/ (a copy,

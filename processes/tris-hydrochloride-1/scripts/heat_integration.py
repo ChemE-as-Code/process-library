@@ -2,7 +2,7 @@
 
 Run with the pinned core and its `props` extra (the column's feed bubble point comes from scripts/columns.py):
 
-    uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/heat_integration.py
+    uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed" cheme run scripts/heat_integration.py
 
 It writes nothing. As in tris-1 (whose script this follows), `cheme process pinch` needs a recorded simulation run,
 which this plant has not, so the stream data are extracted here from the stream table and passed to core's problem

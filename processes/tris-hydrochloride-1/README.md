@@ -25,12 +25,12 @@ its base from [tris-1](../tris-1/); no open source describes the salt step itsel
 | per kg product | 0.771 kg tris base, 0.703 kg hydrochloric acid 33 wt%, 0.226 kg ethanol make-up |
 | utilities per kg | 4.75 kWh LP steam (range 4.3 to 5.3; heat-integrated target 4.2), 4.78 kWh cooling water, 0.10 kWh brine, 0.52 kWh electricity (GMP finishing area, a separate sub-activity in the LCA: 0.24 kWh electricity, 0.15 kWh heat) |
 | PMI | 1.72 kg/kg (reagents 1.01, water 0.48 from the acid, solvent 0.23); about 3.4 with tris-1's PMI chained |
-| thermal screening | neutralisation 3.33 kW year average, adiabatic rise 19.1 K by hand (no energetic compound, no Stoessel class) |
+| thermal screening | neutralisation 3.32 kW year average, adiabatic rise 19.1 K by hand (no energetic compound, no Stoessel class) |
 | carbon footprint | screening chain 7.0 kg CO2-eq/kg with tris-1's nitromethane placeholder, 8.4 with nitromethane-1 chained (lca/screening/); the committed lca/results.md is partial |
 
 ## How it is modelled
 
-The flowsheet (`process/flowsheet.yaml`) is calculated by cheme-as-code 1.14.0 (core commit 067587fa): a
+The flowsheet (`process/flowsheet.yaml`) is calculated by cheme-as-code 1.15.0 (core commit 62510ece): a
 conversion step for the neutralisation, an imposed-yield crystalliser, a centrifuge, core's dryer, component separators for
 the evaporator and the column, two recycles and three design specifications. The column's duties come from
 `scripts/columns.py` (an NRTL stage-to-stage simulation, the minimum reflux and 1.25 times it) and
