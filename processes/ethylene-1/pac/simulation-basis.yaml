@@ -1,0 +1,24 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:db30009fb7d0731784b5846672a8ae0a0ad7d212a972655aa224afa06bd48336
+# cheme-derived-from: process/flowsheet.yaml sha256:ef54581fa3857739cd8ce885f4e1831d2d0966dfe28d3077fba0a4bbe9135ed6
+# cheme-derived-from: process/materials.yaml sha256:0e803b8e00ff06c369ed6f59b3951dd2d4ddc6cf0a0203da7d9d7c38be36a07a
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`. Not run: no DWSIM property package
+# is qualified for this mixture in core (DESIGN.md D-012). Only the reactor heat modes
+# are declared, so that the boundary check knows these steps exchange no utility.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 125 t/h polymer-grade ethylene from purity ethane, ethane and propane recycled to extinction (D-002)'
+    default: true
+
+specs:
+  R501: {}  # acetylene converter: adiabatic bed, small temperature rise (D-011)
+  R601: {}  # MAPD converter (D-011)
+  T310: {}  # caustic tower: heat of neutralisation taken up by the liquor (D-009)

@@ -1,0 +1,133 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:8febd07f93faf215d40d5b4de0144481fcbc6bdccfc185039956e278210cd660
+#
+# The header of process/materials.yaml:
+# Components and templates of iron-steel-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formulas; normal boiling points in K at 101.325 kPa where the component
+# boils.
+#
+# Model basis (DESIGN.md D-004, L-1, L-2):
+# - ores, pellets, sinter, fluxes and slags are carried as their oxides and carbonates (phase:
+#   solid). All the iron of the burden is hematite (Fe2O3): the sinter's FeO and any magnetite are
+#   not carried (L-2). Slag iron is carried as FeO;
+# - hot metal and steel are FE, C and SI (dissolved carbon and silicon); Mn, P and S of the metal
+#   are not carried (L-2). FE is liquid iron in the hot metal and steel, solid iron in the scrap
+#   and alloys; C is also the carbon of coke, coke breeze and injection coal;
+# - the injection coal is carried by its ultimate analysis: C, H as H2, O as O2, N as N2,
+#   moisture and its ash as oxides (as cement-clinker-1 carries its coal); its sulfur is not
+#   carried (L-2);
+# - air is N2, O2 and AR (argon apart: the converter's stirring argon is bought);
+# - one CO2 for every source (sinter, stoves, power plant, flare, ladle heaters): all of it fossil
+#   or geogenic (D-012).
+# No property package covers these solids and melts (L-1): the energy balances of the blast
+# furnace, the hot stoves, the converter and the power plant are scripts/balance.py, with the
+# NASA Glenn data Cantera ships (DESIGN.md D-009).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: fe2o3
+    Label: 'Iron(III) oxide (hematite of the ores, pellets and sinter; ash iron)'
+    CASRegistryNumber: 1309-37-1
+    MolecularFormula: Fe2O3
+    MolecularWeight: {value: 159.687, unit: kg/kmol}
+  - id: feo
+    Label: 'Iron(II) oxide (wustite, the iron lost to the slags)'
+    CASRegistryNumber: 1345-25-1
+    MolecularFormula: FeO
+    MolecularWeight: {value: 71.844, unit: kg/kmol}
+  - id: fe
+    Label: Iron (dissolved in hot metal and steel; scrap and alloys)
+    CASRegistryNumber: 7439-89-6
+    MolecularFormula: Fe
+    MolecularWeight: {value: 55.845, unit: kg/kmol}
+  - id: c
+    Label: 'Carbon (coke, coke breeze, injection coal; dissolved in hot metal and steel)'
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: si
+    Label: Silicon (dissolved in the hot metal)
+    CASRegistryNumber: 7440-21-3
+    MolecularFormula: Si
+    MolecularWeight: {value: 28.085, unit: kg/kmol}
+  - id: sio2
+    Label: 'Silica (gangue, coke and coal ash, slags)'
+    CASRegistryNumber: 7631-86-9
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: alumina_gangue_ash_slags
+    Label: 'Alumina (gangue, ash, slags)'
+    CASRegistryNumber: 1344-28-1
+    MolecularFormula: Al2O3
+    MolecularWeight: {value: 101.961, unit: kg/kmol}
+  - id: cao
+    Label: Calcium oxide (calcined flux in sinter and slags; quicklime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: magnesium_oxide_gangue_ash_slags
+    Label: 'Magnesium oxide (gangue, ash, slags)'
+    CASRegistryNumber: 1309-48-4
+    MolecularFormula: MgO
+    MolecularWeight: {value: 40.304, unit: kg/kmol}
+  - id: caco3
+    Label: Calcium carbonate (limestone; residual carbonate of the quicklime)
+    CASRegistryNumber: 471-34-1
+    MolecularFormula: CaCO3
+    MolecularWeight: {value: 100.086, unit: kg/kmol}
+  - id: mgco3
+    Label: Magnesium carbonate (in the limestone)
+    CASRegistryNumber: 546-93-0
+    MolecularFormula: MgCO3
+    MolecularWeight: {value: 84.313, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: h2
+    Label: Hydrogen (of the injection coal; in the top gas)
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: h2o
+    Label: 'Water (moisture, combined water of the ore, combustion water)'
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: n2
+    Label: 'Nitrogen (air, the coal''s nitrogen, stirring nitrogen)'
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: o2
+    Label: 'Oxygen (air, bought oxygen, the coal''s oxygen)'
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon_of_the_air_stirring_argon
+    Label: Argon (of the air; stirring argon)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: methane_natural_gas
+    Label: Methane (natural gas)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}

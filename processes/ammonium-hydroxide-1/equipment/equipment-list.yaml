@@ -5,21 +5,46 @@
 # zinc and their alloys: carbon steel or stainless steel throughout, no brass or galvanised
 # parts; austenitic stainless steel for the wetted parts of the aqueous service, ASSUMED (to be
 # confirmed in basic engineering). All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: P-101, type: Pump, service: "Ammonia feed pump: refrigerated liquid ammonia from the ammonia-1 battery limit to the absorber's injection nozzle",
-     notes: "625 kg/h (0.92 m3/h) at 240.15 K from 110 to 450 kPa(a), 0.17 kW hydraulic over efficiency (W1). The feed is subcooled only 7 kPa below its pressure (saturation 102.9 kPa(a) at 240.15 K, CoolProp 8.0.0), so the pump is a seal-less (canned or magnetic-drive) pump with a flooded suction close below the supply, ASSUMED (D-004, D-009)."}
-  - {tag: A-101, type: Mixer, service: "In-line absorber: liquid ammonia injected through a nozzle into the circulating cooled solution, static mixer, under pressure",
-     notes: "Outlet 5.0 t/h at 400 kPa(a) and 312.6 K (S7); the solution's bubble pressure there is about 110 kPa(a) (Tillner-Roth and Friend, D-005), so the line runs subcooled and the ammonia dissolves completely with no gas phase. The arrangement follows US 4 752 452's mixing nozzle (SRC-1), with the circulation added (D-004). Design 1000 kPa(g), ASSUMED (D-009)."}
-  - {tag: E-101, type: HeatExchanger, service: "Absorber cooler (cooling water)",
-     notes: "Plate exchanger, 55.3 kW (Q1): 5.0 t/h of 25 wt% solution from 312.6 to 303.15 K against cooling water 298.15 -> 308.15 K (1.3 kg/s); LMTD 4.7 K, about 5 m2 at an overall coefficient of 2.5 kW/(m2 K), ASSUMED (D-004, D-006). Cooling water on the low-pressure side: a leak takes ammonia into the cooling water, so the cooling-water return is monitored (D-009)."}
-  - {tag: P-102, type: Pump, service: "Circulation pump of the absorber loop",
-     notes: "2.5 t/h of cooled solution from 350 to 450 kPa(a), 0.15 kW (W2); circulation 1 kg per kg of product, ASSUMED (D-004)."}
-  - {tag: T-101, type: Tank, service: "Product storage tank, low-pressure, vented to the scrubber C-101",
-     notes: "About 7 days of production, 420 t (465 m3), ASSUMED (D-002). Operates about 1 kPa above the atmosphere at 303 K; the 25 wt% product's bubble pressure is 75.9 kPa(a) at 303.15 K and reaches the atmosphere's at 37.2 degC (D-005). Design 50 kPa(g) and -0.5 kPa(g), ASSUMED: at 150 kPa(a) the product boils only above 47.8 degC (D-005, D-009). White or insulated shell, high-temperature alarm at 35 degC, ASSUMED (D-009)."}
-  - {tag: P-104, type: Pump, service: "Loading pump to the road tanker bay",
-     notes: "Sized here at the plant's mean rate, 2.5 t/h from 102.3 to 400 kPa(a), 0.46 kW (W4); a loading pump runs intermittently at a higher rate (not sized at this stage). The road tanker's displaced vapour returns to T-101 through a vapour line, ASSUMED (D-007)."}
-  - {tag: C-101, type: Column, service: "Vent scrubber: the tank's vapour washed with the whole make-up water",
-     notes: "Packed column, about 200 mm diameter, two theoretical stages, ASSUMED (D-007): 1.9 t/h of demineralised water (S3) from the top against 2.25 kg/h of tank vapour (71.5 mol% NH3); absorption factor about 3900 on the carrier gas (Henry's law, Sander 2023). The vent (0.85 kg/h: air, 22 g CH4 and 59 g Ar per t of product) leaves with about 0.04 mg NH3 per t of product. Atmospheric; the vent line is the tank's emergency vent path too (D-009)."}
-  - {tag: P-103, type: Pump, service: "Scrubber liquor pump (make-up water with the recovered NH3 to A-101)",
-     notes: "1.9 t/h from 103.3 to 450 kPa(a), 0.36 kW (W3)."}
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Ammonia feed pump: refrigerated liquid ammonia from the ammonia-1 battery limit to the absorber''s injection nozzle'
+    note: '625 kg/h (0.92 m3/h) at 240.15 K from 110 to 450 kPa(a), 0.17 kW hydraulic over efficiency (W1). The feed is subcooled only 7 kPa below its pressure (saturation 102.9 kPa(a) at 240.15 K, CoolProp 8.0.0), so the pump is a seal-less (canned or magnetic-drive) pump with a flooded suction close below the supply, ASSUMED (D-004, D-009).'
+  - id: eq_a101
+    TagName: A-101
+    type: Mixer
+    EquipmentDescription: 'In-line absorber: liquid ammonia injected through a nozzle into the circulating cooled solution, static mixer, under pressure'
+    note: 'Outlet 5.0 t/h at 400 kPa(a) and 312.6 K (S7); the solution''s bubble pressure there is about 110 kPa(a) (Tillner-Roth and Friend, D-005), so the line runs subcooled and the ammonia dissolves completely with no gas phase. The arrangement follows US 4 752 452''s mixing nozzle (SRC-1), with the circulation added (D-004). Design 1000 kPa(g), ASSUMED (D-009).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Absorber cooler (cooling water)
+    note: 'Plate exchanger, 55.3 kW (Q1): 5.0 t/h of 25 wt% solution from 312.6 to 303.15 K against cooling water 298.15 -> 308.15 K (1.3 kg/s); LMTD 4.7 K, about 5 m2 at an overall coefficient of 2.5 kW/(m2 K), ASSUMED (D-004, D-006). Cooling water on the low-pressure side: a leak takes ammonia into the cooling water, so the cooling-water return is monitored (D-009).'
+  - id: eq_p102
+    TagName: P-102
+    type: Pump
+    EquipmentDescription: Circulation pump of the absorber loop
+    note: '2.5 t/h of cooled solution from 350 to 450 kPa(a), 0.15 kW (W2); circulation 1 kg per kg of product, ASSUMED (D-004).'
+  - id: eq_t101
+    TagName: T-101
+    type: Tank
+    EquipmentDescription: 'Product storage tank, low-pressure, vented to the scrubber C-101'
+    note: 'About 7 days of production, 420 t (465 m3), ASSUMED (D-002). Operates about 1 kPa above the atmosphere at 303 K; the 25 wt% product''s bubble pressure is 75.9 kPa(a) at 303.15 K and reaches the atmosphere''s at 37.2 degC (D-005). Design 50 kPa(g) and -0.5 kPa(g), ASSUMED: at 150 kPa(a) the product boils only above 47.8 degC (D-005, D-009). White or insulated shell, high-temperature alarm at 35 degC, ASSUMED (D-009).'
+  - id: eq_p104
+    TagName: P-104
+    type: Pump
+    EquipmentDescription: Loading pump to the road tanker bay
+    note: 'Sized here at the plant''s mean rate, 2.5 t/h from 102.3 to 400 kPa(a), 0.46 kW (W4); a loading pump runs intermittently at a higher rate (not sized at this stage). The road tanker''s displaced vapour returns to T-101 through a vapour line, ASSUMED (D-007).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Vent scrubber: the tank''s vapour washed with the whole make-up water'
+    note: 'Packed column, about 200 mm diameter, two theoretical stages, ASSUMED (D-007): 1.9 t/h of demineralised water (S3) from the top against 2.25 kg/h of tank vapour (71.5 mol% NH3); absorption factor about 3900 on the carrier gas (Henry''s law, Sander 2023). The vent (0.85 kg/h: air, 22 g CH4 and 59 g Ar per t of product) leaves with about 0.04 mg NH3 per t of product. Atmospheric; the vent line is the tank''s emergency vent path too (D-009).'
+  - id: eq_p103
+    TagName: P-103
+    type: Pump
+    EquipmentDescription: Scrubber liquor pump (make-up water with the recovered NH3 to A-101)
+    note: '1.9 t/h from 103.3 to 450 kPa(a), 0.36 kW (W3).'

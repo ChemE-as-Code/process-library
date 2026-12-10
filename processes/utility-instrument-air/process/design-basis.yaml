@@ -2,20 +2,21 @@
 # Dry instrument air at 8 bar(a), a library utility (process-library#45). Values marked ASSUMED are
 # engineering choices of this concept study, not client or vendor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dry instrument air at the battery limit to the site's header
-  instrument_air_Nm3_per_h: 1000    # ASSUMED (D-002): DIN 1343 (0 degC, 1.01325 bar), 1292.4 kg/h
-  operating_hours_per_year: 8000    # ASSUMED (D-002)
+  instrument_air: {value: 1000, unit: "m3{normal}/h", provenance: assumed}    # ASSUMED (D-002): DIN 1343 (0 degC, 1.01325 bar), 1292.4 kg/h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}    # ASSUMED (D-002)
 feeds:
   - name: Ambient air
     terminal: AIR
     source_of_values: "ASSUMED (D-002): 20 degC, 60 % RH, 1.01325 bar (the Tier 1 dataset's ambient state); dry air as the registry's air"
-    conditions: {temperature_K: 293.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 293.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
 products:
   - name: Instrument air
     terminal: instrument-air
     purity: "-40 degC pressure dew point (SRC-1: the rating of desiccant dryers), oil-free (oil-free compressor), particulate afterfilter"
-    delivery: {temperature_K: 303.15, pressure_kPa_a: 800, battery_limit: site instrument-air header}
+    delivery: {temperature: {value: 303.15, unit: K}, pressure: {value: 800, unit: "kPa{a}"}, battery_limit: site instrument-air header}
   - name: Condensate
     terminal: condensate
     note: "aftercooler and prefilter drains, oil-free, to the site's wastewater treatment (D-004)"

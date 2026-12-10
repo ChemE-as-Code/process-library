@@ -5,26 +5,27 @@
 # solvent ratio and extraction heat US 5,176,821 (UOP) (DESIGN.md SRC-1 to SRC-4); values marked
 # ASSUMED are engineering choices of this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: debutanised reformate to the reformate splitter C-101
-  feed_t_per_h: 100                     # 800 kt/a of reformate, ASSUMED (D-002)
-  products_t_per_h: 47.12               # benzene 0.89, toluene 22.97, mixed xylenes 23.27 (propagated)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  feed: {value: 100, unit: t/h, provenance: assumed}                     # 800 kt/a of reformate, ASSUMED (D-002)
+  products: {value: 47.12, unit: t/h}               # benzene 0.89, toluene 22.97, mixed xylenes 23.27 (propagated)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Debutanised C5+ reformate
     terminal: RFF
     source_of_values: "the reformate of the library's catalytic-reforming-1 (CCR, its stream S29), the Atlas producer this plant links, converted to mass fractions and lumped into C8 aromatics, C9+ aromatics and non-aromatics (D-003); replaces the US DOE (2000) slate of 8.5 wt% benzene (issue #648)"
-    composition_wt_percent: {benzene: 0.89, toluene: 23.08, xylenes: 23.90, C9+ aromatics: 27.91, non-aromatics: 24.22}
-    conditions: {pressure_kPa_a: 700, temperature_K: 313.15}   # ASSUMED
+    composition_wt: {benzene: {value: 0.89, unit: "%"}, toluene: {value: 23.08, unit: "%"}, xylenes: {value: 23.90, unit: "%"}, C9+ aromatics: {value: 27.91, unit: "%"}, non-aromatics: {value: 24.22, unit: "%"}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Sulfolane make-up
     terminal: SLF
     source_of_values: "commercial sulfolane taken as pure; flow solved for a lean solvent of 3.0 kg per kg of extractor feed (D-004)"
-    composition_wt_percent: {sulfolane: 100}
+    composition_wt: {sulfolane: {value: 100, unit: "%"}}
   - name: Demineralised water make-up
     terminal: DMW
     source_of_values: "replaces the water drained at the benzene column's boot, 300 ppm(wt) of the extract (D-004)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
 products:
   - name: Benzene
     terminal: BENZENE
@@ -48,14 +49,14 @@ products:
     terminal: SLUDGE
     use: "0.029 kg per t of benzene, toluene and xylenes, to disposal (LVOC BREF 4.3.6.4)"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "extraction section (stripper, recovery column, water stripper, regenerator), clay treater feed heater, reboilers of C-401, C-402 and C-403", note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "extraction section (stripper, recovery column, water stripper, regenerator), clay treater feed heater, reboilers of C-401, C-402 and C-403", note: ASSUMED level}
   - {name: Fired heat, use: "reboiler furnace of the reformate splitter C-101 (bottoms at 478 K)", note: "natural gas, counted as heat absorbed (D-007)"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-007); condensers, trim and rundown coolers"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-007); condensers, trim and rundown coolers"}
   - {name: Electric power, use: "pumps (electric drives ASSUMED, D-007)"}
 site:
   location: ASSUMED generic refinery or petrochemical site with a CCR reformer, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Liquid-liquid extraction with sulfolane, the most common process where benzene, toluene and mixed xylenes are recovered together (LVOC BREF 4.2.2.2.1); extractive distillation rejected (D-001)."
   - "Every separator is a specified split, ASSUMED for the stated purities and recoveries; recoveries 99.5 % benzene and toluene and 98 % xylenes in the extraction (D-004, D-005)."

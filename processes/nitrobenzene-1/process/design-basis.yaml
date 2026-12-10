@@ -5,35 +5,36 @@
 # capacity is sized to the library's consumers of nitrobenzene, not a claim about a commercial
 # plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: nitrobenzene from the stripping column's bottoms, cooled to storage
-  product_t_per_d: 810                  # ASSUMED (D-002): 33.75 t/h
+  product: {value: 810, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 33.75 t/h
   product_kg_per_h: 33750               # 270 kt/a of nitrobenzene in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Benzene
     terminal: BZF
     source_of_values: "library process btx-1 (product benzene, 99.8 % or more, from the solvent extraction of reformate), taken as pure, D-003"
-    composition_wt_percent: {benzene: 100}
-    conditions: {pressure_kPa_a: 650, temperature_K: 298.15}   # ASSUMED, pumped from storage
+    composition_wt: {benzene: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 650, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped from storage
   - name: Nitric acid 60 wt%
     terminal: NAF
     source_of_values: "library process nitric-acid-1 (product ACID, weak nitric acid 60 wt%), D-003"
-    composition_wt_percent: {nitric_acid: 60, water: 40}
-    conditions: {pressure_kPa_a: 650, temperature_K: 298.15}   # ASSUMED
+    composition_wt: {nitric_acid: {value: 60, unit: "%"}, water: {value: 40, unit: "%"}}
+    conditions: {pressure: {value: 650, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Sulfuric acid 98.5 wt% (make-up)
     terminal: SAF
     source_of_values: "library process sulfuric-acid-1 (product ACID, 98.5 wt%), D-003"
-    composition_wt_percent: {sulfuric_acid: 98.5, water: 1.5}
+    composition_wt: {sulfuric_acid: {value: 98.5, unit: "%"}, water: {value: 1.5, unit: "%"}}
   - name: Caustic soda 50 wt%
     terminal: NAOHF
     source_of_values: "library process chlor-alkali-1 (product NAOH, 50 wt%), D-003"
-    composition_wt_percent: {sodium_hydroxide: 50, water: 50}
+    composition_wt: {sodium_hydroxide: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
   - name: Demineralised water
     terminal: DMW
     source_of_values: "the site's demineralised water: 5.0 t/h to dilute the caustic and 3.0 t/h to the neutral wash (ASSUMED, D-007)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
 products:
   - name: Nitrobenzene
     terminal: NBP
@@ -48,14 +49,14 @@ products:
     terminal: WWB
     use: "the nitrophenolates of the alkaline wash, to the separation of undissolved organics, stripping and thermal pressure decomposition at about 270-290 C and 70-130 bar (US 7 344 650 B2), then biological treatment (outside the boundary, D-007)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 600, saturation_K: 432.0, use: "spent-acid heater E-101 ahead of the flash (D-009)", note: ASSUMED level}
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "C-101's reboiler at 448 K (D-009)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
+  - {name: LP steam, pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 432.0, unit: K, provenance: assumed}, use: "spent-acid heater E-101 ahead of the flash (D-009)", note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "C-101's reboiler at 448 K (D-009)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
   - {name: Electric power, use: "acid circulation pump, vacuum pumps, wash and distillation pumps (D-009)"}
 site:
   location: ASSUMED generic site with benzene, nitric acid and sulfuric acid supply and an aniline plant beside it, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Mixed acid 3.2 wt% HNO3 and 67.1 wt% H2SO4 into the nitrator at about 374.1 K (US 7 763 759 B2's examples: 3.1-3.7 wt% and 67.0-67.2 wt%, start at 100-102 C), 6 % benzene excess (US 9 302 978 B1: 5-10 % preferred), D-005."
   - "99.8 % of the nitric acid converted; 200 ppm dinitrobenzene, 1800 ppm 2,4-dinitrophenol and 300 ppm picric acid in the crude, ASSUMED after US 7 763 759 B2's examples, D-004."

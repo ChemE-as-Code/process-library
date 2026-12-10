@@ -5,35 +5,36 @@
 # manual chapter VIII (DESIGN.md SRC-1 to SRC-3); values marked ASSUMED are engineering choices of
 # this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: ammonium sulfate crystals from the screens X-401 to storage
-  product_t_per_d: 450                  # 18.75 t/h
+  product: {value: 450, unit: t/d}                  # 18.75 t/h
   product_kg_per_h: 18750               # 99.88 wt% (NH4)2SO4, 0.12 wt% water; 150 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Liquid ammonia
     terminal: NHF
     source_of_values: "ammonia-1's refrigerated liquid product (240 K), taken as pure ammonia (D-003); flow solved for 2.002 mol ammonia per mol of acid at the saturator's reaction zone"
-    composition_mol_percent: {ammonia: 100}
-    conditions: {pressure_kPa_a: 700, temperature_K: 240.15}   # pumped from storage, ASSUMED
+    composition: {basis: mole, unit: "%", values: {ammonia: 100}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 240.15, unit: K, provenance: assumed}}   # pumped from storage, ASSUMED
   - name: Sulfuric acid 98.5 wt%
     terminal: ACF
     source_of_values: "sulfuric-acid-1's 98.5 wt% product (313 K, D-003); flow solved for 150 kt/a of product and the vent scrubber's acid"
-    composition_wt_percent: {sulfuric acid: 98.5, water: 1.5}
-    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}   # ASSUMED
+    composition_wt: {sulfuric acid: {value: 98.5, unit: "%"}, water: {value: 1.5, unit: "%"}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Process water
     terminal: PWF
     source_of_values: "demineralised water for the centrifuge's displacement wash, 0.05 kg per kg of crystals, ASSUMED (D-006)"
-    composition_mol_percent: {water: 100}
+    composition: {basis: mole, unit: "%", values: {water: 100}}
   - name: Fluid-bed air
     terminal: AIR
     source_of_values: "ambient air at 298 K, the flow from the fluid bed's heat balance (D-006)"
-    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+    composition: {basis: mole, unit: "%", values: {nitrogen: 79, oxygen: 21}}
   - name: Air in-leakage
     terminal: LEAK
     source_of_values: "20 kg/h of air leaking into the vacuum system, ASSUMED (D-007)"
-    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+    composition: {basis: mole, unit: "%", values: {nitrogen: 79, oxygen: 21}}
 products:
   - name: Ammonium sulfate crystals
     terminal: PROD
@@ -48,13 +49,13 @@ products:
     terminal: VENT
     use: "the air in-leakage with about 0.5 g of ammonia per t of product after the acid scrubber (D-007)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 700, saturation_K: 438.1, use: "the fluid-bed dryer's air heater (drying air to 423 K)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); the surface condenser E-201 only"}
+  - {name: LP steam, pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 438.1, unit: K, provenance: assumed}, use: "the fluid-bed dryer's air heater (drying air to 423 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); the surface condenser E-201 only"}
   - {name: Electric power, use: "the saturator's circulation pump, feed, slurry, mother-liquor and condensate pumps, vacuum pump, centrifuge, fluid-bed and scrubber fans, screens and conveyors (D-008)"}
 site:
   location: ASSUMED generic site beside an ammonia plant and a sulfuric acid plant, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "One vacuum saturator-crystallizer (Oslo type) at 343.15 K and 25.3 kPa(a); ammonia and acid react in its circulation line, modelled as a conversion step whose heat (core's duty) the crystallizer's energy balance spends on evaporating water (D-004, D-005)."
   - "The water evaporated is set by hand from scripts/balance.py's energy balance (spec vapour), and the crystallizer's evaporation share so that the slurry holds about 35 wt% crystals (core cannot target an energy balance, L-1)."

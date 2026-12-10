@@ -2,15 +2,31 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
 # Volumes and the clarifier are BSM1's (SRC-1 section 2); the rest is ASSUMED (DESIGN.md).
 # Design pressures, temperatures and materials are not set yet (basic engineering).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: P-101, type: CentrifugalPump, service: "Influent lift pumps (screw or submersible) from the inlet chamber",
-     notes: "768.6 m3/h lifted 5 m at an efficiency of 0.6, 17.4 kW, ASSUMED (D-006, D-007); duty and standby. Screening and grit removal ahead of them are not in this concept (D-002)."}
-  - {tag: K-101, type: Blower, service: "Aeration blowers to the fine-pore diffusers",
-     notes: "247.9 g O2 per m3 transferred, 137.4 kW at BSM1's aeration convention (1.386 kg O2/kWh on its steady state, SRC-1 section 6, D-007); about 5.5 t/h of air at an ASSUMED transfer efficiency of 0.15 (D-004); duty and standby."}
-  - {tag: R-101, type: Tank, service: "Bioreactor: two anoxic tanks (2 x 1000 m3) and three aerated tanks (3 x 1333 m3) in series with internal recycle",
-     notes: "BSM1's layout (SRC-1 section 2): 5999 m3, about 7.8 h of hydraulic retention on the influent; fine-pore diffusers at 4 m (BSM1's aeration convention); internal recycle 55 338 m3/d from the last aerated tank to the first anoxic tank; concrete basins."}
-  - {tag: P-102, type: CentrifugalPump, service: "Internal recycle, return sludge and waste sludge pumps, with the anoxic tanks' mixers",
-     notes: "BSM1's pumping energy 0.004, 0.008 and 0.05 kWh/m3 for the internal recycle (55 338 m3/d), the return sludge (18 446 m3/d) and the waste sludge (385 m3/d), and 0.005 kW/m3 of mixing in the anoxic tanks (SRC-1 section 6): 26.2 kW in all (D-007)."}
-  - {tag: S-101, type: Separator, service: "Secondary clarifier",
-     notes: "BSM1's settler (SRC-1 section 2): 1500 m2, 4 m deep; underflow 18 831 m3/d, of which 385 m3/d is wasted at 6394 g SS/m3 (Table 8); circular clarifiers with scrapers at basic engineering."}
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Influent lift pumps (screw or submersible) from the inlet chamber
+    note: '768.6 m3/h lifted 5 m at an efficiency of 0.6, 17.4 kW, ASSUMED (D-006, D-007); duty and standby. Screening and grit removal ahead of them are not in this concept (D-002).'
+  - id: eq_k101
+    TagName: K-101
+    type: Blower
+    EquipmentDescription: Aeration blowers to the fine-pore diffusers
+    note: '247.9 g O2 per m3 transferred, 137.4 kW at BSM1''s aeration convention (1.386 kg O2/kWh on its steady state, SRC-1 section 6, D-007); about 5.5 t/h of air at an ASSUMED transfer efficiency of 0.15 (D-004); duty and standby.'
+  - id: eq_r101
+    TagName: R-101
+    type: Tank
+    EquipmentDescription: 'Bioreactor: two anoxic tanks (2 x 1000 m3) and three aerated tanks (3 x 1333 m3) in series with internal recycle'
+    note: 'BSM1''s layout (SRC-1 section 2): 5999 m3, about 7.8 h of hydraulic retention on the influent; fine-pore diffusers at 4 m (BSM1''s aeration convention); internal recycle 55 338 m3/d from the last aerated tank to the first anoxic tank; concrete basins.'
+  - id: eq_p102
+    TagName: P-102
+    type: CentrifugalPump
+    EquipmentDescription: 'Internal recycle, return sludge and waste sludge pumps, with the anoxic tanks'' mixers'
+    note: 'BSM1''s pumping energy 0.004, 0.008 and 0.05 kWh/m3 for the internal recycle (55 338 m3/d), the return sludge (18 446 m3/d) and the waste sludge (385 m3/d), and 0.005 kW/m3 of mixing in the anoxic tanks (SRC-1 section 6): 26.2 kW in all (D-007).'
+  - id: eq_s101
+    TagName: S-101
+    type: Separator
+    EquipmentDescription: Secondary clarifier
+    note: 'BSM1''s settler (SRC-1 section 2): 1500 m2, 4 m deep; underflow 18 831 m3/d, of which 385 m3/d is wasted at 6394 g SS/m3 (Table 8); circular clarifiers with scrapers at basic engineering.'

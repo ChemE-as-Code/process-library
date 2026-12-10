@@ -1,0 +1,96 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:080a160e24eced5c491a711352c7865fce0815d101386b662277bd29f1f4f7f4
+# cheme-derived-from: process/flowsheet.yaml sha256:2d6aef49c61d2234c5c0d704502a6b4905a62c92275718515cfbf4edb9304947
+# cheme-derived-from: process/materials.yaml sha256:b5e8878db9d4b455c514f5f975822c89a383c0615b14f861db9e64353ae27335
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of ethylbenzene-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-014 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason. The property package is not qualified
+# by core for aromatics (core's packages cover air and syngas; `cheme maturity`
+# predictive.property-regime fails): the results are a cross-check of scripts/eb_balance.py on a
+# second implementation of Peng-Robinson, not a validated model.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 40, unit: "bar{a}"}
+      is_polar: false
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+
+cases:
+  - id: design
+    description: 'Design case: 50 t/h EB, benzene/ethylene 4.0 at the alkylator, complete ethylene conversion, flux oil 4.3 kg/t (D-002, D-004, D-005)'
+    default: true
+
+tear_streams: [S8, S19, S12]
+
+specs:
+  # ---- RXN (D-004, D-010)
+  P101:
+    outlet_pressure: {value: 3900, unit: "kPa{a}", source: D-004}
+    efficiency: {value: 0.65, unit: "1", source: 'D-010: pump efficiency'}
+  E101: {}
+  R101:
+    outlet_temperature: {value: 513.15, unit: K, source: 'D-004: alkylator outlet, held by the interbed steam generators'}
+    pressure_drop: {value: 100, unit: kPa, source: 'D-004: S7 3850 to S8 3750 kPa(a)'}
+  P102:
+    outlet_pressure: {value: 3900, unit: "kPa{a}", source: D-004}
+    efficiency: {value: 0.65, unit: "1", source: 'D-010: pump efficiency'}
+  E102:
+    outlet_temperature: {value: 503.15, unit: K, source: 'D-004: transalkylator inlet'}
+    pressure_drop: {value: 50, unit: kPa, source: 'D-004: S14 3900 to S15 3850 kPa(a)'}
+  R102:
+    pressure_drop: {value: 100, unit: kPa, source: 'D-004: S15 3850 to S16 3750 kPa(a)'}
+  # ---- SEP (D-008): Fenske-Underwood-Gilliland shortcut columns. Key specs are the D-008
+  # targets; reflux ratios 1.3 x the Underwood minimum of scripts/eb_balance.py (at least 0.3).
+  # C201 (D-014): DWSIM's shortcut reports a meaningless Underwood minimum (-154) and stage count
+  # (418) for the hot feed that partly flashes on letdown from 3700 kPa(a); its duties follow
+  # from the given reflux and agree with the script. A rigorous column at 40 stages failed in
+  # DWSIM's PR flash (feed at 3700 kPa(a) on the feed stage); open input I-09.
+  C201:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-008: benzene in the C-201 bottoms (ends in the EB product)
+    # heavy_key_in_distillate (not carried): D-008: EB in the recycle benzene
+    reflux_ratio: {value: 0.66, unit: "1"}  # D-008: 1.3 x Rmin 0.507 (scripts/eb_balance.py)
+    condenser: total
+    condenser_pressure: {value: 450, unit: "kPa{a}", source: 'D-008: condensing at about 411 K raises 200 kPa(a) steam'}
+    reboiler_pressure: {value: 480, unit: "kPa{a}", source: D-008}
+  C202:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-008: EB in the C-202 bottoms (recycled through C-203)
+    # heavy_key_in_distillate (not carried): D-008: DEB in the EB product, 20 ppm mol
+    reflux_ratio: {value: 0.97, unit: "1"}  # D-008 rule 1.3 x Underwood minimum, on the minimum DWSIM finds at the arriving (partly flashed) feed, 0.742 (D-014); the script's minimum is 0.519
+    condenser: total
+    condenser_pressure: {value: 150, unit: "kPa{a}", source: 'D-008: inside the BREF''s 110 to 170 kPa for the EB column'}
+    reboiler_pressure: {value: 170, unit: "kPa{a}", source: D-008}
+  E207:
+    outlet_temperature: {value: 313.15, unit: K, source: 'design basis: EB product to storage'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-008: neglected (the distillate pump is implicit)'}
+  # C203 rigorous (D-014): DWSIM's shortcut gave flux-oil mole fractions that add up to 0.9986
+  # (the light-key spec set directly, the rest by balance), so the column is solved stage by
+  # stage. Stage count ASSUMED from DWSIM's own shortcut estimate (10.4 theoretical stages at
+  # R 0.3, Underwood minimum 0.086) with margin. The bottoms flow is the D-005 flux oil.
+  C203:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-008: DEB left in the flux oil
+    # heavy_key_in_distillate (not carried): D-008: heavies in the PEB recycle
+    reflux_ratio: {value: 0.3, unit: "1"}  # D-008: the floor 0.3 (1.3 x Rmin is lower)
+    condenser: total
+    condenser_pressure: {value: 20, unit: "kPa{a}", source: 'D-008: vacuum, so that the bottoms stay below 300 C (BREF 5.2.2.1.4)'}
+    reboiler_pressure: {value: 30, unit: "kPa{a}", source: D-008}
+  P103:
+    outlet_pressure: {value: 450, unit: "kPa{a}", source: D-004}
+    efficiency: {value: 0.65, unit: "1", source: 'D-010: pump efficiency'}

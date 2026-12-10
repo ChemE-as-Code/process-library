@@ -5,27 +5,28 @@
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: the three ethanolamines (MEA, DEA, TEA) as formed in R-101, at the split of the reactor feed below
-  product_t_per_d: 300                  # ASSUMED (D-002): 12.5 t/h of ethanolamines formed
+  product: {value: 300, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 12.5 t/h of ethanolamines formed
   product_kg_per_h: 12500               # 100 kt/a in 8000 h; 12.47 t/h leave as products
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Ethylene oxide (high purity)
     terminal: EOF
     source_of_values: "9787.5 kg/h (D-002, D-003): library process ethylene-oxide-1 (product EOP, high-purity ethylene oxide 99.998 wt%); ethylene-glycol-1 is a glycols-only EO/EG plant and exports none"
-    composition_wt_percent: {EO: 100}
-    conditions: {pressure_kPa_a: 500, temperature_K: 293.15}   # from storage under nitrogen (ASSUMED); 20 C as US 5 545 757 A Example 1
+    composition_wt: {EO: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 293.15, unit: K, provenance: assumed}}   # from storage under nitrogen (ASSUMED); 20 C as US 5 545 757 A Example 1
   - name: Liquid ammonia
     terminal: NH3F
     source_of_values: "library process ammonia-1 (product NH3, anhydrous liquid ammonia), D-003"
-    composition_wt_percent: {NH3: 100}
-    conditions: {pressure_kPa_a: 2000, temperature_K: 298.15}   # ASSUMED, pumped from the site's ammonia storage
+    composition_wt: {NH3: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped from the site's ammonia storage
   - name: Demineralised make-up water
     terminal: DMW
     source_of_values: "the site's demineralised water: the water that leaves with the MEA product (D-006)"
-    composition_wt_percent: {H2O: 100}
+    composition_wt: {H2O: {value: 100, unit: "%"}}
 products:
   - name: Monoethanolamine
     terminal: MEAP
@@ -43,14 +44,14 @@ products:
     terminal: VENT
     use: "0.05 % of C-101's ammonia overhead with the inerts, to the site's ammonia scrubber (ASSUMED, D-005)"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "reboilers of C-101, C-102 and C-103 (D-008)", note: ASSUMED level}
-  - {name: HP steam, pressure_kPa_a: 4000, saturation_K: 523.5, use: "reboilers of the vacuum amine columns C-201 to C-203, bottoms 460-477 K (D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "R-101's jacket, the condensers and rundown coolers", note: ASSUMED (D-008)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "reboilers of C-101, C-102 and C-103 (D-008)", note: ASSUMED level}
+  - {name: HP steam, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 523.5, unit: K, provenance: assumed}, use: "reboilers of the vacuum amine columns C-201 to C-203, bottoms 460-477 K (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101's jacket, the condensers and rundown coolers", note: ASSUMED (D-008)}
   - {name: Electric power, use: "feed pumps, the ammonia vapour compressor, vacuum pumps (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site with ethylene oxide and ammonia supply, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Reactor feed: ammonia as an 87 wt% solution in water, 7.6 mol ammonia per mol ethylene oxide, the ethylene oxide fed at one point; product split 52.6/33.9/13.5 wt% MEA/DEA/TEA (US 5 545 757 A), D-004."
   - "Ethylene oxide converted completely; by-products (glycols, higher ethoxylates) not modelled, D-004."

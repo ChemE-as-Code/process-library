@@ -4,33 +4,76 @@
 # are not set yet (basic engineering); carbon steel (low-temperature grades where a C3 letdown
 # can chill it) is the usual choice for the propylene service, to be confirmed. All values
 # ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: R-101, type: Reactor, service: "First loop reactor: vertical jacketed legs of a closed loop, liquid-full with polymer slurry in liquid propylene, axial circulation pump; catalyst, TEAL and donor fed through a small prepolymeriser (lumped in)",
-     notes: "343 K, 4.0 MPa(a) (POL BREF 3.2.5.2.1: about 70 C and 4 MPa). Feed 100.2 t/h at 305.6 K with 9.5 wt% propane and 40 ppm(wt) hydrogen; 35 % of the propylene converted, about 32 wt% polymer leaving (D-005). About 150 m3 (ASSUMED: a 0.65 m bore, about 450 m of legs), residence about 0.75 h at the outlet's about 200 m3/h. Heat removed 15.3 MW through the jackets (Q1, core's conversion-step duty); about 920 m2 of jacket needs about 420 W/(m2 K) at a 40 K mean difference to cooling water, a check, not a design. Axial pump 531 kW (P1)."}
-  - {tag: R-102, type: Reactor, service: "Second loop reactor in series, as R-101",
-     notes: "343 K, 3.9 MPa(a); 31 % of its inlet propylene converted, about 50 wt% polymer leaving (D-005; POL BREF: typically about 40 wt%; Lee et al. 2015: 54 wt%). About 150 m3 (ASSUMED), residence about 0.85 h; heat removed 11.0 MW (Q2); axial pump 531 kW (P2)."}
-  - {tag: E-201, type: HeatExchanger, service: "Steam-jacketed flash line from R-102 to the first cyclone",
-     notes: "The slurry let down from 3.9 to 1.8 MPa(a); LP steam 3.26 MW (Q3) evaporates 93 % of the C3 and holds the mixture at 343 K (D-007)."}
-  - {tag: V-201, type: Vessel, service: "High-pressure flash (first cyclone): C3 vapour to the recycle condenser, powder to the low-pressure flash",
-     notes: "1.8 MPa(a), 343 K; 46.7 t/h of vapour (D-007)."}
-  - {tag: V-202, type: Vessel, service: "Low-pressure flash (second cyclone with bag filter): gas to K-201, powder to the steamer",
-     notes: "150 kPa(a), 338 K; 3.4 t/h of gas, about 0.27 wt% propylene left in the powder (Lee et al. 2015, D-007)."}
-  - {tag: K-201, type: Compressor, service: "Recycle gas compressor: the low-pressure flash gas to 1.8 MPa(a), two stages with intercooler and aftercooler",
-     notes: "3.4 t/h from 150 to 1800 kPa(a); 213 kW (P3) at 75 % isentropic efficiency per stage, discharges 407 and 381 K, coolers 254 kW (Q5) (ASSUMED, D-007)."}
-  - {tag: E-202, type: HeatExchanger, service: "Recycle propylene condenser on cooling water",
-     notes: "50.0 t/h condensed at 1.8 MPa(a) (dew point 318.7 K) and subcooled to 313 K; 4.81 MW (Q4) (D-007)."}
-  - {tag: V-203, type: Vessel, service: "Recycle propylene drum with the propane purge to the battery limit",
-     notes: "1.75 MPa(a), 313 K; the purge, 2.56 % of the condensate (1.28 t/h, 18 mol% propane), is set by the design specification of 9.5 wt% propane in the reactor feed (D-007). Its non-condensable vent (hydrogen) is not modelled."}
-  - {tag: P-201, type: Pump, service: "Recycle propylene pump to the loops (the fresh propylene pump lumped in)",
-     notes: "48.8 t/h from 1.75 to 4.4 MPa(a) and 51.4 t/h of fresh propylene from 1.8 to 4.4 MPa(a), 229 kW (P4) (D-007)."}
-  - {tag: X-301, type: Vessel, service: "Steamer: catalyst and TEAL deactivated and the last hydrocarbons stripped with live LP steam",
-     notes: "120 kPa(a), 377 K (Lee et al. 2015: 104.3 C); 3.2 t/h of steam (about 64 kg/t), what closes its heat balance (scripts/balance.py); about 3.5 wt% water left in the powder (D-008)."}
-  - {tag: E-301, type: HeatExchanger, service: "Steamer overhead condenser and knock-out drum",
-     notes: "0.99 MW (Q6) on cooling water; 1.41 t/h of condensate to wastewater treatment, 0.14 t/h of C3 to the vent (D-008)."}
-  - {tag: X-302, type: Dryer, service: "Powder dryer with circulating hot nitrogen heated on LP steam, purge to the vent",
-     notes: "362 K (Lee et al. 2015: 89 C); about 0.04 wt% water left; 1.0 t/h of nitrogen purge (about 20 kg/t), LP steam 0.63 MW (Q7) (D-008)."}
-  - {tag: X-401, type: Extruder, service: "Twin-screw extruder with melt pump: powder and additives (not modelled) melted and homogenised",
-     notes: "50 t/h to 503 K and about 15 MPa at the die; drive 8.0 MW (P6, ASSUMED 160 kWh/t); melting takes 6.2 MW (scripts/balance.py's check) (D-009)."}
-  - {tag: X-402, type: Pelletizer, service: "Underwater pelletiser with water loop and cooler, centrifugal pellet dryer, pneumatic conveying to the blending silos",
-     notes: "Water-loop cooler 7.60 MW (Q8); drives 1.35 MW (P7, ASSUMED) (D-009)."}
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'First loop reactor: vertical jacketed legs of a closed loop, liquid-full with polymer slurry in liquid propylene, axial circulation pump; catalyst, TEAL and donor fed through a small prepolymeriser (lumped in)'
+    note: '343 K, 4.0 MPa(a) (POL BREF 3.2.5.2.1: about 70 C and 4 MPa). Feed 100.2 t/h at 305.6 K with 9.5 wt% propane and 40 ppm(wt) hydrogen; 35 % of the propylene converted, about 32 wt% polymer leaving (D-005). About 150 m3 (ASSUMED: a 0.65 m bore, about 450 m of legs), residence about 0.75 h at the outlet''s about 200 m3/h. Heat removed 15.3 MW through the jackets (Q1, core''s conversion-step duty); about 920 m2 of jacket needs about 420 W/(m2 K) at a 40 K mean difference to cooling water, a check, not a design. Axial pump 531 kW (P1).'
+  - id: eq_r102
+    TagName: R-102
+    type: Reactor
+    EquipmentDescription: 'Second loop reactor in series, as R-101'
+    note: '343 K, 3.9 MPa(a); 31 % of its inlet propylene converted, about 50 wt% polymer leaving (D-005; POL BREF: typically about 40 wt%; Lee et al. 2015: 54 wt%). About 150 m3 (ASSUMED), residence about 0.85 h; heat removed 11.0 MW (Q2); axial pump 531 kW (P2).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Steam-jacketed flash line from R-102 to the first cyclone
+    note: The slurry let down from 3.9 to 1.8 MPa(a); LP steam 3.26 MW (Q3) evaporates 93 % of the C3 and holds the mixture at 343 K (D-007).
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'High-pressure flash (first cyclone): C3 vapour to the recycle condenser, powder to the low-pressure flash'
+    note: '1.8 MPa(a), 343 K; 46.7 t/h of vapour (D-007).'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: 'Low-pressure flash (second cyclone with bag filter): gas to K-201, powder to the steamer'
+    note: '150 kPa(a), 338 K; 3.4 t/h of gas, about 0.27 wt% propylene left in the powder (Lee et al. 2015, D-007).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Recycle gas compressor: the low-pressure flash gas to 1.8 MPa(a), two stages with intercooler and aftercooler'
+    note: '3.4 t/h from 150 to 1800 kPa(a); 213 kW (P3) at 75 % isentropic efficiency per stage, discharges 407 and 381 K, coolers 254 kW (Q5) (ASSUMED, D-007).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: Recycle propylene condenser on cooling water
+    note: 50.0 t/h condensed at 1.8 MPa(a) (dew point 318.7 K) and subcooled to 313 K; 4.81 MW (Q4) (D-007).
+  - id: eq_v203
+    TagName: V-203
+    type: Vessel
+    EquipmentDescription: Recycle propylene drum with the propane purge to the battery limit
+    note: '1.75 MPa(a), 313 K; the purge, 2.56 % of the condensate (1.28 t/h, 18 mol% propane), is set by the design specification of 9.5 wt% propane in the reactor feed (D-007). Its non-condensable vent (hydrogen) is not modelled.'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: Recycle propylene pump to the loops (the fresh propylene pump lumped in)
+    note: '48.8 t/h from 1.75 to 4.4 MPa(a) and 51.4 t/h of fresh propylene from 1.8 to 4.4 MPa(a), 229 kW (P4) (D-007).'
+  - id: eq_x301
+    TagName: X-301
+    type: Vessel
+    EquipmentDescription: 'Steamer: catalyst and TEAL deactivated and the last hydrocarbons stripped with live LP steam'
+    note: '120 kPa(a), 377 K (Lee et al. 2015: 104.3 C); 3.2 t/h of steam (about 64 kg/t), what closes its heat balance (scripts/balance.py); about 3.5 wt% water left in the powder (D-008).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Steamer overhead condenser and knock-out drum
+    note: '0.99 MW (Q6) on cooling water; 1.41 t/h of condensate to wastewater treatment, 0.14 t/h of C3 to the vent (D-008).'
+  - id: eq_x302
+    TagName: X-302
+    type: Dryer
+    EquipmentDescription: 'Powder dryer with circulating hot nitrogen heated on LP steam, purge to the vent'
+    note: '362 K (Lee et al. 2015: 89 C); about 0.04 wt% water left; 1.0 t/h of nitrogen purge (about 20 kg/t), LP steam 0.63 MW (Q7) (D-008).'
+  - id: eq_x401
+    TagName: X-401
+    type: Extruder
+    EquipmentDescription: 'Twin-screw extruder with melt pump: powder and additives (not modelled) melted and homogenised'
+    note: '50 t/h to 503 K and about 15 MPa at the die; drive 8.0 MW (P6, ASSUMED 160 kWh/t); melting takes 6.2 MW (scripts/balance.py''s check) (D-009).'
+  - id: eq_x402
+    TagName: X-402
+    type: Pelletizer
+    EquipmentDescription: 'Underwater pelletiser with water loop and cooler, centrifugal pellet dryer, pneumatic conveying to the blending silos'
+    note: 'Water-loop cooler 7.60 MW (Q8); drives 1.35 MW (P7, ASSUMED) (D-009).'

@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:ade56e1c09ce78e2022efe95058a24e6e1ca2933dc0599ea089a0c00c15d2b7a
+# cheme-derived-from: process/flowsheet.yaml sha256:95f7bc1b69cd2284b07c9222d9f93c2b746c492280bcc809e2affb3cf2da47e4
+# cheme-derived-from: process/materials.yaml sha256:3c544e632bf457294046155d901714c80b199eef705dcb248c00f1dcdb2fff5e
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT solved by DWSIM in this concept run (D-006): no benchmarked property
+# package covers the amine-ammonia-methanol-water system with its azeotropes, so
+# the column outlets and duties come from scripts/mass_balance.py. This file only records that
+# the converter is adiabatic (no heat exchanged with a utility, D-004), so the LCA boundary check
+# knows R-101 has no missing utility.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: net 2.0 t/h MMA, 4.4 t/h DMA, 1.6 t/h TMA (D-002), converter feed N/C 2.0, outlet 713 K (D-004)'
+    default: true
+
+specs:
+  R101: {}
