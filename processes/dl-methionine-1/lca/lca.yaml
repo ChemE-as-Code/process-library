@@ -68,18 +68,20 @@ flows:
   - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "ammonia stripped from the cake in the dryer (D-008)"}
   - {key: emission:H2O, free: true, source: "water vapour of the dryer exhaust"}
   # The other components of the vent and exhaust template: 0 kg in the model (the separators V401
-  # and DR501 send none of them to these outlets): free, they carry no exchange.
-  - {key: emission:ACR, free: true, source: "acrolein, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:MESH, free: true, source: "methyl mercaptan, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:MMP, free: true, source: "MMP, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:ADIM, free: true, source: "acrolein dimer, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:HCN, free: true, source: "hydrogen cyanide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:HYD, free: true, source: "hydantoin, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:MET, free: true, source: "methionine (as dust: see dryer-dust), 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:METK, free: true, source: "potassium methioninate, 0 kg: fully converted in R-401, none reaches the vent S45 or the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:KHCO3, free: true, source: "potassium hydrogen carbonate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:HCOOK, free: true, source: "potassium formate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:KOH, free: true, source: "potassium hydroxide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  # and DR501 send none of them to these outlets). Kept elementary (0 kg gaps): `free` needs a
+  # curated pass_through decision in the shared lci/mappings.yaml, which the library build
+  # requires (D-014).
+  - {key: emission:ACR, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "acrolein, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MESH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "methyl mercaptan, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MMP, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "MMP, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:ADIM, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "acrolein dimer, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HCN, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydrogen cyanide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HYD, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydantoin, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MET, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "methionine (as dust: see dryer-dust), 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:METK, missing: "0 kg: potassium methioninate is fully converted in R-401, none reaches the vent S45 or the dryer exhaust S52; it has no CAS number to identify it as an elementary flow", source: "D-007, D-008"}
+  - {key: emission:KHCO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium hydrogen carbonate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HCOOK, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium formate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:KOH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium hydroxide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
 
 emission_exclusions:
   - id: fugitive-leaks

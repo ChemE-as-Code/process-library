@@ -238,7 +238,10 @@ dense captured CO2), the wash and lye water to deionised water and both steams a
 steam; power, cooling water and the condensate link through their registry slugs. Gaps: acrolein,
 methyl mercaptan, HCN (no library producer exports it, as for methyl-methacrylate-1) and the
 treatments of the off-gas, residue and purge. The vent CO2 is fossil (merchant CO2 make-up,
-ASSUMED). The eleven components of the vent and exhaust template that are 0 kg there are `free`.
+ASSUMED). The eleven components of the vent and exhaust template that are 0 kg there stay elementary
+(0 kg gaps; methioninate, which has no CAS, `missing`): marking them `free` makes the library's
+LCI build fail until the shared lci/mappings.yaml curates a pass_through decision for them (a
+separate, shared change, I-09).
 process.yaml keeps `lca.source: none`: the generated total holds only the vent CO2 and is not a
 footprint. Cut off: MMP catalyst, defoamer (0.4 % of the product), CO2 compression. Excluded
 emissions: fugitive leaks, storage, dryer dust. No construction inventory.

@@ -164,7 +164,7 @@ def test_lci_gate_to_gate_with_its_gaps():
     flows = {f["key"]: f for f in lca["flows"]}
     for key in ("feed:ACRF", "feed:MESHF", "feed:HCNF", "product:OFFGAS", "product:RES", "product:PURGE"):
         assert "missing" in flows[key], key
-    assert all(flows[f"emission:{c}"].get("free") for c in ("ACR", "MESH", "MMP", "HCN", "METK"))
+    assert all("elementary" in flows[f"emission:{c}"] for c in ("ACR", "MESH", "MMP", "HCN"))
     gaps = (PROCESS / "lca" / "gaps.csv").read_text(encoding="utf-8")
     assert "feed:ACRF" in gaps and "feed:HCNF" in gaps
     assert _load("process.yaml")["lca"]["source"] == "none"
