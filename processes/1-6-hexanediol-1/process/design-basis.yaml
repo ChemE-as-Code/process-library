@@ -5,28 +5,29 @@
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: 1,6-hexanediol from the hexanediol column's distillate, cooled to molten storage
-  product_t_per_d: 90                   # ASSUMED (D-002): 3.75 t/h
+  product: {value: 90, unit: t/d, provenance: assumed}                   # ASSUMED (D-002): 3.75 t/h
   product_kg_per_h: 3750                # 30 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Adipic acid crystals
     terminal: AAF
     source_of_values: "library process adipic-acid-1 (product PROD: 99.87 wt% adipic acid, 0.09 wt% glutaric and 0.04 wt% succinic acid, dried crystals), taken as pure, D-003"
-    composition_wt_percent: {adipic acid: 100.0}
-    conditions: {pressure_kPa_a: 101.325, temperature_K: 313.15}
+    composition_wt: {adipic acid: {value: 100.0, unit: "%"}}
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
   - name: Methanol make-up
     terminal: MEOHF
     source_of_values: "library process methanol-1 (product MEOH: grade AA, 99.91 mol% methanol, the rest water, 300 kPa(a), 313 K), D-003"
-    composition_mol_percent: {MEOH: 99.9111, H2O: 0.0889}
-    conditions: {pressure_kPa_a: 300, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {methanol: 99.9111, water: 0.0889}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
   - name: Hydrogen (pipeline)
     terminal: H2F
     source_of_values: "library process hydrogen-1 (product H2: 99.9 mol% H2, the rest N2, 2850 kPa(a)), D-003"
-    composition_mol_percent: {H2: 99.9, N2: 0.1}
-    conditions: {pressure_kPa_a: 2850, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, n2: 0.1}}
+    conditions: {pressure: {value: 2850, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
 products:
   - name: 1,6-Hexanediol, molten
     terminal: HDOP
@@ -44,15 +45,15 @@ products:
     terminal: RESID
     use: "C-303's bottoms (the C12 heavies with hexanediol) to incineration (ASSUMED, D-007)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "R-101's feed heater, the reboilers of C-101 and C-102 (D-008)", note: ASSUMED level}
-  - {name: MP steam, pressure_kPa_a: 2000, saturation_K: 485.5, use: "the reboilers of C-103 and C-301 (D-008)", note: ASSUMED level}
-  - {name: HP steam, pressure_kPa_a: 4000, saturation_K: 523.5, use: "the feed superheater E-202 and the reboilers of C-302 and C-303 (D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "R-101's feed heater, the reboilers of C-101 and C-102 (D-008)", note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "the reboilers of C-103 and C-301 (D-008)", note: ASSUMED level}
+  - {name: HP steam, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 523.5, unit: K, provenance: assumed}, use: "the feed superheater E-202 and the reboilers of C-302 and C-303 (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
   - {name: Electric power, use: "the two hydrogen compressors, the feed pumps, the vacuum and column pumps (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site with adipic acid, methanol and hydrogen supply (an adipic acid and hydrogen complex), not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Route: adipic acid esterified with methanol over a sulfonic-acid ion exchanger, the dimethyl adipate distilled and hydrogenated in the gas phase over a copper catalyst at 60 bar and 195-210 C, as BASF's US 8 124 815 B2 Example 1 (D-001, D-004, D-005)."
   - "Esterification: 1.5 kg methanol per kg acid (US 6 008 418 A's example ratio) at 383 K and 500 kPa(a) (ASSUMED inside its preferred 90-200 C); 96.9 % of the acid to DMA per pass and 3.1 % to the half ester, recycled (from that example's acid number, ASSUMED transfer), D-004."
