@@ -166,6 +166,50 @@ feeds:
   category: raw_material
   ports:
   - {id: out, direction: out}
+- id: POWER
+  title: Electric power
+  category: utility
+  utility: {kind: electricity}
+  ports:
+  - {id: r101_pw, direction: out, kind: energy}
+  - {id: r102_pw, direction: out, kind: energy}
+  - {id: r201_pw, direction: out, kind: energy}
+  - {id: ex301_pw, direction: out, kind: energy}
+  - {id: c401_pw, direction: out, kind: energy}
+  - {id: c402_pw, direction: out, kind: energy}
+  - {id: e501_pw, direction: out, kind: energy}
+  - {id: e502_pw, direction: out, kind: energy}
+  - {id: cr601_pw, direction: out, kind: energy}
+  - {id: f601_pw, direction: out, kind: energy}
+  - {id: d601_pw, direction: out, kind: energy}
+  - {id: c701_pw, direction: out, kind: energy}
+- id: MPS
+  title: MP steam 1100 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: MP
+    pressure: {value: 1100, provenance: assumed, source: design basis (D-013)}
+    supply_temperature: {value: 457.0, provenance: given, source: 'saturation at 1100 kPa(a), IAPWS-IF97'}
+    min_approach: {value: 10, provenance: assumed, source: D-013}
+  ports:
+  - {id: fl101_qh, direction: out, kind: energy}
+  - {id: r102_q, direction: out, kind: energy}
+- id: LPS
+  title: LP steam 350 kPa(a) (also heats the warm-water loops of the vacuum units)
+  category: utility
+  utility:
+    kind: steam
+    level: LP
+    pressure: {value: 350, provenance: assumed, source: design basis (D-013)}
+    supply_temperature: {value: 412.0, provenance: given, source: 'saturation at 350 kPa(a), IAPWS-IF97'}
+    min_approach: {value: 10, provenance: assumed, source: D-013}
+  ports:
+  - {id: m201_qh, direction: out, kind: energy}
+  - {id: e501_qh, direction: out, kind: energy}
+  - {id: e502_qh, direction: out, kind: energy}
+  - {id: d601_q, direction: out, kind: energy}
+  - {id: c701_qh, direction: out, kind: energy}
 products:
 - id: PROD
   title: Cocarboxylase tetrahydrate to packing
@@ -182,6 +226,34 @@ products:
   category: by_product
   ports:
   - {id: in, direction: in}
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: design basis (D-013)}
+    return_temperature: {value: 308.15, provenance: assumed, source: design basis (D-013)}
+    min_approach: {value: 5, provenance: assumed, source: D-013}
+  ports:
+  - {id: r101_q, direction: in, kind: energy}
+  - {id: r201_q, direction: in, kind: energy}
+  - {id: r301_q, direction: in, kind: energy}
+  - {id: c701_qc, direction: in, kind: energy}
+  - {id: ab801_q, direction: in, kind: energy}
+  - {id: n801_q, direction: in, kind: energy}
+  - {id: hx301_q, direction: in, kind: energy}
+- id: CHW
+  title: Chilled water return
+  category: utility
+  utility:
+    kind: refrigerant
+    supply_temperature: {value: 278.15, provenance: assumed, source: design basis (D-013)}
+    return_temperature: {value: 283.15, provenance: assumed, source: design basis (D-013)}
+    min_approach: {value: 5, provenance: assumed, source: D-013}
+  ports:
+  - {id: e501_qc, direction: in, kind: energy}
+  - {id: e502_qc, direction: in, kind: energy}
+  - {id: cr601_q, direction: in, kind: energy}
 blocks:
 - id: MELT
   title: Polyphosphoric acid melt and phosphorylation
@@ -194,6 +266,11 @@ blocks:
   - {id: r102_thia, direction: in}
   - {id: r102_vent, direction: out}
   - {id: r102_out, direction: out}
+  - {id: r101_q, direction: out, kind: energy}
+  - {id: fl101_qh, direction: in, kind: energy}
+  - {id: r102_q, direction: in, kind: energy}
+  - {id: r101_pw, direction: in, kind: energy}
+  - {id: r102_pw, direction: in, kind: energy}
 - id: HYD
   title: Quench and polyphosphate hydrolysis
   class: ReactingChemicals
@@ -201,15 +278,21 @@ blocks:
   - {id: m201_melt, direction: in}
   - {id: m201_qw, direction: in}
   - {id: r201_out, direction: out}
+  - {id: m201_qh, direction: in, kind: energy}
+  - {id: r201_q, direction: out, kind: energy}
+  - {id: r201_pw, direction: in, kind: energy}
 - id: EXT
   title: Phosphoric acid removal by amine extraction
   class: SeparatingByContact
   ports:
   - {id: ex301_aq, direction: in}
   - {id: m302_mk, direction: in}
-  - {id: ex301_raf, direction: out}
+  - {id: hx301_out, direction: out}
   - {id: r301_naoh, direction: in}
   - {id: sp301_aq, direction: out}
+  - {id: r301_q, direction: out, kind: energy}
+  - {id: ex301_pw, direction: in, kind: energy}
+  - {id: hx301_q, direction: out, kind: energy}
 - id: IEX
   title: Ion-exchange separation of thiamine phosphates
   class: Adsorbing
@@ -225,6 +308,8 @@ blocks:
   - {id: c402_tmp, direction: out}
   - {id: c402_ft, direction: out}
   - {id: c402_waste, direction: out}
+  - {id: c401_pw, direction: in, kind: energy}
+  - {id: c402_pw, direction: in, kind: energy}
 - id: CONC
   title: Vacuum concentration
   class: Evaporating
@@ -235,6 +320,12 @@ blocks:
   - {id: e501_vap, direction: out}
   - {id: e501_conc, direction: out}
   - {id: e502_vap, direction: out}
+  - {id: e501_qh, direction: in, kind: energy}
+  - {id: e501_qc, direction: out, kind: energy}
+  - {id: e502_qh, direction: in, kind: energy}
+  - {id: e502_qc, direction: out, kind: energy}
+  - {id: e501_pw, direction: in, kind: energy}
+  - {id: e502_pw, direction: in, kind: energy}
 - id: CRYS
   title: Antisolvent crystallisation, filtration and drying of the hydrate
   class: Crystallizing
@@ -246,6 +337,11 @@ blocks:
   - {id: f601_wfilt, direction: out}
   - {id: d601_vapour, direction: out}
   - {id: d601_product, direction: out}
+  - {id: cr601_q, direction: out, kind: energy}
+  - {id: d601_q, direction: in, kind: energy}
+  - {id: cr601_pw, direction: in, kind: energy}
+  - {id: f601_pw, direction: in, kind: energy}
+  - {id: d601_pw, direction: in, kind: energy}
 - id: RECOV
   title: Methanol recovery
   class: Distilling
@@ -255,6 +351,9 @@ blocks:
   - {id: m701_wf, direction: in}
   - {id: m701_dv, direction: in}
   - {id: c701_bot, direction: out}
+  - {id: c701_qh, direction: in, kind: energy}
+  - {id: c701_qc, direction: out, kind: energy}
+  - {id: c701_pw, direction: in, kind: energy}
 - id: EFFL
   title: Off-gas absorption and effluent neutralisation
   class: ReactingChemicals
@@ -271,6 +370,8 @@ blocks:
   - {id: ab801_naoh, direction: in}
   - {id: n801_naoh, direction: in}
   - {id: n801_out, direction: out}
+  - {id: ab801_q, direction: out, kind: energy}
+  - {id: n801_q, direction: out, kind: energy}
 steps:
 - id: R101
   block: MELT
@@ -283,6 +384,9 @@ steps:
   - {id: p2o5, direction: in, delegates: r101_p2o5}
   - {id: tmpr, direction: in, delegates: r101_tmpr}
   - {id: out, direction: out}
+  - {id: q, direction: out, kind: energy, delegates: r101_q}
+  - {id: pw, direction: in, kind: energy, delegates: r101_pw}
+  energy_port: q
 - id: FL101
   block: MELT
   title: HCl and water flashed off the melt
@@ -296,6 +400,7 @@ steps:
   - {id: in, direction: in}
   - {id: vent, direction: out, delegates: fl101_vent}
   - {id: melt, direction: out}
+  - {id: qh, direction: in, kind: energy, delegates: fl101_qh}
 - id: R102
   block: MELT
   title: Thiamine chloride hydrochloride dosed into the melt (semi-batch), HCl vented
@@ -312,12 +417,15 @@ steps:
       components: [HCL]
     provenance: assumed
     source: 'thiamine added over 2 to 3 h to the melt at 130 C and held until chloride-free (US 2,991,284 Ex.1; US 5,047,223 Ex.1A: HCl evolution controls the rate); 2.5 h dosing ASSUMED (D-005)'
-  hazard: {mtt: 448.15, provenance: assumed, source: 'MTT: 175 C, the highest melt temperature the sources run at (US 2,991,284 Ex.1, the P2O5 addition exotherm); not a decomposition onset, no TD24 is sourced (D-009)'}
+  hazard: {mtt: 448.15, vent_capacity: 10.0, provenance: assumed, source: 'MTT: 175 C, the highest melt temperature the sources run at (US 2,991,284 Ex.1, the P2O5 addition exotherm); not a decomposition onset, no TD24 is sourced (D-009)'}
   ports:
   - {id: in, direction: in}
   - {id: thia, direction: in, delegates: r102_thia}
   - {id: vent, direction: out, delegates: r102_vent}
   - {id: out, direction: out, delegates: r102_out}
+  - {id: q, direction: in, kind: energy, delegates: r102_q}
+  - {id: pw, direction: in, kind: energy, delegates: r102_pw}
+  energy_port: q
 - id: MX101
   block: EFFL
   title: Off-gas collector
@@ -334,6 +442,7 @@ steps:
   - {id: melt, direction: in, delegates: m201_melt}
   - {id: qw, direction: in, delegates: m201_qw}
   - {id: out, direction: out}
+  - {id: qh, direction: in, kind: energy, delegates: m201_qh}
 - id: R201
   block: HYD
   title: Hydrolysis hold at 343 K (polyphosphates to ThDP and TMP)
@@ -345,6 +454,9 @@ steps:
   ports:
   - {id: in, direction: in}
   - {id: out, direction: out, delegates: r201_out}
+  - {id: q, direction: out, kind: energy, delegates: r201_q}
+  - {id: pw, direction: in, kind: energy, delegates: r201_pw}
+  energy_port: q
 - id: M302
   block: EXT
   title: Extractant make-up mixer
@@ -365,8 +477,17 @@ steps:
   ports:
   - {id: aq, direction: in, delegates: ex301_aq}
   - {id: org, direction: in}
-  - {id: raf, direction: out, delegates: ex301_raf}
+  - {id: raf, direction: out}
   - {id: org_out, direction: out}
+  - {id: pw, direction: in, kind: energy, delegates: ex301_pw}
+- id: HX301
+  block: EXT
+  title: Raffinate cooled from 343 K to 303 K before the resin columns
+  class: ExchangingThermalEnergy
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: hx301_out}
+  - {id: q, direction: out, kind: energy, delegates: hx301_q}
 - id: R301
   block: EXT
   title: Back-extraction with NaOH (phosphoric acid to disodium phosphate)
@@ -377,6 +498,8 @@ steps:
   - {id: in, direction: in}
   - {id: naoh, direction: in, delegates: r301_naoh}
   - {id: out, direction: out}
+  - {id: q, direction: out, kind: energy, delegates: r301_q}
+  energy_port: q
 - id: SP301
   block: EXT
   title: Phase split of the regenerated extractant
@@ -440,6 +563,7 @@ steps:
   - {id: naoh, direction: in, delegates: c401_naoh}
   - {id: ft, direction: out}
   - {id: waste, direction: out, delegates: c401_waste}
+  - {id: pw, direction: in, kind: energy, delegates: c401_pw}
 - id: C402
   block: IEX
   title: 'Strong-acid cation resin (H form): ThDP cut, TMP strip'
@@ -509,6 +633,7 @@ steps:
   - {id: tmp, direction: out, delegates: c402_tmp}
   - {id: ft, direction: out, delegates: c402_ft}
   - {id: waste, direction: out, delegates: c402_waste}
+  - {id: pw, direction: in, kind: energy, delegates: c402_pw}
 - id: E501
   block: CONC
   title: ThDP cut concentrated under vacuum at 303 K
@@ -522,6 +647,9 @@ steps:
   - {id: in, direction: in, delegates: e501_in}
   - {id: vap, direction: out, delegates: e501_vap}
   - {id: conc, direction: out, delegates: e501_conc}
+  - {id: qh, direction: in, kind: energy, delegates: e501_qh}
+  - {id: qc, direction: out, kind: energy, delegates: e501_qc}
+  - {id: pw, direction: in, kind: energy, delegates: e501_pw}
 - id: E502
   block: CONC
   title: TMP strip eluate evaporated (water and free HCl off), TMP hydrochloride syrup recycled
@@ -535,6 +663,9 @@ steps:
   - {id: syrup, direction: out, delegates: e502_syrup}
   - {id: in, direction: in, delegates: e502_in}
   - {id: vap, direction: out, delegates: e502_vap}
+  - {id: qh, direction: in, kind: energy, delegates: e502_qh}
+  - {id: qc, direction: out, kind: energy, delegates: e502_qc}
+  - {id: pw, direction: in, kind: energy, delegates: e502_pw}
 - id: M601
   block: CRYS
   title: Methanol make-up and recovered methanol
@@ -566,10 +697,15 @@ steps:
         crystallisation (D-011)'}
     spectators: [MEOH, TMP, H3PO4, TTP, TETP, NAOH, NACL, NA2HPO4, TOA, MIBC, HCL]
     outlets: {slurry: slurry}
+    energy: {heat_capacity: 2.6, heat_of_crystallization: 0.0, feed_temperature: 303.15, provenance: assumed, source: 'ASSUMED liquor heat capacity 2.6 kJ/(kg K) (methanol-water, thermo 0.6.1 values near 2.5 to 4.2), no heat of crystallisation known (D-011,
+        L-3)'}
   ports:
   - {id: in, direction: in, delegates: cr601_in}
   - {id: anti, direction: in}
   - {id: slurry, direction: out}
+  - {id: q, direction: out, kind: energy, delegates: cr601_q}
+  - {id: pw, direction: in, kind: energy, delegates: cr601_pw}
+  energy_port: q
 - id: F601
   block: CRYS
   title: Nutsche filtration and methanol cake wash
@@ -587,6 +723,7 @@ steps:
   - {id: cake, direction: out}
   - {id: filtrate, direction: out, delegates: f601_filtrate}
   - {id: wfilt, direction: out, delegates: f601_wfilt}
+  - {id: pw, direction: in, kind: energy, delegates: f601_pw}
 - id: D601
   block: CRYS
   title: Vacuum drying at 298 K, hydrate water kept
@@ -600,10 +737,21 @@ steps:
     drying_rate: {value: 0.1, provenance: assumed, source: 'ASSUMED 0.1 kg/(m2 h): a vacuum dryer at 25 C is slow (CN1887891A dries at 25 C or less under at least 98 kPa vacuum) (D-011)'}
     cake_density: {value: 700, provenance: assumed, source: ASSUMED wet cake bulk density (D-011)}
     outlets: {product: product, vapour: vapour}
+    energy:
+      heat_capacity: 1.5
+      latent_heat: {H2O: 2442.0, MEOH: 1190.0}
+      vessel_heat_capacity: 50.0
+      efficiency: 0.7
+      port: q
+      provenance: assumed
+      source: ASSUMED cake 1.5 kJ/(kg K), 70 % efficiency; latent heats at 298 K (water 2442, methanol 1190 kJ/kg, thermo 0.6.1) (D-011)
+      inlet_temperature: 278.15
   ports:
   - {id: in, direction: in}
   - {id: vapour, direction: out, delegates: d601_vapour}
   - {id: product, direction: out, delegates: d601_product}
+  - {id: q, direction: in, kind: energy, delegates: d601_q}
+  - {id: pw, direction: in, kind: energy, delegates: d601_pw}
 - id: M701
   block: RECOV
   title: Mother liquor, wash filtrate and dryer vapour collected
@@ -626,6 +774,9 @@ steps:
   - {id: top, direction: out, delegates: c701_top}
   - {id: in, direction: in}
   - {id: bot, direction: out, delegates: c701_bot}
+  - {id: qh, direction: in, kind: energy, delegates: c701_qh}
+  - {id: qc, direction: out, kind: energy, delegates: c701_qc}
+  - {id: pw, direction: in, kind: energy, delegates: c701_pw}
 - id: M801
   block: EFFL
   title: Aqueous effluents collected
@@ -650,6 +801,8 @@ steps:
   - {id: hcl, direction: in}
   - {id: naoh, direction: in, delegates: ab801_naoh}
   - {id: out, direction: out}
+  - {id: q, direction: out, kind: energy, delegates: ab801_q}
+  energy_port: q
 - id: N801
   block: EFFL
   title: Effluent neutralisation (HCl and H3PO4 to NaCl and Na2HPO4, slight excess of NaOH)
@@ -660,6 +813,8 @@ steps:
   - {id: in, direction: in}
   - {id: naoh, direction: in, delegates: n801_naoh}
   - {id: out, direction: out, delegates: n801_out}
+  - {id: q, direction: out, kind: energy, delegates: n801_q}
+  energy_port: q
 streams:
 - id: S_H3P
   title: Phosphoric acid 85 %
@@ -674,7 +829,7 @@ streams:
         values: {H3PO4: 0.85, H2O: 0.15}
         provenance: assumed
         source: merchant 85 wt% orthophosphoric acid (D-005)
-      flow: {value: 1.0975, provenance: calculated, source: 'cheme process propagate: spec rate (3.361 x S_THIA)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 1.0975, provenance: calculated, source: 'cheme process propagate: spec rate (3.361 x S_THIA)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_P2O5
   title: P2O5
@@ -689,7 +844,7 @@ streams:
         values: {P2O5: 1.0}
         provenance: assumed
         source: technical P2O5 (D-005)
-      flow: {value: 0.878395, provenance: calculated, source: 'cheme process propagate: spec rate (2.69 x S_THIA)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 0.878395, provenance: calculated, source: 'cheme process propagate: spec rate (2.69 x S_THIA)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_TMPR
   title: Recycled TMP hydrochloride syrup
@@ -698,8 +853,9 @@ streams:
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      flow: {value: 1.65213, provenance: calculated, source: 'cheme process propagate: recycle E502 from S_STRIP (tear, broyden)', fingerprint: 6bddadd3a97a0bd4}
-      composition: {basis: mole_fraction, values: {H2O: 0.889756, HCL: 0.0814176, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.027244, THDP: 0.00147911, TTP: 0.000100674, TETP: 2.94924e-06, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E502 from S_STRIP (tear, broyden)', fingerprint: 6bddadd3a97a0bd4}
+      flow: {value: 1.65213, provenance: calculated, source: 'cheme process propagate: recycle E502 from S_STRIP (tear, broyden)', fingerprint: 021321bc5d9e4f87}
+      composition: {basis: mole_fraction, values: {H2O: 0.889756, HCL: 0.0814176, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.027244, THDP: 0.00147911, TTP: 0.000100674, TETP: 2.94924e-06, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E502 from S_STRIP (tear, broyden)', fingerprint: 021321bc5d9e4f87}
+      temperature: {value: 303.15, provenance: assumed, source: evaporator outlet (D-011)}
   template: all
 - id: S_M0
   title: Melt with polyphosphoric acid
@@ -710,7 +866,12 @@ streams:
       temperature: {value: 423.15, provenance: assumed, source: 'melt at 150 C (ASSUMED, D-005)'}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 3.62803, provenance: calculated, source: 'cheme process propagate: reactor R101 from S_H3P S_P2O5 S_TMPR', fingerprint: 6b1b3c447d4c0a8d}
-      composition: {basis: mole_fraction, values: {H2O: 0.729654, HCL: 0.066773, H3PO4: 0.0672586, PPA: 0.112672, P2O5: 0.0, THIA: 0.0, TMP: 0.00839584, THDP: 0.00881883, TTP: 0.00346807, TETP: 0.00295893, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S_H3P S_P2O5 S_TMPR', fingerprint: a1f3788e6be46894}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.729654, HCL: 0.066773, H3PO4: 0.0672586, PPA: 0.112672, P2O5: 0.0, THIA: 0.0, TMP: 0.00839584, THDP: 0.00881883, TTP: 0.00346807, TETP: 0.00295893, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: reactor R101 from S_H3P S_P2O5 S_TMPR'
+        fingerprint: a1f3788e6be46894
   template: all
 - id: S_V1
   title: HCl and water flashed off
@@ -720,7 +881,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 1.08003, provenance: calculated, source: 'cheme process propagate: separator FL101 from S_M0', fingerprint: 94560a9425ecf8d1}
-      composition: {basis: mole_fraction, values: {H2O: 0.916159, HCL: 0.0838407, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator FL101 from S_M0', fingerprint: 94560a9425ecf8d1}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.916159, HCL: 0.0838407, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator FL101 from S_M0'
+        fingerprint: 94560a9425ecf8d1
   template: all
 - id: S_M1
   title: Charge of the phosphorylation
@@ -731,7 +897,12 @@ streams:
       temperature: {value: 403.15, provenance: assumed, source: 'melt cooled to 130 C before the thiamine dose (US 2,991,284 Ex.1)'}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 2.548, provenance: calculated, source: 'cheme process propagate: separator FL101 from S_M0', fingerprint: 94560a9425ecf8d1}
-      composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.330392, PPA: 0.553474, P2O5: 0.0, THIA: 0.0, TMP: 0.0412426, THDP: 0.0433204, TTP: 0.0170361, TETP: 0.014535, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator FL101 from S_M0', fingerprint: 94560a9425ecf8d1}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.330392, PPA: 0.553474, P2O5: 0.0, THIA: 0.0, TMP: 0.0412426, THDP: 0.0433204, TTP: 0.0170361, TETP: 0.014535, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator FL101 from S_M0'
+        fingerprint: 94560a9425ecf8d1
   template: all
 - id: S_THIA
   title: Thiamine chloride hydrochloride
@@ -746,7 +917,7 @@ streams:
         values: {THIA: 0.99, H2O: 0.01}
         provenance: assumed
         source: thiamine chloride hydrochloride dried to 1 wt% water (ASSUMED, D-005)
-      flow: {value: 0.326541, provenance: calculated, source: 'cheme process propagate: spec rate (S_PROD THDP4W t/a 2)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 0.326541, provenance: calculated, source: 'cheme process propagate: spec rate (S_PROD THDP4W t/a 2)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_V2
   title: HCl evolved by the esterification
@@ -755,9 +926,14 @@ streams:
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      temperature: {value: 403.15, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: 1c1231c94b2467f5}
-      flow: {value: 0.069822, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: 1c1231c94b2467f5}
-      composition: {basis: mole_fraction, values: {HCL: 1.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: 1c1231c94b2467f5}
+      temperature: {value: 403.15, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: c94916a2fbac4556}
+      flow: {value: 0.069822, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: c94916a2fbac4556}
+      composition:
+        basis: mole_fraction
+        values: {HCL: 1.0}
+        provenance: calculated
+        source: 'cheme process propagate: reactor R102 from S_M1 S_THIA'
+        fingerprint: c94916a2fbac4556
   template: all
 - id: S_MELT
   title: Ester melt
@@ -767,8 +943,13 @@ streams:
     design:
       temperature: {value: 403.15, provenance: assumed, source: 130 C}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      flow: {value: 2.80472, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: 1c1231c94b2467f5}
-      composition: {basis: mole_fraction, values: {H2O: 0.059381, HCL: 0.0, H3PO4: 0.338805, PPA: 0.431514, P2O5: 0.0, THIA: 6.28435e-05, TMP: 0.0617514, THDP: 0.0614537, TTP: 0.0252751, TETP: 0.0217561, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: 1c1231c94b2467f5}
+      flow: {value: 2.80472, provenance: calculated, source: 'cheme process propagate: reactor R102 from S_M1 S_THIA', fingerprint: c94916a2fbac4556}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.059381, HCL: 0.0, H3PO4: 0.338805, PPA: 0.431514, P2O5: 0.0, THIA: 6.28435e-05, TMP: 0.0617514, THDP: 0.0614537, TTP: 0.0252751, TETP: 0.0217561, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: reactor R102 from S_M1 S_THIA'
+        fingerprint: c94916a2fbac4556
   template: all
 - id: S_QW
   title: Quench water
@@ -783,7 +964,7 @@ streams:
         values: {H2O: 1.0}
         provenance: assumed
         source: process water
-      flow: {value: 5.60943, provenance: calculated, source: 'cheme process propagate: spec quench (S_QW per S_MELT (mass) 2)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 5.60943, provenance: calculated, source: 'cheme process propagate: spec quench (S_QW per S_MELT (mass) 2)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_Q1
   title: Quenched melt
@@ -794,7 +975,12 @@ streams:
       temperature: {value: 343.15, provenance: assumed, source: quenched to 70 C (ASSUMED)}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 8.41415, provenance: calculated, source: 'cheme process propagate: mixer M201 from S_MELT S_QW', fingerprint: c1c5945259efcf0f}
-      composition: {basis: mole_fraction, values: {H2O: 0.956076, HCL: 0.0, H3PO4: 0.0158212, PPA: 0.0201505, P2O5: 0.0, THIA: 2.93462e-06, TMP: 0.00288362, THDP: 0.00286972, TTP: 0.00118028, TETP: 0.00101595, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S_MELT S_QW', fingerprint: 775f8b782f8cd854}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.956076, HCL: 0.0, H3PO4: 0.0158212, PPA: 0.0201505, P2O5: 0.0, THIA: 2.93462e-06, TMP: 0.00288362, THDP: 0.00286972, TTP: 0.00118028, TETP: 0.00101595, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: mixer M201 from S_MELT S_QW'
+        fingerprint: 775f8b782f8cd854
   template: all
 - id: S_Q2
   title: Hydrolysed solution
@@ -805,7 +991,12 @@ streams:
       temperature: {value: 343.15, provenance: assumed, source: 'US 5,047,223 Ex.1B'}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 8.41415, provenance: calculated, source: 'cheme process propagate: reactor R201 from S_Q1', fingerprint: a84b2f3be0f9251d}
-      composition: {basis: mole_fraction, values: {H2O: 0.930633, HCL: 0.0, H3PO4: 0.0613844, PPA: 3.02789e-05, P2O5: 0.0, THIA: 2.93462e-06, TMP: 0.00518065, THDP: 0.00258763, TTP: 0.000176125, TETP: 5.15955e-06, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S_Q1', fingerprint: 1f13e97e6691d884}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.930633, HCL: 0.0, H3PO4: 0.0613844, PPA: 3.02789e-05, P2O5: 0.0, THIA: 2.93462e-06, TMP: 0.00518065, THDP: 0.00258763, TTP: 0.000176125, TETP: 5.15955e-06, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: reactor R201 from S_Q1'
+        fingerprint: 1f13e97e6691d884
   template: all
 - id: S_ORG1
   title: Extractant in
@@ -815,7 +1006,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 12.6212, provenance: calculated, source: 'cheme process propagate: mixer M302 from S_ORGF S_ORGR', fingerprint: b33ca2bbfbd5906b}
-      composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.962725, MIBC: 0.0372753, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M302 from S_ORGF S_ORGR', fingerprint: f6518e439420d5a5}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.962725, MIBC: 0.0372753, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: mixer M302 from S_ORGF S_ORGR'
+        fingerprint: f6518e439420d5a5
   template: all
 - id: S_ORGF
   title: Extractant make-up
@@ -830,17 +1026,29 @@ streams:
         values: {TOA: 0.75, MIBC: 0.25}
         provenance: assumed
         source: 75 wt% TOA in MIBC (US 5,047,223 Ex.1C)
-      flow: {value: 0.0166421, provenance: calculated, source: 'cheme process propagate: spec extractant (S_ORG1 per S_Q2 (mass) 1.5)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 0.0166421, provenance: calculated, source: 'cheme process propagate: spec extractant (S_ORG1 per S_Q2 (mass) 1.5)', fingerprint: 7f2f76e70dd32c37}
   template: all
+- id: S_RAFH
+  title: Raffinate (343 K)
+  from: EX301.raf
+  to: HX301.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
+      temperature: {value: 343.15, provenance: assumed, source: 'the hydrolysis temperature, extraction not cooled (D-008)'}
+      flow: {value: 6.55664, provenance: calculated, source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1', fingerprint: 09050a06a6d8e4b1}
+      composition: {basis: mole_fraction, values: {H2O: 0.988148, HCL: 0.0, H3PO4: 0.0032589, PPA: 3.21502e-05, P2O5: 0.0, THIA: 3.11599e-06, TMP: 0.00547332, THDP: 0.00273381, TTP: 0.000186075, TETP: 5.45103e-06, THDP4W: 0.0, TOA: 0.000114723, MIBC: 4.44191e-05, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1', fingerprint: 09050a06a6d8e4b1}
 - id: S_RAF
   title: Raffinate (aqueous)
-  from: EX301.raf
+  from: HX301.out
   to: C401.load
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      flow: {value: 6.55664, provenance: calculated, source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1', fingerprint: 09050a06a6d8e4b1}
-      composition: {basis: mole_fraction, values: {H2O: 0.988148, HCL: 0.0, H3PO4: 0.0032589, PPA: 3.21502e-05, P2O5: 0.0, THIA: 3.11599e-06, TMP: 0.00547332, THDP: 0.00273381, TTP: 0.000186075, TETP: 5.45103e-06, THDP4W: 0.0, TOA: 0.000114723, MIBC: 4.44191e-05, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1', fingerprint: 09050a06a6d8e4b1}
+      flow: {value: 6.55664, provenance: calculated, source: 'cheme process propagate: pass-through HX301 from S_RAFH', fingerprint: 8ee0dd7541486058}
+      composition: {basis: mole_fraction, values: {H2O: 0.988148, HCL: 0.0, H3PO4: 0.0032589, PPA: 3.21502e-05, P2O5: 0.0, THIA: 3.11599e-06, TMP: 0.00547332, THDP: 0.00273381, TTP: 0.000186075, TETP: 5.45103e-06, THDP4W: 0.0, TOA: 0.000114723, MIBC: 4.44191e-05, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through HX301 from S_RAFH', fingerprint: 8ee0dd7541486058}
+      temperature: {value: 303.15, provenance: assumed, source: cooled before the resin columns (D-010)}
   template: all
 - id: S_LORG
   title: Loaded extractant
@@ -850,7 +1058,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 14.4787, provenance: calculated, source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1', fingerprint: 09050a06a6d8e4b1}
-      composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.342157, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.000151984, THDP: 7.5913e-05, TTP: 5.16696e-06, TETP: 1.51365e-07, THDP4W: 0.0, TOA: 0.63331, MIBC: 0.0242999, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1', fingerprint: 09050a06a6d8e4b1}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.342157, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.000151984, THDP: 7.5913e-05, TTP: 5.16696e-06, TETP: 1.51365e-07, THDP4W: 0.0, TOA: 0.63331, MIBC: 0.0242999, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator EX301 from S_Q2 S_ORG1'
+        fingerprint: 09050a06a6d8e4b1
+      temperature: {value: 343.15, provenance: assumed, source: extraction at the hydrolysis temperature (D-008)}
   template: all
 - id: S_NX
   title: Sodium hydroxide 10 %
@@ -865,7 +1079,7 @@ streams:
         values: {NAOH: 0.1, H2O: 0.9}
         provenance: assumed
         source: 10 wt% NaOH (ASSUMED)
-      flow: {value: 15.9986, provenance: calculated, source: 'cheme process propagate: spec backextract (S_NX NAOH per S_LORG H3PO4 (mole) 2.1)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 15.9986, provenance: calculated, source: 'cheme process propagate: spec backextract (S_NX NAOH per S_LORG H3PO4 (mole) 2.1)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_BX
   title: Back-extracted mixture
@@ -875,7 +1089,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 30.4773, provenance: calculated, source: 'cheme process propagate: reactor R301 from S_LORG S_NX', fingerprint: ca05bf0f6d07e975}
-      composition: {basis: mole_fraction, values: {H2O: 0.935667, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 9.45404e-06, THDP: 4.7221e-06, TTP: 3.21406e-07, TETP: 9.41553e-09, THDP4W: 0.0, TOA: 0.0393945, MIBC: 0.00151155, MEOH: 0.0, NAOH: 0.0021284, NACL: 0.0, NA2HPO4: 0.0212836}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S_LORG S_NX', fingerprint: 98c1553bcefd965d}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.935667, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 9.45404e-06, THDP: 4.7221e-06, TTP: 3.21406e-07, TETP: 9.41553e-09, THDP4W: 0.0, TOA: 0.0393945, MIBC: 0.00151155, MEOH: 0.0, NAOH: 0.0021284, NACL: 0.0, NA2HPO4: 0.0212836}
+        provenance: calculated
+        source: 'cheme process propagate: reactor R301 from S_LORG S_NX'
+        fingerprint: 98c1553bcefd965d
+      temperature: {value: 318.15, provenance: assumed, source: ASSUMED mixture of the hot extract and 298 K NaOH (D-008)}
   template: all
 - id: S_ORGR
   title: Regenerated extractant
@@ -884,8 +1104,9 @@ streams:
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      flow: {value: 12.6046, provenance: calculated, source: 'cheme process propagate: recycle SP301 from S_BX (tear, broyden)', fingerprint: 6bddadd3a97a0bd4}
-      composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.96376, MIBC: 0.0362396, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP301 from S_BX (tear, broyden)', fingerprint: 6bddadd3a97a0bd4}
+      flow: {value: 12.6046, provenance: calculated, source: 'cheme process propagate: recycle SP301 from S_BX (tear, broyden)', fingerprint: 021321bc5d9e4f87}
+      composition: {basis: mole_fraction, values: {H2O: 0.0, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.96376, MIBC: 0.0362396, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP301 from S_BX (tear, broyden)', fingerprint: 021321bc5d9e4f87}
+      temperature: {value: 318.15, provenance: assumed, source: ASSUMED (D-008)}
   template: all
 - id: S_PHAQ
   title: Disodium phosphate solution
@@ -895,7 +1116,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 17.8727, provenance: calculated, source: 'cheme process propagate: separator SP301 from S_BX', fingerprint: 87edc9086f4c3f1d}
-      composition: {basis: mole_fraction, values: {H2O: 0.975544, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 9.85696e-06, THDP: 4.92335e-06, TTP: 3.35104e-07, TETP: 9.8168e-09, THDP4W: 0.0, TOA: 0.0, MIBC: 3.15194e-05, MEOH: 0.0, NAOH: 0.00221911, NACL: 0.0, NA2HPO4: 0.0221907}, provenance: calculated, source: 'cheme process propagate: separator SP301 from S_BX', fingerprint: 87edc9086f4c3f1d}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.975544, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 9.85696e-06, THDP: 4.92335e-06, TTP: 3.35104e-07, TETP: 9.8168e-09, THDP4W: 0.0, TOA: 0.0, MIBC: 3.15194e-05, MEOH: 0.0, NAOH: 0.00221911, NACL: 0.0, NA2HPO4: 0.0221907}
+        provenance: calculated
+        source: 'cheme process propagate: separator SP301 from S_BX'
+        fingerprint: 87edc9086f4c3f1d
   template: all
 - id: S_W1
   title: Water to the weak-base column
@@ -935,7 +1161,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 8.5029, provenance: calculated, source: 'cheme process propagate: column C401 from S_RAF', fingerprint: 3f17fffc3260d245}
-      composition: {basis: mole_fraction, values: {H2O: 0.993659, HCL: 0.0, H3PO4: 4.77361e-05, PPA: 2.35467e-05, P2O5: 0.0, THIA: 2.28214e-06, TMP: 0.00400864, THDP: 0.00200223, TTP: 0.000136281, TETP: 3.99231e-06, THDP4W: 0.0, TOA: 8.40227e-05, MIBC: 3.25324e-05, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: column C401 from S_RAF', fingerprint: 3f17fffc3260d245}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.993659, HCL: 0.0, H3PO4: 4.77361e-05, PPA: 2.35467e-05, P2O5: 0.0, THIA: 2.28214e-06, TMP: 0.00400864, THDP: 0.00200223, TTP: 0.000136281, TETP: 3.99231e-06, THDP4W: 0.0, TOA: 8.40227e-05, MIBC: 3.25324e-05, MEOH: 0.0, NAOH: 0.0,
+          NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: column C401 from S_RAF'
+        fingerprint: 3f17fffc3260d245
   template: all
 - id: S_WA1
   title: Weak-base column waste (regenerant, rinse)
@@ -945,7 +1177,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 16.5061, provenance: calculated, source: 'cheme process propagate: column C401 from S_RAF', fingerprint: 3f17fffc3260d245}
-      composition: {basis: mole_fraction, values: {H2O: 0.997208, NAOH: 0.00171225, H3PO4: 0.00107963}, provenance: calculated, source: 'cheme process propagate: column C401 from S_RAF', fingerprint: 3f17fffc3260d245}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.997208, NAOH: 0.00171225, H3PO4: 0.00107963}
+        provenance: calculated
+        source: 'cheme process propagate: column C401 from S_RAF'
+        fingerprint: 3f17fffc3260d245
   template: all
 - id: S_W2
   title: Water to the cation column
@@ -985,7 +1222,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 1.65186, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
-      composition: {basis: mole_fraction, values: {H2O: 0.998935, THDP: 0.000470826, TTP: 0.000576839, TETP: 1.68983e-05}, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.998935, THDP: 0.000470826, TTP: 0.000576839, TETP: 1.68983e-05}
+        provenance: calculated
+        source: 'cheme process propagate: column C402 from S_FT1'
+        fingerprint: 86494863e01bfd3c
   template: all
 - id: S_CUT
   title: ThDP cut
@@ -995,7 +1237,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 6.71699, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
-      composition: {basis: mole_fraction, values: {H2O: 0.998095, TMP: 2.35461e-05, THDP: 0.00188172}, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.998095, TMP: 2.35461e-05, THDP: 0.00188172}
+        provenance: calculated
+        source: 'cheme process propagate: column C402 from S_FT1'
+        fingerprint: 86494863e01bfd3c
   template: all
 - id: S_STRIP
   title: TMP strip eluate
@@ -1005,7 +1252,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 34.3255, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
-      composition: {basis: mole_fraction, values: {H2O: 0.947082, HCL: 0.051998, TMP: 0.000869978, THDP: 4.72321e-05, TTP: 3.21484e-06, TETP: 9.41776e-08}, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.947082, HCL: 0.051998, TMP: 0.000869978, THDP: 4.72321e-05, TTP: 3.21484e-06, TETP: 9.41776e-08}
+        provenance: calculated
+        source: 'cheme process propagate: column C402 from S_FT1'
+        fingerprint: 86494863e01bfd3c
   template: all
 - id: S_FT2
   title: Cation column flow-through
@@ -1015,7 +1267,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 23.6694, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
-      composition: {basis: mole_fraction, values: {H2O: 0.999811, HCL: 0.0, H3PO4: 1.53085e-05, PPA: 7.55118e-06, P2O5: 0.0, THIA: 7.31859e-07, TMP: 9.64147e-05, THDP: 3.21047e-05, THDP4W: 0.0, TOA: 2.69452e-05, MIBC: 1.04328e-05, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.999811, HCL: 0.0, H3PO4: 1.53085e-05, PPA: 7.55118e-06, P2O5: 0.0, THIA: 7.31859e-07, TMP: 9.64147e-05, THDP: 3.21047e-05, THDP4W: 0.0, TOA: 2.69452e-05, MIBC: 1.04328e-05, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: column C402 from S_FT1'
+        fingerprint: 86494863e01bfd3c
   template: all
 - id: S_WA2
   title: Cation column waste (equilibration, rinse, elution rest)
@@ -1025,7 +1282,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 152.68, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
-      composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: column C402 from S_FT1', fingerprint: 86494863e01bfd3c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 1.0}
+        provenance: calculated
+        source: 'cheme process propagate: column C402 from S_FT1'
+        fingerprint: 86494863e01bfd3c
   template: all
 - id: S_C1
   title: Condensate of the ThDP cut
@@ -1035,7 +1297,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 5.72148, provenance: calculated, source: 'cheme process propagate: separator E501 from S_CUT', fingerprint: 76eae1d1d6cfa593}
-      composition: {basis: mole_fraction, values: {H2O: 1.0, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E501 from S_CUT', fingerprint: 76eae1d1d6cfa593}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 1.0, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator E501 from S_CUT'
+        fingerprint: 76eae1d1d6cfa593
   template: all
 - id: S_CONC
   title: Concentrated ThDP solution
@@ -1043,10 +1310,15 @@ streams:
   to: CR601.in
   state:
     design:
-      temperature: {value: 278.15, provenance: assumed, source: cooled for crystallisation (D-011)}
+      temperature: {value: 303.15, provenance: assumed, source: evaporator outlet (D-011)}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 0.995508, provenance: calculated, source: 'cheme process propagate: separator E501 from S_CUT', fingerprint: 76eae1d1d6cfa593}
-      composition: {basis: mole_fraction, values: {H2O: 0.982942, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.000210806, THDP: 0.0168468, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E501 from S_CUT', fingerprint: 76eae1d1d6cfa593}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.982942, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.000210806, THDP: 0.0168468, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator E501 from S_CUT'
+        fingerprint: 76eae1d1d6cfa593
   template: all
 - id: S_C2
   title: Strip evaporator condensate (HCl 8 %)
@@ -1056,7 +1328,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 32.6734, provenance: calculated, source: 'cheme process propagate: separator E502 from S_STRIP', fingerprint: 7d39416901b59b62}
-      composition: {basis: mole_fraction, values: {H2O: 0.948972, HCL: 0.0510275, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E502 from S_STRIP', fingerprint: 7d39416901b59b62}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.948972, HCL: 0.0510275, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator E502 from S_STRIP'
+        fingerprint: 7d39416901b59b62
   template: all
 - id: S_MEF
   title: Methanol make-up
@@ -1071,7 +1348,7 @@ streams:
         values: {MEOH: 1.0}
         provenance: assumed
         source: methanol
-      flow: {value: 0.304625, provenance: calculated, source: 'cheme process propagate: spec methanol (S_ANTI per S_CONC (mass) 2.6)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 0.304625, provenance: calculated, source: 'cheme process propagate: spec methanol (S_ANTI per S_CONC (mass) 2.6)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_MER
   title: Recovered methanol
@@ -1080,8 +1357,8 @@ streams:
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      flow: {value: 2.74045, provenance: calculated, source: 'cheme process propagate: recycle C701 from S_ML (tear, broyden)', fingerprint: 6bddadd3a97a0bd4}
-      composition: {basis: mole_fraction, values: {H2O: 0.00660584, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.993394, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C701 from S_ML (tear, broyden)', fingerprint: 6bddadd3a97a0bd4}
+      flow: {value: 2.74045, provenance: calculated, source: 'cheme process propagate: recycle C701 from S_ML (tear, broyden)', fingerprint: 021321bc5d9e4f87}
+      composition: {basis: mole_fraction, values: {H2O: 0.00660584, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.993394, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C701 from S_ML (tear, broyden)', fingerprint: 021321bc5d9e4f87}
   template: all
 - id: S_MEM
   title: Methanol
@@ -1091,7 +1368,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 3.04508, provenance: calculated, source: 'cheme process propagate: mixer M601 from S_MEF S_MER', fingerprint: 9cf02c352d285267}
-      composition: {basis: mole_fraction, values: {H2O: 0.00594672, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.994053, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M601 from S_MEF S_MER', fingerprint: a29532a8bdf2f648}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.00594672, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.994053, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: mixer M601 from S_MEF S_MER'
+        fingerprint: a29532a8bdf2f648
   template: all
 - id: S_ANTI
   title: Antisolvent methanol
@@ -1102,7 +1384,12 @@ streams:
       temperature: {value: 278.15, provenance: assumed, source: chilled methanol (ASSUMED)}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 2.58832, provenance: calculated, source: 'cheme process propagate: splitter SP601 from S_MEM S_WASHM', fingerprint: 2dd2e9330e0141be}
-      composition: {basis: mole_fraction, values: {H2O: 0.00594672, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.994053, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP601 from S_MEM', fingerprint: cddfd8ade81300a2}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.00594672, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.994053, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter SP601 from S_MEM'
+        fingerprint: cddfd8ade81300a2
   template: all
 - id: S_WASHM
   title: Wash methanol
@@ -1112,7 +1399,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 0.456762, provenance: calculated, source: 'cheme process propagate: splitter SP601 from S_MEM', fingerprint: 00bb4f2f9eb36865}
-      composition: {basis: mole_fraction, values: {H2O: 0.00594672, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.994053, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP601 from S_MEM', fingerprint: cddfd8ade81300a2}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.00594672, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.994053, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter SP601 from S_MEM'
+        fingerprint: cddfd8ade81300a2
   template: all
 - id: S_SLU
   title: Slurry
@@ -1121,8 +1413,13 @@ streams:
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
-      flow: {value: 3.58383, provenance: calculated, source: 'cheme process propagate: crystallizer CR601 from S_CONC S_ANTI', fingerprint: 64946c84cd44d4a6}
-      composition: {basis: mole_fraction, values: {THDP: 0.00135823, H2O: 0.317043, THDP4W: 0.00430105, MEOH: 0.677227, TMP: 7.08152e-05, H3PO4: 0.0, TTP: 0.0, TETP: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0, TOA: 0.0, MIBC: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: crystallizer CR601 from S_CONC S_ANTI', fingerprint: 64946c84cd44d4a6}
+      flow: {value: 3.58383, provenance: calculated, source: 'cheme process propagate: crystallizer CR601 from S_CONC S_ANTI', fingerprint: d08442e76ec78e11}
+      composition:
+        basis: mole_fraction
+        values: {THDP: 0.00135823, H2O: 0.317043, THDP4W: 0.00430105, MEOH: 0.677227, TMP: 7.08152e-05, H3PO4: 0.0, TTP: 0.0, TETP: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0, TOA: 0.0, MIBC: 0.0, HCL: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: crystallizer CR601 from S_CONC S_ANTI'
+        fingerprint: d08442e76ec78e11
   template: all
 - id: S_CAKE
   title: Wet cake
@@ -1132,7 +1429,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 0.328283, provenance: calculated, source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU', fingerprint: d8825ee3a51d9b2f}
-      composition: {basis: mole_fraction, values: {P2O5: 0.0, THDP4W: 0.176696, H2O: 0.00489624, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, THIA: 0.0, TMP: 6.21829e-11, THDP: 1.19266e-09, TTP: 0.0, TETP: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.818408, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU', fingerprint: d8825ee3a51d9b2f}
+      composition:
+        basis: mole_fraction
+        values: {P2O5: 0.0, THDP4W: 0.176696, H2O: 0.00489624, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, THIA: 0.0, TMP: 6.21829e-11, THDP: 1.19266e-09, TTP: 0.0, TETP: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.818408, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU'
+        fingerprint: d8825ee3a51d9b2f
   template: all
 - id: S_FIL
   title: Mother liquor
@@ -1142,7 +1444,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 3.25555, provenance: calculated, source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU', fingerprint: d8825ee3a51d9b2f}
-      composition: {basis: mole_fraction, values: {H2O: 0.318405, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 7.11195e-05, THDP: 0.00136407, TTP: 0.0, TETP: 0.0, THDP4W: 2.21004e-05, TOA: 0.0, MIBC: 0.0, MEOH: 0.680137, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU', fingerprint: d8825ee3a51d9b2f}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.318405, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 7.11195e-05, THDP: 0.00136407, TTP: 0.0, TETP: 0.0, THDP4W: 2.21004e-05, TOA: 0.0, MIBC: 0.0, MEOH: 0.680137, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU'
+        fingerprint: d8825ee3a51d9b2f
   template: all
 - id: S_WFIL
   title: Wash filtrate
@@ -1152,7 +1459,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 0.456762, provenance: calculated, source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU', fingerprint: d8825ee3a51d9b2f}
-      composition: {basis: mole_fraction, values: {H2O: 0.0635204, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, THIA: 0.0, TMP: 1.31045e-05, THDP: 0.000251343, TTP: 0.0, TETP: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.936215, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU', fingerprint: d8825ee3a51d9b2f}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0635204, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, THIA: 0.0, TMP: 1.31045e-05, THDP: 0.000251343, TTP: 0.0, TETP: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.936215, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: solid-separation F601 from S_WASHM S_SLU'
+        fingerprint: d8825ee3a51d9b2f
   template: all
 - id: S_DV
   title: Dryer vapour (methanol and water)
@@ -1162,7 +1474,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 0.0744885, provenance: calculated, source: 'cheme process propagate: dryer D601 from S_CAKE', fingerprint: a3b3e9b166b159b1}
-      composition: {basis: mole_fraction, values: {H2O: 0.00594706, MEOH: 0.994053}, provenance: calculated, source: 'cheme process propagate: dryer D601 from S_CAKE', fingerprint: a3b3e9b166b159b1}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.00594706, MEOH: 0.994053}
+        provenance: calculated
+        source: 'cheme process propagate: dryer D601 from S_CAKE'
+        fingerprint: a3b3e9b166b159b1
   template: all
 - id: S_PROD
   title: Cocarboxylase tetrahydrate
@@ -1173,7 +1490,12 @@ streams:
       temperature: {value: 298.15, provenance: assumed, source: design basis}
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 0.253795, provenance: calculated, source: 'cheme process propagate: dryer D601 from S_CAKE', fingerprint: a3b3e9b166b159b1}
-      composition: {basis: mole_fraction, values: {H2O: 0.000430551, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 3.26442e-10, THDP: 6.26112e-09, TTP: 0.0, TETP: 0.0, THDP4W: 0.927603, TOA: 0.0, MIBC: 0.0, MEOH: 0.0719668, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: dryer D601 from S_CAKE', fingerprint: a3b3e9b166b159b1}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.000430551, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 3.26442e-10, THDP: 6.26112e-09, TTP: 0.0, TETP: 0.0, THDP4W: 0.927603, TOA: 0.0, MIBC: 0.0, MEOH: 0.0719668, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: dryer D601 from S_CAKE'
+        fingerprint: a3b3e9b166b159b1
   template: all
 - id: S_ML
   title: Methanol and water to recovery
@@ -1183,7 +1505,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 3.7868, provenance: calculated, source: 'cheme process propagate: mixer M701 from S_FIL S_WFIL S_DV', fingerprint: ba681eb309997364}
-      composition: {basis: mole_fraction, values: {H2O: 0.284826, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 6.34766e-05, THDP: 0.00121748, TTP: 0.0, TETP: 0.0, THDP4W: 1.92766e-05, TOA: 0.0, MIBC: 0.0, MEOH: 0.713873, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M701 from S_FIL S_WFIL S_DV', fingerprint: af9194c3654cf366}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.284826, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 6.34766e-05, THDP: 0.00121748, TTP: 0.0, TETP: 0.0, THDP4W: 1.92766e-05, TOA: 0.0, MIBC: 0.0, MEOH: 0.713873, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: mixer M701 from S_FIL S_WFIL S_DV'
+        fingerprint: af9194c3654cf366
   template: all
 - id: S_BOT
   title: Recovery column bottoms
@@ -1193,7 +1520,12 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 1.04634, provenance: calculated, source: 'cheme process propagate: separator C701 from S_ML', fingerprint: 039e3bf5e870094c}
-      composition: {basis: mole_fraction, values: {H2O: 0.794227, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.000179698, THDP: 0.0034466, TTP: 0.0, TETP: 0.0, THDP4W: 5.45707e-05, TOA: 0.0, MIBC: 0.0, MEOH: 0.202092, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C701 from S_ML', fingerprint: 039e3bf5e870094c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.794227, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.000179698, THDP: 0.0034466, TTP: 0.0, TETP: 0.0, THDP4W: 5.45707e-05, TOA: 0.0, MIBC: 0.0, MEOH: 0.202092, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator C701 from S_ML'
+        fingerprint: 039e3bf5e870094c
   template: all
 - id: S_VT
   title: Off-gas HCl
@@ -1203,7 +1535,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 1.14985, provenance: calculated, source: 'cheme process propagate: mixer MX101 from S_V1 S_V2', fingerprint: fe868d4c30937fa8}
-      composition: {basis: mole_fraction, values: {H2O: 0.885446, HCL: 0.114554, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer MX101 from S_V1 S_V2', fingerprint: 79e259ee3e0dd07c}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.885446, HCL: 0.114554, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.0, NACL: 0.0, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: mixer MX101 from S_V1 S_V2'
+        fingerprint: 79e259ee3e0dd07c
+      temperature: {value: 410.0, provenance: assumed, source: ASSUMED off-gas temperature (D-005)}
   template: all
 - id: S_NS
   title: Sodium hydroxide 20 % to the absorber
@@ -1218,7 +1556,7 @@ streams:
         values: {NAOH: 0.2, H2O: 0.8}
         provenance: assumed
         source: 20 wt% NaOH (ASSUMED)
-      flow: {value: 1.37418, provenance: calculated, source: 'cheme process propagate: spec absorber (S_NS NAOH per S_VT HCL (mole) 1.05)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 1.37418, provenance: calculated, source: 'cheme process propagate: spec absorber (S_NS NAOH per S_VT HCL (mole) 1.05)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_SCR
   title: Absorber liquor
@@ -1228,7 +1566,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 2.52403, provenance: calculated, source: 'cheme process propagate: reactor AB801 from S_VT S_NS', fingerprint: 32d56255df524daa}
-      composition: {basis: mole_fraction, values: {H2O: 0.945039, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.00261721, NACL: 0.052344, NA2HPO4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor AB801 from S_VT S_NS', fingerprint: fa01fb8cc7f49aec}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.945039, HCL: 0.0, H3PO4: 0.0, PPA: 0.0, P2O5: 0.0, THIA: 0.0, TMP: 0.0, THDP: 0.0, TTP: 0.0, TETP: 0.0, THDP4W: 0.0, TOA: 0.0, MIBC: 0.0, MEOH: 0.0, NAOH: 0.00261721, NACL: 0.052344, NA2HPO4: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: reactor AB801 from S_VT S_NS'
+        fingerprint: fa01fb8cc7f49aec
+      temperature: {value: 303.15, provenance: assumed, source: ASSUMED (D-013)}
   template: all
 - id: S_EFF
   title: Combined effluent
@@ -1238,7 +1582,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 248.624, provenance: calculated, source: 'cheme process propagate: mixer M801 from S_PHAQ S_WA1 S_HEAD S_FT2 S_WA2 S_C2 S_BOT S_SCR', fingerprint: 381f5ede15d0d41a}
-      composition: {basis: mole_fraction, values: {H2O: 0.99052, HCL: 0.00649673, H3PO4: 7.405e-05, PPA: 7.3053e-07, P2O5: 0.0, THIA: 7.08029e-08, TMP: 1.05743e-05, THDP: 1.84509e-05, TTP: 3.82653e-06, TETP: 1.12097e-07, THDP4W: 1.8884e-07, TOA: 2.60678e-06, MIBC: 3.00773e-06, MEOH: 0.000699334, NAOH: 0.000279959, NACL: 0.000483394, NA2HPO4: 0.00140695}, provenance: calculated, source: 'cheme process propagate: mixer M801 from S_PHAQ S_WA1 S_HEAD S_FT2 S_WA2 S_C2 S_BOT S_SCR', fingerprint: 311e3645918c4381}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.99052, HCL: 0.00649673, H3PO4: 7.405e-05, PPA: 7.3053e-07, P2O5: 0.0, THIA: 7.08029e-08, TMP: 1.05743e-05, THDP: 1.84509e-05, TTP: 3.82653e-06, TETP: 1.12097e-07, THDP4W: 1.8884e-07, TOA: 2.60678e-06, MIBC: 3.00773e-06, MEOH: 0.000699334,
+          NAOH: 0.000279959, NACL: 0.000483394, NA2HPO4: 0.00140695}
+        provenance: calculated
+        source: 'cheme process propagate: mixer M801 from S_PHAQ S_WA1 S_HEAD S_FT2 S_WA2 S_C2 S_BOT S_SCR'
+        fingerprint: 311e3645918c4381
+      temperature: {value: 303.15, provenance: assumed, source: ASSUMED (D-013)}
   template: all
 - id: S_NT
   title: Sodium hydroxide 20 % trim
@@ -1253,7 +1604,7 @@ streams:
         values: {NAOH: 0.2, H2O: 0.8}
         provenance: assumed
         source: 20 wt% NaOH (ASSUMED)
-      flow: {value: 17.8985, provenance: calculated, source: 'cheme process propagate: spec trim (S_WW NAOH mass fraction 0.0005)', fingerprint: 3cac466c8551bf27}
+      flow: {value: 17.8985, provenance: calculated, source: 'cheme process propagate: spec trim (S_WW NAOH mass fraction 0.0005)', fingerprint: 7f2f76e70dd32c37}
   template: all
 - id: S_WW
   title: Neutralised effluent
@@ -1263,5 +1614,240 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis (ambient)}
       flow: {value: 266.522, provenance: calculated, source: 'cheme process propagate: reactor N801 from S_EFF S_NT', fingerprint: c0adc0086371bc70}
-      composition: {basis: mole_fraction, values: {H2O: 0.991133, HCL: 0.0, H3PO4: 0.0, PPA: 6.85737e-07, P2O5: 0.0, THIA: 6.64615e-08, TMP: 9.92592e-06, THDP: 1.73196e-05, TTP: 3.5919e-06, TETP: 1.05224e-07, THDP4W: 1.77261e-07, TOA: 2.44694e-06, MIBC: 2.82331e-06, MEOH: 0.000656453, NAOH: 0.000230988, NACL: 0.00655213, NA2HPO4: 0.00139019}, provenance: calculated, source: 'cheme process propagate: reactor N801 from S_EFF S_NT', fingerprint: 0f5984961d976e23}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.991133, HCL: 0.0, H3PO4: 0.0, PPA: 6.85737e-07, P2O5: 0.0, THIA: 6.64615e-08, TMP: 9.92592e-06, THDP: 1.73196e-05, TTP: 3.5919e-06, TETP: 1.05224e-07, THDP4W: 1.77261e-07, TOA: 2.44694e-06, MIBC: 2.82331e-06, MEOH: 0.000656453,
+          NAOH: 0.000230988, NACL: 0.00655213, NA2HPO4: 0.00139019}
+        provenance: calculated
+        source: 'cheme process propagate: reactor N801 from S_EFF S_NT'
+        fingerprint: 0f5984961d976e23
+      temperature: {value: 303.15, provenance: assumed, source: ASSUMED (D-013)}
   template: all
+- id: Q1
+  title: Heat from R101 (CW)
+  kind: energy
+  from: R101.q
+  to: CW.r101_q
+  state:
+    design: {duty: {value: 0.0806354, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S_H3P S_P2O5 S_TMPR S_M0', fingerprint: cc4f55c975d939ad}}
+- id: Q2
+  title: Heat to FL101 (MPS)
+  kind: energy
+  from: MPS.fl101_qh
+  to: FL101.qh
+  state:
+    design:
+      duty: {value: 0.8, provenance: assumed, source: 'ASSUMED: the flashed HCl and water (1.08 kg/h) at 2 MJ/kg plus the melt held at 423 K, D-013'}
+- id: Q3
+  title: Heat to R102 (MPS)
+  kind: energy
+  from: MPS.r102_q
+  to: R102.q
+  state:
+    design:
+      duty: {value: 0.00861562, provenance: calculated, source: 'cheme process propagate: semibatch duty R102 from S_M1 S_THIA', fingerprint: 6a707b106cf623e4}
+- id: Q4
+  title: Heat to M201 (LPS)
+  kind: energy
+  from: LPS.m201_qh
+  to: M201.qh
+  state:
+    design:
+      duty: {value: 0.15, provenance: assumed, source: 'ASSUMED: the quenched mass mixes to about 317 K and is brought to 343 K (hand: 28 kJ/K x 26 K per h, less the 0.05 kW of the PPA hydration, D-013)'}
+- id: Q5
+  title: Heat from R201 (CW)
+  kind: energy
+  from: R201.q
+  to: CW.r201_q
+  state:
+    design:
+      duty: {value: 0.0577111, provenance: calculated, source: 'cheme process propagate: batch duty R201 from S_Q1', fingerprint: afefbb5a4f739583}
+- id: Q6
+  title: Heat from R301 (CW)
+  kind: energy
+  from: R301.q
+  to: CW.r301_q
+  state:
+    design: {duty: {value: 0.462743, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S_LORG S_NX S_BX', fingerprint: 39d3c4777f157a31}}
+- id: Q7
+  title: Heat to E501 (LPS)
+  kind: energy
+  from: LPS.e501_qh
+  to: E501.qh
+  state:
+    design:
+      duty: {value: 3.9, provenance: assumed, source: 'ASSUMED hand arithmetic: 5.72 kg/h of water at 2430 kJ/kg (303 K, thermo 0.6.1 Hvap) via a warm-water loop, D-013'}
+- id: Q8
+  title: Heat from E501 (CHW)
+  kind: energy
+  from: E501.qc
+  to: CHW.e501_qc
+  state:
+    design:
+      duty: {value: 3.9, provenance: assumed, source: 'ASSUMED: the same heat condensed on chilled water (vacuum condenser at about 4 kPa), D-013'}
+- id: Q9
+  title: Heat to E502 (LPS)
+  kind: energy
+  from: LPS.e502_qh
+  to: E502.qh
+  state:
+    design:
+      duty: {value: 23.6, provenance: assumed, source: 'ASSUMED hand arithmetic: 32.7 kg/h of water and HCl, 29.1 kg/h water at 2430 kJ/kg plus 0.093 kmol/h HCl desorbed at about 60 MJ/kmol (ASSUMED, not read), D-013'}
+- id: Q10
+  title: Heat from E502 (CHW)
+  kind: energy
+  from: E502.qc
+  to: CHW.e502_qc
+  state:
+    design:
+      duty: {value: 23.6, provenance: assumed, source: 'ASSUMED: the same heat condensed on chilled water, D-013'}
+- id: Q11
+  title: Heat from CR601 (CHW)
+  kind: energy
+  from: CR601.q
+  to: CHW.cr601_q
+  state:
+    design:
+      duty: {value: 0.064708, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR601 from S_CONC S_ANTI', fingerprint: 3afce36f6a0eb4b2}
+- id: Q12
+  title: Heat to D601 (LPS)
+  kind: energy
+  from: LPS.d601_q
+  to: D601.q
+  state:
+    design:
+      duty: {value: 0.0545, provenance: assumed, source: 'cheme process crystallizers: the dryer model''s duty at 70 % efficiency, 0.0545 kW (sensible 9.8, evaporation 89.0 and vessel 38.5 kJ/h of the year average); the dryer''s own energy port is not written by propagate (D-011)'}
+- id: Q13
+  title: Heat to C701 (LPS)
+  kind: energy
+  from: LPS.c701_qh
+  to: C701.qh
+  state:
+    design:
+      duty: {value: 3.2, provenance: assumed, source: 'ASSUMED hand arithmetic: reflux ratio 2 (ASSUMED) on 2.74 kg/h overhead, 8.2 kg/h of vapour at 1100 kJ/kg, D-013'}
+- id: Q14
+  title: Heat from C701 (CW)
+  kind: energy
+  from: C701.qc
+  to: CW.c701_qc
+  state:
+    design:
+      duty: {value: 2.5, provenance: assumed, source: 'ASSUMED hand arithmetic: the overhead condenser, 8.2 kg/h x 1100 kJ/kg, D-013'}
+- id: Q15
+  title: Heat from AB801 (CW)
+  kind: energy
+  from: AB801.q
+  to: CW.ab801_q
+  state:
+    design: {duty: {value: 0.215085, provenance: calculated, source: 'cheme process propagate: conversion duty AB801 from S_VT S_NS S_SCR', fingerprint: f4b030fc48064cfa}}
+- id: Q16
+  title: Heat from N801 (CW)
+  kind: energy
+  from: N801.q
+  to: CW.n801_q
+  state:
+    design: {duty: {value: 1.32793, provenance: calculated, source: 'cheme process propagate: conversion duty N801 from S_EFF S_NT S_WW', fingerprint: 54b897da0a8f0e38}}
+- id: PR101
+  title: Power to R101
+  kind: energy
+  from: POWER.r101_pw
+  to: R101.pw
+  state:
+    design:
+      duty: {value: 0.1, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PR102
+  title: Power to R102
+  kind: energy
+  from: POWER.r102_pw
+  to: R102.pw
+  state:
+    design:
+      duty: {value: 0.1, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PR201
+  title: Power to R201
+  kind: energy
+  from: POWER.r201_pw
+  to: R201.pw
+  state:
+    design:
+      duty: {value: 0.05, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PEX301
+  title: Power to EX301
+  kind: energy
+  from: POWER.ex301_pw
+  to: EX301.pw
+  state:
+    design:
+      duty: {value: 0.3, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PC401
+  title: Power to C401
+  kind: energy
+  from: POWER.c401_pw
+  to: C401.pw
+  state:
+    design:
+      duty: {value: 0.05, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PC402
+  title: Power to C402
+  kind: energy
+  from: POWER.c402_pw
+  to: C402.pw
+  state:
+    design:
+      duty: {value: 0.2, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PE501
+  title: Power to E501
+  kind: energy
+  from: POWER.e501_pw
+  to: E501.pw
+  state:
+    design:
+      duty: {value: 0.2, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PE502
+  title: Power to E502
+  kind: energy
+  from: POWER.e502_pw
+  to: E502.pw
+  state:
+    design:
+      duty: {value: 0.3, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PCR601
+  title: Power to CR601
+  kind: energy
+  from: POWER.cr601_pw
+  to: CR601.pw
+  state:
+    design:
+      duty: {value: 0.05, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PF601
+  title: Power to F601
+  kind: energy
+  from: POWER.f601_pw
+  to: F601.pw
+  state:
+    design:
+      duty: {value: 0.05, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PD601
+  title: Power to D601
+  kind: energy
+  from: POWER.d601_pw
+  to: D601.pw
+  state:
+    design:
+      duty: {value: 0.2, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: PC701
+  title: Power to C701
+  kind: energy
+  from: POWER.c701_pw
+  to: C701.pw
+  state:
+    design:
+      duty: {value: 0.1, provenance: assumed, source: 'ASSUMED year-average agitator, pump or vacuum-pump power of the unit (idle times averaged in), D-013'}
+- id: Q17
+  title: Heat from HX301 (CW)
+  kind: energy
+  from: HX301.q
+  to: CW.hx301_q
+  state:
+    design:
+      duty: {value: 0.28, provenance: assumed, source: 'ASSUMED hand arithmetic: 6.56 kg/h x 3.9 kJ/(kg K) x 40 K, D-013'}

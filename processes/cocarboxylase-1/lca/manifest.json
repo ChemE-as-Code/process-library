@@ -1,0 +1,258 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PROD",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:f01be479a0c1c7c9de820c5645d2d1c1f1d183ae17899a5aea6e26a886fd2fa8",
+    "process/materials.yaml": "sha256:7bd69e99ee58f343f850323d027c0be30da4039a00e3a28172ee756cee6cb7d1",
+    "process/flowsheet.yaml": "sha256:df056c4a7662164f0e21159f1979a2ba817c28ca665d523dfcee3d215d326934",
+    "lca/lca.yaml": "sha256:399aa1eb1068c67443e06f393213b44e5caa2cf97750696b50c23fe1533eeeb4",
+    "lca/factors.yaml": "sha256:e290c352bebdec85e1c958e5a7fe8c19df7c84bdf1e743e221022fd47aabd2ee"
+  },
+  "results": "sha256:e513464eb3523758223bca0ea6dbd5709d1ac94f9631c8ad4f953d20cdd6abea",
+  "mapping": "sha256:4c415c0bbce2e334482979206af86ef4ec0f48ecddb0b88d843f977c07d1dce0",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": [
+      {
+        "id": "desnz-ghg-2026",
+        "title": "UK Government GHG Conversion Factors for Company Reporting 2026 (flat file)",
+        "provider": "UK Department for Energy Security and Net Zero (DESNZ)",
+        "version": "2026 v1.2 (flat file republished 2026-07-31)",
+        "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+        "licence": "OGL-3.0",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
+        "checksum": "sha256:a9a455ab396dae226d510c7be6233748416d490c41a5d20f3dc7a0c45feecd5e",
+        "publication": "public"
+      },
+      {
+        "id": "gresik-2024",
+        "title": "Carbon footprint analysis of phosphoric acid production by the wet process at PT Petrokimia Gresik",
+        "provider": "E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005",
+        "version": "2024 paper, value as quoted by a search summary of the paper (the full text was not opened)",
+        "url": "https://www.e3s-conferences.org/10.1051/e3sconf/202451708005",
+        "licence": "numerical value quoted as a fact with this citation; no table or text copied; to be confirmed against the paper before publication (DESIGN.md D-014)",
+        "attribution": "",
+        "checksum": "",
+        "publication": "public"
+      },
+      {
+        "id": "own-derivation",
+        "title": "Arithmetic of cocarboxylase-1 on published or assumed numbers (DESIGN.md D-014)",
+        "provider": "ChemE-as-Code process library",
+        "version": "this change",
+        "url": "",
+        "licence": "CC-BY-4.0 (the library's own derivations; the inputs are cited in each factor's source and basis)",
+        "attribution": "",
+        "checksum": "",
+        "publication": "public"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 8,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:H3PF": "PROXY",
+      "feed:P2O5F": "PROXY",
+      "feed:THIAF": "gap",
+      "feed:QWF": "PROXY",
+      "feed:ORGF": "gap",
+      "feed:NAOHX": "PROXY",
+      "feed:DIWF": "PROXY",
+      "feed:NAOHC": "PROXY",
+      "feed:HCLR": "gap",
+      "feed:MEOHF": "gap",
+      "feed:NAOHS": "PROXY",
+      "feed:NAOHT": "PROXY",
+      "feed:POWER": "PROXY",
+      "feed:MPS": "PROXY",
+      "feed:LPS": "PROXY",
+      "product:PROD": "none",
+      "product:WW": "PROXY",
+      "product:COND": "none",
+      "product:CW": "PROXY",
+      "product:CHW": "PROXY",
+      "consumable:strong-acid-resin": "gap",
+      "disposal:consumable.strong-acid-resin": "gap",
+      "consumable:weak-base-resin": "gap",
+      "disposal:consumable.weak-base-resin": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 1.0,
+    "TiR": 1.0,
+    "dqr": 1.6667,
+    "P": 3.997,
+    "C": 4.0,
+    "dqr_pef": 2.2492,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 22
+  },
+  "balance": {
+    "dataset": "cocarboxylase-tetrahydrate-from-thiamine-chloride-hydrochloride-2-t-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:strong-acid-resin (no composition), disposal:consumable.strong-acid-resin (no composition), consumable:weak-base-resin (no composition), disposal:consumable.weak-base-resin (no composition)",
+      "carbon balance not assessable: no composition for consumable:strong-acid-resin (no composition), disposal:consumable.strong-acid-resin (no composition), consumable:weak-base-resin (no composition), disposal:consumable.weak-base-resin (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 272.568951426,
+      "out": 272.568853326,
+      "residual": 9.81e-05,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 0.265451062,
+        "out": 0.265451529,
+        "residual": -4.67e-07,
+        "relative": -2e-06,
+        "closed": true
+      },
+      "Cl": {
+        "in": 3.349987013,
+        "out": 3.349986081,
+        "residual": 9.32e-07,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 29.543644339,
+        "out": 29.543634886,
+        "residual": 9.453e-06,
+        "relative": 0.0,
+        "closed": true
+      },
+      "N": {
+        "in": 0.054198651,
+        "out": 0.054198869,
+        "residual": -2.18e-07,
+        "relative": -4e-06,
+        "closed": true
+      },
+      "Na": {
+        "in": 3.170970286,
+        "out": 3.17096315,
+        "residual": 7.136e-06,
+        "relative": 2e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 235.404170921,
+        "out": 235.404091036,
+        "residual": 7.9884e-05,
+        "relative": 0.0,
+        "closed": true
+      },
+      "P": {
+        "in": 0.678220462,
+        "out": 0.678218689,
+        "residual": 1.773e-06,
+        "relative": 3e-06,
+        "closed": true
+      },
+      "S": {
+        "in": 0.030730366,
+        "out": 0.030730493,
+        "residual": -1.27e-07,
+        "relative": -4e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:strong-acid-resin": "no composition",
+      "consumable:weak-base-resin": "no composition",
+      "disposal:consumable.strong-acid-resin": "no composition",
+      "disposal:consumable.weak-base-resin": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.265451062,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 0.073801334,
+        "outputs": 0.191650195
+      },
+      "declared_outputs": {},
+      "in": 0.265451062,
+      "out": 0.265451529,
+      "residual": -4.67e-07,
+      "relative": -2e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 1.7,
+        "steam": 31.71311562,
+        "heat rejected": 32.4888125
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CHW": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:vessel-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

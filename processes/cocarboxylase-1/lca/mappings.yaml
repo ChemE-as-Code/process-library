@@ -1,0 +1,10 @@
+# cocarboxylase-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. The MP and LP steam are counted as heat
+# delivered (kWh), as ibuprofen-1 does. The shared lci/mappings.yaml links the water, electricity,
+# cooling water and waste water; the other purchased inputs (thiamine, phosphoric acid, P2O5, caustic
+# soda, hydrochloric acid, methanol, the extractant) are gaps in the Atlas build (CONTRIBUTING,
+# "Gaps"), never mapped to a guess (DESIGN.md D-014).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the melt vessel, counted as heat delivered (kWh), D-013"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the evaporators, the recovery column, the dryer and the quench, counted as heat delivered (kWh), D-013"}

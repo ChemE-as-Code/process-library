@@ -1,0 +1,490 @@
+{
+  "case": "design",
+  "product": "PROD",
+  "component": "THDP4W",
+  "basis": "kg per kg of product",
+  "product_kg_h": 0.252526,
+  "pmi": 1079.37,
+  "pmi_by_class": {
+    "reagents": 43.7147,
+    "solvents": 1.22279,
+    "water": 1034.15,
+    "consumables": 0.283449,
+    "unclassified": 0.0
+  },
+  "cef": 1078.37,
+  "sef": 42.9981,
+  "solvent_intensity": 1.22279,
+  "water_intensity": 1034.15,
+  "solvent_fate": {
+    "recovered": 0.0,
+    "incinerated": 0.0,
+    "other_waste": 1.21778,
+    "emitted": 0.0,
+    "in_product": 0.00500828,
+    "unknown": 0.0
+  },
+  "inputs_kg_h": {
+    "reagents": 11.0391,
+    "solvents": 0.308786,
+    "water": 261.149,
+    "consumables": 0.0715783,
+    "unclassified": 0.0
+  },
+  "classes": [
+    {
+      "component": "H2O",
+      "pmi_class": "water",
+      "rule": "formula H2O",
+      "kg_h": 261.149
+    },
+    {
+      "component": "H3PO4",
+      "pmi_class": "reagents",
+      "rule": "reactant of PPA_FORM",
+      "kg_h": 0.932875
+    },
+    {
+      "component": "P2O5",
+      "pmi_class": "reagents",
+      "rule": "reactant of PPA_FORM",
+      "kg_h": 0.878395
+    },
+    {
+      "component": "THIA",
+      "pmi_class": "reagents",
+      "rule": "reactant of E_TMP",
+      "kg_h": 0.323276
+    },
+    {
+      "component": "TOA",
+      "pmi_class": "reagents",
+      "rule": "declared pmi_class reagent",
+      "kg_h": 0.0124816
+    },
+    {
+      "component": "MIBC",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 0.00416052
+    },
+    {
+      "component": "NAOH",
+      "pmi_class": "reagents",
+      "rule": "reactant of NEUT_P",
+      "kg_h": 5.51672
+    },
+    {
+      "component": "HCL",
+      "pmi_class": "reagents",
+      "rule": "reactant of NEUT_HCL",
+      "kg_h": 3.37535
+    },
+    {
+      "component": "MEOH",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 0.304625
+    }
+  ],
+  "consumables_kg_h": {
+    "strong-acid-resin": 0.0644151,
+    "weak-base-resin": 0.0071632
+  },
+  "excluded": [
+    "POWER",
+    "MPS",
+    "LPS"
+  ],
+  "steps": [
+    {
+      "block": "MELT",
+      "title": "Polyphosphoric acid melt and phosphorylation",
+      "pmi": 9.11762,
+      "by_class": {
+        "reagents": 8.45277,
+        "solvents": 0.0,
+        "water": 0.664844,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "EXT",
+        "HYD",
+        "IEX"
+      ],
+      "cumulative_pmi": 1001.56
+    },
+    {
+      "block": "HYD",
+      "title": "Quench and polyphosphate hydrolysis",
+      "pmi": 22.2133,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 22.2133,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "EXT",
+        "IEX",
+        "MELT"
+      ],
+      "cumulative_pmi": 1001.56
+    },
+    {
+      "block": "EXT",
+      "title": "Phosphoric acid removal by amine extraction",
+      "pmi": 63.4202,
+      "by_class": {
+        "reagents": 6.38485,
+        "solvents": 0.0164756,
+        "water": 57.0188,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "HYD",
+        "IEX",
+        "MELT"
+      ],
+      "cumulative_pmi": 1001.56
+    },
+    {
+      "block": "IEX",
+      "title": "Ion-exchange separation of thiamine phosphates",
+      "pmi": 906.809,
+      "by_class": {
+        "reagents": 13.6131,
+        "solvents": 0.0,
+        "water": 893.196,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "EXT",
+        "HYD",
+        "MELT"
+      ],
+      "cumulative_pmi": 1001.56
+    },
+    {
+      "block": "CONC",
+      "title": "Vacuum concentration",
+      "pmi": 0.0,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "EXT",
+        "HYD",
+        "IEX",
+        "MELT"
+      ],
+      "cumulative_pmi": 1001.56
+    },
+    {
+      "block": "CRYS",
+      "title": "Antisolvent crystallisation, filtration and drying of the hydrate",
+      "pmi": 1.20631,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 1.20631,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "EXT",
+        "HYD",
+        "IEX",
+        "MELT",
+        "RECOV"
+      ],
+      "cumulative_pmi": 1002.77
+    },
+    {
+      "block": "RECOV",
+      "title": "Methanol recovery",
+      "pmi": 0.0,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "CRYS",
+        "EXT",
+        "HYD",
+        "IEX",
+        "MELT"
+      ],
+      "cumulative_pmi": 1002.77
+    },
+    {
+      "block": "EFFL",
+      "title": "Off-gas absorption and effluent neutralisation",
+      "pmi": 76.3196,
+      "by_class": {
+        "reagents": 15.2639,
+        "solvents": 0.0,
+        "water": 61.0557,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "CONC",
+        "CRYS",
+        "EXT",
+        "HYD",
+        "IEX",
+        "MELT",
+        "RECOV"
+      ],
+      "cumulative_pmi": 1079.09
+    }
+  ],
+  "atom_economy": [
+    {
+      "reaction": "PPA_FORM",
+      "by_product": {
+        "PPA": 1.0
+      },
+      "desired": "PPA"
+    },
+    {
+      "reaction": "E_TMP",
+      "by_product": {
+        "TMP": 0.668288,
+        "HCL": 0.14152,
+        "H3PO4": 0.190192
+      },
+      "desired": null
+    },
+    {
+      "reaction": "E_THDP",
+      "by_product": {
+        "THDP": 0.823516,
+        "HCL": 0.14152,
+        "H2O": 0.0349646
+      },
+      "desired": null
+    },
+    {
+      "reaction": "E_TTP",
+      "by_product": {
+        "TTP": 0.727463,
+        "HCL": 0.105186,
+        "H3PO4": 0.141363,
+        "H2O": 0.0259878
+      },
+      "desired": null
+    },
+    {
+      "reaction": "E_TETP",
+      "by_product": {
+        "TETP": 0.842838,
+        "HCL": 0.105186,
+        "H2O": 0.0519757
+      },
+      "desired": null
+    },
+    {
+      "reaction": "T_THDP",
+      "by_product": {
+        "THDP": 0.812379,
+        "H3PO4": 0.187621
+      },
+      "desired": null
+    },
+    {
+      "reaction": "T_TTP",
+      "by_product": {
+        "TTP": 0.720126,
+        "H3PO4": 0.279874
+      },
+      "desired": null
+    },
+    {
+      "reaction": "T_TETP",
+      "by_product": {
+        "TETP": 0.665262,
+        "H3PO4": 0.334738
+      },
+      "desired": null
+    },
+    {
+      "reaction": "H_TETP",
+      "by_product": {
+        "TTP": 0.837294,
+        "H3PO4": 0.162706
+      },
+      "desired": null
+    },
+    {
+      "reaction": "H_TTP",
+      "by_product": {
+        "THDP": 0.812379,
+        "H3PO4": 0.187621
+      },
+      "desired": null
+    },
+    {
+      "reaction": "H_THDP",
+      "by_product": {
+        "TMP": 0.778455,
+        "H3PO4": 0.221545
+      },
+      "desired": null
+    },
+    {
+      "reaction": "H_PPA",
+      "by_product": {
+        "H3PO4": 1.0
+      },
+      "desired": "H3PO4"
+    },
+    {
+      "reaction": "NEUT_P",
+      "by_product": {
+        "NA2HPO4": 0.797571,
+        "H2O": 0.202429
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT_HCL",
+      "by_product": {
+        "NACL": 0.764371,
+        "H2O": 0.235629
+      },
+      "desired": null
+    }
+  ],
+  "rme": [],
+  "findings": [
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step R101 forms H3PO4, PPA, TETP, THDP, TTP: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 376,
+      "ids": [
+        "R101"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:R101"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step R102 forms H2O, H3PO4, HCL, TETP, THDP, TMP, TTP: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 404,
+      "ids": [
+        "R102"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:R102"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step R201 forms H3PO4, THDP, TMP, TTP: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 446,
+      "ids": [
+        "R201"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:R201"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step R301 forms H2O, NA2HPO4: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 491,
+      "ids": [
+        "R301"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:R301"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step AB801 forms H2O, NACL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 794,
+      "ids": [
+        "AB801"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:AB801"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step N801 forms H2O, NA2HPO4, NACL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 806,
+      "ids": [
+        "N801"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:N801"
+    }
+  ],
+  "inputs": {
+    "lca/lca.yaml": "sha256:399aa1eb1068c67443e06f393213b44e5caa2cf97750696b50c23fe1533eeeb4",
+    "plant.yaml": "sha256:5baeef813a57a80e669970d90da736add2bb39fdbadfe7321a4492dc2105629e",
+    "process/flowsheet.yaml": "sha256:df056c4a7662164f0e21159f1979a2ba817c28ca665d523dfcee3d215d326934",
+    "process/materials.yaml": "sha256:7bd69e99ee58f343f850323d027c0be30da4039a00e3a28172ee756cee6cb7d1",
+    "process/reactions.yaml": "sha256:b731547f233718a4d86c79ad5ced2ec58769de16b3ce3b61df56bc086f368bd3",
+    "process/recipe.yaml": "sha256:99a783c185d0b3653661f841294693ec183702b9058192fe59823c9a68a3c53b"
+  }
+}

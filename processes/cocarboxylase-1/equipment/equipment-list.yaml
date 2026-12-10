@@ -1,5 +1,21 @@
-# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
-# Schema: `cheme schema equipment`; the fields: skill lists-sync.
-schema: pac/equipment-list/0.2
-provenance: assumed
-equipment: []
+# Equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
+# Sizes per batch from the recipe (process/recipe.yaml, D-004: 6.6 kg every 26 h) and the
+# flowsheet's year averages; design pressures, temperatures and materials are not set yet
+# (basic engineering); the materials named are usual choices, to be confirmed. All values ASSUMED.
+schema: cheme/equipment/v1
+equipment:
+  - {tag: R-101, type: StirredTankReactor, service: "Melt vessel: polyphosphoric acid from 85 % acid and P2O5, flash of the recycled syrup's HCl, thiamine dosed at 403 K, HCl to the absorber", notes: "0.08 m3 of batch in 0.16 m3 (the recipe's preferred size, 50 % full, D 0.54 m), glass-lined or Hastelloy for the hot phosphoric acid and HCl (D-004, D-009); P2O5 added as a solid by a screw or a hopper under nitrogen."}
+  - {tag: A-101, type: Scrubber, service: "HCl off-gas absorber (caustic soda 20 wt%)", notes: "0.0945 kmol/h of HCl in all, 2.2 kg per batch from R-101 (the recipe's vent); a packed or jet scrubber, plastic-lined (D-009)."}
+  - {tag: R-201, type: StirredTankReactor, service: "Quench and hydrolysis at 343 K, 1 h (M201 and R201)", notes: "8.4 kg/h x 26 h = 219 kg of batch, about 0.2 m3 working; glass-lined (D-007)."}
+  - {tag: E-201, type: HeatExchanger, service: "Raffinate cooler 343 to 303 K", notes: "0.28 kW year average (Q17)."}
+  - {tag: X-301, type: Extractor, service: "Extraction of phosphoric acid into 75 wt% trioctylamine in methyl isobutyl carbinol and back-extraction with NaOH (mixer-settlers, EX301, R301, SP301)", notes: "1.5 kg of extractant per kg of aqueous phase, 330 kg of extractant circulating per batch; extractant loss 0.066 kg/kg product (D-008)."}
+  - {tag: C-401, type: IonExchangeColumn, service: "Weak-base anion resin column (OH form), 4 cycles a batch", notes: "Bed 13.3 L (D 0.24 m, 0.30 m high), 0.27 L of resin used up per batch; NaOH 1.5 wt% regeneration (D-010)."}
+  - {tag: C-402, type: IonExchangeColumn, service: "Strong-acid cation resin column (H form), 5 cycles a batch: head cut, ThDP cut, HCl strip of the TMP", notes: "Bed 83.7 L (D 0.52 m, 0.40 m high), 2.1 L of resin used up per batch, 8.4 m3 of buffers and 0.84 m3 of 10 % HCl per batch (D-010)."}
+  - {tag: E-501, type: Evaporator, service: "Vacuum evaporator of the ThDP cut at 303 K (about 4 kPa)", notes: "5.7 kg/h of water, 3.9 kW (hand), condenser on chilled water (D-011)."}
+  - {tag: E-502, type: Evaporator, service: "Vacuum evaporator of the TMP strip eluate (water and free HCl off, syrup to the melt)", notes: "32.7 kg/h of water and HCl, 23.6 kW (hand); the largest heat duty of the plant; acid-resistant materials (D-011)."}
+  - {tag: CR-601, type: StirredTankReactor, service: "Antisolvent crystalliser, 4 volumes of methanol at 278 K, jacket on chilled water", notes: "3.6 kg/h x 26 h = 93 kg of slurry, about 0.15 m3 (D-011)."}
+  - {tag: F-601, type: Filter, service: "Nutsche filter and methanol cake wash", notes: "99.5 % of the crystals, 0.3 kg of liquor per kg of crystals, wash efficiency 0.9 (D-011)."}
+  - {tag: DR-601, type: Dryer, service: "Vacuum dryer at 298 K and about 3 kPa, hydrate water kept", notes: "8.5 kg of wet cake a batch; drying 24 h (ASSUMED, L-5); the vacuum pump's methanol condensed on chilled water (D-011)."}
+  - {tag: C-701, type: Column, service: "Methanol recovery column (batch, 8 h)", notes: "Reboiler 3.2 kW, condenser 2.5 kW year average (D-012)."}
+  - {tag: T-801, type: Tank, service: "Effluent neutralisation tank (NaOH trim to 0.05 wt%)", notes: "266 kg/h x 26 h = 6.9 t of effluent a batch (D-008)."}

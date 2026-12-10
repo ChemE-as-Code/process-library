@@ -1,0 +1,83 @@
+# Goal and scope of the cocarboxylase-1 LCI and screening LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/results.*, inventory.csv, gaps.csv, dataset.yaml,
+# manifest.json); never edit those by hand. DESIGN.md D-014.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Cradle-to-gate screening life cycle assessment of 1 kg of cocarboxylase tetrahydrate made from
+  purchased thiamine chloride hydrochloride in a batch plant at the concept stage: which purchased
+  inputs, utilities and wastes it exchanges, with open published factors where one was read and
+  documented proxies or gaps elsewhere. A partial screening carbon footprint with the phosphorus
+  load reported as an emission; not a multi-impact LCA (the library's tools give climate change
+  only), see D-014.
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of dried cocarboxylase tetrahydrate (14.4 wt% crystal water, 0.5 wt% free volatiles) at the plant gate to packing, stream S_PROD (D-002, D-014)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: DE
+technology: "Batch plant: polyphosphoric acid melt from 85 % phosphoric acid and P2O5, thiamine chloride hydrochloride dosed with HCl off-gas to an absorber, TMP recycled; quench and hydrolysis at 343 K; phosphoric acid extracted with tri-n-octylamine in methyl isobutyl carbinol and the extractant back-extracted with NaOH; weak-base and strong-acid resin columns (ThDP cut, TMP strip); vacuum concentration; antisolvent crystallisation of the tetrahydrate with methanol, filtration and vacuum drying at 298 K; methanol recovered by distillation; effluents neutralised"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [PROD]
+  source: "one product: the TMP co-product is recycled to the phosphorylation in the base case, so no allocation is needed (D-014); the sensitivity with TMP sold is in lca/README.md"
+flows:
+  # raw materials
+  - {key: "feed:THIAF", missing: "thiamine chloride hydrochloride is a purchased input; thiamine-1 (issue #1408) is not in the library yet. Connect to: processes/thiamine-1 once it exists (product thiamine chloride hydrochloride); no proxy is linked (D-014)", source: "flowsheet stream S_THIA (D-005)"}
+  - {key: "feed:H3PF", factor: "h3po4-85-proxy", proxy: "wet-process P2O5 of one plant stands for the P2O5 content of 85 % phosphoric acid; a lower bound, purified acid is higher (D-014)", source: "flowsheet stream S_H3P (D-005)"}
+  - {key: "feed:P2O5F", factor: "p2o5-proxy", proxy: "wet-process P2O5 of one plant stands for merchant P2O5 made from white phosphorus; a lower bound that leaves out the furnace and the P4 combustion (D-014)", source: "flowsheet stream S_P2O5 (D-005)"}
+  - {key: "feed:QWF", factor: "water-di", proxy: "mains water for process water", source: "flowsheet stream S_QW (D-007)"}
+  - {key: "feed:DIWF", factor: "water-di", proxy: "mains water for deionised water; the deionisation is not counted", source: "flowsheet streams S_W1 and S_W2 (D-010)"}
+  - {key: "feed:ORGF", missing: "tri-n-octylamine / methyl isobutyl carbinol 75:25 make-up: no background (D-014). Connect to: trioctylamine from octanol and ammonia, and methyl isobutyl carbinol from methyl isobutyl ketone hydrogenation", source: "flowsheet stream S_ORGF (D-008)"}
+  - {key: "feed:NAOHX", factor: "naoh-10", proxy: "Euro Chlor 2022 caustic soda at 10 wt%", source: "flowsheet stream S_NX (D-008)"}
+  - {key: "feed:NAOHC", factor: "naoh-1.5", proxy: "Euro Chlor 2022 caustic soda at 1.5 wt%", source: "flowsheet stream S_NC (D-010)"}
+  - {key: "feed:NAOHS", factor: "naoh-20", proxy: "Euro Chlor 2022 caustic soda at 20 wt%", source: "flowsheet stream S_NS (D-008)"}
+  - {key: "feed:NAOHT", factor: "naoh-20", proxy: "Euro Chlor 2022 caustic soda at 20 wt%", source: "flowsheet stream S_NT (D-008)"}
+  - {key: "feed:HCLR", missing: "hydrochloric acid 10 wt%: no background in this study. Connect to: processes/hydrogen-chloride-1 (hydrochloric acid 33 wt%, diluted), a co-product acid of chlorine chemistry (D-014)", source: "flowsheet stream S_HR (D-010)"}
+  - {key: "feed:MEOHF", missing: "methanol make-up: no background in this study. Connect to: processes/methanol-1 (D-014)", source: "flowsheet stream S_MEF (D-011)"}
+  # utilities
+  - {key: "feed:POWER", factor: "desnz-ghg-2026:electricity-gb", proxy: "UK grid factor stands for the German site (screening, D-014)", source: "flowsheet energy streams PR101 to PC701 (D-013)"}
+  - {key: "feed:MPS", factor: "steam-heat", proxy: "gas-boiler steam at 90 % efficiency, UK gas factor", source: "flowsheet energy streams Q2 and Q3 (D-013)"}
+  - {key: "feed:LPS", factor: "steam-heat", proxy: "gas-boiler steam at 90 % efficiency, UK gas factor", source: "flowsheet energy streams Q4, Q7, Q9, Q12 and Q13 (D-013)"}
+  - {key: "product:CW", factor: "cooling-water-heat", proxy: "ASSUMED 1 % of the heat as fan and pump electricity", source: "flowsheet energy streams Q1, Q5, Q6, Q14 to Q17 (D-013)"}
+  - {key: "product:CHW", factor: "chilled-water-heat", proxy: "ASSUMED COP 4 at 278 K", source: "flowsheet energy streams Q8, Q10, Q11 (D-013)"}
+  # outputs
+  - key: "product:WW"
+    factor: "wastewater-treatment-kg"
+    proxy: "UK municipal waste-water treatment per kg stands for the industrial plant (D-014)"
+    treatment: {kind: waste, route: "neutralised, salt-bearing effluent (NaCl, disodium phosphate, traces of thiamine esters, extractant and methanol) to the site's biological waste-water treatment with phosphorus removal (D-014)"}
+    source: "flowsheet stream S_WW (D-012)"
+  - key: "product:COND"
+    free: true
+    source: "flowsheet stream S_C1: the ThDP cut's condensate, water with no solute, reused as make-up water on the site (ASSUMED, D-014)"
+consumables:
+  - id: strong-acid-resin
+    title: Strong-acid cation resin of C-402 used up
+    unit: kg
+    column: C402
+    source: "the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles x 0.8 kg/L (D-010)"
+    missing: "not mapped yet (D-014); connect to: sulfonated polystyrene-divinylbenzene cation resin"
+    disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", missing: "not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg"}
+  - id: weak-base-resin
+    title: Weak-base anion resin of C-401 used up
+    unit: kg
+    column: C401
+    source: "the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles x 0.7 kg/L (D-010)"
+    missing: "not mapped yet (D-014); connect to: weak-base polystyrene anion resin"
+    disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", missing: "not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg"}
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: "design basis operating_hours_per_year 7920 (ASSUMED, the recipe's hours); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: vessel-vents, method: storage-tank, equipment: [R101, R102, R201, EX301, CR601, D601], reason: "No P&ID yet: the nitrogen pad displaced from the melt and quench vessels, the extractor's MIBC vapour and the methanol vapour of the crystalliser and the dryer's vacuum pump exhaust are not estimated beyond the losses the balance counts (open for basic engineering, D-014)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2100"}
+  modelling: {principle: attributional}
+  geography: {description: "Generic fine-chemicals site in Germany (EU grid and steam), thiamine supplied from outside the EU; UK background factors as proxies (DE); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1405, unreviewed"
