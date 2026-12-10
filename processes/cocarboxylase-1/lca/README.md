@@ -11,15 +11,15 @@ the foreground of the batch plant; no construction, no transport of supplies, no
 Partial screening carbon footprint **49.7** with gaps (thiamine, hydrochloric acid 33 %, methanol, the extractant, two resins, ferric chloride and their disposal),
 every factor a proxy or an estimate of one published number. It is a lower bound of a cradle-to-gate result: the gaps and the proxies (thermal-route
 P2O5 above the wet-process one) all add. Contributions (results.md): LP steam 28.8 (58 %), chilled water 5.0, P2O5 4.8, caustic soda 5.1, phosphoric acid 3.7,
-electricity 1.2, MP steam 0.75, rest below 1 each. 77 % of the steam is the evaporation of the HCl strip eluate. The once-through variant of the first version (the strip
+electricity 1.2, MP steam 0.75, rest below 1 each. 76 % of the steam is the evaporation of the HCl strip eluate. The once-through variant of the first version (the strip
 condensate neutralised) gave 59.0 (DESIGN.md D-017).
 
 | purchased input | per kg | factor and status | note |
 |---|---|---|---|
 | thiamine chloride hydrochloride | 1.29 kg | gap in the core run; linked to thiamine-1 (product THCL) in the Atlas build | thiamine-1 has no climate total yet (every contribution a gap, sited in China): the link adds structure, not a number; every 10 kg CO2e/kg of thiamine adds 12.9 |
-| phosphoric acid 85 %, P2O5 | 4.35, 3.48 kg | PROXY, wet-process P2O5 of one plant (Alimatun et al. 2024, CO2 only, CC BY 4.0) | lower bound and unrepresentative in kind (fertiliser grade, coal-fired power, 37 % sea transport); thermal P2O5 at 3 to 5 kg CO2e/kg would add 5 to 12 (ASSUMED order, 1 kg/kg of P2O5 adds 3.5) |
+| phosphoric acid 85 %, P2O5 | 4.34, 3.47 kg | PROXY, wet-process P2O5 of one plant (Alimatun et al. 2024, CO2 only, CC BY 4.0) | lower bound and unrepresentative in kind (fertiliser grade, coal-fired power, 37 % sea transport); thermal P2O5 at 3 to 5 kg CO2e/kg would add about 6 to 13 (ASSUMED order, 1 kg/kg of P2O5 adds 3.5) |
 | caustic soda (10, 1.5, 20 wt%) | 85 kg of solutions | ESTIMATE from Euro Chlor 2022, Table 11 (EF method, 0.66 kg CO2-eq per kg NaOH) | |
-| hydrochloric acid 33 % | 3.0 kg | gap in the core run; linked to hydrogen-chloride-1 | 0.99 kg HCl (100 %) per kg; at 0.5 to 1.5 kg CO2e per kg HCl (ASSUMED order) 1.5 to 4.5, while the once-through variant had 13.4 kg HCl (7 to 20) |
+| hydrochloric acid 33 % | 3.0 kg | gap in the core run; linked to hydrogen-chloride-1 | 0.99 kg HCl (100 %) per kg; at 0.5 to 1.5 kg CO2e per kg HCl (ASSUMED order) 0.5 to 1.5, while the once-through variant had 13.4 kg HCl (7 to 20) |
 | methanol | 1.2 kg | gap in the core run; linked to methanol-1 | |
 | ferric chloride (phosphorus precipitation) | 18.1 kg | gap | ASSUMED 1.5 mol Fe per mol P removed at 90 % removal; about 15 kg of sludge per kg |
 | steam, electricity, cooling, chilling | 125 kWh, 6.7 kWh, 15 + 109 kWh | ESTIMATE / PUBLISHED (DESNZ 2026, UK as proxy) | gas boiler 90 %, chiller COP 4 ASSUMED |

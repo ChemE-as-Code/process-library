@@ -119,7 +119,7 @@ P2O5 (6.19 mol/h) on the 2.5 kg/h of dried melt (about 1.7 kJ/(kg K)) gives abou
 (candidate core issue). Dosed over 3 h the load is about 2.1 kW, small for a 0.08 m3 jacketed vessel; the real hazards are (i) P2O5 lumps that skin over
 and then dissolve at once (accumulation), (ii) water ingress from wet feed, the recycled syrup (D-005) or a steam or cooling-water jacket leak (the model
 heats FL101 with 11 bar steam and cools R101 with cooling water), (iii) P2O5 dust and HCl. Plant practice is a closed, nitrogen-blanketed solids feeder with
-rate and temperature interlocks and a thermal-oil jacket, or commercial polyphosphoric acid (D-001). The vent of R102 peaks at 0.66 m3/h of HCl (recipe);
+rate and temperature interlocks and a thermal-oil jacket, or commercial polyphosphoric acid (D-001). The vent of R102 peaks at 0.67 m3/h of HCl (recipe);
 the vent capacity 10 m3/h is ASSUMED.
 
 ## D-010 Resin columns
@@ -136,12 +136,12 @@ dominate the PMI (D-016); the volumes are the example's laboratory ratios scaled
 Rejected: a displacement or gradient model (no isotherms exist, core#450 gives the step contract only).
 
 ## D-011 Concentration, crystallisation and drying
-Decision: the ThDP cut is evaporated to about 40 wt% (the example: 1.2 L to 0.1 L), cooled and crystallised with 2.6 kg of methanol per kg
+Decision: the ThDP cut is evaporated to about 29 wt% ThDP (stream S_CONC; the example: 1.2 L to 0.1 L), cooled and crystallised with 2.6 kg of methanol per kg
 (4 volumes, ASSUMED density arithmetic) as the tetrahydrate: an imposed yield of 0.76 of the dissolved ThDP (no sourced solubility
 table: the table form of core ADR 0091 needs data we do not have; the split of the example's 61 % is ASSUMED), filter with 99.5 %
 solid recovery, 0.3 kg of liquor per kg of crystals and a wash of 15 % of the methanol (efficiency 0.9, ASSUMED). The dryer runs at 298 K, 3 kPa to
 0.25 wt% free volatiles, mostly methanol (about 2500 ppm, below the ICH Q3C(R9) class 2 limit of 3000 ppm; at 0.5 wt% it would have been 5000 ppm), with the hydrate
-declared (`dryer.hydrate`), so the 14.4 wt% crystal water stays (a total-water specification of 14.0 to 16.0 % as in SRC-3 is the loss on drying plus the crystal water).
+declared (`dryer.hydrate`), so the 14.5 wt% crystal water stays (a total-water specification of 14.0 to 16.0 % as in SRC-3 is the loss on drying plus the crystal water).
 The time to reach 0.25 % at 25 C is not sourced (L-5). TMP syrup: the strip eluate is evaporated (97 % of the water and 95 % of the HCl off, ASSUMED) and
 recycled without the example's methanol precipitation (L-4); the TMP isolation of the example would add about 13 kg of methanol per kg of TMP bishydrochloride (2 L per 153 g) before recovery.
 Product check: the ThDP crystals carry 0.5 % of the cut's TMP and salts in their cake liquor; the 98 % HPLC purity is not modelled (L-6).
@@ -153,7 +153,7 @@ Product check: the ThDP crystals carry 0.5 % of the cut's TMP and salts in their
 Duties from the models: R101, R102, R201, R301, CR601, AB801, N801 (conversion steps and batch models, `propagate`). Hand arithmetic
 (ASSUMED): the syrup drying FL101 0.8 kW, quench heat-up 0.15 kW, evaporators 3.9 and 23.6 kW (latent heat of 2430 kJ/kg at 303 K plus the desorption of
 the HCl at about 60 MJ/kmol, not read), recovery column 3.2/2.5 kW, raffinate cooler 0.28 kW, dryer 0.0547 kW (from `cheme process crystallizers`).
-Power per machine is an ASSUMED year average (6.7 kWh/kg in all). LP steam is 122 kWh/kg: 77 % of it is the evaporation of the HCl strip
+Power per machine is an ASSUMED year average (6.7 kWh/kg in all). LP steam is 122 kWh/kg: 76 % of it is the evaporation of the HCl strip
 eluate (E-502), the largest heat duty (336 of the 450 MJ/kg); the recycle of its condensate (D-017) does not remove it, the levers are a smaller or
 counter-current strip (1 to 1.5 CV), a TMP-selective resin (Lewatit OC1060, 7.5 % HCl, US 4,999,112 in the issue) or not recovering the TMP. Running E-502
 warmer (TMP as the stable end product of the 70 C hydrolysis, ASSUMED stable at 60 to 80 C) would let cooling water replace chilled water at its condenser.
