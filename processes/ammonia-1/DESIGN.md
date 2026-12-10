@@ -1973,6 +1973,40 @@ Rejected: keeping 890.63 kJ/mol and naming its real source. process-library#321 
 it matches the superior calorific value of methane at 25 C in ISO 6976 tables, but that standard
 was not read for this design, and the WebBook value is open and was read.
 
+## D-051 HAZOP H-01 reassessed for P-106, the loops and the relief cases; agent, not a team (2026-12-10)
+Decision: H-01 is revised by stable id for the three analysed inputs that had changed since its
+stamp, and then re-stamped (`cheme safety hazop stamp H-01 --write`). The reassessment was
+made by an agent acting as an independent HAZOP facilitator; no team met, nothing is accepted,
+and every added or changed entry is `status: proposed, by: agent`. The record is the study's
+`notes:` item (4).
+- **pid/P-106.xml**: the only engineering change is the DW-1073 low-point drain of D-047
+  (tee DW1073_LPD downstream of FV-1508, ball valve, blind flange). It opens a new release path
+  from V-302 at grade: new deviation N8-OL, scenario S71 (medium), safeguard SG60 (the blind),
+  action A48 (draining procedure; consider a valve or check valve towards V-302).
+- **control/loops.yaml** (D-040): five setpoints changed, no fail position, alarm, interlock or
+  final element. No scenario rests on these values. The reassessment found that the ratio links
+  were left at the pre-D-040 case: FIC-1006 3.146 kg steam per kg gas (D-040 S6/S3 = 3.340,
+  so steam to carbon about 2.83 instead of 3.0 if configured as written) and FIC-1201 2.277
+  (now 2.477), and the FIC-1006 setpoint 92,834 kg/h (S6 now 92,567). Recorded as scenario S76
+  (medium) and action A50; **control/loops.yaml is not changed here** (a design-data change for
+  the control engineer).
+- **piping/special-items.yaml**: the S8 relief cases of D-033 (made before the migration, and
+  the reason #1444 did not re-stamp) were reassessed: the eight PSV safeguards carry their set
+  pressure and governing case; no relief device is credited, because no orifice, relief line or
+  header is sized and the relief study finds them far too small (R-5). Findings R-1 to R-5 were
+  carried into the study: S72 (methanator section over design on a K-501 stop, high, A52), S73
+  (K-701 suction, high, A53), S74 (MP header with the process steam blocked, very high, A36,
+  A51), S75 (E-303 cooling water loss, high), S77 (PSV-1310 relief path chokes on a plant power
+  failure, very high, A51), and A49 (PSV-1513 discharges hydrogen-rich gas to atmosphere). The
+  relief loads predate D-040 (A54). The migration itself (#1444) changed no value: the lists and
+  design basis read through core's reader are equal before and after.
+No existing rating changed. Ratings of the new scenarios are initial only, agent proposals.
+Reason: the `cheme.hazop-input-changed` warnings on H-01 needed a real reassessment, not a
+stamp, because the changes were engineering changes.
+Rejected: re-stamping without reassessment; changing the P&ID, loops or relief data to close a
+finding (the team and the discipline owners decide; each is an action); crediting a relief
+device whose case exists but whose relief path is not sized.
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3
