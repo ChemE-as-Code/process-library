@@ -282,9 +282,9 @@ flows += ([{"key": "feed:BGS", "free": True, "source": "heat of the plant's own 
     {"key": "feed:AIRF", "free": True, "source": "ambient air, resource without burden (the compressor power is in feed:POWER)"},
     {"key": "feed:AIRB", "free": True, "source": "ambient combustion air of the biogas boiler"},
     {"key": "product:BGSTEAM", "free": True, "source": "heat of the biogas boiler used inside the plant (internal)"},
-    {"key": "product:BGX", "free": True, "source": (f"surplus biogas, {100 * CH4_SURPLUS / CH4_DIGESTER:.0f} % of the digester methane ({CH4_SURPLUS * HOURS / PROD_YEAR:.1f} kg of methane per kg of product): fired for the finishing-suite air heating "
-                                                     f"and the steam-in-place where the boiler's spare heat falls short (consumable gmp-sip-heat-surplus, {FROM_SURPLUS / PROD_YEAR:.2f} kWh per kg), the rest, {CH4_LEFT / PROD_YEAR:.2f} kg of methane per kg, flared on site "
-                                                     f"(consumable surplus-biogas-flared): both charged with their unburnt methane and their share of the fossil carbon, no credit (D-010)")
+    {"key": "product:BGX", "free": True, "source": (f"surplus biogas, {100 * CH4_SURPLUS / CH4_DIGESTER:.0f} % of the digester methane ({CH4_SURPLUS * HOURS / PROD_YEAR:.1f} kg of methane per kg of product): {CH4_LEFT / PROD_YEAR:.2f} kg of its methane per kg flared on site "
+                                                     f"(consumable surplus-biogas-flared); only where the boiler's spare heat falls short of the finishing-suite air heating and the steam-in-place is it fired for them "
+                                                     f"(consumable gmp-sip-heat-surplus, {FROM_SURPLUS / PROD_YEAR:.2f} kWh per kg): both charged with their unburnt methane and their share of the fossil carbon, no credit (D-010)")
                                                     if c.STEAM == "biogas" else "biogas not fired by the idle boiler: flared on site (consumable surplus-biogas-flared, with its unburnt methane and its share of the fossil carbon), no credit (D-010)"},
     {"key": "product:VENT", "emission": True, "source": "fermenter and seed off-gas"},
     {"key": "product:STACK", "emission": True, "source": "boiler flue gas"},
