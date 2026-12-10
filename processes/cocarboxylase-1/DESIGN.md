@@ -8,7 +8,7 @@ Tools: the library's pinned core, ChemE-as-Code/core commit 067587fa (cheme-as-c
 Commands that pass: `cheme fmt`, `cheme validate` (0 errors, 0 warnings), `cheme process build`,
 `cheme process propagate --fill` and `--check` (three recycles and seven specifications converged), `cheme process streams`,
 `cheme process recipe`, `cheme process columns`, `cheme process crystallizers`, `cheme process reactor-hazards`,
-`cheme assess metrics`, `cheme assess lca --write` and `--check`; `python scripts/balance.py` closes mass and the elements
+`cheme assess metrics`, `cheme assess lca --write` and `--check`; `cheme run scripts/lca_chain.py` and `python scripts/lca_range.py` (D-019), `scripts/evaporator_options.py` (D-018, with core's `props` and `cantera` extras); `python scripts/balance.py` closes mass and the elements
 C, H, N, O, P, S, Cl, Na over the plant boundary to better than 5e-6.
 
 ## Sources
@@ -36,8 +36,21 @@ C, H, N, O, P, S, Cl, Na over the plant boundary to better than 5e-6.
   wet-process plant in Indonesia, CO2 only, coal-fired captive power, 36.8 % of it the sea transport of the rock.
 - SRC-8 thermo 0.6.1 and chemicals 1.5.2: formation enthalpies (P4O10 -3009.94 kJ/mol, H3PO4(l) -1271.7, H4P2O7(l) -2231.7, H2O(l) -285.825) and
   latent heats; package values, ADR 0037 of the library.
+- SRC-9 Persson, Persson and Astrom (2021), Sustainability 13(13), 7416, doi 10.3390/su13137416 (CC BY 4.0), section 4, last paragraph: 0.395 kg CO2 per kg FeCl3
+  for virgin iron chloride (from the Sydvatten Climate Account Report 2020; boundary and method not stated). A producer's press release (Ferr-Tech via Water Alliance,
+  4 September 2025) gives 0.34 kg CO2-eq per kg of 40 % solution, basis not stated: used for the range only.
+- SRC-10 LANXESS, Lewatit Scopeblue brochure 02/2025, p. 9: 2.30 kg CO2-eq per litre of the acrylic weak-acid resin Lewatit S 8227 (2022, cradle to gate, ISO 14067
+  PCF engine); for polystyrene resins only relative savings are published. One value quoted as a fact (the brochure reserves all rights).
+- SRC-11 ESIG/OSPA eco-profile of the oxo alcohols (22 November 2021), section 1.4.2 p. 7 and Table 13 p. 31: n-butanol 2.48 kg CO2-eq per kg (EF 3.0, European
+  average 2018); the practitioner's background is a commercial database, the result is published openly.
+- SRC-12 HCl-water azeotrope: Bonner and Titus (1930), J. Am. Chem. Soc. 52, 633, as reprinted in US 9,663,427 B2 (Description, the table after "partially reprinted in
+  the Table hereafter"): 23.42 wt% HCl at 50 Torr (48.74 C) to 20.22 wt% at 760 Torr (108.58 C). US EPA, TRI guidance for hydrochloric acid, EPA 745-B-19-017 (2019),
+  section 3 p. 5 (20.222 wt%, 108.584 C at 101 kPa) and Appendix A, Tables A-1 and A-2 (vapour over 9.86 wt% acid at 40 to 50 C: 0.04 to 0.06 mol% HCl).
+- SRC-13 EU Best Available Techniques Reference Document for the Food, Drink and Milk Industries (JRC 2019, EUR 29978 EN): steam per t of water evaporated 1.1 to 1.2
+  (single effect), 0.6 to 0.7 (two), 0.4 (three) (Annex, p. 745); MVR about 10 kWh per t of water (section 2.3.2.2.4.1, p. 95) and 0.015 kWh/kg in Table 2.41 (p. 94).
+  EU Energy Efficiency BREF (2009), section 3, pp. 170 to 172: MVR compressor energy 5 to 10 % of the heat delivered, COP 10 to 30.
 - Searched and not available: pyrophosphoric acid hydrolysis kinetics in strong acid (Mitra, Malhotra and Jain 1966, Trans. Faraday Soc. 62, 173, abstract
-  only, paywalled); a thermal-route phosphoric acid or P2O5 footprint; any LCA of thiamine phosphates; a solubility of ThDP in water-methanol.
+  only, paywalled); a thermal-route phosphoric acid or P2O5 footprint; any LCA of thiamine phosphates; a solubility of ThDP in water-methanol; an absolute PCF of a polystyrene ion-exchange resin; an open case of MVR on hydrochloric acid.
 
 ## D-001 Route (2026-12-10)
 Decision: polyphosphoric acid melt (P2O5 in 85 % phosphoric acid) phosphorylation of thiamine chloride hydrochloride, quench and
@@ -155,21 +168,23 @@ Duties from the models: R101, R102, R201, R301, CR601, AB801, N801 (conversion s
 the HCl at about 60 MJ/kmol, not read), recovery column 3.2/2.5 kW, raffinate cooler 0.28 kW, dryer 0.0547 kW (from `cheme process crystallizers`).
 Power per machine is an ASSUMED year average (6.7 kWh/kg in all). LP steam is 122 kWh/kg: 76 % of it is the evaporation of the HCl strip
 eluate (E-502), the largest heat duty (336 of the 450 MJ/kg); the recycle of its condensate (D-017) does not remove it, the levers are a smaller or
-counter-current strip (1 to 1.5 CV), a TMP-selective resin (Lewatit OC1060, 7.5 % HCl, US 4,999,112 in the issue) or not recovering the TMP. Running E-502
+counter-current strip (1 to 1.5 CV), two or three effects or vapour recompression (D-018), a TMP-selective resin (Lewatit OC1060, 7.5 % HCl, US 4,999,112 in the issue) or not recovering the TMP. Running E-502
 warmer (TMP as the stable end product of the 70 C hydrolysis, ASSUMED stable at 60 to 80 C) would let cooling water replace chilled water at its condenser.
 GMP finishing utilities (HVAC, WFI, clean steam) are NOT included (not requested for non-sterile bulk; `cheme assess facility-utilities` can add them).
 
 ## D-014 LCA
 Decision: cradle-to-gate screening of 1 kg of tetrahydrate with `cheme assess lca`: purchased inputs with a published factor where one was read
 (caustic soda, SRC-6; the P2O5 of phosphoric acid and P2O5, SRC-7, as a PROXY lower bound; mains water and gas-boiler steam, DESNZ 2026
-as proxies for the German site; electricity DESNZ UK), the rest gaps in the core run. Result 49.7 kg CO2e/kg (partial, lca/results.md): steam 58 %,
-chilled water 10 %, P2O5 and phosphoric acid 17 %, caustic soda 10 %. Gaps in the core run: thiamine (1.29 kg/kg), hydrochloric acid 33 % (3.0 kg/kg), methanol, the extractant,
-the resins and the ferric chloride (D-017). `lca/mappings.yaml` links thiamine (processes/thiamine-1, product THCL, kg for kg), the 33 % HCl
-(hydrogen-chloride-1) and the methanol (methanol-1) for the Atlas build; the thiamine link resolves once thiamine-1 is on main, and thiamine-1 has no climate
-total yet (every contribution a gap, sited in China): the link adds structure, not a number. phosphoric-acid-1 is not linked: it makes the 54 wt% P2O5 wet-process acid,
-not the purified 85 % grade. The EF method of SRC-6 and the CO2-only factor of SRC-7 differ from the IPCC 2021 GWP100 of the other factors (the method mix is flagged);
-the P2O5 and acid proxies are unrepresentative in kind (fertiliser grade, coal-fired power, 37 % sea transport) as well as in size. The TfS PCF form is not
-produced: the result is partial and the factors are proxies. Allocation: none (one product); sensitivity with TMP sold in lca/README.md.
+as proxies for the German site; electricity DESNZ UK), proxies for the consumables (revision of 2026-12-10, SRC-9 to SRC-11): ferric chloride 0.395 kg CO2 per kg
+FeCl3 (SRC-9), the two resins 2.875 and 3.286 kg CO2-eq per kg (SRC-10's acrylic resin, 2.30 per litre, over 0.8 and 0.7 kg/L), their incineration 1.2 per kg
+(the carbon burnt, ESTIMATE), the extractant 3.05 per kg (Tier 0 stoichiometry on SRC-11's oxo-alcohol profile). Result **58.2 kg CO2e/kg** (lca/results.md; 49.7 before
+the consumables had factors): LP steam 28.8, ferric chloride 7.2, chilled water 5.0, P2O5 4.8, caustic soda 5.1, phosphoric acid 3.7, electricity 1.2, resins 1.2.
+It stays a LOWER BOUND: thiamine (1.29 kg/kg), hydrochloric acid 33 % (3.0 kg/kg) and methanol are gaps in this folder's core run (linked to thiamine-1,
+hydrogen-chloride-1 and methanol-1 in `lca/mappings.yaml` for the Atlas build, where core cannot resolve them), and so is the disposal of the ferric phosphate sludge.
+The best estimate with these three linked is the screening chain of D-019. phosphoric-acid-1 is not linked: it makes the 54 wt% P2O5 wet-process acid,
+not the purified 85 % grade. The EF method of SRC-6 and SRC-11, the CO2-only factors of SRC-7 and SRC-9 differ from the IPCC 2021 GWP100 of the other factors (the method mix is flagged);
+the P2O5 and acid proxies are unrepresentative in kind (fertiliser grade, coal-fired power, 37 % sea transport) as well as in size; the resin proxy is an acrylic, not a polystyrene, resin.
+The TfS PCF form is not produced: the result is partial and the factors are proxies. Allocation: none (one product); sensitivity with TMP sold in lca/README.md.
 Eutrophication: the library tools have no category; the phosphorus load is in lca/README.md (hand calculation, CML and EF).
 
 ## D-015 Balances and cross-check
@@ -184,7 +199,7 @@ Elements per kg of crystals: P 2.686 in (0.125 in the product, 2.56 to the efflu
 `scripts/sensitivity.py` (scratch copies, rerun with core, table in lca/README.md). The five assumptions that drive the results: (1) the resin cycle
 volumes (strip, rinse, equilibration) and the cycles, scaled from the example's bed ratios; (2) the HCl strip evaporation duty (hand arithmetic, no HCl
 recovery by distillation); (3) the TMP recycle and its recoveries (thiamine 1.29 against 3.5 kg/kg without it); (4) the crystallisation yield and the cut
-yield (61 % over both is sourced, the split is not); (5) the missing backgrounds (thiamine, HCl, methanol) and the proxy factors of phosphoric acid and caustic soda.
+yield (61 % over both is sourced, the split is not); (5) the thiamine's footprint (35 % of the best estimate, D-019) and the proxy factors of phosphoric acid, ferric chloride and caustic soda.
 
 ## D-017 HCl strip acid recycled, effluent neutralised to the buffer, phosphorus precipitated
 Decision (review F2, F6): the condensate of E-502 (about 9.8 wt% HCl, 95 % of the strip's HCl) is the next strip acid: a tank M402 mixes it with 33 wt% HCl
@@ -195,6 +210,46 @@ back-extraction excess; 33 wt% HCl (1.0 kg/kg) neutralises it to the NaH2PO4 / N
 meets a sewer limit of pH 6 to 9. The effluent is a high-strength stream (about 3 g P/L): the P is precipitated on site with ferric chloride at an ASSUMED 1.5 mol Fe per mol of P removed and 90 %
 removal, 18.1 kg FeCl3 per kg of product, about 15 kg of dry sludge, 12 kg of chloride returned to the effluent; this is counted as a consumable in lca/lca.yaml, not in the flowsheet.
 The back-extract (S_PHAQ, about 15 wt% Na2HPO4) is a candidate for sale or crystallisation instead. Below the 20 wt% azeotrope the condensate strength drifts over a batch, so M402 is a hold tank.
+
+## D-018 E-502: single effect kept as the base, two and three effects and MVR simulated (2026-12-10)
+E-502 (the TMP strip eluate, 34.3 kg/h at 10 wt% HCl, 32.7 kg/h of vapour) takes 23.6 of the 30.3 kW of LP steam and condenses the same heat on chilled water:
+26.5 kg CO2e per kg of product, 46 % of the library result. Core has no multiple-effect or vapour-recompression model (skill unit-ops-evaporation) and its
+`process pinch` needs a recorded simulation run, which this plant cannot have (L-7), so `scripts/evaporator_options.py` writes the hand models on core's data
+(stream table, core's HCl-H2O electrolyte route for the feed's water activity 0.862 at 298 K, IAPWS-95 water from `chemicals`) to
+`lca/screening/evaporator-options.md`. Results per kg of product (the base duty kept, each option scaled by the base's ratio of flowsheet to model duty):
+
+| E-502 | LP steam kWh | electricity kWh | E-502 kg CO2e | |
+|---|---|---|---|---|
+| single effect, 303 K, chilled-water condenser (base) | 93.2 | 1.2 | 26.5 | |
+| two effects, 353 K to 313 K, cooling-water condenser | 57.5 | 1.6 | 14.0 | -12.6 |
+| three effects | 40.7 | 2.0 | 10.0 | -16.5 |
+| MVR at 333 K, 8 K driving difference, isentropic 0.70 (ASSUMED), 69 kWh per t of water, COP 10.5 | 17.0 (trim) | 9.2 | 5.7 | -20.8 |
+
+The economies (1.18, 0.73 and 0.52 kg steam per kg water) match SRC-13's 1.1 to 1.2, 0.6 to 0.7 and 0.4 t/t; the MVR's 69 kWh/t and COP 10.5 sit above SRC-13's 10 to 15 kWh/t for
+dairy because the acid's boiling-point rise (up to 10.6 K at the azeotrope, SRC-12) raises the lift. Three effects leave 12 K per effect between 353 and 313 K (falling film).
+Decision: the single-effect batch evaporator stays the base case. Multiple effects and MVR are standard for large continuous duties (SRC-13), but E-502 handles
+33 kg/h of vapour a year on average, batch-wise, in hot HCl service (graphite or fluoropolymer; no open case of MVR on hydrochloric acid was found), and the
+options assume a buffer tank and continuous operation. They are the largest lever on the footprint after the thiamine: two effects take 12.6 kg CO2e/kg
+off, MVR 20.8 (lca/screening/chain-range.md applies them to the lower bound and the best estimate). Not modelled: fouling, the batch-wise rise of the boiling point,
+materials and cost.
+Azeotrope check (SRC-12): HCl-water has a maximum-boiling azeotrope at 20.2 wt% (101.3 kPa) to 23.4 wt% (6.7 kPa). The feed (10.0 wt%) and the condensate
+(9.8 wt%) are below it, so the condensate can be the strip acid (D-017); below it the vapour is leaner in HCl than the liquid (SRC-12: 0.04 to 0.06 mol% over
+5.14 mol% at 40 to 50 C), so the first vapour of a batch is nearly water and the residue concentrates towards the azeotrope. With 97 % of the water off and the
+esters as bishydrochlorides, a residue at the azeotrope keeps more HCl than the ASSUMED split of D-011: 88 % of the HCl leaves, not 95 % (0.91 kg HCl per kg
+of product more to FL101's vent and the absorber, more strip make-up): +0.9 kg CO2e/kg, a sensitivity (lca/screening/chain-range.md); the split is kept (L-11).
+
+## D-019 Screening chain: thiamine, HCl and methanol linked; lower bound, best estimate and range (2026-12-10)
+`scripts/lca_chain.py` builds in a scratch copy (build/chain/) what core cannot resolve from this folder: thiamine-1's screening chain (its D-019: 25.6 kg CO2-eq
+per kg of thiamine chloride hydrochloride, Chinese grid, ten stoichiometric proxies, its gaps listed), hydrogen-chloride-1 and methanol-1 with what their mappings
+link (chlor-alkali-1, hydrogen-1) on this study's factors (UK grid for the German site). Outputs in `lca/screening/`: chain-results.md (core's report),
+chain-contributions.csv; `scripts/lca_range.py` writes chain-range.md. Results per kg of tetrahydrate:
+- lower bound **58.2** (the library result, D-014; 49.7 in the first version);
+- best screening estimate **92.5**: thiamine 33.0 (1.29 kg x 25.6), LP steam 28.8, ferric chloride 7.2, chilled water 5.0, P2O5 4.8, caustic soda 5.1, phosphoric acid 3.7,
+  methanol 0.97, hydrochloric acid 0.29;
+- range **80.0 to 137.4** (thiamine at its own range 17.5 to 42.4; P2O5 and acid x1 to x2; ferric chloride 0.34 to 0.85 per kg; resins x0.5 to x3; HCl and methanol
+  x0.8 to x1.3; the German grid instead of the UK one; all ASSUMED or as SRC-9 to SRC-11 give).
+With MVR on E-502 the best estimate is 71.7 (two effects 79.9). Gaps left (none in any number): the ferric phosphate sludge's disposal, the thiamine chain's gaps
+(salt landfill, incinerator fuel, upstream catalysts and wastes) and the HCl and methanol entries' own. Not a supplier PCF and not a complete LCA.
 
 ## Limits
 - L-1 One gram-scale patent example scaled to a plant; no producer batch data (the open item of the brief).
@@ -209,3 +264,4 @@ The back-extract (S_PHAQ, about 15 wt% Na2HPO4) is a candidate for sale or cryst
   purge but the column cuts; the model has no impurity species, so build-up cannot be assessed (open item).
 - L-10 GMP: non-sterile bulk only; Purified Water for the final steps, endotoxin and bioburden control of the resin beds for a parenteral grade, a classified area for crystallisation,
   drying and packing, and HVAC are not modelled.
+- L-11 The HCl split of E-502 (95 % of the HCl with 97 % of the water) is ASSUMED; the azeotrope (D-018) bounds it at about 88 % unless the syrup is boiled further down.

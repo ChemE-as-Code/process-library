@@ -1,0 +1,27 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of the balance. Design pressures, temperatures, sizes and materials are not
+# set (basic engineering); stainless steel or better is the usual choice for the hot alkaline
+# potassium liquor (US 5,770,769 A uses zirconium internals in the saponification against
+# corrosion and yield loss), to be confirmed. All values ASSUMED unless a source is named
+# (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: r_101, TagName: R-101, type: Reactor, EquipmentDescription: "MMP loop reactor with circulation pump and cooler: acrolein and methyl mercaptan dosed separately into the circulating MMP (10 kg/kg), amine catalyst, 40 C, 200 kPa(a)",
+     note: "Cooling water 2.22 MW (Q1, core's conversion duty). Thermal screen at the feed point: 37 K rise, MTSR 348 K against an MTT of 391 K, only with the circulation running (DESIGN.md D-013, D-016)."}
+  - {id: v_101, TagName: V-101, type: Vessel, EquipmentDescription: "Lights stripper: unreacted acrolein and methyl mercaptan to the off-gas (thermal oxidation)", note: "16 kg/h of off-gas, about 80 mol% methyl mercaptan: toxic and flammable (D-004, D-016)."}
+  - {id: c_101, TagName: C-101, type: Column, EquipmentDescription: "MMP column under vacuum: MMP overhead, heavy ends to incineration",
+     note: "Top about 5 kPa(a) and 350 K, reflux 0.5 (ASSUMED); LP steam reboiler 2.72 MW (Q2), condenser 2.71 MW (Q3) (D-004)."}
+  - {id: r_201, TagName: R-201, type: Reactor, EquipmentDescription: "Hydantoin reactor: loop reactor and tubular after-reactor, 115 C, 1600 kPa(a) (US 5,770,769 A Examples 3 and 4)",
+     note: "Cooling water 1.26 MW (Q4, core's conversion duty) on an ASSUMED heat of reaction (D-012). HCN service."}
+  - {id: e_301, TagName: E-301, type: HeatExchanger, EquipmentDescription: "Feed/effluent interchanger: saponification feed against the stripper bottoms", note: "7.98 MW (QX), approach 15 K (D-006)."}
+  - {id: r_301, TagName: R-301, type: Reactor, EquipmentDescription: "Saponification reactor (tubular), 165 C, 800 kPa(a) (US 5,770,769 A Example 6)", note: "MP steam 7.09 MW (Q5, core's conversion duty with an ASSUMED +35 MJ/kmol, D-012). Zirconium internals per US 5,770,769 A."}
+  - {id: t_301, TagName: T-301, type: Column, EquipmentDescription: "NH3/CO2 stripper: NH3, CO2, MMP and water overhead to V-302", note: "MP steam reboiler 27.7 MW (Q6, scripts/balance.py, D-012)."}
+  - {id: v_302, TagName: V-302, type: Vessel, EquipmentDescription: "Overhead condenser-absorber: NH3/CO2 liquor to R-201, surplus CO2 to R-401", note: "Cooling water 30.8 MW (Q7), 102 C, 450 kPa(a) (D-006)."}
+  - {id: r_401, TagName: R-401, type: Vessel, EquipmentDescription: "CO2 crystallisers (stirred, 35 C, 300 kPa(a); US 5,770,769 A Example 7: 25 C, 2-3 bar)", note: "Cooling water 7.26 MW (Q8, core's conversion duty with an ASSUMED -70 MJ/kmol, D-012); defoamer not modelled (D-007)."}
+  - {id: v_401, TagName: V-401, type: Vessel, EquipmentDescription: "Crystalliser degassing: surplus CO2 to the vent", note: "0.28 t/h CO2 (D-007)."}
+  - {id: f_401, TagName: F-401, type: Centrifuge, EquipmentDescription: "Pusher or peeler centrifuges with cake wash", note: "18.75 t/h of methionine as a cake of about 8 wt% moisture; wash water 1.37 kg/kg (US 4,069,251 A Example 1) (D-007)."}
+  - {id: ev_401, TagName: EV-401, type: Evaporator, EquipmentDescription: "Two-effect mother-liquor evaporator", note: "20.4 t/h of water evaporated (1.09 kg/kg product); LP steam 12.9 MW (Q9), condenser 8.72 MW (Q10) (D-007)."}
+  - {id: dr_501, TagName: DR-501, type: Dryer, EquipmentDescription: "Fluid-bed dryer and cooler", note: "1.56 t/h water evaporated; LP steam 1.72 MW (Q11) at a dryer efficiency of 0.65 (ASSUMED, D-008)."}

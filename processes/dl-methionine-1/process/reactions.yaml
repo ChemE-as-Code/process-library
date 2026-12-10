@@ -1,0 +1,93 @@
+# Reactions of DL-methionine by the hydantoin route (DESIGN.md D-004 to D-008). Schema
+# cheme/reactions/v1. Every reactor is a conversion step with the conversions and selectivities
+# of published patent examples (sources below) or ASSUMED values: a sourced conversion model,
+# not kinetics. Heats of reaction in kJ per kmol of extent as written; "calculated" values come
+# from the ideal-gas formation enthalpies of the `chemicals` package 1.5.2 at 298.15 K (gas-phase
+# values for reactions that run in the liquid: a screening figure, DESIGN.md D-012).
+#
+# The potassium carbonate loop (D-006) is lumped on potassium hydrogen carbonate: the
+# carbonate/bicarbonate speciation of the hot liquor (2 KHCO3 <-> K2CO3 + CO2 + H2O) is not
+# resolved; SAP and CRYS together give the net saponification hydantoin + 2 H2O -> methionine +
+# NH3 + CO2 with the potassium returned as KHCO3. Heats of the aqueous reactions: NBS standard
+# aqueous formation enthalpies (public domain) where every species has one, else ASSUMED bounds
+# (DESIGN.md D-012, I-03).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: MMPF
+    equation: CH2=CHCHO + CH3SH -> CH3SCH2CH2CHO (3-(methylthio)propanal, MMP)
+    stoichiometry: {ACR: -1.0, MESH: -1.0, MMP: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -65700.0
+      provenance: calculated
+      source: "chemicals 1.5.2 ideal-gas formation enthalpies at 298.15 K: MMP -169600, acrolein -81000, methanethiol -22900 kJ/kmol (gas phase; D-012)"
+    catalyst: "homogeneous amine catalyst (e.g. pyridinium acetate 0.2-1.0 wt%, US 5,352,837) or a basic resin (US 7,119,233 B2)"
+    sources:
+      - "US 5,352,837 A (Novus, 1994): 30-70 C (preferably 40-45 C), 1-2 atm, MeSH/acrolein 0.95-1.2 (preferably 1.00-1.02), Example 1 MMP yield 94.35 mol% on acrolein"
+      - "US 7,119,233 B2 (Degussa, 2006): 30-50 C preferred, MeSH excess 0.05-0.2 %, batch acrolein conversion >99 % and MMP yield >96 % (Example 2)"
+  - id: ADIM
+    equation: 2 CH2=CHCHO -> C6H8O2 (acrolein dimer, lumped heavy ends)
+    stoichiometry: {ACR: -2.0, ADIM: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -110650.0
+      provenance: calculated
+      source: "chemicals 1.5.2 ideal-gas formation enthalpies at 298.15 K: acrolein dimer (CAS 100-73-2) -272650, acrolein -81000 kJ/kmol (D-012)"
+    catalyst: none (side reaction; stands for acrolein oligomers and heavy ends, D-004)
+    sources: ["US 5,352,837 A: acids are added to inhibit acrolein polymerisation; the heavy-ends lump is ASSUMED (D-004)"]
+  - id: HYDF
+    equation: CH3SCH2CH2CHO + HCN + NH3 + CO2 -> C6H10N2O2S (5-(2-methylthioethyl)hydantoin) + H2O
+    stoichiometry: {MMP: -1.0, HCN: -1.0, NH3: -1.0, CO2: -1.0, HYD: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: MMP, value: 0.998, provenance: given, source: "US 5,770,769 A Examples 1 and 4: hydantoin yield 99.8 % on MMP"}
+    heat_of_reaction:
+      value: -60000.0
+      provenance: assumed
+      source: "D-012: no formation enthalpy of the hydantoin in an open source read; taken as the cyanohydrin formation MMP + HCN (-56.98 MJ/kmol from the chemicals 1.5.2 gas-phase values of MMP, HCN and 2-hydroxy-4-(methylthio)butanenitrile, CAS 17773-41-0), rounded up, the ring closure with NH3 and CO2 counted as thermoneutral"
+    catalyst: none (Bucherer-Bergs reaction in aqueous ammonium carbonate)
+    sources: ["US 5,770,769 A (Degussa, 1998): 80-130 C, up to 20 bar, HCN/MMP 1.005-1.05, NH3/MMP 1.2-6 (preferably 2-4), NH3/CO2 1.2-4.0 (preferably 1.6-1.8)"]
+  - id: SAP
+    equation: C6H10N2O2S + KHCO3 + H2O -> C5H10KNO2S (potassium methioninate) + NH3 + 2 CO2
+    stoichiometry: {HYD: -1.0, KHCO3: -1.0, H2O: -1.0, METK: 1.0, NH3: 1.0, CO2: 2.0}
+    reversible: false
+    conversion: {key: HYD, value: 0.995, provenance: assumed, source: "D-006: US 5,770,769 A gives a methioninate yield of typically 99.0-100 % (Example 6: 100 % with zirconium internals; Example 5 without: 94.5 %); 0.995 per pass ASSUMED, the rest returns with the mother liquor"}
+    heat_of_reaction:
+      value: 35000.0
+      provenance: assumed
+      source: "D-012: ASSUMED +35 MJ/kmol, the middle of a +30 to +40 MJ/kmol bound for the hydrolysis with the NH3 and CO2 dissolved (no open formation enthalpy of the hydantoin or the methioninate); their release as gas is counted in T-301 (I-03)"
+    catalyst: none (alkaline hydrolysis in the potassium carbonate/bicarbonate liquor)
+    sources: ["US 5,770,769 A: 120-250 C (preferably 160-180 C), 5-30 bar (preferably 7-9), K+ 100-200 g/l, K+/(hydantoin + methionine) 1.3-5 (preferably 1.5-2), residence 10-20 min; NH3, CO2 and water stripped overhead to the hydantoin step", "US 4,069,251 A (Degussa, 1978): 120-220 C, Example 5 continuous at 155-180 C, methionine yield 99.1 %"]
+  - id: FORM
+    equation: HCN + KHCO3 + H2O -> HCOOK + NH3 + CO2
+    stoichiometry: {HCN: -1.0, KHCO3: -1.0, H2O: -1.0, HCOOK: 1.0, NH3: 1.0, CO2: 1.0}
+    reversible: false
+    conversion: {key: HCN, value: 1.0, provenance: assumed, source: "D-006: the HCN excess of the hydantoin step hydrolysed to potassium formate in the hot alkaline liquor (US 10,800,736 B2: alkali formate forms from the residues of hydrocyanic acid; process solution 0.7-1.1 wt% formate)"}
+    heat_of_reaction:
+      value: -48900.0
+      provenance: calculated
+      source: "D-012: NBS tables (Wagman et al. 1982, J. Phys. Chem. Ref. Data 11, Suppl. 2), standard aqueous formation enthalpies at 298.15 K, products dissolved: HCOO- -425.55, K+ -252.38, NH3(ao) -80.29, CO2(ao) -413.80 against HCN(ao) +107.1, HCO3- -691.99, K+ -252.38, H2O(l) -285.83 kJ/mol (-28.6 MJ/kmol with the CO2 as gas)"
+    catalyst: none
+    sources: ["US 10,800,736 B2 (Evonik, 2020), description: formate from HCN residues, inactivating the alkali; purged with the bleed"]
+  - id: KOHC
+    equation: KOH + CO2 -> KHCO3
+    stoichiometry: {KOH: -1.0, CO2: -1.0, KHCO3: 1.0}
+    reversible: false
+    conversion: {key: KOH, value: 1.0, provenance: assumed, source: "D-006: the potassium make-up taken up as bicarbonate in the CO2-rich liquor"}
+    heat_of_reaction:
+      value: -48200.0
+      provenance: calculated
+      source: "D-012: NBS tables (Wagman et al. 1982, J. Phys. Chem. Ref. Data 11, Suppl. 2), standard aqueous formation enthalpies at 298.15 K: K+ -252.38, HCO3- -691.99 against K+ -252.38, OH- -229.99 and CO2(ao) -413.80 kJ/mol, the CO2 taken from the dissolved CO2 of the liquor (-68.5 MJ/kmol from CO2 gas)"
+    catalyst: none (neutralisation)
+    sources: ["stoichiometry"]
+  - id: CRYS
+    equation: C5H10KNO2S + CO2 + H2O -> C5H11NO2S (DL-methionine) + KHCO3
+    stoichiometry: {METK: -1.0, CO2: -1.0, H2O: -1.0, MET: 1.0, KHCO3: 1.0}
+    reversible: false
+    conversion: {key: METK, value: 1.0, provenance: given, source: "US 5,770,769 A Example 7: methionine liberated with CO2 at 2-3 bar and 25 C, yield quantitative"}
+    heat_of_reaction:
+      value: -70000.0
+      provenance: assumed
+      source: "D-012: ASSUMED -70 MJ/kmol, the middle of a -60 to -80 MJ/kmol bound: CO2(g) + H2O(l) -> H+ + HCO3- -12.6 MJ/kmol (NBS tables), protonation of the amino group about -45 MJ/kmol (typical of amino acids, ASSUMED) and the crystallisation of the methionine about -15 to -20 MJ/kmol (ASSUMED) (I-03)"
+    catalyst: none (neutralisation with CO2 to pH about 7.5-8.5)
+    sources: ["US 5,770,769 A: 0-100 C (preferably 20-35 C), 1-30 bar (preferably 2-5 bar), end at pH 7-9", "US 4,069,251 A Examples 1-3: pH falls from about 11.5 to 7.5 under CO2"]

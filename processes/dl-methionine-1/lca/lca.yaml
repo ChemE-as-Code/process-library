@@ -1,0 +1,118 @@
+# Goal and scope of the dl-methionine-1 preliminary LCI. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-014): every exchange comes from the balanced
+# flowsheet (process/flowsheet.yaml, design case). No background is linked in this study: every
+# feed, utility and waste treatment is `missing:` with the activity it should connect to; the
+# Atlas build links those it can through lca/mappings.yaml and the shared lci/mappings.yaml, the
+# rest stay gaps (never 0). No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of feed-grade DL-methionine by the hydantoin
+  route (acrolein, methyl mercaptan and HCN; potassium carbonate saponification; CO2
+  crystallisation) at the concept stage: the foreground exchanges per kg of dried methionine at
+  the plant gate with their provenance, ready to be linked to background datasets. Not an
+  impact assessment: acrolein, methyl mercaptan, HCN and the potassium lye have no background in
+  the library yet (D-014). Flows are concept estimates on patent conversions and assumed
+  separations and duties (D-004 to D-012).
+functional_unit: {product: METP, amount: 1, unit: kg, source: "1 kg of dried DL-methionine (99.55 wt%) at the plant gate, stream S53 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-014)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "MMP from acrolein and methyl mercaptan (amine catalyst, 40 C), hydantoin from MMP, HCN and recycled NH3/CO2 (115 C, 1.6 MPa), saponification in a recycled potassium carbonate liquor (165 C, 0.8 MPa) with NH3/CO2 stripping, methionine liberated with CO2 and crystallised at 35 C, centrifuged, washed and dried; 2 % mother-liquor purge; 150 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  # ---- raw materials
+  - {key: feed:ACRF, missing: "no background chosen yet: acrolein, liquid, stabilised, from the catalytic oxidation of propylene (no library process), per kg", source: "stream S1 (D-003)"}
+  - {key: feed:MESHF, missing: "no background chosen yet: methyl mercaptan from methanol and hydrogen sulfide (no library process), per kg", source: "stream S2 (D-003)"}
+  - {key: feed:HCNF, missing: "no background chosen yet: hydrogen cyanide, liquid, from the Andrussow or BMA process (no library producer exports it; acrylonitrile-1 recovers some as a co-product), per kg", source: "stream S10 (D-003)"}
+  - {key: feed:NH3F, missing: "linked to processes/ammonia-1 in the Atlas build (lca/mappings.yaml); connect to: ammonia, anhydrous, liquid, per kg", source: "stream S11, the NH3 loop's make-up (D-005)"}
+  - {key: feed:KOHF, missing: "linked to the shared potassium-hydroxide entry (100 % KOH) in the Atlas build (lca/mappings.yaml); connect to: potassium hydroxide from KCl electrolysis, per kg KOH", source: "stream S30, the potassium make-up counted as KOH (D-006)"}
+  - {key: feed:LYEW, missing: "linked as deionised water in the Atlas build (lca/mappings.yaml); the water of the 50 wt% lye", source: "stream S30W (D-006)"}
+  - {key: feed:CO2F, missing: "linked to the shared carbon-dioxide-liquid entry in the Atlas build (lca/mappings.yaml); connect to: carbon dioxide, liquid, merchant, per kg", source: "stream S40, the CO2 loop's make-up (D-007)"}
+  - {key: feed:WASHF, missing: "linked as deionised water in the Atlas build (lca/mappings.yaml); connect to: water, demineralised, per kg", source: "stream S41, the cake wash (D-007)"}
+  # ---- utilities
+  - {key: feed:POWER, missing: "no background in this study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams P1 (pumps) and P2 (centrifuges, agitators, dryer fans), D-012"}
+  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "energy streams Q2 (C-101), Q9 (EV-401) and Q11 (DR-501), D-011"}
+  - {key: feed:MPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, MP 1500 kPa(a), per kWh of condensing heat", source: "energy streams Q5 (R-301) and Q6 (T-301), D-011"}
+  - {key: product:CW, missing: "no background in this study; the Atlas build links it to the cooling-water proxy per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q1, Q3, Q4, Q7, Q8 and Q10 (D-011)"}
+  # ---- wastes and emissions
+  - key: product:OFFGAS
+    treatment: {kind: waste, route: "thermal oxidation of the MMP vent (acrolein and methyl mercaptan; the sulfur leaves as SO2 to a scrubber), US 5,352,837 A names an incinerator", hazardous: true}
+    missing: "no background chosen yet: thermal oxidation of a sulfur-bearing organic vent gas with SO2 scrubbing, per kg"
+    source: "stream S5 (D-004)"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the MMP column residue (acrolein oligomers, MMP)", hazardous: true}
+    missing: "no background chosen yet: incineration of hazardous liquid organic waste with sulfur, per kg (processes/waste-incineration-1 of this library is a candidate)"
+    source: "stream S8 (D-004)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the mother-liquor purge (potassium bicarbonate/carbonate, potassium formate, methionine, about 69 wt% water) to treatment; US 4,069,251 A and US 10,800,736 B2 describe recovering its methionine and potassium, not modelled"}
+    missing: "no background chosen yet: treatment of a salt-rich (about 22 wt% potassium salts) organic process liquor, per kg; a recovery of its potassium and methionine would turn it into a recycle (D-007)"
+    source: "stream S48 (D-007)"
+  - key: product:WW
+    treatment: {kind: waste, route: "evaporator condensate with about 0.3 wt% ammonia to the site's biological wastewater treatment"}
+    missing: "no background in this study; the Atlas build links it to the wastewater treatment proxy per kg through its registry slug; connect to: treatment of industrial wastewater (processes/utility-wwtp), per kg"
+    source: "stream S50 (D-007)"
+  - key: product:VENT
+    emission: true
+    source: "stream S45: the crystalliser's surplus CO2 vented (D-007)"
+  - key: product:DRYV
+    emission: true
+    source: "stream S52: the dryer's exhaust, the cake's water and a trace of ammonia (D-008)"
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the crystalliser vent; the loop's CO2 is made up with merchant CO2, a fossil industrial by-product (ASSUMED, D-014)"
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "ammonia stripped from the cake in the dryer (D-008)"}
+  - {key: emission:H2O, free: true, source: "water vapour of the dryer exhaust"}
+  # The other components of the vent and exhaust template: 0 kg in the model (the separators V401
+  # and DR501 send none of them to these outlets). Kept elementary (0 kg gaps): `free` needs a
+  # curated pass_through decision in the shared lci/mappings.yaml, which the library build
+  # requires (D-014).
+  - {key: emission:ACR, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "acrolein, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MESH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "methyl mercaptan, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MMP, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "MMP, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:ADIM, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "acrolein dimer, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HCN, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydrogen cyanide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HYD, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydantoin, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MET, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "methionine (as dust: see dryer-dust), 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:METK, missing: "0 kg: potassium methioninate is fully converted in R-401, none reaches the vent S45 or the dryer exhaust S52; it has no CAS number to identify it as an elementary flow", source: "D-007, D-008"}
+  - {key: emission:KHCO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium hydrogen carbonate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HCOOK, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium formate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:KOH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium hydroxide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+
+emission_exclusions:
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive acrolein, methyl mercaptan, HCN and ammonia from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-06)"
+    source: "DESIGN.md I-06"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "the acrolein, mercaptan, HCN and product storages are outside the battery limit (design basis): their breathing losses belong to the storage, not to this boundary"
+    source: "design basis"
+  - id: dryer-dust
+    method: equipment-leaks
+    reason: "methionine dust in the dryer exhaust after its filters is not estimated (D-008)"
+    source: "D-008"
+
+cutoff:
+  - {id: mmp-catalyst, title: "MMP catalyst (amine with an organic acid)", unit: kg, per_year: 50000, reason: "pyridinium acetate at 0.2-1.0 wt% of the reaction medium (US 5,352,837 A) partly leaves with the MMP column residue; its make-up is not in the flowsheet (ASSUMED order of magnitude, D-004)", source: "D-004"}
+  - {id: defoamer, title: "Crystallisation defoamer", unit: kg, per_year: 591000, reason: "3000-5000 ppm on the methionine (US 5,770,769 A; 3940 ppm in its Example 7, taken here: 0.394 % of 150 kt/a), not in the flowsheet (D-007)", source: "D-007"}
+  - {id: co2-compression, title: "Compression of the CO2 to the crystalliser", unit: kWh, per_year: 800000, reason: "the CO2 from V-302 is at 450 kPa(a) and needs none; the make-up and recycle compression of about 0.1 MW is not in P1/P2 (ASSUMED, D-012)", source: "D-012"}
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, dl-methionine-1 concept run (agent-generated from open sources, unreviewed)"
