@@ -5,26 +5,27 @@
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: benzyl chloride from the benzyl chloride column's top, cooled to storage
-  product_t_per_d: 90                   # ASSUMED (D-002): 3.75 t/h
+  product: {value: 90, unit: t/d, provenance: assumed}                   # ASSUMED (D-002): 3.75 t/h
   product_kg_per_h: 3750                # 30 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Toluene
     terminal: TOL
     source_of_values: "library process btx-1 (product toluene from reformate extraction), taken as pure toluene (its impurities not stated), D-003"
-    composition_wt_percent: {toluene: 100}
+    composition_wt: {toluene: {value: 100, unit: "%"}}
   - name: Dry chlorine gas
     terminal: CL2
     source_of_values: "library process chlor-alkali-1 (product CL2: dry chlorine gas, 99.19 wt% Cl2 with 0.81 wt% O2, 400 kPa(a), 40 C), D-003"
-    composition_wt_percent: {chlorine: 99.19, oxygen: 0.81}
-    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}
+    composition_wt: {chlorine: {value: 99.19, unit: "%"}, oxygen: {value: 0.81, unit: "%"}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
   - name: Demineralised water
     terminal: DMW
     source_of_values: "the site's demineralised water for the HCl absorber, set by the acid's 32 wt% (D-006)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
 products:
   - name: Benzyl chloride
     terminal: BNCLP
@@ -39,14 +40,14 @@ products:
     terminal: VENT
     use: "the chlorine's oxygen with toluene and an HCl trace to the site's caustic vent scrubber and thermal oxidiser (D-006)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "reboilers of C-201 and C-202 (D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
-  - {name: Brine, supply_K: 253.15, return_K: 258.15, use: "vent condenser E-101 (D-005)", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "reboilers of C-201 and C-202 (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: Brine, supply_temperature: {value: 253.15, unit: K, provenance: assumed}, return_temperature: {value: 258.15, unit: K, provenance: assumed}, use: "vent condenser E-101 (D-005)", note: ASSUMED}
   - {name: Electric power, use: "mercury immersion lamps of R-101, vacuum and liquid pumps (D-005, D-008)"}
 site:
   location: ASSUMED generic site with toluene and chlorine supply, a vent scrubber and a thermal oxidiser, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Photochlorination at 363 K (inside the 65-100 C of the HSDB summary, SRC-3) and 115 kPa(a); all the chlorine reacts; chlorination depth 45 : 4.5 : 0.45 of benzyl chloride, benzal chloride and benzotrichloride (CN 107473931 A, read as wt%), D-004, D-005."
   - "Lamp power scaled on the chlorine from US 3 816 287 A's cascade (five 2 kW lamps for 129 m3/h of chlorine, the volume taken at normal conditions, ASSUMED), D-005."

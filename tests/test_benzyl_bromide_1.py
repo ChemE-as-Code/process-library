@@ -48,6 +48,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -410,7 +411,7 @@ def test_water_ingress_and_absorber_water_loss_are_open_items():
     design = _text("DESIGN.md")
     assert "Loss of the absorber water while R-101 doses" in design
     assert "Water ingress into R-101" in design
-    equipment = _text("equipment/equipment-list.yaml")
+    equipment = plant_lists.text(PROCESS, "equipment", "equipment/equipment-list.yaml")
     assert "suck-back" in equipment and "A-101's water flow" in equipment
     assert "caustic guard scrubber" in equipment
 

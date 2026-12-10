@@ -3,40 +3,41 @@
 # issue ChemE-as-Code/process-library#169. Methanol is a boundary feed (made by
 # processes/methanol-1 in this library, D-003). Values marked ASSUMED are engineering choices of
 # this concept study, not client or licensor data; every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: formalin 50 wt% HCHO to storage (product stream incl. its water and residual methanol)
-  product_t_per_d: 480                # = 20 t/h; ASSUMED (D-002): a single large metal oxide line, chosen, not a client figure
+  product: {value: 480, unit: t/d, provenance: assumed}                # = 20 t/h; ASSUMED (D-002): a single large metal oxide line, chosen, not a client figure
   product_kg_per_h: 20000.0
-  formaldehyde_100pct_kg_per_h: 10000.0   # 80 000 t/a of 100 % HCHO at 8000 h/a
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 50                # ASSUMED, not checked
+  formaldehyde_100pct: {value: 10000.0, unit: kg/h}   # 80 000 t/a of 100 % HCHO at 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Methanol (boundary feed, from processes/methanol-1 or the market)
     source_of_values: "ASSUMED (D-003): US Federal Specification O-M-232 Grade AA quality as made by methanol-1; BREF LVOC 2017 s. 6.3.3 reports operators using 97-99.9 vol% methanol, > 99 vol% preferred"
     composition: "CH3OH 1.0 (water <= 0.1 wt% and traces neglected)"
-    conditions: {pressure_kPa_a: 400, temperature_K: 298.15}   # ASSUMED battery limit from the tank farm
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED battery limit from the tank farm
     flow: set by the product rate and the yield (stream S4 of process/flowsheet.yaml)
   - name: Ambient air
     source_of_values: "ASSUMED (D-005): dry air N2 78.084 / O2 20.946 / Ar 0.934 mol% (CO2 neglected) with 1.0 mol% water"
-    conditions: {pressure_kPa_a: 101.325, temperature_K: 298.15}
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
   - name: Process water (demineralised) to the absorber top
     source_of_values: ASSUMED (D-006); flow set by the absorber water balance for 50 wt% formalin
 products:
   - name: Formalin 50 wt%
     purity: "HCHO 50.0 wt%, methanol about 0.3 wt% (BREF LVOC 2017 s. 6.2.3: 0.2-0.3 wt% is attainable), formic acid not modelled (removed by ion exchange, D-002)"
-    delivery: {pressure_kPa_a: 300, temperature_K: 333.15, battery_limit: "heated product tanks (outside the boundary)"}
+    delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 333.15, unit: K}, battery_limit: "heated product tanks (outside the boundary)"}
   - name: Treated off-gas from the emission control system
     use: to atmosphere by the stack; BAT-AEL formaldehyde 2-5 mg/Nm3, TVOC < 5-30 mg/Nm3 (BREF LVOC 2017 BAT 45, Table 13.2)
   - name: MP steam export
     use: to the site steam header (outside the boundary)
 utilities:
   - {name: Electric power, use: "process gas blower and pumps", note: "ASSUMED electric drives (D-007)"}
-  - {name: MP steam raised, pressure_kPa_a: 1500, saturation_K: 471.4, use: export to the site header, note: "ASSUMED level (D-007); from the reactor hot-oil steam generator and the ECS steam generator"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-007); absorber pump-around coolers"}
+  - {name: MP steam raised, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: export to the site header, note: "ASSUMED level (D-007); from the reactor hot-oil steam generator and the ECS steam generator"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-007); absorber pump-around coolers"}
   - {name: Boiler feed water, note: "for the steam generators; counted with the steam export in the LCI (D-010)"}
 site:
   location: ASSUMED generic European site (not chosen); the BREF LVOC 2017 is the reference for emissions
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Route: metal oxide (Formox type) partial oxidation of methanol with excess air below the lower explosion limit, off-gas recycle, absorption in water, catalytic oxidation of the vent (ECS) (D-001)."

@@ -4,12 +4,13 @@
 # Values marked ASSUMED are engineering choices of this concept study, not client or licensor
 # data; "US 4,237,073" is the Hoechst patent whose 13 t/h comparative example (fresh-water case)
 # gives the water, steam and waste-water figures we scale; every decision is in DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: acetaldehyde product (99.9 wt%) to storage
-  acetaldehyde_t_per_a: 100000         # ASSUMED (D-002): a single train near the 13 t/h of the patent example
-  operating_hours_per_year: 8000       # ASSUMED (D-002)
-  product_kg_per_h: 12500.0            # = 100 000 t/a / 8000 h
-  turndown_percent: 50                 # ASSUMED, not checked
+  acetaldehyde: {value: 100000, unit: t/a, provenance: assumed}         # ASSUMED (D-002): a single train near the 13 t/h of the patent example
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002)
+  product: {value: 12500.0, unit: kg/h}            # = 100 000 t/a / 8000 h
+  turndown: {value: 50, unit: "%", provenance: assumed}                 # ASSUMED, not checked
 feeds:
   - name: Ethylene (boundary feed)
     source_of_values: "ASSUMED (D-003): polymer grade, 99.9 mol% C2H4 with 0.1 mol% ethane, 600 kPa(a), 298 K from a steam cracker or pipeline outside the boundary (no library process makes ethylene yet)"
@@ -24,19 +25,19 @@ feeds:
 products:
   - name: Acetaldehyde, 99.9 wt% (rest water)
     purity: "99.9 wt% acetaldehyde, 0.1 wt% water (ASSUMED, D-002); acetic acid, crotonaldehyde and chlorinated aldehydes below detection in the model"
-    delivery: {pressure_kPa_a: 300, temperature_K: 303.15, battery_limit: product storage (outside the boundary)}
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}, battery_limit: product storage (outside the boundary)}
   - name: Cycle-gas purge (ethylene, CO2, argon, ethane, O2) to a thermal oxidiser outside the boundary
   - name: Light ends (CO2, chloroethane, chloromethane, dissolved ethylene, acetaldehyde) to a thermal oxidiser outside the boundary
   - name: Side draw of crotonaldehyde and chlorinated aldehydes with water to incineration outside the boundary
   - name: Waste water (acetic acid, residual aldehydes and organic chlorine) to biological treatment outside the boundary
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-009)"}
-  - {name: MP steam, pressure_kPa_a: 1000, saturation_K: 453.0, use: "catalyst regenerator, injected directly (165-180 C per US 4,237,073)", note: "ASSUMED level (D-009)"}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.0, use: "live steam to the light-ends and acetaldehyde columns", note: "ASSUMED level (D-009)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009)"}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 453.0, unit: K, provenance: assumed}, use: "catalyst regenerator, injected directly (165-180 C per US 4,237,073)", note: "ASSUMED level (D-009)"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.0, unit: K, provenance: assumed}, use: "live steam to the light-ends and acetaldehyde columns", note: "ASSUMED level (D-009)"}
   - {name: Electric power, use: "cycle-gas compressor, catalyst circulation, wash-water, crude, reflux and waste-water pumps", note: "ASSUMED electric drives (D-009)"}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Route: one-stage Wacker process, ethylene and oxygen reacting together in an aqueous PdCl2/CuCl2/HCl catalyst solution in a bubble-column reactor at about 403 K and 400 kPa(a) (Wikipedia 'Wacker process', citing Ullmann's; US 4,237,073: 125-135 C, 3-4.5 bar abs) (D-001, D-005)."

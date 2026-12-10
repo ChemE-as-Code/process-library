@@ -2,33 +2,76 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
 # Sizes are first estimates from the balance (DESIGN.md); design pressures, temperatures and
 # materials are not set yet (basic engineering). All values ASSUMED unless a source is named.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: P-101, type: Pump, service: "Anhydride melt pump: 1261 kg/h of phthalic anhydride melt at 433 K from 300 to 700 kPa(a)",
-     notes: "Heated (jacketed) centrifugal pump, as US 4,419,519 Example 1 uses; 1 kW allowance (P1, D-008). The melt freezes at 404.6 K: every melt line traced (D-010)."}
-  - {tag: E-101, type: HeatExchanger, service: "Anhydride melt heater: 433 to 533 K, tempered oil to 513 K, hot oil to 533 K",
-     notes: "46.7 kW to 513 K on the tempered oil of R-101's jacket (Q2), 12.7 kW to 533 K on hot oil (Q9) (scripts/balance.py, D-008)."}
-  - {tag: P-102, type: Pump, service: "Liquid ammonia pump: 145 kg/h of refrigerated ammonia from 110 to 800 kPa(a)",
-     notes: "0.5 kW allowance (P2, D-008)."}
-  - {tag: E-102, type: HeatExchanger, service: "Ammonia evaporator: liquid at 240 K to saturated vapour at 750 kPa(a) (289 K), heated by the off-gas quench liquor at about 313 K",
-     notes: "57.6 kW (Q5, D-008); the liquor side stays above 300 K at the design rate (a heat-integration choice: no steam and less cooling water)."}
-  - {tag: E-103, type: HeatExchanger, service: "Ammonia superheater: 289 to 533 K at 600 kPa(a), tempered oil to 513 K, hot oil to 533 K",
-     notes: "22.6 kW on the tempered oil (Q3), 2.1 kW on hot oil (Q10) (D-008); US 4,419,519: ammonia fed at 260 C and 6 bar through a jacketed line."}
-  - {tag: M-101, type: Ejector, service: "Ejector: the ammonia jet takes in the anhydride melt at 533 K and 495 kPa(a)",
-     notes: "US 4,419,519: an ejector (jet mixer) is preferred, ammonia at 1 to 15 m/s, the melt at 0.1 to 1 m/s, 0.01 to 10 s; 50 to 80 wt% of the anhydride reacts here already, lumped into R-101 in the model (D-004)."}
-  - {tag: R-101, type: TubularReactor, service: "Tube reactor: two jacketed tubes of 100 mm inside diameter and 10 m in parallel, packed over 8 m, at 538 K and about 480 kPa(a)",
-     notes: "Each tube at 0.88 times the throughput of US 4,419,519 Example 2 (one 100 mm tube, 10 m, packed over 8 m, 715 kg/h of anhydride, 7.8 s, 1.27 m/s), ASSUMED scale-out (D-004). Releases 124.9 kW (core's conversion duty) to a tempered-oil jacket circuit at about 508/528 K, which preheats the anhydride and the ammonia to 513 K (Q2, Q3, 69.3 kW) and gives the other 55.6 kW to cooling water in its oil cooler (Q1); the circuit is heated by hot oil at start-up (D-008, D-009)."}
-  - {tag: V-101, type: Vessel, service: "Receiver: melt and vapour separated after the let-down to about 120 kPa(a), jacketed at 538 K",
-     notes: "80 % of the phthalimide leaves as melt, the rest with the steam (US 4,419,519 Examples 1 and 2, D-005); about 1 m3, ASSUMED (melt about 0.8 m3/h, vapour about 380 m3/h); hot-oil jacket 48.5 kW (Q4, the evaporation and 15 kW of losses of the melt section, D-008)."}
-  - {tag: X-101, type: Flaker, service: "Flaker: cooled drum, 1000 kg/h of phthalimide melt solidified and cooled to 323 K",
-     notes: "US 4,419,519: a cooling drum or cooled belt; 141.5 kW to cooling water (Q7); drive and conveyor 4 kW allowance (P3, D-008)."}
-  - {tag: C-201, type: Vessel, service: "Off-gas quench: the receiver's vapour (261 kg/h at 538 K) quenched in circulating water at 313 K, the phthalimide crystallising",
-     notes: "US 4,419,519: the off-gas absorbed in water and the precipitated phthalimide isolated; liquor circulation pump 4 kW allowance (P4, D-008); vented through the quench to atmosphere, the vent's ammonia not quantified (D-006, D-010)."}
-  - {tag: E-201, type: HeatExchanger, service: "Quench liquor cooler on cooling water",
-     notes: "137.0 kW (Q6) after the ammonia evaporator E-102 has taken 57.6 kW of the quench's 190.6 kW (D-008)."}
-  - {tag: F-201, type: Centrifuge, service: "Centrifuge with cake wash: 294 kg/h of cake at 15 wt% water, 126 kg/h of wash water",
-     notes: "Peeler or pusher centrifuge, ASSUMED; 11 kW allowance (P5, D-008); the filtrate (238 kg/h) to the site wastewater treatment (D-006)."}
-  - {tag: D-201, type: Dryer, service: "Contact dryer on LP steam: 250 kg/h of recovered phthalimide dried",
-     notes: "34.5 kW of LP steam (Q8), 44 kg/h of vapour vented through a dust filter; drive and fan 5 kW allowance (P6, D-006, D-008)."}
-  - {tag: T-301, type: Silo, service: "Product hopper: flakes and dried recovered phthalimide to bagging",
-     notes: "1250 kg/h, 99.8 wt% phthalimide (D-002); bagging outside the boundary."}
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Anhydride melt pump: 1261 kg/h of phthalic anhydride melt at 433 K from 300 to 700 kPa(a)'
+    note: 'Heated (jacketed) centrifugal pump, as US 4,419,519 Example 1 uses; 1 kW allowance (P1, D-008). The melt freezes at 404.6 K: every melt line traced (D-010).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Anhydride melt heater: 433 to 533 K, tempered oil to 513 K, hot oil to 533 K'
+    note: '46.7 kW to 513 K on the tempered oil of R-101''s jacket (Q2), 12.7 kW to 533 K on hot oil (Q9) (scripts/balance.py, D-008).'
+  - id: eq_p102
+    TagName: P-102
+    type: Pump
+    EquipmentDescription: 'Liquid ammonia pump: 145 kg/h of refrigerated ammonia from 110 to 800 kPa(a)'
+    note: '0.5 kW allowance (P2, D-008).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Ammonia evaporator: liquid at 240 K to saturated vapour at 750 kPa(a) (289 K), heated by the off-gas quench liquor at about 313 K'
+    note: '57.6 kW (Q5, D-008); the liquor side stays above 300 K at the design rate (a heat-integration choice: no steam and less cooling water).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'Ammonia superheater: 289 to 533 K at 600 kPa(a), tempered oil to 513 K, hot oil to 533 K'
+    note: '22.6 kW on the tempered oil (Q3), 2.1 kW on hot oil (Q10) (D-008); US 4,419,519: ammonia fed at 260 C and 6 bar through a jacketed line.'
+  - id: eq_m101
+    TagName: M-101
+    type: Ejector
+    EquipmentDescription: 'Ejector: the ammonia jet takes in the anhydride melt at 533 K and 495 kPa(a)'
+    note: 'US 4,419,519: an ejector (jet mixer) is preferred, ammonia at 1 to 15 m/s, the melt at 0.1 to 1 m/s, 0.01 to 10 s; 50 to 80 wt% of the anhydride reacts here already, lumped into R-101 in the model (D-004).'
+  - id: eq_r101
+    TagName: R-101
+    type: TubularReactor
+    EquipmentDescription: 'Tube reactor: two jacketed tubes of 100 mm inside diameter and 10 m in parallel, packed over 8 m, at 538 K and about 480 kPa(a)'
+    note: 'Each tube at 0.88 times the throughput of US 4,419,519 Example 2 (one 100 mm tube, 10 m, packed over 8 m, 715 kg/h of anhydride, 7.8 s, 1.27 m/s), ASSUMED scale-out (D-004). Releases 124.9 kW (core''s conversion duty) to a tempered-oil jacket circuit at about 508/528 K, which preheats the anhydride and the ammonia to 513 K (Q2, Q3, 69.3 kW) and gives the other 55.6 kW to cooling water in its oil cooler (Q1); the circuit is heated by hot oil at start-up (D-008, D-009).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Receiver: melt and vapour separated after the let-down to about 120 kPa(a), jacketed at 538 K'
+    note: '80 % of the phthalimide leaves as melt, the rest with the steam (US 4,419,519 Examples 1 and 2, D-005); about 1 m3, ASSUMED (melt about 0.8 m3/h, vapour about 380 m3/h); hot-oil jacket 48.5 kW (Q4, the evaporation and 15 kW of losses of the melt section, D-008).'
+  - id: eq_x101
+    TagName: X-101
+    type: Flaker
+    EquipmentDescription: 'Flaker: cooled drum, 1000 kg/h of phthalimide melt solidified and cooled to 323 K'
+    note: 'US 4,419,519: a cooling drum or cooled belt; 141.5 kW to cooling water (Q7); drive and conveyor 4 kW allowance (P3, D-008).'
+  - id: eq_c201
+    TagName: C-201
+    type: Vessel
+    EquipmentDescription: 'Off-gas quench: the receiver''s vapour (261 kg/h at 538 K) quenched in circulating water at 313 K, the phthalimide crystallising'
+    note: 'US 4,419,519: the off-gas absorbed in water and the precipitated phthalimide isolated; liquor circulation pump 4 kW allowance (P4, D-008); vented through the quench to atmosphere, the vent''s ammonia not quantified (D-006, D-010).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Quench liquor cooler on cooling water
+    note: 137.0 kW (Q6) after the ammonia evaporator E-102 has taken 57.6 kW of the quench's 190.6 kW (D-008).
+  - id: eq_f201
+    TagName: F-201
+    type: Centrifuge
+    EquipmentDescription: 'Centrifuge with cake wash: 294 kg/h of cake at 15 wt% water, 126 kg/h of wash water'
+    note: 'Peeler or pusher centrifuge, ASSUMED; 11 kW allowance (P5, D-008); the filtrate (238 kg/h) to the site wastewater treatment (D-006).'
+  - id: eq_d201
+    TagName: D-201
+    type: Dryer
+    EquipmentDescription: 'Contact dryer on LP steam: 250 kg/h of recovered phthalimide dried'
+    note: '34.5 kW of LP steam (Q8), 44 kg/h of vapour vented through a dust filter; drive and fan 5 kW allowance (P6, D-006, D-008).'
+  - id: eq_t301
+    TagName: T-301
+    type: Silo
+    EquipmentDescription: 'Product hopper: flakes and dried recovered phthalimide to bagging'
+    note: '1250 kg/h, 99.8 wt% phthalimide (D-002); bagging outside the boundary.'

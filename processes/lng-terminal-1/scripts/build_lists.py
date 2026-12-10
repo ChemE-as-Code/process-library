@@ -5,12 +5,15 @@ devices it draws in build/lists_<sheet>.json; this script writes piping/line-lis
 control/instrument-list.yaml and piping/special-items.yaml from them, keeping the notes of the
 concept-stage instrument list where a tag is the same. After the first revision the lists are
 maintained by hand with the sheets (skill lists-sync). Run: cheme run scripts/build_lists.py
+It writes cheme-as-code's list format; the plant keeps its lists in the shared format (core ADR
+0095), into which `cheme migrate --to plant-formats --write` turns a rewrite again.
 """
 
 import json
 from pathlib import Path
 
 import yaml
+from chemeascode.foundation.workspace import Workspace
 
 SHEETS = [f"P-0{i}" for i in range(1, 9)]
 
@@ -24,8 +27,9 @@ def flow(entry: dict) -> str:
 
 def main() -> None:
     data = {s: json.loads((Path("build") / f"lists_{s}.json").read_text()) for s in SHEETS}
-    old = yaml.safe_load(Path("control/instrument-list.yaml").read_text()) or {}
-    old_notes = {i["tag"]: i.get("notes", "") for i in old.get("instruments") or []}
+    # the instrument list through cheme-as-code, in either list format (core ADR 0095)
+    old = Workspace.find().parsed_lists(("instruments",)).get("instruments")
+    old_notes = {i.tag: i.notes for i in old.instruments} if old else {}
 
     out = ["# Line list. Schema: `cheme schema lines`.",
            "# Written from the P&ID drafts by scripts/build_lists.py (D-021), then kept with the",

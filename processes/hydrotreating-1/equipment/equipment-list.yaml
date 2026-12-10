@@ -3,37 +3,86 @@
 # with the duties and conditions of the balance (process/flowsheet.yaml, scripts/balance.py).
 # Design pressures, temperatures, materials and sizes are not set yet (basic engineering). All
 # values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: P-101, type: Pump, service: "Charge pump: gas oil from the battery limit to the reactor loop",
-     notes: "187.5 t/h from 400 to 7000 kPa(a), 70 % efficiency, 691 kW electric with a 95 % motor (P1, D-008)."}
-  - {tag: E-101, type: HeatExchanger, service: "Feed/effluent exchanger: combined feed (gas oil and treat gas) against the reactor effluent",
-     notes: "Cold side 337 K to 573 K, 35.4 MW (Q2); hot side 617 K to 413 K. Two-phase on both sides (D-008)."}
-  - {tag: F-101, type: Furnace, service: "Reactor charge heater (fired, natural gas or refinery fuel gas)",
-     notes: "573 K to 613 K at start of run, 8.2 MW absorbed (Q1), 654 kg/h of fuel as methane, flue gas 473 K, 2.5 mol-% O2 (D-009). Its margin lets the reactor inlet rise towards 390 degC as the catalyst ages (D-008, D-012)."}
-  - {tag: R-101, type: Reactor, service: "Hydrotreating reactor: two fixed beds of sulfided CoMo/alumina, trickle flow, recycle-gas quench between the beds",
-     notes: "Inlet 613 K and 6500 kPa(a), outlet 626 K (adiabatic, 13 K rise with 10 % of the treat gas as quench, D-008); bed volumes not sized (no LHSV chosen; REF BREF Table 2.8 gives 1 to 5 1/h for light gas oil)."}
-  - {tag: E-103, type: HeatExchanger, service: "Stripper feed heater: stripper feed against the reactor effluent",
-     notes: "Stripper feed 487 K to 503 K, 2.2 MW (Q3); the effluent first, before E-101 (D-008)."}
-  - {tag: E-102, type: AirCooledHeatExchanger, service: "Reactor effluent air cooler, wash water injected upstream",
-     notes: "408 K to 323 K, 11.4 MW to air (Q4), fans 114 kW (P4, 1 % of the duty ASSUMED). Ammonium salt deposition and corrosion service (D-013)."}
-  - {tag: V-101, type: Vessel, service: "Cold high-pressure separator, three-phase (recycle gas, hydrocarbon liquid, sour water)",
-     notes: "323 K, 5800 kPa(a); splits from a Peng-Robinson flash (D-007)."}
-  - {tag: C-101, type: Column, service: "Recycle gas amine absorber",
-     notes: "Takes 99.5 % of the H2S of the HP gas into lean amine (ASSUMED, D-007); the amine circuit and its regenerator are outside the boundary (cut-off amine-regeneration)."}
-  - {tag: K-101, type: Compressor, service: "Recycle gas compressor",
-     notes: "4.7 t/h of 98.8 mol-% H2 from 5700 to 7000 kPa(a), 75 % isentropic, 464 kW electric (P2, D-008)."}
-  - {tag: K-102, type: Compressor, service: "Make-up hydrogen compressor, two stages with intercooler (reciprocating, ASSUMED)",
-     notes: "0.67 t/h from 2850 to 7000 kPa(a), 322 kW electric (P3), intercooler 153 kW to air (Q7, D-008)."}
-  - {tag: V-102, type: Vessel, service: "Low-pressure flash drum",
-     notes: "323 K, 1500 kPa(a); its gas to the LP amine absorber (D-007)."}
-  - {tag: E-106, type: HeatExchanger, service: "Stripper feed/bottoms exchanger: stripper feed against the dried ULSD",
-     notes: "Feed 323 K to 487 K, ULSD 512 K to 353 K, 19.2 MW (Q8, D-008)."}
-  - {tag: C-102, type: Column, service: "Steam stripper with overhead condenser E-104 and reflux drum V-103 (off-gas, wild naphtha, sour water)",
-     notes: "Feed 503 K, 12 kg/t of MP steam, about 800 kPa(a); bottoms 512 K; overhead dew point 410 K; condenser and the drier's ejector condensers 1.7 MW to cooling water (Q5, D-007, D-008)."}
-  - {tag: V-104, type: Vessel, service: "Vacuum drier with steam ejectors",
-     notes: "Dries the stabilised distillate to about 50 mg/kg water at 20 kPa(a) (REF BREF 2.13), 5 kg/t of motive steam (D-007)."}
-  - {tag: E-105, type: HeatExchanger, service: "ULSD product cooler (cooling water)",
-     notes: "353 K to 313 K, 3.9 MW (Q6, D-008)."}
-  - {tag: C-103, type: Column, service: "LP amine absorber for the LP flash gas and the stripper off-gas",
-     notes: "Takes 99.95 % of the H2S (ASSUMED); the sweet off-gas (about 90 ppm(mol) H2S) goes to the fuel gas header (D-007)."}
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Charge pump: gas oil from the battery limit to the reactor loop'
+    note: '187.5 t/h from 400 to 7000 kPa(a), 70 % efficiency, 691 kW electric with a 95 % motor (P1, D-008).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Feed/effluent exchanger: combined feed (gas oil and treat gas) against the reactor effluent'
+    note: 'Cold side 337 K to 573 K, 35.4 MW (Q2); hot side 617 K to 413 K. Two-phase on both sides (D-008).'
+  - id: eq_f101
+    TagName: F-101
+    type: Furnace
+    EquipmentDescription: 'Reactor charge heater (fired, natural gas or refinery fuel gas)'
+    note: '573 K to 613 K at start of run, 8.2 MW absorbed (Q1), 654 kg/h of fuel as methane, flue gas 473 K, 2.5 mol-% O2 (D-009). Its margin lets the reactor inlet rise towards 390 degC as the catalyst ages (D-008, D-012).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Hydrotreating reactor: two fixed beds of sulfided CoMo/alumina, trickle flow, recycle-gas quench between the beds'
+    note: 'Inlet 613 K and 6500 kPa(a), outlet 626 K (adiabatic, 13 K rise with 10 % of the treat gas as quench, D-008); bed volumes not sized (no LHSV chosen; REF BREF Table 2.8 gives 1 to 5 1/h for light gas oil).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'Stripper feed heater: stripper feed against the reactor effluent'
+    note: 'Stripper feed 487 K to 503 K, 2.2 MW (Q3); the effluent first, before E-101 (D-008).'
+  - id: eq_e102
+    TagName: E-102
+    type: AirCooledHeatExchanger
+    EquipmentDescription: 'Reactor effluent air cooler, wash water injected upstream'
+    note: '408 K to 323 K, 11.4 MW to air (Q4), fans 114 kW (P4, 1 % of the duty ASSUMED). Ammonium salt deposition and corrosion service (D-013).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Cold high-pressure separator, three-phase (recycle gas, hydrocarbon liquid, sour water)'
+    note: '323 K, 5800 kPa(a); splits from a Peng-Robinson flash (D-007).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: Recycle gas amine absorber
+    note: 'Takes 99.5 % of the H2S of the HP gas into lean amine (ASSUMED, D-007); the amine circuit and its regenerator are outside the boundary (cut-off amine-regeneration).'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Recycle gas compressor
+    note: '4.7 t/h of 98.8 mol-% H2 from 5700 to 7000 kPa(a), 75 % isentropic, 464 kW electric (P2, D-008).'
+  - id: eq_k102
+    TagName: K-102
+    type: Compressor
+    EquipmentDescription: 'Make-up hydrogen compressor, two stages with intercooler (reciprocating, ASSUMED)'
+    note: '0.67 t/h from 2850 to 7000 kPa(a), 322 kW electric (P3), intercooler 153 kW to air (Q7, D-008).'
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: Low-pressure flash drum
+    note: '323 K, 1500 kPa(a); its gas to the LP amine absorber (D-007).'
+  - id: eq_e106
+    TagName: E-106
+    type: HeatExchanger
+    EquipmentDescription: 'Stripper feed/bottoms exchanger: stripper feed against the dried ULSD'
+    note: 'Feed 323 K to 487 K, ULSD 512 K to 353 K, 19.2 MW (Q8, D-008).'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Steam stripper with overhead condenser E-104 and reflux drum V-103 (off-gas, wild naphtha, sour water)'
+    note: 'Feed 503 K, 12 kg/t of MP steam, about 800 kPa(a); bottoms 512 K; overhead dew point 410 K; condenser and the drier''s ejector condensers 1.7 MW to cooling water (Q5, D-007, D-008).'
+  - id: eq_v104
+    TagName: V-104
+    type: Vessel
+    EquipmentDescription: Vacuum drier with steam ejectors
+    note: 'Dries the stabilised distillate to about 50 mg/kg water at 20 kPa(a) (REF BREF 2.13), 5 kg/t of motive steam (D-007).'
+  - id: eq_e105
+    TagName: E-105
+    type: HeatExchanger
+    EquipmentDescription: ULSD product cooler (cooling water)
+    note: '353 K to 313 K, 3.9 MW (Q6, D-008).'
+  - id: eq_c103
+    TagName: C-103
+    type: Column
+    EquipmentDescription: LP amine absorber for the LP flash gas and the stripper off-gas
+    note: Takes 99.95 % of the H2S (ASSUMED); the sweet off-gas (about 90 ppm(mol) H2S) goes to the fuel gas header (D-007).

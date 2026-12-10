@@ -2,25 +2,65 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
 # No sizes, design pressures, temperatures or materials yet (basic engineering); the duties are in
 # process/flowsheet.yaml. All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: G-101, type: Mill, service: "Ball mill, dry grinding of the phosphate rock (G101)",
-     notes: "16.5 kWh per t of rock, the middle of the LVIC-AAF BREF's 15-18 kWh/t (5.2.2.2); a bag filter on its vent (rock dust, a cut-off in lca/lca.yaml), D-003."}
-  - {tag: R-201, type: Reactor, service: "Attack tanks (a series of agitated compartments): rock, sulfuric acid and return acid at 348 K, dihydrate crystallisation (M201, R201, R202, V201)",
-     notes: "26-32 % P2O5 and 70-80 C (BREF 5.4.1); off-gas to T-201. Rubber-lined or acid-brick-lined steel in practice (EFMA booklet 4, 2.3.1 names rubber-lined steel for the evaporators), D-004."}
-  - {tag: V-202, type: Vessel, service: "Vacuum flash cooler on the attack slurry (V202)",
-     notes: "Evaporates the water that removes the reaction heat and de-gasses the slurry (BREF 5.4.1); 36.6 t/h of vapour (scripts/balance.py), D-008."}
-  - {tag: E-201, type: HeatExchanger, service: "Barometric (direct-contact) condenser of the flash cooler, on pond water (C201, Q1)"}
-  - {tag: P-201, type: Pump, service: "Slurry pumps to the filter; the plant's auxiliary power lumped here (P2)"}
-  - {tag: T-201, type: Column, service: "Reactor off-gas scrubber (water), CO2 to the stack (T201)",
-     notes: "99.36 % of the off-gas fluorine absorbed for 40 g F per t P2O5 at the stack (EFMA booklet 4, 8.1.1; BREF 5.4.7), D-007."}
-  - {tag: F-301, type: Filter, service: "Tilting-pan or belt vacuum filter: filtration and two counter-current washes, cake to the stack (F301, F302, F303)",
-     notes: "Filtrate and wash filtrates kept apart in barometric tanks (BREF 5.2.2), D-004."}
-  - {tag: V-301, type: Vessel, service: "First filtrate tank: filter acid to concentration and return acid (S301)"}
-  - {tag: V-302, type: Vessel, service: "Return acid tank (M302)"}
-  - {tag: E-401, type: Evaporator, service: "Forced-circulation vacuum evaporator, single effect: graphite or stainless heater on LP steam, flash chamber, circulation pump (R401, E401, S401, M401)",
-     notes: "Concentrates the 28 % P2O5 filter acid to 54 % at 358 K (BREF 5.2.2.4; EFMA booklet 4, 2.3.1); 46.1 MW (Q2), 76.7 t/h of LP steam at 300 kPa(a) (scripts/balance.py), D-007, D-008. In practice two or three parallel units."}
-  - {tag: T-401, type: Column, service: "Fluorine scrubber on the evaporator vapour, with entrainment separator: 20 wt% fluosilicic acid (R402, V402, M403)",
-     notes: "One stage under vacuum, 84.5 % fluorine recovery (EFMA booklet 4, 2.4.1), D-007."}
-  - {tag: E-403, type: HeatExchanger, service: "Barometric condenser of the evaporator, on pond water (C401, Q3)"}
-  - {tag: E-402, type: HeatExchanger, service: "Product acid cooler to 318 K (E402, Q4)"}
+  - id: eq_g101
+    TagName: G-101
+    type: Mill
+    EquipmentDescription: 'Ball mill, dry grinding of the phosphate rock (G101)'
+    note: '16.5 kWh per t of rock, the middle of the LVIC-AAF BREF''s 15-18 kWh/t (5.2.2.2); a bag filter on its vent (rock dust, a cut-off in lca/lca.yaml), D-003.'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Attack tanks (a series of agitated compartments): rock, sulfuric acid and return acid at 348 K, dihydrate crystallisation (M201, R201, R202, V201)'
+    note: '26-32 % P2O5 and 70-80 C (BREF 5.4.1); off-gas to T-201. Rubber-lined or acid-brick-lined steel in practice (EFMA booklet 4, 2.3.1 names rubber-lined steel for the evaporators), D-004.'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: Vacuum flash cooler on the attack slurry (V202)
+    note: 'Evaporates the water that removes the reaction heat and de-gasses the slurry (BREF 5.4.1); 36.6 t/h of vapour (scripts/balance.py), D-008.'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Barometric (direct-contact) condenser of the flash cooler, on pond water (C201, Q1)'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: Slurry pumps to the filter; the plant's auxiliary power lumped here (P2)
+  - id: eq_t201
+    TagName: T-201
+    type: Column
+    EquipmentDescription: 'Reactor off-gas scrubber (water), CO2 to the stack (T201)'
+    note: '99.36 % of the off-gas fluorine absorbed for 40 g F per t P2O5 at the stack (EFMA booklet 4, 8.1.1; BREF 5.4.7), D-007.'
+  - id: eq_f301
+    TagName: F-301
+    type: Filter
+    EquipmentDescription: 'Tilting-pan or belt vacuum filter: filtration and two counter-current washes, cake to the stack (F301, F302, F303)'
+    note: 'Filtrate and wash filtrates kept apart in barometric tanks (BREF 5.2.2), D-004.'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'First filtrate tank: filter acid to concentration and return acid (S301)'
+  - id: eq_v302
+    TagName: V-302
+    type: Vessel
+    EquipmentDescription: Return acid tank (M302)
+  - id: eq_e401
+    TagName: E-401
+    type: Evaporator
+    EquipmentDescription: 'Forced-circulation vacuum evaporator, single effect: graphite or stainless heater on LP steam, flash chamber, circulation pump (R401, E401, S401, M401)'
+    note: 'Concentrates the 28 % P2O5 filter acid to 54 % at 358 K (BREF 5.2.2.4; EFMA booklet 4, 2.3.1); 46.1 MW (Q2), 76.7 t/h of LP steam at 300 kPa(a) (scripts/balance.py), D-007, D-008. In practice two or three parallel units.'
+  - id: eq_t401
+    TagName: T-401
+    type: Column
+    EquipmentDescription: 'Fluorine scrubber on the evaporator vapour, with entrainment separator: 20 wt% fluosilicic acid (R402, V402, M403)'
+    note: 'One stage under vacuum, 84.5 % fluorine recovery (EFMA booklet 4, 2.4.1), D-007.'
+  - id: eq_e403
+    TagName: E-403
+    type: HeatExchanger
+    EquipmentDescription: 'Barometric condenser of the evaporator, on pond water (C401, Q3)'
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: 'Product acid cooler to 318 K (E402, Q4)'
