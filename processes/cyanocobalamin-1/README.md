@@ -10,7 +10,7 @@ and anaerobic treatment of the effluent with a biogas boiler. Issue
 **Not a validated process.** It is built from the open sources named in `DESIGN.md` and a long list
 of engineering assumptions. No fermentation kinetics set of the production strain is published, so the
 culture is three yield stages (growth, product formation, maintenance) checked by core's fermenter
-model for oxygen uptake, kLa, air, power and heat; the downstream yields (except the resin's), the
+model for oxygen uptake, kLa, air, power and heat; the downstream yields (the resin's included), the
 column capacities, the crystallisation yield and every LCA background factor are ASSUMED. It has not
 been reviewed.
 
@@ -32,10 +32,10 @@ been reviewed.
 | | |
 |---|---|
 | Molasses / process water / fresh acetone | 2.0 t / 7.5 t / 81 kg |
-| Electricity / heat | 2.12 MWh (fermenters 2.08 MWh with the seed train) / 1.25 MWh from the plant's own biogas (0.98 MWh process heat, 0.28 MWh finishing-suite air and steam-in-place) and 0.76 kWh of purchased gas steam |
+| Electricity / heat | 2.14 MWh (fermenters 2.10 MWh with the seed train) / 1.25 MWh from the plant's own biogas (0.98 MWh process heat, 0.28 MWh finishing-suite air and steam-in-place) and 0.80 kWh of purchased gas steam |
 | Cobalt chloride hexahydrate / sodium cyanide | 0.56 kg (0.139 kg Co) / 0.061 kg |
 | PMI (cyanocobalamin basis) | 10 820 kg/kg (water 8 888, reagents 1 847, solvent 84) |
-| Climate change, cradle-to-gate | 2.50 t CO2-eq (2495.4 kg): a screening, UNVALIDATED number dominated by assumed values (grid x aeration 45 %, molasses 24 %), no surplus-biogas credit; one-at-a-time sensitivity 1.72-3.20 t (`lca/sensitivity.md`); no published B12 LCA exists |
+| Climate change, cradle-to-gate | 2.69 t CO2-eq (2689.3 kg): a screening, UNVALIDATED number dominated by assumed values (the flowsheet's grid electricity 42 %, molasses 23 %, fossil CO2 of the acetone carbon 7 %), no surplus-biogas credit; one-at-a-time sensitivity 1.90-3.40 t (`lca/sensitivity.md`); no published B12 LCA exists |
 | Cobalt to the effluent | 0.097 kg (70 % of the cobalt fed), carbon and cobalt balances closed (`checks/balances.md`) |
 
 ## Files

@@ -68,12 +68,13 @@ def solve_reaction(known: dict[str, float], unknown_in: list[str], unknown_out: 
 
 # ---- design basis (D-002, D-003) ------------------------------------------------------------
 HOURS = 8400.0                 # operating hours per year (ASSUMED 350 d)
-N_FERM = 16                    # production fermenters of 120 m3 (issue brief)
-T_FERM = 190.0                 # h of fed batch (CN102453740B 177-189 h; Calvillo 2022 Table 1)
-T_CYCLE = 214.0                # h occupancy: fill/sterilise 8, fed batch 190, harvest 6, CIP+SIP 10
+N_FERM = 16                    # production fermenters of 120 m3 (the design basis, issue #1406)
+T_FERM = 190.0                 # h of fed batch (CN102453740B examples 177-185 h, rounded up, ASSUMED)
+T_CYCLE = 214.0                # h occupancy: SIP and charge 9.5, inoculation 1.5, fed batch 190, harvest 6, CIP 7 (D-003)
 BATCHES = N_FERM * HOURS / T_CYCLE
 F_YEAR = BATCHES / HOURS       # kg/h of flows = kg per batch x F_YEAR
 V0, VF, V_SEED = 70.0, 105.0, 10.0
+T_SEED2 = 71.0                 # h of the 10 m3 seed stage (CN102453740B examples, about 71 h; D-003)
 RHO_BROTH = 1040.0             # kg/m3 ASSUMED
 X0, XF = 1.0, 29.0             # kg dry cells/m3 (29 g/L: CN101748177B)
 ASH_CELL = 0.05

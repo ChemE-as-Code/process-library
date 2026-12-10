@@ -100,6 +100,84 @@ def test_the_manifest_is_public_and_its_chemicals_are_registered():
     assert main and main[0]["inventory_key"] == "product:B12P"
 
 
+def _results() -> list[dict]:
+    import csv
+
+    with (PROCESS / "lca" / "results.csv").open(encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if r["scenario"] == "baseline" and r["category"] == "climate-change"]
+
+
+def _inventory() -> dict[str, float]:
+    import csv
+
+    with (PROCESS / "lca" / "inventory.csv").open(encoding="utf-8") as fh:
+        return {r["key"]: float(r["quantity"]) for r in csv.DictReader(fh) if r.get("quantity")}
+
+
+def test_the_stated_headline_is_the_lca_result():
+    import re
+
+    rows = _results()
+    total = [float(r["impact"]) for r in rows if r["key"] == "total"][0]
+    assert sum(float(r["impact"]) for r in rows if r["key"] != "total") == pytest.approx(total, rel=1e-4)
+    stated = f"{total:.1f}"
+    design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
+    assert f"**Result: {stated} kg CO2-eq per kg of product**" in design
+    assert f"({stated} kg)" in (PROCESS / "README.md").read_text(encoding="utf-8")
+    assert f"{stated} kg CO2-eq" in _yaml("process.yaml")["description"]
+    # the sensitivity range quoted in DESIGN.md is the one lca/sensitivity.md reports
+    low, high = re.search(r"sensitivity spans (\d+) \(EU27.*? to (\d+) kg CO2-eq", design).groups()
+    sens = (PROCESS / "lca" / "sensitivity.md").read_text(encoding="utf-8")
+    values = [float(ln.split("|")[2]) for ln in sens.splitlines() if re.match(r"\| .+? \| \d+ \| [+-]", ln)]
+    assert len(values) >= 20
+    assert round(min(values)) == int(low) and round(max(values)) == int(high)
+
+
+def test_the_fossil_carbon_leaves_as_fossil_co2():
+    # D-011: the acetone, DMBI and cyanide carbon not in the product leaves as fossil CO2 (the
+    # emission, and the surplus biogas fired for the GMP heat, charged in its factor) and CH4
+    rows = {r["key"]: r for r in _results()}
+    factors = {f["id"]: f for f in _yaml("lca/factors.yaml")["factors"]}
+    lca = _yaml("lca/lca.yaml")
+    content = lca["carbon_accounting"]["content"]
+    inv = _inventory()
+    fossil_in = sum(inv[k] * content[k]["total"] * (1 - content[k]["biogenic_fraction"]) for k in ("feed:ACEF", "feed:DMBF", "feed:NACNF"))
+    product = content["product:B12P"]
+    fossil_out = product["total"] * (1 - product["biogenic_fraction"])
+    co2 = float(rows["emission:CO2"]["quantity"])
+    ch4 = float(rows["emission:CH4"]["quantity"])
+    surplus = float(rows["consumable:gmp-sip-heat-surplus"]["quantity"])
+    import re
+
+    per_kwh = float(re.search(r"fossil CO2 of the acetone carbon.*?: ([\d.]+) kg CO2 per kWh", factors["heat-surplus-biogas"]["basis"]).group(1))
+    carbon_out = (co2 + surplus * per_kwh) * 12.011 / 44.01 + ch4 * 12.011 / 16.043
+    assert carbon_out == pytest.approx(fossil_in - fossil_out, rel=0.01)
+    assert fossil_in == pytest.approx(50.83, rel=0.01)
+
+
+def test_the_cobalt_splits_between_the_product_and_the_effluent():
+    # D-013: 30.2 % of the cobalt fed leaves in the product, 69.8 % in the effluent
+    inv = _inventory()
+    mats = {m["id"]: m["molar_mass"] for m in _yaml("process/materials.yaml")["components"]}
+    co = 58.933
+    fed = inv["feed:COF"] * co / mats["COCL"]
+    comp = _stream("S58")["composition"]["values"]  # the product, mole fractions
+    mass = sum(x * mats[k] for k, x in comp.items())
+    in_product = sum(comp.get(k, 0.0) * co for k in ("B12", "B12S", "HOCBL")) / mass * inv["product:B12P"]
+    share = in_product / fed
+    assert share == pytest.approx(0.302, abs=0.0015)
+    design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
+    assert f"{100 * share:.1f} % leaves in the product, {100 * (1 - share):.1f} %" in design
+
+
+def test_the_stated_electricity_is_the_inventorys():
+    inv = _inventory()
+    mwh = inv["feed:POWER"] / 1000
+    readme = (PROCESS / "README.md").read_text(encoding="utf-8")
+    assert f"| Electricity / heat | {mwh:.2f} MWh" in readme
+    assert f"{mwh:.2f} MWh of electricity" in _yaml("process.yaml")["description"]
+
+
 def test_the_coverage_entry_points_at_the_folder():
     coverage = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))
     entry = [e for e in coverage["entries"] if e["id"] == "vitamin-b12"]

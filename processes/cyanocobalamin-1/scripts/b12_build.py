@@ -115,7 +115,7 @@ def materials():
 # ---------------------------------------------------------------------------------------------
 # reactions
 # ---------------------------------------------------------------------------------------------
-HEAT_O2 = 460000.0  # kJ/kmol O2 (Cooney, Wang, Mateles 1969; core fermenter)
+HEAT_O2 = 460000.0  # kJ/kmol O2 (Luong and Volesky 1980, 0.461 MJ/mol; core's fermenter, whose code cites Cooney 1969)
 
 
 def eqn(st):
@@ -155,11 +155,11 @@ def reactions(conv):
     st = c.GR
     add("GROWS", "Growth of the inoculum in the 1 m3 and 10 m3 seed vessels (net, per kmol sucrose)", st, "SUC",
         conv["GROWS"], "D-005: sucrose to cells for the 10 m3 inoculum at X0 x V0 = 70 kg dry cells and Y_x/s 0.5 kg/kg (ASSUMED)",
-        -HEAT_O2 * -st["O2"], "D-009: 460 kJ per mol O2 (Cooney, Wang and Mateles 1969, as in core's fermenter model), per kmol sucrose",
+        -HEAT_O2 * -st["O2"], "D-009: 460 kJ per mol O2 (Luong and Volesky 1980, as in core's fermenter model), per kmol sucrose",
         "Ensifer adhaerens / Pseudomonas denitrificans (aerobic), 303 K")
     add("GROW", "Growth of the production culture on sucrose and ammonia (net, per kmol sucrose)", st, "SUC",
         conv["GROW"], "D-005: sucrose to cells, (29 kg/m3 x 105 m3 - 70 kg) / Y_x/s 0.5 (ASSUMED)",
-        -HEAT_O2 * -st["O2"], "D-009: 460 kJ per mol O2 (Cooney 1969), per kmol sucrose", "same strain")
+        -HEAT_O2 * -st["O2"], "D-009: 460 kJ per mol O2 (Luong and Volesky 1980), per kmol sucrose", "same strain")
     add("MAINT", "Maintenance: sucrose oxidised to CO2 and water (Pirt 1965, m_s 0.02 kg/kg/h ASSUMED)", c.MA, "SUC",
         conv["MAINT"], "D-005: m_s x integral(X V dt) over the 190 h profile (scripts/b12_calc.py)",
         -HEAT_O2 * 12, "D-009: 12 mol O2 per mol sucrose at 460 kJ/mol", "same strain")
@@ -249,7 +249,7 @@ def medium(w):
 NH3_SEED = SEED_KMOL_SUC * -c.GR["NH3"] * c.M["NH3"] * 1.02
 AMHS = {"NH3": NH3_SEED, "H2O": NH3_SEED * 3}
 AMHP = {"NH3": c.NH3_FED, "H2O": c.NH3_FED * 3}
-AIR_S_KMOL = c.VVM * c.V_SEED * 60.0 / c.NORMAL_VOLUME * 60.0   # 0.4 vvm over 60 h in the 10 m3 stage
+AIR_S_KMOL = c.VVM * c.V_SEED * 60.0 / c.NORMAL_VOLUME * c.T_SEED2   # 0.4 vvm over the 10 m3 stage (71 h)
 AIR_S = air(AIR_S_KMOL)
 AIR_P = air(c.AIR_KMOL)
 conv = {}
@@ -467,7 +467,7 @@ step("FV101", "FERM", "Fermenter off-gas through the exhaust filter", "Separatin
      {"recovery": {"outlets": {"gas": REC_F}, "provenance": "assumed",
                    "source": f"{SRC}: gases leave, vent water {c.VENT_WATER_KG:.5g} kg per batch = dry gas x p_w/(P - p_w) at 303.15 K, 150 kPa(a) (core fermenter report, D-005)"}})
 S("AMHF.seed", "SD101.nh3", "Ammonium hydroxide to the seed train", AMHS, 293.15, 200.0, src="nitrogen for the inoculum (D-005)")
-S("AIRF.seed", "SD101.air", "Air to the seed train", AIR_S, 303.15, 200.0, src="0.4 vvm over 60 h in the 10 m3 stage ASSUMED (D-005)")
+S("AIRF.seed", "SD101.air", "Air to the seed train", AIR_S, 303.15, 200.0, src="0.4 vvm over the 71 h of the 10 m3 stage, ASSUMED (D-003, D-005)")
 S("SD101.out", "SV101.in", "Seed broth with its gas", T=303.15, P=P0)
 S("SV101.gas", "VENT.seed", "Seed off-gas", T=303.15, P=P0)
 S("SV101.liq", "F101.inoc", "Inoculum (10 m3 seed broth)", T=303.15, P=P0)
@@ -512,7 +512,7 @@ step("AD201", "RES", "Macroporous-resin adsorption column (2 in parallel): load,
          "cuts": [{"outlet": "eluate", "start": 0.5, "end": 2.5, "yields": AD_Y}]},
         {"id": "cip", "kind": "cip", "inlet": "cip", "outlet": "cipw", "volumes": 2, "composition": {"NAOH": 0.01, "H2O": 0.99}, "density": 1010}],
     "provenance": "assumed",
-    "source": "D-007: 86 % of the corrinoid to the eluate per stage (US4657859A: 77.7-88 % per adsorption/elution stage), 70 wt% aqueous acetone (US4657859A alternative eluent), 4 CV; the other volumes ASSUMED"}})
+    "source": "D-007: 86 % of the corrinoid to the eluate, ASSUMED (US4657859A's 77.7-88 % are overall yields from the broth, not resin step yields); 70 wt% aqueous acetone, ASSUMED (US4657859A elutes with methanol, 70 % aqueous methanol or 60 % aqueous acetone), 4 CV; the other volumes ASSUMED"}})
 step("PM101", "RES", "Eluent pump", "Pumping")
 step("MXS1", "RES", "Eluent make-up: fresh acetone, recovered acetone and water to 70 wt%", "Mixing")
 S("WATP.adeq", "AD201.eq", "Water for equilibration and wash of the resin", T=293.15, P=300.0)
@@ -637,7 +637,7 @@ R_GAS = 8.314
 ETA_C, KAPPA = c.ETA_C, 1.4
 W_COMP = R_GAS * 298.15 / ((KAPPA - 1) / KAPPA) * ((c.P_DISCH / 101.325) ** ((KAPPA - 1) / KAPPA) - 1) / ETA_C   # kJ/kmol
 KWH_COMP = W_COMP * (c.AIR_KMOL + AIR_S_KMOL) / 3600
-KWH_AGIT = PV_KW_M3 * c.VF * c.T_FERM / DRIVE + 1.0 * c.V_SEED * 60.0 / DRIVE
+KWH_AGIT = PV_KW_M3 * c.VF * c.T_FERM / DRIVE + 1.0 * c.V_SEED * c.T_SEED2 / DRIVE
 KWH_USP = KWH_COMP + KWH_AGIT
 KWH_DSP = 470.0   # decanter, UF and column pumps, mixers, vacuum pump, ASSUMED (D-009); with the four small drives below 650 kWh per batch
 

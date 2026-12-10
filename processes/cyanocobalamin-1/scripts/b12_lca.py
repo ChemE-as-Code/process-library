@@ -15,7 +15,7 @@ import b12_build as b  # noqa: E402
 import b12_calc as c  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BATCHES, HOURS, PROD_YEAR = c.BATCHES, c.HOURS, 1.16947 * c.HOURS     # kg/a of dried product (flowsheet S58)
+BATCHES, HOURS = c.BATCHES, c.HOURS
 
 
 def wt(path, text):
@@ -40,6 +40,7 @@ WFI_M3_BATCH, WFI_KWH_KG = 20.0, 0.03       # WFI per batch, vapour compression,
 SIP_KWH_BATCH = c.SIP_KWH_BATCH                      # steam-in-place of one 120 m3 fermenter and its lines, ASSUMED (3 t of steel x 0.5 kJ/kgK x 120 K plus condensate losses, 10 GJ)
 _FS = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text())
 _MATS = {x["id"]: x["molar_mass"] for x in yaml.safe_load((ROOT / "process/materials.yaml").read_text())["components"]}
+PROD_YEAR = [x for x in _FS["streams"] if x["to"] == "B12P.in"][0]["state"]["design"]["flow"]["value"] * HOURS   # kg/a of dried product (flowsheet S58, as solved)
 
 
 def _state(sid):
@@ -75,7 +76,42 @@ def _eff_cod():
     return cod / c.F_YEAR
 
 
-COD_KG_BATCH = round(_eff_cod(), 1)          # of the digester effluent, element-based COD of its organics
+def _carbon(node):
+    """kg of carbon per kg of the flowsheet feed or product `node`, from the formulas of the
+    compositions of its streams (the ash lump carries none)."""
+    kg_c, kg = _carbon_kgh(node)
+    return kg_c / kg if kg else 0.0
+
+
+def _carbon_kgh(node):
+    """(kg/h of carbon, kg/h) of the streams of the flowsheet feed or product `node`."""
+    by = _carbon_by_component(node)
+    return sum(v for k, v in by.items() if k != "_kg"), by["_kg"]
+
+
+def _carbon_by_component(node):
+    """kg/h of carbon by component of the streams of `node`, and their total flow as `_kg`."""
+    out = {"_kg": 0.0}
+    for s in _FS["streams"]:
+        if node not in (s["from"].split(".")[0], s["to"].split(".")[0]):
+            continue
+        st = s["state"]["design"]
+        if "composition" not in st or "flow" not in st:
+            continue
+        f, cc = st["flow"]["value"], st["composition"]
+        v = cc["values"]
+        if cc["basis"] == "mole_fraction":
+            t = sum(x * _MATS[k] for k, x in v.items())
+            v = {k: x * _MATS[k] / t for k, x in v.items()}
+        for k, x in v.items():
+            form = c.F.get("B12" if k == "B12S" else k)
+            out["_kg"] += f * x
+            if form:
+                out[k] = out.get(k, 0.0) + f * x * c.atoms(form).get("C", 0.0) * 12.011 / _MATS[k]
+    return out
+
+
+COD_KG_BATCH = round(_eff_cod(), 1)         # of the digester effluent, element-based COD of its organics
 POLISH_KWH_KG_COD = 0.5                     # aerobic polishing aeration, ASSUMED
 RES_KG_CO = 4.0
 
@@ -100,9 +136,26 @@ FROM_BOILER = min(max(EXCESS, 0.0), DEMAND)
 NEED = DEMAND - FROM_BOILER + max(-EXCESS, 0.0)
 FROM_SURPLUS = min(YIELD * CH4_SURPLUS * HOURS, NEED)
 PURCHASED = NEED - FROM_SURPLUS
-CH4_LEFT = CH4_SURPLUS * HOURS - (FROM_SURPLUS / YIELD if YIELD else 0.0)        # kg/a of methane still surplus
+CH4_LEFT = max(CH4_SURPLUS * HOURS - (FROM_SURPLUS / YIELD if YIELD else 0.0), 0.0)   # kg/a of methane still surplus
 CREDIT_LEFT = CH4_LEFT * 50.0 / 3.6 * 0.90 * (94.6 / 1000 * 3.6 / 0.85) / PROD_YEAR   # hypothetical coal-steam credit, kg CO2e per kg, NOT in the result
-F_SURPLUS_HEAT = UNBURNT * GWP_CH4_BIO / YIELD if YIELD else 0.0               # kg CO2e per kWh: the unburnt methane of the surplus fired
+# Fossil carbon (D-011): the acetone make-up, the DMBI and the cyanide. The DMBI and the cyanide
+# carbon (9 + 1 of the 63 carbons of cyanocobalamin, 9 of the 62 of hydroxocobalamin) partly leave
+# in the product; the acetone lost to the effluent is digested (ASSUMED complete: acetone is readily
+# biodegradable anaerobically), so the effluent's residual organics are the molasses' and biogenic,
+# and the rest of the fossil carbon leaves through the biogas: the stack, the fugitive gas and the
+# surplus biogas fired for the GMP heat, whose fossil CO2 is charged to that heat.
+FOSSIL_SHARE = {"ACE": 1.0, "DMBI": 1.0, "NACN": 1.0, "NACNO": 1.0, "B12": 10 / 63, "B12S": 10 / 63, "HOCBL": 9 / 62}
+_C_IN = sum(_carbon_kgh(f["id"])[0] for f in _FS["feeds"])
+_FOSSIL_IN = sum(_carbon_kgh(n)[0] for n in ("ACEF", "DMBF", "NACNF"))
+_P = _carbon_by_component("B12P")
+_C_PROD = sum(v for k, v in _P.items() if k != "_kg")
+_FOSSIL_PROD = sum(v * FOSSIL_SHARE.get(k, 0.0) for k, v in _P.items() if k != "_kg")
+_C_EFF = _carbon_kgh("EFF")[0]
+FOSSIL_GAS = (_FOSSIL_IN - _FOSSIL_PROD) / (_C_IN - _C_PROD - _C_EFF)        # fossil share of the carbon leaving as gas
+B12P_BIOGENIC = 1 - _FOSSIL_PROD / _C_PROD
+_C_BGX = _carbon_kgh("BGX")[0]
+F_SURPLUS_FOSSIL = FOSSIL_GAS * _C_BGX * 44.01 / 12.011 / (YIELD * CH4_SURPLUS) if YIELD and CH4_SURPLUS else 0.0   # kg fossil CO2 per kWh
+F_SURPLUS_HEAT = (UNBURNT * GWP_CH4_BIO / YIELD if YIELD else 0.0) + F_SURPLUS_FOSSIL   # kg CO2e per kWh: the unburnt methane and the fossil CO2 of the surplus fired
 _dem = f"{HEAT_KWH / PROD_YEAR:.1f} kWh of finishing-suite air heating and {SIP_KWH_BATCH * BATCHES / PROD_YEAR:.1f} kWh of steam-in-place per kg of product (D-009)"
 _eff = (f"core's calculated boiler duty, {Q_BOILER * HOURS / PROD_YEAR:.1f} kWh per kg of product from {CH4_FIRED * HOURS / PROD_YEAR:.2f} kg of methane fired "
         f"({YIELD:.2f} kWh/kg, {100 * EFF_CALC:.1f} % of the LHV)")
@@ -177,6 +230,29 @@ for comp, why in (("H2O", "water vapour and water"), ("O2", "oxygen of the off-g
     flows.append({"key": f"emission:{comp}", "free": True, "source": why})
 for comp in ("ACE", "ASH", "B12", "B12S", "BET", "COCL", "CSLO", "DAP", "DMBI", "H2O2", "H2SO4", "HOCBL", "NA2SO4", "NACN", "NACNO", "NAOH", "NH3", "NH4CL", "NSM", "SUC", "X"):
     flows.append({"key": f"emission:{comp}", "free": True, "source": "declared zero: the component is not in the off-gas, flue gas or fugitive biogas (library lci/mappings.yaml pass_through); the effluent's constituents are reported in checks/balances.md, not as emission flows"})
+# Carbon accounting (D-011): the acetone make-up, the cyanide and the DMBI carry fossil carbon, which
+# the digester and the boiler turn into CO2; core traces it through the plant and splits the CO2 and
+# CH4 emissions into a fossil and a biogenic part. Carbon contents from the streams' formulas.
+BIOGENIC = {
+    "MOLF": (1.0, "beet molasses: carbon fixed by the sugar beet"),
+    "CSLF": (1.0, "corn steep liquor: carbon fixed by the maize"),
+    "BETF": (1.0, "betaine from sugar-beet vinasse, ASSUMED (a synthetic betaine would be fossil)"),
+    "DMBF": (0.0, "5,6-dimethylbenzimidazole, synthetic: fossil"),
+    "NACNF": (0.0, "sodium cyanide from natural-gas HCN: fossil"),
+    "ACEF": (0.0, "acetone of the cumene route: fossil; the make-up replaces the acetone lost to the effluent, which the digester and the boiler turn into CO2 (D-010)"),
+    "B12P": (round(B12P_BIOGENIC, 4), "the DMBI and the cyanide carbon of the corrinoids (10 of 63 carbons of cyanocobalamin) and the residual acetone are fossil, the rest from the sugar"),
+    "EFF": (1.0, "ASSUMED: the acetone is fully digested, the residual organics are the molasses' (D-011)"),
+}
+CARBON = {}
+for key in [k for k, _, _ in FLOWS if k.startswith("feed:") and k != "feed:POWER"] + ["feed:AIRF", "feed:AIRB", "product:B12P", "product:BGX", "product:EFF"]:
+    node = key.split(":")[1]
+    entry = {"total": round(_carbon(node), 6)}
+    if node in BIOGENIC:
+        entry["biogenic_fraction"] = BIOGENIC[node][0]
+        entry["source"] = f"carbon from the stream compositions' formulas (flowsheet); {BIOGENIC[node][1]}"
+    else:
+        entry["source"] = "carbon from the stream compositions' formulas (flowsheet)" + ("" if entry["total"] else ": carbon-free")
+    CARBON[key] = entry
 lca = {
     "schema": "cheme/lca/v1", "kind": "lca",
     "goal": "Cradle-to-gate screening life cycle assessment of 1 kg of crystalline cyanocobalamin (vitamin B12, dried, unpackaged) by aerobic fed-batch fermentation, "
@@ -189,6 +265,7 @@ lca = {
     "rights": "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)",
     "system_model": "cutoff",
     "allocation": {"method": "none"},
+    "carbon_accounting": {"biogenic": "zero-zero", "content": CARBON},
     "flows": flows,
     "consumables": [cons(e) for e in consumables] + [
         {"id": "resin-adsorbent", "title": "Macroporous adsorbent resin consumed by AD201", "unit": "kg", "column": "AD201", "factor": "resin-polymer",
@@ -233,7 +310,7 @@ factors = [
     fac("electricity-site", "Electricity, site grid (base case China 2025; EU 2024 by B12_REGION=EU)", "kWh", EL, "PROXY", "Ember (CC BY 4.0): China 2025 525 gCO2e/kWh (Global Electricity Review 2026, which revises the EU to 211 for 2024 and 210 for 2025), EU 2024 213 gCO2/kWh (European Electricity Review 2025), generation-based, no transmission loss", "national mean, one year; generation basis", "Ember, https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions and https://ember-energy.org/latest-insights/european-electricity-review-2025/five-years-of-progress/ (CC BY 4.0), checked 2026-12-10", "CN"),
     fac("heat-site", "Heat from purchased steam, site (base case coal boiler, EU variant gas boiler)", "kWh", HEAT, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factors (coal 94.6 t CO2/TJ, natural gas 56.1) at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, mining, transport and methane leakage upstream are not included", "an industrial boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("heat-biogas", "Heat from the plant's own biogas boiler", "kWh", 0.0, "ASSUMED", "the CO2 of the biogas combustion is biogenic and reported separately; the digester's fugitive methane is counted as its own emission", "internal heat of the plant's own boiler", "D-010"),
-    fac("heat-surplus-biogas", "Heat from the surplus biogas fired on site, per kWh", "kWh", F_SURPLUS_HEAT, "ESTIMATE", f"the boiler's unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / {YIELD:.2f} kWh per kg of methane fired (core's calculated boiler duty); the CO2 is biogenic", "the plant's own biogas boiler", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
+    fac("heat-surplus-biogas", "Heat from the surplus biogas fired on site, per kWh", "kWh", F_SURPLUS_HEAT, "ESTIMATE", f"the boiler's unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / {YIELD:.2f} kWh per kg of methane fired (core's calculated boiler duty), plus the fossil CO2 of the acetone carbon in the biogas ({100 * FOSSIL_GAS:.2f} % of its carbon, D-011): {F_SURPLUS_FOSSIL:.5f} kg CO2 per kWh; the rest of the CO2 is biogenic","the plant's own biogas boiler", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
     fac("heat-gas-steam", "Heat from purchased natural-gas steam, per kWh", "kWh", HEAT_GAS, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factor of natural gas 56.1 t CO2/TJ at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, upstream supply and methane leakage not included", "an industrial gas boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("effluent-treatment", "Aerobic polishing of the digester effluent, per kg", "kg", 0.0, "ASSUMED", "its aeration electricity is the consumable aerobic-polish (0.5 kWh per kg of COD); the discharge and any metal, nitrogen or phosphorus removal are not modelled", "the treatment is NOT demonstrated for this effluent (D-010)", "D-010"),
     fac("sulfuric-acid", "Sulfuric acid 98 wt%, per kg", "kg", 0.18, "ASSUMED", "sulfur-burning route, order of magnitude; the library's sulfuric-acid-1 is the Atlas mapping", "typical", "ASSUMED"),
@@ -273,4 +350,6 @@ print("written", round(AIR_M3S, 1), "m3/s", round(FAN_KWH), round(HEAT_KWH), PRO
 print(f"GMP+SIP heat {DEMAND / PROD_YEAR:.2f} kWh/kg: boiler spare {FROM_BOILER / PROD_YEAR:.2f}, surplus biogas {FROM_SURPLUS / PROD_YEAR:.2f}, purchased gas steam {PURCHASED / PROD_YEAR:.2f}; "
       f"boiler {Q_BOILER * HOURS / PROD_YEAR:.1f} kWh/kg from {CH4_FIRED * HOURS / PROD_YEAR:.2f} kg CH4 = {YIELD:.3f} kWh/kg ({100 * EFF_CALC:.1f} % LHV), flowsheet heat {Q_USED * HOURS / PROD_YEAR:.1f}; "
       f"surplus CH4 {CH4_SURPLUS * HOURS / PROD_YEAR:.3f} kg/kg ({100 * CH4_SURPLUS / CH4_DIGESTER:.1f} %), left {CH4_LEFT / PROD_YEAR:.3f} kg/kg, hypothetical coal-steam credit {CREDIT_LEFT:.2f} kg CO2e/kg; "
-      f"heat-surplus-biogas {F_SURPLUS_HEAT:.5f} kg CO2e/kWh")
+      f"heat-surplus-biogas {F_SURPLUS_HEAT:.5f} kg CO2e/kWh (fossil CO2 {F_SURPLUS_FOSSIL:.5f}); "
+      f"fossil carbon in {_FOSSIL_IN * HOURS / PROD_YEAR:.3f} kg C/kg, in the product {_FOSSIL_PROD * HOURS / PROD_YEAR:.4f}, fossil share of the gas carbon {100 * FOSSIL_GAS:.3f} %, "
+      f"product biogenic fraction {B12P_BIOGENIC:.4f}")

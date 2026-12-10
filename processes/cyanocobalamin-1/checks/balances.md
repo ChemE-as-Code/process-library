@@ -10,7 +10,7 @@ Basis: year-average flows of the solved flowsheet, per kg of dried product (B12P
 | out | B12P | 0.041828 | 30.2 % |
 | out | EFF | 0.096656 | 69.8 % |
 
-In 0.13848, out 0.13848 kg Co per kg of product; residual -2.88e-07 (-0.000 % of the input).
+In 0.13848, out 0.13848 kg Co per kg of product; residual -2.99e-07 (-0.000 % of the input).
 
 ## Carbon
 
@@ -23,13 +23,13 @@ In 0.13848, out 0.13848 kg Co per kg of product; residual -2.88e-07 (-0.000 % of
 | in | MOLF | 561.93 | 84.2 % |
 | in | NACNF | 0.014936 | 0.0 % |
 | out | B12P | 0.53878 | 0.1 % |
-| out | BGX | 31.793 | 4.8 % |
+| out | BGX | 31.788 | 4.8 % |
 | out | EFF | 174.19 | 26.1 % |
 | out | FUG | 2.4959 | 0.4 % |
 | out | STACK | 132.11 | 19.8 % |
 | out | VENT | 326.61 | 48.9 % |
 
-In 667.74, out 667.74 kg C per kg of product; residual -0.00216 (-0.000 % of the input).
+In 667.74, out 667.74 kg C per kg of product; residual -9.82e-05 (-0.000 % of the input).
 
 Carbon in by origin: biogenic 616.91 kg C per kg (molasses, corn steep liquor, betaine), fossil or synthetic 50.833 (acetone make-up, cyanide, DMBI); carbon of the product 0.53878.
 
@@ -47,7 +47,7 @@ Carbon in by origin: biogenic 616.91 kg C per kg (molasses, corn steep liquor, b
 | out | B12P | 0.13918 | 0.2 % |
 | out | EFF | 70.936 | 99.8 % |
 
-In 71.075, out 71.075 kg N per kg of product; residual -0.000145 (-0.000 % of the input).
+In 71.075, out 71.075 kg N per kg of product; residual -8.62e-05 (-0.000 % of the input).
 
 ## Phosphorus
 
@@ -57,7 +57,7 @@ In 71.075, out 71.075 kg N per kg of product; residual -0.000145 (-0.000 % of th
 | out | B12P | 0.021984 | 0.7 % |
 | out | EFF | 3.127 | 99.3 % |
 
-In 3.149, out 3.149 kg P per kg of product; residual -5.57e-06 (-0.000 % of the input).
+In 3.149, out 3.149 kg P per kg of product; residual -5.94e-06 (-0.000 % of the input).
 
 Cobalt: 30.2 % of the cobalt fed leaves in the product, 69.8 % in the digester effluent (EFF), i.e. 0.09666 kg Co per kg of product as an emission to water or sludge before the polishing's removal (not credited, not modelled).
 

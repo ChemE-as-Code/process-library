@@ -19,6 +19,77 @@ rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LIC
 system_model: cutoff
 allocation:
   method: none
+carbon_accounting:
+  biogenic: zero-zero
+  content:
+    feed:MOLF:
+      total: 0.278541
+      biogenic_fraction: 1.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet); beet molasses: carbon fixed by the sugar beet'
+    feed:CSLF:
+      total: 0.185701
+      biogenic_fraction: 1.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet); corn steep liquor: carbon fixed by the maize'
+    feed:WATP:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:BETF:
+      total: 0.512642
+      biogenic_fraction: 1.0
+      source: carbon from the stream compositions' formulas (flowsheet); betaine from sugar-beet vinasse, ASSUMED (a synthetic betaine would be fossil)
+    feed:DMBF:
+      total: 0.739427
+      biogenic_fraction: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet); 5,6-dimethylbenzimidazole, synthetic: fossil'
+    feed:COF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:DAPF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:SALF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:AMHF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:NACNF:
+      total: 0.245082
+      biogenic_fraction: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet); sodium cyanide from natural-gas HCN: fossil'
+    feed:NAOHF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:CIPNF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:H2O2F:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:ACEF:
+      total: 0.620403
+      biogenic_fraction: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet); acetone of the cumene route: fossil; the make-up replaces the acetone lost to the effluent, which the digester and the boiler turn into CO2 (D-010)'
+    feed:ACIDF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:AIRF:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    feed:AIRB:
+      total: 0.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet): carbon-free'
+    product:B12P:
+      total: 0.53878
+      biogenic_fraction: 0.8386
+      source: carbon from the stream compositions' formulas (flowsheet); the DMBI and the cyanide carbon of the corrinoids (10 of 63 carbons of cyanocobalamin) and the residual acetone are fossil, the rest from the sugar
+    product:BGX:
+      total: 0.426882
+      source: carbon from the stream compositions' formulas (flowsheet)
+    product:EFF:
+      total: 0.019477
+      biogenic_fraction: 1.0
+      source: 'carbon from the stream compositions'' formulas (flowsheet); ASSUMED: the acetone is fully digested, the residual organics are the molasses'' (D-011)'
 flows:
 - key: feed:MOLF
   factor: beet-molasses
@@ -198,21 +269,21 @@ consumables:
 - id: gmp-sip-heat-boiler
   title: 'Finishing-suite air heating and steam-in-place: boiler heat the flowsheet does not use'
   unit: kWh
-  per_year: 311158.7
+  per_year: 311196.5
   source: core's calculated boiler duty, 1008.6 kWh per kg of product from 100.15 kg of methane fired (10.07 kWh/kg, 72.5 % of the LHV), less its 976.9 kWh of flowsheet heat; first part of the 96.2 kWh of finishing-suite air
     heating and 179.0 kWh of steam-in-place per kg of product (D-009) (D-010)
   factor: heat-biogas
 - id: gmp-sip-heat-surplus
   title: 'Finishing-suite air heating and steam-in-place: surplus biogas fired'
   unit: kWh
-  per_year: 2384499.1
+  per_year: 2384124.7
   source: the surplus biogas (24.10 kg of methane per kg of product, flowsheet stream S69) fired at the boiler's 10.07 kWh/kg; second part of the 96.2 kWh of finishing-suite air heating and 179.0 kWh of steam-in-place per
     kg of product (D-009) (D-010)
   factor: heat-surplus-biogas
 - id: gmp-sip-heat-purchased
   title: 'Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall'
   unit: kWh
-  per_year: 7486.9
+  per_year: 7823.5
   source: the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas do not cover (D-010)
   factor: heat-gas-steam
 - id: gmp-cool

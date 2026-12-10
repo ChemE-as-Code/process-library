@@ -10,10 +10,10 @@ arithmetic of `scripts/b12_calc.py`; change the script, not the files.
 
 ## Sources
 
-Direct reading was limited to the library, core and its ADRs, and the constants packaged in core. The
-patents, EFSA opinions and papers below were NOT opened for this entry: their numbers are those of the
-issue's literature dossier (8 December 2026) and of an independent review of this entry that read them, and
-are marked "dossier". A web search on 10 December 2026 found no open measurement of the kLa, the power or
+The register's numbers first came from the issue's literature dossier (8 December 2026) and are marked "dossier".
+On 10 December 2026 the patents CN102453740B, US4657859A and US5026640A and the Calvillo et al. 2022 review were
+read on Google Patents and the publisher's page against what this entry cites them for, and their rows say what
+was found; the other dossier rows were not re-read. A web search on 10 December 2026 found no open measurement of the kLa, the power or
 the oxygen uptake of an industrial B12 fermenter and no published LCA or LCI of cyanocobalamin manufacture
 (the nearest neighbours are Cooreman-Algoed et al. 2023, Sci. Total Environ., doi 10.1016/j.scitotenv.2023.164780, a
 cradle-to-grave LCA of a methylcobalamin supplement that does not cover the manufacture, and a vitamin C figure of
@@ -28,12 +28,12 @@ the cells while the DO falls; a 10 L run used 0.8 vvm and 400 rpm.
 | SRC-2 | CN101748177B (ECUST), dossier | 29 g/L dry cells (a 5 L, synthetic-medium result), cobalt and DMBI fed with the betaine, NH4+ 400-450 mg/L, mu_max 0.081 per h, 77 mg/L at 5 L |
 | SRC-3 | Li et al. 2008, Bioprocess Biosyst Eng 31:605, dossier (abstract only) | 214.3 mg/L at 120 m3 with pH-stat control: the design titre. NOTHING beyond the titre is attributed to it |
 | SRC-3b | Xia et al. 2015, Bioprocess Biosyst Eng 38:1065, via the review | 198.27 mg/L at 120 m3 on maltose syrup and corn steep liquor, 181.75 mg/L on beet molasses: the molasses case is 15 % below the design titre |
-| SRC-4a | US4657859A (Richter Gedeon), dossier | non-ionic resin adsorption and elution: its examples report 77.7-88 % as OVERALL yields from the broth to the concentrate, not resin step yields; its examples elute with methanol, 70 % aqueous methanol or 60 % aqueous acetone; disruption at pH about 4, 110 C (Ex. 1) or pH 3-3.5, 80 C (Ex. 3); crystallisation by adding acetone: Ex. 6, about 500 ml crystallised from 3000 ml of liquor (phenol-chloroform, 48 % of theory) |
+| SRC-4a | US4657859A (Richter Gedeon), dossier | non-ionic resin adsorption and elution: its examples report 77.7-88 % as OVERALL yields from the broth to the concentrate, not resin step yields; its examples elute with methanol, 70 % aqueous methanol or 60 % aqueous acetone; disruption at pH about 4, 110 C (Ex. 1) or pH 3-3.5, 80 C (Ex. 3); crystallisation by adding acetone: Ex. 6 concentrates its aqueous solution to about 500 ml and crystallises it from 3000 ml of acetone, 6 volumes (about 4.7 kg of acetone per kg of water); its 48 % of theory is the yield of the phenol-chloroform extraction before it, not of the crystallisation (checked on Google Patents on 10 December 2026) |
 | SRC-4b | US5026640A (Richter Gedeon), dossier | cyanide 1.1-2.0 mol per mol of corrinoid with 1.25 preferred (claims 1(d) and 2 only); release at 100-120 C for 10 min (claim 1(b)); the cyanide is applied to the corrinoids bound on the adsorbent, and Example 3 elutes with 80 % aqueous acetone (checked on Google Patents on 10 December 2026) |
 | SRC-5 | CN103665077A, dossier | the industrial pharma train: flocculation, macroporous resin, desorption, cyanide conversion, alumina chromatography, crystallisation, vacuum drying; ceramic membrane front end |
 | SRC-6 | CN109354348A, dossier (verified by the review) | wastewater of a B12 plant: COD 14.1 g/L, anaerobic at 2.5-3.0 kg COD/(m3 d), more than 86 % removal, then A/O, Fenton, UF/RO, evaporation |
 | SRC-7 | EFSA FEEDAP 2023 (EFSA J 21(4):e07972, section 3.1.4; verified by the review) | specification of the crystal: at least 96.0 % dried basis, loss on drying up to 12 % (batches 3.8-7.3 %), acetone up to 0.5 % |
-| SRC-8 | Calvillo et al. 2022, Bioengineering 9(8):365, dossier | market (31.4 t in 2020), titres, 160-190 h cycles, downstream sequence, the specific uptake trigger |
+| SRC-8 | Calvillo et al. 2022, Bioengineering 9(8):365 | market (about 31.4 t in 2020), the titres of its Table 1 (188 mg/L at 120 m3 with a stepwise oxygen-uptake control), the downstream sequence (heat extraction at 80-120 C, cyanidation, filtration, resin adsorption, acetone precipitation, alumina for pharma grade). It gives no fermentation cycle time and no oxygen-uptake setpoint (checked on the publisher's page on 10 December 2026) |
 | SRC-9 | core ADR 0082 and fermenter.py | Pirt substrate balance, C* from Henry's law (Sander 2023), 460 kJ per mol O2 (Luong and Volesky 1980, Can. J. Chem. Eng. 58:497, doi 10.1002/cjce.5450580412: 0.461 MJ per mol O2 in its abstract; core's code attributes it to Cooney et al. 1969), compressor work; read in the code |
 | SRC-10 | van 't Riet 1979, Ind. Eng. Chem. Process Des. Dev. 18:357 | kLa = 0.002 (P/V)^0.7 vs^0.2 (non-coalescing): the constants are RECALLED and could not be checked against the paper (a web search on 10 December 2026 found no open copy); see D-005 |
 | SRC-11 | NIST Chemistry WebBook (as packaged in core) and IUPAC 2021 | the Antoine constants of water, the methane combustion enthalpies, atomic weights. The Antoine constants of ACETONE in materials.yaml are recalled and ASSUMED |
@@ -46,13 +46,13 @@ the cells while the DO falls; a 10 L run used 0.8 vvm and 400 rpm.
 ## D-001 Route and scope (2026-12-10)
 Decision: the aerobic fed-batch route with Ensifer adhaerens (the EU dossiers' name for Pseudomonas
 denitrificans), pharma-grade crystals (Ph. Eur./USP, at least 96.0 % dried basis); the feed-grade 0.1/1 % blend is out of scope
-(the brief), Propionibacterium (8-76 mg/L, anaerobic then aerobic) is noted as an alternative only.
+(the scope of issue #1406), Propionibacterium (8-76 mg/L, anaerobic then aerobic) is noted as an alternative only.
 Reason: only this route reaches 188-214 mg/L at 100-120 m3 (SRC-1, SRC-3, SRC-8).
 Rejected: engineered E. coli or B. megaterium (three orders of magnitude lower), chemical synthesis (about 70 steps).
 
 ## D-002 Capacity and the product basis
 Decision: 16 production fermenters of 120 m3 make 628 batches a year of 15.64 kg of dried product: 9.82 t/a,
-9.45 t/a as cyanocobalamin. The brief's "10 t/a" is met within 2 %; the 16 vessels are the brief's arithmetic.
+9.45 t/a as cyanocobalamin. The design basis of issue #1406, 10 t/a, is met within 2 %; the 16 vessels are that basis's arithmetic.
 The product as sold is 96.2 wt% cyanocobalamin, 3.5 wt% water (the dryer's loss on drying, the low end
 of SRC-7's 3.8-7.3 %) and 0.3 wt% acetone, 99.7 wt% on the dried basis (other corrinoids and process
 impurities not modelled, so the dried-basis assay is optimistic). The crystal is a hydrate: a kg of product is not a kg of
@@ -60,9 +60,9 @@ C63H88CoN14O14P, and the functional unit is the kg as sold.
 
 ## D-003 Batch plant and recipe
 Decision: one dedicated train (library ADR 0035). Fermenter occupancy 214 h: steam-in-place and charge 9.5 h
-(ASSUMED), inoculation 1.5 h, fed batch 190 h (SRC-1, SRC-8), harvest 6 h, cleaning in place 7 h (ASSUMED). Sixteen fermenters
+(ASSUMED), inoculation 1.5 h, fed batch 190 h (SRC-1's examples 177-185 h, rounded up, ASSUMED), harvest 6 h, cleaning in place 7 h (ASSUMED). Sixteen fermenters
 staggered give a batch every 13.375 h and 628 batches in 8400 h (350 days ASSUMED). The seed stages
-are 24 h and 60 h (SRC-1) and need 3 vessels of 1 m3 and 6 of 10 m3 at 60 % utilisation (`cheme process recipe`).
+are 25 h and 71 h (SRC-1's examples) on 3 vessels of 1 m3 and 6 of 10 m3 (`cheme process recipe`).
 The downstream procedures all fit the cadence: extraction and clarification 12 h, cyanidation 3 h,
 resin 16.7 h on two columns in parallel (8.4 h each), alumina 13.4 h (84 %, the bottleneck beside the
 fermenters), crystallisation 12 h, drying 10 h (ASSUMED). `cheme.recipe-basis` is clean: 15.6425 kg x 628 batches / 8400 h
@@ -83,10 +83,9 @@ are spectators: in reality part of them is consumed, which would lower the sugar
 mg/L at 120 m3 (abstract only: nothing but the titre comes from it); the medium composition is from a third patent (SRC-1); the molasses
 case of Xia et al. 2015 (181.75 mg/L) is 15 % below the design titre (SRC-3b), and SRC-1 gives 140-160 mg/L on beet molasses and 163 mg/L in its
 beet-molasses comparative example, 24-34 % below it: the design titre is not a beet-molasses figure, and the sensitivity's
-0.163 kg/m3 case gives 3173 kg CO2e per kg (+27 %). No single run supplies titre, cells, medium and aeration
+0.163 kg/m3 case gives 3367 kg CO2e per kg (+25 %). No single run supplies titre, cells, medium and aeration
 together. Y_x/s 0.5 kg/kg is high for a molasses medium, so the sugar may be understated.
-A fermentation kinetics set for this strain is not published (dossier section 9: only mu_max 0.081 per h and the
-specific oxygen uptake trigger of 2 mmol/(g h)). The model is therefore three yield stages, not kinetics:
+A fermentation kinetics set for this strain is not published (the dossier found only mu_max 0.081 per h, SRC-2). The model is therefore three yield stages, not kinetics:
 growth at Y_x/s 0.5 kg cells per kg sucrose to 29 kg/m3, product formation at Y_p/s 0.01 kg per kg
 to 0.2132 kg/m3 of hydroxocobalamin (the corrinoid pool of the broth; 0.2135 as cyanocobalamin after cyanidation) and
 Pirt maintenance m_s 0.02 kg/(kg h) over a five-segment growth profile (24, 36, 40, 30 and 60 h of no growth). Y_x/s, Y_p/s and m_s are
@@ -106,11 +105,14 @@ correlation, the broth's viscosity and the blending of a 7 m deep vessel gives t
 P/V put back through the SAME correlation. The "276 against 125" is therefore circular (it restates the factor 3 as 2.2 times headroom) and is no independent margin. The factor
 3 and the unverified constants are the weak points; the dossier's 1.0-1.5 kW/m3 would add 8-17 MWh a batch (but the sensitivity covers aeration
 and the compressor, which are larger).
-**Air compressor (about 28 % of the climate result).** The discharge pressure of 250 kPa(a) is the head space (150 kPa(a)) plus the static head of a 7.4 m liquid
+**Air compressor (about 26 % of the climate result).** The discharge pressure of 250 kPa(a) is the head space (150 kPa(a)) plus the static head of a 7.4 m liquid
 column (about 75 kPa) plus about 25 kPa for the sparger and the sterile filter; the isentropic efficiency is 0.75 (ASSUMED); the work is that of core's fermenter module (ideal gas, kappa 1.4). The
 electricity of the production fermenter is then 31.0 MWh a batch (agitation 11.1, compressors 19.9) = 1.39 MWh per kg of corrinoid formed (core's per-kg-product is the broth's corrinoid).
-With the seed train (its air and the 1 m3 and 10 m3 agitators) the flowsheet's fermenter electricity is 32.6 MWh a batch (agitation 11.8, compressors 20.8) = 2.08 MWh per kg
-of dried product; the downstream drives add 0.04 MWh, 2.12 MWh in all. The sensitivity varies the discharge pressure (200-300 kPa) and the efficiency (0.65-0.80) as well as the aeration (0.25-0.8 vvm).
+The flowsheet computes the same terms in `b12_build.py` (its compressor work for the production fermenter, 20.2 MWh, is 1.5 % above core's): with the seed train (the air
+and the agitator of the 10 m3 stage over its 71 h, 1.5 MWh) the fermenter electricity is 32.8 MWh a batch (agitation 11.9, compressors 20.9) = 2.10 MWh per kg
+of dried product; the downstream drives add 0.04 MWh, 2.14 MWh in all. The sensitivity varies the discharge pressure (200-300 kPa) and the efficiency (0.65-0.80) as well as the aeration (0.25-0.8 vvm).
+The air basis is 0.4 vvm on the final 105 m3 for all 190 h (ASSUMED), which overstates the air of the early fed batch: on a volume rising from 70 to 105 m3 it would be up to
+about 17 % less, inside the aeration range of the sensitivity.
 
 ## D-006 Acid release, clarification, neutralisation and cyanidation
 The sources release the corrinoids at pH 3-4: 110 C and pH about 4 (US4657859A Ex. 1), 80 C and pH 3-3.5 (Ex. 3), 100-120 C for 10 min (US5026640A claim 1(b)); (SRC-4a, SRC-4b). The flowsheet has this step:
@@ -135,8 +137,9 @@ cycles: 2.2 kg of alumina per kg. The alumina's capacity, the solvent system and
 named in SRC-5. The eluent make-up mixers take recovered acetone, fresh acetone and water to 70/30 wt%.
 
 ## D-008 Crystallisation, drying and the solvent loop
-Acetone added to the aqueous alumina eluate at 3.5 kg per kg of its water (ASSUMED; SRC-4a Ex. 6 added acetone to about 500 ml of liquor out of 3000 ml in a phenol-chloroform process, not a volume ratio this entry can reuse),
-278 K, imposed yield 92 % of the dissolved cyanocobalamin (ASSUMED; the only open figure, 48 % of theory, is that 1980s phenol-chloroform process), filter cake liquid 0.3 kg/kg, 99 % solid recovery. No solubility table is given: no open
+Acetone added to the aqueous alumina eluate at 3.5 kg per kg of its water (ASSUMED; SRC-4a Ex. 6 crystallises a concentrate from 6 volumes of acetone, about 4.7 kg per kg of water,
+so the design ratio is a quarter lower than the one open example; more acetone would raise the column's load and the make-up),
+278 K, imposed yield 92 % of the dissolved cyanocobalamin (ASSUMED; no open source gives a crystallisation yield: SRC-4a's 48 % of theory is its extraction step), filter cake liquid 0.3 kg/kg, 99 % solid recovery. No solubility table is given: no open
 B12 solubility in water-acetone exists (12.5 mg/mL in water, dossier), so core's antisolvent solubility basis (ADR 0091) is not used; the imposed
 yield is a specified, not sourced, basis. Dryer: 323 K, Raoult selectivity (acetone leaves before water), residual volatile 3.8 wt%: product acetone
 0.28 wt% (limit 0.5 %), water 3.5 %. Solvent recovery: one column takes the resin elution tail, the alumina washes and tail, the mother liquor and
@@ -150,7 +153,7 @@ acetone column reboiler 1500 kJ/kg of distillate and condenser 2.5 x 520 kJ/kg (
 facility-utilities` needs a 3D layout model that a concept entry does not have: an 800 m2 finishing suite from cyanidation to packing at
 grade D, 20 air changes an hour (the FDA 2004 floor quoted by ADR 0093), supply and extract fans at 1500 W/(m3/s), 1.23 kJ/(m3 K) of heating
 over 86 400 K h (a cold-continental placeholder) with 50 % heat recovery, cooling and humidification 30 % of the fan power, 20 m3 of water for injection a batch at 0.03 kWh/kg, steam-in-place of a
-fermenter 10 GJ a batch: all ASSUMED, together 0.19 MWh per kg of product, 0.37 MWh with the steam-in-place (the fermenter has no classified-area HVAC, as the brief says).
+fermenter 10 GJ a batch: all ASSUMED, together 0.19 MWh per kg of product, 0.37 MWh with the steam-in-place (the fermenter has no classified-area HVAC, as the design basis of issue #1406 says).
 
 ## D-010 Effluent, biogas, site heat and spent biomass
 Spent cells, the ultrafiltration retentate, the cyanide-free flow-through, the column bottoms and the cleaning wastes go to one equalisation tank and a mesophilic high-rate
@@ -161,15 +164,19 @@ digests the stream as it is and polishes it with aeration electricity only (0.5 
 **Site heat on the plant's own biogas.** The digester's methane (123 kmol a batch, 126 kg per kg of product) supplies all the site heat. `b12_build.py` sends 79 % of it (100 kg per kg) to the boiler, sized at an ASSUMED 90 % efficiency for all the heat, but
 core's calculated boiler duty (flue gas at 420 K) is 1009 kWh per kg of product, 10.07 kWh per kg of methane (72.5 % of the LHV), and that is what the model delivers. The flowsheet's heat, the sterilisation and extraction (4.4 and 13.3 GJ a batch), the acetone column reboiler (37.3 GJ) and the dryer,
 takes 977 kWh per kg. The finishing suite's air heating and the steam-in-place (D-009; 96 and 179 kWh per kg, 275 kWh in all) are booked in `lca/lca.yaml` as three consumables: the 32 kWh of boiler heat the flowsheet does not use (no burden),
-the surplus biogas, about 19 % of the methane (24 kg per kg), all of it fired at the boiler's 10.07 kWh per kg for 243 kWh (its 1 % unburnt methane, 6.5 kg CO2e per kg of product, is the factor heat-surplus-biogas), and a shortfall of 0.76 kWh of purchased natural-gas steam (0.2 kg CO2e).
+the surplus biogas, about 19 % of the methane (24 kg per kg), all of it fired at the boiler's 10.07 kWh per kg for 243 kWh (the factor heat-surplus-biogas carries its 1 % unburnt methane, 6.5 kg CO2e per kg of product, and the fossil CO2 of the acetone carbon in it, 12.0 kg: D-011), and a shortfall of 0.80 kWh of purchased natural-gas steam (0.2 kg CO2e).
 No surplus biogas is left to export, so there is no credit (cut-off, ADR 0007). 1.5 % of the digester methane is lost as fugitive biogas (ASSUMED, range 1-2 %; 1.9 kg of methane per kg of product) and the boiler leaves 1 % unburnt.
-The purchased coal-steam case (`B12_STEAM=purchased`) is a sensitivity. Spent biomass is inactivated by the acid heat extraction and digested (the brief), with no credit. wwtp-adm1 was not reused: it is a BSM2 sludge benchmark of 178 m3/d
+The purchased coal-steam case (`B12_STEAM=purchased`) is a sensitivity; with no boiler the unburnt biogas leaves the boundary with its share of the fossil carbon (cut-off), so that case leaves out about 50 kg of fossil CO2 per kg. Spent biomass is inactivated by the acid heat extraction and digested (the design basis of issue #1406), with no credit. wwtp-adm1 was not reused: it is a BSM2 sludge benchmark of 178 m3/d
 with a QSDsan worker and no COD-to-biogas coefficients or LCI.
 
 ## D-011 LCA boundary and method
 Functional unit 1 kg of dried product as sold, cradle-to-gate (farming and mining to the plant gate, unpackaged), attributional cut-off. One product, no allocation;
-spent biomass is digested without credit and the surplus biogas is fired on site for the GMP heat (D-010), so no biogas is credited. Fossil and biogenic carbon are reported separately (ISO 14067, TfS PCF Guideline v3): the carbon of the
-molasses, corn steep liquor and betaine is biogenic (617 kg C per kg of product in), the acetone, cyanide and DMBI are fossil (51 kg C); the fermentation CO2 is emitted as biogenic. Climate
+spent biomass is digested without credit and the surplus biogas is fired on site for the GMP heat (D-010), so no biogas is credited. Fossil and biogenic carbon are traced by core's carbon accounting (`carbon_accounting`, zero-zero biogenic method; ISO 14067, TfS PCF Guideline v3): the carbon of the
+molasses, corn steep liquor and betaine is biogenic (617 kg C per kg of product in), the acetone, cyanide and DMBI are fossil (50.8 kg C). The acetone lost to the
+effluent is taken as fully digested (ASSUMED: it is readily biodegradable anaerobically), so the effluent's residual organics are declared biogenic, the product's
+DMBI and cyanide carbon (10 of the 63 carbons of cyanocobalamin) fossil, and the rest of the fossil carbon leaves through the biogas: core splits the CO2 and CH4
+emissions by that share (10.3 % of the gas carbon is fossil), 173 kg of fossil CO2 per kg of product, and the 12.0 kg in the surplus biogas fired for the GMP heat are
+charged in its factor (D-010): 185 kg of fossil CO2 and 0.3 kg of fossil methane in all, the 50.7 kg of fossil carbon not in the product. Climate
 change is the only category with a packaged method (IPCC 2021 GWP100). **The water side is inventory only:** process water (7.5 t per kg), the effluent's ~20 constituents (cobalt, cyanate, COD, nitrogen, phosphate, sulfate, dissolved corrinoids) have no packaged characterisation and are free flows,
 and CH4 and CO2 emissions carry no subcompartment. The dataset has no classification.cpc and no flow identities (info findings of `cheme assess lca`).
 
@@ -178,17 +185,19 @@ No licensed data. Every factor in `lca/factors.yaml` is PROXY, ESTIMATE or ASSUM
 coal steam 0.4007 and gas steam 0.2376 kg CO2e per kWh heat from IPCC 2006 at 85 % (SRC-12, COMBUSTION ONLY: upstream mining, transport and methane leakage are not included, so purchased steam is understated), molasses 0.30 per kg (ASSUMED; no open dataset was found, range 0.1-0.6 in the sensitivity), corn steep liquor 0.5 (ASSUMED,
 the order of SRC-16's dried wet-milling co-products at 50 wt% solids), ammonia 3.3 per kg NH3 as 0.825 per kg of 25 wt% solution (SRC-16: the IEA's global direct 2.4 plus indirect 0.9; China's coal-based ammonia is higher), sodium hydroxide 1.1 per kg NaOH (ASSUMED for a coal-heavy grid; SRC-16's European 0.66 is the floor), betaine 3.0, DMBI 10, cobalt 23.5 kg CO2e per kg Co (central; SRC-14, range 19-28), acetone 1.91 (SRC-14),
 sodium cyanide 0.4927 (library, KNOWN PARTIAL and probably too low: 2-4 kg is the usual order for cyanide from natural-gas HCN; 61 g per kg of product makes the error 0.1-0.2 kg CO2e), sulfuric acid 0.18 (ASSUMED), others as listed. Four factors have the wrong geography (GB mains water for process water, GLO proxies for a Chinese site) and the methods are mixed (AR4/AR5, AR6, assumed values): both are `cheme assess lca` warnings, accepted for a screening.
-**Result: 2495.4 kg CO2-eq per kg of product** (screening, UNVALIDATED, dominated by assumed values): grid electricity of the flowsheet 1115 (45 %; the fermenters 2.08 MWh per kg with the seed train), molasses 605 (24 %), acetone 155 (6 %), corn steep liquor 125 (5 %), the effluent's aeration 113 (5 %), ammonia 88 (4 %), methane (fugitive and unburnt) 85 (3 %; 78 as the emission, 6.5 in the surplus biogas fired),
-betaine 50 (2 %); the GMP air heating and steam-in-place on the boiler's spare heat, the surplus biogas and 0.76 kWh of purchased gas steam 6.7 (0.3 %); there is no surplus-biogas credit (D-010). Grid electricity (mostly the fermenters' compressors and agitators at 0.4 vvm) and molasses make 69 %.
-The one-at-a-time sensitivity spans 1715 (EU27 grid and gas steam) to 3203 kg CO2-eq per kg (aeration 0.8 vvm). There is no published cradle-to-gate LCA of B12 to compare with (D-005 sources); a vitamin C figure of 8.1 kg CO2e per kg is a different product and process. The cobalt salt and the cyanide are
+**Result: 2689.3 kg CO2-eq per kg of product** (screening, UNVALIDATED, dominated by assumed values). Each item is counted once: the flowsheet's grid electricity 1123 (41.8 %; 2.14 MWh per kg, of which the fermenters 2.10 with the seed train), molasses 605 (22.5 %),
+fossil CO2 of the acetone, DMBI and cyanide carbon 185 (6.9 %; 173 as the emission, 12.0 in the surplus biogas fired, D-011), acetone 155 (5.8 %), corn steep liquor 125 (4.6 %), the effluent's aeration 113 (4.2 %, grid electricity), ammonia 88 (3.3 %),
+methane 85 (3.2 %; the fugitive and unburnt methane of the flowsheet 79, of which 8.9 fossil, and 6.5 unburnt in the surplus biogas fired), betaine 50 (1.9 %), the GMP fans, cooling and WFI 51 (1.9 %, grid electricity); the purchased gas steam of the
+GMP heat 0.2; there is no surplus-biogas credit (D-010). All grid electricity (the flowsheet's 1123, the effluent's aeration and the GMP utilities) is 1288 (47.9 %); the flowsheet's electricity, mostly the fermenters' compressors and agitators at 0.4 vvm, and molasses make 64 %.
+The one-at-a-time sensitivity spans 1904 (EU27 grid and gas steam) to 3401 kg CO2-eq per kg (aeration 0.8 vvm). There is no published cradle-to-gate LCA of B12 to compare with (D-005 sources); a vitamin C figure of 8.1 kg CO2e per kg is a different product and process. The cobalt salt and the cyanide are
 below 0.2 % of the climate result: they matter for toxicity, not for carbon. `lca/sensitivity.md` (scripts/sensitivity.py) re-runs the whole pipeline for titre, downstream yield, Y_p/s, m_s, aeration, compressor pressure and efficiency, region, purchased steam, molasses, cobalt, acetone recovery and methane slip.
 `lca/gaps.csv` is header-only because every input has a proxy factor, not because every input has a library producer: 12 of the 14 purchased inputs have no producer in this library (molasses, corn steep liquor, betaine, DMBI, cobalt chloride, phosphate, mineral salts, ammonia solution via a proxy, ...) and the Atlas build (`lca/mappings.yaml`) lists them as gaps; the library links are sodium-cyanide-1, acetone-1, sulfuric-acid-1 and steam heat.
 
 ## D-013 Cobalt, carbon and nitrogen balances
 `scripts/balances.py` (checks/balances.md): per kg of product 0.1385 kg of cobalt enters as the salt; 30.2 % leaves in the product, 69.8 % (0.0967 kg) in the digester effluent as
-unincorporated salt and corrinoid lost downstream, closed to 1e-6. Carbon 667.7 kg in, closed to 1e-6: about half to the off-gas as biogenic CO2, a quarter in the effluent, a fifth in the surplus and fugitive biogas, 5 % boiler flue, 0.1 % product.
+unincorporated salt and corrinoid lost downstream, closed to 1e-6. Carbon 667.7 kg in, closed to 1e-6: about half to the fermenter off-gas, a quarter in the effluent, a fifth in the boiler flue gas, 5 % in the surplus and fugitive biogas, 0.1 % in the product; the 50.8 kg of fossil carbon in (acetone make-up, cyanide, DMBI) is traced in D-011.
 Nitrogen: 71.1 kg per kg of product in (ammonia 21.9, molasses 36.0, corn steep liquor 8.2, phosphate 2.8, betaine 2.0), out 70.9 in the effluent and 0.14 in the product; air N2 is excluded from both sides (the earlier table counted the vent's N2 on the output side only).
-Phosphorus closes (99.3 % to the effluent). The cobalt in the effluent is an emission to water or a sludge before any polishing's removal (not modelled), as the brief asks; it is reported, not credited and not characterised.
+Phosphorus closes (99.3 % to the effluent). The cobalt in the effluent is an emission to water or a sludge before any polishing's removal (not modelled), as the scope of issue #1406 asks; it is reported, not credited and not characterised.
 
 ## D-014 Hazards
 `cheme process reactor-hazards` cannot assign a Stoessel class or an MTSR to the conversion steps: there is no TD24 from calorimetry and no decomposition kinetics for the broth, the acid release, the cyanidation or the
@@ -210,7 +219,6 @@ hazards that matter are qualitative and listed as open items: HCN release if the
 ## Open items
 - I-1 A measured B12 fermentation (OUR, kLa, vvm, agitator power, off-gas O2/CO2, sugar consumed, cobalt dose) to replace Y_p/s, m_s, the aeration, the compressor figures and the power factor; the van 't Riet constants against the paper.
 - I-2 Producer data on the downstream yields, the resin and alumina capacities and the crystallisation yield and solubility.
-- I-3 a review-article overview of industrial B12 production was not used; only the open sources in the register are cited.
 - I-4 ecoinvent or Agribalyse values for molasses, corn steep liquor, betaine, DMBI, cobalt chloride, cyanide, to replace the proxies (licence: local only).
 - I-5 Cyanide handling design: scrubber, HCN monitoring, the destruction's residual limit, detoxification of the cell cake.
 - I-6 Heat integration and a real effluent treatment (SRC-6: Fenton, UF/RO, evaporation), cobalt removal, sulfate and H2S control.

@@ -2,10 +2,10 @@
 # One batch is what one 120 m3 production fermenter makes: 105 m3 of broth at a design titre of
 # 0.213 kg/m3 (as cyanocobalamin), worked up on the single downstream train into 15.64 kg of
 # dried crystals. Sixteen fermenters run in staggered mode on a 214 h occupancy (fill and steam-in-place
-# 9.5 h, fed batch 190 h, harvest 6 h, cleaning 8.5 h), so the plant turns out one batch every 13.375 h
-# and makes 628 batches in 8400 h; the flowsheet's flows are that year average. Durations: the fed
-# batch (190 h) and the seed stages (24 h, 60 h) follow the patents (CN102453740B, CN101748177B);
-# every other duration is ASSUMED.
+# 9.5 h, inoculation 1.5 h, fed batch 190 h, harvest 6 h, cleaning 7 h), so the plant turns out one batch
+# every 13.375 h and makes 628 batches in 8400 h; the flowsheet's flows are that year average. Durations:
+# the fed batch (190 h, the examples' 177-185 h rounded up) and the seed stages (25 h, 71 h) follow the
+# examples of CN102453740B; every other duration is ASSUMED.
 schema: cheme/recipe/v1
 kind: recipe
 title: One cyanocobalamin batch (105 m3 fed batch, one downstream train)
@@ -17,12 +17,12 @@ unit_procedures:
     parallel: 16
     title: "Production fermenter (16 in parallel, staggered)"
     seed_train:
-      - {id: SEED1, volume: 1, duration: {value: 24, unit: h, provenance: assumed, source: "CN102453740B: 1 m3 stage 20-30 h"}, parallel: 3}
-      - {id: SEED2, volume: 10, duration: {value: 60, unit: h, provenance: assumed, source: "CN102453740B: 10 m3 stage 60-80 h"}, parallel: 6}
+      - {id: SEED1, volume: 1, duration: {value: 25, unit: h, provenance: assumed, source: "CN102453740B examples: 1 m3 stage about 25 h (description 20-30 h)"}, parallel: 3}
+      - {id: SEED2, volume: 10, duration: {value: 71, unit: h, provenance: assumed, source: "CN102453740B examples: 10 m3 stage about 71 h (description 60-80 h)"}, parallel: 6}
     operations:
       - {id: sip, kind: sip, title: "Steam-in-place of the vessel and lines, then the continuous-sterilised medium charge", duration: {value: 9.5, unit: h, provenance: assumed, source: "D-003: ASSUMED"}}
       - {id: inoculate, kind: inoculate, title: "Inoculate with the 10 m3 seed", duration: {value: 1.5, unit: h, provenance: assumed, source: "D-003: ASSUMED"}}
-      - {id: ferment, kind: react, title: "Fed batch at 303 K with molasses feed, DO staged down, cobalt, DMBI and betaine in the feed", duration: {value: 190, unit: h, provenance: given, source: "CN102453740B: 177-189 h; Calvillo 2022 Table 1: 160-190 h"}}
+      - {id: ferment, kind: react, title: "Fed batch at 303 K with molasses feed, DO staged down, cobalt, DMBI and betaine in the feed", duration: {value: 190, unit: h, provenance: assumed, source: "CN102453740B examples 177-185 h (189 h in a comparative example), rounded up to 190 h"}}
       - {id: harvest, kind: transfer, title: "Transfer the broth to the extraction heater", duration: {value: 6, unit: h, provenance: assumed, source: "D-003: ASSUMED"}}
       - {id: cip, kind: cip, title: "Clean in place (caustic, rinse)", duration: {value: 7, unit: h, provenance: assumed, source: "D-003: ASSUMED"}}
   - id: HARV

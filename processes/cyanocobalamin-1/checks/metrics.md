@@ -4,16 +4,16 @@ Per kg of B12P (component B12S): 1.12501 kg/h.
 
 | metric | kg/kg |
 |---|---|
-| PMI | 1.082e+04 |
+| PMI | 1.083e+04 |
 | PMI reagents | 1847 |
 | PMI solvents | 84.4 |
-| PMI water | 8888 |
+| PMI water | 8892 |
 | PMI consumables | 2.768 |
 | PMI unclassified | 0 |
-| complete E-factor (cEF = PMI - 1) | 1.082e+04 |
+| complete E-factor (cEF = PMI - 1) | 1.083e+04 |
 | simple E-factor (sEF, no solvents or water) | 1849 |
 | solvent intensity | 84.4 |
-| water intensity | 8888 |
+| water intensity | 8892 |
 
 Solvents leaving the plant (kg/kg): other waste 8.44, in product 0.002865
 
@@ -25,12 +25,12 @@ Left out (utilities): BGS, POWER, AIRF, AIRB.
 
 | step | PMI (kg/kg final product) | reagents | solvents | water | consumables | unclassified | upstream | cumulative PMI |
 |---|---|---|---|---|---|---|---|---|
-| MED | 8263 | 1788 | 0 | 6475 | 0 | 0 | - | 8263 |
-| SEED | 2.494 | 0.6235 | 0 | 1.871 | 0 | 0 | MED | 8265 |
-| FERM | 108.1 | 27.02 | 0 | 81.05 | 0 | 0 | MED, SEED | 8373 |
-| EXT | 7.11 | 6.968 | 0 | 0.1422 | 0 | 0 | FERM, MED, SEED | 8380 |
-| CLAR | 0 | 0 | 0 | 0 | 0 | 0 | EXT, FERM, MED, SEED | 8380 |
-| CYAN | 66.67 | 21.38 | 0 | 45.29 | 0 | 0 | CLAR, EXT, FERM, MED, SEED | 8447 |
+| MED | 8267 | 1788 | 0 | 6479 | 0 | 0 | - | 8267 |
+| SEED | 2.494 | 0.6235 | 0 | 1.871 | 0 | 0 | MED | 8269 |
+| FERM | 108.1 | 27.02 | 0 | 81.05 | 0 | 0 | MED, SEED | 8377 |
+| EXT | 7.11 | 6.968 | 0 | 0.1422 | 0 | 0 | FERM, MED, SEED | 8384 |
+| CLAR | 0 | 0 | 0 | 0 | 0 | 0 | EXT, FERM, MED, SEED | 8384 |
+| CYAN | 66.67 | 21.38 | 0 | 45.29 | 0 | 0 | CLAR, EXT, FERM, MED, SEED | 8451 |
 | RES | 1323 | 3.298 | 19.66 | 1300 | 0 | 0 | CLAR, CRYS, CYAN, EXT, FERM, MED, POL, SEED, SOLV | 1.082e+04 |
 | POL | 1015 | 0 | 29.94 | 984.9 | 0 | 0 | CLAR, CRYS, CYAN, EXT, FERM, MED, RES, SEED, SOLV | 1.082e+04 |
 | CRYS | 34.81 | 0 | 34.81 | 0 | 0 | 0 | CLAR, CYAN, EXT, FERM, MED, POL, RES, SEED, SOLV | 1.082e+04 |
