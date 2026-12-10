@@ -2,7 +2,7 @@
 
 Run with the pinned core and its `props` extra (thermo), as the library's balance-script check does:
 
-    uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/columns.py [--write]
+    uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed" cheme run scripts/columns.py [--write]
 
 It prints the minimum reflux, the operating reflux, the stages and the duties of each column; `--write` puts the
 reboiler and condenser duties and the bottoms temperatures into process/flowsheet.yaml as ASSUMED with this script

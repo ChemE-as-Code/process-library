@@ -6,11 +6,11 @@ batch plant at the concept stage (issue
 given with its source or marked ASSUMED; the numbers live in the YAML files, this file keeps the
 decisions and the reasons. Maturity `concept`, validation `unreviewed`.
 
-Tools: cheme-as-code core 1.14.0 at commit 067587fa5985952c087d02f14ed36b61f40fc86a (release 1.14.0, 2026-12-10), run
-as `uvx --from git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a cheme ...`; every
-number below was reproduced with this pin. The column and heat-integration scripts (D-011) need the `props` extra
+Tools: cheme-as-code core 1.15.0 at commit 62510eceaaff5962f8890e5f7daca8c0dc36a9ed (release 1.15.0, 2026-12-10), run
+as `uvx --from git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed cheme ...`; every
+number below was reproduced with this pin (built at 1.14.0, commit 067587fa; the outputs are identical at 1.15.0). The column and heat-integration scripts (D-011) need the `props` extra
 (thermo), as the library's balance-script check installs it: `uvx --from "cheme-as-code[props] @
-git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/columns.py`.
+git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed" cheme run scripts/columns.py`.
 
 Revised after the independent review of 2026-12-10: the brief's 95 % ethanol recovery with make-up and losses (D-006),
 the neutralisation heat and the salt's solubility corrected (D-004, D-005), the yield 99.2 % (D-004; 99.4 % after the column's revision, D-011), and the LCA's gaps
@@ -80,8 +80,8 @@ model product is 99.7 wt% salt; the compendial assay (the monograph is proposed,
 **D-005 Neutralisation.** A conversion step on the base: the base crystals dissolve and react with the acid to
 the dissolved salt, all of the base converting, the acid fed at 1.0003 mol per mol. The heat of reaction is the
 heat of solution of solid tris in excess dilute hydrochloric acid, -29.8 kJ/mol (NBS SRM 724, SRC-1), taken for
-the dissolution and the neutralisation together (ASSUMED, no concentration correction): 0.403 kmol/h x 29.8 MJ/kmol
-= 12.0 MJ/h, 3.33 kW as a year average, about 0.084 GJ a batch released over the hour of dosing (about 23 kW).
+the dissolution and the neutralisation together (ASSUMED, no concentration correction): 0.402 kmol/h x 29.8 MJ/kmol
+= 12.0 MJ/h, 3.32 kW as a year average, about 0.084 GJ a batch released over the hour of dosing (about 23 kW).
 *Corrected after review:* the first build stated 8.8 kW; that is the cooling duty Q1 of the conversion step, which
 also carries the agitator's ASSUMED 8 kW, less the 2.5 kW that warm the charge to 313 K; the recipe repeated it and is
 corrected. The adiabatic rise of the charge (201.9 kg/h x about 3.1 kJ/(kg K), 12.0 MJ/h) is 19.1 K, from 298 K to
@@ -100,7 +100,7 @@ stage-to-stage simulation of scripts/columns.py (D-011); the aqueous bottoms (19
 purge that closes the water balance (D-004). *The brief governs the recovery* (review finding 2): 95 % of the
 distillate returns to use and 5 % is lost (ASSUMED, the brief), half to air (vents, breathing, the centrifuge's and
 the dryer's off-gas: EAIR) and half to incineration (EINC), through the splitter L101; the make-up (ethanol-1) is
-0.227 kg per kg of salt. The first build's recovery (99 % with no further loss, 3.8 g/kg of make-up) is a scenario of
+0.226 kg per kg of salt. The first build's recovery (99 % with no further loss, 3.8 g/kg of make-up) is a scenario of
 the LCA (D-009). The recycles are converged at S7 and S4 (core ADR 0060).
 
 **D-007 Energy.** LP steam 350 kPa(a), cooling water 298/308 K, brine 263/268 K (ASSUMED). The reactor's, the
@@ -152,8 +152,8 @@ are consumables, ASSUMED. Co-products: none; the wastewater is a treatment flow.
   this plant's steam heat-integrated -2 %, C-101 at 1.05 x Rmin -2 %, at 1.5 x Rmin +2 %; without the GMP area -1 %; GMP
   area x 3 +3 %; acid x 2 +3 %; renewable power -4 %; a 60 % crystallisation yield +6 %. The result is the base's: the
   salt step adds about 1.9 kg CO2-eq per kg (1.6 before D-011).
-- *Data quality.* Core's TfS rating of the committed dataset (climate change, 15 exchanges): DQR 1.77 (TeR 3.00, GeR
-  1.00, TiR 1.30); PEF-style 2.28; primary data share 0 %; the weakest is the technological representativeness.
+- *Data quality.* Core's TfS rating of the committed dataset (climate change, 16 exchanges): DQR 1.75 (TeR 3.00, GeR
+  1.00, TiR 1.25); PEF-style 2.28; primary data share 0 %; the weakest is the technological representativeness.
   Geography proxies: UK DESNZ factors for steam, wastewater and road transport at a German site; the base made in the
   US. Background factors AR5-based, direct emissions AR6 (core flags the method mix).
 

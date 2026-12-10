@@ -6,14 +6,15 @@ paraformaldehyde in methanol and Raney-nickel hydrogenation, a batch plant at th
 source or marked ASSUMED; the numbers live in the YAML files, this file keeps the decisions and the reasons.
 Maturity `concept`, validation `unreviewed`.
 
-Tools: cheme-as-code core 1.14.0 at commit 067587fa5985952c087d02f14ed36b61f40fc86a (release 1.14.0, 2026-12-10), run
-as `uvx --from git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a cheme ...`:
+Tools: cheme-as-code core 1.15.0 at commit 62510eceaaff5962f8890e5f7daca8c0dc36a9ed (release 1.15.0, 2026-12-10), run
+as `uvx --from git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed cheme ...`:
 semi-batch reactors with on-demand hydrogen (ADR 0087), the antisolvent table (ADR 0091, used as a cross-check),
 reactor-hazard screening (ADR 0058), the recipe with its jacket check (ADR 0073), PMI (ADR 0086), the LCA with carbon
-accounting. Every number below was reproduced with this pin. The energetic-group screen (ADR 0088) needs core's
+accounting. Every number below was reproduced with this pin (built at 1.14.0, commit 067587fa; the outputs are
+identical at 1.15.0). The energetic-group screen (ADR 0088) needs core's
 `chemistry` extra (RDKit), which the pinned command does not install: it was not re-run at the pin (D-011). The column
 and heat-integration scripts (D-015) need the `props` extra (thermo), as the library's balance-script check installs it:
-`uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/columns.py`.
+`uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@62510eceaaff5962f8890e5f7daca8c0dc36a9ed" cheme run scripts/columns.py`.
 
 ## Revision after the independent review (2026-12-10)
 
@@ -285,7 +286,7 @@ design, proxies for several geographies.
 - *Fossil and biogenic.* `carbon_accounting:` is declared (-1/+1): every carbon input (natural gas, methanol,
   nitromethane) is fossil; the product holds 0.396 kg of fossil carbon per kg; biogenic lines are 0.
 - *Purchased inputs.* The formalin to formaldehyde-1, the hydrogen to hydrogen-1, the methanol make-up to methanol-1, the
-  nitromethane to nitromethane-1 (lca/mappings.yaml; nitromethane-1 resolves once it merges); in this study they are
+  nitromethane to nitromethane-1 (lca/mappings.yaml; nitromethane-1 is on main since #1558); in this study they are
   declared missing (core links a dataset only inside the folder) and the screening chain links them. Electricity: US
   Gulf Coast (eGRID2023 SRMV, at generation, public domain). Steam as heat from natural gas, and the water, wastewater
   and transport factors: UK DESNZ 2026 standing in for the US (PROXY). Purified water: mains water plus 2.5 kWh/m3 of
@@ -301,8 +302,8 @@ design, proxies for several geographies.
   Raney nickel and the spent-catalyst treatment, the incinerator's own inputs (support fuel, power); the methanol lost
   to air is an NMVOC outside the IPCC list (its carbon would add about 0.34 kg CO2 per kg of tris if counted as
   oxidised in the air, not done).
-- *The nitromethane basis.* The committed study leaves the nitromethane missing; the screening chain uses a Tier 0
-  stoichiometric placeholder (2.09 kg CO2-eq per kg). Nitromethane-1's reported 3.21 kg CO2-eq per kg (mass allocation)
+- *The nitromethane basis.* The committed study leaves the nitromethane missing; the screening chain's base case still
+  uses a Tier 0 stoichiometric placeholder (2.09 kg CO2-eq per kg). Nitromethane-1's reported 3.21 kg CO2-eq per kg (mass allocation)
   is *foreground only* (its nitric acid 1.56 kg, propane 0.79 kg and steam 2.46 kWh per kg are gaps there), so a tris
   value built on it is a lower bound. Chained with this chain's factors: 3.207 + 1.5605 x 0.759 (nitric-acid-1, 60 wt%)
   + 0.7934 x 0.466 (propane as natural gas upstream) + 2.4646 x 0.236 (steam) + 0.023 (water, cooling water,
@@ -324,8 +325,8 @@ design, proxies for several geographies.
 - *Geography proxies.* UK DESNZ factors for steam, water, wastewater and road transport at a US site; eGRID at generation
   (no T&D losses, no upstream) for the electricity; core flags the geography and the method mix, and the result is
   screening.
-- *Data quality.* Core's TfS rating of the committed dataset (climate change, 25 exchanges): DQR 1.76 (TeR 3.00, GeR
-  1.00, TiR 1.27); PEF-style DQR 2.26 (precision 3.76, completeness 4.00); primary data share 0 %; the weakest is the
+- *Data quality.* Core's TfS rating of the committed dataset (climate change, 28 exchanges): DQR 1.77 (TeR 3.00, GeR
+  1.00, TiR 1.31); PEF-style DQR 2.26 (precision 3.72, completeness 4.00); primary data share 0 %; the weakest is the
   technological representativeness (a concept design). The rating scores the foreground's exchanges against the
   declared site and year; it does not see that the background factors are UK proxies, which the PROXY status records.
 - *Classification.* ISIC Rev. 4 2011 (basic chemicals; the base is an intermediate, corrected from 2100), CPC Ver. 2.1
