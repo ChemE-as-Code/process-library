@@ -1,0 +1,16 @@
+# isophorone-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the acetone to acetone-1 (cumene hydroperoxide route), the MP and HP steam counted
+# as heat delivered (kWh). Electricity, cooling water and the wastewater are linked by the shared
+# lci/mappings.yaml. The KOH (counted as 100 %) links the shared
+# potassium-hydroxide entry through its registry slug; the residue to incineration stays a
+# reported gap (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ACEF": {dataset: {path: processes/acetone-1/lca/dataset.yaml, product: "product:ACETONE"}, source: "the Atlas producer acetone-1, acetone by the cumene hydroperoxide route, kg for kg (D-003)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the feed heater and C-101's reboiler (Q1, Q2), counted as heat delivered (kWh), D-009"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 6000 kPa(a) to the reboilers of C-301, C-302 and C-401 (Q5, Q7, Q10), counted as heat delivered (kWh); the background does not distinguish pressure levels, D-009, D-011"}

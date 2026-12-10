@@ -22,11 +22,16 @@ scope: >-
   X-601 internals; U-801 deaerator, condensate stripper and steam drum internals; H-101 burner
   management), which need their own package HAZOPs; the items the P&IDs do not draw yet (D-027
   to D-030: start-up nitrogen, catalyst reduction, converter start-up heater, front-end vent to
-  flare, vents, drains, sample points, block and bypass valves); the ammonia storage, the
+  flare, vents, drains, sample points, block and bypass valves; the DW-1073 low-point drain drawn
+  on P-106 since is analysed in N8); the ammonia storage, the
   cooling tower, the flare and everything else beyond the battery limit; external hazards,
-  occupied buildings, and the relief loads and set pressures (S8). Design pressures and
-  temperatures are not set yet, so every overpressure consequence is judged against the
-  operating pressures of the flowsheet, not against a design rating.
+  occupied buildings, and the relief loads and set pressures (S8: the preliminary relief study
+  of D-033 gives each drawn PSV an ASSUMED set pressure and a claimed governing case in the
+  special-items list; it sizes no orifice, relief line or header, and this study does not
+  either). Design pressures and temperatures were not set when the study was drafted, so the
+  overpressure consequences are judged against the operating pressures of the flowsheet; the
+  design pressures set since (D-032, equipment list) are quoted only where the relief study
+  compares them (2026-12-10 reassessment, notes item 4).
 modes:
   - {id: normal, title: Normal operation, description: The design case of process/flowsheet.yaml at full load.}
   - {id: startup, title: Start-up, description: "SEQ-START-REF, SEQ-START-CO2R and SEQ-START-SYN of control/sequences.yaml, including the timed bypasses of I-105 and I-107."}
@@ -37,7 +42,7 @@ analysed:
   - {path: pid/P-103.xml, revision: 'sha256:14aecc513063c1c8bc5f3c11c1e93bdf1ae0d9c8df90c6fb376d03f7b4230250', relation: analyses}
   - {path: pid/P-104.xml, revision: 'sha256:b091ed41cd394662fa4bf824995233a3e2b004dbcd7f3277bb469daf384075f3', relation: analyses}
   - {path: pid/P-105.xml, revision: 'sha256:720acbc151f07d272af3bd641b139cdcc25131d15819ad73a1972cdc6f0c5b33', relation: analyses}
-  - {path: pid/P-106.xml, revision: 'sha256:23b2072b464e014248c0a0daff10d7f8132e4ba70dc5d5d8bd6f1e577f4075c7', relation: analyses}
+  - {path: pid/P-106.xml, revision: 'sha256:4a57b258e6140c62fbbbae6eb9ce098dae74ee5a3cc7cfd3d168bec4b10beaae', relation: analyses}
   - {path: pid/P-107.xml, revision: 'sha256:a5372af6febd4483eb4f6daf9e2353a7074e5f4f06af9e4fcb986a3aedd814fe', relation: analyses}
   - {path: pid/P-108.xml, revision: 'sha256:9b1cf70cc57d9f3a5dd932b5c5d38a6361cc8706902ea2a75f54be1518702992', relation: analyses}
   - {path: pid/P-109.xml, revision: 'sha256:2653b49d45108cc7ea1eab7dbdb6a441b570c603fdd8ee00f0991965f42a155b', relation: analyses}
@@ -47,8 +52,8 @@ analysed:
   - {path: pid/P-113.xml, revision: 'sha256:fd9ee9ef99cebecf1aa4b702ac01a62006bf0da07894c3fc6d49afdd9ca05c38', relation: analyses}
   - {path: pid/P-114.xml, revision: 'sha256:001dbe1f9416f7b8acdb9e16ed20c511764a8cfaf1cecaf2f194985abc73ca51', relation: analyses}
   - {path: control/cause-effect.yaml, revision: 'sha256:a4600010165c5d1ea624c569f6f7f7917426c9b725fdb02e9e9a501550a72037', relation: analyses}
-  - {path: control/loops.yaml, revision: 'sha256:8bece56b7f2f1f4dcc2d386b2c90e8df1dc5db376b72e161eef373837e44f0c5', relation: analyses}
-  - {path: piping/special-items.yaml, revision: 'sha256:261c1d4620cfff714f28c32a2c4a4e4f0b008cfcd65d19d9a15358c306a75b60', relation: analyses}
+  - {path: control/loops.yaml, revision: 'sha256:5127028fd21fe05176c6aef4676eacaf98f8e4d0c6a39a50333d72537c10cfb9', relation: analyses}
+  - {path: piping/special-items.yaml, revision: 'sha256:ddfaa6816dfea5395b8a62405ca851b34b17822f5ff70712c6853efd1df83e1f', relation: analyses}
 risk_matrix: safety/risk-matrix.yaml
 assessment_basis: >-
   Rated against safety/risk-matrix.yaml, the project matrix ammonia-1-5x5 (S5c, D-042): an
@@ -71,7 +76,11 @@ assessment_basis: >-
   one credited independent trip lowers the likelihood by one code and never more, the severity
   is kept, until A2 has set an integrity level for each trip and the team decides the credit a
   trip of that level earns. Logic-solver independence and the integrity level of every trip are
-  open (action A2). All codes are agent proposals for the team.
+  open (action A2). Relief devices: since D-033 each drawn PSV has an ASSUMED set pressure and a
+  claimed governing case, but no orifice, inlet line, tail pipe or flare header is sized, three
+  governing cases are not established, and the relief study finds every relief line and the
+  flare header far too small for the loads (its finding R-5); so no relief device is credited
+  in a residual rating yet (2026-12-10 reassessment). All codes are agent proposals for the team.
 team: []            # no team has met: the study is an agent draft (D-031)
 notes: >-
   Open for the whole study, not for one scenario (carried, owner: project HSE lead, before the
@@ -81,16 +90,48 @@ notes: >-
   the HAZOP team (facilitator, process, control, machinery, operations, process safety), record
   it under team: and take or change every proposal; the agent draft is a preparation, not the
   study. (3) Hold package HAZOPs for K-101, K-501, K-502, K-701, X-401, X-601, U-801 and the
-  H-101 burner management (outside this scope).
+  H-101 burner management (outside this scope). (4) Reassessment of 2026-12-10, by an agent (an
+  independent HAZOP facilitator role, not the author of the draft), not a team HAZOP: no team
+  met, nothing was accepted, every entry added or changed is status proposed, by agent. Why:
+  three analysed inputs had changed since the stamp. pid/P-106.xml (commits 6124898e, fa733147
+  for D-047 and layout reviews s10#2, s10-r2#3; the rest drawing-only, cheme diff 95524326 HEAD):
+  the DW-1073 make-up water line got a low-point drain (tee DW1073_LPD downstream of FV-1508,
+  ball valve DW1073_LPD_V, blind flange DW1073_LPD_BF); no other item, line, valve, instrument
+  or connection of P-106 changed. control/loops.yaml (020bf39c, D-040 re-simulation): five
+  setpoints only (FIC-1002 29,508 to 27,717 kg/h, FIC-1110 165,407 to 168,004, FIC-1201 67,184 to
+  68,660, FIC-1508 1,488 to 1,477, FIC-1905 1,693 to 1,384); no fail position, alarm, interlock,
+  mode or final element changed. piping/special-items.yaml: first the S8 relief cases (3f7d293c,
+  D-033: set pressures and governing cases of the eight PSVs, findings R-1 to R-5 of
+  safety/relief/relief-study.md), then the migration to the shared format (807782d1, #1444).
+  What was checked: every node, scenario, safeguard and action naming P-106 items, the changed
+  loops, or a PSV; the migrated lists and design basis read through core's reader
+  (Workspace.read_lists, core 1.14.0) before (eb65b326) and after (HEAD): the equipment, line,
+  instrument and special-item models are identical apart from their schema header (every design
+  pressure and temperature, set pressure and relief case equal), the C&E, loops and sequences
+  identical, and every design-basis value equal in the shared notation (units and provenance
+  moved out of the key names). What was updated: N1 design intent (plant load, ratio); new
+  scenarios S71 (DW-1073 drain, N8-OL), S72 (methanator section on a K-501 stop, R-1, N9-MP),
+  S73 (K-701 suction, R-3), S74 (MP header with the process steam blocked), S75 (E-303 cooling
+  water loss), S76 (ratio links of control/loops.yaml left at the pre-D-040 case, N1-OR) and S77
+  (relief path of PSV-1310 too small, R-5); notes on S13, S21, S22, S27, S28, S33, S35, S38, S39,
+  S41, S44, S45, S48, S58, S62, S65, S68; the eight PSV safeguards with their D-033 cases; SG60;
+  actions A48 to A54; scope and assessment_basis (no relief device credited until the relief
+  paths are sized). No existing rating was changed; the new scenarios are rated initial only.
+  Not re-checked: the design-intent values quoted from process/flowsheet.yaml (not an analysed
+  input) beyond the loop setpoints, and the actions A11, A17, A18, A26, A28, A30, A36, A42, A45
+  that D-033 answers in part (they stay proposed and open for the team). The analysed revisions
+  were then recorded with cheme safety hazop stamp H-01 --write.
 nodes:
   # ------------------------------------------------------------------ P-101
   - id: N1
     title: Natural gas feed, desulphuriser V-101, process steam addition and prereformer R-100 (P-101)
     design_intent: >-
       Take natural gas from the battery limit (NG-1001) at the plant load set by FIC-1002
-      (29,508 kg/h process gas in the design case), desulphurise it in V-101 at about 643 K and
-      4400 kPa(a) (total sulphur after V-101 on AI-1005), mix it with MP steam from SM-1005 at
-      the steam to carbon ratio of FIC-1006 (3.146 kg steam per kg gas) and prereform it in
+      (27,717 kg/h process gas in the design case since D-040; 29,508 kg/h when drafted),
+      desulphurise it in V-101 at about 643 K and 4400 kPa(a) (total sulphur after V-101 on AI-1005), mix it with MP steam from SM-1005 at
+      the steam to carbon ratio of FIC-1006 (steam to carbon 3.0, D-007: S6/S3 3.340 kg steam per kg gas
+      in the D-040 design case; the ratio link in control/loops.yaml still reads 3.146, the
+      pre-D-040 value, see S1 and A50) and prereform it in
       R-100 (inlet about 773 K) to the reheat coil E-103; a branch FG-1002 takes fuel gas to the
       burners of H-101.
     members: [NG-1001, NG-1004, SM-1005, FG-1002, PG-1007, V-101, R-100, XV-1001, FV-1002, FV-1006, FIC-1002, FIC-1006, FZ-1007, US-1001, AI-1005, PDI-1004, PDI-1009, TI-1003, TI-1008, TI-1010, PI-1001]
@@ -129,6 +170,23 @@ nodes:
               initial:
                 - {category: asset, severity: "4", likelihood: C, basis: "As S1: loss of the reforming catalysts and tubes (matrix 4); control loop failure C.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 4d22c28d4d99d68b, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '4', likelihood: C}}}
             notes: "Whether FV-1006 has enough capacity margin to follow the ratio up to the full opening of FV-1002 is not known (control valves not sized)."
+      - id: N1-OR
+        guide_word: other-than
+        parameter: setpoint (steam to gas ratio of FIC-1006)
+        scenarios:
+          - id: S76
+            cause: "The ratio station FIC-1006 is configured from control/loops.yaml as it stands: its ratio link to FIC-1002 reads 3.146 kg steam per kg gas, the S6/S3 of the case before D-040. D-040 changed the feed gas and S3 to 27,717 kg/h (FIC-1002) while S6 is 92,567 kg/h (steam to carbon 3.0, D-007), so the design ratio is now 3.340. With 3.146 the steam at design gas flow is about 87,200 kg/h, a steam to carbon of about 2.83 instead of 3.0, with no failure of any device."
+            consequence: "The front end runs below the design steam to carbon ratio in normal operation; less margin against carbon formation on R-100 and R-101 (S1); no alarm acts (FIC-1006 holds its setpoint, the steam flow stays far above the I-101 low-low point). Whether carbon forms at about 2.83 depends on the catalysts and the licensor's limit, which are not in the repository."
+            refs: [FIC-1006, FIC-1002, FV-1006, R-100, R-101]
+            safeguards: [SG2]
+            actions: [A50]
+            modes: [normal, startup]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: asset, severity: "4", likelihood: B, basis: "If carbon forms, loss of the reforming catalysts and tubes as in S1 (matrix 4). B: needs the stale ratio carried into the control system and a carbon limit above about 2.83; neither is known (agent judgement, no frequency estimated).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 352eccc1f67a7f72, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '4', likelihood: B}}}
+            notes: "Found in the 2026-12-10 reassessment of control/loops.yaml: the D-040 commit (020bf39c) updated five setpoints (FIC-1002, FIC-1110, FIC-1201, FIC-1508, FIC-1905) but not the FIC-1006 setpoint (92,834 kg/h, pre-D-040 S6) nor the ratio links of FIC-1006 (3.146) and FIC-1201 (2.277 kg air per kg gas; D-040 S12/S3 = 2.477). The process air link errs on the side of less air (H2/N2 high, trimmed by AIC-1804), not toward S15. A data inconsistency, not a design decision: action A50; nothing in control/loops.yaml was changed by the reassessment."
       - id: N1-RS
         guide_word: reverse
         parameter: flow (process steam)
@@ -342,13 +400,13 @@ nodes:
             consequence: K-101 runs against a closed outlet; UIC-1202 opens the blow-off FV-1202 to atmosphere; if it does not, the discharge pressure rises to the machine's shut-off pressure and the line between K-101 and XV-1204 can be overpressured.
             refs: [XV-1204, K-101, UIC-1202, FV-1202, PSV-1212]
             safeguards: [SG16, SG17]
-            actions: [A11]
+            actions: [A11, A54]
             status: proposed
             by: agent
             risk:
               initial:
                 - {category: people, severity: "3", likelihood: C, basis: "Overpressure of an air line: rupture with flying fragments, lost-time injury (matrix 3). Every I-103 trip: C.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 42163393695fd8bf, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '3', likelihood: C}}}
-            notes: "PSV-1212 has no relief case or set pressure yet (S8); not credited here."
+            notes: "Drafted when PSV-1212 had no relief case. Since D-033 this scenario is its claimed governing case: set 38.5 barg (ASSUMED = K-101 / E-104 design pressure), 67,184 kg/h of process air (S13 of the case before D-040; S13 is 68,660 kg/h since D-040, A54); the case falls away if the K-101 maximum discharge pressure stays below 38.5 barg (A12). Still not credited: orifice and PA-1054 not sized, PA-1054 too small for the load (relief study R-5, A51). Rating unchanged (2026-12-10 reassessment)."
       - id: N4-LF
         guide_word: less
         parameter: flow
@@ -499,7 +557,7 @@ nodes:
         scenarios:
           - id: S21
             cause: "The front-end outlet is blocked while the gas and air are still fed: I-106 closes XV-1604 (P-107), or K-501 trips and the front end has no vent to flare (D-030: the front-end vent is not drawn)."
-            consequence: "The front end from V-101 to C-301 and E-401 pressurises toward the natural gas supply pressure (about 4500 kPa(a), D-027) and the K-101 discharge pressure; the only relief drawn is PSV-1310 on V-201, whose case and set pressure are open; overpressure of the reformers, converters and exchangers if their design pressures are below the supply pressure."
+            consequence: "The front end from V-101 to C-301 and E-401 pressurises toward the natural gas supply pressure (about 4500 kPa(a), D-027) and the K-101 discharge pressure; the only relief drawn is PSV-1310 on V-201 (this is its governing case since D-033, but its relief line and the flare header are not sized for it); overpressure of the reformers, converters and exchangers if their design pressures are below the supply pressure."
             refs: [XV-1604, K-501, V-201, PSV-1310, C-301, NG-1001, K-101]
             safeguards: [SG23]
             actions: [A16, A17]
@@ -510,7 +568,7 @@ nodes:
               initial:
                 - {category: people, severity: "4", likelihood: C, basis: "Overpressure of hot hydrogen-rich equipment: rupture, fire, fatality credible (matrix 4); every I-106 trip or K-501 trip: C.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
                 - {category: environment, severity: "3", likelihood: C, basis: "Relief of synthesis gas (CO) to flare or atmosphere: reportable release (matrix 3).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8b3921f790508a60, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '3', likelihood: C}}}
-            notes: "This is the open item of the C&E note on I-106 and of SEQ-TRIP-FE. Whether the front-end design pressure is set at or above the supply pressure (no relief needed for this case) is for the process engineer and S8."
+            notes: "This is the open item of the C&E note on I-106 and of SEQ-TRIP-FE. Whether the front-end design pressure is set at or above the supply pressure (no relief needed for this case) is for the process engineer and S8. 2026-12-10 reassessment: since D-033 this is the claimed governing case of PSV-1310 (set 33 barg ASSUMED = V-201 design pressure; 139,409 kg/h of raw synthesis gas, S24 of the case before D-040, A54); the sources (natural gas 44 barg, MP steam, K-101) all exceed 33 barg (A17). PSV-1310 is still not credited: its tail pipe PG-1055 (DN 150) and the header FLR-1146 (DN 300) are far too small for this load (relief study R-5; S62, A51). The relief study also finds that PSV-1310 does not protect the methanator section below XV-1604 when K-501 stops: a separate consequence, scenario S72."
       - id: N6-TR
         guide_word: other-than
         parameter: pressure (tube rupture into the low-pressure side of E-202 and E-203)
@@ -520,14 +578,14 @@ nodes:
             consequence: "The aMDEA side of E-202, the vapour return AM-1050 to C-302, the lean solvent outlet AM-1051 to E-301 and C-302 itself are overpressured by a factor of about twenty; rupture of the reboiler shell or the column, release of hydrogen and CO; synthesis gas leaves with the CO2 at the vent."
             refs: [E-202, AM-1049, AM-1050, AM-1051, C-302, E-301, PSV-1513]
             safeguards: [SG26, SG32]
-            actions: [A42]
+            actions: [A42, A49]
             status: proposed
             by: agent
             risk:
               initial:
                 - {category: people, severity: "4", likelihood: B, basis: "Rupture of a large low-pressure column by flammable and toxic (CO) gas: fatality credible (matrix 4); tube rupture: B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: asset, severity: "4", likelihood: B, basis: "Loss of C-302 and of the reboiler (matrix 4).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 352eccc1f67a7f72, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '4', likelihood: B}}}
-            notes: "PSV-1513 on C-302 is the only relief device on this side; its candidate cases (special-items list) do not include an E-202 tube rupture, so it is not credited. Not analysed before; named by the 2026-10-30-hazop review (#1)."
+            notes: "PSV-1513 on C-302 is the only relief device on this side; its candidate cases (special-items list) did not include an E-202 tube rupture when this was drafted. Not analysed before; named by the 2026-10-30-hazop review (#1). 2026-12-10 reassessment: D-033 now names the E-202 tube rupture for PSV-1513 (5,181 kg/h of process gas, design pressure ratio 2.5/34.5 barg, no rating exemption), smaller than its governing blow-by case, but the discharge is hydrogen-rich gas to atmosphere at CO2-1076 (relief study R-2, A49) and the valve and CO2-1076 are not sized (R-5, A51); PSV-1513 stays uncredited and the rating is unchanged. A42 is answered in part, as a proposal; it stays open for the team."
           - id: S66
             cause: "A tube fails in the process gas final cooler E-203: process gas at about 3150 kPa(a) (S22) enters the cooling water side (CWS-1052, CWR-1053), whose pressure is not stated in the repository (no cooling water stream in process/flowsheet.yaml; TBD, A43)."
             consequence: "The cooling water side of E-203 and the return CWR-1053 are overpressured; rupture of the water side or the return line; hydrogen, CO and CO2 flow with the return water into the header CWR-1145 and are released at the cooling tower (outside the battery limit); flammable gas in the return header."
@@ -563,7 +621,7 @@ nodes:
             consequence: "Synthesis gas at about 3100 kPa(a) blows through AM-1057 and E-301 into C-302 at about 150 kPa(a); overpressure of E-301 and C-302, rupture, release of H2 and CO; the CO2 vent carries flammable gas."
             refs: [LIC-1405, LV-1405, C-301, C-302, E-301, PSV-1513]
             safeguards: [SG24, SG25, SG26]
-            actions: [A18]
+            actions: [A18, A49]
             modes: [normal]
             status: proposed
             by: agent
@@ -574,6 +632,7 @@ nodes:
               residual:
                 - {category: people, severity: "4", likelihood: B, basis: "Credits I-105 (SG25): LZ-1406 is its own level measurement, separate from LIC-1405, and it closes XV-1406, a separate valve in AM-1057. The LAL alarm (SG24) is not credited; PSV-1513 (SG26) is not credited until S8 shows it can take the gas blow-by through a fully open LV-1405 (A18). C to B, one code for one independent trip (credit rule of assessment_basis, an agent proposal); the team to confirm with the integrity of I-105 (A2).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: asset, severity: "4", likelihood: B, basis: "As for people.", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 352eccc1f67a7f72, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '4', likelihood: B}}}
+            notes: "2026-12-10 reassessment: S8 (D-033) did not show it. This blow-by is the claimed governing case of PSV-1513 (set 2.5 barg ASSUMED = C-302 design pressure), but the rate is not established: 355 kg/h per unit Kv of LV-1405 (and any bypass), indicative 127,000 kg/h, the blocked vent (74,528 kg/h) a lower bound, until LV-1405 is sized. The discharge is raw synthesis gas (about 61 mol% H2) to atmosphere at CO2-1076 (relief study R-2, A49). PSV-1513 stays uncredited; ratings unchanged. A18 is answered in part, as a proposal."
           - id: S23
             cause: "During start-up I-105 is bypassed (timed bypass, SEQ-START-CO2R) while the sump is filled and LV-1405 is opened too early or by hand."
             consequence: Gas blow-by into C-302 as in S22, with the trip unavailable.
@@ -643,8 +702,11 @@ nodes:
       Strip the CO2 from the rich solvent in C-302 at about 150 kPa(a) (PIC-1505 on the CO2 vent
       PV-1505), the heat coming from the process gas in E-202; condense the water of the overhead
       in E-303, return it from V-302 as reflux (LIC-1506, LV-1506, P-302A/B), add make-up water
-      (FIC-1508), vent the CO2 to atmosphere (CO2-1068) and relieve C-302 through PSV-1513.
-    members: [C-302, E-301, E-303, V-302, P-302A, P-302B, AM-1065, CO2-1066, CO2-1067, CO2-1068, CO2-1076, PC-1071, PIC-1505, PV-1505, LIC-1506, LV-1506, FIC-1508, FV-1508, PSV-1513, LI-1507, TI-1509, TI-1510, TI-1511, {sheet: P-106, object: CV1071}, {sheet: P-106, object: CV1072}]
+      (FIC-1508 on FV-1508, DW-1073 from the demineralised water header into V-302, with a DN 25
+      low-point drain at the foot of its grade leg: tee DW1073_LPD downstream of FV-1508, ball
+      valve DW1073_LPD_V and blind flange DW1073_LPD_BF, drawn since the study was drafted, D-047),
+      vent the CO2 to atmosphere (CO2-1068) and relieve C-302 through PSV-1513.
+    members: [C-302, E-301, E-303, V-302, P-302A, P-302B, AM-1065, CO2-1066, CO2-1067, CO2-1068, CO2-1076, PC-1071, PIC-1505, PV-1505, LIC-1506, LV-1506, FIC-1508, FV-1508, PSV-1513, LI-1507, TI-1509, TI-1510, TI-1511, {sheet: P-106, object: CV1071}, {sheet: P-106, object: CV1072}, DW-1073, {sheet: P-106, object: DW1073_LPD}, {sheet: P-106, object: DW1073_LPD_V}, {sheet: P-106, object: DW1073_LPD_BF}]
     status: proposed
     by: agent
     deviations:
@@ -663,7 +725,19 @@ nodes:
             risk:
               initial:
                 - {category: people, severity: "4", likelihood: C, basis: "Column rupture: fatality credible (matrix 4); loop failure: C.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
-            notes: "PV-1505 fails open (control/loops.yaml), so a signal or air failure does not cause this deviation; a valve stuck closed or a blocked vent outlet does. PSV-1513 is the relief layer but without a case (S8)."
+            notes: "PV-1505 fails open (control/loops.yaml), so a signal or air failure does not cause this deviation; a valve stuck closed or a blocked vent outlet does. PSV-1513 is the relief layer but had no case when drafted (S8). 2026-12-10 reassessment: D-033 gives this blocked-vent case 74,528 kg/h (S28 of the case before D-040), set 2.5 barg ASSUMED; the governing case of PSV-1513 is the blow-by of S22 and is not established, and the valve and CO2-1076 are not sized (R-5, A51). Not credited; rating unchanged."
+          - id: S75
+            cause: "Cooling water to the overhead condenser E-303 fails (CWS-1074, or the plant-wide failure S60) while E-202 keeps boiling and PV-1505 is at its normal opening."
+            consequence: "The overhead water vapour is no longer condensed: up to about 34,400 kg/h more vapour to the vent (relief study D-033, an upper bound from the whole reboiler duty); C-302 and V-302 pressurise if PV-1505 cannot pass it, toward the PSV-1513 set pressure (2.5 barg ASSUMED); the reflux stops and V-302 empties (S29A); hot wet CO2 with amine at the vent."
+            refs: [E-303, CWS-1074, CWR-1075, PIC-1505, PV-1505, C-302, V-302, PSV-1513]
+            safeguards: [SG32, SG26]
+            actions: [A18, A51]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: people, severity: "4", likelihood: B, basis: "Overpressure of a large low-pressure column: fatality credible (matrix 4), as S27. B: a cooling water failure is C (utility interruption), but the column is overpressured only if PIC-1505 opening PV-1505 cannot pass the extra vapour, which the relief study leaves open (PV-1505 not sized); one code lower, an agent judgement.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
+            notes: "Added in the 2026-12-10 reassessment from the overhead condenser failure case of PSV-1513 in the relief study (D-033), a cause the draft did not list for N8-MP (S60 names E-203 and E-302, not E-303). PIC-1505 opening PV-1505 acts against this deviation but is not credited (its capacity at the higher flow is not known)."
       - id: N8-OT
         guide_word: other-than
         parameter: composition / location (CO2 vent)
@@ -672,14 +746,14 @@ nodes:
             cause: "The whole CO2 product of the plant (stream S28 of process/flowsheet.yaml, with any co-absorbed H2 and CO and amine vapour) leaves through CO2-1068, and PSV-1513 through CO2-1076, to atmosphere; calm weather or a low outlet; or gas blow-by (S22) sends synthesis gas through the vent."
             consequence: An asphyxiating (CO2) or toxic and flammable (CO, H2) plume reaches platforms or grade; a person is overcome.
             refs: [CO2-1068, CO2-1076, PV-1505, PSV-1513, C-302]
-            actions: [A22]
+            actions: [A22, A49]
             status: proposed
             by: agent
             risk:
               initial:
                 - {category: people, severity: "4", likelihood: B, basis: "Asphyxiation or CO poisoning near the vent outlet: fatality credible (matrix 4); requires unfavourable dispersion and a person present: B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: environment, severity: "2", likelihood: D, basis: "The CO2 vent is a continuous design emission (D-009, CO2 vented); amine and CO traces off site: minor release off site (matrix 2); continuous: D.", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 7ea9062ea6495bc9, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '2', likelihood: D}}}
-            notes: "The vent outlet height is not on the P&ID; zones of layout/zones.yaml were declared in S5."
+            notes: "The vent outlet height is not on the P&ID; zones of layout/zones.yaml were declared in S5. 2026-12-10 reassessment: the relief study (D-033, finding R-2) confirms that the governing case of PSV-1513 (blow-by through LV-1405, S22, indicative 127,000 kg/h) and the E-202 tube rupture (S65) discharge raw synthesis gas (about 61 mol% H2, 0.4 mol% CO) at CO2-1076, a vent designed for CO2; ignition at the outlet (jet fire, or a flash fire of the plume) is a credible outcome besides asphyxiation and CO poisoning. The severity 4 already covers it; rating unchanged. New action A49 (discharge destination of PSV-1513) beside A22."
       - id: N8-LL
         guide_word: less
         parameter: level (V-302)
@@ -696,6 +770,25 @@ nodes:
               initial:
                 - {category: asset, severity: "2", likelihood: C, basis: "Pump seal damage, days (matrix 2); C.", status: proposed, by: agent, band: {value: low, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 68ece9f7b7a08052, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '2', likelihood: C}}}
             notes: "No minimum-flow line on P-302A/B (control/loops.yaml response of LIC-1506)."
+      - id: N8-OL
+        guide_word: other-than
+        parameter: location (DW-1073 low-point drain)
+        description: "Added in the 2026-12-10 reassessment for the drain drawn on P-106 after the study was stamped (commits 6124898e and fa733147, layout reviews s10#2 and s10-r2#3, D-047)."
+        scenarios:
+          - id: S71
+            cause: "The drain valve DW1073_LPD_V is opened with its blind DW1073_LPD_BF removed (to drain the grade leg for maintenance or against freezing) while V-302 is in service, or the blind is not refitted and the valve is opened or passes later. Downstream of the tee no valve or non-return device is drawn between the drain and V-302 nozzle N4, so with FV-1508 closed (it fails closed, or the make-up is stopped) the drain is open to V-302."
+            consequence: "Back flow from V-302 (about 150 kPa(a), the C-302 pressure) through DW-1073 out of the drain at grade, in the gap between X-401 and CP-203: CO2-saturated reflux water with amine traces, or CO2 gas with traces of H2 and CO if N4 is above the liquid (the nozzle elevation is not stated); the operator at the drain is splashed or exposed; V-302 loses level (S29A). With FV-1508 open, demineralised water at the header pressure (500 kPa(a), S26) is lost through the drain and the solvent loop water balance is upset."
+            refs: [DW-1073, V-302, FV-1508, FIC-1508, {sheet: P-106, object: DW1073_LPD_V}, {sheet: P-106, object: DW1073_LPD_BF}]
+            safeguards: [SG60, SG33]
+            actions: [A48]
+            modes: [normal, shutdown]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: people, severity: "2", likelihood: C, basis: "A DN 25 drain at about 50 kPa(g): contact with amine-bearing water or a short CO2 exposure at the drain, a medical treatment case (matrix 2); a manual drain operated, or left open, by error: C, a few times in the life of the plant (agent judgement).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 5087c0ba75b795c4, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '2', likelihood: C}}}
+                - {category: environment, severity: "1", likelihood: C, basis: "Some water with amine traces on the ground, contained on site (matrix 1).", status: proposed, by: agent, band: {value: low, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 16d5ecc873b3a901, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '1', likelihood: C}}}
+            notes: "The drain itself lowers the freezing and stagnation hazard of the DW-1073 grade-leg pocket that layout review s5b-r3#3 raised; this scenario is the new release path it opens. The blind flange (SG60) and the closed valve are two barriers in normal operation; both are removed or opened during draining, so the procedure (A48) is what protects then. Where the drain discharges (open to grade, a funnel, a closed drain) is not drawn."
   # ------------------------------------------------------------------ P-107
   - id: N9
     title: Methanator feed heater E-401, methanator R-401, cooler E-402, knock-out drum V-401 and dryer X-401 (P-107)
@@ -788,6 +881,25 @@ nodes:
                 - {category: people, severity: "4", likelihood: B, basis: "Rupture of cooling water piping by high-pressure hydrogen, or a hydrogen fire at the cooling tower: fatality credible (matrix 4); tube rupture: B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: asset, severity: "3", likelihood: B, basis: "Damage to the cooler, the return line and the cooling tower fill by fire: weeks down (matrix 3).", status: proposed, by: agent, band: {value: low, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 762e0abb725a8fe0, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '3', likelihood: B}}}
             notes: "No relief device is drawn on the cooling water side of E-402. Named by the 2026-10-30-hazop review (#1)."
+      - id: N9-MP
+        guide_word: more
+        parameter: pressure (methanator section, K-501 stopped)
+        description: "Added in the 2026-12-10 reassessment from finding R-1 of the relief study (D-033, piping/special-items.yaml PSV-1310 note)."
+        scenarios:
+          - id: S72
+            cause: "K-501 stops (plant power failure, a machine trip inside the package) while XV-1604 stays open and the front end is still fed with natural gas, steam and process air (no trip of the feed on a K-501 stop, A16)."
+            consequence: "The section between XV-1604 and the K-501 suction, R-401 (design 32 barg), E-402 (31.5), V-401 (31) and X-401 (31), has no outlet and is pressurised with the front end up to the relieving pressure of PSV-1310 on V-201, about 36.3 barg with no flow to lower it: above design plus 10 % accumulation (34.1 barg for V-401). PSV-1310 does not protect this section and no relief device is drawn on it (design pressures D-032, as quoted by the relief study). Leak at flanges or at the X-401 package joints, in the extreme a failure of a vessel; release of hydrogen-rich gas (about 73 mol% H2) and fire."
+            refs: [K-501, XV-1604, R-401, E-402, V-401, X-401, PSV-1310, V-201]
+            safeguards: [SG23]
+            actions: [A52, A16, A17]
+            modes: [normal, shutdown]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: people, severity: "3", likelihood: C, basis: "Overpressure to about 1.17 times design, below a usual hydrotest pressure: a hydrogen leak at a joint with a jet fire, lost-time injury (matrix 3), rather than a vessel rupture; a K-501 stop or a plant power failure: C (single machine trip or utility interruption).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 42163393695fd8bf, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '3', likelihood: C}}}
+                - {category: asset, severity: "3", likelihood: C, basis: "Joint and gasket damage, fire damage to the methanator section: weeks down (matrix 3).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8578250e11610887, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '3', likelihood: C}}}
+            notes: "PSV-1310 (SG23) limits the pressure to its relieving pressure but is set above the design pressure of these items, and it is not credited (R-5). The relief study names the remedies for the team (a relief valve at V-401 or the X-401 outlet set at their design pressure, design pressures of at least 33 barg, or a front-end vent under pressure control); A52. Not changed in the design by this reassessment."
   # ------------------------------------------------------------------ P-108
   - id: N10
     title: Synthesis gas compressor K-501 (P-108)
@@ -818,7 +930,7 @@ nodes:
               initial:
                 - {category: people, severity: "4", likelihood: C, basis: "Gross overpressure of hydrogen equipment: fatality credible (matrix 4); compressor trips several times in the plant life: C.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
                 - {category: asset, severity: "4", likelihood: C, basis: "Loss of the dryer, knock-out drum and compressor (matrix 4).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 4d22c28d4d99d68b, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '4', likelihood: C}}}
-            notes: "One swing check valve CV1088 is drawn at the discharge. A single check valve against a pressure ratio of about five on a large hydrogen inventory is a case the team should not settle on the check valve alone (skill safeguard-crediting); PSV-1704 is on the discharge side and does not protect the suction."
+            notes: "One swing check valve CV1088 is drawn at the discharge. A single check valve against a pressure ratio of about five on a large hydrogen inventory is a case the team should not settle on the check valve alone (skill safeguard-crediting); PSV-1704 is on the discharge side and does not protect the suction. 2026-12-10 reassessment: the suction-side items now have design pressures (D-032: R-401 32, E-402 31.5, V-401 31, X-401 31 barg, as quoted by the relief study), about one fifth of the loop pressure, so the consequence stands; no relief case of D-033 covers it (only the K-501-stop case of S72). Rating unchanged."
       - id: N10-LF
         guide_word: less
         parameter: flow
@@ -850,6 +962,7 @@ nodes:
             risk:
               initial:
                 - {category: people, severity: "4", likelihood: B, basis: "Rupture of a 14,600 kPa(a) hydrogen line: fatality credible (matrix 4); blocked loop with the compressor running: B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
+            notes: "2026-12-10 reassessment: since D-033 the blocked loop with full make-up is the claimed governing case of PSV-1704 (set 159.5 barg ASSUMED = K-501 design pressure, below every loop item, so PSV-1704 lifts before PSV-1911; 65,958 kg/h, S38 of the case before D-040, A54); the case falls away if the K-501 maximum discharge pressure stays below 159.5 barg (vendor). If block valves are later drawn between K-501 and the loop they must be locked open or the loop needs its own relief. PSV-1704 still not credited (PG-1090 and the header not sized, R-5, A51). Rating unchanged."
       - id: N10-MT
         guide_word: more
         parameter: temperature (discharge)
@@ -911,6 +1024,7 @@ nodes:
               initial:
                 - {category: asset, severity: "2", likelihood: C, basis: "Production loss and a restart, days (matrix 2); C.", status: proposed, by: agent, band: {value: low, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 68ece9f7b7a08052, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '2', likelihood: C}}}
                 - {category: environment, severity: "2", likelihood: C, basis: "Loop gas relieved to flare if the operator does not reduce the make-up (matrix 2).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e70fa593a33551ff, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '2', likelihood: C}}}
+            notes: "2026-12-10 reassessment: with the D-033 set pressures the first device to lift on a rising loop pressure is PSV-1704 (159.5 barg ASSUMED, the lowest set, no block valve between), not PSV-1911 (161 barg). Ratings unchanged."
       - id: N11-LF
         guide_word: less
         parameter: flow (loop circulation)
@@ -927,6 +1041,7 @@ nodes:
               initial:
                 - {category: people, severity: "4", likelihood: B, basis: "If the relief does not take the full make-up, loop overpressure (matrix 4); K-502 trip with no trip of K-501: B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: environment, severity: "3", likelihood: C, basis: "Loop gas (H2, NH3) to flare at full make-up: reportable release (matrix 3); C.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8b3921f790508a60, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '3', likelihood: C}}}
+            notes: "2026-12-10 reassessment: D-033 makes the blocked loop with full make-up (this cause among others) the governing case of PSV-1704, 65,958 kg/h, and sets PSV-1704 (159.5 barg ASSUMED) below every loop item, so PSV-1704 lifts first, not PSV-1911. 'If the relief does not take the full make-up' stays open: the orifice is not sized and PG-1090 (DN 150) is far too small for 65,958 kg/h (R-5, A51); PSV-1704 is not credited. A26 is answered in part, as a proposal; the loop pressure alarm and the K-501 trip it asks for are not drawn. Ratings unchanged."
       - id: N11-OC
         guide_word: other-than
         parameter: composition (H2/N2 ratio)
@@ -957,7 +1072,7 @@ nodes:
               initial:
                 - {category: people, severity: "4", likelihood: B, basis: "Rupture of the steam system by loop gas, or ammonia and hydrogen at the steam outlets: fatality credible (matrix 4); tube rupture: B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: asset, severity: "4", likelihood: B, basis: "Loss of E-502 and damage to the steam drum: loss of the unit (matrix 4).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 352eccc1f67a7f72, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '4', likelihood: B}}}
-            notes: "PSV-2210 on the MP header is the only relief device drawn on the steam side; its candidate cases do not include an E-502 tube rupture, and it relieves to atmosphere, so it is not credited. The steam drum relief inside U-801 is not drawn (A36). Named by the 2026-10-30-hazop review (#1) and the earlier 2026-10-29-pids-loop#2."
+            notes: "PSV-2210 on the MP header is the only relief device drawn on the steam side; its candidate cases did not include an E-502 tube rupture when drafted, and it relieves to atmosphere, so it is not credited. The steam drum relief inside U-801 is not drawn (A36). Named by the 2026-10-30-hazop review (#1) and the earlier 2026-10-29-pids-loop#2. 2026-12-10 reassessment: the relief study (D-033, finding R-4) confirms it: design pressure ratio 49.5/165 barg = 0.30, no rating exemption, 17,725 kg/h of loop gas through two tube bores; the PSV-2210 entry in piping/special-items.yaml states that this is not a case for that atmospheric valve. A45 stands as written; rating unchanged."
   # ------------------------------------------------------------------ P-110
   - id: N12
     title: Loop cooling E-503 / E-505 / E-504, ammonia separator V-501 and let-down vessel V-502 (P-110)
@@ -991,6 +1106,7 @@ nodes:
               residual:
                 - {category: people, severity: "4", likelihood: B, basis: "Credits I-107 (SG46): LZ-1904 is separate from LIC-1903 and closes XV-1904, a dedicated valve in AL-1111. The LAL alarm is not credited; PSV-1912 is not credited until S8 shows it takes the full blow-by (A28). C to B, one code for one independent trip (credit rule of assessment_basis, an agent proposal; A2).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
                 - {category: environment, severity: "3", likelihood: B, basis: "As for people.", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8cc8e8db9dbc0534, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '3', likelihood: B}}}
+            notes: "2026-12-10 reassessment: S8 (D-033) did not show it. The blow-by through LV-1903 is the claimed governing case of PSV-1912 (set 26.5 barg ASSUMED = V-502 design pressure) but is not established: 1,566 kg/h per unit Kv of LV-1903 (and any bypass), indicative 16,000 kg/h, possibly two-phase, until LV-1903 is sized. PSV-1912 stays uncredited; ratings unchanged. A28 is answered in part, as a proposal."
           - id: S42
             cause: "During start-up I-107 is bypassed (timed bypass, SEQ-START-SYN) and LV-1903 is opened before the separator has made a level."
             consequence: Gas blow-by into V-502 as in S41, with the trip unavailable.
@@ -1034,6 +1150,7 @@ nodes:
               initial:
                 - {category: environment, severity: "2", likelihood: C, basis: "Let-down gas (NH3, H2) to flare: minor release (matrix 2); C.", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e70fa593a33551ff, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '2', likelihood: C}}}
                 - {category: people, severity: "4", likelihood: B, basis: "If PSV-1912 is not sized for this case: vessel rupture (matrix 4); B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
+            notes: "2026-12-10 reassessment: D-033 gives PV-1906 closed as a case of PSV-1912, 997 kg/h of let-down gas, far below the blow-by case it is set to govern; the valve is not sized (R-5, A51). Not credited; ratings unchanged."
       - id: N12-LL2
         guide_word: less
         parameter: level (V-502)
@@ -1050,7 +1167,20 @@ nodes:
               initial:
                 - {category: people, severity: "4", likelihood: C, basis: "Rupture of the low-pressure ammonia flash drum: toxic release, fatality credible (matrix 4); loop failure: C.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
                 - {category: environment, severity: "3", likelihood: C, basis: "Ammonia release (matrix 3).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8b3921f790508a60, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '3', likelihood: C}}}
-            notes: "No low-low trip on V-502 (unlike V-501 with I-107); the LAL alarm is the loop's own; PSV-2010 has no relief case yet."
+            notes: "No low-low trip on V-502 (unlike V-501 with I-107); the LAL alarm is the loop's own; PSV-2010 had no relief case when drafted. 2026-12-10 reassessment: the relief study (D-033) removes this case from PSV-2010 by rating: V-701 has a design pressure of 26.5 barg (D-032), above V-502 at 2500 kPa(a) (23.7 barg), so V-701 is not overpressured while V-502 stays at its normal pressure; V-502 relieving through PSV-1912 at the same time is a second failure. That exemption is a proposal for the team to confirm (A30); until it does, the rating stays as drafted. The gas does not stop at V-701: it goes on through AG-1121 to the K-701 suction (18 barg), a separate consequence, scenario S73."
+          - id: S73
+            cause: "LIC-1907 fails low or LV-1907 sticks open (it fails closed); V-502 empties (as S45)."
+            consequence: "Let-down gas at up to about 2500 kPa(a) passes V-701 (rated above it) and the flash gas line AG-1121 to the flash-gas stages of K-701, whose suction side is designed for 18 barg (D-032); PSV-2010 (set 26.5 barg) does not protect it; overpressure of the package suction, seal or joint failure, ammonia and hydrogen release at the refrigeration package (relief study D-033, finding R-3, about 303 kg/h per unit Kv of LV-1907)."
+            refs: [LIC-1907, LV-1907, V-502, V-701, AG-1121, K-701, PSV-2010]
+            safeguards: [SG49]
+            actions: [A53, A30, A32]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: people, severity: "3", likelihood: C, basis: "Overpressure of the package suction to about 1.3 times its design pressure: an ammonia leak at a seal or joint, toxic exposure, lost-time injury (matrix 3); loop failure: C.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 42163393695fd8bf, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '3', likelihood: C}}}
+                - {category: asset, severity: "3", likelihood: C, basis: "Damage to the refrigeration compressor: weeks down (matrix 3).", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8578250e11610887, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '3', likelihood: C}}}
+            notes: "Added in the 2026-12-10 reassessment from finding R-3 of the relief study. The K-701 package's own relief devices are the vendor's (A32) and are not drawn; not credited."
       - id: N12-OC
         guide_word: other-than
         parameter: composition / pressure (E-504 refrigerant side)
@@ -1098,6 +1228,7 @@ nodes:
               initial:
                 - {category: environment, severity: "2", likelihood: C, basis: "Loop gas to flare if the operator does not reduce the load (matrix 2); C.", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e70fa593a33551ff, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '2', likelihood: C}}}
                 - {category: asset, severity: "2", likelihood: D, basis: "Production loss, days (matrix 2); refrigeration compressor trips: D.", status: proposed, by: agent, band: {value: medium, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 6724906e8e6b9a8c, inputs: {matrix: a0967b2b314ebc90, category: asset, severity: '2', likelihood: D}}}
+            notes: "2026-12-10 reassessment: with the D-033 set pressures PSV-1704 (159.5 barg ASSUMED) lifts before PSV-1911 (161 barg) on a rising loop pressure; loss of loop cooling is one of the causes of the PSV-1704 governing case (65,958 kg/h). Ratings unchanged."
       - id: N12-TR
         guide_word: other-than
         parameter: pressure (tube rupture into the cooling water side of E-503)
@@ -1323,7 +1454,20 @@ nodes:
             risk:
               initial:
                 - {category: people, severity: "4", likelihood: C, basis: "Steam header rupture: fatality credible (matrix 4); loss of the export consumer: C.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
-            notes: "PSV-2210 has no relief case yet (S8); one valve for the whole MP raising capacity (73.5 + 39.8 MW and E-201) may not be enough; the steam drum's own relief is inside U-801."
+            notes: "PSV-2210 had no relief case when drafted (S8); one valve for the whole MP raising capacity (73.5 + 39.8 MW and E-201) may not be enough; the steam drum's own relief is inside U-801. 2026-12-10 reassessment: D-033 gives this export-blocked case 60,099 kg/h and sets PSV-2210 at 49.5 barg (ASSUMED = U-801 design pressure); its governing case is the process steam blocked (FV-1006 closed), 92,834 kg/h, a cause this study had not listed for N15-MP: scenario S74. The full raising of about 153 t/h would need both valves closed at once, which no single cause does (on air failure FV-1006 opens). PSV-2210 still not credited: orifice and SM-1143 (DN 150) not sized, too small for the load (R-5, A51). Rating unchanged."
+          - id: S74
+            cause: "The process steam valve FV-1006 sticks closed (it fails open), FIC-1006 fails low, or the process steam is isolated, while the waste heat boilers and the convection coil keep raising steam and PV-2203 stays at its normal opening; I-101 then closes the feed and the air but not the firing or the boilers' heat."
+            consequence: "The process steam, the largest MP consumer (S6, about 92,600 kg/h in the D-040 case), no longer leaves the header; the MP header and U-801 pressurise; PSV-2210 lifts to atmosphere through its silencer; overpressure of the header and of the steam side of every waste heat boiler if it cannot pass the flow (the governing case of PSV-2210 in D-033, 92,834 kg/h). On the process side the steam to carbon ratio falls first (S1)."
+            refs: [FV-1006, FIC-1006, SM-1005, SM-1140, U-801, PV-2203, PIC-2203, PSV-2210]
+            safeguards: [SG56, SG57, SG1]
+            actions: [A36, A51]
+            modes: [normal, startup]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: people, severity: "4", likelihood: C, basis: "Steam header or drum rupture: fatality credible (matrix 4), as S58; a single control valve or loop failure: C.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
+            notes: "Added in the 2026-12-10 reassessment from the governing case of PSV-2210 in the relief study (D-033). I-101 (SG1) acts on low-low process steam but does not stop the steam raising and is not credited for this consequence; the PAH of PIC-2203 (SG56) is an alarm; PSV-2210 (SG57) is not credited (R-5)."
       - id: N15-RF
         guide_word: reverse
         parameter: flow (boiler feed water)
@@ -1398,6 +1542,21 @@ nodes:
             risk:
               initial:
                 - {category: people, severity: "4", likelihood: B, basis: "Vessel overpressure in a power failure: fatality credible (matrix 4); B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
+            notes: "2026-12-10 reassessment: the relief study (D-033, R-5) finds that a single device at its governing case already overloads its tail pipe and the header (PSV-1310 alone in a plant power failure): scenario S77. This scenario, several devices together, stays as drafted; the governing header load is the power failure, about 139 t/h through PSV-1310 (cooling water failure about 66 t/h through PSV-1704)."
+          - id: S77
+            cause: "Plant power failure: K-101, K-501, K-502 and K-701 stop while the front end is still fed through its pneumatic valves; the front end is blocked at the K-501 suction and PSV-1310 relieves its governing case alone (139,409 kg/h of raw synthesis gas, D-033) through its tail pipe PG-1055 (DN 150, ASSUMED) into FLR-1146 (DN 300, ASSUMED)."
+            consequence: "The relief study's own arithmetic gives about 1,900 m/s in PG-1055 and about 470 m/s in FLR-1146 at that load, against a speed of sound of about 490 m/s: the flow chokes in the tail pipe, the built-up back pressure far exceeds what a conventional spring-loaded valve tolerates, PSV-1310 cannot pass its required capacity, and V-201 and the front end back to R-102 are overpressured toward the supply pressures (44 to 45 barg against 33 to 38 barg design); with R-1 (S72) below V-201 as well. Rupture or joint failure of hydrogen-rich equipment, fire."
+            refs: [PSV-1310, PG-1055, FLR-1146, V-201, K-501, XV-1604]
+            safeguards: [SG23]
+            actions: [A51, A16, A34]
+            modes: [normal]
+            status: proposed
+            by: agent
+            risk:
+              initial:
+                - {category: people, severity: "4", likelihood: C, basis: "Overpressure of hydrogen-rich front-end equipment: fatality credible (matrix 4), as S21; a plant power failure is a utility interruption: C. One cause is enough, no second failure is needed, because the relief path as drawn cannot pass the governing load.", status: proposed, by: agent, band: {value: very_high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: e7250ddce0704f4e, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: C}}}
+                - {category: environment, severity: "3", likelihood: C, basis: "Synthesis gas (CO) released by a failed joint or at the flare: reportable release (matrix 3).", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 8b3921f790508a60, inputs: {matrix: a0967b2b314ebc90, category: environment, severity: '3', likelihood: C}}}
+            notes: "Added in the 2026-12-10 reassessment from finding R-5 of the relief study. The DN of PG-1055 and FLR-1146 were ASSUMED in D-029 without loads; the remedy (sizing the orifices, tail pipes and header in a flare network calculation, or removing the case by a front-end trip or controlled vent, A16) is for the relief study proper and the team; A51. PSV-1310 (SG23) is listed but cannot be credited until its relief path is sized."
       - id: N16-NA
         guide_word: "no"
         parameter: instrument air (common cause)
@@ -1449,16 +1608,16 @@ safeguards:
   - {id: SG14, title: "Swing check valves CV1022 (K-101 discharge, PA-1022) and CV1023 (R-102 air inlet, PA-1023)", kind: check-valve, refs: [{sheet: P-103, object: CV1022}, {sheet: P-103, object: CV1023}], status: proposed, by: agent}
   - {id: SG15, title: "Process air control valve FV-1201 fails closed on loss of signal (suction throttle)", kind: control, refs: [FV-1201, FIC-1201], status: proposed, by: agent, notes: "Limits the air but does not close the air line against back flow from R-102."}
   - {id: SG16, title: "K-101 anti-surge control UIC-1202 with the blow-off FV-1202 (fails open)", kind: control, refs: [UIC-1202, FV-1202], status: proposed, by: agent}
-  - {id: SG17, title: "PSV-1212 on the K-101 discharge (relief case not studied, S8)", kind: relief, refs: [PSV-1212], status: proposed, by: agent}
+  - {id: SG17, title: "PSV-1212 on the K-101 discharge to atmosphere (set 38.5 barg ASSUMED; governing case K-101 blocked discharge, 67,184 kg/h, D-033)", kind: relief, refs: [PSV-1212], status: proposed, by: agent, notes: "Relief case from the preliminary relief study (2026-12-10 reassessment); orifice and PA-1054 not sized (R-5); not credited (assessment_basis)."}
   - {id: SG18, title: "FIC-1201 high process air flow alarm (FAH)", kind: alarm, refs: [FIC-1201], status: proposed, by: agent}
   - {id: SG19, title: "TIC-1207 HT shift inlet high temperature alarm (TAH)", kind: alarm, refs: [TIC-1207], status: proposed, by: agent}
   - {id: SG20, title: "LIC-1307 V-201 level alarms (LAH, LAL)", kind: alarm, refs: [LIC-1307], status: proposed, by: agent}
   - {id: SG21, title: "I-104: LZ-1308 V-201 level high-high alarm (own sensor, no trip action)", kind: alarm, interlock: I-104, refs: [LZ-1308], status: proposed, by: agent}
   - {id: SG22, title: "TIC-1601 LT shift inlet temperature alarms (TAH, TAL)", kind: alarm, refs: [TIC-1601], status: proposed, by: agent}
-  - {id: SG23, title: "PSV-1310 on V-201 to flare (relief case not studied, S8)", kind: relief, refs: [PSV-1310], status: proposed, by: agent}
+  - {id: SG23, title: "PSV-1310 on V-201 to flare (set 33 barg ASSUMED; governing case front end blocked at XV-1604 or K-501, 139,409 kg/h, D-033)", kind: relief, refs: [PSV-1310], status: proposed, by: agent, notes: "Does not protect R-401, E-402, V-401, X-401 on a K-501 stop (R-1, S72); PG-1055 and FLR-1146 far too small for the load (R-5, S77); not credited (2026-12-10 reassessment)."}
   - {id: SG24, title: "LIC-1405 C-301 sump low level alarm (LAL)", kind: alarm, refs: [LIC-1405], status: proposed, by: agent}
   - {id: SG25, title: "Interlock I-105: LZ-1406 C-301 sump low-low closes XV-1406", kind: interlock, interlock: I-105, refs: [LZ-1406, XV-1406], status: proposed, by: agent}
-  - {id: SG26, title: "PSV-1513 on C-302 (relief case not studied, S8)", kind: relief, refs: [PSV-1513], status: proposed, by: agent}
+  - {id: SG26, title: "PSV-1513 on C-302 to atmosphere (set 2.5 barg ASSUMED; governing case gas blow-by through LV-1405, rate not established, D-033)", kind: relief, refs: [PSV-1513], status: proposed, by: agent, notes: "355 kg/h per Kv of LV-1405, indicative 127,000 kg/h; blocked vent 74,528 kg/h a lower bound; E-202 tube rupture 5,181 kg/h; discharges hydrogen-rich gas to atmosphere in its governing case (R-2, A49); not credited (2026-12-10 reassessment)."}
   - {id: SG27, title: "PDI-1402 C-301 differential pressure (indication of flooding and foaming)", kind: other, refs: [PDI-1402], status: proposed, by: agent}
   - {id: SG28, title: "FIC-1407 lean solvent low flow alarm (FAL)", kind: alarm, refs: [FIC-1407], status: proposed, by: agent}
   - {id: SG29, title: "CO2 slip and methanator feed analysers AI-1403 and AI-1604 (indications; no alarm configured)", kind: other, refs: [AI-1403, AI-1604], status: proposed, by: agent}
@@ -1471,27 +1630,28 @@ safeguards:
   - {id: SG36, title: "AI-1610 moisture analyser after X-401 (indication)", kind: other, refs: [AI-1610], status: proposed, by: agent}
   - {id: SG37, title: "Swing check valve CV1088 on the K-501 discharge PG-1088", kind: check-valve, refs: [{sheet: P-108, object: CV1088}], status: proposed, by: agent}
   - {id: SG38, title: "K-501 anti-surge control UIC-1703 with the recycle valve UV-1703 (fails open)", kind: control, refs: [UIC-1703, UV-1703], status: proposed, by: agent}
-  - {id: SG39, title: "PSV-1704 on the K-501 discharge to flare (relief case not studied, S8)", kind: relief, refs: [PSV-1704], status: proposed, by: agent}
+  - {id: SG39, title: "PSV-1704 on the K-501 discharge to flare (set 159.5 barg ASSUMED, below every loop item; governing case blocked loop with full make-up, 65,958 kg/h, D-033)", kind: relief, refs: [PSV-1704], status: proposed, by: agent, notes: "Lifts before PSV-1911 on a rising loop pressure; PG-1090 too small for the load (R-5); not credited (2026-12-10 reassessment)."}
   - {id: SG40, title: "TI-1705 K-501 discharge temperature (indication)", kind: other, refs: [TI-1705], status: proposed, by: agent}
   - {id: SG41, title: "TIC-1803 converter inlet temperature alarms (TAH, TAL)", kind: alarm, refs: [TIC-1803], status: proposed, by: agent}
   - {id: SG42, title: "Converter bed and outlet thermocouples TI-1805, TI-1806, TI-1807, TI-1808 (indications)", kind: other, refs: [TI-1805, TI-1806, TI-1807, TI-1808], status: proposed, by: agent}
-  - {id: SG43, title: "PSV-1911 on V-501 (loop) to flare (relief case not studied, S8)", kind: relief, refs: [PSV-1911], status: proposed, by: agent}
+  - {id: SG43, title: "PSV-1911 on V-501 (loop) to flare (set 161 barg ASSUMED; governing case external fire, rate not established, D-033)", kind: relief, refs: [PSV-1911], status: proposed, by: agent, notes: "The make-up cases go to PSV-1704 (lower set); the supercritical fire case needs a transient method; external fire is outside this study's scope; not credited (2026-12-10 reassessment)."}
   - {id: SG44, title: "AIC-1804 H2/N2 deviation alarm", kind: alarm, refs: [AIC-1804], status: proposed, by: agent}
   - {id: SG45, title: "LIC-1903 V-501 level alarms (LAL, LAH)", kind: alarm, refs: [LIC-1903], status: proposed, by: agent}
   - {id: SG46, title: "Interlock I-107: LZ-1904 V-501 level low-low closes XV-1904", kind: interlock, interlock: I-107, refs: [LZ-1904, XV-1904], status: proposed, by: agent}
-  - {id: SG47, title: "PSV-1912 on V-502 to flare (relief case not studied, S8)", kind: relief, refs: [PSV-1912], status: proposed, by: agent}
+  - {id: SG47, title: "PSV-1912 on V-502 to flare (set 26.5 barg ASSUMED; governing case gas blow-by through LV-1903, rate not established, D-033)", kind: relief, refs: [PSV-1912], status: proposed, by: agent, notes: "1,566 kg/h per Kv of LV-1903, indicative 16,000 kg/h; PV-1906 closed 997 kg/h; not credited (2026-12-10 reassessment)."}
   - {id: SG48, title: "PIC-1906 V-502 high pressure alarm (PAH)", kind: alarm, refs: [PIC-1906], status: proposed, by: agent}
   - {id: SG49, title: "LIC-1907 V-502 low level alarm (LAL)", kind: alarm, refs: [LIC-1907], status: proposed, by: agent}
-  - {id: SG50, title: "PSV-2010 on V-701 to flare (relief case not studied, S8)", kind: relief, refs: [PSV-2010], status: proposed, by: agent}
+  - {id: SG50, title: "PSV-2010 on V-701 to flare (set 26.5 barg ASSUMED; governing case external fire, 10,014 kg/h, D-033)", kind: relief, refs: [PSV-2010], status: proposed, by: agent, notes: "Blow-by through LV-1907 removed by rating in the relief study, for the team to confirm (A30); does not protect the K-701 suction (R-3, S73); not credited (2026-12-10 reassessment)."}
   - {id: SG51, title: "LIC-1908 E-504 refrigerant high level alarm (LAH)", kind: alarm, refs: [LIC-1908], status: proposed, by: agent}
   - {id: SG52, title: "LIC-2005 V-701 high level alarm (LAH)", kind: alarm, refs: [LIC-2005], status: proposed, by: agent}
   - {id: SG53, title: "AI-2103 hydrogen content of the recovered gas (indication)", kind: other, refs: [AI-2103], status: proposed, by: agent}
   - {id: SG54, title: "LIC-2201 steam drum level alarms (LAL, LAH)", kind: alarm, refs: [LIC-2201], status: proposed, by: agent}
   - {id: SG55, title: "LIC-2202 deaerator low level alarm (LAL)", kind: alarm, refs: [LIC-2202], status: proposed, by: agent}
   - {id: SG56, title: "PIC-2203 MP header high pressure alarm (PAH)", kind: alarm, refs: [PIC-2203], status: proposed, by: agent}
-  - {id: SG57, title: "PSV-2210 on the MP steam header to atmosphere (relief case not studied, S8)", kind: relief, refs: [PSV-2210], status: proposed, by: agent}
+  - {id: SG57, title: "PSV-2210 on the MP steam header to atmosphere (set 49.5 barg ASSUMED; governing case process steam blocked, 92,834 kg/h, D-033)", kind: relief, refs: [PSV-2210], status: proposed, by: agent, notes: "Export blocked 60,099 kg/h; not a device for the E-502 tube rupture (R-4); SM-1143 too small for the load (R-5); not credited (2026-12-10 reassessment)."}
   - {id: SG58, title: "Swing check valve CV1139 on the P-801 discharge BW-1139", kind: check-valve, refs: [{sheet: P-113, object: CV1139}], status: proposed, by: agent}
   - {id: SG59, title: "Cooling water supply pressure and temperature indications PI-2302, TI-2301", kind: other, refs: [PI-2302, TI-2301], status: proposed, by: agent}
+  - {id: SG60, title: "Blind flange DW1073_LPD_BF on the outlet of the DW-1073 low-point drain valve DW1073_LPD_V (P-106)", kind: mechanical, refs: [{sheet: P-106, object: DW1073_LPD_BF}, {sheet: P-106, object: DW1073_LPD_V}], status: proposed, by: agent, notes: "Drawn in fa733147 (layout review s10-r2#3); a second barrier behind the closed valve in normal operation, absent while draining (2026-12-10 reassessment)."}
 actions:
   - {id: A2, text: "Determine the required integrity (SIL by LOPA or risk graph) of I-101 to I-107 and of every trip added by these actions, and confirm the independence of their logic solver from the BPCS. Carried: SIL determination needs failure data and the project's tolerable risk, which are not in the repository; C&E sil fields stay empty until then.", owner: functional safety engineer (by detail engineering in S9), status: proposed, by: agent}
   - {id: A3, text: "Consider a low steam to carbon ratio trip (FZ-1007 against an independent gas flow measurement) in addition to the absolute low-low steam trip I-101, or a high gas flow trip. Carried: the control valves are not sized, so the capacity margin of FV-1006 is not known.", owner: process / control engineer (next P&ID revision), status: proposed, by: agent}
@@ -1539,3 +1699,10 @@ actions:
   - {id: A45, text: "Tube rupture of E-502 (S68): a tube-rupture relief case for the steam side (E-502 shell, BW-1100, SM-1101, the U-801 steam drum) against loop gas at about 15,100 kPa(a), with a relief device that does not discharge hydrogen and ammonia to atmosphere at a steam outlet, or a design pressure of the steam side that makes it unnecessary; and detection of loop gas in the steam (e.g. a conductivity or ammonia analyser on the drum blowdown) so that the boiler is isolated before the steam goes to the process and the export. Carried to S8 and the next P&ID revision.", owner: relief study (S8) / process engineer (next P&ID revision), status: proposed, by: agent}
   - {id: A46, text: "Tube rupture of E-503 (S69): a tube-rupture relief case and relief device on the E-503 cooling water side against loop gas at about 14,900 kPa(a) (a design pressure covering the loop pressure is unlikely for a cooling water circuit, but S8 decides), with its discharge routed away from the cooling water return. Carried to S8; the cooling water pressure is not stated.", owner: relief study (S8), status: proposed, by: agent}
   - {id: A47, text: "Tube rupture of E-701 (S70): as A43 for the E-701 water side and CWR-1131 against condensing ammonia (about 1555 kPa(a)); include the refrigerant inventory that can drain into the cooling water. Carried to S8.", owner: relief study (S8), status: proposed, by: agent}
+  - {id: A48, text: "DW-1073 low-point drain (S71): write the draining procedure (drain only with the make-up stopped and the line isolated from V-302, refit the blind after draining) and consider an isolation valve or a check valve in DW-1073 between the drain tee DW1073_LPD and V-302 nozzle N4, and where the drain discharges (funnel, closed drain). Carried: a procedure and a possible P&ID change for the team; the V-302 nozzle elevation is not stated.", owner: "process engineer / operations (next P&ID revision; procedure before commissioning)", status: proposed, by: agent}
+  - {id: A49, text: "Discharge of PSV-1513 (S22, S28, S65; relief study R-2): its governing case and the E-202 tube rupture put hydrogen-rich synthesis gas out of CO2-1076, a vent designed for CO2. Route the PSV-1513 discharge to the flare, or show by a dispersion and ignition assessment (with A22) that the atmospheric outlet is acceptable; size LV-1405 and any bypass so that the blow-by rate is known, and consider limiting it (a restricted trim or orifice). Carried: needs LV-1405 sized and a dispersion tool not in this repository.", owner: process safety engineer / relief study (next P&ID revision and S8), status: proposed, by: agent}
+  - {id: A50, text: "Bring the ratio links of control/loops.yaml to the D-040 design case (S76): FIC-1006 ratio 3.146 to 3.340 kg steam per kg gas (S6/S3) and its setpoint 92,834 to the S6 of D-040 (92,567 kg/h), FIC-1201 ratio 2.277 to 2.477 kg air per kg gas (S12/S3); and add a check that every ratio link and stream setpoint follows the flowsheet, so the next re-simulation cannot leave them behind. Consider configuring FIC-1006 as a molar steam to carbon ratio on the feed gas composition rather than a mass ratio. Carried: a control/loops.yaml change for the control engineer; not made by this reassessment.", owner: control engineer (next control revision), status: proposed, by: agent}
+  - {id: A51, text: "Relief lines and flare header (relief study R-5; S77, S62 and every scenario listing a PSV): size each PSV orifice, inlet line and tail pipe and the flare header FLR-1146 with the allowed built-up back pressure in a flare network calculation, for the governing common-cause loads (plant power failure about 139 t/h through PSV-1310; cooling water failure about 66 t/h through PSV-1704), and the atmospheric discharges PA-1054, CO2-1076 and SM-1143. Until then no relief device is credited in this study. Carried: core has no orifice, back-pressure or header calculation; for the relief study proper.", owner: relief study (S8 follow-up), status: proposed, by: agent}
+  - {id: A52, text: "Protect the methanator section against the K-501-stop case (S72; relief study R-1): a relief valve at the low end (V-401 or the X-401 outlet, set at their design pressure), or design pressures of R-401, E-402, V-401 and X-401 at or above the PSV-1310 set pressure, or a front-end vent under pressure control and a feed trip on K-501 stop (A16). Carried: a P&ID or design-pressure change for the team.", owner: process engineer (next P&ID revision), status: proposed, by: agent}
+  - {id: A53, text: "Protect the K-701 flash-gas suction (18 barg) against gas blow-by from V-502 through LV-1907 and V-701 (S73; relief study R-3): a V-502 low-low level trip closing a separate valve in AL-1114 (with A30), a relief device on the K-701 suction side (vendor, A32), or a suction design pressure at or above the V-502 pressure. Carried: a C&E and package scope change for the team.", owner: process engineer / K-701 vendor (next C&E revision), status: proposed, by: agent}
+  - {id: A54, text: "Re-run scripts/relief_loads.py on the D-040 design case: the relief study was computed before D-040 (its loads are the earlier streams: S13 67,184 kg/h, now 68,660; S24 139,409, now 138,686; S6 92,834, now 92,567; S28 74,528, now 73,982; S38 65,958, now 65,707), and update the relief cases of piping/special-items.yaml. PSV-1212's governing load rises by about 2 %. Carried: a relief study update; the HAZOP judgements above do not depend on these differences.", owner: relief study (S8 follow-up), status: proposed, by: agent}

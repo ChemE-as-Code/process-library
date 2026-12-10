@@ -1,0 +1,59 @@
+# Components and templates of pentaerythritol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula, as the library's chemicals registry
+# gives them), normal_boiling_point in K at 101.325 kPa.
+#
+# The aqueous liquor is carried as molecular pseudo-components, an inventory basis, not a
+# speciation: formaldehyde is mostly methylene glycol and its oligomers in water, sodium
+# hydroxide and sodium formate are dissolved ions, and the crystals of pentaerythritol and
+# sodium formate are not separate solid components (a crystalliser's cake is the share of each
+# component its recovery sends to the cake port, DESIGN.md D-006). Core has no property package
+# for this liquor (D-008, L-1). PEF (pentaerythritol cyclic monoformal,
+# 5,5-bis(hydroxymethyl)-1,3-dioxane) stands for the formals and other by-products of the
+# reaction as one lumped component (D-005).
+#
+# Data the reactor-hazard screen and scripts/pe_balance.py use (D-008):
+# - liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1 Chemical(...).Cplm at 313.15 K, each
+#   package's default method: water 75.3 and methanol 84.4 (HEOS_FIT, fits to reference
+#   equations of state), sodium hydroxide 87.7 (WEBBOOK_SHOMATE, the NIST WebBook's Shomate
+#   coefficients), acetaldehyde 79.7, formaldehyde 48.1, formic acid 63.1, sodium formate 67.5,
+#   pentaerythritol 241.5 and dipentaerythritol 449.3 (DADGOSTAR_SHAW, Dadgostar and Shaw's
+#   estimation from the molecular structure); taken for the dissolved species (ASSUMED: heats of
+#   solution and apparent molar heat capacities are not resolved). PEF 230, ASSUMED by analogy
+#   with pentaerythritol (no value found);
+# - normal boiling points: chemicals 1.5.2 (Tb) as thermo 0.6.1 gives them: water 373.12,
+#   acetaldehyde 293.95, formaldehyde 254.05, methanol 337.63, formic acid 374.15 K. The
+#   polyols and the salts are taken as non-volatile;
+# - heat_of_vaporization, kJ/kmol, thermo 0.6.1 Chemical(...).Hvapm: water 40650 at 373.15 K
+#   and methanol 35281 at its boiling point (HEOS_FIT), formic acid 22047 at 373.15 K and
+#   acetaldehyde 25734 at its boiling point (DIPPR_PERRY_8E, the coefficients of a table of
+#   Perry's Chemical Engineers' Handbook, 8th ed.); formaldehyde in water evaporates as
+#   methylene glycol with the water: ASSUMED equal to water's (D-008).
+# Single values from open-source packages, each with its method; not open data (library ADR
+# 0037). The underlying works (DIPPR, the CRC Handbook) were not read here.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: ACH, name: Acetaldehyde, formula: C2H4O, cas: 75-07-0, molar_mass: 44.053, normal_boiling_point: 293.95, liquid_heat_capacity: 79.7, heat_of_vaporization: 25734}
+  - {id: HCHO, name: Formaldehyde (in water as methylene glycol), formula: CH2O, cas: 50-00-0, molar_mass: 30.026, normal_boiling_point: 254.05, liquid_heat_capacity: 48.1, heat_of_vaporization: 40650}
+  - {id: MEOH, name: Methanol, formula: CH4O, cas: 67-56-1, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 84.4, heat_of_vaporization: 35281}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.3, heat_of_vaporization: 40650}
+  - {id: NAOH, name: Sodium hydroxide (dissolved), formula: HNaO, cas: 1310-73-2, molar_mass: 39.997, liquid_heat_capacity: 87.7}
+  - {id: HCOOH, name: Formic acid, formula: CH2O2, cas: 64-18-6, molar_mass: 46.025, normal_boiling_point: 374.15, liquid_heat_capacity: 63.1, heat_of_vaporization: 22047}
+  - {id: NAF, name: Sodium formate, formula: CHNaO2, cas: 141-53-7, molar_mass: 68.007, liquid_heat_capacity: 67.5}
+  - {id: PE, name: Pentaerythritol (monopentaerythritol), formula: C5H12O4, cas: 115-77-5, molar_mass: 136.147, liquid_heat_capacity: 241.5}
+  - {id: DPE, name: Dipentaerythritol, formula: C10H22O7, cas: 126-58-9, molar_mass: 254.279, liquid_heat_capacity: 449.3}
+  - {id: PEF, name: Pentaerythritol cyclic monoformal (lumped by-products), formula: C6H12O4, cas: 6228-25-7, molar_mass: 148.158, liquid_heat_capacity: 230.0}
+templates:
+  - {id: liquor, title: "Reaction liquor, mother liquors and crystals (aqueous, pseudo-components)", components: [ACH, HCHO, MEOH, H2O, NAOH, HCOOH, NAF, PE, DPE, PEF]}
+  - {id: formalin, title: "Formalin 50 wt% (formaldehyde, methanol, water)", components: [HCHO, MEOH, H2O]}
+  - {id: aldehyde, title: Acetaldehyde, components: [ACH]}
+  - {id: caustic, title: Caustic soda 50 wt%, components: [NAOH, H2O]}
+  - {id: acid, title: Formic acid 85 wt%, components: [HCOOH, H2O]}
+  - {id: water, title: Process water, components: [H2O]}
+# property_method stays a placeholder: no packaged method of core covers aqueous formaldehyde,
+# the polyols and their sodium salts (D-008); the flowsheet's temperatures and duties come from
+# scripts/pe_balance.py.
+property_method:
+  adapter: thermo
+  status: placeholder

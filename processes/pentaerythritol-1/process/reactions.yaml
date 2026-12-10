@@ -1,0 +1,85 @@
+# Reactions of pentaerythritol-1 (DESIGN.md D-005). Schema cheme/reactions/v1.
+#
+# The base-catalysed reaction of acetaldehyde with formaldehyde in water: three aldol additions
+# of formaldehyde to acetaldehyde give pentaerythrose, which a crossed Cannizzaro reaction with a
+# fourth formaldehyde and the hydroxide reduces to pentaerythritol and formate (Noreen et al.
+# 2026, Schemes 1 and 2). Each reaction below is written as the net reaction from the feeds; the
+# intermediates (3-hydroxypropanal, pentaerythrose, acrolein) are not carried. The reactor R101
+# is a conversion step with the acetaldehyde converted completely and the molar selectivities of
+# the step's `selectivity:` (D-005); the neutraliser N101 converts the excess hydroxide with
+# formic acid. No rate law: a sourced conversion model, not kinetics.
+#
+# Heats of reaction at 298.15 K, kJ per kmol of extent as written, from these formation
+# enthalpies (kJ/mol), each taken for the species in the aqueous liquor (heats of solution and
+# dilution not resolved, ASSUMED, D-008):
+#   acetaldehyde (l) -196.4 (NIST WebBook, Wiberg, Crocker and Morgan 1991);
+#   formaldehyde in water -171.16 = gas -109.16 (chemicals 1.5.2, Hfgm) less an ASSUMED heat of
+#     solution of 62 kJ/mol (the value formaldehyde-1 of this library assumes, its D-006);
+#   sodium hydroxide (aq) -470.11 (NBS tables, as alumina-1 and kraft-pulp-1 of this library take it);
+#   pentaerythritol (s) -920.5 (NIST WebBook, Medard and Thomas 1954, from combustion);
+#   dipentaerythritol -1572.3 and sodium formate (s) -666.5 (chemicals 1.5.2, Hfm);
+#   methanol (l) -238.4, formic acid (l) -425.0, water (l) -285.825 (chemicals 1.5.2, Hfm);
+#   PEF -805.83, ASSUMED: pentaerythritol + formaldehyde -> PEF + water taken as thermoneutral.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: PE_FORM
+    equation: CH3CHO + 4 HCHO + NaOH -> C(CH2OH)4 + HCOONa
+    stoichiometry: {ACH: -1.0, HCHO: -4.0, NAOH: -1.0, PE: 1.0, NAF: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -235850.0
+      provenance: calculated
+      source: "formation enthalpies of the header at 298.15 K: -920.5 - 666.5 - (-196.4 + 4 x (-171.16) - 470.11) kJ/mol"
+    catalyst: sodium hydroxide (homogeneous base, consumed as formate)
+    sources:
+      - "Noreen, Creaser, Pajalic, Olsson (2026) J. Ind. Eng. Chem. 159, 15-23 (CC BY 4.0), Schemes 1 and 2: three cross-aldol condensations to pentaerythrose, then a Cannizzaro reaction with formaldehyde and NaOH to pentaerythritol and sodium formate"
+      - "US 3,410,915 A (Montedison, 1968): 87 to 89 % yield on acetaldehyde with 4.5 to 8 mol formaldehyde and 1 to 1.3 mol NaOH per mol acetaldehyde, 40 to 70 C"
+      - "US 3,968,176 A (Mitsui Toatsu, 1976), Examples 1 to 4: 88.1 to 88.5 mol% monopentaerythritol, 35 C, 2 h"
+  - id: DPE_FORM
+    equation: 2 CH3CHO + 8 HCHO + 2 NaOH -> dipentaerythritol + 2 HCOONa + H2O
+    stoichiometry: {ACH: -2.0, HCHO: -8.0, NAOH: -2.0, DPE: 1.0, NAF: 2.0, H2O: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -488800.0
+      provenance: calculated
+      source: "formation enthalpies of the header at 298.15 K: -1572.3 - 2 x 666.5 - 285.825 - 2 x (-196.4 + 4 x (-171.16) - 470.11) kJ/mol"
+    catalyst: sodium hydroxide
+    sources:
+      - "Net reaction, ASSUMED: dipentaerythritol forms through acrolein and pentaerythrose condensation (Noreen et al. 2026, citing WO 2020/067963 A1); the lump is written so that its formaldehyde and hydroxide demand equals two pentaerythritols' (D-005)"
+      - "US 5,741,956 A (1998), Table 1: dipentaerythritol 2.2 to 6.7 % of the mono- plus dipentaerythritol at 9.2 to 5.4 mol formaldehyde per mol acetaldehyde"
+  - id: PEF_FORM
+    equation: CH3CHO + 5 HCHO + NaOH -> pentaerythritol monoformal + HCOONa + H2O (lumped by-products)
+    stoichiometry: {ACH: -1.0, HCHO: -5.0, NAOH: -1.0, PEF: 1.0, NAF: 1.0, H2O: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -235850.0
+      provenance: calculated
+      source: "formation enthalpies of the header at 298.15 K (PEF ASSUMED from a thermoneutral acetalisation, so equal to PE_FORM)"
+    catalyst: sodium hydroxide
+    sources:
+      - "Noreen et al. (2026), Scheme 3: linear hemiacetals and cyclic monoformals of pentaerythritol among the derivatisation side reactions; the lump also stands for the formose sugars and other by-products (D-005, ASSUMED)"
+      - "US 3,968,176 A (1976): combined formaldehyde (formals) of 0.27 to 0.57 wt% in the reaction solution"
+  - id: CANNIZZARO
+    equation: 2 HCHO + NaOH -> CH3OH + HCOONa
+    stoichiometry: {HCHO: -2.0, NAOH: -1.0, MEOH: 1.0, NAF: 1.0}
+    reversible: false
+    heat_of_reaction:
+      value: -92470.0
+      provenance: calculated
+      source: "formation enthalpies of the header at 298.15 K: -238.4 - 666.5 - (2 x (-171.16) - 470.11) kJ/mol"
+    catalyst: sodium hydroxide
+    sources:
+      - "Noreen et al. (2026), Introduction: the self-Cannizzaro reaction of formaldehyde gives sodium formate and methanol and consumes formaldehyde"
+  - id: NEUT
+    equation: HCOOH + NaOH -> HCOONa + H2O
+    stoichiometry: {HCOOH: -1.0, NAOH: -1.0, NAF: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: NAOH, value: 1.0, provenance: assumed, source: "D-005: the excess hydroxide neutralised completely with a small excess of formic acid (pH 5.5 to 6.5 in US 3,410,915 A, US 3,968,176 A and US 5,741,956 A)"}
+    heat_of_reaction:
+      value: -57215.0
+      provenance: calculated
+      source: "formation enthalpies of the header at 298.15 K: -666.5 - 285.825 - (-425.0 - 470.11) kJ/mol"
+    catalyst: none
+    sources:
+      - "US 5,741,956 A (1998), Examples 1 to 3: formic acid to pH 5.5; US 7,569,736 B2 (Perstorp, 2009), Examples: formic acid to pH 5.7"

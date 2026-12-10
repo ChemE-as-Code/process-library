@@ -1,0 +1,958 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Trimethylolpropane by aldol addition and crossed Cannizzaro reaction of n-butanal with
+# formaldehyde and caustic soda, sodium formate co-product, 40 kt/a (DESIGN.md D-001, D-002).
+# Where the values come from:
+# - the route, the reactor's feed ratios and temperatures, the formaldehyde recovery, the
+#   concentrate's composition, the extraction and the TMP distillation follow Celanese's
+#   continuous process of US 3 183 274 A (SRC-1);
+# - the feeds' compositions are the library producers' products or ASSUMED grades (D-003);
+#   their flows are solved by core's design specifications (`specs:`, core ADR 0070) for the
+#   product rate, the reactor's formaldehyde, caustic and water, the neutralising acid, the
+#   extraction's wash water and its solvent ratio;
+# - the conversion steps take the fractions of process/reactions.yaml (D-004, D-005); the
+#   separators' splits (`recovery:`) are ASSUMED design specifications inside what the sources
+#   state (D-005 to D-009);
+# - the recovered formalin, the evaporator condensate and the solvent are torn (S5, S6, S20, core
+#   ADR 0060) and solved together with the specifications by `cheme process propagate --fill`,
+#   which writes every flow and composition but the feeds' compositions;
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges; the
+#   adiabatic mixers' and reactors' outlet temperatures, every duty and every power come from
+#   scripts/balance.py (D-008, balance-output contract of library ADR 0027), which reads the
+#   propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Trimethylolpropane by aldol and crossed Cannizzaro reaction with sodium formate co-product (40 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 40 kt/a trimethylolpropane (5 t/h in 8000 h), the route and ratios of US 3 183 274 A (D-002)"
+    default: true
+    capacity: 5 t/h trimethylolpropane
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S5
+    initial: {flow: 30680, unit: kg/h, basis: mass_fraction, composition: {HCHO: 0.1991, H2O: 0.8006, MEOH: 0.0003}}
+  - stream: S6
+    initial: {flow: 16560, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.9965, HCHO: 0.0035}}
+  - stream: S20
+    initial: {flow: 51510, unit: kg/h, basis: mass_fraction, composition: {ETAC: 1.0}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 3057}
+    target: {stream: S32, component: TMP, quantity: annual, value: 40000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 40 kt/a of trimethylolpropane in 8000 h, ASSUMED normalisation basis"
+  - id: formaldehyde
+    vary: {stream: S2, initial: 8060}
+    target: {stream: S8, component: HCHO, quantity: ratio, per: {stream: S8, component: NBAL}, basis: mole, value: 8.0}
+    provenance: given
+    source: "US 3 183 274 A (SRC-1), example 1: 8 mol formaldehyde per mol butyraldehyde (preferred 8-10); the fresh formalin follows from it"
+  - id: caustic
+    vary: {stream: S3, initial: 3730}
+    target: {stream: S8, component: NAOH, quantity: ratio, per: {stream: S8, component: NBAL}, basis: mole, value: 1.1}
+    provenance: given
+    source: "US 3 183 274 A (SRC-1), example 1: about 1.1 mol NaOH per mol butyraldehyde (1.1-1.2 preferred)"
+  - id: water
+    vary: {stream: S4, initial: 1170}
+    target: {stream: S8, component: HCHO, quantity: fraction, basis: mass, value: 0.161}
+    provenance: given
+    source: "US 3 183 274 A (SRC-1), example 1: 2160 parts formaldehyde in 13 432 parts of liquor per hour (20 % formalin, 98 % butyraldehyde, 20 % caustic), 16.1 wt%; the make-up water follows from it (D-004)"
+  - id: acid
+    vary: {stream: S11, initial: 110}
+    target: {stream: S11, component: HCOOH, quantity: ratio, per: {stream: S8, component: NBAL}, basis: mole, value: 0.048}
+    provenance: assumed
+    source: "D-005: SRC-1 neutralises its example's effluent from pH 10.3 to 6.0 with 26 parts acetic acid per 652 parts 98 % butyraldehyde, 0.048 mol per mol; the same moles of formic acid, ASSUMED"
+  - id: wash
+    vary: {stream: S19, initial: 2860}
+    target: {stream: S19, component: H2O, quantity: ratio, per: {stream: S18}, basis: mass, value: 0.18}
+    provenance: given
+    source: "US 3 183 274 A (SRC-1), example 1: 0.18 part water per part of extractor feed"
+  - id: solvent
+    vary: {stream: S28, initial: 26}
+    target: {stream: S20, component: ETAC, quantity: ratio, per: {stream: S18}, basis: mass, value: 3.24}
+    provenance: given
+    source: "US 3 183 274 A (SRC-1), example 1: 3.24 parts ethyl acetate per part of extractor feed; the make-up replaces the solvent lost"
+feeds:
+  - {id: BA, title: "n-Butyraldehyde (no library producer)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FORM, title: "Formalin 50 wt% (formaldehyde-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NAOH, title: "Caustic soda 50 wt% (chlor-alkali-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FAC, title: "Formic acid 85 wt% (formic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water, dilution make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WASH, title: "Demineralised water, extraction wash", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ETF, title: "Ethyl acetate make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 453.0, provenance: assumed, source: "saturation at 1000 kPa(a) (IAPWS-97), D-008"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c301, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 400 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 400, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 416.8, provenance: assumed, source: "saturation at 400 kPa(a) (IAPWS-97), D-008"}
+    ports:
+      - {id: c202, direction: out, kind: energy}
+  - id: HPS
+    title: HP steam 3000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 3000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 507.0, provenance: assumed, source: "saturation at 3000 kPa(a) (IAPWS-97), D-008"}
+    ports:
+      - {id: c302, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pumps, direction: out, kind: energy}
+      - {id: vac, direction: out, kind: energy}
+      - {id: cr401, direction: out, kind: energy}
+products:
+  - {id: TMPP, title: "Trimethylolpropane, molten, to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: NAFOP, title: "Sodium formate, crystalline, dried", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "Heavy residue (di-TMP-rich) from the TMP column", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: MEOHX, title: "Methanol cut of the formaldehyde recycle (with formaldehyde and water)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Aqueous effluent to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: e101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: e102, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Aldol addition and crossed Cannizzaro reaction, neutralisation
+    class: ReactingChemicals
+    ports:
+      - {id: ba, direction: in}
+      - {id: form, direction: in}
+      - {id: naoh, direction: in}
+      - {id: dmw, direction: in}
+      - {id: rec, direction: in}
+      - {id: cond, direction: in}
+      - {id: fac, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: FRC
+    title: Formaldehyde recovery (pressure column, methanol column) and evaporation
+    class: Distilling
+    ports:
+      - {id: bot, direction: out}
+      - {id: vap, direction: out}
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: liq, direction: out}
+      - {id: mp, direction: in, kind: energy}
+      - {id: e102, direction: out, kind: energy}
+      - {id: heat, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: e102cw, direction: out, kind: energy}
+      - {id: c102cw, direction: out, kind: energy}
+      - {id: c203, direction: out, kind: energy}
+      - {id: e401, direction: out, kind: energy}
+  - id: EXT
+    title: Extraction of TMP with ethyl acetate and solvent recovery
+    class: SeparatingByContact
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in}
+      - {id: bot, direction: out}
+      - {id: c203bot, direction: out}
+      - {id: mk, direction: in}
+      - {id: cw, direction: out, kind: energy}
+      - {id: lp, direction: in, kind: energy}
+      - {id: c202cw, direction: out, kind: energy}
+      - {id: hx, direction: in, kind: energy}
+      - {id: c203cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: REF
+    title: TMP refining (dewatering and vacuum distillation)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: out, direction: out}
+      - {id: bot, direction: out}
+      - {id: mp, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: hp, direction: in, kind: energy}
+      - {id: c302cw, direction: out, kind: energy}
+      - {id: e301cw, direction: out, kind: energy}
+      - {id: vac, direction: in, kind: energy}
+  - id: FOR
+    title: Sodium formate crystallisation, centrifuge and dryer
+    class: Crystallizing
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: cryst, direction: out}
+      - {id: ml, direction: out}
+      - {id: hx, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: COL
+    title: Effluent collection
+    class: Mixing
+    ports:
+      - {id: c301, direction: in}
+      - {id: e401, direction: in}
+      - {id: ml, direction: in}
+      - {id: out, direction: out}
+
+steps:
+  - id: M101
+    block: RXN
+    title: "Feed mixing (formalin, recycled formalin and condensate, make-up water, caustic, n-butanal)"
+    class: Mixing
+    ports:
+      - {id: ba, direction: in, delegates: ba}
+      - {id: form, direction: in, delegates: form}
+      - {id: naoh, direction: in, delegates: naoh}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: cond, direction: in, delegates: cond}
+      - {id: out, direction: out}
+  - id: E101
+    block: RXN
+    title: "Reactor feed cooler to 301 K"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: R101
+    block: RXN
+    title: "Aldol and crossed Cannizzaro reactor (adiabatic, 301 to 333 K, 1 h)"
+    class: ReactingChemicals
+    reactions: [TMPR, DTMPR]
+    reactor: conversion
+    hazard: {mtt: 398.15, provenance: assumed, source: "D-010: the aqueous liquor boils near 398 K at the reactor's 250-300 kPa(a) (water 406.7 K at 300 kPa(a), IAPWS-97, lowered by the formaldehyde; C-101's 20 wt% formalin condenses at about 398 K at 300 kPa(a)); its lowest-boiling component by normal boiling point, formaldehyde, is bound as methylene glycol in the solution"}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R102
+    block: RXN
+    title: "Cannizzaro reaction of formaldehyde with the excess caustic (second conversion step of R-101)"
+    class: ReactingChemicals
+    reactions: [CANN]
+    reactor: conversion
+    hazard: {mtt: 398.15, provenance: assumed, source: "D-010: the aqueous liquor boils near 398 K at the reactor's 250-300 kPa(a) (water 406.7 K at 300 kPa(a), IAPWS-97, lowered by the formaldehyde; C-101's 20 wt% formalin condenses at about 398 K at 300 kPa(a)); its lowest-boiling component by normal boiling point, formaldehyde, is bound as methylene glycol in the solution"}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: M102
+    block: RXN
+    title: "Acid dosing (formic acid into the reactor effluent)"
+    class: Mixing
+    ports:
+      - {id: in, direction: in}
+      - {id: fac, direction: in, delegates: fac}
+      - {id: out, direction: out}
+  - id: R103
+    block: RXN
+    title: "Neutraliser to pH about 6 (static mixer and hold-up)"
+    class: ReactingChemicals
+    reactions: [NEUT]
+    reactor: conversion
+    hazard: {mtt: 398.15, provenance: assumed, source: "D-010: the aqueous liquor boils near 398 K at the reactor's 250-300 kPa(a) (water 406.7 K at 300 kPa(a), IAPWS-97, lowered by the formaldehyde; C-101's 20 wt% formalin condenses at about 398 K at 300 kPa(a)); its lowest-boiling component by normal boiling point, formaldehyde, is bound as methylene glycol in the solution"}
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+  - id: C101
+    block: FRC
+    title: "Formaldehyde stripping column (300 kPa(a), feed on top): excess formaldehyde and methanol overhead as dilute formalin"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {HCHO: 0.99, MEOH: 0.995, H2O: 0.511}
+      provenance: assumed
+      source: "D-005: ASSUMED split; US 3 183 274 A (SRC-1) distils the excess formaldehyde at 15-30 psig down to about 0.1 % in the liquor and recovers 98 % of it as a 20 % solution; the water fraction gives about 20 wt% formaldehyde overhead"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: mp, direction: in, kind: energy, delegates: mp}
+      - {id: e102, direction: out, kind: energy, delegates: e102}
+      - {id: c203, direction: out, kind: energy, delegates: c203}
+      - {id: e401, direction: out, kind: energy, delegates: e401}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: C102
+    block: FRC
+    title: "Methanol column (150 kPa(a), fed hot with C-101's condensate, no reboiler): methanol purged from the formaldehyde recycle"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEOH: 0.90, HCHO: 0.01, H2O: 0.003}
+      provenance: assumed
+      source: "D-005: ASSUMED split; US 4 514 578 A (SRC-2) keeps the methanol below 0.1 mol per mol formaldehyde for the yield, so the methanol the Cannizzaro side reaction forms is taken out of the recycle"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: top}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: cw, direction: out, kind: energy, delegates: c102cw}
+  - id: E102
+    block: FRC
+    title: "Evaporator (atmospheric, base 383 K) concentrating the liquor to about 44.5 wt% water, with its condenser"
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {H2O: 0.70, HCHO: 0.9, MEOH: 1.0}
+      provenance: assumed
+      source: "D-005: ASSUMED split for US 3 183 274 A's (SRC-1) concentrate: 44.5 % water and 20.0 % sodium formate at a 110 C base temperature"
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: liq, direction: out, delegates: liq}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+      - {id: cw, direction: out, kind: energy, delegates: e102cw}
+  - id: E201
+    block: EXT
+    title: "Extractor feed cooler to 333 K"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: M201
+    block: EXT
+    title: "Solvent (recovered ethyl acetate and make-up)"
+    class: Mixing
+    ports:
+      - {id: r1, direction: in}
+      - {id: r2, direction: in}
+      - {id: mk, direction: in, delegates: mk}
+      - {id: out, direction: out}
+  - id: C201
+    block: EXT
+    title: "Countercurrent extraction tower (packed, 323-326 K): TMP into ethyl acetate, the formate stays in the raffinate"
+    class: SeparatingByContact
+    recovery:
+      outlets:
+        ext: {ETAC: 0.985, TMP: 0.99, DTMP: 0.98, H2O: 0.10, NAFO: 0.0024, HCHO: 0.5, MEOH: 0.5}
+      provenance: assumed
+      source: "D-006: ASSUMED split; US 3 183 274 A (SRC-1): 3.24 parts ethyl acetate and 0.18 part water per part of feed at 50-53 C, the raffinate holds practically all the sodium formate (0.15 part per 100 parts TMP in the extract, reproduced) and little TMP; the ethyl acetate dissolved in the raffinate (about 1.5 %) ASSUMED from its solubility in water"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: solv, direction: in}
+      - {id: ext, direction: out}
+      - {id: raf, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: C202
+    block: EXT
+    title: "Solvent stripper on the extract (atmospheric, feed on top), overhead decanter"
+    class: Distilling
+    recovery:
+      outlets:
+        solv: {ETAC: 0.9995}
+        aq: {H2O: 0.95, HCHO: 1.0, MEOH: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED split; US 3 183 274 A (SRC-1) steam-distils the ethyl acetate off the extract; the water decanted from the overhead goes to the raffinate stripper"
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: solv, direction: out}
+      - {id: aq, direction: out}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: lp, direction: in, kind: energy, delegates: lp}
+      - {id: cw, direction: out, kind: energy, delegates: c202cw}
+  - id: C203
+    block: EXT
+    title: "Raffinate stripper (atmospheric, feed on top): dissolved ethyl acetate back to the solvent"
+    class: Distilling
+    recovery:
+      outlets:
+        solv: {ETAC: 0.999}
+      provenance: assumed
+      source: "D-006: ASSUMED split: the ethyl acetate dissolved in the raffinate and the decanted water is stripped and returned"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: raf, direction: in}
+      - {id: aq, direction: in}
+      - {id: solv, direction: out}
+      - {id: bot, direction: out, delegates: c203bot}
+      - {id: hx, direction: in, kind: energy, delegates: hx}
+      - {id: cw, direction: out, kind: energy, delegates: c203cw}
+  - id: C301
+    block: REF
+    title: "Dewatering column (20 kPa(a)): water and the last solvent off the crude TMP"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 1.0, ETAC: 1.0, HCHO: 1.0, MEOH: 1.0, HCOOH: 1.0, TMP: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED split; US 3 183 274 A (SRC-1) evaporates the water off the extract under subatmospheric pressure before the TMP distillation"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out, delegates: top}
+      - {id: bot, direction: out}
+      - {id: mp, direction: in, kind: energy, delegates: mp}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: vac, direction: in, kind: energy, delegates: vac}
+  - id: C302
+    block: REF
+    title: "TMP column (0.4 kPa(a) head, 425 K): pure TMP overhead, the heavy residue at the bottom"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {TMP: 0.9885, DTMP: 0.003}
+      provenance: assumed
+      source: "D-007: ASSUMED split; US 3 183 274 A (SRC-1) distils TMP at 3 mm Hg and 142 C; the residue keeps about 10 wt% TMP, as the still residue of EP 1 178 030 A2 (SRC-5, 10.0 % TMP, 39.6 % di-TMP)"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: bot}
+      - {id: hp, direction: in, kind: energy, delegates: hp}
+      - {id: cw, direction: out, kind: energy, delegates: c302cw}
+  - id: E301
+    block: REF
+    title: "Product cooler: TMP kept molten at 343 K for storage and flaking"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: e301cw}
+  - id: E401
+    block: FOR
+    title: "Evaporative crystalliser with centrifuge and dryer (atmospheric, 388 K): sodium formate crystals, condensate and mother liquor"
+    class: Crystallizing
+    recovery:
+      outlets:
+        vap: {H2O: 0.948, HCHO: 1.0, MEOH: 1.0, ETAC: 1.0}
+        cryst: {NAFO: 0.95, H2O: 0.002}
+      provenance: assumed
+      source: "D-009: ASSUMED split: 95 % of the formate crystallised and dried, the mother liquor purged with the TMP and heavies the raffinate carried; no open source read gives the formate recovery of a TMP plant"
+    links: [{target: equipment, ref: CR-401}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: cryst, direction: out, delegates: cryst}
+      - {id: ml, direction: out, delegates: ml}
+      - {id: hx, direction: in, kind: energy, delegates: hx}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M501
+    block: COL
+    title: "Effluent collection (dewatering overhead, crystalliser condensate, mother liquor)"
+    class: Mixing
+    ports:
+      - {id: c301, direction: in, delegates: c301}
+      - {id: e401, direction: in, delegates: e401}
+      - {id: ml, direction: in, delegates: ml}
+      - {id: out, direction: out, delegates: out}
+
+streams:
+  - id: S1
+    title: "n-Butyraldehyde feed"
+    from: BA.out
+    to: M101.ba
+    template: aq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: n-butanal taken pure (SRC-1 uses 98 %), ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: n-butanal taken pure (SRC-1 uses 98 %), ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003: n-butanal taken pure (SRC-1 uses 98 %), ASSUMED"}
+        composition: {basis: mass_fraction, values: {NBAL: 1.0}, provenance: assumed, source: "D-003: n-butanal taken pure (SRC-1 uses 98 %), ASSUMED"}
+        flow: {value: 3052.38, provenance: calculated, source: 'cheme process propagate: spec rate (S32 TMP t/a 40000)', fingerprint: 43a839273a921f72}
+  - id: S2
+    title: "Formalin 50 wt% feed"
+    from: FORM.out
+    to: M101.form
+    template: aq
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-003: formaldehyde-1's product, 50.0 wt% formaldehyde and 0.28 wt% methanol"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: formaldehyde-1's product, 50.0 wt% formaldehyde and 0.28 wt% methanol"}
+        phase: {value: liquid, provenance: assumed, source: "D-003: formaldehyde-1's product, 50.0 wt% formaldehyde and 0.28 wt% methanol"}
+        composition: {basis: mass_fraction, values: {HCHO: 0.4986, MEOH: 0.0028, H2O: 0.4986}, provenance: assumed, source: "D-003: formaldehyde-1's product, 50.0 wt% formaldehyde and 0.28 wt% methanol"}
+        flow: {value: 8048.81, provenance: calculated, source: 'cheme process propagate: spec formaldehyde (S8 HCHO per S8 NBAL (mole) 8)', fingerprint: 43a839273a921f72}
+  - id: S3
+    title: "Caustic soda 50 wt% feed"
+    from: NAOH.out
+    to: M101.naoh
+    template: aq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: chlor-alkali-1's product NAOH, 50 wt%"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: chlor-alkali-1's product NAOH, 50 wt%"}
+        phase: {value: liquid, provenance: assumed, source: "D-003: chlor-alkali-1's product NAOH, 50 wt%"}
+        composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's product NAOH, 50 wt%"}
+        flow: {value: 3724.87, provenance: calculated, source: 'cheme process propagate: spec caustic (S8 NAOH per S8 NBAL (mole) 1.1)', fingerprint: 43a839273a921f72}
+  - id: S4
+    title: "Make-up dilution water"
+    from: DMW.out
+    to: M101.dmw
+    template: aq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: demineralised water"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: demineralised water"}
+        phase: {value: liquid, provenance: assumed, source: "D-003: demineralised water"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: demineralised water"}
+        flow: {value: 1167.93, provenance: calculated, source: 'cheme process propagate: spec water (S8 HCHO mass fraction 0.161)', fingerprint: 43a839273a921f72}
+  - id: S5
+    title: "Recovered formalin (methanol column bottoms)"
+    from: C102.bot
+    to: M101.rec
+    template: aq
+    state:
+      design:
+        temperature: {value: 378.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 30631.1, provenance: calculated, source: 'cheme process propagate: recycle C102 from S14 (tear, broyden)', fingerprint: 5d2759883a0fd9a8}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.129826, H2O: 0.869968, NAOH: 0.0, MEOH: 0.000206266, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S14 (tear, broyden)', fingerprint: 5d2759883a0fd9a8}
+  - id: S6
+    title: "Evaporator condensate, reused as dilution water"
+    from: E102.vap
+    to: M101.cond
+    template: aq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: condensed and cooled in E-102's condenser"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: condensed and cooled in E-102's condenser"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: condensed and cooled in E-102's condenser"}
+        flow: {value: 16532.1, provenance: calculated, source: 'cheme process propagate: recycle E102 from S15 (tear, broyden)', fingerprint: 5d2759883a0fd9a8}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.00203539, H2O: 0.997947, NAOH: 0.0, MEOH: 1.76965e-05, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E102 from S15 (tear, broyden)', fingerprint: 5d2759883a0fd9a8}
+  - id: S7
+    title: "Mixed reactor feed"
+    from: M101.out
+    to: E101.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 346.48, provenance: assumed, source: "scripts/balance.py: M101's inlets mixed adiabatically (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 63157.2, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4 S5 S6', fingerprint: ed8ec83db9a57042}
+        composition: {basis: mole_fraction, values: {NBAL: 0.013676, HCHO: 0.109408, H2O: 0.861536, NAOH: 0.0150436, MEOH: 0.000336736, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4 S5 S6', fingerprint: 6e2df22b7dd15eaa}
+  - id: S8
+    title: "Cooled reactor feed"
+    from: E101.out
+    to: R101.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 301.15, provenance: assumed, source: "D-004: 28 C at the reactor inlet, inside the 25-30 C of US 3 183 274 A (SRC-1), the lowest cooling water reaches (3 K approach)"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: 28 C at the reactor inlet, inside the 25-30 C of US 3 183 274 A (SRC-1), the lowest cooling water reaches (3 K approach)"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: 28 C at the reactor inlet, inside the 25-30 C of US 3 183 274 A (SRC-1), the lowest cooling water reaches (3 K approach)"}
+        flow: {value: 63157.2, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S7', fingerprint: 55cfae183c4beea5}
+        composition: {basis: mole_fraction, values: {NBAL: 0.013676, HCHO: 0.109408, H2O: 0.861536, NAOH: 0.0150436, MEOH: 0.000336736, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S7', fingerprint: 55cfae183c4beea5}
+  - id: S9
+    title: "Reactor liquor after the aldol and Cannizzaro reactions"
+    from: R101.out
+    to: R102.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 332.98, provenance: assumed, source: "scripts/balance.py: R-101 adiabatic (the reactions' heat, D-004) (D-008)"}
+        pressure: {value: 250, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 63157.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S8', fingerprint: a72e558b48cb7c9a}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0713055, H2O: 0.899108, NAOH: 0.00142611, MEOH: 0.000351143, HCOOH: 0.0, NAFO: 0.0142611, TMP: 0.012835, DTMP: 0.000713055, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S8', fingerprint: 7223663763f27541}
+  - id: S10
+    title: "Reactor effluent (pH about 10)"
+    from: R102.out
+    to: M102.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 332.99, provenance: assumed, source: "scripts/balance.py: R-101 adiabatic (the reactions' heat, D-004) (D-008)"}
+        pressure: {value: 250, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 63157.2, provenance: calculated, source: 'cheme process propagate: reactor R102 from S9', fingerprint: 4f2d22b66323c8a8}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0698742, H2O: 0.899775, NAOH: 0.000685041, MEOH: 0.00109353, HCOOH: 0.0, NAFO: 0.0150138, TMP: 0.0128445, DTMP: 0.000713584, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S9', fingerprint: 158a305e3088e7d0}
+  - id: S11
+    title: "Formic acid 85 wt% feed"
+    from: FAC.out
+    to: M102.fac
+    template: aq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: formic-acid-1's product FA, 85 wt%"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: formic-acid-1's product FA, 85 wt%"}
+        phase: {value: liquid, provenance: assumed, source: "D-003: formic-acid-1's product FA, 85 wt%"}
+        composition: {basis: mass_fraction, values: {HCOOH: 0.85, H2O: 0.15}, provenance: assumed, source: "D-003: formic-acid-1's product FA, 85 wt%"}
+        flow: {value: 110.021, provenance: calculated, source: 'cheme process propagate: spec acid (S11 HCOOH per S8 NBAL (mole) 0.048)', fingerprint: 43a839273a921f72}
+  - id: S12
+    title: "Acidified reactor effluent"
+    from: M102.out
+    to: R103.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 332.96, provenance: assumed, source: "scripts/balance.py: M102's inlets mixed adiabatically (D-008)"}
+        pressure: {value: 250, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 63267.2, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S11', fingerprint: e84aeb237ca0ba97}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0698048, H2O: 0.89919, NAOH: 0.000684361, MEOH: 0.00109244, HCOOH: 0.000684359, NAFO: 0.0149989, TMP: 0.0128318, DTMP: 0.000712876, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S11', fingerprint: 2e1b0b64caee2706}
+  - id: S13
+    title: "Neutralised liquor to the formaldehyde column"
+    from: R103.out
+    to: C101.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 333.45, provenance: assumed, source: "scripts/balance.py: R103 adiabatic (the heat of neutralisation) (D-008)"}
+        pressure: {value: 350, provenance: assumed, source: "D-005: pumped to C-101"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: pumped to C-101"}
+        flow: {value: 63267.2, provenance: calculated, source: 'cheme process propagate: reactor R103 from S12', fingerprint: 95a577def45924ae}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0698048, H2O: 0.899875, NAOH: 2.0e-09, MEOH: 0.00109244, HCOOH: 0.0, NAFO: 0.0156833, TMP: 0.0128318, DTMP: 0.000712876, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R103 from S12', fingerprint: 6117f4deb0c3dd81}
+  - id: S14
+    title: "Recovered dilute formalin with methanol (C-101 overhead, condensed)"
+    from: C101.top
+    to: C102.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 398.15, provenance: assumed, source: "D-005: condensed at C-101's head pressure against E-102's boiling liquor"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: condensed at C-101's head pressure against E-102's boiling liquor"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: condensed at C-101's head pressure against E-102's boiling liquor"}
+        flow: {value: 30859.6, provenance: calculated, source: 'cheme process propagate: separator C101 from S13', fingerprint: 55043a0cb90777c8}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.130383, H2O: 0.867566, NAOH: 0.0, MEOH: 0.00205079, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S13', fingerprint: 55043a0cb90777c8}
+  - id: S15
+    title: "Formaldehyde-free liquor (C-101 bottoms)"
+    from: C101.bot
+    to: E102.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 409.15, provenance: assumed, source: "D-005: about 0.1 % formaldehyde (SRC-1)"}
+        pressure: {value: 310, provenance: assumed, source: "D-005: about 0.1 % formaldehyde (SRC-1)"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: about 0.1 % formaldehyde (SRC-1)"}
+        flow: {value: 32407.6, provenance: calculated, source: 'cheme process propagate: separator C101 from S13', fingerprint: 55043a0cb90777c8}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0014853, H2O: 0.936312, NAOH: 4.25559e-09, MEOH: 1.16224e-05, HCOOH: 0.0, NAFO: 0.0333708, TMP: 0.0273034, DTMP: 0.00151685, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S13', fingerprint: 55043a0cb90777c8}
+  - id: S16
+    title: "Methanol cut"
+    from: C102.top
+    to: MEOHX.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 150, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 228.462, provenance: calculated, source: 'cheme process propagate: separator C102 from S14', fingerprint: 19a9c4f3def3a872}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.226665, H2O: 0.452467, NAOH: 0.0, MEOH: 0.320868, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S14', fingerprint: 19a9c4f3def3a872}
+  - id: S17
+    title: "Concentrated liquor (TMP, sodium formate, about 44.5 wt% water)"
+    from: E102.liq
+    to: E201.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 383.15, provenance: assumed, source: "D-005: 110 C base temperature, SRC-1"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005: 110 C base temperature, SRC-1"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: 110 C base temperature, SRC-1"}
+        flow: {value: 15875.5, provenance: calculated, source: 'cheme process propagate: separator E102 from S15', fingerprint: dbf9bf8702180626}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.000432738, H2O: 0.818375, NAOH: 1.23985e-08, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0972249, TMP: 0.0795477, DTMP: 0.0044193, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E102 from S15', fingerprint: dbf9bf8702180626}
+  - id: S18
+    title: "Extractor feed"
+    from: E201.out
+    to: C201.feed
+    template: aq
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-006: cooled to 333 K, so that with the solvent at 323 K the extractor runs at about 50 C (SRC-1: 50-53 C)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: cooled to 333 K, so that with the solvent at 323 K the extractor runs at about 50 C (SRC-1: 50-53 C)"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: cooled to 333 K, so that with the solvent at 323 K the extractor runs at about 50 C (SRC-1: 50-53 C)"}
+        flow: {value: 15875.5, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S17', fingerprint: 9aeea8a03542e354}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.000432738, H2O: 0.818375, NAOH: 1.23985e-08, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0972249, TMP: 0.0795477, DTMP: 0.0044193, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S17', fingerprint: 9aeea8a03542e354}
+  - id: S19
+    title: "Extraction wash water"
+    from: WASH.out
+    to: C201.wash
+    template: aq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: demineralised water"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: demineralised water"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: demineralised water"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
+        flow: {value: 2857.6, provenance: calculated, source: 'cheme process propagate: spec wash (S19 H2O per S18 (mass) 0.18)', fingerprint: 43a839273a921f72}
+  - id: S20
+    title: "Solvent (ethyl acetate) to the extractor"
+    from: M201.out
+    to: C201.solv
+    template: aq
+    state:
+      design:
+        temperature: {value: 323.14, provenance: assumed, source: "scripts/balance.py: M201's inlets mixed adiabatically (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 51436.8, provenance: calculated, source: 'cheme process propagate: recycle M201 from S23 S26 S28 (tear, broyden)', fingerprint: 5d2759883a0fd9a8}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle M201 from S23 S26 S28 (tear, broyden)', fingerprint: 5d2759883a0fd9a8}
+  - id: S21
+    title: "Extract (TMP in ethyl acetate)"
+    from: C201.ext
+    to: C202.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 324.05, provenance: assumed, source: "scripts/balance.py: C-201 adiabatic, both phases at one temperature (D-008)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 57247.8, provenance: calculated, source: 'cheme process propagate: separator C201 from S18 S19 S20', fingerprint: c191022b2e430d16}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.00015464, H2O: 0.0821609, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.000166769, TMP: 0.0562847, DTMP: 0.00309533, ETAC: 0.858138}, provenance: calculated, source: 'cheme process propagate: separator C201 from S18 S19 S20', fingerprint: c191022b2e430d16}
+  - id: S22
+    title: "Raffinate (sodium formate solution)"
+    from: C201.raf
+    to: C203.raf
+    template: aq
+    state:
+      design:
+        temperature: {value: 324.05, provenance: assumed, source: "scripts/balance.py: C-201 adiabatic, both phases at one temperature (D-008)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 12922.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S18 S19 S20', fingerprint: c191022b2e430d16}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.000187984, H2O: 0.898891, NAOH: 1.0772e-08, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0842676, TMP: 0.000691121, DTMP: 7.67909e-05, ETAC: 0.0158859}, provenance: calculated, source: 'cheme process propagate: separator C201 from S18 S19 S20', fingerprint: c191022b2e430d16}
+  - id: S23
+    title: "Recovered ethyl acetate (C-202 overhead, organic phase)"
+    from: C202.solv
+    to: M201.r1
+    template: aq
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: condensed and cooled to the extraction temperature"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: condensed and cooled to the extraction temperature"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: condensed and cooled to the extraction temperature"}
+        flow: {value: 50640.0, provenance: calculated, source: 'cheme process propagate: separator C202 from S21', fingerprint: bba4c7948921f55e}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 1.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S21', fingerprint: bba4c7948921f55e}
+  - id: S24
+    title: "Decanted water of C-202's overhead"
+    from: C202.aq
+    to: C203.aq
+    template: aq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 945.372, provenance: calculated, source: 'cheme process propagate: separator C202 from S21', fingerprint: bba4c7948921f55e}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0019773, H2O: 0.998023, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C202 from S21', fingerprint: bba4c7948921f55e}
+  - id: S25
+    title: "Crude TMP (C-202 bottoms)"
+    from: C202.bot
+    to: C301.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 393.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 5662.47, provenance: calculated, source: 'cheme process propagate: separator C202 from S21', fingerprint: bba4c7948921f55e}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0641042, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.00260235, TMP: 0.878297, DTMP: 0.0483012, ETAC: 0.00669542}, provenance: calculated, source: 'cheme process propagate: separator C202 from S21', fingerprint: bba4c7948921f55e}
+  - id: S26
+    title: "Recovered ethyl acetate (C-203 overhead)"
+    from: C203.solv
+    to: M201.r2
+    template: aq
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: condensed and cooled to the extraction temperature"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: condensed and cooled to the extraction temperature"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: condensed and cooled to the extraction temperature"}
+        flow: {value: 770.778, provenance: calculated, source: 'cheme process propagate: separator C203 from S22 S24', fingerprint: 4118f2e0840c18ca}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 1.0}, provenance: calculated, source: 'cheme process propagate: separator C203 from S22 S24', fingerprint: 4118f2e0840c18ca}
+  - id: S27
+    title: "Formate liquor (C-203 bottoms)"
+    from: C203.bot
+    to: E401.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 378.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 13096.7, provenance: calculated, source: 'cheme process propagate: separator C203 from S22 S24', fingerprint: 4118f2e0840c18ca}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.000348376, H2O: 0.920842, NAOH: 9.98145e-09, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0780833, TMP: 0.0006404, DTMP: 7.11553e-05, ETAC: 1.472e-05}, provenance: calculated, source: 'cheme process propagate: separator C203 from S22 S24', fingerprint: 4118f2e0840c18ca}
+  - id: S28
+    title: "Ethyl acetate make-up"
+    from: ETF.out
+    to: M201.mk
+    template: aq
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: solvent grade"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: solvent grade"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: solvent grade"}
+        composition: {basis: mass_fraction, values: {ETAC: 1.0}, provenance: assumed, source: "D-006: solvent grade"}
+        flow: {value: 26.1042, provenance: calculated, source: 'cheme process propagate: spec solvent (S20 ETAC per S18 (mass) 3.24)', fingerprint: 43a839273a921f72}
+  - id: S29
+    title: "Dewatering overhead (water, solvent and light ends)"
+    from: C301.top
+    to: M501.c301
+    template: aq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed, pumped from vacuum"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: condensed, pumped from vacuum"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: condensed, pumped from vacuum"}
+        flow: {value: 77.4557, provenance: calculated, source: 'cheme process propagate: separator C301 from S25', fingerprint: 01cf3d7cf849aa83}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.89985, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.00616446, DTMP: 0.0, ETAC: 0.0939856}, provenance: calculated, source: 'cheme process propagate: separator C301 from S25', fingerprint: 01cf3d7cf849aa83}
+  - id: S30
+    title: "Dry crude TMP"
+    from: C301.bot
+    to: C302.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 20, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 5585.01, provenance: calculated, source: 'cheme process propagate: separator C301 from S25', fingerprint: 01cf3d7cf849aa83}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.00280196, TMP: 0.945192, DTMP: 0.052006, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S25', fingerprint: 01cf3d7cf849aa83}
+  - id: S31
+    title: "TMP distillate"
+    from: C302.top
+    to: E301.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 425.15, provenance: assumed, source: "D-007: TMP condensing at the 0.4 kPa(a) head (vapour pressure 0.43 kPa at 425 K, thermo 0.6.1); SRC-1 distils at 3 mm Hg and 142 C"}
+        pressure: {value: 0.4, provenance: assumed, source: "D-007: 142 C at 3 mm Hg, SRC-1"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: 142 C at 3 mm Hg, SRC-1"}
+        flow: {value: 5001.55, provenance: calculated, source: 'cheme process propagate: separator C302 from S30', fingerprint: 4ad58e36e8b6dff7}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.999833, DTMP: 0.000166957, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S30', fingerprint: 4ad58e36e8b6dff7}
+  - id: S32
+    title: "Trimethylolpropane product"
+    from: E301.out
+    to: TMPP.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-007: molten (melting point 331 K), to storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: molten (melting point 331 K), to storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: molten (melting point 331 K), to storage"}
+        flow: {value: 5001.55, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S31', fingerprint: ec269f363f2b3b4d}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.999833, DTMP: 0.000166957, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S31', fingerprint: ec269f363f2b3b4d}
+  - id: S33
+    title: "Heavy residue"
+    from: C302.bot
+    to: RES.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 478.15, provenance: assumed, source: "D-007: base 205 C (US 5 948 943 A: 205-215 C), pumped to the residue tank"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: base 205 C (US 5 948 943 A: 205-215 C), pumped to the residue tank"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: base 205 C (US 5 948 943 A: 205-215 C), pumped to the residue tank"}
+        flow: {value: 583.461, provenance: calculated, source: 'cheme process propagate: separator C302 from S30', fingerprint: 4ad58e36e8b6dff7}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.0, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0427639, TMP: 0.165895, DTMP: 0.791341, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S30', fingerprint: 4ad58e36e8b6dff7}
+  - id: S34
+    title: "Crystalliser condensate"
+    from: E401.vap
+    to: M501.e401
+    template: aq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 300, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "D-009"}
+        flow: {value: 9362.72, provenance: calculated, source: 'cheme process propagate: separator E401 from S27', fingerprint: b29b9c1089a12e32}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.000398909, H2O: 0.999584, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0, TMP: 0.0, DTMP: 0.0, ETAC: 1.68552e-05}, provenance: calculated, source: 'cheme process propagate: separator E401 from S27', fingerprint: b29b9c1089a12e32}
+  - id: S35
+    title: "Sodium formate product"
+    from: E401.cryst
+    to: NAFOP.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: centrifuged, dried and cooled"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009: centrifuged, dried and cooled"}
+        flow: {value: 3020.87, provenance: calculated, source: 'cheme process propagate: separator E401 from S27', fingerprint: b29b9c1089a12e32}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.024226, NAOH: 0.0, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.975774, TMP: 0.0, DTMP: 0.0, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S27', fingerprint: b29b9c1089a12e32}
+  - id: S36
+    title: "Mother liquor purge"
+    from: E401.ml
+    to: M501.ml
+    template: aq
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 300, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "D-009"}
+        flow: {value: 713.114, provenance: calculated, source: 'cheme process propagate: separator E401 from S27', fingerprint: b29b9c1089a12e32}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.0, H2O: 0.908884, NAOH: 1.97037e-07, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.0770693, TMP: 0.0126417, DTMP: 0.00140463, ETAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E401 from S27', fingerprint: b29b9c1089a12e32}
+  - id: S37
+    title: "Aqueous effluent"
+    from: M501.out
+    to: WW.in
+    template: aq
+    state:
+      design:
+        temperature: {value: 315.43, provenance: assumed, source: "scripts/balance.py: M501's inlets mixed adiabatically (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-010"}
+        phase: {value: liquid, provenance: assumed, source: "D-010"}
+        flow: {value: 10153.3, provenance: calculated, source: 'cheme process propagate: mixer M501 from S29 S34 S36', fingerprint: 99d7fd56c44b7fd0}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0, HCHO: 0.000374952, H2O: 0.994087, NAOH: 1.07429e-08, MEOH: 0.0, HCOOH: 0.0, NAFO: 0.00420199, TMP: 0.000723372, DTMP: 7.65836e-05, ETAC: 0.000536022}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S29 S34 S36', fingerprint: b33b11789a849a9f}
+  # energy streams: every duty and power from scripts/balance.py (D-008)
+  - {id: Q1, title: "C-101 reboiler on MP steam", kind: energy, from: MPS.c101, to: C101.mp, state: {design: {duty: {value: 21217.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q2, title: "C-101's overhead condensed in E-102's reboiler (heat integration)", kind: energy, from: C101.e102, to: E102.heat, state: {design: {duty: {value: 9321.8, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q3, title: "C-101 trim condenser and overhead cooler", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 931.9, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q4, title: "E-102 vapour condenser and condensate cooler", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 11493.1, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q5, title: "Reactor feed cooler E-101", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 2900.2, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q7, title: "C-102 condenser", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 643.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q8, title: "Extractor feed cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 625.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q9, title: "C-202 reboiler on LP steam", kind: energy, from: LPS.c202, to: C202.lp, state: {design: {duty: {value: 6609.1, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q10, title: "C-202 condenser and solvent cooler", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 6424.1, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q11, title: "C-203 reboiler on C-101's overhead (heat integration)", kind: energy, from: C101.c203, to: C203.hx, state: {design: {duty: {value: 782.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q12, title: "C-203 condenser and solvent cooler", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 88.2, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q13, title: "C-301 reboiler on MP steam", kind: energy, from: MPS.c301, to: C301.mp, state: {design: {duty: {value: 141.6, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q14, title: "C-301 condenser and condensate cooler", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 52.7, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q15, title: "C-302 reboiler on HP steam", kind: energy, from: HPS.c302, to: C302.hp, state: {design: {duty: {value: 1382.1, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q16, title: "C-302 condenser", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 1358.3, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q17, title: "Product cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 232.3, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q18, title: "Crystalliser heater on C-101's overhead (heat integration)", kind: energy, from: C101.e401, to: E401.hx, state: {design: {duty: {value: 5727.1, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q19, title: "Crystalliser condenser and product coolers", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 6520.2, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: P1, title: "Pumps (feed, transfer, reflux, extractor)", kind: energy, from: POWER.pumps, to: C201.pw, state: {design: {duty: {value: 60.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: P2, title: "Vacuum pumps of C-301 and C-302", kind: energy, from: POWER.vac, to: C301.vac, state: {design: {duty: {value: 40.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: P3, title: "Centrifuge, dryer fan and solids handling", kind: energy, from: POWER.cr401, to: E401.pw, state: {design: {duty: {value: 40.0, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

@@ -1,0 +1,73 @@
+# Reactions of isophorone-1 (DESIGN.md D-004, D-006). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics. Each conversion is the fraction of the
+# key component entering the step that the reaction converts; reactions of one step with the
+# same key are parallel fractions of the same inlet.
+#
+# Condensation (R101, liquid phase, dissolved KOH, 493 K): the per-pass figures of
+# DE 1 095 818 (Hibernia, 1960), comparative test II (SRC-2): 28 % of the acetone converted per
+# pass, of the converted acetone 78 % to isophorone, 9 % to mesityl oxide and 13 % to higher
+# condensates (acetone-unit basis). Hence 0.28 x 0.78 = 0.2184 of the inlet acetone to IPF,
+# 0.28 x 0.09 = 0.0252 to MOF and 0.28 x 0.13 = 0.0364 to HCF.
+# R102 (the same vessel, a second conversion step): the mesityl oxide that the recycle brings
+# back takes up a third acetone to isophorone, 75 % of R102's inlet mesityl oxide, ASSUMED
+# (D-004): mesityl oxide is the intermediate and reaches its equilibrium share quickly
+# (US 3,497,558, SRC-3), so recycled mesityl oxide is not lost; no open source gives its
+# per-pass conversion.
+# Hydrolysis (R201, 513 K, aqueous KOH): 20 % of the higher condensates entering split back
+# into acetone, ASSUMED so that the distillation residue is the 0.12 kg per kg isophorone of
+# US 9,035,102 B2 (SRC-5, Example) (D-006).
+#
+# Heats of reaction at 298.15 K, J/mol of extent, all species liquid, from the formation
+# enthalpies of `chemicals` 1.5.2 (SRC-9; D-009): acetone -248.4 (CRC), water -285.825 (ATcT),
+# mesityl oxide -220.54 (WebBook), HC's stand-in 2-(1-cyclohexenyl)cyclohexanone -288.8
+# (WebBook); isophorone has no liquid value in the package: its gas value -251.0 (Yaws) less its
+# heat of vaporization at 298.15 K, 56.21 (thermo, Morgan-Kobayashi estimate), gives -307.21
+# kJ/mol, an estimate. Negative = exothermic.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: IPF
+    title: Condensation of three acetone to isophorone
+    equation: 3 CH3COCH3 -> C9H14O + 2 H2O
+    stoichiometry: {ACE: -3, IP: 1, H2O: 2}
+    phase: liquid
+    catalyst: dissolved potassium hydroxide, 0.06 wt% of the reactor feed (D-004)
+    conversion: {key: ACE, value: 0.2184, provenance: assumed, source: "D-004: DE 1 095 818 comparative test II (SRC-2): 28 % acetone conversion per pass, 78 % of it to isophorone (0.28 x 0.78)"}
+    heat_of_reaction: {value: -133660, provenance: assumed, source: "chemicals 1.5.2 liquid formation enthalpies (SRC-9): isophorone -307.21 (Yaws gas less thermo's heat of vaporization, an estimate) + 2 x water -285.825 - 3 x acetone -248.4 kJ/mol"}
+    sources: ["DE 1 095 818 B (Hibernia, 1960), comparative test II", "US 8,889,914 B2 (Evonik, 2014), description: liquid-phase condensation with less than 1 wt% NaOH or KOH, 150-250 degC, 5-50 bar"]
+  - id: MOF
+    title: Condensation of two acetone to mesityl oxide (via diacetone alcohol)
+    equation: 2 CH3COCH3 -> (CH3)2C=CHCOCH3 + H2O
+    stoichiometry: {ACE: -2, MO: 1, H2O: 1}
+    phase: liquid
+    catalyst: dissolved potassium hydroxide
+    conversion: {key: ACE, value: 0.0252, provenance: assumed, source: "D-004: DE 1 095 818 comparative test II (SRC-2): 9 % of the converted acetone to mesityl oxide (0.28 x 0.09)"}
+    heat_of_reaction: {value: -9565, provenance: assumed, source: "chemicals 1.5.2 liquid formation enthalpies (SRC-9): mesityl oxide -220.54 (WebBook) + water -285.825 - 2 x acetone -248.4 kJ/mol"}
+    sources: ["DE 1 095 818 B (Hibernia, 1960), comparative test II"]
+  - id: HCF
+    title: Condensation of four acetone to higher condensates (lumped as C12H18O)
+    equation: 4 CH3COCH3 -> C12H18O + 3 H2O
+    stoichiometry: {ACE: -4, HC: 1, H2O: 3}
+    phase: liquid
+    catalyst: dissolved potassium hydroxide
+    conversion: {key: ACE, value: 0.0364, provenance: assumed, source: "D-004: DE 1 095 818 comparative test II (SRC-2): 13 % of the converted acetone to higher condensates (0.28 x 0.13), lumped as one C12H18O compound"}
+    heat_of_reaction: {value: -152675, provenance: assumed, source: "chemicals 1.5.2 liquid formation enthalpies (SRC-9): the stand-in 2-(1-cyclohexenyl)cyclohexanone -288.8 (WebBook) + 3 x water -285.825 - 4 x acetone -248.4 kJ/mol"}
+    sources: ["DE 1 095 818 B (Hibernia, 1960), comparative test II", "US 8,889,914 B2 (Evonik, 2014): higher condensates named as by-products"]
+  - id: MOIP
+    title: Mesityl oxide with a third acetone to isophorone
+    equation: C6H10O + CH3COCH3 -> C9H14O + H2O
+    stoichiometry: {MO: -1, ACE: -1, IP: 1, H2O: 1}
+    phase: liquid
+    catalyst: dissolved potassium hydroxide
+    conversion: {key: MO, value: 0.75, provenance: assumed, source: "D-004: ASSUMED, no open source gives the per-pass conversion of recycled mesityl oxide; US 3,497,558 (SRC-3): mesityl oxide reaches its equilibrium share within minutes and is consumed to isophorone and higher condensates"}
+    heat_of_reaction: {value: -124095, provenance: assumed, source: "chemicals 1.5.2 liquid formation enthalpies (SRC-9): isophorone -307.21 (estimate) + water -285.825 - mesityl oxide -220.54 - acetone -248.4 kJ/mol"}
+    sources: ["US 3,497,558 A (Gulf Oil Canada, 1970), Examples I, II and IV"]
+  - id: HYDR
+    title: Hydrolysis of higher condensates back to acetone
+    equation: C12H18O + 3 H2O -> 4 CH3COCH3
+    stoichiometry: {HC: -1, H2O: -3, ACE: 4}
+    phase: liquid
+    catalyst: dissolved potassium hydroxide carried over from the condensation
+    conversion: {key: HC, value: 0.20, provenance: assumed, source: "D-006: ASSUMED so that the distillation residue is 0.12 kg per kg isophorone, the residue of US 9,035,102 B2's Example (SRC-5); the products of the real hydrolysis (acetone, isophorone, mesityl oxide, phorone) are lumped as acetone"}
+    heat_of_reaction: {value: 152675, provenance: assumed, source: "the reverse of HCF"}
+    sources: ["US 8,889,914 B2 (Evonik, 2014), hydrolysis of the high boilers at 210-260 degC with water and the alkali", "US 9,035,102 B2 (Evonik, 2015), Example"]

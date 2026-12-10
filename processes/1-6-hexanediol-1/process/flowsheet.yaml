@@ -1,0 +1,868 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# 1,6-Hexanediol from adipic acid by esterification with methanol and gas-phase hydrogenation of
+# dimethyl adipate, 30 kt/a (D-001, D-002). Where the values come from:
+# - the feeds' compositions are the library producers' products (adipic-acid-1, methanol-1,
+#   hydrogen-1, D-003); their flows are solved by core's design specifications (`specs:`, core
+#   ADR 0070): the adipic acid for the product rate, the methanol make-up for 1.5 kg of methanol
+#   per kg of adipic acid at the esterification (US 6 008 418 A's example ratio), the hydrogen
+#   for 4.5 mol of fresh hydrogen per mol of DMA (US 8 124 815 B2 Example 1);
+# - R101 and R201 convert the fractions of process/reactions.yaml (D-004, D-005); the
+#   separators' splits (`recovery:`) and the purge are ASSUMED design specifications (D-004 to
+#   D-007);
+# - the methanol recycles (S8, S28), the half-ester recycle (S11) and the hydrogen cycle gas
+#   (S26) are torn (core ADR 0060) and solved together with the specifications by
+#   `cheme process propagate --fill`, which writes every flow and composition but the feeds';
+# - temperatures and pressures are ASSUMED design values inside the sources' ranges (D-004 to
+#   D-007), the mixers', compressors' and R-201's outlets from scripts/balance.py;
+# - every duty and power comes from scripts/balance.py (D-008), which reads the propagated
+#   streams (no property package of core covers these liquids, L-2).
+schema: cheme/process/v1
+kind: flowsheet
+title: "1,6-Hexanediol from adipic acid: esterification with methanol, gas-phase hydrogenation of dimethyl adipate, distillation (30 kt/a)"
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 30 kt/a of 1,6-hexanediol (3.75 t/h in 8000 h), D-002"
+    default: true
+    capacity: 3.75 t/h 1,6-hexanediol
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory of the size of a single train, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S8
+    initial: {flow: 5020, unit: kg/h, basis: mass_fraction, composition: {MEOH: 0.9995, H2O: 0.0005}}
+  - stream: S11
+    initial: {flow: 195, unit: kg/h, basis: mass_fraction, composition: {MMA: 0.856, DMA: 0.144}}
+  - stream: S26
+    initial: {flow: 26900, unit: kg/h, basis: mass_fraction, composition: {H2: 0.8437, N2: 0.1030, MEOH: 0.0533}}
+  - stream: S28
+    initial: {flow: 2030, unit: kg/h, basis: mass_fraction, composition: {MEOH: 0.988, H2O: 0.012}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 4760}
+    target: {stream: S33, component: HDO, quantity: annual, value: 30000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 30 kt/a of 1,6-hexanediol in 8000 h, ASSUMED normalisation basis"
+  - id: methanol
+    vary: {stream: S2, initial: 120}
+    target: {stream: S4, component: MEOH, quantity: ratio, per: {stream: S1, component: AA}, basis: mass, value: 1.5}
+    provenance: assumed
+    source: "D-004: 1.5 kg of methanol per kg of acid at the esterification, the ratio of US 6 008 418 A's example (8.3 kg/h methanol to 5.5 kg/h of the dewatered C6 acid mixture), transferred to adipic acid; about 6.8 mol per mol, above the 2 mol per carboxyl group of US 8 236 996 B2's preferred excess"
+  - id: hydrogen
+    vary: {stream: S12, initial: 300}
+    target: {stream: S12, component: H2, quantity: ratio, per: {stream: S14, component: DMA}, basis: mole, value: 4.5}
+    provenance: given
+    source: "US 8 124 815 B2 Example 1 (SRC-1): fresh hydrogen 4.5 mol per mol of DMA (D-005)"
+
+feeds:
+  - {id: AAF, title: "Adipic acid crystals (adipic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MEOHF, title: "Methanol make-up (methanol-1, grade AA)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen (hydrogen-1, 99.9 mol%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-008"}
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
+  - id: MPS
+    title: MP steam 2000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 2000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 485.5, provenance: assumed, source: "saturation at 2000 kPa(a), D-008"}
+    ports:
+      - {id: c103, direction: out, kind: energy}
+      - {id: c301, direction: out, kind: energy}
+  - id: HPS
+    title: HP steam 4000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 523.5, provenance: assumed, source: "saturation at 4000 kPa(a), D-008"}
+    ports:
+      - {id: e202, direction: out, kind: energy}
+      - {id: c302, direction: out, kind: energy}
+      - {id: c303, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: k202, direction: out, kind: energy}
+      - {id: dis, direction: out, kind: energy}
+products:
+  - {id: HDOP, title: "1,6-Hexanediol, molten, to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Esterification water to biological treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: Hydrogen cycle-gas purge to the fuel gas, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: LIGHTS, title: "Light ends (methanol, hexanol, esters) to the fuel or incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: RESID, title: Distillation residue (C12 heavies with hexanediol) to incineration, category: by_product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: e102, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+      - {id: e203, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: c303, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+
+blocks:
+  - id: EST
+    title: Esterification of adipic acid with methanol, methanol recovery and DMA distillation
+    class: ReactingChemicals
+    ports:
+      - {id: aa, direction: in}
+      - {id: meoh, direction: in}
+      - {id: rec, direction: in}
+      - {id: dma, direction: out}
+      - {id: ww, direction: out}
+      - {id: lps1, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: lps3, direction: in, kind: energy}
+      - {id: mps, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+  - id: HYD
+    title: Gas-phase hydrogenation of DMA (copper catalyst, 6 MPa) with the hydrogen cycle
+    class: ReactingChemicals
+    ports:
+      - {id: dma, direction: in}
+      - {id: h2, direction: in}
+      - {id: purge, direction: out}
+      - {id: crude, direction: out}
+      - {id: hps, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: DIS
+    title: Methanol, light-ends and hexanediol columns
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: meoh, direction: out}
+      - {id: lights, direction: out}
+      - {id: hdo, direction: out}
+      - {id: resid, direction: out}
+      - {id: mps, direction: in, kind: energy}
+      - {id: hps1, direction: in, kind: energy}
+      - {id: hps2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- esterification (D-004)
+  - id: M101
+    block: EST
+    title: Acid dissolver (adipic acid into the methanol and the half-ester recycle)
+    class: Mixing
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: aa, direction: in, delegates: aa}
+      - {id: mk, direction: in, delegates: meoh}
+      - {id: rec1, direction: in}
+      - {id: rec2, direction: in}
+      - {id: rec3, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: P101
+    block: EST
+    title: Esterification feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: R101
+    block: EST
+    title: Esterification reactors (fixed beds of a sulfonic-acid ion exchanger, 383 K, 500 kPa(a)) with the feed heater
+    class: ReactingChemicals
+    reactions: [E1, E2, E3]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: lps1}
+  - id: C101
+    block: EST
+    title: Methanol and water stripping column (the esters from the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEOH: 0.995, H2O: 0.98}
+      provenance: assumed
+      source: "D-004: ASSUMED split; methanol and the water of esterification overhead at about atmospheric pressure, the esters from the bottom at 398 K, as the first distillation of US 6 008 418 A's example (1015 mbar, top 65 C, bottom 125 C)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps2}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C102
+    block: EST
+    title: Methanol column (methanol overhead back to the dissolver, water from the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEOH: 0.999, H2O: 0.002}
+      provenance: assumed
+      source: "D-004: ASSUMED split; methanol above 99 % overhead as the alcohol recovery of US 6 008 418 A's example (1015 mbar, top 65 C, purity above 99 %), the water from the bottom"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps3}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: E102
+    block: EST
+    title: Water cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ww}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: C103
+    block: EST
+    title: DMA column (1.8 kPa(a) top; DMA overhead to the hydrogenation, the half ester back to the dissolver)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {DMA: 0.995, MMA: 0.002, MEOH: 1.0, H2O: 1.0}
+      provenance: assumed
+      source: "D-004: ASSUMED split; DMA distilled overhead at 18 mbar and 115 C as US 8 124 815 B2 Example 1 (99.98 % ester there); the half ester (about 23 times less volatile by thermo's vapour pressures) returned"
+    links: [{target: equipment, ref: C-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: dma}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: mps}
+      - {id: cond, direction: out, kind: energy, delegates: cw4}
+  # ---------------------------------------------------------------- hydrogenation (D-005)
+  - id: K201
+    block: HYD
+    title: Hydrogen make-up compressor (2850 to 6400 kPa(a))
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in, delegates: h2}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: P201
+    block: HYD
+    title: DMA feed pump (1.8 to 6400 kPa(a))
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in, delegates: dma}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: M201
+    block: HYD
+    title: Cycle gas, fresh hydrogen and DMA (sprayed into the gas)
+    class: Mixing
+    ports:
+      - {id: h2, direction: in}
+      - {id: dma, direction: in}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: E201C
+    block: HYD
+    title: Feed/effluent exchanger, cold side (DMA vaporised into the cycle gas)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: E202
+    block: HYD
+    title: Feed superheater (HP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: hps}
+  - id: R201
+    block: HYD
+    title: Hydrogenation reactor (adiabatic fixed bed of a copper catalyst, gas phase, 473 K inlet, 6000 kPa(a) outlet)
+    class: ReactingChemicals
+    reactions: [H1, H2, H3, H4, H5]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E201H
+    block: HYD
+    title: Feed/effluent exchanger, hot side
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E203
+    block: HYD
+    title: Effluent cooler (cooling water, to 313 K)
+    class: Cooling
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V201
+    block: HYD
+    title: High-pressure separator (cycle gas from the top, crude from the bottom)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 1.0, N2: 1.0, MEOH: 0.41}
+      provenance: assumed
+      source: "D-005: ASSUMED split; hydrogen and nitrogen leave with the cycle gas (their solution in the crude not modelled, L-5); 41 % of the methanol leaves as vapour, the share Raoult's law gives at 313 K and 5900 kPa(a) (methanol's vapour pressure 35.5 kPa by thermo, about 66 mol% methanol in the crude) for the cycle-gas rate"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: crude}
+  - id: X201
+    block: HYD
+    title: Cycle-gas purge (the nitrogen of the hydrogen and the unused hydrogen)
+    class: SplittingMaterial
+    split: {purge: 0.00148}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  - id: K202
+    block: HYD
+    title: Cycle-gas compressor (5900 to 6400 kPa(a))
+    class: Compressing
+    links: [{target: equipment, ref: K-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+  # ---------------------------------------------------------------- distillation (D-006, D-007)
+  - id: C301
+    block: DIS
+    title: Methanol column (methanol overhead back to the esterification)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEOH: 0.952, H2O: 0.90}
+      provenance: assumed
+      source: "D-006: ASSUMED split; at about atmospheric pressure with the bottom held at 413 K (US 8 124 815 B2: bottoms up to 140 C), where about 9 mol% methanol stays in the hexanediol by Raoult's law, so 95.2 % of the methanol overhead"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out, delegates: meoh}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: mps}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C302
+    block: DIS
+    title: Light-ends column (10 kPa(a) top)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MEOH: 1.0, H2O: 1.0, HEXOL: 0.99, DMA: 0.95, MHC: 0.90, HDO: 0.003}
+      provenance: assumed
+      source: "D-007: ASSUMED split; the residual methanol and water, hexanol and most of the esters overhead with 0.3 % of the hexanediol, by their boiling order (DMA 504 K and hexanol 430 K below hexanediol's 523 K; MHC's between, ASSUMED)"
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: lights}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: hps1}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: C303
+    block: DIS
+    title: Hexanediol column (10 kPa(a) top, the product overhead)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {HDO: 0.99, HEXOL: 1.0, DMA: 1.0, MHC: 1.0}
+      provenance: assumed
+      source: "D-007: ASSUMED split; hexanediol overhead at 100 mbar as US 8 124 815 B2 Example 1's fractionation (bottoms about 185 C), 1 % of it left in the residue with the C12 heavies"
+    links: [{target: equipment, ref: C-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: resid}
+      - {id: reb, direction: in, kind: energy, delegates: hps2}
+      - {id: cond, direction: out, kind: energy, delegates: cw3}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: E301
+    block: DIS
+    title: Product cooler (molten hexanediol to 333 K)
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: hdo}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+
+streams:
+  # ---------------------------------------------------------------- esterification
+  - id: S1
+    title: Adipic acid crystals
+    from: AAF.out
+    to: M101.aa
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: dried crystals from adipic-acid-1's silo"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {AA: 1.0}, provenance: assumed, source: "D-003: adipic-acid-1's product (99.87 wt% adipic acid) taken as pure; its 0.09 wt% glutaric and 0.04 wt% succinic acid not modelled"}
+        flow: {value: 4759.18, provenance: calculated, source: 'cheme process propagate: spec rate (S33 HDO t/a 30000)', fingerprint: 42ef666de683329e}
+  - id: S2
+    title: Methanol make-up
+    from: MEOHF.out
+    to: M101.mk
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: methanol-1's product S18"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: methanol-1's product at 300 kPa(a)"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {MEOH: 0.999111, H2O: 0.000889}, provenance: assumed, source: "D-003: methanol-1's product S18 (grade AA)"}
+        flow: {value: 116.302, provenance: calculated, source: 'cheme process propagate: spec methanol (S4 MEOH per S1 AA (mass) 1.5)', fingerprint: 42ef666de683329e}
+  - id: S3
+    title: Acid solution to the feed pump
+    from: M101.out
+    to: P101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 297.19, provenance: assumed, source: "scripts/balance.py: S1, S2, S8, S11 and S28 mixed adiabatically, the acid's heat of fusion taken up (D-008)"}
+        pressure: {value: 200, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 12119.7, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S8 S11 S28', fingerprint: 54e0d84e0a0b0fc0}
+        composition: {basis: mole_fraction, values: {AA: 0.1262, MEOH: 0.863392, H2O: 0.00574461, MMA: 0.00402903, DMA: 0.00063413, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S8 S11 S28', fingerprint: 127e1a32952e4c3d}
+  - id: S4
+    title: Esterification feed
+    from: P101.out
+    to: R101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 297.42, provenance: assumed, source: "scripts/balance.py: S3 with P-101's work (D-008)"}
+        pressure: {value: 600, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 12119.7, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: cad4a9aacdc56f65}
+        composition: {basis: mole_fraction, values: {AA: 0.1262, MEOH: 0.863392, H2O: 0.00574461, MMA: 0.00402903, DMA: 0.00063413, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: cad4a9aacdc56f65}
+  - id: S5
+    title: Esterification product
+    from: R101.out
+    to: C101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 383.15, provenance: assumed, source: "D-004: 110 C, inside US 6 008 418 A's preferred 90-200 C and below the usual limit of sulfonic-acid resins (not sourced, ASSUMED)"}
+        pressure: {value: 500, provenance: assumed, source: "D-004: liquid at 383 K (the mixture's bubble point about 300 kPa(a) by Raoult's law)"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 12119.7, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 2dc248581ab95b7f}
+        composition: {basis: mole_fraction, values: {AA: 7.74436e-18, MEOH: 0.611, H2O: 0.258137, MMA: 0.0040371, DMA: 0.126826, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 3286607a7a2a0ec2}
+  - id: S6
+    title: Methanol and water overhead vapour
+    from: C101.top
+    to: C102.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-004: the overhead vapour at its dew point at 120 kPa(a), fed to C-102 as vapour"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004: C-101's partial condenser returns the reflux only"}
+        flow: {value: 6202.68, provenance: calculated, source: 'cheme process propagate: separator C101 from S5', fingerprint: fc71db62aed0297a}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.706158, H2O: 0.293842, MMA: 0.0, DMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5', fingerprint: fc71db62aed0297a}
+  - id: S7
+    title: Esterification water
+    from: C102.bot
+    to: E102.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 377.0, provenance: assumed, source: "D-004: water's boiling point at 125 kPa(a)"}
+        pressure: {value: 125, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 1178.68, provenance: calculated, source: 'cheme process propagate: separator C102 from S6', fingerprint: 73bc8408a896e409}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.00240222, H2O: 0.997598, MMA: 0.0, DMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S6', fingerprint: 73bc8408a896e409}
+  - id: S8
+    title: Recovered methanol back to the dissolver
+    from: C102.top
+    to: M101.rec1
+    template: liquid
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: "D-004: condensed at 110 kPa(a), 65 C as US 6 008 418 A's alcohol recovery"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 5023.98, provenance: calculated, source: 'cheme process propagate: recycle C102 from S6 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.999168, H2O: 0.000832371, MMA: 0.0, DMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S6 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+  - id: S9
+    title: Crude esters
+    from: C101.bot
+    to: C103.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 398.15, provenance: assumed, source: "D-004: 125 C, the bottom of US 6 008 418 A's first distillation"}
+        pressure: {value: 130, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 5917.02, provenance: calculated, source: 'cheme process propagate: separator C101 from S5', fingerprint: fc71db62aed0297a}
+        composition: {basis: mole_fraction, values: {AA: 5.56824e-17, MEOH: 0.0219656, H2O: 0.0371204, MMA: 0.029027, DMA: 0.911887, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5', fingerprint: fc71db62aed0297a}
+  - id: S10
+    title: Dimethyl adipate distillate
+    from: C103.top
+    to: P201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 388.15, provenance: given, source: "US 8 124 815 B2 Example 1 (SRC-1): DMA distilled at 18 mbar, boiling point 115 C"}
+        pressure: {value: 1.8, provenance: given, source: "US 8 124 815 B2 Example 1 (SRC-1): 18 mbar"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 5721.99, provenance: calculated, source: 'cheme process propagate: separator C103 from S9', fingerprint: bbf5685384f367ab}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0227276, H2O: 0.0384082, MMA: 6.0068e-05, DMA: 0.938804, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S9', fingerprint: bbf5685384f367ab}
+  - id: S11
+    title: Half-ester bottoms back to the dissolver
+    from: C103.bot
+    to: M101.rec2
+    template: liquid
+    state:
+      design:
+        temperature: {value: 452.0, provenance: assumed, source: "D-004: MMA's boiling point at 3 kPa(a) by thermo's vapour pressure (Landolt)"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 195.028, provenance: calculated, source: 'cheme process propagate: recycle C103 from S9 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0, H2O: 0.0, MMA: 0.864013, DMA: 0.135987, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C103 from S9 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+  - id: S12
+    title: Fresh hydrogen
+    from: H2F.out
+    to: K201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: hydrogen-1's product S17"}
+        pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's product at 2850 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product S17 (99.9 mol% H2, the rest N2)"}
+        flow: {value: 299.524, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S12 H2 per S14 DMA (mole) 4.5)', fingerprint: 42ef666de683329e}
+  # ---------------------------------------------------------------- hydrogenation
+  - id: S13
+    title: Compressed fresh hydrogen
+    from: K201.out
+    to: M201.h2
+    template: gas
+    state:
+      design:
+        temperature: {value: 421.31, provenance: assumed, source: "scripts/balance.py: K-201's discharge (D-008)"}
+        pressure: {value: 6400, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 299.524, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S12', fingerprint: 5256d531fd55dd52}
+        composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S12', fingerprint: 5256d531fd55dd52}
+  - id: S14
+    title: DMA to the hydrogenation
+    from: P201.out
+    to: M201.dma
+    template: liquid
+    state:
+      design:
+        temperature: {value: 392.36, provenance: assumed, source: "scripts/balance.py: S10 with P-201's work (D-008)"}
+        pressure: {value: 6400, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 5721.99, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S10', fingerprint: 58fe830355377141}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0227276, H2O: 0.0384082, MMA: 6.0068e-05, DMA: 0.938804, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S10', fingerprint: 58fe830355377141}
+  - id: S15
+    title: Reactor feed before the feed/effluent exchanger
+    from: M201.out
+    to: E201C.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 326.2, provenance: assumed, source: "scripts/balance.py: S13, S14 and S26 mixed (D-008)"}
+        pressure: {value: 6300, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: the DMA sprayed into the cycle gas"}
+        flow: {value: 32896.1, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S14 S26', fingerprint: 36194b20285b43f9}
+        composition: {basis: mole_fraction, values: {H2: 0.984486, N2: 0.00857501, MEOH: 0.00400623, H2O: 0.000115265, DMA: 0.0028174, MMA: 1.80267e-07, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S14 S26', fingerprint: e275867fbaecfdb9}
+  - id: S16
+    title: Vaporised reactor feed
+    from: E201C.out
+    to: E202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 453.15, provenance: assumed, source: "D-005: 26 K below the effluent entering the exchanger; the DMA vaporised (its partial pressure about 18 kPa against 25 kPa vapour pressure, thermo)"}
+        pressure: {value: 6200, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 32896.1, provenance: calculated, source: 'cheme process propagate: pass-through E201C from S15', fingerprint: abf09ec5bbc329e1}
+        composition: {basis: mole_fraction, values: {H2: 0.984486, N2: 0.00857501, MEOH: 0.00400623, H2O: 0.000115265, DMA: 0.0028174, MMA: 1.80267e-07, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201C from S15', fingerprint: abf09ec5bbc329e1}
+  - id: S17
+    title: Reactor feed
+    from: E202.out
+    to: R201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-005: 200 C, inside US 8 124 815 B2 Example 1's 195-210 C"}
+        pressure: {value: 6100, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 32896.1, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S16', fingerprint: d8188ed38d0fc13b}
+        composition: {basis: mole_fraction, values: {H2: 0.984486, N2: 0.00857501, MEOH: 0.00400623, H2O: 0.000115265, DMA: 0.0028174, MMA: 1.80267e-07, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S16', fingerprint: d8188ed38d0fc13b}
+  - id: S18
+    title: Reactor effluent
+    from: R201.out
+    to: E201H.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 480.65, provenance: assumed, source: "scripts/balance.py: R-201 adiabatic (D-008)"}
+        pressure: {value: 6000, provenance: given, source: "US 8 124 815 B2 Example 1 (SRC-1): 60 bar"}
+        phase: {value: vapor, provenance: assumed, source: "D-005: above its dew point by the hexanediol vapour pressure of D-008"}
+        flow: {value: 32896.1, provenance: calculated, source: 'cheme process propagate: reactor R201 from S17', fingerprint: 12cbb6f965b884da}
+        composition: {basis: mole_fraction, values: {H2: 0.978741, N2: 0.0086234, MEOH: 0.00967344, H2O: 0.000130377, DMA: 2.77663e-06, MMA: 0.0, HDO: 0.00279727, MHC: 1.66315e-05, HEXOL: 1.42798e-05, HHHC: 1.26082e-06, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S17', fingerprint: 55f2c0f3accbc3b5}
+  - id: S19
+    title: Effluent after the feed/effluent exchanger
+    from: E201H.out
+    to: E203.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 354.22, provenance: assumed, source: "scripts/balance.py: the exchanger's balance (D-008)"}
+        pressure: {value: 5950, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005"}
+        flow: {value: 32896.1, provenance: calculated, source: 'cheme process propagate: pass-through E201H from S18', fingerprint: 47f9742d04185096}
+        composition: {basis: mole_fraction, values: {H2: 0.978741, N2: 0.0086234, MEOH: 0.00967344, H2O: 0.000130377, DMA: 2.77663e-06, MMA: 0.0, HDO: 0.00279727, MHC: 1.66315e-05, HEXOL: 1.42798e-05, HHHC: 1.26082e-06, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201H from S18', fingerprint: 47f9742d04185096}
+  - id: S20
+    title: Cooled effluent
+    from: E203.out
+    to: V201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooling water"}
+        pressure: {value: 5900, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005"}
+        flow: {value: 32896.1, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S19', fingerprint: a81c94fe5dae4130}
+        composition: {basis: mole_fraction, values: {H2: 0.978741, N2: 0.0086234, MEOH: 0.00967344, H2O: 0.000130377, DMA: 2.77663e-06, MMA: 0.0, HDO: 0.00279727, MHC: 1.66315e-05, HEXOL: 1.42798e-05, HHHC: 1.26082e-06, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S19', fingerprint: a81c94fe5dae4130}
+  - id: S21
+    title: Separator gas
+    from: V201.gas
+    to: X201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 5900, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 26914.4, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: a8c14c687db156b6}
+        composition: {basis: mole_fraction, values: {H2: 0.9873, N2: 0.00869881, MEOH: 0.0040008, H2O: 0.0, DMA: 0.0, MMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: a8c14c687db156b6}
+  - id: S22
+    title: Cycle-gas purge to the fuel gas
+    from: X201.purge
+    to: PURGE.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 5900, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 39.8333, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21', fingerprint: 3eb1019c09aa5351}
+        composition: {basis: mole_fraction, values: {H2: 0.9873, N2: 0.00869881, MEOH: 0.0040008, H2O: 0.0, DMA: 0.0, MMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21', fingerprint: 960cc66128d678c6}
+  - id: S23
+    title: Cycle gas to the compressor
+    from: X201.out
+    to: K202.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 5900, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 26874.6, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21 S22', fingerprint: 56d28b58029047f6}
+        composition: {basis: mole_fraction, values: {H2: 0.9873, N2: 0.00869881, MEOH: 0.0040008, H2O: 0.0, DMA: 0.0, MMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21', fingerprint: 960cc66128d678c6}
+  - id: S26
+    title: Compressed cycle gas
+    from: K202.out
+    to: M201.rec
+    template: gas
+    state:
+      design:
+        temperature: {value: 322.9, provenance: assumed, source: "scripts/balance.py: K-202's discharge (D-008)"}
+        pressure: {value: 6400, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 26874.6, provenance: calculated, source: 'cheme process propagate: recycle K202 from S23 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+        composition: {basis: mole_fraction, values: {H2: 0.9873, N2: 0.00869882, MEOH: 0.0040008, H2O: 0.0, DMA: 0.0, MMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K202 from S23 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+  - id: S27
+    title: Crude hexanediol
+    from: V201.liq
+    to: C301.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 5900, provenance: assumed, source: "D-005: let down into C-301"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 5981.67, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: a8c14c687db156b6}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, MEOH: 0.658291, H2O: 0.0150378, DMA: 0.00032026, MMA: 0.0, HDO: 0.322641, MHC: 0.0019183, HEXOL: 0.00164705, HHHC: 0.000145425, AA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: a8c14c687db156b6}
+  # ---------------------------------------------------------------- distillation
+  - id: S28
+    title: Recovered methanol back to the esterification
+    from: C301.top
+    to: M101.rec3
+    template: liquid
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: "D-006: condensed at 110 kPa(a)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2025.2, provenance: calculated, source: 'cheme process propagate: recycle C301 from S27 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.978861, H2O: 0.0211394, MMA: 0.0, DMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C301 from S27 (tear, broyden)', fingerprint: 991fc904f8aa25cf}
+  - id: S29
+    title: Demethanolised crude
+    from: C301.bot
+    to: C302.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 413.15, provenance: given, source: "US 8 124 815 B2 Example 1 (SRC-1): bottoms up to 140 C in the methanol removal"}
+        pressure: {value: 120, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 3956.48, provenance: calculated, source: 'cheme process propagate: separator C301 from S27', fingerprint: 9c737c4f4890e8f6}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0878273, H2O: 0.00417979, MMA: 0.0, DMA: 0.00089017, HDO: 0.896789, MHC: 0.00533196, HEXOL: 0.00457802, HHHC: 0.000404212, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S27', fingerprint: 9c737c4f4890e8f6}
+  - id: S30
+    title: Light ends
+    from: C302.top
+    to: LIGHTS.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and cooled; the methanol leaves the vacuum pump's discharge condenser"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 162.014, provenance: calculated, source: 'cheme process propagate: separator C302 from S29', fingerprint: 3c8c884615415f27}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.837454, H2O: 0.0398553, MMA: 0.0, DMA: 0.00806359, HDO: 0.0256533, MHC: 0.0457574, HEXOL: 0.043216, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S29', fingerprint: 3c8c884615415f27}
+  - id: S31
+    title: Crude hexanediol to the hexanediol column
+    from: C302.bot
+    to: C303.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 459.0, provenance: assumed, source: "D-007: hexanediol's boiling point at 12 kPa(a) by the vapour pressure of D-008"}
+        pressure: {value: 12, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 3794.47, provenance: calculated, source: 'cheme process propagate: separator C302 from S29', fingerprint: 3c8c884615415f27}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0, H2O: 0.0, MMA: 0.0, DMA: 4.97231e-05, HDO: 0.998852, MHC: 0.000595666, HEXOL: 5.11438e-05, HHHC: 0.00045157, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S29', fingerprint: 3c8c884615415f27}
+  - id: S32
+    title: Hexanediol distillate
+    from: C303.top
+    to: E301.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 454.0, provenance: assumed, source: "D-007: hexanediol's boiling point at 10 kPa(a) by the vapour pressure of D-008"}
+        pressure: {value: 10, provenance: given, source: "US 8 124 815 B2 Example 1 (SRC-1): the fractionation at 100 mbar"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 3753.22, provenance: calculated, source: 'cheme process propagate: separator C303 from S31', fingerprint: 586f2673ef8b25a1}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0, H2O: 0.0, MMA: 0.0, DMA: 5.02477e-05, HDO: 0.999296, MHC: 0.00060195, HEXOL: 5.16834e-05, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S31', fingerprint: 586f2673ef8b25a1}
+  - id: S33
+    title: 1,6-Hexanediol product
+    from: E301.out
+    to: HDOP.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 333.15, provenance: assumed, source: "D-007: molten, 18 K above its 315 K melting point (SRC-8), ASSUMED storage temperature"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 3753.22, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S32', fingerprint: 86f61252b8dc458a}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0, H2O: 0.0, MMA: 0.0, DMA: 5.02477e-05, HDO: 0.999296, MHC: 0.00060195, HEXOL: 5.16834e-05, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S32', fingerprint: 86f61252b8dc458a}
+  - id: S34
+    title: Distillation residue
+    from: C303.bot
+    to: RESID.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 458.15, provenance: given, source: "US 8 124 815 B2 Example 1 (SRC-1): bottoms about 185 C at 100 mbar"}
+        pressure: {value: 12, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 41.2451, provenance: calculated, source: 'cheme process propagate: separator C303 from S31', fingerprint: 586f2673ef8b25a1}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.0, H2O: 0.0, MMA: 0.0, DMA: 0.0, HDO: 0.956747, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0432535, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S31', fingerprint: 586f2673ef8b25a1}
+  - id: S35
+    title: Esterification water to treatment
+    from: E102.out
+    to: WW.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 1178.68, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: 6ee52ad8c6aa77f5}
+        composition: {basis: mole_fraction, values: {AA: 0.0, MEOH: 0.00240222, H2O: 0.997598, MMA: 0.0, DMA: 0.0, HDO: 0.0, MHC: 0.0, HEXOL: 0.0, HHHC: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: 6ee52ad8c6aa77f5}
+  # ---------------------------------------------------------------- energy streams (scripts/balance.py, D-008)
+  - {id: Q1, title: "R-101's feed heater (LP steam)", kind: energy, from: LPS.r101, to: R101.heat, state: {design: {duty: {value: 828.88, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: f04dc01cf7fca74f}}}}
+  - {id: Q2, title: "C-101's reboiler (LP steam)", kind: energy, from: LPS.c101, to: C101.reb, state: {design: {duty: {value: 3231.7, provenance: assumed, source: "scripts/balance.py: C-101's reboiler, its balance with the reflux condenser Q3 (D-008)"}}}}
+  - {id: Q3, title: "C-101's condenser", kind: energy, from: C101.cond, to: CW.c101, state: {design: {duty: {value: 1144.0, provenance: assumed, source: "scripts/balance.py: C-101's reflux condenser, reflux 0.5 (ASSUMED) condensed at 343 K; the overhead goes to C-102 as vapour (D-008)"}}}}
+  - {id: Q4, title: "C-102's reboiler (LP steam)", kind: energy, from: LPS.c102, to: C102.reb, state: {design: {duty: {value: 810.4, provenance: assumed, source: "scripts/balance.py: C-102's reboiler, its balance with the condenser Q5 (D-008)"}}}}
+  - {id: Q5, title: "C-102's condenser", kind: energy, from: C102.cond, to: CW.c102, state: {design: {duty: {value: 3075.5, provenance: assumed, source: "scripts/balance.py: C-102's condenser, reflux 1.0 (ASSUMED) on the methanol condensed at 338 K (D-008)"}}}}
+  - {id: Q6, title: "Water cooler E-102", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 88.9, provenance: assumed, source: "scripts/balance.py: E-102, the water cooled from 377 to 313 K (D-008)"}}}}
+  - {id: Q7, title: "C-103's reboiler (MP steam)", kind: energy, from: MPS.c103, to: C103.reb, state: {design: {duty: {value: 807.2, provenance: assumed, source: "scripts/balance.py: C-103's reboiler, its balance with the condenser Q8 (D-008)"}}}}
+  - {id: Q8, title: "C-103's condenser", kind: energy, from: C103.cond, to: CW.c103, state: {design: {duty: {value: 834.0, provenance: assumed, source: "scripts/balance.py: C-103's condenser, reflux 0.5 (ASSUMED) on the DMA condensed at 388 K and 1.8 kPa(a) (D-008)"}}}}
+  - {id: Q9, title: "Feed/effluent exchanger E-201", kind: energy, from: E201H.heat, to: E201C.heat, state: {design: {duty: {value: 12796.4, provenance: assumed, source: "scripts/balance.py: E-201, the cold side: the feed from S15 to 453 K with the DMA vaporised; the hot side gives the same (D-008)"}}}}
+  - {id: Q10, title: "Feed superheater E-202 (HP steam)", kind: energy, from: HPS.e202, to: E202.heat, state: {design: {duty: {value: 1924.4, provenance: assumed, source: "scripts/balance.py: E-202, the vaporised feed from 453 to 473 K (D-008)"}}}}
+  - {id: Q11, title: "Effluent cooler E-203", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 4668.2, provenance: assumed, source: "scripts/balance.py: E-203, the effluent from E-201 to 313 K, the hexanediol, esters, hexanol and 59 % of the methanol condensed (D-008)"}}}}
+  - {id: Q12, title: "C-301's reboiler (MP steam)", kind: energy, from: MPS.c301, to: C301.reb, state: {design: {duty: {value: 1199.4, provenance: assumed, source: "scripts/balance.py: C-301's reboiler, its balance with the condenser Q13 (D-008)"}}}}
+  - {id: Q13, title: "C-301's condenser", kind: energy, from: C301.cond, to: CW.c301, state: {design: {duty: {value: 816.3, provenance: assumed, source: "scripts/balance.py: C-301's condenser, reflux 0.3 (ASSUMED) on the methanol condensed at 338 K (D-008)"}}}}
+  - {id: Q14, title: "C-302's reboiler (HP steam)", kind: energy, from: HPS.c302, to: C302.reb, state: {design: {duty: {value: 382.9, provenance: assumed, source: "scripts/balance.py: C-302's reboiler, its balance with the condenser Q15 (D-008)"}}}}
+  - {id: Q15, title: "C-302's condenser", kind: energy, from: C302.cond, to: CW.c302, state: {design: {duty: {value: 251.1, provenance: assumed, source: "scripts/balance.py: C-302's condenser, reflux 5 (ASSUMED, as US 8 124 815 B2's fractionation) on the light ends condensed at 340 K and cooled to 313 K (D-008)"}}}}
+  - {id: Q16, title: "C-303's reboiler (HP steam)", kind: energy, from: HPS.c303, to: C303.reb, state: {design: {duty: {value: 1123.4, provenance: assumed, source: "scripts/balance.py: C-303's reboiler, its balance with the condenser Q17 (D-008)"}}}}
+  - {id: Q17, title: "C-303's condenser", kind: energy, from: C303.cond, to: CW.c303, state: {design: {duty: {value: 1139.3, provenance: assumed, source: "scripts/balance.py: C-303's condenser, reflux 1.0 (ASSUMED) on the hexanediol condensed at 454 K (D-008)"}}}}
+  - {id: Q18, title: "Product cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 381.7, provenance: assumed, source: "scripts/balance.py: E-301, the hexanediol from 454 to 333 K (D-008)"}}}}
+  - {id: P1, title: "Esterification feed pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 2.3, provenance: assumed, source: "scripts/balance.py: P-101, 200 to 600 kPa(a), pump efficiency 0.70, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P2, title: "Hydrogen make-up compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 135.5, provenance: assumed, source: "scripts/balance.py: K-201, 2850 to 6400 kPa(a) in one stage, isentropic efficiency 0.75, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P3, title: "DMA feed pump P-201", kind: energy, from: POWER.p201, to: P201.pw, state: {design: {duty: {value: 14.4, provenance: assumed, source: "scripts/balance.py: P-201, 1.8 to 6400 kPa(a), pump efficiency 0.70, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P4, title: "Cycle-gas compressor K-202", kind: energy, from: POWER.k202, to: K202.pw, state: {design: {duty: {value: 950.3, provenance: assumed, source: "scripts/balance.py: K-202, 5900 to 6400 kPa(a), isentropic efficiency 0.75, drive 0.95 (ASSUMED, D-008)"}}}}
+  - {id: P5, title: "Vacuum pumps and column pumps", kind: energy, from: POWER.dis, to: C303.pw, state: {design: {duty: {value: 80.0, provenance: assumed, source: "scripts/balance.py: the vacuum pumps of C-103, C-302 and C-303 and the reflux and transfer pumps, an ASSUMED allowance (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

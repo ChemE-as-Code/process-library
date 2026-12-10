@@ -1,0 +1,50 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Linear alkylbenzene (LAB) by n-paraffin dehydrogenation and solid-acid benzene alkylation,
+# issue ChemE-as-Code/process-library#1417. Values marked ASSUMED are engineering choices of
+# this concept study, not client or licensor data; every decision is in DESIGN.md. Facts come
+# from open patents and papers (DESIGN.md source register), in our own form.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: linear alkylbenzene (C10-C13, modelled as 1-phenyldodecane) to storage at the battery limit
+  lab: {value: 100000, unit: t/a, provenance: assumed}              # ASSUMED (D-002): one train at the low end of the 90-220 kt/a Detal plants in SRC-5 Table 5
+  lab_kg_per_h: 12500                 # = 100 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002); dehydrogenation catalyst changes and alkylation bed swings not modelled
+feeds:
+  - name: Linear paraffins C10-C13 (purchased, boundary feed)
+    source_of_values: "ASSUMED (D-003): 98+ % normal paraffins, the usual LAB feed (SRC-5); modelled as pure n-dodecane (D-004); 0.784 kg per kg LAB from the balance"
+    origin: "outside the boundary: molecular-sieve extraction of n-paraffins from hydrotreated kerosene (Molex-type) or Fischer-Tropsch paraffins; no library process yet"
+    conditions: {temperature: {value: 313.15, unit: K, provenance: assumed}, pressure: {value: 500, unit: "kPa{a}", provenance: assumed}}
+  - name: Benzene (boundary feed)
+    source_of_values: "ASSUMED (D-003): taken as pure; 0.333 kg per kg LAB from the balance"
+    origin: "a library producer (hda-1, btx-1) or the market; not chosen (D-015)"
+    conditions: {temperature: {value: 303.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
+products:
+  - name: Linear alkylbenzene
+    purity: "modelled as pure 1-phenyldodecane (D-004); a commercial LAB specification (bromine index, linearity above 92 %, 2-phenyl content, tetralins) cannot be checked with surrogates (O-02)"
+    delivery: {temperature: {value: 313.15, unit: K}, pressure: {value: 300, unit: "kPa{a}"}, battery_limit: storage}
+  - name: Heavy alkylate
+    note: "dialkylbenzenes with about 2.5 wt% LAB, 0.080 kg per kg LAB, sold or burned (D-010, D-011)"
+  - name: Net hydrogen-rich gas
+    note: "99 mol% H2 with light ends, 0.0113 kg per kg LAB, to a site hydrogen user or the fuel gas system (D-007)"
+  - name: Light ends and rejected aromatics
+    note: "stripper overhead (H2, C3, benzene slip) and the adsorber's aromatics extract, to the site fuel system (D-008, D-009)"
+utilities:
+  - {name: Fired heat, use: "Pacol charge heater H-101 and the hot-oil heater serving the four reboilers (D-013)", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "DeFine feed heater E-201", note: ASSUMED level (D-013)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "alkylation feed heater E-401", note: ASSUMED level (D-013)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "trim cooler, condensers and product coolers", note: ASSUMED (D-013)}
+  - {name: Electric power, use: "recycle gas compressor and feed pumps (D-012)", note: ASSUMED electric drives}
+site:
+  location: ASSUMED generic petrochemical site with a fuel gas system and a hydrogen user, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: Pacol-type dehydrogenation, DeFine-type diolefin hydrogenation, light-ends stripping, PEP-type aromatics adsorption and Detal-type fixed-bed alkylation on fluorided silica-alumina; HF and AlCl3 alkylation not modelled (D-001)."
+  - "Boundary: purchased n-paraffins, not purchased olefins and not kerosene (D-001)."
+  - "C12 surrogates for the C10-C13 cut (D-004)."
+  - "Dehydrogenation per pass: conversion 0.116, mono-olefin selectivity 0.941 (SRC-3); the rest ASSUMED 0.025 diolefins, 0.025 aromatics, 0.009 cracking; 485 C inlet (SRC-1), 6 mol H2 per mol hydrocarbon ASSUMED (D-007)."
+  - "Diolefins fully converted, 90 % to mono-olefin (SRC-1); 95 % of the aromatics adsorbed, ASSUMED (D-008, D-009)."
+  - "Alkylation at 135 C, 20 mol benzene per mol olefin, olefin conversion 0.995, 0.915 mol LAB per mol olefin converted (SRC-2, molar basis) (D-010)."
+  - "Columns as sharp component splits with ASSUMED recoveries and reflux ratios (D-011)."
+  - "Temperatures and duties from scripts/lab_balance.py with ideal-gas enthalpies and thermo's liquid data; no qualified property package; accuracy not stated (D-006)."

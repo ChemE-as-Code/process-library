@@ -1,0 +1,19 @@
+# 1-6-hexanediol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the three raw materials to their Atlas producers and the imported LP, MP and HP
+# steam counted as heat delivered (kWh). Electricity, cooling water and the esterification water
+# are linked by the shared lci/mappings.yaml (its electricity, cooling-water and wastewater
+# proxies). The hydrogen purge (fuel gas), the light ends and the distillation residue
+# (incineration) stay gaps: the shared vocabulary has no entry for these treatments; lca/lca.yaml
+# names the activity each should connect to (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:AAF": {dataset: {path: processes/adipic-acid-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer adipic-acid-1, adipic acid crystals 99.87 wt% by nitric acid oxidation of cyclohexanone; kg for kg, its 0.13 wt% glutaric and succinic acid counted as adipic acid (D-003, D-010)"}
+  "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol grade AA, the make-up this plant takes (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), the delivery pressure K-201 takes (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to R-101's feed heater and the reboilers of C-101 and C-102, counted as heat delivered (kWh), D-008"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 2000 kPa(a) to the reboilers of C-103 and C-301, counted as heat delivered (kWh), D-008"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to the feed superheater E-202 and the reboilers of C-302 and C-303, counted as heat delivered (kWh), D-008"}

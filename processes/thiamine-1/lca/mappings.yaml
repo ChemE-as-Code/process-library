@@ -1,0 +1,19 @@
+# thiamine-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys (<kind>:<id>).
+# Linked here (DESIGN.md D-017): acrylonitrile, ammonia, chlorine, caustic soda, acetic acid, ethanol,
+# hydrogen peroxide and hydrochloric acid to their library producers (kg for kg of the grade each
+# dataset exports), MP steam as heat delivered (kWh). The shared lci/mappings.yaml links water,
+# electricity, cooling water and wastewater. The rest are reported as gaps (lci/gaps.json).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ACNF": {dataset: {path: processes/acrylonitrile-1/lca/dataset.yaml, product: "product:ACNP"}, source: "the Atlas producer acrylonitrile-1, acrylonitrile 99.75 wt%; kg for kg (D-005)"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia; kg for kg (D-005)"}
+  "feed:CL2F": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas; kg for kg (D-010)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt% counted by mass of the solution; kg of solution for kg (D-009)"}
+  "feed:HOACF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid; kg for kg (D-010)"}
+  "feed:ETOHF": {dataset: {path: processes/ethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer ethanol-1, anhydrous ethanol; kg for kg (D-011)"}
+  "feed:H2O2F": {dataset: {path: processes/hydrogen-peroxide-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer hydrogen-peroxide-1, 50 wt% solution, the grade this feed takes; kg of solution for kg (D-012)"}
+  "feed:HCLAQF": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, the grade this feed takes; kg of acid for kg (D-007)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam of the solvent recoveries counted as heat delivered (kWh), D-015"}
+  "feed:HWT": {use: steam-heat, source: "tempered hot water for the CS2 steps, heated by steam through an exchanger, counted as heat delivered (kWh), D-015"}
+  "product:SOLIDW": {use: inert-waste-landfill, source: "the sodium chloride cake of the acetamidine liberation (100 % NaCl in the model, ASSUMED inert) to landfill (waste treatment without recovery stays in the system)"}

@@ -1,0 +1,178 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg LAB",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "energy",
+  "inputs": {
+    "process.yaml": "sha256:195f4e62e5a51d2bebb8a2b984f39cccff33de293774fdadbfb8def1086ed597",
+    "process/materials.yaml": "sha256:c9181bfd7b300ed70fe57bfd761f93f717d33afdf85dc0a0e54d7c9f1478fe08",
+    "process/flowsheet.yaml": "sha256:ac5f19435481121845c88c617704db28b4ace74ba37a8eb7a7636ae09178865f",
+    "lca/lca.yaml": "sha256:33222d83f086a7194ad992fe73f3bab9ff9893bff1e6044c342493ca986ca1ea",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:148a0a454f5b65be7a9443240deca133c6cd47056a51851f47eb871593aaffcd"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:7335d1c1a7911aaa0a96f6fdc1ea81219bf968ea2cc89cfad30f46aa45ae19c2",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 7,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:PAR": "gap",
+      "feed:BZF": "gap",
+      "feed:POWER": "gap",
+      "feed:FUEL": "gap",
+      "feed:LPS": "gap",
+      "feed:MPS": "gap",
+      "product:LAB": "none",
+      "product:HEAVY": "none",
+      "product:NETGAS": "none",
+      "product:LIGHTS": "none",
+      "product:AROX": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 7
+  },
+  "balance": {
+    "dataset": "linear-alkylbenzene-by-n-paraffin-dehydrogenation-and-solid-acid-benzene-alkylation-100-kt-a-concept",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 13958.34,
+      "out": 13958.4458,
+      "residual": -0.1058,
+      "relative": -8e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 12128.921636567,
+        "out": 12129.015967126,
+        "residual": -0.094330559,
+        "relative": -8e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 1829.418363433,
+        "out": 1829.429832874,
+        "residual": -0.011469441,
+        "relative": -6e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 12128.921636567,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 12129.015967126
+      },
+      "declared_outputs": {},
+      "in": 12128.921636567,
+      "out": 12129.015967126,
+      "residual": -0.094330559,
+      "relative": -8e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 2600.2,
+        "heat": 30146.6,
+        "steam": 12350.0,
+        "heat rejected": 44200.0
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:FUEL": "energy: in the energy closure",
+      "feed:LPS": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:heater-combustion": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:no-process-effluent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

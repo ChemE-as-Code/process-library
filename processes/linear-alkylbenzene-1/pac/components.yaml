@@ -1,0 +1,80 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:c9181bfd7b300ed70fe57bfd761f93f717d33afdf85dc0a0e54d7c9f1478fe08
+#
+# The header of process/materials.yaml:
+# Components and templates of linear-alkylbenzene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (C 12.011 and H
+# 1.008, IUPAC abridged atomic weights, applied to the formula, so that every reaction conserves
+# mass), normal_boiling_point in K at 101.325 kPa.
+#
+# Surrogates (DESIGN.md D-004): the C10-C13 cut is represented by C12 compounds. n-Dodecane
+# stands for the n-paraffins, 1-dodecene for the linear internal and alpha mono-olefins,
+# 1,11-dodecadiene for the diolefins, 1-phenylhexane (hexylbenzene) for the C12 aromatic
+# by-products of dehydrogenation, 1-phenyldodecane for linear alkylbenzene (LAB; the real product
+# is a mix of 2- to 6-phenyl isomers of C10-C13 chains, average molar mass about 240 kg/kmol) and
+# 1,4-didodecylbenzene for the heavy alkylate (dialkylbenzenes); propane stands for the cracked
+# light ends.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS> --fit 298.15,1100` (the `chemicals`
+# package: CRC/ATcT/API TDB formation enthalpies, CRC/WebBook/Yaws entropies, heat capacities
+# fitted to thermo's correlations). Normal boiling points: `thermo` Chemical(...).Tb. The
+# diolefin and the heavy alkylate have no formation data in the package: they carry none here,
+# and their heats of reaction in process/reactions.yaml are group-increment estimates (D-005).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: nc12
+    Label: n-Dodecane (surrogate of the C10-C13 n-paraffins)
+    CASRegistryNumber: 112-40-3
+    MolecularFormula: C12H26
+    MolecularWeight: {value: 170.340, unit: kg/kmol}
+    NormalBoilingPoint: {value: 489.44, unit: K}
+  - id: c12e
+    Label: 'Dodecene (1-dodecene, surrogate of the C10-C13 mono-olefins)'
+    CASRegistryNumber: 112-41-4
+    MolecularFormula: C12H24
+    MolecularWeight: {value: 168.324, unit: kg/kmol}
+    NormalBoilingPoint: {value: 486.55, unit: K}
+  - id: c12de
+    Label: 'Dodecadiene (1,11-dodecadiene, surrogate of the diolefins)'
+    CASRegistryNumber: 5876-87-9
+    MolecularFormula: C12H22
+    MolecularWeight: {value: 166.308, unit: kg/kmol}
+  - id: aro
+    Label: Hexylbenzene (surrogate of the C12 aromatic by-products)
+    CASRegistryNumber: 1077-16-3
+    MolecularFormula: C12H18
+    MolecularWeight: {value: 162.276, unit: kg/kmol}
+    NormalBoilingPoint: {value: 499.15, unit: K}
+  - id: c3h8
+    Label: Propane (surrogate of the cracked light ends)
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.097, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.28, unit: K}
+  - id: benzene
+    Label: Benzene
+    CASRegistryNumber: 71-43-2
+    MolecularFormula: C6H6
+    MolecularWeight: {value: 78.114, unit: kg/kmol}
+    NormalBoilingPoint: {value: 353.22, unit: K}
+  - id: lab
+    Label: Linear alkylbenzene (1-phenyldodecane surrogate)
+    CASRegistryNumber: 123-01-3
+    MolecularFormula: C18H30
+    MolecularWeight: {value: 246.438, unit: kg/kmol}
+    NormalBoilingPoint: {value: 602.15, unit: K}
+  - id: hab
+    Label: 'Heavy alkylate (1,4-didodecylbenzene surrogate of the dialkylbenzenes)'
+    CASRegistryNumber: 5149-65-5
+    MolecularFormula: C30H54
+    MolecularWeight: {value: 414.762, unit: kg/kmol}
