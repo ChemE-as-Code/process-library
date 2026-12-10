@@ -265,6 +265,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 154 | `isophorone` | Isophorone (self-condensation of acetone) | oxygenates | n/a, to be sourced | n/a | liquid-phase-alkali, vapour-phase-solid-base | - | 2 | isophorone-1 (T2) |
 | 155 | `1-6-hexanediol` | 1,6-Hexanediol (adipic acid esterification and dimethyl adipate hydrogenation) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | 1-6-hexanediol-1 (T2) |
 | 156 | `linear-alkylbenzene` | Linear alkylbenzene (detergent alkylate, from n-paraffins and benzene) | aromatics | 1-10 (shokri-2022-lab) | n/a | dehydrogenation-solid-acid, dehydrogenation-hf, chlorination-alcl3 | - | 2 | linear-alkylbenzene-1 (T2) |
+| 157 | `glycine` | Glycine (ammonolysis of monochloroacetic acid; Strecker and hydantoin routes) | nitrogen-organics | <1 (wikipedia-glycine) | n/a | mca-hmt, strecker, hydantoin | - | 2 | glycine-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

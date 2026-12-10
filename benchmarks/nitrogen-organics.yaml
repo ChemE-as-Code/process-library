@@ -72,6 +72,11 @@
 # independent figure is the commercial process's "about 25 wt%" (WO2009129099A1, background). The propane use is bound
 # to the consumptions of US 4,260,838 (NO2 route, another nitrating agent, 10 bar). The nitric acid use has no open
 # plant figure: US 2,418,241 gives one acid-nitrogen split (37 % to nitroalkanes), not a use per kg.
+# Glycine (glycine-1, #1443): benchmarks must be independent of the dataset (docs/benchmarks.md).
+# The dataset takes its reaction ratios, methanol and yields from US 3 215 736 and US 3 510 515,
+# so they are not bound. CN 1136035 A gives a yield "above 80 %" for its batch recipe, a bound,
+# not a range of plants, so it is not recorded as one. The stoichiometric floor of the MCA,
+# 1.259 kg/kg, is a limit, not a range. No open figure for a plant's steam per kg of glycine.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -343,6 +348,14 @@ kpis:
     title: Nitric acid (as 60 wt% solution) consumption per kg of nitroalkanes (the four together)
     unit: kg/kg
     no_open_reference: "No open source with a plant's nitric acid use per kg of nitroalkanes found (searched 2026-12-10: Google Patents US 2,418,241, US 8,410,323 B2, US 8,519,199 B2, US 3,272,874, US 2,153,065, US 4,260,838 read; web search for the yield on nitric acid of vapour-phase propane nitration). US 2,418,241 states that about 37 mol% of the acid is converted to nitroalkanes and about 57 % is reduced to NO (recoverable); the net use depends on the NO recovery."
+  glycine-specific-mca:
+    title: Monochloroacetic acid consumption (as 100 % MCA) per kg of glycine
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's MCA use per kg of glycine found (searched 2026-12-10: Google Patents US 3 215 736, US 3 510 515, US 5 155 264, CN 1136035 A and CN 111362819 A read; web search for glycine production consumptions). US 3 215 736's and US 3 510 515's examples are the dataset's own sources; CN 1136035 A gives only a yield above 80 %. The stoichiometric floor is 1.259 kg/kg."
+  glycine-specific-steam:
+    title: Steam heat per kg of glycine
+    unit: kWh/kg
+    no_open_reference: "No open source with a glycine plant's steam or heat use found (searched 2026-12-10 as for glycine-specific-mca); the patents read give the methanol volumes and say the methanol is recovered by distillation, without a duty."
 
 datasets:
   - process: caprolactam-1
@@ -463,3 +476,9 @@ datasets:
         reference: wo2009129099-commercial-share
         out_of_range_reason: "The dataset takes the 20.4 wt% crude of US 8,410,323 B2's vapour-phase case (20.8 % of the products after purification), below the commercial process's about 25 wt%; the share is a design input, and mass allocation makes the burden per kg independent of it (DESIGN.md D-003, D-008)."
       nm-specific-nitric-acid: {expression: feed:HNO3 / (product:NM + product:NE + product:NP2 + product:NP1), per: product:NM}
+  - process: glycine-1
+    dataset: glycine-by-ammonolysis-of-monochloroacetic-acid-with-hexamethylenetetramine-10-kt-a-concept
+    conditions: {technology: "continuous ammonolysis of a 75 wt% MCA solution with ammonia gas and 0.15 mol HMT per mol at 343 K, methanol precipitation at 293 K (3.5 kg methanol per kg water), methanol column, vacuum evaporative NH4Cl crystallizer, HMT liquor recycled with a 15 % purge", basis: "concept balance, the recipe of US 3 215 736 A, a mother liquor recycle after US 3 510 515 A and ASSUMED splits (DESIGN.md D-003 to D-009)"}
+    kpis:
+      glycine-specific-mca: {expression: 0.75 * feed:MCAF / product:PROD, per: product:PROD}
+      glycine-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
