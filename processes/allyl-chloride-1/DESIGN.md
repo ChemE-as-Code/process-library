@@ -26,7 +26,7 @@ and `thermo`).
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | US 6 011 186 A, H. Wang, J. Peenstra, P. J. M. Rek, P. J. J. Tromp, A. Van Mourik (Shell Oil Co.), priority EP 97201250, 1997-04-25, granted 2000-01-04: Process for manufacturing allylhalide and equipment to be used therefor, https://patents.google.com/patent/US6011186A/en | Example 1: a tubular loop reactor (0.3 m inside diameter, a propene ejector, seven groups of radial chlorine inlets, recycle ratio 3) followed by a pipe reactor (0.15 m, three groups); propene 6300 kg/h preheated to 340 C, chlorine 2536 kg/h at 70 C, propene : chlorine 4.2 mol/mol, 3.2 bar(a), outlet 505 C, 1.8 s in the loop and 0.2 s in the pipe; selectivities on propene converted (mol%): allyl chloride 89.37, 2-chloropropene 2.81, 1,2-dichloropropane 1.38, cis- and trans-1,3-dichloropropene 1.95 and 1.76, others 2.73. Claims: loop at 430-520 C, preheats 200-400 C (propene) and 50-150 C (chlorine). Prior art named: propene : chlorine 2.5-5 | read (Google Patents); patent, facts only | D-002, D-004, D-005 |
+| SRC-1 | US 6 011 186 A, H. Wang, J. Peenstra, P. J. M. Rek, P. J. J. Tromp, A. Van Mourik (Shell Oil Co.), priority EP 97201250, 1997-04-25, granted 2000-01-04: Process for manufacturing allylhalide and equipment to be used therefor, https://patents.google.com/patent/US6011186A/en | Example 1: a tubular loop reactor (0.3 m inside diameter, a propene ejector, seven groups of radial chlorine inlets, recycle ratio 3) followed by a pipe reactor (0.15 m, three groups); propene 6300 kg/h preheated to 340 C, chlorine 2536 kg/h at 70 C, propene : chlorine 4.2 mol/mol, 3.2 bar(a), outlet 505 C, 1.8 s in the loop and 0.2 s in the pipe; selectivities on propene converted (mol%): allyl chloride 89.37, 2-chloropropene 2.81, 1,2-dichloropropane 1.38, cis- and trans-1,3-dichloropropene 1.95 and 1.76, others 2.73. Claims: loop at 430-520 C, propene preheat 200-400 C (claim 7); chlorine 50-150 C in the description (preferably 60-110 or 80-110 C), 80-110 C in claim 5, so the example's 70 C lies below the claimed range. Prior art named: propene : chlorine 2.5-5 | read (Google Patents); patent, facts only | D-002, D-004, D-005 |
 | SRC-2 | US 6 004 517 A (Dow Chemical Co.), priority 1995-05-24, granted 1999-12-21: Process to make allyl chloride and reactor useful in that process, https://patents.google.com/patent/US6004517A/en | background: chlorine conversion usually about 100 %, propylene conversion usually about 20-35 %, the crude after propylene removal 70-80 wt% allyl chloride; carbon builds up and forces shutdowns; propylene preheat 150-350 C with heat from the effluent; reactor 400-525 C, propylene : chlorine 2.5-5. Table 1, Examples 1-4 (444-504 C, 1 atm, ratio 3-4): allyl chloride 84.06-86.44 mol%, 1,2-dichloropropane 0.19-0.84, 1,3-dichloropropenes 3.80-6.14, 2-chloropropene 2.40-3.01 | read (Google Patents); patent, facts only | D-004, D-005, benchmark |
 | SRC-3 | US 4 319 062 A, T. S. Boozalis, J. B. Ivy, G. G. Willis (Dow Chemical Co.), priority 1976-08-02, granted 1982-03-09: Allyl chloride process, https://patents.google.com/patent/US4319062A/en | thermal chlorination above 300 C, 425-480 C preferred against carbon; Table I (35 psig, 2 s, propylene : chlorine 4.3): allyl chloride yield 70.5-80.1 %, 1,2-dichloropropane 14.8 to 4.5 % and carbon rising from 431 to 528 C; Table II, a commercial plant's cuts per lb of allyl chloride: lights about 0.05 lb (propylene 4, 2-chloropropene 60, 2-chloropropane 20, 1-chloropropenes 14, allyl chloride 2 mol%), heavies about 0.33 lb (allyl chloride 3, 3,3-dichloropropene 7, 1,2-dichloropropane 25, 2,3-dichloropropene 5, 1,3-dichloropropenes 54, others 7 mol%); the 1,3-dichloropropenes are often taken off as a soil fumigant | read (Google Patents); patent, facts only | D-004, D-009 |
 | SRC-4 | US 5 118 889 A, D. Muthusamy (Shell Oil Co.), filed 1991-10-21, granted 1992-06-02: Process for preparing allyl chloride, https://patents.google.com/patent/US5118889A/en | the chlorination effluent cooled in stages to about 10-50 C; HCl and propylene removed in a fractionating column, the propylene recycled, the HCl taken off or absorbed in water to hydrochloric acid; the chlorides distilled in two steps, low boilers overhead in the first column, allyl chloride from the second, heavy ends as bottoms; chlorination at 350-675 C (500-510 C most preferred), about 20 psig; propylene : chlorine 2 needs a propylene preheat of about 110 C, 4 about 340 C, for about 500 C; heavy ends (Table 1): 57.6 wt% 1,3-dichloropropene, 27.7 1,2-dichloropropane, 5.1 2,3-dichloropropene, 4.0 3,3-dichloropropene | read (Google Patents, characters 0-100 000 of the page); patent, facts only | D-001, D-006, D-007, D-009 |
@@ -136,11 +136,21 @@ The chlorine S2 is given (SRC-1's 2536 kg/h); everything else follows.
   it (ASSUMED; SRC-1 gives a jet velocity of 355 m/s but no supply pressure).
 - **Energy check** (scripts/balance.py): the reactions release 1185 kW; with the feeds at the
   patent's preheats the adiabatic outlet is 793.4 K, 15 K above the patent's 778 K, so 96 kW
-  (8 % of the heat) stay unclosed at the given outlet. The gap lies within the uncertainty of the
-  estimated formation enthalpies and heat capacities of the minor products and of a reactor's
-  heat loss; it is reported, not fitted. SRC-4's statement (a ratio of 4 needs about 340 C of
-  preheat for about 500 C) agrees with the same order. The effluent is taken at the patent's
-  778.15 K.
+  (8 % of the heat) stay unclosed at the given outlet. It is reported, not fitted. Its
+  sensitivities:
+  - **Data**: allyl chloride's gas formation enthalpy is -5.6 kJ/mol in the NIST WebBook value
+    used here and -0.63 kJ/mol in Yaws (both packaged in chemicals 1.5.2); with Yaws's the
+    outlet is 786.8 K and the gap 55 kW, about 42 kW less. The dichloropropenes' formation
+    enthalpies are group-contribution estimates (Joback, Yaws), as are some heat capacities.
+  - **Propane**: the model's reactor feed is not Example 1's. It is 6894 kg/h of propylene with
+    7.9 mol% propane (the recycle holds 10 mol%, D-006), where the example feeds about 6300 kg/h
+    of propene, taken as nearly pure. The propane's heat capacity lowers the outlet: without it
+    the same reactions give 809.4 K, 31 K above the patent's, and the gap would be 181 kW. The
+    patent's outlet therefore implies a smaller heat release or some heat loss than these data
+    give; a measured heat balance is an open input.
+  - SRC-4's statement (a ratio of 4 needs about 340 C of preheat for about 500 C) is of the same
+    order. The effluent is taken at the patent's 778.15 K. Only the chlorine rate, the ratio, the
+    preheats and the outlet temperature are taken from Example 1, not its feed composition.
 - **Feed-effluent exchanger E-101 (Q1)**: 1187 kW from the effluent (778 to 573 K) to the
   propylene (327 to 613 K), as SRC-2 preheats with the effluent's heat. Both of its sides are
   two steps of the flowsheet (E101, E102) joined by the energy stream Q1.
@@ -278,9 +288,23 @@ reference (floor 0.9265 kg/kg; the model 1.110).
   inlet stream; R101 has two): at the design ratio the adiabatic rise is about 198 K (595 to 793
   K); if the propylene falls while the chlorine runs on, the same selectivities give about 854 K
   at a ratio of 3 and 948 K at 2 (scripts/balance.py's enthalpies), where pyrolysis and carbon
-  formation run away (SRC-2, SRC-3) and over-chlorination adds heat. So the ratio is the first
-  protection layer: chlorine flow ratio-controlled to the propylene, a trip of the chlorine on
-  low propylene flow, low ratio and high outlet temperature.
+  formation run away (SRC-2, SRC-3). These are lower bounds: the screening keeps the design
+  selectivities, while a lower ratio over-chlorinates (more dichloropropenes, each releasing more
+  heat per mol of propylene) and makes more carbon. So the ratio is the first protection layer:
+  chlorine flow ratio-controlled to the propylene, a trip of the chlorine on low propylene flow,
+  low ratio and high outlet temperature.
+- **Unreacted chlorine downstream**: if the reactor runs cold (low preheat, start-up, a failed
+  light-off) the chlorine does not react completely and reaches the prefractionator, where it
+  meets liquid propylene at 233 K; chlorine dissolved in cold liquid propylene can react
+  uncontrolled (addition to 1,2-dichloropropane) in the column or the refrigerated condenser.
+  Protection: a trip of the chlorine on low reactor outlet temperature and low propylene
+  preheat, a light-off sequence (propylene loop hot before chlorine, chlorine raised from a
+  reduced ratio), and a chlorine analyser on the effluent (basic engineering).
+- **Back-flow of propylene into the chlorine line**: the propylene side runs at a higher
+  pressure (700 kPa(a) at the jets against 380 kPa(a) of chlorine); on a chlorine pressure loss
+  propylene would flow back into the chlorine header and react there. Protection: check valves
+  and automatic block valves (double block and bleed) on the chlorine inlets, a low chlorine
+  pressure trip, a chlorine pressure kept above the reactor's.
 - **Carbon** deposits in the reactor and on E-101's hot side force periodic shutdowns for
   cleaning (SRC-2); a decoking procedure and its vent are basic-engineering items.
 - **HCl and wet chlorides**: corrosive with water; dry service up to the absorber, graphite or
