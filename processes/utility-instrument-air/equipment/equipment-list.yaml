@@ -2,15 +2,36 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
 # with the duties scripts/balance.py gives. Design pressures, temperatures and materials are not
 # set (basic engineering is out of scope, DESIGN.md D-009). All values ASSUMED unless a source is named.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: K-101, type: Compressor, service: "Oil-free two-stage rotary screw compressor package with intake filter and water-cooled intercooler",
-     notes: "21.3 m3/min of free air at 20 degC to 8.5 bar(a), 152.1 kW electric input (D-003); load/unload or speed control (part load not modelled, L-6)."}
-  - {tag: E-101, type: TubularHeatExchanger, service: "Water-cooled aftercooler to 30 degC (the package's cooling water, lumped)",
-     notes: "142.1 kW to cooling water at 25/35 degC with the intercooler and jackets (D-004)."}
-  - {tag: V-101, type: Separator, service: "Moisture separator with zero-loss condensate drain",
-     notes: "8.47 kg/h of condensate to the site's wastewater treatment (D-004)."}
-  - {tag: F-101, type: GasFilter, service: "Coalescing prefilter ahead of the dryer", notes: "0.1 bar pressure drop (ASSUMED); drains with V-101's condensate."}
-  - {tag: D-101, type: Dryer, service: "Heatless twin-tower desiccant dryer, activated alumina, pressure-swing regeneration",
-     notes: "1520 kg/h of dry air in, 15 % purged (D-005); -40 degC pressure dew point; about 2 x 350 kg alumina (ASSUMED), replaced every 4 years; purge silencer."}
-  - {tag: F-102, type: GasFilter, service: "Particulate afterfilter (desiccant dust)", notes: "to the 8 bar(a) header."}
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Oil-free two-stage rotary screw compressor package with intake filter and water-cooled intercooler
+    note: '21.3 m3/min of free air at 20 degC to 8.5 bar(a), 152.1 kW electric input (D-003); load/unload or speed control (part load not modelled, L-6).'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Water-cooled aftercooler to 30 degC (the package''s cooling water, lumped)'
+    note: 142.1 kW to cooling water at 25/35 degC with the intercooler and jackets (D-004).
+  - id: eq_v101
+    TagName: V-101
+    type: Separator
+    EquipmentDescription: Moisture separator with zero-loss condensate drain
+    note: 8.47 kg/h of condensate to the site's wastewater treatment (D-004).
+  - id: eq_f101
+    TagName: F-101
+    type: GasFilter
+    EquipmentDescription: Coalescing prefilter ahead of the dryer
+    note: 0.1 bar pressure drop (ASSUMED); drains with V-101's condensate.
+  - id: eq_d101
+    TagName: D-101
+    type: Dryer
+    EquipmentDescription: 'Heatless twin-tower desiccant dryer, activated alumina, pressure-swing regeneration'
+    note: '1520 kg/h of dry air in, 15 % purged (D-005); -40 degC pressure dew point; about 2 x 350 kg alumina (ASSUMED), replaced every 4 years; purge silencer.'
+  - id: eq_f102
+    TagName: F-102
+    type: GasFilter
+    EquipmentDescription: Particulate afterfilter (desiccant dust)
+    note: to the 8 bar(a) header.

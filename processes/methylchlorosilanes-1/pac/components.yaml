@@ -1,0 +1,86 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:a637b1d724157d894b0b64e191551cdf374c23b46aacb6a40eb37da6e21ffc3d
+#
+# The header of process/materials.yaml:
+# Components and templates of methylchlorosilanes-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula: C 12.011, H 1.008, Cl 35.45,
+# Si 28.085, Cu 63.546), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-7):
+# - normal boiling points from the CRC tables packaged in `chemicals` 1.5.2 (CRC_ORG for the
+#   organics and organosilanes); the printed CRC Handbook was not read here (library ADR 0037).
+#   They agree with the boiling points the open sources state: MeSiCl3 66.1 C and Me2SiCl2
+#   70.1 C (EP 1 957 504 B1, SRC-3), Me3SiCl 57 C and MeHSiCl2 41 C (Wikipedia, SRC-4);
+# - silicon and copper are solids (phase: solid) with no boiling point in the model;
+# - identities (formula, CAS, InChIKey) from PubChem (PUG REST, 2026-11-19) and the `chemicals`
+#   1.5.2 identifier database.
+# No ideal-gas data here: the fluid-bed reactor R201 is a conversion step without an energy
+# port, because core counts every inlet of a conversion step as an ideal gas and the silicon
+# and copper are solids, and dimethyldichlorosilane has no formation enthalpy in `chemicals`
+# 1.5.2 or the NIST WebBook (DESIGN.md D-005, L-1, L-2). Its duty, and the vaporiser's,
+# condenser's and columns' duties, are scripts/balance.py's.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: si
+    Label: 'Silicon (metallurgical grade, ground)'
+    CASRegistryNumber: 7440-21-3
+    MolecularFormula: Si
+    MolecularWeight: {value: 28.085, unit: kg/kmol}
+  - id: cu
+    Label: 'Copper (catalyst, with the zinc and tin promoters not modelled)'
+    CASRegistryNumber: 7440-50-8
+    MolecularFormula: Cu
+    MolecularWeight: {value: 63.546, unit: kg/kmol}
+  - id: chloromethane_methyl_chloride
+    Label: Chloromethane (methyl chloride)
+    CASRegistryNumber: 74-87-3
+    MolecularFormula: CH3Cl
+    MolecularWeight: {value: 50.485, unit: kg/kmol}
+    NormalBoilingPoint: {value: 249.05, unit: K}
+  - id: dichlorodimethylsilane_me2sicl2
+    Label: Dichlorodimethylsilane (Me2SiCl2)
+    CASRegistryNumber: 75-78-5
+    MolecularFormula: C2H6Cl2Si
+    MolecularWeight: {value: 129.055, unit: kg/kmol}
+    NormalBoilingPoint: {value: 343.65, unit: K}
+  - id: methyltrichlorosilane_mesicl3
+    Label: Methyltrichlorosilane (MeSiCl3)
+    CASRegistryNumber: 75-79-6
+    MolecularFormula: CH3Cl3Si
+    MolecularWeight: {value: 149.470, unit: kg/kmol}
+    NormalBoilingPoint: {value: 339.15, unit: K}
+  - id: chlorotrimethylsilane_me3sicl
+    Label: Chlorotrimethylsilane (Me3SiCl)
+    CASRegistryNumber: 75-77-4
+    MolecularFormula: C3H9ClSi
+    MolecularWeight: {value: 108.640, unit: kg/kmol}
+    NormalBoilingPoint: {value: 330.75, unit: K}
+  - id: dichloromethylsilane_mehsicl2
+    Label: Dichloromethylsilane (MeHSiCl2)
+    CASRegistryNumber: 75-54-7
+    MolecularFormula: CH4Cl2Si
+    MolecularWeight: {value: 115.028, unit: kg/kmol}
+    NormalBoilingPoint: {value: 314.05, unit: K}
+  - id: disil
+    Label: '1,1,2,2-Tetrachloro-1,2-dimethyldisilane (stands for the high-boiling residue)'
+    CASRegistryNumber: 4518-98-3
+    MolecularFormula: C2H6Cl4Si2
+    MolecularWeight: {value: 228.040, unit: kg/kmol}
+    NormalBoilingPoint: {value: 427.15, unit: K}
+  - id: c2h6
+    Label: Ethane (stands for the hydrocarbons of methyl-group cracking)
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.070, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.55, unit: K}
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.35, unit: K}

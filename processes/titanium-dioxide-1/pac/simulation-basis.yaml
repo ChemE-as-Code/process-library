@@ -1,0 +1,27 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:e88cf23231645e8f09f298dc0a4464317ad59131cf54339ad4c7f4cb1e5cd197
+# cheme-derived-from: process/flowsheet.yaml sha256:57aa8373e989dd405cf5463c502d7b29abf9dc5d73725bc6804a82f221bb4699
+# cheme-derived-from: process/materials.yaml sha256:01d06d5e52789cfbf0f6eccdcd9ffc7b0dc64658dccb5235abdcbebad8150048
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core covers the solids, liquid TiCl4 or the scrubber liquor
+# (DESIGN.md L-1). This file records the energy mode of the steps without a utility (D-007,
+# D-008, D-009): the oxidiser R-201 and the thermal oxidiser X-301 are adiabatic
+# (scripts/energy_balance.py solves their outlet temperature and the air), and the scrubber
+# T-301 (step R301) is taken as adiabatic (the heat of the traces it neutralises is negligible).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 12 500 kg/h raw TiO2 (100 kt/a at 8000 h) from an 88 wt% TiO2 feedstock blend, direct chlorine recycle (D-002, D-003)'
+    default: true
+
+specs:
+  R201: {}
+  R301: {}
+  X301: {}

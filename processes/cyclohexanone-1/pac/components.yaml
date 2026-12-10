@@ -1,0 +1,76 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:f7f183520be0549171819a3ba2040ec957febdb45205ed7675d677b540f6a99d
+#
+# The header of process/materials.yaml:
+# Components and templates of cyclohexanone-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8):
+# - ideal_gas: what `cheme chemistry thermo` prints from the `chemicals` 1.5.2 package: dHf_298
+#   from the CRC Handbook's table for phenol, cyclohexanone and cyclohexanol and ATcT for the
+#   light gases and water; S_298 CRC, Yaws or the NIST WebBook as packaged; cp_R the Poling et
+#   al. (5th ed.) polynomials. Single facts with the package named, not open data (library ADR
+#   0037); no table copied.
+# - The heavy by-product CHCH (2-cyclohexylcyclohexanone, the "high boilers, mainly
+#   cyclohexylcyclohexanone" of US 3,305,586 Example 1) has no ideal-gas data in `chemicals`:
+#   its dHf_298, S_298 (from Joback's Gf and the elements' entropies) and cp_R (a cubic fitted
+#   by us to Joback's ideal-gas heat capacity, 298 to 700 K) are Joback group-contribution
+#   estimates from thermo 0.6.1, ASSUMED. It is 0.1 % of the phenol converted, so its heat is
+#   negligible in R101's duty.
+# - normal boiling and melting points: thermo 0.6.1 / chemicals 1.5.2 as packaged (CRC and
+#   the HEOS reference equations); CHCH's from Joback, ASSUMED.
+# - The heats of reaction these data give at 298.15 K (gas): phenol + 2 H2 -> cyclohexanone
+#   -226.1 + 96.4 = -129.7 kJ/mol; phenol + 3 H2 -> cyclohexanol -189.8 kJ/mol; cyclohexanol ->
+#   cyclohexanone + H2 +60.1 kJ/mol. R101's and R301's duties, which `cheme process propagate`
+#   writes on the elements basis, rest on these data (process/reactions.yaml).
+# The liquid heat capacities and heats of vaporization the balance script uses are in
+# scripts/balance.py with their sources (DESIGN.md D-009, SRC-8).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: phenol
+    Label: Phenol
+    CASRegistryNumber: 108-95-2
+    MolecularFormula: C6H6O
+    MolecularWeight: {value: 94.113, unit: kg/kmol}
+    NormalBoilingPoint: {value: 454.95, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: n2
+    Label: Nitrogen (the inert of the hydrogen)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: cyclohexanone
+    Label: Cyclohexanone
+    CASRegistryNumber: 108-94-1
+    MolecularFormula: C6H10O
+    MolecularWeight: {value: 98.145, unit: kg/kmol}
+    NormalBoilingPoint: {value: 428.55, unit: K}
+  - id: cyclohexanol
+    Label: Cyclohexanol
+    CASRegistryNumber: 108-93-0
+    MolecularFormula: C6H12O
+    MolecularWeight: {value: 100.161, unit: kg/kmol}
+    NormalBoilingPoint: {value: 434.05, unit: K}
+  - id: chch
+    Label: 2-Cyclohexylcyclohexanone (the high boilers)
+    CASRegistryNumber: 90-42-6
+    MolecularFormula: C12H20O
+    MolecularWeight: {value: 180.291, unit: kg/kmol}
+    NormalBoilingPoint: {value: 581.1, unit: K}

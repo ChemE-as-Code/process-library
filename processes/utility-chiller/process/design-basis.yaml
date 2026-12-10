@@ -3,11 +3,12 @@
 # Values marked ASSUMED are engineering choices of this concept study, not client or vendor data;
 # every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: cold delivered to the consumers as chilled water at the battery limit
-  cold_kW: 1000                     # ASSUMED (D-002): 284 tons of refrigeration; 1 h = the 1000 kWh dataset basis
-  operating_hours_per_year: 8000    # ASSUMED (D-002)
-  cold_MWh_per_year: 8000           # from the two above
+  cold_power: {value: 1000, unit: kW, provenance: assumed}                     # ASSUMED (D-002): 284 tons of refrigeration; 1 h = the 1000 kWh dataset basis
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}    # ASSUMED (D-002)
+  cold: {value: 8000, unit: MW.h/a}           # from the two above
 feeds:
   - name: Refrigerant R-134a make-up
     terminal: R134A
@@ -17,7 +18,7 @@ products:
   - name: Cold (chilled water)
     terminal: cold
     purity: "chilled water supplied at 6 degC (the Tier 1 dataset's level), returned at 12 degC (ASSUMED)"
-    delivery: {battery_limit: site chilled-water header, supply_temperature_K: 279.15, return_temperature_K: 285.15}
+    delivery: {battery_limit: site chilled-water header, supply_temperature: {value: 279.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}}
   - name: R-134a lost to the atmosphere
     terminal: LEAK
     note: "leaks, installation and end-of-life losses, annualised (D-005)"

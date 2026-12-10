@@ -4,43 +4,44 @@
 # (2000) and the EU LVIC-AAF BREF (2007) chapter 7 (DESIGN.md SRC-1, SRC-2); values marked ASSUMED
 # are engineering choices of this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: NPK 15-15-15 granules from the product cooler E-501 to coating and storage
-  product_t_per_d: 1200                 # 50 t/h; AMI Linz's size, the BREF's typical plant (D-002)
+  product: {value: 1200, unit: t/d}                 # 50 t/h; AMI Linz's size, the BREF's typical plant (D-002)
   product_kg_per_h: 50000
-  operating_hours_per_year: 8000        # ASSUMED (D-002): 400 kt/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002): 400 kt/a
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Phosphate rock
     terminal: ROCK
     source_of_values: "Khouribga (Morocco) analysis of LVIC-AAF BREF Table 5.2 written as five minerals (D-003); flow solved for 50 t/h of product"
-    composition_wt_percent: {fluorapatite: 79.11, fluorite: 2.10, calcite: 10.23, quartz: 1.90, other gangue: 6.66}
+    composition_wt: {fluorapatite: {value: 79.11, unit: "%"}, fluorite: {value: 2.10, unit: "%"}, calcite: {value: 10.23, unit: "%"}, quartz: {value: 1.90, unit: "%"}, other gangue: {value: 6.66, unit: "%"}}
   - name: Nitric acid 60 wt%
     terminal: HNA
     source_of_values: "nitric-acid-1's product (313 K); flow solved for the free acid of EFMA's typical NP solution (D-004, D-005)"
-    composition_wt_percent: {nitric acid: 60, water: 40}
-    conditions: {pressure_kPa_a: 400, temperature_K: 313.15}   # ASSUMED
+    composition_wt: {nitric acid: {value: 60, unit: "%"}, water: {value: 40, unit: "%"}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Liquid ammonia
     terminal: NH3L
     source_of_values: "ammonia-1's refrigerated liquid product (240 K), taken as pure; flow solved for 50 kg/h of free ammonia after the NPK neutraliser and for the conversion's ammonium carbonate (D-005, D-006, D-009)"
-    composition_mol_percent: {ammonia: 100}
-    conditions: {pressure_kPa_a: 400, temperature_K: 240.15}   # ASSUMED
+    composition: {basis: mole, unit: "%", values: {ammonia: 100}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 240.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: CO2
     terminal: CO2F
     source_of_values: "an ammonia plant's CO2 removal (EFMA booklet No. 7, 2.2.1), taken as pure; flow solved for 2 % ammonium carbonate excess (D-006)"
-    composition_mol_percent: {carbon dioxide: 100}
+    composition: {basis: mole, unit: "%", values: {carbon_dioxide: 100}}
   - name: Potassium chloride
     terminal: KCLF
     source_of_values: "potassium-chloride-1's dried product (D-009); flow solved for 15 % K2O"
-    composition_wt_percent: {potassium chloride: 99.066, sodium chloride: 0.834, water: 0.100}
+    composition_wt: {potassium chloride: {value: 99.066, unit: "%"}, sodium chloride: {value: 0.834, unit: "%"}, water: {value: 0.100, unit: "%"}}
   - name: Dolomite filler
     terminal: DOLF
     source_of_values: "ASSUMED filler that closes the grade (D-009)"
-    composition_wt_percent: {dolomite: 100}
+    composition_wt: {dolomite: {value: 100, unit: "%", provenance: assumed}}
   - name: Process water
     terminal: WAT
     source_of_values: "sand wash, digester scrubber, lime wash and combined scrubber make-up, ASSUMED amounts (D-004, D-006, D-007, D-010)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
   - name: Natural gas
     terminal: NG
     source_of_values: "the spherodiser's heat balance (scripts/balance.py, D-010); taken as methane"
@@ -48,7 +49,7 @@ feeds:
   - name: Air to the spherodiser's air heater
     terminal: AIR
     source_of_values: "the spherodiser's heat balance (scripts/balance.py, D-010)"
-    composition_mol_percent: {nitrogen: 79, oxygen: 21}
+    composition: {basis: mole, unit: "%", values: {nitrogen: 79, oxygen: 21}}
 products:
   - name: NPK 15-15-15
     terminal: NPK
@@ -75,14 +76,14 @@ products:
     terminal: STACK
     use: "after the combined scrubber to atmosphere at AMI Linz's loads (D-010)"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 900, saturation_K: 448.5, use: "AN evaporator E-301 (EFMA booklet No. 7, 2.2.4.2: saturated steam of at most 9 bar)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); digesters, liquor precooler, conversion, AN condenser, neutraliser surplus, product cooler"}
+  - {name: MP steam, pressure: {value: 900, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 448.5, unit: K, provenance: assumed}, use: "AN evaporator E-301 (EFMA booklet No. 7, 2.2.4.2: saturated steam of at most 9 bar)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); digesters, liquor precooler, conversion, AN condenser, neutraliser surplus, product cooler"}
   - {name: Liquid ammonia as refrigerant, note: "the ammonia feed evaporates in the crystallisers' coils and the precooler (EFMA booklet No. 7, 4: the cooling energy of the CNTH crystallisation comes from the ammonia needed for ammoniation)"}
   - {name: Electric power, use: "fans, the spherodiser drum, screens and crusher, filters, agitators, pumps (D-008)"}
 site:
   location: ASSUMED generic EU site in a fertiliser complex with ammonia, nitric acid and CAN plants, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "The rock dissolves completely; the quartz is removed as sand, the other gangue stays dissolved and goes to the product (D-003, D-004)."
   - "The CNTH crystallises with an imposed yield that gives EFMA's typical NP solution (CaO/P2O5 0.252, free acid as its NO3-N); core cannot vary a yield, so the yield is entered by hand (L-1)."

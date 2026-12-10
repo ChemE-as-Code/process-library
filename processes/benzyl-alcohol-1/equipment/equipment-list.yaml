@@ -3,25 +3,56 @@
 # with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
 # set yet (basic engineering); materials named are usual choices for hot chloride brine, to be
 # confirmed. All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: T-101, type: Tank, service: "Soda dissolving tank: soda ash into process water to a 10.9 wt% solution",
-     notes: "Agitated, with the soda ash conveyor (P2, 4 kW ASSUMED); the heat of solution warms the solution to 305 K (scripts/balance.py, D-009)."}
-  - {tag: C-101, type: Column, service: "Reactor column: extraction zone (bottom), hydrolysis zone (middle), washing zone (top)",
-     notes: "After EP 0 064 486 A1 (SRC-1): the organic phase (benzyl chloride with the toluene rising from the extraction zone) flows up against the soda solution at 418 K and 1900 kPa(a); the extraction zone's tubes carry the fresh soda solution against the spent brine (Q1, 587 kW, 10 K approach ASSUMED); a coalescing mat between the extraction and hydrolysis zones; cold wash water at the top washes and cools the organic phase to 323 K (D-005). Wetted by hot chloride brine: a corrosion-resistant lining or alloy to be chosen."}
-  - {tag: E-101, type: HeatExchanger, service: "Soda solution steam heater (exchanger 9 of the source)",
-     notes: "MP steam, the reactor column's heat: 263 kW (Q2, cheme process propagate from the heats of reaction and the liquids' heat capacities, D-009)."}
-  - {tag: V-101, type: Vessel, service: "Degassing tank at atmospheric pressure",
-     notes: "The washed organic phase let down from 1900 kPa(a); the CO2 of the hydrolysis (259 kg/h) vented (SRC-1, D-006)."}
-  - {tag: E-103, type: HeatExchanger, service: "Vent condenser on chilled water",
-     notes: "The vent cooled to 278 K, its toluene and water condensed back to V-101 (Q3, 16.6 kW, scripts/balance.py, D-006)."}
-  - {tag: C-201, type: Column, service: "Solvent column under vacuum: toluene, water and benzyl chloride overhead, First Product at the bottom",
-     notes: "Top 20 kPa(a) (toluene condensing at 335 K), bottoms 432 K at 25 kPa(a); reboiler 450 kW on MP steam (Q4), condenser 385 kW (Q5) at reflux 1 (ASSUMED); liquid-ring vacuum pump (in P3), D-007."}
-  - {tag: V-201, type: Vessel, service: "Reflux drum and decanter of the solvent column",
-     notes: "Water phase (34 kg/h) to the effluent, toluene phase to T-201 (D-007)."}
-  - {tag: T-201, type: Tank, service: "Toluene tank (recycled toluene and make-up)",
-     notes: "1.49 t/h of toluene to the extraction zone of C-101, 10.1 kg/h make-up (D-005)."}
-  - {tag: C-202, type: Column, service: "Product column under vacuum: reagent-grade benzyl alcohol overhead, dibenzyl ether residue at the bottom",
-     notes: "Top 5 kPa(a) (benzyl alcohol condensing at 390 K), bottoms 408 K at 7 kPa(a); reboiler 339 kW on MP steam (Q6), condenser 367 kW (Q7) at reflux 1 (ASSUMED); residue 15.2 kg/h to incineration (D-008)."}
-  - {tag: E-201, type: HeatExchanger, service: "Product cooler",
-     notes: "The product from 390 to 313 K on cooling water (Q8, 51 kW), D-008."}
+  - id: eq_t101
+    TagName: T-101
+    type: Tank
+    EquipmentDescription: 'Soda dissolving tank: soda ash into process water to a 10.9 wt% solution'
+    note: 'Agitated, with the soda ash conveyor (P2, 4 kW ASSUMED); the heat of solution warms the solution to 305 K (scripts/balance.py, D-009).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Reactor column: extraction zone (bottom), hydrolysis zone (middle), washing zone (top)'
+    note: 'After EP 0 064 486 A1 (SRC-1): the organic phase (benzyl chloride with the toluene rising from the extraction zone) flows up against the soda solution at 418 K and 1900 kPa(a); the extraction zone''s tubes carry the fresh soda solution against the spent brine (Q1, 587 kW, 10 K approach ASSUMED); a coalescing mat between the extraction and hydrolysis zones; cold wash water at the top washes and cools the organic phase to 323 K (D-005). Wetted by hot chloride brine: a corrosion-resistant lining or alloy to be chosen.'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Soda solution steam heater (exchanger 9 of the source)
+    note: 'MP steam, the reactor column''s heat: 263 kW (Q2, cheme process propagate from the heats of reaction and the liquids'' heat capacities, D-009).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: Degassing tank at atmospheric pressure
+    note: 'The washed organic phase let down from 1900 kPa(a); the CO2 of the hydrolysis (259 kg/h) vented (SRC-1, D-006).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: Vent condenser on chilled water
+    note: 'The vent cooled to 278 K, its toluene and water condensed back to V-101 (Q3, 16.6 kW, scripts/balance.py, D-006).'
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: 'Solvent column under vacuum: toluene, water and benzyl chloride overhead, First Product at the bottom'
+    note: 'Top 20 kPa(a) (toluene condensing at 335 K), bottoms 432 K at 25 kPa(a); reboiler 450 kW on MP steam (Q4), condenser 385 kW (Q5) at reflux 1 (ASSUMED); liquid-ring vacuum pump (in P3), D-007.'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: Reflux drum and decanter of the solvent column
+    note: 'Water phase (34 kg/h) to the effluent, toluene phase to T-201 (D-007).'
+  - id: eq_t201
+    TagName: T-201
+    type: Tank
+    EquipmentDescription: Toluene tank (recycled toluene and make-up)
+    note: '1.49 t/h of toluene to the extraction zone of C-101, 10.1 kg/h make-up (D-005).'
+  - id: eq_c202
+    TagName: C-202
+    type: Column
+    EquipmentDescription: 'Product column under vacuum: reagent-grade benzyl alcohol overhead, dibenzyl ether residue at the bottom'
+    note: 'Top 5 kPa(a) (benzyl alcohol condensing at 390 K), bottoms 408 K at 7 kPa(a); reboiler 339 kW on MP steam (Q6), condenser 367 kW (Q7) at reflux 1 (ASSUMED); residue 15.2 kg/h to incineration (D-008).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Product cooler
+    note: 'The product from 390 to 313 K on cooling water (Q8, 51 kW), D-008.'

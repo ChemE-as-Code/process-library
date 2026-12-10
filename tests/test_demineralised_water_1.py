@@ -27,6 +27,7 @@ import csv
 import importlib.util
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -216,7 +217,7 @@ def test_the_grade_and_the_market_exist():
 
 
 def test_equipment_list_names_every_linked_tag(sheet):
-    tags = {e["tag"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    tags = {e["tag"] for e in plant_lists.entries(PROCESS, "equipment")}
     linked = {link["ref"] for s in sheet["steps"] for link in s.get("links", []) if link["target"] == "equipment"}
     assert linked <= tags
 

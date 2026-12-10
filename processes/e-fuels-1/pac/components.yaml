@@ -1,0 +1,116 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:55528c563ac55ffffd1ba78d6837a5f2288429a98da9c27b228dfa2bba33e828
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas data from the `chemicals` 1.5.2 and `thermo` 0.6.1 packages through `cheme chemistry
+# thermo` (single values with their source, library ADR 0037; DESIGN.md SRC-6): formation
+# enthalpies ATcT (ATCT_G) where the package has them, else CRC or API TDB as each source names;
+# standard entropies CRC, WebBook or Yaws; heat capacities fitted over the stated range. The
+# permanent gases, water and C1-C6 hold from 250 or 280 K to 1500 or 1600 K (the RWGS reformer at
+# 1173 K); the heavy lumps C11, C18 and C27 never leave the FT and upgrading section (at most 553
+# K), and their fits hold from 298, 280 and 394 K to 1000 or 800 K.
+#
+# The Fischer-Tropsch product is carried as n-alkane lumps (DESIGN.md D-005, L-2, core#44): C1 to
+# C4 as themselves, and one n-alkane per cut whose carbon number is the mole-average of the cut
+# under the ASF distribution of D-005 (C5-C7 -> n-hexane, C8-C16 -> n-undecane, C17-C20 ->
+# n-octadecane, C21+ -> n-heptacosane). Their normal boiling points stand for the cuts' (they
+# are the representative's, not the cut's range).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.0159, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.0101, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.0095, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.0153, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.096, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: n_butane
+    Label: n-Butane
+    CASRegistryNumber: 106-97-8
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 272.66, unit: K}
+  - id: n_hexane_naphtha_lump_c5_c7
+    Label: 'n-Hexane (naphtha lump, C5-C7)'
+    CASRegistryNumber: 110-54-3
+    MolecularFormula: C6H14
+    MolecularWeight: {value: 86.175, unit: kg/kmol}
+    NormalBoilingPoint: {value: 341.87, unit: K}
+  - id: n_undecane_kerosene_lump_c8_c16
+    Label: 'n-Undecane (kerosene lump, C8-C16)'
+    CASRegistryNumber: 1120-21-4
+    MolecularFormula: C11H24
+    MolecularWeight: {value: 156.31, unit: kg/kmol}
+    NormalBoilingPoint: {value: 468.93, unit: K}
+  - id: n_octadecane_diesel_lump_c17_c20
+    Label: 'n-Octadecane (diesel lump, C17-C20)'
+    CASRegistryNumber: 593-45-3
+    MolecularFormula: C18H38
+    MolecularWeight: {value: 254.49, unit: kg/kmol}
+    NormalBoilingPoint: {value: 589.15, unit: K}
+  - id: n_heptacosane_wax_lump_c21
+    Label: 'n-Heptacosane (wax lump, C21+)'
+    CASRegistryNumber: 593-49-7
+    MolecularFormula: C27H56
+    MolecularWeight: {value: 380.73, unit: kg/kmol}
+    NormalBoilingPoint: {value: 715.15, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: ar
+    Label: Argon (with the other minor gases of air)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}

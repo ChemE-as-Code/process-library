@@ -1,0 +1,29 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:ab78830dd3cb4dad8161470770be73d155ccc411b78da0dc96a22668ce3200c2
+# cheme-derived-from: process/flowsheet.yaml sha256:cb632565d6609801f90ff73b2c650caa514f680497458636e354f3639beb0fe9
+# cheme-derived-from: process/materials.yaml sha256:631b12745694d339752edfd8b7aa656229cfa13eac5fddf57735da7edd73b822
+#
+# The header of process/simulation.yaml:
+# Step specifications for core's energy checks. Schema: `cheme schema process-simulation`.
+# Only the energy mode of R101, the reactive zone of the catalytic distillation column C-101, is
+# declared: its heat of reaction stays inside the column, where it boils up liquid, and the
+# column's reboiler and condenser duties (Q3, Q4) are the source's for the whole column with its
+# reaction (Murat et al. 2003, Table 2; DESIGN.md D-008). R101's outlet S8 has an ASSUMED
+# temperature, not one calculated from this mode, so `cheme process reactors` reports a duty of
+# about -11.1 MW for R101: that is the reaction heat, which leaves through C-101's condenser Q4,
+# and it is not booked again. No simulator is run for this flowsheet:
+# no property package of core covers methanol, C4, MTBE and water (L-2), and core has no
+# reactive-distillation model (L-1).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: the column of Murat et al. (2003), 197 mol/s of bottoms, about 500 kt/a of MTBE in 8000 h (D-002)'
+    default: true
+
+specs:
+  R101: {}

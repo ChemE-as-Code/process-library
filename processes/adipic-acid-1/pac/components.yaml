@@ -1,0 +1,106 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:46c39008e52da383fb1b286d7fe5ee33f802fea0ed59d4cf2125763da2efea72
+#
+# The header of process/materials.yaml:
+# Components and templates of adipic-acid-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (as the chemicals
+# package gives it for the formula), normal_boiling_point and melting_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8):
+# - ideal_gas: what `cheme chemistry thermo` prints from the `chemicals` 1.5.2 package (dHf_298
+#   ATcT or CRC, S_298 CRC or the NIST WebBook, cp_R Poling et al. 5th ed. or a fit to thermo's
+#   TRCIG data for nitric acid), single facts with the package named (library ADR 0037). The
+#   three acids (AA, GA, SA) carry no ideal-gas data: they never leave the liquid here, and the
+#   package's gas heat capacities for them start above 450 K (Joback fits).
+# - liquid_heat_capacity, kJ/(kmol K), used by core for the sensible heat of the conversion step
+#   R101 on the liquid basis (DESIGN.md D-009): thermo 0.6.1's HeatCapacityLiquid at 330 K for
+#   cyclohexanone (ZABRANSKY_SPLINE 189.7), cyclohexanol (ZABRANSKY_SPLINE_C 244.2), nitric acid
+#   (CRCSTD 109.9), water (HEOS_FIT 75.4) and glutaric acid (ZABRANSKY_SPLINE_SAT 288.3);
+#   succinic acid the solid's 153.1 (thermo CRCSTD, 298 K); adipic acid, for which the package
+#   has no heat capacity, Kopp's rule for the solid (6 C x 7.5 + 10 H x 9.6 + 4 O x 16.7 = 207.8;
+#   the same rule gives succinic acid 154.4 against the CRC's 153.1), ASSUMED. The acids are
+#   dissolved in the liquor; their heats of solution and nitric acid's heat of dilution are not
+#   counted (D-009).
+# - normal boiling and melting points: chemicals 1.5.2 / thermo 0.6.1 as packaged.
+# - The heats of reaction of process/reactions.yaml come from the standard formation enthalpies
+#   at 298.15 K of the same package: cyclohexanone (l) -271.2, cyclohexanol (l) -348.2, nitric
+#   acid (l) -174.1, water (l) -285.825, adipic acid (s) -994.3, glutaric acid (s) -960.0,
+#   succinic acid (s) -940.5 kJ/mol (CRC), and the gases' dHf_298 below.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: cyclohexanone
+    Label: Cyclohexanone
+    CASRegistryNumber: 108-94-1
+    MolecularFormula: C6H10O
+    MolecularWeight: {value: 98.143, unit: kg/kmol}
+    NormalBoilingPoint: {value: 428.55, unit: K}
+  - id: cyclohexanol
+    Label: Cyclohexanol
+    CASRegistryNumber: 108-93-0
+    MolecularFormula: C6H12O
+    MolecularWeight: {value: 100.159, unit: kg/kmol}
+    NormalBoilingPoint: {value: 434.05, unit: K}
+  - id: nitric_acid
+    Label: Nitric acid
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 356.15, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: adipic_acid
+    Label: Adipic acid
+    CASRegistryNumber: 124-04-9
+    MolecularFormula: C6H10O4
+    MolecularWeight: {value: 146.141, unit: kg/kmol}
+    NormalBoilingPoint: {value: 610.65, unit: K}
+  - id: ga
+    Label: 'Glutaric acid (by-product, the larger part of the dibasic acids)'
+    CASRegistryNumber: 110-94-1
+    MolecularFormula: C5H8O4
+    MolecularWeight: {value: 132.115, unit: kg/kmol}
+    NormalBoilingPoint: {value: 546.15, unit: K}
+  - id: succinic_acid_by_product
+    Label: Succinic acid (by-product)
+    CASRegistryNumber: 110-15-6
+    MolecularFormula: C4H6O4
+    MolecularWeight: {value: 118.088, unit: kg/kmol}
+    NormalBoilingPoint: {value: 507.15, unit: K}
+  - id: n2o
+    Label: Dinitrogen monoxide (nitrous oxide)
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.68, unit: K}
+  - id: c_no
+    Label: 'Nitrogen monoxide (the NOx, counted as NO)'
+    CASRegistryNumber: 10102-43-9
+    MolecularFormula: 'NO'
+    MolecularWeight: {value: 30.006, unit: kg/kmol}
+    NormalBoilingPoint: {value: 121.41, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: n2
+    Label: 'Nitrogen (air, and from the N2O decomposition)'
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
