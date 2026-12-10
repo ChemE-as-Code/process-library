@@ -14,17 +14,27 @@ the tooling tests) is checked by the library job on every run. So:
   workflows) checks no plant;
 - a change under ``deployments/`` (records about real plants, no engineering input) checks no
   plant either: the library job validates them on every run;
-- any other change (the workflows, ``python/``, ``scripts/``, ``tests/``, ``chemicals/``,
-  ``lci/``, the core pin, ...) checks every plant, as does a run without a change list
-  (schedule, manual run, a push whose previous commit is unknown).
+- a change to the library's registries and data (``chemicals/``, ``coverage.yaml``, ``lci/``,
+  ``markets/``, ``taxonomy/``) or to its tests (``tests/``) checks no plant: core and the plant
+  folders never read them (ADR 0046), and the library job checks them on every run;
+- any other change (the workflows, ``python/``, ``scripts/``, ``schemas/``, the core pin, ...)
+  checks every plant, as does a run without a change list (schedule, manual run, a push whose
+  previous commit is unknown).
 
 The engineering tests (pytest marker ``engineering``) regenerate whole processes: they run on a
-full check or when a process they name changed.
+full check, when a process they name changed, or when a module carrying the marker, or any
+other file under ``tests/`` that is not a test module (``conftest.py``, fixtures), changed.
+
+The plants come slowest first, and each plant of ``SLOW`` is checked in three parallel parts
+(``validate``, ``lca``, ``gates``) instead of one job: on a full check the matrix waits for
+free runners, and the slowest plant, started last in alphabetical order, set the run's length
+(ADR 0046).
 
 Reads the changed paths, one per line, from ``--changed`` (``-`` for stdin) and writes
-``full``, ``plants`` (JSON list of plant folders), ``processes`` (space-separated ids for
-``check_balance_scripts.py --process``) and ``engineering`` as ``key=value`` lines, the format of
-``$GITHUB_OUTPUT``.
+``full``, ``plants`` (JSON list of plant folders), ``matrix`` (JSON list of the validate jobs,
+``{"plant", "part"}`` each, part ``all`` for a plant in one job), ``processes`` (space-separated
+ids for ``check_balance_scripts.py --process``) and ``engineering`` as ``key=value`` lines, the
+format of ``$GITHUB_OUTPUT``.
 """
 
 from __future__ import annotations
@@ -44,9 +54,35 @@ DOCS_ONLY = (
     re.compile(r"\.github/pull_request_template\.md"),
     re.compile(r"\.github/workflows/(docs|issue-labels)\.yml"),
 )
-#: Data outside processes/ that no plant check reads.
-NO_PLANT = (re.compile(r"deployments/[^/]+\.yaml"),)
+#: Data outside processes/ that no plant check reads: cheme (core) and the plant folders read
+#: only the plant folder; the library job checks these on every run.
+NO_PLANT = (
+    re.compile(r"deployments/[^/]+\.yaml"),
+    re.compile(r"chemicals/.+"),
+    re.compile(r"coverage\.yaml"),
+    re.compile(r"lci/.+"),
+    re.compile(r"markets/.+"),
+    re.compile(r"taxonomy/.+"),
+    re.compile(r"tests/.+"),
+)
 PROCESS = re.compile(r"processes/([^/]+)/.+")
+TEST_MODULE = re.compile(r"tests/test_[^/]+\.py")
+
+#: Minutes of each plant's validate job on the runner, when one takes more than 5 (validate run
+#: 48573425515, core 067587f, 2026-12-10: validate, LCA check, gates): these start first and
+#: run in three parallel parts. Add a plant here when its job grows past 5 minutes.
+SLOW = {
+    "tert-butyldimethylsilyl-chloride-1": 28,
+    "oxalyl-chloride-1": 18,
+    "benzyl-bromide-1": 17,
+    "lactic-acid-1": 8,
+    "lng-terminal-1": 8,
+    "salicylic-acid-1": 6,
+    "methanesulfonyl-chloride-1": 6,
+    "potassium-tert-butoxide-1": 5,
+}
+#: The parts of a slow plant's check (validate.yml runs each step in the part named here).
+PARTS = ("validate", "lca", "gates")
 
 
 def engineering_processes(library: Path) -> set[str]:
@@ -65,6 +101,7 @@ def scope(library: Path, changed: list[str] | None) -> dict[str, object]:
     every = sorted(p.parent.name for p in root.glob("*/plant.yaml"))
     full = changed is None
     ids: set[str] = set()
+    tests_changed = False
     for path in changed or []:
         path = path.strip()
         if not path:
@@ -73,16 +110,39 @@ def scope(library: Path, changed: list[str] | None) -> dict[str, object]:
             ids.add(match.group(1))
         elif not any(rule.fullmatch(path) for rule in (*DOCS_ONLY, *NO_PLANT)):
             full = True
+        if path.startswith("tests/"):
+            tests_changed |= _engineering_test_input(library, path)
     if full:
         ids = {p.name for p in root.iterdir() if p.is_dir()}
     existing = sorted(i for i in ids if (root / i).is_dir())  # a removed folder checks nothing
     plants = every if full else [i for i in existing if (root / i / "plant.yaml").is_file()]
+    plants = sorted(plants, key=lambda i: -SLOW.get(i, 0))  # slowest first, stable otherwise
     return {
         "full": full,
         "plants": [f"processes/{i}" for i in plants],
         "processes": existing,
-        "engineering": full or bool(set(existing) & engineering_processes(library)),
+        "engineering": full or tests_changed or bool(set(existing) & engineering_processes(library)),
     }
+
+
+def _engineering_test_input(library: Path, path: str) -> bool:
+    """Whether a changed path under tests/ may change an engineering test: a test module that
+    carries the marker, or any file that is not a test module (conftest.py, fixtures). A removed
+    test module changes none."""
+    if not TEST_MODULE.fullmatch(path):
+        return True
+    module = library / path
+    return module.is_file() and "pytest.mark.engineering" in module.read_text(encoding="utf-8")
+
+
+def validate_matrix(plants: list[str]) -> list[dict[str, str]]:
+    """The validate jobs: a plant of SLOW in its three parts, every other plant in one job, in
+    the order of ``plants`` (slowest first)."""
+    jobs = []
+    for plant in plants:
+        parts = PARTS if plant.removeprefix("processes/") in SLOW else ("all",)
+        jobs += [{"plant": plant, "part": part} for part in parts]
+    return jobs
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -100,6 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     result = scope(args.library, changed)
     print(f"full={str(result['full']).lower()}")
     print(f"plants={json.dumps(result['plants'])}")
+    print(f"matrix={json.dumps(validate_matrix(result['plants']))}")
     print(f"processes={' '.join(result['processes'])}")
     print(f"engineering={str(result['engineering']).lower()}")
     return 0
