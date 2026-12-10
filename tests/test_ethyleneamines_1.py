@@ -82,7 +82,7 @@ def test_reactor_feed() -> None:
     assert 1 - s11["MEA"] / s10["MEA"] == pytest.approx(0.4408, abs=1e-4)
 
 
-@pytest.mark.parametrize("sid, comp, purity", [("S27", "EDA", 99.75), ("S29", "PIP", 98.91), ("S33", "DETA", 98.43), ("S35", "AEEA", 92.65), ("S36", "TETA", 84.01)])
+@pytest.mark.parametrize("sid, comp, purity", [("S27", "EDA", 99.75), ("S29", "PIP", 98.91), ("S33", "DETA", 98.43), ("S35", "AEEA", 91.64), ("S36", "TETA", 87.54)])
 def test_product_purities(sid: str, comp: str, purity: float) -> None:
     kg = _kg(sid)
     assert 100 * kg[comp] / sum(kg.values()) == pytest.approx(purity, abs=0.01)
@@ -125,10 +125,10 @@ def test_specific_utilities_stated() -> None:
     mps = sum(_duty(q) for q in ("Q2", "Q9", "Q11", "Q13", "Q15", "Q17")) / product
     cw = sum(_duty(q) for q in ("Q3", "Q5", "Q8", "Q10", "Q12", "Q14", "Q16", "Q18")) / product
     power = sum(_duty(p) for p in ("P1", "P2", "P3", "P4", "P5", "P6")) / product
-    assert (round(hps, 2), round(mps, 2), round(cw, 2), round(power, 3)) == (3.79, 1.01, 5.04, 0.170)
+    assert (round(hps, 2), round(mps, 2), round(cw, 2), round(power, 3)) == (3.79, 1.02, 5.04, 0.170)
     assert (round(_flow("S1") / product, 3), round(_flow("S2") / product, 3)) == (1.080, 0.221)
     manifest = (PROCESS / "process.yaml").read_text(encoding="utf-8")
-    for text in ("1.080 kg MEA", "0.221 kg ammonia", "3.79 kWh HP", "1.01 kWh MP", "5.04 kWh to cooling water", "0.17 kWh electricity"):
+    for text in ("1.080 kg MEA", "0.221 kg ammonia", "3.79 kWh HP", "1.02 kWh MP", "5.04 kWh to cooling water", "0.17 kWh electricity"):
         assert text in " ".join(manifest.split()), text
 
 

@@ -35,12 +35,15 @@ allocation:
   method: mass
   coproducts: [EDAP, PIPP, DETAP, AEEAP, HVYP]
   source: >-
-    D-011: mass allocation between the five amine products (70.8, 5.8, 10.5, 10.1 and 2.8 % of
+    D-011: mass allocation between the five amine products (70.8, 5.8, 10.5, 10.2 and 2.7 % of
     the product mass). They come from one reactor, whose split is set for all of them at once by
-    the catalyst, the ammonia ratio and the conversion, and one separation train, so no product
-    can be singled out as the cause of a feed or a utility and subdivision is not possible; the
-    reaction water and the purge are wastes. The amines are chemically similar products sold by
-    mass; no open, dated prices were sourced.
+    the catalyst, the ammonia ratio and the conversion, and one separation train, so the
+    utilities and the ammonia cannot be subdivided between them; the MEA could be in part, by
+    stoichiometry: 1.016 kg per kg of EDA, 1.17-1.18 per kg of AEEA or DETA, 1.42 per kg of
+    piperazine, about 1.25 per kg of the heavies, which would put about 5 % less MEA on EDA than
+    mass allocation does (a sensitivity, not applied). The reaction water and the purge are
+    wastes. The amines are chemically similar products sold by mass; no open, dated prices were
+    sourced.
   deviation: >-
     The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
     allocation. No open, dated prices of EDA, PIP, DETA, AEEA and TETA were sourced in this run
@@ -68,7 +71,7 @@ flows:
     source: "flowsheet energy streams Q4 and Q7: the reboilers of C-101 and C-103, 3.79 kWh per kg of amines (D-009)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
-    source: "flowsheet energy streams Q2, Q9, Q11, Q13, Q15 and Q17: the feed trim heater and the reboilers of C-201 to C-205, 1.01 kWh per kg of amines (D-009)"
+    source: "flowsheet energy streams Q2, Q9, Q11, Q13, Q15 and Q17: the feed trim heater and the reboilers of C-201 to C-205, 1.02 kWh per kg of amines (D-009)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q3, Q5, Q8, Q10, Q12, Q14, Q16 and Q18: E-103 with the compressor coolers, the condensers and the rundown coolers, 5.04 kWh per kg of amines (D-009)"
@@ -92,7 +95,7 @@ operation:
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
 dataset:
   version: 0.1.0
-  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  classification: {isic: "2011", cpc: "34150"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC Ver. 2.1 34150 amine-function compounds (UNSD CPC 2.1, class 3415)
   modelling: {principle: attributional}
   geography: {description: "Generic site with MEA, ammonia and hydrogen supply, not chosen (GLO); one design case"}
   system_model: cutoff

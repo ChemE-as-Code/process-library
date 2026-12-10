@@ -34,13 +34,14 @@ Needs cheme-as-code 1.14.
 Headline numbers and their caveats:
 - Capacity about 50 kt/a of amines (6.26 t/h from 6.76 t/h of fresh MEA), ASSUMED.
 - Products: EDA 99.75 wt% (4.43 t/h), PIP 98.9 wt% molten (0.36), DETA 98.4 wt% (0.66), AEEA
-  92.7 wt% with 6 wt% AEP (0.63, a technical grade), heavy amines 84 wt% TETA (0.17).
-- Per kg of amines: 1.080 kg MEA, 0.221 kg ammonia, 0.5 g hydrogen; 3.79 kWh HP and 1.01 kWh MP
+  91.6 wt% with 6 wt% AEP (0.64, a technical grade), heavy amines (0.17) 87.5 wt% modelled as
+  TETA, of which about 41 wt% is TETA proper and the rest the patent's unidentified heavier amines.
+- Per kg of amines: 1.080 kg MEA, 0.221 kg ammonia, 0.5 g hydrogen; 3.79 kWh HP and 1.02 kWh MP
   steam, 5.04 kWh to cooling water, 0.170 kWh electricity; 0.30 kg reaction water to treatment.
   The ammonia column takes 70 % of the steam (the 10:1 ratio, D-009).
 - R-101 rises 7.7 K; the reactor-hazard screen's worst case is 44 K (MTSR 487 K, below an ASSUMED
   MTT of 498 K), no TD24 (D-010).
-- The five amines are co-products, allocated by mass (70.8/5.8/10.5/10.1/2.8 %); no open prices
+- The five amines are co-products, allocated by mass (70.8/5.8/10.5/10.2/2.7 %); no open prices
   for the price-ratio test (D-011). MEA is linked to ethanolamines-1, ammonia to ammonia-1,
   hydrogen to hydrogen-1; the purge's flaring is a gap.
 - The separators' splits, the purge, the column pressures and refluxes, the catalyst's life and

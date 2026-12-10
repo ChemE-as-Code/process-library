@@ -21,7 +21,8 @@ C-102 (ammonia above its critical temperature there) from the same equation of s
 bubble and dew points of the ammonia-free columns C-103 and C-201 to C-205 from thermo's vapour
 pressures and Raoult's law (Peng-Robinson without fitted parameters puts the amines' boiling
 points 10-15 K off). HEP has no vapour pressure in thermo: a Clausius-Clapeyron line through its
-normal boiling point with its heat of vaporization at 298 K (ASSUMED).
+normal boiling point (519.2 K, NIST Chemistry WebBook) with its heat of vaporization at 298 K
+(ASSUMED).
 
 It also prints checks that are not flowsheet values: the arithmetic from US 5 750 790 A's split
 to R101's selectivities, the separators' splits from the flashes, the products' compositions and
@@ -152,7 +153,7 @@ class Props:
 
     def psat(self, c, t):
         if c == "HEP":
-            tb = 532.15
+            tb = 519.2  # K, NIST Chemistry WebBook (CAS 103-76-4)
             return 101325.0 * math.exp(-HEP_HVAP / R * (1.0 / t - 1.0 / tb))
         return self.vp[c](t)
 
@@ -206,8 +207,9 @@ def main() -> None:
           "of amines; per kmol MEA converted " + ", ".join(f"{c} {v:.12f}" for c, v in sel.items()))
 
     # ---- the high-pressure flashes (D-006): checks of V-101's and V-102's splits
-    for sid, tt, pp, gas_id, label in (("S13", t["S13"], p["S13"], "S9", "V-101"),
-                                       ("S17", t["S17"], p["S17"], "S18", "V-102")):
+    # each flash at its vessel's pressure, that of its gas outlet (V-101 12 400, V-102 2000 kPa(a))
+    for sid, tt, pp, gas_id, label in (("S13", t["S13"], p["S9"], "S9", "V-101"),
+                                       ("S17", t["S17"], p["S18"], "S18", "V-102")):
         res = pr.flash(n[sid], tt, pp)
         tot = sum(n[sid].values())
         vap = {c: res.VF * tot * y for c, y in zip(ORDER, res.gas.zs)} if res.gas else {}

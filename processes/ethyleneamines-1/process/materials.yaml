@@ -4,8 +4,9 @@
 #
 # Property sources (DESIGN.md source register SRC-8), single facts with the package named, not
 # open data (library ADR 0037); no table copied: the normal boiling points as the `chemicals`
-# 1.5.2 package gives them (EDA, PIP, DETA, AEEA, AEP, HEP and TETA from its CRC and Yaws-type
-# collections; HEP's is its only value and less certain).
+# 1.5.2 package gives them (EDA, PIP, DETA, AEEA, AEP and TETA from its CRC and Yaws-type
+# collections), except HEP's: 519.2 K from the NIST Chemistry WebBook (CAS 103-76-4, after Weast
+# and Grasselli 1989), within 4 K of AEEA's, so that HEP and AEEA hardly separate (DESIGN.md D-008).
 #
 # The "others" of the source split (1.23 wt% of the amines, unidentified in US 5 750 790 A)
 # are carried as TETA, the heavy linear amine they most resemble in boiling range (ASSUMED,
@@ -39,7 +40,7 @@ components:
      ideal_gas: {dHf_298: -191000.0, S_298: 447.83, cp_R: [3.14, 0.05288, -2.106e-06, -3.145e-08, 1.585e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
   - {id: AEP, name: "N-(2-Aminoethyl)piperazine", formula: C6H15N3, cas: 140-31-8, molar_mass: 129.208, normal_boiling_point: 498.15,
      ideal_gas: {dHf_298: 25100.0, S_298: 450.37, cp_R: [3.667, 0.0377, 0.000106, -1.706e-07, 7.332e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}
-  - {id: HEP, name: "N-(2-Hydroxyethyl)piperazine", formula: C6H14N2O, cas: 103-76-4, molar_mass: 130.191, normal_boiling_point: 532.15,
+  - {id: HEP, name: "N-(2-Hydroxyethyl)piperazine", formula: C6H14N2O, cas: 103-76-4, molar_mass: 130.191, normal_boiling_point: 519.2,
      ideal_gas: {dHf_298: -133240.0, S_298: 450.0, cp_R: [0.6153, 0.05314, 6.316e-05, -1.252e-07, 5.615e-11], temperature_range: [250, 900], provenance: assumed, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and cp_R Joback group estimates as thermo packages them; S_298 not in the package, ASSUMED equal to AEP's (450.4) rounded, the same piperazine-ethyl skeleton (4th-order fit over 250-900 K, within 0.5 %)"}}
   - {id: TETA, name: "Triethylenetetramine (and the heavier amines, D-004)", formula: C6H18N4, cas: 112-24-3, molar_mass: 146.238, normal_boiling_point: 539.65,
      ideal_gas: {dHf_298: 3350.0, S_298: 565.27, cp_R: [13.72, 0.01871, 0.0001413, -1.951e-07, 7.904e-11], temperature_range: [250, 900], provenance: given, source: "chemicals 1.5.2 and thermo 0.6.1: dHf_298 and S_298 Yaws-type collection, cp_R fitted to thermo's Joback estimate (4th-order fit over 250-900 K, within 0.5 %)"}}

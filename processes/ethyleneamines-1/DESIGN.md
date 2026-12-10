@@ -22,12 +22,14 @@ Facts are restated in our own words; no table, figure or text is copied.
 | SRC-1 | King, S. W. (Union Carbide Chemicals and Plastics Technology), US 5 750 790 A, Reductive amination catalysts (priority 1993-12-22, granted 1998-05-12), https://patents.google.com/patent/US5750790A/en | Examples 1-42 (Table I): MEA and ammonia premixed at 10.00 mol/mol, 1814 psig, 160/170/180 C, 50 g of catalyst in a downflow tubular reactor with hydrogen; MEA space velocity, MEA conversion and the crude amine composition (wt% EDA, PIP, DETA, AEEA, AEP, HEP, TETA, others) per catalyst; catalysts A-G comparative, the transitional-alumina ones inventive. Example 41 (catalyst N, 170 C, 11.46 mol/(kg h)): 44.08 % conversion, 70.86/5.73/10.50/9.61/0.68/0.28/1.10/1.23 wt%. General description: 10-50 mol% hydrogen in the feed | read (Google Patents, both halves of the page) | D-004, D-005 (base case) |
 | SRC-2 | Gibson, C. A.; Winters, J. R. (Union Carbide), US 4 400 539 A, Process for the manufacture of ethylenediamine (filed 1981-09-30, granted 1983-08-23), https://patents.google.com/patent/US4400539A/en | MEA amination over supported Ni-Re (boron-promoted) at 120-225 C (preferably 150-215), 1500-3000 psi (about 2250 psia), 3-8 min, hydrogen 1-30 mol% (preferably 2-15), the catalyst bed kept free of liquid; work-up: ammonia and hydrogen flashed off and recycled, water distilled, piperazine recovered, unconverted MEA distilled to at least 99 wt% and recycled, heavier products refined | read (Google Patents, first 100 000 characters) | D-001, D-005, D-006, D-008 |
 | SRC-3 | Ma, L.; Yan, L.; Lu, A.-H.; Ding, Y. (2018) RSC Advances 8, 8152-8163, doi:10.1039/c7ra12891f (PMC9078520) | trickle bed, 170 C, 8 MPa, MEA:NH3 1:10, LHSV 0.5 1/h; Table 4: conversions and selectivities (EDA, AEEA, PIP, DETA, others) of their Ni-Re/Al2O3 catalysts, two patent catalysts and a pilot run (175 C, 17.5 MPa: 50.4 % conversion, 82.1 % EDA, 4.4 AEEA, 5.1 PIP, 7.7 DETA); the reaction network (dehydrogenation, condensation, hydrogenation; PIP mainly from AEEA); supercritical ammonia raises the selectivity to primary diamines; Ni-Re deactivates within a day (54 to 38 % conversion in 28 h) | read (PMC full text); journal licence not stated on the page; facts only | D-001, D-004 (cross-check), I-04 |
-| SRC-4 | Luyken, H. (BASF), US 11 492 324 B2, Method for the production of ethyleneamines (priority 2017-10-27, granted 2022-11-08), https://patents.google.com/patent/US11492324 | the routes (MEA, EDC, C1, MEG); MEA amination on a fixed-bed transition-metal catalyst at 150-250 bar, 160-210 C, NH3:MEA 6-20 (preferably 8-15), 40-60 % conversion, 0.3-0.6 kg/(kg h), hydrogen 0.05-0.5 wt%; reactor output 50-90 wt% ammonia; ammonia and hydrogen removed in a first stage above 10 (preferably 20) bar with bottoms below 250 (preferably 200) C; EDA dewatering column at 4 bar or more (preferably 7-9), bottoms at 160 C or more, below 0.5 wt% water; Example 2 at 8.5 bar | read (Google Patents, first 100 000 characters) | D-005, D-006, D-007 |
+| SRC-4 | Luyken, H. (BASF), US 11 492 324 B2, Method for the production of ethyleneamines (priority 2017-10-27, granted 2022-11-08), https://patents.google.com/patent/US11492324 | the routes (MEA, EDC, C1, MEG); MEA amination on a fixed-bed transition-metal catalyst at 150-250 bar, 160-210 C, NH3:MEA 6-20 (preferably 8-15), 40-60 % conversion, 0.3-0.6 kg/(kg h), hydrogen 0.05-0.5 wt%; reactor output 50-90 wt% ammonia; ammonia and hydrogen removed in a first stage above 10 bar (preferably above 15, more preferably above 20) with bottoms below 250 C (preferably below 220, most preferably below 200); EDA dewatering column at 4 bar or more (most preferably 7-9), bottoms at 160 C or more, bottom water below 1.0 wt% (most preferably below 0.5); Example 2 at 8.5 bar | read (Google Patents, first 100 000 characters) | D-005, D-006, D-007 |
 | SRC-5 | Luyken, H. et al. (BASF), US 9 828 329 B2, Method for the distillative purification of EDA (priority 2014-03-13, granted 2017-11-28), https://patents.google.com/patent/US9828329 | EDA and water form an azeotrope of 82 % EDA boiling about 2 K above EDA at atmospheric pressure; its EDA content rises with pressure and it no longer exists above 4.8 bar; dewatering column above 4.8 to 20 bar (Example 2 at 5.4 bar) | read (Google Patents, first 100 000 characters) | D-007 |
 | SRC-6 | Petraitis, D. M. et al. (Union Carbide Chemicals and Plastics Technology), US 8 188 318 B2, Method of manufacturing ethyleneamines (priority 2008-10-06, granted 2012-05-29), https://patents.google.com/patent/US8188318B2/en | both routes described: the EDC route (ethylene dichloride with ammonia, up to about 140 C and 2000 psig, auto-catalytic, neutralised with caustic to free amines and salt; evaporation and crystallisation of the salt, refining) and the MEA route (Ni-Re, 120-225 C, 1000-4000 psi, at least 10 mol ammonia per mol, hydrogen 0.0001-30 mol%); a typical RA product of about 70 wt% EDA and 10 wt% DETA; an EDC reactor composition of its Example 1 (49.6 wt% EDA, 24.3 DETA, 21 heavies) without the feed ratio and conversion behind it | read (Google Patents, first 100 000 characters) | D-001 (route comparison) |
 | SRC-7 | US 4 123 462 A (Union Carbide), Amination process using nickel-rhenium catalysts, https://patents.google.com/patent/US4123462A/en; US 6 534 441 B1 (Union Carbide), Nickel-rhenium catalyst for use in reductive amination processes, https://patents.google.com/patent/US6534441B1/en | general conditions: 125-350 C (preferably 150-225), 500-5000 psig, 2-30 times the stoichiometric ammonia, 4:1-25:1 for MEA; Ni-Re batch screening (Example 2, Table 2: conversion and EDA/DEDA ratio only); selectivity to the linear amines falls as conversion rises | read (Google Patents, first halves; their result tables not reached) | D-004, D-005, D-010 |
 | SRC-8 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) in core's environment | ideal-gas formation enthalpies, kJ/mol: NH3 -45.558 (ATcT), H2O -241.822 (ATcT), MEA -210.18 (API TDB), EDA -18.0 (CRC), PIP 24.30 (NIST WebBook), DETA -5.86, AEEA -191.0, AEP 25.1, TETA 3.35 (Yaws-type collection), HEP -133.24 (Joback); ideal-gas entropies; ideal-gas heat capacities (HEOS fits, Joback); vapour pressures (HEOS fits, Wagner, Landolt-type correlations); critical constants and acentric factors; the Peng-Robinson mixture equation of state with the ChemSep PR interaction parameters it ships (H2-NH3 zero, NH3-H2O -0.255) | queried 2026-12-10; single values, facts only, with the package named; not open data (library ADR 0037); the underlying works were not read | materials, reactions, scripts/balance.py |
 | SRC-9 | PubChem (PUG REST and PUG View), 2026-12-10 | CIDs, formulas, InChIKeys, ChEBI cross-references of EDA (3301), PIP (4837), DETA (8111), TETA (5565), AEEA (8112), AEP (8795), HEP (7677); GHS classifications as notified (hazard statements, D-010) | read | registry, D-010 |
+| SRC-11 | NIST Chemistry WebBook, 1-piperazineethanol (CAS 103-76-4), https://webbook.nist.gov/cgi/cbook.cgi?ID=C103764&Mask=4 | normal boiling point 519.2 K (after Weast and Grasselli, CRC Handbook of Data on Organic Compounds, 1989); suppliers' sheets give 246 C | read (fetched 2026-12-10) | materials, D-008 |
+| SRC-12 | Harmonised CLP classification of AEEA (Regulation (EC) No 1272/2008 Annex VI, index 603-194-00-0), as listed by the NextSDS substance page https://nextsds.com/substances/111-41-1-2-2-aminoethylamino-ethanol-aeea-603-194-00-0 (a third-party mirror of ECHA's harmonised C&L; ECHA's own pages refused automated fetches) | Repr. 1B H360, Skin Corr. 1B H314, Skin Sens. 1 H317 | read 2026-12-10; to confirm on ECHA (I-08) | D-010 |
 | SRC-10 | processes/ethanolamines-1, ammonia-1, hydrogen-1 (this library) | MEA 99.7 wt% (product MEAP); anhydrous liquid ammonia (NH3); hydrogen 99.9 mol% at 2850 kPa(a) (H2); ethanolamines-1's ammonia column, flash stripper and recompression arrangement | library | D-003, D-006 |
 
 Not used: the encyclopedia article cited in the issue (licensed; not read in this clean-room
@@ -104,12 +106,12 @@ Decision: the effluent cooled to 313 K (E-103) flashes in V-101 at 12 400 kPa(a)
 hydrogen and 0.6 % of the ammonia go to the recycle gas (Peng-Robinson flash with the ChemSep
 interaction parameters; the rest of the hydrogen is dissolved in the liquid ammonia), 2 % of the
 gas purged (X-101, ASSUMED; there are no inerts in the model, the purge stands for the methane and
-nitrogen a real loop sheds). The liquid is let down to C-101 at 2000 kPa(a) (SRC-4: above 10,
-preferably 20 bar), which takes 98.8 % of the ammonia overhead with the dissolved hydrogen; the
+nitrogen a real loop sheds). The liquid is let down to C-101 at 2000 kPa(a) (SRC-4: above 10 bar,
+preferably above 15, more preferably above 20: 2000 kPa(a) is on the last limit), which takes 98.8 % of the ammonia overhead with the dissolved hydrogen; the
 reflux drum V-102 at 313 K vents 95 % of the hydrogen with 6.4 % of the ammonia (Peng-Robinson),
 recompressed by K-104 in two stages into the feed; the liquid ammonia (38.5 t/h) is recycled. The
-1.2 % of ammonia left in C-101's bottoms (2.8 wt%) sets their bubble point at 474 K, just under
-SRC-4's preferred 200 C (a higher recovery pushes it to 515 K, beyond what HP steam at 4000 kPa(a)
+1.2 % of ammonia left in C-101's bottoms (2.8 wt%) sets their bubble point at 474 K (200.9 C),
+at SRC-4's most-preferred 200 C and below its preferred 220 C (a higher recovery pushes it to 515 K, beyond what HP steam at 4000 kPa(a)
 can boil). C-102 at 450 kPa(a) strips the rest on the bottoms' own heat (no reboiler: with one the
 model needed negative heat), with a third of the water, and K-103 recompresses the vapour into
 C-101 (the arrangement of ethanolamines-1, SRC-10). C-101's reflux 0.5 is ASSUMED.
@@ -117,9 +119,9 @@ Rejected: a single ammonia column taking all the ammonia (bottoms 515 K, see abo
 V-102 vent to the purge (it would lose about 35 kg/h of hydrogen).
 
 ## D-007 Water removal (2026-12-10)
-Decision: C-103 at 850 kPa(a) top (SRC-4 Example 2, 8.5 bar), above the 4.8 bar where the
+Decision: C-103 at 850 kPa(a) top (SRC-4 Example 2, 8.5 bar, inside its most-preferred 7-9 bar; its limit is 4 bar or more), above the 4.8 bar where the
 EDA-water azeotrope no longer exists (SRC-5): 99.5 % of the water overhead (0.06 wt% left in the
-crude, below SRC-4's 0.5 wt%), 0.1 % of the EDA lost to it (ASSUMED); the reaction water (1.88
+crude, below SRC-4's most-preferred 0.5 wt%; its limit is below 1.0 wt%), 0.1 % of the EDA lost to it (ASSUMED); the reaction water (1.88
 t/h, 0.24 wt% EDA) goes to biological treatment. Bottoms 507 K on HP steam; condenser at 446 K on
 cooling water (reflux 0.8 ASSUMED) - it could raise low-pressure steam (I-03).
 
@@ -131,9 +133,13 @@ thermo's vapour pressures (scripts/balance.py):
   (tempered-water condenser); PIP 98.9 wt%, molten to flaking or heated storage;
 - C-203 MEA at 20 kPa(a): 99.95 % of the MEA recycled hot (SRC-2), with 2 % of the PIP;
 - C-204 DETA at 5 kPa(a): DETA 98.4 wt%;
-- C-205 AEEA at 1.5 kPa(a): AEEA 92.7 wt% with 6.0 wt% AEP, which boils between DETA and AEEA
-  and is split 10/90 between them (a technical AEEA grade; a separate AEP cut is I-02); the
-  bottoms, 84 wt% TETA (with the source's others), HEP and 7 wt% AEEA, are the heavy-amine product.
+- C-205 AEEA at 1.5 kPa(a): AEEA 91.6 wt% with 6.0 wt% AEP, which boils between DETA and AEEA
+  and is split 10/90 between them (a technical AEEA grade; a separate AEP cut is I-02). HEP boils
+  at 519.2 K (SRC-11), within 4 K of AEEA (515 K), so the two hardly separate: HEP is split evenly
+  between the AEEA (1.4 wt%) and the bottoms (5.3 wt%), ASSUMED and uncertain. The bottoms are
+  the heavy-amine product: 87.5 wt% modelled as TETA, of which only about 41 wt% of the cut is TETA
+  proper (1.10 of the source's 2.33 wt% lump, D-004) and the rest unidentified heavier amines, with
+  7.2 wt% AEEA and 5.3 wt% HEP.
 Reflux ratios 1.5, 2.5, 0.8, 3 and 4 are ASSUMED (no stage count or shortcut design yet, L-1).
 
 ## D-009 Heat and power: every energy flow (2026-12-10)
@@ -159,15 +165,15 @@ off, so the column temperatures use Raoult's law instead; its latent heats are a
 | Q7 / Q8 | 2 693 / 2 299 | HP steam / cooling water, C-103 |
 | Q9 / Q10 | 2 658 / 2 528 | MP steam / cooling water, C-201 |
 | Q11 / Q12 | 193 / 167 | MP steam / tempered water, C-202 |
-| Q13 / Q14 | 1 962 / 3 716 | MP steam / cooling water, C-203 |
-| Q15 / Q16 | 385 / 406 | MP steam / cooling water, C-204 |
-| Q17 / Q18 | 333 / 507 | MP steam / cooling water, C-205 |
+| Q13 / Q14 | 1 961 / 3 716 | MP steam / cooling water, C-203 |
+| Q15 / Q16 | 386 / 406 | MP steam / cooling water, C-204 |
+| Q17 / Q18 | 338 / 513 | MP steam / cooling water, C-205 |
 | P1 to P6 | 414, 3, 5, 187, 225, 230 | P-101/102, K-101, K-102, K-103, K-104, vacuum and pumps |
 
-Per kg of amines: 3.79 kWh HP steam, 1.01 kWh MP steam, 5.04 kWh to cooling water, 0.170 kWh
+Per kg of amines: 3.79 kWh HP steam, 1.02 kWh MP steam, 5.04 kWh to cooling water, 0.170 kWh
 electricity. The ammonia column is 70 % of the steam: 41 t/h of ammonia, 6.6 kg per kg of amines,
 is evaporated at reflux 0.5 because of the 10:1 ratio. Steam levels: HP (4000 kPa(a), 523.5 K) for
-C-101 (474 K) and C-103 (507 K), MP (1500 kPa(a), 471.4 K) for the rest (422-453 K); each at least
+C-101 (474 K) and C-103 (507 K), MP (1500 kPa(a), 471.4 K) for the rest (421-453 K); each at least
 10 K below its steam's saturation (scripts/balance.py checks it).
 
 ## D-010 Hazards and the reactor screen (2026-12-10)
@@ -180,16 +186,26 @@ to cap the temperature, so the next stage needs a bed-temperature trip on the fe
 hydrogen (I-04).
 Substances (SRC-9, GHS notifications): all the amines are corrosive (H314) and skin sensitisers
 (H317); EDA, PIP and AEEA respiratory sensitisers (H334); EDA a flammable liquid (H226), PIP a
-flammable solid (H228); reproductive-toxicity notifications for PIP, DETA and AEEA. Ammonia and
-hydrogen at 12.9 MPa(a) in the loop. Hazards are not studied further at the concept stage.
+flammable solid (H228); reproductive-toxicity notifications for PIP and DETA. AEEA has a
+harmonised classification in CLP Annex VI (index 603-194-00-0): Repr. 1B (H360), Skin Corr. 1B
+(H314), Skin Sens. 1 (H317) (SRC-12); this plant sells it as a product (S35, 0.64 t/h), so its
+customers fall under the CMR rules for it (no consumer use). Whether AEEA is on the REACH SVHC
+Candidate List was not verified: ECHA's Candidate List page refused the automated fetch
+(I-08). Ammonia and hydrogen at 12.9 MPa(a) in the loop. Hazards are not studied further at the
+concept stage.
 
 ## D-011 Preliminary gate-to-gate LCI and the allocation (2026-12-10)
 Decision: `cheme assess lca --write` per kg of EDA with the five amines as co-products allocated
-by mass (70.8/5.8/10.5/10.1/2.8 %); every background `missing` in lca/lca.yaml, linked in the
+by mass (70.8/5.8/10.5/10.2/2.7 %); every background `missing` in lca/lca.yaml, linked in the
 Atlas LCI through lca/mappings.yaml (MEA to ethanolamines-1, ammonia to ammonia-1, hydrogen to
 hydrogen-1, steam as heat) and the shared mappings (electricity, cooling water, wastewater). The
 purge's flaring is a gap. The WBCSD price-ratio test could not be run (no open prices, I-05);
-mass is the physical basis for one reactor and one train, as ethanolamines-1 does. Excluded and
+mass is the physical basis for one reactor and one train, as ethanolamines-1 does: the utilities
+and the ammonia cannot be subdivided between the products. The MEA could be in part, by
+stoichiometry (1.016 kg per kg of EDA, 1.17-1.18 per kg of AEEA or DETA, 1.42 per kg of
+piperazine, about 1.25 per kg of the heavies); that would put about 5 % less MEA on EDA than mass
+allocation, a sensitivity recorded, not applied. CPC Ver. 2.1 34150 (amine-function compounds)
+classifies the dataset. Excluded and
 recorded: fugitive and storage emissions, vacuum vents, the catalyst's make-up and recovery (no
 open life figure).
 
@@ -218,7 +234,8 @@ open life figure).
 10. C-102 adiabatic, a third of the water overhead (D-006).
 11. C-103 at 850 kPa(a), 99.5 % of the water overhead, 0.1 % EDA loss, reflux 0.8 (D-007).
 12. Every refining split, pressure and reflux ratio (D-008).
-13. Column temperatures by Raoult's law; HEP's vapour pressure by Clausius-Clapeyron (D-009).
+13. Column temperatures by Raoult's law; HEP's vapour pressure by Clausius-Clapeyron through its
+    WebBook boiling point; HEP split evenly between AEEA and the heavies (D-008, D-009).
 14. Enthalpies on Peng-Robinson; efficiencies of pumps, compressors and drives (D-009).
 15. Vacuum and pump power allowance 230 kW (D-009).
 16. Steam levels 4000 and 1500 kPa(a), cooling water 298/308 K (D-009).
@@ -256,3 +273,4 @@ contract (library ADR 0027), `cheme assess lca`.
 - I-06: the ethylene dichloride route as a second entry when open sources give its ammonia ratio,
   conversion and brine balance (D-001).
 - I-07: a market for ethyleneamines and a consumer (EDTA chelating agents, #976) in the library.
+- I-08: AEEA's REACH SVHC Candidate List status, to check on ECHA's site (D-010).

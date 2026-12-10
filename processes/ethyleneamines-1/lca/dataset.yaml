@@ -55,14 +55,17 @@ production_volume:
   source: product:EDAP per hour x operation.hours_per_year (8000 h/a)
 classification:
   isic: '2011'
+  cpc: '34150'
 modelling:
   principle: attributional
   multifunctionality: 'unallocated multi-output dataset; default allocation mass: D-011: mass allocation
-    between the five amine products (70.8, 5.8, 10.5, 10.1 and 2.8 % of the product mass). They come from
+    between the five amine products (70.8, 5.8, 10.5, 10.2 and 2.7 % of the product mass). They come from
     one reactor, whose split is set for all of them at once by the catalyst, the ammonia ratio and the
-    conversion, and one separation train, so no product can be singled out as the cause of a feed or a
-    utility and subdivision is not possible; the reaction water and the purge are wastes. The amines are
-    chemically similar products sold by mass; no open, dated prices were sourced.'
+    conversion, and one separation train, so the utilities and the ammonia cannot be subdivided between
+    them; the MEA could be in part, by stoichiometry: 1.016 kg per kg of EDA, 1.17-1.18 per kg of AEEA
+    or DETA, 1.42 per kg of piperazine, about 1.25 per kg of the heavies, which would put about 5 % less
+    MEA on EDA than mass allocation does (a sensitivity, not applied). The reaction water and the purge
+    are wastes. The amines are chemically similar products sold by mass; no open, dated prices were sourced.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #1435, unreviewed'
@@ -160,11 +163,11 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1500 kPa(a)
   type: input
-  amount: 6349.999999999999
+  amount: 6355.599999999999
   unit: kWh
   link:
     source: 'flowsheet energy streams Q2, Q9, Q11, Q13, Q15 and Q17: the feed trim heater and the reboilers
-      of C-201 to C-205, 1.01 kWh per kg of amines (D-009)'
+      of C-201 to C-205, 1.02 kWh per kg of amines (D-009)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat'
   streams:
@@ -175,7 +178,7 @@ exchanges:
   - Q15
   - Q17
   source: 'flowsheet energy streams Q2, Q9, Q11, Q13, Q15 and Q17: the feed trim heater and the reboilers
-    of C-201 to C-205, 1.01 kWh per kg of amines (D-009)'
+    of C-201 to C-205, 1.02 kWh per kg of amines (D-009)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -304,7 +307,7 @@ exchanges:
 - key: product:AEEAP
   title: Aminoethylethanolamine to storage
   type: product
-  amount: 633.018
+  amount: 640.014
   unit: kg
   provenance: calculated
   streams:
@@ -317,15 +320,15 @@ exchanges:
     phase: liquid
     pressure: 3.0
     temperature: 40.0
-    purity: 0.937897
+    purity: 0.929578
     basis: mole
     component: AEEA
   composition:
     fractions:
-      DETA: 0.010360597
-      AEEA: 0.926489194
-      AEP: 0.060387383
-      HEP: 0.002762826
+      DETA: 0.010247367
+      AEEA: 0.916362285
+      AEP: 0.059727298
+      HEP: 0.013663051
     formulas:
       DETA: C4H13N3
       AEEA: C4H12N2O
@@ -335,7 +338,7 @@ exchanges:
 - key: product:HVYP
   title: Heavy amines (TETA-rich) to storage
   type: product
-  amount: 173.244
+  amount: 166.248
   unit: kg
   provenance: calculated
   streams:
@@ -348,14 +351,14 @@ exchanges:
     phase: liquid
     pressure: 3.0
     temperature: 60.0
-    purity: 0.808434
+    purity: 0.845333
     basis: mole
     component: TETA
   composition:
     fractions:
-      AEEA: 0.069087926
-      HEP: 0.090855961
-      TETA: 0.840056113
+      AEEA: 0.071995147
+      HEP: 0.052599556
+      TETA: 0.875405297
     formulas:
       AEEA: C4H12N2O
       HEP: C6H14N2O
@@ -423,7 +426,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 31534.8
+  amount: 31540.5
   unit: kWh
   link:
     source: 'flowsheet energy streams Q3, Q5, Q8, Q10, Q12, Q14, Q16 and Q18: E-103 with the compressor
@@ -457,11 +460,14 @@ allocation:
   - DETAP
   - AEEAP
   - HVYP
-  source: 'D-011: mass allocation between the five amine products (70.8, 5.8, 10.5, 10.1 and 2.8 % of
+  source: 'D-011: mass allocation between the five amine products (70.8, 5.8, 10.5, 10.2 and 2.7 % of
     the product mass). They come from one reactor, whose split is set for all of them at once by the catalyst,
-    the ammonia ratio and the conversion, and one separation train, so no product can be singled out as
-    the cause of a feed or a utility and subdivision is not possible; the reaction water and the purge
-    are wastes. The amines are chemically similar products sold by mass; no open, dated prices were sourced.'
+    the ammonia ratio and the conversion, and one separation train, so the utilities and the ammonia cannot
+    be subdivided between them; the MEA could be in part, by stoichiometry: 1.016 kg per kg of EDA, 1.17-1.18
+    per kg of AEEA or DETA, 1.42 per kg of piperazine, about 1.25 per kg of the heavies, which would put
+    about 5 % less MEA on EDA than mass allocation does (a sensitivity, not applied). The reaction water
+    and the purge are wastes. The amines are chemically similar products sold by mass; no open, dated
+    prices were sourced.'
   deviation: The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
     allocation. No open, dated prices of EDA, PIP, DETA, AEEA and TETA were sourced in this run (open
     input, DESIGN.md I-05), so the ratio is not shown; mass is used as the physical basis for similar
@@ -473,9 +479,9 @@ provenance:
   plant: Ethyleneamines (EDA, PIP, DETA, AEEA, TETA) by reductive amination of monoethanolamine (50 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:53b5c5ed4813e774e29470946255536791483706ef072a7fb4215260a5af1b62
-    lca/lca.yaml: sha256:69b7761e3edcc8efe4843832fb32a5eb9a4129c8807e2a0c5646d1f49f027696
-    process.yaml: sha256:7e9b2e9ba7351fe5984fad9db9c29a1a15ee064e77ea37abeb7c245f422567d6
-    process/flowsheet.yaml: sha256:8b12fa68fc6e071ed91c5f8d6d7e085f7ea5ef212ff7f8ec673f8916bf964425
-    process/materials.yaml: sha256:11653e5eac4d30a1fae4072b2a463da46985d7ed0376988778fef64d47f79b3f
+    equipment/equipment-list.yaml: sha256:166f5085bca925ee0735e28ba97d06c9469da26ce1e5589f62092e23717a2985
+    lca/lca.yaml: sha256:d53bd71053defa1dbe908a683e2607a16851453c3d4443f89ebe611d04ca3e8f
+    process.yaml: sha256:d53612779b092490c278f8c9aecb1bec9cbd4c523695257e2d90342cea310c12
+    process/flowsheet.yaml: sha256:1327ad571f71ea9fb1ba81f310ec92020884fef9e96c4bdd0e9f4a6609b940e5
+    process/materials.yaml: sha256:74d9d05360f9adede3ebe503d3efbef51d03e17ae7614db7a1f530263b769d4d
     process/simulation.yaml: sha256:b26b14b87301e4a585bbb12f622294c3b7be526102396ca1c49f838272919958

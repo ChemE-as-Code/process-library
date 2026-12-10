@@ -312,7 +312,7 @@ steps:
       outlets:
         top: {H2: 1.0, NH3: 0.988, H2O: 0.0005}
       provenance: assumed
-      source: "D-006: ASSUMED split; ammonia taken overhead at 2000 kPa(a) and condensed on cooling water, the dissolved hydrogen with it; 1.2 % of the ammonia left in the bottoms (about 3 wt%) so that they boil near 470 K (US 11 492 324 B2, SRC-4: first stage above 10, preferably 20 bar, bottoms below 200 C), stripped in C-102"
+      source: "D-006: ASSUMED split; ammonia taken overhead at 2000 kPa(a) and condensed on cooling water, the dissolved hydrogen with it; 1.2 % of the ammonia left in the bottoms (about 3 wt%) so that they boil at 474 K, 200.9 C (US 11 492 324 B2, SRC-4: first stage above 10 bar, preferably above 15, more preferably above 20, which 2000 kPa(a) is on; bottoms below 250 C, preferably below 220, most preferably below 200), stripped in C-102"
     links: [{target: equipment, ref: C-101}]
     ports:
       - {id: in, direction: in, delegates: in}
@@ -375,7 +375,7 @@ steps:
       outlets:
         top: {H2O: 0.995, EDA: 0.001}
       provenance: assumed
-      source: "D-007: ASSUMED split; water taken overhead at 850 kPa(a), above 4.8 bar where the EDA-water azeotrope no longer exists (US 9 828 329 B2, SRC-5) and at US 11 492 324 B2's 8.5 bar (SRC-4, Example 2: bottoms below 0.5 wt% water); 0.1 % of the EDA lost to the water"
+      source: "D-007: ASSUMED split; water taken overhead at 850 kPa(a), above 4.8 bar where the EDA-water azeotrope no longer exists (US 9 828 329 B2, SRC-5) and at US 11 492 324 B2's 8.5 bar (SRC-4, Example 2; most preferably 7-9 bar, limit 4 bar or more; bottom water most preferably below 0.5 wt%, limit below 1.0 wt%); 0.1 % of the EDA lost to the water"
     links: [{target: equipment, ref: C-103}]
     ports:
       - {id: in, direction: in}
@@ -455,9 +455,9 @@ steps:
     class: Distilling
     recovery:
       outlets:
-        top: {DETA: 1.0, AEP: 1.0, AEEA: 0.98, HEP: 0.10}
+        top: {DETA: 1.0, AEP: 1.0, AEEA: 0.98, HEP: 0.5}
       provenance: assumed
-      source: "D-008: ASSUMED split; AEEA overhead at 1.5 kPa(a) with the AEP, the heavy amines (TETA and heavier, HEP) at the bottom with 2 % of the AEEA"
+      source: "D-008: ASSUMED split; AEEA overhead at 1.5 kPa(a) with the AEP, the heavy amines (TETA and heavier) at the bottom with 2 % of the AEEA; HEP (519.2 K, NIST WebBook) boils within 4 K of AEEA (515 K) and is split evenly between the two, an uncertain split (D-008)"
     links: [{target: equipment, ref: C-205}]
     ports:
       - {id: in, direction: in}
@@ -490,7 +490,7 @@ streams:
         pressure: {value: 2000, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: ammonia-1's product, anhydrous liquid ammonia"}
-        flow: {value: 1382.12, provenance: calculated, source: 'cheme process propagate: spec ratio (S10 NH3 per S10 MEA (mole) 10)', fingerprint: 0b0033b2b1d475e8}
+        flow: {value: 1382.12, provenance: calculated, source: 'cheme process propagate: spec ratio (S10 NH3 per S10 MEA (mole) 10)', fingerprint: 64bc37f082189e31}
   - id: S3
     title: Make-up hydrogen
     from: H2F.out
@@ -502,7 +502,7 @@ streams:
         pressure: {value: 2850, provenance: assumed, source: "D-003: hydrogen-1's product pressure"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2: 1.0}, provenance: assumed, source: "D-003: hydrogen-1's 99.9 mol% hydrogen, taken as pure"}
-        flow: {value: 3.10597, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S10 H2 mole fraction 0.04)', fingerprint: 0b0033b2b1d475e8}
+        flow: {value: 3.10597, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S10 H2 mole fraction 0.04)', fingerprint: 64bc37f082189e31}
   - id: S4
     title: Compressed make-up hydrogen
     from: K101.out
@@ -645,8 +645,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006"}
         pressure: {value: 12300, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 395.289, provenance: calculated, source: 'cheme process propagate: recycle X101 from S9 (tear, broyden)', fingerprint: e5c380f0df07d756}
-        composition: {basis: mole_fraction, values: {H2: 0.840989, NH3: 0.159011, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S9 (tear, broyden)', fingerprint: e5c380f0df07d756}
+        flow: {value: 395.289, provenance: calculated, source: 'cheme process propagate: recycle X101 from S9 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
+        composition: {basis: mole_fraction, values: {H2: 0.840989, NH3: 0.159011, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S9 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
   - id: S16
     title: Separator liquid to C-101
     from: V101.liq
@@ -693,8 +693,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006: after K-104's aftercooler, the ammonia partly condensed"}
         pressure: {value: 12950, provenance: assumed, source: "D-006: K-104's discharge into the feed header"}
         phase: {value: two-phase, provenance: assumed, source: "D-006"}
-        flow: {value: 2702.74, provenance: calculated, source: 'cheme process propagate: recycle K104 from S18 (tear, broyden)', fingerprint: e5c380f0df07d756}
-        composition: {basis: mole_fraction, values: {H2: 0.189237, NH3: 0.810763, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K104 from S18 (tear, broyden)', fingerprint: e5c380f0df07d756}
+        flow: {value: 2702.74, provenance: calculated, source: 'cheme process propagate: recycle K104 from S18 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
+        composition: {basis: mole_fraction, values: {H2: 0.189237, NH3: 0.810763, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K104 from S18 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
   - id: S19
     title: Recycle liquid ammonia
     from: V102.liq
@@ -705,8 +705,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-006"}
         pressure: {value: 2000, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 38470.1, provenance: calculated, source: 'cheme process propagate: recycle V102 from S17 (tear, broyden)', fingerprint: e5c380f0df07d756}
-        composition: {basis: mole_fraction, values: {H2: 0.000839234, NH3: 0.999126, H2O: 3.45731e-05, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V102 from S17 (tear, broyden)', fingerprint: e5c380f0df07d756}
+        flow: {value: 38470.1, provenance: calculated, source: 'cheme process propagate: recycle V102 from S17 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
+        composition: {basis: mole_fraction, values: {H2: 0.000839234, NH3: 0.999126, H2O: 3.45731e-05, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V102 from S17 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
   - id: S21
     title: C-101 bottoms to the stripper
     from: C101.bot
@@ -741,8 +741,8 @@ streams:
         temperature: {value: 624.29, provenance: assumed, source: "scripts/balance.py: K-103's discharge, one stage, isentropic efficiency 0.75 (D-006, D-009)"}
         pressure: {value: 2050, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 1427.89, provenance: calculated, source: 'cheme process propagate: recycle K103 from S22 (tear, broyden)', fingerprint: e5c380f0df07d756}
-        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.362434, H2O: 0.637566, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K103 from S22 (tear, broyden)', fingerprint: e5c380f0df07d756}
+        flow: {value: 1427.89, provenance: calculated, source: 'cheme process propagate: recycle K103 from S22 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
+        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.362434, H2O: 0.637566, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K103 from S22 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
   - id: S24
     title: C-102 bottoms (water and amines) to dewatering
     from: C102.bot
@@ -837,8 +837,8 @@ streams:
         temperature: {value: 397.99, provenance: assumed, source: "scripts/balance.py: C-203's condensate at its bubble point at 20 kPa(a), thermo's vapour pressures and Raoult's law (D-008)"}
         pressure: {value: 300, provenance: assumed, source: "D-008: pumped to P-102's suction"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 8571.4, provenance: calculated, source: 'cheme process propagate: recycle C203 from S30 (tear, broyden)', fingerprint: e5c380f0df07d756}
-        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.999262, EDA: 0.0, PIP: 0.000602036, DETA: 0.000136364, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C203 from S30 (tear, broyden)', fingerprint: e5c380f0df07d756}
+        flow: {value: 8571.4, provenance: calculated, source: 'cheme process propagate: recycle C203 from S30 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
+        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.999262, EDA: 0.0, PIP: 0.000602036, DETA: 0.000136364, AEEA: 0.0, AEP: 0.0, HEP: 0.0, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C203 from S30 (tear, broyden)', fingerprint: 8e5f20d272dec8b0}
   - id: S32
     title: C-203 bottoms
     from: C203.bot
@@ -846,7 +846,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 442.09, provenance: assumed, source: "scripts/balance.py: bubble point at 25 kPa(a), thermo's vapour pressures and Raoult's law (D-008)"}
+        temperature: {value: 442.07, provenance: assumed, source: "scripts/balance.py: bubble point at 25 kPa(a), thermo's vapour pressures and Raoult's law (D-008)"}
         pressure: {value: 25, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
         flow: {value: 1465.88, provenance: calculated, source: 'cheme process propagate: separator C203 from S30', fingerprint: b4193ba3ba197318}
@@ -870,7 +870,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 435.76, provenance: assumed, source: "scripts/balance.py: bubble point at 7 kPa(a), thermo's vapour pressures and Raoult's law (D-008)"}
+        temperature: {value: 435.69, provenance: assumed, source: "scripts/balance.py: bubble point at 7 kPa(a), thermo's vapour pressures and Raoult's law (D-008)"}
         pressure: {value: 7, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
         flow: {value: 806.262, provenance: calculated, source: 'cheme process propagate: separator C204 from S32', fingerprint: 30e6ff025c39c9c1}
@@ -885,8 +885,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled to storage"}
         pressure: {value: 300, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 633.018, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: 1298e85490f8b77a}
-        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0105882, AEEA: 0.937897, AEP: 0.0492769, HEP: 0.00223748, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: 1298e85490f8b77a}
+        flow: {value: 640.014, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: b1060f5dfdfcb28d}
+        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0104943, AEEA: 0.929578, AEP: 0.0488398, HEP: 0.0110881, TETA: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: b1060f5dfdfcb28d}
   - id: S36
     title: Heavy amines (TETA-rich)
     from: C205.bot
@@ -897,8 +897,8 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "D-008: cooled to heated storage"}
         pressure: {value: 300, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 173.244, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: 1298e85490f8b77a}
-        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0933527, AEP: 0.0, HEP: 0.098213, TETA: 0.808434}, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: 1298e85490f8b77a}
+        flow: {value: 166.248, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: b1060f5dfdfcb28d}
+        composition: {basis: mole_fraction, values: {H2: 0.0, NH3: 0.0, H2O: 0.0, MEA: 0.0, EDA: 0.0, PIP: 0.0, DETA: 0.0, AEEA: 0.0976136, AEP: 0.0, HEP: 0.0570532, TETA: 0.845333}, provenance: calculated, source: 'cheme process propagate: separator C205 from S34', fingerprint: b1060f5dfdfcb28d}
   # energy streams: every duty and power from scripts/balance.py (D-009)
   - {id: Q1, title: "Feed-effluent exchanger E-101", kind: energy, from: E101H.heat, to: E101C.heat, state: {design: {duty: {value: 13447.2, provenance: assumed, source: "scripts/balance.py: S11 cooled to S12 on the Peng-Robinson basis (D-005, D-009)"}}}}
   - {id: Q2, title: "MP steam to the reactor feed trim heater E-102", kind: energy, from: MPS.h101, to: H101.stm, state: {design: {duty: {value: 818.9, provenance: assumed, source: "scripts/balance.py: S8 heated to the bed inlet S10, 443.15 K (D-005, D-009)"}}}}
@@ -911,12 +911,12 @@ streams:
   - {id: Q10, title: "C-201 condenser and EDA cooler", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 2527.8, provenance: assumed, source: "scripts/balance.py: the EDA overhead condensed at 392 K at reflux 1.5 (ASSUMED) and cooled to 313.15 K (D-008)"}}}}
   - {id: Q11, title: "MP steam to C-202's reboiler", kind: energy, from: MPS.c202, to: C202.stm, state: {design: {duty: {value: 193.1, provenance: assumed, source: "scripts/balance.py: C-202's balance with its condenser Q12"}}}}
   - {id: Q12, title: "C-202 condenser (tempered, above PIP's melting point)", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 167.1, provenance: assumed, source: "scripts/balance.py: the PIP overhead condensed at 404 K at reflux 2.5 (ASSUMED), tempered water above PIP's 379 K melting point, rundown at 393 K (D-008)"}}}}
-  - {id: Q13, title: "MP steam to C-203's reboiler", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 1961.5, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q14"}}}}
+  - {id: Q13, title: "MP steam to C-203's reboiler", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 1961.0, provenance: assumed, source: "scripts/balance.py: C-203's balance with its condenser Q14"}}}}
   - {id: Q14, title: "C-203 condenser", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 3716.0, provenance: assumed, source: "scripts/balance.py: the MEA overhead condensed at 398 K at reflux 0.8 (ASSUMED), recycled hot (D-008)"}}}}
-  - {id: Q15, title: "MP steam to C-204's reboiler", kind: energy, from: MPS.c204, to: C204.stm, state: {design: {duty: {value: 385.4, provenance: assumed, source: "scripts/balance.py: C-204's balance with its condenser Q16"}}}}
+  - {id: Q15, title: "MP steam to C-204's reboiler", kind: energy, from: MPS.c204, to: C204.stm, state: {design: {duty: {value: 385.9, provenance: assumed, source: "scripts/balance.py: C-204's balance with its condenser Q16"}}}}
   - {id: Q16, title: "C-204 condenser and DETA cooler", kind: energy, from: C204.cw, to: CW.c204, state: {design: {duty: {value: 405.8, provenance: assumed, source: "scripts/balance.py: the DETA overhead condensed at 386 K at reflux 3.0 (ASSUMED) and cooled to 313.15 K (D-008)"}}}}
-  - {id: Q17, title: "MP steam to C-205's reboiler", kind: energy, from: MPS.c205, to: C205.stm, state: {design: {duty: {value: 332.7, provenance: assumed, source: "scripts/balance.py: C-205's balance with its condenser and coolers Q18"}}}}
-  - {id: Q18, title: "C-205 condenser and the AEEA and heavy-amines coolers", kind: energy, from: C205.cw, to: CW.c205, state: {design: {duty: {value: 507.3, provenance: assumed, source: "scripts/balance.py: the AEEA overhead condensed at 398 K at reflux 4.0 (ASSUMED) and cooled to 313.15 K, the heavy amines cooled from 422 to 333 K (D-008)"}}}}
+  - {id: Q17, title: "MP steam to C-205's reboiler", kind: energy, from: MPS.c205, to: C205.stm, state: {design: {duty: {value: 338.3, provenance: assumed, source: "scripts/balance.py: C-205's balance with its condenser and coolers Q18"}}}}
+  - {id: Q18, title: "C-205 condenser and the AEEA and heavy-amines coolers", kind: energy, from: C205.cw, to: CW.c205, state: {design: {duty: {value: 513.0, provenance: assumed, source: "scripts/balance.py: the AEEA overhead condensed at 398 K at reflux 4.0 (ASSUMED) and cooled to 313.15 K, the heavy amines cooled from 422 to 333 K (D-008)"}}}}
   - {id: P1, title: "High-pressure feed pumps P-101 (ammonia) and P-102 (MEA)", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 414.4, provenance: assumed, source: "scripts/balance.py: P-101 (ammonia, 600 kg/m3, from 2000 kPa(a)) and P-102 (MEA, 1000 kg/m3, from 300 kPa(a)) to 12 950 kPa(a), efficiency 0.65, drive 0.95, ASSUMED"}}}}
   - {id: P2, title: "Make-up hydrogen compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 2.9, provenance: assumed, source: "scripts/balance.py: K-101, 2850 to 12 300 kPa(a), isentropic efficiency 0.75, drive 0.95, ASSUMED"}}}}
   - {id: P3, title: "Recycle gas compressor K-102", kind: energy, from: POWER.k102, to: K102.pw, state: {design: {duty: {value: 4.8, provenance: assumed, source: "scripts/balance.py: K-102, 12 300 to 12 950 kPa(a), isentropic efficiency 0.75, drive 0.95, ASSUMED"}}}}
