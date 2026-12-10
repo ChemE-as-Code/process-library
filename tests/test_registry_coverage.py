@@ -100,6 +100,8 @@ NO_REGISTRY_IDENTITY = {
     "co2-electrolysis-bpm-1/consumable:cathode-gde-ag": ARTICLE,
     "co2-electrolysis-bpm-1/consumable:cathode-gdl-carbon": ARTICLE,
     "co2-electrolysis-bpm-1/consumable:membrane-bpm": ARTICLE,
+    "cocarboxylase-1/consumable:strong-acid-resin": SORBENT,
+    "cocarboxylase-1/consumable:weak-base-resin": SORBENT,
     "cumene-1/product:HEAVY": FUEL_RESIDUE,
     "ethanol-1/consumable:hydration-catalyst": CATALYST,
     "ethanol-1/consumable:molecular-sieve": SORBENT,
@@ -162,6 +164,8 @@ NO_REGISTRY_IDENTITY = {
     "terephthalic-acid-1/consumable:manganese-acetate": "manganese(II) acetate tetrahydrate, the oxidation catalyst's make-up: no registry entry yet (its identifiers not verified in #599)",
     "terephthalic-acid-1/consumable:oxidiser-catalyst": CATALYST,
     "titanium-dioxide-1/consumable:still-oil": "a mineral oil of no fixed composition",
+    "tris-1/feed:NIF": CATALYST,
+    "tris-1/consumable:raney-nickel": CATALYST,
     "utility-chiller/consumable:lube-oil": "a polyolester refrigeration compressor oil of no fixed composition",
     "vcm-1/consumable:oxychlorination-catalyst": CATALYST,
 }

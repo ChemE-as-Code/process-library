@@ -1,0 +1,76 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:fdd61cbd5dab785edc00ad4da78843315e6ee51b1be71f7c8a69d77e8e42f18e
+#
+# The header of process/materials.yaml:
+# Components and templates of ethylamines-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8), single facts with the package named, not
+# open data (library ADR 0037); no table copied:
+# - ideal_gas: printed by `cheme chemistry thermo` (core 1.14.0 with chemicals 1.5.2): ATcT
+#   formation enthalpies for ethanol, ammonia, water and methane, CRC for the three ethylamines;
+#   CRC entropies (YAWS for diethylamine and triethylamine); Poling (5th ed.) heat-capacity
+#   polynomials. R-101's duty is calculated from these on the ideal-gas basis (a gas-phase step).
+# - normal boiling points as thermo 0.6.1 / chemicals 1.5.2 give them;
+# - liquid_heat_capacity: thermo 0.6.1's liquid heat capacity at about 330 K (the middle of the
+#   separation train's range, 300 to 450 K), rounded, ASSUMED constant (scripts/balance.py,
+#   D-008). Hydrogen and methane are supercritical here and are only ever counted as gas.
+# Ethanol, the three ethylamines and water are named MEA, DEA, TEA after the ethylamine patents
+# (monoethylamine, diethylamine, triethylamine); they are not the ethanolamines of
+# ethanolamines-1. The by-products other than the hydrocarbons (acetonitrile, n-butylamine and
+# other higher amines) are not modelled (D-004).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethanol
+    Label: Ethanol
+    CASRegistryNumber: 64-17-5
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 351.57, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: ch4
+    Label: Methane (stands for the hydrocarbon by-products)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: monoethylamine_ethanamine
+    Label: Monoethylamine (ethanamine)
+    CASRegistryNumber: 75-04-7
+    MolecularFormula: C2H7N
+    MolecularWeight: {value: 45.085, unit: kg/kmol}
+    NormalBoilingPoint: {value: 289.75, unit: K}
+  - id: diethylamine
+    Label: Diethylamine
+    CASRegistryNumber: 109-89-7
+    MolecularFormula: C4H11N
+    MolecularWeight: {value: 73.139, unit: kg/kmol}
+    NormalBoilingPoint: {value: 328.55, unit: K}
+  - id: triethylamine
+    Label: Triethylamine
+    CASRegistryNumber: 121-44-8
+    MolecularFormula: C6H15N
+    MolecularWeight: {value: 101.193, unit: kg/kmol}
+    NormalBoilingPoint: {value: 361.95, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

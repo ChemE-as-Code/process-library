@@ -1,0 +1,37 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
+# set yet (basic engineering); the materials named are usual choices, to be confirmed. All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: eq_v102, TagName: V-102, type: Vessel, EquipmentDescription: "Liquid feed drum: fresh ethanol and ammonia, recycle ammonia and recycle ethanol",
+     note: "1650 kPa(a), about 308 K; 9.6 t/h through it (S5); carbon steel for ammonia and amines (to be confirmed, D-009)."}
+  - {id: eq_p101, TagName: P-101, type: Pump, EquipmentDescription: "Liquid feed pumps to the vaporiser",
+     note: "9.6 t/h from 1650 to 2300 kPa(a), 4 kW electric (P1, efficiency 0.65 and drive 0.95 ASSUMED, D-008)."}
+  - {id: eq_e101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Feed vaporiser: the liquid feed vaporised and superheated to 450 K",
+     note: "3.41 MW: 0.41 MW from R-101 by the heat-transfer-fluid loop (Q1) and 3.00 MW of MP steam (Q2); dew point of the feed 413 K at 2200 kPa(a) (scripts/balance.py, D-008)."}
+  - {id: eq_e102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Feed/effluent exchanger",
+     note: "0.71 MW (Q14): the mixed feed from 401 to 473 K, the effluent from 489 to 419 K, 10 K above its dew point (D-008)."}
+  - {id: eq_r101, TagName: R-101, type: TubularReactor, EquipmentDescription: "Amination reactor: multitubular fixed bed of cobalt on neutral alumina, shell-side heat-transfer fluid",
+     note: "473 K in, 489 K out (420 F), 1825 kPa(a) at the outlet (250 psig), ammonia/ethanol/hydrogen 4/1/1 mol, GHSV 1000 h-1 (US 4,314,084 A, SRC-1, D-004); 0.41 MW removed to the fluid (Q1, cheme process propagate); about 17 m3 of catalyst for 17.4 kNm3/h of feed gas (777 kmol/h, methane included) at GHSV 1000 h-1 (an estimate on the ideal-gas volume of S10 at 273 K, 101.3 kPa, ASSUMED basis of the GHSV); catalyst life and regeneration not sourced (O-3)."}
+  - {id: eq_e103, TagName: E-103, type: HeatExchanger, EquipmentDescription: "Effluent condenser",
+     note: "3.81 MW to cooling water (Q3): the effluent from 419 to 313 K, partly condensed (D-008)."}
+  - {id: eq_v101, TagName: V-101, type: Vessel, EquipmentDescription: "High-pressure separator",
+     note: "1750 kPa(a), 313 K; 5.6 t/h of gas (hydrogen, methane, ammonia) to the recycle; split from a Raoult flash (D-005)."}
+  - {id: eq_k101, TagName: K-101, type: Compressor, EquipmentDescription: "Recycle-gas compressor",
+     note: "5.3 t/h from 1750 to 2200 kPa(a), 313 to 336 K, 94 kW electric (P2, isentropic efficiency 0.75 and drive 0.95 ASSUMED, D-008)."}
+  - {id: eq_a101, TagName: A-101, type: Column, EquipmentDescription: "Purge-gas water scrubber",
+     note: "5 % of the V-101 gas (280 kg/h) washed with 500 kg/h of demineralised water at 1750 kPa(a); 99 % of its ammonia to C-101 with the liquor; the washed gas (hydrogen and methane) to the site's flare (D-005)."}
+  - {id: eq_c101, TagName: C-101, type: Column, EquipmentDescription: "Ammonia column with total condenser",
+     note: "1700 kPa(a) top, liquid ammonia at 316 K (1.48 MW to cooling water, Q5, reflux 0.5 ASSUMED), 3.3 t/h recycled; bottoms 449 K at 1750 kPa(a); reboiler 2.23 MW of MP steam (Q4), D-005."}
+  - {id: eq_c102, TagName: C-102, type: Column, EquipmentDescription: "MEA/DEA column: MEA and DEA overhead, TEA, ethanol and water at the bottom",
+     note: "200 kPa(a) top (320 K), bottoms 393 K; 40 theoretical plates, feed on plate 10 and reflux 2.5 (US 4,152,219 A, example, SRC-4); condenser 1.64 MW (Q7), reboiler 1.13 MW of LP steam (Q6), D-006."}
+  - {id: eq_c103, TagName: C-103, type: Column, EquipmentDescription: "MEA column: MEA overhead, DEA bottoms",
+     note: "300 kPa(a) (3 bar), 27 theoretical plates, reflux 1.5 (US 4,152,219 A, SRC-4); MEA 99.9 wt% at 320 K, DEA 99.9 wt% bottoms (366 K) cooled to 313 K; condenser and cooler 0.68 MW (Q9), reboiler 0.67 MW of LP steam (Q8), D-006."}
+  - {id: eq_c104, TagName: C-104, type: Column, EquipmentDescription: "TEA recovery: decanter and TEA column (azeotropes overhead back to the decanter)",
+     note: "Decanter at 60-75 C and a TEA column at about atmospheric pressure (US 5,840,987 A, SRC-6; US 4,152,219 A, SRC-4); TEA 99.9 wt% bottoms; reboiler 0.07 MW of LP steam (Q10, boil-up ASSUMED); condenser, decanter and coolers 0.25 MW (Q11), D-006."}
+  - {id: eq_c105, TagName: C-105, type: Column, EquipmentDescription: "Ethanol recovery column",
+     note: "110 kPa(a) top, aqueous ethanol (with the DEA and TEA traces) at 351 K recycled to V-102 (S4); water bottoms at about 378 K cooled to 313 K to treatment; condenser and cooler 0.37 MW (Q13, reflux 2.0 ASSUMED), reboiler 0.30 MW of LP steam (Q12), D-007."}

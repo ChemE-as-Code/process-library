@@ -1,0 +1,19 @@
+# ethylamines-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `dataset` (an Atlas producer).
+#
+# Linked here: the ethanol, the ammonia and the hydrogen to their Atlas producers, the MP and LP
+# steam counted as heat delivered (kWh), the scrubber water to deionised water and the reaction
+# water to treatment by mass. Electricity and cooling water are linked by the shared
+# lci/mappings.yaml. The flaring of the purge gas is a gap; lca/lca.yaml names the activity it
+# should connect to (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ETOHF": {dataset: {path: processes/ethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer ethanol-1, anhydrous ethanol by direct hydration of ethylene, the anhydrous grade this feed takes, kg for kg (D-003); bioethanol-1 (anhydrous fuel ethanol from corn) is the bio-based alternative, a scenario not linked here"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia, the feed this plant takes (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), let down to the recycle-gas loop's 2200 kPa(a) (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised scrubber water by mass: the shared entry is water, deionised (D-005)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the feed vaporiser E-101 and the C-101 reboiler, counted as heat delivered (kWh), D-008"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboilers of C-102 to C-105, counted as heat delivered (kWh), D-008"}
+  "product:WW": {use: wastewater, source: "the reaction water (C-105 bottoms, about 400 ppm(wt) ethanol) to treatment by mass, as the shared unit proxy converts it (1 m3 = 1000 kg), D-007"}

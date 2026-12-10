@@ -1,0 +1,186 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg DEAP",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:758bf32a0a2c243ae5dd9c9c75d843479b3df6c053e0bd9f71f75c5b17804ff8",
+    "process/materials.yaml": "sha256:fdd61cbd5dab785edc00ad4da78843315e6ee51b1be71f7c8a69d77e8e42f18e",
+    "process/flowsheet.yaml": "sha256:53ce0bbff80dad42f943126c938a1e263feb7c39d97fdf930d14bfc7439f2cf6",
+    "lca/lca.yaml": "sha256:14e6b0b5447a2600c6c10cba0f792949fac17cf1bcfb240b87e388bfb616b428",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:4ba2243d4a5834d50707016153f9dfba3bd42abd099516fe1cce7871ebee08f6",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 10,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:ETOHF": "gap",
+      "feed:NH3F": "gap",
+      "feed:H2F": "gap",
+      "feed:DMW": "gap",
+      "feed:MPS": "gap",
+      "feed:LPS": "gap",
+      "feed:POWER": "gap",
+      "product:MEAP": "none",
+      "product:DEAP": "none",
+      "product:TEAP": "none",
+      "product:PURGE": "gap",
+      "product:WW": "gap",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.4,
+    "C": 4.0,
+    "dqr_pef": 2.6,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 10
+  },
+  "balance": {
+    "dataset": "ethylamines-mea-dea-tea-from-ethanol-ammonia-and-hydrogen-about-4-t-h",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 6503.9238,
+      "out": 6503.918,
+      "residual": 0.0058,
+      "relative": 1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 2528.960906466,
+        "out": 2528.95695409,
+        "residual": 0.003952377,
+        "relative": 2e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 915.41525383,
+        "out": 915.414261852,
+        "residual": 0.000991978,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 931.176411837,
+        "out": 931.175844131,
+        "residual": 0.000567707,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 2128.371227867,
+        "out": 2128.370939928,
+        "residual": 0.000287939,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 2528.960906466,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 2460.924869932,
+        "outputs": 68.032084158
+      },
+      "declared_outputs": {},
+      "in": 2528.960906466,
+      "out": 2528.95695409,
+      "residual": 0.003952377,
+      "relative": 2e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 7394.4,
+        "electricity": 128.4,
+        "heat rejected": 8218.2
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:catalyst-regeneration": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}
