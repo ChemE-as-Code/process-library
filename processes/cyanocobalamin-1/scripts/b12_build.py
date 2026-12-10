@@ -203,8 +203,8 @@ def reactions(conv):
             f"D-010: {int(v*100)} % of the {name} converted to biogas in the high-rate digester (ASSUMED; the cells' volatile solids destruction of 40-50 % is a textbook range)",
             0.0, "D-009: ASSUMED 0 (mesophilic, near thermoneutral)", "mesophilic anaerobic granular sludge, 308 K")
     add("BOIL", "Combustion of biogas methane in the on-site boiler", {"CH4": -1.0, "O2": -2.0, "CO2": 1.0, "H2O": 2.0}, "CH4", 0.99,
-        "D-010: 99 % burn-out ASSUMED", -802300.0,
-        "D-009: lower heating value of methane, -802.3 kJ/mol (NIST Chemistry WebBook formation enthalpies: CH4 -74.6, CO2 -393.5, H2O(g) -241.8 kJ/mol); "
+        "D-010: 99 % burn-out ASSUMED", IDEAL_GAS["CO2"][0] + 2 * IDEAL_GAS["H2O"][0] - IDEAL_GAS["CH4"][0],
+        "D-009: lower heating value of methane, -802.6 kJ/mol, from the ideal-gas formation enthalpies of the components (ATcT: CH4 -74.53, CO2 -393.47, H2O(g) -241.82 kJ/mol); "
         "core computes the boiler's duty from the ideal-gas formation data instead (a gas-phase step, D-010)", phase="vapor")
     return {"schema": "cheme/reactions/v1", "kind": "reactions", "reactions": R}
 
@@ -451,7 +451,7 @@ product("B12P", "Cyanocobalamin crystals, dried (product)")
 product("VENT", "Fermenter and seed off-gas through the exhaust filters", "off_gas")
 product("STACK", "Boiler flue gas", "off_gas")
 product("BGX", "Surplus biogas (fired for the finishing-suite air heating and the steam-in-place, D-010)", "off_gas")
-product("EFF", "Digester effluent to aerobic polishing and discharge", "wastewater")
+product("EFF", "Digester effluent to activated-sludge treatment and discharge", "wastewater")
 product("FUG", "Fugitive biogas (1.5 % of the digester methane, ASSUMED)", "off_gas")
 product("BGSTEAM", "Heat of the biogas boiler to the sterilisers and extraction heater (internal)", "utility",
         UT("steam", level="LP"))
@@ -618,7 +618,8 @@ AN_IN = {"SUC": BROTH["SUC"], "BET": BROTH["BET"], "ACE": (DT - ACE_PROD_LOSS - 
 AN_CONV = {"SUC": 0.95, "BET": 0.90, "ACE": 0.90, "X": 0.50, "NSM": 0.30, "CSLO": 0.60}
 for k_, kg_ in AN_IN.items():
     ch4 += AN_CONV[k_] * kg_ / c.M[k_] * buswell(k_)["CH4"]          # kmol CH4 per batch
-LHV = 802.3e3 / 1000.0   # MJ/kmol
+# MJ/kmol, CH4 + 2 O2 -> CO2 + 2 H2O(g) from the ideal-gas formation enthalpies above (802.6)
+LHV = -(IDEAL_GAS["CO2"][0] + 2 * IDEAL_GAS["H2O"][0] - IDEAL_GAS["CH4"][0]) / 1000.0
 BOILER_EFF = 0.9
 CP_BROTH = 3.8
 mass_med = total(MED)

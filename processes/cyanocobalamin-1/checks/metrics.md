@@ -4,14 +4,14 @@ Per kg of B12P (component B12S): 1.12501 kg/h.
 
 | metric | kg/kg |
 |---|---|
-| PMI | 1.088e+04 |
+| PMI | 1.084e+04 |
 | PMI reagents | 1847 |
 | PMI solvents | 84.4 |
 | PMI water | 8892 |
-| PMI consumables | 58.46 |
+| PMI consumables | 12.56 |
 | PMI unclassified | 0 |
-| complete E-factor (cEF = PMI - 1) | 1.088e+04 |
-| simple E-factor (sEF, no solvents or water) | 1904 |
+| complete E-factor (cEF = PMI - 1) | 1.084e+04 |
+| simple E-factor (sEF, no solvents or water) | 1859 |
 | solvent intensity | 84.4 |
 | water intensity | 8892 |
 
@@ -19,7 +19,7 @@ Solvents leaving the plant (kg/kg): other waste 8.44, in product 0.002865
 
 Classes: H2O water (formula H2O); SUC reagents (declared pmi_class reagent); NSM reagents (reactant of AN_NSM); ASH reagents (declared pmi_class reagent); CSLO reagents (reactant of AN_CSLO); BET reagents (reactant of BETM); DMBI reagents (reactant of PROD); COCL reagents (reactant of PROD); DAP reagents (reactant of PROD); NH3 reagents (reactant of GROWS); NACN reagents (reactant of CNC); NAOH reagents (declared pmi_class reagent); H2O2 reagents (reactant of CD); ACE solvents (declared pmi_class solvent); H2SO4 reagents (reactant of NEUT)
 
-Consumables (kg/kg): surplus-biogas-flared 25.05, effluent-ferric-chloride 30.64, resin-adsorbent 0.5306, alumina-adsorbent 2.238
+Consumables (kg/kg): effluent-ferric-chloride 9.789, resin-adsorbent 0.5306, alumina-adsorbent 2.238
 
 Left out (utilities): BGS, POWER, AIRF, AIRB.
 

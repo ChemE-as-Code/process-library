@@ -95,14 +95,14 @@ factors:
   title: 'Activated-sludge treatment of the digester effluent: its own N2O and CH4, per kg of effluent'
   unit: kg
   values:
-    climate-change: 0.0633352
+    climate-change: 0.0628613
   status: ESTIMATE
   source: D-010; IPCC 2019 Refinement Vol. 5 ch. 6; utility-wwtp DESIGN D-005
   year: 2026
   location: GLO
-  basis: 'N2O 1.867 kg per kg of product (0.016 kg N2O-N per kg of the 70.9 kg N treated and 0.005 per kg of the 10.6 kg N discharged, IPCC 2019 Refinement) x 273, plus CH4 2.10 kg (0.25 kg CH4/kg COD x MCF 0.03 x the COD
-    not leaving in the sludge) x 27.0 (biogenic), over 8944 kg of effluent per kg of product: 566.4 kg CO2e per kg of product; the method of utility-wwtp D-005; the alkalinity the nitrification and the ferric chloride consume
-    is the digester''s bicarbonate (biogenic CO2, not charged); the sludge is cut off as in utility-wwtp'
+  basis: 'N2O 1.851 kg per kg of product (0.016 kg N2O-N per kg of the 70.9 kg N treated and 0.005 per kg of the 8.7 kg N discharged, IPCC 2019 Refinement) x 273, plus CH4 2.10 kg (0.25 kg CH4/kg COD x MCF 0.03 x the COD not
+    leaving in the sludge) x 27.0 (biogenic, but counted in this background factor, so the PCF report lists it as fossil, D-011), over 8944 kg of effluent per kg of product: 562.2 kg CO2e per kg of product; the method of utility-wwtp
+    D-005; the alkalinity the nitrification and the ferric chloride consume is the digester''s bicarbonate (biogenic CO2, not charged); the sludge is cut off as in utility-wwtp'
   validity: 'this effluent''s loads; the N2O factor spans 0.00016-0.045 (scripts/sensitivity.py); the cobalt (about 11 mg/L) and the sulfate are not treated as designed: the cobalt is ASSUMED to leave with the iron sludge'
 - id: ferric-chloride
   source_id: b12-concept-assumptions
@@ -114,21 +114,22 @@ factors:
   source: ASSUMED (D-010)
   year: 2026
   location: GLO
-  basis: 'the 0.66 kg of chlorine it carries at about 0.8 kg CO2e per kg of membrane chlor-alkali chlorine (electricity, mass allocation), plus the iron and the dissolution: an order of magnitude, no open dataset checked;
-    range 0.3-1.5'
+  basis: 'the 0.66 kg of chlorine it carries at about 0.8 kg CO2e per kg of membrane chlor-alkali chlorine (electricity, mass allocation), plus the iron and the dissolution: an order of magnitude; range 0.3-1.5. A build with
+    a licensed background uses the library''s ferric-chloride mapping (lci/mappings.yaml) instead'
   validity: any ferric chloride solution, counted as FeCl3
 - id: flare-surplus-biogas
   source_id: b12-concept-assumptions
-  title: Surplus biogas flared on site, per kg of its methane
-  unit: kg
+  title: Surplus biogas flared on site, per kWh (LHV) of its methane
+  unit: kWh
   values:
-    climate-change: 1.03751
+    climate-change: 0.0746604
   status: ESTIMATE
-  source: D-010; IPCC AR6 WG1 ch. 7 Table 7.15
+  source: D-010; US EPA AP-42 ch. 13.5; IPCC AR6 WG1 ch. 7 Table 7.15
   year: 2026
   location: GLO
-  basis: '2 % of the methane left unburnt by an enclosed flare (ASSUMED) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100), plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the surplus biogas (10.29 % of
-    its carbon, one well-mixed pool, D-011): 0.49751 kg CO2 per kg of methane; no heat credited'
+  basis: '2 % of the methane left unburnt (US EPA AP-42 ch. 13.5: 98 % destruction for a properly operated flare, ASSUMED) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100), at 13.896 kWh per kg of methane; the CH4 is
+    biogenic but counted in this background factor, so the PCF report lists it as fossil (D-011); plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the surplus biogas (10.29 % of its carbon, one well-mixed pool,
+    D-011): 0.035801 kg CO2 per kWh of methane; no heat credited'
   validity: the plant's own surplus biogas
 - id: sulfuric-acid
   source_id: b12-concept-assumptions

@@ -1,6 +1,6 @@
 """Writes lca/lca.yaml and lca/factors.yaml of cyanocobalamin-1 (DESIGN.md D-011, D-012). The
 foreground comes from the flowsheet; what the flowsheet does not carry (GMP facility utilities,
-the aerobic polishing of the effluent, the steam-in-place, resins) is computed here per year or
+the activated-sludge treatment of the effluent, the steam-in-place, resins) is computed here per year or
 per batch from ASSUMED parameters. Every background factor is a PROXY or ESTIMATE with its basis:
 no licensed database is used. Run from the process folder: python scripts/b12_lca.py"""
 from __future__ import annotations
@@ -140,20 +140,27 @@ EFF_M3 = sum(_kgh("GS401.liq").values()) * HOURS / 1000.0   # m3/a at 1000 kg/m3
 SLUDGE_COD = 0.35        # share of the COD leaving as waste sludge: observed yield 0.25 kg VSS/kg COD x 1.42 kg COD/kg VSS, ASSUMED
 N_REMOVAL = 0.85         # nitrogen nitrified and denitrified (MLE with internal recycle; COD/N about 6 is enough carbon), ASSUMED
 P_REMOVAL = 0.90         # phosphorus precipitated, ASSUMED
-O2_PER_KWH = 1.386       # kg O2 per kWh of aeration: BSM1's own steady state (utility-wwtp D-007)
+O2_PER_KWH = float(os.environ.get("B12_O2_PER_KWH", 1.386))   # kg O2 per kWh of aeration: BSM1's own steady state (utility-wwtp D-007); sensitivity 1.0-2.0
 PUMP_KWH_M3 = 0.057      # recycle pumps, mixers and lift per m3 (utility-wwtp D-007: 0.034 + 0.023)
 FE_PER_P = 2.0           # mol Fe per mol P removed (US EPA Nutrient Control Design Manual 2010, utility-wwtp D-008)
 EF_N2O_PLANT = 0.016     # kg N2O-N per kg N into a centralised aerobic plant (IPCC 2019 Refinement, utility-wwtp D-005); range 0.00016-0.045
 EF_N2O_EFFLUENT = 0.005  # kg N2O-N per kg N discharged (IPCC 2019, as utility-wwtp D-005)
-B0, MCF = 0.25, 0.03     # kg CH4 per kg COD; aerobic treatment (IPCC 2019 Table 6.3, utility-wwtp D-005)
+B0 = 0.25                # kg CH4 per kg COD (IPCC 2019 Table 6.2)
+MCF = float(os.environ.get("B12_MCF", 0.03))   # aerobic treatment: utility-wwtp D-005's choice (IPCC 2019 gives 0 for a well-managed aerobic plant, up to 0.09 for an overloaded one); sensitivity 0-0.09
+N_IN_VSS = 14.007 / 113.11   # kg N per kg VSS, biomass as C5H7NO2
+P_IN_VSS = 0.02          # kg P per kg VSS, about a fifth of the nitrogen, ASSUMED
 GWP_N2O = 273.0          # kg CO2e per kg N2O, IPCC AR6 GWP100 (as ipcc2021-gwp100)
 F_FECL3 = 0.6            # kg CO2e per kg FeCl3 (anhydrous), ASSUMED (see the factor ferric-chloride)
 EF_N2O_PLANT = float(os.environ.get("B12_EF_N2O", EF_N2O_PLANT))   # sensitivity (scripts/sensitivity.py)
-N_REMOVED = N_REMOVAL * EFF_N
+VSS_KG = SLUDGE_COD * EFF_COD / 1.42                      # kg/a of waste sludge (VSS)
+N_ASSIM = min(N_IN_VSS * VSS_KG, EFF_N)                   # nitrogen taken up into the sludge
+P_ASSIM = min(P_IN_VSS * VSS_KG, EFF_P)                   # phosphorus taken up into the sludge
+N_REMOVED = N_REMOVAL * (EFF_N - N_ASSIM)                 # nitrified and denitrified
+N_DISCHARGED = EFF_N - N_ASSIM - N_REMOVED
 O2_KG = EFF_COD * (1 - SLUDGE_COD) - 2.86 * N_REMOVED + 4.57 * N_REMOVED   # carbonaceous demand less the denitrification's credit plus nitrification
 WWT_KWH = O2_KG / O2_PER_KWH + PUMP_KWH_M3 * EFF_M3
-FECL3_KG = FE_PER_P * P_REMOVAL * EFF_P / 30.974 * 162.2
-N2O_KG = (EF_N2O_PLANT * EFF_N + EF_N2O_EFFLUENT * (EFF_N - N_REMOVED)) * 44.013 / 28.014
+FECL3_KG = FE_PER_P * P_REMOVAL * (EFF_P - P_ASSIM) / 30.974 * 162.2   # the phosphorus the sludge does not take up
+N2O_KG = (EF_N2O_PLANT * EFF_N + EF_N2O_EFFLUENT * N_DISCHARGED) * 44.013 / 28.014
 CH4_WWT_KG = B0 * MCF * EFF_COD * (1 - SLUDGE_COD)
 WWT_DIRECT = N2O_KG * GWP_N2O + CH4_WWT_KG * 27.0        # kg CO2e/a of the plant's own N2O and CH4 (biogenic)
 F_EFFLUENT = WWT_DIRECT / (EFF_M3 * 1000.0)              # kg CO2e per kg of effluent
@@ -165,7 +172,7 @@ HEATF = "heat-biogas" if c.STEAM == "biogas" else "heat-site"
 # loss) is what the model delivers. The boiler heat the flowsheet does not use, then the surplus
 # biogas fired at the same kWh per kg of methane, supply the GMP air heating and the steam-in-place;
 # any shortfall is purchased natural-gas steam, and any surplus biogas left is flared.
-LHV_KWH_KG = 802.3 / 16.043 / 3.6                 # kWh per kg CH4 (802.3 kJ/mol, as b12_build.LHV)
+LHV_KWH_KG = b.LHV / 16.043 / 3.6                 # kWh per kg CH4 (b12_build.LHV, from the ideal-gas formation enthalpies)
 UNBURNT = 0.01                                    # share of the methane left unburnt (reaction BOIL, conversion 0.99)
 GWP_CH4_BIO = 27.0                                # kg CO2e per kg biogenic CH4, IPCC AR6 GWP100 (as ipcc2021-gwp100)
 CH4_DIGESTER, CH4_FIRED, CH4_SURPLUS = _kgh("SPB.in")["CH4"], _kgh("SPB.bg")["CH4"], _kgh("SPB.ex")["CH4"]   # kg/h
@@ -184,7 +191,7 @@ CREDIT_LEFT = CH4_LEFT * 50.0 / 3.6 * 0.90 * (94.6 / 1000 * 3.6 / 0.85) / PROD_Y
 # Fossil carbon (D-011): the acetone make-up, the DMBI and the cyanide. The DMBI and the cyanide
 # carbon (9 + 1 of the 63 carbons of cyanocobalamin, 9 of the 62 of hydroxocobalamin) partly leave
 # in the product. The effluent is declared biogenic: its fossil residue (the 10 % of the acetone the
-# digester leaves, the DMBI) is charged as fossil CO2 as if mineralised in the aerobic polishing
+# digester leaves, the DMBI) is charged as fossil CO2 as if mineralised in the activated-sludge treatment
 # (ASSUMED). The rest of the fossil carbon is charged through the gas: core's single well-mixed pool
 # gives every CO2 and CH4 emission the same fossil share (the stack, the off-gas, the fugitive gas),
 # and the surplus biogas fired for the GMP heat carries its share in that heat's factor.
@@ -203,8 +210,9 @@ F_SURPLUS_HEAT = (UNBURNT * GWP_CH4_BIO / YIELD if YIELD else 0.0) + F_SURPLUS_F
 # The surplus biogas the site heat does not need is flared on site, never vented or exported: its
 # unburnt methane and its share of the fossil carbon are charged per kg of its methane, so that every
 # kg of the surplus is charged whether fired for heat or flared (no credit for the heat of either).
-FLARE_SLIP = 0.02        # methane left unburnt by an enclosed flare (98 % destruction), ASSUMED
-F_FLARE = FLARE_SLIP * GWP_CH4_BIO + (FOSSIL_GAS * _C_BGX * 44.01 / 12.011 / CH4_SURPLUS if CH4_SURPLUS else 0.0)   # kg CO2e per kg CH4 of the surplus
+FLARE_SLIP = float(os.environ.get("B12_FLARE_SLIP", 0.02))   # methane left unburnt: US EPA's 98 % destruction for a properly operated flare (AP-42 ch. 13.5), ASSUMED; sensitivity 0.5-10 %
+F_FLARE_FOSSIL = FOSSIL_GAS * _C_BGX * 44.01 / 12.011 / CH4_SURPLUS / LHV_KWH_KG if CH4_SURPLUS else 0.0   # kg fossil CO2 per kWh (LHV) of the methane flared
+F_FLARE = FLARE_SLIP * GWP_CH4_BIO / LHV_KWH_KG + F_FLARE_FOSSIL   # kg CO2e per kWh (LHV) of the methane flared; booked in kWh so the waste gas is no PMI input
 _dem = f"{HEAT_KWH / PROD_YEAR:.1f} kWh of finishing-suite air heating and {SIP_KWH_BATCH * BATCHES / PROD_YEAR:.1f} kWh of steam-in-place per kg of product (D-009)"
 _eff = (f"core's calculated boiler duty, {Q_BOILER * HOURS / PROD_YEAR:.1f} kWh per kg of product from {CH4_FIRED * HOURS / PROD_YEAR:.2f} kg of methane fired "
         f"({YIELD:.2f} kWh/kg, {100 * EFF_CALC:.1f} % of the LHV)")
@@ -217,8 +225,8 @@ if c.STEAM == "biogas":
          "factor": "heat-surplus-biogas"},
         {"id": "gmp-sip-heat-purchased", "title": "Finishing-suite air heating and steam-in-place: purchased natural-gas steam for the shortfall", "unit": "kWh", "per_year": round(PURCHASED, 1),
          "source": "the rest of the GMP and steam-in-place heat, which the boiler's spare heat and the surplus biogas do not cover (D-010)", "factor": "heat-gas-steam"},
-        {"id": "surplus-biogas-flared", "title": "Surplus biogas the site heat does not need, flared on site (kg of its methane)", "unit": "kg", "per_year": round(CH4_LEFT, 1),
-         "source": f"the surplus biogas (flowsheet stream S69) less what is fired for the finishing-suite heat; flared, no heat credited (D-010)", "factor": "flare-surplus-biogas"},
+        {"id": "surplus-biogas-flared", "title": "Surplus biogas the site heat does not need, flared on site (kWh of its methane, LHV)", "unit": "kWh", "per_year": round(CH4_LEFT * LHV_KWH_KG, 1),
+         "source": f"the surplus biogas (flowsheet stream S69) less what is fired for the finishing-suite heat: {CH4_LEFT / PROD_YEAR:.2f} kg of methane per kg of product at {LHV_KWH_KG:.3f} kWh/kg; flared, no heat credited (D-010)", "factor": "flare-surplus-biogas"},
     ]
 else:
     GMP_SUPPLY = [
@@ -226,8 +234,8 @@ else:
          "source": "ASSUMED: 1.23 kJ/(m3 K) x airflow x 86 400 K h x 50 % heat recovery (ADR 0093 method; the climate is a cold-continental placeholder)", "factor": HEATF},
         {"id": "sip-steam", "title": "Steam-in-place of the fermenter and its lines", "unit": "kWh", "per_year": round(SIP_KWH_BATCH * BATCHES, 1),
          "source": "ASSUMED 10 GJ per batch of one 120 m3 fermenter (D-009)", "factor": HEATF},
-        {"id": "surplus-biogas-flared", "title": "Biogas the idle boiler does not fire, flared on site (kg of its methane)", "unit": "kg", "per_year": round(CH4_SURPLUS * HOURS, 1),
-         "source": "all the digester's biogas but the fugitive share (flowsheet stream S69): flared, no heat credited (D-010)", "factor": "flare-surplus-biogas"},
+        {"id": "surplus-biogas-flared", "title": "Biogas the idle boiler does not fire, flared on site (kWh of its methane, LHV)", "unit": "kWh", "per_year": round(CH4_SURPLUS * HOURS * LHV_KWH_KG, 1),
+         "source": f"all the digester's biogas but the fugitive share (flowsheet stream S69): {CH4_SURPLUS * HOURS / PROD_YEAR:.2f} kg of methane per kg of product at {LHV_KWH_KG:.3f} kWh/kg; flared, no heat credited (D-010)", "factor": "flare-surplus-biogas"},
     ]
 consumables = [
     {"id": "gmp-fans", "title": "Fans of the finishing suite's air handling (grade D, 20 air changes per hour)", "unit": "kWh", "per_year": round(FAN_KWH, 1),
@@ -302,7 +310,7 @@ BIOGENIC = {
     "NACNF": (0.0, "sodium cyanide from natural-gas HCN: fossil"),
     "ACEF": (0.0, "acetone of the cumene route: fossil; the make-up replaces the acetone lost to the effluent, which the digester and the boiler turn into CO2 (D-010)"),
     "B12P": (round(B12P_BIOGENIC, 4), "the DMBI and the cyanide carbon of the corrinoids (10 of 63 carbons of cyanocobalamin) and the residual acetone are fossil, the rest from the sugar"),
-    "EFF": (1.0, "ASSUMED: the effluent's residual organics are counted as the molasses'; its fossil residue (the 10 % of the acetone the digester leaves and the DMBI, about 5.4 kg C per kg of product) is charged as fossil CO2, as the aerobic polishing would mineralise it (D-011)"),
+    "EFF": (1.0, "ASSUMED: the effluent's residual organics are counted as the molasses'; its fossil residue (the 10 % of the acetone the digester leaves and the DMBI, about 5.4 kg C per kg of product) is charged as fossil CO2, as the activated-sludge treatment would mineralise it (D-011)"),
 }
 CARBON = {}
 for key in [k for k, _, _ in FLOWS if k.startswith("feed:") and k != "feed:POWER"] + ["feed:AIRF", "feed:AIRB", "product:B12P", "product:BGX", "product:EFF"]:
@@ -373,17 +381,18 @@ factors = [
     fac("heat-surplus-biogas", "Heat from the surplus biogas fired on site, per kWh", "kWh", F_SURPLUS_HEAT, "ESTIMATE", f"the boiler's unburnt methane (1 %, reaction BOIL) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100) / {YIELD:.2f} kWh per kg of methane fired (core's calculated boiler duty), plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the biogas ({100 * FOSSIL_GAS:.2f} % of its carbon, one well-mixed pool, D-011): {F_SURPLUS_FOSSIL:.5f} kg CO2 per kWh; the rest of the CO2 is biogenic","the plant's own biogas boiler", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
     fac("heat-gas-steam", "Heat from purchased natural-gas steam, per kWh", "kWh", HEAT_GAS, "ESTIMATE", "IPCC 2006 Guidelines Vol. 2 ch. 2 Table 2.2 default emission factor of natural gas 56.1 t CO2/TJ at 85 % boiler efficiency (ASSUMED): COMBUSTION ONLY, upstream supply and methane leakage not included", "an industrial gas boiler; understates the cradle-to-gate burden", "IPCC 2006 Vol. 2 ch. 2 Table 2.2"),
     fac("effluent-treatment", "Activated-sludge treatment of the digester effluent: its own N2O and CH4, per kg of effluent", "kg", F_EFFLUENT, "ESTIMATE",
-        (f"N2O {N2O_KG / PROD_YEAR:.3f} kg per kg of product ({EF_N2O_PLANT:g} kg N2O-N per kg of the {EFF_N / PROD_YEAR:.1f} kg N treated and {EF_N2O_EFFLUENT:g} per kg of the {(EFF_N - N_REMOVED) / PROD_YEAR:.1f} kg N discharged, IPCC 2019 Refinement) x {GWP_N2O:g}, "
-         f"plus CH4 {CH4_WWT_KG / PROD_YEAR:.2f} kg ({B0} kg CH4/kg COD x MCF {MCF} x the COD not leaving in the sludge) x 27.0 (biogenic), over {EFF_M3 * 1000 / PROD_YEAR:.0f} kg of effluent per kg of product: "
+        (f"N2O {N2O_KG / PROD_YEAR:.3f} kg per kg of product ({EF_N2O_PLANT:g} kg N2O-N per kg of the {EFF_N / PROD_YEAR:.1f} kg N treated and {EF_N2O_EFFLUENT:g} per kg of the {N_DISCHARGED / PROD_YEAR:.1f} kg N discharged, IPCC 2019 Refinement) x {GWP_N2O:g}, "
+         f"plus CH4 {CH4_WWT_KG / PROD_YEAR:.2f} kg ({B0} kg CH4/kg COD x MCF {MCF:g} x the COD not leaving in the sludge) x 27.0 (biogenic, but counted in this background factor, so the PCF report lists it as fossil, D-011), over {EFF_M3 * 1000 / PROD_YEAR:.0f} kg of effluent per kg of product: "
          f"{WWT_DIRECT / PROD_YEAR:.1f} kg CO2e per kg of product; the method of utility-wwtp D-005; the alkalinity the nitrification and the ferric chloride consume is the digester's bicarbonate (biogenic CO2, not charged); the sludge is cut off as in utility-wwtp"),
         "this effluent's loads; the N2O factor spans 0.00016-0.045 (scripts/sensitivity.py); the cobalt (about 11 mg/L) and the sulfate are not treated as designed: the cobalt is ASSUMED to leave with the iron sludge", "D-010; IPCC 2019 Refinement Vol. 5 ch. 6; utility-wwtp DESIGN D-005"),
     fac("ferric-chloride", "Ferric chloride (anhydrous basis), per kg", "kg", F_FECL3, "ASSUMED",
-        "the 0.66 kg of chlorine it carries at about 0.8 kg CO2e per kg of membrane chlor-alkali chlorine (electricity, mass allocation), plus the iron and the dissolution: an order of magnitude, no open dataset checked; range 0.3-1.5",
+        "the 0.66 kg of chlorine it carries at about 0.8 kg CO2e per kg of membrane chlor-alkali chlorine (electricity, mass allocation), plus the iron and the dissolution: an order of magnitude; range 0.3-1.5. A build with a licensed background uses the library's ferric-chloride mapping (lci/mappings.yaml) instead",
         "any ferric chloride solution, counted as FeCl3", "ASSUMED (D-010)"),
-    fac("flare-surplus-biogas", "Surplus biogas flared on site, per kg of its methane", "kg", F_FLARE, "ESTIMATE",
-        (f"{100 * FLARE_SLIP:.0f} % of the methane left unburnt by an enclosed flare (ASSUMED) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100), plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the surplus biogas "
-         f"({100 * FOSSIL_GAS:.2f} % of its carbon, one well-mixed pool, D-011): {F_FLARE - FLARE_SLIP * GWP_CH4_BIO:.5f} kg CO2 per kg of methane; no heat credited"),
-        "the plant's own surplus biogas", "D-010; IPCC AR6 WG1 ch. 7 Table 7.15"),
+    fac("flare-surplus-biogas", "Surplus biogas flared on site, per kWh (LHV) of its methane", "kWh", F_FLARE, "ESTIMATE",
+        (f"{100 * FLARE_SLIP:g} % of the methane left unburnt (US EPA AP-42 ch. 13.5: 98 % destruction for a properly operated flare, ASSUMED) x 27.0 kg CO2e per kg of biogenic CH4 (IPCC AR6 GWP100), "
+         f"at {LHV_KWH_KG:.3f} kWh per kg of methane; the CH4 is biogenic but counted in this background factor, so the PCF report lists it as fossil (D-011); plus the fossil CO2 of the acetone, DMBI and cyanide carbon in the surplus biogas "
+         f"({100 * FOSSIL_GAS:.2f} % of its carbon, one well-mixed pool, D-011): {F_FLARE_FOSSIL:.6f} kg CO2 per kWh of methane; no heat credited"),
+        "the plant's own surplus biogas", "D-010; US EPA AP-42 ch. 13.5; IPCC AR6 WG1 ch. 7 Table 7.15"),
     fac("sulfuric-acid", "Sulfuric acid 98 wt%, per kg", "kg", 0.18, "ASSUMED", "sulfur-burning route, order of magnitude; the library's sulfuric-acid-1 is the Atlas mapping", "typical", "ASSUMED"),
     fac("water-kg", "Process water, per kg", "kg", 0.0001913, "PROXY", "desnz-ghg-2026:water-supply-gb, 0.1913 kg CO2e per m3 over 1000 kg/m3: the demineralisation is not counted", "mains water standing for demineralised water", "DESNZ 2026 (OGL v3)", "GB", "desnz-ghg-2026"),
     fac("beet-molasses", "Beet molasses (80 Brix), per kg", "kg", F_MOL, "ASSUMED", "order of magnitude of a sugar-beet co-product with an economic allocation; range 0.1-0.6 in the sensitivity", "any beet molasses; the cane molasses of China is higher in land use, lower in processing", "ASSUMED: no open dataset was found; replace with the licensed value"),
@@ -423,7 +432,7 @@ print(f"GMP+SIP heat {DEMAND / PROD_YEAR:.2f} kWh/kg: boiler spare {FROM_BOILER 
       f"surplus CH4 {CH4_SURPLUS * HOURS / PROD_YEAR:.3f} kg/kg ({100 * CH4_SURPLUS / CH4_DIGESTER:.1f} %), left {CH4_LEFT / PROD_YEAR:.3f} kg/kg, hypothetical coal-steam credit {CREDIT_LEFT:.2f} kg CO2e/kg; "
       f"heat-surplus-biogas {F_SURPLUS_HEAT:.5f} kg CO2e/kWh (fossil CO2 {F_SURPLUS_FOSSIL:.5f}); "
       f"fossil carbon in {_FOSSIL_IN * HOURS / PROD_YEAR:.3f} kg C/kg, in the product {_FOSSIL_PROD * HOURS / PROD_YEAR:.4f}, fossil share of the gas carbon {100 * FOSSIL_GAS:.3f} %, "
-      f"product biogenic fraction {B12P_BIOGENIC:.4f}; flare {F_FLARE:.4f} kg CO2e/kg CH4")
+      f"product biogenic fraction {B12P_BIOGENIC:.4f}; flare {F_FLARE:.5f} kg CO2e/kWh ({F_FLARE * LHV_KWH_KG:.4f} per kg CH4)")
 print(f"effluent per kg: {EFF_M3 / PROD_YEAR:.2f} m3, COD {EFF_COD / PROD_YEAR:.1f}, N {EFF_N / PROD_YEAR:.2f}, P {EFF_P / PROD_YEAR:.3f}, Co {EFF_CO / PROD_YEAR:.4f} kg; "
       f"O2 {O2_KG / PROD_YEAR:.1f} kg, aeration {WWT_KWH / PROD_YEAR:.1f} kWh, FeCl3 {FECL3_KG / PROD_YEAR:.2f} kg, N2O {N2O_KG / PROD_YEAR:.3f} kg, CH4 {CH4_WWT_KG / PROD_YEAR:.2f} kg, "
       f"direct {WWT_DIRECT / PROD_YEAR:.1f} kg CO2e (factor {F_EFFLUENT:.6f}/kg effluent)")

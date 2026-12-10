@@ -23,13 +23,13 @@ In 0.13848, out 0.13848 kg Co per kg of product; residual -2.99e-07 (-0.000 % of
 | in | MOLF | 561.93 | 84.2 % |
 | in | NACNF | 0.014936 | 0.0 % |
 | out | B12P | 0.53878 | 0.1 % |
-| out | BGX | 31.788 | 4.8 % |
+| out | BGX | 31.835 | 4.8 % |
 | out | EFF | 174.19 | 26.1 % |
 | out | FUG | 2.4959 | 0.4 % |
-| out | STACK | 132.11 | 19.8 % |
+| out | STACK | 132.06 | 19.8 % |
 | out | VENT | 326.61 | 48.9 % |
 
-In 667.74, out 667.74 kg C per kg of product; residual -9.82e-05 (-0.000 % of the input).
+In 667.74, out 667.74 kg C per kg of product; residual -9.6e-05 (-0.000 % of the input).
 
 Carbon in by origin: biogenic 616.91 kg C per kg (molasses, corn steep liquor, betaine), fossil or synthetic 50.833 (acetone make-up, cyanide, DMBI); carbon of the product 0.53878.
 
@@ -59,7 +59,7 @@ In 71.075, out 71.075 kg N per kg of product; residual -8.62e-05 (-0.000 % of th
 
 In 3.149, out 3.149 kg P per kg of product; residual -5.94e-06 (-0.000 % of the input).
 
-Cobalt: 30.2 % of the cobalt fed leaves in the product, 69.8 % in the digester effluent (EFF), i.e. 0.09666 kg Co per kg of product as an emission to water or sludge before the polishing's removal (not credited, not modelled).
+Cobalt: 30.2 % of the cobalt fed leaves in the product, 69.8 % in the digester effluent (EFF), i.e. 0.09666 kg Co per kg of product to the activated-sludge treatment, ASSUMED to leave with its iron sludge (D-010, D-013).
 
 ## Digester effluent (stream to EFF), concentrations at an ASSUMED 1000 kg/m3
 
@@ -75,5 +75,5 @@ Flow 8944 kg per kg of product (10459 kg/h, 10.46 m3/h).
 | dissolved cyanocobalamin and hydroxocobalamin | 51.5 | 0.4609 |
 | cyanate | 1.9 | 0.0168 |
 
-The treatment of this effluent is NOT demonstrated: cobalt at this concentration inhibits methanogens (tolerated range 0.05-1 mg/L) and exceeds any discharge limit; the sulfate would be reduced to H2S in the digester; the real plant of CN109354348A needs Fenton, UF/RO and evaporation. The model digests it as is and polishes it with aeration electricity only (D-010).
+The treatment of this effluent is NOT demonstrated: cobalt at this concentration inhibits methanogens (tolerated range 0.05-1 mg/L) and exceeds any discharge limit; the sulfate would be reduced to H2S in the digester; the real plant of CN109354348A needs Fenton, UF/RO and evaporation. The model digests it as is and treats it in a screening activated-sludge plant (nitrification, denitrification, ferric chloride; aeration, chemical, N2O and CH4 counted, D-010).
 
