@@ -1,0 +1,133 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:6bfd815b7e558627af4fddd80d74a96ab0633d6f4783114db717b4cdee138d7d
+#
+# The header of process/materials.yaml:
+# Components and templates of bio-ethylene-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021 atomic
+# weights applied to the formula, as the `chemicals` package gives them), normal_boiling_point in
+# K at 101.325 kPa (thermo 0.6.1).
+#
+# Property sources (DESIGN.md SRC-5): ideal_gas as `cheme chemistry thermo` prints it from the
+# `chemicals` 1.5.2 package: dHf_298 ATcT (CRC for diethyl ether), S_298 CRC (Yaws for propylene
+# and 1-butene), cp_R the Poling et al. (5th ed.) polynomials, or a polynomial fitted by core to
+# thermo's TRCIG data (acetaldehyde). Single facts with the package named (library ADR 0037), not
+# open data; no table copied. They give the heat of the main reaction, C2H5OH -> C2H4 + H2O,
+# +45.3 kJ/mol at 298.15 K (IEA-ETSAP and IRENA: a minimum of 1.6 GJ per t of ethylene, our
+# 45.3 / 28.053 = 1.615 GJ/t); R-101's duty, which `cheme process propagate` writes on the
+# elements basis, rests on these data.
+#
+# Carbon by origin (DESIGN.md D-012): the ethanol's carbon is biogenic, the natural gas's fossil.
+# The flowsheet keeps them apart as components, as bioethanol-1 does: CH4B and CO2B are the
+# by-product methane and the CO2 of the biogenic carbon (the reactions' and the burnt by-products'),
+# CH4 and CO2 the natural gas and its flue-gas CO2. Every other carbon-bearing component comes
+# only from the ethanol. Argon is counted with the nitrogen of the air. Sodium hydroxide and sodium
+# carbonate appear only dissolved in the caustic tower and the effluent, with no gas data (no duty
+# is written for those steps).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethanol_bio_ethanol
+    Label: Ethanol (bio-ethanol)
+    CASRegistryNumber: 64-17-5
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.068, unit: kg/kmol}
+    NormalBoilingPoint: {value: 351.57, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.053, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.38, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: propylene
+    Label: Propylene
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.08, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.53, unit: K}
+  - id: c4h8
+    Label: 1-Butene (the C4 olefins)
+    CASRegistryNumber: 106-98-9
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.84, unit: K}
+  - id: diethyl_ether
+    Label: Diethyl ether
+    CASRegistryNumber: 60-29-7
+    MolecularFormula: C4H10O
+    MolecularWeight: {value: 74.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 307.6, unit: K}
+  - id: acetaldehyde
+    Label: Acetaldehyde
+    CASRegistryNumber: 75-07-0
+    MolecularFormula: C2H4O
+    MolecularWeight: {value: 44.053, unit: kg/kmol}
+    NormalBoilingPoint: {value: 293.95, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.38, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: ch4b
+    Label: 'Methane (by-product, biogenic carbon from the ethanol)'
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: co2b
+    Label: Carbon dioxide (biogenic carbon from the ethanol)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: ch4
+    Label: 'Natural gas (as methane, fossil carbon)'
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: co2
+    Label: Carbon dioxide (fossil carbon from the natural gas)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: n2
+    Label: Nitrogen (with the argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_carbonate_dissolved
+    Label: Sodium carbonate (dissolved)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.988, unit: kg/kmol}

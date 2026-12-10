@@ -1,0 +1,148 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:9d9d6adfdfe0ad8703f2d84e2f7dd85cdce5fbf4aaf9b2fd0a071a59f19fa6f7
+#
+# The header of process/materials.yaml:
+# Components and templates of monoclonal-antibody-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# liquid_heat_capacity in kJ/(kmol K).
+#
+# A monoclonal antibody (generic IgG1) by CHO fed-batch culture, harvest, Protein A capture,
+# low-pH virus inactivation, cation- and anion-exchange polishing, virus filtration and UF/DF
+# into a formulated drug substance (DESIGN.md D-001).
+#
+# Lumps (D-004, D-005). Three components stand for groups of molecules and carry no formula, so
+# `cheme validate` reports no element balance for the reactions that use them (limit L-5):
+# - MAB: the antibody, a generic IgG1 of 148 000 kg/kmol (ASSUMED, D-004); its sequence,
+#   glycans, charge variants and aggregates are not modelled;
+# - HCP: host-cell protein and DNA, one lump of 50 000 kg/kmol (ASSUMED), the impurity the
+#   capture and polishing steps clear (D-007);
+# - AAM: the amino acids and peptides of the chemically defined medium, counted as mean
+#   amino-acid residues of 110 kg/kmol (ASSUMED, the usual mean residue mass of a protein), so
+#   that the syntheses MABF and HCPF conserve mass exactly (1345.4545 x 110 = 148 000,
+#   454.5455 x 110 = 50 000);
+# - SALT: the medium's salts, vitamins and trace elements, a spectator of 100 kg/kmol (ASSUMED).
+# BIO is the cell mass, carried with the conventional biomass formula C5H7NO2 (113.116 kg/kmol,
+# ASSUMED for CHO cells, D-005); its phosphorus and ash are not carried.
+#
+# Molar masses: the IUPAC 2021 abridged standard atomic weights applied to the formulas (the
+# parser of cheme-as-code), the lumps as stated above.
+#
+# liquid_heat_capacity, kJ/(kmol K), used by propagate for the culture's sensible heat (D-009):
+# - water 75.29 at 310.15 K: thermo 0.6.1 `Cpl`, method HEOS_FIT (a fit to CoolProp's reference
+#   equation of state as bundled by thermo; library ADR 0037, not open data);
+# - acetic acid 133.69 at 310.15 K: thermo 0.6.1, method VDI_TABULAR (the VDI Heat Atlas table
+#   as packaged);
+# - the sparged gases at their ideal-gas values at 310.15 K (thermo 0.6.1 `Cpg`, method
+#   HEOS_FIT): O2 29.44, N2 29.14, CO2 37.69;
+# - every dissolved or suspended component (sugars, amino acids, salts, the proteins, the cell
+#   mass, lactate, ammonia) at water's 4.181 kJ/(kg K) times its molar mass, ASSUMED (D-009, as
+#   processes/lactic-acid-1 does for its broth): the broth, the buffers and the eluates are
+#   dilute aqueous solutions whose heat capacity is water's per kg within a few per cent.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  # water for injection and the culture
+  - id: water_water_for_injection
+    Label: Water (water for injection)
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: glucose_dissolved
+    Label: Glucose (dissolved)
+    CASRegistryNumber: 50-99-7
+    MolecularFormula: C6H12O6
+    MolecularWeight: {value: 180.156, unit: kg/kmol}
+  - id: l_glutamine_dissolved
+    Label: L-Glutamine (dissolved)
+    CASRegistryNumber: 56-85-9
+    MolecularFormula: C5H10N2O3
+    MolecularWeight: {value: 146.146, unit: kg/kmol}
+  - id: aam
+    Label: 'Amino acids and peptides of the medium (lump, mean residue, no formula)'
+    MolecularWeight: {value: 110.0, unit: kg/kmol}
+  - id: salt
+    Label: 'Medium salts, vitamins and trace elements (lump, no formula)'
+    MolecularWeight: {value: 100.0, unit: kg/kmol}
+  - id: bio
+    Label: CHO cell mass (lump with the conventional biomass formula C5H7NO2)
+    MolecularFormula: C5H7NO2
+    MolecularWeight: {value: 113.116, unit: kg/kmol}
+  - id: mab
+    Label: 'Monoclonal antibody, generic IgG1 (lump, no formula)'
+    MolecularWeight: {value: 148000.0, unit: kg/kmol}
+  - id: hcp
+    Label: 'Host-cell protein and DNA (lump, no formula)'
+    MolecularWeight: {value: 50000.0, unit: kg/kmol}
+  - id: lactic_acid_lactate
+    Label: Lactic acid (lactate)
+    CASRegistryNumber: 79-33-4
+    MolecularFormula: C3H6O3
+    MolecularWeight: {value: 90.078, unit: kg/kmol}
+  - id: ammonia_ammonium_dissolved
+    Label: 'Ammonia (ammonium, dissolved)'
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: H3N
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+  # sparged and stripped gases
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  # buffer and formulation chemicals
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.44, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: naphos
+    Label: Sodium dihydrogen phosphate (dissolved)
+    CASRegistryNumber: 7558-80-7
+    MolecularFormula: NaH2PO4
+    MolecularWeight: {value: 119.977, unit: kg/kmol}
+  - id: acetic_acid_acetate
+    Label: Acetic acid (acetate)
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: tris
+    Label: 'Tris (tromethamine, 2-amino-2-(hydroxymethyl)propane-1,3-diol)'
+    CASRegistryNumber: 77-86-1
+    MolecularFormula: C4H11NO3
+    MolecularWeight: {value: 121.135, unit: kg/kmol}
+  - id: l_histidine_formulation_buffer
+    Label: L-Histidine (formulation buffer)
+    CASRegistryNumber: 71-00-1
+    MolecularFormula: C6H9N3O2
+    MolecularWeight: {value: 155.157, unit: kg/kmol}
+  - id: sucrose_formulation_stabiliser
+    Label: Sucrose (formulation stabiliser)
+    CASRegistryNumber: 57-50-1
+    MolecularFormula: C12H22O11
+    MolecularWeight: {value: 342.297, unit: kg/kmol}
+  - id: ps80
+    Label: 'Polysorbate 80 (surfactant, lump, no formula)'
+    CASRegistryNumber: 9005-65-6
+    MolecularWeight: {value: 1310.0, unit: kg/kmol}

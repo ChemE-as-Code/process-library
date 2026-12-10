@@ -5,27 +5,61 @@
 # usually stainless steel or rubber-lined steel (UNIDO fertilizer manual chapter VIII), to be
 # confirmed for each item; the 98.5 wt% acid itself is handled in carbon steel or alloy as at the
 # acid plant. All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: E-101, type: HeatExchanger, service: "Ammonia vaporiser and superheater, heated by the condensing crystallizer vapour",
-     notes: "4.83 t/h of liquid ammonia at 240 K, vaporised at 287 K (saturation at 700 kPa(a)) and superheated to 320 K, 2.00 MW (Q02) taken from the vapour in E-201 (D-003, D-008). Low-temperature carbon steel on the ammonia side."}
-  - {tag: CR-101, type: Crystallizer, service: "Vacuum saturator-crystallizer (Oslo type): suspension vessel under a flash chamber, forced circulation line in which the ammonia and the acid are introduced and react (R101, D101 and CR101 of the flowsheet)",
-     notes: "343.15 K, flash chamber 25.3 kPa(a) (UNIDO chapter VIII: 55 to 58 cm Hg vacuum, D-005). 141.75 kmol/h of acid neutralised, heat 10.54 MW released, 9.85 MW to the flash (Q01, core's conversion-step duty), 15.66 t/h of water evaporated; 21.9 t/h of crystals formed, slurry 62.1 t/h at 35 wt% crystals to CF-301. Circulation about 3500 m3/h for a 3 K rise of the liquor in the reaction line (scripts/balance.py, ASSUMED). pH control by the acid/ammonia ratio (UNIDO: pH 3.0 to 3.5, free acid 1.0 to 1.5 g/l, D-005); stainless steel or rubber-lined."}
-  - {tag: P-101, type: CentrifugalPump, service: "Saturator circulation pump (axial flow)",
-     notes: "About 3500 m3/h against 50 kPa, 75 kW, ASSUMED (scripts/balance.py, part of P1)."}
-  - {tag: E-201, type: HeatExchanger, service: "Surface condenser of the crystallizer vapour: vaporises the ammonia (E-101), the rest on cooling water",
-     notes: "15.69 t/h of vapour with the ammonia slip and the air in-leakage at 25.3 kPa(a), condensed and subcooled to 313 K, 10.70 MW: 2.00 MW to E-101 (Q02), 8.69 MW to cooling water (Q03) (D-007, D-008)."}
-  - {tag: D-201, type: Vessel, service: "Condenser hotwell: process condensate from the non-condensables",
-     notes: "15.66 t/h of condensate with about 0.25 g/kg dissolved ammonia (D-007)."}
-  - {tag: P-201, type: LiquidRingVacuumPump, service: "Vacuum pump of the condenser",
-     notes: "25 kg/h of non-condensables (20 kg/h of air in-leakage, ASSUMED; 1 kg/h of ammonia; water vapour) from 24 kPa(a) to the vent scrubber; 15 kW allowance (part of P1), ASSUMED."}
-  - {tag: S-201, type: Column, service: "Vent scrubber: packed column irrigated with about 10 wt% sulfuric acid",
-     notes: "99 % of the vent's ammonia absorbed, ASSUMED; the vent leaves with about 800 ppm(mol) ammonia in 20 kg/h of air, to a safe height; 3 kg/h of 98.5 wt% acid diluted with 21 kg/h of condensate; the liquor back to the saturator (D-007)."}
-  - {tag: CF-301, type: Centrifuge, service: "Pusher centrifuge with a displacement wash of process water",
-     notes: "62.1 t/h of slurry, 22.2 t/h of cake with 2 wt% liquid (AP-42 8.4.2: 1 to 2.5 % moisture after the centrifuge), 1.09 t/h of wash water (0.05 kg/kg crystals, efficiency 0.8), 41.0 t/h of mother liquor and washings back to the saturator; 67 kW (P2, 3 kWh per t of cake), ASSUMED (D-006)."}
-  - {tag: DR-401, type: Dryer, service: "Fluid-bed dryer and cooler: steam-heated drying zone, ambient-air cooling zone",
-     notes: "22.2 t/h of wet cake from 342 to 373 K, 0.42 t/h of water evaporated to 0.1 wt% residual moisture; 1.00 MW of LP steam to the air heater (Q04, core's dryer model at 55 % efficiency, ASSUMED); cooling zone to 318 K. Air 76.4 t/h (59 400 Nm3/h: drying 22 000, cooling 37 300), from scripts/balance.py's heat balance. AP-42 8.4.2: fluidized-bed dryers are continuously steam heated (D-006)."}
-  - {tag: S-401, type: Separator, service: "Venturi scrubber on the fluid-bed exhaust, scrubbing with process condensate, with its fan",
-     notes: "2.04 t/h of dust in (109 kg/t, AP-42 Table 8.4-1, fluidized-bed dryer uncontrolled), 2.6 kg/h out (0.14 kg/t, wet scrubber), the liquor of 30 wt% ammonium sulfate back to the saturator (AP-42 8.4.3: wet scrubbers recycle the dust). Fans 328 kW for 11 kPa, ASSUMED (part of P3) (D-006)."}
-  - {tag: X-401, type: ProcessEquipment, service: "Product screens (enclosed), undersize back to the saturator",
-     notes: "19.7 t/h of cooled crystals, 5 % undersize (0.99 t/h) redissolved, ASSUMED (UNIDO chapter VIII: fines redissolved and returned); screening in an enclosed area (AP-42 8.4.2)."}
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Ammonia vaporiser and superheater, heated by the condensing crystallizer vapour'
+    note: '4.83 t/h of liquid ammonia at 240 K, vaporised at 287 K (saturation at 700 kPa(a)) and superheated to 320 K, 2.00 MW (Q02) taken from the vapour in E-201 (D-003, D-008). Low-temperature carbon steel on the ammonia side.'
+  - id: eq_cr101
+    TagName: CR-101
+    type: Crystallizer
+    EquipmentDescription: 'Vacuum saturator-crystallizer (Oslo type): suspension vessel under a flash chamber, forced circulation line in which the ammonia and the acid are introduced and react (R101, D101 and CR101 of the flowsheet)'
+    note: '343.15 K, flash chamber 25.3 kPa(a) (UNIDO chapter VIII: 55 to 58 cm Hg vacuum, D-005). 141.75 kmol/h of acid neutralised, heat 10.54 MW released, 9.85 MW to the flash (Q01, core''s conversion-step duty), 15.66 t/h of water evaporated; 21.9 t/h of crystals formed, slurry 62.1 t/h at 35 wt% crystals to CF-301. Circulation about 3500 m3/h for a 3 K rise of the liquor in the reaction line (scripts/balance.py, ASSUMED). pH control by the acid/ammonia ratio (UNIDO: pH 3.0 to 3.5, free acid 1.0 to 1.5 g/l, D-005); stainless steel or rubber-lined.'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Saturator circulation pump (axial flow)
+    note: 'About 3500 m3/h against 50 kPa, 75 kW, ASSUMED (scripts/balance.py, part of P1).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Surface condenser of the crystallizer vapour: vaporises the ammonia (E-101), the rest on cooling water'
+    note: '15.69 t/h of vapour with the ammonia slip and the air in-leakage at 25.3 kPa(a), condensed and subcooled to 313 K, 10.70 MW: 2.00 MW to E-101 (Q02), 8.69 MW to cooling water (Q03) (D-007, D-008).'
+  - id: eq_d201
+    TagName: D-201
+    type: Vessel
+    EquipmentDescription: 'Condenser hotwell: process condensate from the non-condensables'
+    note: 15.66 t/h of condensate with about 0.25 g/kg dissolved ammonia (D-007).
+  - id: eq_p201
+    TagName: P-201
+    type: LiquidRingVacuumPump
+    EquipmentDescription: Vacuum pump of the condenser
+    note: '25 kg/h of non-condensables (20 kg/h of air in-leakage, ASSUMED; 1 kg/h of ammonia; water vapour) from 24 kPa(a) to the vent scrubber; 15 kW allowance (part of P1), ASSUMED.'
+  - id: eq_s201
+    TagName: S-201
+    type: Column
+    EquipmentDescription: 'Vent scrubber: packed column irrigated with about 10 wt% sulfuric acid'
+    note: '99 % of the vent''s ammonia absorbed, ASSUMED; the vent leaves with about 800 ppm(mol) ammonia in 20 kg/h of air, to a safe height; 3 kg/h of 98.5 wt% acid diluted with 21 kg/h of condensate; the liquor back to the saturator (D-007).'
+  - id: eq_cf301
+    TagName: CF-301
+    type: Centrifuge
+    EquipmentDescription: Pusher centrifuge with a displacement wash of process water
+    note: '62.1 t/h of slurry, 22.2 t/h of cake with 2 wt% liquid (AP-42 8.4.2: 1 to 2.5 % moisture after the centrifuge), 1.09 t/h of wash water (0.05 kg/kg crystals, efficiency 0.8), 41.0 t/h of mother liquor and washings back to the saturator; 67 kW (P2, 3 kWh per t of cake), ASSUMED (D-006).'
+  - id: eq_dr401
+    TagName: DR-401
+    type: Dryer
+    EquipmentDescription: 'Fluid-bed dryer and cooler: steam-heated drying zone, ambient-air cooling zone'
+    note: '22.2 t/h of wet cake from 342 to 373 K, 0.42 t/h of water evaporated to 0.1 wt% residual moisture; 1.00 MW of LP steam to the air heater (Q04, core''s dryer model at 55 % efficiency, ASSUMED); cooling zone to 318 K. Air 76.4 t/h (59 400 Nm3/h: drying 22 000, cooling 37 300), from scripts/balance.py''s heat balance. AP-42 8.4.2: fluidized-bed dryers are continuously steam heated (D-006).'
+  - id: eq_s401
+    TagName: S-401
+    type: Separator
+    EquipmentDescription: 'Venturi scrubber on the fluid-bed exhaust, scrubbing with process condensate, with its fan'
+    note: '2.04 t/h of dust in (109 kg/t, AP-42 Table 8.4-1, fluidized-bed dryer uncontrolled), 2.6 kg/h out (0.14 kg/t, wet scrubber), the liquor of 30 wt% ammonium sulfate back to the saturator (AP-42 8.4.3: wet scrubbers recycle the dust). Fans 328 kW for 11 kPa, ASSUMED (part of P3) (D-006).'
+  - id: eq_x401
+    TagName: X-401
+    type: ProcessEquipment
+    EquipmentDescription: 'Product screens (enclosed), undersize back to the saturator'
+    note: '19.7 t/h of cooled crystals, 5 % undersize (0.99 t/h) redissolved, ASSUMED (UNIDO chapter VIII: fines redissolved and returned); screening in an enclosed area (AP-42 8.4.2).'

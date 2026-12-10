@@ -1,0 +1,91 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:11801b9919c413248c170cc74ddb7d791e394c68047881c41c9e9bc2e84d84c0
+#
+# The header of process/materials.yaml:
+# Components and templates of phosphorus-oxychloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Gas data printed by `cheme chemistry thermo` (chemicals/thermo packages: CRC, ATcT, Poling 5th
+# ed.; PCl3 and POCl3 Cp/R fitted to the NIST WebBook Shomate data 298.15-1000 K). White
+# phosphorus has no ideal-gas record in chemicals (cheme chemistry thermo P4). The scrubber
+# species (NaOH, NaCl, Na2HPO3, Na3PO4, NaOCl) are molecular pseudo-components of the aqueous
+# liquor without ideal-gas data. No property package of core covers PCl3, POCl3, P4 or the
+# caustic liquor: the vent condensers, columns and scrubber come from
+# scripts/balance.py (DESIGN.md D-006).
+# liquid_heat_capacity, kJ/(kmol K), for the liquid oxidation R201 (core's conversion-step duty,
+# DESIGN.md D-016): POCl3 138.8 (CRC Handbook, its table CRC_standard_data as packaged in
+# chemicals 1.5.2); PCl3 123.6, ASSUMED: the 0.9 kJ/(kg K) of scripts/balance.py (D-008), as
+# neither package has a liquid value for it (acetyl-chloride-1 assumes 120).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: p4
+    Label: 'White phosphorus (tetraphosphorus, molten)'
+    CASRegistryNumber: 12185-10-3
+    MolecularFormula: P4
+    MolecularWeight: {value: 123.895, unit: kg/kmol}
+    NormalBoilingPoint: {value: 553.65, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.906, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.11, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: phosphorus_trichloride
+    Label: Phosphorus trichloride
+    CASRegistryNumber: 7719-12-2
+    MolecularFormula: PCl3
+    MolecularWeight: {value: 137.333, unit: kg/kmol}
+    NormalBoilingPoint: {value: 349.15, unit: K}
+  - id: pocl3
+    Label: Phosphoryl chloride (phosphorus oxychloride)
+    CASRegistryNumber: 10025-87-3
+    MolecularFormula: POCl3
+    MolecularWeight: {value: 153.332, unit: kg/kmol}
+    NormalBoilingPoint: {value: 378.65, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: na2hpo3
+    Label: 'Disodium phosphite (disodium phosphonate, dissolved)'
+    MolecularFormula: Na2HPO3
+    MolecularWeight: {value: 125.958, unit: kg/kmol}
+  - id: trisodium_phosphate_dissolved
+    Label: Trisodium phosphate (dissolved)
+    CASRegistryNumber: 7601-54-9
+    MolecularFormula: Na3PO4
+    MolecularWeight: {value: 163.941, unit: kg/kmol}
+  - id: sodium_hypochlorite_dissolved
+    Label: Sodium hypochlorite (dissolved)
+    CASRegistryNumber: 7681-52-9
+    MolecularFormula: NaOCl
+    MolecularWeight: {value: 74.442, unit: kg/kmol}

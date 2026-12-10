@@ -4,13 +4,14 @@
 # are engineering choices of this concept study, not client or licensor data; every decision and
 # source locator is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: distilled caprolactam to storage (stream S24)
-  caprolactam_t_per_a: 100133          # = 12516.6 kg/h x 8000 h; set by hydroxylamine-1's whole output (D-002)
-  operating_hours_per_year: 8000       # ASSUMED (D-002), as hydroxylamine-1
+  caprolactam: {value: 100133, unit: t/a}          # = 12516.6 kg/h x 8000 h; set by hydroxylamine-1's whole output (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002), as hydroxylamine-1
   caprolactam_kg_per_h: 12516.6
-  ammonium_sulfate_kg_per_h: 31012.7   # crystals, stream S29
-  turndown_percent: 50                 # ASSUMED, not checked
+  ammonium_sulfate: {value: 31012.7, unit: kg/h}   # crystals, stream S29
+  turndown: {value: 50, unit: "%", provenance: assumed}                 # ASSUMED, not checked
 feeds:
   - name: Cyclohexanone (boundary feed)
     source_of_values: "ASSUMED pure (D-003); no library process makes it; 0.73 % above the hydroxylamine, set by a design specification so that the excess leaves with the oxime melt at 0.6 wt% (US 4,031,139, D-004)"
@@ -33,18 +34,18 @@ feeds:
 products:
   - name: Caprolactam (main product)
     purity: "modelled 100 % (the distillation's recoveries are ASSUMED; the commercial specification, the permanganate and UV numbers of US 4,804,754, is not modelled, D-009)"
-    delivery: {pressure_kPa_a: 300, temperature_K: 353.15, battery_limit: "molten lactam to storage"}
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 353.15, unit: K, provenance: assumed}, battery_limit: "molten lactam to storage"}
   - name: Ammonium sulfate crystals (co-product)
     purity: "modelled 100 % (NH4)2SO4, dry; 2.478 kg/kg caprolactam (stream S29)"
   - name: Mother-liquor purge (to treatment), organic residues (to incineration), surplus process condensate (to the site's water system)
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-009)"}
-  - {name: LP steam, pressure_kPa_a: 500, saturation_K: 425.0, use: "lactam evaporator, ammonium sulfate crystalliser and its dryer", note: "ASSUMED level, three effects (D-009, D-010); saturation from the pressure, chemicals 1.5.2 IAPWS-95 (iapws95_Tsat, SRC-10)"}
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: "lactam vacuum column reboiler", note: "ASSUMED level (D-009); saturation from the pressure, chemicals 1.5.2 IAPWS-95 (iapws95_Tsat, SRC-10)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009)"}
+  - {name: LP steam, pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 425.0, unit: K, provenance: assumed}, use: "lactam evaporator, ammonium sulfate crystalliser and its dryer", note: "ASSUMED level, three effects (D-009, D-010); saturation from the pressure, chemicals 1.5.2 IAPWS-95 (iapws95_Tsat, SRC-10)"}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "lactam vacuum column reboiler", note: "ASSUMED level (D-009); saturation from the pressure, chemicals 1.5.2 IAPWS-95 (iapws95_Tsat, SRC-10)"}
   - {name: Electric power, use: "agitators, circulation pumps, extraction columns, vacuum system, centrifuges, dryer fans", note: "ASSUMED estimates (D-009, D-010)"}
 site:
   location: ASSUMED generic site, not chosen; beside hydroxylamine-1 and an oleum supply
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Oximation: counter-current at 363 K (US 4,031,139), ammonia to pH 4.5 to 5.8 (US 4,931,592), hydroxylamine converted completely, the melt with 4.6 wt% water and 0.6 wt% cyclohexanone (US 4,031,139 Example) (D-004)."

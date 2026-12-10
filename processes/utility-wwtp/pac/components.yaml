@@ -1,0 +1,127 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:e56e9db15493c0c8cf749ec4f0c033f566f008256106090a25792b26cd3a65da
+#
+# The header of process/materials.yaml:
+# Components and templates of utility-wwtp. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol from the IUPAC 2021 standard atomic weights
+# (Prohaska et al. 2022, Pure Appl. Chem. 94:573), as chemicals/chemicals.yaml.
+#
+# Lumped components (DESIGN.md D-003, L-2): BSM1's ASM1 states are carried as model substances
+# with a formula, so that core can balance mass and elements. Organic matter is CH2O (32/30.026 g
+# COD per g): SUB the biodegradable part (BSM1 S_S + X_S), SI the soluble inert and XI the
+# particulate inert organics. BIO is biomass, active and decayed (X_BH + X_BA + X_P), as
+# C5H7NO2 (1.4144 g COD per g). NH3 carries all reduced nitrogen (ammonium and organic
+# nitrogen), HNO3 the nitrate, H3PO4 all phosphorus. No ions or pH are modelled.
+# Phosphorus precipitation (D-008): FECL3 the ferric chloride dosed (counted without water),
+# FEPO4 and FEOH3 the chemical sludge, HCL the acid it releases (in the effluent as chloride).
+# Alkalinity (D-012): ALK the influent's bicarbonate the precipitation consumes, as NaHCO3 (the
+# cation ASSUMED), NACL what it leaves (in the effluent as chloride); the rest of the influent's
+# alkalinity, and what nitrification consumes, is not carried (L-2).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: biodegradable_organics_as_ch2o
+    Label: Biodegradable organics (as CH2O)
+    MolecularFormula: CH2O
+    MolecularWeight: {value: 30.026, unit: kg/kmol}
+  - id: soluble_inert_organics_as_ch2o
+    Label: Soluble inert organics (as CH2O)
+    MolecularFormula: CH2O
+    MolecularWeight: {value: 30.026, unit: kg/kmol}
+  - id: xi
+    Label: Particulate inert organics (as CH2O)
+    MolecularFormula: CH2O
+    MolecularWeight: {value: 30.026, unit: kg/kmol}
+  - id: bio
+    Label: 'Biomass, active and endogenous residue (as C5H7NO2)'
+    MolecularFormula: C5H7NO2
+    MolecularWeight: {value: 113.116, unit: kg/kmol}
+  - id: nh3
+    Label: Ammonium and organic nitrogen (as NH3)
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+  - id: nitrate_as_hno3
+    Label: Nitrate (as HNO3)
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.012, unit: kg/kmol}
+  - id: phosphorus_as_h3po4
+    Label: Phosphorus (as H3PO4)
+    CASRegistryNumber: 7664-38-2
+    MolecularFormula: H3PO4
+    MolecularWeight: {value: 97.994, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.3, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: dinitrogen_monoxide
+    Label: Dinitrogen monoxide
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.67, unit: K}
+  - id: iron_iii_chloride
+    Label: Iron(III) chloride
+    CASRegistryNumber: 7705-08-0
+    MolecularFormula: FeCl3
+    MolecularWeight: {value: 162.195, unit: kg/kmol}
+  - id: fepo4
+    Label: Iron(III) phosphate (chemical sludge)
+    CASRegistryNumber: 10045-86-0
+    MolecularFormula: FePO4
+    MolecularWeight: {value: 150.815, unit: kg/kmol}
+  - id: feoh3
+    Label: Iron(III) hydroxide (chemical sludge)
+    CASRegistryNumber: 1309-33-7
+    MolecularFormula: FeH3O3
+    MolecularWeight: {value: 106.866, unit: kg/kmol}
+  - id: hcl
+    Label: 'Hydrogen chloride (dissolved, as chloride)'
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+  - id: bicarbonate_alkalinity_as_nahco3
+    Label: Bicarbonate alkalinity (as NaHCO3)
+    CASRegistryNumber: 144-55-8
+    MolecularFormula: NaHCO3
+    MolecularWeight: {value: 84.006, unit: kg/kmol}
+  - id: nacl
+    Label: 'Sodium chloride (dissolved, as chloride)'
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.44, unit: kg/kmol}

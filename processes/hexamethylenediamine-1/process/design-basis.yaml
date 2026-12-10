@@ -5,31 +5,32 @@
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: hexamethylenediamine distilled overhead in the HMDA column, cooled to molten storage
-  product_t_per_d: 300                  # ASSUMED (D-002): 12.5 t/h
+  product: {value: 300, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 12.5 t/h
   product_kg_per_h: 12500               # 100 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Adiponitrile
     terminal: ADNF
     source_of_values: "library process adiponitrile-1 (product ADNP, electrohydrodimerisation of acrylonitrile, 99.998 wt%), linked in the LCI (D-001, D-003, D-010); taken as pure adiponitrile at the plant gate, its impurities not modelled"
-    composition_wt_percent: {ADN: 100}
-    conditions: {pressure_kPa_a: 2700, temperature_K: 298.15}   # ASSUMED, pumped from storage
+    composition_wt: {ADN: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 2700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped from storage
   - name: Hydrogen
     terminal: H2F
     source_of_values: "library process hydrogen-1 (product S17: 99.9 mol% H2, the rest nitrogen, 2850 kPa(a), 313 K), D-003"
-    composition_mol_percent: {H2: 99.9, N2: 0.1}
-    conditions: {pressure_kPa_a: 2850, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, n2: 0.1}}
+    conditions: {pressure: {value: 2850, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
   - name: Caustic soda 50 wt%
     terminal: NAOH50
     source_of_values: "library process chlor-alkali-1 (product NAOH, 50 wt%), diluted on site; 0.44 kg NaOH per t of adiponitrile as US 3 821 305 A Example 1 (D-005)"
-    composition_wt_percent: {NaOH: 50, water: 50}
+    composition_wt: {NaOH: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
   - name: Demineralised water
     terminal: DW
     source_of_values: "the site's demineralised water for the caustic solution and the catalyst slurry, 44.1 kg per t of adiponitrile, so that the water fed is US 3 821 305 A Example 1's (D-005)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
 products:
   - name: Hexamethylenediamine
     terminal: HMDAP
@@ -47,14 +48,14 @@ products:
     terminal: WW
     use: "the alkaline phase of the catalyst wash and the dewatering column's overhead (water with sodium hydroxide, ammonia, HMDA and hexamethyleneimine), to biological treatment (D-005, D-007)"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 1300, saturation_K: 464.8, use: "the three column reboilers (bottoms up to 443 K)", note: "ASSUMED level (D-008)"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "R-101's reaction heat and the condensers; the C-202 and C-203 condensers and the product cooler through a tempered-water circuit above the amines' melting points (ASSUMED, D-008)", note: ASSUMED}
+  - {name: MP steam, pressure: {value: 1300, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 464.8, unit: K, provenance: assumed}, use: "the three column reboilers (bottoms up to 443 K)", note: "ASSUMED level (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101's reaction heat and the condensers; the C-202 and C-203 condensers and the product cooler through a tempered-water circuit above the amines' melting points (ASSUMED, D-008)", note: ASSUMED}
   - {name: Electric power, use: "recycle-gas circulator, adiponitrile feed pump, vacuum systems and column pumps (electric drives ASSUMED, D-008)"}
   - {name: Nitrogen, use: "blanketing of the HMDA and adiponitrile tanks and inerting of the catalyst handling; not modelled (D-010)"}
 site:
   location: ASSUMED generic site with adiponitrile, hydrogen and caustic soda supply, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Reactor at 353 K and 2500 kPa(a) (ASSUMED inside US 3 821 305 A's 60-100 C and 20-50 atm and US 9 446 373 B2's preferred 70-90 C and 20-35 bar), D-004."
   - "Complete conversion of adiponitrile; 99.2 % to HMDA (US 3 821 305 A Example 1), 0.2 % to 1,2-diaminocyclohexane (US 12 415 775), the rest to the triamine, the imine and aminocapronitrile in ASSUMED shares, D-004."
