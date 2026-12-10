@@ -15,6 +15,7 @@ EQ = {
  "OX_ACET": "C3H8 + 4/3 HNO3 -> (CH3)2CO + 4/3 NO + 5/3 H2O",
  "OX_CO2_NO": "C3H8 + 20/3 HNO3 -> 3 CO2 + 20/3 NO + 22/3 H2O",
  "OX_CO2_N2O": "C3H8 + 5 HNO3 -> 3 CO2 + 5/2 N2O + 13/2 H2O",
+ "OX_CO2_N2": "C3H8 + 4 HNO3 -> 3 CO2 + 2 N2 + 6 H2O",
 }
 OTHER = {
  "ABS_NO": ({"NO": -1.0, "O2": -0.75, "H2O": -0.5, "HNO3": 1.0}, "NO + 3/4 O2 + 1/2 H2O -> HNO3", "NO", nb.NO_RECOVERY,
@@ -55,7 +56,9 @@ for rid, eq in EQ.items():
     heat_of_reaction: {{value: {round(dh(st), 3)}, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}}
     catalyst: none (homogeneous free-radical vapour-phase reaction)
     sources:
-      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split after the neutralisation and water wash)"
+      - "US 2,418,241 (vapour phase, 75-78 wt% HNO3, propane:acid 4-6:1: about 37 mol% of the acid to nitroalkanes, about 57 % reduced to NO)"
+      - "US 8,519,199 B2 / WO2009129099A1 (liquid phase, 235-285 C, 1400 psi: N2O 0.03-0.15 kg per kg of nitroalkanes, an upper analogue, NOT this regime)"
       - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
       - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
 """)
@@ -69,5 +72,5 @@ for rid, (st, eq, key, val, src) in OTHER.items():
     catalyst: none
     sources: ["stoichiometry"]
 """)
-Path(__file__).resolve().parent.parent.joinpath("process", "reactions.yaml").write_text("\n".join(out), encoding="utf-8")
+Path(__file__).resolve().parent.parent.joinpath("process", "reactions.yaml").write_bytes("\n".join(out).encode("utf-8"))
 print("wrote process/reactions.yaml")

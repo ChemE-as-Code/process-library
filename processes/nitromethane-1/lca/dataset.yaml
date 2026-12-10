@@ -12,11 +12,13 @@ basis: 1 h of operation
 location: US
 year: 2026
 boundary: gate-to-gate foreground of the plant
-technology: vapour-phase nitration of propane (4 mol per mol of 60 wt% nitric acid) at about 370 C and
-  1.3 MPa in a cooled tubular reactor, quench and three-phase separation, propane recovery and recycle,
-  NO oxidation and absorption to recycled acid, vent oxidation, aqueous stripper, light-ends column and
-  three product columns; light ends fired in the feed heater; 625 kg/h nitromethane with 1.1 kg of the
-  three other nitroalkanes per kg, concept design
+technology: vapour-phase nitration of propane (4 mol per mol of nitric acid, injected at 70 wt% into hot
+  propane) at about 370 C and 1.3 MPa in a cooled tubular reactor, quench and three-phase separation,
+  propane recovery (partial condensation at -20 C and oil absorption) and recycle, acid concentration
+  from the 60 wt% supply to 70 wt%, NO oxidation and absorption to recycled acid, vent oxidation, aqueous
+  stripper, light-ends column and three product columns; light ends fired in the propane heater and a
+  vent oxidiser; 625 kg/h nitromethane with 3.8 kg of the three other nitroalkanes per kg (3054 kg/h of
+  the four together), concept design
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:caustic-wash
@@ -30,8 +32,8 @@ cutoff:
   title: Reflux and distillate pumps power
   amount: 12.5
   unit: kWh
-  reason: reflux and distillate pumps of the five columns, together about 12 kW x 8000 h/a (ASSUMED);
-    the transfer pump power is in the flowsheet's Q15
+  reason: reflux and distillate pumps of the six columns, together about 12 kW x 8000 h/a (ASSUMED); the
+    transfer pump power is in the flowsheet's Q15
   source: D-007
 - key: emission-excluded:heater-pollutants
   title: combustion emissions of H-101
@@ -79,16 +81,19 @@ modelling:
   principle: attributional
   multifunctionality: 'unallocated multi-output dataset; default allocation mass: D-008 (agent proposal,
     for the LCA practitioner to confirm): mass allocation between nitromethane, nitroethane, 2-nitropropane
-    and 1-nitropropane (hierarchy of library ADR 0007, step 3, WBCSD price-ratio rule resolved to mass).
-    The four are made in a FIXED mix by one reaction and share the reactor, quench, recovery loops and
-    the first columns, so no subdivision is possible (step 1); there is no physical relationship that
-    sets their shares (they are chemicals sold by mass, not fuels: step 2 does not apply); no open price
-    per kg is available for the four, and the WBCSD rule uses mass when the price ratio between the highest
-    and lowest priced co-product is below 5, which is ASSUMED (all four are specialty solvent and intermediate
-    chemicals). With mass allocation every kg of the four carries the same burden, so the nitromethane
-    burden does NOT depend on the (uncertain) split of the product mix. Energy (LHV) allocation is computed
-    for comparison: the LHVs differ by a factor of 1.9 (11 to 21 MJ/kg), which makes nitromethane about
-    39 % cheaper than under mass.'
+    and 1-nitropropane. Order of the hierarchy (library ADR 0007; TfS PCF Guideline v3 section 5.2.9):
+    (1) subdivision is impossible: one reactor, quench and recovery loops and the first columns serve
+    all four; (2) no product category rule or sector guidance for nitroalkanes is known; (3) substitution
+    is rejected: no dominant identifiable substitute route exists for the co-products as a set (the chloroacetate
+    route makes nitromethane alone and is not a substitute for the three others); (4) the price ratio:
+    no open price per kg exists for the four (docs/registry.md, Missing prices), so the ratio is ASSUMED
+    to be 5 or below (all four are specialty solvents and intermediates), and the guideline then takes
+    physical allocation, with mass prioritised in doubt (its footnote 2). With mass allocation every kg
+    of the four carries the same burden, so the nitromethane burden does not depend on the uncertain split
+    of the product mix. Energy (LHV) allocation and the stoichiometric allocation of the nitrogen-bearing
+    flows by moles of product (one N per molecule, TfS 5.2.9.4; here applied to all flows, a sensitivity,
+    not the base) are computed for comparison: nitromethane would carry 12.2 % (LHV) or 27.3 % (N moles)
+    instead of 20.8 %.'
 review:
 - type: none
 data_generator: ChemE-as-Code process library, nitromethane-1 concept run (agent-generated, unreviewed)
@@ -96,7 +101,7 @@ exchanges:
 - key: feed:HNO3
   title: Nitric acid 60 wt% (boundary feed; e.g. nitric-acid-1)
   type: input
-  amount: 4621.1
+  amount: 4765.47
   unit: kg
   link:
     source: fresh acid S1 (D-003)
@@ -120,7 +125,7 @@ exchanges:
 - key: feed:C3
   title: Propane, fresh (boundary feed)
   type: input
-  amount: 2423.49
+  amount: 2422.93
   unit: kg
   link:
     source: fresh propane S2 (D-004)
@@ -140,10 +145,35 @@ exchanges:
     formulas:
       C3H8: C3H8
     source: stream table (S2)
+- key: feed:PW
+  title: Process water make-up to the NOx absorber
+  type: input
+  amount: 1502.52
+  unit: kg
+  link:
+    source: make-up water S26 to the absorber (D-006); the concentrator's water S57 is recycled inside
+      the boundary
+    missing: 'no background chosen yet: process water, deionised or decarbonised, from the site water
+      treatment (incl. the withdrawal from a river or well), per kg; the Atlas build links it through
+      the shared lci/mappings.yaml'
+  streams:
+  - S26
+  source: make-up water S26 to the absorber (D-006); the concentrator's water S57 is recycled inside the
+    boundary
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      H2O: 1.0
+    formulas:
+      H2O: H2O
+    source: stream table (S26)
 - key: feed:AIRA
   title: Air to the NOx absorber
   type: input
-  amount: 10600.05
+  amount: 9954.19
   unit: kg
   free: true
   streams:
@@ -162,56 +192,10 @@ exchanges:
       N2: N2
       O2: O2
     source: stream table (S25)
-- key: feed:PW
-  title: Process water to the NOx absorber
-  type: input
-  amount: 5468.48
-  unit: kg
-  link:
-    source: absorber water S26 (D-006)
-    missing: 'no background chosen yet: process water, deionised or decarbonised, from the site water
-      treatment (incl. the withdrawal from a river or well), per kg; the Atlas build links it through
-      the shared lci/mappings.yaml'
-  streams:
-  - S26
-  source: absorber water S26 (D-006)
-  pedigree:
-    scores: [4, 4, 1, 1, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-  composition:
-    fractions:
-      H2O: 1.0
-    formulas:
-      H2O: H2O
-    source: stream table (S26)
-- key: feed:NG
-  title: Natural gas to the heater burners
-  type: input
-  amount: 199.55
-  unit: kg
-  link:
-    source: trim fuel S45 (D-007)
-    missing: 'no background chosen yet: natural gas, high pressure, upstream only (extraction, processing,
-      transport), per kg taken as methane; its combustion is in the foreground. The packaged open profiles
-      carry only the combustion-plus-upstream factor per kWh, which would double count the combustion'
-  streams:
-  - S45
-  source: trim fuel S45 (D-007)
-  pedigree:
-    scores: [4, 4, 1, 1, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-  composition:
-    fractions:
-      CH4: 1.0
-    formulas:
-      CH4: CH4
-    source: stream table (S45)
 - key: feed:AIRF
   title: Combustion air of the heater
   type: input
-  amount: 11597.5
+  amount: 5941.94
   unit: kg
   free: true
   streams:
@@ -232,11 +216,12 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 988.8
+  amount: 2035.0
   unit: kWh
   link:
     factor: egrid-2023:electricity-us-srmv
-    source: K-301 recycle compressor Q14, absorber air compression Q16 and liquid pumps Q15 (D-007)
+    source: K-301 recycle compressor Q14, absorber air compression Q16, propane refrigeration Q20 and
+      liquid pumps Q15 (D-006, D-007)
     proxy: 'US EPA eGRID2023 subregion SRMV (SERC Mississippi Valley, which holds Louisiana), total output
       rate of direct plant emissions at generation: no upstream fuel supply, no T&D losses, so it understates
       the footprint of electricity at the consumer'
@@ -244,7 +229,9 @@ exchanges:
   - Q14
   - Q15
   - Q16
-  source: K-301 recycle compressor Q14, absorber air compression Q16 and liquid pumps Q15 (D-007)
+  - Q20
+  source: K-301 recycle compressor Q14, absorber air compression Q16, propane refrigeration Q20 and liquid
+    pumps Q15 (D-006, D-007)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -255,17 +242,26 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 1748.5
+  amount: 7526.3
   unit: kWh
   link:
-    source: C-601 reboiler Q5 and aqueous stripper C-701 steam Q12 (D-007)
+    source: 'reboilers of C-501, C-601, C-602, C-603, C-604, the aqueous stripper C-701 and the lean-oil
+      stripper of the propane recovery: Q5, Q7, Q9, Q11, Q12, Q17, Q21 (D-007); all columns on LP steam
+      to keep the wall temperature low (D-010)'
     missing: 'no background chosen yet: heat from steam in the chemical industry, LP 450 kPa(a) (site
       boiler on natural gas), per kWh of condensing heat; the Atlas build links it through the shared
       steam-heat entry'
   streams:
   - Q5
+  - Q7
+  - Q9
+  - Q11
   - Q12
-  source: C-601 reboiler Q5 and aqueous stripper C-701 steam Q12 (D-007)
+  - Q17
+  - Q21
+  source: 'reboilers of C-501, C-601, C-602, C-603, C-604, the aqueous stripper C-701 and the lean-oil
+    stripper of the propane recovery: Q5, Q7, Q9, Q11, Q12, Q17, Q21 (D-007); all columns on LP steam
+    to keep the wall temperature low (D-010)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -276,30 +272,6 @@ exchanges:
     pressure: 4.5
     level: LP
     source: utility of LPS in process/flowsheet.yaml
-- key: feed:MPS
-  title: MP steam 1500 kPa(a)
-  type: input
-  amount: 2469.6
-  unit: kWh
-  link:
-    source: C-602, C-603 and C-604 reboilers Q7, Q9, Q11 (D-007)
-    missing: 'no background chosen yet: heat from steam in the chemical industry, MP 1500 kPa(a), per
-      kWh of condensing heat; the Atlas build links it through the shared steam-heat entry'
-  streams:
-  - Q7
-  - Q9
-  - Q11
-  source: C-602, C-603 and C-604 reboilers Q7, Q9, Q11 (D-007)
-  pedigree:
-    scores: [4, 4, 1, 1, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-  carrier:
-    kind: steam
-    temperature: 198.25
-    pressure: 15.0
-    level: MP
-    source: utility of MPS in process/flowsheet.yaml
 - key: product:NM
   title: Nitromethane to storage (co-product 1)
   type: product
@@ -417,37 +389,39 @@ exchanges:
       NP1: C3H7NO2
     source: stream table (S41)
 - key: product:WW
-  title: Aldehyde-bearing wastewater to treatment or deep-well disposal
+  title: Aldehyde-bearing wastewater to deep-well disposal
   type: output
-  amount: 9022.05
+  amount: 5126.22
   unit: kg
   link:
-    source: stream S42 (D-005)
-    missing: 'no background chosen yet: treatment of industrial wastewater with an organic load (aldehydes,
-      acetone, traces of nitroalkanes; COD about 10 g/kg ASSUMED), per kg (1 m3 = 1000 kg); processes/utility-wwtp
-      of this library'
+    source: stream S42 (D-005, D-009)
+    missing: 'no open dataset for deep-well injection; the Atlas build uses the shared average wastewater
+      treatment as a PROXY (lca/mappings.yaml, atlas: false) that is NOT the cited practice and cannot
+      represent the organics (about 90 g O2/kg) or the aldehyde toxicity; the footprint of the injection
+      itself (pumping, well) is small and not estimated (D-009, I-13)'
   streams:
   - S42
-  source: stream S42 (D-005)
+  source: stream S42 (D-005, D-009)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: 'wastewater with acetaldehyde, formaldehyde and acetone (the aldehyde load of the aqueous layer),
-      about 1 wt% organics: biological treatment is assumed possible after stripping; the commercial route
-      has used deep-well disposal (WO2009129099A1) which is NOT modelled'
+    route: deep-well injection of the aldehyde-bearing wastewater, the practice that WO2009129099A1 /
+      US 8,519,199 B2 states for the commercial nitroparaffin process (biotreatment not practical with
+      its waste stream); about 5 wt% organics (acetaldehyde 3.6, formaldehyde 0.9, acetone 0.6 wt%), theoretical
+      oxygen demand about 90 g/kg
   composition:
     fractions:
-      H2O: 0.969925065
-      NM: 0.000932796
-      NE: 5.2052e-05
-      NP2: 9.81e-06
-      NP1: 2.726e-06
-      ACH: 0.020449514
-      FA: 0.005278016
-      ACET: 0.003350022
+      H2O: 0.94706871
+      NM: 0.001641703
+      NE: 9.1611e-05
+      NP2: 1.7265e-05
+      NP1: 4.797e-06
+      ACH: 0.035990751
+      FA: 0.009289211
+      ACET: 0.005895951
     formulas:
       H2O: H2O
       NM: CH3NO2
@@ -461,7 +435,7 @@ exchanges:
 - key: product:VENT
   title: Oxidiser vent gas to atmosphere (N2, N2O, CO2, residual NO)
   type: output
-  amount: 10269.61
+  amount: 9870.17
   unit: kg
   streams:
   - S51
@@ -472,12 +446,12 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      CO2: 0.107236627
-      'NO': 0.009775804
-      N2O: 0.005807977
-      N2: 0.79176449
-      O2: 0.080137286
-      H2O: 0.005277816
+      CO2: 0.148845451
+      'NO': 0.009700275
+      N2O: 0.002363385
+      N2: 0.778139144
+      O2: 0.040104493
+      H2O: 0.020847252
     formulas:
       CO2: CO2
       'NO': 'NO'
@@ -489,7 +463,7 @@ exchanges:
 - key: product:STACK
   title: Heater flue gas to atmosphere
   type: output
-  amount: 12564.76
+  amount: 6536.92
   unit: kg
   streams:
   - S48
@@ -500,10 +474,10 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      CO2: 0.174274681
-      H2O: 0.089603007
-      N2: 0.708080543
-      O2: 0.028041768
+      CO2: 0.194705231
+      H2O: 0.080341571
+      N2: 0.697337814
+      O2: 0.027615384
     formulas:
       CO2: CO2
       H2O: H2O
@@ -513,10 +487,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 17737.12
+  amount: 20740.88
   unit: kWh
   link:
-    source: Q3, Q4, Q6, Q8, Q10 and the absorber cooling Q13 (D-007)
+    source: Q3, Q4, Q6, Q8, Q10, Q18, Q19 and the absorber cooling Q13 (D-007); each column condenser
+      duty is set equal to its reboiler duty (concept simplification)
     missing: 'no background chosen yet: cooling water from a recirculating evaporative cooling tower (pump
       and fan electricity, make-up water withdrawal and evaporation, blowdown, treatment chemicals), per
       kWh of heat rejected; processes/utility-cooling-tower of this library'
@@ -527,7 +502,10 @@ exchanges:
   - Q8
   - Q10
   - Q13
-  source: Q3, Q4, Q6, Q8, Q10 and the absorber cooling Q13 (D-007)
+  - Q18
+  - Q19
+  source: Q3, Q4, Q6, Q8, Q10, Q18, Q19 and the absorber cooling Q13 (D-007); each column condenser duty
+    is set equal to its reboiler duty (concept simplification)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -567,7 +545,7 @@ exchanges:
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: 'unburnt methane of the heater: 0 kg under complete combustion (D-007)'
+    source: 'unburnt methane of the heater: 0 kg under complete combustion and no natural gas fired (D-007)'
   cas: 74-82-8
   flow:
   - list: ef-3.1
@@ -580,7 +558,7 @@ exchanges:
     unit: kg
   streams:
   - S48
-  source: 'unburnt methane of the heater: 0 kg under complete combustion (D-007)'
+  source: 'unburnt methane of the heater: 0 kg under complete combustion and no natural gas fired (D-007)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -594,13 +572,13 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 3290.9978750745436
+  amount: 2741.902422293527
   unit: kg
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: 'CO2 of the nitroalkane oxidation by-product route (vent), the propane slip combustion and
-      the heater: natural gas, propane and their light-end products, all fossil (D-006, D-007)'
+    source: 'CO2 of the nitroalkane by-product routes (vent), the propane slip and light-end combustion
+      and the heater: propane and its products, all fossil (D-006, D-007)'
   cas: 124-38-9
   flow:
   - list: ef-3.1
@@ -614,8 +592,8 @@ exchanges:
   streams:
   - S51
   - S48
-  source: 'CO2 of the nitroalkane oxidation by-product route (vent), the propane slip combustion and the
-    heater: natural gas, propane and their light-end products, all fossil (D-006, D-007)'
+  source: 'CO2 of the nitroalkane by-product routes (vent), the propane slip and light-end combustion
+    and the heater: propane and its products, all fossil (D-006, D-007)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -629,7 +607,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 1180.0413964394104
+  amount: 730.9523400261104
   unit: kg
   free: true
   cas: 7732-18-5
@@ -650,14 +628,15 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 17027.974617740772
+  amount: 12238.807134817725
   unit: kg
   free: true
   cas: 7727-37-9
   streams:
   - S51
   - S48
-  source: nitrogen of the combustion and absorber air and fuel nitrogen returned to the atmosphere
+  source: nitrogen of the combustion and absorber air, N2 of the acid reduction and fuel nitrogen returned
+    to the atmosphere
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -671,14 +650,15 @@ exchanges:
 - key: emission:N2O
   title: N2O to the environment
   type: emission
-  amount: 59.645653688723236
+  amount: 23.327012817585917
   unit: kg
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: N2O formed by the CO2 oxidation route and not abated (ASSUMED 3 % of the propane that reacts
-      goes to CO2 with N2O; a tail-gas abatement as in nitric-acid-1 would remove most of it, DESIGN.md
-      I-03)
+    source: 'N2O formed by the CO2-with-N2O route and not abated: ASSUMED 1 % of the acid nitrogen consumed
+      (range 0.15 to 3 %; US 2,418,241 puts N2O plus N2 well below 6 % of the acid nitrogen; the liquid-phase
+      analogue of US 8,519,199 B2 reaches about 7.7 % and is a different regime, an upper bound only);
+      a tail-gas abatement as in nitric-acid-1 would remove most of it (DESIGN.md D-004, I-03)'
   cas: 10024-97-2
   flow:
   - list: ef-3.1
@@ -691,9 +671,10 @@ exchanges:
     unit: kg
   streams:
   - S51
-  source: N2O formed by the CO2 oxidation route and not abated (ASSUMED 3 % of the propane that reacts
-    goes to CO2 with N2O; a tail-gas abatement as in nitric-acid-1 would remove most of it, DESIGN.md
-    I-03)
+  source: 'N2O formed by the CO2-with-N2O route and not abated: ASSUMED 1 % of the acid nitrogen consumed
+    (range 0.15 to 3 %; US 2,418,241 puts N2O plus N2 well below 6 % of the acid nitrogen; the liquid-phase
+    analogue of US 8,519,199 B2 reaches about 7.7 % and is a different regime, an upper bound only); a
+    tail-gas abatement as in nitric-acid-1 would remove most of it (DESIGN.md D-004, I-03)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -707,18 +688,20 @@ exchanges:
 - key: emission:NO
   title: NO to the environment
   type: emission
-  amount: 100.39369917679942
+  amount: 95.74336639496583
   unit: kg
   link:
     elementary:
       subcompartment: non-urban-high-stack
     source: NO left after the absorber (5 % of the NO formed, D-006), not abated; the packaged GWP method
-      has no direct factor for NO (acidification, ozone and particulate effects are not in a carbon footprint)
+      has no direct factor for NO (acidification, ozone and particulate effects are not in a carbon footprint).
+      Real plants abate NOx; this base case does not (I-03)
   cas: 10102-43-9
   streams:
   - S51
   source: NO left after the absorber (5 % of the NO formed, D-006), not abated; the packaged GWP method
-    has no direct factor for NO (acidification, ozone and particulate effects are not in a carbon footprint)
+    has no direct factor for NO (acidification, ozone and particulate effects are not in a carbon footprint).
+    Real plants abate NOx; this base case does not (I-03)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -732,7 +715,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 1175.3167578797509
+  amount: 576.3577236500873
   unit: kg
   free: true
   cas: 7782-44-7
@@ -769,32 +752,39 @@ allocation:
     NP1:
       energy: 21354.0
       source: LHV of 1-nitropropane from formation enthalpies, gas basis (D-008)
+  shares:
+    NM: 0.2731
+    NE: 0.0543
+    NP2: 0.5268
+    NP1: 0.1458
   compare:
   - energy
+  - shares
   source: 'D-008 (agent proposal, for the LCA practitioner to confirm): mass allocation between nitromethane,
-    nitroethane, 2-nitropropane and 1-nitropropane (hierarchy of library ADR 0007, step 3, WBCSD price-ratio
-    rule resolved to mass). The four are made in a FIXED mix by one reaction and share the reactor, quench,
-    recovery loops and the first columns, so no subdivision is possible (step 1); there is no physical
-    relationship that sets their shares (they are chemicals sold by mass, not fuels: step 2 does not apply);
-    no open price per kg is available for the four, and the WBCSD rule uses mass when the price ratio
-    between the highest and lowest priced co-product is below 5, which is ASSUMED (all four are specialty
-    solvent and intermediate chemicals). With mass allocation every kg of the four carries the same burden,
-    so the nitromethane burden does NOT depend on the (uncertain) split of the product mix. Energy (LHV)
-    allocation is computed for comparison: the LHVs differ by a factor of 1.9 (11 to 21 MJ/kg), which
-    makes nitromethane about 39 % cheaper than under mass.'
-  deviation: 'Economic allocation is not applied: no open prices for the four co-products (docs/registry.md,
-    Missing prices); a price-based result would shift burden towards the dearer products and is the main
-    open allocation question (DESIGN.md I-04). System expansion is not applied: the nitroalkanes have
-    other routes (chloroacetate or dimethyl sulfate routes for nitromethane), but they are not modelled
-    here.'
+    nitroethane, 2-nitropropane and 1-nitropropane. Order of the hierarchy (library ADR 0007; TfS PCF
+    Guideline v3 section 5.2.9): (1) subdivision is impossible: one reactor, quench and recovery loops
+    and the first columns serve all four; (2) no product category rule or sector guidance for nitroalkanes
+    is known; (3) substitution is rejected: no dominant identifiable substitute route exists for the co-products
+    as a set (the chloroacetate route makes nitromethane alone and is not a substitute for the three others);
+    (4) the price ratio: no open price per kg exists for the four (docs/registry.md, Missing prices),
+    so the ratio is ASSUMED to be 5 or below (all four are specialty solvents and intermediates), and
+    the guideline then takes physical allocation, with mass prioritised in doubt (its footnote 2). With
+    mass allocation every kg of the four carries the same burden, so the nitromethane burden does not
+    depend on the uncertain split of the product mix. Energy (LHV) allocation and the stoichiometric allocation
+    of the nitrogen-bearing flows by moles of product (one N per molecule, TfS 5.2.9.4; here applied to
+    all flows, a sensitivity, not the base) are computed for comparison: nitromethane would carry 12.2
+    % (LHV) or 27.3 % (N moles) instead of 20.8 %.'
+  deviation: 'Economic allocation is not applied: no open prices for the four co-products (I-04); if the
+    price ratio is above 5, the guideline requires it. The result of energy allocation is 41.5 % below
+    the mass-allocated result; the N-mole allocation is 31 % above it.'
 provenance:
   generator: cheme assess lca
   plant: Nitromethane and co-products by vapour-phase propane nitration (concept, 625 kg/h nitromethane)
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:00348703b947802b5ed0398146dcab3d6dac9cc1c0fee0116a39b7404070e2ac
-    process.yaml: sha256:2f26f66069aeb3f025e75ba6a76166618dcf24aa72a377bf33733ce89238f90d
-    process/flowsheet.yaml: sha256:d003fd5744a412ec189b9a657062682da337790c49b39619d0d06f7115220483
-    process/materials.yaml: sha256:47bd6ba99df3d2fa2cfc2c33afcde9b2562e0d6e87d9cc33ba093a48dc8fa3c1
+    lca/lca.yaml: sha256:a7af59a4bd21c4d3e572848608d4094cf76a31501371f0c1f9259aae61d762bd
+    process.yaml: sha256:0bf2afec42139d9d4ae127852035a4f26ec57048b1cff74ae2857219afe481ad
+    process/flowsheet.yaml: sha256:55ed0613fde0658333cefa0b482fceed1b06bad860c1cf4d03dffcbe3f0cc6a4
+    process/materials.yaml: sha256:f9b672a948668ce1f1e060f5ce291860f9e4d42da1e2be711ce7172a0f3af76b
     process/simulation.yaml: sha256:4990a34eaa4e3fe749e3fa7b4398d1de7b1239c00bbd5d4c55aaa26f072f226b
