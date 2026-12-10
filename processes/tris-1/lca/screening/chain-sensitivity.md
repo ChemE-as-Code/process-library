@@ -5,10 +5,10 @@ Not a library LCA output: arithmetic on lca/screening/chain-contributions.csv (s
 | scenario | kg CO2-eq per kg | change |
 |---|---|---|
 | base case (chain; steam at the conservative reflux 1.5, the nitromethane placeholder) | 7.01 | +0 % |
-| LP steam at the low end of D-010 (reflux 0.5, 70 % of the sensible heat recovered: 5.83 instead of 9.36 kWh/kg) | 6.18 | -12 % |
+| LP steam at the low end of D-010 (reflux 0.5, 70 % of the sensible heat recovered: 5.83 instead of 9.36 kWh/kg) | 6.17 | -12 % |
 | LP steam x 1.2 (reflux 2.0) | 7.45 | +6 % |
 | solvent recovery as first built (98.5 % and 99.5 %, no 5 % loss): no make-up, no methanol incinerated; methanol-neutral, so no by-product to allocate | 6.21 | -11 % |
-| FORMRED does not run: the excess formaldehyde survives (formals) to the purges and effluent: +0.098 kg methanol make-up, -0.006 kg hydrogen, its carbon to CO2 | 7.16 | +2 % |
+| FORMRED does not run: the excess formaldehyde survives (formals) to the purges and effluent: +0.097 kg methanol make-up, -0.006 kg hydrogen, its carbon to CO2 | 7.16 | +2 % |
 | yield on nitromethane 78 % instead of 87 % (the first build's purge-limited loop): the three feeds x 1.115 | 7.35 | +5 % |
 | yield on nitromethane 90 %: the three feeds x 0.967 | 6.91 | -1 % |
 | hydrogen x 0.1 (green hydrogen) | 6.39 | -9 % |
@@ -18,7 +18,7 @@ Not a library LCA output: arithmetic on lca/screening/chain-contributions.csv (s
 | nitromethane placeholder x 0.5 | 6.41 | -9 % |
 | nitromethane placeholder x 2 | 8.21 | +17 % |
 | nitromethane-1, foreground only, mass allocation (3.207 per kg NM): a LOWER BOUND | 7.65 | +9 % |
-| nitromethane-1 chained, mass allocation (5.37 per kg NM: 3.207 + 1.5605 kg acid x 0.759 + 0.7934 kg propane x 0.4658 + 2.4646 kWh steam x 0.2361 + water, cooling water and wastewater 0.026 = 5.37) | 8.90 | +27 % |
+| nitromethane-1 chained, mass allocation (5.37 per kg NM: 3.207 + 1.5605 kg acid x 0.759 + 0.7934 kg propane x 0.4658 + 2.4646 kWh steam x 0.2361 + water, cooling water and wastewater 0.023 = 5.37) | 8.90 | +27 % |
 | nitromethane-1 chained, energy allocation (x 12.2/20.8) | 7.62 | +9 % |
 | nitromethane-1 chained, N-mole shares (x 27.3/20.8) | 9.87 | +41 % |
 | nitromethane-1 chained, N2O x 3 (its ASSUMED N2O, 2.085 of the 3.207) | 11.30 | +61 % |

@@ -46,11 +46,18 @@ CO2_PURGE, CO2_MLINC = 0.1403, 0.3443
 # cooling water 6.792 kWh, wastewater 1.6787 kg; chained here with this chain's factors (propane as natural gas
 # upstream only, ASSUMED: its carbon leaving as CO2 is already in the 0.898)
 NM1_FOREGROUND = 3.207
-NM1_CHAINED = (NM1_FOREGROUND + 1.5605 * EF_ACID + 0.7934 * 0.4658 + 2.4646 * 0.2361 + 0.4920 * 0.0001913
-               + 6.792 * 0.003364 + 1.6787 * 0.00017088)
+NM1_WATER = 0.4920 * 0.0001913 + 6.792 * 0.003364 + 1.6787 * 0.00017088   # process water, cooling water, wastewater
+NM1_CHAINED = NM1_FOREGROUND + 1.5605 * EF_ACID + 0.7934 * 0.4658 + 2.4646 * 0.2361 + NM1_WATER
 NM1_ARITH = (f"{NM1_FOREGROUND} + 1.5605 kg acid x {EF_ACID:.3f} + 0.7934 kg propane x 0.4658 + 2.4646 kWh steam x 0.2361 "
-             f"+ water, cooling water and wastewater 0.026 = {NM1_CHAINED:.2f}")
-FORMRED_CH2O = 0.0916   # kg CH2O per kg of tris that FORMRED turns into 0.0977 kg of methanol (S7 + S12 less S15, D-006)
+             f"+ water, cooling water and wastewater {NM1_WATER:.3f} = {NM1_CHAINED:.2f}")
+# FORMRED at the pin (cheme process reactors, step R201): extent 0.7614 kmol/h on 252.526 kg/h of product (S40), i.e.
+# per kg of tris 0.0905 kg of formaldehyde (30.026 kg/kmol) and 0.0061 kg of hydrogen (2.016) to 0.0966 kg of methanol
+# (32.042) (D-004, D-006)
+FORMRED_EXTENT, PRODUCT = 0.7614, 252.526
+FORMRED_CH2O = FORMRED_EXTENT * 30.026 / PRODUCT
+FORMRED_H2 = FORMRED_EXTENT * 2.016 / PRODUCT
+FORMRED_MEOH = FORMRED_EXTENT * 32.042 / PRODUCT
+FORMRED_OFF = FORMRED_MEOH * EF_MEOH - FORMRED_H2 * EF_H2 + FORMRED_CH2O * 44.01 / 30.026   # its carbon to CO2
 
 
 def total(scale: dict[str, float], add: float = 0.0) -> float:
@@ -67,8 +74,8 @@ SCENARIOS = [
     ("LP steam x 1.2 (reflux 2.0)", {STEAM: 1.2}, 0.0),
     ("solvent recovery as first built (98.5 % and 99.5 %, no 5 % loss): no make-up, no methanol incinerated; methanol-neutral, so no by-product to allocate",
      {"feed:MUF": 0.0, "transport:inbound-road": 1 - 0.508 / 2.995}, -CO2_MLINC),
-    ("FORMRED does not run: the excess formaldehyde survives (formals) to the purges and effluent: +0.098 kg methanol make-up, -0.006 kg hydrogen, its carbon to CO2",
-     {}, 0.0977 * EF_MEOH - 0.0062 * EF_H2 + FORMRED_CH2O * 12.011 / 30.026 * 44.01 / 12.011),
+    (f"FORMRED does not run: the excess formaldehyde survives (formals) to the purges and effluent: +{FORMRED_MEOH:.3f} kg methanol make-up, -{FORMRED_H2:.3f} kg hydrogen, its carbon to CO2",
+     {}, FORMRED_OFF),
     ("yield on nitromethane 78 % instead of 87 % (the first build's purge-limited loop): the three feeds x 1.115", {k: 1.115 for k in FEEDS}, 0.0),
     ("yield on nitromethane 90 %: the three feeds x 0.967", {k: 0.967 for k in FEEDS}, 0.0),
     ("hydrogen x 0.1 (green hydrogen)", {"feed:H2F": 0.1}, 0.0),
@@ -87,7 +94,7 @@ SCENARIOS = [
      {STEAM: 5.83 / 9.36, "feed:NMF": (NM1_CHAINED - 0.9 * 2.085) / PLACEHOLDER * 0.967, "feed:FORMALIN": 0.967, "feed:H2F": 0.967, "feed:MUF": 0.0}, -CO2_MLINC),
     ("worst case: steam x 1.2, nitromethane-1 chained with N2O x 3, yield 78 %, FORMRED does not run",
      {STEAM: 1.2, "feed:NMF": (NM1_CHAINED + 2 * 2.085) / PLACEHOLDER * 1.115, "feed:FORMALIN": 1.115, "feed:H2F": 1.115},
-     0.0977 * EF_MEOH - 0.0062 * EF_H2 + FORMRED_CH2O * 12.011 / 30.026 * 44.01 / 12.011),
+     FORMRED_OFF),
 ]
 
 
@@ -100,11 +107,15 @@ def main() -> int:
              f"{EF_MEOH:.3f} per kg, nitric-acid-1 (60 wt%) {EF_ACID:.3f} per kg, hydrogen-1 {EF_H2:.2f} per kg; the placeholder "
              f"nitromethane {PLACEHOLDER:.2f} per kg; {NM_KG:.4f} kg of nitromethane per kg of tris.", "",
              "| scenario | kg CO2-eq per kg | change |", "|---|---|---|"]
+    rows = ["scenario,kg_co2e_per_kg"]
     for name, scale, add in SCENARIOS:
         t = total(scale, add)
         lines.append(f"| {name} | {t:.2f} | {100 * (t / base - 1):+.0f} % |")
+        rows.append(f'"{name}",{t:.5f}')
     out = "\n".join(lines) + "\n"
     (SCR / "chain-sensitivity.md").write_text(out, encoding="utf-8", newline="\n")
+    # the unrounded values, which tris-hydrochloride-1's scripts/lca_sensitivity.py reads (the table shows two decimals)
+    (SCR / "chain-sensitivity.csv").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     print(out)
     return 0
 

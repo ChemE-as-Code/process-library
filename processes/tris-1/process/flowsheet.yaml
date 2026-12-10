@@ -68,12 +68,11 @@ specs:
     initial: 145.0
     low: 20.0
     high: 600.0
-    with: {S1: 3.262, S14: 0.10985}
+    with: {S1: 3.262, S14: 0.10973}
   target: {stream: S40, quantity: annual, value: 2000.0, unit: t, hours: 7920}
   provenance: assumed
   source: 'D-002: 2000 t/a of dried tris (US Gulf Coast base case of the issue''s brief), S40 about 99.7 wt% tris; formalin 50 wt% at 3.30 mol of formaldehyde per mol of nitromethane after the evaporator''s
-    loss (3.262 kg per kg of nitromethane, D-004); the hydrogen follows the nitromethane at what the batch draws (0.1100 kg per kg: 0.8 % above the 0.1091 the batch draws, cheme process reactors; the surplus
-    leaves by the vent V201, D-006)'
+    loss (3.262 kg per kg of nitromethane, D-004); the hydrogen follows the nitromethane at what the batch draws (0.10973 kg per kg, cheme process reactors, D-006)'
 - id: NI
   vary: {stream: S10, initial: 17.0, low: 0.0, high: 100.0}
   target:
@@ -811,7 +810,7 @@ streams:
         values: {CH2O: 0.5, H2O: 0.5}
         provenance: assumed
         source: formalin 50 wt% of formaldehyde-1 (product:FORMALIN), methanol-free as stabiliser-free, D-004
-      flow: {value: 475.065, provenance: calculated, source: 'cheme process propagate: spec CAP (3.262 x S6)', fingerprint: 77befa29b9b85fe6}
+      flow: {value: 475.065, provenance: calculated, source: 'cheme process propagate: spec CAP (3.262 x S6)', fingerprint: ab6453b5c2d93bd9}
 - id: S2
   title: Paraformaldehyde (95 wt% CH2O)
   from: E101.pf
@@ -890,7 +889,7 @@ streams:
         values: {NM: 1.0}
         provenance: assumed
         source: nitromethane, impurities (nitroethane, nitropropanes) not modelled (D-004)
-      flow: {value: 145.636, provenance: calculated, source: 'cheme process propagate: spec CAP (S40 t/a 2000)', fingerprint: 77befa29b9b85fe6}
+      flow: {value: 145.636, provenance: calculated, source: 'cheme process propagate: spec CAP (S40 t/a 2000)', fingerprint: ab6453b5c2d93bd9}
 - id: S7
   title: 'Condensate: tris(hydroxymethyl)nitromethane in methanol'
   from: R101.out
@@ -937,7 +936,7 @@ streams:
         values: {NI: 1.0}
         provenance: assumed
         source: the nickel of the alloy's leached catalyst, taken as nickel (water and residual aluminium of the commercial slurry not modelled, D-006)
-      flow: {value: 17.2754, provenance: calculated, source: 'cheme process propagate: spec NI (S12 NI per S7 TNM (mass) 0.0494)', fingerprint: 77befa29b9b85fe6}
+      flow: {value: 17.2754, provenance: calculated, source: 'cheme process propagate: spec NI (S12 NI per S7 TNM (mass) 0.0494)', fingerprint: ab6453b5c2d93bd9}
 - id: S12
   title: Hydrogenator charge (nickel slurry in methanol)
   from: M201.out
@@ -968,7 +967,7 @@ streams:
         values: {H2: 1.0}
         provenance: assumed
         source: hydrogen of hydrogen-1, taken as pure (D-004)
-      flow: {value: 15.9981, provenance: calculated, source: 'cheme process propagate: spec CAP (0.10985 x S6)', fingerprint: 77befa29b9b85fe6}
+      flow: {value: 15.9806, provenance: calculated, source: 'cheme process propagate: spec CAP (0.10973 x S6)', fingerprint: ab6453b5c2d93bd9}
 - id: S15
   title: Hydrogenated slurry
   from: R201.out
@@ -978,14 +977,8 @@ streams:
     design:
       pressure: {value: 1400.0, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: design basis}
-      flow: {value: 1900.44, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S12 S14', fingerprint: 42dbe54bd2b9a712}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.111226, MEOH: 0.839532, CH2O: 0.00051833, NM: 1.36929e-06, TNM: 5.39984e-06, DHN: 1.67395e-07, TRIS: 0.0417648, TRIS_S: 0.0, SER: 0.0012996, MTRIS: 0.000157691, H2: 0.000161539,
-          NI: 0.00533288}
-        provenance: calculated
-        source: 'cheme process propagate: reactor R201 from S7 S12 S14'
-        fingerprint: 5ce447b29cb8a15e
+      flow: {value: 1900.42, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S12 S14', fingerprint: 88ec7465cc9d79b8}
+      composition: {basis: mole_fraction, values: {H2O: 0.111244, MEOH: 0.839668, CH2O: 0.000518414, NM: 1.36951e-06, TNM: 5.40071e-06, DHN: 1.67422e-07, TRIS: 0.0417716, TRIS_S: 0.0, SER: 0.00129981, MTRIS: 0.000157716, H2: 0.0, NI: 0.00533374}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S12 S14', fingerprint: e238876012116f98}
 - id: S16
   title: Catalyst cake (wet), discharged
   from: F201.cake
@@ -995,14 +988,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 22.4582, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e9ee3ec487a3c2b9}
-      composition:
-        basis: mole_fraction
-        values: {TRIS_S: 0.0, NI: 0.660803, H2O: 0.0379298, MEOH: 0.286293, CH2O: 0.000176759, NM: 4.66949e-07, TNM: 1.84143e-06, DHN: 5.70843e-08, TRIS: 0.0142424, SER: 0.000443184, MTRIS: 5.37751e-05,
-          H2: 5.50873e-05}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F201 from S15'
-        fingerprint: e9ee3ec487a3c2b9
+      flow: {value: 22.4581, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e7928996c6099db2}
+      composition: {basis: mole_fraction, values: {TRIS_S: 0.0, NI: 0.660837, H2O: 0.0379321, MEOH: 0.286311, CH2O: 0.000176769, NM: 4.66977e-07, TNM: 1.84154e-06, DHN: 5.70878e-08, TRIS: 0.0142433, SER: 0.000443211, MTRIS: 5.37782e-05, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e7928996c6099db2}
 - id: S18
   title: Filtrate (tris in methanol)
   from: F201.filtrate
@@ -1012,14 +999,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 1877.98, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e9ee3ec487a3c2b9}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.111822, MEOH: 0.844033, CH2O: 0.000521109, NM: 1.37663e-06, TNM: 5.42879e-06, DHN: 1.68293e-07, TRIS: 0.0419887, TRIS_S: 0.0, SER: 0.00130657, MTRIS: 0.000158536, H2: 0.000162405,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F201 from S15'
-        fingerprint: e9ee3ec487a3c2b9
+      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e7928996c6099db2}
+      composition: {basis: mole_fraction, values: {H2O: 0.111841, MEOH: 0.84417, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42967e-06, DHN: 1.6832e-07, TRIS: 0.0419956, TRIS_S: 0.0, SER: 0.00130678, MTRIS: 0.000158562, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e7928996c6099db2}
 - id: S19
   title: Hydrogen vent
   from: V201.vent
@@ -1029,13 +1010,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 0.0179248, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 8944816ba27343b1}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.0, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 1.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: separator V201 from S18'
-        fingerprint: 8944816ba27343b1
+      flow: {value: 0.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 54d91938019d0197}
+      composition: {basis: mole_fraction, values: {H2O: 0.111841, MEOH: 0.84417, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42967e-06, DHN: 1.6832e-07, TRIS: 0.0419956, TRIS_S: 0.0, SER: 0.00130678, MTRIS: 0.000158562, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 54d91938019d0197}
 - id: S20
   title: Degassed filtrate to the crude crystalliser
   from: V201.out
@@ -1045,13 +1021,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 8944816ba27343b1}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.11184, MEOH: 0.844171, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42968e-06, DHN: 1.6832e-07, TRIS: 0.0419955, TRIS_S: 0.0, SER: 0.00130678, MTRIS: 0.000158562, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: separator V201 from S18'
-        fingerprint: 8944816ba27343b1
+      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 54d91938019d0197}
+      composition: {basis: mole_fraction, values: {H2O: 0.111841, MEOH: 0.84417, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42967e-06, DHN: 1.6832e-07, TRIS: 0.0419956, TRIS_S: 0.0, SER: 0.00130678, MTRIS: 0.000158562, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 54d91938019d0197}
 - id: S21
   title: Crude slurry at 273 K
   from: CR301.out
@@ -1061,13 +1032,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 273.15, provenance: assumed, source: the crystalliser's temperature (D-007)}
-      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: crystallizer CR301 from S20', fingerprint: cd659e926d0dfa43}
-      composition:
-        basis: mole_fraction
-        values: {TRIS: 0.0083991, MEOH: 0.844171, TRIS_S: 0.0335964, H2O: 0.11184, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42968e-06, DHN: 1.6832e-07, SER: 0.00130678, MTRIS: 0.000158562}
-        provenance: calculated
-        source: 'cheme process propagate: crystallizer CR301 from S20'
-        fingerprint: cd659e926d0dfa43
+      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: crystallizer CR301 from S20', fingerprint: ad4ed20ec429072d}
+      composition: {basis: mole_fraction, values: {TRIS: 0.00839912, MEOH: 0.84417, TRIS_S: 0.0335965, H2O: 0.111841, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42967e-06, DHN: 1.6832e-07, SER: 0.00130678, MTRIS: 0.000158562}, provenance: calculated, source: 'cheme process propagate: crystallizer CR301 from S20', fingerprint: ad4ed20ec429072d}
 - id: S22
   title: Crude crop 1 (cake)
   from: F301.cake
@@ -1077,14 +1043,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 273.15, provenance: assumed, source: D-007}
-      flow: {value: 277.069, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 2d766df02bf95d2f}
-      composition:
-        basis: mole_fraction
-        values: {TRIS_S: 0.508167, NI: 0.0, H2O: 0.0569189, MEOH: 0.429625, CH2O: 0.000265252, NM: 7.00723e-07, TNM: 2.76334e-06, DHN: 8.56634e-08, TRIS: 0.00427457, SER: 0.000665062, MTRIS: 8.06972e-05,
-          H2: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F301 from S21'
-        fingerprint: 2d766df02bf95d2f
+      flow: {value: 277.07, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 28646f5df3f69f3e}
+      composition: {basis: mole_fraction, values: {TRIS_S: 0.508166, NI: 0.0, H2O: 0.0569194, MEOH: 0.429625, CH2O: 0.000265252, NM: 7.00723e-07, TNM: 2.76333e-06, DHN: 8.56634e-08, TRIS: 0.00427458, SER: 0.000665062, MTRIS: 8.06973e-05, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 28646f5df3f69f3e}
 - id: S23
   title: Mother liquor 1
   from: F301.filtrate
@@ -1094,14 +1054,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 273.15, provenance: assumed, source: D-007}
-      flow: {value: 1600.89, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 2d766df02bf95d2f}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.115707, MEOH: 0.873361, CH2O: 0.000539216, NM: 1.42446e-06, TNM: 5.61743e-06, DHN: 1.7414e-07, TRIS: 0.00868953, TRIS_S: 0.00017981, SER: 0.00135197, MTRIS: 0.000164045, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F301 from S21'
-        fingerprint: 2d766df02bf95d2f
+      flow: {value: 1600.89, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 28646f5df3f69f3e}
+      composition: {basis: mole_fraction, values: {H2O: 0.115708, MEOH: 0.87336, CH2O: 0.000539216, NM: 1.42446e-06, TNM: 5.61742e-06, DHN: 1.7414e-07, TRIS: 0.00868955, TRIS_S: 0.000179811, SER: 0.00135197, MTRIS: 0.000164045, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 28646f5df3f69f3e}
 - id: S24
   title: Mother-liquor feed of the methanol column
   from: M301.out
@@ -1111,14 +1065,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 285.0, provenance: assumed, source: 'the mix of the two liquors, preheated in the column''s feed exchanger (D-009)'}
-      flow: {value: 1741.24, provenance: calculated, source: 'cheme process propagate: mixer M301 from S23 S30', fingerprint: 6e7a694df388a7f3}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.187672, MEOH: 0.793527, CH2O: 0.000489926, NM: 1.29425e-06, TNM: 1.50728e-05, DHN: 4.67258e-07, TRIS: 0.014046, TRIS_S: 0.000180617, SER: 0.00362763, MTRIS: 0.000440165, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: mixer M301 from S23 S30'
-        fingerprint: bbc5aef15f99e89b
+      flow: {value: 1741.24, provenance: calculated, source: 'cheme process propagate: mixer M301 from S23 S30', fingerprint: 1405c0f4c606dfbe}
+      composition: {basis: mole_fraction, values: {H2O: 0.187673, MEOH: 0.793526, CH2O: 0.000489926, NM: 1.29425e-06, TNM: 1.50728e-05, DHN: 4.67258e-07, TRIS: 0.014046, TRIS_S: 0.000180618, SER: 0.00362763, MTRIS: 0.000440166, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S23 S30', fingerprint: 8546c21125cbe744}
 - id: S25
   title: Recovered methanol
   from: C301.dist
@@ -1128,13 +1076,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-009)}
-      flow: {value: 1419.51, provenance: calculated, source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)'
-        fingerprint: 8ace54807bcad3f3
+      flow: {value: 1419.51, provenance: calculated, source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
+      composition: {basis: mole_fraction, values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
 - id: S26
   title: C-301 bottoms (aqueous tris concentrate) to the evaporator
   from: C301.btm
@@ -1144,13 +1087,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 370.0, provenance: assumed, source: 'C-301 bottoms at about their bubble point (aqueous, about 25 wt% organics, at atmospheric pressure; D-009, after review: no implicit cooling)'}
-      flow: {value: 321.73, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 52a352b5f74c5243}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.854087, MEOH: 0.0570207, CH2O: 0.00117349, NM: 4.96007e-06, TNM: 7.2206e-05, DHN: 2.23839e-06, TRIS: 0.0672871, TRIS_S: 0.000865243, SER: 0.0173781, MTRIS: 0.0021086, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: separator C301 from S24'
-        fingerprint: 52a352b5f74c5243
+      flow: {value: 321.731, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 83993acd2f879aa6}
+      composition: {basis: mole_fraction, values: {H2O: 0.854088, MEOH: 0.0570203, CH2O: 0.00117349, NM: 4.96004e-06, TNM: 7.22057e-05, DHN: 2.23838e-06, TRIS: 0.0672868, TRIS_S: 0.000865243, SER: 0.017378, MTRIS: 0.0021086, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 83993acd2f879aa6}
 - id: S49
   title: Recovered methanol (C-301) to use
   from: L301.rec
@@ -1213,7 +1151,7 @@ streams:
         values: {MEOH: 1.0}
         provenance: assumed
         source: methanol (methanol-1, Grade AA taken as pure); the flow set by the spec MEOH2 (D-004, D-009)
-      flow: {value: 128.219, provenance: calculated, source: 'cheme process propagate: spec MEOH2 (S12 MEOH per S7 TNM (mass) 3.5)', fingerprint: 77befa29b9b85fe6}
+      flow: {value: 128.218, provenance: calculated, source: 'cheme process propagate: spec MEOH2 (S12 MEOH per S7 TNM (mass) 3.5)', fingerprint: ab6453b5c2d93bd9}
 - id: S54
   title: Recovered methanol (C-401) to use
   from: L401.rec
@@ -1239,13 +1177,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: D-009}
-      flow: {value: 1222.44, provenance: calculated, source: 'cheme process propagate: mixer M402 from S50 S54', fingerprint: 737d62e5a158ffcc}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.0402198, MEOH: 0.95978, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: mixer M402 from S50 S54'
-        fingerprint: 3bc94a4c09933e70
+      flow: {value: 1222.44, provenance: calculated, source: 'cheme process propagate: mixer M402 from S50 S54', fingerprint: 2c9095f8d6a41c74}
+      composition: {basis: mole_fraction, values: {H2O: 0.0402198, MEOH: 0.95978, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M402 from S50 S54', fingerprint: 28cd7780026b8df0}
 - id: S56
   title: C-401 methanol losses to air
   from: L401.air
@@ -1287,13 +1220,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-007)}
-      flow: {value: 76.1146, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 7bfe1cf7dca450f7}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.814903, MEOH: 0.181349, CH2O: 0.00373217, NM: 1.5775e-05, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: separator E301 from S26'
-        fingerprint: 7bfe1cf7dca450f7
+      flow: {value: 76.1149, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 388a95a30f418fde}
+      composition: {basis: mole_fraction, values: {H2O: 0.814904, MEOH: 0.181348, CH2O: 0.00373218, NM: 1.57749e-05, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 388a95a30f418fde}
 - id: S59
   title: Cooled concentrate to the second crop
   from: E301.conc
@@ -1303,13 +1231,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: 'the concentrate cooled to 308 K on cooling water in E-301''s cooler (D-007, after review)'}
-      flow: {value: 245.615, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 7bfe1cf7dca450f7}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.872058, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000105322, DHN: 3.26498e-06, TRIS: 0.098147, TRIS_S: 0.00126207, SER: 0.0253482, MTRIS: 0.00307567, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: separator E301 from S26'
-        fingerprint: 7bfe1cf7dca450f7
+      flow: {value: 245.616, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 388a95a30f418fde}
+      composition: {basis: mole_fraction, values: {H2O: 0.872059, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000105321, DHN: 3.26497e-06, TRIS: 0.0981466, TRIS_S: 0.00126207, SER: 0.0253481, MTRIS: 0.00307567, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 388a95a30f418fde}
 - id: S27
   title: Second-crop slurry at 283 K
   from: CR302.out
@@ -1319,13 +1242,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 245.615, provenance: calculated, source: 'cheme process propagate: crystallizer CR302 from S59', fingerprint: bbbf03e42848bdf6}
-      composition:
-        basis: mole_fraction
-        values: {TRIS: 0.064983, H2O: 0.872058, TRIS_S: 0.0344261, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000105322, DHN: 3.26498e-06, SER: 0.0253482, MTRIS: 0.00307567}
-        provenance: calculated
-        source: 'cheme process propagate: crystallizer CR302 from S59'
-        fingerprint: bbbf03e42848bdf6
+      flow: {value: 245.616, provenance: calculated, source: 'cheme process propagate: crystallizer CR302 from S59', fingerprint: e69e1334aacaa3b8}
+      composition: {basis: mole_fraction, values: {TRIS: 0.0649831, H2O: 0.872059, TRIS_S: 0.0344256, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000105321, DHN: 3.26497e-06, SER: 0.0253481, MTRIS: 0.00307567}, provenance: calculated, source: 'cheme process propagate: crystallizer CR302 from S59', fingerprint: e69e1334aacaa3b8}
 - id: S28
   title: Crude crop 2 (cake)
   from: F302.cake
@@ -1335,13 +1253,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 45.1192, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 1f87901a40903b36}
-      composition:
-        basis: mole_fraction
-        values: {TRIS_S: 0.391361, NI: 0.0, H2O: 0.549693, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 6.63886e-05, DHN: 2.05805e-06, TRIS: 0.0409614, SER: 0.015978, MTRIS: 0.00193872, H2: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F302 from S27'
-        fingerprint: 1f87901a40903b36
+      flow: {value: 45.1188, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 3e636a27968251c9}
+      composition: {basis: mole_fraction, values: {TRIS_S: 0.391361, NI: 0.0, H2O: 0.549693, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 6.63879e-05, DHN: 2.05804e-06, TRIS: 0.0409614, SER: 0.0159779, MTRIS: 0.00193871, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 3e636a27968251c9}
 - id: S29
   title: Mother liquor 2
   from: F302.filtrate
@@ -1351,13 +1264,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 200.496, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 1f87901a40903b36}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109057, DHN: 3.38075e-06, TRIS: 0.0672872, TRIS_S: 0.000188641, SER: 0.026247, MTRIS: 0.00318473, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F302 from S27'
-        fingerprint: 1f87901a40903b36
+      flow: {value: 200.497, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 3e636a27968251c9}
+      composition: {basis: mole_fraction, values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109055, DHN: 3.38074e-06, TRIS: 0.0672872, TRIS_S: 0.000188638, SER: 0.0262469, MTRIS: 0.00318473, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 3e636a27968251c9}
 - id: S30
   title: Mother liquor 2 back to the methanol column
   from: SP302.rec
@@ -1367,13 +1275,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 140.348, provenance: calculated, source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109056, DHN: 3.38074e-06, TRIS: 0.0672872, TRIS_S: 0.000188639, SER: 0.0262469, MTRIS: 0.0031847, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)'
-        fingerprint: 8ace54807bcad3f3
+      flow: {value: 140.348, provenance: calculated, source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
+      composition: {basis: mole_fraction, values: {H2O: 0.90298, MEOH: 1.69056e-28, CH2O: 0.0, NM: 0.0, TNM: 0.000109056, DHN: 3.38074e-06, TRIS: 0.0672872, TRIS_S: 0.000188639, SER: 0.0262469, MTRIS: 0.00318471, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
 - id: S31
   title: Mother-liquor purge to incineration
   from: SP302.purge
@@ -1383,13 +1286,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 60.149, provenance: calculated, source: 'cheme process propagate: splitter SP302 from S29 S30', fingerprint: 4d49670035fc0e85}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109057, DHN: 3.38075e-06, TRIS: 0.0672872, TRIS_S: 0.000188641, SER: 0.026247, MTRIS: 0.00318473, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: splitter SP302 from S29'
-        fingerprint: 4fa8269824e046b2
+      flow: {value: 60.149, provenance: calculated, source: 'cheme process propagate: splitter SP302 from S29 S30', fingerprint: e21b679fb640f1ab}
+      composition: {basis: mole_fraction, values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109055, DHN: 3.38074e-06, TRIS: 0.0672872, TRIS_S: 0.000188638, SER: 0.0262469, MTRIS: 0.00318473, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP302 from S29', fingerprint: fe4fdd5f5e038f57}
 - id: S32
   title: Process water
   from: PW.out
@@ -1404,7 +1302,7 @@ streams:
         values: {H2O: 1.0}
         provenance: assumed
         source: purified process water (D-004)
-      flow: {value: 15.189, provenance: calculated, source: 'cheme process propagate: spec WATER (S34 H2O per S34 TRIS (mass) 1.3)', fingerprint: 77befa29b9b85fe6}
+      flow: {value: 15.189, provenance: calculated, source: 'cheme process propagate: spec WATER (S34 H2O per S34 TRIS (mass) 1.3)', fingerprint: ab6453b5c2d93bd9}
 - id: S33
   title: Dissolver feed
   from: M401.out
@@ -1414,13 +1312,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 303.0, provenance: assumed, source: the crude cakes at 273 to 283 K with water at 298 K and the recycled bottoms (D-008)}
-      flow: {value: 1353.29, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45', fingerprint: bd6d8b0808b0c4f0}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.857233, MEOH: 0.03708, CH2O: 0.000445635, NM: 1.17734e-06, TNM: 2.64795e-05, DHN: 8.20866e-07, TRIS: 0.0523967, TRIS_S: 0.0456699, SER: 0.00637292, MTRIS: 0.000773269, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45'
-        fingerprint: a092bb7f958e649a
+      flow: {value: 1353.29, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45', fingerprint: f2b3689ec27c07f8}
+      composition: {basis: mole_fraction, values: {H2O: 0.857233, MEOH: 0.0370802, CH2O: 0.000445635, NM: 1.17734e-06, TNM: 2.64795e-05, DHN: 8.20866e-07, TRIS: 0.0523967, TRIS_S: 0.04567, SER: 0.00637292, MTRIS: 0.000773268, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45', fingerprint: bcd88b7ec0433bd0}
 - id: S34
   title: Tris solution at 308 K
   from: R401.out
@@ -1430,13 +1323,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: dissolver at 308 K (D-008)}
-      flow: {value: 1353.29, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 86d7aa27088c48ea}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.857233, MEOH: 0.03708, CH2O: 0.000445635, NM: 1.17734e-06, TNM: 2.64795e-05, DHN: 8.20866e-07, TRIS: 0.0980666, TRIS_S: 0.0, SER: 0.00637292, MTRIS: 0.000773269, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: reactor R401 from S33'
-        fingerprint: a1ad31a902ab71ab
+      flow: {value: 1353.29, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 4236412b69858a03}
+      composition: {basis: mole_fraction, values: {H2O: 0.857233, MEOH: 0.0370802, CH2O: 0.000445635, NM: 1.17734e-06, TNM: 2.64795e-05, DHN: 8.20866e-07, TRIS: 0.0980667, TRIS_S: 0.0, SER: 0.00637292, MTRIS: 0.000773268, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 6f919dbc586e0ba9}
 - id: S35
   title: 'Antisolvent: methanol'
   from: SP402.a
@@ -1478,13 +1366,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: D-008}
-      flow: {value: 2451.67, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S34 S35', fingerprint: b4e0148402086d0c}
-      composition:
-        basis: mole_fraction
-        values: {TRIS: 0.0307639, H2O: 0.506221, TRIS_S: 0.0251705, MEOH: 0.433498, CH2O: 0.000254177, NM: 6.71521e-07, TNM: 1.51031e-05, DHN: 4.68198e-07, SER: 0.00363493, MTRIS: 0.000441051}
-        provenance: calculated
-        source: 'cheme process propagate: crystallizer CR401 from S34 S35'
-        fingerprint: b4e0148402086d0c
+      flow: {value: 2451.67, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S34 S35', fingerprint: 431872d36e3eeff5}
+      composition: {basis: mole_fraction, values: {TRIS: 0.0307639, H2O: 0.506221, TRIS_S: 0.0251705, MEOH: 0.433499, CH2O: 0.000254177, NM: 6.71521e-07, TNM: 1.51031e-05, DHN: 4.68198e-07, SER: 0.00363493, MTRIS: 0.00044105}, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S34 S35', fingerprint: 431872d36e3eeff5}
 - id: S38
   title: Refined cake (wet)
   from: F401.cake
@@ -1494,13 +1377,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: D-008}
-      flow: {value: 283.359, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: e0fe2dc2a5653fc9}
-      composition:
-        basis: mole_fraction
-        values: {TRIS_S: 0.605064, NI: 0.0, H2O: 0.205087, MEOH: 0.175625, CH2O: 0.000102976, NM: 2.72056e-07, TNM: 6.11878e-06, DHN: 1.89683e-07, TRIS: 0.0124635, SER: 0.00147263, MTRIS: 0.000178685, H2: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F401 from S37'
-        fingerprint: e0fe2dc2a5653fc9
+      flow: {value: 283.359, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: fc5f88ed046d641a}
+      composition: {basis: mole_fraction, values: {TRIS_S: 0.605064, NI: 0.0, H2O: 0.205087, MEOH: 0.175625, CH2O: 0.000102976, NM: 2.72056e-07, TNM: 6.11877e-06, DHN: 1.89683e-07, TRIS: 0.0124635, SER: 0.00147263, MTRIS: 0.000178684, H2: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: fc5f88ed046d641a}
 - id: S39
   title: Refining mother liquor
   from: F401.filtrate
@@ -1510,13 +1388,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: D-008}
-      flow: {value: 2168.31, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: e0fe2dc2a5653fc9}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.519224, MEOH: 0.444633, CH2O: 0.000260706, NM: 6.8877e-07, TNM: 1.5491e-05, DHN: 4.80224e-07, TRIS: 0.0315541, TRIS_S: 0.000131287, SER: 0.0037283, MTRIS: 0.00045238, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: solid-separation F401 from S37'
-        fingerprint: e0fe2dc2a5653fc9
+      flow: {value: 2168.31, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: fc5f88ed046d641a}
+      composition: {basis: mole_fraction, values: {H2O: 0.519223, MEOH: 0.444633, CH2O: 0.000260706, NM: 6.88769e-07, TNM: 1.5491e-05, DHN: 4.80224e-07, TRIS: 0.0315541, TRIS_S: 0.000131287, SER: 0.00372829, MTRIS: 0.000452378, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: fc5f88ed046d641a}
 - id: S40
   title: Tris base, dried
   from: D401.product
@@ -1526,14 +1399,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 323.15, provenance: assumed, source: the dryer's temperature (D-008)}
-      flow: {value: 252.526, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 15e6cf87a947246e}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.00528471, MEOH: 0.00452553, CH2O: 0.00016465, NM: 4.34995e-07, TNM: 9.78341e-06, DHN: 3.03287e-07, TRIS: 0.0199281, TRIS_S: 0.967446, SER: 0.00235461, MTRIS: 0.000285702, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: dryer D401 from S38'
-        fingerprint: 15e6cf87a947246e
+      flow: {value: 252.526, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 5f004150fe583ac5}
+      composition: {basis: mole_fraction, values: {H2O: 0.00528471, MEOH: 0.00452553, CH2O: 0.00016465, NM: 4.34995e-07, TNM: 9.7834e-06, DHN: 3.03287e-07, TRIS: 0.0199281, TRIS_S: 0.967446, SER: 0.00235461, MTRIS: 0.000285701, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 5f004150fe583ac5}
 - id: S41
   title: Dryer vapour (methanol, water)
   from: D401.vapour
@@ -1543,13 +1410,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 323.15, provenance: assumed, source: D-008}
-      flow: {value: 30.8334, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 15e6cf87a947246e}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.538693, MEOH: 0.461307}
-        provenance: calculated
-        source: 'cheme process propagate: dryer D401 from S38'
-        fingerprint: 15e6cf87a947246e
+      flow: {value: 30.8334, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 5f004150fe583ac5}
+      composition: {basis: mole_fraction, values: {H2O: 0.538693, MEOH: 0.461307}, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 5f004150fe583ac5}
 - id: S42
   title: Liquors to C-401
   from: M403.out
@@ -1559,14 +1421,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 300.0, provenance: assumed, source: the condensed vapour with the mother liquor (D-009)}
-      flow: {value: 2199.14, provenance: calculated, source: 'cheme process propagate: mixer M403 from S39 S41', fingerprint: 63605a0ab51c49a3}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.519534, MEOH: 0.444898, CH2O: 0.000256556, NM: 6.77807e-07, TNM: 1.52444e-05, DHN: 4.7258e-07, TRIS: 0.0310519, TRIS_S: 0.000129197, SER: 0.00366896, MTRIS: 0.00044518, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: mixer M403 from S39 S41'
-        fingerprint: a3293407b74d6864
+      flow: {value: 2199.14, provenance: calculated, source: 'cheme process propagate: mixer M403 from S39 S41', fingerprint: de3bd662de8939e6}
+      composition: {basis: mole_fraction, values: {H2O: 0.519533, MEOH: 0.444899, CH2O: 0.000256557, NM: 6.77807e-07, TNM: 1.52444e-05, DHN: 4.72581e-07, TRIS: 0.0310519, TRIS_S: 0.000129197, SER: 0.00366895, MTRIS: 0.000445178, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M403 from S39 S41', fingerprint: 6dc17ab7e6533587}
 - id: S43
   title: Recovered methanol to the antisolvent
   from: C401.dist
@@ -1576,13 +1432,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-009)}
-      flow: {value: 1151.81, provenance: calculated, source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.0448402, MEOH: 0.95516, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)'
-        fingerprint: 8ace54807bcad3f3
+      flow: {value: 1151.81, provenance: calculated, source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
+      composition: {basis: mole_fraction, values: {H2O: 0.0448402, MEOH: 0.95516, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
 - id: S44
   title: Aqueous tris bottoms
   from: C401.btm
@@ -1592,14 +1443,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 370.0, provenance: assumed, source: the column's bottoms near the boiling point of water (D-009)}
-      flow: {value: 1047.33, provenance: calculated, source: 'cheme process propagate: separator C401 from S42', fingerprint: 87a7ee21e92e1be7}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.929563, MEOH: 0.00414595, CH2O: 0.000478163, NM: 1.26328e-06, TNM: 2.84121e-05, DHN: 8.80783e-07, TRIS: 0.0578738, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829716, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: separator C401 from S42'
-        fingerprint: 87a7ee21e92e1be7
+      flow: {value: 1047.33, provenance: calculated, source: 'cheme process propagate: separator C401 from S42', fingerprint: d3c32342099bc95b}
+      composition: {basis: mole_fraction, values: {H2O: 0.929563, MEOH: 0.00414597, CH2O: 0.000478166, NM: 1.26328e-06, TNM: 2.84122e-05, DHN: 8.80786e-07, TRIS: 0.0578739, TRIS_S: 0.000240795, SER: 0.00683811, MTRIS: 0.000829713, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S42', fingerprint: d3c32342099bc95b}
 - id: S45
   title: Bottoms back to the dissolver
   from: SP401.rec
@@ -1609,14 +1454,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 330.0, provenance: assumed, source: cooled in the feed exchanger (D-009)}
-      flow: {value: 1015.91, provenance: calculated, source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.929563, MEOH: 0.00414594, CH2O: 0.000478165, NM: 1.26329e-06, TNM: 2.84124e-05, DHN: 8.80786e-07, TRIS: 0.0578737, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829714, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)'
-        fingerprint: 8ace54807bcad3f3
+      flow: {value: 1015.91, provenance: calculated, source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
+      composition: {basis: mole_fraction, values: {H2O: 0.929563, MEOH: 0.00414594, CH2O: 0.000478165, NM: 1.26329e-06, TNM: 2.84124e-05, DHN: 8.80786e-07, TRIS: 0.0578737, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829714, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)', fingerprint: 9a2b5da5bf3398cd}
 - id: S46
   title: Bottoms purge
   from: SP401.purge
@@ -1626,14 +1465,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 330.0, provenance: assumed, source: D-009}
-      flow: {value: 31.42, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S44 S45', fingerprint: 39ff98af6dbd6ba6}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.929563, MEOH: 0.00414595, CH2O: 0.000478163, NM: 1.26328e-06, TNM: 2.84121e-05, DHN: 8.80783e-07, TRIS: 0.0578738, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829716, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: splitter SP401 from S44'
-        fingerprint: 34d4a7d37317e73c
+      flow: {value: 31.42, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S44 S45', fingerprint: dd2d00e2d57bb965}
+      composition: {basis: mole_fraction, values: {H2O: 0.929563, MEOH: 0.00414597, CH2O: 0.000478166, NM: 1.26328e-06, TNM: 2.84122e-05, DHN: 8.80786e-07, TRIS: 0.0578739, TRIS_S: 0.000240795, SER: 0.00683811, MTRIS: 0.000829713, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S44', fingerprint: 33fb615f61d3cacb}
 - id: S47
   title: Aqueous purges to wastewater treatment
   from: M601.out
@@ -1643,14 +1476,8 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: D-009}
-      flow: {value: 257.551, provenance: calculated, source: 'cheme process propagate: mixer M601 from S3 S46', fingerprint: 293ec50878deec96}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.990633, MEOH: 0.000382606, CH2O: 0.0029105, NM: 1.16581e-07, TNM: 2.62199e-06, DHN: 8.12825e-08, TRIS: 0.00534085, TRIS_S: 2.22215e-05, SER: 0.000631052, MTRIS: 7.65698e-05, H2: 0.0,
-          NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: mixer M601 from S3 S46'
-        fingerprint: b88a5882e16e0ac8
+      flow: {value: 257.551, provenance: calculated, source: 'cheme process propagate: mixer M601 from S3 S46', fingerprint: b97ba6ce2f6e9d8c}
+      composition: {basis: mole_fraction, values: {H2O: 0.990633, MEOH: 0.000382608, CH2O: 0.0029105, NM: 1.16581e-07, TNM: 2.622e-06, DHN: 8.12827e-08, TRIS: 0.00534085, TRIS_S: 2.22216e-05, SER: 0.00063105, MTRIS: 7.65695e-05, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M601 from S3 S46', fingerprint: 12caff418f8fa6fa}
 - id: Q1
   title: Paraformaldehyde evaporator E-101, LP steam
   kind: energy
@@ -1683,7 +1510,7 @@ streams:
   to: CHW.r201
   state:
     design:
-      duty: {value: 396.739, provenance: calculated, source: 'cheme process propagate: semibatch duty R201 from S7 S12 S14', fingerprint: d2735f97f64ba7e7}
+      duty: {value: 396.739, provenance: calculated, source: 'cheme process propagate: semibatch duty R201 from S7 S12 S14', fingerprint: 7426d5f7badbc9e3}
 - id: Q5
   title: First crop cooled to 273 K on brine
   kind: energy
@@ -1691,7 +1518,7 @@ streams:
   to: BRINE.cr301
   state:
     design:
-      duty: {value: 59.7855, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR301 from S20', fingerprint: 4eab38928a323d68}
+      duty: {value: 59.7855, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR301 from S20', fingerprint: b230cf6ab2a1163a}
 - id: Q6
   title: C-301 reboiler, LP steam
   kind: energy
@@ -1717,7 +1544,7 @@ streams:
   to: BRINE.cr302
   state:
     design:
-      duty: {value: 6.36512, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR302 from S59', fingerprint: ec525fb919b95c75}
+      duty: {value: 6.36513, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR302 from S59', fingerprint: e14e42d1864f8877}
 - id: Q9
   title: Dissolver heat (LP steam)
   kind: energy
@@ -1725,7 +1552,7 @@ streams:
   to: R401.q
   state:
     design:
-      duty: {value: 10.6618, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S33 S34', fingerprint: 7ce3f2bfa171efbd}
+      duty: {value: 10.6618, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S33 S34', fingerprint: 8f31453596701ab6}
 - id: Q10
   title: Refining crystalliser cooled to 288 K on brine
   kind: energy
@@ -1733,7 +1560,7 @@ streams:
   to: BRINE.cr401
   state:
     design:
-      duty: {value: 34.4406, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR401 from S34 S35', fingerprint: b727a2d379611783}
+      duty: {value: 34.4406, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR401 from S34 S35', fingerprint: 53c27f7f1b97f46d}
 - id: Q11
   title: Dryer D-401, LP steam
   kind: energy

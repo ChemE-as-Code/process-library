@@ -41,8 +41,8 @@ ISO 14067 and the TfS PCF Guideline v3: emissions, removals and the product's ca
 
 Background contributions count as fossil GHG emissions (their factors are taken as excluding biogenic CO2): feed:PW, feed:POWER, feed:LPS, product:WW, product:CW, product:CHW, product:BRINE, consumable:gmp-hvac-electricity, consumable:gmp-hvac-heat, transport:inbound-road.
 
-Carbon balance of the dataset (kg C per 1 h of operation): in 171.738 (biogenic 0), out 171.74 (biogenic 0), residual -0.00236768; biogenic share of the pool 0.0%.
-Carbon content unknown (not balanced): consumable:potassium-hydroxide, consumable:triethylamine, consumable:oxalic-acid, consumable:activated-carbon, consumable:raney-nickel, disposal:consumable.activated-carbon, disposal:consumable.raney-nickel.
+Carbon balance of the dataset (kg C per 1 h of operation): in 171.738 (biogenic 0), out 171.74 (biogenic 0), residual -0.00274777; biogenic share of the pool 0.0%.
+Carbon content unknown (not balanced): consumable:potassium-hydroxide, consumable:triethylamine, consumable:oxalic-acid, consumable:activated-carbon, consumable:raney-nickel, product:VENT, disposal:consumable.activated-carbon, disposal:consumable.raney-nickel.
 Counted as fossil (no biogenic fraction declared): feed:FORMALIN, feed:NMF, feed:MUF.
 
 ## Climate change (kg CO2-eq, GWP100: direct emissions IPCC 2021 (AR6); the DESNZ 2026 and eGRID2023 factors are AR5-based (not re-characterised, see DESIGN.md D-012)), baseline
@@ -67,15 +67,15 @@ Counted as fossil (no biogenic fraction declared): feed:FORMALIN, feed:NMF, feed
 |---|---|---|---|---|
 | feed:FORMALIN (input) | operation | 1.88125 kg | assumed | missing: linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% (kg of solution); linked in the screening chain of scripts/lca_chain.py (lca/screening/chain-results.md) |
 | feed:NMF (input) | operation | 0.576717 kg | assumed | missing: linked to processes/nitromethane-1 (lca/mappings.yaml, mass allocation), which resolves once nitromethane-1 merges; in the screening chain (scripts/lca_chain.py) a Tier 0 STOICHIOMETRIC placeholder stands in (scripts/nitromethane-proxy/: CH4 + HNO3 -> CH3NO2 + H2O at an ASSUMED 50 % efficiency), replaced by nitromethane-1's values in lca/screening/chain-sensitivity.md (D-012) |
-| feed:H2F (input) | operation | 0.0633523 kg | assumed | missing: linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming and PSA; linked in the screening chain of scripts/lca_chain.py |
+| feed:H2F (input) | operation | 0.063283 kg | assumed | missing: linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming and PSA; linked in the screening chain of scripts/lca_chain.py |
 | feed:NIF (input) | operation | 0.0684104 kg | assumed | free |
-| feed:MUF (input) | operation | 0.507746 kg | assumed | missing: linked to processes/methanol-1 (lca/mappings.yaml): methanol Grade AA; linked in the screening chain of scripts/lca_chain.py |
+| feed:MUF (input) | operation | 0.507742 kg | assumed | missing: linked to processes/methanol-1 (lca/mappings.yaml): methanol Grade AA; linked in the screening chain of scripts/lca_chain.py |
 | feed:PW (input) | operation | 0.0601483 kg | assumed | factor:purified-water-kg |
 | feed:POWER (input) | operation | 0.879117 kWh | assumed | factor:egrid-2023:electricity-us-srmv |
 | feed:LPS (input) | operation | 9.35652 kWh | assumed | factor:steam-heat |
 | product:TRIS (output) | operation | 1 kg | calculated | coproduct |
-| product:SNI (output) | operation | 0.0889342 kg | calculated | missing: no background in this study for the treatment of a spent nickel catalyst cake; connect to: nickel recovery from spent Raney nickel, per kg (0.10 kg per kg of tris is the discharged charge, of which 98 % is re-used: the net waste is the consumable raney-nickel's disposal) |
-| product:VENT (output) | operation | 7.0982e-05 kg | calculated | free |
+| product:SNI (output) | operation | 0.0889338 kg | calculated | missing: no background in this study for the treatment of a spent nickel catalyst cake; connect to: nickel recovery from spent Raney nickel, per kg (0.10 kg per kg of tris is the discharged charge, of which 98 % is re-used: the net waste is the consumable raney-nickel's disposal) |
+| product:VENT (output) | operation | 0 kg | calculated | free |
 | product:WW (output) | operation | 1.32131 kg | calculated | factor:wastewater-organic-kg |
 | product:RES (output) | operation | 0.238189 kg | calculated | missing: the incinerator's own inputs (support fuel for an aqueous waste of 60 wt% water, power, flue-gas treatment) have no background in this study (the library's waste-incineration-1 yields electricity and heat, not a treatment per kg); its direct CO2 is counted (emission_estimates) |
 | product:MLINC (output) | operation | 0.254576 kg | calculated | missing: the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates) |
@@ -118,9 +118,9 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 |---|---|---|---|
 | climate-change | feed:FORMALIN | 1.88125 kg | declared missing: no background available (linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% (kg of solution); linked in the screening chain of scripts/lca_chain.py (lca/screening/chain-results.md)) |
 | climate-change | feed:NMF | 0.576717 kg | declared missing: no background available (linked to processes/nitromethane-1 (lca/mappings.yaml, mass allocation), which resolves once nitromethane-1 merges; in the screening chain (scripts/lca_chain.py) a Tier 0 STOICHIOMETRIC placeholder stands in (scripts/nitromethane-proxy/: CH4 + HNO3 -> CH3NO2 + H2O at an ASSUMED 50 % efficiency), replaced by nitromethane-1's values in lca/screening/chain-sensitivity.md (D-012)) |
-| climate-change | feed:H2F | 0.0633523 kg | declared missing: no background available (linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming and PSA; linked in the screening chain of scripts/lca_chain.py) |
-| climate-change | feed:MUF | 0.507746 kg | declared missing: no background available (linked to processes/methanol-1 (lca/mappings.yaml): methanol Grade AA; linked in the screening chain of scripts/lca_chain.py) |
-| climate-change | product:SNI | 0.0889342 kg | declared missing: no background available (no background in this study for the treatment of a spent nickel catalyst cake; connect to: nickel recovery from spent Raney nickel, per kg (0.10 kg per kg of tris is the discharged charge, of which 98 % is re-used: the net waste is the consumable raney-nickel's disposal)) |
+| climate-change | feed:H2F | 0.063283 kg | declared missing: no background available (linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming and PSA; linked in the screening chain of scripts/lca_chain.py) |
+| climate-change | feed:MUF | 0.507742 kg | declared missing: no background available (linked to processes/methanol-1 (lca/mappings.yaml): methanol Grade AA; linked in the screening chain of scripts/lca_chain.py) |
+| climate-change | product:SNI | 0.0889338 kg | declared missing: no background available (no background in this study for the treatment of a spent nickel catalyst cake; connect to: nickel recovery from spent Raney nickel, per kg (0.10 kg per kg of tris is the discharged charge, of which 98 % is re-used: the net waste is the consumable raney-nickel's disposal)) |
 | climate-change | product:RES | 0.238189 kg | declared missing: no background available (the incinerator's own inputs (support fuel for an aqueous waste of 60 wt% water, power, flue-gas treatment) have no background in this study (the library's waste-incineration-1 yields electricity and heat, not a treatment per kg); its direct CO2 is counted (emission_estimates)) |
 | climate-change | product:MLINC | 0.254576 kg | declared missing: no background available (the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates)) |
 | climate-change | consumable:potassium-hydroxide | 0.00335974 kg | declared missing: no background available (not mapped yet; connect to: potassium hydroxide from the chlor-alkali process) |

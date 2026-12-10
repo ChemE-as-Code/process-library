@@ -48,9 +48,9 @@ train and shared tank farms are out of scope (ADR 0035); the burden per kg is a 
 plant.
 
 **D-003 Batch recipe.** process/recipe.yaml: five unit procedures, one batch of 441.9 kg every 7.0 h (1131 batches
-a year); the ethanol recovery still (7 h, ASSUMED) is the bottleneck, the dryer's time (3.5 h) comes from core's
+a year); the ethanol recovery still (7 h, ASSUMED) is the bottleneck, the dryer's time (3.2 h) comes from core's
 drying-rate model, every other duration is ASSUMED. The recipe closes the flowsheet's annual rate
-(`cheme process recipe`: 63.1314 kg/h against 63.1312).
+(`cheme process recipe`: 63.1314 kg/h against 63.1313).
 
 **D-004 Feeds, ratios and the crystallisation.** Set by three design specifications (core ADR 0070): the capacity
 (the base feed, with the acid at 1.0003 mol per mol of base, a 0.03 % excess so that the dosing ends on the acid
@@ -132,7 +132,8 @@ are consumables, ASSUMED. Co-products: none; the wastewater is a treatment flow.
   of tris hydrochloride with tris-1's nitromethane placeholder: the base 5.41 (77 %), LP steam 0.80 (11 %), the
   incineration CO2 0.21 (3 %), hydrochloric acid 0.21 (3 %), electricity 0.15, transport 0.11, the GMP area 0.10,
   effluent, brine and cooling water 0.03. With nitromethane-1 chained in tris-1, **8.49 kg CO2-eq per kg** (8.7 to 8.9 with
-  the ethanol at an ASSUMED 1 to 2 kg/kg); with nitromethane-1 foreground only 7.52 (a lower bound).
+  the ethanol at an ASSUMED 1 to 2 kg/kg); with nitromethane-1 foreground only 7.53 (a lower bound;
+  scripts/lca_sensitivity.py scales tris-1's unrounded values, lca/screening/chain-sensitivity.csv of tris-1).
 - *Sensitivity* (lca/screening/chain-sensitivity.md, ASSUMED ranges, on the 7.03 base): the base at tris-1's best and worst
   cases -10 % and +63 %; tris-1's steam at its low end -9 %; the ethanol recovery as first built -3 %; the sea leg +1 %;
   LP steam x 0.6 -5 %; without the GMP area -1 %; GMP area x 3 +3 %; acid x 2 +3 %; renewable power -3 %; a 60 %

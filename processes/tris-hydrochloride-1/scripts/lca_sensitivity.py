@@ -2,7 +2,7 @@
 
 Run with `cheme run scripts/lca_sensitivity.py` after `scripts/lca_chain.py` (and tris-1's `scripts/lca_sensitivity.py`).
 It reads lca/screening/chain-contributions.csv (the contribution of each flow to the climate-change result of the
-chain, kg CO2-eq per kg of salt) and the tris-1 values of tris-1's lca/screening/chain-sensitivity.md, re-scales the
+chain, kg CO2-eq per kg of salt) and the unrounded tris-1 values of tris-1's lca/screening/chain-sensitivity.csv, re-scales the
 flows a driver touches and adds what a scenario adds; the model is linear in the flows, so the arithmetic is exact for
 these scalings. Writes lca/screening/chain-sensitivity.md. The scalings are ASSUMED ranges, not data. Nothing here is an
 output of `cheme assess lca --write`.
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCR = ROOT / "lca" / "screening"
-TRIS_SENS = ROOT.parent / "tris-1" / "lca" / "screening" / "chain-sensitivity.md"
+TRIS_SENS = ROOT.parent / "tris-1" / "lca" / "screening" / "chain-sensitivity.csv"
 BASE: dict[str, float] = {}
 QTY: dict[str, float] = {}
 with (SCR / "chain-contributions.csv").open(encoding="utf-8") as fh:
@@ -27,11 +27,11 @@ with (SCR / "chain-contributions.csv").open(encoding="utf-8") as fh:
 
 
 def tris_value(prefix: str) -> float:
-    """tris-1's chain value (kg CO2-eq per kg of base) of the scenario whose name starts with prefix."""
-    for line in TRIS_SENS.read_text(encoding="utf-8").splitlines():
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) == 3 and cells[0].startswith(prefix):
-            return float(cells[1])
+    """tris-1's chain value (kg CO2-eq per kg of base, unrounded) of the scenario whose name starts with prefix."""
+    with TRIS_SENS.open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row["scenario"].startswith(prefix):
+                return float(row["kg_co2e_per_kg"])
     raise KeyError(prefix)
 
 
@@ -79,7 +79,7 @@ def main() -> int:
     base = total({}, 0.0)
     lines = ["# Sensitivity of the screening chain of tris-hydrochloride-1 (scripts/lca_sensitivity.py)", "",
              "Not a library LCA output: arithmetic on lca/screening/chain-contributions.csv (scripts/lca_chain.py) and tris-1's "
-             f"lca/screening/chain-sensitivity.md. Climate change, kg CO2-eq per kg of tris hydrochloride, cradle-to-gate; base case {base:.2f} "
+             f"lca/screening/chain-sensitivity.csv (unrounded). Climate change, kg CO2-eq per kg of tris hydrochloride, cradle-to-gate; base case {base:.2f} "
              f"(partial: the gaps are listed in lca/screening/chain-results.md; the ethanol, {ETOH_KG:.3f} kg per kg, is one). Tris-1's chain "
              f"{TRIS_BASE:.2f} per kg of base as linked here. The scalings are ASSUMED ranges.", "",
              "| scenario | kg CO2-eq per kg | change |", "|---|---|---|"]

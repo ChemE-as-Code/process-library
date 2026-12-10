@@ -32,17 +32,17 @@ The review's findings changed the design; each change is in the decision it belo
 
 | id | source | what it gives | read |
 |---|---|---|---|
-| SRC-1 | CN113200877A (Shexian Jindong, 2021), Example 1, English machine translation on Google Patents | the route and its loadings: 85 g nitromethane, 149.6 g paraformaldehyde (DP 7 to 8), 153 g methanol, KOH 0.51 g, triethylamine 0.11 g, nitromethane over 1.2 h at 35 +/- 5 C then 5 h, pH 8.5 with oxalic acid; hydrogenation with 750 g methanol and 10.2 g Raney nickel at 30 to 40 C, 1.3 MPa, 2.5 h; decolourising at 50 to 60 C, crude at 0 to 2 C; refining from acetone/methanol/water; 87 to 90 % overall yield on nitromethane, 151.8 g. Its control thresholds were re-read in review as 85 % (the temperature stage) and 80 % (the pH stage); the model does not use them | read 2026-12-09/10 (via the dossier and core's Tier 1b example) |
+| SRC-1 | CN113200877A (Shexian Jindong, 2021), Example 1, English machine translation on Google Patents | the route and its loadings: 85 g nitromethane, 149.6 g paraformaldehyde (DP 7 to 8), 153 g methanol, KOH 0.51 g, triethylamine 0.11 g, nitromethane over 1.2 h at 35 +/- 5 C then 5 h, pH 8.5 with oxalic acid; hydrogenation with 750 g methanol and 10.2 g Raney nickel at 30 to 40 C, 1.3 MPa, 2.5 h; decolourising at 50 to 60 C, crude at 0 to 2 C; refining from acetone/methanol/water; 87 to 90 % overall yield on nitromethane across Examples 1 to 6 (Example 1: 90 %, 151.8 g). Its control thresholds were re-read in review as 85 % (the temperature stage) and 80 % (the pH stage); the model does not use them | read 2026-12-09/10 (via the dossier and core's Tier 1b example) |
 | SRC-2 | EP 0003460 B1 (Societe Chimique de la Grande Paroisse, 1978; US 4 233 245 A the US member), on Google Patents | Raney nickel 5 wt% of the nitro alcohol, 30 to 60 bar, 40 to 47 C, methanol with dichloromethane (the claims a range; the example about 0.8 %); first crop at 0 C for 2 h 62 %, with the second crop (98 % pure) 77.6 %, above 90 % with a third; that water is harmful in the hydrogenation is stated in the EP text | opened 2026-12-10 |
 | SRC-3 | WO2025023573A1 (Hanwha, priority 26 Jul 2023), on Google Patents | formaldehyde 2 to 10 mol per mol of nitromethane (3 to 5 preferred), 37 wt% formalin in the examples; with homogeneous bases (NaOH, trimethylamine, triethylamine) an ice bath keeps the laboratory batch below 60 C; the basic-alumina examples run at 60 C with selectivity above 99.9 %; the peak temperatures of its comparison table were not read, so no peak value is stated here; hydrogenation: Raney-nickel slurry in methanol, the TNM solution fed over 2.5 h, 0.5 h of stirring | opened 2026-12-10, re-read in review |
-| SRC-4 | CN100343226C (Jiangyin Nijiaxiang, 2006) and the dossier of issue #1404 | plant example: 110 kg nitromethane, 185 kg paraformaldehyde, 150 kg methanol, KOH 0.3 kg; hydrogenation with 900 kg methanol and 20 kg Ni at 40 to 50 C and 2 to 3 MPa; methanol recovery above 95 %, a methanol consumption of about 1.6 t per t of product | via the dossier |
+| SRC-4 | CN100343226C (Jiangyin Nijiaxiang, 2006) and the dossier of issue #1404 | plant example: 110 kg nitromethane, 185 kg paraformaldehyde, 150 kg methanol, KOH 0.3 kg; hydrogenation with 900 kg methanol and 20 kg Ni at 40 to 50 C and 2 to 3 MPa; the methanol distilled from the mother liquor (95 % or stronger) re-used in the reduction (a purity, not a recovery rate; corrected 2026-12-10 against the Chinese original), a methanol consumption of about 1.6 t per t of product | via the dossier; the methanol statement checked on Google Patents |
 | SRC-5 | Schindler, Robinson, Bates (1968) J. Res. Natl. Bur. Stand. 72A(2):141-148, doi:10.6028/jres.072A.014, Table 2 (archive.org full text, a US government work) | solubility of tris in water-methanol mixtures at 15, 25 and 35 C and 0 to 100 wt% methanol, mol/kg solvent (pure water 4.593, 5.780, 7.261; pure methanol 0.2186, 0.2918, 0.4266; 90 wt% methanol 0.370 at 15 C). The 35 C value at 70 wt% methanol (2.503) breaks its row's trend and may be an OCR error; it is not used (scripts/solubility_check.py) | opened 2026-12-10 |
 | SRC-6 | Lodeiro, Turner, Achterberg, Gregson, Reid, Clegg (2021) J. Chem. Eng. Data 66:437-455, doi:10.1021/acs.jced.0c00744 (accepted manuscript NSF PAR 10280688), Table 1 | independent tris solubility in water 278.2 K 3.628, 283.2 K 4.136, 288.2 K 4.386 to 4.564, 298.15 K 5.62 to 5.83, 308.15 K 6.85 to 7.26 mol/kg, up to 318.2 K; agrees with SRC-5 | opened 2026-12-10 |
 | SRC-7 | Liu, Takemura, Yabe (1996) J. Chem. Eng. Data 41(5), "Solubility of hydrogen in liquid methanol and methyl formate at 20 C to 140 C" (OSTI 378030, abstract) | Henry constant of hydrogen in methanol about 620 MPa at 20 C, decreasing as the temperature rises | abstract read 2026-12-10 |
 | SRC-8 | NIST Chemistry WebBook, tris (C77861) and tris(hydroxymethyl)nitromethane (C126114), through the dossier of #1404 | formation enthalpies (TNM(s) -729.4 kJ/mol, Currie et al. 1952; tris(s) -717.8, Laynez et al. 1970); tris solid Cp 167 to 171 J/(mol K); TNM solid transition about 354 K and a decomposition noted at 457 K (Murrill and Breed 1970, a DSC note, not an onset or kinetics) | via the dossier |
 | SRC-9 | The dossier of issue #1404 (8 Dec 2026) and the brief decisions of 9 Dec 2026 (an issue comment that restates a licensed handbook chapter is not used) | capacities, producers, hazards of nitromethane and formaldehyde from CAMEO Chemicals, ICSC and DOT ERG as cited in the dossier, the USP-NF impurity profile, the downstream use, the brief's 95 % solvent recovery | 2026-12-10 |
 | SRC-10 | thermo 0.6.1 and chemicals 1.5.2 (C. Bell and contributors, MIT), package values (library ADR 0037) | liquid molar volume, heat capacity, latent heat and boiling point of water, methanol and nitromethane; tris's molar volume and serinol's volume and heat capacity are package estimates (ASSUMED here); the underlying works were not read | 2026-12-10 |
-| SRC-11 | ICH Q3D(R2) guideline for elemental impurities (ICH, 2022) | nickel is a class 2A element with permitted daily exposures of 220 ug/day oral and 22 ug/day parenteral | general knowledge of the guideline, not re-read |
+| SRC-11 | ICH Q3D(R2) guideline for elemental impurities (ICH, 2022) | nickel is a class 2A element with permitted daily exposures of 200 ug/day oral, 20 ug/day parenteral and 6 ug/day by inhalation (Table A.2.1, rounded from the nickel monograph's 220, 22 and 6.0) | read 2026-12-10 (the Step 4 guideline, 2022) |
 | SRC-12 | UN Statistics Division, correspondence HS 2022 to CPC Ver. 2.1 (as listed on worldoftaxonomy.com) | HS 2922.19 (amino-alcohols, their ethers and esters, and salts) maps to CPC 34150 | read 2026-12-10 |
 
 US 3 338 970 and US 3 527 808 (by-products, evaporative finishing) are cited only as the dossier restates them; they
@@ -76,7 +76,8 @@ cradle-to-gate, the product at the plant gate to packing; packaging excluded.
 
 **D-003 Batch recipe.** process/recipe.yaml: nine unit procedures, one batch of 2399 kg every 9.5 h, 834 batches a
 year. The condensation (charge 1 h, dosing 3 h, post-reaction 5 h, transfer 0.5 h) and the refining (dissolve 2.5 h,
-methanol dosing 2 h, cooling 2 h, centrifuging 3 h) are both 9.5 h, the bottleneck; the methanol recovery stills 7 h
+methanol dosing 2 h, cooling 2 h, centrifuging 3 h) are both 9.5 h; `cheme process recipe` names the condensation
+(CONDENSE) the bottleneck, the refining (REFINE) being equally long; the methanol recovery stills 7 h
 each (ASSUMED), the hydrogenation 8 h (dosing 5 h from the semi-batch model), the drying 4.9 h from core's drying rate.
 The recipe closes the flowsheet's annual rate (252.526 kg/h). Vessels (sized by the recipe): R-101 8 m3 (5.6 m3 of
 batch), R-201 40 m3 (21.5 m3), D-401 6.3 m3. The vessels' own jackets cannot remove the dosing's heat, so R-101 and
@@ -90,7 +91,7 @@ external exchanger on the liquid are the usual choices; open for basic engineeri
 
 **D-004 Feeds, ratios and design specifications.** Set by specifications (core ADR 0070): the capacity (the
 nitromethane feed, 145.64 kg/h, with the formalin at 3.262 kg per kg of nitromethane, i.e. 3.30 mol of formaldehyde per
-mol after the evaporator's 0.5 % loss, and the hydrogen following at 0.10985 kg per kg), the methanol of the Henry
+mol after the evaporator's 0.5 % loss, and the hydrogen following at 0.10973 kg per kg, what the batch draws), the methanol of the Henry
 charge (1.0 kg per kg of formaldehyde, SRC-1: 153 g on 149.6 g) and of the hydrogenation diluent (3.5 kg per kg of TNM,
 SRC-1: 750 g on 210 g; the spec varies the fresh methanol make-up S50), the nickel charge (4.9 wt% of TNM, SRC-1), the
 water of the refining dissolver (1.3 kg per kg of tris) and the antisolvent (1.5 kg of methanol per kg of the
@@ -100,11 +101,11 @@ ASSUMED): the patents charge paraformaldehyde and the hydrogenation tolerates no
 closes the LCI chain on a library entry.
 
 *The excess formaldehyde (FORMRED) is ASSUMED, with no source* (review finding 3). The 0.3 mol of formaldehyde per mol
-of nitromethane that the Henry step does not take is modelled as hydrogenated to methanol over the nickel (0.770 kmol/h,
-23.1 kg/h of formaldehyde to 24.7 kg/h of methanol, 0.098 kg per kg of tris). None of the four patents read states this
+of nitromethane that the Henry step does not take is modelled as hydrogenated to methanol over the nickel (0.761 kmol/h,
+22.9 kg/h of formaldehyde to 24.4 kg/h of methanol, 0.097 kg per kg of tris; `cheme process reactors`, R-201). None of the four patents read states this
 fate, and the earlier attribution to EP 0003460 and US 3 651 144 was wrong; the compendial tests for formals
 suggest that part of it survives as hemiformals and formals. What depends on it: the methanol balance (the make-up
-would be 0.098 kg/kg higher without it), the hydrogen (6 g/kg) and the carbon that leaves with the effluents. The
+would be 0.097 kg/kg higher without it), the hydrogen (6 g/kg) and the carbon that leaves with the effluents. The
 alternative fate (no FORMRED: the formaldehyde survives to the purges and effluent) is a sensitivity of the LCA (D-012,
 +2 %); a third, the reductive methylation of tris by the free formaldehyde, would lower the yield and is bounded by the
 yield sensitivity. Nitromethane is taken as pure (impurities such as nitroethane, which give the amino diols the
@@ -204,7 +205,7 @@ batch stills (98.5 % and 99.5 % of the methanol to the overhead, ASSUMED). *The 
 the recovered methanol returns to use and 5 % is lost (ASSUMED, the brief, SRC-9), half to air (vents, tank breathing,
 the centrifuges' and the dryer's off-gas: MLAIR) and half to incineration (still residues, off-spec cuts: MLINC); the
 splitters L301 and L401 carry the losses. The losses (0.51 kg per kg of product) exceed the methanol the excess
-formaldehyde makes (0.098 kg/kg, D-004), so fresh methanol (methanol-1) is bought: S50, 128.2 kg/h, 0.51 kg/kg, set by
+formaldehyde makes (0.097 kg/kg, D-004), so fresh methanol (methanol-1) is bought: S50, 128.2 kg/h, 0.51 kg/kg, set by
 the diluent specification; there is no methanol by-product. SRC-4 reports a methanol consumption of about 1.6 t per t,
 the same order. *Scenario:* the recoveries of the first build (98.5 % and 99.5 % with no further loss) need no make-up
 and leave the plant about methanol-neutral (the earlier 0.089 kg/kg surplus came with the earlier, larger aqueous loop);
@@ -214,7 +215,7 @@ condensates (E-101, E-301) carry 1.6 kg/h of formaldehyde and 21.5 kg/h of metha
 
 **D-010 Energy.** LP steam 350 kPa(a), cooling water 298/308 K, chilled water 283/288 K (an electric chiller of COP 4.5,
 ASSUMED, the middle of 4 to 5), brine 263/268 K (ASSUMED). The reactors', the crystallisers' and the dissolver's duties
-come from cheme's models (R-101 183 kW and R-201 381 kW year averages to chilled water); the dryer's from core's dryer
+come from cheme's models (R-101 190 kW and R-201 397 kW year averages to chilled water, the stream table's Q3 and Q4); the dryer's from core's dryer
 formula; the evaporators' and the columns' are hand arithmetic from the stream table (scripts/duties.py, latent heats
 from the package values, the feed exchangers' heat recovery not credited), given as ASSUMED. The C-301 bottoms now
 leave at their bubble point and are cooled in E-301's concentrate cooler (12 kW on cooling water; review finding 7: the
@@ -231,7 +232,7 @@ of 10 to 15 MJ/kg (2.8 to 4.2 kWh/kg) is below even the low end, because of the 
 
 **D-011 Hazards.** `cheme process reactor-hazards` (conservative heat basis, D-005): R-101 dT_ad 524 K (the
 condensation), the largest accumulation 0.092 at the end of the 3 h dosing, MTSR 357 K against an MTT of 337.6 K
-(methanol's boiling point). The MTSR exceeds the MTT for any heat of reaction above about 178 kJ/mol at this
+(methanol's boiling point). The MTSR exceeds the MTT for any heat of reaction above about 176 kJ/mol at this
 accumulation (it did so above about 106 kJ/mol at the first build's 0.163). No TD24 is sourced, so the criticality
 class cannot be assigned; with MTSR above MTT it is at least Stoessel class 3. R-201: dT_ad 270 K (HYD), accumulation
 0.10, MTSR 316 K, below the MTT; with the hydrogen supply left open, a cooling failure lets the accumulated reactants
@@ -285,13 +286,13 @@ design, proxies for several geographies.
   (syngas-smr-kg, 0.46 kg CO2-eq per kg of syngas: the same as the earlier 0.47 within the estimate's accuracy, so the
   formalin was not materially understated). Still gaps (never 0): KOH, triethylamine, oxalic acid, activated carbon,
   Raney nickel and the spent-catalyst treatment, the incinerator's own inputs (support fuel, power); the methanol lost
-  to air is an NMVOC outside the IPCC list (its carbon would add about 0.35 kg CO2 per kg of tris if counted as
+  to air is an NMVOC outside the IPCC list (its carbon would add about 0.34 kg CO2 per kg of tris if counted as
   oxidised in the air, not done).
 - *The nitromethane basis.* The committed study leaves the nitromethane missing; the screening chain uses a Tier 0
   stoichiometric placeholder (2.09 kg CO2-eq per kg). Nitromethane-1's reported 3.21 kg CO2-eq per kg (mass allocation)
   is *foreground only* (its nitric acid 1.56 kg, propane 0.79 kg and steam 2.46 kWh per kg are gaps there), so a tris
   value built on it is a lower bound. Chained with this chain's factors: 3.207 + 1.5605 x 0.759 (nitric-acid-1, 60 wt%)
-  + 0.7934 x 0.466 (propane as natural gas upstream) + 2.4646 x 0.236 (steam) + 0.026 (water, cooling water,
+  + 0.7934 x 0.466 (propane as natural gas upstream) + 2.4646 x 0.236 (steam) + 0.023 (water, cooling water,
   wastewater) = 5.37 kg CO2-eq per kg of nitromethane.
 - *Results.* The committed lca/results.md (core's output) is partial: 3.64 kg CO2-eq per kg from what this study
   characterises (steam 2.21, the incineration CO2 0.48, electricity 0.30, transport 0.19, effluent 0.18, chilled water
@@ -328,7 +329,7 @@ incinerated, 0.26 emitted and 0.10 to wastewater. Atom economy of the two main r
 0.065 kWh of electricity and 0.012 kWh of heat per kg, a US Gulf Coast climate, ASSUMED), removable (-0.4 %). *Purified
 water* feeds the refining dissolver (factor purified-water-kg). *Residual nickel* is not demonstrated: amino alcohols
 chelate Ni2+ and Al3+, so the metal can follow the product through the crystallisations. The basis is ICH Q3D(R2)
-(SRC-11): nickel is class 2A with a permitted daily exposure of 220 ug/day oral and 22 ug/day parenteral, which for a
+(SRC-11): nickel is class 2A with a permitted daily exposure of 200 ug/day oral and 20 ug/day parenteral (Table A.2.1), which for a
 buffer at gram doses means a specification in the low ppm. Candidate removal steps, none modelled: the catalyst
 filtration with a fine polish filter (0.2 um), the activated carbon of the decolourising, a chelating ion-exchange
 resin (iminodiacetate type) on the refining solution, and the rejection in the two crystallisations, to be confirmed by

@@ -457,10 +457,10 @@ def main():
         ],
         "convergence": {"method": "wegstein", "max_iterations": 400, "tolerance": {"abs": 1.0e-3, "rel": 1.0e-5}},
         "specs": [
-            {"id": "CAP", "vary": {"stream": "S6", "initial": 145.0, "low": 20.0, "high": 600.0, "with": {"S1": 3.262, "S14": 0.1100}},
+            {"id": "CAP", "vary": {"stream": "S6", "initial": 145.0, "low": 20.0, "high": 600.0, "with": {"S1": 3.262, "S14": 0.10973}},
              "target": {"stream": "S40", "quantity": "annual", "value": 2000.0, "unit": "t", "hours": 7920},
              "provenance": "assumed",
-             "source": "D-002: 2000 t/a of dried tris (US Gulf Coast base case of the issue's brief), S40 about 99.7 wt% tris; formalin 50 wt% at 3.30 mol of formaldehyde per mol of nitromethane after the evaporator's loss (3.262 kg per kg of nitromethane, D-004); the hydrogen follows the nitromethane at what the batch draws (0.1100 kg per kg: 0.8 % above the 0.1091 the batch draws, cheme process reactors; the surplus leaves by the vent V201, D-006)"},
+             "source": "D-002: 2000 t/a of dried tris (US Gulf Coast base case of the issue's brief), S40 about 99.7 wt% tris; formalin 50 wt% at 3.30 mol of formaldehyde per mol of nitromethane after the evaporator's loss (3.262 kg per kg of nitromethane, D-004); the hydrogen follows the nitromethane at what the batch draws (0.10973 kg per kg, cheme process reactors, D-006)"},
             {"id": "NI", "vary": {"stream": "S10", "initial": 17.0, "low": 0.0, "high": 100.0},
              "target": {"stream": "S12", "component": "NI", "quantity": "ratio", "value": 0.0494, "basis": "mass", "per": {"stream": "S7", "component": "TNM"}},
              "provenance": "assumed",
