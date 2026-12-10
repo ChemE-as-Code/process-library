@@ -226,7 +226,7 @@ hazards that matter are qualitative and listed as open items: HCN release if the
 - L-4 Other corrinoids, pigments and impurities are not modelled: the product's dried-basis assay of 99.7 % is optimistic.
 - L-5 GMP HVAC, WFI and clean steam are counted by hand (D-009); no layout, equipment list or P&IDs are built; no cost estimate.
 - L-6 No property package covers the broth (placeholder method); densities are assumed, the reactor-hazard screen is empty (D-014).
-- L-7 The digester is conversion steps, no kinetics or inhibition (cobalt, cyanate, ammonia, sulfate); the effluent treatment is NOT demonstrated (D-010); the surplus biogas is fired for the GMP heat and carries no credit.
+- L-7 The digester is conversion steps, no kinetics or inhibition (cobalt, cyanate, ammonia, sulfate); the effluent treatment is NOT demonstrated (D-010); the surplus biogas is flared on site and carries no credit.
 - L-8 LCA: climate change only, ASSUMED proxies for the molasses, cobalt, DMBI, betaine and most other inputs, no ecoinvent or Agribalyse data; no land use, no water-scarcity, eutrophication or toxicity; the water side is inventory only (D-011).
 - L-9 The stream compositions are stored to six digits; the block balances use an absolute tolerance of 0.2 kg/h (2e-5 of the largest block flow) for that reason.
 - L-10 The acid release is modelled as acid dosing, a heat step and neutralisation; any corrinoid loss at pH 4 beyond the 94 % clarification yield and the sulfate's effect on the digester are not modelled.
