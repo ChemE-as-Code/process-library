@@ -5,21 +5,22 @@
 # ASSUMED are engineering choices of this concept study, not licensor or plant data; every
 # decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Technical pentaerythritol, dry, to bagging
-  product_t_per_a: 20000              # ASSUMED (D-002): about one plant of the size the Cuddalore clearance gives (18 kt/a)
-  product_kg_per_h: 2500              # = 20 000 t/a / 8000 h/a
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 60                # ASSUMED, not checked
+  product: {value: 20000, unit: t/a, provenance: assumed}              # ASSUMED (D-002): about one plant of the size the Cuddalore clearance gives (18 kt/a)
+  description: 2500 kg/h of product (20 000 t/a in 8000 h/a)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Formalin 50 wt% (boundary feed)
     source_of_values: "formaldehyde-1 of this library (D-003)"
     composition: "50.0 wt% formaldehyde, 0.28 wt% methanol, water"
-    conditions: {pressure_kPa_a: 300, temperature_K: 333.15}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 333.15, unit: K}}
     flow: set by the design specification for 6.0 mol formaldehyde per mol acetaldehyde at the reactor inlet (D-004); stream S1
   - name: Acetaldehyde (boundary feed)
     source_of_values: "acetaldehyde-1 of this library (99.9 wt%, taken as pure, D-003)"
-    conditions: {pressure_kPa_a: 300, temperature_K: 288.15}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 288.15, unit: K}}
     flow: set by the product rate (D-002); stream S2
   - name: Caustic soda 50 wt% (boundary feed)
     source_of_values: "chlor-alkali-1 of this library (D-003)"
@@ -32,10 +33,10 @@ feeds:
 products:
   - name: Pentaerythritol, technical grade
     purity: "about 96 wt% monopentaerythritol, 3.6 wt% dipentaerythritol, traces of formals and sodium formate (a result of the ASSUMED splits, D-006; US 3,968,176 A reports 95.5 %, commercial mono grades are 98 to 99 %)"
-    delivery: {pressure_kPa_a: 101.325, temperature_K: 313.15, battery_limit: bagging (outside the boundary)}
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: bagging (outside the boundary)}
   - name: Sodium formate (co-product)
     purity: "about 95 wt% sodium formate, the rest polyols and formals (D-006)"
-    delivery: {pressure_kPa_a: 101.325, temperature_K: 313.15, battery_limit: bagging (outside the boundary)}
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: bagging (outside the boundary)}
   - name: Methanol-rich distillate
     use: incineration or boiler co-fuel outside the boundary (D-010)
   - name: Mother-liquor purge
@@ -43,13 +44,13 @@ products:
   - name: Evaporator condensates
     use: wastewater treatment outside the boundary; reuse not modelled (D-010)
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "dealdehyding column reboiler, dissolver heater, formate evaporator-crystalliser, dryers", note: ASSUMED level (D-008)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "dealdehyding column reboiler, dissolver heater, formate evaporator-crystalliser, dryers", note: ASSUMED level (D-008)}
   - {name: Electric power, use: "agitators, pumps, centrifuges, vacuum, dryer fans", note: ASSUMED allowances (D-008)}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15            # ASSUMED
-  atmospheric_pressure_kPa: 101.325   # ASSUMED
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}   # ASSUMED
 assumptions:
   - "Reactor feed: 6.0 mol formaldehyde and 1.20 mol NaOH per mol acetaldehyde, 15 wt% formaldehyde; a cooled stirred cascade at 312 to 323 K with acetaldehyde and caustic dosed in parts (US 3,410,915 A, US 7,569,736 B2), ASSUMED within their ranges (D-004)."
   - "Acetaldehyde converted completely; ASSUMED molar selectivities 0.91 pentaerythritol, 0.02 dipentaerythritol, 0.05 formals and other by-products, and 0.17 mol methanol by the Cannizzaro reaction per mol acetaldehyde, chosen so that the yields fall in the patents' ranges (D-005)."
