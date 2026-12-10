@@ -15,7 +15,7 @@ description: |
   1.20 mol NaOH per mol acetaldehyde, and react in a cooled stirred cascade at 312 to 323 K. Three
   aldol additions give pentaerythrose, which a fourth formaldehyde and the hydroxide reduce to
   pentaerythritol and sodium formate; dipentaerythritol, formals and Cannizzaro methanol are the
-  side products. Formic acid neutralises the excess hydroxide. A dealdehyding column strips the
+  side products. Formic acid neutralises the excess hydroxide. A dealdehyding column at 250 kPa(a) strips the
   excess formaldehyde and the methanol; the methanol is taken off as a distillate and the dilute
   formaldehyde recycled. The overhead vapour heats a two-effect evaporator that concentrates the
   liquor; pentaerythritol crystallises at 308 K, is dissolved, carbon-treated and recrystallised
@@ -47,7 +47,8 @@ validation:
     conversion-step duty from sourced and estimated formation enthalpies, every other duty an
     ASSUMED value from scripts/pe_balance.py (no property package of core covers this aqueous
     liquor). Thermal screening of the reactor by hand in the script (core's screen needs ideal-gas
-    data for a conversion reactor). Preliminary LCI with mass allocation between pentaerythritol
+    data for a conversion reactor): it fails at accumulation 1 (MTSR 370 to 381 K against an MTT
+    of 335 K), so the design rests on unmodelled dosing and interlocks and calorimetry is a hold. Preliminary LCI with mass allocation between pentaerythritol
     and sodium formate; the incineration streams and the activated carbon are gaps. Not reviewed.
 chemistry:
   inputs:
@@ -64,9 +65,9 @@ chemistry:
     - {chemical: methanol, role: waste, inventory_key: "product:MEOHP", note: "Methanol-rich distillate (64 wt% methanol, formaldehyde, water) to incineration or boiler co-fuel, 0.079 kg per kg"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Evaporator condensates (about 0.4 wt% formaldehyde) to biological treatment, 5.4 kg per kg"}
   utilities:
-    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 4.47 kWh of heat per kg of pentaerythritol before allocation (16.1 GJ/t), lca key feed:LPS: dealdehyding column reboiler, dissolver heater, formate evaporator-crystalliser, dryers"}
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 4.75 kWh of heat per kg of pentaerythritol before allocation (17.1 GJ/t), lca key feed:LPS: dealdehyding column reboiler, dissolver heater, formate evaporator-crystalliser, dryers"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.24 kWh/kg, ASSUMED allowances for the drives"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "4.9 kWh/kg removed: reactor, condensers, crystallisers"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "5.2 kWh/kg removed: reactor, condensers, crystallisers"}
 basis:
   capacity: "20 kt/a of technical pentaerythritol (2.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000

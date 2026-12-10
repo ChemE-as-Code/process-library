@@ -65,7 +65,7 @@ system_boundary:
     evaporator-crystalliser, its centrifuge and dryer, and the mother-liquor recycle with its purge
   - the process duties of LP steam and cooling water, and the process drives as ASSUMED allowances
   excluded:
-  - 'The LP steam is a concept estimate, not a plant figure: 16.1 GJ/t of pentaerythritol before allocation,
+  - 'The LP steam is a concept estimate, not a plant figure: 17.1 GJ/t of pentaerythritol before allocation,
     three quarters of it the dealdehyding column''s reboiler, on ASSUMED steam economies and without heats
     of solution and crystallisation (D-008, D-012, L-2). No open plant figure was found to compare with.'
   - The electricity is an ASSUMED allowance of 600 kW for the drives (0.24 kWh/kg); the cooling water's
@@ -247,27 +247,27 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 11168.8
+  amount: 11869.7
   unit: kWh
   link:
-    source: 'flowsheet energy streams Q2 (dealdehyding column 8286 kW), Q7 (dissolver 577 kW), Q9 (product
-      dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.47
-      kWh (16.1 GJ/t) per kg of pentaerythritol before allocation (D-008)'
+    source: 'flowsheet energy streams Q2 (dealdehyding column 8987 kW), Q7 (dissolver 577 kW), Q9 (product
+      dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.75
+      kWh (17.1 GJ/t) per kg of pentaerythritol before allocation (D-008)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
-    notes: A concept estimate on ASSUMED steam economies (the column's overhead drives a two-effect evaporator
-      at 1.8; the formate evaporator is a single effect; dryer efficiency 0.65); no open plant figure
-      for the steam of a pentaerythritol plant was found (D-008, D-012).
+    notes: A concept estimate on ASSUMED steam economies (the column, at 250 kPa(a), drives a two-effect
+      evaporator at 1.8 with its overhead; the formate evaporator is a single effect; dryer efficiency
+      0.65); no open plant figure for the steam of a pentaerythritol plant was found (D-008, D-012).
   streams:
   - Q2
   - Q7
   - Q9
   - Q10
   - Q12
-  source: 'flowsheet energy streams Q2 (dealdehyding column 8286 kW), Q7 (dissolver 577 kW), Q9 (product
-    dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.47 kWh
-    (16.1 GJ/t) per kg of pentaerythritol before allocation (D-008)'
+  source: 'flowsheet energy streams Q2 (dealdehyding column 8987 kW), Q7 (dissolver 577 kW), Q9 (product
+    dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.75 kWh
+    (17.1 GJ/t) per kg of pentaerythritol before allocation (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -473,10 +473,10 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 12242.220000000001
+  amount: 12943.12
   unit: kWh
   link:
-    source: flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 4.9 kWh per kg of pentaerythritol (D-008)
+    source: flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 5.2 kWh per kg of pentaerythritol (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -487,7 +487,7 @@ exchanges:
   - Q6
   - Q8
   - Q11
-  source: flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 4.9 kWh per kg of pentaerythritol (D-008)
+  source: flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 5.2 kWh per kg of pentaerythritol (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -548,16 +548,18 @@ allocation:
   deviation: The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
     allocation. No open, dated prices of pentaerythritol and sodium formate were sourced in this work
     (open input, DESIGN.md D-011); technical sodium formate is a lower-value salt, so an economic allocation
-    would very likely put a larger share on pentaerythritol than mass does. Mass is used as the physical
-    basis until open prices are sourced.
+    would very likely put a larger share on pentaerythritol than mass does. The ratio of the two prices
+    per kg is nonetheless likely below the WBCSD threshold of 5 (both are bulk chemicals of the same order
+    of price; an estimate, not a sourced price), in which case the rule itself gives mass. Mass is used
+    until open prices are sourced.
 provenance:
   generator: cheme assess lca
   plant: Pentaerythritol from acetaldehyde and formaldehyde (NaOH, sodium formate co-product), 20 kt/a
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:c2d0cee5a26a659901ff1fe3bd38855e6134081338e8a43f0670235696102097
-    lca/lca.yaml: sha256:ed5fe478087e7c50c20d4d29b8a4d40ba79b1c0afce6a197de714568ca6812c3
-    process.yaml: sha256:035f1bc8e2613b598fef13f0442b0f6e2b6bac432029b7c6b2c3b70e4de7ae0e
-    process/flowsheet.yaml: sha256:6305dfdca9b84204027fad80f10ccc2503d9b5018f706df7e0cf54baa5cd36c2
+    equipment/equipment-list.yaml: sha256:ed6f735e5f823f832727c93eda7ddcfb281bdaa9c35ee49c914635a3bbedb910
+    lca/lca.yaml: sha256:a8056f574e057bf53baea718b36c43320fa2f6edb41b45eecabb9b20d4c84c52
+    process.yaml: sha256:12ccf87a8288b0816c2941fd99dc9ad2f62efc6753df8dab8742fa70efe786e2
+    process/flowsheet.yaml: sha256:2bb95363fd04e285764546d39a891d4683957610ddf6881c479fcc2f60512d67
     process/materials.yaml: sha256:4879b1f8e4f5478ecda1f700408c5f4ba80191e4b2c9c302560f59b360bb5411
     process/simulation.yaml: sha256:5507c4fd50b436fb5e72a704d171e6a73b09ca9de940d83248ecf6d611dc721b

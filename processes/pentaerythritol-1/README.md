@@ -38,7 +38,7 @@ recycles), the duties come from a balance script, and the LCI is generated from 
   formaldehyde and 1.20 mol NaOH per mol acetaldehyde at 15 wt% formaldehyde. Three aldol additions
   and a crossed Cannizzaro reaction give pentaerythritol and sodium formate; dipentaerythritol,
   formals and methanol are the side products. Formic acid neutralises the excess hydroxide.
-- **Dealdehyding (C-201, C-202).** The excess formaldehyde and the methanol are stripped; the
+- **Dealdehyding (C-201, C-202).** The excess formaldehyde and the methanol are stripped at 250 kPa(a); the
   methanol leaves as a distillate, the dilute formaldehyde returns to the reactors.
 - **Evaporation and crystallisation (E-301 to D-404).** The liquor is concentrated in a two-effect
   evaporator heated by the column overhead, pentaerythritol crystallises at 308 K, is dissolved,
@@ -56,9 +56,9 @@ recycles), the duties come from a balance script, and the LCI is generated from 
 | caustic soda 50 wt% | 0.791 kg (chlor-alkali-1) |
 | formic acid 85 wt% | 0.016 kg (formic-acid-1) |
 | process water | 4.06 kg (no condensate reuse modelled) |
-| LP steam | 4.47 kWh (16.1 GJ/t, a concept estimate) |
+| LP steam | 4.75 kWh (17.1 GJ/t, a concept estimate) |
 | electricity | 0.24 kWh (ASSUMED allowance) |
-| cooling water | 4.9 kWh removed |
+| cooling water | 5.2 kWh removed |
 | co-product | 0.697 kg sodium formate (mass allocation: pentaerythritol 58.9 %) |
 | wastes | 5.4 kg condensates to treatment, 0.132 kg purge and 0.079 kg methanol distillate to incineration |
 

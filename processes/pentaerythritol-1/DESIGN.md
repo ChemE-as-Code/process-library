@@ -16,7 +16,7 @@ sources: the facts and numbers are restated in our own form with their locators.
 |---|---|---|
 | SRC-1 | Noreen, Creaser, Pajalic, Olsson (2026) A review of pentaerythritol synthesis; industrial manufacturing and separation processes, J. Ind. Eng. Chem. 159, 15-23, doi:10.1016/j.jiec.2025.12.017, open access CC BY 4.0 (read in the Chalmers repository copy) | the reaction scheme: three aldol additions to pentaerythrose and a crossed Cannizzaro reaction (Schemes 1, 2); side reactions: formaldehyde self-Cannizzaro to methanol and formate, formals, dipentaerythritol, formose sugars (Scheme 3, Introduction); formaldehyde 12 to 20 % as the optimum, relayed from Peters and Quinn 1955 (p. 17); the general block flow (dealdehyding distillation, multistage evaporation, crystallisations, centrifuges, drying, decolourisation; Scheme 4 and p. 19); the first crop about 75 % of the product (p. 19); bases NaOH, Ca(OH)2, KOH (Table 1) |
 | SRC-2 | Montecatini Edison SpA (1968) US 3,410,915 A, Process for continuous manufacture of pentaerythritol | 4.5 to 8 mol formaldehyde and 1 to 1.3 mol NaOH per mol acetaldehyde, acetaldehyde and NaOH dosed in parts along a multistage stirred reactor, 12 to 15 wt% aldehydes, 40 to 70 C (examples 50 C), 1 to 1.5 h; formic acid to pH 5.5 to 6.5; two-stage concentration (0.1 atm, then 1 to 1.1 atm) with the formaldehyde recycled as a 3 to 7.45 wt% solution and the methanol removed with the first distillate; Examples 1 and 2: 87 and 89 % yield on acetaldehyde, 77 % on formaldehyde (Example 1), 307 and 310 kg/h fresh formaldehyde for 269 and 275 kg/h of product; formate recovered from the crystallisation mother liquors |
-| SRC-3 | Mitsui Toatsu Chemicals (1976) US 3,968,176 A, Process for producing pentaerythritol | Examples 1 to 4: 30 wt% formalin, about 8 mol formaldehyde and 1.2 mol NaOH per mol acetaldehyde, 35 C, 2 h, combined formaldehyde (formals) 0.27 to 0.57 wt%, formal decomposition at pH 4.5 to 5.5 and 120 to 170 C, crystallisation at 40 C (mother liquor 12 wt% pentaerythritol), sodium formate salted out with NaOH and the filtrate recycled; 88.1 to 88.5 mol% yield, 95.5 % purity |
+| SRC-3 | Mitsui Toatsu Chemicals (1976) US 3,968,176 A, Process for producing pentaerythritol | Examples 1 to 4: 30 wt% formalin, about 8 mol formaldehyde and 1.2 mol NaOH per mol acetaldehyde, 35 C, 2 h, combined formaldehyde (formals) 0.48 wt% in the reaction solution of Examples 1 to 3 (0.27 to 0.57 wt% across the comparative examples), formal decomposition claimed at pH 4.5 to 5.5 and 120 to 170 C (claims), run at 130 to 180 C in the examples (Examples 1 to 4), crystallisation at 40 C (mother liquor 12 wt% pentaerythritol), sodium formate salted out with NaOH and the filtrate recycled; 88.1 to 88.5 mol% yield, 95.5 % purity |
 | SRC-4 | Patentes y Novedades SL (1998) US 5,741,956 A, Process for the preparation of pentaerythritol | 5.1 to 9.5 mol formaldehyde and 1.05 to 1.4 mol NaOH per mol acetaldehyde, 20 to 30 wt% formaldehyde and 12 to 20 wt% NaOH feeds, pH 10 to 11, staged 25/35/45 C, formic acid to pH 5.5; Table 1: yields 78.8 to 80.3 % on acetaldehyde, dipentaerythritol 2.2 to 6.7 % of mono plus di; grades 98 % and 86 to 90 % |
 | SRC-5 | Perstorp Specialty Chemicals AB (2009) US 7,569,736 B2, Process for producing monopentaerythritol of high purity | 5 to 10 (preferably 6 to 9) mol formaldehyde per mol acetaldehyde, end temperature 40 to 70 C, formic acid to pH 5.7, evaporation to 50 to 70 % dry matter (examples 62 %), crude crystallisation at 25 to 50 C (examples 35 C), redissolution to 35 to 55 % dry matter, carbon or ion-exchange treatment, recrystallisation temperature by ratio (about 60 to 80 C at 6:1), Example 3: 62 % of the pentaerythritol as 99.6 % mono at 70 C, about 90 to 93 % pentaerythritol on acetaldehyde in the liquor |
 | SRC-6 | Perstorp AB (2020) WO 2020/067963 A1, Process for production of pentaerythritol with an increased yield of di-pentaerythritol | the lime variant: Ca(OH)2 as base, formaldehyde to acetaldehyde about 5.9 in normal operation, dosing over 40 to 60 min at 30 to 48 C, formic acid neutralisation; dipentaerythritol 3.3 % (normal) to 7.7 % on acetaldehyde with a formaldehyde dosing pause and a formose inhibitor; calcium formate a valuable by-product |
@@ -112,7 +112,7 @@ Decision: component separators with ASSUMED shares (process/flowsheet.yaml `reco
 
 | step | split (fraction of the inlet) | basis |
 |---|---|---|
-| C201 dealdehyding column | overhead: HCHO 0.95, methanol 0.99, water 0.55 | recycle at 8 wt% formaldehyde (SRC-2: 3 to 7.45 wt%) |
+| C201 dealdehyding column, 250 kPa(a) | overhead: HCHO 0.95, methanol 0.99, water 0.55 | recycle at 8 wt% formaldehyde (SRC-2: 3 to 7.45 wt%) |
 | C202 methanol column | distillate: methanol 0.97, HCHO 0.02, water 0.005 | methanol burned as co-fuel (SRC-7) |
 | E301 evaporator | vapour: water 0.74, HCHO 0.9 | concentrate about 70 wt% dry matter (SRC-5: 50 to 70 %) |
 | CR401 crude crystalliser, 308 K | cake: pentaerythritol 0.78, dipentaerythritol 0.80, liquor 0.06 | SRC-1: first crop about 75 %; SRC-5: 25 to 50 C |
@@ -123,7 +123,10 @@ Decision: component separators with ASSUMED shares (process/flowsheet.yaml `reco
 | D404, D504 dryers | all volatiles to the exhaust | ASSUMED |
 
 Three recycles are torn (S12 dilute formaldehyde, S24 recrystallisation mother liquor, S30
-formate mother liquor); core converges them in three Broyden iterations.
+formate mother liquor); core converges them in three Broyden iterations. The formals build up in
+the formate mother-liquor loop: S29 to S31 hold about 32 wt% PEF (and 32 wt% pentaerythritol), so
+the 10 % purge removes about 0.04 kg of formals per kg of product; whether such a liquor still
+crystallises formate as assumed is not shown by any open source (O-2).
 
 Rejected: SRC-3's salting-out of the formate with NaOH and filtrate recycle (one more recycle of
 caustic; kept as an alternative); SRC-3's thermal formal decomposition (it would turn part of the
@@ -134,8 +137,11 @@ recrystallisation to a 98 to 99 % mono grade (O-3).
 
 Decision: the stream conditions in process/flowsheet.yaml, ASSUMED unless a source is named:
 reactor outlet 323 K (SRC-2 examples 50 C), crude crystallisation 308 K (SRC-5), recrystallisation
-343 K (SRC-5), dissolving at 368 K, dealdehyding at atmospheric pressure (373 K overhead, 378 K
-bottom), evaporator last effect under vacuum (condensate 318 K), formate crystallisation 378 K,
+343 K (SRC-5), dissolving at 368 K, dealdehyding at 250 kPa(a) (overhead about 400 K, the
+saturation of water at that pressure; bottom 408 K at 260 kPa(a), below the LP steam's 421 K), the
+evaporator in backward feed with the first effect at 101.3 kPa(a) (liquor 381 K: 373 K plus an
+ASSUMED 8 K boiling-point rise at about 70 wt% dry matter) and the second under vacuum
+(condensate 318 K), formate crystallisation 378 K,
 dry products cooled to 313 K. The adiabatic mixers' and the neutraliser's outlets are calculated
 by scripts/pe_balance.py (D-008).
 
@@ -145,13 +151,18 @@ Decision: scripts/pe_balance.py reads the propagated streams and gives every dut
 one enthalpy basis (liquids from 298.15 K at constant liquid heat capacities, vapour with its
 heats of vaporization; SRC-11). R101's cooling duty Q1 is core's conversion-step duty (1326 kW,
 ADR 0059) from the heats of reaction of process/reactions.yaml; the script reproduces it as a
-cross-check. ASSUMED: the C-201 overhead vapour heats the first effect of a two-effect evaporator
-E-301 at a steam economy of 1.8 (0.9 per effect), the rest of it goes to cooling water; E-501 is a
+cross-check. ASSUMED: the C-201 overhead (about 400 K at 250 kPa(a)) is partly condensed in the
+calandria of the first effect of the two-effect evaporator E-301 (liquor 381 K, so about 19 K of
+driving force; the script checks at least 10 K) and gives it Q3, enough for E-301 at a steam
+economy of 1.8 (0.9 per effect), 54 % of the overhead's latent heat; the condensate and the rest
+vapour go on to the methanol column C-202 at atmospheric pressure, whose condensers take the
+rest to cooling water (Q4). C-201 runs under pressure for this: at atmospheric pressure its
+overhead (373 K) could not boil the concentrated liquor. E-501 is a
 single effect; dryer efficiency 0.65; drives 150 kW (reaction, columns) and 450 kW (evaporation,
 crystallisation, centrifuges, dryers, vacuum). LP steam 450 kPa(a), cooling water 298/308 K.
 
-Results per kg of technical pentaerythritol, before allocation: LP steam 4.47 kWh (16.1 GJ/t,
-about 7.7 t of steam per t), 74 % of it the dealdehyding column; cooling water 4.9 kWh; power
+Results per kg of technical pentaerythritol, before allocation: LP steam 4.75 kWh (17.1 GJ/t,
+about 8.1 t of steam per t), 76 % of it the dealdehyding column; cooling water 5.2 kWh; power
 0.24 kWh.
 
 Heats of reaction: from SRC-9 and SRC-11 formation enthalpies, with an ASSUMED heat of solution
@@ -161,19 +172,26 @@ NEUT -57.2 kJ/mol.
 
 ## D-009 Reactor thermal screening (2026-12-10)
 
-Decision: screened by hand in scripts/pe_balance.py, as core's `cheme process reactor-hazards`
-needs ideal-gas data for a conversion reactor (L-3). With the whole feed unreacted and no cooling
-(accumulation 1), the heat of the reactions at the design selectivities raises the liquor by
-58 K: MTSR 370 K from the feed temperature (312 K), 381 K from the outlet temperature (323 K),
-against an MTT of 373 K (the water's normal boiling point; the reactors are closed at about
-200 kPa(a), ASSUMED). The dissolved acetaldehyde (3.7 wt% of the feed, normal boiling point
-294 K) flashes well before: a cooling failure with unreacted acetaldehyde pressurises the
-reactor. No TD24 is known (no calorimetry found).
+Result: **the screen fails at accumulation 1.** It is done by hand in scripts/pe_balance.py, as
+core's `cheme process reactor-hazards` needs ideal-gas data for a conversion reactor (L-3). With
+the whole feed unreacted and no cooling, the heat of the reactions at the design selectivities
+raises the liquor by 58 K: MTSR 370 K from the feed temperature (312 K), 381 K from the outlet
+temperature (323 K). The MTT is the saturation temperature of acetaldehyde at the reactors'
+relief set pressure, 400 kPa(a) (ASSUMED; the reactors run at about 200 kPa(a)): 334.9 K
+(thermo 0.6.1, vapour pressure of the pure substance, a conservative bound for the dissolved
+acetaldehyde, 3.7 wt% of the feed and more where it is dosed). Both MTSRs are far above it; even
+against the water's boiling point (373 K) the feed basis is borderline and the outlet basis
+above. The screen leaves out the heats of dilution and solution of the caustic soda (exothermic),
+which would raise the MTSR further. No TD24 is known (no calorimetry found).
 
-Consequence for the design: the acetaldehyde and the caustic are dosed in parts along the cascade
-(SRC-2), so the accumulation is small; the acetaldehyde feed is interlocked with the cooling and
-the agitators; relief and vent sizing for acetaldehyde vapour is a basic-engineering item (O-5).
-The calorimetry of the reaction (heat, accumulation, decomposition of the liquor) is open (O-5).
+What the design rests on: the model's mixer M101 premixes all the acetaldehyde and caustic with
+the formaldehyde, which is the accumulation-1 case. The real cascade must dose the acetaldehyde
+and the caustic in parts along the stages (SRC-2; SRC-4 doses over 85 min at pH 10 to 11), so
+that little acetaldehyde is ever unreacted, and interlock the acetaldehyde feed with the cooling,
+the agitators and the reactor temperature. Neither the dosing nor the interlocks are modelled at
+this stage. Reaction calorimetry (heat, accumulation under the chosen dosing, TD24 of the liquor)
+and the relief and vent sizing for acetaldehyde vapour are a hold on basic engineering (O-5);
+safety/README.md records the same.
 
 ## D-010 LCI (2026-12-10)
 
@@ -196,7 +214,11 @@ Decision: mass allocation between technical pentaerythritol (58.9 %) and sodium 
 The two come from one reaction in fixed proportion, so the reaction and its feeds cannot be
 subdivided. No open, dated prices were sourced to apply the WBCSD price-ratio test of the
 library's hierarchy (docs/system-model.md); sodium formate is a cheaper salt, so an economic
-allocation would put more of the burden on pentaerythritol. Open item O-6.
+allocation would put more of the burden on pentaerythritol. The WBCSD rule (docs/system-model.md
+step 3) takes economic allocation only when the highest to the lowest price per kg exceeds 5;
+for technical pentaerythritol and technical sodium formate that ratio is likely below 5 (both
+are bulk chemicals of the same order of price; an estimate, not a sourced price), so mass is
+likely what the rule itself gives. Open item O-6.
 
 ## D-012 Benchmarks (2026-12-10)
 
@@ -208,6 +230,14 @@ on SRC-2's basis); sodium formate 0.697
 against SRC-7's 0.658 to 0.700 (inside). Steam and electricity have no open reference. The
 acetaldehyde and formaldehyde checks are partly dependent (SRC-2 is one of the patents the ratios
 are chosen within).
+
+Cross-check of the organic wastes, not bound: the SRC-7 plant is cleared for 6000 t/a of
+distillation residue to co-fuel and 1000 t/a of spent mother liquor to the boiler at 18 kt/a of
+pentaerythritol, about 0.39 kg per kg of product (the clearance's own figures, which may include
+its formaldehyde plant's wastes and a margin). This model sends 0.21 kg per kg to incineration
+(0.132 kg purge and 0.079 kg methanol distillate), about half. The model's purge may be too
+small, or its 10 % purge and the formals' share too optimistic (D-006: the formate loop holds
+about 32 wt% formals); a larger purge would lower the yield and the formate. Open item O-2.
 
 ## Core limits hit (each a candidate core issue)
 
@@ -247,23 +277,29 @@ are chosen within).
 21. Dryer efficiency 0.65 (D-008).
 22. Drives 150 kW and 450 kW (D-008).
 23. LP steam level and cooling-water temperatures (D-008).
-24. MTT 373 K and the reactors' pressure about 200 kPa(a) (D-009).
+24. MTT 334.9 K from a relief set pressure of 400 kPa(a), and the reactors' pressure about 200 kPa(a) (D-009).
 25. Activated carbon taken as SRC-7's spent carbon per t (D-010).
 26. 20 a service life (lca/lca.yaml).
 27. Mass allocation in place of a price-based choice (D-011).
+28. C-201 at 250 kPa(a) and the E-301 first effect at 101.3 kPa(a) with an 8 K boiling-point rise (D-007, D-008).
 
 ## Open items
 
 - **O-1** Kinetics of the aldol and Cannizzaro steps (SRC-1 cites a 2020 mathematical model and a
   2025 microreactor study, neither read) to replace the conversion step and size the cascade.
-- **O-2** Formal decomposition (SRC-3: pH 4.5 to 5.5, 120 to 170 C) to recover part of the PEF
+- **O-2** The purge and the formals: the formate loop holds about 32 wt% formals, and the plant's
+  organic wastes (0.21 kg/kg) are about half of what the SRC-7 plant is cleared for (0.39 kg/kg,
+  D-012); a larger purge, or formal decomposition (SRC-3: pH 4.5 to 5.5, 120 to 170 C claimed,
+  130 to 180 C in the examples) to recover part of the PEF
   as pentaerythritol; its effect on yield and purge.
 - **O-3** A 98 to 99 % mono grade and a dipentaerythritol product (SRC-5, SRC-8): a second
   recrystallisation or the split SRC-5 describes, with the grades' market shares.
 - **O-4** Heat integration and steam: the dealdehyding column dominates the steam; a multi-effect
   dealdehyding (SRC-2's two-stage concentration) or vapour recompression, and condensate reuse,
   would cut steam and water. No open plant figure to compare with (D-012).
-- **O-5** Reaction calorimetry, TD24 of the liquor, relief and vent sizing for acetaldehyde vapour
+- **O-5 (hold on basic engineering)** The thermal screen fails at accumulation 1 (D-009):
+  reaction calorimetry under the chosen dosing, TD24 of the liquor, the dosing and interlock
+  design, relief and vent sizing for acetaldehyde vapour
   (D-009).
 - **O-6** Open, dated prices of pentaerythritol and sodium formate for the allocation test (D-011).
 - **O-7** The lime variant (SRC-6) as a second case or entry, once an open separation train with

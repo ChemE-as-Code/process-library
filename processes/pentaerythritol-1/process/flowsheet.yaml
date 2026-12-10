@@ -200,7 +200,7 @@ steps:
   # (US 3,410,915 A) at 298 to 323 K; the step stands for the whole cascade.
   - id: R101
     block: RXN
-    title: Reactor cascade R-101 A-D (stirred, cooled, 25 to 50 C, about 1.5 h)
+    title: Reactor cascade R-101 A-D (stirred, cooled, 39 to 50 C, about 1.5 h)
     class: ReactingChemicals
     reactions: [PE_FORM, DPE_FORM, PEF_FORM, CANNIZZARO]
     reactor: conversion
@@ -212,9 +212,9 @@ steps:
       provenance: assumed
       source: "D-005: acetaldehyde converted completely (US 3,410,915 A; Noreen et al. 2026: the aldol step done in minutes); 0.91 mol pentaerythritol per mol (US 3,968,176 A: 88 mol% isolated; US 3,410,915 A: 87 to 89 %; US 7,569,736 B2: about 90 to 93 % in the liquor), 0.02 mol dipentaerythritol (0.04 mol acetaldehyde; about 4 wt% of the polyols, inside US 5,741,956 A's 2.2 to 6.7 %), 0.05 mol formals and other by-products (the rest of the acetaldehyde), 0.17 mol methanol by the Cannizzaro reaction of formaldehyde (so that 1.17 of the 1.20 mol NaOH react; 0.79 of the fresh formaldehyde ends in the product counted as pentaerythritol, against US 3,410,915 A's 0.77)"
     hazard:
-      mtt: 373.15
+      mtt: 334.88
       provenance: assumed
-      source: "D-009: the reactors are closed, cooled and run at about 200 kPa(a), ASSUMED; the liquor is about 75 wt% water and the formaldehyde is held as methylene glycol, so the water's normal boiling point is taken as the technical limit (the dissolved acetaldehyde, 3.7 wt% of the feed, boils at 294 K and is the first to flash: a basic-engineering item)"
+      source: "D-009: the saturation temperature of acetaldehyde at the reactors' relief set pressure of 400 kPa(a) (ASSUMED; the reactors run at about 200 kPa(a)), 334.88 K from thermo 0.6.1 (vapour pressure, WAGNER_MCGARRY): the dissolved acetaldehyde (3.7 wt% of the feed, more where it is dosed) is the first to boil; taken for the pure substance, a conservative bound. The screen fails at accumulation 1 (scripts/pe_balance.py: MTSR 370 to 381 K); the design rests on dosing and interlocks not modelled here, and calorimetry is a hold (O-5)"
     links: [{target: equipment, ref: R-101}]
     ports:
       - {id: in, direction: in}
@@ -235,7 +235,7 @@ steps:
   # --- FRC -----------------------------------------------------------------------------------
   - id: C201
     block: FRC
-    title: Dealdehyding column C-201 (strips the excess formaldehyde and the methanol with water)
+    title: Dealdehyding column C-201 at 250 kPa(a) (strips the excess formaldehyde and the methanol with water); its overhead partly condensed in the calandria of E-301's first effect
     class: Distilling
     recovery:
       outlets:
@@ -248,9 +248,10 @@ steps:
       - {id: top, direction: out}
       - {id: bot, direction: out, delegates: liq}
       - {id: steam, direction: in, kind: energy, delegates: steam}
+      - {id: e301, direction: out, kind: energy, delegates: heat}
   - id: C202
     block: FRC
-    title: Overhead condensation and methanol column C-202 (dilute formaldehyde to the reactors)
+    title: Methanol column C-202 (the overhead's flashed condensate and rest vapour at atmospheric pressure; dilute formaldehyde to the reactors)
     class: Distilling
     recovery:
       outlets:
@@ -262,7 +263,6 @@ steps:
       - {id: in, direction: in}
       - {id: top, direction: out, delegates: meoh}
       - {id: bot, direction: out, delegates: rec}
-      - {id: e301, direction: out, kind: energy, delegates: heat}
       - {id: cw, direction: out, kind: energy, delegates: cw}
   # --- EVA -----------------------------------------------------------------------------------
   - id: M301
@@ -276,7 +276,7 @@ steps:
       - {id: out, direction: out}
   - id: E301
     block: EVA
-    title: Two-effect evaporator E-301, heated by the C-201 overhead vapour
+    title: Two-effect evaporator E-301 (backward feed; first effect at 101.3 kPa(a) heated by the C-201 overhead, second under vacuum)
     class: Evaporating
     recovery:
       outlets:
@@ -417,7 +417,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 333.15, provenance: assumed, source: "formaldehyde-1 stores its formalin at 333 K against paraformaldehyde (D-003)"}
         composition: {basis: mass_fraction, values: {HCHO: 0.5, MEOH: 0.0028, H2O: 0.4972}, provenance: assumed, source: "formaldehyde-1 product: 50.0 wt% HCHO, 0.28 wt% methanol (D-003)"}
-        flow: {value: 5571.48, provenance: calculated, source: 'cheme process propagate: spec formaldehyde (S6 HCHO per S6 ACH (mole) 6)', fingerprint: b51180dd95b6e47d}
+        flow: {value: 5571.48, provenance: calculated, source: 'cheme process propagate: spec formaldehyde (S6 HCHO per S6 ACH (mole) 6)', fingerprint: f7faac85714f3b58}
   - id: S2
     title: "Acetaldehyde"
     from: ACH.out
@@ -428,7 +428,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 288.15, provenance: assumed, source: "D-003: stored and fed cooled below its 294 K boiling point, ASSUMED"}
         composition: {basis: mass_fraction, values: {ACH: 1.0}, provenance: assumed, source: "acetaldehyde-1 product 99.9 wt%, taken as pure (D-003)"}
-        flow: {value: 908.032, provenance: calculated, source: 'cheme process propagate: spec rate (S25 t/a 20000)', fingerprint: b51180dd95b6e47d}
+        flow: {value: 908.032, provenance: calculated, source: 'cheme process propagate: spec rate (S25 t/a 20000)', fingerprint: f7faac85714f3b58}
   - id: S3
     title: "Caustic soda 50 wt%"
     from: NAOH.out
@@ -439,7 +439,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 303.15, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "chlor-alkali-1 product, caustic soda 50 wt% (D-003)"}
-        flow: {value: 1978.61, provenance: calculated, source: 'cheme process propagate: spec rate (2.17901 x S2)', fingerprint: b51180dd95b6e47d}
+        flow: {value: 1978.61, provenance: calculated, source: 'cheme process propagate: spec rate (2.17901 x S2)', fingerprint: f7faac85714f3b58}
   - id: S4
     title: "Dilution water"
     from: PW.m101
@@ -450,7 +450,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water (D-003)"}
-        flow: {value: 4876.27, provenance: calculated, source: 'cheme process propagate: spec dilution (S6 HCHO mass fraction 0.15)', fingerprint: b51180dd95b6e47d}
+        flow: {value: 4876.27, provenance: calculated, source: 'cheme process propagate: spec dilution (S6 HCHO mass fraction 0.15)', fingerprint: f7faac85714f3b58}
   - id: S6
     title: "Reactor feed (15 wt% formaldehyde)"
     from: M101.out
@@ -483,7 +483,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {HCOOH: 0.85, H2O: 0.15}, provenance: assumed, source: "formic-acid-1 product, formic acid 85 wt% (D-003)"}
-        flow: {value: 39.0644, provenance: calculated, source: 'cheme process propagate: spec rate (0.043021 x S2)', fingerprint: b51180dd95b6e47d}
+        flow: {value: 39.0644, provenance: calculated, source: 'cheme process propagate: spec rate (0.043021 x S2)', fingerprint: f7faac85714f3b58}
   - id: S9
     title: "Neutralised liquor (pH about 6)"
     from: N101.out
@@ -491,20 +491,19 @@ streams:
     template: liquor
     state:
       design:
-        pressure: {value: 200, provenance: assumed, source: "D-007"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to the column"}
         temperature: {value: 323.53, provenance: assumed, source: "scripts/pe_balance.py: adiabatic neutraliser, NEUT heat (D-008)"}
         flow: {value: 24795.3, provenance: calculated, source: 'cheme process propagate: reactor N101 from S7 S8', fingerprint: 0bf1a76ab17108ce}
         composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0289482, MEOH: 0.00358788, H2O: 0.928177, NAOH: 0.0, HCOOH: 9.00906e-05, NAF: 0.021576, PE: 0.0163619, DPE: 0.000359603, PEF: 0.000899007}, provenance: calculated, source: 'cheme process propagate: reactor N101 from S7 S8', fingerprint: a3002bf65600cccc}
   - id: S10
-    title: "Dealdehyding overhead vapour (water, formaldehyde, methanol)"
+    title: "Dealdehyding overhead after E-301's calandria (condensate and rest vapour) to C-202"
     from: C201.top
     to: C202.in
     template: liquor
     state:
       design:
-        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
-        temperature: {value: 373.15, provenance: assumed, source: "D-006: overhead of the atmospheric dealdehyding column, about the boiling point of water, ASSUMED"}
-        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        pressure: {value: 240, provenance: assumed, source: "D-007: C-201 top at 250 kPa(a) less the calandria's pressure drop"}
+        temperature: {value: 398.15, provenance: assumed, source: "D-006: the overhead leaves C-201 at about 400 K (water's saturation at 250 kPa(a), 400.6 K, thermo 0.6.1 IAPWS) and is partly condensed in E-301's calandria, ASSUMED"}
         flow: {value: 11620.0, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: 86958fa14af07d34}
         composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0507816, MEOH: 0.00655895, H2O: 0.942659, NAOH: 0.0, HCOOH: 0.0, NAF: 0.0, PE: 0.0, DPE: 0.0, PEF: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: 86958fa14af07d34}
   - id: S11
@@ -514,8 +513,8 @@ streams:
     template: liquor
     state:
       design:
-        pressure: {value: 110, provenance: assumed, source: "D-007"}
-        temperature: {value: 378.15, provenance: assumed, source: "D-006: column bottom, ASSUMED"}
+        pressure: {value: 260, provenance: assumed, source: "D-007"}
+        temperature: {value: 408.15, provenance: assumed, source: "D-006: column bottom at 260 kPa(a) with the salts' boiling-point rise, ASSUMED; LP steam at 421 K"}
         flow: {value: 13175.3, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: 86958fa14af07d34}
         composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.00315718, MEOH: 7.82612e-05, H2O: 0.91107, NAOH: 0.0, HCOOH: 0.000196511, NAF: 0.047063, PE: 0.0356896, DPE: 0.000784389, PEF: 0.00196097}, provenance: calculated, source: 'cheme process propagate: separator C201 from S9', fingerprint: 86958fa14af07d34}
   - id: S12
@@ -527,8 +526,8 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 313.15, provenance: assumed, source: "D-006: condensed and cooled, ASSUMED"}
-        flow: {value: 11421.8, provenance: calculated, source: 'cheme process propagate: recycle C202 from S10 (tear, broyden)', fingerprint: 83b450506a7090fc}
-        composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0503748, MEOH: 0.000199177, H2O: 0.949426, NAOH: 0.0, HCOOH: 0.0, NAF: 0.0, PE: 0.0, DPE: 0.0, PEF: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S10 (tear, broyden)', fingerprint: 83b450506a7090fc}
+        flow: {value: 11421.8, provenance: calculated, source: 'cheme process propagate: recycle C202 from S10 (tear, broyden)', fingerprint: b8a20811028ea5c1}
+        composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0503748, MEOH: 0.000199177, H2O: 0.949426, NAOH: 0.0, HCOOH: 0.0, NAF: 0.0, PE: 0.0, DPE: 0.0, PEF: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S10 (tear, broyden)', fingerprint: b8a20811028ea5c1}
   - id: S13
     title: "Methanol-rich distillate"
     from: C202.top
@@ -548,7 +547,7 @@ streams:
     state:
       design:
         pressure: {value: 110, provenance: assumed, source: "D-007"}
-        temperature: {value: 366.2, provenance: assumed, source: "scripts/pe_balance.py: adiabatic mixing of S11, S24, S30 (D-008)"}
+        temperature: {value: 383.33, provenance: assumed, source: "scripts/pe_balance.py: adiabatic mixing of S11, S24, S30 (D-008)"}
         flow: {value: 23449.3, provenance: calculated, source: 'cheme process propagate: mixer M301 from S11 S24 S30', fingerprint: 97c8173d7d0e0a05}
         composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.00187389, MEOH: 4.61801e-05, H2O: 0.91149, NAOH: 0.0, HCOOH: 0.000174871, NAF: 0.0340787, PE: 0.0410103, DPE: 0.00247249, PEF: 0.00885327}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S11 S24 S30', fingerprint: f53b97ee91e2f97e}
   - id: S15
@@ -570,7 +569,7 @@ streams:
     state:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
-        temperature: {value: 368.15, provenance: assumed, source: "D-006: first-effect discharge kept hot, ASSUMED"}
+        temperature: {value: 381.15, provenance: assumed, source: "D-006: backward feed, the concentrate leaves the first effect at 101.3 kPa(a), water's 373 K plus an ASSUMED boiling-point rise of 8 K at about 70 wt% dry matter; heated by the C-201 overhead at about 400 K (driving force about 19 K)"}
         flow: {value: 12578.0, provenance: calculated, source: 'cheme process propagate: separator E301 from S14', fingerprint: 242df7366872d2e1}
         composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.000578876, MEOH: 0.0, H2O: 0.732093, NAOH: 0.0, HCOOH: 0.000378144, NAF: 0.105275, PE: 0.126688, DPE: 0.00763793, PEF: 0.0273492}, provenance: calculated, source: 'cheme process propagate: separator E301 from S14', fingerprint: 242df7366872d2e1}
   - id: S17
@@ -605,7 +604,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "process water (D-003)"}
-        flow: {value: 5283.79, provenance: calculated, source: 'cheme process propagate: spec dissolving (S20 H2O mass fraction 0.55)', fingerprint: b51180dd95b6e47d}
+        flow: {value: 5283.79, provenance: calculated, source: 'cheme process propagate: spec dissolving (S20 H2O mass fraction 0.55)', fingerprint: f7faac85714f3b58}
   - id: S20
     title: "Crude pentaerythritol dissolved (45 wt% dry matter)"
     from: M402.out
@@ -659,8 +658,8 @@ streams:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
         temperature: {value: 343.15, provenance: assumed, source: "as S23"}
-        flow: {value: 7301.22, provenance: calculated, source: 'cheme process propagate: recycle CR403 from S22 (tear, broyden)', fingerprint: 83b450506a7090fc}
-        composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 3.15246e-05, MEOH: 0.0, H2O: 0.953263, NAOH: 0.0, HCOOH: 2.05971e-05, NAF: 0.00573314, PE: 0.0351365, DPE: 0.00457405, PEF: 0.00124117}, provenance: calculated, source: 'cheme process propagate: recycle CR403 from S22 (tear, broyden)', fingerprint: 83b450506a7090fc}
+        flow: {value: 7301.22, provenance: calculated, source: 'cheme process propagate: recycle CR403 from S22 (tear, broyden)', fingerprint: b8a20811028ea5c1}
+        composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 3.15246e-05, MEOH: 0.0, H2O: 0.953263, NAOH: 0.0, HCOOH: 2.05971e-05, NAF: 0.00573314, PE: 0.0351365, DPE: 0.00457405, PEF: 0.00124117}, provenance: calculated, source: 'cheme process propagate: recycle CR403 from S22 (tear, broyden)', fingerprint: b8a20811028ea5c1}
   - id: S25
     title: "Pentaerythritol, technical grade"
     from: D404.prod
@@ -726,8 +725,8 @@ streams:
       design:
         pressure: {value: 110, provenance: assumed, source: "D-007"}
         temperature: {value: 378.15, provenance: assumed, source: "as S28"}
-        flow: {value: 2972.75, provenance: calculated, source: 'cheme process propagate: recycle SP503 from S29 (tear, broyden)', fingerprint: 83b450506a7090fc}
-        composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0, MEOH: 0.0, H2O: 0.689472, NAOH: 0.0, HCOOH: 0.000809536, NAF: 0.0675994, PE: 0.121851, DPE: 0.00667846, PEF: 0.11359}, provenance: calculated, source: 'cheme process propagate: recycle SP503 from S29 (tear, broyden)', fingerprint: 83b450506a7090fc}
+        flow: {value: 2972.75, provenance: calculated, source: 'cheme process propagate: recycle SP503 from S29 (tear, broyden)', fingerprint: b8a20811028ea5c1}
+        composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0, MEOH: 0.0, H2O: 0.689472, NAOH: 0.0, HCOOH: 0.000809536, NAF: 0.0675994, PE: 0.121851, DPE: 0.00667846, PEF: 0.11359}, provenance: calculated, source: 'cheme process propagate: recycle SP503 from S29 (tear, broyden)', fingerprint: b8a20811028ea5c1}
   - id: S31
     title: "Purge (formals, dipentaerythritol, residual polyols) to incineration"
     from: SP503.purge
@@ -763,11 +762,11 @@ streams:
         flow: {value: 107.232, provenance: calculated, source: 'cheme process propagate: separator D504 from S28', fingerprint: 5b1142b2cc956ffc}
         composition: {basis: mole_fraction, values: {ACH: 0.0, HCHO: 0.0, MEOH: 0.0, H2O: 1.0, NAOH: 0.0, HCOOH: 0.0, NAF: 0.0, PE: 0.0, DPE: 0.0, PEF: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D504 from S28', fingerprint: 5b1142b2cc956ffc}
   - {id: Q1, title: "R-101 reaction heat to cooling water", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 1326.42, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: 2e1b966b130f868f}}}}
-  - {id: Q2, title: "C-201 reboiler, LP steam", kind: energy, from: LPS.c201, to: C201.steam, state: {design: {duty: {value: 8286.0, provenance: assumed, source: "scripts/pe_balance.py: overhead S10 as vapour and bottoms S11 less the feed S9 (D-008)"}}}}
-  - {id: Q3, title: "Dealdehyding overhead condensed in the first effect of E-301", kind: energy, from: C202.e301, to: E301.heat, state: {design: {duty: {value: 3778.5, provenance: assumed, source: "scripts/pe_balance.py: E-301's evaporation over a steam economy of 1.8 (two effects, ASSUMED) plus its feed's heating (D-008)"}}}}
-  - {id: Q4, title: "C-202 condensers, rest of the overhead to cooling water", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 3987.0, provenance: assumed, source: "scripts/pe_balance.py: the rest of the overhead S10 condensed and cooled (D-008)"}}}}
-  - {id: Q5, title: "E-301 last-effect condenser", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 4367.3, provenance: assumed, source: "scripts/pe_balance.py: E-301 energy balance (D-008)"}}}}
-  - {id: Q6, title: "CR-401 crystalliser cooling", kind: energy, from: CR401.cw, to: CW.cr401, state: {design: {duty: {value: 493.0, provenance: assumed, source: "scripts/pe_balance.py: cooling 368 to 308 K, heat of crystallisation not counted (D-008, L-2)"}}}}
+  - {id: Q2, title: "C-201 reboiler, LP steam", kind: energy, from: LPS.c201, to: C201.steam, state: {design: {duty: {value: 8986.9, provenance: assumed, source: "scripts/pe_balance.py: the overhead as vapour at 400 K (S10 before the calandria) and the bottoms S11 less the feed S9 (D-008)"}}}}
+  - {id: Q3, title: "C-201 overhead (about 400 K) condensed in the calandria of E-301's first effect", kind: energy, from: C201.e301, to: E301.heat, state: {design: {duty: {value: 3778.5, provenance: assumed, source: "scripts/pe_balance.py: E-301's evaporation over a steam economy of 1.8 (two effects, ASSUMED) plus its feed's heating (D-008)"}}}}
+  - {id: Q4, title: "C-202 condensers, rest of the overhead to cooling water", kind: energy, from: C202.cw, to: CW.c202, state: {design: {duty: {value: 4331.5, provenance: assumed, source: "scripts/pe_balance.py: the overhead's heat left after E-301's calandria (Q3), condensed and cooled to S12 and S13 in C-202 (D-008)"}}}}
+  - {id: Q5, title: "E-301 last-effect condenser", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 4616.8, provenance: assumed, source: "scripts/pe_balance.py: E-301 energy balance (D-008)"}}}}
+  - {id: Q6, title: "CR-401 crystalliser cooling", kind: energy, from: CR401.cw, to: CW.cr401, state: {design: {duty: {value: 599.9, provenance: assumed, source: "scripts/pe_balance.py: cooling 368 to 308 K, heat of crystallisation not counted (D-008, L-2)"}}}}
   - {id: Q7, title: "E-402 dissolver heater, LP steam", kind: energy, from: LPS.e402, to: E402.steam, state: {design: {duty: {value: 576.8, provenance: assumed, source: "scripts/pe_balance.py: S20 to 368 K, heat of solution not counted (D-008, L-2)"}}}}
   - {id: Q8, title: "CR-403 crystalliser cooling", kind: energy, from: CR403.cw, to: CW.cr403, state: {design: {duty: {value: 214.8, provenance: assumed, source: "scripts/pe_balance.py: cooling 368 to 343 K, heat of crystallisation not counted (D-008, L-2)"}}}}
   - {id: Q9, title: "D-404 product dryer, LP steam", kind: energy, from: LPS.d404, to: D404.steam, state: {design: {duty: {value: 167.6, provenance: assumed, source: "scripts/pe_balance.py: water evaporated and the solids heated, over a dryer efficiency of 0.65 (ASSUMED, D-008)"}}}}

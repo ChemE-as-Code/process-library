@@ -42,23 +42,26 @@ pentaerythritol, 4 % to dipentaerythritol, 5 % to formals and other by-products,
 methanol per mol from the Cannizzaro reaction of formaldehyde. Formic acid 85 wt% in V-102
 neutralises the remaining hydroxide to pH about 6 and stops the reaction.
 
-A loss of cooling or stirring with a full charge of unreacted feed would heat the liquor by about
-58 K, to 370 to 381 K, near or above the boiling point of water; the dissolved acetaldehyde
-(normal boiling point 294 K) flashes first. Dosing the acetaldehyde in parts and interlocking its
-feed with the cooling and the agitators is the protection at concept stage (DESIGN.md D-009).
+The thermal screen fails at accumulation 1: a loss of cooling or stirring with a full charge of
+unreacted feed would heat the liquor by about 58 K, to 370 to 381 K, far above the 335 K at which
+acetaldehyde boils at the ASSUMED relief set pressure of 400 kPa(a), and near or above the
+boiling point of water. The flowsheet premixes the feed, which is that case; the design depends on
+dosing the acetaldehyde and the caustic in parts and on interlocks not modelled yet, and
+calorimetry is a hold on basic engineering (DESIGN.md D-009, O-5; safety/README.md).
 
 ## FRC Dealdehyding and formaldehyde recovery
 
 The dealdehyding column C-201 strips 95 % of the excess formaldehyde and all the methanol with 55 %
-of the water (11.6 t/h of vapour, 8.3 MW of LP steam). The vapour gives most of its heat to the
-first effect of the evaporator E-301 and is condensed; the methanol column C-202 takes off a
+of the water at 250 kPa(a) (11.6 t/h of vapour at about 400 K, 9.0 MW of LP steam). The vapour
+gives about half its latent heat to the first effect of the evaporator E-301 (liquor at 381 K)
+and is partly condensed there; the methanol column C-202, at atmospheric pressure, takes off a
 methanol-rich distillate (0.2 t/h, to incineration or boiler co-fuel) and returns the dilute
 formaldehyde (11.4 t/h, 8 wt%) to the reactors.
 
 ## EVA Evaporation
 
 The dealdehyded liquor and the two recycled mother liquors (23.4 t/h) are concentrated in the
-two-effect evaporator E-301 to about 70 wt% dry matter; its 10.9 t/h of condensate (0.4 wt%
+two-effect evaporator E-301 (backward feed) to about 70 wt% dry matter; its 10.9 t/h of condensate (0.4 wt%
 formaldehyde) goes to wastewater treatment.
 
 ## CRY Crystallisation, purification and drying of pentaerythritol

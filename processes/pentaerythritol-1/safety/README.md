@@ -7,6 +7,23 @@
 | `build/hazop/<study-id>.md`, `.html` | the report, derived from the study (`cheme safety hazop report`); never edited |
 | `reviews/<date>-hazop-<study-id>.md` | the review record of the study (skill `review`, `cheme safety hazop review`) |
 
+## This plant: reactor thermal screen (concept, DESIGN.md D-009)
+
+**The screen of the reactor cascade R-101 fails at accumulation 1.** With the whole feed
+unreacted and no cooling, the reactions raise the liquor by about 58 K: MTSR 370 K from the feed
+temperature, 381 K from the outlet temperature, against an MTT of 334.9 K, the saturation
+temperature of acetaldehyde at the ASSUMED relief set pressure of 400 kPa(a). Even against the
+water's boiling point (373 K) the feed basis is borderline and the outlet basis above it. The
+heats of dilution and solution of the caustic soda are not counted and would raise the MTSR. No
+TD24 is known.
+
+The flowsheet premixes all the acetaldehyde and caustic (mixer M101), which is that worst case.
+The design therefore depends on what is not modelled yet: dosing the acetaldehyde and the caustic
+in parts along the cascade so that little acetaldehyde accumulates, and interlocking the
+acetaldehyde feed with the cooling, the agitators and the reactor temperature. Reaction
+calorimetry, TD24 and the relief and vent sizing for acetaldehyde vapour are a **hold** on basic
+engineering (DESIGN.md O-5). No HAZOP study exists yet.
+
 There is no study until you start one: `cheme safety hazop init H-01 --title "..." --input
 pid/P-01.xml --input control/cause-effect.yaml`. A new study is a draft and has no judgements.
 

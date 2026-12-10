@@ -48,7 +48,9 @@ allocation:
     allocation. No open, dated prices of pentaerythritol and sodium formate were sourced in this
     work (open input, DESIGN.md D-011); technical sodium formate is a lower-value salt, so an
     economic allocation would very likely put a larger share on pentaerythritol than mass does.
-    Mass is used as the physical basis until open prices are sourced.
+    The ratio of the two prices per kg is nonetheless likely below the WBCSD threshold of 5 (both
+    are bulk chemicals of the same order of price; an estimate, not a sourced price), in which
+    case the rule itself gives mass. Mass is used until open prices are sourced.
 flows:
   # --- raw materials
   - key: feed:FA
@@ -73,11 +75,11 @@ flows:
     source: "flowsheet energy streams P1 (150 kW) and P2 (450 kW), 0.24 kWh per kg of pentaerythritol, ASSUMED allowances (D-008)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q2 (dealdehyding column 8286 kW), Q7 (dissolver 577 kW), Q9 (product dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.47 kWh (16.1 GJ/t) per kg of pentaerythritol before allocation (D-008)"
-    notes: "A concept estimate on ASSUMED steam economies (the column's overhead drives a two-effect evaporator at 1.8; the formate evaporator is a single effect; dryer efficiency 0.65); no open plant figure for the steam of a pentaerythritol plant was found (D-008, D-012)."
+    source: "flowsheet energy streams Q2 (dealdehyding column 8987 kW), Q7 (dissolver 577 kW), Q9 (product dryer 168 kW), Q10 (formate evaporator-crystalliser 2086 kW) and Q12 (formate dryer 53 kW): 4.75 kWh (17.1 GJ/t) per kg of pentaerythritol before allocation (D-008)"
+    notes: "A concept estimate on ASSUMED steam economies (the column, at 250 kPa(a), drives a two-effect evaporator at 1.8 with its overhead; the formate evaporator is a single effect; dryer efficiency 0.65); no open plant figure for the steam of a pentaerythritol plant was found (D-008, D-012)."
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 4.9 kWh per kg of pentaerythritol (D-008)"
+    source: "flowsheet energy streams Q1, Q4, Q5, Q6, Q8 and Q11, 5.2 kWh per kg of pentaerythritol (D-008)"
   # --- wastes to treatment
   - key: product:WW
     treatment: {kind: waste, route: "biological treatment of the evaporator condensates (water with about 0.4 wt% formaldehyde and traces of methanol and formic acid)"}
@@ -142,7 +144,7 @@ dataset:
       - "feed mixing, the reactor cascade, the neutraliser, the dealdehyding and methanol columns with the formaldehyde recycle, the two-effect evaporator, the crude crystalliser and centrifuge, the dissolver and heater, the carbon treatment, the recrystalliser and centrifuge, the product dryer, the formate evaporator-crystalliser, its centrifuge and dryer, and the mother-liquor recycle with its purge"
       - "the process duties of LP steam and cooling water, and the process drives as ASSUMED allowances"
     excluded:
-      - "The LP steam is a concept estimate, not a plant figure: 16.1 GJ/t of pentaerythritol before allocation, three quarters of it the dealdehyding column's reboiler, on ASSUMED steam economies and without heats of solution and crystallisation (D-008, D-012, L-2). No open plant figure was found to compare with."
+      - "The LP steam is a concept estimate, not a plant figure: 17.1 GJ/t of pentaerythritol before allocation, three quarters of it the dealdehyding column's reboiler, on ASSUMED steam economies and without heats of solution and crystallisation (D-008, D-012, L-2). No open plant figure was found to compare with."
       - "The electricity is an ASSUMED allowance of 600 kW for the drives (0.24 kWh/kg); the cooling water's pumps and fans are in the linked cooling-water service (D-008)."
       - "Condensate and treated-effluent reuse (zero liquid discharge) is not modelled: the process water and the wastewater are upper values (D-010)."
       - "Fugitive, storage, vacuum-vent and dryer-dust emissions (emission_exclusions, D-010)."

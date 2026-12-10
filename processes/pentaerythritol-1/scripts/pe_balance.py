@@ -39,8 +39,10 @@ T0 = 298.15
 E301_ECONOMY = 1.8  # kg water evaporated per kg of heating vapour, two effects (0.9 per effect)
 DRYER_EFFICIENCY = 0.65  # heat to the evaporation and the solids over the steam's heat
 P1_KW = 150.0  # reactor agitators, feed, recycle and column pumps
+C201_TOP_K = 400.15  # C-201 overhead at 250 kPa(a): water's saturation 400.6 K (thermo 0.6.1, IAPWS)
+E301_FIRST_EFFECT_K = 381.15  # the first effect's boiling liquor (S16): 373 K plus an ASSUMED 8 K boiling-point rise
+MIN_DRIVING_FORCE_K = 10.0  # least temperature difference across E-301's calandria (ASSUMED)
 P2_KW = 450.0  # evaporator and crystalliser pumps and agitators, three centrifuges, vacuum, dryer fans, conveying
-T_MIX_REF = {"S6": 303.15, "S9": 323.15, "S14": 360.0, "S20": 305.0}  # first guesses only
 
 
 def load():
@@ -112,9 +114,12 @@ def main() -> None:
     q_rxn = sum(x * -rx[r]["heat_of_reaction"]["value"] for r, x in xi.items()) / 3600.0
     q1 = h_liq(n["S6"], comps, t6) + q_rxn - h_liq(n["S7"], comps, temp(S["S7"])) + P1_KW  # agitator work to heat, as core counts it
 
-    # --- FRC: dealdehyding column and methanol column -------------------------------------
+    # --- FRC: dealdehyding column (250 kPa(a)) and methanol column ------------------------
+    # The overhead leaves C-201 as vapour at C201_TOP_K and gives Q3 to E-301's first effect in
+    # the calandria; S10 is what is left (condensate and rest vapour), which C-202 takes at
+    # atmospheric pressure: Q4 is C-202's condensers and coolers.
     h9 = h_liq(n["S9"], comps, t9)
-    h10 = h_vap(n["S10"], comps, temp(S["S10"]))
+    h10 = h_vap(n["S10"], comps, C201_TOP_K)  # the overhead as it leaves C-201
     q2 = h10 + h_liq(n["S11"], comps, temp(S["S11"])) - h9
     out["Q2"] = {"duty": round(q2, 1)}
     # E301: heat to evaporate its water and heat its feed, over the steam economy of two effects
@@ -124,6 +129,11 @@ def main() -> None:
     h16 = h_liq(n["S16"], comps, temp(S["S16"]))
     q3 = q_evap / E301_ECONOMY + max(0.0, h16 - h14)
     out["Q3"] = {"duty": round(q3, 1)}
+    latent10 = sum(f * comps[c]["heat_of_vaporization"] for c, f in n["S10"].items()) / 3600.0
+    assert q3 < latent10, "E-301 needs more heat than the C-201 overhead's condensation gives"
+    dt_e301 = C201_TOP_K - E301_FIRST_EFFECT_K
+    assert dt_e301 >= MIN_DRIVING_FORCE_K, "no driving force across E-301's calandria"
+    assert abs(temp(S["S16"]) - E301_FIRST_EFFECT_K) < 0.01
     q4 = h10 - h_liq(n["S12"], comps, temp(S["S12"])) - h_liq(n["S13"], comps, temp(S["S13"])) - q3
     out["Q4"] = {"duty": round(q4, 1)}
     q5 = q3 + h14 - h_liq(n["S15"], comps, temp(S["S15"])) - h16
@@ -163,7 +173,8 @@ def main() -> None:
     cp6 = sum(f * comps[c]["liquid_heat_capacity"] for c, f in n["S6"].items()) / 3600.0  # kW/K
     dt_ad = q_rxn / cp6
     print(f"R101 screening: dT_ad {dt_ad:.1f} K; MTSR {t6 + dt_ad:.1f} K from the feed at {t6:.1f} K, "
-          f"{temp(S['S7']) + dt_ad:.1f} K from the outlet temperature; MTT 373.15 K (hazard.mtt)")
+          f"{temp(S['S7']) + dt_ad:.1f} K from the outlet temperature; MTT 334.88 K (hazard.mtt: acetaldehyde's "
+          f"saturation at the relief set pressure 400 kPa(a)); FAILS: MTSR above MTT on either basis")
 
     # --- report -------------------------------------------------------------------------------
     prod = S["S25"]["state"]["design"]["flow"]["value"]
@@ -171,6 +182,8 @@ def main() -> None:
     cw = q1 + q4 + q5 + q6 + q8 + q11
     print(f"S6 {t6:.2f} K, S9 {t9:.2f} K (neutralisation {q_neut:.1f} kW), S14 {t14:.2f} K, S20 {t20:.2f} K")
     print(f"R101: reaction heat {q_rxn:.1f} kW, Q1 (cross-check of core) {q1:.1f} kW")
+    print(f"E-301 first effect: {dt_e301:.1f} K across the calandria, Q3 {q3:.1f} kW of the overhead's "
+          f"{latent10:.1f} kW latent heat ({q3 / latent10:.0%} condensed there)")
     for k in ("Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "P1", "P2"):
         print(f"{k:4s} {out[k]['duty']:10.1f} kW")
     print(f"product {prod:.1f} kg/h; LP steam {steam:.0f} kW = {steam * 3.6 / prod:.2f} GJ/t "

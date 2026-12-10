@@ -118,10 +118,10 @@ def test_product_grade_and_specific_numbers(sheet, streams, comps) -> None:
     assert per["S32"] == pytest.approx(0.697, abs=0.001)
     duties = {s["id"]: s["state"]["design"]["duty"]["value"] for s in sheet["streams"] if s.get("kind") == "energy"}
     steam = sum(duties[q] for q in ("Q2", "Q7", "Q9", "Q10", "Q12"))
-    assert steam / total == pytest.approx(4.47, abs=0.01)
-    assert steam * 3.6 / total == pytest.approx(16.1, abs=0.05)
+    assert steam / total == pytest.approx(4.75, abs=0.01)
+    assert steam * 3.6 / total == pytest.approx(17.1, abs=0.05)
     for text in (_text("process.yaml"), _text("README.md")):
-        assert "0.363 kg" in text and "16.1 GJ/t" in text
+        assert "0.363 kg" in text and "17.1 GJ/t" in text
 
 
 def test_lci_allocation_and_links() -> None:
