@@ -1,0 +1,62 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Allyl chloride by high-temperature chlorination of propylene, issue
+# ChemE-as-Code/process-library#1428. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
+# capacity is one reactor train at the chlorine rate of a published patent example, a
+# normalisation basis for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: allyl chloride from the allyl chloride column's top, cooled to storage
+  product: {value: 54.8, unit: t/d, provenance: calculated}               # 2.285 t/h; follows from the chlorine of US 6 011 186 A, Example 1 (D-002)
+  product_kg_per_h: 2285                # about 18.3 kt/a in 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Propylene
+    terminal: C3F
+    source_of_values: "library process propylene-pdh-1 (polymer-grade propylene, 99.6 mol% with 0.39 mol% propane), delivered as vapour at 700 kPa(a), D-003"
+    composition_wt: {propylene: {value: 99.59, unit: "%"}, propane: {value: 0.41, unit: "%"}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}"}, temperature: {value: 303.15, unit: K}}
+  - name: Chlorine gas
+    terminal: CL2
+    source_of_values: "library process chlor-alkali-1 (dry chlorine, 400 kPa(a), 313 K); taken free of oxygen, as vaporised liquid chlorine (ASSUMED, D-003)"
+    composition_wt: {chlorine: {value: 100, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+  - name: Demineralised water
+    terminal: DMW
+    source_of_values: "the site's demineralised water for the HCl absorber, set by the acid's 32 wt% (D-006)"
+    composition_wt: {water: {value: 100, unit: "%"}}
+products:
+  - name: Allyl chloride
+    terminal: ALCP
+    purity: "allyl chloride 99.80 wt% (0.18 wt% 1-chloropropene, 0.02 wt% dichlorides), calculated from the ASSUMED splits; no open sales specification was found (D-007); stored cool under nitrogen (D-011)"
+  - name: Hydrochloric acid 32 wt%
+    terminal: HCLAQ
+    use: "co-product: merchant or captive hydrochloric acid (ASSUMED grade, D-006, D-009)"
+  - name: Crude dichlorides
+    terminal: HEAVY
+    use: "co-product: the allyl chloride column's bottoms (1,3-dichloropropene with 2,3-dichloropropene and 1,2-dichloropropane), the raw material of 1,3-dichloropropene soil fumigant (US 4 319 062 A, SRC-3) (D-009)"
+  - name: Light chlorides
+    terminal: LIGHTS
+    use: "2-chloropropene, 1-chloropropene, propylene and some allyl chloride, to the site's thermal oxidiser with HCl recovery (D-007, D-010)"
+  - name: Propylene purge
+    terminal: PURGE
+    use: "propylene with the propane of the feed to the site's fuel-gas header (D-006, D-010)"
+  - name: Dryer condensate
+    terminal: WW
+    use: "water with the HCl slip of the absorber to wastewater treatment (D-006)"
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "reboilers of C-101, C-201 and C-202, chlorine heater (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: Electric power, use: "the refrigeration units of C-101 (233 K) and D-101 (278 K), the recycle compressor K-101 and the pumps (D-006, D-008)"}
+site:
+  location: ASSUMED generic site with propylene and chlorine by pipe, a thermal oxidiser with HCl recovery and a fuel-gas header, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Chlorinator chlorine rate, ratio, preheats, outlet and pressure of US 6 011 186 A, Example 1 (SRC-1), not its feed composition (the recycle brings 7.9 mol% propane, D-005): 2536 kg/h chlorine, propene : chlorine 4.2 mol/mol, propene preheat 340 C, chlorine 70 C, outlet 505 C, 3.2 bar(a); all the chlorine converted (SRC-2), D-004, D-005."
+  - "Selectivities of the same example; its unnamed 2.73 mol% others split 0.79 to 1-chloropropene and 1.94 to 2,3-dichloropropene in the light and heavy proportion of US 4 319 062 A, Table II (ASSUMED), D-004."
+  - "ASSUMED separator splits: the prefractionator 99.5 % of the propylene and 99.8 % of the HCl overhead; the absorber 99.9 % of the HCl; the dryer all the water; the lights column all the 2-chloropropene and 80 % of the 1-chloropropene overhead with 1 % of the allyl chloride; the allyl chloride column 99.5 % of the allyl chloride overhead (D-006, D-007)."
+  - "ASSUMED purge: 10 mol% propane in the recycle propylene (D-006); recycle compressed to 700 kPa(a) for the propylene jets (D-005)."
+  - "No property package of core covers the chlorinated C3 components or HCl-water: every duty comes from scripts/balance.py (ideal gases on the formation enthalpies and heat capacities of chemicals 1.5.2 and thermo 0.6.1; Raoult's law for the bubble points; Underwood's minimum reflux times 1.3; the NBS tables' heat of solution of HCl), D-008, L-2."
