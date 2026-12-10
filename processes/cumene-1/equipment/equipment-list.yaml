@@ -5,46 +5,112 @@
 # DWSIM run's (D-011). Sizes, stage counts of real trays and weights come at basic engineering
 # (datasheets). Carbon steel throughout: the licensor states all-carbon-steel construction
 # (Versalis brochure, PDF p. 3); ASSUMED here.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
   # ---- alkylation and transalkylation (block RXN)
-  - {tag: V-101, type: Vessel, service: Benzene feed drum (fresh + recycle benzene),
-     design_pressure_barg: 3.5, design_temperature_degc: 75, material: CS,
-     notes: "150 kPa(a), 318 K, 135 t/h (S3); its level sets the fresh benzene (D-011). ASSUMED."}
-  - {tag: P-101, type: CentrifugalPump, service: Benzene charge pump,
-     design_pressure_barg: 45, design_temperature_degc: 75, material: CS,
-     notes: "150 -> 4200 kPa(a), 135 t/h; 284 kW at efficiency 0.65 (Q1). A spare at basic engineering. ASSUMED."}
-  - {tag: P-102, type: CentrifugalPump, service: Propylene feed pump,
-     design_pressure_barg: 45, design_temperature_degc: 65, material: CS,
-     notes: "2000 -> 4200 kPa(a), 12.6 t/h liquid propylene with 5 mol% propane; 25 kW (Q2). ASSUMED."}
-  - {tag: E-101, type: TubularHeatExchanger, service: Alkylator feed / effluent exchanger,
-     design_pressure_barg: 45, design_temperature_degc: 188, material: CS,
-     notes: "Feed 322 -> 413 K, effluent 436 -> 346 K, 5.2 MW; least approach 23 K (D-004, D-011). ASSUMED."}
-  - {tag: R-101, type: Vessel, service: "Alkylation reactor (zeolite fixed beds, liquid phase, propylene before each bed, interbed coolers raising LP steam)",
-     design_pressure_barg: 44, design_temperature_degc: 188, material: CS,
-     notes: "413 -> 436 K, 4100/4000 kPa(a); 6.2 MW to LP steam 250 kPa(a) (Q4). Conversion reactor model, no rate law: catalyst volume and bed count not sized (D-005, D-009). ASSUMED."}
-  - {tag: P-103, type: CentrifugalPump, service: DIPB recycle pump,
-     design_pressure_barg: 45, design_temperature_degc: 190, material: CS,
-     notes: "30 -> 4200 kPa(a) from the C-204 reflux drum, 6.7 t/h; 16 kW (Q3). ASSUMED."}
-  - {tag: E-102, type: TubularHeatExchanger, service: Transalkylator feed heater (MP steam),
-     design_pressure_barg: 45, design_temperature_degc: 185, material: CS,
-     notes: "359 -> 433 K, 23.0 t/h, 0.96 MW MP steam (Q5). ASSUMED."}
-  - {tag: R-102, type: Vessel, service: "Transalkylation reactor (zeolite, liquid phase, adiabatic)",
-     design_pressure_barg: 44, design_temperature_degc: 185, material: CS,
-     notes: "433 K, 4100/4000 kPa(a); DIPB 40 % per pass with benzene/DIPB 5 (D-005). Not sized. ASSUMED."}
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: Benzene feed drum (fresh + recycle benzene)
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '150 kPa(a), 318 K, 135 t/h (S3); its level sets the fresh benzene (D-011). ASSUMED.'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Benzene charge pump
+    UpperLimitDesignPressure: {value: 45, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 75, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '150 -> 4200 kPa(a), 135 t/h; 284 kW at efficiency 0.65 (Q1). A spare at basic engineering. ASSUMED.'
+  - id: eq_p102
+    TagName: P-102
+    type: CentrifugalPump
+    EquipmentDescription: Propylene feed pump
+    UpperLimitDesignPressure: {value: 45, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '2000 -> 4200 kPa(a), 12.6 t/h liquid propylene with 5 mol% propane; 25 kW (Q2). ASSUMED.'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: Alkylator feed / effluent exchanger
+    UpperLimitDesignPressure: {value: 45, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 188, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: 'Feed 322 -> 413 K, effluent 436 -> 346 K, 5.2 MW; least approach 23 K (D-004, D-011). ASSUMED.'
+  - id: eq_r101
+    TagName: R-101
+    type: Vessel
+    EquipmentDescription: 'Alkylation reactor (zeolite fixed beds, liquid phase, propylene before each bed, interbed coolers raising LP steam)'
+    UpperLimitDesignPressure: {value: 44, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 188, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '413 -> 436 K, 4100/4000 kPa(a); 6.2 MW to LP steam 250 kPa(a) (Q4). Conversion reactor model, no rate law: catalyst volume and bed count not sized (D-005, D-009). ASSUMED.'
+  - id: eq_p103
+    TagName: P-103
+    type: CentrifugalPump
+    EquipmentDescription: DIPB recycle pump
+    UpperLimitDesignPressure: {value: 45, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 190, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '30 -> 4200 kPa(a) from the C-204 reflux drum, 6.7 t/h; 16 kW (Q3). ASSUMED.'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: Transalkylator feed heater (MP steam)
+    UpperLimitDesignPressure: {value: 45, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 185, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '359 -> 433 K, 23.0 t/h, 0.96 MW MP steam (Q5). ASSUMED.'
+  - id: eq_r102
+    TagName: R-102
+    type: Vessel
+    EquipmentDescription: 'Transalkylation reactor (zeolite, liquid phase, adiabatic)'
+    UpperLimitDesignPressure: {value: 44, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 185, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '433 K, 4100/4000 kPa(a); DIPB 40 % per pass with benzene/DIPB 5 (D-005). Not sized. ASSUMED.'
   # ---- distillation (block SEP)
-  - {tag: C-201, type: ProcessColumn, service: Depropaniser (benzene slipstream),
-     design_pressure_barg: 16.5, design_temperature_degc: 230, material: CS,
-     notes: "1500/1520 kPa(a); total condenser 318 K (0.20 MW to cooling water), HP-steam reboiler 2.5 MW at 476 K; reflux 1.94, about 32 theoretical stages (DWSIM shortcut); feed 27.7 t/h, LPG 0.69 t/h (D-006, D-008). ASSUMED."}
-  - {tag: C-202, type: ProcessColumn, service: Benzene column,
-     design_pressure_barg: 3.5, design_temperature_degc: 210, material: CS,
-     notes: "150/180 kPa(a); condenser 321 K (21.4 MW), MP-steam reboiler 19.3 MW at 454 K; reflux 0.5, about 22 theoretical stages (DWSIM shortcut); feed 154 t/h (D-008). The largest duty of the plant: heat integration open (I-08). ASSUMED."}
-  - {tag: C-203, type: ProcessColumn, service: Cumene column,
-     design_pressure_barg: 3.5, design_temperature_degc: 225, material: CS,
-     notes: "120/150 kPa(a); condenser 432 K (4.7 MW), HP-steam reboiler 4.5 MW at 499 K; reflux 0.65, about 22 theoretical stages (DWSIM shortcut); cumene 34.0 t/h (D-008). ASSUMED."}
-  - {tag: E-103, type: TubularHeatExchanger, service: Cumene product cooler,
-     design_pressure_barg: 3.5, design_temperature_degc: 160, material: CS,
-     notes: "432 -> 313 K, 2.25 MW to cooling water (Q12). The heat could preheat a cold stream (I-08). ASSUMED."}
-  - {tag: C-204, type: ProcessColumn, service: DIPB column (vacuum),
-     design_pressure_barg: 3.5, design_temperature_degc: 215, material: CS,
-     notes: "30/45 kPa(a), full vacuum design; condenser 436 K (0.81 MW), HP-steam reboiler 0.53 MW at 487 K; reflux 0.5, 24 stages (rigorous, D-011); vacuum system not designed (D-008). ASSUMED."}
+  - id: eq_c201
+    TagName: C-201
+    type: ProcessColumn
+    EquipmentDescription: Depropaniser (benzene slipstream)
+    UpperLimitDesignPressure: {value: 16.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 230, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '1500/1520 kPa(a); total condenser 318 K (0.20 MW to cooling water), HP-steam reboiler 2.5 MW at 476 K; reflux 1.94, about 32 theoretical stages (DWSIM shortcut); feed 27.7 t/h, LPG 0.69 t/h (D-006, D-008). ASSUMED.'
+  - id: eq_c202
+    TagName: C-202
+    type: ProcessColumn
+    EquipmentDescription: Benzene column
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 210, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '150/180 kPa(a); condenser 321 K (21.4 MW), MP-steam reboiler 19.3 MW at 454 K; reflux 0.5, about 22 theoretical stages (DWSIM shortcut); feed 154 t/h (D-008). The largest duty of the plant: heat integration open (I-08). ASSUMED.'
+  - id: eq_c203
+    TagName: C-203
+    type: ProcessColumn
+    EquipmentDescription: Cumene column
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 225, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '120/150 kPa(a); condenser 432 K (4.7 MW), HP-steam reboiler 4.5 MW at 499 K; reflux 0.65, about 22 theoretical stages (DWSIM shortcut); cumene 34.0 t/h (D-008). ASSUMED.'
+  - id: eq_e103
+    TagName: E-103
+    type: TubularHeatExchanger
+    EquipmentDescription: Cumene product cooler
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 160, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '432 -> 313 K, 2.25 MW to cooling water (Q12). The heat could preheat a cold stream (I-08). ASSUMED.'
+  - id: eq_c204
+    TagName: C-204
+    type: ProcessColumn
+    EquipmentDescription: DIPB column (vacuum)
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 215, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '30/45 kPa(a), full vacuum design; condenser 436 K (0.81 MW), HP-steam reboiler 0.53 MW at 487 K; reflux 0.5, 24 stages (rigorous, D-011); vacuum system not designed (D-008). ASSUMED.'

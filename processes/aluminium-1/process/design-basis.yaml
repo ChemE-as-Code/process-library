@@ -3,32 +3,33 @@
 # issue ChemE-as-Code/process-library#658. Values marked ASSUMED are engineering choices of this
 # concept study, not client or licensor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: unalloyed primary aluminium ingot, cast and cooled, at the casthouse gate (1.5 % of the tapped metal goes to dross)
-  aluminium_ingot_t_per_year: 154000   # ASSUMED (D-002): one potline of 160 cells at 350 kA, 17 853 kg/h tapped, 17 580 kg/h cast
-  operating_hours_per_year: 8760       # ASSUMED (D-002): potlines run without stopping
-  design_rate_kg_per_h: 17580          # calculated: ingot S25 of the flowsheet
+  aluminium_ingot: {value: 154000, unit: t/a, provenance: assumed}   # ASSUMED (D-002): one potline of 160 cells at 350 kA, 17 853 kg/h tapped, 17 580 kg/h cast
+  operating_time: {value: 8760, unit: h/a, provenance: assumed}       # ASSUMED (D-002): potlines run without stopping
+  design_rate: {value: 17580, unit: kg/h}          # calculated: ingot S25 of the flowsheet
 feeds:
   - name: Smelter-grade alumina
     source_of_values: "alumina-1's product (99.0 % Al2O3, 0.4 % Na2O, 0.6 % water); 1935 kg per t of tapped metal, the middle of the BREF's 1910-1960 kg/t (D-003)"
     composition: "Al2O3 99.0 wt%, Na2O 0.4 wt%, water 0.6 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
   - name: Prebaked carbon anodes (bought in, net)
     source_of_values: "430 kg per t of tapped metal, the middle of the BREF's 410-450 kg/t net; 2.01 wt% S (IPCC 2006 Table 4.11 default 2 %), ASSUMED (D-003, D-005); the butts go back to the anode supplier"
     composition: "C 97.99 wt% (ash counted as carbon), S 2.01 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Aluminium fluoride
     source_of_values: "21.5 kg per t of tapped metal, the middle of the BREF's 13-30 kg/t (D-003)"
     composition: "AlF3 100 %"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
   - name: Air drawn through the cell hoods
     source_of_values: "100 000 Nm3 per t of tapped metal, the middle of the BREF's 80 000-120 000 Nm3/t (D-007); free"
     composition: "dry air"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
 products:
   - name: Primary aluminium ingot
     purity: "modelled as pure Al; the BREF and SRC-2 give tapped metal of about 99.7 % Al (SRC-2, 5.4.1), not modelled (L-1)"
-    delivery: {temperature_K: 298.15, pressure_kPa_a: 101.325, battery_limit: ingot store}
+    delivery: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: ingot store}
   - name: Dross
     note: "20 kg per t of tapped metal, 50 % metallic Al, to aluminium recovery (SRC-1: 15-30 kg/t, 30-80 % Al) (D-009)"
   - name: Bath withdrawn (excess bath and bath losses)
@@ -38,10 +39,10 @@ products:
 utilities:
   - {name: Electric power, use: "rectifiers 247.0 MW AC (240.8 MW DC), auxiliaries 4.46 MW: 14.08 kWh per kg tapped against the BREF's 13.6-15.7 (D-008)"}
   - {name: Fired heat (natural gas), use: "holding furnaces, 250 kWh per t of tapped metal (D-009)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "rectifier losses and DC casting (D-008, D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "rectifier losses and DC casting (D-008, D-009)", note: ASSUMED}
 site:
   location: ASSUMED generic EU smelter site with high-voltage grid power and alumina delivered by sea, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: Hall-Heroult electrolysis in PFPB cells with dry alumina scrubbing, as the NFM BREF 2017 (sections 4.1.3 and 4.2.3) and US DOE 2007 describe it (D-001)."

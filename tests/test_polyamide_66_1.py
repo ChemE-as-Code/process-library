@@ -21,6 +21,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -170,7 +171,7 @@ def test_heating_media_and_hazard_limits(sheet):
     assert 548.15 < r201["hazard"]["mtt"] < oil["supply_temperature"]["value"]
     assert r101["batch"]["dosing"][0]["stream"] == "S4"
     # the autoclave's design temperature covers the hot oil's supply (D-011)
-    r_201 = next(e for e in _load("equipment/equipment-list.yaml")["equipment"] if e["tag"] == "R-201")
+    r_201 = next(e for e in plant_lists.entries(PROCESS, "equipment") if e["tag"] == "R-201")
     assert "design temperature 623 K" in r_201["notes"] and 623.15 > oil["supply_temperature"]["value"]
 
 

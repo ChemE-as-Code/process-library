@@ -4,18 +4,19 @@
 # (Remus et al. 2013, EUR 25521 EN, SRC-1). Values marked ASSUMED are engineering choices of this
 # concept study, not owner or vendor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: crude (liquid) steel cast into slabs at the continuous caster
-  product_kg_per_h: 500000             # ASSUMED normalisation basis (D-002)
+  product: {value: 500000, unit: kg/h, provenance: assumed}             # ASSUMED normalisation basis (D-002)
   product_t_per_d: 12000
-  operating_hours_per_year: 8000       # ASSUMED (D-002): 4.0 Mt/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002): 4.0 Mt/a
   turndown_percent: null               # not set at this stage
 feeds:
   - name: Iron ore fines (sinter feed)
     terminal: ORE
     source_of_values: "ASSUMED typical hematite sinter feed (D-004)"
     composition_wt_percent_dry: {Fe2O3: 90.8, SiO2: 5.2, Al2O3: 2.0, CaO: 0.2, MgO: 0.2, combined_water: 1.6}
-    moisture_wt_percent: 7               # ASSUMED
+    moisture_wt: {value: 7, unit: "%", provenance: assumed}               # ASSUMED
   - name: Lump iron ore
     terminal: LUMP
     source_of_values: "the fines' dry composition, 3 wt% moisture, ASSUMED (D-004); rate 180 kg/t HM per 1088 kg sinter (SRC-1 Table 6.1)"
@@ -23,7 +24,7 @@ feeds:
     terminal: PEL
     source_of_values: "ASSUMED typical fluxed blast furnace pellets (D-004); rate 358 kg/t HM per 1088 kg sinter (SRC-1 Table 6.1)"
     composition_wt_percent_dry: {Fe2O3: 94.36, SiO2: 2.5, Al2O3: 0.6, CaO: 2.0, MgO: 0.54}
-    moisture_wt_percent: 1               # ASSUMED
+    moisture_wt: {value: 1, unit: "%", provenance: assumed}               # ASSUMED
   - name: Limestone (sinter flux)
     terminal: LST
     source_of_values: "lime-1's EU limestone (CLM BREF Table 6.29); rate set by the blast furnace slag's CaO/SiO2 1.15 (SRC-1 Table 6.15, D-005)"
@@ -52,7 +53,7 @@ products:
   - name: Crude steel (slabs)
     terminal: STEEL
     specification: "liquid steel with 0.05 wt% C at tapping (ASSUMED), alloyed in the ladle and cast; tramp and alloying elements not carried"
-    conditions: {temperature_K: 298.15}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
   - name: Granulated blast furnace slag (to cement making)
     terminal: BFS
     specification: "CaO/SiO2 1.15 (SRC-1 Table 6.15)"

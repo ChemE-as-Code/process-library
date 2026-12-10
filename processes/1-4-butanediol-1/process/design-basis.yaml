@@ -4,28 +4,29 @@
 # every decision is in DESIGN.md. The capacity is a per-unit-product normalisation for the
 # inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: 1,4-butanediol from the butanediol column's distillate, cooled to storage
-  product_t_per_d: 300                  # ASSUMED (D-002): 12.5 t/h
+  product: {value: 300, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 12.5 t/h
   product_kg_per_h: 12500               # 100 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Acetylene (pipeline from the acetylene plant)
     terminal: ACET
     source_of_values: "library process acetylene-1 (product ACETYLENE: 99.55 mol% C2H2, CO2 and water the impurities, 120 kPa(a)), D-003"
-    composition_mol_percent: {C2H2: 99.5512, CO2: 0.2488, H2O: 0.2}
-    conditions: {pressure_kPa_a: 120, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {acetylene: 99.5512, co2: 0.2488, water: 0.2}}
+    conditions: {pressure: {value: 120, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
   - name: Formalin 50 wt%
     terminal: FORM
     source_of_values: "library process formaldehyde-1 (product FORMALIN: 50.0 wt% formaldehyde, 0.28 wt% methanol), D-003"
-    composition_wt_percent: {formaldehyde: 50.0, methanol: 0.28, water: 49.72}
-    conditions: {pressure_kPa_a: 300, temperature_K: 333.15}
+    composition_wt: {formaldehyde: {value: 50.0, unit: "%"}, methanol: {value: 0.28, unit: "%"}, water: {value: 49.72, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 333.15, unit: K}}
   - name: Hydrogen (pipeline)
     terminal: H2F
     source_of_values: "library process hydrogen-1 (product H2: 99.9 mol% H2, the rest N2, 2850 kPa(a)), D-003"
-    composition_mol_percent: {H2: 99.9, N2: 0.1}
-    conditions: {pressure_kPa_a: 2850, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, n2: 0.1}}
+    conditions: {pressure: {value: 2850, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
 products:
   - name: 1,4-Butanediol
     terminal: BDOP
@@ -43,14 +44,14 @@ products:
     terminal: HEAVY
     use: "the heavies with butanediol from C-302's bottom, to incineration (ASSUMED, D-007)"
 utilities:
-  - {name: LP steam raised in R-201, pressure_kPa_a: 300, use: "C-101's reboiler and the evaporator EV-301 (internal, D-008)", note: "ASSUMED level: 406.7 K saturation, 11-17 K below R-201's 418-424 K"}
-  - {name: MP steam import, pressure_kPa_a: 2000, saturation_K: 485.5, use: "the reboilers of C-301 and C-302 (D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: LP steam raised in R-201, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, use: "C-101's reboiler and the evaporator EV-301 (internal, D-008)", note: "ASSUMED level: 406.7 K saturation, 11-17 K below R-201's 418-424 K"}
+  - {name: MP steam import, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "the reboilers of C-301 and C-302 (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
   - {name: Electric power, use: "compressors, agitators, R-201's circulation pump, feed and column pumps, vacuum pumps (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site with acetylene, formaldehyde and hydrogen supply (an acetylene, formaldehyde and SMR complex), not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Ethynylation as US 4 117 248 A: 368 K and 140 kPa(a) (ASSUMED inside its preferred 85-105 C; its Example 1 ran at 105 C and 191 kPa(a)), acetylene partial pressure about 66 kPa as in its Example 1; per pass 92.0 % of the formaldehyde to butynediol and 1.6 % to propargyl alcohol (its Example 1), half of the recycled propargyl alcohol to butynediol (ASSUMED), acetylene fed at 0.75 mol per mol of formaldehyde (ASSUMED), D-004."
   - "Hydrogenation as US 6 262 317 B1 Example 5: 3000 kPa(a), 418-424 K, butynediol converted completely, 97.6 % to butanediol, 1.9 % to butanol (the example's 1.5 wt% as a molar share), 0.5 % to heavies (the last ASSUMED); hydrogen at 4 mol per mol of butynediol, D-005."

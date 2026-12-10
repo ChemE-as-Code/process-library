@@ -5,28 +5,29 @@
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: high-purity ethylene oxide from the EO purification column, chilled to storage
-  product_t_per_d: 480                  # ASSUMED (D-002): 20 t/h
+  product: {value: 480, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 20 t/h
   product_kg_per_h: 20000               # 160 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Ethylene (pipeline, polymer grade)
     terminal: ETH
     source_of_values: "library process ethylene-1 (product ETHYLENE: C2H4 >= 99.95 mol%, ethane the impurity), D-003"
-    composition_mol_percent: {C2H4: 99.95, C2H6: 0.05}
-    conditions: {pressure_kPa_a: 2100, temperature_K: 298.15}   # ASSUMED pipeline delivery above the loop
+    composition: {basis: mole, unit: "%", values: {ethylene: 99.95, ethane_impurity_of_the_ethylene: 0.05}}
+    conditions: {pressure: {value: 2100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED pipeline delivery above the loop
   - name: Oxygen (pipeline GOX)
     terminal: OXY
     source_of_values: "library process asu-1 (product GOXP: 99.7 mol% O2 at 31 bar(a)), the rest counted as argon, D-003"
-    composition_mol_percent: {O2: 99.71, Ar: 0.29}
-    conditions: {pressure_kPa_a: 2100, temperature_K: 298.15}   # ASSUMED, let down from the pipeline
+    composition: {basis: mole, unit: "%", values: {oxygen: 99.71, ar: 0.29}}
+    conditions: {pressure: {value: 2100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, let down from the pipeline
   - name: Methane ballast make-up (natural gas)
     terminal: MET
     source_of_values: "the site's natural gas, taken as pure methane (ASSUMED, D-003); SRC-1 section 7.2.2.1: methane is the diluent of every EU plant that answered the questionnaire"
-    composition_mol_percent: {CH4: 100}
-    conditions: {pressure_kPa_a: 2100, temperature_K: 298.15}   # ASSUMED
+    composition: {basis: mole, unit: "%", values: {methane_ballast_gas: 100}}
+    conditions: {pressure: {value: 2100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
 products:
   - name: High-purity ethylene oxide
     terminal: EOP
@@ -44,14 +45,14 @@ products:
     terminal: WW
     use: "the water evaporated from the glycol bleed, to biological treatment (D-006)"
 utilities:
-  - {name: Steam raised in R-101, pressure_kPa_a: 3600, use: "the EO stripper, the CO2 regenerator, the EO column and the bleed concentrator (internal, D-008)", note: "ASSUMED: boiling-water coolant at about 518 K, below the 530 K gas outlet"}
-  - {name: MP steam import, pressure_kPa_a: 1500, saturation_K: 471.4, use: "the rest of the EO stripper's reboiler (D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: Steam raised in R-101, pressure: {value: 3600, unit: "kPa{a}", provenance: assumed}, use: "the EO stripper, the CO2 regenerator, the EO column and the bleed concentrator (internal, D-008)", note: "ASSUMED: boiling-water coolant at about 518 K, below the 530 K gas outlet"}
+  - {name: MP steam import, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "the rest of the EO stripper's reboiler (D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
   - {name: Electric power, use: "cycle-gas and light-ends compressors, absorbent and carbonate pumps, product chiller, auxiliaries (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site with ethylene, oxygen and natural gas supply, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Reactor feed 28 mol% ethylene, 7.4 mol% oxygen, 5.2 mol% CO2 (US 7 193 094 B2 Example 1), methane ballast for the rest with the inerts, 1870 kPa(a) inlet (SRC-2); 473 K in, 530 K out (ASSUMED inside SRC-1's 200-300 C), D-004."
   - "Per pass 9 % of the ethylene converts at 85 % selectivity to ethylene oxide (inside SRC-1's 8-10 % and 75-90 % for the oxygen process; ASSUMED at the lower end of the 85-90 % of a high-selectivity catalyst), D-004."

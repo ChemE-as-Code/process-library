@@ -2,24 +2,65 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
 # No sizes, design pressures, temperatures or materials yet (basic engineering); the duties are in
 # process/flowsheet.yaml. All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: F-101, type: Furnace, service: "Moving-grate furnace with feed hopper and ram feeder, primary air under the grate, secondary air and support burners in the secondary combustion zone; 20 t/h of mixed MSW at 9 GJ/t (50 MW thermal)",
-     notes: "Gas held at 850 degC or more for 2 s after the last air injection (IED Article 50, WI BREF BAT 14 context); the residence-time design is beyond the concept (D-004, D-010). Membrane-walled first pass, part of H-101."}
-  - {tag: Z-101, type: Vessel, service: "Bottom-ash discharger with water quench (V101 in the flowsheet), ash conveyor to the bottom-ash bunker",
-     notes: "The quench water and the bottom ash's moisture are not in the balance (D-004)."}
-  - {tag: R-102, type: Vessel, service: "SNCR: ammonia water storage, dosing pumps and injection lances in the upper furnace (R102 in the flowsheet)",
-     notes: "25 wt% ammonia water from road tankers (ammonium-hydroxide-1); scrubbed tank vent; D-006, D-010."}
-  - {tag: H-101, type: Boiler, service: "Heat recovery boiler: membrane-walled radiant passes, superheaters, evaporator, economiser; 4.0 MPa(a), 673 K live steam; boiler ash hoppers (H101, H102, V102 in the flowsheet)",
-     notes: "Steam 2.94 kg per kg of waste; exit gas 473 K (scripts/balance.py, D-008)."}
-  - {tag: X-201, type: Turbine, service: "Back-pressure steam turbine generator, 4.0 MPa(a) / 673 K to 170 kPa(a)",
-     notes: "8.4 MW at the generator terminals (scripts/balance.py, D-009)."}
-  - {tag: E-201, type: HeatExchanger, service: "District-heating condenser: exhaust steam at 170 kPa(a) condensing against the network water (the network side outside the boundary); the plant's own heat users on the same header",
-     notes: "32.8 MW net to district heating at the design case (D-009)."}
-  - {tag: P-201, type: Pump, service: "Boiler feed pump, 170 to 4500 kPa(a)", notes: "Deaerator not modelled (D-009)."}
-  - {tag: R-302, type: Vessel, service: "Lime silo, slaker and slurry tank (R302 in the flowsheet)"}
-  - {tag: R-301, type: Column, service: "Spray absorber (semi-wet): lime slurry atomised into the flue gas, 473 to 413 K, the water fully evaporated; activated carbon injected in its outlet duct",
-     notes: "D-007."}
-  - {tag: F-301, type: Filter, service: "Bag filter for the fly ash, the spent sorbent and the carbon; FGC residue to silo", notes: "D-007."}
-  - {tag: K-301, type: Blower, service: "Induced-draught fan to the stack, 5.5 kPa rise (ASSUMED)", notes: "D-008."}
-  - {tag: T-901, type: Transformer, service: "Generator step-up transformer and auxiliary power distribution", notes: "D-009."}
+  - id: eq_f101
+    TagName: F-101
+    type: Furnace
+    EquipmentDescription: 'Moving-grate furnace with feed hopper and ram feeder, primary air under the grate, secondary air and support burners in the secondary combustion zone; 20 t/h of mixed MSW at 9 GJ/t (50 MW thermal)'
+    note: 'Gas held at 850 degC or more for 2 s after the last air injection (IED Article 50, WI BREF BAT 14 context); the residence-time design is beyond the concept (D-004, D-010). Membrane-walled first pass, part of H-101.'
+  - id: eq_z101
+    TagName: Z-101
+    type: Vessel
+    EquipmentDescription: 'Bottom-ash discharger with water quench (V101 in the flowsheet), ash conveyor to the bottom-ash bunker'
+    note: The quench water and the bottom ash's moisture are not in the balance (D-004).
+  - id: eq_r102
+    TagName: R-102
+    type: Vessel
+    EquipmentDescription: 'SNCR: ammonia water storage, dosing pumps and injection lances in the upper furnace (R102 in the flowsheet)'
+    note: '25 wt% ammonia water from road tankers (ammonium-hydroxide-1); scrubbed tank vent; D-006, D-010.'
+  - id: eq_h101
+    TagName: H-101
+    type: Boiler
+    EquipmentDescription: 'Heat recovery boiler: membrane-walled radiant passes, superheaters, evaporator, economiser; 4.0 MPa(a), 673 K live steam; boiler ash hoppers (H101, H102, V102 in the flowsheet)'
+    note: 'Steam 2.94 kg per kg of waste; exit gas 473 K (scripts/balance.py, D-008).'
+  - id: eq_x201
+    TagName: X-201
+    type: Turbine
+    EquipmentDescription: 'Back-pressure steam turbine generator, 4.0 MPa(a) / 673 K to 170 kPa(a)'
+    note: '8.4 MW at the generator terminals (scripts/balance.py, D-009).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'District-heating condenser: exhaust steam at 170 kPa(a) condensing against the network water (the network side outside the boundary); the plant''s own heat users on the same header'
+    note: 32.8 MW net to district heating at the design case (D-009).
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: 'Boiler feed pump, 170 to 4500 kPa(a)'
+    note: Deaerator not modelled (D-009).
+  - id: eq_r302
+    TagName: R-302
+    type: Vessel
+    EquipmentDescription: 'Lime silo, slaker and slurry tank (R302 in the flowsheet)'
+  - id: eq_r301
+    TagName: R-301
+    type: Column
+    EquipmentDescription: 'Spray absorber (semi-wet): lime slurry atomised into the flue gas, 473 to 413 K, the water fully evaporated; activated carbon injected in its outlet duct'
+    note: D-007.
+  - id: eq_f301
+    TagName: F-301
+    type: Filter
+    EquipmentDescription: 'Bag filter for the fly ash, the spent sorbent and the carbon; FGC residue to silo'
+    note: D-007.
+  - id: eq_k301
+    TagName: K-301
+    type: Blower
+    EquipmentDescription: 'Induced-draught fan to the stack, 5.5 kPa rise (ASSUMED)'
+    note: D-008.
+  - id: eq_t901
+    TagName: T-901
+    type: Transformer
+    EquipmentDescription: Generator step-up transformer and auxiliary power distribution
+    note: D-009.

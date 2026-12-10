@@ -1,0 +1,57 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:33db9f852cbd3611b62425a43d34adb03cef7ff83076b812277e6adcd5b4bf24
+#
+# The header of process/materials.yaml:
+# Components and templates of sodium-chlorate-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol from the formula
+# with the IUPAC 2021 abridged standard atomic weights (Na 22.990, Cl 35.45, O 15.999, H 1.008).
+#
+# The liquor is written as neutral salts in water, an inventory basis and not a speciation
+# (DESIGN.md D-004, L-1): NaCl and NaClO3 are dissolved; NaOCl lumps the "active chlorine" of the
+# cell liquor (hypochlorous acid plus hypochlorite, Cl2 + H2O -> HOCl + HCl in the anode layer),
+# whose split between HOCl and OCl- at pH 6.1-6.5 the reaction-tank sizing takes from the source
+# (DESIGN.md D-007), not the flowsheet. The crystals are the separate solid component NaClO3_s
+# (phase: solid, core ADR 0025). Sodium dichromate (3-5 g/L in the liquor, SRC-1) is not a
+# component: it circulates, its make-up is an LCA consumable (D-010).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: nacl
+    Label: Sodium chloride (salt feed and dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.440, unit: kg/kmol}
+  - id: sodium_chlorate_dissolved
+    Label: Sodium chlorate (dissolved)
+    MolecularFormula: NaClO3
+    MolecularWeight: {value: 106.437, unit: kg/kmol}
+  - id: sodium_chlorate_crystals
+    Label: Sodium chlorate (crystals)
+    MolecularFormula: NaClO3
+    MolecularWeight: {value: 106.437, unit: kg/kmol}
+  - id: naocl
+    Label: 'Active chlorine (hypochlorous acid and hypochlorite), as NaOCl'
+    CASRegistryNumber: 7681-52-9
+    MolecularFormula: NaClO
+    MolecularWeight: {value: 74.439, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}

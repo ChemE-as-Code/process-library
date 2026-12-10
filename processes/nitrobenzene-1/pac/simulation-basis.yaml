@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:5f55425b285a5b55bdb0bf14f0cc38a6b109f9da567abbd083c5ec3b2baf517b
+# cheme-derived-from: process/flowsheet.yaml sha256:7f4b027de12433b4d44e5deb9e7381165fca9a2d918185b2b3e1897166a8c59e
+# cheme-derived-from: process/materials.yaml sha256:febe8e6a46101fcd175d00d3d01f494b5a3ce1cd1f209c72cb6d5853acd59e48
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# Not run (DESIGN.md L-2): no property package is qualified by core for the sulfuric acid, nitric
+# acid and water electrolyte with benzene and nitrobenzene, so `cheme process simulate` is not
+# used at this stage. The file records what is decided already: the pipe nitrator R-101 is
+# adiabatic (D-001, D-005), so it exchanges no heat with a utility; its outlet temperature comes
+# from the energy balance of scripts/balance.py (D-009).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 270 kt/a nitrobenzene (33.75 t/h in 8000 h), the nitrobenzene that aniline-1 (33.22 t/h) and 4-aminophenol-1 (0.18 t/h) take (D-002)'
+    default: true
+
+specs:
+  R101: {}

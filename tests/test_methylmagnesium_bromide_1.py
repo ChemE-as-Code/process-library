@@ -33,6 +33,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -129,7 +130,7 @@ def test_e101_duty_over_the_gas_flow(model):
     profile = model["steps"]["R101"]["batch"]["dosing"][0]["profile"]
     rates = [share * kwh / (seconds / 3600.0) for seconds, share in profile if share > 0]
     initiation, main = rates[0], rates[-1]
-    e101 = next(e for e in _yaml("equipment/equipment-list.yaml")["equipment"] if e["tag"] == "E-101")
+    e101 = next(e for e in plant_lists.entries(PROCESS, "equipment") if e["tag"] == "E-101")
     notes = e101["notes"]
     assert "6.75 h" not in notes
     m = re.search(r"about (\d+) kW during the 5 h main dosing and (\d+) kW during the 15 min initiation", notes)

@@ -2,51 +2,52 @@
 # Reference project: LNG Canada, Kitimat BC, Phase 1 (as built) + Phase 2 (FID 2026-09-29),
 # DESIGN.md D-002. A value with a source is a public fact of that project, in our own form;
 # values marked ASSUMED are our engineering estimates (the project has not published them).
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: LNG received from the liquefaction trains and loaded to LNG carriers
   lng_mtpa: 28                        # 4 trains (Phase 1 2 x 7 + Phase 2 2 x 7), LNG Canada Phase 2 FID release (D-003)
   trains: 4
   availability: 0.95                  # ASSUMED, trains on stream 8,322 h/a (D-003)
-  rundown_t_per_h: 3365               # scripts/terminal_sizing.py: 28 Mt / (8760 h x 0.95)
+  rundown: {value: 3365, unit: t/h}               # scripts/terminal_sizing.py: 28 Mt / (8760 h x 0.95)
   storage_tanks: 2
-  tank_working_volume_m3: 225000      # each; LNG Canada tank 1 (Vinci/Entrepose contract, LNG Prime); tank 2 ASSUMED equal (sources: 225,000 or 255,000 m3, D-007)
+  tank_working_volume: {value: 225000, unit: m3, provenance: assumed}      # each; LNG Canada tank 1 (Vinci/Entrepose contract, LNG Prime); tank 2 ASSUMED equal (sources: 225,000 or 255,000 m3, D-007)
   berths: 2                           # Berth 2 as built (TIG Rev 3), Berth 1 Phase 2 (FID release) (D-014)
-  loading_rate_m3_per_h: 12000        # maximum, EA application 2014 §2 (D-008)
-  max_carrier_m3: 217000              # terminal maximum, LNG Canada Terminal Information Guide Rev 3 (2025) (D-014)
-  operating_hours_per_year: 8322      # ASSUMED, as availability
+  loading_rate: {value: 12000, unit: m3/h}        # maximum, EA application 2014 §2 (D-008)
+  max_carrier: {value: 217000, unit: m3}              # terminal maximum, LNG Canada Terminal Information Guide Rev 3 (2025) (D-014)
+  operating_time: {value: 8322, unit: h/a, provenance: assumed}      # ASSUMED, as availability
 feeds:
   - name: LNG rundown
     terminal: RUNDOWN
-    composition_mol_fraction: {CH4: 0.93348, C2H6: 0.04488, C3H8: 0.01357, IC4: 0.00213, NC4: 0.00294, N2: 0.0030}
+    composition: {basis: mole, unit: "1", values: {methane: 0.93348, ethane: 0.04488, propane: 0.01357, isobutane: 0.00213, n_butane: 0.00294, nitrogen: 0.0030}}
     composition_note: >-
       Derived from the feed gas of the EA application GHG technical data report (2014): CO2, He
       and C5+ removed in the trains, N2 reduced to 0.3 mol% by the end flash (ASSUMED, D-004).
       No LNG specification is public.
-    conditions: {temperature_degc: -161.5, pressure_kpa_a: 215}   # ASSUMED, subcooled at the tank inlet (D-005)
+    conditions: {temperature: {value: -161.5, unit: Cel, provenance: assumed}, pressure: {value: 215, unit: "kPa{a}", provenance: assumed}}   # ASSUMED, subcooled at the tank inlet (D-005)
   - name: Ship return vapour
     terminal: SHIPVAP
     note: "Driven by the carrier's own return-gas compressor (TIG Rev 3: ramped to its maximum over at least 1 h); no shore vapour blower (D-009). ASSUMED -120 degC at the jetty."
 products:
   - name: LNG to carriers
     terminal: SHIP
-    delivery: {pressure_kpa_a: 350, note: "at the ship manifold, ASSUMED (D-011). Interface limit: the carrier's manifold and cargo piping design pressure taken as 10 barg (ASSUMED; OCIMF and SIGTTO ship-shore guidance cited by name only; to be confirmed with S-01 and the ship-shore compatibility study): the shore protection rests on it, the carrier trip I-502 / I-602 at the arms (D-016, D-036) and the arm thermal reliefs PSV-n171 / n173 / n174 set at 8.0 barg below it (D-039)"}
+    delivery: {pressure: {value: 350, unit: "kPa{a}"}, note: "at the ship manifold, ASSUMED (D-011). Interface limit: the carrier's manifold and cargo piping design pressure taken as 10 barg (ASSUMED; OCIMF and SIGTTO ship-shore guidance cited by name only; to be confirmed with S-01 and the ship-shore compatibility study): the shore protection rests on it, the carrier trip I-502 / I-602 at the arms (D-016, D-036) and the arm thermal reliefs PSV-n171 / n173 / n174 set at 8.0 barg below it (D-039)"}
   - name: Boil-off gas to the liquefaction trains
     terminal: BOGOUT
-    delivery: {pressure_kpa_a: 600, note: "to the trains' end-flash / fuel gas system, ASSUMED (D-010)"}
+    delivery: {pressure: {value: 600, unit: "kPa{a}"}, note: "to the trains' end-flash / fuel gas system, ASSUMED (D-010)"}
 utilities:
   - {name: Electric power, note: "BC Hydro grid; terminal motors at 6.6 kV (in-tank pumps, BOG compressors), 400 V LV. ASSUMED voltages. Site supply: EA application 2014 §2 (D-020)"}
-  - {name: Nitrogen, pressure_barg: 7, note: "purge and leak test of the loading arms (5 bar liquid, 2.5 bar vapour arm: TIG Rev 3), seal gas, blanketing; from the trains' utility N2 (ASSUMED source). Emergency duty, SEQ-LINE-EMPTY (D-036, D-039): at least 3,500 Nm3/h at 6 barg or more at the PR1 joint for 3 h (~10,500 Nm3) for one trestle line, the design rate ~4,000 Nm3/h at 7 barg, ASSUMED; back-up for that duty: the site N2 system's liquid N2 storage and vaporisers, or a liquid N2 trailer with a portable vaporiser at the station's battery-limit flange (ASSUMED; a hold with the trains' utility owner, D-030 H-07)"}
-  - {name: Instrument air, pressure_barg: 7, note: ASSUMED}
+  - {name: Nitrogen, pressure: {value: 7, unit: "bar{g}", provenance: assumed}, note: "purge and leak test of the loading arms (5 bar liquid, 2.5 bar vapour arm: TIG Rev 3), seal gas, blanketing; from the trains' utility N2 (ASSUMED source). Emergency duty, SEQ-LINE-EMPTY (D-036, D-039): at least 3,500 Nm3/h at 6 barg or more at the PR1 joint for 3 h (~10,500 Nm3) for one trestle line, the design rate ~4,000 Nm3/h at 7 barg, ASSUMED; back-up for that duty: the site N2 system's liquid N2 storage and vaporisers, or a liquid N2 trailer with a portable vaporiser at the station's battery-limit flange (ASSUMED; a hold with the trains' utility owner, D-030 H-07)"}
+  - {name: Instrument air, pressure: {value: 7, unit: "bar{g}", provenance: assumed}, note: ASSUMED}
   - {name: Fuel gas, note: "flare pilots and purge, from the trains (ASSUMED)"}
   - {name: Firewater, note: "site system outside the terminal battery limit; 2 diesel firewater pumps on site (BCER air permit PA-110588)"}
 site:
   location: Kitimat, British Columbia, Canada (head of Kitimat Arm, Douglas Channel)
   reference_point: {tank_1_centre: "54.01719 N, 128.68583 W", source: "OpenStreetMap way 1435792133 (c) OpenStreetMap contributors (D-013)"}
-  grade_elevation_m: 12              # tank area, SRTM before construction, rounded (D-013)
+  grade_elevation: {value: 12, unit: m}              # tank area, SRTM before construction, rounded (D-013)
   tides_m_chart_datum: {extreme_high: 6.7, mean: 3.3, extreme_low: -0.2}   # TIG Rev 3
   berth_depth_m_chart_datum: -13.35  # Berth 2, TIG Rev 3
-  design_ambient_degc: {summer: 25, winter: -20}   # ASSUMED for Kitimat (cold, wet coastal climate)
-  heat_ingress_ambient_degc: 5       # ASSUMED annual mean for insulation heat ingress (D-012)
+  design_ambient_temperature: {summer: {value: 25, unit: Cel, provenance: assumed}, winter: {value: -20, unit: Cel, provenance: assumed}}   # ASSUMED for Kitimat (cold, wet coastal climate)
+  heat_ingress_ambient_temperature: {value: 5, unit: Cel, provenance: assumed}       # ASSUMED annual mean for insulation heat ingress (D-012)
   weather_limits_kn: {stop_cargo: 30, disconnect_arms: 35}   # TIG Rev 3
   seismic: "CSA Z276-2018 for tank 1; tank 2 to CSA Z276:2022 clauses 7.1.5.1 to 7.1.5.9 (BCER LNG facility permit 9709124, 2026 amendment)"
 assumptions:

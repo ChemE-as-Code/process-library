@@ -1,0 +1,68 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:8bdb4c59e3211c9ac4eac065c6d30fbe36f709f558b7276908eb24cafacb34ee
+#
+# The header of process/materials.yaml:
+# Components and templates of ammonia-cracking-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC conventional
+# atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-5): printed by `cheme chemistry thermo NAME
+# --fit 298.15,1500` with cheme-as-code 1.13.0 (chemicals 1.5.2, thermo 0.6.1):
+# - ideal_gas: dHf_298 ATcT (chemicals' ATCT_G), S_298 the CRC Handbook's values as packaged in
+#   chemicals; cp_R a quartic fitted by core to thermo's TRCIG (NH3, H2) or HEOS_FIT (N2, O2,
+#   H2O, Ar) ideal-gas heat capacity over 298.15-1500 K (deviation printed in each source). The
+#   fit runs to 1500 K because the furnace's combustion products pass that range on their way
+#   to the stack (D-008). Single facts with the package named, not open data (library ADR 0037);
+#   no table copied.
+# - critical constants: the HEOS reference equations as packaged in chemicals.
+# - The ideal-gas data give the heat of 2 NH3 -> N2 + 3 H2 as 2 x 45.558 = 91.12 kJ/mol at
+#   298.15 K (53.04 kJ per mol NH3 at 773.15 K) and its equilibrium constant: at 1100 kPa(a) and
+#   773.15 K 97.42 % of the ammonia is cracked (reactions.yaml header). R101's outlet, which
+#   `cheme process propagate` writes, and its duty Q1, which scripts/balance.py gives (core's
+#   equilibrium reactor writes no duty, DESIGN.md L-1), rest on these data.
+# - Liquid ammonia (the feed) is only in the vaporiser E-101's cold side: its heat of
+#   vaporization and liquid heat capacity are taken by scripts/balance.py from thermo 0.6.1
+#   (D-008), not from this file.
+# Argon stands for argon and the other minor gases of air (CO2, neon) (D-006).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.27, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: ar
+    Label: Argon (with the other minor gases of air)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}

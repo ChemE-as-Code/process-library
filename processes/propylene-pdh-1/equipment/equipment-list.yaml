@@ -4,27 +4,66 @@
 # are not set yet (basic engineering). The reactor section runs hot with hydrogen (high-
 # temperature hydrogen attack and coking set the alloy choice, to be decided); the cold box needs
 # low-temperature materials. All values ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: E-101, type: HeatExchanger, service: "Combined feed exchanger: the reactor effluent vaporises and heats the propane and recycle gas",
-     notes: "102 MW (Q1): the combined feed from its 240.5 K flash at 300 kPa(a) to 743 K, the effluent from 873 K to 393 K (ASSUMED outlet, D-005). A large welded plate or shell-and-tube exchanger at low pressure drop; type not chosen."}
-  - {tag: H-101, type: Furnace, service: "Fired heaters: charge heater and three interheaters (H-101 to H-104) with a shared convection section raising HP steam",
-     notes: "Four heater cells before the four reactors (SRC-1, SRC-8). Fired heat 124 MW (LHV) of PSA tail gas and deethaniser off-gas; 84 MW to the reactor train (Q2 32.2 MW, Q3 51.8 MW), 13.4 MW of steam to the deethaniser reboiler (Q4), 18.0 MW of HP steam exported (Q6, core's firebox duty), 1.5 % casing loss (Q5); flue gas 3 mol% O2 at 423 K (D-007). Burners and NOx control not chosen."}
-  - {tag: R-101, type: Reactor, service: "Dehydrogenation reactors R-101 to R-104: radial-flow moving beds of platinum-tin on alumina, stacked or side by side, the catalyst flowing down by gravity and lifted to the regenerator",
-     notes: "Combined feed 236 t/h with 0.40 mol H2 per mol hydrocarbon (US 10,843,984 B2, D-005); last bed's outlet 873 K and 150 kPa(a) (ASSUMED inside US 4,376,225 A's 600 to 700 degC and 1 to 3 atm); bed inlets about 903 K after each heater (about 630 degC, US 10,843,984 B2's target case), not modelled bed by bed. 31.3 % of the propane converted per pass, 90.0 % of it to propylene (D-004). Catalyst inventory and residence time not sized (no kinetics); SRC-4 gives a regeneration cycle of 2 to 7 days."}
-  - {tag: R-201, type: Reactor, service: "Continuous catalyst regenerator: coke burn with air, chloride and drying zones, reduction of the catalyst before it returns",
-     notes: "91 kg/h of coke burnt (ASSUMED make, D-006) with 1.16 t/h of air to a vent of 2 mol% O2; the vent is cooled (0.81 MW, Q8, core's duty) and scrubbed with caustic for its chloride (SRC-6, SRC-9). The oxychlorination with chlorine make-up and the reduction zone with hydrogen are not in the balance (D-012)."}
-  - {tag: E-102, type: HeatExchanger, service: "Effluent cooler (cooling water)", notes: "236 t/h from 393 to 313 K, 11.9 MW (Q7)."}
-  - {tag: K-201, type: Compressor, service: "Reactor effluent compressor, three stages with intercoolers",
-     notes: "From 120 to 1300 kPa(a), stage ratio 2.21, isentropic efficiency 0.78 (ASSUMED), 21.4 MW (P1), last discharge 363 K; electric drive ASSUMED (D-008, D-010)."}
-  - {tag: E-103, type: HeatExchanger, service: "Compressor intercoolers and aftercooler (cooling water)", notes: "21.4 MW (Q9), to 313 K."}
-  - {tag: D-201, type: Vessel, service: "Effluent dryers and sulfur guard (molecular sieve and adsorbent beds, regenerated)",
-     notes: "Remove trace water and the hydrogen sulfide from the sulfur injection ahead of the cold box (SRC-8 names adsorbents for trace impurities); not in the material balance (D-008)."}
-  - {tag: C-301, type: Vessel, service: "Cold box: plate-fin exchangers and separators that condense the C3s from the hydrogen-rich gas, with the recycle-gas expander",
-     notes: "1250 kPa(a); 99 % of the C3s to the liquid, 99.5 % of the hydrogen to the gas (ASSUMED, D-008). Net refrigeration 22.4 MW after the expander's 1.6 MW, from a propylene refrigeration cycle at 238 K (COP 1.64), 13.7 MW (P2)."}
-  - {tag: X-301, type: Vessel, service: "Hydrogen PSA (adsorber beds, valve skid)",
-     notes: "Net gas 7.6 t/h at 1200 kPa(a); 88 % of its hydrogen to the product (ASSUMED), 2.38 t/h; tail gas at 150 kPa(a) to the fuel header (D-008). SRC-8 names a PSA in the reactor section's secondary operations."}
-  - {tag: C-401, type: Column, service: "Deethaniser: C2 and lighter overhead to the fuel gas, C3s at the bottom",
-     notes: "2700 kPa(a); top 276 K (refrigerated partial condenser, reflux 1.5 on its condensables, ASSUMED), bottom 343 K; reboiler 13.4 MW on convection-section steam (Q4) (D-009)."}
-  - {tag: C-402, type: Column, service: "Propane-propylene splitter with an open heat pump (overhead vapour compressor K-402 drives the reboiler)",
-     notes: "Top 1000 kPa(a) and 293 K, bottom 1100 kPa(a) and 304 K; reflux 15 (ASSUMED), reboiler 92 MW by the compressed overhead condensing 8 K above the bottoms; K-402 1000 to 1601 kPa(a), 9.3 MW (P4); trim condenser 18.5 MW (Q12) (D-009). The heat pump's compressor shelter is on the photo caption of SRC-1."}
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Combined feed exchanger: the reactor effluent vaporises and heats the propane and recycle gas'
+    note: '102 MW (Q1): the combined feed from its 240.5 K flash at 300 kPa(a) to 743 K, the effluent from 873 K to 393 K (ASSUMED outlet, D-005). A large welded plate or shell-and-tube exchanger at low pressure drop; type not chosen.'
+  - id: eq_h101
+    TagName: H-101
+    type: Furnace
+    EquipmentDescription: 'Fired heaters: charge heater and three interheaters (H-101 to H-104) with a shared convection section raising HP steam'
+    note: 'Four heater cells before the four reactors (SRC-1, SRC-8). Fired heat 124 MW (LHV) of PSA tail gas and deethaniser off-gas; 84 MW to the reactor train (Q2 32.2 MW, Q3 51.8 MW), 13.4 MW of steam to the deethaniser reboiler (Q4), 18.0 MW of HP steam exported (Q6, core''s firebox duty), 1.5 % casing loss (Q5); flue gas 3 mol% O2 at 423 K (D-007). Burners and NOx control not chosen.'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Dehydrogenation reactors R-101 to R-104: radial-flow moving beds of platinum-tin on alumina, stacked or side by side, the catalyst flowing down by gravity and lifted to the regenerator'
+    note: 'Combined feed 236 t/h with 0.40 mol H2 per mol hydrocarbon (US 10,843,984 B2, D-005); last bed''s outlet 873 K and 150 kPa(a) (ASSUMED inside US 4,376,225 A''s 600 to 700 degC and 1 to 3 atm); bed inlets about 903 K after each heater (about 630 degC, US 10,843,984 B2''s target case), not modelled bed by bed. 31.3 % of the propane converted per pass, 90.0 % of it to propylene (D-004). Catalyst inventory and residence time not sized (no kinetics); SRC-4 gives a regeneration cycle of 2 to 7 days.'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Continuous catalyst regenerator: coke burn with air, chloride and drying zones, reduction of the catalyst before it returns'
+    note: '91 kg/h of coke burnt (ASSUMED make, D-006) with 1.16 t/h of air to a vent of 2 mol% O2; the vent is cooled (0.81 MW, Q8, core''s duty) and scrubbed with caustic for its chloride (SRC-6, SRC-9). The oxychlorination with chlorine make-up and the reduction zone with hydrogen are not in the balance (D-012).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: Effluent cooler (cooling water)
+    note: '236 t/h from 393 to 313 K, 11.9 MW (Q7).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Reactor effluent compressor, three stages with intercoolers'
+    note: 'From 120 to 1300 kPa(a), stage ratio 2.21, isentropic efficiency 0.78 (ASSUMED), 21.4 MW (P1), last discharge 363 K; electric drive ASSUMED (D-008, D-010).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: Compressor intercoolers and aftercooler (cooling water)
+    note: '21.4 MW (Q9), to 313 K.'
+  - id: eq_d201
+    TagName: D-201
+    type: Vessel
+    EquipmentDescription: 'Effluent dryers and sulfur guard (molecular sieve and adsorbent beds, regenerated)'
+    note: Remove trace water and the hydrogen sulfide from the sulfur injection ahead of the cold box (SRC-8 names adsorbents for trace impurities); not in the material balance (D-008).
+  - id: eq_c301
+    TagName: C-301
+    type: Vessel
+    EquipmentDescription: 'Cold box: plate-fin exchangers and separators that condense the C3s from the hydrogen-rich gas, with the recycle-gas expander'
+    note: '1250 kPa(a); 99 % of the C3s to the liquid, 99.5 % of the hydrogen to the gas (ASSUMED, D-008). Net refrigeration 22.4 MW after the expander''s 1.6 MW, from a propylene refrigeration cycle at 238 K (COP 1.64), 13.7 MW (P2).'
+  - id: eq_x301
+    TagName: X-301
+    type: Vessel
+    EquipmentDescription: 'Hydrogen PSA (adsorber beds, valve skid)'
+    note: 'Net gas 7.6 t/h at 1200 kPa(a); 88 % of its hydrogen to the product (ASSUMED), 2.38 t/h; tail gas at 150 kPa(a) to the fuel header (D-008). SRC-8 names a PSA in the reactor section''s secondary operations.'
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'Deethaniser: C2 and lighter overhead to the fuel gas, C3s at the bottom'
+    note: '2700 kPa(a); top 276 K (refrigerated partial condenser, reflux 1.5 on its condensables, ASSUMED), bottom 343 K; reboiler 13.4 MW on convection-section steam (Q4) (D-009).'
+  - id: eq_c402
+    TagName: C-402
+    type: Column
+    EquipmentDescription: Propane-propylene splitter with an open heat pump (overhead vapour compressor K-402 drives the reboiler)
+    note: 'Top 1000 kPa(a) and 293 K, bottom 1100 kPa(a) and 304 K; reflux 15 (ASSUMED), reboiler 92 MW by the compressed overhead condensing 8 K above the bottoms; K-402 1000 to 1601 kPa(a), 9.3 MW (P4); trim condenser 18.5 MW (Q12) (D-009). The heat pump''s compressor shelter is on the photo caption of SRC-1.'
