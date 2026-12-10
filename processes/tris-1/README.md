@@ -55,6 +55,6 @@ cheme run scripts/kla_check.py
 ## Limits
 
 Kinetics, the kLa, the crystallisers' yields, the separations and the batch times are assumed; no property package covers
-these liquors; no TD24 for the nitro compounds (calorimetry is the first open item); the nitromethane of the LCA is a
-stoichiometric placeholder until nitromethane-1 exists; the residual nickel and the compendial specification are not
+these liquors; no TD24 for the nitro compounds (calorimetry is the first open item); the nitromethane of the LCA links to nitromethane-1 (a
+stoichiometric placeholder in the screening chain until it merges); the residual nickel and the compendial specification are not
 modelled. No P&IDs, layout, HAZOP or cost estimate yet.

@@ -4,14 +4,15 @@
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
 # Linked here (DESIGN.md D-012): the formalin to formaldehyde-1 (50 wt% solution, kg for kg), the hydrogen to
-# hydrogen-1, and the LP steam counted as heat delivered (kWh). The nitromethane has no library producer yet
-# (nitromethane-1, issue #1407, is built beside this entry): the build reports it as a gap until its line below is
-# added; for the study's own carbon footprint a stoichiometric placeholder is used (scripts/lca_chain.py,
-# scripts/nitromethane-proxy/). The shared lci/mappings.yaml links the process water, the electricity, the cooling
+# hydrogen-1, the nitromethane to nitromethane-1 (issue #1407, reviewed on its own branch; the link resolves once it
+# merges, mass allocation) and the LP steam counted as heat delivered (kWh). For the study's own chain a
+# stoichiometric placeholder stands in until then (scripts/lca_chain.py, scripts/nitromethane-proxy/), replaced
+# arithmetically by nitromethane-1's reported value in scripts/lca_sensitivity.py. The shared lci/mappings.yaml links the process water, the electricity, the cooling
 # water and the wastewater; the rest (KOH, triethylamine, oxalic acid, carbon, Raney nickel, the incineration and the
 # metal recovery) are gaps (CONTRIBUTING, "Gaps").
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:FORMALIN": {dataset: {path: processes/formaldehyde-1/lca/dataset.yaml, product: "product:FORMALIN"}, source: "the Atlas producer formaldehyde-1, formalin 50 wt% (product:FORMALIN), kg of solution for kg; concentrated on site to paraformaldehyde (D-004)"}
+  "feed:NMF": {dataset: {path: processes/nitromethane-1/lca/dataset.yaml, product: "product:NM"}, source: "the Atlas producer nitromethane-1, nitromethane (its dataset allocation: mass, as the reviewed entry reports); kg for kg (D-004, D-012)"}
   "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen by steam methane reforming and PSA; kg for kg (D-004)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to E-101, the dissolver, the dryer and the reboilers of C-301 and C-401, counted as heat delivered (kWh), D-010"}

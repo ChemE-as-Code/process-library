@@ -4,11 +4,12 @@
 # ASSUMED are engineering choices of this concept study, not client or licensor data; every decision is in
 # DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dried tris base crystals (two crystallisations, multi-compendial grade, before packaging) to packing at the battery limit
-  tris_t_per_year: 2000                     # ASSUMED (D-002): the brief; single-site capacity of the Chinese producers (dossier of #1404)
-  operating_hours_per_year: 7920            # ASSUMED (D-002)
-  batch_kg: 2399                            # ASSUMED (D-003): one batch of dried product every 9.5 h
+  tris: {value: 2000, unit: t/a, provenance: assumed}                     # ASSUMED (D-002): the brief; single-site capacity of the Chinese producers (dossier of #1404)
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}            # ASSUMED (D-002)
+  batch: {value: 2399, unit: kg, provenance: assumed}                            # ASSUMED (D-003): one batch of dried product every 9.5 h
   batches_per_year: 834                     # from the recipe (process/recipe.yaml)
 feeds:
   - name: Formalin 50 wt% (formaldehyde-1), concentrated on site to paraformaldehyde (95 wt% CH2O)
@@ -28,7 +29,7 @@ feeds:
 products:
   - name: Tris base
     purity: "99.7 wt% tris (model): 0.12 wt% methanol, 0.08 wt% water, 0.06 wt% serinol, 0.01 wt% N-methyl tris; the compendial assay and the residual nickel are not modelled (L-6)"
-    delivery: {temperature_K: 323.15, pressure_kPa_a: 101.325, battery_limit: packing (not in the boundary)}
+    delivery: {temperature: {value: 323.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: packing (not in the boundary)}
   - name: Methanol surplus (by-product)
     note: "0.089 kg/kg, the methanol the excess formaldehyde makes (FORMRED), 95 wt% methanol; to storage or sale"
   - name: Mother-liquor purge to incineration
@@ -39,12 +40,12 @@ products:
     note: "0.099 kg/kg discharged (of which 98 % is re-used: the net waste in lca/lca.yaml), to regeneration and metal recovery"
 utilities:
   - {name: Electric power, use: "agitators and the gas-induction impeller, vacuum pumps, centrifuges, dryer, column pumps (D-010)"}
-  - {name: LP steam, pressure_kPa_a: 350, use: "the formalin evaporator, the dissolver, the dryer, the reboilers of C-301 and C-401 (D-010)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the reactors' heat, the condensers (D-010)", note: ASSUMED}
-  - {name: Brine, supply_K: 263.15, return_K: 268.15, use: "the crystallisers at 273 to 288 K (D-010)", note: "ASSUMED; from a refrigeration unit outside the boundary"}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "the formalin evaporator, the dissolver, the dryer, the reboilers of C-301 and C-401 (D-010)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the reactors' heat, the condensers (D-010)", note: ASSUMED}
+  - {name: Brine, supply_temperature: {value: 263.15, unit: K, provenance: assumed}, return_temperature: {value: 268.15, unit: K, provenance: assumed}, use: "the crystallisers at 273 to 288 K (D-010)", note: "ASSUMED; from a refrigeration unit outside the boundary"}
 site:
   location: ASSUMED US Gulf Coast site with a nitroparaffin supplier, hydrogen supply and a biological wastewater treatment (not chosen)
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route of CN113200877A (Henry condensation and Raney-nickel hydrogenation, both in methanol) with the work-up of EP 0003460 / US 4 233 245 A (first crop at 0 C, mother-liquor concentration and second crop) and the refining by crystallisation from water-methanol on the solubility table of Schindler, Robinson and Bates (1968) (D-001)."

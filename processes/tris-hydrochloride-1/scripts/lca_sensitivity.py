@@ -18,11 +18,17 @@ with (ROOT / "lca" / "chain-contributions.csv").open(encoding="utf-8") as fh:
         if row["key"] != "total":
             BASE[row["key"]] = float(row["impact"])
 
+# tris-1's chain per kg of base (6.10) with its nitromethane placeholder (2.09 per kg of nitromethane, 0.646 kg per kg of
+# base) replaced by nitromethane-1 (reviewed library entry, not yet on main; per kg of nitromethane, mass-allocated
+# foreground screening as the coordinator reported it): the base's factor scales by (6.10 - 1.35 + 0.646 x v) / 6.10
+BASE_CHAIN, NM_PLACEHOLDER = 6.097, 0.646 * 2.086
+NM1 = {"mass allocation": 3.21, "energy allocation": 1.88, "N-mole allocation": 4.22, "N2O 0.15 %": 1.4, "N2O 3 %": 7.3}
 SCENARIOS = [
     ("base case (chain)", {}),
     ("tris base x 0.63 (tris-1 at its best case: steam x 0.5, nitromethane x 0.5, yield 90 %)", {"feed:TRISF": 0.63}),
     ("tris base x 1.86 (tris-1 at its worst case: steam x 1.5, nitromethane x 4)", {"feed:TRISF": 1.86}),
     ("tris base x 0.8 (tris-1 with its steam x 0.5 only, -20 %)", {"feed:TRISF": 0.8}),
+    *[(f"base with nitromethane-1, {k} ({v} kg CO2-eq per kg of nitromethane)", {"feed:TRISF": (BASE_CHAIN - NM_PLACEHOLDER + 0.646 * v) / BASE_CHAIN}) for k, v in NM1.items()],
     ("LP steam x 0.5 (heat recovery, MVR on E-101, reflux 1.0)", {"feed:LPS": 0.5}),
     ("LP steam x 1.5", {"feed:LPS": 1.5}),
     ("without the GMP finishing area (sub-activity removed)", {"consumable:gmp-hvac-electricity": 0.0, "consumable:gmp-hvac-heat": 0.0}),

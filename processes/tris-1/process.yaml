@@ -3,14 +3,9 @@
 # catalog builder and not repeated here.
 schema: cheme-as-code/process/v1
 id: tris-1
-title: Tris base by Henry condensation of nitromethane and paraformaldehyde and Raney-nickel hydrogenation in methanol (2000 t/a)
+title: Tris base by Henry condensation and Raney-nickel hydrogenation in methanol (2000 t/a)
 summary: >-
-  A batch plant for tris(hydroxymethyl)aminomethane: formalin concentrated to paraformaldehyde, nitromethane dosed
-  into it in methanol (Henry condensation to the nitro triol), the nitro triol hydrogenated over Raney nickel with
-  hydrogen fed on demand, two crops from methanol and a refining crystallisation from water by drowning-out with
-  methanol, vacuum drying, and methanol recovered by distillation with recycle and purge. Concept stage: 2399 kg per
-  batch every 9.5 h, a calculated mass, component and element balance with four recycles, a reactor-hazard screen of
-  the nitro steps, a kLa and uptake check of the hydrogenation, a recipe, PMI and a cradle-to-gate carbon footprint.
+  A batch plant for tris base: nitromethane dosed into paraformaldehyde in methanol, the nitro triol hydrogenated over Raney nickel with hydrogen on demand, crystallised from methanol and water, methanol recycled. Concept stage, 2399 kg per batch, reactor-hazard screen, PMI and a carbon footprint.
 description: |
   Formalin (50 wt%) is concentrated under vacuum to paraformaldehyde (95 wt% CH2O); in R-101 it is charged with
   recycled methanol and the nitromethane (0.646 kg per kg of product, 3.3 mol of formaldehyde per mol) is dosed into
@@ -56,12 +51,12 @@ validation:
     columns' duties are hand arithmetic (scripts/duties.py). The recipe's year-average rate agrees with the
     flowsheet; its external heat exchangers carry the dosing's peak duty (1.6 to 1.7 MW). Thermal screening with a
     conservative heat bound; no TD24 (none sourced), so no Stoessel class; calorimetry open. Cradle-to-gate carbon
-    footprint with the nitromethane a stoichiometric placeholder (to be replaced by nitromethane-1). Not reviewed.
+    footprint with the nitromethane linked to nitromethane-1 (resolves once it merges; a stoichiometric placeholder in the screening chain). Not reviewed.
     Needs cheme-as-code 1.14.0 with the merges of 2026-12-10.
 chemistry:
   inputs:
     - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORMALIN", note: "Formalin 50 wt% (formaldehyde-1), 2.11 kg/kg, concentrated on site to paraformaldehyde"}
-    - {chemical: nitromethane, role: feedstock, inventory_key: "feed:NMF", note: "Nitromethane (purchased; nitromethane-1 or the stoichiometric proxy), 0.646 kg/kg"}
+    - {chemical: nitromethane, role: feedstock, inventory_key: "feed:NMF", note: "Nitromethane (purchased; nitromethane-1), 0.646 kg/kg"}
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen (hydrogen-1), on demand, 71 g/kg"}
     - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water of the refining dissolver, 0.058 kg/kg"}
   outputs:

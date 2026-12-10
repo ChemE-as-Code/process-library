@@ -190,12 +190,13 @@ the hydrogen to hydrogen-1 (Atlas links through `dataset:`); the electricity of 
 domain); steam as heat from natural gas, cooling water and brine as electricity (project factors, ESTIMATE/PROXY with
 their basis, the UK DESNZ factors for gas and water treatment standing in for the US); KOH, triethylamine, oxalic acid,
 carbon, Raney nickel and the incineration and metal recovery are gaps (never 0), with the consumables per batch (the
-catalyst's net use 2 % a batch, ASSUMED). Nitromethane: the issue's Atlas entry nitromethane-1 does not exist yet
-(companion build), so the LCA uses `lca/datasets/nitromethane-proxy.yaml`, a Tier 0 stoichiometric PLACEHOLDER (core
-`cheme assess lci-estimate`: methane and nitric acid to nitromethane and water at an ASSUMED 50 % efficiency, with the
-Tier 0 default energy; nitric acid linked to nitric-acid-1, methane to natural gas, energy to the project factors); it
-is a placeholder, not a route (the commercial nitromethane is a co-product of propane nitration), valid to
-the order of magnitude, replaced by nitromethane-1 in one line of lca.yaml. Allocation: one product; the surplus methanol
+catalyst's net use 2 % a batch, ASSUMED). Nitromethane: the library entry nitromethane-1 (issue #1407, reviewed on its own branch, not yet on main) is linked in
+lca/mappings.yaml (`dataset: processes/nitromethane-1/lca/dataset.yaml`, product NM, mass allocation) and resolves when it
+merges; until then the screening chain uses `scripts/nitromethane-proxy/`, a Tier 0 stoichiometric PLACEHOLDER (core
+`cheme assess lci-estimate`: methane and nitric acid to nitromethane at an ASSUMED 50 % efficiency; nitric acid linked
+to nitric-acid-1), and lca/chain-sensitivity.md replaces its line by nitromethane-1's reported foreground screening
+(per kg of nitromethane, 3.21 kg CO2-eq mass-allocated: N2O 2.09, CO2 0.90, electricity 0.22; 1.88 energy-allocated; 4.22
+N-mole-allocated; N2O at 0.15 % of the nitric acid 1.4, at 3 % 7.3). Allocation: one product; the surplus methanol
 (0.089 kg/kg) is a by-product left burden-free under cut-off (an ordinary by-product would share the burdens; by mass 8.2 %,
 a sensitivity). Results. The committed lca/results.md is the library's partial result: 2.81 kg CO2-eq per kg of tris from the
 utilities alone (LP steam 2.43, 87 %; electricity 0.29; brine and cooling water 0.09), the purchased inputs being gaps.
@@ -207,8 +208,9 @@ gives 6.11 kg CO2-eq per kg of tris base, cradle-to-gate, climate change only, p
 purge, the syngas of methanol-1 counted as upstream only) are listed with their quantities. Sensitivity
 (lca/chain-sensitivity.md, ASSUMED ranges): LP steam x 0.5 to x 1.5 moves it -20 % to +20 %; the nitromethane placeholder x 0.5
 to x 4 -11 % to +66 %; a 90 % yield instead of 78 % -7 %; green hydrogen -11 %; renewable power -6 %; the combined best and
-worst cases 3.87 and 11.4. The three drivers are the heat of the two columns (reflux ratio, heat recovery), the nitromethane
-(placeholder until nitromethane-1) and the yield on it; the formalin's methanol chain is incomplete. Data quality: the
+worst cases 3.87 and 11.4. With nitromethane-1 (mass allocation) in place of the placeholder the chain is 6.84 kg CO2-eq per kg (energy
+allocation 5.98, N-mole 7.49, N2O 0.15 % to 3 %: 5.67 to 9.48). The three drivers are the heat of the two columns (reflux ratio, heat recovery), the nitromethane
+(its N2O) and the yield on it; the formalin's methanol chain is incomplete. Data quality: the
 foreground is ASSUMED where the sources are silent (DQR of the library's pedigree, Tier 2 concept); the factors are PROXY or ESTIMATE
 (UK factors for a US site, a method mix of AR4/AR5 and AR6), which the tool flags.
 
