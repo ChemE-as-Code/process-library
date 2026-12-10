@@ -271,6 +271,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 160 | `neopentyl-glycol` | Neopentyl glycol (aldol addition of isobutyraldehyde and formaldehyde, hydrogenation) | oxygenates | <1 (molecules-2021-npg) | n/a | hydrogenation, cannizzaro | - | 2 | neopentyl-glycol-1 (T2) |
 | 161 | `allyl-chloride` | Allyl chloride (high-temperature chlorination of propylene) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | allyl-chloride-1 (T2) |
 | 162 | `ethylamines` | Ethylamines (mono-, di- and triethylamine) | nitrogen-organics | n/a, to be sourced | n/a | - | polycarbonate | 2 | ethylamines-1 (T2) |
+| 163 | `ethyleneamines` | Ethyleneamines (EDA, piperazine, DETA, AEEA, TETA by reductive amination of monoethanolamine) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | ethyleneamines-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
