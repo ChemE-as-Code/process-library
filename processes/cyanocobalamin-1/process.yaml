@@ -1,0 +1,112 @@
+# Process Atlas manifest of cyanocobalamin-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: cyanocobalamin-1
+title: Cyanocobalamin (vitamin B12) by aerobic fed-batch fermentation on molasses (9.8 t/a)
+summary: >-
+  Beet molasses fermented fed batch in sixteen 120 m3 aerobic fermenters, the corrinoids heated
+  out, converted to cyanocobalamin with cyanide, purified on resin and alumina, crystallised with
+  acetone and dried. Concept stage, 9.8 t/a, screening cradle-to-gate LCA with ASSUMED proxies.
+description: |
+  A beet-molasses medium with corn steep liquor, betaine, 5,6-dimethylbenzimidazole, a cobalt salt
+  and phosphate is sterilised continuously and fed to a 1 m3 and a 10 m3 seed stage and to sixteen
+  120 m3 production fermenters, each run fed batch for 190 h at 303 K with the dissolved oxygen
+  held low (CN102453740B, CN101748177B, Li et al. 2008). A fermentation kinetics set for this
+  strain is not published: the culture is modelled as yield stages (growth at Y_x/s 0.5 kg/kg to
+  29 kg/m3 of cells, product formation at an ASSUMED Y_p/s of 0.01 kg/kg to 0.213 kg/m3 of
+  corrinoid, maintenance by Pirt's equation), closed by element balances, and checked by core's
+  fermenter model for the oxygen uptake (peak 36 mmol/(L h)), the required kLa (125 per h), the
+  air (0.4 vvm), the gassed power and the metabolic heat. The broth is heated to 383 K to release the
+  corrinoids, the cells are removed by decanter and ceramic ultrafiltration, sodium cyanide (1.25
+  mol per mol of corrinoid) converts the corrinoid pool to cyanocobalamin at pH 10.5, the extract
+  is loaded on a macroporous adsorbent resin and eluted with 70 wt% aqueous acetone, polished on
+  alumina, and crystallised from the aqueous eluate by adding acetone, filtered and dried. The
+  flow-through goes through cyanide destruction (alkaline peroxide) with the other wastes to a
+  high-rate anaerobic digester; the biogas fires a boiler that covers the sterilisation and
+  extraction heat, the rest is exported without credit.
+
+  The flowsheet is solved by cheme-as-code's propagate from the boundary feeds of
+  scripts/b12_build.py (library ADR 0027): the reactions' conversions, the recoveries of the
+  separators, the column model for the two chromatography steps, the recycle of the acetone as a
+  torn stream. Per kg of dried product (96.2 wt% cyanocobalamin): 2.0 t of molasses, 7.5 t of
+  process water, 2.1 MWh of electricity of which the fermenters take 1.99 MWh, 0.66 MWh of
+  purchased steam heat, 81 kg of fresh acetone, 0.06 kg of sodium cyanide, 0.56 kg of cobalt
+  chloride hexahydrate; PMI 10 750 kg/kg; 2.76 t CO2-eq (ASSUMED proxy factors, base case a Chinese
+  grid and coal steam). See DESIGN.md for every assumption and the open items.
+families: [bio-based-chemicals, biopharmaceuticals]
+keywords: [vitamin B12, cyanocobalamin, fermentation, Ensifer adhaerens, Pseudomonas denitrificans, molasses, fed batch, aerobic, kLa, oxygen uptake, cobalt, cyanide, resin adsorption, alumina, antisolvent crystallisation, acetone recovery, anaerobic digestion, biogas, batch recipe, PMI, GMP]
+facets:
+  feedstock_basis: [biogenic, mineral, electricity]
+  product_classes: [chemicals]
+  unit_operations: [fermentation, centrifugation, ultrafiltration, adsorption, chromatography, crystallization, drying, distillation, anaerobic-digestion]
+  region: generic
+# Honest claim: concept is the lowest level. The fermentation yields, the downstream recoveries
+# other than the resin's, the column capacities, the crystallisation yield, the energy figures of
+# the downstream, the effluent treatment and every LCA background factor are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD of a batch plant with closed mass, component and element balances (cheme validate
+    clean; cheme process streams: every block and step within tolerance, the acetone recycle torn at
+    S60 converged; cobalt, carbon and phosphorus close to 1e-5, checks/balances.md). The feeds of
+    the fermentation are the arithmetic of scripts/b12_calc.py (sugar 15.1 t, 105 m3 final volume,
+    titre 0.2135 kg/m3 as cyanocobalamin, cells 29 kg/m3); the fermenter check of core (cheme process
+    fermenter) gives the oxygen uptake, the required kLa 125 per h against 276 declared, the air and
+    the electricity (1.39 MWh per kg of corrinoid formed) from the yields; the columns, the crystalliser, the dryer and the
+    batch recipe (16 fermenters, a batch every 13.375 h, 628 batches in 8400 h) are core's models.
+    No kinetic parameter set of the strain is published: the yields Y_x/s, Y_p/s and m_s, the
+    downstream yields (except the resin's 86 %, US4657859A), the column capacities and the
+    crystallisation yield are ASSUMED. No property package covers the broth. The reactor-hazard
+    screen cannot assign a Stoessel class: the conversion steps have no TD24 (limit L-6). The LCA is a
+    screening carbon footprint with ASSUMED proxy factors for the molasses, the cobalt salt and most
+    other inputs; no toxicity category exists in the packaged methods, so the cobalt and cyanide flows
+    are inventory only. Not reviewed. Needs cheme-as-code core 2513faf or later (fermenter, column,
+    lump, recipe and metrics features of core 1.15).
+chemistry:
+  inputs:
+    - {chemical: beet-molasses, role: feedstock, inventory_key: "feed:MOLF", note: "Beet molasses 80 Brix (sucrose 0.50, non-sugar organics 0.17, ash 0.10, water 0.23 kg/kg, ASSUMED), 2.02 t per kg of product; the carbon source and the largest mass input; no library process"}
+    - {chemical: corn-steep-liquor, role: feedstock, inventory_key: "feed:CSLF", note: "Corn steep liquor 31 mL/L of broth (CN102453740B), 0.25 kg per kg of product; no library process"}
+    - {chemical: betaine, role: feedstock, inventory_key: "feed:BETF", note: "Betaine 2.5 g/L (CN102453740B), 16.8 g per kg of product; no library process"}
+    - {chemical: dimethylbenzimidazole, role: feedstock, inventory_key: "feed:DMBF", note: "5,6-Dimethylbenzimidazole 90 mg/L (CN102453740B), 0.60 g per kg of product, about 6 times the stoichiometric need; no library process"}
+    - {chemical: cobalt-chloride, role: feedstock, inventory_key: "feed:COF", note: "Cobalt chloride hexahydrate, cobalt for 45 % incorporation into the corrinoid (ASSUMED), 0.56 kg per kg of product (0.139 kg of cobalt); no library process"}
+    - {chemical: diammonium-hydrogen-phosphate, role: feedstock, inventory_key: "feed:DAPF", note: "Diammonium phosphate 2 g/L (ASSUMED), 13.4 kg per kg of product; no library process"}
+    - {chemical: ammonium-hydroxide, role: feedstock, inventory_key: "feed:AMHF", note: "Aqueous ammonia 25 wt% (ammonium-hydroxide-1), the nitrogen source and pH control, 106 kg per kg of product"}
+    - {chemical: sodium-cyanide, role: feedstock, inventory_key: "feed:NACNF", note: "Sodium cyanide (sodium-cyanide-1), 1.25 mol per mol of corrinoid (US5026640A), 61 g per kg of product"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Sodium hydroxide 32 wt% for the cyanidation pH and 1 wt% for the resin cleaning (chlor-alkali-1), 4.0 kg of solution per kg of product (feed:NAOHF) and 317 kg of the 1 wt% solution (feed:CIPNF)"}
+    - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "feed:H2O2F", note: "Hydrogen peroxide 50 wt% for the cyanide destruction (hydrogen-peroxide-1), 26 g per kg of product"}
+    - {chemical: acetone, role: feedstock, inventory_key: "feed:ACEF", note: "Acetone make-up (acetone-1): 81 kg per kg of product, the loss of a recovery column at 95 % ASSUMED; the gross use is 1.6 t per kg"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRF", note: "Ambient air for the fermenters, 40.7 t per kg of product, and feed:AIRB, the boiler's combustion air, 0.56 t; no burden, left out of the PMI"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATP", note: "Process water for the medium and the column buffers, 7.5 t per kg of product"}
+  outputs:
+    - {chemical: cyanocobalamin, role: main-product, inventory_key: "product:B12P", note: "Crystalline cyanocobalamin, dried and unpackaged: 96.2 wt% cyanocobalamin, 3.5 wt% water, 0.3 wt% acetone as sold (99.7 % on the dried basis; the other corrinoids and impurities are not modelled), 9.8 t/a; 9.45 t/a as cyanocobalamin"}
+    - {chemical: biogas, role: by-product, inventory_key: "product:BGX", note: "Surplus biogas, 312 kg per kg of product (80 % of the methane), to upgrading or a flare outside the boundary: cut off, no credit"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "Digester effluent 8.9 t per kg of product with 0.097 kg of cobalt, 430 kg of COD and 3.1 kg of phosphorus per kg of product, to aerobic polishing; not credited"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "2.12 MWh per kg of product: the fermenters' agitators and compressors 1.98 MWh (core's fermenter model), the downstream 0.04 MWh"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.66 MWh of LP steam heat per kg (acetone column reboiler and dryer); the sterilisation and extraction heat (0.31 MWh) comes from the plant's biogas boiler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "6.3 MWh of heat rejected per kg: the fermenters' metabolic and agitation heat and the acetone condenser"}
+basis:
+  capacity: "9.8 t/a of dried crystalline cyanocobalamin (9.45 t/a as cyanocobalamin), 1.169 kg/h on average; 16 production fermenters of 120 m3 (105 m3 final volume, 190 h fed batch, 214 h occupancy), 628 batches in 8400 h on one downstream train (ASSUMED 350 operating days, DESIGN.md D-002, D-003)"
+  operating_hours_per_year: 8400
+  location: "Base case: a Chinese site (grid and coal-heavy steam in the LCA factors); an EU27 variant in the sensitivity (not chosen)"
+references:
+  - {title: "CN102453740B, Ningxia Duowei Pharmaceutical: culture medium and fermentation method for vitamin B12 by Pseudomonas denitrificans, 100 m3 examples: seed train 1 m3, 10 m3, 100 m3; sterilisation, medium, 177-189 h (read through the issue's dossier, not the patent text)", url: "https://patents.google.com/patent/CN102453740B"}
+  - {title: "CN101748177B, East China University of Science and Technology: optimised fermentation and synthetic medium (glucose, betaine, DMBI, cobalt feed, 29 g/L cells, 5 L scale; dossier)", url: "https://patents.google.com/patent/CN101748177B"}
+  - {title: "US4657859A and US5026640A, Richter Gedeon: treatment of B12-containing broth, resin adsorption and elution, cyanide conversion 1.1-2.0 mol per mol (dossier)", url: "https://patents.google.com/patent/US4657859A"}
+  - {title: "Li K-T et al. (2008) pH-stat control for industrial vitamin B12 by Pseudomonas denitrificans, Bioprocess Biosyst Eng 31:605-610 (214.3 mg/L at 120 m3; abstract level)", url: "https://pubmed.ncbi.nlm.nih.gov/18320234/"}
+  - {title: "Calvillo A, Pellicer T, Carnicer M, Planas A (2022) Bioprocess strategies for vitamin B12 production by microbial fermentation and its market applications. Bioengineering 9(8):365", doi: 10.3390/bioengineering9080365}
+  - {title: "EFSA FEEDAP Panel (2023) Safety and efficacy of vitamin B12 (cyanocobalamin) produced by Ensifer adhaerens CGMCC 19596. EFSA Journal 21(4):e07972 (specification: at least 96.0 % on the dried basis, loss on drying up to 12 %, acetone up to 0.5 %)", doi: 10.2903/j.efsa.2023.7972}
+  - {title: "Pirt SJ (1965) The maintenance energy of bacteria in growing cultures. Proc. R. Soc. Lond. B 163:224-231; Cooney CL, Wang DIC, Mateles RI (1969) Biotechnol. Bioeng. 11:269-281 (460 kJ per mol O2); as used by core's fermenter model", doi: 10.1002/bit.260110302}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/cyanocobalamin-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

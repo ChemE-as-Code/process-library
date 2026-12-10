@@ -8,6 +8,7 @@ files from them. Needs numpy (the 4x4 element balances, as core's fermenter modu
 from __future__ import annotations
 
 import math
+import os
 import re
 
 import numpy as np
@@ -95,6 +96,8 @@ Y_RESIN = 0.86       # US4657859A 77.7-88 % per stage
 Y_ALU = 0.92         # ASSUMED
 Y_CRYST = 0.92       # ASSUMED
 Y_DRY = 0.99         # filter and dryer losses ASSUMED
+_SC = float(os.environ.get('B12_DSP_SCALE', '1'))       # sensitivity runs only (scripts/sensitivity.py)
+Y_RESIN, Y_ALU, Y_CRYST = (min(0.98, y * _SC) for y in (Y_RESIN, Y_ALU, Y_CRYST))
 Y_DSP = Y_CLAR_CAKE * Y_CLAR_UF * Y_CN * Y_RESIN * Y_ALU * Y_CRYST * Y_DRY
 # product as sold
 PROD = {"B12": 0.945, "H2O": 0.052, "ACE": 0.003}
@@ -102,6 +105,10 @@ PROD_KG_YEAR = 10000.0
 prod_batch = PROD_KG_YEAR / BATCHES
 b12_prod = prod_batch * PROD["B12"]
 b12_broth = b12_prod / Y_DSP            # kg CNCbl-equivalent in the broth
+if os.environ.get('B12_TITRE'):          # sensitivity runs only: a titre in kg/m3, the product follows
+    b12_broth = float(os.environ['B12_TITRE']) * VF
+    b12_prod = b12_broth * Y_DSP
+    prod_batch = b12_prod / PROD['B12']
 TITRE = b12_broth / VF                  # kg/m3 as CNCbl
 hocbl_kg = b12_broth * M["HOCBL"] / M["B12"]
 HOC_TITRE = hocbl_kg / VF
@@ -153,7 +160,7 @@ O2_KMOL = -TOT["O2"]
 CO2_KMOL = TOT["CO2"]
 NH3_USED = -TOT["NH3"]                            # net, betaine returns some
 # air and vent
-VVM = 0.40
+VVM = float(os.environ.get('B12_VVM', '0.40'))
 NORMAL_VOLUME = 22.414
 AIR_KMOL = VVM * VF * 60.0 / NORMAL_VOLUME * T_FERM
 Y_O2_AIR_MASS = 0.2329

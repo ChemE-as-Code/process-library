@@ -95,14 +95,6 @@ feeds:
     direction: out
   - id: prod
     direction: out
-- id: AIRF
-  title: Sterile-filtered compressed air (fermenters)
-  category: raw_material
-  ports:
-  - id: seed
-    direction: out
-  - id: prod
-    direction: out
 - id: NACNF
   title: Sodium cyanide (sodium-cyanide-1)
   category: raw_material
@@ -136,12 +128,6 @@ feeds:
   - id: mxs2
     direction: out
   - id: mxa
-    direction: out
-- id: AIRB
-  title: Combustion air of the biogas boiler
-  category: raw_material
-  ports:
-  - id: out
     direction: out
 - id: LPS
   title: LP steam 450 kPa(a), purchased (utility-steam-ng-boiler)
@@ -202,9 +188,42 @@ feeds:
   - id: usp
     direction: out
     kind: energy
+  - id: r201
+    direction: out
+    kind: energy
   - id: dsp
     direction: out
     kind: energy
+  - id: pm101
+    direction: out
+    kind: energy
+  - id: pm102
+    direction: out
+    kind: energy
+  - id: r301
+    direction: out
+    kind: energy
+  - id: an401
+    direction: out
+    kind: energy
+- id: AIRF
+  title: Sterile-filtered compressed air (fermenters; ambient air, left out of the PMI)
+  category: utility
+  utility:
+    kind: other
+  ports:
+  - id: seed
+    direction: out
+  - id: prod
+    direction: out
+- id: AIRB
+  title: Combustion air of the biogas boiler (ambient air)
+  category: utility
+  utility:
+    kind: other
+  ports:
+  - id: out
+    direction: out
 products:
 - id: B12P
   title: Cyanocobalamin crystals, dried (product)
@@ -392,7 +411,7 @@ blocks:
     direction: out
   - id: s28
     direction: out
-  - id: s79
+  - id: s80
     direction: in
     kind: energy
 - id: CYAN
@@ -407,6 +426,9 @@ blocks:
     direction: in
   - id: s31
     direction: out
+  - id: s79
+    direction: in
+    kind: energy
 - id: RES
   title: Resin adsorption and elution
   class: Adsorbing
@@ -433,6 +455,9 @@ blocks:
     direction: out
   - id: s43
     direction: out
+  - id: s81
+    direction: in
+    kind: energy
 - id: POL
   title: Alumina polish
   class: Adsorbing
@@ -453,6 +478,9 @@ blocks:
     direction: out
   - id: s52
     direction: out
+  - id: s82
+    direction: in
+    kind: energy
 - id: CRYS
   title: Antisolvent crystallisation, filtration and drying
   class: Crystallizing
@@ -469,10 +497,10 @@ blocks:
     direction: out
   - id: s59
     direction: out
-  - id: s82
+  - id: s87
     direction: in
     kind: energy
-  - id: s83
+  - id: s88
     direction: out
     kind: energy
 - id: SOLV
@@ -497,10 +525,10 @@ blocks:
     direction: in
   - id: s61
     direction: out
-  - id: s80
+  - id: s85
     direction: in
     kind: energy
-  - id: s81
+  - id: s86
     direction: out
     kind: energy
 - id: CND
@@ -513,6 +541,9 @@ blocks:
     direction: out
   - id: s63
     direction: in
+  - id: s83
+    direction: in
+    kind: energy
 - id: WWT
   title: Anaerobic treatment (digester and biogas separation)
   class: ReactingChemicals
@@ -535,6 +566,9 @@ blocks:
     direction: out
   - id: s69
     direction: out
+  - id: s84
+    direction: in
+    kind: energy
 - id: BLR
   title: Biogas boiler
   class: ReactingChemicals
@@ -843,7 +877,7 @@ steps:
   - id: power
     direction: in
     kind: energy
-    delegates: s79
+    delegates: s80
 - id: UF101
   block: CLAR
   title: Ceramic ultrafiltration of the centrate
@@ -901,6 +935,10 @@ steps:
   - id: out
     direction: out
     delegates: s31
+  - id: power
+    direction: in
+    kind: energy
+    delegates: s79
 - id: AD201
   block: RES
   title: 'Macroporous-resin adsorption column (2 in parallel): load, wash, elute with 70 wt% acetone'
@@ -1010,6 +1048,10 @@ steps:
     direction: in
   - id: out
     direction: out
+  - id: power
+    direction: in
+    kind: energy
+    delegates: s81
 - id: MXS1
   block: RES
   title: 'Eluent make-up: fresh acetone, recovered acetone and water to 70 wt%'
@@ -1114,6 +1156,10 @@ steps:
     direction: in
   - id: out
     direction: out
+  - id: power
+    direction: in
+    kind: energy
+    delegates: s82
 - id: MXS2
   block: POL
   title: Alumina eluent make-up (70 wt% acetone)
@@ -1187,7 +1233,7 @@ steps:
   - id: chw
     direction: out
     kind: energy
-    delegates: s83
+    delegates: s88
 - id: DR501
   block: CRYS
   title: Vacuum dryer (323 K) and packing
@@ -1227,7 +1273,7 @@ steps:
   - id: heat
     direction: in
     kind: energy
-    delegates: s82
+    delegates: s87
 - id: COL601
   block: SOLV
   title: Acetone recovery column (distillate 97 wt% acetone)
@@ -1263,11 +1309,11 @@ steps:
   - id: reb
     direction: in
     kind: energy
-    delegates: s80
+    delegates: s85
   - id: con
     direction: out
     kind: energy
-    delegates: s81
+    delegates: s86
 - id: SPA
   block: SOLV
   title: Recovered acetone to its three uses
@@ -1303,6 +1349,10 @@ steps:
   - id: ox
     direction: in
     delegates: s63
+  - id: power
+    direction: in
+    kind: energy
+    delegates: s83
 - id: MX401
   block: WWT
   title: Equalisation of the organic waste streams
@@ -1344,6 +1394,10 @@ steps:
     direction: in
   - id: out
     direction: out
+  - id: power
+    direction: in
+    kind: energy
+    delegates: s84
 - id: GS401
   block: WWT
   title: Biogas separation
@@ -2580,8 +2634,8 @@ streams:
         value: 101.325
         provenance: assumed
         source: design basis, D-009
-      flow: {value: 1859.79, provenance: calculated, source: 'cheme process propagate: recycle COL601 from S42 S50 S51 S57 S59 (tear, wegstein)', fingerprint: 0a732ab3f9640fd8}
-      composition: {basis: mole_fraction, values: {H2O: 0.0906402, SUC: 0.0, NSM: 0.0, CSLO: 0.0, ASH: 0.0, NH3: 0.0, BET: 0.0, DMBI: 0.0, COCL: 0.0, DAP: 0.0, NH4CL: 0.0, X: 0.0, HOCBL: 0.0, B12: 0.0, B12S: 0.0, NACN: 0.0, NAOH: 0.0, NACNO: 0.0, H2O2: 0.0, ACE: 0.90936, O2: 0.0, N2: 0.0, CO2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle COL601 from S42 S50 S51 S57 S59 (tear, wegstein)', fingerprint: 0a732ab3f9640fd8}
+      flow: {value: 1859.79, provenance: calculated, source: 'cheme process propagate: recycle COL601 from S42 S50 S51 S57 S59 (tear, wegstein)', fingerprint: 5835835e5b6a165d}
+      composition: {basis: mole_fraction, values: {H2O: 0.0906402, SUC: 0.0, NSM: 0.0, CSLO: 0.0, ASH: 0.0, NH3: 0.0, BET: 0.0, DMBI: 0.0, COCL: 0.0, DAP: 0.0, NH4CL: 0.0, X: 0.0, HOCBL: 0.0, B12: 0.0, B12S: 0.0, NACN: 0.0, NAOH: 0.0, NACNO: 0.0, H2O2: 0.0, ACE: 0.90936, O2: 0.0, N2: 0.0, CO2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle COL601 from S42 S50 S51 S57 S59 (tear, wegstein)', fingerprint: 5835835e5b6a165d}
 - id: S61
   title: Column bottoms (water, residual acetone, corrinoids)
   from: COL601.btm
@@ -2856,6 +2910,17 @@ streams:
         provenance: assumed
         source: 'scripts/b12_build.py: 32564.7 kWh per batch: agitation 0.5 kW/m3 at 105 m3 over 190 h / 0.9 plus the compressors (D-005, D-009)'
 - id: S79
+  title: Cyanidation tank agitator
+  from: POWER.r201
+  to: R201.power
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1.49533
+        provenance: assumed
+        source: 'scripts/b12_build.py: 20 kWh per batch ASSUMED (D-009)'
+- id: S80
   title: Downstream drives, pumps and vacuum
   from: POWER.dsp
   to: CF101.power
@@ -2863,10 +2928,54 @@ streams:
   state:
     design:
       duty:
-        value: 48.5981
+        value: 35.1402
         provenance: assumed
-        source: 'scripts/b12_build.py: 650 kWh per batch ASSUMED, lumped on the decanter (D-009)'
-- id: S80
+        source: 'scripts/b12_build.py: 470 kWh per batch ASSUMED, lumped on the decanter (D-009)'
+- id: S81
+  title: PM101 drive
+  from: POWER.pm101
+  to: PM101.power
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 0.747664
+        provenance: assumed
+        source: 'scripts/b12_build.py: 10 kWh per batch ASSUMED (D-009)'
+- id: S82
+  title: PM102 drive
+  from: POWER.pm102
+  to: PM102.power
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 0.747664
+        provenance: assumed
+        source: 'scripts/b12_build.py: 10 kWh per batch ASSUMED (D-009)'
+- id: S83
+  title: R301 drive
+  from: POWER.r301
+  to: R301.power
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 0.747664
+        provenance: assumed
+        source: 'scripts/b12_build.py: 10 kWh per batch ASSUMED (D-009)'
+- id: S84
+  title: AN401 drive
+  from: POWER.an401
+  to: AN401.power
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 11.215
+        provenance: assumed
+        source: 'scripts/b12_build.py: 150 kWh per batch ASSUMED (D-009)'
+- id: S85
   title: Acetone column reboiler
   from: LPS.col601
   to: COL601.reb
@@ -2877,7 +2986,7 @@ streams:
         value: 774.921
         provenance: assumed
         source: 'scripts/b12_build.py: 24875 kg of distillate per batch x 1500 kJ/kg ASSUMED (D-009)'
-- id: S81
+- id: S86
   title: Acetone column condenser
   from: COL601.con
   to: CW.col601
@@ -2888,12 +2997,18 @@ streams:
         value: 671.598
         provenance: assumed
         source: 'scripts/b12_build.py: distillate x (1 + 1.5) x 520 kJ/kg latent heat of acetone, reflux 1.5 ASSUMED (D-009)'
-- id: S82
-  title: Dryer heat (calculated)
+- id: S87
+  title: Dryer heat
   from: LPS.dr501
   to: DR501.heat
   kind: energy
-- id: S83
+  state:
+    design:
+      duty:
+        value: 0.1391
+        provenance: assumed
+        source: 'scripts/b12_build.py: the dryer model''s own duty from `cheme process crystallizers` (cheme.process-dryer-duty): sensible, evaporation, efficiency 0.6 (D-009)'
+- id: S88
   title: Crystalliser cooling (calculated)
   from: CR501.chw
   to: CHW.cr501

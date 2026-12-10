@@ -97,6 +97,10 @@ def materials():
                 "provenance": "given",
                 "source": "NIST Chemistry WebBook, water, Antoine parameters of Stull (1947)"}
             e["normal_boiling_point"] = 373.12
+        if k in ("ASH", "NAOH", "SUC"):
+            e["pmi_class"] = "reagent"
+        if k == "ACE":
+            e["pmi_class"] = "solvent"
         e["liquid_heat_capacity"] = 75.29 if k == "H2O" else round(4.181 * e["molar_mass"], 3)
         comps.append(e)
     return {"schema": "cheme/process/v1", "kind": "materials", "components": comps,
@@ -238,7 +242,7 @@ def medium(w):
 NH3_SEED = SEED_KMOL_SUC * -c.GR["NH3"] * c.M["NH3"] * 1.02
 AMHS = {"NH3": NH3_SEED, "H2O": NH3_SEED * 3}
 AMHP = {"NH3": c.NH3_FED, "H2O": c.NH3_FED * 3}
-AIR_S_KMOL = 0.4 * c.V_SEED * 60.0 / c.NORMAL_VOLUME * 60.0   # 0.4 vvm over 60 h in the 10 m3 stage
+AIR_S_KMOL = c.VVM * c.V_SEED * 60.0 / c.NORMAL_VOLUME * 60.0   # 0.4 vvm over 60 h in the 10 m3 stage
 AIR_S = air(AIR_S_KMOL)
 AIR_P = air(c.AIR_KMOL)
 conv = {}
@@ -321,7 +325,7 @@ b12_xt = pl_cut["B12"] * c.Y_CRYST
 b12_cake = b12_xt * 0.99
 CAKE_LIQ = 0.3   # kg liquor per kg crystal, ASSUMED
 liq_ace_frac = (anti_ace * 0.97) / (anti_ace + pl_cut["H2O"])
-RECOV_COL = 0.95     # acetone recovery of the solvent column incl. condenser and vent losses, ASSUMED
+RECOV_COL = float(os.environ.get('B12_RECOV_COL', '0.95'))     # acetone recovery of the solvent column incl. condenser and vent losses, ASSUMED
 D1 = E1_MASS * 0.7
 D2 = E2_MASS * 0.7
 D3 = anti_ace
@@ -380,6 +384,7 @@ def S(frm, to, title, kg=None, T=None, P=None, kind=None, duty=None, flow_kgh=No
             BAL[d["id"]] = {"flow": flow, "composition": {k: v / tot for k, v in kg.items() if v > 0}}
     if duty is not None:
         state["duty"] = val(duty, "assumed", f"{SRC}: {src or title}")
+        BAL[d["id"]] = {"duty": duty}
     if state:
         d["state"] = {"design": state}
     STREAMS.append(d)
@@ -393,11 +398,11 @@ for f_, t_ in [("MOLF", "Beet molasses 80 Brix (no library process)"), ("CSLF", 
                ("DMBF", "5,6-Dimethylbenzimidazole (no library process)"), ("COF", "Cobalt(II) chloride hexahydrate (no library process)"),
                ("DAPF", "Diammonium hydrogen phosphate (no library process)"), ("SALF", "Mineral salts and trace metals (no library process)"),
                ("AMHF", "Ammonium hydroxide 25 wt% (ammonium-hydroxide-1), nitrogen source and pH control"),
-               ("AIRF", "Sterile-filtered compressed air (fermenters)"),
+               
                ("NACNF", "Sodium cyanide (sodium-cyanide-1)"), ("NAOHF", "Sodium hydroxide 32 wt% (chlor-alkali-1), cyanidation pH"),
                ("CIPNF", "Sodium hydroxide 1 wt% cleaning solution for the resin bed (made up from chlor-alkali-1)"),
                ("H2O2F", "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1), cyanide destruction"),
-               ("ACEF", "Acetone make-up (acetone-1)"), ("AIRB", "Combustion air of the biogas boiler")]:
+               ("ACEF", "Acetone make-up (acetone-1)"), ("PLACEHOLDER", "x")]:
     feed(f_, t_)
 feed("LPS", "LP steam 450 kPa(a), purchased (utility-steam-ng-boiler)", "utility",
      UT("steam", level="LP", pressure=val(450, "assumed", "design basis, D-009"),
@@ -406,6 +411,9 @@ feed("BGS", "Steam from the on-site biogas boiler (internal, D-010)", "utility",
      UT("steam", level="LP", pressure=val(450, "assumed", "D-009"), supply_temperature=val(421.1, "assumed", "saturation at 450 kPa(a)"),
         min_approach=val(10, "assumed", "D-009")))
 feed("POWER", "Electric power (grid)", "utility", UT("electricity"))
+feed("AIRF", "Sterile-filtered compressed air (fermenters; ambient air, left out of the PMI)", "utility", UT("other"))
+feed("AIRB", "Combustion air of the biogas boiler (ambient air)", "utility", UT("other"))
+del FEEDS["PLACEHOLDER"]
 product("B12P", "Cyanocobalamin crystals, dried (product)")
 product("VENT", "Fermenter and seed off-gas through the exhaust filters", "off_gas")
 product("STACK", "Boiler flue gas", "off_gas")
@@ -602,7 +610,7 @@ PV_KW_M3 = 0.5
 _area = 3.14159 * (4 * 120.0 / (3.14159 * 2)) ** (2 / 3) / 4 * 1.0     # 120 m3 vessel, H/D 2, m2
 _h_liq = c.VF / _area
 _p_mid = 150.0 + 0.5 * 1040 * 9.81 * _h_liq / 1000
-_vs = (0.4 * c.VF / 60.0) * (303.15 / 273.15) * (101.325 / _p_mid) / _area
+_vs = (c.VVM * c.VF / 60.0) * (303.15 / 273.15) * (101.325 / _p_mid) / _area
 KLA_DECLARED_1H = 3600 * 0.002 * (PV_KW_M3 * 1000) ** 0.7 * _vs ** 0.2
 DRIVE = 0.9
 R_GAS = 8.314
@@ -611,7 +619,7 @@ W_COMP = R_GAS * 298.15 / ((KAPPA - 1) / KAPPA) * ((250.0 / 101.325) ** ((KAPPA 
 KWH_COMP = W_COMP * (c.AIR_KMOL + AIR_S_KMOL) / 3600
 KWH_AGIT = PV_KW_M3 * c.VF * c.T_FERM / DRIVE + 1.0 * c.V_SEED * 60.0 / DRIVE
 KWH_USP = KWH_COMP + KWH_AGIT
-KWH_DSP = 650.0   # decanter, UF and column pumps, mixers, vacuum pump, WWT pumps, ASSUMED (D-009)
+KWH_DSP = 470.0   # decanter, UF and column pumps, mixers, vacuum pump, ASSUMED (D-009); with the four small drives below 650 kWh per batch
 
 
 def kw(mj):
@@ -641,10 +649,13 @@ S("E101.cw", "CW.e101", "Broth cooler", kind="energy", duty=kw(Q_E101), src="equ
 S("SD101.cw", "CW.sd101", "Seed fermenter cooling (calculated)", kind="energy")
 S("F101.cw", "CW.f101", "Fermenter cooling (calculated)", kind="energy")
 S("POWER.usp", "F101.power", "Fermenter agitators and air compressors", kind="energy", duty=kwh_to_kw(KWH_USP), src=f"{KWH_USP:.6g} kWh per batch: agitation {PV_KW_M3} kW/m3 at 105 m3 over 190 h / 0.9 plus the compressors (D-005, D-009)")
-S("POWER.dsp", "CF101.power", "Downstream drives, pumps and vacuum", kind="energy", duty=kwh_to_kw(KWH_DSP), src="650 kWh per batch ASSUMED, lumped on the decanter (D-009)")
+S("POWER.r201", "R201.power", "Cyanidation tank agitator", kind="energy", duty=kwh_to_kw(20.0), src="20 kWh per batch ASSUMED (D-009)")
+S("POWER.dsp", "CF101.power", "Downstream drives, pumps and vacuum", kind="energy", duty=kwh_to_kw(KWH_DSP), src="470 kWh per batch ASSUMED, lumped on the decanter (D-009)")
+for _n, _k in (("PM101", 10.0), ("PM102", 10.0), ("R301", 10.0), ("AN401", 150.0)):
+    S(f"POWER.{_n.lower()}", f"{_n}.power", f"{_n} drive", kind="energy", duty=kwh_to_kw(_k), src=f"{_k:g} kWh per batch ASSUMED (D-009)")
 S("LPS.col601", "COL601.reb", "Acetone column reboiler", kind="energy", duty=kw(Q_REB), src=f"{DIST_KG:.6g} kg of distillate per batch x 1500 kJ/kg ASSUMED (D-009)")
 S("COL601.con", "CW.col601", "Acetone column condenser", kind="energy", duty=kw(Q_CON), src="distillate x (1 + 1.5) x 520 kJ/kg latent heat of acetone, reflux 1.5 ASSUMED (D-009)")
-S("LPS.dr501", "DR501.heat", "Dryer heat (calculated)", kind="energy")
+S("LPS.dr501", "DR501.heat", "Dryer heat", kind="energy", duty=0.1391, src="the dryer model's own duty from `cheme process crystallizers` (cheme.process-dryer-duty): sensible, evaporation, efficiency 0.6 (D-009)")
 S("CR501.chw", "CHW.cr501", "Crystalliser cooling (calculated)", kind="energy")
 
 # design specifications and tears ----------------------------------------------------------------
@@ -683,7 +694,7 @@ STEPS["F101"]["fermenter"] = {
                "source": "D-005: Y_x/s 0.5 kg/kg, Y_p/s 0.01 kg/kg and m_s 0.02 kg/(kg h) ASSUMED: no kinetic or yield parameter set of this strain is published (dossier section 9); the titre and the 29 g/L cells are sourced (Li 2008; CN101748177B)"},
     "profile": [[h, s] for h, s in c.PROFILE], "trace_elements": ["Co", "P", "Cl"],
     "oxygen": {"saturation": 0.05, "provenance": "assumed", "source": "D-005: dissolved oxygen held at 5 % of air saturation, between the 8-10 % growth and the < 2 % production stages of the 120 m3 staging (Li et al. 2012 as quoted by the dossier)"},
-    "air": {"vvm": 0.4, "discharge_pressure": 250.0, "efficiency": ETA_C, "provenance": "assumed", "source": "D-005: 0.4 vvm ASSUMED (the patents' aeration is unusable; core fermenter reports the oxygen transfer)"},
+    "air": {"vvm": c.VVM, "discharge_pressure": 250.0, "efficiency": ETA_C, "provenance": "assumed", "source": "D-005: 0.4 vvm ASSUMED (the patents' aeration is unusable; core fermenter reports the oxygen transfer)"},
     "agitation": {"power_per_volume": PV_KW_M3, "drive_efficiency": DRIVE, "provenance": "assumed", "source": "D-005: derived from the required kLa, see DESIGN.md"},
     "cooling": {"ua": 150.0, "delta_t": 12.0, "provenance": "assumed", "source": "D-005: jacket and internal coils, ASSUMED"},
     "provenance": "assumed", "source": "D-005"}
