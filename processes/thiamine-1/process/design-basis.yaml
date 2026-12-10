@@ -1,0 +1,33 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Thiamine chloride hydrochloride by the Grewe diamine route, a continuous concept plant, issue
+# ChemE-as-Code/process-library#1408. Values marked ASSUMED are engineering choices of this concept study;
+# every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: dried thiamine chloride hydrochloride (99.7 wt%, 0.27 wt% ethanol) to packing at the battery limit
+  thiamine_t_per_year: 2000          # ASSUMED (D-002): about a fifth of the working value of 10^4 t/a world output (issue #1408), the size of one large producer's line
+  operating_hours_per_year: 8000     # ASSUMED (D-002)
+  kg_per_hour: 250.0
+feeds:
+  - {name: Acrylonitrile (acrylonitrile-1), source_of_values: "ASSUMED grade 99.75 wt% (D-005)"}
+  - {name: Liquid ammonia make-up (ammonia-1), source_of_values: "US 5 434 291 A Example 2 for the 25:1 loop; make-up from ASSUMED 99.5 % recovery (D-005)"}
+  - {name: "Methyl formate, sodium methoxide 30 wt% in methanol, 2-chloroaniline, acetamidine hydrochloride, 3-pentanone, 1-butanol, ethyl acetate, carbon disulfide (no library producers)", source_of_values: "ratios from US 3 954 756 A, US 4 716 243 A, EP 1 841 745 B1, US 11 834 425 B2 where named, otherwise ASSUMED (D-006 to D-011)"}
+  - {name: "alpha-Acetyl-gamma-butyrolactone and chlorine (chlor-alkali-1)", source_of_values: "US 11 618 727 B2 Example 1 (D-010)"}
+  - {name: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), anhydrous HCl, caustic soda 50 wt% (chlor-alkali-1), hydrogen peroxide 50 wt% (hydrogen-peroxide-1), acetic acid (acetic-acid-1), ethanol (ethanol-1), process water", source_of_values: "ratios of US 11 834 425 B2 Example 1 read as slight excesses over stoichiometry (D-012, D-013); the rest ASSUMED"}
+products:
+  - {name: Thiamine chloride hydrochloride, purity: "99.7 wt% by the model (patent example 98.8 % purity)", delivery: {temperature_K: 298.15, pressure_kPa_a: 101.325, battery_limit: packing (not in the boundary)}}
+  - {name: Recovered methanol co-product, note: "2.77 kg/kg, 95+ wt%; economic allocation with ASSUMED prices (D-014)"}
+  - {name: Organic residues, note: "1.55 kg/kg to hazardous-waste incineration"}
+  - {name: Aqueous effluents, note: "19.3 kg/kg with 0.58 kg/kg of NaCl cake separated; to treatment (2-chloroaniline traces controlled)"}
+utilities:
+  - {name: Electric power, use: "agitators, pumps, the ammonia loop (D-015)", note: ASSUMED}
+  - {name: MP steam, pressure_kPa_a: 1100, use: "solvent recovery columns, evaporators and the dryer (D-015)", note: ASSUMED}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "condensers (D-015)", note: ASSUMED}
+site:
+  location: ASSUMED generic site in China, not chosen
+  design_ambient_K: 298.15
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route: acrylonitrile to the Grewe diamine through the 2-chlorophenyl enamine (US 4 716 243 A, US 3 954 756 A, EP 1 841 745 B1), then the continuous thiazole route of US 11 834 425 B2 with the chloroketone of US 11 618 727 B2 (D-001)."
+  - "A continuous year-average plant although industrial practice is batch: the sourced thiazole part is continuous flow; no recipe is given (D-003)."
+  - "Every stream value is ASSUMED, written by scripts/thiamine_balance.py from conversions and recoveries; accuracy better than a factor of two is not claimed for the solvent flows or the utilities."

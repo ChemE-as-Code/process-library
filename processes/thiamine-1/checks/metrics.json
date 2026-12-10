@@ -1,0 +1,764 @@
+{
+  "case": "design",
+  "product": "THCL",
+  "component": "THCL",
+  "basis": "kg per kg of product",
+  "product_kg_h": 250.0,
+  "pmi": 25.4728,
+  "pmi_by_class": {
+    "reagents": 6.87947,
+    "solvents": 3.23263,
+    "water": 15.3607,
+    "consumables": 0.0,
+    "unclassified": 0.0
+  },
+  "cef": 24.4728,
+  "sef": 5.87947,
+  "solvent_intensity": 3.23263,
+  "water_intensity": 15.3607,
+  "solvent_fate": {
+    "recovered": 2.76681,
+    "incinerated": 0.482602,
+    "other_waste": 0.83741,
+    "emitted": 0.0,
+    "in_product": 0.00267389,
+    "unknown": 0.0
+  },
+  "inputs_kg_h": {
+    "reagents": 1719.87,
+    "solvents": 808.159,
+    "water": 3840.18,
+    "consumables": 0.0,
+    "unclassified": 0.0
+  },
+  "classes": [
+    {
+      "component": "ACN",
+      "pmi_class": "reagents",
+      "rule": "reactant of APN",
+      "kg_h": 99.2311
+    },
+    {
+      "component": "NH3",
+      "pmi_class": "reagents",
+      "rule": "reactant of APN",
+      "kg_h": 32.2636
+    },
+    {
+      "component": "MF",
+      "pmi_class": "reagents",
+      "rule": "reactant of FORM",
+      "kg_h": 165.834
+    },
+    {
+      "component": "MEOH",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 504.686
+    },
+    {
+      "component": "NAOME",
+      "pmi_class": "reagents",
+      "rule": "reactant of FORM",
+      "kg_h": 216.294
+    },
+    {
+      "component": "OCA",
+      "pmi_class": "reagents",
+      "rule": "reactant of ENAM",
+      "kg_h": 28.0028
+    },
+    {
+      "component": "HCL",
+      "pmi_class": "reagents",
+      "rule": "reactant of NEUT1",
+      "kg_h": 149.761
+    },
+    {
+      "component": "H2O",
+      "pmi_class": "water",
+      "rule": "formula H2O",
+      "kg_h": 3840.18
+    },
+    {
+      "component": "AMDHCL",
+      "pmi_class": "reagents",
+      "rule": "reactant of LIB",
+      "kg_h": 234.613
+    },
+    {
+      "component": "DEK",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 57.387
+    },
+    {
+      "component": "NAOH",
+      "pmi_class": "reagents",
+      "rule": "reactant of HYD",
+      "kg_h": 234.048
+    },
+    {
+      "component": "NBUOH",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 35.3866
+    },
+    {
+      "component": "ABL",
+      "pmi_class": "reagents",
+      "rule": "reactant of CHL",
+      "kg_h": 180.699
+    },
+    {
+      "component": "CL2",
+      "pmi_class": "reagents",
+      "rule": "reactant of CHL",
+      "kg_h": 96.9915
+    },
+    {
+      "component": "HOAC",
+      "pmi_class": "reagents",
+      "rule": "reactant of OPEN",
+      "kg_h": 99.5675
+    },
+    {
+      "component": "EA",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 27.9371
+    },
+    {
+      "component": "CS2",
+      "pmi_class": "reagents",
+      "rule": "reactant of DTC",
+      "kg_h": 82.7323
+    },
+    {
+      "component": "H2O2",
+      "pmi_class": "reagents",
+      "rule": "reactant of OX",
+      "kg_h": 99.8283
+    },
+    {
+      "component": "ETOH",
+      "pmi_class": "solvents",
+      "rule": "declared pmi_class solvent",
+      "kg_h": 182.762
+    }
+  ],
+  "consumables_kg_h": {},
+  "excluded": [
+    "POWER",
+    "MPS"
+  ],
+  "steps": [
+    {
+      "block": "APN",
+      "title": "Acrylonitrile amination to 3-aminopropionitrile",
+      "pmi": 0.525979,
+      "by_class": {
+        "reagents": 0.525979,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [],
+      "cumulative_pmi": 0.525979
+    },
+    {
+      "block": "FORM",
+      "title": "Formylation to the sodium enolate (methyl formate, methoxide)",
+      "pmi": 1.75972,
+      "by_class": {
+        "reagents": 0.992252,
+        "solvents": 0.767473,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN"
+      ],
+      "cumulative_pmi": 2.2857
+    },
+    {
+      "block": "ENAM",
+      "title": "Enamine with 2-chloroaniline in water",
+      "pmi": 9.50977,
+      "by_class": {
+        "reagents": 0.323481,
+        "solvents": 0.0,
+        "water": 9.18629,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "FORM",
+        "PYR"
+      ],
+      "cumulative_pmi": 17.015
+    },
+    {
+      "block": "PYR",
+      "title": "Pyrimidine ring closure with acetamidine",
+      "pmi": 2.95553,
+      "by_class": {
+        "reagents": 1.47471,
+        "solvents": 1.48082,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "ENAM",
+        "FORM"
+      ],
+      "cumulative_pmi": 17.015
+    },
+    {
+      "block": "GDA",
+      "title": "Alkaline hydrolysis and Grewe diamine isolation",
+      "pmi": 1.4748,
+      "by_class": {
+        "reagents": 0.26665,
+        "solvents": 0.141546,
+        "water": 1.0666,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "ENAM",
+        "FORM",
+        "PYR"
+      ],
+      "cumulative_pmi": 18.4898
+    },
+    {
+      "block": "CK",
+      "title": "3-Chloro-4-oxopentyl acetate from acetylbutyrolactone",
+      "pmi": 2.26396,
+      "by_class": {
+        "reagents": 1.56856,
+        "solvents": 0.111748,
+        "water": 0.583644,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [],
+      "cumulative_pmi": 2.26396
+    },
+    {
+      "block": "THIA",
+      "title": "Dithiocarbamate, cyclisation and thiothiamine",
+      "pmi": 5.14866,
+      "by_class": {
+        "reagents": 1.02378,
+        "solvents": 0.0,
+        "water": 4.12488,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "ENAM",
+        "FORM",
+        "GDA",
+        "OXID",
+        "PYR",
+        "SALT",
+        "SOLV"
+      ],
+      "cumulative_pmi": 25.4728
+    },
+    {
+      "block": "OXID",
+      "title": "Hydrogen peroxide oxidation to thiamine sulfate",
+      "pmi": 0.798626,
+      "by_class": {
+        "reagents": 0.399313,
+        "solvents": 0.0,
+        "water": 0.399313,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "ENAM",
+        "FORM",
+        "GDA",
+        "PYR",
+        "SALT",
+        "SOLV",
+        "THIA"
+      ],
+      "cumulative_pmi": 25.4728
+    },
+    {
+      "block": "SALT",
+      "title": "Chloride hydrochloride formation, filtration and drying",
+      "pmi": 0.30473,
+      "by_class": {
+        "reagents": 0.30473,
+        "solvents": 0.0,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "ENAM",
+        "FORM",
+        "GDA",
+        "OXID",
+        "PYR",
+        "SOLV",
+        "THIA"
+      ],
+      "cumulative_pmi": 25.4728
+    },
+    {
+      "block": "SOLV",
+      "title": "Ethanol recovery and distribution",
+      "pmi": 0.731047,
+      "by_class": {
+        "reagents": 0.0,
+        "solvents": 0.731047,
+        "water": 0.0,
+        "consumables": 0.0,
+        "unclassified": 0.0
+      },
+      "upstream": [
+        "APN",
+        "CK",
+        "ENAM",
+        "FORM",
+        "GDA",
+        "OXID",
+        "PYR",
+        "SALT",
+        "THIA"
+      ],
+      "cumulative_pmi": 25.4728
+    }
+  ],
+  "atom_economy": [
+    {
+      "reaction": "APN",
+      "by_product": {
+        "APN": 1.0
+      },
+      "desired": "APN"
+    },
+    {
+      "reaction": "BIS",
+      "by_product": {
+        "BIS": 1.0
+      },
+      "desired": "BIS"
+    },
+    {
+      "reaction": "FORM",
+      "by_product": {
+        "FNA": 0.606401,
+        "MEOH": 0.393599
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT1",
+      "by_product": {
+        "NACL": 0.645874,
+        "MEOH": 0.354126
+      },
+      "desired": null
+    },
+    {
+      "reaction": "ENAM",
+      "by_product": {
+        "EN": 0.755051,
+        "NACL": 0.187232,
+        "H2O": 0.0577171
+      },
+      "desired": null
+    },
+    {
+      "reaction": "PYR",
+      "by_product": {
+        "FAMP": 0.565723,
+        "OCA": 0.434277
+      },
+      "desired": null
+    },
+    {
+      "reaction": "LIB",
+      "by_product": {
+        "AMD": 0.390964,
+        "NACL": 0.393361,
+        "MEOH": 0.215675
+      },
+      "desired": null
+    },
+    {
+      "reaction": "HYD",
+      "by_product": {
+        "GDA": 0.670159,
+        "HCOONA": 0.329841
+      },
+      "desired": null
+    },
+    {
+      "reaction": "CHL",
+      "by_product": {
+        "CLABL": 0.816819,
+        "HCL": 0.183181
+      },
+      "desired": null
+    },
+    {
+      "reaction": "OPEN",
+      "by_product": {
+        "CK": 0.802314,
+        "CO2": 0.197686
+      },
+      "desired": null
+    },
+    {
+      "reaction": "DTC",
+      "by_product": {
+        "DTC": 1.0
+      },
+      "desired": "DTC"
+    },
+    {
+      "reaction": "CYC",
+      "by_product": {
+        "TT": 0.754376,
+        "HOAC": 0.152836,
+        "HCL": 0.092788
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT_HCL",
+      "by_product": {
+        "NACL": 0.764371,
+        "H2O": 0.235629
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT_AC",
+      "by_product": {
+        "NAOAC": 0.819938,
+        "H2O": 0.180062
+      },
+      "desired": null
+    },
+    {
+      "reaction": "OX",
+      "by_product": {
+        "TSUL": 0.909574,
+        "H2O": 0.0904256
+      },
+      "desired": null
+    },
+    {
+      "reaction": "SALT",
+      "by_product": {
+        "THCL": 0.774721,
+        "H2SO4": 0.225279
+      },
+      "desired": "THCL"
+    },
+    {
+      "reaction": "NEUT_Q",
+      "by_product": {
+        "NAOAC": 0.819938,
+        "H2O": 0.180062
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT_QH",
+      "by_product": {
+        "NACL": 0.764371,
+        "H2O": 0.235629
+      },
+      "desired": null
+    },
+    {
+      "reaction": "NEUT_F",
+      "by_product": {
+        "NACL": 0.764371,
+        "H2O": 0.235629
+      },
+      "desired": null
+    }
+  ],
+  "rme": [
+    {
+      "node": "RT1",
+      "product": "DTC",
+      "reactants": [
+        "CK",
+        "CS2",
+        "GDA"
+      ],
+      "reactants_kg_h": 489.159,
+      "product_kg_h": 412.938,
+      "rme": 0.84418
+    },
+    {
+      "node": "RS",
+      "product": "THCL",
+      "reactants": [
+        "HCL",
+        "TSUL"
+      ],
+      "reactants_kg_h": 405.447,
+      "product_kg_h": 251.256,
+      "rme": 0.619701
+    }
+  ],
+  "findings": [
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RA forms APN, BIS: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 589,
+      "ids": [
+        "RA"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RA"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RB forms FNA, MEOH: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 662,
+      "ids": [
+        "RB"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RB"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RC forms EN, H2O, MEOH, NACL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 718,
+      "ids": [
+        "RC"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RC"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RF forms H2O, NACL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 774,
+      "ids": [
+        "RF"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RF"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RL forms AMD, MEOH, NACL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 807,
+      "ids": [
+        "RL"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RL"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RD forms FAMP, OCA: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 853,
+      "ids": [
+        "RD"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RD"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RE forms GDA, HCOONA: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 923,
+      "ids": [
+        "RE"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RE"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RK1 forms CLABL, HCL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1008,
+      "ids": [
+        "RK1"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RK1"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RK2 forms CK, CO2: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1053,
+      "ids": [
+        "RK2"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RK2"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RQ forms H2O, NACL, NAOAC: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1110,
+      "ids": [
+        "RQ"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RQ"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RT2 forms HCL, HOAC, TT: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1272,
+      "ids": [
+        "RT2"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RT2"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RT3 forms H2O, NACL, NAOAC: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1293,
+      "ids": [
+        "RT3"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RT3"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "level": "info",
+      "rule": "cheme.metrics-rme-product",
+      "message": "step RO forms H2O, TSUL: which is the desired product is not stated, so no reaction mass efficiency",
+      "line": 1329,
+      "ids": [
+        "RO"
+      ],
+      "hint": "give --component with the desired product's id",
+      "key": "",
+      "box": null,
+      "crop": null,
+      "accepted": null,
+      "measured": null,
+      "id": "process/flowsheet.yaml#metrics-rme-product:RO"
+    }
+  ],
+  "inputs": {
+    "lca/lca.yaml": "sha256:7ffa614be6f65bee90bd10d55bd966d6d0d929271a5319c92c0688ed1e00d843",
+    "plant.yaml": "sha256:6fbab279035088372cf0d852fa8473b156d17a367bdc45d0ba88847ecf66e572",
+    "process/flowsheet.yaml": "sha256:3c6b18e98310c3961d15193d7fbc77eeda8e813db194f610b5761f7e52d5b2ab",
+    "process/materials.yaml": "sha256:34674b9a4502291b94bc2cd038abeb81ad9bc8cf6a34aab5cee927e004d60de3",
+    "process/reactions.yaml": "sha256:ede3f0ce74aeb134027b35be859fb6b9ef79659ba4f2de0853af887f0eac4adb"
+  }
+}
