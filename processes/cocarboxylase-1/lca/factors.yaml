@@ -29,6 +29,36 @@ sources:
     geography: ID
     year: 2024
     method: "one wet-process plant in Indonesia, CO2 only, coal-fired captive power, 36.8 % of it the sea transport of the rock; 1378.25 kg CO2 per tonne of P2O5"
+  - id: persson-2021
+    title: "Persson, Persson and Astrom (2021), Phosphorus recovery and chemical use at wastewater treatment plants, Sustainability 13(13), 7416"
+    provider: MDPI Sustainability, doi 10.3390/su13137416
+    version: 2021 paper, read in full (section 4)
+    url: https://www.mdpi.com/2071-1050/13/13/7416/htm
+    licence: "CC BY 4.0; one numerical value quoted with attribution (DESIGN.md D-014)"
+    publication: public
+    geography: SE
+    year: 2021
+    method: "0.395 kg CO2 per kg FeCl3 for virgin iron chloride, section 4 (Discussion), last paragraph, quoting the Sydvatten Climate Account Report 2020; boundary and GWP method not stated"
+  - id: lanxess-2025
+    title: "LANXESS, Lewatit Scopeblue brochure (version 02/2025): product carbon footprints of ion-exchange resins"
+    provider: LANXESS
+    version: 02/2025
+    url: https://lanxess.com/-/media/project/lanxess/corporate-internet/products-and-solutions/brands/lewatit/service-center-product-literature/lewatit_scopeblue_brochure_en_2025.pdf
+    licence: "one numerical value quoted as a fact with its citation (p. 9 figure); the brochure reserves all rights, nothing else copied (DESIGN.md D-014)"
+    publication: public
+    geography: DE
+    year: 2022
+    method: "cradle to gate, LANXESS PCF engine (certified to ISO 14067), 2.30 kg CO2-eq per litre of the weak-acid acrylic resin Lewatit S 8227 (2022); no absolute value for polystyrene resins is published, only relative savings"
+  - id: esig-ospa-2021
+    title: Eco-profile of the oxo alcohols (n-butanol and others), OSPA/ESIG, PlasticsEurope methodology v3.0
+    provider: European Solvents Industry Group (ESIG), Oxygenated Solvents Producers Association (OSPA)
+    version: after review, 22 November 2021
+    url: https://www.esig.org/wp-content/uploads/2021/12/Eco-profile_OSPA_after-review_22.11.2021.pdf
+    licence: "one published aggregated value quoted as a fact with its citation (section 1.4.2, p. 7; Table 13, p. 31); no table copied"
+    publication: public
+    geography: EU
+    year: 2018
+    method: "cradle to gate, European oxo-process industry average (3 plants), reference year 2018, EF 3.0 climate change: n-butanol 2.48 kg CO2-eq per kg"
   - id: own-derivation
     title: Arithmetic of cocarboxylase-1 on published or assumed numbers (DESIGN.md D-014)
     provider: ChemE-as-Code process library
@@ -157,3 +187,58 @@ factors:
     location: GB
     basis: "a municipal treatment factor stands for an industrial plant; the process effluent is a high-salt, phosphate-rich stream: the nitrification, phosphorus removal and sludge are not counted"
     validity: "none beyond a screening proxy"
+  - id: ferric-chloride-proxy
+    title: Ferric chloride (100 % FeCl3 basis), proxied by Swedish virgin iron chloride
+    unit: kg
+    values: {climate-change: 0.395}
+    status: PROXY
+    source: "Persson, Persson and Astrom 2021 (CC BY 4.0), section 4: 0.395 kg CO2 per kg FeCl3 for virgin iron chloride (from the Sydvatten Climate Account Report 2020)"
+    source_id: persson-2021
+    year: 2021
+    location: SE
+    basis: "a Swedish water utility's number stands for the FeCl3 of a German site; boundary and method not stated (CO2 per kg); a stoichiometric check, 0.656 kg Cl2 per kg FeCl3 at chlor-alkali-1's 0.70 kg CO2-eq per kg Cl2 (thiamine-1's screening chain), gives 0.46 before the iron and the energy, so the value is of the right size; a producer's 0.34 kg CO2-eq per kg of 40 % solution (0.85 per kg FeCl3 if per solution, basis not stated) is the high end of lca/screening/chain-range.md"
+    validity: "screening of the effluent's phosphorus precipitation only"
+  - id: sac-resin-proxy
+    title: Strong-acid cation resin (polystyrene-divinylbenzene), proxied by an acrylic weak-acid resin, per kg
+    unit: kg
+    values: {climate-change: 2.875}
+    status: PROXY
+    source: "LANXESS 2025: 2.30 kg CO2-eq per litre of Lewatit S 8227 (2022) / 0.8 kg per litre (D-010) = 2.875 per kg"
+    source_id: lanxess-2025
+    year: 2022
+    location: DE
+    basis: "the only open absolute PCF of an ion-exchange resin is of an acrylic weak-acid resin; a sulfonated polystyrene resin differs in kind (styrene, divinylbenzene, sulfuric acid or oleum); ASSUMED range x0.5 to x3"
+    validity: "screening of the resin used up by C-402 only"
+  - id: wba-resin-proxy
+    title: Weak-base anion resin (polystyrene), proxied by an acrylic weak-acid resin, per kg
+    unit: kg
+    values: {climate-change: 3.286}
+    status: PROXY
+    source: "LANXESS 2025: 2.30 kg CO2-eq per litre of Lewatit S 8227 (2022) / 0.7 kg per litre (D-010) = 3.286 per kg"
+    source_id: lanxess-2025
+    year: 2022
+    location: DE
+    basis: "as sac-resin-proxy; ASSUMED range x0.5 to x3"
+    validity: "screening of the resin used up by C-401 only"
+  - id: resin-incineration
+    title: Incineration of spent ion-exchange resin, its carbon burnt (per kg as used, 50 % water)
+    unit: kg
+    values: {climate-change: 1.2}
+    status: ESTIMATE
+    source: "ASSUMED 50 wt% water in the resin as used; the dry resin's carbon: sulfonated polystyrene C8H8SO3 52 wt% C, a dimethylaminomethyl polystyrene C11H15N 82 wt% C, taken as 65 % for both: 0.5 x 0.65 x 44.01/12.011 = 1.19, rounded"
+    source_id: own-derivation
+    year: 2026
+    location: DE
+    basis: "the incinerator's direct fossil CO2 only; support fuel and flue-gas treatment not counted"
+    validity: "spent resins of C-401 and C-402"
+  - id: extractant-proxy
+    title: Tri-n-octylamine / methyl isobutyl carbinol 75:25, stoichiometric proxy, per kg
+    unit: kg
+    values: {climate-change: 3.05}
+    status: PROXY
+    source: "trioctylamine: 3 octanol + NH3 -> TOA + 3 H2O, 1.105 kg octanol per kg / 0.95 x 2.48 (ESIG/OSPA 2021 n-butanol, an oxo alcohol standing for 1-octanol) = 2.88, plus 0.051 kg NH3 x 2.0 (ammonia-1 in thiamine-1's screening chain) = 0.10, plus one step of core's Tier 0 energy (0.3333 kWh x 0.18436 + 0.5556 kWh x 0.2361 = 0.19): 3.18; MIBC: 2.48 (the same oxo-alcohol proxy) + 0.19 = 2.67; 0.75 x 3.18 + 0.25 x 2.67 = 3.05"
+    source_id: esig-ospa-2021
+    year: 2018
+    location: EU
+    basis: "Tier 0 stoichiometry after Hischier et al. 2005 (core tier-defaults 1.0.0: 95 % yield, 0.3333 kWh electricity and 0.5556 kWh heat per kg, ASSUMED) on a European oxo-alcohol eco-profile; EF 3.0 method (method mix)"
+    validity: "the extractant make-up only (0.066 kg per kg)"

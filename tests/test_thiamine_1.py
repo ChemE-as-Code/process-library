@@ -158,3 +158,23 @@ def test_the_design_notes_state_the_corrected_sources() -> None:
     assert "-907 kJ/mol" in design
     assert "111-94-4" in design
     assert "only the run under carbon monoxide" in design or "run under carbon monoxide" in design
+
+
+def test_the_library_result_stays_partial_and_the_screening_chain_is_labelled() -> None:
+    import csv
+
+    proc = PROCESS
+    # the library's own result counts only the CO2 vent (every background a gap, D-017); the chain is in lca/screening/ (D-019)
+    assert "| Climate change | kg CO2-eq | 0.22179 |" in (proc / "lca" / "results.md").read_text(encoding="utf-8")
+    rows = [r for r in csv.DictReader((proc / "lca" / "screening" / "chain-contributions.csv").open(encoding="utf-8"))
+            if r["scenario"] == "baseline" and r["category"] == "climate-change"]
+    total = next(float(r["impact"]) for r in rows if r["key"] == "total")
+    assert total == pytest.approx(25.6, abs=0.05)
+    linked = {r["key"] for r in rows if r["key"].startswith("feed:")}
+    assert {"feed:ACNF", "feed:NAOMEF", "feed:AMDHCLF", "feed:MPS"} <= linked
+    rng = {r["quantity"]: float(r["kg_co2e_per_kg"]) for r in csv.DictReader((proc / "lca" / "screening" / "chain-range.csv").open(encoding="utf-8"))}
+    assert rng["floor"] < rng["low"] < rng["best"] < rng["high"]
+    assert (rng["low"], rng["high"]) == (pytest.approx(17.5, abs=0.05), pytest.approx(42.4, abs=0.05))
+    head = (proc / "lca" / "screening" / "chain-results.md").read_text(encoding="utf-8").splitlines()[0]
+    assert head.startswith("# Screening chain of thiamine-1")
+    assert "25.6" in (proc / "DESIGN.md").read_text(encoding="utf-8") and "25.6" in (proc / "README.md").read_text(encoding="utf-8")

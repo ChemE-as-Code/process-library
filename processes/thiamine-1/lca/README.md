@@ -11,3 +11,7 @@ Cradle-to-gate LCI per kg of dried thiamine chloride hydrochloride (`lca.yaml`),
   never zero: `results.md` therefore gives no impact total (ADR 0029).
 - `utilities.json` is written by `scripts/thiamine_balance.py` (the duties behind the energy streams).
 - `factors.yaml` carries only the packaged open screening factors (no factor applies to this plant: the DESNZ profile is for Great Britain).
+- **Screening chain** (`screening/`, DESIGN.md D-019): not an output of this folder's `cheme assess lca`. `scripts/lca_chain.py` links the library's
+  upstream datasets (recursively), open utility factors and stoichiometric proxies for the ten gaps in a scratch copy and runs core there:
+  `screening/chain-results.md` (core's report, with the gaps left) and `chain-contributions.csv`; `scripts/lca_range.py` writes `chain-range.md` and
+  `chain-range.csv`: **25.6 kg CO2-eq per kg** (economic shares), range 17.5 to 42.4, floor 14.0 without the proxies.

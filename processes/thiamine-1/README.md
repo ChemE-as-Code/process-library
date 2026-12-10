@@ -37,9 +37,12 @@ cheme process streams
 cheme process build
 cheme assess metrics --component THCL
 cheme assess lca --inventory --write
+cheme run scripts/lca_chain.py      # screening chain in build/chain/ -> lca/screening/ (D-019)
+python scripts/lca_range.py         # best estimate, floor and range -> lca/screening/chain-range.md
 ```
 
 ## Limits
 
 Solvent, utilities and the split of the 70.2 % are ASSUMED; the formylation uses the no-CO route (65 %, DESIGN.md D-006), the H2O2 demand follows the element balance (3 mol, D-012), no thermal screening was possible (safety/hazards.md); ten purchased inputs and
-all waste treatments are LCI gaps, so no impact total is given.
+all waste treatments are LCI gaps, so the library's result gives no impact total. A labelled screening chain (DESIGN.md D-019, `lca/screening/`) links the
+library's upstream entries and stoichiometric proxies: **25.6 kg CO2-eq per kg** (range 17.5 to 42.4, floor 14.0 without the proxies), with its gaps listed; not a supplier PCF.

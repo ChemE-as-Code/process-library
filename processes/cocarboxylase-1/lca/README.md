@@ -8,50 +8,63 @@ the foreground of the batch plant; no construction, no transport of supplies, no
 
 ## Result (climate change, GWP100, kg CO2e per kg)
 
-Partial screening carbon footprint **49.7** with gaps (thiamine, hydrochloric acid 33 %, methanol, the extractant, two resins, ferric chloride and their disposal),
-every factor a proxy or an estimate of one published number. It is a lower bound of a cradle-to-gate result: the gaps and the proxies (thermal-route
-P2O5 above the wet-process one) all add. Contributions (results.md): LP steam 28.8 (58 %), chilled water 5.0, P2O5 4.8, caustic soda 5.1, phosphoric acid 3.7,
-electricity 1.2, MP steam 0.75, rest below 1 each. 76 % of the steam is the evaporation of the HCl strip eluate. The once-through variant of the first version (the strip
-condensate neutralised) gave 59.0 (DESIGN.md D-017).
+| quantity | kg CO2e/kg | where |
+|---|---|---|
+| lower bound (this folder's core result, gaps excluded) | **58.2** (49.7 in the first version) | results.md, DESIGN.md D-014 |
+| best screening estimate (thiamine, HCl and methanol chained) | **92.5** | screening/chain-results.md, D-019 |
+| range | **80.0 to 137.4** | screening/chain-range.md |
+| best estimate with two effects / MVR on E-502 | 79.9 / 71.7 | screening/evaporator-options.md, D-018 |
+
+The library result (results.md) is a partial screening carbon footprint with gaps (thiamine, hydrochloric acid 33 %, methanol, the ferric phosphate sludge's disposal),
+every factor a proxy or an estimate of one published number: a lower bound. Contributions: LP steam 28.8 (50 %), ferric chloride 7.2, caustic soda 5.1, chilled water 5.0,
+P2O5 4.8, phosphoric acid 3.7, electricity 1.2, resins 1.2, MP steam 0.75, rest below 1 each. 76 % of the LP steam is the evaporation of the HCl strip eluate (E-502, D-018).
+The screening chain (`scripts/lca_chain.py`, a scratch copy; not an output of this folder's `cheme assess lca`) adds the thiamine at thiamine-1's own screening chain
+(25.6 kg CO2-eq per kg, its range 17.5 to 42.4: 33.0 per kg of product, 36 %), HCl (0.29) and methanol (0.97). The once-through variant of the first version (the strip
+condensate neutralised) gave 59.0 at the first version's factors (DESIGN.md D-017).
 
 | purchased input | per kg | factor and status | note |
 |---|---|---|---|
-| thiamine chloride hydrochloride | 1.29 kg | gap in the core run; linked to thiamine-1 (product THCL) in the Atlas build | thiamine-1 has no climate total yet (every contribution a gap, sited in China): the link adds structure, not a number; every 10 kg CO2e/kg of thiamine adds 12.9 |
-| phosphoric acid 85 %, P2O5 | 4.34, 3.47 kg | PROXY, wet-process P2O5 of one plant (Alimatun et al. 2024, CO2 only, CC BY 4.0) | lower bound and unrepresentative in kind (fertiliser grade, coal-fired power, 37 % sea transport); thermal P2O5 at 3 to 5 kg CO2e/kg would add about 6 to 13 (ASSUMED order, 1 kg/kg of P2O5 adds 3.5) |
+| thiamine chloride hydrochloride | 1.29 kg | gap here; linked to thiamine-1 (product THCL) for the Atlas build; 25.6 per kg in the screening chain | thiamine-1's own result has no total (ADR 0029); its screening chain: 10 Tier 0 proxies are 45 % of it |
+| phosphoric acid 85 %, P2O5 | 4.34, 3.47 kg | PROXY, wet-process P2O5 of one plant (Alimatun et al. 2024, CO2 only, CC BY 4.0) | lower bound and unrepresentative in kind (fertiliser grade, coal-fired power, 37 % sea transport); x1 to x2 in the range |
 | caustic soda (10, 1.5, 20 wt%) | 85 kg of solutions | ESTIMATE from Euro Chlor 2022, Table 11 (EF method, 0.66 kg CO2-eq per kg NaOH) | |
-| hydrochloric acid 33 % | 3.0 kg | gap in the core run; linked to hydrogen-chloride-1 | 0.99 kg HCl (100 %) per kg; at 0.5 to 1.5 kg CO2e per kg HCl (ASSUMED order) 0.5 to 1.5, while the once-through variant had 13.4 kg HCl (7 to 20) |
-| methanol | 1.2 kg | gap in the core run; linked to methanol-1 | |
-| ferric chloride (phosphorus precipitation) | 18.1 kg | gap | ASSUMED 1.5 mol Fe per mol P removed at 90 % removal; about 15 kg of sludge per kg |
-| steam, electricity, cooling, chilling | 125 kWh, 6.7 kWh, 15 + 109 kWh | ESTIMATE / PUBLISHED (DESNZ 2026, UK as proxy) | gas boiler 90 %, chiller COP 4 ASSUMED |
+| hydrochloric acid 33 % | 3.0 kg | gap here; linked to hydrogen-chloride-1; 0.095 per kg in the screening chain (UK grid) | |
+| methanol | 1.2 kg | gap here; linked to methanol-1; 0.81 per kg in the screening chain | |
+| ferric chloride (phosphorus precipitation) | 18.1 kg | PROXY 0.395 per kg FeCl3 (Persson et al. 2021, CC BY 4.0) | ASSUMED 1.5 mol Fe per mol P removed at 90 % removal; 0.34 to 0.85 in the range; the sludge's disposal (about 15 kg) is a gap |
+| ion-exchange resins | 0.25 + 0.03 kg | PROXY 2.875 and 3.286 per kg (LANXESS 2025, acrylic resin 2.30 per litre); incineration 1.2 per kg (ESTIMATE) | x0.5 to x3 in the range |
+| extractant (TOA/MIBC) | 0.066 kg | PROXY 3.05 per kg (Tier 0 on the ESIG/OSPA oxo-alcohol eco-profile) | |
+| steam, electricity, cooling, chilling | 125 kWh, 6.7 kWh, 15 + 109 kWh | ESTIMATE / PUBLISHED (DESNZ 2026, UK as proxy) | gas boiler 90 %, chiller COP 4 ASSUMED; the German grid (EEA 0.291) is the range's high end |
 
 ## Eutrophication (outside the library tools)
 
 The library's LCA tools characterise climate change only. The phosphorus load is an inventory fact: 2.56 kg P per kg (7.85 kg PO4) leave in the
 effluent as sodium phosphates (`python scripts/balance.py`), at about 3 g P/L. With an ASSUMED 90 % phosphorus removal by chemical precipitation:
 **0.79 kg PO4-eq per kg** with CML-IA (1 kg PO4-eq per kg PO4 emitted to fresh water, by definition of the reference) or **0.26 kg P-eq per kg** with EF 3.1
-(0.39 kg PO4-eq at 95 %, 1.57 at 80 %). The removal itself needs about 18 kg of ferric chloride per kg of product (counted as a consumable, gap in the footprint) and
+(0.39 kg PO4-eq at 95 %, 1.57 at 80 %). The removal itself needs about 18 kg of ferric chloride per kg of product (counted as a consumable, 7.2 kg CO2e per kg in the footprint) and
 leaves about 15 kg of sludge; recovering the back-extract's disodium phosphate (about 15 wt%) is the alternative. The caustic soda adds about 4E-3 kg P-eq per kg
 (5.0E-4 kg P-eq per kg NaOH, Euro Chlor Table 11). The effluent also carries 0.10 kg N per kg (thiamine esters lost in the column cuts and cake liquor) and 1.2 kg Cl
 per kg as NaCl (12 kg more from the ferric chloride); no nitrogen characterisation factor was read.
 
 ## Sensitivities (scripts/sensitivity.py, D-016, D-017)
 
-| case | PMI | water | partial GWP | effluent kg/kg |
+| case | PMI | water | partial GWP (lower bound) | effluent kg/kg |
 |---|---|---|---|---|
-| base (strip acid recycled; PMI includes the 18.1 kg/kg of ferric chloride) | 898 | 862 | 49.7 | 854 |
-| HCl strip 1 CV instead of 2 | 894 | 858 | 36.3 | 850 |
-| C402 rinse 3 CV instead of 6 (C401 1.5 instead of 3) | 695 | 658 | 49.6 | 652 |
-| once-through HCl (first version, condensate neutralised; no ferric chloride in its PMI) | 1079 | 1034 | 59.0 | 1050 |
+| base (strip acid recycled; PMI includes the 18.1 kg/kg of ferric chloride) | 898 | 862 | 58.2 | 854 |
+| HCl strip 1 CV instead of 2 | 894 | 858 | 44.8 | 850 |
+| C402 rinse 3 CV instead of 6 (C401 1.5 instead of 3) | 695 | 658 | 58.1 | 652 |
+| once-through HCl (first version, condensate neutralised; no ferric chloride; first version's factors, not rerun) | 1079 | 1034 | 59.0 | 1050 |
+
+E-502 options and the azeotrope's effect on the HCl split: lca/screening/evaporator-options.md and chain-range.md (DESIGN.md D-018).
 
 The base case without the ferric chloride has PMI 880. PMI without water is 18.7 (sEF 16.5 without the ferric chloride, 34.6 with it).
 
-TMP not recycled (hand, linear unit model): thiamine 3.54 kg/kg instead of 1.29 (+2.25 kg, adds 22.5 kg CO2e per 10 kg CO2e/kg of thiamine) and
+TMP not recycled (hand, linear unit model): thiamine 3.54 kg/kg instead of 1.29 (+2.25 kg, adds 58 kg CO2e/kg at the thiamine chain's 25.6) and
 2.16 kg of TMP per kg of product as a co-product; allocation by price ratio p of TMP to product gives the product the share 1/(1 + 2.16 p) of the
 burdens (p = 0.1: 82 %, p = 0.3: 61 %). Isolating the TMP as in the patent (2 L of methanol per 153 g of TMP bishydrochloride) would add about 13 kg of methanol
-per kg of the salt before recovery. The grid factor (UK 0.184 kg CO2e/kWh) is a minor term (1.2 of 49.7).
+per kg of the salt before recovery. The grid factor (UK 0.184 kg CO2e/kWh) is a minor term (1.2 of 58.2).
 
 ## Data quality
 
 `cheme assess lca --coverage`: DQR 1.67 (TfS), PEF-style 2.25, primary data share 0 %, weakest indicator technological representativeness; geography
 (UK factors for Germany) and method mix (EF for the caustic soda, CO2 only for the phosphates, IPCC for the rest) are flagged. Euro Chlor 2022 (report, Table 11)
-and Alimatun et al. 2024 (abstract, CC BY 4.0) were read at the source; the Euro Chlor report states no licence terms.
+and Alimatun et al. 2024 (abstract, CC BY 4.0) were read at the source; the Euro Chlor report states no licence terms. Persson et al. 2021 (CC BY 4.0), the LANXESS
+brochure (p. 9, one value quoted) and the ESIG/OSPA eco-profile (Table 13) are cited in lca/factors.yaml (DESIGN.md SRC-9 to SRC-11).

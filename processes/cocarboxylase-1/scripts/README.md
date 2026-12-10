@@ -22,3 +22,8 @@ A generator takes the sheet file as its argument and edits it in place, starting
 frame (for a new sheet: the one `cheme sheet new` wrote).
 
 `agent-run/` holds the runner and prompts of a staged agent design run (see its README).
+
+Engineering and LCA scripts: `balance.py` (mass and elements), `thiamine_units_model.py` (D-015), `sensitivity.py` (D-016);
+`evaporator_options.py` (D-018: E-502 single, two and three effects and MVR, the azeotrope check; needs core's `props` and `cantera` extras);
+`lca_chain.py` (D-019: the screening chain in build/chain/, after processes/thiamine-1/scripts/lca_chain.py) and `lca_range.py` (lower bound,
+best estimate, range and the E-502 options applied). Their outputs are in lca/screening/, never the committed lca/ results.
