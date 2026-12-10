@@ -1,0 +1,73 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:e743d37d79a900dc05b2db26b812d028731177e113f5944f452a3ba1f51dea7f
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Biogas from cattle slurry and hygienised biowastes, upgraded to biomethane (DESIGN.md D-001).
+# The substrates are NONCONVENTIONAL. Their volatile solids (VS) are represented by LUMPED model
+# components with a nominal formula, so that elements balance and Buswell's stoichiometry gives
+# the gas (DESIGN.md D-004), not by molecular identities:
+# - CARB: the digestible carbohydrate fraction, as the anhydrohexose unit C6H10O5 (50 mol% CH4
+#   in its gas, as FNR's Guide to Biogas, Table 2.3, gives for digestible carbohydrates);
+# - LIPID: the digestible fat fraction, as triolein C57H104O6 (70 mol% CH4 by Buswell);
+# - RVS: the VS that the digesters do not convert (refractory fibre, undigested protein and
+#   biomass), as C6H10O5 with no reaction; it leaves with the digestate;
+# - ASH: the mineral dry matter, as silica (lumped).
+# Protein and its nitrogen are not represented (DESIGN.md L-3). No CAS is given for lumped
+# components; molar masses of the lumps from the IUPAC 2021 abridged standard atomic weights.
+# Gas data printed by `cheme chemistry thermo` (chemicals 1.5.2, offline; sources on each entry).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carb
+    Label: Digestible carbohydrate (anhydrohexose unit; lumped model component)
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: lipid
+    Label: Digestible fat (as triolein; lumped model component)
+    MolecularFormula: C57H104O6
+    MolecularWeight: {value: 885.453, unit: kg/kmol}
+  - id: rvs
+    Label: Volatile solids not converted (as C6H10O5; lumped model component)
+    MolecularFormula: C6H10O5
+    MolecularWeight: {value: 162.141, unit: kg/kmol}
+  - id: ash
+    Label: Mineral dry matter (as silica; lumped model component)
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: methane_biogenic
+    Label: Methane (biogenic)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: carbon_dioxide_biogenic
+    Label: Carbon dioxide (biogenic)
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: n2
+    Label: Nitrogen (with the argon of the air)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}

@@ -6,28 +6,175 @@
 # The converter outlet S6 has no line: R-101 is close-coupled to E-101. The internal ammonia
 # phosphate and HCN reflux loops are inside the lumped columns. Pressure classes come with the
 # pipe specs.
-schema: cheme/lines/v1
+schema: pac/line-list/0.2
 lines:
-  - {number: NG-101, from: B/L, to: M-101, nominal_diameter: DN150, fluid: Natural gas, notes: "S1, 400 kPa(a)"}
-  - {number: NH3-102, from: B/L, to: E-001, nominal_diameter: DN40, fluid: Liquid ammonia, notes: "S2 from ammonia-1"}
-  - {number: NH3-103, from: E-001, to: M-101, nominal_diameter: DN100, fluid: Ammonia vapour, notes: "S2B"}
-  - {number: PA-104, from: B/L, to: K-101, nominal_diameter: DN700, fluid: Air, notes: "S3 blower intake"}
-  - {number: PA-105, from: K-101, to: M-101, nominal_diameter: DN600, fluid: Air, notes: "S4"}
-  - {number: NH3-106, from: C-101, to: M-101, nominal_diameter: DN100, fluid: Recycle ammonia, notes: "S9"}
-  - {number: PG-107, from: M-101, to: R-101, nominal_diameter: DN700, fluid: Converter feed, notes: "S5, flammable mixture (D-005)"}
-  - {number: PG-108, from: E-101, to: C-101, nominal_diameter: DN1000, fluid: Converter gas, notes: "S7, 523 K"}
-  - {number: PG-109, from: C-101, to: C-201, nominal_diameter: DN800, fluid: HCN gas, notes: "S8, 8.5 mol% HCN"}
-  - {number: PW-110, from: C-101, to: B/L, nominal_diameter: DN25, fluid: Process water, notes: "S10 to wastewater treatment"}
-  - {number: TG-111, from: C-201, to: B-301, nominal_diameter: DN600, fluid: Tail gas, notes: "S11"}
-  - {number: HW-112, from: C-201, to: C-202, nominal_diameter: DN200, fluid: Rich HCN water, notes: "S12"}
-  - {number: HCN-113, from: C-202, to: R-401, nominal_diameter: DN40, fluid: Liquid HCN, notes: "S13, stabilised"}
-  - {number: LW-114, from: C-202, to: E-202, nominal_diameter: DN200, fluid: Stripper bottoms, notes: "S14"}
-  - {number: LW-115, from: E-202, to: C-201, nominal_diameter: DN200, fluid: Lean water, notes: "S14B and S15 (purge take-off on this line)"}
-  - {number: PW-116, from: LW-115, to: B/L, nominal_diameter: DN32, fluid: Process water purge, notes: "S16 to cyanide destruction"}
-  - {number: CS-117, from: B/L, to: R-401, nominal_diameter: DN50, fluid: Caustic soda 50 wt%, notes: "S20 from chlor-alkali-1"}
-  - {number: SC-118, from: R-401, to: CR-401, nominal_diameter: DN50, fluid: Sodium cyanide solution, notes: "S21"}
-  - {number: VV-119, from: CR-401, to: E-401, nominal_diameter: DN1200, fluid: Vacuum vapour, notes: "S23, 13.3 kPa(a)"}
-  - {number: VV-120, from: DR-401, to: E-401, nominal_diameter: DN200, fluid: Dryer vapour, notes: "S24"}
-  - {number: PW-121, from: E-401, to: B/L, nominal_diameter: DN50, fluid: Condensate, notes: "S26 to wastewater treatment"}
-  - {number: CA-122, from: B/L, to: B-301, nominal_diameter: DN600, fluid: Combustion air, notes: "S30"}
-  - {number: FG-123, from: B-301, to: B/L, nominal_diameter: DN1100, fluid: Flue gas, notes: "S31 to stack"}
+  - id: ln_ng_101
+    LineNumber: NG-101
+    NominalDiameterRepresentation: DN150
+    from: battery_limit
+    to: eq_m101
+    service: Natural gas
+    note: 'S1, 400 kPa(a)'
+    x-cheme: {from: B/L}
+  - id: ln_nh3_102
+    LineNumber: NH3-102
+    NominalDiameterRepresentation: DN40
+    from: battery_limit
+    to: eq_e001
+    service: Liquid ammonia
+    note: S2 from ammonia-1
+    x-cheme: {from: B/L}
+  - id: ln_nh3_103
+    LineNumber: NH3-103
+    NominalDiameterRepresentation: DN100
+    from: eq_e001
+    to: eq_m101
+    service: Ammonia vapour
+    note: S2B
+  - id: ln_pa_104
+    LineNumber: PA-104
+    NominalDiameterRepresentation: DN700
+    from: battery_limit
+    to: eq_k101
+    service: Air
+    note: S3 blower intake
+    x-cheme: {from: B/L}
+  - id: ln_pa_105
+    LineNumber: PA-105
+    NominalDiameterRepresentation: DN600
+    from: eq_k101
+    to: eq_m101
+    service: Air
+    note: S4
+  - id: ln_nh3_106
+    LineNumber: NH3-106
+    NominalDiameterRepresentation: DN100
+    from: eq_c101
+    to: eq_m101
+    service: Recycle ammonia
+    note: S9
+  - id: ln_pg_107
+    LineNumber: PG-107
+    NominalDiameterRepresentation: DN700
+    from: eq_m101
+    to: eq_r101
+    service: Converter feed
+    note: 'S5, flammable mixture (D-005)'
+  - id: ln_pg_108
+    LineNumber: PG-108
+    NominalDiameterRepresentation: DN1000
+    from: eq_e101
+    to: eq_c101
+    service: Converter gas
+    note: 'S7, 523 K'
+  - id: ln_pg_109
+    LineNumber: PG-109
+    NominalDiameterRepresentation: DN800
+    from: eq_c101
+    to: eq_c201
+    service: HCN gas
+    note: 'S8, 8.5 mol% HCN'
+  - id: ln_pw_110
+    LineNumber: PW-110
+    NominalDiameterRepresentation: DN25
+    from: eq_c101
+    to: battery_limit
+    service: Process water
+    note: S10 to wastewater treatment
+    x-cheme: {to: B/L}
+  - id: ln_tg_111
+    LineNumber: TG-111
+    NominalDiameterRepresentation: DN600
+    from: eq_c201
+    to: eq_b301
+    service: Tail gas
+    note: S11
+  - id: ln_hw_112
+    LineNumber: HW-112
+    NominalDiameterRepresentation: DN200
+    from: eq_c201
+    to: eq_c202
+    service: Rich HCN water
+    note: S12
+  - id: ln_hcn_113
+    LineNumber: HCN-113
+    NominalDiameterRepresentation: DN40
+    from: eq_c202
+    to: eq_r401
+    service: Liquid HCN
+    note: 'S13, stabilised'
+  - id: ln_lw_114
+    LineNumber: LW-114
+    NominalDiameterRepresentation: DN200
+    from: eq_c202
+    to: eq_e202
+    service: Stripper bottoms
+    note: S14
+  - id: ln_lw_115
+    LineNumber: LW-115
+    NominalDiameterRepresentation: DN200
+    from: eq_e202
+    to: eq_c201
+    service: Lean water
+    note: S14B and S15 (purge take-off on this line)
+  - id: ln_pw_116
+    LineNumber: PW-116
+    NominalDiameterRepresentation: DN32
+    from: ln_lw_115
+    to: battery_limit
+    service: Process water purge
+    note: S16 to cyanide destruction
+    x-cheme: {to: B/L}
+  - id: ln_cs_117
+    LineNumber: CS-117
+    NominalDiameterRepresentation: DN50
+    from: battery_limit
+    to: eq_r401
+    service: Caustic soda 50 wt%
+    note: S20 from chlor-alkali-1
+    x-cheme: {from: B/L}
+  - id: ln_sc_118
+    LineNumber: SC-118
+    NominalDiameterRepresentation: DN50
+    from: eq_r401
+    to: eq_cr401
+    service: Sodium cyanide solution
+    note: S21
+  - id: ln_vv_119
+    LineNumber: VV-119
+    NominalDiameterRepresentation: DN1200
+    from: eq_cr401
+    to: eq_e401
+    service: Vacuum vapour
+    note: 'S23, 13.3 kPa(a)'
+  - id: ln_vv_120
+    LineNumber: VV-120
+    NominalDiameterRepresentation: DN200
+    from: eq_dr401
+    to: eq_e401
+    service: Dryer vapour
+    note: S24
+  - id: ln_pw_121
+    LineNumber: PW-121
+    NominalDiameterRepresentation: DN50
+    from: eq_e401
+    to: battery_limit
+    service: Condensate
+    note: S26 to wastewater treatment
+    x-cheme: {to: B/L}
+  - id: ln_ca_122
+    LineNumber: CA-122
+    NominalDiameterRepresentation: DN600
+    from: battery_limit
+    to: eq_b301
+    service: Combustion air
+    note: S30
+    x-cheme: {from: B/L}
+  - id: ln_fg_123
+    LineNumber: FG-123
+    NominalDiameterRepresentation: DN1100
+    from: eq_b301
+    to: battery_limit
+    service: Flue gas
+    note: S31 to stack
+    x-cheme: {to: B/L}

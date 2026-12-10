@@ -1,0 +1,135 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:01d06d5e52789cfbf0f6eccdcd9ffc7b0dc64658dccb5235abdcbebad8150048
+#
+# The header of process/materials.yaml:
+# Components and templates of titanium-dioxide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Chloride route (DESIGN.md D-001). Gas data printed by `cheme chemistry thermo --fit
+# 298.15,1800` (chemicals 1.5.2 / thermo 0.6.1: formation data ATcT and CRC, Cp fitted to the
+# packages' TRCIG, JANAF and HEOS sets), single facts with their package and method (library ADR
+# 0037). Underlying works (DESIGN.md SRC-2, not read here): the Active Thermochemical Tables, the
+# CRC Handbook of Chemistry and Physics (tables packaged in chemicals), the TRC ideal-gas tables,
+# the NIST-JANAF tables, CoolProp's reference equations of state, Matthews' critical constants
+# and Yaws' acentric factors. Solids are separate components (`phase: solid`) without ideal-gas data: core has no
+# condensed-phase enthalpy in a flowsheet step, so the duties come from scripts/energy_balance.py
+# (DESIGN.md L-1). Lumps (D-003): FeO stands for every chlorinatable oxide impurity of the
+# feedstock (Fe, Mn, Mg, Al, V oxides), SiO2 for the non-chlorinating inerts (silica, zircon),
+# C for the fixed carbon of the calcined petroleum coke (its sulfur, ash and volatiles are not
+# modelled). The scrubber and neutraliser species are dissolved pseudo-components.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: titanium_dioxide_rutile
+    Label: Titanium dioxide (rutile)
+    CASRegistryNumber: 1317-80-2
+    MolecularFormula: TiO2
+    MolecularWeight: {value: 79.865, unit: kg/kmol}
+  - id: feo
+    Label: Chlorinatable oxide impurities (lumped as iron(II) oxide)
+    CASRegistryNumber: 1345-25-1
+    MolecularFormula: FeO
+    MolecularWeight: {value: 71.844, unit: kg/kmol}
+  - id: sio2
+    Label: Non-chlorinating inerts (lumped as silica)
+    CASRegistryNumber: 14808-60-7
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: c
+    Label: Carbon (fixed carbon of the calcined petroleum coke)
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: fecl2
+    Label: Iron(II) chloride (metal chlorides lumped)
+    CASRegistryNumber: 7758-94-3
+    MolecularFormula: FeCl2
+    MolecularWeight: {value: 126.750, unit: kg/kmol}
+  - id: calcium_oxide_lime
+    Label: Calcium oxide (lime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: feoh2
+    Label: Iron(II) hydroxide (precipitated metal hydroxides lumped)
+    CASRegistryNumber: 18624-44-7
+    MolecularFormula: Fe(OH)2
+    MolecularWeight: {value: 89.859, unit: kg/kmol}
+  - id: titanium_tetrachloride
+    Label: Titanium tetrachloride
+    CASRegistryNumber: 7550-45-0
+    MolecularFormula: TiCl4
+    MolecularWeight: {value: 189.678, unit: kg/kmol}
+    NormalBoilingPoint: {value: 409.6, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.906, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.11, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.461, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.15, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: sodium_hypochlorite_dissolved
+    Label: Sodium hypochlorite (dissolved)
+    CASRegistryNumber: 7681-52-9
+    MolecularFormula: NaOCl
+    MolecularWeight: {value: 74.442, unit: kg/kmol}
+  - id: calcium_chloride_dissolved
+    Label: Calcium chloride (dissolved)
+    CASRegistryNumber: 10043-52-4
+    MolecularFormula: CaCl2
+    MolecularWeight: {value: 110.984, unit: kg/kmol}

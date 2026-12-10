@@ -1,0 +1,88 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:1ac3d2737a02e34504143f6b943504862053bfb473eeebbab5c2f66bde0a68bc
+#
+# The header of process/materials.yaml:
+# Components and templates of copper-i-chloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The chloride brine is carried as molecular pseudo-components (NaCl, HCl, CuCl and CuCl2
+# dissolved), an inventory basis, not a speciation: in the brine copper(I) is held as chloro
+# complexes (CuCl2-, CuCl3 2-), which core does not model (no electrolyte package beyond NaCl in
+# water; DESIGN.md D-006, L-4). The CuCl crystals are a separate solid component, CUCL_S
+# (phase: solid). Copper metal is the solid CU: the semi-batch R101 has no solid reactant, so its
+# rate laws take the copper's amount per m3 of the content as if it were dissolved (an effective
+# rate, DESIGN.md D-005, L-1).
+# The liquid data the models need (D-005), ASSUMED unless a source is named:
+# - liquid_molar_volume, m3/kmol, from densities near 298 K taken as the volume in the mixture
+#   (ideal mixing, no partial molar volumes): water 0.997 g/cm3 (chemicals 1.5.2's packaged CRC
+#   table), ethanol 0.7893 (packaged CRC organic table); the salts and the copper as their solids'
+#   densities from the packaged CRC inorganic table, standing for the dissolved salt (NaCl 2.17,
+#   CuCl 4.14, CuCl2 3.40; copper 8.96): NaCl's apparent molar volume in a 5 m brine is about
+#   20 cm3/mol, so the solid's 26.9 overstates the brine's volume by about 4 % (the vessels are
+#   sized on the safe side); dissolved Cl2 0.0454 (liquid chlorine's density, 1.56 g/cm3,
+#   ASSUMED) and dissolved HCl 0.0185 (about its partial molar volume in water, ASSUMED);
+# - liquid_heat_capacity, kJ/(kmol K): water 75.3 and ethanol 112.3 (liquids), NaCl 50.5, CuCl
+#   48.5, CuCl2 71.9 and copper 24.4 (the solids, standing for the dissolved salts), chlorine 33.9
+#   and HCl 29.1 (the ideal gases': their apparent molar heat capacities in water are not known
+#   openly), all from chemicals 1.5.2's packaged CRC standard thermodynamic properties
+#   (`chemicals.heat_capacity.CRC_standard_data`). The brine's heat capacity is therefore the
+#   sum of its parts (about 3.4 kJ/(kg K) for a 26 wt% NaCl brine, against about 3.3 measured:
+#   a conservative 3 % high, ASSUMED);
+# - normal boiling points: water 373.12 K, ethanol 351.44 K, chlorine 239.11 K, HCl 188.15 K
+#   (chemicals 1.5.2: its `Tb` and the packaged CRC tables). Register: DESIGN.md SRC-10. The
+#   salts and the copper boil far above anything here (CuCl 1763 K, CuCl2 decomposes): none is
+#   given, so none can set an MTT.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
+  - id: hydrogen_chloride_dissolved
+    Label: Hydrogen chloride (dissolved)
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.461, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.15, unit: K}
+  - id: chlorine_dissolved
+    Label: Chlorine (dissolved)
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.906, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.11, unit: K}
+  - id: cu
+    Label: 'Copper metal (granules, scrap and the heel)'
+    CASRegistryNumber: 7440-50-8
+    MolecularFormula: Cu
+    MolecularWeight: {value: 63.546, unit: kg/kmol}
+  - id: cucl
+    Label: Copper(I) chloride (dissolved as chloro complexes)
+    MolecularFormula: CuCl
+    MolecularWeight: {value: 98.999, unit: kg/kmol}
+  - id: copper_i_chloride_crystals
+    Label: Copper(I) chloride (crystals)
+    MolecularFormula: CuCl
+    MolecularWeight: {value: 98.999, unit: kg/kmol}
+  - id: copper_ii_chloride_dissolved
+    Label: Copper(II) chloride (dissolved)
+    CASRegistryNumber: 7447-39-4
+    MolecularFormula: CuCl2
+    MolecularWeight: {value: 134.45, unit: kg/kmol}
+  - id: ethanol
+    Label: Ethanol
+    CASRegistryNumber: 64-17-5
+    MolecularFormula: C2H6O
+    MolecularWeight: {value: 46.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 351.44, unit: K}

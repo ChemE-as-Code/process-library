@@ -44,6 +44,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -518,7 +519,7 @@ def test_the_design_basis_and_the_functional_unit_state_the_model(streams):
     and the residues the model gives (D-002, D-003, D-010, D-016), not the 1.9.0 calibration."""
     basis = _load("process/design-basis.yaml")
     recipe = _load("process/recipe.yaml")
-    assert basis["capacity"]["batch_kg"] == recipe["batch_size"]["value"]
+    assert plant_lists.basis_value(basis["capacity"], "batch_kg", "batch") == recipe["batch_size"]["value"]
     assert basis["capacity"]["batches_per_year"] == pytest.approx(7920 / RECIPE_H["cycle"], abs=0.05)
     product = streams["S25"]["flow"]["value"]
     s25 = _components(streams["S25"])

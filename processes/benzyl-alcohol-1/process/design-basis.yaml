@@ -5,30 +5,31 @@
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: reagent-grade benzyl alcohol, the product column's distillate cooled to storage
-  product_t_per_d: 30                   # ASSUMED (D-002): 1.25 t/h
+  product: {value: 30, unit: t/d, provenance: assumed}                   # ASSUMED (D-002): 1.25 t/h
   product_kg_per_h: 1250                # 10 000 t/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Benzyl chloride (purchased)
     terminal: BCLF
     source_of_values: "a merchant chemical taken as pure (its benzal chloride, chlorotoluenes and toluene not modelled); bought from the library entry benzyl-chloride-1 (D-001, D-003, D-013)"
-    composition_wt_percent: {benzyl_chloride: 100}
-    conditions: {pressure_kPa_a: 2000, temperature_K: 298.15}   # ASSUMED, pumped into the reactor column
+    composition_wt: {benzyl_chloride: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped into the reactor column
   - name: Soda ash (light)
     terminal: SODA
     source_of_values: "library process soda-ash-1 (Solvay light soda ash), taken as pure sodium carbonate; 10 % molar excess over the benzyl chloride, the source's Example 1 (D-003)"
-    composition_wt_percent: {sodium_carbonate: 100}
+    composition_wt: {sodium_carbonate: {value: 100, unit: "%"}}
   - name: Process water
     terminal: PW
     source_of_values: "the site's process water: the soda solution's water (10.9 wt% solution) and the cold wash water, at the source's Example 1 ratios (D-003)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
   - name: Toluene make-up
     terminal: TOLF
     source_of_values: "library process btx-1 (toluene from reformate extraction), taken as pure; the make-up is solved for 1 kg of toluene per kg of benzyl chloride into the reactor column (D-005)"
-    composition_wt_percent: {toluene: 100}
+    composition_wt: {toluene: {value: 100, unit: "%"}}
 products:
   - name: Benzyl alcohol, reagent grade
     terminal: BA
@@ -43,14 +44,14 @@ products:
     terminal: VENT
     use: "the CO2 of the hydrolysis with the toluene left after the vent condenser at 278 K, to atmosphere in the base case (ASSUMED, D-006); an end-of-pipe treatment of the toluene is a next-stage item"
 utilities:
-  - {name: MP steam, pressure_kPa_a: 1100, saturation_K: 457.0, use: "the reactor column (soda solution heater and hydrolysis zone at 418 K), the reboilers of both columns (D-009)", note: "ASSUMED level: the solvent column's bottoms boil at 432 K"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
-  - {name: Chilled water, supply_K: 273.15, return_K: 283.15, use: "the vent condenser E-103 to 278 K (D-006)", note: ASSUMED}
+  - {name: MP steam, pressure: {value: 1100, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 457.0, unit: K, provenance: assumed}, use: "the reactor column (soda solution heater and hydrolysis zone at 418 K), the reboilers of both columns (D-009)", note: "ASSUMED level: the solvent column's bottoms boil at 432 K"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: Chilled water, supply_temperature: {value: 273.15, unit: K, provenance: assumed}, return_temperature: {value: 283.15, unit: K, provenance: assumed}, use: "the vent condenser E-103 to 278 K (D-006)", note: ASSUMED}
   - {name: Electric power, use: "feed pumps into the reactor column, soda ash conveying and dissolving, vacuum pumps, column pumps (D-009)"}
 site:
   location: ASSUMED generic chemical site with steam, cooling and chilled water, wastewater treatment; not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Hydrolysis at 418 K and 1900 kPa(a) (EP 0 064 486 A1 Example 1: 145 C, 18 bar read as gauge, ASSUMED); 99.90 % of the benzyl chloride converted, 0.55 wt% dibenzyl ether on the alcohol (same example), D-004."
   - "ASSUMED component splits for the phase separation, the washing zone, the degassing, both columns and the decanter, checked against the source's flows and grades, D-005 to D-008."

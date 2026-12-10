@@ -28,6 +28,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -192,7 +193,7 @@ def test_disp_heat_stated_in_design_matches_reactions():
 
 def test_single_filter_dryer_case_and_p3_agree_with_the_cycle(fs):
     basis = _yaml("process/design-basis.yaml")["capacity"]
-    hours = basis["operating_hours_per_year"]
+    hours = plant_lists.basis_value(basis, "operating_hours_per_year", "operating_time")
     d003 = _section("D-003")
     m = re.search(r"one unit, occupied ([\d.]+) h a batch, would be the bottleneck \(cycle ([\d.]+) h, (\d+) batches a year", d003)
     assert m, "D-003 no longer states the single-filter-dryer case"

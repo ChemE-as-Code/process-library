@@ -3,30 +3,31 @@
 # Values marked ASSUMED are engineering choices of this concept study, not owner, licensor or
 # vendor data; every decision is in DESIGN.md. The case is a per-unit-product normalisation for
 # the inventory, not a claim about a commercial plant (issue #146 scope notes).
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dried technical-grade KMnO4 crystals at the dryer outlet (before screening, packing and storage)
-  product_t_per_d: 30.0                 # = 1250 kg/h x 24 h
+  product: {value: 30.0, unit: t/d}                 # = 1250 kg/h x 24 h
   product_kg_per_h: 1250.0              # ASSUMED (D-002): 10 000 t/a normalisation basis, not an owner figure
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Manganese ore (pyrolusite concentrate), dried and ground
     source_of_values: ASSUMED (D-003), no ore assay
-    composition_wt_percent: {MnO2: 78.0, Fe2O3: 8.0, SiO2_and_other_gangue: 12.0, moisture: 2.0}   # US 5011672: ores of 70-80 % MnO2 usable, 80 % in its sizing example
+    composition_wt: {MnO2: {value: 78.0, unit: "%", provenance: assumed}, Fe2O3: {value: 8.0, unit: "%", provenance: assumed}, SiO2_and_other_gangue: {value: 12.0, unit: "%", provenance: assumed}, moisture: {value: 2.0, unit: "%", provenance: assumed}}   # US 5011672: ores of 70-80 % MnO2 usable, 80 % in its sizing example
     size: "ground to about 98 % < 80 um (US 5011672 Description; Claim 12 gives only the < 80 um bound); grinding outside the balance (aux power)"
   - name: Potassium hydroxide make-up
     source_of_values: ASSUMED (D-008)
-    composition_wt_percent: {KOH: 50.0, H2O: 50.0}   # ASSUMED commercial liquid grade; made by KCl electrolysis (no library process yet)
+    composition_wt: {KOH: {value: 50.0, unit: "%", provenance: assumed}, H2O: {value: 50.0, unit: "%", provenance: assumed}}   # ASSUMED commercial liquid grade; made by KCl electrolysis (no library process yet)
   - name: Hydrated lime (silicate removal)
-    composition_wt_percent: {CaOH2: 100.0}           # ASSUMED pure
+    composition_wt: {CaOH2: {value: 100.0, unit: "%", provenance: assumed}}           # ASSUMED pure
   - name: Air (roaster oxidant)
-    composition_wt_percent: {O2: 23.2, N2_and_Ar: 76.8}   # dry air
+    composition_wt: {O2: {value: 23.2, unit: "%"}, N2_and_Ar: {value: 76.8, unit: "%"}}   # dry air
   - name: Process water
     quality: not specified (ASSUMED demineralised; potassium salts of the product grade)
 products:
   - name: Potassium permanganate, technical grade
     purity: "KMnO4 98.9 wt%, KOH 0.8 wt%, moisture 0.2 wt% (result of the balance, D-007); the target is >= 98.5 wt% KMnO4 (ASSUMED technical grade)"
-    delivery: {temperature_K: 353.15, battery_limit: dryer outlet}
+    delivery: {temperature: {value: 353.15, unit: K, provenance: assumed}, battery_limit: dryer outlet}
   - name: Washed leach residue (unreacted MnO2, gangue, calcium silicate)
     use: "to landfill or manganese recovery (outside the boundary, D-005)"
   - name: Mother-liquor purge (alkaline, Mn-bearing)
@@ -34,14 +35,14 @@ products:
   - name: Cathode hydrogen
     use: "vented to atmosphere after dilution at this stage (ASSUMED; recovery as fuel is an option, D-006)"
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "KOH evaporator, leach heating, dryer (condensate returned)", note: ASSUMED level (D-009)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "KOH evaporator, leach heating, dryer (condensate returned)", note: ASSUMED level (D-009)}
   - {name: Fired heat (natural gas), use: "indirect firing of the roaster", note: ASSUMED (D-004, D-009)}
   - {name: Electric power, use: "DC to the cells through transformer-rectifiers; drives (mills, blowers, pumps, agitators, centrifuges)", note: ASSUMED}
 site:
   location: ASSUMED generic site, not chosen
   atmospheric_pressure_kPa: 101.325     # ASSUMED
-  design_ambient_K: 298.15              # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}              # ASSUMED
 assumptions:
   - "ASSUMED MnO2 conversion to K2MnO4 0.90 in the roaster at 523 K, KOH/MnO2 2.5 mol/mol (US 5011672 optimum), air O2 2.0 x stoichiometric, 25 % of the gangue silica dissolved (D-004)."
   - "ASSUMED leach at 333 K with recycled mother liquor; lime 1.10 x the dissolved silicate; residue cake 0.6 kg liquid/kg solids, displacement wash recovering 90 % of the solutes (D-005)."

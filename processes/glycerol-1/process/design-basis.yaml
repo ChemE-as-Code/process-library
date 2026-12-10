@@ -4,18 +4,19 @@
 # concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
 # capacity is a per-unit-product normalisation for the inventory, not a claim about a
 # commercial plant (issue #186 scope notes).
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: refined glycerol (99.7 wt%) to product storage
-  product_kg_per_h: 1250                # ASSUMED (D-002): 10 000 t/a, normalisation basis
+  product: {value: 1250, unit: kg/h, provenance: assumed}                # ASSUMED (D-002): 10 000 t/a, normalisation basis
   product_t_per_a: 10000
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Crude glycerol (glycerol phase of a biodiesel plant), boundary feed
     link: "made by a sodium-methylate catalysed biodiesel (FAME) plant; no library process yet (D-001)"
     source_of_values: "Thompson & He (2006) Tables 1, 3 and 6 (soybean oil, NaOCH3 catalyst), as stream S1 of process/flowsheet.yaml (D-004); fatty matter (soaps, esters, glycerides) one lump; no water (laboratory reagents anhydrous; industrial water content an open item, D-004)"
-    composition_wt_percent: {glycerol: 59.841, methanol: 29.332, sodium_methoxide: 2.847, fatty_matter: 7.98}
-    conditions: {pressure_kPa_a: 300, temperature_K: 333.15}   # ASSUMED, as delivered from the biodiesel plant
+    composition_wt: {glycerol: {value: 59.841, unit: "%"}, methanol: {value: 29.332, unit: "%"}, sodium_methoxide: {value: 2.847, unit: "%"}, fatty_matter: {value: 7.98, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 333.15, unit: K, provenance: assumed}}   # ASSUMED, as delivered from the biodiesel plant
   - name: Hydrochloric acid 32 wt%
     link: "HCl from a chlor-alkali complex (HCl synthesis or by-product acid); chlor-alkali-1 makes Cl2/H2 but not HCl (D-005)"
     use: acidulation, 10 % over the alkali of the feed (ASSUMED, D-005)
@@ -27,7 +28,7 @@ feeds:
 products:
   - name: Refined glycerol, USP grade
     purity: "glycerol 99.7 wt%, water 0.3 wt% (ASSUMED design grade inside the USP monograph assay 99.0-101.0 % anhydrous; traded refined grade 99.5-99.7 %, D-003)"
-    delivery: {temperature_K: 313.15, pressure_kPa_a: 250, battery_limit: product cooler outlet to storage}
+    delivery: {temperature: {value: 313.15, unit: K, provenance: assumed}, pressure: {value: 250, unit: "kPa{a}", provenance: assumed}, battery_limit: product cooler outlet to storage}
   - name: Recovered methanol (99.5 wt%)
     use: "returned to the biodiesel plant (outside the boundary): co-product of the refinery (D-007, D-013)"
   - name: Fatty-acid layer (free fatty acids, FAME, some methanol)
@@ -41,15 +42,15 @@ products:
   - name: Process wastewater (evaporator and vacuum condensates)
     use: "to the site wastewater treatment (methanol and glycerol traces, D-008, D-009)"
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-012)}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "E-301 evaporator, live stripping steam to C-401", note: ASSUMED level (D-012)}
-  - {name: MP steam, pressure_kPa_a: 1000, saturation_K: 453.0, use: "C-201 reboiler (bottoms about 425 K), motive steam of the still booster ejectors J-403", note: ASSUMED level (D-009, D-012)}
-  - {name: HP steam, pressure_kPa_a: 3000, saturation_K: 507.0, use: "C-401 still reboiler (bottoms 448 K)", note: ASSUMED level (D-012)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-012)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "E-301 evaporator, live stripping steam to C-401", note: ASSUMED level (D-012)}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 453.0, unit: K, provenance: assumed}, use: "C-201 reboiler (bottoms about 425 K), motive steam of the still booster ejectors J-403", note: ASSUMED level (D-009, D-012)}
+  - {name: HP steam, pressure: {value: 3000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 507.0, unit: K, provenance: assumed}, use: "C-401 still reboiler (bottoms 448 K)", note: ASSUMED level (D-012)}
   - {name: Electric power, use: "pumps, agitators, vacuum pumps, salt centrifuge", note: "ASSUMED 50 kWh/t product (D-012)"}
 site:
   location: ASSUMED generic site next to the biodiesel plant, country not chosen
   atmospheric_pressure_kPa: 101.325     # ASSUMED
-  design_ambient_K: 288.15              # ASSUMED
+  design_ambient_temperature: {value: 288.15, unit: K, provenance: assumed}              # ASSUMED
 assumptions:
   - "ASSUMED feed composition built on Thompson & He (2006) soybean-oil crude glycerol; industrial variability is wide (glycerol 30-63 wt%, ash up to 19 wt%, MONG up to 40 wt%, water up to about 40 wt%, Attarbachi et al. 2024 Table 1) (D-004)."
   - "ASSUMED acidulation with 10 % excess HCl to pH about 3-4, then neutralisation with NaOH to pH about 7 (D-005)."

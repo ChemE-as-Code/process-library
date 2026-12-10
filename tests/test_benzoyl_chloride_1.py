@@ -32,6 +32,7 @@ import math
 import re
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -123,7 +124,7 @@ def test_water_ingress_and_absorber_water_loss_are_open_items():
     design = _text("DESIGN.md")
     assert "about 3.8 m3 at 413 K" in design
     assert "Loss of the absorber water while R-101 doses" in design
-    equipment = _text("equipment/equipment-list.yaml")
+    equipment = plant_lists.text(PROCESS, "equipment", "equipment/equipment-list.yaml")
     assert "anti-suck-back" in equipment and "A-101's water flow" in equipment
 
 
@@ -183,7 +184,7 @@ def test_the_coolers_keep_the_cooling_water_minimum_approach(sheet, streams):
     assert streams["S6"]["temperature"]["value"] >= floor - 1e-9
     basis = yaml.safe_load((PROCESS / "process" / "design-basis.yaml").read_text(encoding="utf-8"))
     delivery = next(p for p in basis["products"] if p["name"] == "Benzoyl chloride")["delivery"]
-    assert delivery["temperature_K"] == streams["S11"]["temperature"]["value"]
+    assert plant_lists.basis_value(delivery, "temperature_K", "temperature") == streams["S11"]["temperature"]["value"]
     product = _components(streams["S11"])
     cooled = streams["S9"]["temperature"]["value"] - streams["S11"]["temperature"]["value"]
     q7 = sum(v / MW[n] for n, v in product.items()) * 187.0 * cooled / 3600.0

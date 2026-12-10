@@ -4,18 +4,19 @@
 # marked ASSUMED are engineering choices of this concept study, not client or licensor data;
 # every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Acetic anhydride 99.5 wt% to storage
-  product_t_per_a: 50000              # ASSUMED (D-002): a mid-size single-train ketene plant, chosen, not a client figure
+  product: {value: 50000, unit: t/a, provenance: assumed}              # ASSUMED (D-002): a mid-size single-train ketene plant, chosen, not a client figure
   product_kg_per_h: 6250              # = 50 000 t/a / 8000 h/a
-  operating_hours_per_year: 8000      # ASSUMED (D-002); cracking furnaces need periodic decoking
-  turndown_percent: 60                # ASSUMED, not checked
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002); cracking furnaces need periodic decoking
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Glacial acetic acid (boundary feed)
     source_of_values: ASSUMED (D-003)
     composition: "taken as pure acetic acid (commercial glacial acid is about 99.8 wt% or better; water and propionic/formic acid traces not modelled)"
     origin: "outside the boundary; usually methanol carbonylation, whose methanol is made by processes like methanol-1 (no library process for acetic acid yet)"
-    conditions: {pressure_kPa_a: 300, temperature_K: 303.15}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}
     flow: set by the product rate through the balance (D-006); stream S1 of process/flowsheet.yaml
   - name: Triethyl phosphate (cracking catalyst)
     rate: "0.2 wt% of the cracker feed (D-005; US 8,653,303 B2 gives 0.1-0.5 wt%)"
@@ -26,7 +27,7 @@ feeds:
 products:
   - name: Acetic anhydride
     purity: "99.5 wt% acetic anhydride, 0.5 wt% acetic acid (ASSUMED, D-002; a common commercial minimum is about 99 wt%: to be fixed against a customer specification)"
-    delivery: {pressure_kPa_a: 300, temperature_K: 313.15, battery_limit: storage (outside the boundary)}
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: storage (outside the boundary)}
   - name: Distillation residue (heavy ends)
     use: incineration outside the boundary (D-008)
   - name: Wastewater (from dilute acid recovery)
@@ -34,15 +35,15 @@ products:
   - name: Furnace flue gas
     use: to atmosphere from the cracking furnace stack (D-010)
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-011)}
-  - {name: Brine, supply_K: 263.15, use: last cracked-gas condensers to -5 C, note: "temperature from US 4,455,439 example; refrigeration plant outside the boundary (D-011)"}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: acid vaporiser and dilute acid recovery, note: ASSUMED level (D-011)}
-  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: anhydride distillation reboilers, note: ASSUMED level (D-011)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-011)}
+  - {name: Brine, supply_temperature: {value: 263.15, unit: K}, use: last cracked-gas condensers to -5 C, note: "temperature from US 4,455,439 example; refrigeration plant outside the boundary (D-011)"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: acid vaporiser and dilute acid recovery, note: ASSUMED level (D-011)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: anhydride distillation reboilers, note: ASSUMED level (D-011)}
   - {name: Electric power, use: vent vacuum pump and absorber circulation pumps, note: ASSUMED electric drives (D-011)}
   - {name: Fuel, use: cracking furnace firebox, note: natural gas plus the absorber vent gas (D-010)}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15            # ASSUMED
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Cracking at 700 C and 36 kPa(a) at the coil outlet with triethyl phosphate, acetic acid conversion 0.84 per pass and 0.92 kmol ketene per kmol acid converted: the example of US 4,455,439 (D-005). A sourced conversion model, not kinetics."

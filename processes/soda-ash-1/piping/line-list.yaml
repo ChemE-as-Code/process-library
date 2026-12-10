@@ -3,26 +3,145 @@
 # Nominal diameters are not sized: no property package gives densities of these liquors,
 # slurries and solids (D-007); conveyors carry the solid streams (S1, S2, S4, S18, S19). Sizes
 # come at basic engineering.
+schema: pac/line-list/0.2
 lines:
-  - {number: AI-001, from: B/L, to: R-101, fluid: Air, notes: "S3 kiln combustion air (fans)"}
-  - {number: KG-101, from: R-101, to: E-101, fluid: Kiln gas, notes: "S5"}
-  - {number: KG-102, from: E-101, to: K-101, fluid: Kiln gas, notes: "S5B"}
-  - {number: KG-103, from: K-101, to: C-301, fluid: Kiln gas, notes: "S5C, 350 kPa(a)"}
-  - {number: PW-104, from: B/L, to: M-101, fluid: Process water, notes: "S6"}
-  - {number: ML-105, from: M-101, to: D-601, fluid: Milk of lime, notes: "S7 slurry"}
-  - {number: BR-201, from: B/L, to: T-201, fluid: Brine, notes: "S8 purified brine"}
-  - {number: BR-202, from: T-201, to: A-201, fluid: Brine, notes: "S8B"}
-  - {number: DG-203, from: D-601, to: A-201, fluid: Distiller gas, notes: "S9 NH3, CO2, water vapour"}
-  - {number: NH-204, from: B/L, to: A-201, fluid: Ammonia, notes: "S10 liquid ammonia make-up"}
-  - {number: AB-205, from: A-201, to: C-301, fluid: Ammoniated brine, notes: "S11"}
-  - {number: TG-301, from: C-301, to: T-201, fluid: Tower gas, notes: "S12"}
-  - {number: VG-302, from: T-201, to: B/L, fluid: Vent gas, notes: "S13 vent to atmosphere"}
-  - {number: SL-303, from: C-301, to: F-401, fluid: Bicarbonate slurry, notes: "S17"}
-  - {number: PW-401, from: B/L, to: F-401, fluid: Process water, notes: "S20 cake wash"}
-  - {number: FL-402, from: F-401, to: D-601, fluid: Filtrate, notes: "S21 mother liquor and washings"}
-  - {number: CG-501, from: R-501, to: E-501, fluid: Calciner gas, notes: "S14"}
-  - {number: CG-502, from: E-501, to: K-501, fluid: Calciner CO2, notes: "S15"}
-  - {number: CG-503, from: K-501, to: C-301, fluid: Calciner CO2, notes: "S16, 350 kPa(a)"}
-  - {number: WL-504, from: E-501, to: D-601, fluid: Weak liquor, notes: "S22 calciner gas condensate"}
-  - {number: LS-601, from: B/L, to: D-601, fluid: LP steam, notes: "S23 live steam 450 kPa(a)"}
-  - {number: DW-602, from: D-601, to: B/L, fluid: Distiller waste, notes: "S24 to settling ponds"}
+  - id: ln_ai_001
+    LineNumber: AI-001
+    from: battery_limit
+    to: eq_r101
+    service: Air
+    note: S3 kiln combustion air (fans)
+    x-cheme: {from: B/L}
+  - id: ln_kg_101
+    LineNumber: KG-101
+    from: eq_r101
+    to: eq_e101
+    service: Kiln gas
+    note: S5
+  - id: ln_kg_102
+    LineNumber: KG-102
+    from: eq_e101
+    to: eq_k101
+    service: Kiln gas
+    note: S5B
+  - id: ln_kg_103
+    LineNumber: KG-103
+    from: eq_k101
+    to: eq_c301
+    service: Kiln gas
+    note: 'S5C, 350 kPa(a)'
+  - id: ln_pw_104
+    LineNumber: PW-104
+    from: battery_limit
+    to: eq_m101
+    service: Process water
+    note: S6
+    x-cheme: {from: B/L}
+  - id: ln_ml_105
+    LineNumber: ML-105
+    from: eq_m101
+    to: eq_d601
+    service: Milk of lime
+    note: S7 slurry
+  - id: ln_br_201
+    LineNumber: BR-201
+    from: battery_limit
+    to: eq_t201
+    service: Brine
+    note: S8 purified brine
+    x-cheme: {from: B/L}
+  - id: ln_br_202
+    LineNumber: BR-202
+    from: eq_t201
+    to: eq_a201
+    service: Brine
+    note: S8B
+  - id: ln_dg_203
+    LineNumber: DG-203
+    from: eq_d601
+    to: eq_a201
+    service: Distiller gas
+    note: 'S9 NH3, CO2, water vapour'
+  - id: ln_nh_204
+    LineNumber: NH-204
+    from: battery_limit
+    to: eq_a201
+    service: Ammonia
+    note: S10 liquid ammonia make-up
+    x-cheme: {from: B/L}
+  - id: ln_ab_205
+    LineNumber: AB-205
+    from: eq_a201
+    to: eq_c301
+    service: Ammoniated brine
+    note: S11
+  - id: ln_tg_301
+    LineNumber: TG-301
+    from: eq_c301
+    to: eq_t201
+    service: Tower gas
+    note: S12
+  - id: ln_vg_302
+    LineNumber: VG-302
+    from: eq_t201
+    to: battery_limit
+    service: Vent gas
+    note: S13 vent to atmosphere
+    x-cheme: {to: B/L}
+  - id: ln_sl_303
+    LineNumber: SL-303
+    from: eq_c301
+    to: eq_f401
+    service: Bicarbonate slurry
+    note: S17
+  - id: ln_pw_401
+    LineNumber: PW-401
+    from: battery_limit
+    to: eq_f401
+    service: Process water
+    note: S20 cake wash
+    x-cheme: {from: B/L}
+  - id: ln_fl_402
+    LineNumber: FL-402
+    from: eq_f401
+    to: eq_d601
+    service: Filtrate
+    note: S21 mother liquor and washings
+  - id: ln_cg_501
+    LineNumber: CG-501
+    from: eq_r501
+    to: eq_e501
+    service: Calciner gas
+    note: S14
+  - id: ln_cg_502
+    LineNumber: CG-502
+    from: eq_e501
+    to: eq_k501
+    service: Calciner CO2
+    note: S15
+  - id: ln_cg_503
+    LineNumber: CG-503
+    from: eq_k501
+    to: eq_c301
+    service: Calciner CO2
+    note: 'S16, 350 kPa(a)'
+  - id: ln_wl_504
+    LineNumber: WL-504
+    from: eq_e501
+    to: eq_d601
+    service: Weak liquor
+    note: S22 calciner gas condensate
+  - id: ln_ls_601
+    LineNumber: LS-601
+    from: battery_limit
+    to: eq_d601
+    service: LP steam
+    note: S23 live steam 450 kPa(a)
+    x-cheme: {from: B/L}
+  - id: ln_dw_602
+    LineNumber: DW-602
+    from: eq_d601
+    to: battery_limit
+    service: Distiller waste
+    note: S24 to settling ponds
+    x-cheme: {to: B/L}

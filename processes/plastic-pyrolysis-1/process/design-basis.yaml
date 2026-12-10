@@ -4,18 +4,19 @@
 # owner, licensor or vendor data; every decision is in DESIGN.md. The capacity is a normalisation
 # basis for the inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: sorted mixed polyolefin packaging waste bales as received, pyrolysed on one line
-  feed_t_per_h: 5                       # ASSUMED (D-002)
+  feed: {value: 5, unit: t/h, provenance: assumed}                       # ASSUMED (D-002)
   feed_kt_per_a: 40                     # 5 t/h in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
-  oil_t_per_h: 3.279                    # scripts/balance.py: 0.690 kg per kg of dry feed (D-005)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  oil: {value: 3.279, unit: t/h}                    # scripts/balance.py: 0.690 kg per kg of dry feed (D-005)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Sorted mixed polyolefin packaging waste (bales)
     terminal: MPO
     source_of_values: "DKR 323-2 specification (Der Gruene Punkt 2024: purity >= 90 wt%, PET < 5 wt%, paper < 3 wt%, metals < 1 wt%); PE:PP from Petrik et al. 2024 (DKR-350); PVC, inerts and water ASSUMED; D-003"
-    composition_wt_percent: {water: 5.0, PE: 63.5, PP: 25.5, PET: 3.0, PVC: 1.0, inerts: 2.0}
+    composition_wt: {water: {value: 5.0, unit: "%", provenance: assumed}, PE: {value: 63.5, unit: "%", provenance: assumed}, PP: {value: 25.5, unit: "%", provenance: assumed}, PET: {value: 3.0, unit: "%", provenance: assumed}, PVC: {value: 1.0, unit: "%", provenance: assumed}, inerts: {value: 2.0, unit: "%", provenance: assumed}}
     note: "burden-free under the library's cut-off (D-002); paper, PS, PA and other plastics not modelled (D-003)"
   - name: Nitrogen
     terminal: N2
@@ -48,7 +49,7 @@ utilities:
 site:
   location: ASSUMED generic EU site with a fuel-gas network that takes the exported gas and a wastewater treatment plant
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "ASSUMED: one line of 5 t/h, 8000 h/a (D-002)"
   - "ASSUMED: PVC 1 wt%, inerts 2 wt%, water 5 wt% of the bales; paper and other plastics left out (D-003)"

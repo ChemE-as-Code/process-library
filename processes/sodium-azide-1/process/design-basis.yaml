@@ -5,29 +5,30 @@
 # ASSUMED are engineering choices of this concept study, not client or licensor data; every
 # decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dried sodium azide to packing at the battery limit
-  nan3_t_per_year: 670.6                # 1027.6 kg x 652.6 batches; ASSUMED scale (D-002)
-  operating_hours_per_year: 7920        # ASSUMED (D-002): 330 days of 24 h, batch operation
-  batch_kg: 1027.6                      # ASSUMED (D-003): one batch of dried NaN3 every 12.14 h
+  nan3: {value: 670.6, unit: t/a, provenance: assumed}                # 1027.6 kg x 652.6 batches; ASSUMED scale (D-002)
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}        # ASSUMED (D-002): 330 days of 24 h, batch operation
+  batch: {value: 1027.6, unit: kg, provenance: assumed}                      # ASSUMED (D-003): one batch of dried NaN3 every 12.14 h
   batches_per_year: 652.6               # from the recipe (process/recipe.yaml, D-003)
 feeds:
   - name: Sodium nitrite, dried (sodium-nitrite-1)
     source_of_values: ASSUMED (D-004)
     composition: "NaNO2 100 % in the model (99.0 wt% product of sodium-nitrite-1; its nitrate and moisture not modelled)"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Sulfuric acid 98.5 wt% (sulfuric-acid-1)
     source_of_values: ASSUMED (D-004)
     composition: "H2SO4 98.5 wt%, water 1.5 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Hydrazine hydrate 64 wt% N2H4 (hydrazine-1)
     source_of_values: ASSUMED (D-004)
     composition: "N2H4 64 wt%, water 36 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Caustic soda 50 wt% (chlor-alkali-1)
     source_of_values: ASSUMED (D-004)
     composition: "NaOH 50 wt%, water 50 wt%"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Methanol, Grade AA (methanol-1), make-up of the methanol loop
     source_of_values: ASSUMED (D-009)
   - name: Process water (demineralised)
@@ -37,7 +38,7 @@ feeds:
 products:
   - name: Sodium azide, dried
     purity: "99.6 wt% NaN3 in the model; NaOH 0.20, hydrazine 0.09, methanol 0.09, water 0.01 wt% (D-009); the patent's single batches give 99.5-99.8 %"
-    delivery: {temperature_K: 333.15, pressure_kPa_a: 101.325, battery_limit: closed drum or big-bag packing (not in the boundary)}
+    delivery: {temperature: {value: 333.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: closed drum or big-bag packing (not in the boundary)}
   - name: Sodium sulfate liquor to wastewater treatment
     note: "the nitrite generator's liquor, 26.6 wt% Na2SO4 (D-014)"
   - name: Evaporator condensate to wastewater treatment
@@ -48,13 +49,13 @@ products:
     note: "unabsorbed methyl nitrite, N2O and NH3 from R-102 (D-005, D-015)"
 utilities:
   - {name: Electric power, use: "agitators, R-102's gas dispersion, vacuum pumps (D-012)"}
-  - {name: LP steam, pressure_kPa_a: 350, use: "the still's boil-up and the filter-dryer (D-012)", note: ASSUMED}
-  - {name: Chilled water, supply_K: 278.15, return_K: 283.15, use: "R-101 and R-102 jackets, the methanol and dryer-vapour condensers (D-010, D-012)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the still's water condenser and the crystallizer (D-012)", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "the still's boil-up and the filter-dryer (D-012)", note: ASSUMED}
+  - {name: Chilled water, supply_temperature: {value: 278.15, unit: K, provenance: assumed}, return_temperature: {value: 283.15, unit: K, provenance: assumed}, use: "R-101 and R-102 jackets, the methanol and dryer-vapour condensers (D-010, D-012)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the still's water condenser and the crystallizer (D-012)", note: ASSUMED}
   - {name: Nitrogen, use: "inerting, vacuum breaks, pressure filtration (D-013)", note: ASSUMED}
 site:
   location: ASSUMED generic fine-chemicals site with a thermal oxidiser and a wastewater treatment able to take an azide-destruction effluent, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: methyl nitrite generated from sodium nitrite, methanol and sulfuric acid in its own vessel and absorbed into aqueous hydrazine and caustic soda; NaN3 crystallised from the concentrated liquor, methanol recovered, the filtrate recycled (US 5 208 002 A, D-001)."

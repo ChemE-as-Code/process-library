@@ -3,26 +3,27 @@
 # ChemE-as-Code/process-library#480. Values marked ASSUMED are engineering choices of this concept
 # study, not client or licensor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: pure phthalic anhydride melt to the product tanks (stream S13)
   reactor_tubes: 15000                # ASSUMED (D-002): one reactor; Jara et al. 2005 model 13 500 tubes for 4950 kg/h
   air_nm3_per_h_per_tube: 4.0         # US 8 859 459 B2 (description): about 4 Nm3/h per tube
-  o_xylene_loading_g_per_nm3: 80      # ASSUMED (D-004) within US 8 859 459 B2 (up to 100) and EP 0 574 855 A2 (40-130)
-  o_xylene_kg_per_h: 4800             # 60 000 Nm3/h x 80 g/Nm3
-  phthalic_anhydride_kg_per_h: 5055   # cheme process propagate (stream S13); about 40.4 kt/a at 8000 h
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 60                # ASSUMED, not checked
+  o_xylene_loading: {value: 80, unit: "g/m3{normal}", provenance: assumed}      # ASSUMED (D-004) within US 8 859 459 B2 (up to 100) and EP 0 574 855 A2 (40-130)
+  o_xylene: {value: 4800, unit: kg/h}             # 60 000 Nm3/h x 80 g/Nm3
+  phthalic_anhydride: {value: 5055, unit: kg/h}   # cheme process propagate (stream S13); about 40.4 kt/a at 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: o-Xylene (bought in; no library process makes it, btx-1 exports mixed xylenes only)
     source_of_values: ASSUMED (D-003)
     composition: "taken as pure o-xylene; commercial specification (purity, m-/p-xylene, ethylbenzene, sulfur) an open input"
-    conditions: {temperature_K: 303.15, pressure_kPa_a: 400}
+    conditions: {temperature: {value: 303.15, unit: K, provenance: assumed}, pressure: {value: 400, unit: "kPa{a}", provenance: assumed}}
   - name: Process air (filtered ambient air)
-    composition_dry_mol_percent: {N2: 78.12, O2: 20.95, Ar: 0.93}   # CO2 lumped into N2; humidity not counted (D-004)
+    composition_dry: {basis: mole, unit: "%", values: {nitrogen: 78.12, oxygen: 20.95, argon: 0.93}}   # CO2 lumped into N2; humidity not counted (D-004)
 products:
   - name: Phthalic anhydride, molten
     purity: "99.99 wt% PA in the balance (maleic anhydride 3 ppm, benzoic acid 82 ppm); AP-42 6.5 states 99.8 wt% pure product from the vacuum distillation, US 5 730 844 A about 99.7 wt%"
-    delivery: {temperature_K: 433.15, pressure_kPa_a: 300, battery_limit: "product tanks under dry nitrogen (AP-42 6.5: liquid PA held at 150 C), flaking and bagging outside"}
+    delivery: {temperature: {value: 433.15, unit: K}, pressure: {value: 300, unit: "kPa{a}"}, battery_limit: "product tanks under dry nitrogen (AP-42 6.5: liquid PA held at 150 C), flaking and bagging outside"}
   - name: Light ends and distillation residue
     note: "maleic anhydride, benzoic acid and PA, kept molten, to an outside hazardous-waste incinerator (D-009)"
   - name: Oxidiser flue gas
@@ -32,11 +33,11 @@ products:
 utilities:
   - {name: Electric power, use: "air blower, salt circulation pump, vacuum systems and melt pumps (D-010)"}
   - {name: HP steam, use: "air preheater, switch-condenser melt-out, pre-treatment, PA column reboiler; from the salt bath's own steam generator, netted against the export, none bought (D-008)", note: "6000 kPa(a), saturated, ASSUMED"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "switch-condenser oil cooler, light-ends condenser via tempered water", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "switch-condenser oil cooler, light-ends condenser via tempered water", note: ASSUMED}
   - {name: Nitrogen, use: "blanketing of the PA tanks (outside the flowsheet)", note: "not counted (D-012)"}
 site:
   location: ASSUMED generic site with an o-xylene supply, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "ASSUMED one reactor of 15 000 tubes (25 mm), 4 Nm3/h air and 80 g/Nm3 o-xylene per tube (D-002, D-004)."

@@ -29,6 +29,7 @@ import csv
 import json
 from pathlib import Path
 
+import plant_lists
 import pytest
 import yaml
 
@@ -109,9 +110,10 @@ def test_the_capacity_arithmetic(sheet):
     capacity = 9.8e6 * 3.785412 * density / 1000
     basis = _load("process/design-basis.yaml")["capacity"]
     rate = next(s for s in sheet["specs"] if s["id"] == "rate")["target"]
-    assert basis["biodiesel_t_per_year"] == pytest.approx(capacity, rel=1e-4)
-    assert rate["value"] == basis["biodiesel_t_per_year"]
-    assert rate["hours"] == basis["operating_hours_per_year"]
+    biodiesel = plant_lists.basis_value(basis, "biodiesel_t_per_year", "biodiesel")
+    assert biodiesel == pytest.approx(capacity, rel=1e-4)
+    assert rate["value"] == biodiesel
+    assert rate["hours"] == plant_lists.basis_value(basis, "operating_hours_per_year", "operating_time")
     assert basis["biodiesel_kg_per_h"] == pytest.approx(rate["value"] * 1000 / rate["hours"], rel=1e-6)
     assert "32 420 t/a" in design
 
@@ -307,7 +309,7 @@ def test_every_vessel_with_methanol_has_an_emission_exclusion(sheet, kg):
     """Derived from the flowsheet: every vessel, reactor or column whose step takes in methanol,
     and the flash with its vacuum pump, is named in an emission exclusion."""
     excluded = {tag for e in _load("lca/lca.yaml")["emission_exclusions"] for tag in e["equipment"]}
-    types = {e["tag"]: e["type"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    types = {e["tag"]: e["type"] for e in plant_lists.entries(PROCESS, "equipment")}
     holders = set()
     for step in sheet["steps"]:
         tags = [link["ref"] for link in step.get("links", []) if link["target"] == "equipment"]
