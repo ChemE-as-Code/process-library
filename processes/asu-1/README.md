@@ -13,7 +13,7 @@ checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 | path | what |
 |---|---|
 | `plant.yaml` | name, stage, sheets |
-| `pid/` | P&ID sheets (DEXPI 2.0.1 XML) |
+| `pid/` | P&ID sheets in pyDEXPI's YAML notation (`P-0N.dexpi.yaml` and its drawing `P-0N.drawing.dexpi.yaml`) |
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
 | `process/materials.yaml`, `process/flowsheet.yaml` | components, blocks, steps and streams: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
 | `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists, consistent with the P&IDs |

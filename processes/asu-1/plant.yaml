@@ -20,12 +20,15 @@ issues:
   label: "process:asu-1"
   forms: {action: 1-action-item.yml, hold: 2-engineering-hold.yml,
           tq: 3-technical-query.yml, change: 4-design-change.yml}
-# P&ID sheets, DEXPI 2.0.1 XML. The files are drafted in stage basic (D-011).
+# P&ID sheets in pyDEXPI's YAML notation (<sheet>.dexpi.yaml and its drawing
+# <sheet>.drawing.dexpi.yaml), converted from DEXPI 2.0.1 XML on 2026-12-10
+# (`cheme pid yaml export --replace`, ADR 0094 of cheme-as-code). The files are drafted in
+# stage basic (D-011).
 sheets:
-  - {id: P-01, file: pid/P-01.xml, title: Main air compressor and precooling}
-  - {id: P-02, file: pid/P-02.xml, title: Front-end purification (TSA)}
-  - {id: P-03, file: pid/P-03.xml, title: Cold box}
-  - {id: P-04, file: pid/P-04.xml, title: "Products, storage and backup supply"}
+  - {id: P-01, file: pid/P-01.dexpi.yaml, title: Main air compressor and precooling}
+  - {id: P-02, file: pid/P-02.dexpi.yaml, title: Front-end purification (TSA)}
+  - {id: P-03, file: pid/P-03.dexpi.yaml, title: Cold box}
+  - {id: P-04, file: pid/P-04.dexpi.yaml, title: "Products, storage and backup supply"}
   # Generated from process/*.yaml by `cheme process build` (never edited by hand).
   - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
   - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
