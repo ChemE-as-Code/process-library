@@ -35,7 +35,7 @@ been reviewed.
 | Electricity / heat | 2.12 MWh (fermenters 1.98 MWh) / 0.98 MWh from the plant's own biogas, no purchased steam |
 | Cobalt chloride hexahydrate / sodium cyanide | 0.56 kg (0.139 kg Co) / 0.061 kg |
 | PMI (cyanocobalamin basis) | 10 820 kg/kg (water 8 888, reagents 1 847, solvent 84) |
-| Climate change, cradle-to-gate | 2.46 t CO2-eq: a screening, UNVALIDATED number dominated by assumed values (grid x aeration 45 %, molasses 25 %); no published B12 LCA exists; see `lca/sensitivity.md` |
+| Climate change, cradle-to-gate | 2.49 t CO2-eq: a screening, UNVALIDATED number dominated by assumed values (grid x aeration 45 %, molasses 24 %); no published B12 LCA exists; see `lca/sensitivity.md` |
 | Cobalt to the effluent | 0.097 kg (70 % of the cobalt fed), carbon and cobalt balances closed (`checks/balances.md`) |
 
 ## Files

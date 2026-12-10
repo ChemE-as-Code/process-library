@@ -39,7 +39,7 @@ CASES = [
     ("compressor efficiency 0.80", {"B12_ETA_C": "0.80"}),
     ("molasses factor 0.10 kg CO2e/kg", {"B12_F_MOL": "0.10"}),
     ("molasses factor 0.60 kg CO2e/kg", {"B12_F_MOL": "0.60"}),
-    ("cobalt 11 kg CO2e/kg Co", {"B12_F_CO": "11"}),
+    ("cobalt 19 kg CO2e/kg Co", {"B12_F_CO": "19"}),
     ("cobalt 28 kg CO2e/kg Co", {"B12_F_CO": "28"}),
     ("acetone recovery 0.90", {"B12_RECOV_COL": "0.90"}),
     ("acetone recovery 0.98", {"B12_RECOV_COL": "0.98"}),
