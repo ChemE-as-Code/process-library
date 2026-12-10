@@ -1,0 +1,236 @@
+# Goal and scope of the tris-1 LCI/LCA. Schema: `cheme schema lca`. Outputs: `cheme assess lca --write`
+# (lca/inventory.csv, gaps.csv, dataset.yaml, results.md, manifest.json); never edit those by hand.
+#
+# Cradle-to-gate carbon footprint of tris base at the plant gate (unpackaged), US Gulf Coast base case of the
+# issue's brief, compatible in form with the TfS PCF Guideline v3 (a footprint per kg, cradle-to-gate,
+# allocation stated, data quality stated). Purchased inputs are linked to library entries
+# (formaldehyde-1, hydrogen-1, methanol-1, nitromethane-1) through lca/mappings.yaml; in this study they are declared
+# missing (core links a dataset only inside the folder) and the screening chain scripts/lca_chain.py links them.
+# Every proxy and gap is listed in lca/gaps.csv and DESIGN.md D-012.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Cradle-to-gate carbon footprint of 1 kg of tris base (multi-compendial grade target, dried, unpackaged) made by the
+  Henry condensation of nitromethane and paraformaldehyde in methanol and Raney-nickel hydrogenation in a batch
+  plant at the concept stage, as the base of tris-hydrochloride-1 and the Tris of monoclonal-antibody-1: the
+  raw materials, utilities and wastes per kg with the purchased inputs linked to library entries or to a
+  stated proxy. A screening result, not a supplier PCF: several inputs are gaps here and are linked only in the
+  screening chain (scripts/lca_chain.py), where the nitromethane is still a stoichiometric placeholder.
+functional_unit: {product: TRIS, amount: 1, unit: kg, source: "1 kg of dried tris base (99.7 wt%, two crystallisations, vacuum-dried) at the plant gate to packing, stream S40; packaging excluded (D-002, D-012)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: US
+technology: "Batch plant: formalin concentrated to paraformaldehyde; nitromethane dosed into the formaldehyde in methanol with KOH and triethylamine at 308 K (Henry condensation); hydrogenation over Raney nickel at 308 K and 1.4 MPa with hydrogen on demand; first and second crop from methanol, refining from water by drowning-out with methanol; methanol recovered by distillation; centrifuge and vacuum dryer; 2399 kg per batch, 834 batches a year on a dedicated train"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [TRIS]
+  source: >-
+    D-012: the plant has one product. At the brief's 95 % solvent recovery the methanol the excess formaldehyde
+    makes is consumed by the losses and fresh methanol is bought (S50), so there is no methanol by-product. In the
+    scenario with the earlier, higher recoveries (98.5 % and 99.5 %, lca/screening/chain-sensitivity.md) the surplus methanol
+    is a co-product allocated economically (ASSUMED price ratio, D-012), not left burden-free.
+flows:
+  # raw materials
+  - key: feed:FORMALIN
+    missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% (kg of solution); linked in the screening chain of scripts/lca_chain.py (lca/screening/chain-results.md)"
+    source: "formalin 50 wt% of the library process formaldehyde-1, the grade this feed takes; the paraformaldehyde is made on site (E-101, steam and cooling water counted) (D-004, D-012)"
+  - key: feed:NMF
+    missing: "linked to processes/nitromethane-1 (lca/mappings.yaml, mass allocation), which resolves once nitromethane-1 merges; in the screening chain (scripts/lca_chain.py) a Tier 0 STOICHIOMETRIC placeholder stands in (scripts/nitromethane-proxy/: CH4 + HNO3 -> CH3NO2 + H2O at an ASSUMED 50 % efficiency), replaced by nitromethane-1's values in lca/screening/chain-sensitivity.md (D-012)"
+    source: "the purchased nitromethane, 0.577 kg per kg of tris (flowsheet stream S6)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming and PSA; linked in the screening chain of scripts/lca_chain.py"
+    source: "hydrogen of the library process hydrogen-1, kg for kg (D-004)"
+  - key: feed:MUF
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml): methanol Grade AA; linked in the screening chain of scripts/lca_chain.py"
+    source: "fresh methanol make-up, 0.51 kg per kg of tris (stream S50): the 5 % of the recovered methanol lost at the brief's 95 % recovery less the methanol the excess formaldehyde makes (D-009)"
+  - key: feed:NIF
+    free: true
+    source: "the nickel charge of R-201 (0.077 kg per kg of product) is re-used about 50 times in the vessel; the flowsheet shows one charge fed and discharged, the net use (2 % a batch) is the consumable raney-nickel below (D-006, D-012)"
+  - key: feed:PW
+    factor: purified-water-kg
+    proxy: "UK mains water supply (DESNZ 2026) for a US site, with the purification's electricity estimated"
+    source: "purified water of the refining dissolver (a compendial grade needs it), 0.060 kg per kg (stream S32) (D-012)"
+  # utilities
+  - key: feed:POWER
+    factor: egrid-2023:electricity-us-srmv
+    source: "electricity of the US Gulf Coast grid (eGRID2023 subregion SRMV, direct plant emissions at generation), about 0.9 kWh per kg (D-010, D-012)"
+  - key: feed:LPS
+    factor: steam-heat
+    source: "LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency (project factor steam-heat), 9.4 kWh per kg at the conservative reflux of 1.5 (D-010)"
+  - key: product:CW
+    factor: cooling-water-kwh
+    source: "heat rejected to a recirculating cooling-water system, per kWh removed (project factor, pumps and fans only) (D-010)"
+  - key: product:BRINE
+    factor: brine-kwh
+    source: "refrigeration at 263 K by an electric chiller of COP 3 (ASSUMED), per kWh removed, about 0.4 kWh per kg"
+  - key: product:CHW
+    factor: chilled-water-kwh
+    source: "the reactors' heat removed by chilled water at 283 K in the pump-around exchangers of R-101 and R-201, an electric chiller of COP 4.5 (ASSUMED), per kWh removed (D-003, D-010)"
+  # outputs
+  - key: product:MLAIR
+    emission: true
+    source: "half of the 5 % of the recovered methanol not returned to use, to air from the vents, tank breathing and the centrifuges' and dryer's off-gas (ASSUMED, the brief), streams S52 and S56, 0.25 kg per kg (D-009)"
+  - key: emission:MEOH
+    free: true
+    source: "methanol lost to air (MLAIR, 0.25 kg per kg): an NMVOC outside the IPCC GWP100 list, so no burden in climate change; its carbon would oxidise to about 1.37 kg CO2 per kg in the atmosphere, which is not counted (screening note in DESIGN.md D-012)"
+  - key: emission:CH2O
+    free: true
+    source: "formaldehyde traces of the methanol lost to air: outside the IPCC GWP100 list"
+  - key: emission:H2O
+    free: true
+    source: "water of the methanol lost to air: no climate effect counted"
+  - key: emission:NM
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:TNM
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:DHN
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:TRIS
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:TRIS_S
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:SER
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:MTRIS
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:H2
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: emission:NI
+    free: true
+    source: "the methanol lost to air carries none of it (the component of the stream template is zero)"
+  - key: product:MLINC
+    treatment: {kind: waste, route: "incineration of the methanol lost from the recoveries (still residues, off-spec cuts); the fossil CO2 of its carbon is the emission estimate methanol-incineration", hazardous: true}
+    missing: "the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates)"
+    source: "streams S53 and S57, 0.25 kg per kg (D-009)"
+  - key: product:SNI
+    treatment: {kind: waste, route: "the catalyst cake (nickel with its liquor) to the catalyst regeneration and metal recovery, nickel recovery cut off without credit (cut-off model)", hazardous: true}
+    missing: "no background in this study for the treatment of a spent nickel catalyst cake; connect to: nickel recovery from spent Raney nickel, per kg (0.10 kg per kg of tris is the discharged charge, of which 98 % is re-used: the net waste is the consumable raney-nickel's disposal)"
+    source: "flowsheet stream S16"
+  - key: product:VENT
+    free: true
+    source: "the hydrogen the batch does not take, purged with nitrogen to the vent (0.1 g per kg), burnt in the thermal oxidiser; no characterised emission (D-011)"
+  - key: product:WW
+    factor: wastewater-organic-kg
+    proxy: "UK water-treatment factor (DESNZ 2026) per tonne, plus the fossil CO2 of the effluent's organic carbon (ESTIMATE)"
+    treatment: {kind: waste, route: "biological treatment of the evaporators' condensates and the refining bottoms purge (1.3 kg per kg, about 10 wt% organics: methanol, tris, formaldehyde, amino diols)"}
+    source: "flowsheet streams S47 and S58 (D-012)"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the second-crop mother-liquor purge (aqueous, 0.24 kg per kg, 40 wt% tris and the amino diols); the fossil CO2 of its carbon is the emission estimate purge-incineration", hazardous: true}
+    missing: "the incinerator's own inputs (support fuel for an aqueous waste of 60 wt% water, power, flue-gas treatment) have no background in this study (the library's waste-incineration-1 yields electricity and heat, not a treatment per kg); its direct CO2 is counted (emission_estimates)"
+    source: "flowsheet stream S31 (D-007)"
+# What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core ADR 0053),
+# converted with the recipe's 834 batches a year.
+consumables:
+  - id: potassium-hydroxide
+    title: Potassium hydroxide, the Henry step's base
+    unit: kg
+    per_batch: 8.06
+    source: "CN113200877A Example 1: 0.51 g on 151.8 g of tris, 3.36 g/kg x 2399 kg a batch (D-012)"
+    missing: "not mapped yet; connect to: potassium hydroxide from the chlor-alkali process"
+  - id: triethylamine
+    title: Triethylamine, the Henry step's co-catalyst
+    unit: kg
+    per_batch: 1.74
+    source: "CN113200877A Example 1: 0.11 g on 151.8 g, 0.72 g/kg x 2399 kg a batch (D-012)"
+    missing: "not mapped yet; connect to: triethylamine from ethanol and ammonia"
+  - id: oxalic-acid
+    title: Oxalic acid to the pH 8.5 of the condensate
+    unit: kg
+    per_batch: 6.5
+    source: "ASSUMED: half a mole per mole of KOH (CN113200877A gives the pH, not the amount): 2.7 g/kg x 2399 kg a batch (D-012)"
+    missing: "not mapped yet; connect to: oxalic acid"
+  - id: activated-carbon
+    title: Activated carbon of the decolourising and the refining (carried to incineration with the cakes)
+    unit: kg
+    per_batch: 48.0
+    source: "ASSUMED 0.02 kg per kg at scale (CN100343226C Example 1 used about 0.07 kg/kg at the lab): 0.02 x 2399 kg (D-012)"
+    missing: "not mapped yet; connect to: activated carbon from coal or coconut shell"
+    disposal:
+      kind: waste
+      route: "spent carbon with the adsorbed organics to incineration"
+      source: "as charged"
+      missing: "not mapped yet; connect to: incineration of spent activated carbon, per kg"
+  - id: raney-nickel
+    title: Raney nickel lost from R-201's catalyst charge (the net use)
+    unit: kg
+    per_batch: 3.7
+    catalyst: true
+    metals: {Ni: 0.9}
+    source: "ASSUMED 2 % of the charge (4.9 wt% of the nitro compound, CN113200877A Example 1: 183.8 kg a batch at 19.34 kg/h x 9.5 h) lost per batch, the rest re-used about 50 times; the nickel as 90 wt% of the catalyst (the rest aluminium and water, ASSUMED) (D-006, D-012)"
+    missing: "not mapped yet; connect to: Raney nickel catalyst (nickel-aluminium alloy leached with sodium hydroxide)"
+    disposal:
+      kind: waste
+      route: "spent nickel catalyst to metal recovery (cut off with no credit, the cut-off model)"
+      source: "as lost"
+      missing: "not mapped yet; connect to: treatment of spent nickel catalyst, per kg"
+  - id: gmp-hvac-electricity
+    title: "GMP finishing area (grade D, ISO 8 at rest): fans and chillers of the air handling unit"
+    unit: kWh
+    per_batch: 154.80
+    factor: egrid-2023:electricity-us-srmv
+    source: "scripts/gmp_overhead.py: a 150 m2 x 4 m room at 20 air changes per hour, SFP 4 (2000 W/(m3/s) per fan, supply and extract), 25 % outdoor air, around the clock, cooling at COP 3: 129.1 MWh a year / 834 batches; ASSUMED (no layout; core's constants, ADR 0093); a labelled sub-activity of the refining, drying and packing, removable (D-012)"
+  - id: gmp-hvac-heat
+    title: "GMP finishing area: heating of the outdoor air"
+    unit: kWh
+    per_batch: 29.50
+    factor: steam-heat
+    source: "scripts/gmp_overhead.py: 25 % outdoor air heated over 24 000 K h a year (a US Gulf Coast site, ASSUMED), 24.6 MWh a year / 834 batches; a labelled sub-activity, removable (D-012)"
+transport:
+  - id: inbound-road
+    title: Inbound road transport of the purchased liquids and consumables
+    applies_to: [feed:FORMALIN, feed:NMF, feed:MUF, consumable:potassium-hydroxide, consumable:triethylamine, consumable:oxalic-acid, consumable:activated-carbon, consumable:raney-nickel]
+    distance_km: 500
+    factor: desnz-ghg-2026:lorry-hgv-gb
+    proxy: "UK average articulated HGV (DESNZ 2026, with well-to-tank) for US road tankers"
+    source: "ASSUMED 500 km by road tanker or truck for every purchased material except hydrogen (pipeline over the fence, not counted); no supplier is chosen (D-012)"
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: "design basis operating_hours_per_year 7920 (ASSUMED); 20 a service life ASSUMED"
+emission_estimates:
+  - id: purge-incineration
+    title: Fossil CO2 of the incinerated mother-liquor purge
+    method: combustion
+    exchange: product:RES
+    factors: {CO2: {value: 0.5889, unit: kg/kg, source: "the carbon of stream S31 (tris, serinol, N-methyl tris, TNM; 0.1607 kg C per kg) x 44.01/12.011, burned completely (ASSUMED); scratch arithmetic recorded in DESIGN.md D-012"}}
+    cas: {CO2: 124-38-9}
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "complete combustion of the purge's organic carbon in the site incinerator (D-012, review finding 11)"
+  - id: methanol-incineration
+    title: Fossil CO2 of the incinerated methanol losses
+    method: combustion
+    exchange: product:MLINC
+    factors: {CO2: {value: 1.3526, unit: kg/kg, source: "the carbon of streams S53 and S57 (methanol with traces of water and formaldehyde; 0.3692 kg C per kg) x 44.01/12.011, burned completely (ASSUMED)"}}
+    cas: {CO2: 124-38-9}
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "complete combustion of the incinerated methanol losses (D-009, D-012)"
+emission_exclusions:
+  - {id: methanol-breathing, method: storage-tank, equipment: [R-101, R-201, CR-301, CR-401, T-301], reason: "Methanol vapour from the nitrogen-padded vessels, the centrifuges and the dryer's vacuum pump is counted in the methanol losses to air (MLAIR, half of the 5 % the recoveries lose, ASSUMED); the formaldehyde of the off-gas (scrubbed or thermally oxidised) is not estimated; open for basic engineering (D-011)."}
+  - {id: hydrogen-vent, method: non-routine, equipment: [R-201, V-201], reason: "The hydrogen purged before the autoclave is opened and the nitrogen purges are not estimated (the batch's vent S19 carries the dissolved hydrogen only) (D-011)."}
+carbon_accounting:
+  biogenic: minus-one-plus-one
+  ipcc: {report: AR6, gwp_horizon: 100}
+  content:
+    product:RES: {total: 0.0, source: "the purge's carbon (0.1607 kg C per kg, stream S31) leaves the incinerator as the CO2 of the emission estimate purge-incineration; counted there, not twice in the carbon balance"}
+    product:MLINC: {total: 0.0, source: "the methanol's carbon (0.3692 kg C per kg, streams S53 and S57) leaves the incinerator as the CO2 of the emission estimate methanol-incineration; counted there, not twice"}
+  source: "TfS PCF Guideline v3 form: fossil and biogenic reported apart; every carbon input is fossil (natural gas, methanol, nitromethane); direct emissions on IPCC AR6 GWP100, the background factors AR5-based (D-012)"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011", cpc: "34150"}
+  modelling: {principle: attributional}
+  geography: {description: "US Gulf Coast site integrated with a nitroparaffin supplier (the issue's base case, not chosen), eGRID SRMV electricity; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code process library (agent-drafted concept design, issue #1404, unreviewed)"
