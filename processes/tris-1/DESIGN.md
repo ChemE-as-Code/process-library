@@ -298,7 +298,7 @@ design, proxies for several geographies.
   characterises (steam 2.21, the incineration CO2 0.48, electricity 0.30, transport 0.19, effluent 0.18, chilled water
   0.17, the rest 0.10). The screening chain (`cheme run scripts/lca_chain.py`, lca/screening/, not a library output)
   gives 7.01 kg CO2-eq per kg with the placeholder: steam 2.21 (31.5 %), nitromethane placeholder 1.20 (17.2 %), formalin
-  1.06 (15.1 %), hydrogen 0.69 (9.8 %), incineration CO2 0.48 (6.9 %), methanol make-up 0.43 (6.1 %), electricity 0.30
+  1.06 (15.1 %), hydrogen 0.68 (9.8 %), incineration CO2 0.48 (6.9 %), methanol make-up 0.43 (6.1 %), electricity 0.30
   (4.2 %), transport 0.19, effluent 0.18, chilled water 0.17, brine, cooling water and the GMP area 0.10. With
   nitromethane-1 foreground only it is 7.65 (a lower bound); with nitromethane-1 chained, **8.90 kg CO2-eq per kg**, the
   best screening estimate (nitromethane 35 %, steam 25 %, formalin 12 %, hydrogen 8 %).
