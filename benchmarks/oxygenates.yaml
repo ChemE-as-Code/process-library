@@ -91,6 +91,13 @@
 # dataset takes its per-pass yields from, so it is partly dependent: it tests what the plant's
 # recycles and hydrolysis make of those yields, not the yields. Steam and electricity have no open
 # reference.
+#
+# pentaerythritol-1 (#1422): the acetaldehyde and formaldehyde KPIs are bound to US 3,410,915 A's
+# examples, one of the patents whose ranges the dataset's ratios are chosen within (its
+# selectivities and splits are ASSUMED, not fitted to these examples), so the check is partly
+# dependent; the sodium formate KPI is bound to one plant's cleared capacities, which the dataset
+# does not use. Steam and electricity have no open reference.
+#
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -787,6 +794,66 @@ kpis:
     title: Electricity per t of isophorone, liquid-phase condensation with alkali, unallocated
     unit: kWh/t
     no_open_reference: "No open plant figure found (searched as for ip-specific-steam, 2026-12-10)."
+  pe-specific-acetaldehyde:
+    title: Acetaldehyde per kg of technical pentaerythritol, sodium hydroxide route, unallocated
+    unit: kg/kg
+    references:
+      - id: us3410915-pe-continuous
+        range: [0.3636, 0.3717]
+        basis: unallocated
+        note: "Our reading of Examples 1 and 2 (continuous multistage reactor, 50 degC): 87 and 89 % yield on acetaldehyde, 269 and 275 kg/h of pentaerythritol (hydroxyl content 47.5 and 48.5 wt%, a technical grade); Example 2 states 100 kg/h of acetaldehyde, Example 1's rate is not legible and is taken as the same 100 kg/h, which its 87 % yield on 269 kg/h reproduces; 100/275 and 100/269 kg/kg. The span of the two examples, not widened."
+        conditions: {technology: "continuous stirred multistage reactor, acetaldehyde and NaOH dosed in parts, 4.5 to 8 mol formaldehyde and 1 to 1.3 mol NaOH per mol acetaldehyde, formic acid neutralisation, two-stage concentration with formaldehyde recycle", region: IT, year: 1965}
+        source:
+          citation: "Montecatini Edison SpA (Greco, De Micheli, Soldano, Bruzzi) (1968) Process for continuous manufacture of pentaerythritol. US Patent 3,410,915 A"
+          url: https://patents.google.com/patent/US3410915A/en
+          locator: Examples 1 and 2
+          kind: other
+          accessed: "2026-12-10"
+  pe-specific-formaldehyde:
+    title: Formaldehyde (100 %) per kg of technical pentaerythritol, sodium hydroxide route, unallocated
+    unit: kg/kg
+    references:
+      - id: us3410915-pe-formaldehyde
+        range: [1.127, 1.141]
+        basis: unallocated
+        note: "Our reading of Examples 1 and 2: fresh formaldehyde needed beside the recycled solution, 307 and 310 kg/h, for 269 and 275 kg/h of pentaerythritol (Example 1 states about 77 % yield on formaldehyde); 310/275 and 307/269 kg/kg. The span of the two examples, not widened."
+        conditions: {technology: "as us3410915-pe-continuous", region: IT, year: 1965}
+        source:
+          citation: "Montecatini Edison SpA (1968) Process for continuous manufacture of pentaerythritol. US Patent 3,410,915 A"
+          url: https://patents.google.com/patent/US3410915A/en
+          locator: Examples 1 and 2
+          kind: other
+          accessed: "2026-12-10"
+  pe-specific-sodium-formate:
+    title: Sodium formate co-product per kg of pentaerythritol, sodium hydroxide route, unallocated
+    unit: kg/kg
+    references:
+      - id: apl-cuddalore-ec-2022
+        range: [0.658, 0.700]
+        basis: unallocated
+        note: "The ratio of the cleared monthly capacities of one plant: 480 t sodium formate to 730 t pentaerythritol before the expansion (0.658) and 1050 t to 1500 t after it (0.700), both products as powder and solution. Capacities, not measured outputs; the span of the two stated ratios, not widened."
+        conditions: {technology: "pentaerythritol from formaldehyde (made on site) and acetaldehyde, sodium formate recovered, technology licensed from Hercules (company page)", capacity: "730 to 1500 t/month pentaerythritol", region: IN, year: 2022}
+        source:
+          citation: "Ministry of Environment, Forest and Climate Change, India (2022) Environmental clearance EC22A021TN152664, File IA-J-11011/283/2021-IA-II(I), expansion of pentaerythritol, sodium formate and formaldehyde, Penta Division, SIPCOT Cuddalore"
+          url: https://www.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/about-us/corporate-citizenship/EnvironmentalClearanceLetter-Penta,Cuddalore.pdf
+          locator: "p. 2-3, product table (section 9)"
+          kind: government
+          accessed: "2026-12-10"
+  pe-specific-steam:
+    title: Steam (as heat) per kg of pentaerythritol, sodium hydroxide route, unallocated
+    unit: kWh/kg
+    no_open_reference: >-
+      No open plant figure for the steam of a pentaerythritol plant found (searched 2026-12-10: US
+      3,410,915 A, US 3,968,176 A, US 5,741,956 A, US 7,569,736 B2, WO 2020/067963 A1, the open review of
+      Noreen et al. 2026, the public environmental clearance of the Cuddalore plant (boiler size only,
+      34 t/h for the whole site with formaldehyde and power), web search; cost reports are licensed).
+  pe-specific-electricity:
+    title: Electricity per kg of pentaerythritol, sodium hydroxide route, unallocated
+    unit: kWh/kg
+    no_open_reference: >-
+      No open plant figure found (searched as for pe-specific-steam, 2026-12-10). The Cuddalore
+      clearance gives a 3.5 MW captive power plant for the whole site (pentaerythritol, sodium formate
+      and formaldehyde), not a specific consumption.
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1009,3 +1076,30 @@ datasets:
       ip-specific-acetone: {expression: feed:ACEF / product:IPP, per: product:IPP, reference: de1095818-ip-acetone}
       ip-specific-steam: {expression: (feed:MPS + feed:HPS) / product:IPP, per: product:IPP}
       ip-specific-electricity: {expression: feed:POWER / product:IPP, per: product:IPP}
+  - process: pentaerythritol-1
+    dataset: pentaerythritol-from-acetaldehyde-and-formaldehyde-naoh-sodium-formate-co-product-20-kt-a
+    conditions: {technology: "acetaldehyde with 6.0 mol formaldehyde and 1.20 mol NaOH per mol in a cooled stirred cascade, formic acid neutralisation, dealdehyding column with formaldehyde recycle, two-effect evaporator, crystallisation, carbon treatment and recrystallisation, sodium formate by evaporative crystallisation; 20 kt/a technical pentaerythritol (96 wt%)", basis: "concept balance solved by core; selectivities and separator splits ASSUMED within the patents' ranges, duties from scripts/pe_balance.py (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
+    kpis:
+      pe-specific-acetaldehyde:
+        expression: feed:ACH / product:PROD
+        per: product:PROD
+        reference: us3410915-pe-continuous
+        out_of_range_reason: >-
+          0.1 % below the range: the dataset's technical product carries 89.1 % of the acetaldehyde
+          as polyols (monopentaerythritol plus dipentaerythritol), a hair above the patent's best
+          example (89 %); its selectivities are ASSUMED within the open ranges, not fitted to this
+          example (processes/pentaerythritol-1 DESIGN.md D-005, D-012).
+      pe-specific-formaldehyde:
+        expression: feed:FA * 0.5 / product:PROD
+        per: product:PROD
+        reference: us3410915-pe-formaldehyde
+        out_of_range_reason: >-
+          1 % below the range: the dataset recovers 95 % of the excess formaldehyde to the reactor
+          and takes 0.17 mol of Cannizzaro methanol per mol acetaldehyde (ASSUMED): counting the whole
+          technical product as pentaerythritol, as the patent's yield does, 79 % of the fresh
+          formaldehyde ends in the product against the patent's 77 %. Both are ASSUMED or example
+          values; the patent also loses formaldehyde with its first-stage distillate (processes/
+          pentaerythritol-1 DESIGN.md D-005, D-006, D-012).
+      pe-specific-sodium-formate: {expression: product:NAFP / product:PROD, per: product:PROD, reference: apl-cuddalore-ec-2022}
+      pe-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+      pe-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}

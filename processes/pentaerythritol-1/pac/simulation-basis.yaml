@@ -1,0 +1,24 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:5507c4fd50b436fb5e72a704d171e6a73b09ca9de940d83248ecf6d611dc721b
+# cheme-derived-from: process/flowsheet.yaml sha256:2bb95363fd04e285764546d39a891d4683957610ddf6881c479fcc2f60512d67
+# cheme-derived-from: process/materials.yaml sha256:4879b1f8e4f5478ecda1f700408c5f4ba80191e4b2c9c302560f59b360bb5411
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core covers the aqueous formaldehyde, polyol and formate
+# liquor (DESIGN.md D-008, L-1). This file only records that the neutraliser N101 is adiabatic:
+# its neutralisation heat (about 10 kW) stays in the liquor and raises it by about 0.4 K
+# (scripts/pe_balance.py gives S9's temperature).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 20 kt/a of technical pentaerythritol in 8000 h; 6.0 mol formaldehyde and 1.20 mol NaOH per mol acetaldehyde (D-002, D-004)'
+    default: true
+
+specs:
+  N101: {}
