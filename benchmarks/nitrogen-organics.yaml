@@ -67,6 +67,12 @@
 # only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
 # stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
 # (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
+# DL-Methionine (dl-methionine-1, #1441): benchmarks must be independent of the dataset
+# (docs/benchmarks.md). The dataset takes its yields and ratios from US 5,770,769 A, US 4,069,251 A,
+# US 5,352,837 A and US 7,119,233 B2, so those are not bound; no other open figure for a plant's
+# acrolein or HCN use per kg of methionine was read (clean-room build, the licensed encyclopedia
+# chapter not read). The stoichiometric floors (0.3757 kg acrolein and 0.1811 kg HCN per kg) are
+# limits, not ranges.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -295,6 +301,15 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
 
+  methionine-specific-acrolein:
+    title: Acrolein consumption per kg of DL-methionine
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's acrolein use per kg of methionine found (searched 2026-12-10: Google Patents US 5,770,769 A, US 4,069,251 A, US 5,352,837 A, US 7,119,233 B2 and US 10,800,736 B2 read, which give step yields, the dataset's own basis, not plant consumptions; the open author version of Willke 2014 could not be fetched). The stoichiometric floor is 0.3757 kg/kg."
+  methionine-specific-hcn:
+    title: Hydrogen cyanide consumption per kg of DL-methionine
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's HCN use per kg of methionine found (searched 2026-12-10 as for methionine-specific-acrolein). US 5,770,769 A's HCN/MMP ratio of 1.005-1.05 is the dataset's own basis; the stoichiometric floor is 0.1811 kg/kg."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -393,3 +408,9 @@ datasets:
     kpis:
       ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
       ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+  - process: dl-methionine-1
+    dataset: dl-methionine-by-the-hydantoin-route-150-kt-a-concept
+    conditions: {technology: "acrolein and methyl mercaptan to MMP, hydantoin with HCN, NH3 and CO2, saponification in a recycled potassium carbonate liquor, CO2 crystallisation, 2 % purge", basis: "concept balance on the patents' yields and ratios, ASSUMED separator splits and duties (DESIGN.md D-004 to D-012)"}
+    kpis:
+      methionine-specific-acrolein: {expression: feed:ACRF / product:METP, per: product:METP}
+      methionine-specific-hcn: {expression: feed:HCNF / product:METP, per: product:METP}
