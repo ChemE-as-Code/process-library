@@ -22,3 +22,7 @@ A generator takes the sheet file as its argument and edits it in place, starting
 frame (for a new sheet: the one `cheme sheet new` wrote).
 
 `agent-run/` holds the runner and prompts of a staged agent design run (see its README).
+
+LCA screening (DESIGN.md D-019): `cheme run scripts/lca_chain.py` builds the screening chain in build/chain/ (a scratch copy;
+the committed lca/ is not touched) and writes lca/screening/chain-results.md and chain-contributions.csv; then
+`python scripts/lca_range.py` writes lca/screening/chain-range.md and chain-range.csv. processes/cocarboxylase-1/scripts/lca_chain.py reads build/chain/.

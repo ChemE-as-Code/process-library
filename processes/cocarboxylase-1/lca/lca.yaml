@@ -24,12 +24,12 @@ allocation:
   source: "one product: the TMP co-product is recycled to the phosphorylation in the base case, so no allocation is needed (D-014); the sensitivity with TMP sold is in lca/README.md"
 flows:
   # raw materials
-  - {key: "feed:THIAF", missing: "linked to processes/thiamine-1 (lca/mappings.yaml): thiamine chloride hydrochloride 99.6 wt% of the Grewe route, kg for kg; the link resolves in the Atlas build, core leaves it a gap, and thiamine-1 has no climate total yet (every contribution a gap, sited in China): the link adds structure, not a number (D-014)", source: "flowsheet stream S_THIA (D-005)"}
+  - {key: "feed:THIAF", missing: "linked to processes/thiamine-1 (lca/mappings.yaml): thiamine chloride hydrochloride 99.6 wt% of the Grewe route, kg for kg; the link resolves in the Atlas build, core leaves it a gap here; thiamine-1's own result has no total (ADR 0029), its screening chain gives 25.6 kg CO2-eq/kg, chained in lca/screening/ (D-019)", source: "flowsheet stream S_THIA (D-005)"}
   - {key: "feed:H3PF", factor: "h3po4-85-proxy", proxy: "wet-process P2O5 of one plant stands for the P2O5 content of 85 % phosphoric acid; a lower bound, purified acid is higher (D-014)", source: "flowsheet stream S_H3P (D-005)"}
   - {key: "feed:P2O5F", factor: "p2o5-proxy", proxy: "wet-process P2O5 of one plant stands for merchant P2O5 made from white phosphorus; a lower bound that leaves out the furnace and the P4 combustion (D-014)", source: "flowsheet stream S_P2O5 (D-005)"}
   - {key: "feed:QWF", factor: "water-di", proxy: "mains water for process water", source: "flowsheet stream S_QW (D-007)"}
   - {key: "feed:DIWF", factor: "water-di", proxy: "mains water for deionised water; the deionisation is not counted", source: "flowsheet streams S_W1 and S_W2 (D-010)"}
-  - {key: "feed:ORGF", missing: "tri-n-octylamine / methyl isobutyl carbinol 75:25 make-up: no background (D-014). Connect to: trioctylamine from octanol and ammonia, and methyl isobutyl carbinol from methyl isobutyl ketone hydrogenation", source: "flowsheet stream S_ORGF (D-008)"}
+  - {key: "feed:ORGF", factor: "extractant-proxy", proxy: "tri-n-octylamine / methyl isobutyl carbinol 75:25 make-up: a stoichiometric proxy on the oxo-alcohol eco-profile (D-014); replace with trioctylamine and MIBC datasets", source: "flowsheet stream S_ORGF (D-008)"}
   - {key: "feed:NAOHX", factor: "naoh-10", proxy: "Euro Chlor 2022 caustic soda at 10 wt%", source: "flowsheet stream S_NX (D-008)"}
   - {key: "feed:NAOHC", factor: "naoh-1.5", proxy: "Euro Chlor 2022 caustic soda at 1.5 wt%", source: "flowsheet stream S_NC (D-010)"}
   - {key: "feed:NAOHS", factor: "naoh-20", proxy: "Euro Chlor 2022 caustic soda at 20 wt%", source: "flowsheet stream S_NS (D-008)"}
@@ -58,21 +58,24 @@ consumables:
     unit: kg
     column: C402
     source: "the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles x 0.8 kg/L (D-010)"
-    missing: "not mapped yet (D-014); connect to: sulfonated polystyrene-divinylbenzene cation resin"
-    disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", missing: "not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg"}
+    factor: sac-resin-proxy
+    proxy: "an acrylic weak-acid resin's published PCF stands for the sulfonated polystyrene-divinylbenzene cation resin (D-014)"
+    disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", factor: resin-incineration, proxy: "the resin's carbon burnt; the incinerator's own inputs not counted"}
   - id: weak-base-resin
     title: Weak-base anion resin of C-401 used up
     unit: kg
     column: C401
     source: "the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles x 0.7 kg/L (D-010)"
-    missing: "not mapped yet (D-014); connect to: weak-base polystyrene anion resin"
-    disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", missing: "not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg"}
+    factor: wba-resin-proxy
+    proxy: "an acrylic weak-acid resin's published PCF stands for the weak-base polystyrene anion resin (D-014)"
+    disposal: {kind: waste, route: "spent resin to incineration (D-014)", source: "as used", factor: resin-incineration, proxy: "the resin's carbon burnt; the incinerator's own inputs not counted"}
   - id: ferric-chloride
     title: Ferric chloride for the precipitation of the effluent's phosphate (90 % P removal)
     unit: kg
     per_batch: 119.2
     source: "ASSUMED 1.5 mol Fe per mol of P removed, 90 % of the effluent's 2.56 kg P per kg of crystals (82.7 mol/kg): 111.7 mol Fe/kg x 162.2 g/mol = 18.1 kg FeCl3 per kg x 6.58 kg of crystals a batch; adds 11.9 kg Cl per kg of crystals to the effluent and about 15 kg of dry FePO4 / Fe(OH)3 sludge per kg (D-017); the removal is on-site chemical precipitation, not in the flowsheet"
-    missing: "not mapped yet (D-017); connect to: ferric chloride solution for waste-water phosphorus removal (processes/ has none; lci/mappings.yaml has a ferric-chloride entry)"
+    factor: ferric-chloride-proxy
+    proxy: "Swedish virgin iron chloride (Persson et al. 2021) stands for the FeCl3 of the site (D-014, D-017); the Atlas build may link lci/mappings.yaml's ferric-chloride entry"
     disposal:
       kind: waste
       route: "the phosphate sludge (FePO4 and Fe(OH)3, about 15 kg dry per kg of crystals) to landfill or incineration, the mass counted as the FeCl3 charged (D-017)"

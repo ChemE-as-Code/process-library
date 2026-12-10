@@ -114,3 +114,46 @@ def test_the_entry_is_public_with_its_licence_and_registered_chemicals() -> None
     for side in ("inputs", "outputs", "utilities"):
         for flow in manifest["chemistry"][side]:
             assert flow["chemical"].split("/")[0] in slugs, flow
+
+
+def _climate(rel: str) -> dict:
+    import csv
+
+    rows = csv.DictReader((PROCESS / rel).open(encoding="utf-8"))
+    return {r["key"]: float(r["impact"]) for r in rows if r["scenario"] == "baseline" and r["category"] == "climate-change" and r["impact"]}
+
+
+def test_the_library_result_is_the_stated_lower_bound_with_its_three_gaps() -> None:
+    res = _climate("lca/results.csv")
+    assert res["total"] == pytest.approx(58.2, abs=0.05)
+    assert res["consumable:ferric-chloride"] == pytest.approx(18.11 * 0.395, rel=1e-3)
+    assert not {"feed:THIAF", "feed:HCLR", "feed:HCLT", "feed:MEOHF"} & set(res)  # gaps here, chained in lca/screening/
+    gaps = (PROCESS / "lca" / "gaps.csv").read_text(encoding="utf-8")
+    for key in ("feed:THIAF", "feed:HCLR", "feed:HCLT", "feed:MEOHF"):
+        assert key in gaps
+
+
+def test_the_screening_chain_gives_the_stated_best_estimate_and_range() -> None:
+    chain = _climate("lca/screening/chain-contributions.csv")
+    assert chain["total"] == pytest.approx(92.5, abs=0.05)
+    assert chain["feed:THIAF"] == pytest.approx(1.29 * 25.6, rel=5e-3)
+    text = (PROCESS / "lca" / "screening" / "chain-range.md").read_text(encoding="utf-8")
+    assert "| lower bound | 58.2 |" in text and "| best screening estimate | 92.5 |" in text and "| range | 80.0 to 137.4 |" in text
+    for doc in ("README.md", "lca/README.md", "DESIGN.md"):
+        body = (PROCESS / doc).read_text(encoding="utf-8")
+        assert "58.2" in body and "92.5" in body, doc
+
+
+def test_the_evaporator_options_keep_the_single_effect_base_and_follow_the_duties() -> None:
+    import json
+
+    evap = json.loads((PROCESS / "lca" / "screening" / "evaporator-options.json").read_text(encoding="utf-8"))
+    opts = evap["options"]
+    base = opts["single effect (base)"]
+    assert base["steam_kW"] == pytest.approx(23.6)  # the flowsheet's Q9, unchanged (D-018)
+    assert base["kgco2_per_kg"] == pytest.approx((23.6 * 0.2361 + 23.6 * 0.04609 + 0.3 * 0.18436) / evap["product_kg_per_h"], rel=1e-6)
+    assert opts["2 effects"]["steam_kW"] < base["steam_kW"] * 0.7 and opts["3 effects"]["steam_kW"] < opts["2 effects"]["steam_kW"]
+    assert opts["MVR"]["kgco2_per_kg"] == pytest.approx(5.7, abs=0.05) and opts["MVR"]["power_kW"] > base["power_kW"]
+    # below the maximum-boiling azeotrope (20.2 to 23.4 wt% HCl): the azeotrope bounds the HCl split of E-502 (L-11)
+    assert 20.2 <= evap["azeotrope_wt_percent"] <= 23.5
+    assert evap["hcl_removal_azeotrope"] < evap["hcl_removal_flowsheet"]

@@ -104,9 +104,9 @@ exchanges:
   link:
     source: flowsheet stream S_THIA (D-005)
     missing: 'linked to processes/thiamine-1 (lca/mappings.yaml): thiamine chloride hydrochloride 99.6
-      wt% of the Grewe route, kg for kg; the link resolves in the Atlas build, core leaves it a gap, and
-      thiamine-1 has no climate total yet (every contribution a gap, sited in China): the link adds structure,
-      not a number (D-014)'
+      wt% of the Grewe route, kg for kg; the link resolves in the Atlas build, core leaves it a gap here;
+      thiamine-1''s own result has no total (ADR 0029), its screening chain gives 25.6 kg CO2-eq/kg, chained
+      in lca/screening/ (D-019)'
   streams:
   - S_THIA
   source: flowsheet stream S_THIA (D-005)
@@ -150,10 +150,10 @@ exchanges:
   amount: 0.0166456
   unit: kg
   link:
+    factor: extractant-proxy
     source: flowsheet stream S_ORGF (D-008)
-    missing: 'tri-n-octylamine / methyl isobutyl carbinol 75:25 make-up: no background (D-014). Connect
-      to: trioctylamine from octanol and ammonia, and methyl isobutyl carbinol from methyl isobutyl ketone
-      hydrogenation'
+    proxy: 'tri-n-octylamine / methyl isobutyl carbinol 75:25 make-up: a stoichiometric proxy on the oxo-alcohol
+      eco-profile (D-014); replace with trioctylamine and MIBC datasets'
   streams:
   - S_ORGF
   source: flowsheet stream S_ORGF (D-008)
@@ -597,9 +597,11 @@ exchanges:
   amount: 0.06441480848922124
   unit: kg
   link:
+    factor: sac-resin-proxy
     source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
       x 0.8 kg/L (D-010)'
-    missing: 'not mapped yet (D-014); connect to: sulfonated polystyrene-divinylbenzene cation resin'
+    proxy: an acrylic weak-acid resin's published PCF stands for the sulfonated polystyrene-divinylbenzene
+      cation resin (D-014)
   source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
     x 0.8 kg/L (D-010); 16.1037 L of bed loaded per h of flows (TMP at 45 g/L x 0.8) over 200 cycles x
     0.8 kg/L (cheme process columns, C402, case design)'
@@ -613,8 +615,9 @@ exchanges:
   amount: 0.06441480848922124
   unit: kg
   link:
+    factor: resin-incineration
     source: as used
-    missing: 'not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg'
+    proxy: the resin's carbon burnt; the incinerator's own inputs not counted
   streams:
   - consumable:strong-acid-resin
   source: as used
@@ -631,9 +634,11 @@ exchanges:
   amount: 0.0071652636128555465
   unit: kg
   link:
+    factor: wba-resin-proxy
     source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
       x 0.7 kg/L (D-010)'
-    missing: 'not mapped yet (D-014); connect to: weak-base polystyrene anion resin'
+    proxy: an acrylic weak-acid resin's published PCF stands for the weak-base polystyrene anion resin
+      (D-014)
   source: 'the resin used up by cheme process columns: the bed loaded over its lifetime of 200 cycles
     x 0.7 kg/L (D-010); 2.04722 L of bed loaded per h of flows (H3PO4 at 60 g/L x 0.8) over 200 cycles
     x 0.7 kg/L (cheme process columns, C401, case design)'
@@ -647,8 +652,9 @@ exchanges:
   amount: 0.0071652636128555465
   unit: kg
   link:
+    factor: resin-incineration
     source: as used
-    missing: 'not mapped yet (D-014); connect to: incineration of spent ion-exchange resin, per kg'
+    proxy: the resin's carbon burnt; the incinerator's own inputs not counted
   streams:
   - consumable:weak-base-resin
   source: as used
@@ -665,12 +671,13 @@ exchanges:
   amount: 4.584615384615385
   unit: kg
   link:
+    factor: ferric-chloride-proxy
     source: 'ASSUMED 1.5 mol Fe per mol of P removed, 90 % of the effluent''s 2.56 kg P per kg of crystals
       (82.7 mol/kg): 111.7 mol Fe/kg x 162.2 g/mol = 18.1 kg FeCl3 per kg x 6.58 kg of crystals a batch;
       adds 11.9 kg Cl per kg of crystals to the effluent and about 15 kg of dry FePO4 / Fe(OH)3 sludge
       per kg (D-017); the removal is on-site chemical precipitation, not in the flowsheet'
-    missing: 'not mapped yet (D-017); connect to: ferric chloride solution for waste-water phosphorus
-      removal (processes/ has none; lci/mappings.yaml has a ferric-chloride entry)'
+    proxy: Swedish virgin iron chloride (Persson et al. 2021) stands for the FeCl3 of the site (D-014,
+      D-017); the Atlas build may link lci/mappings.yaml's ferric-chloride entry
   source: 'ASSUMED 1.5 mol Fe per mol of P removed, 90 % of the effluent''s 2.56 kg P per kg of crystals
     (82.7 mol/kg): 111.7 mol Fe/kg x 162.2 g/mol = 18.1 kg FeCl3 per kg x 6.58 kg of crystals a batch;
     adds 11.9 kg Cl per kg of crystals to the effluent and about 15 kg of dry FePO4 / Fe(OH)3 sludge per
@@ -712,7 +719,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:0fdedd41d8444dec23a912d35ea2d11a45b5a823c01bb9ab2e66078b4a19dc76
-    lca/lca.yaml: sha256:d350014ab01a340378dd8f6bcb8b8b48eeee4e61158501fc977ff1e5ff1d6d5b
+    lca/lca.yaml: sha256:4ba578cfc07e08d2c3605b8b6a376fdfb59285a15b6de6d12d022f27d57d9b2a
     process.yaml: sha256:dc39b3145729c94ca204f90225616f2e73b7ec80f71c2b046ad258e092bd8508
     process/flowsheet.yaml: sha256:2e3db6d410075ad64e8a30ccdc194bb3cdafa5be78da51057f79e5b3ae67ec06
     process/materials.yaml: sha256:115db6f948e5b2ba6b87f3e5c4b24a28970eea8ed2e3ebd12978a766221f062c

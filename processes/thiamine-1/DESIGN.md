@@ -134,6 +134,26 @@ carbon disulfide, anhydrous HCl, the scrubber and incineration. See `lca/README.
 reactors, tempered hot water on RT1 and ST, cooling water on the condensers and exothermic steps, power on each block's main reactor. The reactors
 whose reaction heat is unknown carry no cooling stream.
 
+**D-019 Screening chain: a footprint with its gaps and range (2026-12-10).** The library's own LCA (`lca/results.md`) keeps no total while gaps remain
+(ADR 0029). A screening footprint, labelled as such, is built in a scratch copy by `scripts/lca_chain.py` and written to `lca/screening/` (the pattern of
+tris-1): the eight library producers of D-017 are linked as datasets and, recursively, what their own `lca/mappings.yaml` link (propylene-pdh-1,
+sulfuric-acid-1, sulfur-recovery-1, methanol-1, ethylene-1, hydrogen-1, nitric-acid-1, formaldehyde-1, acetylene-1, asu-1, 1-4-butanediol-1; a link back
+to a dataset on the path is a cycle and stays a gap); their unlinked utilities get open factors of their kind (electricity of China, Ember 2025,
+0.528 kg CO2e/kWh; gas-boiler steam, DESNZ 2026 / 0.9; natural gas upstream only where the dataset carries its combustion CO2; process water and
+wastewater, DESNZ). The ten purchased chemicals no library process makes get stoichiometric Tier 0 proxies (core's tier defaults after Hischier et al. 2005:
+95 % yield per step, 0.3333 kWh electricity and 0.5556 kWh heat per kg and step, ASSUMED), whose reactants link to the library copies (acetonitrile as
+acrylonitrile-1's by-product, benzene as ethylene-1's pyrolysis gasoline, anhydrous HCl as the HCl of hydrogen-chloride-1's acid, 1,4-butanediol for
+the butyrolactone) or to open factors (carbon monoxide as tris-1's syngas estimate); 1-butanol takes the published ESIG/OSPA oxo-alcohol eco-profile
+(2.48 kg CO2-eq/kg, EF 3.0, Europe 2018, section 1.4.2 and Table 13) as a PROXY. The plant's wastes: the carbon of the incinerated residues (1.56 kg CO2 per
+kg of RESID), of the vent and of the effluent's organics (0.133 kg CO2 per kg of WW, all oxidised, ASSUMED) is fossil CO2 computed from the stream
+compositions. Result (`lca/screening/chain-results.md`, `chain-range.md`): **25.6 kg CO2-eq per kg** (economic shares of D-014), range **17.5 to 42.4**
+(proxies x0.5 to x2, library entries x0.8 to x1.3, coal instead of gas steam x1.69 after the IPCC 2006 default CO2 factors, half of the effluent's carbon not
+oxidised, all burdens to the thiamine), floor 14.0 without the ten proxies. Contributions: sodium methoxide 4.0, the effluent's carbon 3.1, MP steam 2.9,
+acetamidine hydrochloride 2.7, incinerated residues 2.3, acetylbutyrolactone 2.2, acrylonitrile 1.8, electricity 1.2; the proxies together 11.6 (45 %).
+Gaps left (listed in chain-results.md, none in the number): the salt cake's landfill, the incinerator's support fuel, the upstream entries' catalysts,
+consumables, waste treatments and exported steam. Not a supplier PCF and not a complete LCA; `lca/results.md` stays the library's partial result. It is
+the thiamine of cocarboxylase-1's screening chain (processes/cocarboxylase-1/scripts/lca_chain.py reads build/chain/).
+
 ## Limits
 
 - **L-1** No thermodynamics, no vapour-liquid data, no solubilities: recoveries, cake compositions and solvent ratios are ASSUMED; the balance is
@@ -159,5 +179,5 @@ whose reaction heat is unknown carry no cooling stream.
 3. A plant-scale solvent balance of the pyrimidine steps (acetamidine recovery, 2-chloroaniline in the effluent).
 4. Energy: no open plant data; D-015 is a screening and a probable lower bound.
 5. Variants: malononitrile route, the hydrogenation of the cyanopyrimidine (SRC-7), thiamine mononitrate (ion exchange or nitrate precipitation).
-6. Replace the ASSUMED prices of D-014; map the gaps of `lca/gaps.csv`.
+6. Replace the ASSUMED prices of D-014; map the gaps of `lca/gaps.csv`; replace the ten Tier 0 proxies of the screening chain (D-019), which are 45 % of its result, with library entries or published data (sodium methoxide, acetamidine hydrochloride and acetylbutyrolactone first).
 7. Calorimetry and the hazard items of safety/hazards.md.
