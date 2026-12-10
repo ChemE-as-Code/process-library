@@ -1,0 +1,16 @@
+# glycine-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the liquid ammonia to ammonia-1, the methanol make-up to methanol-1 and the LP
+# steam counted as heat delivered (kWh). Electricity, cooling water and the two wastewaters are
+# linked by the shared lci/mappings.yaml. The monochloroacetic acid solution, the
+# hexamethylenetetramine and the chilled water stay reported gaps (no producer or entry yet,
+# DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NHF": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia (240 K), kg for kg; vaporised here on LP steam (D-003)"}
+  "feed:MEF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol, kg for kg (D-006)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), saturated, to the ammonia vaporiser, the dryers, the methanol column and the ammonium chloride crystallizer, counted as the heat it delivers (kWh), D-009"}

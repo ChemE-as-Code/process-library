@@ -1,0 +1,77 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Trimethylolpropane by aldol addition and crossed Cannizzaro reaction of n-butyraldehyde with
+# formaldehyde and caustic soda, issue ChemE-as-Code/process-library#1420. Values marked ASSUMED
+# are engineering choices of this concept study, not owner, licensor or vendor data; every
+# decision is in DESIGN.md. The capacity is a per-unit-product normalisation for the inventory,
+# not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: trimethylolpropane from the TMP column C-302's distillate, kept molten to storage
+  product: {value: 120, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 5 t/h
+  product_kg_per_h: 5000                # 40 kt/a in 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: n-Butyraldehyde
+    terminal: BA
+    source_of_values: "taken pure (US 3 183 274 A uses 98 %), ASSUMED grade; no library producer (D-003)"
+    composition_wt: {n-butyraldehyde: {value: 100, unit: "%", provenance: assumed}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
+  - name: Formalin 50 wt%
+    terminal: FORM
+    source_of_values: "library process formaldehyde-1 (product FORMALIN: 50.0 wt% formaldehyde, 0.28 wt% methanol, 333 K, 300 kPa(a)), D-003"
+    composition_wt: {formaldehyde: {value: 49.86, unit: "%"}, methanol: {value: 0.28, unit: "%"}, water: {value: 49.86, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 333.15, unit: K}}
+  - name: Caustic soda 50 wt%
+    terminal: NAOH
+    source_of_values: "library process chlor-alkali-1 (product NAOH, 50 wt%), D-003"
+    composition_wt: {NaOH: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
+  - name: Formic acid 85 wt%
+    terminal: FAC
+    source_of_values: "library process formic-acid-1 (product FA, 85 wt%), D-003, D-005"
+    composition_wt: {formic acid: {value: 85, unit: "%"}, water: {value: 15, unit: "%"}}
+  - name: Demineralised water (dilution make-up)
+    terminal: DMW
+    source_of_values: "the site's demineralised water; its flow holds 16.1 wt% formaldehyde at the reactor inlet (D-003, D-004)"
+    composition_wt: {water: {value: 100, unit: "%"}}
+  - name: Demineralised water (extraction wash)
+    terminal: WASH
+    source_of_values: "the site's demineralised water; 0.18 part per part of extractor feed (D-003, D-006)"
+    composition_wt: {water: {value: 100, unit: "%"}}
+  - name: Ethyl acetate (solvent make-up)
+    terminal: ETF
+    source_of_values: "solvent grade, taken pure, ASSUMED; no library producer (D-006)"
+    composition_wt: {ethyl acetate: {value: 100, unit: "%", provenance: assumed}}
+products:
+  - name: Trimethylolpropane
+    terminal: TMPP
+    purity: "99.97 wt% as the ASSUMED splits give it (US 3 183 274 A: very high purity, no figure; US 5 948 943 A: above 98-99 %), D-007"
+  - name: Sodium formate
+    terminal: NAFOP
+    purity: "99.3 wt%, dried crystals, as the ASSUMED crystalliser split gives it (D-009)"
+  - name: Heavy residue
+    terminal: RES
+    use: "di-TMP and formals with about 10 wt% TMP, to incineration; the feed a di-TMP recovery would take (ASSUMED, D-007, D-011)"
+  - name: Methanol cut
+    terminal: MEOHX
+    use: "aqueous methanol with formaldehyde from the formaldehyde recycle, to the formaldehyde plant or the site's fuel (ASSUMED, D-005)"
+  - name: Aqueous effluent
+    terminal: WW
+    use: "dewatering overhead, crystalliser condensate and formate mother liquor, to biological treatment (ASSUMED, D-009, D-010)"
+utilities:
+  - {name: HP steam, pressure: {value: 3000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 507.0, unit: K, provenance: assumed}, use: "the TMP column C-302's reboiler, base 478 K (D-008)", note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 453.0, unit: K, provenance: assumed}, use: "the formaldehyde stripper C-101 (base 409 K) and the dewatering column C-301 (base 423 K), D-008", note: ASSUMED level}
+  - {name: LP steam, pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 416.8, unit: K, provenance: assumed}, use: "the solvent stripper C-202 (base 393 K), D-008", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: Electric power, use: "pumps, vacuum pumps of C-301 and C-302, the formate centrifuge, dryer fan and conveyors (allowances, D-008)"}
+site:
+  location: ASSUMED generic site with formaldehyde, caustic soda and steam supply, not chosen
+  atmospheric_pressure: {value: 101.325, unit: "kPa{a}"}
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Reaction as US 3 183 274 A: 8 mol formaldehyde and 1.1 mol NaOH per mol n-butyraldehyde, 16.1 wt% formaldehyde in the liquor, adiabatic from 301 K (28 C) to 333 K, about 1 h; 90 % of theory to TMP, the other 10 % of the n-butyraldehyde to heavies, ASSUMED complete conversion (D-004)."
+  - "Formaldehyde's own Cannizzaro reaction takes 52 % of the caustic left after the main reactions; the rest is neutralised with 0.048 mol formic acid per mol n-butyraldehyde, ASSUMED from the patent's acetic acid (D-004, D-005)."
+  - "Separators are component splits (ASSUMED) set to reproduce the patent's figures: 20 wt% formalin overhead of C-101, 44.5 wt% water and 20 wt% sodium formate in the concentrate, 0.15 part formate per 100 parts TMP in the extract (D-005 to D-007)."
+  - "Steam levels, reflux ratios, the strippers without reflux, the heat integration of C-101's overhead and the power allowances are ASSUMED (D-008)."
+  - "No property package covers these aqueous salt solutions: every duty comes from scripts/balance.py on a constant heat capacity basis with the reactor's heat from the patent's adiabatic temperature rise, ASSUMED (D-008, L-2)."

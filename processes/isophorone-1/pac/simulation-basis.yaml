@@ -1,0 +1,29 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:17b8b495ef52c9ca145cbd12896444e4240fc44fb24fc66817131e9b5e813a60
+# cheme-derived-from: process/flowsheet.yaml sha256:82df32f22f64a80caa93bb0c9976811e74412e2ec0a1ca134a405ccb3b664563
+# cheme-derived-from: process/materials.yaml sha256:949b191ba635e936b21dc851c2439cedf028d84e53d7704521c5b918505ac427
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: no benchmarked property package covers acetone, its
+# condensation products, water and dissolved KOH (DESIGN.md L-2). This file only records which
+# reactor steps exchange no heat with a utility:
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 40 kt/a of isophorone in 8000 h (D-002), the per-pass yields of DE 1 095 818 comparative test II (D-004)'
+    default: true
+
+specs:
+  # adiabatic condensation reactor: the reaction heat warms the feed from about 442 K to the
+  # outlet's 493.15 K (scripts/balance.py, D-004, D-009); R101 and R102 are two conversion steps
+  # of the one vessel R-101
+  R101: {}
+  R102: {}
+  # adiabatic hydrolysis, heated by the wastewater column's vapour mixed into its feed (D-006)
+  R201: {}

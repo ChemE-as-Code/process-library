@@ -1,0 +1,96 @@
+# Process Atlas manifest of pentaerythritol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: pentaerythritol-1
+title: Pentaerythritol from acetaldehyde and formaldehyde with sodium hydroxide (20 kt/a, concept)
+summary: >-
+  Acetaldehyde and excess formaldehyde react in water with caustic soda (aldol additions and a
+  crossed Cannizzaro reaction) to pentaerythritol and sodium formate; the excess formaldehyde is
+  stripped and recycled, the product crystallised, carbon-treated and recrystallised to a
+  technical grade, and the formate recovered as a co-product. Concept stage, open sources only.
+description: |
+  Acetaldehyde, formalin and caustic soda (all boundary feeds from library producers) are mixed
+  with recycled dilute formaldehyde and water to 15 wt% formaldehyde, 6.0 mol formaldehyde and
+  1.20 mol NaOH per mol acetaldehyde, and react in a cooled stirred cascade at 312 to 323 K. Three
+  aldol additions give pentaerythrose, which a fourth formaldehyde and the hydroxide reduce to
+  pentaerythritol and sodium formate; dipentaerythritol, formals and Cannizzaro methanol are the
+  side products. Formic acid neutralises the excess hydroxide. A dealdehyding column at 250 kPa(a) strips the
+  excess formaldehyde and the methanol; the methanol is taken off as a distillate and the dilute
+  formaldehyde recycled. The overhead vapour heats a two-effect evaporator that concentrates the
+  liquor; pentaerythritol crystallises at 308 K, is dissolved, carbon-treated and recrystallised
+  at 343 K and dried. Sodium formate crystallises from the hot mother liquor; a purge takes the
+  formals and the heavy polyols out.
+
+  The feed ratios and conditions lie within the ranges of open patents (US 3,410,915 A,
+  US 3,968,176 A, US 5,741,956 A, US 7,569,736 B2); the selectivities, separator splits, purge
+  and all duties are ASSUMED concept values. The lime (calcium hydroxide) variant, which
+  precipitates calcium formate and favours dipentaerythritol, is described in DESIGN.md but not
+  modelled.
+families: [oxygenates]
+keywords: [pentaerythritol, dipentaerythritol, sodium formate, acetaldehyde, formaldehyde, aldol, Cannizzaro, crystallisation, evaporation, polyol]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, evaporation, crystallization, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances on every block and step (cheme
+    validate, cheme process streams; overall 18 657 kg/h in and out; C, H, O, Na closed). Core
+    propagates the whole material balance: four design specifications, three recycles torn, the
+    conversion reactor and neutraliser, component separators. The reactor's selectivities and
+    every separator split are ASSUMED within open patent ranges; R101's cooling duty is core's
+    conversion-step duty from sourced and estimated formation enthalpies, every other duty an
+    ASSUMED value from scripts/pe_balance.py (no property package of core covers this aqueous
+    liquor). Thermal screening of the reactor by hand in the script (core's screen needs ideal-gas
+    data for a conversion reactor): it fails at accumulation 1 (MTSR 370 to 381 K against an MTT
+    of 335 K), so the design rests on unmodelled dosing and interlocks and calorimetry is a hold. Preliminary LCI with mass allocation between pentaerythritol
+    and sodium formate; the incineration streams and the activated carbon are gaps. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FA", note: "Formalin 50 wt% (formaldehyde-1), 2.229 kg of solution (1.114 kg formaldehyde) per kg of pentaerythritol before allocation"}
+    - {chemical: acetaldehyde, role: feedstock, inventory_key: "feed:ACH", note: "Acetaldehyde (acetaldehyde-1), 0.363 kg per kg of pentaerythritol before allocation"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.791 kg of solution per kg, 1.20 mol NaOH per mol acetaldehyde"}
+    - {chemical: formic-acid, role: feedstock, inventory_key: "feed:FAC", note: "Formic acid 85 wt% (formic-acid-1) to neutralise the excess hydroxide, 0.016 kg per kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water for the dilution and the dissolving, 4.06 kg per kg (condensate reuse not modelled)"}
+    - {chemical: activated-carbon, role: feedstock, inventory_key: "consumable:activated-carbon", note: "Decolourising carbon for F-402, 0.9 g per kg (the Cuddalore plant's spent carbon per t), to waste processing"}
+  outputs:
+    - {chemical: pentaerythritol, role: main-product, inventory_key: "product:PROD", note: "Technical pentaerythritol, about 96 wt% monopentaerythritol and 3.6 wt% dipentaerythritol, 2.5 t/h"}
+    - {chemical: sodium-formate, role: co-product, inventory_key: "product:NAFP", note: "Sodium formate about 95 wt%, 0.697 kg per kg of pentaerythritol; mass allocation 41.1 %"}
+    - {chemical: dipentaerythritol, role: by-product, note: "Not a separate product here: 3.6 wt% of the technical grade, the rest in the purge and the formate; a dipentaerythritol recovery is not modelled"}
+    - {chemical: methanol, role: waste, inventory_key: "product:MEOHP", note: "Methanol-rich distillate (64 wt% methanol, formaldehyde, water) to incineration or boiler co-fuel, 0.079 kg per kg"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Evaporator condensates (about 0.4 wt% formaldehyde) to biological treatment, 5.4 kg per kg"}
+  utilities:
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 4.75 kWh of heat per kg of pentaerythritol before allocation (17.1 GJ/t), lca key feed:LPS: dealdehyding column reboiler, dissolver heater, formate evaporator-crystalliser, dryers"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.24 kWh/kg, ASSUMED allowances for the drives"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "5.2 kWh/kg removed: reactor, condensers, crystallisers"}
+basis:
+  capacity: "20 kt/a of technical pentaerythritol (2.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site, not chosen
+references:
+  - {title: "Noreen, A., Creaser, D., Pajalic, O., Olsson, L. (2026) A review of pentaerythritol synthesis; industrial manufacturing and separation processes. J. Ind. Eng. Chem. 159, 15-23 (open access, CC BY 4.0): reaction scheme, side reactions, ratios, temperatures, separation steps", doi: 10.1016/j.jiec.2025.12.017}
+  - {title: "Montecatini Edison SpA (1968) Process for continuous manufacture of pentaerythritol, US 3,410,915 A: multistage reactor, 4.5 to 8 mol formaldehyde and 1 to 1.3 mol NaOH per mol acetaldehyde, 40 to 70 C, Examples 1 and 2 (yields 87 and 89 % on acetaldehyde, 77 % on formaldehyde, formaldehyde recycle)", url: "https://patents.google.com/patent/US3410915A/en"}
+  - {title: "Mitsui Toatsu Chemicals (1976) Process for producing pentaerythritol, US 3,968,176 A: Examples 1 to 4 (about 8 mol formaldehyde and 1.2 mol NaOH per mol acetaldehyde, 35 C, 2 h, 88 mol% yield, 95.5 % purity, crystallisation at 40 C, formal decomposition, sodium formate salted out with NaOH)", url: "https://patents.google.com/patent/US3968176A/en"}
+  - {title: "Patentes y Novedades SL (1998) Process for the preparation of pentaerythritol, US 5,741,956 A: 5.1 to 9.5 mol formaldehyde and 1.05 to 1.4 mol NaOH per mol acetaldehyde, staged temperature 25/35/45 C, formic acid to pH 5.5, Table 1 (yields 79 to 80 %, dipentaerythritol 2.2 to 6.7 %)", url: "https://patents.google.com/patent/US5741956A/en"}
+  - {title: "Perstorp Specialty Chemicals AB (2009) Process for producing monopentaerythritol of high purity, US 7,569,736 B2: formic acid to pH 5.7, evaporation to 50 to 70 % dry matter, crude crystallisation at 25 to 50 C, redissolution at 35 to 55 %, recrystallisation temperature by formaldehyde ratio, Examples 1 to 8", url: "https://patents.google.com/patent/US7569736B2/en"}
+  - {title: "Perstorp AB (2020) Process for production of pentaerythritol with an increased yield of di-pentaerythritol, WO 2020/067963 A1: calcium hydroxide as the base, formaldehyde to acetaldehyde about 5.9 in normal operation, dipentaerythritol 3.3 to 7.7 % on acetaldehyde", url: "https://patents.google.com/patent/WO2020067963A1/en"}
+  - {title: "Ministry of Environment, Forest and Climate Change, India (2022) Environmental clearance EC22A021TN152664 for the pentaerythritol, sodium formate and formaldehyde plant of the Penta Division, SIPCOT Cuddalore: capacities, water, wastes (spent carbon), boilers", url: "https://www.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/about-us/corporate-citizenship/EnvironmentalClearanceLetter-Penta,Cuddalore.pdf"}
+  - {title: "NIST Chemistry WebBook, SRD 69: pentaerythritol (solid) enthalpy of formation -920.5 kJ/mol (Medard and Thomas 1954); acetaldehyde (liquid) -196.4 kJ/mol (Wiberg, Crocker and Morgan 1991)", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C115775&Mask=2"}
+  - {title: "PubChem (PUG REST, accessed 2026-12-10): identifiers of pentaerythritol (CID 8285), dipentaerythritol (CID 31352), sodium formate (CID 2723810) and pentaerythritol monoformal (CID 80373, CAS 6228-25-7)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, liquid heat capacities, heats of vaporization, boiling points; single values with the package and method named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/pentaerythritol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

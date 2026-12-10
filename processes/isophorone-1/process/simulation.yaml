@@ -1,0 +1,14 @@
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: no benchmarked property package covers acetone, its
+# condensation products, water and dissolved KOH (DESIGN.md L-2). This file only records which
+# reactor steps exchange no heat with a utility:
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  # adiabatic condensation reactor: the reaction heat warms the feed from about 442 K to the
+  # outlet's 493.15 K (scripts/balance.py, D-004, D-009); R101 and R102 are two conversion steps
+  # of the one vessel R-101
+  R101: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  # adiabatic hydrolysis, heated by the wastewater column's vapour mixed into its feed (D-006)
+  R201: {mode: adiabatic}

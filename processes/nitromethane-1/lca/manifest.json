@@ -1,0 +1,232 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg NM",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:0bf2afec42139d9d4ae127852035a4f26ec57048b1cff74ae2857219afe481ad",
+    "process/materials.yaml": "sha256:f9b672a948668ce1f1e060f5ce291860f9e4d42da1e2be711ce7172a0f3af76b",
+    "process/flowsheet.yaml": "sha256:55ed0613fde0658333cefa0b482fceed1b06bad860c1cf4d03dffcbe3f0cc6a4",
+    "lca/lca.yaml": "sha256:a7af59a4bd21c4d3e572848608d4094cf76a31501371f0c1f9259aae61d762bd",
+    "lca/factors.yaml": "sha256:cb2a5620a727cf4f1bd3b87624f6da57e8c0b438456a48983bedbaede50e57e6",
+    "process/simulation.yaml": "sha256:4990a34eaa4e3fe749e3fa7b4398d1de7b1239c00bbd5d4c55aaa26f072f226b"
+  },
+  "results": "sha256:2a93dca6afcb929dca0c990e008d967fe886255261a025b003ca4dc36151e08a",
+  "mapping": "sha256:3475ecc260e142822f4b5a5f08be1dc26293bdc55b8b3cebeaa4b2327d5cf025",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      },
+      {
+        "id": "egrid-2023",
+        "fingerprint": "sha256:3e2d08ac4dbd8b32d8938cdb8e6402bde2c63feb59a9dbda4dc08f1297cb0c3f"
+      }
+    ],
+    "sources": [
+      {
+        "id": "egrid-2023",
+        "title": "Emissions & Generation Resource Integrated Database (eGRID2023), revision 2",
+        "provider": "U.S. Environmental Protection Agency (EPA)",
+        "version": "eGRID2023 rev2 (data year 2023, released 2025-06-12)",
+        "url": "https://www.epa.gov/egrid/download-data",
+        "licence": "Public domain in the US (17 U.S.C. 105; https://edg.epa.gov/EPA_Data_License.html; https://www.usa.gov/publicdomain/label/1.0/)",
+        "attribution": "U.S. EPA, Emissions & Generation Resource Integrated Database (eGRID2023, rev2, 2025-06-12).",
+        "checksum": "sha256:895cd81dd8662406189ad8adf5a2578dcb362cdb5cff7cca81b10ee6bd2447c6",
+        "publication": "public"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:HNO3": "gap",
+      "feed:C3": "gap",
+      "feed:PW": "gap",
+      "feed:AIRA": "none",
+      "feed:AIRF": "none",
+      "feed:POWER": "PROXY",
+      "feed:LPS": "gap",
+      "product:NM": "none",
+      "product:NE": "none",
+      "product:NP2": "none",
+      "product:NP1": "none",
+      "product:WW": "gap",
+      "product:VENT": "none",
+      "product:STACK": "none",
+      "product:CW": "gap",
+      "emission:C3H8": "none",
+      "emission:CH4": "PUBLISHED",
+      "emission:CO2": "PUBLISHED",
+      "emission:H2O": "none",
+      "emission:N2": "none",
+      "emission:N2O": "PUBLISHED",
+      "emission:NO": "none",
+      "emission:O2": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 1.0,
+    "TiR": 1.0,
+    "dqr": 1.6667,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.25,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 12
+  },
+  "balance": {
+    "dataset": "nitromethane-and-co-products-by-vapour-phase-propane-nitration-concept-625-kg-h-nitromethane",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 24587.05,
+      "out": 24587.07,
+      "residual": -0.02,
+      "relative": -1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 1979.849801347,
+        "out": 1979.912283295,
+        "residual": -0.062481948,
+        "relative": -3.2e-05,
+        "closed": true
+      },
+      "H": {
+        "in": 870.277628861,
+        "out": 870.293737941,
+        "residual": -0.01610908,
+        "relative": -1.9e-05,
+        "closed": true
+      },
+      "N": {
+        "in": 12829.235098605,
+        "out": 12829.232351712,
+        "residual": 0.002746892,
+        "relative": 0.0,
+        "closed": true
+      },
+      "O": {
+        "in": 8907.687471187,
+        "out": 8907.631621925,
+        "residual": 0.055849262,
+        "relative": 6e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 1979.849801347,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 1091.331386615,
+        "outputs": 140.256917626,
+        "emissions": 748.323979054
+      },
+      "declared_outputs": {
+        "fossil": 748.323979054
+      },
+      "in": 1979.849801347,
+      "out": 1979.912283295,
+      "residual": -0.062481948,
+      "relative": -3.2e-05,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 2035.0,
+        "steam": 7526.3,
+        "heat rejected": 20740.88
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:STACK": "counted by its emission:* or resource:* exchanges",
+      "product:VENT": "counted by its emission:* or resource:* exchanges"
+    },
+    "cutoff": {
+      "cutoff:caustic-wash": {
+        "direction": "input",
+        "amount": 5.0,
+        "unit": "kg"
+      },
+      "cutoff:small-pumps-power": {
+        "direction": "input",
+        "amount": 12.5,
+        "unit": "kWh"
+      },
+      "emission-excluded:dissolved-gases": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:heater-pollutants": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

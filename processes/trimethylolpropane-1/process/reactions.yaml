@@ -1,0 +1,72 @@
+# Reactions of trimethylolpropane-1 (DESIGN.md D-004, D-005). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics. Each conversion is the
+# fraction of the key component entering the step that the reaction converts; reactions of one
+# step with the same key are parallel fractions of the same inlet.
+#
+# Aldol addition and crossed Cannizzaro reaction (R101, aqueous NaOH, US 3 183 274 A, SRC-1):
+# n-butanal adds two formaldehyde to 2,2-dimethylolbutanal, which a third formaldehyde reduces
+# (crossed Cannizzaro) to trimethylolpropane while it is oxidised to formate:
+#   C3H7CHO + 2 CH2O -> C2H5C(CH2OH)2CHO;  C2H5C(CH2OH)2CHO + CH2O + NaOH -> C2H5C(CH2OH)3 + HCOONa.
+# The intermediate is not a component (it does not leave the reactor: SRC-1's one-hour adiabatic
+# reactor, L-4): the step takes the overall reaction TMPR. SRC-1's example 1 gives 90 % of theory
+# on n-butanal; the other 10 % go to the heavies (DTMPR), which DTMP stands for
+# (process/materials.yaml). Complete conversion of n-butanal is ASSUMED (SRC-1 states only the
+# yield). Cross-check: the heavies so formed are 10.4 wt% of the TMP; the still residue of
+# US 3 740 322 A (SRC-4, example 1) is 11 % of the TMP distilled.
+#
+# Formaldehyde's own Cannizzaro reaction with the caustic (CANN, R102, a second conversion step of
+# the same vessel) takes the caustic SRC-1 doses beyond the two reactions above, less the free
+# alkali its outlet keeps (pH 9.8-10.3, neutralised by about 0.048 mol acid per mol n-butanal in
+# SRC-1's example 1: 26 parts acetic acid per 652 parts butyraldehyde): (1.10 - 1.00 - 0.048) /
+# (1.10 - 1.00) = 0.52 of the caustic entering R102, ASSUMED on that basis (D-004).
+#
+# Neutralisation (R103, SRC-1 neutralises to pH 6.0): the remaining caustic with formic acid
+# (SRC-1 names formic acid as an alternative to its acetic acid), so the only salt is sodium
+# formate (D-005).
+#
+# Heats of reaction, J/mol, negative = exothermic. SRC-1's example 1 runs the reactor adiabatically
+# from 27 C to 58 C: 31 K on its 13 432 parts per hour of liquor (10 800 parts 20 % formalin,
+# 652 parts 98 % butanal, 1980 parts 20 % caustic), whose heat capacity is 49.0 kJ/K per mol-hour
+# unit on the inlet's composition (materials.yaml values), that is 1.52 MJ per 8.86 mol of
+# n-butanal, 171.5 kJ per mol of n-butanal converted, all reactions of the step together. TMPR
+# takes it per mol of TMP, DTMPR twice per mol of DTMP; CANN is lumped in (0), ASSUMED (D-004). The
+# formation enthalpies of `chemicals` 1.5.2 with gaseous formaldehyde give a much larger value
+# (-434 kJ/mol): formaldehyde in formalin is hydrated, and the patent's temperature rise is the
+# heat the liquor sees. Neutralisation: -55.8 kJ/mol, the heat of neutralisation of a strong base
+# in dilute solution, ASSUMED for formic acid (D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: TMPR
+    title: Aldol addition and crossed Cannizzaro reaction of n-butanal with formaldehyde to trimethylolpropane
+    equation: CH3CH2CH2CHO + 3 CH2O + NaOH -> CH3CH2C(CH2OH)3 + HCOONa
+    stoichiometry: {NBAL: -1, HCHO: -3, NAOH: -1, TMP: 1, NAFO: 1}
+    phase: liquid
+    catalyst: aqueous sodium hydroxide, consumed (1.1 mol per mol n-butanal, SRC-1)
+    conversion: {key: NBAL, value: 0.90, provenance: given, source: "US 3 183 274 A (SRC-1), example 1: yield 90 % of theory on butyraldehyde at 8 mol formaldehyde and 1.1 mol NaOH per mol, 27-58 C, 1 h"}
+    heat_of_reaction: {value: -171500, provenance: assumed, source: "derived from SRC-1's adiabatic temperature rise of 31 K (27 to 58 C) on its example's liquor (header); all reactions of the step lumped per mol of n-butanal converted"}
+    sources: ["US 3 183 274 A (Celanese, 1956), example 1", "US 4 514 578 A (Bayer, 1982): 3-10 mol formaldehyde and 1-1.7 mol NaOH per mol n-butanal, 88.9-94.5 % yield"]
+  - id: DTMPR
+    title: Heavy by-products (as ditrimethylolpropane) from n-butanal, formaldehyde and caustic
+    equation: 2 CH3CH2CH2CHO + 6 CH2O + 2 NaOH -> [C2H5C(CH2OH)2CH2]2O + 2 HCOONa + H2O
+    stoichiometry: {NBAL: -2, HCHO: -6, NAOH: -2, DTMP: 1, NAFO: 2, H2O: 1}
+    phase: liquid
+    conversion: {key: NBAL, value: 0.10, provenance: assumed, source: "D-004: the n-butanal not going to TMP (SRC-1's 90 % yield) goes to the heavies, ASSUMED; the residue so formed, 10.4 wt% of the TMP, is near the 11 % of US 3 740 322 A (SRC-4)"}
+    heat_of_reaction: {value: -343000, provenance: assumed, source: "as TMPR per mol of n-butanal (header)"}
+    sources: ["US 3 740 322 A (Koei, 1969): di-TMP in the still residue of TMP made with NaOH", "US 5 948 943 A (Hoechst Celanese, 1997): DTMP and the formals of TMP among the heavies"]
+  - id: CANN
+    title: Cannizzaro reaction of formaldehyde with the excess caustic
+    equation: 2 CH2O + NaOH -> CH3OH + HCOONa
+    stoichiometry: {HCHO: -2, NAOH: -1, MEOH: 1, NAFO: 1}
+    phase: liquid
+    conversion: {key: NAOH, value: 0.52, provenance: assumed, source: "D-004: the caustic beyond TMPR and DTMPR less the free alkali SRC-1 neutralises (about 0.048 mol per mol n-butanal), header"}
+    heat_of_reaction: {value: 0, provenance: assumed, source: "lumped into TMPR's heat, which SRC-1's adiabatic temperature rise gives for all reactions of the step (header)"}
+    sources: ["US 3 183 274 A (Celanese, 1956), example 1: outlet pH 9.8-10.3, neutralised with 26 parts acetic acid per 652 parts butyraldehyde"]
+  - id: NEUT
+    title: Neutralisation of the free caustic with formic acid
+    equation: HCOOH + NaOH -> HCOONa + H2O
+    stoichiometry: {HCOOH: -1, NAOH: -1, NAFO: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HCOOH, value: 1.0, provenance: assumed, source: "D-005: SRC-1 acidifies to pH 6.0; the acid, dosed in step with the free caustic (spec acid), is all consumed"}
+    heat_of_reaction: {value: -55800, provenance: assumed, source: "heat of neutralisation of a strong base in dilute solution, taken for formic acid, ASSUMED (D-008)"}
+    sources: ["US 3 183 274 A (Celanese, 1956): acidification to pH 5.5-6.8 with acetic, formic, sulfuric or phosphoric acid"]

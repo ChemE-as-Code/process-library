@@ -58,6 +58,9 @@
 # solubility from, so it is not independent; the Dow yields are another applicant's, counted as
 # tablet-grade crystals only. The anhydride records no_open_reference.
 #
+# neopentyl-glycol-1 (#1419): no open source gives a plant's consumptions independent of the
+# dataset's patent; both KPIs record no_open_reference with the stoichiometric floor.
+#
 # tert-butanol-1:
 # The selectivity reference is a patent (Sumitomo Chemical) that the dataset does not use: the Tier 2
 # dataset (2026-12, issue #155) takes its reactor train from Oxeno's US 7,179,948 B2 and models no
@@ -85,6 +88,19 @@
 # and selectivity inside the same chapter's ranges, so they test the losses beside the reactor and
 # the stoichiometry, not an independent plant. No open energy figure exists (the BREF declines to
 # give one, section 7.3.4), so no energy KPI is recorded.
+#
+# isophorone-1:
+# The acetone KPI is bound to our reading of DE 1 095 818's comparative test II, the example the
+# dataset takes its per-pass yields from, so it is partly dependent: it tests what the plant's
+# recycles and hydrolysis make of those yields, not the yields. Steam and electricity have no open
+# reference.
+#
+# pentaerythritol-1 (#1422): the acetaldehyde and formaldehyde KPIs are bound to US 3,410,915 A's
+# examples, one of the patents whose ranges the dataset's ratios are chosen within (its
+# selectivities and splits are ASSUMED, not fitted to these examples), so the check is partly
+# dependent; the sodium formate KPI is bound to one plant's cleared capacities, which the dataset
+# does not use. Steam and electricity have no open reference.
+#
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -510,6 +526,22 @@ kpis:
     title: Hydrogen consumption per kg of 1,4-butanediol (butynediol hydrogenation)
     unit: kg/kg
     no_open_reference: "No open source with a plant's hydrogen use per kg of 1,4-butanediol found (searched 2026-12-02 as for bdo-specific-acetylene; US 6 262 317 B1 gives the hydrogen-to-butynediol ratio at the reactor inlet, at least 3:1, and the product composition, not the hydrogen per product). The stoichiometric floor is 0.0447 kg/kg (2 x 2.016 / 90.122)."
+  hdo-specific-adipic-acid:
+    title: Adipic acid consumption per kg of 1,6-hexanediol (esterification and ester hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's adipic acid use per kg of 1,6-hexanediol found (searched 2026-12-10: US 8 124 815 B2 and US 8 236 996 B2 give a laboratory example with about 90 % yield after a batch distillation, US 6 008 418 A claims above 95 % on its own C6 acid mixture, Wikipedia names the route without figures; no producer consumption figure). The stoichiometric floor is 1.2367 kg/kg (146.142 / 118.176)."
+  hdo-specific-hydrogen:
+    title: Hydrogen consumption per kg of 1,6-hexanediol (dimethyl adipate hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of 1,6-hexanediol found (searched 2026-12-10 as for hdo-specific-adipic-acid; US 8 124 815 B2 Example 1 gives 4.5 mol of fresh hydrogen per mol of DMA at laboratory scale, the basis of this entry's spec, so not an independent reference). The stoichiometric floor is 0.0682 kg/kg (4 x 2.016 / 118.176)."
+  npg-specific-isobutyraldehyde:
+    title: Isobutyraldehyde consumption per kg of neopentyl glycol (aldol-hydrogenation route)
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's isobutyraldehyde use per kg of neopentyl glycol found (searched 2026-12-10: US 4 855 515 A, the dataset's own source, gives yields on isobutyraldehyde, not a consumption per product; EP 0 935 594 B1, US 7 368 612 B2, US 9 353 032 B2, US 4 250 337 A and US 3 808 280 A give conditions and compositions; the Molecules 2021 review none). The stoichiometric floor is 0.6923 kg/kg (72.107 / 104.149)."
+  npg-specific-hydrogen:
+    title: Hydrogen consumption per kg of neopentyl glycol (hydroxypivaldehyde hydrogenation)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen use per kg of neopentyl glycol found (searched 2026-12-10 as for npg-specific-isobutyraldehyde; US 4 250 337 A gives a cycle and fresh gas rate of a laboratory unit, not per product). The stoichiometric floor is 0.0194 kg/kg (2.016 / 104.149)."
 
   vam-specific-ethylene:
     title: Ethylene consumption per kg of vinyl acetate (gas-phase acetoxylation)
@@ -746,6 +778,113 @@ kpis:
           locator: "Examples 1 and 2 (net energy and net steam per kg of cyclohexanone); background (prior art); claim 8"
           kind: other
           accessed: "2026-12-02"
+  ip-specific-acetone:
+    title: Acetone per t of isophorone, liquid-phase condensation with alkali, unallocated
+    unit: t/t
+    references:
+      - id: de1095818-ip-acetone
+        range: [1.261, 1.617]
+        basis: unallocated
+        note: "Our reading of comparative test II (80 parts acetone, 20 parts water, 0.04 parts NaOH, 220 degC, about 30 min; 28 % of the acetone converted, of it 78 % to isophorone, 9 % to mesityl oxide and 13 % to higher condensates): the lower end is the stoichiometric floor, 3 x 58.08 / 138.21; the upper end the consumption at the 78 % yield on converted acetone, 1.261 / 0.78, with the unconverted acetone recycled but the mesityl oxide neither recycled nor the condensates hydrolysed. A plant that recycles the mesityl oxide and hydrolyses the condensates should lie between. A 1958 patent example, not a plant's consumption; machine-translated OCR text."
+        conditions: {technology: "liquid-phase self-condensation of acetone with below 0.1 wt% NaOH and about 20 wt% water at 220 degC in a pulsed packed reactor", region: DE, year: 1958}
+        source:
+          citation: "Bergwerksgesellschaft Hibernia AG (1960) Verfahren zur Herstellung von Isophoron. German Patent DE 1 095 818 B (filed 1958-09-15)"
+          url: https://patents.google.com/patent/DE1095818B/en
+          locator: "comparative test II (Vergleichsversuch II)"
+          kind: other
+          accessed: "2026-12-10"
+  ip-specific-steam:
+    title: Steam (as heat) per t of isophorone, liquid-phase condensation with alkali, unallocated
+    unit: kWh/t
+    no_open_reference: >-
+      No open plant or pilot figure for the steam of an isophorone plant found (searched
+      2026-12-10: DE 1 095 818 B, US 3,497,558 A, US 8,889,914 B2, US 8,884,066 B2, US 9,035,102 B2,
+      web search; the encyclopedias are licensed). The patents give conditions and recoveries, no
+      energy (processes/isophorone-1 DESIGN.md D-012).
+  ip-specific-electricity:
+    title: Electricity per t of isophorone, liquid-phase condensation with alkali, unallocated
+    unit: kWh/t
+    no_open_reference: "No open plant figure found (searched as for ip-specific-steam, 2026-12-10)."
+  pe-specific-acetaldehyde:
+    title: Acetaldehyde per kg of technical pentaerythritol, sodium hydroxide route, unallocated
+    unit: kg/kg
+    references:
+      - id: us3410915-pe-continuous
+        range: [0.3636, 0.3717]
+        basis: unallocated
+        note: "Our reading of Examples 1 and 2 (continuous multistage reactor, 50 degC): 87 and 89 % yield on acetaldehyde, 269 and 275 kg/h of pentaerythritol (hydroxyl content 47.5 and 48.5 wt%, a technical grade); Example 2 states 100 kg/h of acetaldehyde, Example 1's rate is not legible and is taken as the same 100 kg/h, which its 87 % yield on 269 kg/h reproduces; 100/275 and 100/269 kg/kg. The span of the two examples, not widened."
+        conditions: {technology: "continuous stirred multistage reactor, acetaldehyde and NaOH dosed in parts, 4.5 to 8 mol formaldehyde and 1 to 1.3 mol NaOH per mol acetaldehyde, formic acid neutralisation, two-stage concentration with formaldehyde recycle", region: IT, year: 1965}
+        source:
+          citation: "Montecatini Edison SpA (Greco, De Micheli, Soldano, Bruzzi) (1968) Process for continuous manufacture of pentaerythritol. US Patent 3,410,915 A"
+          url: https://patents.google.com/patent/US3410915A/en
+          locator: Examples 1 and 2
+          kind: other
+          accessed: "2026-12-10"
+  pe-specific-formaldehyde:
+    title: Formaldehyde (100 %) per kg of technical pentaerythritol, sodium hydroxide route, unallocated
+    unit: kg/kg
+    references:
+      - id: us3410915-pe-formaldehyde
+        range: [1.127, 1.141]
+        basis: unallocated
+        note: "Our reading of Examples 1 and 2: fresh formaldehyde needed beside the recycled solution, 307 and 310 kg/h, for 269 and 275 kg/h of pentaerythritol (Example 1 states about 77 % yield on formaldehyde); 310/275 and 307/269 kg/kg. The span of the two examples, not widened."
+        conditions: {technology: "as us3410915-pe-continuous", region: IT, year: 1965}
+        source:
+          citation: "Montecatini Edison SpA (1968) Process for continuous manufacture of pentaerythritol. US Patent 3,410,915 A"
+          url: https://patents.google.com/patent/US3410915A/en
+          locator: Examples 1 and 2
+          kind: other
+          accessed: "2026-12-10"
+  pe-specific-sodium-formate:
+    title: Sodium formate co-product per kg of pentaerythritol, sodium hydroxide route, unallocated
+    unit: kg/kg
+    references:
+      - id: apl-cuddalore-ec-2022
+        range: [0.658, 0.700]
+        basis: unallocated
+        note: "The ratio of the cleared monthly capacities of one plant: 480 t sodium formate to 730 t pentaerythritol before the expansion (0.658) and 1050 t to 1500 t after it (0.700), both products as powder and solution. Capacities, not measured outputs; the span of the two stated ratios, not widened."
+        conditions: {technology: "pentaerythritol from formaldehyde (made on site) and acetaldehyde, sodium formate recovered, technology licensed from Hercules (company page)", capacity: "730 to 1500 t/month pentaerythritol", region: IN, year: 2022}
+        source:
+          citation: "Ministry of Environment, Forest and Climate Change, India (2022) Environmental clearance EC22A021TN152664, File IA-J-11011/283/2021-IA-II(I), expansion of pentaerythritol, sodium formate and formaldehyde, Penta Division, SIPCOT Cuddalore"
+          url: https://www.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/about-us/corporate-citizenship/EnvironmentalClearanceLetter-Penta,Cuddalore.pdf
+          locator: "p. 2-3, product table (section 9)"
+          kind: government
+          accessed: "2026-12-10"
+  pe-specific-steam:
+    title: Steam (as heat) per kg of pentaerythritol, sodium hydroxide route, unallocated
+    unit: kWh/kg
+    no_open_reference: >-
+      No open plant figure for the steam of a pentaerythritol plant found (searched 2026-12-10: US
+      3,410,915 A, US 3,968,176 A, US 5,741,956 A, US 7,569,736 B2, WO 2020/067963 A1, the open review of
+      Noreen et al. 2026, the public environmental clearance of the Cuddalore plant (boiler size only,
+      34 t/h for the whole site with formaldehyde and power), web search; cost reports are licensed).
+  pe-specific-electricity:
+    title: Electricity per kg of pentaerythritol, sodium hydroxide route, unallocated
+    unit: kWh/kg
+    no_open_reference: >-
+      No open plant figure found (searched as for pe-specific-steam, 2026-12-10). The Cuddalore
+      clearance gives a 3.5 MW captive power plant for the whole site (pentaerythritol, sodium formate
+      and formaldehyde), not a specific consumption.
+  tmp-specific-butyraldehyde:
+    title: n-Butyraldehyde consumption per kg of trimethylolpropane (aldol and crossed Cannizzaro route)
+    unit: kg/kg
+    references:
+      - id: us4514578-butyraldehyde-yield
+        range: [0.5687, 0.6086]
+        basis: unallocated
+        note: "The yields of trimethylolpropane on n-butyraldehyde of Bayer's examples and comparison examples, 88.3 to 94.5 % of theory (NaOH and Ca(OH)2, 3.2 to 8 mol formaldehyde per mol), as n-butyraldehyde per kg of TMP (72.107 / 134.175 = 0.5374 kg/kg at 100 %, divided by 0.945 and 0.883). Reactor yields of laboratory batches, not a plant's consumption: they leave out the TMP lost in the extraction and the distillation residue. Independent of trimethylolpropane-1, which takes its 90 % from US 3 183 274 A."
+        conditions: {technology: "batch aldol and crossed Cannizzaro reaction of n-butyraldehyde with aqueous formaldehyde and NaOH or Ca(OH)2, 20-65 C", region: DE, year: 1985}
+        source:
+          citation: "Immel, O.; Schwarz, H.-H.; Quast, H.; Bandtel, E. (Bayer AG) (1985) Process for the preparation of trimethylolpropane. US Patent 4,514,578 A"
+          url: https://patents.google.com/patent/US4514578
+          locator: "Examples 1 to 3 and comparison examples 1 and 2 (yields on butyraldehyde)"
+          kind: other
+          accessed: "2026-12-10"
+  tmp-specific-sodium-formate:
+    title: Sodium formate co-produced per kg of trimethylolpropane (aldol and crossed Cannizzaro route with NaOH)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's sodium formate output per kg of TMP found (searched 2026-12-10: US 3 183 274 A, US 4 514 578 A, US 5 948 943 A and US 8 921 618 B2 give the formate's separation, not a recovered amount per product). The stoichiometric floor is 0.5069 kg/kg (68.007 / 134.175, one mol per mol of TMP); the caustic beyond it (side reactions, neutralisation) adds more."
+
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -943,6 +1082,12 @@ datasets:
     kpis:
       bdo-specific-acetylene: {expression: feed:ACET / product:BDOP, per: product:BDOP}
       bdo-specific-hydrogen: {expression: feed:H2F / product:BDOP, per: product:BDOP}
+  - process: 1-6-hexanediol-1
+    dataset: 1-6-hexanediol-from-adipic-acid-esterification-with-methanol-gas-phase-hydrogenation-of-dimethyl-adipate-distillation-30-kt-a
+    conditions: {technology: "adipic acid esterified with methanol over a sulfonic-acid ion exchanger, DMA distilled and hydrogenated in the gas phase over a copper catalyst at 6000 kPa(a) and 473-481 K, methanol recycled, vacuum distillation", basis: "concept balance, the hydrogenation's shares and fresh hydrogen of US 8 124 815 B2 Example 1, the esterification's half ester from US 6 008 418 A's acid number, ASSUMED splits, purge and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      hdo-specific-adipic-acid: {expression: feed:AAF / product:HDOP, per: product:HDOP}
+      hdo-specific-hydrogen: {expression: feed:H2F / product:HDOP, per: product:HDOP}
   - process: ibuprofen-1
     dataset: ibuprofen-by-the-bhc-route-hf-acylation-hydrogenation-and-pd-carbonylation-3500-t-a
     conditions: {technology: "BHC route: acylation of isobutylbenzene with acetic anhydride in anhydrous HF (semi-batch, HF recycled), Raney nickel hydrogenation, Pd-catalysed carbonylation with CO in aqueous HCl; water washes, vacuum distillation, crystallisation from hexane; batch, 3500 t/a", region: generic, year: 2026}
@@ -955,3 +1100,57 @@ datasets:
     kpis:
       chn-specific-phenol: {expression: feed:PHF / product:PROD, per: product:PROD, reference: us10301243-phenol-to-cyclohexanone}
       chn-specific-energy: {expression: (feed:LPS + feed:HPS + feed:POWER) / product:PROD, per: product:PROD, reference: us10301243-net-energy}
+  - process: isophorone-1
+    dataset: isophorone-by-liquid-phase-condensation-of-acetone-with-potassium-hydroxide-40-kt-a
+    conditions: {technology: "liquid-phase self-condensation of acetone with 0.06 wt% KOH and about 20 wt% water, adiabatic reactor to 493 K at 5.0 MPa(a), acetone recycle, hydrolysis of the higher condensates heated by a 3.7 MPa(a) wastewater column, decanter, light-ends and vacuum isophorone columns; 40 kt/a", basis: "concept balance solved by core; per-pass yields of DE 1 095 818 comparative test II, the process stages of US 8,889,914 B2, ASSUMED splits and refluxes, no heat integration (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      ip-specific-acetone: {expression: feed:ACEF / product:IPP, per: product:IPP, reference: de1095818-ip-acetone}
+      ip-specific-steam: {expression: (feed:MPS + feed:HPS) / product:IPP, per: product:IPP}
+      ip-specific-electricity: {expression: feed:POWER / product:IPP, per: product:IPP}
+  - process: pentaerythritol-1
+    dataset: pentaerythritol-from-acetaldehyde-and-formaldehyde-naoh-sodium-formate-co-product-20-kt-a
+    conditions: {technology: "acetaldehyde with 6.0 mol formaldehyde and 1.20 mol NaOH per mol in a cooled stirred cascade, formic acid neutralisation, dealdehyding column with formaldehyde recycle, two-effect evaporator, crystallisation, carbon treatment and recrystallisation, sodium formate by evaporative crystallisation; 20 kt/a technical pentaerythritol (96 wt%)", basis: "concept balance solved by core; selectivities and separator splits ASSUMED within the patents' ranges, duties from scripts/pe_balance.py (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
+    kpis:
+      pe-specific-acetaldehyde:
+        expression: feed:ACH / product:PROD
+        per: product:PROD
+        reference: us3410915-pe-continuous
+        out_of_range_reason: >-
+          0.1 % below the range: the dataset's technical product carries 89.1 % of the acetaldehyde
+          as polyols (monopentaerythritol plus dipentaerythritol), a hair above the patent's best
+          example (89 %); its selectivities are ASSUMED within the open ranges, not fitted to this
+          example (processes/pentaerythritol-1 DESIGN.md D-005, D-012).
+      pe-specific-formaldehyde:
+        expression: feed:FA * 0.5 / product:PROD
+        per: product:PROD
+        reference: us3410915-pe-formaldehyde
+        out_of_range_reason: >-
+          1 % below the range: the dataset recovers 95 % of the excess formaldehyde to the reactor
+          and takes 0.17 mol of Cannizzaro methanol per mol acetaldehyde (ASSUMED): counting the whole
+          technical product as pentaerythritol, as the patent's yield does, 79 % of the fresh
+          formaldehyde ends in the product against the patent's 77 %. Both are ASSUMED or example
+          values; the patent also loses formaldehyde with its first-stage distillate (processes/
+          pentaerythritol-1 DESIGN.md D-005, D-006, D-012).
+      pe-specific-sodium-formate: {expression: product:NAFP / product:PROD, per: product:PROD, reference: apl-cuddalore-ec-2022}
+      pe-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+      pe-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
+  - process: trimethylolpropane-1
+    dataset: trimethylolpropane-by-aldol-and-crossed-cannizzaro-reaction-with-sodium-formate-co-product-40-kt-a
+    conditions: {technology: "continuous adiabatic aldol and crossed Cannizzaro reaction of n-butyraldehyde with 8 mol formaldehyde and 1.1 mol NaOH, formaldehyde stripping and recycle, evaporation, ethyl acetate extraction, vacuum distillation, sodium formate crystallisation; 40 kt/a", basis: "concept balance, the feed ratios, reactor temperatures, yield, concentrate and extraction ratios of US 3 183 274 A, ASSUMED by-product split, separator splits and duties (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      tmp-specific-butyraldehyde:
+        expression: feed:BA / product:TMPP
+        per: product:TMPP
+        reference: us4514578-butyraldehyde-yield
+        out_of_range_reason: >-
+          The reference is Bayer's reactor yields; the plant's consumption adds the TMP lost
+          downstream: 1 % to the extraction's raffinate and 1.2 % with the distillation residue
+          (DESIGN.md D-006, D-007), so 0.610 kg/kg at the 90 % reactor yield of US 3 183 274 A,
+          just above the range's top (0.609 at 88.3 %).
+      tmp-specific-sodium-formate: {expression: product:NAFOP / product:TMPP, per: product:TMPP}
+  - process: neopentyl-glycol-1
+    dataset: neopentyl-glycol-by-aldol-addition-of-isobutyraldehyde-and-formaldehyde-and-hydrogenation-80-kt-a
+    conditions: {technology: "aldol addition of isobutyraldehyde to 50 wt% formalin with triethylamine at 363 K, hydrogenation over Mn-promoted copper chromite at 433-443 K and 3600 kPa(a), caustic treatment, amine recovery, salt evaporation, vacuum distillation; 80 kt/a", basis: "concept balance, conversions fitted to the overall yields of US 4 855 515 A, ASSUMED splits, hydrogen ratio and purge (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      npg-specific-isobutyraldehyde: {expression: feed:IBAL / product:NPGP, per: product:NPGP}
+      npg-specific-hydrogen: {expression: feed:H2F / product:NPGP, per: product:NPGP}

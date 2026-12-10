@@ -1,0 +1,23 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:4990a34eaa4e3fe749e3fa7b4398d1de7b1239c00bbd5d4c55aaa26f072f226b
+# cheme-derived-from: process/flowsheet.yaml sha256:55ed0613fde0658333cefa0b482fceed1b06bad860c1cf4d03dffcbe3f0cc6a4
+# cheme-derived-from: process/materials.yaml sha256:f9b672a948668ce1f1e060f5ce291860f9e4d42da1e2be711ce7172a0f3af76b
+#
+# The header of process/simulation.yaml:
+# Step specifications for core's energy checks. Schema: `cheme schema process-simulation`.
+# Only the vent oxidiser's energy mode is declared: it burns a propane slip of 0.4 mol% in air, a net
+# adiabatic step whose heat leaves in the vent gas (DESIGN.md D-006). No simulator is run for this
+# flowsheet: no property package of core covers the nitroalkane / water / propane mixtures (D-005).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 625 kg/h nitromethane with its fixed co-product mix (5 kt/a at 8000 h/a), D-002 to D-007'
+    default: true
+
+specs:
+  H501: {}
