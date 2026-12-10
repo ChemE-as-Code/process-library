@@ -2,7 +2,7 @@
 
 Cradle-to-gate, kg CO2-eq per kg of dried cyanocobalamin, one parameter changed at a time on the whole pipeline. Every background factor is an ASSUMED proxy (lca/factors.yaml), so the table says how much the result moves, not which value is right.
 
-Methane is the flowsheet's fugitive and unburnt methane, fossil and biogenic; fossil CO2 is the emission of the acetone, DMBI and cyanide carbon (the share in the surplus biogas fired for heat is in that heat's factor, D-011); flare is the surplus biogas flared, its unburnt methane and its fossil CO2 (D-010); effluent treatment is its N2O and CH4, aeration and ferric chloride (D-010).
+Methane is the flowsheet's fugitive and unburnt methane, fossil and biogenic; fossil CO2 is the emission of the acetone, DMBI and cyanide carbon (the share in the surplus biogas is in the flare column, D-011); flare is the surplus biogas flared, its unburnt methane and its fossil CO2 (D-010); effluent treatment is its N2O and CH4, aeration and ferric chloride (D-010).
 
 | case | kg CO2-eq per kg | change | electricity | molasses | purchased steam | acetone | fossil CO2 | methane | flare | effluent treatment | balance closed |
 |---|---|---|---|---|---|---|---|---|---|---|---|
