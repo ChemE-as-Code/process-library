@@ -2,15 +2,16 @@
 # Evaporative cooling tower, a library utility (issues ChemE-as-Code/process-library#45, #123).
 # Values marked ASSUMED are choices of this concept study; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: "heat taken from the users' coolers by cooling water supplied at 25 degC and returned at 35 degC, rejected to the atmosphere (D-002, D-007)"
-  heat_rejected_MW: 10.0              # ASSUMED size (D-002)
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
+  heat_rejected_power: {value: 10.0, unit: MW, provenance: assumed}              # ASSUMED size (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
   load: "design duty at one design ambient; climate-driven part load not modelled (ASSUMED, D-003)"
 feeds:
   - name: Raw-water make-up
     terminal: MU
-    conditions: {temperature_K: 288.15, pressure_kPa_a: 300}
+    conditions: {temperature: {value: 288.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
     note: "Raw surface water, counted as a water resource; pretreatment not modelled (ASSUMED, D-004)."
   - name: Heat from the users
     terminal: USERS
@@ -18,7 +19,7 @@ feeds:
 products:
   - name: Heat rejected (the cooling service)
     terminal: heat-rejected
-    conditions: {supply_temperature_K: 298.15, return_temperature_K: 308.15}
+    conditions: {supply_temperature: {value: 298.15, unit: K}, return_temperature: {value: 308.15, unit: K}}
   - {name: Evaporation, terminal: EVAP}
   - {name: Drift, terminal: DRIFT, items: "below 0.01 % of the circulation with drift eliminators (BAT, SRC-1; D-005)"}
   - {name: Blowdown, terminal: BD, items: "at 3 cycles of concentration to the site wastewater treatment (D-004)"}

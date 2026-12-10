@@ -5,45 +5,106 @@
 # and caustic service, low-temperature carbon steel or stainless steel below about 230 K, alloy
 # tubes in the fired heater, to be confirmed. All values ASSUMED unless a source is named
 # (DESIGN.md); the duties are the flowsheet's energy streams (scripts/balance.py, Q4 core's).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: P-101, type: Pump, service: "Ethanol feed pump",
-     notes: "42.2 t/h of anhydrous ethanol from 300 to 1450 kPa(a), 26 kW (P1)."}
-  - {tag: E-103, type: HeatExchanger, service: "Ethanol preheater: the liquid ethanol against the reactor effluent before the quench",
-     notes: "Ethanol 298 to 418 K, the effluent 492 to 439 K (just below its dew point, partly condensed), 4.4 MW (Q18), D-008."}
-  - {tag: E-101, type: HeatExchanger, service: "Ethanol vaporiser (MP steam)",
-     notes: "From 418 K liquid to 445 K vapour at 1400 kPa(a) (saturation 436 K), 9.3 MW (Q1)."}
-  - {tag: E-102, type: HeatExchanger, service: "Feed-effluent exchanger: the steam-diluted feed against the effluent of the last bed",
-     notes: "Feed 458 to 671 K, effluent 701 to 492 K, 10.7 MW (Q2); 30 K approach at the hot end (D-008). SRC-1 proposes this exchanger (section 4.2.2: feed at 169 degC, effluent at 428 degC)."}
-  - {tag: E-104, type: HeatExchanger, service: "Reboiler of the process water stripper C-401, heated by the partly condensed reactor effluent",
-     notes: "3.06 MW (Q15), the effluent condensing at about 438 K against the stripper's bottoms at 387 K (D-008); replaces an LP-steam reboiler."}
-  - {tag: F-101, type: Furnace, service: "Fired heater: feed coil to 450 degC and three interheater coils between the beds; fuel gas, natural gas and the stripper overhead on its own burner; air preheater in the convection section",
-     notes: "Absorbed 13.2 MW: feed coil 2.85 MW (Q3), interheaters 10.35 MW (Q4, R-101's duty). 14.3 MW fired (LHV), of which 7.5 MW by-products and 6.8 MW natural gas; 92 % efficiency on the LHV with the flue gas at 433 K and 2 % casing loss (ASSUMED, D-010; SRC-1 assumes 80 %, which on the higher heating value of methane is about 89 % on the lower)."}
-  - {tag: R-101, type: Reactor, service: "Dehydration reactors R-101 A-D: four adiabatic fixed beds of gamma-alumina (SynDol-type) in series, each fed at 450 degC from F-101",
-     notes: "84.6 t/h of feed (ethanol with 1 kg of steam per kg) at 1140 kPa(a) and 723 K into the first bed, about 99.5 % of the ethanol converted over the four, the last bed's outlet at 701 K (SRC-1 section 4.2.2: 428 degC) and 950 kPa(a) (SRC-1 sections 2.2.1, 3.2.2 and 4.2.2, D-004, D-005). Catalyst not sized from kinetics: SRC-1 takes a space velocity of 0.5 on a water-free basis without units; read as an LHSV in 1/h on the ethanol's 53.5 m3/h, about 107 m3 over the four beds (ASSUMED reading). Coke burn-off regeneration in place with steam and air (not modelled, D-011)."}
-  - {tag: T-201, type: Column, service: "Quench tower: the effluent cooled by circulating water, most of its water condensed",
-     notes: "920 kPa(a); gas out at 313 K saturated, net water out at 363 K; spray-water cooler on cooling water 36.2 MW (Q5), the plant's largest cooling duty. SRC-1 quenches at atmospheric pressure; here at the reactor's pressure (D-006)."}
-  - {tag: K-201, type: Compressor, service: "Product gas compressor, two stages with intercooler",
-     notes: "25.7 t/h from 900 to 2800 kPa(a), pressure ratio 1.76 per stage, 72 % isentropic efficiency (SRC-1 section 3.2.4), 1.20 MW (P2); intercooler 0.57 MW (Q6)."}
-  - {tag: E-201, type: HeatExchanger, service: "Compressor aftercooler (cooling water)",
-     notes: "From 361 to 313 K, water condensed, 0.64 MW (Q7)."}
-  - {tag: V-201, type: Vessel, service: "Knock-out drum after the compressor",
-     notes: "0.10 t/h of condensate (water with ethanol and acetaldehyde) to the process water (D-006)."}
-  - {tag: T-202, type: Column, service: "Caustic tower: CO2 absorbed in circulating caustic soda, water wash on top",
-     notes: "2760 kPa(a), 313 K; 0.17 t/h of 50 wt% caustic soda for 1.1 kmol/h of CO2 (2.1 mol NaOH per mol, D-006); the CO2 limit of polymer-grade ethylene is 10 vol-ppm (SRC-1 Table 2.3). The water wash and the caustic circulation are not modelled."}
-  - {tag: A-203, type: Vessel, service: "Gas dryers A/B: 3A molecular sieve, one adsorbing, one regenerating with heated gas",
-     notes: "45 kg/h of water removed; regeneration heat 0.15 MW of MP steam (Q8), four times the heat of adsorption (ASSUMED, D-006), returned to cooling water (Q9)."}
-  - {tag: E-301, type: HeatExchanger, service: "Feed chiller of the cold section (propylene refrigerant)",
-     notes: "From 313 to 253 K at 2700 kPa(a), 0.63 MW (Q10)."}
-  - {tag: C-301, type: Column, service: "C2 splitter (ethane and heavier to the bottoms) and stripper C-302 (CO, CH4, H2 out of the product) with their joint refrigerated condenser",
-     notes: "Top 2400 kPa(a), joint condenser at 248 K (SRC-1: -25 degC, 24.5 bar, 84 and 20 stages at 75 % Murphree efficiency); condenser 9.1 MW (Q11) at a reflux ratio of 3.2, which SRC-1's 8.5 MW for its 23 415 kg/h implies; reboilers 6.9 MW from the refrigerant (Q12). Product the stripper's bottoms, 25.0 t/h, 99.96 mol% ethylene."}
-  - {tag: K-501, type: Compressor, service: "Propylene refrigeration compressor, evaporating at 243 K, condensing at 313 K",
-     notes: "9.7 MW of cold (Q10, Q11), coefficient of performance 2.08 (60 % of Carnot's 3.47, ASSUMED as ethylene-1), 4.90 MW of power (P3); its condensing refrigerant heats C-301's reboilers (Q12), the rest to cooling water 7.7 MW (Q13)."}
-  - {tag: E-401, type: HeatExchanger, service: "Dilution steam generator (MP steam): the recycled process water evaporated",
-     notes: "42.3 t/h from 363 K liquid to 470 K vapour at 1400 kPa(a), 29.2 MW (Q14), the plant's largest heat user (D-007, D-008)."}
-  - {tag: C-401, type: Column, service: "Process water stripper: the purge stripped of ethanol, acetaldehyde, diethyl ether and dissolved ethylene, overhead to its burner of F-101",
-     notes: "16.6 t/h of purge at 170 kPa(a); boil-up 0.25 mol per mol of feed (ASSUMED, 1.7 times the minimum, D-007); reboiler E-104 on the reactor effluent 3.06 MW (Q15), reflux condenser 2.48 MW (Q16)."}
-  - {tag: E-402, type: HeatExchanger, service: "Effluent cooler (cooling water)",
-     notes: "16.3 t/h of stripped water from 387 to 313 K, 1.41 MW (Q17)."}
-  - {tag: E-601, type: HeatExchanger, service: "C2-splitter bottoms vaporiser (LP steam)",
-     notes: "0.47 t/h vaporised to the fuel gas header at 400 kPa(a), 50 kW (Q19)."}
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: Ethanol feed pump
+    note: '42.2 t/h of anhydrous ethanol from 300 to 1450 kPa(a), 26 kW (P1).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: 'Ethanol preheater: the liquid ethanol against the reactor effluent before the quench'
+    note: 'Ethanol 298 to 418 K, the effluent 492 to 439 K (just below its dew point, partly condensed), 4.4 MW (Q18), D-008.'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Ethanol vaporiser (MP steam)
+    note: 'From 418 K liquid to 445 K vapour at 1400 kPa(a) (saturation 436 K), 9.3 MW (Q1).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Feed-effluent exchanger: the steam-diluted feed against the effluent of the last bed'
+    note: 'Feed 458 to 671 K, effluent 701 to 492 K, 10.7 MW (Q2); 30 K approach at the hot end (D-008). SRC-1 proposes this exchanger (section 4.2.2: feed at 169 degC, effluent at 428 degC).'
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: 'Reboiler of the process water stripper C-401, heated by the partly condensed reactor effluent'
+    note: '3.06 MW (Q15), the effluent condensing at about 438 K against the stripper''s bottoms at 387 K (D-008); replaces an LP-steam reboiler.'
+  - id: eq_f101
+    TagName: F-101
+    type: Furnace
+    EquipmentDescription: 'Fired heater: feed coil to 450 degC and three interheater coils between the beds; fuel gas, natural gas and the stripper overhead on its own burner; air preheater in the convection section'
+    note: 'Absorbed 13.2 MW: feed coil 2.85 MW (Q3), interheaters 10.35 MW (Q4, R-101''s duty). 14.3 MW fired (LHV), of which 7.5 MW by-products and 6.8 MW natural gas; 92 % efficiency on the LHV with the flue gas at 433 K and 2 % casing loss (ASSUMED, D-010; SRC-1 assumes 80 %, which on the higher heating value of methane is about 89 % on the lower).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Dehydration reactors R-101 A-D: four adiabatic fixed beds of gamma-alumina (SynDol-type) in series, each fed at 450 degC from F-101'
+    note: '84.6 t/h of feed (ethanol with 1 kg of steam per kg) at 1140 kPa(a) and 723 K into the first bed, about 99.5 % of the ethanol converted over the four, the last bed''s outlet at 701 K (SRC-1 section 4.2.2: 428 degC) and 950 kPa(a) (SRC-1 sections 2.2.1, 3.2.2 and 4.2.2, D-004, D-005). Catalyst not sized from kinetics: SRC-1 takes a space velocity of 0.5 on a water-free basis without units; read as an LHSV in 1/h on the ethanol''s 53.5 m3/h, about 107 m3 over the four beds (ASSUMED reading). Coke burn-off regeneration in place with steam and air (not modelled, D-011).'
+  - id: eq_t201
+    TagName: T-201
+    type: Column
+    EquipmentDescription: 'Quench tower: the effluent cooled by circulating water, most of its water condensed'
+    note: '920 kPa(a); gas out at 313 K saturated, net water out at 363 K; spray-water cooler on cooling water 36.2 MW (Q5), the plant''s largest cooling duty. SRC-1 quenches at atmospheric pressure; here at the reactor''s pressure (D-006).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Product gas compressor, two stages with intercooler'
+    note: '25.7 t/h from 900 to 2800 kPa(a), pressure ratio 1.76 per stage, 72 % isentropic efficiency (SRC-1 section 3.2.4), 1.20 MW (P2); intercooler 0.57 MW (Q6).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Compressor aftercooler (cooling water)
+    note: 'From 361 to 313 K, water condensed, 0.64 MW (Q7).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: Knock-out drum after the compressor
+    note: 0.10 t/h of condensate (water with ethanol and acetaldehyde) to the process water (D-006).
+  - id: eq_t202
+    TagName: T-202
+    type: Column
+    EquipmentDescription: 'Caustic tower: CO2 absorbed in circulating caustic soda, water wash on top'
+    note: '2760 kPa(a), 313 K; 0.17 t/h of 50 wt% caustic soda for 1.1 kmol/h of CO2 (2.1 mol NaOH per mol, D-006); the CO2 limit of polymer-grade ethylene is 10 vol-ppm (SRC-1 Table 2.3). The water wash and the caustic circulation are not modelled.'
+  - id: eq_a203
+    TagName: A-203
+    type: Vessel
+    EquipmentDescription: 'Gas dryers A/B: 3A molecular sieve, one adsorbing, one regenerating with heated gas'
+    note: '45 kg/h of water removed; regeneration heat 0.15 MW of MP steam (Q8), four times the heat of adsorption (ASSUMED, D-006), returned to cooling water (Q9).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Feed chiller of the cold section (propylene refrigerant)
+    note: 'From 313 to 253 K at 2700 kPa(a), 0.63 MW (Q10).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'C2 splitter (ethane and heavier to the bottoms) and stripper C-302 (CO, CH4, H2 out of the product) with their joint refrigerated condenser'
+    note: 'Top 2400 kPa(a), joint condenser at 248 K (SRC-1: -25 degC, 24.5 bar, 84 and 20 stages at 75 % Murphree efficiency); condenser 9.1 MW (Q11) at a reflux ratio of 3.2, which SRC-1''s 8.5 MW for its 23 415 kg/h implies; reboilers 6.9 MW from the refrigerant (Q12). Product the stripper''s bottoms, 25.0 t/h, 99.96 mol% ethylene.'
+  - id: eq_k501
+    TagName: K-501
+    type: Compressor
+    EquipmentDescription: 'Propylene refrigeration compressor, evaporating at 243 K, condensing at 313 K'
+    note: '9.7 MW of cold (Q10, Q11), coefficient of performance 2.08 (60 % of Carnot''s 3.47, ASSUMED as ethylene-1), 4.90 MW of power (P3); its condensing refrigerant heats C-301''s reboilers (Q12), the rest to cooling water 7.7 MW (Q13).'
+  - id: eq_e401
+    TagName: E-401
+    type: HeatExchanger
+    EquipmentDescription: 'Dilution steam generator (MP steam): the recycled process water evaporated'
+    note: '42.3 t/h from 363 K liquid to 470 K vapour at 1400 kPa(a), 29.2 MW (Q14), the plant''s largest heat user (D-007, D-008).'
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'Process water stripper: the purge stripped of ethanol, acetaldehyde, diethyl ether and dissolved ethylene, overhead to its burner of F-101'
+    note: '16.6 t/h of purge at 170 kPa(a); boil-up 0.25 mol per mol of feed (ASSUMED, 1.7 times the minimum, D-007); reboiler E-104 on the reactor effluent 3.06 MW (Q15), reflux condenser 2.48 MW (Q16).'
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: Effluent cooler (cooling water)
+    note: '16.3 t/h of stripped water from 387 to 313 K, 1.41 MW (Q17).'
+  - id: eq_e601
+    TagName: E-601
+    type: HeatExchanger
+    EquipmentDescription: C2-splitter bottoms vaporiser (LP steam)
+    note: '0.47 t/h vaporised to the fuel gas header at 400 kPa(a), 50 kW (Q19).'

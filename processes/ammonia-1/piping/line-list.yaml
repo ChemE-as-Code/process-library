@@ -4,276 +4,1145 @@
 # 20 m/s, MP steam 30 m/s, low-pressure air and flue gas ducts 15 m/s, liquids 1.5 m/s
 # (ASSUMED velocities, D-027). Ducts above DN 1600 carry an equivalent diameter (no DEXPI DN
 # standard). A line drawn on two sheets keeps its number on both (off-page connectors).
-schema: cheme/lines/v1
+schema: pac/line-list/0.2
 lines:
   # ---- P-101 feed gas, desulphurisation, prereforming (block REF)
-  - {number: NG-1001, from: battery limit, to: E-101, nominal_diameter: DN 150, fluid: Natural gas, sheet: P-101,
-     notes: "S1 to the fuel split, then S3 (process gas) to E-101 on P-102. XV-1001 trip, FV-1002 feed flow."}
-  - {number: FG-1002, from: NG-1001, to: H-101, nominal_diameter: DN 80, fluid: Fuel gas, sheet: P-101,
-     notes: "S2, fuel natural gas from the split tee T1001 to the H-101 burners (P-102)."}
-  - {number: NG-1003, from: E-101, to: V-101, nominal_diameter: DN 200, fluid: Natural gas, sheet: P-102,
-     notes: "S4, preheated natural gas (P-102 to P-101)."}
-  - {number: NG-1004, from: V-101, to: E-102, nominal_diameter: DN 400, fluid: Natural gas, sheet: P-101,
-     notes: "S5 desulphurised gas; process steam SM-1005 joins at T1004, then S7 mixed feed DN 400 to E-102 (P-102).",
-     segments: [{number: S1, nominal_diameter: DN 200}, {number: S2, nominal_diameter: DN 400}]}
-  - {number: SM-1005, from: U-801, to: NG-1004, nominal_diameter: DN 300, fluid: MP steam, sheet: P-101,
-     notes: "S6, process steam; FV-1006 on ratio to the feed (steam to carbon), check valve against back-flow of gas."}
-  - {number: PG-1006, from: E-102, to: R-100, nominal_diameter: DN 450, fluid: Process gas, sheet: P-102,
-     notes: "S8, prereformer feed (P-102 to P-101)."}
-  - {number: PG-1007, from: R-100, to: E-103, nominal_diameter: DN 450, fluid: Process gas, sheet: P-101,
-     notes: "S9, prereformer outlet (P-101 to P-102)."}
+  - id: ln_ng_1001
+    LineNumber: NG-1001
+    NominalDiameterRepresentation: DN 150
+    from: battery_limit
+    to: eq_e101
+    sheet: P-101
+    service: Natural gas
+    note: 'S1 to the fuel split, then S3 (process gas) to E-101 on P-102. XV-1001 trip, FV-1002 feed flow.'
+    x-cheme: {from: battery limit}
+  - id: ln_fg_1002
+    LineNumber: FG-1002
+    NominalDiameterRepresentation: DN 80
+    from: ln_ng_1001
+    to: eq_h101
+    sheet: P-101
+    service: Fuel gas
+    note: 'S2, fuel natural gas from the split tee T1001 to the H-101 burners (P-102).'
+  - id: ln_ng_1003
+    LineNumber: NG-1003
+    NominalDiameterRepresentation: DN 200
+    from: eq_e101
+    to: eq_v101
+    sheet: P-102
+    service: Natural gas
+    note: 'S4, preheated natural gas (P-102 to P-101).'
+  - id: ln_ng_1004
+    LineNumber: NG-1004
+    NominalDiameterRepresentation: DN 400
+    from: eq_v101
+    to: eq_e102
+    sheet: P-101
+    service: Natural gas
+    note: 'S5 desulphurised gas; process steam SM-1005 joins at T1004, then S7 mixed feed DN 400 to E-102 (P-102).'
+    segments:
+      - {SegmentNumber: S1, NominalDiameterRepresentation: DN 200}
+      - {SegmentNumber: S2, NominalDiameterRepresentation: DN 400}
+  - id: ln_sm_1005
+    LineNumber: SM-1005
+    NominalDiameterRepresentation: DN 300
+    from: eq_u801
+    to: ln_ng_1004
+    sheet: P-101
+    service: MP steam
+    note: 'S6, process steam; FV-1006 on ratio to the feed (steam to carbon), check valve against back-flow of gas.'
+  - id: ln_pg_1006
+    LineNumber: PG-1006
+    NominalDiameterRepresentation: DN 450
+    from: eq_e102
+    to: eq_r100
+    sheet: P-102
+    service: Process gas
+    note: 'S8, prereformer feed (P-102 to P-101).'
+  - id: ln_pg_1007
+    LineNumber: PG-1007
+    NominalDiameterRepresentation: DN 450
+    from: eq_r100
+    to: eq_e103
+    sheet: P-101
+    service: Process gas
+    note: 'S9, prereformer outlet (P-101 to P-102).'
   # ---- P-102 reformer furnace and convection section (block REF)
-  - {number: PG-1008, from: E-103, to: R-101, nominal_diameter: DN 500, fluid: Process gas, sheet: P-102,
-     notes: "S10, primary reformer feed to the tube inlet headers."}
-  - {number: PG-1009, from: R-101, to: R-102, nominal_diameter: DN 700, fluid: Process gas, sheet: P-102,
-     notes: "S11, refractory-lined transfer line, 1083 K (P-102 to P-103)."}
-  - {number: FG-1010, from: X-601, to: H-101, nominal_diameter: DN 125, fluid: Tail gas, sheet: P-102,
-     notes: "S59, purge recovery tail gas to the burners; X-601 is drawn on the loop sheets (S3c)."}
-  - {number: CA-1011, from: atmosphere, to: K-102, nominal_diameter: DN 1800, fluid: Air, sheet: P-102,
-     notes: "S61, combustion air duct; equivalent diameter, ASSUMED."}
-  - {number: CA-1012, from: K-102, to: E-106, nominal_diameter: DN 1800, fluid: Air, sheet: P-102,
-     notes: "S62; equivalent diameter, ASSUMED."}
-  - {number: CA-1013, from: E-106, to: H-101, nominal_diameter: DN 2400, fluid: Air, sheet: P-102,
-     notes: "S63, preheated combustion air to the burners, damper FV-1108; equivalent diameter, ASSUMED."}
-  - {number: FL-1014, from: H-101, to: E-103, nominal_diameter: DN 4000, fluid: Flue gas, sheet: P-102,
-     notes: "S65, radiant to convection section; duct, equivalent diameter, ASSUMED."}
-  - {number: FL-1015, from: E-103, to: E-102, nominal_diameter: DN 3600, fluid: Flue gas, sheet: P-102, notes: "S80; convection duct, ASSUMED."}
-  - {number: FL-1016, from: E-102, to: E-104, nominal_diameter: DN 3400, fluid: Flue gas, sheet: P-102, notes: "S81; convection duct, ASSUMED."}
-  - {number: FL-1017, from: E-104, to: E-101, nominal_diameter: DN 3000, fluid: Flue gas, sheet: P-102, notes: "S82; convection duct, ASSUMED."}
-  - {number: FL-1018, from: E-101, to: E-106, nominal_diameter: DN 2800, fluid: Flue gas, sheet: P-102, notes: "S83; convection duct, ASSUMED."}
-  - {number: FL-1019, from: E-106, to: E-107, nominal_diameter: DN 2400, fluid: Flue gas, sheet: P-102, notes: "S84; convection duct, ASSUMED."}
-  - {number: FL-1020, from: E-107, to: K-103, nominal_diameter: DN 2400, fluid: Flue gas, sheet: P-102, notes: "S66; duct, ASSUMED."}
-  - {number: FL-1021, from: K-103, to: stack, nominal_diameter: DN 2200, fluid: Flue gas, sheet: P-102,
-     notes: "S67 to the stack; the stack is not a listed item yet (layout, S5). Duct, ASSUMED."}
-  - {number: PA-1022, from: K-101, to: E-104, nominal_diameter: DN 250, fluid: Process air, sheet: P-103,
-     notes: "S13, compressed process air (P-103 to P-102); anti-surge blow-off PA-1031 at T1022, check valve."}
-  - {number: PA-1023, from: E-104, to: R-102, nominal_diameter: DN 300, fluid: Process air, sheet: P-102,
-     notes: "S14, preheated process air (P-102 to P-103); trip valve XV-1204 and check valve before R-102."}
-  - {number: BW-1024, from: U-801, to: E-107, nominal_diameter: DN 200, fluid: Boiler feed water, sheet: P-102,
-     notes: "Boiler feed water to the convection steam coil (Q8); flow not in the stream table, DN ASSUMED."}
-  - {number: BW-1025, from: E-107, to: U-801, nominal_diameter: DN 200, fluid: Boiler feed water, sheet: P-102,
-     notes: "Heated boiler feed water back to the steam system; DN ASSUMED."}
+  - id: ln_pg_1008
+    LineNumber: PG-1008
+    NominalDiameterRepresentation: DN 500
+    from: eq_e103
+    to: eq_r101
+    sheet: P-102
+    service: Process gas
+    note: 'S10, primary reformer feed to the tube inlet headers.'
+  - id: ln_pg_1009
+    LineNumber: PG-1009
+    NominalDiameterRepresentation: DN 700
+    from: eq_r101
+    to: eq_r102
+    sheet: P-102
+    service: Process gas
+    note: 'S11, refractory-lined transfer line, 1083 K (P-102 to P-103).'
+  - id: ln_fg_1010
+    LineNumber: FG-1010
+    NominalDiameterRepresentation: DN 125
+    from: eq_x601
+    to: eq_h101
+    sheet: P-102
+    service: Tail gas
+    note: 'S59, purge recovery tail gas to the burners; X-601 is drawn on the loop sheets (S3c).'
+  - id: ln_ca_1011
+    LineNumber: CA-1011
+    NominalDiameterRepresentation: DN 1800
+    from: atmosphere
+    to: eq_k102
+    sheet: P-102
+    service: Air
+    note: 'S61, combustion air duct; equivalent diameter, ASSUMED.'
+    x-cheme: {from: atmosphere}
+  - id: ln_ca_1012
+    LineNumber: CA-1012
+    NominalDiameterRepresentation: DN 1800
+    from: eq_k102
+    to: eq_e106
+    sheet: P-102
+    service: Air
+    note: 'S62; equivalent diameter, ASSUMED.'
+  - id: ln_ca_1013
+    LineNumber: CA-1013
+    NominalDiameterRepresentation: DN 2400
+    from: eq_e106
+    to: eq_h101
+    sheet: P-102
+    service: Air
+    note: 'S63, preheated combustion air to the burners, damper FV-1108; equivalent diameter, ASSUMED.'
+  - id: ln_fl_1014
+    LineNumber: FL-1014
+    NominalDiameterRepresentation: DN 4000
+    from: eq_h101
+    to: eq_e103
+    sheet: P-102
+    service: Flue gas
+    note: 'S65, radiant to convection section; duct, equivalent diameter, ASSUMED.'
+  - id: ln_fl_1015
+    LineNumber: FL-1015
+    NominalDiameterRepresentation: DN 3600
+    from: eq_e103
+    to: eq_e102
+    sheet: P-102
+    service: Flue gas
+    note: 'S80; convection duct, ASSUMED.'
+  - id: ln_fl_1016
+    LineNumber: FL-1016
+    NominalDiameterRepresentation: DN 3400
+    from: eq_e102
+    to: eq_e104
+    sheet: P-102
+    service: Flue gas
+    note: 'S81; convection duct, ASSUMED.'
+  - id: ln_fl_1017
+    LineNumber: FL-1017
+    NominalDiameterRepresentation: DN 3000
+    from: eq_e104
+    to: eq_e101
+    sheet: P-102
+    service: Flue gas
+    note: 'S82; convection duct, ASSUMED.'
+  - id: ln_fl_1018
+    LineNumber: FL-1018
+    NominalDiameterRepresentation: DN 2800
+    from: eq_e101
+    to: eq_e106
+    sheet: P-102
+    service: Flue gas
+    note: 'S83; convection duct, ASSUMED.'
+  - id: ln_fl_1019
+    LineNumber: FL-1019
+    NominalDiameterRepresentation: DN 2400
+    from: eq_e106
+    to: eq_e107
+    sheet: P-102
+    service: Flue gas
+    note: 'S84; convection duct, ASSUMED.'
+  - id: ln_fl_1020
+    LineNumber: FL-1020
+    NominalDiameterRepresentation: DN 2400
+    from: eq_e107
+    to: eq_k103
+    sheet: P-102
+    service: Flue gas
+    note: 'S66; duct, ASSUMED.'
+  - id: ln_fl_1021
+    LineNumber: FL-1021
+    NominalDiameterRepresentation: DN 2200
+    from: eq_k103
+    to: {boundary: utility_header, description: stack}
+    sheet: P-102
+    service: Flue gas
+    note: 'S67 to the stack; the stack is not a listed item yet (layout, S5). Duct, ASSUMED.'
+  - id: ln_pa_1022
+    LineNumber: PA-1022
+    NominalDiameterRepresentation: DN 250
+    from: eq_k101
+    to: eq_e104
+    sheet: P-103
+    service: Process air
+    note: 'S13, compressed process air (P-103 to P-102); anti-surge blow-off PA-1031 at T1022, check valve.'
+  - id: ln_pa_1023
+    LineNumber: PA-1023
+    NominalDiameterRepresentation: DN 300
+    from: eq_e104
+    to: eq_r102
+    sheet: P-102
+    service: Process air
+    note: 'S14, preheated process air (P-102 to P-103); trip valve XV-1204 and check valve before R-102.'
+  - id: ln_bw_1024
+    LineNumber: BW-1024
+    NominalDiameterRepresentation: DN 200
+    from: eq_u801
+    to: eq_e107
+    sheet: P-102
+    service: Boiler feed water
+    note: 'Boiler feed water to the convection steam coil (Q8); flow not in the stream table, DN ASSUMED.'
+  - id: ln_bw_1025
+    LineNumber: BW-1025
+    NominalDiameterRepresentation: DN 200
+    from: eq_e107
+    to: eq_u801
+    sheet: P-102
+    service: Boiler feed water
+    note: Heated boiler feed water back to the steam system; DN ASSUMED.
   # ---- P-103 process air, secondary reformer, HT shift (blocks REF, SHF)
-  - {number: PA-1030, from: atmosphere, to: K-101, nominal_diameter: DN 1200, fluid: Air, sheet: P-103,
-     notes: "S12, process air from the intake filter; suction throttle FV-1201."}
-  - {number: PA-1031, from: PA-1022, to: atmosphere, nominal_diameter: DN 150, fluid: Process air, sheet: P-103,
-     notes: "K-101 anti-surge blow-off through FV-1202 and a silencer; DN ASSUMED (no surge study)."}
-  - {number: PA-1054, from: PA-1022, to: atmosphere, nominal_diameter: DN 100, fluid: Process air, sheet: P-103,
-     notes: "PSV-1212 K-101 discharge relief, upstream of the check valve; DN ASSUMED. Relief load 67,184 kg/h (D-033): DN too small, to be sized with the orifice and back pressure (relief study R-5)."}
-  - {number: PG-1032, from: R-102, to: E-105, nominal_diameter: DN 900, fluid: Process gas, sheet: P-103,
-     notes: "S17, secondary reformer outlet, 1265 K, refractory lined."}
-  - {number: PG-1033, from: E-105, to: R-201, nominal_diameter: DN 600, fluid: Process gas, sheet: P-103,
-     notes: "S18, HT shift feed; TIC-1207 by the E-105 hot bypass PG-1036."}
-  - {number: PG-1034, from: R-201, to: E-201, nominal_diameter: DN 700, fluid: Process gas, sheet: P-103, notes: "S19, HT shift outlet."}
-  - {number: PG-1035, from: E-201, to: E-401, nominal_diameter: DN 600, fluid: Process gas, sheet: P-103,
-     notes: "S75, to the methanator feed heater E-401 (CO2 removal and methanation sheets, S3b)."}
-  - {number: PG-1036, from: PG-1032, to: PG-1033, nominal_diameter: DN 400, fluid: Process gas, sheet: P-103,
-     notes: "E-105 hot bypass with TV-1207 (HT shift inlet temperature); DN ASSUMED, no bypass fraction calculated."}
-  - {number: BW-1037, from: U-801, to: E-105, nominal_diameter: DN 450, fluid: Boiler water, sheet: P-103,
-     notes: "Downcomer from the steam drum; natural circulation ratio 5 ASSUMED on the E-105 duty (Q10)."}
-  - {number: SM-1038, from: E-105, to: U-801, nominal_diameter: DN 300, fluid: Steam-water mixture, sheet: P-103,
-     notes: "Riser to the steam drum; DN ASSUMED as BW-1037."}
-  - {number: BW-1039, from: U-801, to: E-201, nominal_diameter: DN 200, fluid: Boiler water, sheet: P-103,
-     notes: "Downcomer to E-201 (Q13); circulation ratio 5 ASSUMED."}
-  - {number: SM-1040, from: E-201, to: U-801, nominal_diameter: DN 125, fluid: Steam-water mixture, sheet: P-103, notes: "Riser; DN ASSUMED."}
-  - {number: CWS-1041, from: CW supply, to: K-101, nominal_diameter: DN 300, fluid: Cooling water, sheet: P-103,
-     notes: "K-101 intercoolers (Q2, 6.0 MW), 10 K rise ASSUMED."}
-  - {number: CWR-1042, from: K-101, to: CW return, nominal_diameter: DN 300, fluid: Cooling water, sheet: P-103, notes: "As CWS-1041."}
+  - id: ln_pa_1030
+    LineNumber: PA-1030
+    NominalDiameterRepresentation: DN 1200
+    from: atmosphere
+    to: eq_k101
+    sheet: P-103
+    service: Air
+    note: 'S12, process air from the intake filter; suction throttle FV-1201.'
+    x-cheme: {from: atmosphere}
+  - id: ln_pa_1031
+    LineNumber: PA-1031
+    NominalDiameterRepresentation: DN 150
+    from: ln_pa_1022
+    to: atmosphere
+    sheet: P-103
+    service: Process air
+    note: K-101 anti-surge blow-off through FV-1202 and a silencer; DN ASSUMED (no surge study).
+    x-cheme: {to: atmosphere}
+  - id: ln_pa_1054
+    LineNumber: PA-1054
+    NominalDiameterRepresentation: DN 100
+    from: ln_pa_1022
+    to: atmosphere
+    sheet: P-103
+    service: Process air
+    note: 'PSV-1212 K-101 discharge relief, upstream of the check valve; DN ASSUMED. Relief load 67,184 kg/h (D-033): DN too small, to be sized with the orifice and back pressure (relief study R-5).'
+    x-cheme: {to: atmosphere}
+  - id: ln_pg_1032
+    LineNumber: PG-1032
+    NominalDiameterRepresentation: DN 900
+    from: eq_r102
+    to: eq_e105
+    sheet: P-103
+    service: Process gas
+    note: 'S17, secondary reformer outlet, 1265 K, refractory lined.'
+  - id: ln_pg_1033
+    LineNumber: PG-1033
+    NominalDiameterRepresentation: DN 600
+    from: eq_e105
+    to: eq_r201
+    sheet: P-103
+    service: Process gas
+    note: 'S18, HT shift feed; TIC-1207 by the E-105 hot bypass PG-1036.'
+  - id: ln_pg_1034
+    LineNumber: PG-1034
+    NominalDiameterRepresentation: DN 700
+    from: eq_r201
+    to: eq_e201
+    sheet: P-103
+    service: Process gas
+    note: 'S19, HT shift outlet.'
+  - id: ln_pg_1035
+    LineNumber: PG-1035
+    NominalDiameterRepresentation: DN 600
+    from: eq_e201
+    to: eq_e401
+    sheet: P-103
+    service: Process gas
+    note: 'S75, to the methanator feed heater E-401 (CO2 removal and methanation sheets, S3b).'
+  - id: ln_pg_1036
+    LineNumber: PG-1036
+    NominalDiameterRepresentation: DN 400
+    from: ln_pg_1032
+    to: ln_pg_1033
+    sheet: P-103
+    service: Process gas
+    note: 'E-105 hot bypass with TV-1207 (HT shift inlet temperature); DN ASSUMED, no bypass fraction calculated.'
+  - id: ln_bw_1037
+    LineNumber: BW-1037
+    NominalDiameterRepresentation: DN 450
+    from: eq_u801
+    to: eq_e105
+    sheet: P-103
+    service: Boiler water
+    note: Downcomer from the steam drum; natural circulation ratio 5 ASSUMED on the E-105 duty (Q10).
+  - id: ln_sm_1038
+    LineNumber: SM-1038
+    NominalDiameterRepresentation: DN 300
+    from: eq_e105
+    to: eq_u801
+    sheet: P-103
+    service: Steam-water mixture
+    note: Riser to the steam drum; DN ASSUMED as BW-1037.
+  - id: ln_bw_1039
+    LineNumber: BW-1039
+    NominalDiameterRepresentation: DN 200
+    from: eq_u801
+    to: eq_e201
+    sheet: P-103
+    service: Boiler water
+    note: Downcomer to E-201 (Q13); circulation ratio 5 ASSUMED.
+  - id: ln_sm_1040
+    LineNumber: SM-1040
+    NominalDiameterRepresentation: DN 125
+    from: eq_e201
+    to: eq_u801
+    sheet: P-103
+    service: Steam-water mixture
+    note: Riser; DN ASSUMED.
+  - id: ln_cws_1041
+    LineNumber: CWS-1041
+    NominalDiameterRepresentation: DN 300
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_k101
+    sheet: P-103
+    service: Cooling water
+    note: 'K-101 intercoolers (Q2, 6.0 MW), 10 K rise ASSUMED.'
+  - id: ln_cwr_1042
+    LineNumber: CWR-1042
+    NominalDiameterRepresentation: DN 300
+    from: eq_k101
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-103
+    service: Cooling water
+    note: As CWS-1041.
   # ---- P-104 LT shift and process gas cooling (block SHF)
-  - {number: PG-1043, from: E-401, to: R-202, nominal_diameter: DN 600, fluid: Process gas, sheet: P-104,
-     notes: "S20, LT shift feed from E-401 (S3b sheets)."}
-  - {number: PG-1044, from: R-202, to: E-202, nominal_diameter: DN 600, fluid: Process gas, sheet: P-104, notes: "S21, LT shift outlet."}
-  - {number: PG-1045, from: E-202, to: E-203, nominal_diameter: DN 500, fluid: Process gas, sheet: P-104, notes: "S22, two-phase."}
-  - {number: PG-1046, from: E-203, to: V-201, nominal_diameter: DN 450, fluid: Process gas, sheet: P-104, notes: "S23, two-phase."}
-  - {number: PG-1047, from: V-201, to: C-301, nominal_diameter: DN 400, fluid: Process gas, sheet: P-104,
-     notes: "S24, raw synthesis gas to the CO2 absorber (S3b sheets)."}
-  - {number: PC-1048, from: V-201, to: U-801, nominal_diameter: DN 125, fluid: Process condensate, sheet: P-104,
-     notes: "S25, process condensate on level control LV-1307 to the condensate stripper in U-801 (S3c)."}
-  - {number: AM-1049, from: C-302, to: E-202, nominal_diameter: DN 600, fluid: aMDEA solution, sheet: P-104,
-     notes: "Regenerator bottoms to the kettle; solvent rate not calculated (D-009), DN ASSUMED."}
-  - {number: AM-1050, from: E-202, to: C-302, nominal_diameter: DN 800, fluid: aMDEA vapour, sheet: P-104,
-     notes: "Reboiler vapour to C-302 (Q15, 20.4 MW); DN ASSUMED."}
-  - {number: AM-1051, from: E-202, to: E-301, nominal_diameter: DN 600, fluid: aMDEA solution, sheet: P-104,
-     notes: "Lean solvent overflow of the kettle to the lean/rich exchanger E-301 (P-106, D-028; was to the C-302 sump in D-027); DN ASSUMED."}
-  - {number: PG-1055, from: V-201, to: flare, nominal_diameter: DN 150, fluid: Process gas, sheet: P-104,
-     notes: "PSV-1310 relief of V-201 and the shift / cooling train to the flare header (S3c); DN ASSUMED. Relief load 139,409 kg/h (D-033): DN too small (relief study R-5)."}
-  - {number: CWS-1052, from: CW supply, to: E-203, nominal_diameter: DN 700, fluid: Cooling water, sheet: P-104,
-     notes: "E-203 (Q16, 34.7 MW), 10 K rise ASSUMED."}
-  - {number: CWR-1053, from: E-203, to: CW return, nominal_diameter: DN 700, fluid: Cooling water, sheet: P-104,
-     notes: "TV-1306 (E-203 gas outlet temperature)."}
+  - id: ln_pg_1043
+    LineNumber: PG-1043
+    NominalDiameterRepresentation: DN 600
+    from: eq_e401
+    to: eq_r202
+    sheet: P-104
+    service: Process gas
+    note: 'S20, LT shift feed from E-401 (S3b sheets).'
+  - id: ln_pg_1044
+    LineNumber: PG-1044
+    NominalDiameterRepresentation: DN 600
+    from: eq_r202
+    to: eq_e202
+    sheet: P-104
+    service: Process gas
+    note: 'S21, LT shift outlet.'
+  - id: ln_pg_1045
+    LineNumber: PG-1045
+    NominalDiameterRepresentation: DN 500
+    from: eq_e202
+    to: eq_e203
+    sheet: P-104
+    service: Process gas
+    note: 'S22, two-phase.'
+  - id: ln_pg_1046
+    LineNumber: PG-1046
+    NominalDiameterRepresentation: DN 450
+    from: eq_e203
+    to: eq_v201
+    sheet: P-104
+    service: Process gas
+    note: 'S23, two-phase.'
+  - id: ln_pg_1047
+    LineNumber: PG-1047
+    NominalDiameterRepresentation: DN 400
+    from: eq_v201
+    to: eq_c301
+    sheet: P-104
+    service: Process gas
+    note: 'S24, raw synthesis gas to the CO2 absorber (S3b sheets).'
+  - id: ln_pc_1048
+    LineNumber: PC-1048
+    NominalDiameterRepresentation: DN 125
+    from: eq_v201
+    to: eq_u801
+    sheet: P-104
+    service: Process condensate
+    note: 'S25, process condensate on level control LV-1307 to the condensate stripper in U-801 (S3c).'
+  - id: ln_am_1049
+    LineNumber: AM-1049
+    NominalDiameterRepresentation: DN 600
+    from: eq_c302
+    to: eq_e202
+    sheet: P-104
+    service: aMDEA solution
+    note: 'Regenerator bottoms to the kettle; solvent rate not calculated (D-009), DN ASSUMED.'
+  - id: ln_am_1050
+    LineNumber: AM-1050
+    NominalDiameterRepresentation: DN 800
+    from: eq_e202
+    to: eq_c302
+    sheet: P-104
+    service: aMDEA vapour
+    note: 'Reboiler vapour to C-302 (Q15, 20.4 MW); DN ASSUMED.'
+  - id: ln_am_1051
+    LineNumber: AM-1051
+    NominalDiameterRepresentation: DN 600
+    from: eq_e202
+    to: eq_e301
+    sheet: P-104
+    service: aMDEA solution
+    note: 'Lean solvent overflow of the kettle to the lean/rich exchanger E-301 (P-106, D-028; was to the C-302 sump in D-027); DN ASSUMED.'
+  - id: ln_pg_1055
+    LineNumber: PG-1055
+    NominalDiameterRepresentation: DN 150
+    from: eq_v201
+    to: {boundary: utility_header, description: flare}
+    sheet: P-104
+    service: Process gas
+    note: 'PSV-1310 relief of V-201 and the shift / cooling train to the flare header (S3c); DN ASSUMED. Relief load 139,409 kg/h (D-033): DN too small (relief study R-5).'
+  - id: ln_cws_1052
+    LineNumber: CWS-1052
+    NominalDiameterRepresentation: DN 700
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e203
+    sheet: P-104
+    service: Cooling water
+    note: 'E-203 (Q16, 34.7 MW), 10 K rise ASSUMED.'
+  - id: ln_cwr_1053
+    LineNumber: CWR-1053
+    NominalDiameterRepresentation: DN 700
+    from: eq_e203
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-104
+    service: Cooling water
+    note: TV-1306 (E-203 gas outlet temperature).
   # ---- Mid section (S3b, sheets P-105 to P-108, D-028). Gas DN as in D-027 (20 m/s, ideal gas;
   # the CO2 vent 15 m/s); solvent lines from the ASSUMED 18 m3 solvent per t CO2 of D-009
   # (1,313 m3/h on 72.95 t/h CO2 in S28) at 1.5 m/s (DN 600; pump discharges DN 500 at 1.9 m/s),
   # so their DN are ASSUMED; the regenerator overhead and reflux are not calculated (D-009):
   # their DN are ASSUMED; cooling water 10 K rise and up to 2.2 m/s (ASSUMED).
   # P-105 CO2 absorber and lean solvent
-  - {number: PG-1056, from: C-301, to: E-401, nominal_diameter: DN 350, fluid: Process gas, sheet: P-105,
-     notes: "S27, treated synthesis gas to the shell side of E-401 (P-107)."}
-  - {number: AM-1057, from: C-301, to: E-301, nominal_diameter: DN 600, fluid: aMDEA solution (rich), sheet: P-105,
-     notes: "Rich solvent on LV-1405 (level) with the trip valve XV-1406 (C&E I-105) to E-301 (P-106); DN ASSUMED (from the ASSUMED solvent ratio of D-009); flashing after LV-1405 not assessed."}
-  - {number: AM-1058, from: E-301, to: P-301A, nominal_diameter: DN 600, fluid: aMDEA solution (lean), sheet: P-106,
-     notes: "Lean solvent from E-301 to the pump suction header (P-105); DN ASSUMED."}
-  - {number: AM-1061, from: AM-1058, to: P-301B, nominal_diameter: DN 600, fluid: aMDEA solution (lean), sheet: P-105,
-     notes: "Suction of the spare pump; DN ASSUMED."}
-  - {number: AM-1059, from: P-301A, to: E-302, nominal_diameter: DN 500, fluid: aMDEA solution (lean), sheet: P-105,
-     notes: "Lean solvent pump discharge (3100 kPa(a) and above); DN ASSUMED."}
-  - {number: AM-1062, from: P-301B, to: AM-1059, nominal_diameter: DN 500, fluid: aMDEA solution (lean), sheet: P-105,
-     notes: "Discharge of the spare pump; DN ASSUMED."}
-  - {number: AM-1060, from: E-302, to: C-301, nominal_diameter: DN 500, fluid: aMDEA solution (lean), sheet: P-105,
-     notes: "Lean solvent to the absorber top on FV-1407 (FIC-1407), temperature by TV-1408 on the E-302 cooling water; DN ASSUMED."}
-  - {number: CWS-1063, from: CW supply, to: E-302, nominal_diameter: DN 400, fluid: Cooling water, sheet: P-105,
-     notes: "E-302, half of Q18 (21.9 MW for E-302 and E-303) ASSUMED."}
-  - {number: CWR-1064, from: E-302, to: CW return, nominal_diameter: DN 400, fluid: Cooling water, sheet: P-105,
-     notes: "TV-1408 (lean solvent temperature)."}
+  - id: ln_pg_1056
+    LineNumber: PG-1056
+    NominalDiameterRepresentation: DN 350
+    from: eq_c301
+    to: eq_e401
+    sheet: P-105
+    service: Process gas
+    note: 'S27, treated synthesis gas to the shell side of E-401 (P-107).'
+  - id: ln_am_1057
+    LineNumber: AM-1057
+    NominalDiameterRepresentation: DN 600
+    from: eq_c301
+    to: eq_e301
+    sheet: P-105
+    service: aMDEA solution (rich)
+    note: Rich solvent on LV-1405 (level) with the trip valve XV-1406 (C&E I-105) to E-301 (P-106); DN ASSUMED (from the ASSUMED solvent ratio of D-009); flashing after LV-1405 not assessed.
+  - id: ln_am_1058
+    LineNumber: AM-1058
+    NominalDiameterRepresentation: DN 600
+    from: eq_e301
+    to: eq_p301a
+    sheet: P-106
+    service: aMDEA solution (lean)
+    note: Lean solvent from E-301 to the pump suction header (P-105); DN ASSUMED.
+  - id: ln_am_1061
+    LineNumber: AM-1061
+    NominalDiameterRepresentation: DN 600
+    from: ln_am_1058
+    to: eq_p301b
+    sheet: P-105
+    service: aMDEA solution (lean)
+    note: Suction of the spare pump; DN ASSUMED.
+  - id: ln_am_1059
+    LineNumber: AM-1059
+    NominalDiameterRepresentation: DN 500
+    from: eq_p301a
+    to: eq_e302
+    sheet: P-105
+    service: aMDEA solution (lean)
+    note: Lean solvent pump discharge (3100 kPa(a) and above); DN ASSUMED.
+  - id: ln_am_1062
+    LineNumber: AM-1062
+    NominalDiameterRepresentation: DN 500
+    from: eq_p301b
+    to: ln_am_1059
+    sheet: P-105
+    service: aMDEA solution (lean)
+    note: Discharge of the spare pump; DN ASSUMED.
+  - id: ln_am_1060
+    LineNumber: AM-1060
+    NominalDiameterRepresentation: DN 500
+    from: eq_e302
+    to: eq_c301
+    sheet: P-105
+    service: aMDEA solution (lean)
+    note: 'Lean solvent to the absorber top on FV-1407 (FIC-1407), temperature by TV-1408 on the E-302 cooling water; DN ASSUMED.'
+  - id: ln_cws_1063
+    LineNumber: CWS-1063
+    NominalDiameterRepresentation: DN 400
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e302
+    sheet: P-105
+    service: Cooling water
+    note: 'E-302, half of Q18 (21.9 MW for E-302 and E-303) ASSUMED.'
+  - id: ln_cwr_1064
+    LineNumber: CWR-1064
+    NominalDiameterRepresentation: DN 400
+    from: eq_e302
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-105
+    service: Cooling water
+    note: TV-1408 (lean solvent temperature).
   # P-106 CO2 regenerator
-  - {number: AM-1065, from: E-301, to: C-302, nominal_diameter: DN 600, fluid: aMDEA solution (rich), sheet: P-106,
-     notes: "Preheated rich solvent to the regenerator top section; DN ASSUMED."}
-  - {number: CO2-1066, from: C-302, to: E-303, nominal_diameter: DN 1200, fluid: CO2 and water vapour, sheet: P-106,
-     notes: "Regenerator overhead; DN ASSUMED (overhead water and reflux rate not calculated, D-009; about one mole of water per mole of CO2 at 15 m/s assumed)."}
-  - {number: CO2-1067, from: E-303, to: V-302, nominal_diameter: DN 1200, fluid: CO2 and water (two-phase), sheet: P-106,
-     notes: "Condenser outlet; DN ASSUMED as CO2-1066."}
-  - {number: CO2-1068, from: V-302, to: atmosphere, nominal_diameter: DN 900, fluid: CO2, sheet: P-106,
-     notes: "S28, process CO2 to the vent stack on PV-1505 (regenerator pressure), 15 m/s at 150 kPa(a)."}
-  - {number: PC-1069, from: V-302, to: P-302A, nominal_diameter: DN 100, fluid: Reflux water, sheet: P-106,
-     notes: "Reflux pump suction header; DN ASSUMED (reflux rate not calculated)."}
-  - {number: PC-1070, from: PC-1069, to: P-302B, nominal_diameter: DN 100, fluid: Reflux water, sheet: P-106,
-     notes: "Suction of the spare reflux pump; DN ASSUMED."}
-  - {number: PC-1071, from: P-302A, to: C-302, nominal_diameter: DN 100, fluid: Reflux water, sheet: P-106,
-     notes: "Reflux on LV-1506 (V-302 level); DN ASSUMED."}
-  - {number: PC-1072, from: P-302B, to: PC-1071, nominal_diameter: DN 100, fluid: Reflux water, sheet: P-106,
-     notes: "Discharge of the spare reflux pump; DN ASSUMED."}
-  - {number: DW-1073, from: DMW, to: V-302, nominal_diameter: DN 25, fluid: Demineralised water, sheet: P-106,
-     notes: "S26, solvent loop make-up water on FV-1508 (1.5 t/h at 1.5 m/s needs DN 20; DN 25 minimum ASSUMED). Low-point drain at the foot of the grade leg (X-401/CP-203 gap, on sleepers): tee DW1073_LPD and DN 25 ball valve, segment S3, drawn on P-106 (D-047, ASSUMED)."}
-  - {number: CWS-1074, from: CW supply, to: E-303, nominal_diameter: DN 400, fluid: Cooling water, sheet: P-106,
-     notes: "E-303, half of Q18 ASSUMED."}
-  - {number: CWR-1075, from: E-303, to: CW return, nominal_diameter: DN 400, fluid: Cooling water, sheet: P-106}
-  - {number: CO2-1076, from: C-302, to: atmosphere, nominal_diameter: DN 150, fluid: CO2, sheet: P-106,
-     notes: "PSV-1513 discharge; DN ASSUMED. Relief load not established (LV-1405 blow-by, indicative 127,000 kg/h; blocked vent 74,528 kg/h, D-033): DN too small (relief study R-5)."}
+  - id: ln_am_1065
+    LineNumber: AM-1065
+    NominalDiameterRepresentation: DN 600
+    from: eq_e301
+    to: eq_c302
+    sheet: P-106
+    service: aMDEA solution (rich)
+    note: Preheated rich solvent to the regenerator top section; DN ASSUMED.
+  - id: ln_co2_1066
+    LineNumber: CO2-1066
+    NominalDiameterRepresentation: DN 1200
+    from: eq_c302
+    to: eq_e303
+    sheet: P-106
+    service: CO2 and water vapour
+    note: 'Regenerator overhead; DN ASSUMED (overhead water and reflux rate not calculated, D-009; about one mole of water per mole of CO2 at 15 m/s assumed).'
+  - id: ln_co2_1067
+    LineNumber: CO2-1067
+    NominalDiameterRepresentation: DN 1200
+    from: eq_e303
+    to: eq_v302
+    sheet: P-106
+    service: CO2 and water (two-phase)
+    note: Condenser outlet; DN ASSUMED as CO2-1066.
+  - id: ln_co2_1068
+    LineNumber: CO2-1068
+    NominalDiameterRepresentation: DN 900
+    from: eq_v302
+    to: atmosphere
+    sheet: P-106
+    service: CO2
+    note: 'S28, process CO2 to the vent stack on PV-1505 (regenerator pressure), 15 m/s at 150 kPa(a).'
+    x-cheme: {to: atmosphere}
+  - id: ln_pc_1069
+    LineNumber: PC-1069
+    NominalDiameterRepresentation: DN 100
+    from: eq_v302
+    to: eq_p302a
+    sheet: P-106
+    service: Reflux water
+    note: Reflux pump suction header; DN ASSUMED (reflux rate not calculated).
+  - id: ln_pc_1070
+    LineNumber: PC-1070
+    NominalDiameterRepresentation: DN 100
+    from: ln_pc_1069
+    to: eq_p302b
+    sheet: P-106
+    service: Reflux water
+    note: Suction of the spare reflux pump; DN ASSUMED.
+  - id: ln_pc_1071
+    LineNumber: PC-1071
+    NominalDiameterRepresentation: DN 100
+    from: eq_p302a
+    to: eq_c302
+    sheet: P-106
+    service: Reflux water
+    note: Reflux on LV-1506 (V-302 level); DN ASSUMED.
+  - id: ln_pc_1072
+    LineNumber: PC-1072
+    NominalDiameterRepresentation: DN 100
+    from: eq_p302b
+    to: ln_pc_1071
+    sheet: P-106
+    service: Reflux water
+    note: Discharge of the spare reflux pump; DN ASSUMED.
+  - id: ln_dw_1073
+    LineNumber: DW-1073
+    NominalDiameterRepresentation: DN 25
+    from: {boundary: utility_header, description: DMW}
+    to: eq_v302
+    sheet: P-106
+    service: Demineralised water
+    note: 'S26, solvent loop make-up water on FV-1508 (1.5 t/h at 1.5 m/s needs DN 20; DN 25 minimum ASSUMED). Low-point drain at the foot of the grade leg (X-401/CP-203 gap, on sleepers): tee DW1073_LPD and DN 25 ball valve, segment S3, drawn on P-106 (D-047, ASSUMED).'
+  - id: ln_cws_1074
+    LineNumber: CWS-1074
+    NominalDiameterRepresentation: DN 400
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e303
+    sheet: P-106
+    service: Cooling water
+    note: 'E-303, half of Q18 ASSUMED.'
+  - id: ln_cwr_1075
+    LineNumber: CWR-1075
+    NominalDiameterRepresentation: DN 400
+    from: eq_e303
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-106
+    service: Cooling water
+  - id: ln_co2_1076
+    LineNumber: CO2-1076
+    NominalDiameterRepresentation: DN 150
+    from: eq_c302
+    to: atmosphere
+    sheet: P-106
+    service: CO2
+    note: 'PSV-1513 discharge; DN ASSUMED. Relief load not established (LV-1405 blow-by, indicative 127,000 kg/h; blocked vent 74,528 kg/h, D-033): DN too small (relief study R-5).'
+    x-cheme: {to: atmosphere}
   # P-107 methanation and drying
-  - {number: PG-1077, from: E-401, to: R-401, nominal_diameter: DN 500, fluid: Process gas, sheet: P-107,
-     notes: "S29, methanator feed, with the trip valve XV-1604 (C&E I-106)."}
-  - {number: PG-1078, from: R-401, to: E-402, nominal_diameter: DN 500, fluid: Process gas, sheet: P-107, notes: "S30."}
-  - {number: PG-1079, from: E-402, to: V-401, nominal_diameter: DN 350, fluid: Process gas, sheet: P-107, notes: "S31, two-phase."}
-  - {number: PG-1080, from: V-401, to: X-401, nominal_diameter: DN 350, fluid: Process gas, sheet: P-107, notes: "S32."}
-  - {number: PG-1081, from: X-401, to: K-501, nominal_diameter: DN 350, fluid: Synthesis gas, sheet: P-107,
-     notes: "S34 dry make-up gas to P-108, where the recovered hydrogen PG-1087 joins it (M501): S37 to the K-501 suction (DN 350 at 20.1 m/s)."}
-  - {number: PG-1082, from: PG-1035, to: PG-1043, nominal_diameter: DN 300, fluid: Process gas, sheet: P-107,
-     notes: "E-401 hot-side bypass on TV-1601 (LT shift inlet temperature); DN ASSUMED (bypass fraction not calculated)."}
-  - {number: PC-1083, from: V-401, to: U-801, nominal_diameter: DN 25, fluid: Process condensate, sheet: P-107,
-     notes: "S33 on LV-1609 to the steam system (S3c); DN 25 minimum ASSUMED. Low-point drain at the foot of the riser west of PR-8 (grade run on sleepers east of V-401): DN 25 ball valve, ASSUMED, to be drawn on P-107 (D-047)."}
-  - {number: PC-1084, from: X-401, to: U-801, nominal_diameter: DN 25, fluid: Process condensate, sheet: P-107,
-     notes: "S35, dryer regeneration water to the steam system (S3c); DN 25 minimum ASSUMED. Low-point drain at the foot of the riser leaving the grade run (X-401/CP-203 gap, on sleepers): DN 25 ball valve, ASSUMED, to be drawn on P-107 (D-047)."}
-  - {number: CWS-1085, from: CW supply, to: E-402, nominal_diameter: DN 500, fluid: Cooling water, sheet: P-107, notes: "E-402 (Q19, 17.7 MW)."}
-  - {number: CWR-1086, from: E-402, to: CW return, nominal_diameter: DN 500, fluid: Cooling water, sheet: P-107,
-     notes: "TV-1608 (V-401 inlet temperature)."}
+  - id: ln_pg_1077
+    LineNumber: PG-1077
+    NominalDiameterRepresentation: DN 500
+    from: eq_e401
+    to: eq_r401
+    sheet: P-107
+    service: Process gas
+    note: 'S29, methanator feed, with the trip valve XV-1604 (C&E I-106).'
+  - id: ln_pg_1078
+    LineNumber: PG-1078
+    NominalDiameterRepresentation: DN 500
+    from: eq_r401
+    to: eq_e402
+    sheet: P-107
+    service: Process gas
+    note: S30.
+  - id: ln_pg_1079
+    LineNumber: PG-1079
+    NominalDiameterRepresentation: DN 350
+    from: eq_e402
+    to: eq_v401
+    sheet: P-107
+    service: Process gas
+    note: 'S31, two-phase.'
+  - id: ln_pg_1080
+    LineNumber: PG-1080
+    NominalDiameterRepresentation: DN 350
+    from: eq_v401
+    to: eq_x401
+    sheet: P-107
+    service: Process gas
+    note: S32.
+  - id: ln_pg_1081
+    LineNumber: PG-1081
+    NominalDiameterRepresentation: DN 350
+    from: eq_x401
+    to: eq_k501
+    sheet: P-107
+    service: Synthesis gas
+    note: 'S34 dry make-up gas to P-108, where the recovered hydrogen PG-1087 joins it (M501): S37 to the K-501 suction (DN 350 at 20.1 m/s).'
+  - id: ln_pg_1082
+    LineNumber: PG-1082
+    NominalDiameterRepresentation: DN 300
+    from: ln_pg_1035
+    to: ln_pg_1043
+    sheet: P-107
+    service: Process gas
+    note: E-401 hot-side bypass on TV-1601 (LT shift inlet temperature); DN ASSUMED (bypass fraction not calculated).
+  - id: ln_pc_1083
+    LineNumber: PC-1083
+    NominalDiameterRepresentation: DN 25
+    from: eq_v401
+    to: eq_u801
+    sheet: P-107
+    service: Process condensate
+    note: 'S33 on LV-1609 to the steam system (S3c); DN 25 minimum ASSUMED. Low-point drain at the foot of the riser west of PR-8 (grade run on sleepers east of V-401): DN 25 ball valve, ASSUMED, to be drawn on P-107 (D-047).'
+  - id: ln_pc_1084
+    LineNumber: PC-1084
+    NominalDiameterRepresentation: DN 25
+    from: eq_x401
+    to: eq_u801
+    sheet: P-107
+    service: Process condensate
+    note: 'S35, dryer regeneration water to the steam system (S3c); DN 25 minimum ASSUMED. Low-point drain at the foot of the riser leaving the grade run (X-401/CP-203 gap, on sleepers): DN 25 ball valve, ASSUMED, to be drawn on P-107 (D-047).'
+  - id: ln_cws_1085
+    LineNumber: CWS-1085
+    NominalDiameterRepresentation: DN 500
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e402
+    sheet: P-107
+    service: Cooling water
+    note: 'E-402 (Q19, 17.7 MW).'
+  - id: ln_cwr_1086
+    LineNumber: CWR-1086
+    NominalDiameterRepresentation: DN 500
+    from: eq_e402
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-107
+    service: Cooling water
+    note: TV-1608 (V-401 inlet temperature).
   # P-108 synthesis gas compressor
-  - {number: PG-1087, from: X-601, to: K-501, nominal_diameter: DN 50, fluid: Hydrogen-rich gas, sheet: P-108,
-     notes: "S36, recovered hydrogen from the X-601 package (S3c) into PG-1081 (M501)."}
-  - {number: PG-1088, from: K-501, to: synthesis loop, nominal_diameter: DN 200, fluid: Synthesis gas, sheet: P-108,
-     notes: "S38, compressed make-up gas (14,600 kPa(a), after the aftercooler in the package) to M502 (S3c); spec break at the discharge."}
-  - {number: PG-1089, from: PG-1088, to: PG-1081, nominal_diameter: DN 150, fluid: Synthesis gas, sheet: P-108,
-     notes: "K-501 anti-surge recycle on UV-1703; DN ASSUMED (surge flow not calculated)."}
-  - {number: PG-1090, from: K-501, to: flare, nominal_diameter: DN 150, fluid: Synthesis gas, sheet: P-108,
-     notes: "PSV-1704 discharge to the flare header (S3c); DN ASSUMED. Relief load 65,958 kg/h (D-033): DN too small (relief study R-5)."}
-  - {number: CWS-1091, from: CW supply, to: K-501, nominal_diameter: DN 450, fluid: Cooling water, sheet: P-108, notes: "K-501 intercoolers and aftercooler (Q21, 12.9 MW)."}
-  - {number: CWR-1092, from: K-501, to: CW return, nominal_diameter: DN 450, fluid: Cooling water, sheet: P-108}
+  - id: ln_pg_1087
+    LineNumber: PG-1087
+    NominalDiameterRepresentation: DN 50
+    from: eq_x601
+    to: eq_k501
+    sheet: P-108
+    service: Hydrogen-rich gas
+    note: 'S36, recovered hydrogen from the X-601 package (S3c) into PG-1081 (M501).'
+  - id: ln_pg_1088
+    LineNumber: PG-1088
+    NominalDiameterRepresentation: DN 200
+    from: eq_k501
+    to: {boundary: utility_header, description: synthesis loop}
+    sheet: P-108
+    service: Synthesis gas
+    note: 'S38, compressed make-up gas (14,600 kPa(a), after the aftercooler in the package) to M502 (S3c); spec break at the discharge.'
+  - id: ln_pg_1089
+    LineNumber: PG-1089
+    NominalDiameterRepresentation: DN 150
+    from: ln_pg_1088
+    to: ln_pg_1081
+    sheet: P-108
+    service: Synthesis gas
+    note: K-501 anti-surge recycle on UV-1703; DN ASSUMED (surge flow not calculated).
+  - id: ln_pg_1090
+    LineNumber: PG-1090
+    NominalDiameterRepresentation: DN 150
+    from: eq_k501
+    to: {boundary: utility_header, description: flare}
+    sheet: P-108
+    service: Synthesis gas
+    note: 'PSV-1704 discharge to the flare header (S3c); DN ASSUMED. Relief load 65,958 kg/h (D-033): DN too small (relief study R-5).'
+  - id: ln_cws_1091
+    LineNumber: CWS-1091
+    NominalDiameterRepresentation: DN 450
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_k501
+    sheet: P-108
+    service: Cooling water
+    note: 'K-501 intercoolers and aftercooler (Q21, 12.9 MW).'
+  - id: ln_cwr_1092
+    LineNumber: CWR-1092
+    NominalDiameterRepresentation: DN 450
+    from: eq_k501
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-108
+    service: Cooling water
   # Loop and utilities (S3c, sheets P-109 to P-114, D-029). Serials 1093-1146 (1094, 1103,
   # 1110, 1112 not used). AL liquid ammonia, AG ammonia vapour, SL LP steam, BD blowdown, FLR
   # relief gas. Gas DN at 20 m/s, liquids 1.5 m/s, MP and LP steam 30 m/s, ideal-gas density,
   # liquid NH3 density from thermo (ASSUMED velocities, D-027); refrigerant flows from the
   # simulated chiller duties (scripts/packages_on_simulated_duties.py levels, D-029).
   # ---- P-109 synthesis loop and converter (block SYN)
-  - {number: PG-1093, from: E-505, to: K-502, nominal_diameter: DN 300, fluid: Synthesis gas, sheet: P-109,
-     notes: "S39 warm recycle gas (P-110 to P-109), the make-up gas PG-1088 joins at T1093A (M502), then S40 circulator suction (0.297 m at 20 m/s)."}
-  - {number: PG-1095, from: K-502, to: E-501, nominal_diameter: DN 300, fluid: Synthesis gas, sheet: P-109,
-     notes: "S41 circulator discharge to the E-501 shell."}
-  - {number: PG-1096, from: E-501, to: R-501, nominal_diameter: DN 400, fluid: Synthesis gas, sheet: P-109,
-     notes: "S42 converter feed, 494 K; the bypass PG-1097 joins at T1096."}
-  - {number: PG-1097, from: PG-1095, to: PG-1096, nominal_diameter: DN 150, fluid: Synthesis gas, sheet: P-109,
-     notes: "E-501 cold-side bypass, TV-1803 (converter inlet temperature); DN ASSUMED, no bypass fraction calculated."}
-  - {number: PG-1098, from: R-501, to: E-502, nominal_diameter: DN 450, fluid: Synthesis gas, sheet: P-109,
-     notes: "S43 converter effluent, 703 K."}
-  - {number: PG-1099, from: E-502, to: E-501, nominal_diameter: DN 400, fluid: Synthesis gas, sheet: P-109,
-     notes: "S44 effluent after the waste heat boiler, 533 K, to the E-501 tubes."}
-  - {number: PG-1102, from: E-501, to: E-503, nominal_diameter: DN 300, fluid: Synthesis gas, sheet: P-109,
-     notes: "S45, 343 K (P-109 to P-110)."}
-  - {number: BW-1100, from: U-801, to: E-502, nominal_diameter: DN 400, fluid: Boiler water, sheet: P-109,
-     notes: "Downcomer from the steam drum (P-113); circulation ratio 5 ASSUMED on Q23 (43.2 MW, 25.9 kg/s steam at 4600 kPa(a)): 466 t/h at 1.5 m/s."}
-  - {number: SM-1101, from: E-502, to: U-801, nominal_diameter: DN 250, fluid: Steam-water mixture, sheet: P-109,
-     notes: "Riser to the steam drum; DN ASSUMED in the riser/downcomer ratio of SM-1038/BW-1037 (D-027)."}
-  - {number: PG-1104, from: PG-1095, to: PG-1093, nominal_diameter: DN 150, fluid: Synthesis gas, sheet: P-109,
-     notes: "K-502 anti-surge recycle, UV-1802; DN ASSUMED."}
+  - id: ln_pg_1093
+    LineNumber: PG-1093
+    NominalDiameterRepresentation: DN 300
+    from: eq_e505
+    to: eq_k502
+    sheet: P-109
+    service: Synthesis gas
+    note: 'S39 warm recycle gas (P-110 to P-109), the make-up gas PG-1088 joins at T1093A (M502), then S40 circulator suction (0.297 m at 20 m/s).'
+  - id: ln_pg_1095
+    LineNumber: PG-1095
+    NominalDiameterRepresentation: DN 300
+    from: eq_k502
+    to: eq_e501
+    sheet: P-109
+    service: Synthesis gas
+    note: S41 circulator discharge to the E-501 shell.
+  - id: ln_pg_1096
+    LineNumber: PG-1096
+    NominalDiameterRepresentation: DN 400
+    from: eq_e501
+    to: eq_r501
+    sheet: P-109
+    service: Synthesis gas
+    note: 'S42 converter feed, 494 K; the bypass PG-1097 joins at T1096.'
+  - id: ln_pg_1097
+    LineNumber: PG-1097
+    NominalDiameterRepresentation: DN 150
+    from: ln_pg_1095
+    to: ln_pg_1096
+    sheet: P-109
+    service: Synthesis gas
+    note: 'E-501 cold-side bypass, TV-1803 (converter inlet temperature); DN ASSUMED, no bypass fraction calculated.'
+  - id: ln_pg_1098
+    LineNumber: PG-1098
+    NominalDiameterRepresentation: DN 450
+    from: eq_r501
+    to: eq_e502
+    sheet: P-109
+    service: Synthesis gas
+    note: 'S43 converter effluent, 703 K.'
+  - id: ln_pg_1099
+    LineNumber: PG-1099
+    NominalDiameterRepresentation: DN 400
+    from: eq_e502
+    to: eq_e501
+    sheet: P-109
+    service: Synthesis gas
+    note: 'S44 effluent after the waste heat boiler, 533 K, to the E-501 tubes.'
+  - id: ln_pg_1102
+    LineNumber: PG-1102
+    NominalDiameterRepresentation: DN 300
+    from: eq_e501
+    to: eq_e503
+    sheet: P-109
+    service: Synthesis gas
+    note: 'S45, 343 K (P-109 to P-110).'
+  - id: ln_bw_1100
+    LineNumber: BW-1100
+    NominalDiameterRepresentation: DN 400
+    from: eq_u801
+    to: eq_e502
+    sheet: P-109
+    service: Boiler water
+    note: 'Downcomer from the steam drum (P-113); circulation ratio 5 ASSUMED on Q23 (43.2 MW, 25.9 kg/s steam at 4600 kPa(a)): 466 t/h at 1.5 m/s.'
+  - id: ln_sm_1101
+    LineNumber: SM-1101
+    NominalDiameterRepresentation: DN 250
+    from: eq_e502
+    to: eq_u801
+    sheet: P-109
+    service: Steam-water mixture
+    note: Riser to the steam drum; DN ASSUMED in the riser/downcomer ratio of SM-1038/BW-1037 (D-027).
+  - id: ln_pg_1104
+    LineNumber: PG-1104
+    NominalDiameterRepresentation: DN 150
+    from: ln_pg_1095
+    to: ln_pg_1093
+    sheet: P-109
+    service: Synthesis gas
+    note: 'K-502 anti-surge recycle, UV-1802; DN ASSUMED.'
   # ---- P-110 loop chilling and separation (block SYN)
-  - {number: PG-1105, from: E-503, to: E-505, nominal_diameter: DN 300, fluid: Synthesis gas (two-phase), sheet: P-110, notes: "S46, 313 K."}
-  - {number: PG-1106, from: E-505, to: E-504, nominal_diameter: DN 300, fluid: Synthesis gas (two-phase), sheet: P-110, notes: "S47, 302 K."}
-  - {number: PG-1107, from: E-504, to: V-501, nominal_diameter: DN 250, fluid: Synthesis gas (two-phase), sheet: P-110, notes: "S48, 263 K."}
-  - {number: PG-1108, from: V-501, to: E-505, nominal_diameter: DN 250, fluid: Synthesis gas, sheet: P-110,
-     notes: "S49 separator gas; purge take-off PG-1109 at T1108 (SPL501), then S51 cold recycle gas to the E-505 shell."}
-  - {number: PG-1109, from: PG-1108, to: X-601, nominal_diameter: DN 25, fluid: Purge gas, sheet: P-110,
-     notes: "S50 loop purge, FV-1905 (20 mm at 20 m/s; DN 25 minimum, ASSUMED)."}
-  - {number: AL-1111, from: V-501, to: V-502, nominal_diameter: DN 150, fluid: Liquid ammonia, sheet: P-110,
-     notes: "S52 separator liquid, XV-1904 trip, LV-1903 let-down (LV501); after the valve S99 is two-phase (0.243 m at 20 m/s): outlet size open with the valve sizing."}
-  - {number: PG-1113, from: V-502, to: X-601, nominal_diameter: DN 40, fluid: Let-down gas, sheet: P-110,
-     notes: "S53, PV-1906 (V-502 pressure); 33 mm at 20 m/s."}
-  - {number: AL-1114, from: V-502, to: V-701, nominal_diameter: DN 150, fluid: Liquid ammonia, sheet: P-110,
-     notes: "S54, LV-1907 (P-110 to P-111)."}
-  - {number: AL-1117, from: K-701, to: E-504, nominal_diameter: DN 200, fluid: Ammonia refrigerant (liquid), sheet: P-110,
-     notes: "Refrigerant from the K-701 receiver (P-111), LV-1908; 21.4 kg/s for Q25 22.5 MW at 258 K, condensing at 313 K (thermo NH3 properties, D-029)."}
-  - {number: AG-1118, from: E-504, to: K-701, nominal_diameter: DN 900, fluid: Ammonia refrigerant (vapour), sheet: P-110,
-     notes: "Chiller vapour at 236 kPa(a) to the K-701 suction (P-111), 0.85 m at 20 m/s; AG-1125 joins on P-111."}
-  - {number: CWS-1115, from: CW supply, to: E-503, nominal_diameter: DN 350, fluid: Cooling water, sheet: P-110, notes: "E-503 (Q24, 7.5 MW)."}
-  - {number: CWR-1116, from: E-503, to: CW return, nominal_diameter: DN 350, fluid: Cooling water, sheet: P-110}
-  - {number: PG-1119, from: V-501, to: flare, nominal_diameter: DN 100, fluid: Synthesis gas, sheet: P-110,
-     notes: "PSV-1911 discharge to the flare header (P-114); DN ASSUMED. Relief load not established (V-501 fire, supercritical, D-033)."}
-  - {number: PG-1120, from: V-502, to: flare, nominal_diameter: DN 80, fluid: Let-down gas, sheet: P-110,
-     notes: "PSV-1912 discharge to the flare header (P-114); DN ASSUMED. Relief load not established (LV-1903 blow-by, indicative 16,000 kg/h, D-033); to be sized with the orifice and back pressure (relief study R-5)."}
+  - id: ln_pg_1105
+    LineNumber: PG-1105
+    NominalDiameterRepresentation: DN 300
+    from: eq_e503
+    to: eq_e505
+    sheet: P-110
+    service: Synthesis gas (two-phase)
+    note: 'S46, 313 K.'
+  - id: ln_pg_1106
+    LineNumber: PG-1106
+    NominalDiameterRepresentation: DN 300
+    from: eq_e505
+    to: eq_e504
+    sheet: P-110
+    service: Synthesis gas (two-phase)
+    note: 'S47, 302 K.'
+  - id: ln_pg_1107
+    LineNumber: PG-1107
+    NominalDiameterRepresentation: DN 250
+    from: eq_e504
+    to: eq_v501
+    sheet: P-110
+    service: Synthesis gas (two-phase)
+    note: 'S48, 263 K.'
+  - id: ln_pg_1108
+    LineNumber: PG-1108
+    NominalDiameterRepresentation: DN 250
+    from: eq_v501
+    to: eq_e505
+    sheet: P-110
+    service: Synthesis gas
+    note: 'S49 separator gas; purge take-off PG-1109 at T1108 (SPL501), then S51 cold recycle gas to the E-505 shell.'
+  - id: ln_pg_1109
+    LineNumber: PG-1109
+    NominalDiameterRepresentation: DN 25
+    from: ln_pg_1108
+    to: eq_x601
+    sheet: P-110
+    service: Purge gas
+    note: 'S50 loop purge, FV-1905 (20 mm at 20 m/s; DN 25 minimum, ASSUMED).'
+  - id: ln_al_1111
+    LineNumber: AL-1111
+    NominalDiameterRepresentation: DN 150
+    from: eq_v501
+    to: eq_v502
+    sheet: P-110
+    service: Liquid ammonia
+    note: 'S52 separator liquid, XV-1904 trip, LV-1903 let-down (LV501); after the valve S99 is two-phase (0.243 m at 20 m/s): outlet size open with the valve sizing.'
+  - id: ln_pg_1113
+    LineNumber: PG-1113
+    NominalDiameterRepresentation: DN 40
+    from: eq_v502
+    to: eq_x601
+    sheet: P-110
+    service: Let-down gas
+    note: 'S53, PV-1906 (V-502 pressure); 33 mm at 20 m/s.'
+  - id: ln_al_1114
+    LineNumber: AL-1114
+    NominalDiameterRepresentation: DN 150
+    from: eq_v502
+    to: eq_v701
+    sheet: P-110
+    service: Liquid ammonia
+    note: 'S54, LV-1907 (P-110 to P-111).'
+  - id: ln_al_1117
+    LineNumber: AL-1117
+    NominalDiameterRepresentation: DN 200
+    from: eq_k701
+    to: eq_e504
+    sheet: P-110
+    service: Ammonia refrigerant (liquid)
+    note: 'Refrigerant from the K-701 receiver (P-111), LV-1908; 21.4 kg/s for Q25 22.5 MW at 258 K, condensing at 313 K (thermo NH3 properties, D-029).'
+  - id: ln_ag_1118
+    LineNumber: AG-1118
+    NominalDiameterRepresentation: DN 900
+    from: eq_e504
+    to: eq_k701
+    sheet: P-110
+    service: Ammonia refrigerant (vapour)
+    note: 'Chiller vapour at 236 kPa(a) to the K-701 suction (P-111), 0.85 m at 20 m/s; AG-1125 joins on P-111.'
+  - id: ln_cws_1115
+    LineNumber: CWS-1115
+    NominalDiameterRepresentation: DN 350
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e503
+    sheet: P-110
+    service: Cooling water
+    note: 'E-503 (Q24, 7.5 MW).'
+  - id: ln_cwr_1116
+    LineNumber: CWR-1116
+    NominalDiameterRepresentation: DN 350
+    from: eq_e503
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-110
+    service: Cooling water
+  - id: ln_pg_1119
+    LineNumber: PG-1119
+    NominalDiameterRepresentation: DN 100
+    from: eq_v501
+    to: {boundary: utility_header, description: flare}
+    sheet: P-110
+    service: Synthesis gas
+    note: 'PSV-1911 discharge to the flare header (P-114); DN ASSUMED. Relief load not established (V-501 fire, supercritical, D-033).'
+  - id: ln_pg_1120
+    LineNumber: PG-1120
+    NominalDiameterRepresentation: DN 80
+    from: eq_v502
+    to: {boundary: utility_header, description: flare}
+    sheet: P-110
+    service: Let-down gas
+    note: 'PSV-1912 discharge to the flare header (P-114); DN ASSUMED. Relief load not established (LV-1903 blow-by, indicative 16,000 kg/h, D-033); to be sized with the orifice and back pressure (relief study R-5).'
   # ---- P-111 product flash and refrigeration (block SYN)
-  - {number: AG-1121, from: V-701, to: K-701, nominal_diameter: DN 400, fluid: Flash gas, sheet: P-111,
-     notes: "S88 product flash gas at 110 kPa(a) to the flash-gas stages of K-701 (0.361 m at 20 m/s)."}
-  - {number: AG-1122, from: K-701, to: E-701, nominal_diameter: DN 450, fluid: Ammonia refrigerant (vapour), sheet: P-111,
-     notes: "Refrigerant compressor discharge, 23.2 kg/s at 1555 kPa(a); discharge temperature 380 K ASSUMED for the size."}
-  - {number: AL-1123, from: E-701, to: K-701, nominal_diameter: DN 200, fluid: Ammonia refrigerant (liquid), sheet: P-111,
-     notes: "Condensed refrigerant to the receiver in the K-701 package."}
-  - {number: AL-1124, from: AL-1117, to: X-601, nominal_diameter: DN 25, fluid: Ammonia refrigerant (liquid), sheet: P-111,
-     notes: "Refrigerant to the recovered NH3 chiller E601 in X-601 (Q30, 7 kW); DN 25 minimum ASSUMED."}
-  - {number: AG-1125, from: X-601, to: AG-1118, nominal_diameter: DN 25, fluid: Ammonia refrigerant (vapour), sheet: P-111,
-     notes: "Refrigerant vapour from E601 back to the K-701 suction; DN 25 minimum ASSUMED."}
-  - {number: PG-1126, from: K-701, to: X-601, nominal_diameter: DN 40, fluid: Inert vent, sheet: P-111,
-     notes: "S55 refrigeration inert vent from the vent chiller knock-out (V703 in the package), PV-2007 (1700 kPa(a)); 36 mm at 20 m/s."}
-  - {number: AL-1127, from: K-701, to: V-701, nominal_diameter: DN 50, fluid: Liquid ammonia, sheet: P-111,
-     notes: "S93 vent chiller condensate (and S90 receiver liquid, zero in the design case) back to V-701."}
-  - {number: AL-1128, from: V-701, to: battery limit, nominal_diameter: DN 150, fluid: Liquid ammonia, sheet: P-111,
-     notes: "S56 flashed product, LV-2005; recovered NH3 AL-1129 joins at T1129 (M701), then S60 product to storage, 62.5 t/h at 239 K."}
-  - {number: AL-1129, from: X-601, to: AL-1128, nominal_diameter: DN 25, fluid: Liquid ammonia, sheet: P-111,
-     notes: "S58 recovered NH3 (13 mm at 1.5 m/s; DN 25 minimum ASSUMED)."}
-  - {number: CWS-1130, from: CW supply, to: E-701, nominal_diameter: DN 700, fluid: Cooling water, sheet: P-111, notes: "E-701 (Q28, 35.0 MW, ASSUMED package value)."}
-  - {number: CWR-1131, from: E-701, to: CW return, nominal_diameter: DN 700, fluid: Cooling water, sheet: P-111}
-  - {number: CWS-1132, from: CW supply, to: K-701, nominal_diameter: DN 125, fluid: Cooling water, sheet: P-111, notes: "K-701 flash-gas intercooler and cooler (Q33, 0.85 MW)."}
-  - {number: CWR-1133, from: K-701, to: CW return, nominal_diameter: DN 125, fluid: Cooling water, sheet: P-111}
-  - {number: AG-1134, from: V-701, to: flare, nominal_diameter: DN 80, fluid: Ammonia vapour, sheet: P-111,
-     notes: "PSV-2010 discharge to the flare header (P-114); DN ASSUMED. Relief load 10,014 kg/h ammonia vapour, fire (D-033); to be sized with the orifice and back pressure (relief study R-5)."}
+  - id: ln_ag_1121
+    LineNumber: AG-1121
+    NominalDiameterRepresentation: DN 400
+    from: eq_v701
+    to: eq_k701
+    sheet: P-111
+    service: Flash gas
+    note: S88 product flash gas at 110 kPa(a) to the flash-gas stages of K-701 (0.361 m at 20 m/s).
+  - id: ln_ag_1122
+    LineNumber: AG-1122
+    NominalDiameterRepresentation: DN 450
+    from: eq_k701
+    to: eq_e701
+    sheet: P-111
+    service: Ammonia refrigerant (vapour)
+    note: 'Refrigerant compressor discharge, 23.2 kg/s at 1555 kPa(a); discharge temperature 380 K ASSUMED for the size.'
+  - id: ln_al_1123
+    LineNumber: AL-1123
+    NominalDiameterRepresentation: DN 200
+    from: eq_e701
+    to: eq_k701
+    sheet: P-111
+    service: Ammonia refrigerant (liquid)
+    note: Condensed refrigerant to the receiver in the K-701 package.
+  - id: ln_al_1124
+    LineNumber: AL-1124
+    NominalDiameterRepresentation: DN 25
+    from: ln_al_1117
+    to: eq_x601
+    sheet: P-111
+    service: Ammonia refrigerant (liquid)
+    note: 'Refrigerant to the recovered NH3 chiller E601 in X-601 (Q30, 7 kW); DN 25 minimum ASSUMED.'
+  - id: ln_ag_1125
+    LineNumber: AG-1125
+    NominalDiameterRepresentation: DN 25
+    from: eq_x601
+    to: ln_ag_1118
+    sheet: P-111
+    service: Ammonia refrigerant (vapour)
+    note: Refrigerant vapour from E601 back to the K-701 suction; DN 25 minimum ASSUMED.
+  - id: ln_pg_1126
+    LineNumber: PG-1126
+    NominalDiameterRepresentation: DN 40
+    from: eq_k701
+    to: eq_x601
+    sheet: P-111
+    service: Inert vent
+    note: 'S55 refrigeration inert vent from the vent chiller knock-out (V703 in the package), PV-2007 (1700 kPa(a)); 36 mm at 20 m/s.'
+  - id: ln_al_1127
+    LineNumber: AL-1127
+    NominalDiameterRepresentation: DN 50
+    from: eq_k701
+    to: eq_v701
+    sheet: P-111
+    service: Liquid ammonia
+    note: 'S93 vent chiller condensate (and S90 receiver liquid, zero in the design case) back to V-701.'
+  - id: ln_al_1128
+    LineNumber: AL-1128
+    NominalDiameterRepresentation: DN 150
+    from: eq_v701
+    to: battery_limit
+    sheet: P-111
+    service: Liquid ammonia
+    note: 'S56 flashed product, LV-2005; recovered NH3 AL-1129 joins at T1129 (M701), then S60 product to storage, 62.5 t/h at 239 K.'
+    x-cheme: {to: battery limit}
+  - id: ln_al_1129
+    LineNumber: AL-1129
+    NominalDiameterRepresentation: DN 25
+    from: eq_x601
+    to: ln_al_1128
+    sheet: P-111
+    service: Liquid ammonia
+    note: S58 recovered NH3 (13 mm at 1.5 m/s; DN 25 minimum ASSUMED).
+  - id: ln_cws_1130
+    LineNumber: CWS-1130
+    NominalDiameterRepresentation: DN 700
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_e701
+    sheet: P-111
+    service: Cooling water
+    note: 'E-701 (Q28, 35.0 MW, ASSUMED package value).'
+  - id: ln_cwr_1131
+    LineNumber: CWR-1131
+    NominalDiameterRepresentation: DN 700
+    from: eq_e701
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-111
+    service: Cooling water
+  - id: ln_cws_1132
+    LineNumber: CWS-1132
+    NominalDiameterRepresentation: DN 125
+    from: {boundary: utility_header, description: CW supply}
+    to: eq_k701
+    sheet: P-111
+    service: Cooling water
+    note: 'K-701 flash-gas intercooler and cooler (Q33, 0.85 MW).'
+  - id: ln_cwr_1133
+    LineNumber: CWR-1133
+    NominalDiameterRepresentation: DN 125
+    from: eq_k701
+    to: {boundary: utility_header, description: CW return}
+    sheet: P-111
+    service: Cooling water
+  - id: ln_ag_1134
+    LineNumber: AG-1134
+    NominalDiameterRepresentation: DN 80
+    from: eq_v701
+    to: {boundary: utility_header, description: flare}
+    sheet: P-111
+    service: Ammonia vapour
+    note: 'PSV-2010 discharge to the flare header (P-114); DN ASSUMED. Relief load 10,014 kg/h ammonia vapour, fire (D-033); to be sized with the orifice and back pressure (relief study R-5).'
   # ---- P-112 purge gas recovery (block PGR)
-  - {number: SL-1135, from: U-801, to: X-601, nominal_diameter: DN 65, fluid: LP steam, sheet: P-112,
-     notes: "Q29 LP steam to the NH3 distillation (386.8 kW, 0.18 kg/s at 450 kPa(a) ASSUMED), FV-2106."}
-  - {number: PC-1136, from: X-601, to: U-801, nominal_diameter: DN 25, fluid: Steam condensate, sheet: P-112, notes: "LP steam condensate returned (D-015)."}
+  - id: ln_sl_1135
+    LineNumber: SL-1135
+    NominalDiameterRepresentation: DN 65
+    from: eq_u801
+    to: eq_x601
+    sheet: P-112
+    service: LP steam
+    note: 'Q29 LP steam to the NH3 distillation (386.8 kW, 0.18 kg/s at 450 kPa(a) ASSUMED), FV-2106.'
+  - id: ln_pc_1136
+    LineNumber: PC-1136
+    NominalDiameterRepresentation: DN 25
+    from: eq_x601
+    to: eq_u801
+    sheet: P-112
+    service: Steam condensate
+    note: LP steam condensate returned (D-015).
   # ---- P-113 steam system and BFW (block STM)
-  - {number: DW-1137, from: battery limit, to: U-801, nominal_diameter: DN 200, fluid: Demineralised water, sheet: P-113,
-     notes: "S70 make-up water, 105.1 t/h, LV-2202 (deaerator level)."}
-  - {number: BW-1138, from: U-801, to: P-801, nominal_diameter: DN 250, fluid: Boiler feed water, sheet: P-113,
-     notes: "BFW pump suction from the deaerator; one size above the discharge (ASSUMED, NPSH not checked)."}
-  - {number: BW-1139, from: P-801, to: U-801, nominal_diameter: DN 200, fluid: Boiler feed water, sheet: P-113,
-     notes: "BFW 156.5 t/h (steam raised plus blowdown) to the steam drum, LV-2201; 0.193 m at 1.5 m/s."}
-  - {number: SM-1140, from: U-801, to: battery limit, nominal_diameter: DN 350, fluid: MP steam, sheet: P-113,
-     notes: "MP steam header, 153.4 t/h raised (0.349 m at 30 m/s); process steam SM-1005 branches at T1005, relief SM-1143 at T1143; S68 export 60.1 t/h through PV-2203 (header pressure), header DN kept to the battery limit."}
-  - {number: BD-1141, from: U-801, to: battery limit, nominal_diameter: DN 32, fluid: Boiler blowdown, sheet: P-113,
-     notes: "S69, 3.1 t/h at the drum temperature."}
-  - {number: CO2-1142, from: U-801, to: CO2 vent stack, nominal_diameter: DN 65, fluid: Stripper overhead (CO2), sheet: P-113,
-     notes: "S87 condensate stripper overhead vented with the process CO2; 52 mm at 15 m/s. Grade dip (X-401/CP-203 gap, on sleepers) collects condensate from the water-saturated gas: drain pot (DN 150 boot, 0.5 m) at the foot of the downstream riser with a DN 25 float drain trap and isolation valve to the process condensate collection of U-801 (closed, not to grade); the dip sloped 1:100 to the pot; pot, trap and drain line heat-traced and insulated against freezing. All ASSUMED, to be drawn on P-113 (D-047)."}
-  - {number: SM-1143, from: SM-1140, to: atmosphere, nominal_diameter: DN 150, fluid: MP steam, sheet: P-113,
-     notes: "PSV-2210 discharge through a silencer; DN ASSUMED. Relief load 92,834 kg/h MP steam (D-033): DN too small (relief study R-5)."}
+  - id: ln_dw_1137
+    LineNumber: DW-1137
+    NominalDiameterRepresentation: DN 200
+    from: battery_limit
+    to: eq_u801
+    sheet: P-113
+    service: Demineralised water
+    note: 'S70 make-up water, 105.1 t/h, LV-2202 (deaerator level).'
+    x-cheme: {from: battery limit}
+  - id: ln_bw_1138
+    LineNumber: BW-1138
+    NominalDiameterRepresentation: DN 250
+    from: eq_u801
+    to: eq_p801
+    sheet: P-113
+    service: Boiler feed water
+    note: 'BFW pump suction from the deaerator; one size above the discharge (ASSUMED, NPSH not checked).'
+  - id: ln_bw_1139
+    LineNumber: BW-1139
+    NominalDiameterRepresentation: DN 200
+    from: eq_p801
+    to: eq_u801
+    sheet: P-113
+    service: Boiler feed water
+    note: 'BFW 156.5 t/h (steam raised plus blowdown) to the steam drum, LV-2201; 0.193 m at 1.5 m/s.'
+  - id: ln_sm_1140
+    LineNumber: SM-1140
+    NominalDiameterRepresentation: DN 350
+    from: eq_u801
+    to: battery_limit
+    sheet: P-113
+    service: MP steam
+    note: 'MP steam header, 153.4 t/h raised (0.349 m at 30 m/s); process steam SM-1005 branches at T1005, relief SM-1143 at T1143; S68 export 60.1 t/h through PV-2203 (header pressure), header DN kept to the battery limit.'
+    x-cheme: {to: battery limit}
+  - id: ln_bd_1141
+    LineNumber: BD-1141
+    NominalDiameterRepresentation: DN 32
+    from: eq_u801
+    to: battery_limit
+    sheet: P-113
+    service: Boiler blowdown
+    note: 'S69, 3.1 t/h at the drum temperature.'
+    x-cheme: {to: battery limit}
+  - id: ln_co2_1142
+    LineNumber: CO2-1142
+    NominalDiameterRepresentation: DN 65
+    from: eq_u801
+    sheet: P-113
+    service: Stripper overhead (CO2)
+    note: 'S87 condensate stripper overhead vented with the process CO2; 52 mm at 15 m/s. Grade dip (X-401/CP-203 gap, on sleepers) collects condensate from the water-saturated gas: drain pot (DN 150 boot, 0.5 m) at the foot of the downstream riser with a DN 25 float drain trap and isolation valve to the process condensate collection of U-801 (closed, not to grade); the dip sloped 1:100 to the pot; pot, trap and drain line heat-traced and insulated against freezing. All ASSUMED, to be drawn on P-113 (D-047).'
+    x-cheme: {to: CO2 vent stack}
+  - id: ln_sm_1143
+    LineNumber: SM-1143
+    NominalDiameterRepresentation: DN 150
+    from: ln_sm_1140
+    to: atmosphere
+    sheet: P-113
+    service: MP steam
+    note: 'PSV-2210 discharge through a silencer; DN ASSUMED. Relief load 92,834 kg/h MP steam (D-033): DN too small (relief study R-5).'
+    x-cheme: {to: atmosphere}
   # ---- P-114 cooling water and flare headers
-  - {number: CWS-1144, from: battery limit, to: CW users, nominal_diameter: DN 1400, fluid: Cooling water, sheet: P-114,
-     notes: "Cooling water supply header: 136.5 MW of CW duties at 10 K rise, 3265 kg/s, 1.38 m at 2.2 m/s (D-029)."}
-  - {number: CWR-1145, from: CW users, to: battery limit, nominal_diameter: DN 1400, fluid: Cooling water, sheet: P-114, notes: "Cooling water return header, as CWS-1144."}
-  - {number: FLR-1146, from: V-201, to: flare, nominal_diameter: DN 300, fluid: Relief gas, sheet: P-114,
-     notes: "Flare header from its dead end at V-201 (the first tie-in, PSV-1310 on PG-1055) past the A-500 and A-700 relief tie-ins to the flare at the battery limit (PR-1 east end, D-036); DN ASSUMED. Governing common-cause load about 139 t/h (plant power failure, PSV-1310, D-033): DN 300 too small; header and flare by a flare network calculation (relief study R-5, A34)."}
+  - id: ln_cws_1144
+    LineNumber: CWS-1144
+    NominalDiameterRepresentation: DN 1400
+    from: battery_limit
+    to: {boundary: utility_header, description: CW users}
+    sheet: P-114
+    service: Cooling water
+    note: 'Cooling water supply header: 136.5 MW of CW duties at 10 K rise, 3265 kg/s, 1.38 m at 2.2 m/s (D-029).'
+    x-cheme: {from: battery limit}
+  - id: ln_cwr_1145
+    LineNumber: CWR-1145
+    NominalDiameterRepresentation: DN 1400
+    from: {boundary: utility_header, description: CW users}
+    to: battery_limit
+    sheet: P-114
+    service: Cooling water
+    note: 'Cooling water return header, as CWS-1144.'
+    x-cheme: {to: battery limit}
+  - id: ln_flr_1146
+    LineNumber: FLR-1146
+    NominalDiameterRepresentation: DN 300
+    from: eq_v201
+    to: {boundary: utility_header, description: flare}
+    sheet: P-114
+    service: Relief gas
+    note: 'Flare header from its dead end at V-201 (the first tie-in, PSV-1310 on PG-1055) past the A-500 and A-700 relief tie-ins to the flare at the battery limit (PR-1 east end, D-036); DN ASSUMED. Governing common-cause load about 139 t/h (plant power failure, PSV-1310, D-033): DN 300 too small; header and flare by a flare network calculation (relief study R-5, A34).'

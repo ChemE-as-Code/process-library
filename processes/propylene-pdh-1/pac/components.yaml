@@ -1,0 +1,96 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:4ca1e37a6e8f8cf3f786680647ff0cd7fb15e76ec9e5745106548185ac4b59d6
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 74-98-6 115-07-1 1333-74-0 74-82-8
+# 74-85-1 74-84-0 7782-44-7 7727-37-9 124-38-9 7732-18-5 --fit 298.15,1100` (core 1.13.0 with
+# chemicals 1.5.2 and thermo 0.6.1: ATcT formation enthalpies, CRC and Yaws entropies, heat
+# capacities fitted to thermo's TRC ideal-gas and HEOS correlations over 298.15-1100 K, HEOS
+# critical constants), single values with the package named (library ADR 0037; DESIGN.md SRC-7).
+# The range reaches 1100 K because the reactor train runs at 873 K and the fireboxes' flue gas is
+# taken at its stack temperature.
+# COKE is the coke laid down on the catalyst, taken as graphite (formula C): its formation
+# enthalpy is 0 (the reference state of carbon), its entropy 5.6 J/(mol K) (NIST Chemistry
+# WebBook, graphite, the average it lists) and its heat capacity a straight line through 8.5
+# J/(mol K) at 298 K (WebBook's values at 298 K lie between 7.8 and 10.1) and 21.5 J/(mol K) at
+# 1000 K (WebBook's Butland and Maddison 1973 fit evaluated there). The ideal_gas block is the
+# carrier core reads for every component of a gas-phase step; for coke it holds the solid's data
+# (D-004). Real coke holds some hydrogen (C/H about 1.5, not modelled).
+# Normal boiling points: chemicals 1.5.2 (Tb).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 290 K (the C3 liquids
+# between the cold box and the splitter); used by no core model here (no liquid-phase step), it
+# documents the values scripts/balance.py integrates.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.097, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: propylene_propene
+    Label: Propylene (propene)
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.080, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.53, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.67, unit: K}
+  - id: ethylene
+    Label: Ethylene
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.42, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.070, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: coke
+    Label: Coke on the catalyst (taken as graphite)
+    CASRegistryNumber: 7782-42-5
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

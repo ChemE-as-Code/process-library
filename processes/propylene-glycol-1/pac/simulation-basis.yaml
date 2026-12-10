@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:cca3526c8333bbd42d7054d6ffb29aeb42c75de2d2bf35c54ee2f7454c8d334f
+# cheme-derived-from: process/flowsheet.yaml sha256:ca65b1edb703893a0a26026f20cf226e8cd98fbd75b2160d2c8d183130a21ece
+# cheme-derived-from: process/materials.yaml sha256:d0bece00e674c494673e9fb0b1eba8c4cc89a01d9fa9f814f4b659c1d2fa56a0
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: no benchmarked property package covers the water-glycol
+# liquids (DESIGN.md D-008, L-2). This file only records which reactor step exchanges no heat
+# with a utility:
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 80 kt/a of propylene glycol (MPG) in 8000 h (D-002)'
+    default: true
+
+specs:
+  # adiabatic tubular reactor: the hydration heat warms the liquid from 423 K to the outlet
+  # temperature of scripts/balance.py, and the evaporator's first effect uses that heat (D-005,
+  # D-008)
+  R101: {}

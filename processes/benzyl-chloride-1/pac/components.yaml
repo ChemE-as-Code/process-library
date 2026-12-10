@@ -1,0 +1,81 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:7b9dc3141470c9a925755d9df159cb0e8aa1b40ff114c865962f862c4a1334f7
+#
+# The header of process/materials.yaml:
+# Components and templates of benzyl-chloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula, as chemicals/chemicals.yaml),
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6), single facts with the package named
+# (library ADR 0037), no table copied:
+# - normal boiling and melting points: the `chemicals` 1.5.2 / thermo 0.6.1 values (CRC Handbook
+#   tables as packaged there; toluene, HCl, Cl2, O2 and water from the HEOS reference equations
+#   packaged there).
+# - liquid_heat_capacity near the reactor's 363 K: thermo 0.6.1 (toluene and water the HEOS fits;
+#   benzyl chloride, benzal chloride and benzotrichloride Dadgostar-Shaw estimates, ASSUMED for
+#   the two heavies, which hold 5 % of the crude).
+# - heat_of_vaporization near the columns' temperatures: thermo 0.6.1 (toluene HEOS fit at 330 K;
+#   benzyl chloride VDI PPDS at 363 K; benzal chloride and benzotrichloride Morgan-Kobayashi
+#   estimates at 383 K, ASSUMED).
+# - ideal_gas of the permanent gases (HCl, Cl2, O2) and of toluene and water: dHf_298 ATcT and
+#   S_298 CRC as packaged in chemicals 1.5.2, cp_R the Poling et al. (5th ed.) polynomials
+#   packaged there. The chlorinated toluenes have no Poling polynomial and no ideal-gas data
+#   here: they are liquids in every stream but traces (D-005, D-008).
+# The reactions' heats are declared on the liquid basis with HCl as gas (process/reactions.yaml).
+# Ring-chlorinated toluenes (chlorotoluenes, chlorobenzyl chlorides) are not modelled: the plant
+# keeps iron out (D-004, D-011).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: toluene
+    Label: Toluene
+    CASRegistryNumber: 108-88-3
+    MolecularFormula: C7H8
+    MolecularWeight: {value: 92.141, unit: kg/kmol}
+    NormalBoilingPoint: {value: 383.75, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.90, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.20, unit: K}
+  - id: o2
+    Label: Oxygen (the impurity of the chlorine)
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.17, unit: K}
+  - id: benzyl_chloride
+    Label: Benzyl chloride
+    CASRegistryNumber: 100-44-7
+    MolecularFormula: C7H7Cl
+    MolecularWeight: {value: 126.583, unit: kg/kmol}
+    NormalBoilingPoint: {value: 447.15, unit: K}
+  - id: bzcl2
+    Label: Benzal chloride ((dichloromethyl)benzene)
+    CASRegistryNumber: 98-87-3
+    MolecularFormula: C7H6Cl2
+    MolecularWeight: {value: 161.025, unit: kg/kmol}
+    NormalBoilingPoint: {value: 478.15, unit: K}
+  - id: btc
+    Label: Benzotrichloride ((trichloromethyl)benzene)
+    CASRegistryNumber: 98-07-7
+    MolecularFormula: C7H5Cl3
+    MolecularWeight: {value: 195.467, unit: kg/kmol}
+    NormalBoilingPoint: {value: 494.15, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

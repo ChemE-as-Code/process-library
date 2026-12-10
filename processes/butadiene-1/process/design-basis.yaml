@@ -5,30 +5,31 @@
 # conventional design of US 9 744 475 B2 (SRC-5); values marked ASSUMED are engineering choices
 # of this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: 1,3-butadiene from the top of the butadiene column C-202, with TBC, to pressure storage
-  product_t_per_d: 300                  # 12.5 t/h
+  product: {value: 300, unit: t/d}                  # 12.5 t/h
   product_kg_per_h: 12500               # 99.89 wt% 1,3-butadiene; 100 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Crude C4 cut of a naphtha steam cracker
     terminal: CC4
     source_of_values: "US EPA (1996) EPA-454/R-96-008, Table 4-3: a typical C4 co-product of naphtha cracking (D-003); flow solved for 100 kt/a of butadiene"
-    composition_wt_percent: {"1,3-butadiene": 39.30, isobutene: 29.0, 1-butene: 9.6, trans-2-butene: 7.5, cis-2-butene: 4.7, n-butane: 6.8, isobutane: 1.6, propadiene: 0.53, propyne: 0.65, vinylacetylene: 0.11, "1,2-butadiene": 0.08, ethylacetylene: 0.05, 2-butyne: 0.08}
-    conditions: {pressure_kPa_a: 700, temperature_K: 303.15}   # ASSUMED liquid from pressure storage
+    composition_wt: {"1,3-butadiene": {value: 39.30, unit: "%"}, isobutene: {value: 29.0, unit: "%"}, 1-butene: {value: 9.6, unit: "%"}, trans-2-butene: {value: 7.5, unit: "%"}, cis-2-butene: {value: 4.7, unit: "%"}, n-butane: {value: 6.8, unit: "%"}, isobutane: {value: 1.6, unit: "%"}, propadiene: {value: 0.53, unit: "%"}, propyne: {value: 0.65, unit: "%"}, vinylacetylene: {value: 0.11, unit: "%"}, "1,2-butadiene": {value: 0.08, unit: "%"}, ethylacetylene: {value: 0.05, unit: "%"}, 2-butyne: {value: 0.08, unit: "%"}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}   # ASSUMED liquid from pressure storage
   - name: NMP make-up
     terminal: NMPM
     source_of_values: "solved so that the lean solvent stays at 13.3 kg per kg of crude C4 (D-005): the NMP leaving with the products; regeneration losses not counted"
-    composition_wt_percent: {N-methyl-2-pyrrolidone: 100}
+    composition_wt: {N-methyl-2-pyrrolidone: {value: 100, unit: "%"}}
   - name: Demineralised water to the acetylene wash
     terminal: DMW
     source_of_values: "solved so that the lean solvent holds 8.3 wt% water (US 6 337 429 B1, US 7 226 527 B2; D-005, D-006)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
   - name: 4-tert-Butylcatechol (TBC)
     terminal: TBCF
     source_of_values: "100 mg per kg of product, ASSUMED inside the 50 to 250 mg/kg of ASTM D1157-23 (D-007)"
-    composition_wt_percent: {4-tert-butylcatechol: 100}
+    composition_wt: {4-tert-butylcatechol: {value: 100, unit: "%", provenance: assumed}}
 products:
   - name: 1,3-Butadiene
     terminal: BDP
@@ -46,14 +47,14 @@ products:
     terminal: HVY
     use: "2-butyne, 1,2-butadiene, cis-2-butene and 25 wt% butadiene (D-007)"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 500, saturation_K: 425.0, use: "degasser feed heating, propyne column reboiler", note: ASSUMED level}
-  - {name: MP steam, pressure_kPa_a: 1100, saturation_K: 457.2, use: "degasser reboiler (bottoms 423 K)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); condensers, the degasser's top cooler, the acetylene wash, the solvent trim cooler"}
+  - {name: LP steam, pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 425.0, unit: K, provenance: assumed}, use: "degasser feed heating, propyne column reboiler", note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 1100, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 457.2, unit: K, provenance: assumed}, use: "degasser reboiler (bottoms 423 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); condensers, the degasser's top cooler, the acetylene wash, the solvent trim cooler"}
   - {name: Electric power, use: "recycle-gas compressor K-101 and the pumps (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site beside a naphtha steam cracker that supplies the crude C4 and takes the residues into its fuel system, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "BASF's NMP arrangement: main washer and rectifier, after-washer, degasser with a C4 acetylenes side draw and a recycle-gas compressor, propyne column and butadiene column (US 7 226 527 B2's prior-art description, US 6 337 429 B1's example; D-001). The extractive columns are component splits with ASSUMED shares (D-004 to D-006, L-1)."
   - "The solvent is NMP with 8.3 wt% water at 13.3 kg per kg of crude C4 in total, 11 kg in the main washer: US 6 337 429 B1's example on a like basis, ASSUMED to carry over (D-005)."

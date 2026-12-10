@@ -3,27 +3,28 @@
 # Nitrobenzene and hydrogen are boundary feeds (DESIGN.md D-001). Values marked ASSUMED are
 # engineering choices of this concept study, not client or licensor data; every decision is in
 # DESIGN.md.
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Aniline to storage (product stream incl. its water)
-  product_t_per_d: 600                # = 25 t/h; ASSUMED (D-002): a single-train world-scale size, chosen, not a client figure
+  product: {value: 600, unit: t/d, provenance: assumed}                # = 25 t/h; ASSUMED (D-002): a single-train world-scale size, chosen, not a client figure
   product_kg_per_h: 25000.0           # ASSUMED (D-002)
-  operating_hours_per_year: 8400      # ASSUMED: 210 kt/a
-  turndown_percent: 50                # ASSUMED, not checked yet
+  operating_time: {value: 8400, unit: h/a, provenance: assumed}      # ASSUMED: 210 kt/a
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked yet
 feeds:
   - name: Nitrobenzene (from a benzene nitration plant, outside the boundary)
     source_of_values: ASSUMED (D-002); pure nitrobenzene
     purity: "modelled as 100 % nitrobenzene; dinitrobenzene, nitrophenols and benzene of a real nitration product are not modelled (open input, D-002)"
-    conditions: {pressure_kPa_a: 500, temperature_K: 313.15}   # ASSUMED battery limit
+    conditions: {pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED battery limit
     flow: set by the product rate through the balance (D-006); stream S1 of process/flowsheet.yaml
   - name: Hydrogen (from the hydrogen plant, library process hydrogen-1)
     source_of_values: "hydrogen-1 product stream S17: 99.9 mol% H2, 0.1 mol% N2, 2850 kPa(a), 313.15 K (D-002)"
-    composition_mol_percent: {H2: 99.9, N2: 0.1}
-    conditions: {pressure_kPa_a: 2850, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, nitrogen: 0.1}}
+    conditions: {pressure: {value: 2850, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
     flow: consumption plus purge loss (D-005); stream S2
 products:
   - name: Aniline
     purity: "aniline >= 99.9 wt% (the pure-aniline purity of the examples of US 9,233,910 B2); design target 99.95 wt% aniline, 0.05 wt% water (ASSUMED, D-002); trace by-products in the product are not modelled"
-    delivery: {pressure_kPa_a: 300, temperature_K: 313.15, battery_limit: storage (outside the boundary)}
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: storage (outside the boundary)}
   - name: Loop purge gas
     use: site fuel gas header (outside the boundary, D-005)
   - name: Low boilers (benzene with aniline) and distillation residue (diphenylamine with aniline)
@@ -33,12 +34,12 @@ products:
   - name: MP steam 1500 kPa(a)
     use: export to the site steam header, net of the plant's own reboilers (D-009)
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
-  - {name: MP steam raised in E-103, pressure_kPa_a: 1500, saturation_K: 471.4, use: "reboilers of C-201 and C-202, let down to C-102, rest exported", note: ASSUMED level (D-009)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: MP steam raised in E-103, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "reboilers of C-201 and C-202, let down to C-102, rest exported", note: ASSUMED level (D-009)}
   - {name: Electric power, use: "circulator K-101, pumps, vacuum pump", note: "ASSUMED electric drives (D-009)"}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15            # ASSUMED
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "ASSUMED reactor: single adiabatic Pd-V-Pb/alpha-alumina fixed bed, inlet 513.15 K and 530 kPa(a); conditions inside the preferred ranges of US 2008/0234518 A1 (D-003)."

@@ -1,0 +1,61 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:24977c3f4546312f6d69ae4c4f53a4c9a7fb24c612a193d73dd5c2697ce53e16
+#
+# The header of process/materials.yaml:
+# Components and templates of n-bromosuccinimide-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# standard atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# The aqueous liquor is carried as molecular pseudo-components (NaOH, NaBr, succinimide and NBS
+# dissolved), an inventory basis, not a speciation: core has no property package for this
+# liquor (DESIGN.md D-006). The NBS crystals are a separate solid component, NBS_S
+# (phase: solid). The liquid data the semi-batch reactor needs (D-005), all ASSUMED:
+# - liquid_molar_volume, m3/kmol: water from its density at 278 K; bromine from its liquid
+#   density, 3.10 g/cm3 (CRC Handbook); NaOH 2.13, NaBr 3.21 and NBS 2.098 g/cm3 from the
+#   solids' densities (PubChem) and succinimide 1.41 g/cm3 (ASSUMED: no open value found), taken
+#   as their volume in the solution (ideal mixing, no partial molar volumes);
+# - liquid_heat_capacity, kJ/(kmol K): water 75.3 and liquid bromine 75.7 (NIST WebBook);
+#   NaOH 59.5 and NaBr 51.4 the solids' (NIST WebBook), standing for the dissolved salts;
+#   succinimide 140 and NBS 160 estimated (no open measured value found).
+# - normal boiling points: water 373.12 K, bromine 331.9 K (CRC Handbook). The solids have none.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: succinimide_dissolved
+    Label: Succinimide (dissolved)
+    CASRegistryNumber: 123-56-8
+    MolecularFormula: C4H5NO2
+    MolecularWeight: {value: 99.089, unit: kg/kmol}
+  - id: bromine
+    Label: Bromine
+    CASRegistryNumber: 7726-95-6
+    MolecularFormula: Br2
+    MolecularWeight: {value: 159.808, unit: kg/kmol}
+    NormalBoilingPoint: {value: 331.9, unit: K}
+  - id: n_bromosuccinimide_dissolved
+    Label: N-Bromosuccinimide (dissolved)
+    MolecularFormula: C4H4BrNO2
+    MolecularWeight: {value: 177.985, unit: kg/kmol}
+  - id: n_bromosuccinimide_crystals
+    Label: N-Bromosuccinimide (crystals)
+    MolecularFormula: C4H4BrNO2
+    MolecularWeight: {value: 177.985, unit: kg/kmol}
+  - id: nabr
+    Label: Sodium bromide (dissolved; dry residue in the product)
+    CASRegistryNumber: 7647-15-6
+    MolecularFormula: NaBr
+    MolecularWeight: {value: 102.894, unit: kg/kmol}

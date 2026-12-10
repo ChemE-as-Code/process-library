@@ -5,18 +5,19 @@
 # is a per-unit-product normalisation for the inventory, not a claim about a commercial mill.
 # BREF 2015 = JRC Best Available Techniques Reference Document for the Production of Pulp,
 # Paper and Board (Suhr et al. 2015, EUR 27235 EN), chapter 3 (kraft).
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: bleached softwood kraft market pulp, air-dry (90 % dry solids), baled at the drying machine
-  product_t_per_d: 1000                 # ASSUMED (D-002): ADt/d, normalisation basis
+  product: {value: 1000, unit: t/d, provenance: assumed}                 # ASSUMED (D-002): ADt/d, normalisation basis
   product_kg_per_h: 41666.7             # = 1000 t/d / 24 h
-  oven_dry_fibre_kg_per_h: 37500.0      # 90 % of the air-dry mass
-  operating_hours_per_year: 8400        # ASSUMED (D-002)
+  oven_dry_fibre: {value: 37500.0, unit: kg/h}      # 90 % of the air-dry mass
+  operating_time: {value: 8400, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Softwood chips (Nordic spruce and pine, debarked, screened)
     source_of_values: ASSUMED (D-003), no species assay
-    composition_dry_wt_percent: {cellulose: 41.0, hemicellulose: 28.0, lignin: 27.0, extractives: 3.5, ash: 0.5}   # ASSUMED, typical softwood
-    moisture_wt_percent: 50             # ASSUMED wet basis
+    composition_dry_wt: {cellulose: {value: 41.0, unit: "%", provenance: assumed}, hemicellulose: {value: 28.0, unit: "%", provenance: assumed}, lignin: {value: 27.0, unit: "%", provenance: assumed}, extractives: {value: 3.5, unit: "%", provenance: assumed}, ash: {value: 0.5, unit: "%", provenance: assumed}}   # ASSUMED, typical softwood
+    moisture_wt: {value: 50, unit: "%", provenance: assumed}             # ASSUMED wet basis
     consumption: "2045 kg dry wood per ADt (bleached yield 44 % on wood, D-004)"
   - name: White liquor (internal, from recausticizing)
     charge: "effective alkali 19 % as NaOH on dry wood; sulfidity 35 %; causticity 81 %; reduction 92 %; active alkali 125 g/L as NaOH (D-005, ASSUMED inside the ranges of Tran and Vakkilainen)"
@@ -32,7 +33,7 @@ feeds:
 products:
   - name: Bleached softwood kraft market pulp
     quality: "ISO brightness ~88-90 % targeted by the D0-EOP-D1 outline (not modelled); 90 % dry solids; residual lignin neglected (D-004)"
-    delivery: {temperature_K: 313.15, battery_limit: "bales at the drying machine; storage and shipping outside"}
+    delivery: {temperature: {value: 313.15, unit: K}, battery_limit: "bales at the drying machine; storage and shipping outside"}
   - name: Electricity export
     use: "turbine generation less mill use (263 kWh/ADt) to the grid: a co-product (D-011, D-014)"
   - name: Bleach plant effluent
@@ -40,16 +41,16 @@ products:
   - name: Solid wastes
     use: "dregs, grits and lime mud purge to landfill (D-009)"
 utilities:
-  - {name: HP steam, pressure_kPa_a: 8400, temperature_K: 753.15, use: "raised in the recovery boiler only, to the turbine", note: "Tran and Vakkilainen (84 bar, 480 C unit); no power boiler in the boundary (D-011)"}
-  - {name: MP steam, pressure_kPa_a: 1300, use: "digester, O2 stage, bleaching, recovery boiler auxiliaries", note: ASSUMED level (D-011)}
-  - {name: LP steam, pressure_kPa_a: 450, use: "evaporators, pulp dryer, deaerator", note: ASSUMED level (D-011)}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "evaporator surface condenser, turbine condenser", note: ASSUMED (D-011)}
+  - {name: HP steam, pressure: {value: 8400, unit: "kPa{a}"}, temperature: {value: 753.15, unit: K}, use: "raised in the recovery boiler only, to the turbine", note: "Tran and Vakkilainen (84 bar, 480 C unit); no power boiler in the boundary (D-011)"}
+  - {name: MP steam, pressure: {value: 1300, unit: "kPa{a}", provenance: assumed}, use: "digester, O2 stage, bleaching, recovery boiler auxiliaries", note: ASSUMED level (D-011)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "evaporators, pulp dryer, deaerator", note: ASSUMED level (D-011)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "evaporator surface condenser, turbine condenser", note: ASSUMED (D-011)}
   - {name: Electric power, use: "650 kWh/ADt mill use, all from the turbine generator; net export", note: "ASSUMED split inside BREF 2015 sec. 3.2.2.3 (600-800 kWh/ADt) (D-011)"}
   - {name: Process water, use: "16.4 m3/ADt to the bleach plant and post-O2 washing", note: "BREF 2015 sec. 3.3.7: 25-50 m3/ADt fresh water for whole mills (incl. cooling and wood room) (D-008)"}
 site:
   location: ASSUMED generic Nordic-type site, country not chosen
   atmospheric_pressure_kPa: 101.325     # ASSUMED
-  design_ambient_K: 288.15              # ASSUMED
+  design_ambient_temperature: {value: 288.15, unit: K, provenance: assumed}              # ASSUMED
 assumptions:
   - "ASSUMED wood: 41/28/27/3.5/0.5 % cellulose/hemicellulose/lignin/extractives/ash, 50 % moisture (D-003)."
   - "ASSUMED yields on dry wood: 47.0 % after cooking (kappa ~28), 45.6 % after O2 (kappa ~15), 44.0 % bleached (D-004)."

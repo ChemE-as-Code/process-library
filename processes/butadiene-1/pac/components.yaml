@@ -1,0 +1,120 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:eda65d9b9fe476fa3405461e517d2fa7278dbd713e25fde0f09f9cb6922ff2d3
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS ...> --fit 298.15,700` (core 1.13.0
+# with chemicals 1.5.2 and thermo 0.6.1: ATcT, CRC and API TDB formation enthalpies, Yaws, NIST
+# WebBook and CRC entropies, heat capacities fitted to thermo's TRC ideal-gas correlations
+# (NMP: Joback), HEOS, IUPAC and PSRK critical constants), single values with the package named
+# (library ADR 0037; DESIGN.md SRC-9). Normal boiling points: chemicals (Tb). No reaction runs in
+# the plant, so these data serve the BFD/PFD and the stream table only; the duties come from
+# scripts/balance.py (DESIGN.md D-008).
+# The components are those of the typical naphtha-cracker crude C4 cut of US EPA (1996), Table
+# 4-3 (DESIGN.md D-003), the solvent (NMP with water) and the inhibitor TBC. thermo has no
+# ideal-gas heat capacity for TBC over 298-700 K, so it has no ideal_gas entry; it is only dosed
+# into the liquid product.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: bd
+    Label: '1,3-Butadiene'
+    CASRegistryNumber: 106-99-0
+    MolecularFormula: C4H6
+    MolecularWeight: {value: 54.090, unit: kg/kmol}
+    NormalBoilingPoint: {value: 268.66, unit: K}
+  - id: isobutene_2_methylpropene
+    Label: Isobutene (2-methylpropene)
+    CASRegistryNumber: 115-11-7
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.15, unit: K}
+  - id: b1
+    Label: 1-Butene
+    CASRegistryNumber: 106-98-9
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.84, unit: K}
+  - id: trans_2_butene
+    Label: trans-2-Butene
+    CASRegistryNumber: 624-64-6
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 274.03, unit: K}
+  - id: cis_2_butene
+    Label: cis-2-Butene
+    CASRegistryNumber: 590-18-1
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.106, unit: kg/kmol}
+    NormalBoilingPoint: {value: 276.87, unit: K}
+  - id: n_butane
+    Label: n-Butane
+    CASRegistryNumber: 106-97-8
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 272.66, unit: K}
+  - id: isobutane
+    Label: Isobutane
+    CASRegistryNumber: 75-28-5
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.122, unit: kg/kmol}
+    NormalBoilingPoint: {value: 261.4, unit: K}
+  - id: propadiene_allene
+    Label: Propadiene (allene)
+    CASRegistryNumber: 463-49-0
+    MolecularFormula: C3H4
+    MolecularWeight: {value: 40.064, unit: kg/kmol}
+    NormalBoilingPoint: {value: 240.87, unit: K}
+  - id: propyne_methylacetylene
+    Label: Propyne (methylacetylene)
+    CASRegistryNumber: 74-99-7
+    MolecularFormula: C3H4
+    MolecularWeight: {value: 40.064, unit: kg/kmol}
+    NormalBoilingPoint: {value: 249.95, unit: K}
+  - id: vinylacetylene_but_1_en_3_yne
+    Label: Vinylacetylene (but-1-en-3-yne)
+    CASRegistryNumber: 689-97-4
+    MolecularFormula: C4H4
+    MolecularWeight: {value: 52.075, unit: kg/kmol}
+    NormalBoilingPoint: {value: 279.15, unit: K}
+  - id: ethylacetylene_1_butyne
+    Label: Ethylacetylene (1-butyne)
+    CASRegistryNumber: 107-00-6
+    MolecularFormula: C4H6
+    MolecularWeight: {value: 54.090, unit: kg/kmol}
+    NormalBoilingPoint: {value: 281.23, unit: K}
+  - id: bd12
+    Label: '1,2-Butadiene'
+    CASRegistryNumber: 590-19-2
+    MolecularFormula: C4H6
+    MolecularWeight: {value: 54.090, unit: kg/kmol}
+    NormalBoilingPoint: {value: 284.15, unit: K}
+  - id: dma
+    Label: 2-Butyne (dimethylacetylene)
+    CASRegistryNumber: 503-17-3
+    MolecularFormula: C4H6
+    MolecularWeight: {value: 54.090, unit: kg/kmol}
+    NormalBoilingPoint: {value: 300.25, unit: K}
+  - id: n_methyl_2_pyrrolidone
+    Label: N-Methyl-2-pyrrolidone
+    CASRegistryNumber: 872-50-4
+    MolecularFormula: C5H9NO
+    MolecularWeight: {value: 99.131, unit: kg/kmol}
+    NormalBoilingPoint: {value: 477.35, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: tbc
+    Label: 4-tert-Butylcatechol (polymerisation inhibitor)
+    CASRegistryNumber: 98-29-3
+    MolecularFormula: C10H14O2
+    MolecularWeight: {value: 166.217, unit: kg/kmol}
+    NormalBoilingPoint: {value: 559.15, unit: K}

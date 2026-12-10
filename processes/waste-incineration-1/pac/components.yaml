@@ -1,0 +1,148 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:f0e7ea9200d31b7a03dce96b6a58e043183f2724f210e8d1c9eacfb8221d6d5d
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula).
+#
+# Mixed municipal solid waste (DESIGN.md D-003) is NONCONVENTIONAL: it is represented by LUMPED
+# model components with a nominal formula so that the elements balance, not by molecular
+# identities (as kraft-pulp-1 represents wood):
+# - ORGF and ORGB: the waste's combustible matter of fossil and of biogenic carbon, one formula
+#   per 10,000 carbon atoms holding the dry waste's C, H, O, N, S, Cl and F at the WI BREF
+#   midpoints (carbon closed on the 9 GJ/t LHV; D-003). The two share the formula: the S, Cl, F
+#   and N follow the carbon, which only the carbon origin needs (ASSUMED);
+# - ASH: the mineral matter (glass, metals, inerts, ash), lumped as silica (SiO2);
+# - CO2B: biogenic CO2, kept apart from fossil CO2 for the LCI;
+# - NMVOC: the total volatile organic carbon of the flue gas (TVOC), lumped as C3H6 (the
+#   BAT-AEL counts it as carbon; CH2 units carry it);
+# - NO2: nitrogen oxides counted as NO2 (the BAT-AEL's basis);
+# - AC: activated carbon, counted as carbon.
+# No CAS is given for lumped components.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: orgf
+    Label: 'Combustible matter of the waste, fossil carbon (lumped model component, D-003)'
+    MolecularFormula: C10000H9462O3676N193S30Cl49F4
+    MolecularWeight: {value: 193938.213, unit: kg/kmol}
+  - id: orgb
+    Label: 'Combustible matter of the waste, biogenic carbon (lumped model component, D-003)'
+    MolecularFormula: C10000H9462O3676N193S30Cl49F4
+    MolecularWeight: {value: 193938.213, unit: kg/kmol}
+  - id: ash
+    Label: 'Mineral matter of the waste: bottom ash, boiler ash, fly ash and dust (lumped as silica)'
+    MolecularFormula: SiO2
+    MolecularWeight: {value: 60.083, unit: kg/kmol}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: ar
+    Label: Argon (with the other trace gases of the air)
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: carbon_dioxide_fossil_carbon
+    Label: Carbon dioxide (fossil carbon)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: co2b
+    Label: Carbon dioxide (biogenic carbon of the waste)
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+  - id: ch4
+    Label: Methane (natural gas of the support burners; unburnt methane)
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.043, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: nmvoc
+    Label: 'Total volatile organic compounds (TVOC), lumped as C3H6'
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+  - id: nitrogen_oxides_as_no2
+    Label: Nitrogen oxides (as NO2)
+    CASRegistryNumber: 10102-44-0
+    MolecularFormula: NO2
+    MolecularWeight: {value: 46.005, unit: kg/kmol}
+  - id: dinitrogen_monoxide
+    Label: Dinitrogen monoxide
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.013, unit: kg/kmol}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+  - id: sulfur_dioxide
+    Label: Sulfur dioxide
+    CASRegistryNumber: 7446-09-5
+    MolecularFormula: SO2
+    MolecularWeight: {value: 64.058, unit: kg/kmol}
+  - id: hydrogen_fluoride
+    Label: Hydrogen fluoride
+    CASRegistryNumber: 7664-39-3
+    MolecularFormula: HF
+    MolecularWeight: {value: 20.006, unit: kg/kmol}
+  - id: calcium_oxide_quicklime
+    Label: Calcium oxide (quicklime)
+    CASRegistryNumber: 1305-78-8
+    MolecularFormula: CaO
+    MolecularWeight: {value: 56.077, unit: kg/kmol}
+  - id: calcium_hydroxide_slaked_lime
+    Label: Calcium hydroxide (slaked lime)
+    CASRegistryNumber: 1305-62-0
+    MolecularFormula: CaH2O2
+    MolecularWeight: {value: 74.092, unit: kg/kmol}
+  - id: cacl2
+    Label: Calcium chloride (in the FGC residue)
+    CASRegistryNumber: 10043-52-4
+    MolecularFormula: CaCl2
+    MolecularWeight: {value: 110.978, unit: kg/kmol}
+  - id: caso4
+    Label: Calcium sulfate (in the FGC residue)
+    CASRegistryNumber: 7778-18-9
+    MolecularFormula: CaSO4
+    MolecularWeight: {value: 136.134, unit: kg/kmol}
+  - id: caf2
+    Label: Calcium fluoride (in the FGC residue)
+    CASRegistryNumber: 7789-75-5
+    MolecularFormula: CaF2
+    MolecularWeight: {value: 78.074, unit: kg/kmol}
+  - id: ac
+    Label: 'Activated carbon, powdered (counted as carbon)'
+    CASRegistryNumber: 7440-44-0
+    MolecularFormula: C
+    MolecularWeight: {value: 12.011, unit: kg/kmol}

@@ -1,0 +1,120 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:899d1c87217e6076595d75c7a665ce51b5554bfaf3f854ec1fcc9eb31dea72ca
+#
+# The header of process/materials.yaml:
+# Components and templates of di-tert-butyl-dicarbonate-1. Schema cheme/process/v1 (`cheme
+# schema process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged standard atomic weights applied to the formula), normal_boiling_point in K at 101.325
+# kPa. Sources are the register rows of DESIGN.md (SRC-n).
+#
+# The liquid data the semi-batch R101 needs (DESIGN.md D-005), at its 278 K:
+# - liquid_molar_volume, m3/kmol: hexane from its density at 278 K (0.6725 g/cm3, extrapolated
+#   from 0.6606 at 293 K, CRC table packaged in chemicals 1.5.2, with the usual 0.0008 g/(cm3 K),
+#   ASSUMED); tert-butanol 0.7887 (CRC table in chemicals) and water; phosgene 1.432 g/cm3 near
+#   0 C (as processes/benzyl-chloroformate-1); Boc2O 0.95 g/cm3 (Wikipedia, SRC-5). The solids
+#   the one-phase model carries as dissolved (potassium tert-butoxide, the carbonate, KCl, DABCO)
+#   at their crystal volume: KCl 1.984 g/cm3 (Wikipedia, SRC-6), KOtBu, the carbonate and DABCO
+#   ASSUMED 1.0, 1.3 and 1.14 g/cm3. Dissolved CO2 at an ASSUMED partial molar volume of 0.045
+#   m3/kmol. Ideal mixing.
+# - liquid_heat_capacity, kJ/(kmol K): hexane 195.6, tert-butanol 218.6, water 75.3 (CRC tables
+#   in chemicals, SRC-9), KCl 51.3 (solid, CRC table in chemicals); phosgene 100 (as
+#   benzyl-chloroformate-1); every other value ASSUMED (no open measured value found): KOtBu 150,
+#   the carbonate 200, Boc2O 330 (about 1.5 kJ/(kg K), an ester's order), DABCO 150, dissolved
+#   CO2 80, the liquid paraffin 790 (2.0 kJ/(kg K), a white oil's order).
+# - CO2 is dosed (85 % taken up, the rest passing to the vent) and also formed (vented whole);
+#   its ideal-gas cp warms the passing share (core ADR 0054). Isobutene is vented whole as it
+#   forms and never charged or dosed, so it needs no liquid data.
+# The batch stills (core ADR 0055, Raoult's law; DG101 constant volatility): Antoine constants of
+# the NIST WebBook (log10(P/bar) = A - B/(T/K + C), each fitted by NIST to the cited author's
+# data) and heats of vaporization in kJ/kmol near the stills' temperatures (NIST WebBook, SRC-9).
+# Boc2O has one open vapour-pressure point (56-57 C at 0.5 mmHg, Wikipedia SRC-5): with an
+# ASSUMED heat of vaporization of 65 kJ/mol it gives a two-constant (c = 0) Clausius-Clapeyron
+# line, provenance assumed (D-008). CO2 above its critical point has no vapour pressure: its
+# line is the saturation curve at 278 and 298 K extrapolated, ASSUMED, for the traces the
+# degassing leaves (D-006).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: kotbu
+    Label: Potassium tert-butoxide (suspended)
+    CASRegistryNumber: 865-47-4
+    MolecularFormula: C4H9KO
+    MolecularWeight: {value: 112.213, unit: kg/kmol}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: phosgene
+    Label: Phosgene
+    CASRegistryNumber: 75-44-5
+    MolecularFormula: CCl2O
+    MolecularWeight: {value: 98.915, unit: kg/kmol}
+    NormalBoilingPoint: {value: 280.65, unit: K}
+  - id: ktbc
+    Label: Potassium tert-butyl carbonate (suspended)
+    MolecularFormula: C5H9KO3
+    MolecularWeight: {value: 156.222, unit: kg/kmol}
+  - id: di_tert_butyl_dicarbonate_boc2o
+    Label: Di-tert-butyl dicarbonate (Boc2O)
+    CASRegistryNumber: 24424-99-5
+    MolecularFormula: C10H18O5
+    MolecularWeight: {value: 218.249, unit: kg/kmol}
+  - id: potassium_chloride
+    Label: Potassium chloride
+    CASRegistryNumber: 7447-40-7
+    MolecularFormula: KCl
+    MolecularWeight: {value: 74.548, unit: kg/kmol}
+  - id: isobutene
+    Label: Isobutene
+    CASRegistryNumber: 115-11-7
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.15, unit: K}
+  - id: tert_butanol
+    Label: tert-Butanol
+    CASRegistryNumber: 75-65-0
+    MolecularFormula: C4H10O
+    MolecularWeight: {value: 74.123, unit: kg/kmol}
+    NormalBoilingPoint: {value: 355.45, unit: K}
+  - id: n_hexane
+    Label: n-Hexane
+    CASRegistryNumber: 110-54-3
+    MolecularFormula: C6H14
+    MolecularWeight: {value: 86.178, unit: kg/kmol}
+    NormalBoilingPoint: {value: 341.87, unit: K}
+  - id: dabco
+    Label: '1,4-Diazabicyclo[2.2.2]octane (DABCO)'
+    CASRegistryNumber: 280-57-9
+    MolecularFormula: C6H12N2
+    MolecularWeight: {value: 112.176, unit: kg/kmol}
+    NormalBoilingPoint: {value: 447.15, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: paraf
+    Label: 'Liquid paraffin (white mineral oil, lumped as C28H58)'
+    MolecularFormula: C28H58
+    MolecularWeight: {value: 394.772, unit: kg/kmol}
+  - id: sodium_hydroxide_dissolved
+    Label: Sodium hydroxide (dissolved)
+    CASRegistryNumber: 1310-73-2
+    MolecularFormula: NaOH
+    MolecularWeight: {value: 39.997, unit: kg/kmol}
+  - id: sodium_carbonate_dissolved
+    Label: Sodium carbonate (dissolved)
+    CASRegistryNumber: 497-19-8
+    MolecularFormula: Na2CO3
+    MolecularWeight: {value: 105.988, unit: kg/kmol}
+  - id: sodium_chloride_dissolved
+    Label: Sodium chloride (dissolved)
+    CASRegistryNumber: 7647-14-5
+    MolecularFormula: NaCl
+    MolecularWeight: {value: 58.443, unit: kg/kmol}
