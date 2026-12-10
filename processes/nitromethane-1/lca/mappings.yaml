@@ -1,0 +1,16 @@
+# nitromethane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys (<kind>:<id>).
+#
+# Linked here (DESIGN.md D-009): the nitric acid to nitric-acid-1, the propane to the NGL of
+# natural-gas-processing-1 as a documented proxy, the steam counted as heat delivered (kWh) and the
+# natural gas by mass. The shared lci/mappings.yaml links the electricity, the process water, the cooling
+# water and the wastewater. The allocation between the four nitroalkanes is the entry
+# `allocation.nitromethane-1` of lci/mappings.yaml (mass, D-008).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:HNO3": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% (1.667 kg of solution per kg HNO3); this plant's fresh feed is that acid as produced, so the link is kg for kg of solution (D-003). No concentrating step to the 69-70 wt% of the patent examples is modelled"}
+  "feed:C3": {dataset: {path: processes/natural-gas-processing-1/lca/dataset.yaml, product: "product:NGL"}, source: "PROXY (D-009): propane taken as the NGL of natural-gas-processing-1 (C2+ ethane-propane mix, mass allocated with the sales gas), kg for kg; an ethane-propane mix is a poor stand-in for fractionated propane, whose own fractionation is not in the NGL dataset"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "trim fuel of the feed heater taken as methane, counted by mass; the combustion is in the foreground (flue gas CO2), so only the upstream is linked (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to C-601 and C-701, counted as heat delivered (kWh), D-007"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the three product columns, counted as heat delivered (kWh), D-007"}
+  "feed:PW": {use: water, source: "process water to the NOx absorber (S26), counted by mass; the shared deionised-water entry (D-006)"}

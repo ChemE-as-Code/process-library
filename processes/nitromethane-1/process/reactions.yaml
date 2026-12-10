@@ -1,0 +1,164 @@
+# Reactions of the propane nitration (DESIGN.md D-004). Schema cheme/reactions/v1. Lumped, stoichiometric
+# set: the split of the propane that reacts over the seven routes is a SPECIFICATION (ASSUMED, D-004), not a
+# kinetic prediction; the mix of the four nitroalkanes anchors on the vapour-phase case of US 8,410,323 B2.
+# Heats of reaction from the ideal-gas formation enthalpies of process/materials.yaml at 298.15 K
+# (kJ per kmol of the extent as written). Conversions are fractions of the propane in the reactor feed.
+# Formaldehyde and acetaldehyde stand for all light aldehydes (D-005). Sourced conversion model, not kinetics.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NIT_NM
+    equation: C3H8 + 5/3 HNO3 -> CH3NO2 + CH3CHO + 2/3 NO + 4/3 H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -1.666666666667, "NM": 1, "ACH": 1, "NO": 0.666666666667, "H2O": 1.333333333333}
+    reversible: false
+    conversion: {key: C3H8, value: 0.024333301471, provenance: assumed, source: "D-004: extent 0.193151000988 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -179883.333, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: NIT_NE
+    equation: C3H8 + 5/3 HNO3 -> C2H5NO2 + CH2O + 2/3 NO + 4/3 H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -1.666666666667, "NE": 1, "FA": 1, "NO": 0.666666666667, "H2O": 1.333333333333}
+    reversible: false
+    conversion: {key: C3H8, value: 0.004849632116, provenance: assumed, source: "D-004: extent 0.038495035243 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -146673.333, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: NIT_2NP
+    equation: C3H8 + HNO3 -> 2-C3H7NO2 + H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -1, "NP2": 1, "H2O": 1}
+    reversible: false
+    conversion: {key: C3H8, value: 0.046173152139, provenance: assumed, source: "D-004: extent 0.366509680788 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -142172.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: NIT_1NP
+    equation: C3H8 + HNO3 -> 1-C3H7NO2 + H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -1, "NP1": 1, "H2O": 1}
+    reversible: false
+    conversion: {key: C3H8, value: 0.012830415727, provenance: assumed, source: "D-004: extent 0.10184428298 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -127572.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: OX_ACET
+    equation: C3H8 + 4/3 HNO3 -> (CH3)2CO + 4/3 NO + 5/3 H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -1.333333333333, "ACET": 1, "NO": 1.333333333333, "H2O": 1.666666666667}
+    reversible: false
+    conversion: {key: C3H8, value: 0.020156914618, provenance: assumed, source: "D-004: extent 0.16 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -214384.667, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: OX_CO2_NO
+    equation: C3H8 + 20/3 HNO3 -> 3 CO2 + 20/3 NO + 22/3 H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -6.666666666667, "CO2": 3, "NO": 6.666666666667, "H2O": 7.333333333333}
+    reversible: false
+    conversion: {key: C3H8, value: 0.016377493127, provenance: assumed, source: "D-004: extent 0.13 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -1347733.333, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: OX_CO2_N2O
+    equation: C3H8 + 5 HNO3 -> 3 CO2 + 5/2 N2O + 13/2 H2O
+    stoichiometry: {"C3H8": -1, "HNO3": -5, "CO2": 3, "N2O": 2.5, "H2O": 6.5}
+    reversible: false
+    conversion: {key: C3H8, value: 0.001259807164, provenance: assumed, source: "D-004: extent 0.01 per propane reacted, one-pass propane conversion 0.125980716362 (scripts/nm_balance.py)"}
+    heat_of_reaction: {value: -1770640.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K"}
+    catalyst: none (homogeneous free-radical vapour-phase reaction)
+    sources:
+      - "US 8,410,323 B2 (vapour-phase case: 70 wt% HNO3, 185 psi, 370 C, 2.3 s, propane:HNO3 4:1; crude split)"
+      - "US 3,272,874 (vapour-phase nitration of propane with 69 wt% HNO3, 425 C; split without additive)"
+      - "CN104003885A (300-450 C, 0-1 MPa, 0.5-2 s, propane:HNO3 2-6; selectivities)"
+
+  - id: ABS_NO
+    equation: NO + 3/4 O2 + 1/2 H2O -> HNO3
+    stoichiometry: {"NO": -1.0, "O2": -0.75, "H2O": -0.5, "HNO3": 1.0}
+    reversible: false
+    conversion: {key: "NO", value: 0.95, provenance: assumed, source: "D-006: NO recovery in the absorber, ASSUMED"}
+    heat_of_reaction: {value: -104338.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_C3
+    equation: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+    stoichiometry: {"C3H8": -1.0, "O2": -5.0, "CO2": 3.0, "H2O": 4.0}
+    reversible: false
+    conversion: {key: "C3H8", value: 1.0, provenance: assumed, source: "D-006: complete oxidation of the propane slip in the thermal oxidiser, ASSUMED"}
+    heat_of_reaction: {value: -2043320.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_ACH
+    equation: CH3CHO + 5/2 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {"ACH": -1.0, "O2": -2.5, "CO2": 2.0, "H2O": 2.0}
+    reversible: false
+    conversion: {key: "ACH", value: 1.0, provenance: assumed, source: "D-007: complete combustion of the light ends in the heater, ASSUMED"}
+    heat_of_reaction: {value: -1105222.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_FA
+    equation: CH2O + O2 -> CO2 + H2O
+    stoichiometry: {"FA": -1.0, "O2": -1.0, "CO2": 1.0, "H2O": 1.0}
+    reversible: false
+    conversion: {key: "FA", value: 1.0, provenance: assumed, source: "D-007: as COMB_ACH"}
+    heat_of_reaction: {value: -526136.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_ACET
+    equation: (CH3)2CO + 4 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {"ACET": -1.0, "O2": -4.0, "CO2": 3.0, "H2O": 3.0}
+    reversible: false
+    conversion: {key: "ACET", value: 1.0, provenance: assumed, source: "D-007: as COMB_ACH"}
+    heat_of_reaction: {value: -1689818.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_NM
+    equation: CH3NO2 + 3/4 O2 -> CO2 + 3/2 H2O + 1/2 N2
+    stoichiometry: {"NM": -1.0, "O2": -0.75, "CO2": 1.0, "H2O": 1.5, "N2": 0.5}
+    reversible: false
+    conversion: {key: "NM", value: 1.0, provenance: assumed, source: "D-007: as COMB_ACH; fuel nitrogen to N2 (ASSUMED, fuel-NOx not estimated)"}
+    heat_of_reaction: {value: -675407.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_NE
+    equation: C2H5NO2 + 9/4 O2 -> 2 CO2 + 5/2 H2O + 1/2 N2
+    stoichiometry: {"NE": -1.0, "O2": -2.25, "CO2": 2.0, "H2O": 2.5, "N2": 0.5}
+    reversible: false
+    conversion: {key: "NE", value: 1.0, provenance: assumed, source: "D-007: as COMB_NM"}
+    heat_of_reaction: {value: -1287703.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]
+
+  - id: COMB_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {"CH4": -1.0, "O2": -2.0, "CO2": 1.0, "H2O": 2.0}
+    reversible: false
+    conversion: {key: "CH4", value: 1.0, provenance: assumed, source: "D-007: complete combustion in the fired heater, ASSUMED"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (water as vapour)"}
+    catalyst: none
+    sources: ["stoichiometry"]

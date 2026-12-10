@@ -1,0 +1,122 @@
+# Goal and scope of the nitromethane-1 LCI. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A cradle-to-gate foreground inventory (DESIGN.md D-008, D-009): every exchange comes from the balanced
+# flowsheet (process/flowsheet.yaml, design case). The plant makes four nitroalkanes in one reaction
+# and one separation train, so its dataset is multi-output and the burden is ALLOCATED BY MASS between
+# nitromethane, nitroethane, 2-nitropropane and 1-nitropropane (D-008). The light ends are burned in the
+# heater (inside the boundary), their CO2 is a foreground emission. Backgrounds without an open dataset are
+# declared `missing:` with the activity they should connect to, so the inventory carries them as gaps
+# (never 0); the Atlas build links the library's own producers through lca/mappings.yaml. No values from
+# licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary cradle-to-gate life cycle inventory of nitromethane from the vapour-phase nitration of
+  propane with nitric acid at the concept stage: the foreground exchanges per kg of nitromethane at the plant
+  gate (the other three nitroalkanes are co-products, burdens allocated by mass), with their provenance,
+  ready to be linked to background datasets. The first result is a screening carbon footprint of what the
+  open backgrounds cover; the gaps are listed. Flows are concept estimates on published reactor conditions
+  and product mix and assumed nitric acid consumption, recoveries and duties (D-003 to D-007).
+functional_unit: {product: NM, amount: 1, unit: kg, source: "1 kg of nitromethane (about 98.6 wt%) at the plant gate, stream S36 (D-002, D-008)"}
+boundary: cradle-to-gate
+case: design
+location: US   # intended for a US Gulf Coast site; the flowsheet is generic
+year: 2026
+technology: "vapour-phase nitration of propane (4 mol per mol of 60 wt% nitric acid) at about 370 C and 1.3 MPa in a cooled tubular reactor, quench and three-phase separation, propane recovery and recycle, NO oxidation and absorption to recycled acid, vent oxidation, aqueous stripper, light-ends column and three product columns; light ends fired in the feed heater; 625 kg/h nitromethane with 1.1 kg of the three other nitroalkanes per kg, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+allocation:
+  coproducts: [NM, NE, NP2, NP1]
+  source: >-
+    D-008 (agent proposal, for the LCA practitioner to confirm): mass allocation between nitromethane,
+    nitroethane, 2-nitropropane and 1-nitropropane (hierarchy of library ADR 0007, step 3, WBCSD price-ratio
+    rule resolved to mass). The four are made in a FIXED mix by one reaction and share the reactor, quench,
+    recovery loops and the first columns, so no subdivision is possible (step 1); there is no physical
+    relationship that sets their shares (they are chemicals sold by mass, not fuels: step 2 does not apply);
+    no open price per kg is available for the four, and the WBCSD rule uses mass when the price ratio
+    between the highest and lowest priced co-product is below 5, which is ASSUMED (all four are specialty
+    solvent and intermediate chemicals). With mass allocation every kg of the four carries the same
+    burden, so the nitromethane burden does NOT depend on the (uncertain) split of the product mix. Energy
+    (LHV) allocation is computed for comparison: the LHVs differ by a factor of 1.9 (11 to 21 MJ/kg), which
+    makes nitromethane about 39 % cheaper than under mass.
+  deviation: >-
+    Economic allocation is not applied: no open prices for the four co-products (docs/registry.md, Missing
+    prices); a price-based result would shift burden towards the dearer products and is the main open
+    allocation question (DESIGN.md I-04). System expansion is not applied: the nitroalkanes have other
+    routes (chloroacetate or dimethyl sulfate routes for nitromethane), but they are not modelled here.
+  compare: [energy]
+  # LHV per kg, gas basis at 298.15 K, from the ideal-gas formation enthalpies of cheme chemistry thermo
+  # (chemicals 1.5.2): nitromethane -80.8, nitroethane -103.8, 2-nitropropane -138.9, 1-nitropropane -124.3
+  # kJ/mol (CRC), CO2(g) -393.474 and H2O(g) -241.822 kJ/mol (ATcT), nitrogen to N2. Calculated, D-008.
+  properties:
+    NM: {energy: 11065, source: "LHV of nitromethane from formation enthalpies, gas basis (D-008)"}
+    NE: {energy: 17154, source: "LHV of nitroethane from formation enthalpies, gas basis (D-008)"}
+    NP2: {energy: 21190, source: "LHV of 2-nitropropane from formation enthalpies, gas basis (D-008)"}
+    NP1: {energy: 21354, source: "LHV of 1-nitropropane from formation enthalpies, gas basis (D-008)"}
+flows:
+  # ---- raw materials
+  - {key: feed:HNO3, missing: "no open dataset in core's study; the Atlas build links nitric-acid-1's product:ACID (lca/mappings.yaml): nitric acid 60 wt% by dual-pressure ammonia oxidation, per kg of solution", source: "fresh acid S1 (D-003)"}
+  - {key: feed:C3, missing: "no open dataset in core's study; propane from natural gas processing and refining, at the plant, per kg; the Atlas build links natural-gas-processing-1's product:NGL (C2+ mix) as a proxy (lca/mappings.yaml, D-009)", source: "fresh propane S2 (D-004)"}
+  - {key: feed:NG, missing: "no background chosen yet: natural gas, high pressure, upstream only (extraction, processing, transport), per kg taken as methane; its combustion is in the foreground. The packaged open profiles carry only the combustion-plus-upstream factor per kWh, which would double count the combustion", source: "trim fuel S45 (D-007)"}
+  - {key: feed:AIRA, free: true, source: "ambient air to the NOx absorber: a resource taken from nature without burden; its N2 and the unused O2 leave in the vent"}
+  - {key: feed:AIRF, free: true, source: "ambient combustion air of the heater: a resource without burden"}
+  - {key: feed:PW, missing: "no background chosen yet: process water, deionised or decarbonised, from the site water treatment (incl. the withdrawal from a river or well), per kg; the Atlas build links it through the shared lci/mappings.yaml", source: "absorber water S26 (D-006)"}
+  # ---- utilities
+  - {key: feed:POWER, factor: "egrid-2023:electricity-us-srmv", proxy: "US EPA eGRID2023 subregion SRMV (SERC Mississippi Valley, which holds Louisiana), total output rate of direct plant emissions at generation: no upstream fuel supply, no T&D losses, so it understates the footprint of electricity at the consumer", source: "K-301 recycle compressor Q14, absorber air compression Q16 and liquid pumps Q15 (D-007)"}
+  - {key: feed:LPS, missing: "no background chosen yet: heat from steam in the chemical industry, LP 450 kPa(a) (site boiler on natural gas), per kWh of condensing heat; the Atlas build links it through the shared steam-heat entry", source: "C-601 reboiler Q5 and aqueous stripper C-701 steam Q12 (D-007)"}
+  - {key: feed:MPS, missing: "no background chosen yet: heat from steam in the chemical industry, MP 1500 kPa(a), per kWh of condensing heat; the Atlas build links it through the shared steam-heat entry", source: "C-602, C-603 and C-604 reboilers Q7, Q9, Q11 (D-007)"}
+  - {key: product:CW, missing: "no background chosen yet: cooling water from a recirculating evaporative cooling tower (pump and fan electricity, make-up water withdrawal and evaporation, blowdown, treatment chemicals), per kWh of heat rejected; processes/utility-cooling-tower of this library", source: "Q3, Q4, Q6, Q8, Q10 and the absorber cooling Q13 (D-007)"}
+  # ---- wastes and emissions
+  - key: product:WW
+    treatment:
+      kind: waste
+      route: "wastewater with acetaldehyde, formaldehyde and acetone (the aldehyde load of the aqueous layer), about 1 wt% organics: biological treatment is assumed possible after stripping; the commercial route has used deep-well disposal (WO2009129099A1) which is NOT modelled"
+    missing: "no background chosen yet: treatment of industrial wastewater with an organic load (aldehydes, acetone, traces of nitroalkanes; COD about 10 g/kg ASSUMED), per kg (1 m3 = 1000 kg); processes/utility-wwtp of this library"
+    source: "stream S42 (D-005)"
+  - {key: product:VENT, emission: true, source: "stream S51: oxidiser vent gas to atmosphere after propane slip combustion (D-006)"}
+  - {key: product:STACK, emission: true, source: "stream S48: heater flue gas from the firebox H101 (natural gas and light ends burned, D-007)"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "CO2 of the nitroalkane oxidation by-product route (vent), the propane slip combustion and the heater: natural gas, propane and their light-end products, all fossil (D-006, D-007)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O formed by the CO2 oxidation route and not abated (ASSUMED 3 % of the propane that reacts goes to CO2 with N2O; a tail-gas abatement as in nitric-acid-1 would remove most of it, DESIGN.md I-03)"}
+  - {key: "emission:NO", elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NO left after the absorber (5 % of the NO formed, D-006), not abated; the packaged GWP method has no direct factor for NO (acidification, ozone and particulate effects are not in a carbon footprint)"}
+  - {key: emission:C3H8, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "propane in the vent after the oxidiser: 0 kg under complete combustion (D-006)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "unburnt methane of the heater: 0 kg under complete combustion (D-007)"}
+  - {key: emission:N2, free: true, source: "nitrogen of the combustion and absorber air and fuel nitrogen returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "excess oxygen returned to the atmosphere"}
+  - {key: emission:H2O, free: true, source: "water vapour formed by combustion"}
+
+emission_exclusions:
+  - id: heater-pollutants
+    method: combustion
+    equipment: [H-101]
+    exchange: product:STACK
+    reason: "NOx (fuel nitrogen of the nitroalkane traces and thermal NOx), CO and unburnt organics of the heater firing the light ends are not estimated, not claimed negligible: the flowsheet assumes complete combustion and no sourced emission factor for this firing has been chosen (e.g. EPA AP-42 chapter 1.4 or 1.3, to be added as an emission_estimates entry with its source; DESIGN.md I-05)"
+    source: "DESIGN.md D-007, I-05"
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive propane, nitroalkane and aldehyde emissions from flanges, seals, valves and the compressor are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-06)"
+    source: "DESIGN.md I-06"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "nitric acid, propane and product tanks are outside the battery limit (design basis): their breathing losses belong to the storage, not to this boundary"
+    source: "design basis"
+  - id: dissolved-gases
+    method: non-routine
+    reason: "propane, CO2, NO and N2O dissolved in the organic and aqueous layers are neglected in the three-phase separation (they leave with the column vents in practice, to the vent oxidiser); open item I-07"
+    source: "DESIGN.md D-005, I-07"
+cutoff:
+  - {id: caustic-wash, title: "Acid wash (dilute alkali or water) of the crude organic layer", unit: kg, per_year: 40000, reason: "an acid removal wash of the organic layer (acetic acid is removed by neutralisation and water wash in the literature, US 8,410,323 B2) is not in the flowsheet; sodium carbonate or caustic about 5 kg/h ASSUMED upper estimate, and a dry alkali salt of a nitroalkane is a hazard (DESIGN.md I-08)", source: "DESIGN.md I-08"}
+  - {id: small-pumps-power, title: "Reflux and distillate pumps power", unit: kWh, per_year: 100000, reason: "reflux and distillate pumps of the five columns, together about 12 kW x 8000 h/a (ASSUMED); the transfer pump power is in the flowsheet's Q15", source: "D-007"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic site (US Gulf Coast intended); no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, nitromethane-1 concept run (agent-generated, unreviewed)"

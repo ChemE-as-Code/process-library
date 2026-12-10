@@ -1,0 +1,211 @@
+"""Writes process/flowsheet.yaml of nitromethane-1 from scripts/nm_balance.py (provenance script, DESIGN.md D-006).
+Every stream value is the balance script's (provenance assumed, source scripts/nm_balance.py); the reactor,
+firebox and absorber outlets can be re-derived with `cheme process propagate` (D-006).
+Run: cheme run scripts/gen_flowsheet.py"""
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nm_balance as nb  # noqa: E402
+
+FL = nb.FLOWS
+SRC = "scripts/nm_balance.py"
+
+# ---- feeds / products
+feeds = [
+ ("HNO3", "Nitric acid 60 wt% (boundary feed; e.g. nitric-acid-1)", "raw_material"),
+ ("C3", "Propane, fresh (boundary feed)", "raw_material"),
+ ("AIRA", "Air to the NOx absorber", "raw_material"),
+ ("PW", "Process water to the NOx absorber", "raw_material"),
+ ("NG", "Natural gas to the heater burners", "raw_material"),
+ ("AIRF", "Combustion air of the heater", "raw_material"),
+]
+products = [
+ ("NM", "Nitromethane to storage (co-product 1)", "product"),
+ ("NE", "Nitroethane to storage (co-product 2)", "product"),
+ ("NP2", "2-Nitropropane to storage (co-product 3)", "product"),
+ ("NP1", "1-Nitropropane to storage (co-product 4)", "product"),
+ ("WW", "Aldehyde-bearing wastewater to treatment or deep-well disposal", "wastewater"),
+ ("VENT", "Oxidiser vent gas to atmosphere (N2, N2O, CO2, residual NO)", "emission"),
+ ("STACK", "Heater flue gas to atmosphere", "emission"),
+]
+# steps: id -> (block, title, class, extra)
+steps = {
+ "M101": ("FEED", "Reactor feed mixer (fresh and recovered acid, fresh and recycled propane)", "Mixing", {}),
+ "E101": ("FEED", "Feed vaporiser and preheater (fired heater coil, reactor heat recovered)", "ExchangingThermalEnergy", {}),
+ "M103": ("FEED", "Heater burners (natural gas, light ends and air)", "Mixing", {}),
+ "H101": ("FEED", "Heater firebox", "ReactingChemicals", {"reactions": ["COMB_CH4", "COMB_ACH", "COMB_FA", "COMB_ACET", "COMB_NM", "COMB_NE"], "reactor": "conversion"}),
+ "R101": ("RXN", "Nitration reactor (vapour phase, 370 C, free radical)", "ReactingChemicals",
+          {"reactions": ["NIT_NM", "NIT_NE", "NIT_2NP", "NIT_1NP", "OX_ACET", "OX_CO2_NO", "OX_CO2_N2O"], "reactor": "conversion"}),
+ "E201": ("RXN", "Quench cooler and condenser (cooling water)", "Cooling", {}),
+ "V201": ("RXN", "Three-phase separator (gas, organic layer, aqueous layer)", "SeparatingByPhaseSeparation", {}),
+ "S301": ("REC", "Propane recovery (absorption, lumped)", "SeparatingByThermalProcess", {}),
+ "K301": ("REC", "Propane recycle compressor", "Compressing", {}),
+ "M401": ("REC", "Absorber inlet (off-gas, compressed air, process water)", "Mixing", {}),
+ "T401": ("REC", "NOx oxidation and absorption to recovered nitric acid", "ReactingChemicals", {"reactions": ["ABS_NO"], "reactor": "conversion"}),
+ "V402": ("REC", "Absorber separator (recovered acid, vent gas)", "SeparatingByPhaseSeparation", {}),
+ "H501": ("REC", "Thermal oxidiser of the vent gas", "ReactingChemicals", {"reactions": ["COMB_C3"], "reactor": "conversion"}),
+ "C701": ("AQ", "Aqueous stripper (nitroalkanes to the organic layer)", "SeparatingByThermalProcess", {}),
+ "M701": ("AQ", "Wastewater mixer", "Mixing", {}),
+ "M601": ("ORG", "Organic mixer (organic layer and stripper overhead)", "Mixing", {}),
+ "C601": ("ORG", "Light-ends and dehydration column", "Distilling", {}),
+ "C602": ("ORG", "Nitromethane column", "Distilling", {}),
+ "C603": ("ORG", "Nitroethane column", "Distilling", {}),
+ "C604": ("ORG", "2-Nitropropane / 1-nitropropane column", "Distilling", {}),
+}
+blocks = {
+ "FEED": ("Feed preparation: mixing, vaporisation and fired heater", "ReactingChemicals"),
+ "RXN": ("Nitration, quench and phase separation", "ReactingChemicals"),
+ "REC": ("Propane recycle, NOx recovery and vent oxidation", "ReactingChemicals"),
+ "AQ": ("Aqueous stripping and wastewater", "SeparatingByThermalProcess"),
+ "ORG": ("Organic work-up and four-product distillation", "Distilling"),
+}
+# streams: id, title, from, to, template, kind
+S = [
+ ("S1", "Nitric acid 60 wt%", "HNO3.out", "M101.hno3", "acid"),
+ ("S2", "Fresh propane", "C3.out", "M101.c3", "propane"),
+ ("S28", "Recovered nitric acid (NOx absorber)", "V402.acid", "M101.acid", "acid"),
+ ("S4", "Recycled propane", "K301.out", "M101.c3rec", "propane"),
+ ("S5", "Reactor feed mixture", "M101.out", "E101.in", "feed"),
+ ("S6", "Preheated reactor feed (vapour)", "E101.out", "R101.in", "feed"),
+ ("S7", "Reactor effluent", "R101.out", "E201.in", "rxn"),
+ ("S8", "Quenched effluent (three phases)", "E201.out", "V201.in", "rxn"),
+ ("S20", "Quench gas", "V201.gas", "S301.in", "gas"),
+ ("S21", "Organic layer", "V201.oil", "M601.oil", "liquid"),
+ ("S22", "Aqueous layer", "V201.aq", "C701.in", "liquid"),
+ ("S23", "Recovered propane", "S301.c3", "K301.in", "propane"),
+ ("S24", "Off-gas (NO, N2O, CO2, propane slip)", "S301.off", "M401.off", "gas"),
+ ("S25", "Air to the absorber", "AIRA.out", "M401.air", "air"),
+ ("S26", "Process water", "PW.out", "M401.pw", "water"),
+ ("S27", "Absorber inlet", "M401.out", "T401.in", "absin"),
+ ("S29", "Absorber outlet (acid and gas)", "T401.out", "V402.in", "absout"),
+ ("S50", "Absorber vent gas", "V402.gas", "H501.in", "ventpre"),
+ ("S51", "Oxidiser vent gas", "H501.out", "VENT.in", "vent"),
+ ("S30", "Stripper overhead (nitroalkanes, water)", "C701.top", "M601.strip", "liquid"),
+ ("S31", "Stripper bottoms (wastewater)", "C701.bot", "M701.aq", "liquid"),
+ ("S32", "Combined organics to the light-ends column", "M601.out", "C601.in", "liquid"),
+ ("S33", "Light ends to the heater firebox as fuel", "C601.top", "M103.light", "liquid"),
+ ("S34", "Decanter water of the light-ends column", "C601.water", "M701.dec", "liquid"),
+ ("S35", "Dry nitroalkanes", "C601.bot", "C602.in", "liquid"),
+ ("S36", "Nitromethane product", "C602.top", "NM.in", "liquid"),
+ ("S37", "Nitromethane column bottoms", "C602.bot", "C603.in", "liquid"),
+ ("S38", "Nitroethane product", "C603.top", "NE.in", "liquid"),
+ ("S39", "Nitroethane column bottoms", "C603.bot", "C604.in", "liquid"),
+ ("S40", "2-Nitropropane product", "C604.top", "NP2.in", "liquid"),
+ ("S41", "1-Nitropropane product", "C604.bot", "NP1.in", "liquid"),
+ ("S42", "Wastewater", "M701.out", "WW.in", "liquid"),
+ ("S45", "Natural gas (as methane)", "NG.out", "M103.ng", "natural_gas"),
+ ("S46", "Heater combustion air", "AIRF.out", "M103.air", "air"),
+ ("S47", "Burner fuel and air", "M103.out", "H101.in", "burner"),
+ ("S48", "Heater flue gas", "H101.out", "STACK.in", "flue_gas"),
+]
+E = [  # energy streams: id, title, from, to
+ ("Q1", "Fired heater duty to the feed vaporiser", "H101.heat", "E101.fired"),
+ ("Q2", "Reactor heat removed, recovered into the feed heating", "R101.heat", "E101.rx"),
+ ("Q3", "Quench cooler duty (cooling water)", "E201.cw", "CW.e201"),
+ ("Q4", "C-601 condenser", "C601.cw", "CW.c601"),
+ ("Q5", "C-601 reboiler (LP steam)", "LPS.c601", "C601.steam"),
+ ("Q6", "C-602 condenser", "C602.cw", "CW.c602"),
+ ("Q7", "C-602 reboiler (MP steam)", "MPS.c602", "C602.steam"),
+ ("Q8", "C-603 condenser", "C603.cw", "CW.c603"),
+ ("Q9", "C-603 reboiler (MP steam)", "MPS.c603", "C603.steam"),
+ ("Q10", "C-604 condenser", "C604.cw", "CW.c604"),
+ ("Q11", "C-604 reboiler (MP steam)", "MPS.c604", "C604.steam"),
+ ("Q12", "C-701 stripping steam (LP)", "LPS.c701", "C701.steam"),
+ ("Q13", "NOx absorber cooling", "T401.cw", "CW.t401"),
+ ("Q14", "K-301 propane recycle compressor", "POWER.k301", "K301.power"),
+ ("Q15", "Liquid transfer pumps", "POWER.pumps", "M601.power"),
+ ("Q16", "Absorber air compression", "POWER.air", "M401.power"),
+]
+utils = {
+ "POWER": ("Electric power", {"kind": "electricity"}, ["k301", "pumps", "air"], "out"),
+ "LPS": ("LP steam 450 kPa(a)", {"kind": "steam", "level": "LP", "pressure": {"value": 450, "provenance": "assumed", "source": "D-007"},
+          "supply_temperature": {"value": 420.8, "provenance": "assumed", "source": "saturation at 450 kPa(a), D-007"},
+          "min_approach": {"value": 10, "provenance": "assumed", "source": "D-007"}}, ["c601", "c701"], "out"),
+ "MPS": ("MP steam 1500 kPa(a)", {"kind": "steam", "level": "MP", "pressure": {"value": 1500, "provenance": "assumed", "source": "D-007"},
+          "supply_temperature": {"value": 471.4, "provenance": "assumed", "source": "saturation at 1500 kPa(a), D-007"},
+          "min_approach": {"value": 10, "provenance": "assumed", "source": "D-007"}}, ["c602", "c603", "c604"], "out"),
+ "CW": ("Cooling water return", {"kind": "cooling_water",
+          "supply_temperature": {"value": 298.15, "provenance": "assumed", "source": "D-007"},
+          "return_temperature": {"value": 308.15, "provenance": "assumed", "source": "D-007"},
+          "min_approach": {"value": 5, "provenance": "assumed", "source": "D-007"}}, ["e201", "c601", "c602", "c603", "c604", "t401"], "in"),
+}
+
+def node_block(n):
+    return steps[n][0] if n in steps else None
+
+CALC_DUTY = {"Q13"}   # the absorber's duty is the model's (heat of reaction x extent), written by propagate --fill
+# step ports
+sport = {k: {} for k in steps}      # step -> {port: {direction, kind, delegates}}
+bport = {k: {} for k in blocks}
+def add(step_or_node, port, direction, kind, other):
+    ob = node_block(other)
+    sb = node_block(step_or_node)
+    if sb is None:
+        return
+    d = sport[step_or_node].setdefault(port, {"direction": direction})
+    if kind:
+        d["kind"] = kind
+    if ob != sb:
+        bp = f"{step_or_node.lower()}_{port}"
+        bport[sb][bp] = {"direction": direction, **({"kind": kind} if kind else {})}
+        d["delegates"] = bp
+
+for sid, title, fr, to, tpl in S:
+    (fn, fp), (tn, tp) = fr.split("."), to.split(".")
+    add(fn, fp, "out", None, tn); add(tn, tp, "in", None, fn)
+for sid, title, fr, to in E:
+    (fn, fp), (tn, tp) = fr.split("."), to.split(".")
+    add(fn, fp, "out", "energy", tn); add(tn, tp, "in", "energy", fn)
+
+doc = {"schema": "cheme/process/v1", "kind": "flowsheet",
+       "title": "Nitromethane and co-products by vapour-phase propane nitration (concept, 625 kg/h nitromethane)",
+       "units": {"pressure": "kPa(a)", "temperature": "K", "flow": "kg/h", "duty": "kW", "enthalpy": "kJ/kmol",
+                 "enthalpy_reference": {"state": "ideal_gas", "temperature": 298.15}},
+       "cases": [{"id": "design", "description": "Design case: 625 kg/h nitromethane with its fixed co-product mix (5 kt/a at 8000 h/a), D-002 to D-007", "default": True}],
+       "tolerance": {"abs": 1.0, "rel": 0.005}}
+doc["feeds"] = [{"id": i, "title": t, "category": c, "ports": [{"id": "out", "direction": "out"}]} for i, t, c in feeds]
+for u, (t, ut, ports, d) in utils.items():
+    cat = "utility"
+    if u == "CW":
+        continue
+    doc["feeds"].append({"id": u, "title": t, "category": cat, "utility": ut,
+                         "ports": [{"id": p, "direction": "out", "kind": "energy"} for p in ports]})
+doc["products"] = [{"id": i, "title": t, "category": c, "ports": [{"id": "in", "direction": "in"}]} for i, t, c in products]
+t, ut, ports, d = utils["CW"]
+doc["products"].append({"id": "CW", "title": t, "category": "utility", "utility": ut,
+                        "ports": [{"id": p, "direction": "in", "kind": "energy"} for p in ports]})
+doc["blocks"] = [{"id": b, "title": t, "class": c,
+                  "ports": [{"id": p, **v} for p, v in bport[b].items()]} for b, (t, c) in blocks.items()]
+# utilities feed nodes also need block-level ports: handled by add() since feeds have block None
+ST = []
+for sid, (b, t, c, extra) in steps.items():
+    ports = [{"id": p, **v} for p, v in sport[sid].items()]
+    ST.append({"id": sid, "block": b, "title": t, "class": c, **extra, "ports": ports})
+doc["steps"] = ST
+STR = []
+for sid, title, fr, to, tpl in S:
+    f = FL[sid]
+    state = {"pressure": {"value": round(f["pressure"], 1), "provenance": "assumed", "source": f"D-007: {SRC}"},
+             "temperature": {"value": round(f["temperature"], 2), "provenance": "assumed", "source": f"D-007: {SRC}"},
+             "flow": {"value": round(f["flow"]["value"], 2), "basis": "mass", "provenance": "assumed", "source": f"{SRC}: D-006"},
+             "composition": {"basis": "mole_fraction", "values": {k: float(f"{v:.6g}") for k, v in f["composition"]["values"].items()},
+                             "provenance": "assumed", "source": f"{SRC}: D-006"}}
+    STR.append({"id": sid, "title": title, "from": fr, "to": to, "template": tpl, "state": {"design": state}})
+for sid, title, fr, to in E:
+    if sid in CALC_DUTY:
+        STR.append({"id": sid, "title": title, "kind": "energy", "from": fr, "to": to})
+        continue
+    STR.append({"id": sid, "title": title, "kind": "energy", "from": fr, "to": to,
+                "state": {"design": {"duty": {"value": round(FL[sid]["duty"], 1), "provenance": "assumed", "source": f"{SRC}: D-007"}}}})
+doc["streams"] = STR
+doc["layout"] = {"bfd": {}, "pfd": {}}
+header = """# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml; never edit those).
+# Generated by scripts/gen_flowsheet.py from scripts/nm_balance.py (DESIGN.md D-006); edit the script, not this file,
+# unless a value is changed on purpose (then say so in DESIGN.md). Schema cheme/process/v1.
+"""
+Path(__file__).resolve().parent.parent.joinpath("process", "flowsheet.yaml").write_text(
+    header + yaml.safe_dump(doc, sort_keys=False, width=200), encoding="utf-8")
+print("wrote process/flowsheet.yaml", len(STR), "streams")

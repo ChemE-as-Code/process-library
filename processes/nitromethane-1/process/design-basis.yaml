@@ -1,0 +1,53 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Nitromethane and its three co-products by vapour-phase propane nitration, concept study for the library entry
+# nitromethane-1. Values marked ASSUMED are engineering choices of this concept study; every decision is in
+# DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: Nitromethane about 98.6 wt% to storage, with its fixed co-product mix
+  product_t_per_a: 5000               # ASSUMED (D-002): about half of the US reported aggregate volume of nitromethane, chosen, not a producer figure
+  product_kg_per_h: 625               # = 5 000 t/a / 8000 h/a; the product stream S36 carries 634.1 kg/h (98.6 wt% NM)
+  operating_hours_per_year: 8000      # ASSUMED (D-002)
+  turndown_percent: 50                # ASSUMED, not checked
+feeds:
+  - name: Nitric acid 60 wt% (boundary feed)
+    source_of_values: ASSUMED (D-003)
+    composition: "the weak acid of nitric-acid-1 as it leaves that plant (60 wt% HNO3); the patent examples use 69-70 wt%, which would need a concentrating step that is not modelled"
+    conditions: {pressure_kPa_a: 700, temperature_K: 303.15}
+  - name: Propane (boundary feed)
+    composition: "taken as pure propane, ASSUMED (D-004); fresh make-up of the recycle loop"
+    conditions: {pressure_kPa_a: 800, temperature_K: 303.15}
+  - name: Natural gas (trim fuel of the feed heater)
+    composition: taken as methane, ASSUMED (D-007)
+products:
+  - name: Nitromethane
+    purity: "98.6 wt% (calculated, D-005); impurities nitroethane, acetaldehyde, acetone and water; own target of this study: at least 98 wt% nitromethane and at most 0.5 wt% water (ASSUMED, no producer specification used)"
+    delivery: {pressure_kPa_a: 110, temperature_K: 313.15, battery_limit: storage (outside the boundary)}
+  - name: Nitroethane
+    purity: "94.6 wt% (calculated, D-005); 3.3 wt% 2-nitropropane and 1.9 wt% nitromethane remain because the column cuts are ASSUMED sharp enough only for a concept"
+  - name: 2-Nitropropane
+    purity: "99.6 wt% (calculated, D-005)"
+  - name: 1-Nitropropane
+    purity: "98.9 wt% (calculated, D-005)"
+  - name: Wastewater (aqueous stripper bottoms and decanter water)
+    use: "biological treatment or deep-well disposal outside the boundary (D-006); about 3 wt% acetaldehyde, formaldehyde and acetone"
+  - name: Oxidiser vent gas
+    use: "to atmosphere; N2, O2, CO2, about 1 mol% NO and 0.4 mol% N2O, unabated (D-006, I-03)"
+  - name: Heater flue gas
+    use: to atmosphere (D-007)
+utilities:
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-007)}
+  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: light-ends column reboiler and aqueous stripper, note: ASSUMED level (D-007)}
+  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: the three product-column reboilers, note: ASSUMED level (D-007)}
+  - {name: Electric power, use: propane recycle compressor, absorber air compression, liquid pumps, note: ASSUMED electric drives (D-007)}
+  - {name: Fuel, use: feed heater firebox, note: "the light ends (about 5.8 MW) and natural gas trim (D-007)"}
+site:
+  location: ASSUMED generic site, US Gulf Coast intended for the LCI, not modelled
+  design_ambient_K: 303.15            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Product mix of the crude nitroalkanes (nitromethane 20.9, nitroethane 5.1, 2-nitropropane 57.9, 1-nitropropane 16.1 wt%, renormalised) from the vapour-phase case of US 8,410,323 B2 (70 wt% acid, 1.28 MPa, 370 C, 2.3 s, propane:HNO3 4:1); WO2009129099A1 states about 25 wt% nitromethane for the commercial process; US 3,272,874 and CN104003885A give 4-13 wt% (D-003)."
+  - "Reactor: 4 mol propane per mol of nitric acid, nitric acid converted completely per pass, outlet 643 K at 1275 kPa(a), cooled; feed 440 K (D-004). The split of the propane that reacts (70 % to nitroalkanes, 16 % to acetone, 13 % to CO2 with NO, 1 % to CO2 with N2O, on carbon) is ASSUMED, not kinetics (D-004)."
+  - "Quench to 313 K at 1200 kPa(a); gas, organic and aqueous layers by ASSUMED phase fractions (D-005); propane recovery 99.8 %, NO recovery 95 % to 45 wt% acid recycled to the reactor, vent propane slip burned (D-006)."
+  - "Aqueous stripper recovers 99-99.9 % of the nitroalkanes; light-ends column, nitromethane, nitroethane and 2-/1-nitropropane columns by ASSUMED component splits and reflux ratios (D-005, D-007)."
+  - "All flows and duties are concept estimates from scripts/nm_balance.py; no property method qualified by core covers these mixtures; accuracy not stated."

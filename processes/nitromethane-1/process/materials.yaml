@@ -1,0 +1,160 @@
+# Components and templates of nitromethane-1 (DESIGN.md D-004). Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS> --fit 298.15,800` (the `chemicals`
+# package: ATcT/CRC formation enthalpies, CRC/Yaws entropies, heat capacities fitted to thermo's
+# TRC ideal-gas correlations; ADR 0037 of the library: package values, named, no table copied).
+# Normal boiling points: the `chemicals`/`thermo` packages (Tb); formaldehyde and the nitroalkane
+# boiling points are package values. Formaldehyde is carried as the monomer gas/solute (the
+# aqueous hydrates and polymers are not modelled, D-005).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: "C3H8"
+    name: Propane
+    formula: "C3H8"
+    cas: 74-98-6
+    molar_mass: 44.09562
+    normal_boiling_point: 231.04
+    critical: {Tc: 369.89, Pc: 4251.2, omega: 0.1521, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -104390.0, S_298: 270.3, cp_R: [2.68944, 0.0120088, 4.80279e-05, -7.35892e-08, 3.2411e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.11%)"}
+  - id: "HNO3"
+    name: Nitric acid
+    formula: "HNO3"
+    cas: 7697-37-2
+    molar_mass: 63.01284
+    normal_boiling_point: 356.15
+    critical: {Tc: 520.0, Pc: 6890.1, omega: 0.7144, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -134160.0, S_298: 266.9, cp_R: [1.30003, 0.021609, -1.49059e-05, 3.7171e-10, 2.80398e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.05%)"}
+  - id: "H2O"
+    name: Water
+    formula: "H2O"
+    cas: 7732-18-5
+    molar_mass: 18.01528
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064.0, omega: 0.3443, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.32049, -0.00308223, 9.71312e-06, -9.60643e-09, 3.67444e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.01%)"}
+  - id: "NM"
+    name: Nitromethane
+    formula: "CH3NO2"
+    cas: 75-52-5
+    molar_mass: 61.04002
+    normal_boiling_point: 374.34
+    critical: {Tc: 588.0, Pc: 6100.0, omega: 0.346, provenance: given, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -80800.0, S_298: 282.9, cp_R: [2.6593, 0.0100095, 2.46175e-05, -4.12408e-08, 1.83416e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%)"}
+  - id: "NE"
+    name: Nitroethane
+    formula: "C2H5NO2"
+    cas: 79-24-3
+    molar_mass: 75.0666
+    normal_boiling_point: 387.25
+    critical: {Tc: 595.0, Pc: 4850.002, omega: 0.3156, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -103800.0, S_298: 320.5, cp_R: [2.20817, 0.0219796, 2.00244e-05, -4.45081e-08, 2.09556e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)"}
+  - id: "NP2"
+    name: 2-Nitropropane
+    formula: "C3H7NO2"
+    cas: 79-46-9
+    molar_mass: 89.09318
+    normal_boiling_point: 393.35
+    critical: {Tc: 594.0, Pc: 4450.0, omega: 0.384, provenance: given, source: "chemicals: Tc PINAMARTINES, Pc PINAMARTINES, omega YAWS"}
+    ideal_gas: {dHf_298: -138900.0, S_298: 344.23, cp_R: [2.13708, 0.0318963, 2.33353e-05, -5.79288e-08, 2.77856e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.05%)"}
+  - id: "NP1"
+    name: 1-Nitropropane
+    formula: "C3H7NO2"
+    cas: 108-03-2
+    molar_mass: 89.09318
+    normal_boiling_point: 404.35
+    critical: {Tc: 606.0, Pc: 3999.997, omega: 0.3533, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -124300.0, S_298: 350.0, cp_R: [1.78802, 0.034273, 1.59771e-05, -4.9796e-08, 2.47939e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)"}
+  - id: "ACH"
+    name: Acetaldehyde
+    formula: "C2H4O"
+    cas: 75-07-0
+    molar_mass: 44.05256
+    normal_boiling_point: 293.95
+    critical: {Tc: 466.0, Pc: 7500.0, omega: 0.303, provenance: given, source: "chemicals: Tc IUPAC, Pc CRC, omega PSRK"}
+    ideal_gas: {dHf_298: -165370.0, S_298: 263.8, cp_R: [4.16934, 0.000663815, 3.89352e-05, -5.04278e-08, 2.0448e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.05%)"}
+  - id: "FA"
+    name: Formaldehyde
+    formula: "CH2O"
+    cas: 50-00-0
+    molar_mass: 30.02598
+    normal_boiling_point: 254.0
+    critical: {Tc: 408.0, Pc: 6586.125, omega: 0.2484, provenance: given, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -109160.0, S_298: 218.8, cp_R: [4.26806, -0.00622435, 2.86947e-05, -2.99448e-08, 1.07628e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.04%)"}
+  - id: "ACET"
+    name: Acetone
+    formula: "C3H6O"
+    cas: 67-64-1
+    molar_mass: 58.07914
+    normal_boiling_point: 329.22
+    critical: {Tc: 508.1, Pc: 4692.4, omega: 0.3071, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -216070.0, S_298: 295.3, cp_R: [4.25144, 0.00622333, 5.08286e-05, -7.23352e-08, 3.10411e-11], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.11%)"}
+  - id: "CO2"
+    name: Carbon dioxide
+    formula: "CO2"
+    cas: 124-38-9
+    molar_mass: 44.0095
+    normal_boiling_point: 194.67
+    critical: {Tc: 304.1282, Pc: 7377.3, omega: 0.22394, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.0526, 0.011334, -1.34531e-05, 9.61543e-09, -3.04271e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.01%)"}
+  - id: "NO"
+    name: Nitric oxide
+    formula: "NO"
+    cas: 10102-43-9
+    molar_mass: 30.0061
+    normal_boiling_point: 121.4
+    critical: {Tc: 180.0, Pc: 6484.8, omega: 0.588, provenance: given, source: "chemicals: Tc MATTHEWS, Pc MATTHEWS, omega PSRK"}
+    ideal_gas: {dHf_298: 91089.0, S_298: 210.8, cp_R: [4.30097, -0.00538706, 1.33738e-05, -1.23705e-08, 4.20624e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.01%)"}
+  - id: "N2O"
+    name: Nitrous oxide
+    formula: "N2O"
+    cas: 10024-97-2
+    molar_mass: 44.0128
+    normal_boiling_point: 184.7
+    critical: {Tc: 309.52, Pc: 7245.0, omega: 0.162, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 82574.0, S_298: 220.0, cp_R: [2.37775, 0.00995948, -9.11366e-06, 3.65348e-09, -1.82629e-13], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)"}
+  - id: "N2"
+    name: Nitrogen
+    formula: "N2"
+    cas: 7727-37-9
+    molar_mass: 28.0134
+    normal_boiling_point: 77.36
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.5825, -0.000381175, -2.89952e-07, 2.84954e-09, -1.88215e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.02%)"}
+  - id: "O2"
+    name: Oxygen
+    formula: "O2"
+    cas: 7782-44-7
+    molar_mass: 31.9988
+    normal_boiling_point: 90.19
+    critical: {Tc: 154.581, Pc: 5043.0, omega: 0.0222, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.94962, -0.00438196, 1.39166e-05, -1.47366e-08, 5.49953e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.01%)"}
+  - id: "CH4"
+    name: Methane
+    formula: "CH4"
+    cas: 74-82-8
+    molar_mass: 16.04246
+    normal_boiling_point: 111.66
+    critical: {Tc: 190.564, Pc: 4599.2, omega: 0.01142, provenance: given, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [3.67469, -0.00273373, 2.08067e-05, -1.76501e-08, 4.59244e-12], temperature_range: [298.15, 800.0], provenance: given, source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.26%)"}
+templates:
+  - {id: acid, title: "Nitric acid solution", components: ["HNO3", "H2O"]}
+  - {id: propane, title: "Propane", components: ["C3H8"]}
+  - {id: rxn, title: "Reactor feed and effluent", components: ["C3H8", "HNO3", "H2O", "NM", "NE", "NP2", "NP1", "ACH", "FA", "ACET", "CO2", "NO", "N2O"]}
+  - {id: feed, title: "Reactor feed", components: ["C3H8", "HNO3", "H2O"]}
+  - {id: gas, title: "Quench gas", components: ["C3H8", "CO2", "NO", "N2O"]}
+  - {id: liquid, title: "Organic and aqueous liquids", components: ["H2O", "NM", "NE", "NP2", "NP1", "ACH", "FA", "ACET"]}
+  - {id: air, title: "Air (dry)", components: ["N2", "O2"]}
+  - {id: absin, title: "NOx absorber inlet", components: ["C3H8", "CO2", "NO", "N2O", "N2", "O2", "H2O"]}
+  - {id: absout, title: "NOx absorber outlet", components: ["C3H8", "CO2", "NO", "N2O", "N2", "O2", "H2O", "HNO3"]}
+  - {id: ventpre, title: "Absorber vent gas", components: ["C3H8", "CO2", "NO", "N2O", "N2", "O2"]}
+  - {id: vent, title: "Oxidiser vent gas", components: ["C3H8", "CO2", "NO", "N2O", "N2", "O2", "H2O"]}
+  - {id: natural_gas, title: "Natural gas (as methane, D-007)", components: ["CH4"]}
+  - {id: burner, title: "Heater fuel and air", components: ["CH4", "N2", "O2", "H2O", "NM", "NE", "ACH", "FA", "ACET"]}
+  - {id: flue_gas, title: "Heater flue gas", components: ["CO2", "H2O", "N2", "O2", "CH4"]}
+  - {id: water, title: "Process water", components: ["H2O"]}
+# property_method is a placeholder until `cheme process props --fill` records the method; no packaged
+# method covers the nitroalkane/water/propane three-phase quench (D-005, D-006).
+property_method:
+  adapter: thermo
+  status: placeholder
