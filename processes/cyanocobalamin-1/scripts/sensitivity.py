@@ -24,6 +24,7 @@ CASES = [
     ("purchased coal steam instead of own biogas", {"B12_STEAM": "purchased"}),
     ("titre 0.17 kg/m3 (-20 %)", {"B12_TITRE": "0.17"}),
     ("titre 0.25 kg/m3 (+17 %)", {"B12_TITRE": "0.25"}),
+    ("titre 0.163 kg/m3 (-24 %, beet molasses in SRC-1's comparative example)", {"B12_TITRE": "0.163"}),
     ("downstream yields x 0.90 at the base titre (overall 0.54)", {"B12_DSP_SCALE": "0.90", "B12_TITRE": "0.213509"}),
     ("downstream yields x 1.05 at the base titre (overall 0.73)", {"B12_DSP_SCALE": "1.05", "B12_TITRE": "0.213509"}),
     ("Y_p/s 0.005 kg/kg", {"B12_YPS": "0.005"}),

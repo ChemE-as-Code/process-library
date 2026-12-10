@@ -8,6 +8,7 @@ Cradle-to-gate, kg CO2-eq per kg of dried cyanocobalamin, one parameter changed 
 | purchased coal steam instead of own biogas | 2963 | +19 % | 1115 | 605 | 502 | 155 | 51 | yes |
 | titre 0.17 kg/m3 (-20 %) | 3055 | +22 % | 1401 | 738 | 0 | 155 | 90 | yes |
 | titre 0.25 kg/m3 (+17 %) | 2183 | -13 % | 953 | 529 | 8 | 155 | 71 | yes |
+| titre 0.163 kg/m3 (-24 %, beet molasses in SRC-1's comparative example) | 3173 | +27 % | 1461 | 766 | 0 | 155 | 92 | yes |
 | downstream yields x 0.90 at the base titre (overall 0.54) | 2773 | +11 % | 1239 | 672 | 0 | 172 | 87 | yes |
 | downstream yields x 1.05 at the base titre (overall 0.73) | 2377 | -5 % | 1062 | 576 | 0 | 148 | 74 | yes |
 | Y_p/s 0.005 kg/kg | 2594 | +4 % | 1115 | 691 | 0 | 155 | 80 | yes |

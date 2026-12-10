@@ -24,12 +24,12 @@ the cells while the DO falls; a 10 L run used 0.8 vvm and 400 rpm.
 
 | id | source | what it gave (and its limit) |
 |---|---|---|
-| SRC-1 | CN102453740B (Ningxia Duowei), dossier | seed train 1 m3 (20-30 h), 10 m3 (60-80 h), 100 m3 (160-200 h); corn steep liquor 30-32 mL/L, betaine 2.4-2.6 g/L, DMBI 90-100 mg/L; the invention examples run 177-185 h (189.3 h is a comparative example); 183-198 mg/L. Its cobalt (0.1-0.2 mg/L, claim 3) and aeration (10-15 m3/h on 100 m3) are unusable (dossier section 4): not used |
+| SRC-1 | CN102453740B (Ningxia Duowei), dossier | seed train 1 m3 (20-30 h), 10 m3 (60-80 h), 100 m3 (160-200 h); corn steep liquor 30-32 mL/L, betaine 2.4-2.6 g/L, DMBI 90-100 mg/L; the invention examples run 177-185 h (189.3 h is a comparative example); 183-198 mg/L. Its invention examples replace beet molasses with a maltose-based "artificial molasses"; beet molasses gives 140-160 mg/L (its background) and 163 mg/L (its comparative example). Seed stages in the examples about 25 h and 71 h (checked on Google Patents on 10 December 2026). Its cobalt (0.1-0.2 mg/L, claim 3) and aeration (10-15 m3/h on 100 m3) are unusable (dossier section 4): not used |
 | SRC-2 | CN101748177B (ECUST), dossier | 29 g/L dry cells (a 5 L, synthetic-medium result), cobalt and DMBI fed with the betaine, NH4+ 400-450 mg/L, mu_max 0.081 per h, 77 mg/L at 5 L |
 | SRC-3 | Li et al. 2008, Bioprocess Biosyst Eng 31:605, dossier (abstract only) | 214.3 mg/L at 120 m3 with pH-stat control: the design titre. NOTHING beyond the titre is attributed to it |
 | SRC-3b | Xia et al. 2015, Bioprocess Biosyst Eng 38:1065, via the review | 198.27 mg/L at 120 m3 on maltose syrup and corn steep liquor, 181.75 mg/L on beet molasses: the molasses case is 15 % below the design titre |
-| SRC-4a | US4657859A (Richter Gedeon), dossier | resin adsorption and elution: the 77.7-88 % per stage are its EXAMPLES only; elution with methanol or 60-80 % acetone; disruption at pH about 4, 110 C (Ex. 1) or pH 3-3.5, 80 C (Ex. 3); crystallisation by adding acetone: Ex. 6, about 500 ml crystallised from 3000 ml of liquor (phenol-chloroform, 48 % of theory) |
-| SRC-4b | US5026640A (Richter Gedeon), dossier | cyanide 1.1-2.0 mol per mol of corrinoid with 1.25 preferred (claims 1(d) and 2 only); release at 100-120 C for 10 min (claim 1(b)) |
+| SRC-4a | US4657859A (Richter Gedeon), dossier | non-ionic resin adsorption and elution: its examples report 77.7-88 % as OVERALL yields from the broth to the concentrate, not resin step yields; its examples elute with methanol, 70 % aqueous methanol or 60 % aqueous acetone; disruption at pH about 4, 110 C (Ex. 1) or pH 3-3.5, 80 C (Ex. 3); crystallisation by adding acetone: Ex. 6, about 500 ml crystallised from 3000 ml of liquor (phenol-chloroform, 48 % of theory) |
+| SRC-4b | US5026640A (Richter Gedeon), dossier | cyanide 1.1-2.0 mol per mol of corrinoid with 1.25 preferred (claims 1(d) and 2 only); release at 100-120 C for 10 min (claim 1(b)); the cyanide is applied to the corrinoids bound on the adsorbent, and Example 3 elutes with 80 % aqueous acetone (checked on Google Patents on 10 December 2026) |
 | SRC-5 | CN103665077A, dossier | the industrial pharma train: flocculation, macroporous resin, desorption, cyanide conversion, alumina chromatography, crystallisation, vacuum drying; ceramic membrane front end |
 | SRC-6 | CN109354348A, dossier (verified by the review) | wastewater of a B12 plant: COD 14.1 g/L, anaerobic at 2.5-3.0 kg COD/(m3 d), more than 86 % removal, then A/O, Fenton, UF/RO, evaporation |
 | SRC-7 | EFSA FEEDAP 2023 (EFSA J 21(4):e07972, section 3.1.4; verified by the review) | specification of the crystal: at least 96.0 % dried basis, loss on drying up to 12 % (batches 3.8-7.3 %), acetone up to 0.5 % |
@@ -71,7 +71,7 @@ equals the flowsheet's product stream.
 ## D-004 Medium
 Decision: beet molasses carries the sugar (50 wt% sucrose, 17 non-sugar organics, 10 ash, 23 water: ASSUMED within
 the ranges of core's biomass-and-media table, itself ASSUMED), with corn steep liquor at 31 mL/L x 1.2 kg/L,
-betaine 2.5 g/L, DMBI 90 mg/L (SRC-1), cobalt chloride hexahydrate for 45 % incorporation, diammonium phosphate 2 g/L and
+betaine 2.5 g/L, DMBI 90 mg/L (SRC-1, whose examples use them with a maltose-based medium, not beet molasses: D-005), cobalt chloride hexahydrate for 45 % incorporation, diammonium phosphate 2 g/L and
 a mineral lump 1.5 g/L (ASSUMED). One medium recipe feeds the seed (10 %) and the fermenter, sterilised continuously
 (hold 394 K, 90 % regenerative recovery ASSUMED). Sugar: 15.1 t consumed plus 5 g/L residual per batch,
 that is 2.0 t of molasses per kg of product (dossier: 1.4-2.1 t). The process water is solved so
@@ -81,7 +81,9 @@ are spectators: in reality part of them is consumed, which would lower the sugar
 ## D-005 Fermentation model (yield stages) and its composite basis
 **The basis is composite.** The 29 g/L of cells is a 5 L synthetic-medium result (SRC-2); the 0.2135 kg/m3 titre is Li et al. 2008's 214.3
 mg/L at 120 m3 (abstract only: nothing but the titre comes from it); the medium composition is from a third patent (SRC-1); the molasses
-case of Xia et al. 2015 (181.75 mg/L) is 15 % below the design titre (SRC-3b). No single run supplies titre, cells, medium and aeration
+case of Xia et al. 2015 (181.75 mg/L) is 15 % below the design titre (SRC-3b), and SRC-1 gives 140-160 mg/L on beet molasses and 163 mg/L in its
+beet-molasses comparative example, 24-34 % below it: the design titre is not a beet-molasses figure, and the sensitivity's
+0.163 kg/m3 case gives 3173 kg CO2e per kg (+27 %). No single run supplies titre, cells, medium and aeration
 together. Y_x/s 0.5 kg/kg is high for a molasses medium, so the sugar may be understated.
 A fermentation kinetics set for this strain is not published (dossier section 9: only mu_max 0.081 per h and the
 specific oxygen uptake trigger of 2 mmol/(g h)). The model is therefore three yield stages, not kinetics:
@@ -126,7 +128,7 @@ in the digester, is the cyanide's end product. Cyanide per kg of product: 61 g.
 ## D-007 Resin and alumina columns
 Both are core `column:` steps (ADR 0083, stated capacity and yields, no isotherm). Resin: capacity 10 g/L at a 5 min residence time
 (ASSUMED), load ratio 0.85, four cycles of 0.61 m3 in two parallel columns (D 1.4 m, 0.4 m bed), water equilibration 2 CV and wash 3 CV,
-elution 4 CV of 70 wt% acetone with the cut at 0.5-2.5 CV, 86 % to the eluate (SRC-4a: the 77.7-88 % per stage of its examples), 1 wt% NaOH cleaning 2 CV a cycle, resin life 200
+elution 4 CV of 70 wt% acetone with the cut at 0.5-2.5 CV, 86 % to the eluate (ASSUMED: SRC-4a's 77.7-88 % are overall yields of its examples from the broth, not a resin step yield), 1 wt% NaOH cleaning 2 CV a cycle, resin life 200
 cycles (ASSUMED): 0.51 kg of resin per kg of product. Alumina: 6 g/L at 12 min (ASSUMED), eight cycles of 0.47 m3, load in
 70 wt% acetone, 2 CV equilibration and 2 CV wash in the same solvent, elution with 3 CV of water (cut 0.8-1.6 CV), 92 % (ASSUMED), life 100
 cycles: 2.2 kg of alumina per kg. The alumina's capacity, the solvent system and the yield have no open data; the industrial use is
