@@ -1,0 +1,28 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:637f7d955bbee2b50a486271d356e8aaffb1dc9c4e0b6a093745b52038cbf3ab
+# cheme-derived-from: process/flowsheet.yaml sha256:e29b0c0a05654248c63dfcc4db54896f5c20446c90d6b5c5eb3057a75cacc7e0
+# cheme-derived-from: process/materials.yaml sha256:91ffc7262a7b2492d9bb8dfd19e200cae44555bae35d38f114577d724d3d986a
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for aqueous formaldehyde, the polyol
+# and the formate salt (DESIGN.md L-2).
+# This file only records the energy mode of the reaction steps (D-004, D-008): R-101 (R101 and
+# its Cannizzaro step R102) is adiabatic, as US 3 183 274 A runs it (27 to 58 C); its outlet
+# temperature, 333 K, comes from scripts/balance.py. The neutraliser R103 is adiabatic too (0.5 K
+# rise). Their heat leaves with the liquor and is removed downstream (C-101's overhead).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 40 kt/a trimethylolpropane (5 t/h in 8000 h), the route and ratios of US 3 183 274 A (D-002)'
+    default: true
+
+specs:
+  R101: {}
+  R102: {}
+  R103: {}

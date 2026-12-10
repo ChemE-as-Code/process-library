@@ -54,6 +54,7 @@ sources:
   epa-alum-2022: "US EPA (2022) Aluminum Sulfate Supply Chain Profile, EPA 817-F-22-011: US production about 796 M kg (2019), made from aluminium hydroxide or bauxite and sulfuric acid"
   shokri-2022-lab: "Shokri, A., Karimi, S. (2022) Russ. J. Appl. Chem. 94(11) 1546-1559, doi:10.1134/S1070427221110094 (LAB Market section): world LAB production capacity 1.4 Mt in 2018"
   wikipedia-glycine: "Wikipedia, Glycine (read 2026-12-10): made from chloroacetic acid and ammonia or by the Strecker synthesis; about 15 thousand tonnes a year (no year given)"
+  wikipedia-trimethylolpropane: "Wikipedia, Trimethylolpropane (read 2026-12-10): approximately 200 000 t produced annually by the aldol and Cannizzaro route from n-butyraldehyde and formaldehyde (no year given)"
 
 entries:
   # --- 1-10 ----------------------------------------------------------------------------------
@@ -2183,3 +2184,21 @@ entries:
       as 152, the next free rank on main (main ends at 151); renumber on merge if other entries
       land first, so the ranks stay contiguous (tests/test_registry.py). Issue #1422. Consumes
       formaldehyde-1 and acetaldehyde-1; no library plant consumes pentaerythritol yet.
+  - rank: 159
+    id: trimethylolpropane
+    title: Trimethylolpropane (TMP)
+    chemical: trimethylolpropane
+    family: oxygenates
+    volume: {band: "<1", source: wikipedia-trimethylolpropane, note: "about 0.2 Mt/a; the source gives no year"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: cannizzaro, title: Aldol addition and crossed Cannizzaro reaction with NaOH (or Ca(OH)2) and a formate co-product, market_mix: true}
+      - {id: hydrogenation, title: Trialkylamine-catalysed aldol addition and hydrogenation of the dimethylolbutanal (no formate), market_mix: true}
+    tier: 2
+    feeds: []
+    covered_by: [{process: trimethylolpropane-1, tier: 2, note: "cannizzaro variant: n-butyraldehyde with 8 mol formaldehyde and 1.1 mol NaOH in an adiabatic reactor from 301 to 333 K (US 3 183 274 A), 90 % of theory, the rest as heavies standing for di-TMP; neutralised with formic acid; excess formaldehyde stripped at 300 kPa(a) and recycled as 20 wt% formalin through a methanol column; the stripper's overhead heats the evaporator (to 44.5 wt% water), the raffinate stripper and the formate crystalliser; ethyl acetate extraction at 3.24 parts per part, solvent stripped and recycled, dewatering and TMP distillation at 0.4 kPa(a); sodium formate crystallised (0.604 kg/kg, mass allocation); seven design specifications, three tears, 40 kt/a; formalin from formaldehyde-1, caustic soda from chlor-alkali-1, formic acid from formic-acid-1, n-butyraldehyde and ethyl acetate gaps; hydrogenation variant not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria; 152,
+      the next free rank on main (main ends at 151); renumbered on merge if other entries land
+      first, as the ranks must stay contiguous (tests/test_registry.py). Issue #1420. The first
+      library consumer of formic-acid-1 and a consumer of formaldehyde-1.

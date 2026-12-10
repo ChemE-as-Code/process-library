@@ -854,6 +854,26 @@ kpis:
       No open plant figure found (searched as for pe-specific-steam, 2026-12-10). The Cuddalore
       clearance gives a 3.5 MW captive power plant for the whole site (pentaerythritol, sodium formate
       and formaldehyde), not a specific consumption.
+  tmp-specific-butyraldehyde:
+    title: n-Butyraldehyde consumption per kg of trimethylolpropane (aldol and crossed Cannizzaro route)
+    unit: kg/kg
+    references:
+      - id: us4514578-butyraldehyde-yield
+        range: [0.5687, 0.6086]
+        basis: unallocated
+        note: "The yields of trimethylolpropane on n-butyraldehyde of Bayer's examples and comparison examples, 88.3 to 94.5 % of theory (NaOH and Ca(OH)2, 3.2 to 8 mol formaldehyde per mol), as n-butyraldehyde per kg of TMP (72.107 / 134.175 = 0.5374 kg/kg at 100 %, divided by 0.945 and 0.883). Reactor yields of laboratory batches, not a plant's consumption: they leave out the TMP lost in the extraction and the distillation residue. Independent of trimethylolpropane-1, which takes its 90 % from US 3 183 274 A."
+        conditions: {technology: "batch aldol and crossed Cannizzaro reaction of n-butyraldehyde with aqueous formaldehyde and NaOH or Ca(OH)2, 20-65 C", region: DE, year: 1985}
+        source:
+          citation: "Immel, O.; Schwarz, H.-H.; Quast, H.; Bandtel, E. (Bayer AG) (1985) Process for the preparation of trimethylolpropane. US Patent 4,514,578 A"
+          url: https://patents.google.com/patent/US4514578
+          locator: "Examples 1 to 3 and comparison examples 1 and 2 (yields on butyraldehyde)"
+          kind: other
+          accessed: "2026-12-10"
+  tmp-specific-sodium-formate:
+    title: Sodium formate co-produced per kg of trimethylolpropane (aldol and crossed Cannizzaro route with NaOH)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's sodium formate output per kg of TMP found (searched 2026-12-10: US 3 183 274 A, US 4 514 578 A, US 5 948 943 A and US 8 921 618 B2 give the formate's separation, not a recovered amount per product). The stoichiometric floor is 0.5069 kg/kg (68.007 / 134.175, one mol per mol of TMP); the caustic beyond it (side reactions, neutralisation) adds more."
+
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1103,3 +1123,17 @@ datasets:
       pe-specific-sodium-formate: {expression: product:NAFP / product:PROD, per: product:PROD, reference: apl-cuddalore-ec-2022}
       pe-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
       pe-specific-electricity: {expression: feed:POWER / product:PROD, per: product:PROD}
+  - process: trimethylolpropane-1
+    dataset: trimethylolpropane-by-aldol-and-crossed-cannizzaro-reaction-with-sodium-formate-co-product-40-kt-a
+    conditions: {technology: "continuous adiabatic aldol and crossed Cannizzaro reaction of n-butyraldehyde with 8 mol formaldehyde and 1.1 mol NaOH, formaldehyde stripping and recycle, evaporation, ethyl acetate extraction, vacuum distillation, sodium formate crystallisation; 40 kt/a", basis: "concept balance, the feed ratios, reactor temperatures, yield, concentrate and extraction ratios of US 3 183 274 A, ASSUMED by-product split, separator splits and duties (DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      tmp-specific-butyraldehyde:
+        expression: feed:BA / product:TMPP
+        per: product:TMPP
+        reference: us4514578-butyraldehyde-yield
+        out_of_range_reason: >-
+          The reference is Bayer's reactor yields; the plant's consumption adds the TMP lost
+          downstream: 1 % to the extraction's raffinate and 1.2 % with the distillation residue
+          (DESIGN.md D-006, D-007), so 0.610 kg/kg at the 90 % reactor yield of US 3 183 274 A,
+          just above the range's top (0.609 at 88.3 %).
+      tmp-specific-sodium-formate: {expression: product:NAFOP / product:TMPP, per: product:TMPP}
