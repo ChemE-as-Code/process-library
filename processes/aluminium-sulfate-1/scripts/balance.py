@@ -144,9 +144,9 @@ def main() -> None:
         print(f"{name} {k}: {flow[k]:.1f} kg/h, Al2O3 {tot * 100:.3f} wt% (as unreacted hydrate {free * 100:.3f}), "
               f"free H2SO4 {n[k].get('H2SO4', 0.0) * mw['H2SO4'] / flow[k] * 100:.3f} wt%, as the 14-hydrate {h14 * 100:.1f} wt%, "
               f"water per Al2(SO4)3 {n[k].get('H2O', 0.0) / max(n[k].get('ALS', 1e-12), 1e-12):.2f} mol/mol")
-    tot7, free7 = al2o3("S07")
-    x_als = AL2O3_LIQ * (tot7 - free7) / tot7 * mw["ALS"] / M_AL2O3
-    print(f"spec dilution: Al2(SO4)3 mass fraction for {AL2O3_LIQ * 100:.1f} wt% Al2O3 in liquid alum: {x_als:.5f}")
+    x_als = AL2O3_LIQ * mw["ALS"] / M_AL2O3
+    print(f"spec dilution: Al2(SO4)3 mass fraction for {AL2O3_LIQ * 100:.1f} wt% Al2O3 in liquid alum, all dissolved "
+          f"after the trim R401: {x_als:.5f}; trim acid S18 {flow['S18']:.2f} kg/h")
 
     # --- Q00: live steam, S03's temperature
     q_steam, tsat = steam_heat_kj_per_kg(P_STEAM_KPA)
@@ -190,10 +190,18 @@ def main() -> None:
     cp_w = comps["H2O"]["liquid_heat_capacity"]
     q04 = q_evap + n_v * cp_w * (T_DIG - T_CND) / 3600.0
     q05 = q02 + h_liq(n["S09"], T_DIG, comps) - h_liq(n["S10"], T_BELT, comps)
-    h_mix = h_liq(n["S12"], T_DIG, comps) + h_liq(n["S08"], T_CND, comps) + h_liq(n["S13"], temp["S13"], comps)
+    h_mix = h_liq(n["S12"], T_DIG, comps) + h_liq(n["S08"], T_CND, comps) + h_liq(n["S13"], temp["S13"], comps) \
+        + h_liq(n["S18"], temp["S18"], comps)
     t14 = T0 + h_mix / ncp(n["S14"], comps)
-    q06 = q03 + h_mix - h_liq(n["S15"], T_LIQ, comps)
+    # R401 (core's conversion duty Q07) held at S14's temperature: its heat goes to E401
+    dh_trim = reactions["reactions"][1]["heat_of_reaction"]["value"]
+    xi_trim = n["S14"].get("ATH", 0.0) / 2.0
+    q07 = -xi_trim * dh_trim / 3600.0 + h_mix - h_liq(n["S17"], t14, comps)
+    core_q07 = streams["Q07"]["state"]["design"]["duty"]["value"] if streams["Q07"].get("state") else float("nan")
+    print(f"R401: extent {xi_trim:.4f} kmol/h, Q07 {q07:.2f} kW (core: {core_q07:.2f} kW)")
+    q06 = q03 + q07 + h_liq(n["S17"], t14, comps) - h_liq(n["S15"], T_LIQ, comps)
     out["S14"] = {"temperature": round(t14, 2)}
+    out["S17"] = {"temperature": round(t14, 2)}
     out["Q04"] = {"duty": round(q04, 1)}
     out["Q05"] = {"duty": round(q05, 1)}
     out["Q06"] = {"duty": round(q06, 1)}
@@ -209,13 +217,15 @@ def main() -> None:
     # --- energy closure on the liquid basis
     feeds = h_liq(n["S01"], temp["S01"], comps) + h_liq(n["S02"], temp["S02"], comps) \
         + h_liq(n["S04"], temp["S04"], comps) + h_liq(n["S13"], temp["S13"], comps)
+    released += -xi_trim * dh_trim / 3600.0
+    feeds += h_liq(n["S18"], temp["S18"], comps)
     e_in = released + q00 + feeds
     e_out = q04 + q05 + q06 + h_liq(n["S11"], T_BELT, comps) + h_liq(n["S15"], T_LIQ, comps)
     print(f"energy closure: in {e_in:.1f} kW (reaction {released:.1f}, steam {q00:.1f}), out {e_out:.1f} kW "
           f"(cooling water {q04 + q05 + q06:.1f}); difference {(e_in - e_out) / e_in * 100:.3f} %")
 
     # --- specific figures per kg of each product
-    for k in ("S01", "S04", "S02", "S13"):
+    for k in ("S01", "S04", "S02", "S13", "S18"):
         print(f"{k}: {flow[k]:.2f} kg/h")
 
     target = os.environ.get("BALANCE_OUTPUT")

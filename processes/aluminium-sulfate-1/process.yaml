@@ -15,13 +15,14 @@ description: |
   Aluminium hydroxide (Bayer hydrate with 12 wt% moisture) is repulped with process water and a
   little live steam and digested with 98.5 wt% sulfuric acid, 2 Al(OH)3 + 3 H2SO4 -> Al2(SO4)3 +
   6 H2O, in two stirred, acid-proof lined digesters in series at the boil (388 K, atmospheric).
-  The hydrate is fed 2 % short of the acid's need, so the acid is converted completely and the
-  product holds no free acid and about 0.4 % of its alumina as unreacted hydrate. The heat of
+  The acid is the limiting reagent (the hydrate is in a 2.2 % excess), so the acid is converted
+  completely and the melt holds no free acid and about 0.4 % of its alumina as unreacted
+  hydrate; in the liquid alum that hydrate is dissolved by a small acid trim. The heat of
   reaction, -374.6 kJ/mol to the crystalline 14-hydrate (NBS tables, with an interpolated
   hydrate), boils off 0.14 t of water per t of melt; the vapour is condensed and reused. The
   melt, nominally Al2(SO4)3.14H2O with 17.5 wt% Al2O3, is split: 4.5 t/h are solidified on a
   water-cooled steel belt, crushed and screened to solid "dry alum", and 4.3 t/h are diluted
-  with the condensate and water to 9.0 t/h of liquid alum and cooled.
+  with the condensate and water to 9.0 t/h of liquid alum, trimmed with acid and cooled.
 
   The feed ratios are the specific consumptions of the hydrate variant of a 36 kt/a plant in
   UNIDO's 1991 workshop on co-products of the Bayer process (0.304 t hydrate, 0.501 t acid,
@@ -31,12 +32,13 @@ description: |
 
   The material balance is solved by cheme-as-code: three design specifications (36 kt/a solid
   with the hydrate, acid and water in UNIDO's ratios; 72 kt/a liquid; 8.3 wt% Al2O3 in the
-  liquid alum), a conversion step whose heat is core's conversion-step duty, and a component
-  separator for the water boiled off. scripts/balance.py gives the other duties; 13.6 % of the
-  heat of reaction is left after UNIDO's evaporation and is carried by the melt to the cooling
+  liquid alum) and a fourth for the acid trim, two conversion steps whose heats are core's
+  conversion-step duties, and a component separator for the water boiled off.
+  scripts/balance.py gives the other duties; 13.6 % of the heat of reaction (209 of 1531 kW) is
+  left after UNIDO's evaporation and is carried by the melt to the cooling
   water (its enthalpy of melting, not in the sources read). Per kg of solid product before
-  allocation: 0.593 kg hydrate, 0.977 kg acid, 1.43 kg process water, 0.0148 kWh electricity,
-  0.32 kWh to cooling water; 2 kg of liquid alum besides. No waste stream. See DESIGN.md for
+  allocation: 0.593 kg hydrate, 0.988 kg acid, 1.42 kg process water, 0.0148 kWh electricity,
+  0.33 kWh to cooling water; 2 kg of liquid alum besides. No waste stream. See DESIGN.md for
   every assumption and D-009 for the hazards (concentrated acid, a boiling exothermic
   digestion, hot melt).
 families: [inorganic-chemicals]
@@ -54,13 +56,15 @@ validation:
   status: unreviewed
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate,
-    cheme process streams: 4 blocks and 10 steps within tolerance). cheme process propagate
-    solves the feeds with three design specifications (36 kt/a solid, the acid and water held to
-    the hydrate in UNIDO 1991 Table 4.1-4's ratios; 72 kt/a liquid alum; 8.3 wt% Al2O3 in it) with
-    a conversion step and a component separator. The heat of reaction (Q01, 965 kW) is core's
-    conversion-step duty on the liquid basis; scripts/balance.py gives the other duties on the
-    same basis and closes the plant's energy balance by construction, with 13.6 % of the heat of
-    reaction left after UNIDO's evaporation and assigned to the melt (DESIGN.md L-2). No property
+    cheme process streams: 4 blocks and 11 steps within tolerance). cheme process propagate
+    solves the feeds with four design specifications (36 kt/a solid, the acid and water held to
+    the hydrate in UNIDO 1991 Table 4.1-4's ratios; 72 kt/a liquid alum; 8.3 wt% Al2O3 in it;
+    the acid trim of the liquid alum) with two conversion steps and a component separator. The
+    digesters' heat of reaction is 1531 kW; Q01 (965 kW) is core's conversion-step duty on the
+    liquid basis, the reaction heat net of warming the feed from 305 to 388 K. scripts/balance.py
+    gives the other duties on the same basis and closes the plant's energy balance by
+    construction, with 209 kW (13.6 % of the heat of reaction) left after UNIDO's evaporation and
+    assigned to the melt (DESIGN.md L-2). No property
     package covers the salt melt and solutions (L-1). The reactor-hazard screen warns (MTSR above
     the boiling point, D-009). Preliminary gate-to-gate LCI with the two products allocated by
     their Al2O3: sulfuric acid linked to sulfuric-acid-1, LP steam as heat, electricity, cooling
@@ -72,14 +76,15 @@ chemistry:
     - {chemical: aluminium-hydroxide, role: feedstock, inventory_key: "feed:HYD", note: "Bayer hydrate with 12 wt% moisture (57.5 % Al2O3), 0.304 kg per kg of melt (UNIDO 1991 Table 4.1-4); no library producer, an LCI gap"}
     - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:ACF", note: "Sulfuric acid 98.5 wt% (sulfuric-acid-1), 0.501 kg per kg of melt, counted by mass of the acid"}
     - {chemical: water, role: feedstock, inventory_key: "feed:PWF", note: "Process water to the hydrate repulper, with the live steam's condensate, 0.335 kg per kg of melt"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:DWF", note: "Process water to the liquid alum dilution besides the reused condensate, 0.39 kg per kg of liquid alum"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DWF", note: "Process water to the liquid alum dilution besides the reused condensate, 0.38 kg per kg of liquid alum"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:ACL", note: "Sulfuric acid 98.5 wt% (sulfuric-acid-1) to the liquid alum trim, 5.3 g per kg of liquid alum: dissolves the melt's unreacted hydrate"}
   outputs:
     - {chemical: aluminium-sulfate/solid-17, role: main-product, inventory_key: "product:PROD", note: "Solid iron-free aluminium sulfate, 17.5 wt% Al2O3 (17.1 % water-soluble), no free acid, nominally the 14-hydrate, crushed and screened, 4.5 t/h"}
-    - {chemical: aluminium-sulfate/liquid-alum, role: co-product, inventory_key: "product:LIQ", note: "Liquid alum, 8.3 wt% Al2O3 (about 48 % as the 14-hydrate), 9.0 t/h; allocated with the solid by Al2O3 content (D-011)"}
+    - {chemical: aluminium-sulfate/liquid-alum, role: co-product, inventory_key: "product:LIQ", note: "Liquid alum, 8.3 wt% Al2O3, all dissolved (about 48 % as the 14-hydrate), 9.0 t/h; allocated with the solid by Al2O3 content (D-011)"}
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.003 t of 400 kPa(a) live steam per t of melt (UNIDO 1991), 19 kW, counted as heat delivered"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "10 kWh per t of solid product (UNIDO 1991): agitators and pumps 5 kWh per t of melt, belt, crusher and screens 5 kWh per t of solid"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.45 MW to cooling water: vapour condenser 0.85, cooling belt 0.31, liquid alum cooler 0.29"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.47 MW to cooling water: vapour condenser 0.85, cooling belt 0.31, liquid alum cooler 0.31"}
 basis:
   capacity: "36 kt/a of solid aluminium sulfate (4.5 t/h) and 72 kt/a of liquid alum (9.0 t/h) in 8000 h; the solid as UNIDO 1991's case study, the liquid ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000
@@ -87,7 +92,7 @@ basis:
 references:
   - {title: "UNIDO (1991) Workshop on co-products and by-products of the Bayer alumina production, Budapest, 25 Nov - 6 Dec 1991 (UNIDO Open Archive document 20020): section 2.4 Production of aluminium sulphate (grades, routes, Tables 2.4-1 to 2.4-3), section 4.1.12 case study of an aluminium sulphate plant (Tables 4.1-1 to 4.1-8)", url: "https://downloads.unido.org/ot/48/04/4804520/20001-_20020.pdf"}
   - {title: "US EPA (2022) Aluminum Sulfate Supply Chain Profile, EPA 817-F-22-011: route, reaction (Figure 1), forms, US production 796 M kg (2019), uses", url: "https://www.epa.gov/system/files/documents/2023-03/Aluminum+Sulfate+Supply+Chain+Profile.pdf"}
-  - {title: "Hobday, R.W. (Allied Corporation, 1982) US 4 332 778 A, Non-evaporative process for the production of aluminum sulfate: digestion at 110-125 degC with 66 Be acid, alum liquors 6-11 % Al2O3, 17 % products", url: "https://patents.google.com/patent/US4332778"}
+  - {title: "Hobday, R.W. (Allied Corporation, 1982) US 4 332 778 A, Non-evaporative process for the production of aluminum sulfate: digestion of bauxite or clay at 110-125 degC with 66 Be acid, alum liquors 6-11 % Al2O3, 17 % products", url: "https://patents.google.com/patent/US4332778"}
   - {title: "Garza, F.I., Garza, J.W. and Garza, J.L. (Chameleon Industries, 2021) US 10 954 135 B2, System and method of preparing aluminum sulfate: background on liquid alum (93-98 % acid with aluminium hydroxide, diluted and cooled), Table 1 (8.0-8.4 % Al2O3, 48-49 % dry alum)", url: "https://patents.google.com/patent/US10954135B2/en"}
   - {title: "Wagman, D.D. et al. (1982) The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2: Table 29:Al pp. 2-127 to 2-129 (gibbsite, Al2(SO4)3 and its 6- and 18-hydrates)", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"}
   - {title: "Hemingway, B.S. and Robie, R.A. (1977) Enthalpies of formation of low albite, gibbsite and NaAlO2; revised values. J. Res. U.S. Geol. Surv. 5: gibbsite -1293.13 kJ/mol (a cross-check of the NBS value)", url: "https://www.usgs.gov/publications/enthalpies-formation-low-albite-naalsi3o8-gibbsite-aloh3-and-naalo2-revised-values"}

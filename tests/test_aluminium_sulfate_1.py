@@ -85,17 +85,21 @@ def test_products_and_specs(streams, comps):
     assert 0.17 <= _al2o3(streams["S11"], comps) <= 0.18
     assert _al2o3(streams["S15"], comps) == pytest.approx(0.083, abs=1e-4)
     assert 0.080 <= _al2o3(streams["S15"], comps) <= 0.084
+    n15 = _kmol(streams["S15"], comps)
+    assert n15.get("ATH", 0.0) == pytest.approx(0.0, abs=1e-6)  # the trim dissolved the hydrate
+    assert n15.get("H2SO4", 0.0) * comps["H2SO4"]["molar_mass"] / streams["S15"]["flow"]["value"] < 2e-5
 
 
 def test_duty_table(streams):
     """D-007's table states the energy streams' duties."""
     design = _text("DESIGN.md")
-    for sid in ("Q00", "Q01", "Q04", "Q05", "Q06", "P1", "P2"):
+    for sid in ("Q00", "Q01", "Q04", "Q05", "Q06", "Q07", "P1", "P2"):
         duty = streams[sid]["duty"]["value"]
         row = re.search(rf"\| {sid} \|[^|]*\| ([0-9.]+) \|", design)
         assert row, sid
         assert float(row.group(1)) == pytest.approx(duty, abs=0.06), sid
     assert streams["Q01"]["duty"]["provenance"] == "calculated"
+    assert streams["Q07"]["duty"]["provenance"] == "calculated"
     # the residual of D-005: Q02 + Q03 is what is left of Q01 after the evaporation
     rest = streams["Q02"]["duty"]["value"] + streams["Q03"]["duty"]["value"]
     assert rest / streams["Q01"]["duty"]["value"] == pytest.approx(0.2165, abs=0.002)
@@ -116,6 +120,7 @@ def test_allocation_follows_al2o3(streams, comps):
 def test_lci_links():
     maps = _load("lca/mappings.yaml")["exchanges"]
     assert maps["feed:ACF"]["dataset"]["path"] == "processes/sulfuric-acid-1/lca/dataset.yaml"
+    assert maps["feed:ACL"]["dataset"]["path"] == "processes/sulfuric-acid-1/lca/dataset.yaml"
     assert "feed:HYD" not in maps
     flows = {f["key"]: f for f in _load("lca/lca.yaml")["flows"]}
     assert "not mapped" in flows["feed:HYD"]["missing"]

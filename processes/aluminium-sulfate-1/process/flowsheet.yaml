@@ -49,15 +49,21 @@ specs:
     source: "D-002: 72 000 t/a of liquid alum in 8000 h, ASSUMED (about half of the alumina to each form)"
   - id: dilution
     vary: {stream: S13, initial: 3500}
-    target: {stream: S15, component: ALS, quantity: fraction, basis: mass, value: 0.27240}
+    target: {stream: S15, component: ALS, quantity: fraction, basis: mass, value: 0.27851}
     provenance: assumed
-    source: "D-006: liquid alum at 8.3 wt% Al2O3 in total (US 10 954 135 B2 Table 1: 8.0 to 8.4 %; about 48 % as the 14-hydrate), which with the melt's 2.19 % of its alumina as unreacted hydrate is 0.27240 kg Al2(SO4)3 per kg (scripts/balance.py prints it)"
+    source: "D-006: liquid alum at 8.3 wt% Al2O3 in total (US 10 954 135 B2 Table 1: 8.0 to 8.4 %; about 48 % as the 14-hydrate), all of it dissolved after the acid trim R401: 0.27851 kg Al2(SO4)3 per kg (scripts/balance.py prints it)"
+  - id: trim
+    vary: {stream: S18, initial: 50}
+    target: {stream: S14, component: H2SO4, quantity: ratio, basis: mole, per: {stream: S14, component: ATH}, value: 1.501}
+    provenance: assumed
+    source: "D-006: sulfuric acid dosed to the liquid alum tank at 1.501 mol per mol of the melt's unreacted hydrate (the stoichiometric 1.5 with a 0.07 % margin, so that the hydrate stays the key), so that R401 dissolves it: no free alumina and about 5 ppm free acid in the liquid alum (US 10 954 135 B2 Table 1), ASSUMED"
 
 feeds:
   - {id: HYD, title: "Aluminium hydroxide (Bayer hydrate, 12 wt% moisture)", category: raw_material, ports: [{id: out, direction: out}]}
   - {id: ACF, title: "Sulfuric acid 98.5 wt%", category: raw_material, ports: [{id: out, direction: out}]}
   - {id: PWF, title: "Process water to the repulper", category: raw_material, ports: [{id: out, direction: out}]}
   - {id: DWF, title: "Process water to the liquid alum dilution", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACL, title: "Sulfuric acid 98.5 wt% to the liquid alum trim", category: raw_material, ports: [{id: out, direction: out}]}
   - id: LPS
     title: LP steam 400 kPa(a), direct injection
     category: utility
@@ -122,12 +128,13 @@ blocks:
       - {id: cw, direction: out, kind: energy}
       - {id: power, direction: in, kind: energy}
   - id: LQA
-    title: Liquid alum (dilution and cooling)
+    title: Liquid alum (dilution, acid trim and cooling)
     class: Mixing
     ports:
       - {id: melt, direction: in}
       - {id: cnd, direction: in}
       - {id: dw, direction: in}
+      - {id: acid, direction: in}
       - {id: liq, direction: out}
       - {id: hl, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
@@ -233,14 +240,31 @@ steps:
   # ---------------------------------------------------------------- liquid alum (D-006)
   - id: M401
     block: LQA
-    title: Liquid alum dilution tank T-401 (melt, condensate, water)
+    title: Liquid alum dilution tank T-401 (melt, condensate, water, trim acid)
     class: Mixing
     links: [{target: equipment, ref: T-401}]
     ports:
       - {id: melt, direction: in, delegates: melt}
       - {id: cnd, direction: in, delegates: cnd}
       - {id: dw, direction: in, delegates: dw}
+      - {id: acid, direction: in, delegates: acid}
       - {id: out, direction: out}
+  - id: R401
+    block: LQA
+    title: Acid trim in T-401 (the melt's unreacted hydrate dissolved)
+    class: ReactingChemicals
+    reactions: [TRIM]
+    reactor: conversion
+    energy_port: heat
+    hazard:
+      mtt: 373.15
+      provenance: assumed
+      source: "D-009: the dilute liquor boils near 373 K at atmospheric pressure, ASSUMED; the trim reacts 0.3 kmol/h of hydrate in 9 t/h of liquor. No TD24 (none found, never estimated)"
+    links: [{target: equipment, ref: T-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
   - id: E401
     block: LQA
     title: Liquid alum cooler E-401
@@ -250,6 +274,7 @@ steps:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: liq}
       - {id: hl, direction: in, kind: energy, delegates: hl}
+      - {id: hr, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy, delegates: cw}
 
 streams:
@@ -264,7 +289,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
         pressure: {value: 101.325, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {ATH: 0.88, H2O: 0.12}, provenance: given, source: "UNIDO 1991 section 2.4.3.2 and Table 4.1-1: adhesive moisture 11 to 12 %, Al2O3 57.5 to 58.5 %; 88 wt% Al(OH)3 holds 57.5 % Al2O3 (D-003)"}
-        flow: {value: 2666.78, provenance: calculated, source: 'cheme process propagate: spec rate (S11 t/a 36000)', fingerprint: 2afbfbb241a341e4}
+        flow: {value: 2666.78, provenance: calculated, source: 'cheme process propagate: spec rate (S11 t/a 36000)', fingerprint: 01324b96325b77bb}
   - id: S02
     title: Process water to the repulper (with the steam's condensate)
     from: PWF.out
@@ -276,7 +301,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 2938.71, provenance: calculated, source: 'cheme process propagate: spec rate (1.10197 x S01)', fingerprint: 2afbfbb241a341e4}
+        flow: {value: 2938.71, provenance: calculated, source: 'cheme process propagate: spec rate (1.10197 x S01)', fingerprint: 01324b96325b77bb}
   - id: S03
     title: Hydrate slurry to the digesters
     from: M101.out
@@ -300,7 +325,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: given, source: "UNIDO 1991 Tables 4.1-1 and 4.1-4: 98.0 to 98.5 %; sulfuric-acid-1's 98.5 wt% product (D-003)"}
-        flow: {value: 4394.93, provenance: calculated, source: 'cheme process propagate: spec rate (1.64803 x S01)', fingerprint: 2afbfbb241a341e4}
+        flow: {value: 4394.93, provenance: calculated, source: 'cheme process propagate: spec rate (1.64803 x S01)', fingerprint: 01324b96325b77bb}
   - id: S16
     title: Hydrate slurry and acid into the digesters
     from: M102.out
@@ -320,7 +345,7 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 388.15, provenance: assumed, source: "D-004: at the boil, inside US 4 332 778 A's 110 to 125 degC digestion, ASSUMED"}
+        temperature: {value: 388.15, provenance: assumed, source: "D-004: at the boil, ASSUMED; US 4 332 778 A's 110 to 125 degC for bauxite and clay liquors is the analogue"}
         pressure: {value: 101.325, provenance: assumed, source: "D-004: atmospheric, vented to the condenser"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         flow: {value: 10000.4, provenance: calculated, source: 'cheme process propagate: reactor R101 from S16', fingerprint: ae7df54d07f1d217}
@@ -419,19 +444,43 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
-        flow: {value: 3499.56, provenance: calculated, source: 'cheme process propagate: spec dilution (S15 ALS mass fraction 0.2724)', fingerprint: 2afbfbb241a341e4}
+        flow: {value: 3451.52, provenance: calculated, source: 'cheme process propagate: spec dilution (S15 ALS mass fraction 0.27851)', fingerprint: 01324b96325b77bb}
+  - id: S18
+    title: Sulfuric acid 98.5 wt% to the liquid alum trim
+    from: ACL.out
+    to: M401.acid
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: sulfuric-acid-1's product (313.15 K)"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: given, source: "sulfuric-acid-1's 98.5 wt% product, as S04 (D-003)"}
+        flow: {value: 48.0396, provenance: calculated, source: 'cheme process propagate: spec trim (S14 H2SO4 per S14 ATH (mole) 1.501)', fingerprint: 01324b96325b77bb}
   - id: S14
-    title: Diluted liquor to the cooler
+    title: Diluted liquor with the trim acid
     from: M401.out
+    to: R401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 331.73, provenance: assumed, source: "scripts/balance.py: S08, S12, S13 and S18 mixed adiabatically on the liquid basis (D-007)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 8999.98, provenance: calculated, source: 'cheme process propagate: mixer M401 from S08 S12 S13 S18', fingerprint: 68ded150fec9615f}
+        composition: {basis: mole_fraction, values: {ATH: 0.000874969, H2SO4: 0.00131301, ALS: 0.0195011, H2O: 0.978311}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S08 S12 S13 S18', fingerprint: e4ce9b292cd86b8e}
+  - id: S17
+    title: Diluted liquor, hydrate dissolved, to the cooler
+    from: R401.out
     to: E401.in
     template: mixture
     state:
       design:
-        temperature: {value: 331.54, provenance: assumed, source: "scripts/balance.py: S08, S12 and S13 mixed adiabatically on the liquid basis (D-007)"}
-        pressure: {value: 200, provenance: assumed, source: "D-006: pumped"}
+        temperature: {value: 331.73, provenance: assumed, source: "scripts/balance.py: as S14, the trim's small heat taken out in E401 (Q07, D-007)"}
+        pressure: {value: 200, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 8999.98, provenance: calculated, source: 'cheme process propagate: mixer M401 from S08 S12 S13', fingerprint: f293b57a47e4cb42}
-        composition: {basis: mole_fraction, values: {ATH: 0.000869893, H2SO4: 0.0, ALS: 0.0193879, H2O: 0.979742}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S08 S12 S13', fingerprint: ba91812baa983941}
+        flow: {value: 8999.98, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 8e25f2b92237be03}
+        composition: {basis: mole_fraction, values: {ATH: 0.0, H2SO4: 5.56013e-07, ALS: 0.0199212, H2O: 0.980078}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S14', fingerprint: 84c7c61b27ea010c}
   - id: S15
     title: Liquid alum (8.3 wt% Al2O3) to storage
     from: E401.out
@@ -442,15 +491,16 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "D-006: cooled to 35 degC for storage, ASSUMED"}
         pressure: {value: 101.325, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 8999.98, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S14', fingerprint: 9ee8f63c12271c00}
-        composition: {basis: mole_fraction, values: {ATH: 0.000869893, H2SO4: 0.0, ALS: 0.0193879, H2O: 0.979742}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S14', fingerprint: 9ee8f63c12271c00}
+        flow: {value: 8999.98, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S17', fingerprint: d188ec2caea105fa}
+        composition: {basis: mole_fraction, values: {ATH: 0.0, H2SO4: 5.56013e-07, ALS: 0.0199212, H2O: 0.980078}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S17', fingerprint: d188ec2caea105fa}
   # ---------------------------------------------------------------- energy (D-007)
   - {id: Q00, title: "LP steam injected into the repulper", kind: energy, from: LPS.m101, to: M101.steam, state: {design: {duty: {value: 19.25, provenance: assumed, source: "scripts/balance.py: 0.003 t of 400 kPa(a) saturated steam per t of melt (UNIDO 1991 Table 4.1-4) over water at 298.15 K (IAPWS-95), D-007"}}}}
   - {id: P1, title: "Repulper and digester agitators, slurry, acid, melt and liquid alum pumps", kind: energy, from: POWER.dig, to: M101.power, state: {design: {duty: {value: 43.9, provenance: assumed, source: "scripts/balance.py: 5 kWh per t of melt, half of UNIDO 1991 Table 4.1-4's 10 kWh/t (the split ASSUMED), D-007"}}}}
   - {id: P2, title: "Cooling belt drive, crusher, screens, elevators and dust filter fan", kind: energy, from: POWER.sol, to: X301.power, state: {design: {duty: {value: 22.5, provenance: assumed, source: "scripts/balance.py: 5 kWh per t of solid product, the other half of UNIDO 1991 Table 4.1-4's 10 kWh/t, D-007"}}}}
-  - {id: Q01, title: "Heat of reaction to the digesters' boiling", kind: energy, from: R101.heat, to: D101.heat, state: {design: {duty: {value: 964.999, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S16 S05', fingerprint: b06a1f4145de047c}}}}
+  - {id: Q01, title: "Heat of reaction to the digesters' boiling", kind: energy, from: R101.heat, to: D101.heat, state: {design: {duty: {value: 964.999, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S16 S05', fingerprint: 5b562656bea18902}}}}
   - {id: Q02, title: "Heat the melt carries above the crystalline hydrate, to the cooling belt", kind: energy, from: D101.hs, to: CB301.hs, state: {design: {duty: {value: 107.2, provenance: assumed, source: "scripts/balance.py: what is left of Q01 after D101's evaporation (the melt's enthalpy above the crystalline hydrate and the losses, L-2), in proportion to the melt to the belt, D-007"}}}}
   - {id: Q03, title: "Heat the melt carries above the crystalline hydrate, to the liquid alum cooler", kind: energy, from: D101.hl, to: E401.hl, state: {design: {duty: {value: 101.8, provenance: assumed, source: "scripts/balance.py: as Q02, the melt to the liquid alum, D-007"}}}}
   - {id: Q04, title: "Vapour condenser to cooling water", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 848.9, provenance: assumed, source: "scripts/balance.py: S06 condensed at its heat of vaporization at 388.15 K (thermo 0.6.1) and cooled to 323.15 K, D-007"}}}}
   - {id: Q05, title: "Cooling belt to cooling water", kind: energy, from: CB301.cw, to: CW.cb301, state: {design: {duty: {value: 313.7, provenance: assumed, source: "scripts/balance.py: S09 from 388.15 to 313.15 K on the liquid basis plus Q02, D-007"}}}}
-  - {id: Q06, title: "Liquid alum cooler to cooling water", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 291.7, provenance: assumed, source: "scripts/balance.py: S14 cooled to 308.15 K on the liquid basis plus Q03; heat of dilution left out (L-2), D-007"}}}}
+  - {id: Q07, title: "Heat of the acid trim to the liquid alum cooler", kind: energy, from: R401.heat, to: E401.hr, state: {design: {duty: {value: 16.5554, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S14 S17', fingerprint: 9979ad800a4ab54b}}}}
+  - {id: Q06, title: "Liquid alum cooler to cooling water", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 309.0, provenance: assumed, source: "scripts/balance.py: S17 cooled to 308.15 K on the liquid basis plus Q03 and Q07; heat of dilution left out (L-2), D-007"}}}}

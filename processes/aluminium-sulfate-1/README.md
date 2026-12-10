@@ -31,14 +31,15 @@ modelled (DESIGN.md D-001).
 | section | what | source |
 |---|---|---|
 | Repulper M-101 | hydrate (12 wt% moisture) in water with a little live steam | UNIDO 1991 Tables 4.1-1, 4.1-4 |
-| Digesters R-101 A/B | slurry and acid in UNIDO's ratios, hydrate 2 % short of the acid, 388 K at the boil; no free acid in the product | UNIDO 1991 Tables 2.4-2, 4.1-4; US 4 332 778 A (110-125 degC) |
+| Digesters R-101 A/B | slurry and acid in UNIDO's ratios, acid limiting (hydrate 2.2 % in excess), 388 K at the boil (ASSUMED); no free acid in the product | UNIDO 1991 Tables 2.4-2, 4.1-4; US 4 332 778 A (110-125 degC for bauxite or clay, an analogue) |
 | Water boiled off | 0.14 t per t of melt, the difference between UNIDO's inputs and its product | UNIDO 1991 Table 4.1-4, section 2.4.2.3 |
 | Heat of reaction | -374.6 kJ per mol of Al2(SO4)3 to the 14-hydrate | NBS tables, interpolated hydrate (ASSUMED) |
 | Cooling belt CB-301, crusher X-301 | melt solidified and cooled to 313 K, crushed and screened | UNIDO 1991 section 2.4.4 (Sandvik-type belt) |
-| Liquid alum T-401, E-401 | melt diluted with the condensate and water to 8.3 wt% Al2O3, cooled to 308 K | US 10 954 135 B2 Table 1 (8.0-8.4 %) |
+| Liquid alum T-401, E-401 | melt diluted with the condensate and water to 8.3 wt% Al2O3, the unreacted hydrate dissolved with a little acid, cooled to 308 K | US 10 954 135 B2 Table 1 (8.0-8.4 %) |
 
-Per t of solid product before allocation: 593 kg of hydrate, 977 kg of 98.5 wt% acid, 1431 kg of
-process water, 4.3 kWh of steam heat, 14.8 kWh of electricity, 323 kWh to cooling water; 2 t of
+Per t of solid product before allocation: 593 kg of hydrate, 988 kg of 98.5 wt% acid (11 of it
+the liquid alum's trim), 1420 kg of process water, 4.3 kWh of steam heat, 14.8 kWh of
+electricity, 327 kWh to cooling water; 2 t of
 liquid alum besides. Per t of melt the hydrate, acid, water, steam and power are UNIDO's 304 kg,
 501 kg, 335 kg (with the steam's condensate), 3 kg and 10 kWh (the liquid alum's share takes
 5 kWh). No waste stream.
@@ -47,7 +48,7 @@ liquid alum besides. Per t of melt the hydrate, acid, water, steam and power are
 
 - **One plant's figures.** The feed ratios and the power are one 1991 pre-feasibility design;
   the benchmarks in `benchmarks/inorganic-chemicals.yaml` can only check the transcription.
-- **The heat balance has a residual.** 13.6 % of the heat of reaction is left after UNIDO's
+- **The heat balance has a residual.** 13.6 % of the heat of reaction (209 of 1531 kW) is left after UNIDO's
   evaporation; the model assigns it to the hot melt (its enthalpy of melting, not in the sources
   read) and sends it to cooling water. The 14-hydrate's formation enthalpy is interpolated
   (DESIGN.md D-004, D-005, L-2).

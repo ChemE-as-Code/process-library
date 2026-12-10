@@ -28,6 +28,10 @@ feeds:
     terminal: PWF
     source_of_values: "UNIDO 1991 Table 4.1-4: 0.332 m3 per t of product, with the 0.003 t of live steam's condensate, 1.102 kg per kg of hydrate (D-003)"
     composition_wt_percent: {water: 100}
+  - name: Sulfuric acid 98.5 wt% to the liquid alum trim
+    terminal: ACL
+    source_of_values: "solved for 1.501 mol H2SO4 per mol of the melt's unreacted hydrate (D-006)"
+    composition_wt_percent: {sulfuric acid: 98.5, water: 1.5}
   - name: Process water to the liquid alum dilution
     terminal: DWF
     source_of_values: "solved for 8.3 wt% Al2O3 in the liquid alum together with the digester condensate (D-006)"
@@ -35,10 +39,10 @@ feeds:
 products:
   - name: Solid aluminium sulfate (iron-free dry alum)
     terminal: PROD
-    purity: "17.5 wt% Al2O3 (17.1 % water-soluble, 0.38 % as unreacted hydrate), no free acid, about 14 water per Al2(SO4)3, crushed and screened, at 313 K. UNIDO 1991 Table 2.4-2: at least 17.0 % Al2O3, at most 0.01 % free acid and 0.035 % Fe (Hungarian grade I); the Almasfuzito product 17.0-17.5 % Al2O3, 0.2-0.4 % alkalinity as Al2O3, 0.004-0.006 % Fe (D-001, D-006)"
+    purity: "17.5 wt% Al2O3 (17.1 % water-soluble, 0.38 % as unreacted hydrate), no free acid, about 14 water per Al2(SO4)3, crushed and screened, at 313 K. UNIDO 1991 Table 2.4-2: at least 17.0 % Al2O3, at most 0.01 % free acid and 0.035 % Fe (Hungarian grade I); the MOTIM (Mosonmagyarovar) product 17.0-17.5 % Al2O3, 0.2-0.4 % alkalinity as Al2O3, 0.004-0.006 % Fe (D-001, D-006)"
   - name: Liquid alum
     terminal: LIQ
-    purity: "8.3 wt% Al2O3 (about 48 % as the 14-hydrate), no free acid, at 308 K. US 10 954 135 B2 Table 1: 8.0 to 8.4 % Al2O3, 48 to 49 % dry alum (D-006)"
+    purity: "8.3 wt% Al2O3, all dissolved (the melt's unreacted hydrate dissolved with a 5.3 g/kg acid trim), about 48 % as the 14-hydrate, about 5 ppm free acid, at 308 K. US 10 954 135 B2 Table 1: 8.0 to 8.4 % Al2O3, 48 to 49 % dry alum (D-006)"
 utilities:
   - {name: LP steam, pressure_kPa_a: 400, saturation_K: 416.8, use: "live steam into the hydrate repulper, 0.003 t per t of melt (UNIDO 1991 Table 4.1-4)", note: "level given by UNIDO; the use as start-up and trim heat ASSUMED"}
   - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-007); the vapour condenser, the cooling belt and the liquid alum cooler"}
@@ -48,7 +52,7 @@ site:
   atmospheric_pressure_kPa: 101.325
   design_ambient_K: 298.15
 assumptions:
-  - "Continuous digestion in two stirred, acid-proof lined digesters in series at the boil (388 K, atmospheric), modelled as one conversion step; the acid is converted completely and the hydrate fed 2 % short of the acid's stoichiometric need (UNIDO 1991 Tables 2.4-2 and 4.1-4; D-004). UNIDO's plant ran batches (27 a day); continuous digestion in series-connected reactors is the practice UNIDO names for the ore route (D-002)."
+  - "Continuous digestion in two stirred, acid-proof lined digesters in series at the boil (388 K, atmospheric), modelled as one conversion step; the acid is limiting and converted completely, the hydrate in a 2.2 % excess (UNIDO 1991 Tables 2.4-2 and 4.1-4; D-004). UNIDO's plant ran batches (27 a day); continuous digestion in series-connected reactors is the practice UNIDO names for the ore route (D-002)."
   - "The water the heat of reaction boils off is the difference between UNIDO's inputs and its product, 0.140 t per t (D-005); the heat balance shows 13.6 % of the heat of reaction left over, which the melt carries to the belt and the cooler (L-2)."
   - "One melt for both forms: the solid by solidification on a water-cooled steel belt (UNIDO 1991 section 2.4.4), the liquid by dilution of the same melt with the condensate and water (US 10 954 135 B2 background: react, dilute, cool). 36 kt/a solid as UNIDO's case study, 72 kt/a liquid ASSUMED (D-002, D-006)."
   - "No iron removal, no insoluble residue: the hydrate route needs neither (UNIDO 1991 section 2.4.2.2); the 0.6 kg of sodium chlorate per 6.2 t batch of UNIDO's Table 4.1-3 (about 0.1 g/kg) is left out (D-003)."
