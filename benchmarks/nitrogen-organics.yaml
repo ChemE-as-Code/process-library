@@ -59,6 +59,9 @@
 # US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
 # independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
 # ethanolamines was found, so both KPIs record no_open_reference.
+# Ethylamines (ethylamines-1, #1434): the dataset takes its yields from US 4,314,084 A, so that
+# patent is not bound; the ethanol KPI is bound to the slates and carbon efficiency of
+# US 4,255,357 A's examples, another laboratory study; no open plant figure for the ammonia.
 # Adiponitrile (adiponitrile-1, #673): benchmarks must be independent of the dataset
 # (docs/benchmarks.md). The dataset takes its 89 % adiponitrile yield on acrylonitrile from
 # US 4 789 442 A (Asahi, lead cathode, potassium phosphate), so that patent is not bound. The
@@ -295,6 +298,26 @@ kpis:
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
 
+  ethylamines-specific-ethanol:
+    title: Ethanol consumption per kg of ethylamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    references:
+      - id: us4255357-carbon-efficiency
+        range: [1.196, 1.280]
+        basis: unallocated
+        note: "Derived from US 4,255,357 A, Examples 1 to 4: the mono/di/tri ratios 4.0/3.3/1, 4.3/3.5/1, 2.8/2.2/1 and 1.2/3.1/1 (read as molar; the patent does not state the basis) with the carbon efficiency to ethylamines above 98 %: ethanol per kg of amines is (MEA + 2 DEA + 3 TEA) x 46.069 / (amine mass) / efficiency, 1.196 kg/kg (Example 2 at 100 %) to 1.280 kg/kg (Example 4 at 98 %). A laboratory reactor's yield at other slates, not a plant's net use with its recovery losses; independent of the dataset's yields (US 4,314,084 A)."
+        conditions: {technology: "vapour-phase amination of ethanol with ammonia and hydrogen over supported nickel or cobalt, 170 C, 235 psig, laboratory reactor", year: 1981}
+        source:
+          citation: "US 4,255,357 A, Catalytic process for preparing ethyl amines (1981)"
+          url: https://patents.google.com/patent/US4255357A/en
+          locator: "Examples 1 to 4"
+          kind: other
+          accessed: "2026-12-10"
+  ethylamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethylamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethylamines found (searched 2026-12-10: Google Patents US 4,314,084 A, US 4,255,357 A, EP 0 379 939 A1, US 7,642,382 B2, US 4,152,219 A, US 4,407,703 A, US 5,840,987 A read; they give feed ratios and yields, not a net use). The stoichiometric use is one NH3 per amine: 0.282 kg/kg at the dataset's 39.3/49.2/11.5 wt% MEA/DEA/TEA (0.378 kg/kg for pure MEA to 0.168 for pure TEA); the ammonia lost with the purge is a design assumption."
+
 datasets:
   - process: caprolactam-1
     dataset: caprolactam-from-cyclohexanone-oxime-by-beckmann-rearrangement-in-oleum-100-kt-a
@@ -393,3 +416,9 @@ datasets:
     kpis:
       ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
       ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+  - process: ethylamines-1
+    dataset: ethylamines-mea-dea-tea-from-ethanol-ammonia-and-hydrogen-about-4-t-h
+    conditions: {technology: "gas-phase amination of ethanol with ammonia and hydrogen (4/1/1 mol) over cobalt on neutral alumina at 489 K and 1825 kPa(a), hydrogen loop with a water-washed purge, ammonia column, MEA/DEA columns, TEA by phase separation, ethanol recovery", basis: "concept balance, the reactor feed and yields of US 4,314,084 A, ASSUMED separator splits and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      ethylamines-specific-ethanol: {expression: feed:ETOHF / (product:MEAP + product:DEAP + product:TEAP), per: product:DEAP, reference: us4255357-carbon-efficiency}
+      ethylamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:DEAP}

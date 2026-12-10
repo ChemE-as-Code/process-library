@@ -1,0 +1,100 @@
+# Goal and scope of the ethylamines-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of diethylamine from the design case of process/flowsheet.yaml, before
+# allocation; MEA, DEA and TEA are co-products, allocated by mass. This study links no
+# background, so every feed, utility and waste carries `missing:` with the activity it should
+# connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the ethanol to ethanol-1, the ammonia to
+# ammonia-1, the hydrogen to hydrogen-1, the steam as heat, the scrubber water to deionised
+# water and the wastewater to treatment by mass; the shared lci/mappings.yaml links electricity
+# and cooling water through its proxies; the purge gas's flaring stays a gap.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of mono-, di- and triethylamine made by the
+  gas-phase amination of ethanol with ammonia and hydrogen over a cobalt catalyst, with the
+  recycle of hydrogen, ammonia and ethanol and a distillation train, at the concept stage: which
+  raw materials, utilities, wastes and emissions the plant exchanges per kg of each ethylamine,
+  as the foreground for a cradle-to-gate study with the library's ethanol, ammonia and hydrogen.
+functional_unit: {product: DEAP, amount: 1, unit: kg, source: "1 kg of diethylamine (modelled 99.9 wt%) at the plant gate to storage, stream S21 (D-002, D-006); MEA (S20) and TEA (S23) are co-products allocated by mass (D-010)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Ethanol, ammonia and hydrogen at 1/4/1 mol over cobalt on neutral alumina in a cooled multitubular fixed bed at 473 to 489 K and 1825 kPa(a), GHSV 1000 h-1 (US 4,314,084 A): 95.98 % ethanol conversion per pass, amine split 39/49/12 wt% MEA/DEA/TEA, 2.67 % of the ethanol to hydrocarbons; recycle gas with a 5 % purge washed with water, ammonia column at 1700 kPa(a), MEA and DEA overhead at 200 kPa(a) and the MEA/DEA column at 300 kPa(a) (after US 4,152,219 A), TEA by phase separation and distillation (US 5,840,987 A), ethanol recovered from the reaction water and recycled; 32 kt/a of ethylamines in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [MEAP, DEAP, TEAP]
+  source: >-
+    D-010: mass allocation between the three ethylamines (39.3, 49.2 and 11.5 % of the product
+    mass). They come from one reactor, whose split is set by one variable (the ammonia ratio)
+    for all three at once, and one separation train, so no product can be singled out as the
+    cause of a feed or a utility and subdivision is not possible; the purge gas and the
+    wastewater are wastes. The ethylamines are chemically similar amines sold by mass; no open,
+    dated prices were sourced.
+  deviation: >-
+    The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
+    allocation. No open, dated prices of MEA, DEA and TEA were sourced in this run (open input,
+    DESIGN.md O-5), so the ratio is not shown; mass is used as the physical basis for three
+    similar co-products of one reactor and train, as methylamines-1 and ethanolamines-1 do, and
+    is to be checked against the price ratio once prices are sourced.
+flows:
+  # --- raw materials
+  - key: feed:ETOHF
+    missing: "linked to processes/ethanol-1 (lca/mappings.yaml): anhydrous ethanol by direct hydration of ethylene, per kg; bioethanol-1 is the bio-based alternative (D-003)"
+    source: "flowsheet stream S1, 1.211 kg per kg of ethylamines (D-002, D-003)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous liquid ammonia"
+    source: "flowsheet stream S2, 0.283 kg per kg of ethylamines (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming with PSA"
+    source: "flowsheet stream S7, 5.4 g per kg of ethylamines (D-003, D-004)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S26, the purge-gas scrubber water, 0.125 kg per kg of ethylamines (D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P3 (feed pumps, K-101, column pumps), 0.032 kWh per kg of ethylamines (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 and Q4: the feed vaporiser E-101 and the C-101 reboiler, 1.306 kWh per kg of ethylamines (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q6, Q8, Q10 and Q12: the reboilers of C-102 to C-105, 0.540 kWh per kg of ethylamines (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3, Q5, Q7, Q9, Q11 and Q13: E-103 and the column condensers and coolers, 2.052 kWh per kg of ethylamines (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "the reaction water with about 400 ppm(wt) ethanol to the site's biological wastewater treatment"}
+    missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml); connect to: treatment of wastewater, average, per m3"
+    source: "flowsheet stream S25, 0.598 kg per kg of ethylamines (D-007)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the washed recycle-gas purge (hydrogen and methane with 1.6 wt% ammonia) burnt in the site's flare"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: flaring of a hydrogen and methane purge gas, per kg; its combustion CO2 (about 2.4 kg per kg of purge, from the methane) is not counted as an emission here"
+    source: "flowsheet stream S27, 25.8 g per kg of ethylamines (ASSUMED 5 % purge of the recycle gas, D-005)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ammonia, hydrogen and the amines from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [V-102], reason: "The ammonia, ethanol and amine tanks (ammonia and MEA under pressure, the others under nitrogen) are not estimated; their vents go to the flare or a scrubber (D-009, D-010)."}
+  - {id: catalyst-regeneration, method: non-routine, equipment: [R-101], reason: "Catalyst reduction, regeneration and replacement are not modelled: no open source gave the catalyst's life (O-3, D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with ethanol, ammonia and hydrogen supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1434, clean-room build from open sources, unreviewed"
