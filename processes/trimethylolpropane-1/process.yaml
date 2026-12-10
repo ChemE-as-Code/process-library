@@ -1,0 +1,116 @@
+# Process Atlas manifest of trimethylolpropane-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: trimethylolpropane-1
+title: Trimethylolpropane by aldol and crossed Cannizzaro reaction with sodium formate co-product (40 kt/a)
+summary: >-
+  A continuous polyol plant: n-butyraldehyde reacts with an eightfold excess of formaldehyde and
+  caustic soda in water to trimethylolpropane and sodium formate; the excess formaldehyde is
+  stripped and recycled, the TMP extracted with ethyl acetate and vacuum-distilled, and the
+  formate crystallised. Concept stage, 40 kt/a, loops solved by core's design specifications,
+  preliminary LCI.
+description: |
+  n-Butyraldehyde, 20 wt% formaldehyde (8 mol per mol) and caustic soda (1.1 mol per mol) react
+  in water in an adiabatic reactor from 301 K to 333 K in about an hour, as in Celanese's
+  continuous process of US 3 183 274 A: two formaldehyde add to the aldehyde (aldol), and a
+  third reduces the 2,2-dimethylolbutanal to trimethylolpropane while it is oxidised to formate
+  (crossed Cannizzaro), 90 % of theory on the butyraldehyde (the patent's figure); the rest
+  forms heavies (ditrimethylolpropane and formals, lumped). The free caustic is neutralised with
+  formic acid. A stripping column at 300 kPa(a) takes the excess formaldehyde overhead as 20 wt%
+  formalin, which a methanol column frees of the Cannizzaro methanol before it returns; the
+  stripper's overhead heats the evaporator that concentrates the liquor to 44.5 wt% water and
+  20 wt% sodium formate (the patent's figures), the raffinate stripper and the formate
+  crystalliser. TMP is extracted with 3.24 parts ethyl acetate per part (the patent's ratio),
+  the solvent stripped and recycled, the crude dewatered and distilled at 0.4 kPa(a); the heavy
+  residue (0.117 kg/kg, 89 wt% heavies) is the feed a di-TMP recovery would use. Sodium formate
+  is crystallised from the raffinate and dried.
+
+  The material balance is solved by cheme-as-code (core ADRs 0060, 0070): seven design
+  specifications set the butyraldehyde, formalin, caustic, dilution water, formic acid, wash
+  water and solvent make-up; the recovered formalin, the evaporator condensate and the solvent
+  are tear streams; the separators are component splits (`recovery:`, ASSUMED inside the
+  patents' figures). Per kg of TMP: 0.610 kg n-butyraldehyde, 1.609 kg formalin 50 wt%, 0.745 kg
+  caustic soda 50 wt%; 0.604 kg sodium formate co-produced; 5.86 kWh of steam, 6.25 kWh to
+  cooling water. The hydrogenation route (trialkylamine-catalysed aldol, then hydrogenation of
+  the dimethylolbutanal, no formate) is the recorded variant, not modelled (DESIGN.md D-001).
+families: [oxygenates]
+keywords: [trimethylolpropane, TMP, polyol, polyhydric alcohol, n-butyraldehyde, butanal, formaldehyde, formalin, aldol addition, crossed Cannizzaro reaction, sodium hydroxide, sodium formate, dimethylolbutanal, ditrimethylolpropane, di-TMP, ethyl acetate, liquid-liquid extraction, vacuum distillation, crystallisation, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, stripping, evaporation, extraction, crystallization, centrifugation, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the separators' splits,
+# the by-product split, the steam levels and the duties' basis are assumed; the route, the feed
+# ratios, the reactor temperatures, the yield, the concentrate's composition and the extraction
+# ratios from US 3 183 274 A (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 6 blocks and 19 steps within tolerance). cheme process propagate solves
+    the feeds with seven design specifications (40 kt/a of TMP; 8 mol formaldehyde and 1.1 mol
+    NaOH per mol n-butyraldehyde and 16.1 wt% formaldehyde at the reactor inlet, 0.18 part wash
+    water and 3.24 parts ethyl acetate per part of extractor feed, all from US 3 183 274 A; the
+    formic acid at the patent's moles of neutralising acid) together with three tear streams
+    (the recovered formalin S5, the evaporator condensate S6, the solvent S20), three conversion
+    steps and nine component separators with ASSUMED splits. The reactor's heat comes from the
+    patent's adiabatic temperature rise (31 K); scripts/balance.py gives every duty and power on
+    a constant heat capacity basis (thermo 0.6.1 and chemicals 1.5.2 single values; no property
+    package of core covers these solutions), with the stripper's overhead heating the
+    evaporator, the raffinate stripper and the crystalliser, and checks every step's energy
+    balance. cheme process reactor-hazards: dT_ad 31.5 K, MTSR 333 K against an MTT of 398 K; no
+    TD24 (no open calorimetry). Preliminary gate-to-gate LCI with mass allocation between TMP
+    and sodium formate; in the Atlas build the formalin, caustic soda and formic acid are linked
+    to formaldehyde-1, chlor-alkali-1 and formic-acid-1, the steam counted as heat, the waters as
+    deionised water, and electricity, cooling water and the effluent's treatment through the
+    shared proxies; the n-butyraldehyde and ethyl acetate (no library producers), the heavy
+    residue and the methanol cut are the gaps. cheme maturity reaches no level (assumed splits);
+    the claim `maturity: concept` is the lowest value of the schema, not an evidenced level. Not
+    reviewed. Needs cheme-as-code 1.14.0.
+chemistry:
+  inputs:
+    - {chemical: n-butyraldehyde, role: feedstock, inventory_key: "feed:BA", note: "n-Butyraldehyde, taken pure, 0.610 kg/kg; no library producer (a gap)"}
+    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORM", note: "Formalin 50 wt% with 0.28 wt% methanol (formaldehyde-1), 1.609 kg/kg of solution"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.745 kg/kg of solution: 1.1 mol NaOH per mol n-butyraldehyde, consumed to formate"}
+    - {chemical: formic-acid, role: reactant, inventory_key: "feed:FAC", note: "Formic acid 85 wt% (formic-acid-1), 0.022 kg/kg, neutralises the free caustic"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised make-up dilution water of the reactor feed, 0.234 kg/kg"}
+    - {chemical: water, role: utility, inventory_key: "feed:WASH", note: "Demineralised wash water of the extraction, 0.571 kg/kg"}
+    - {chemical: ethyl-acetate, role: utility, inventory_key: "feed:ETF", note: "Ethyl acetate make-up of the extraction solvent, 5.2 g/kg; no library producer (a gap)"}
+  outputs:
+    - {chemical: trimethylolpropane, role: main-product, inventory_key: "product:TMPP", note: "Trimethylolpropane, modelled 99.97 wt%, molten to storage"}
+    - {chemical: sodium-formate, role: co-product, inventory_key: "product:NAFOP", note: "Sodium formate, crystallised and dried, 99.3 wt%, 0.604 kg/kg; mass allocation, 37.7 % of the burdens"}
+    - {chemical: ditrimethylolpropane, role: waste, inventory_key: "product:RES", note: "Heavy residue of the TMP column (89 wt% heavies standing for di-TMP and the formals, 10 wt% TMP), 0.117 kg/kg, to incineration (a gap); the feed of a di-TMP recovery, not modelled"}
+    - {chemical: methanol, role: waste, inventory_key: "product:MEOHX", note: "Methanol cut of the formaldehyde recycle (41 wt% methanol, 27 % formaldehyde, 32 % water), 0.046 kg/kg, to fuel or the formaldehyde plant (a gap)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent (dewatering overhead, crystalliser condensate, formate mother liquor), 2.03 kg/kg, to biological treatment"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "4.27 kWh/kg of MP steam 1000 kPa(a): the formaldehyde stripper C-101 and the dewatering column C-301"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.32 kWh/kg of LP steam 400 kPa(a): the solvent stripper C-202"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "0.27 kWh/kg of HP steam 3000 kPa(a): the TMP column C-302"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.028 kWh/kg: pumps, vacuum pumps, formate centrifuge and dryer (ASSUMED allowances)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "6.25 kWh/kg removed by cooling water: condensers and coolers"}
+basis:
+  capacity: "40 kt/a trimethylolpropane (5 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with formaldehyde, caustic soda and steam supply (not chosen)
+references:
+  - {title: "Robeson, M. O. (Celanese Corporation of America, filed 1956) US 3 183 274 A: Trimethylolpropane (continuous adiabatic reaction of butyraldehyde with 8 mol formaldehyde and 1.1 mol NaOH, 27-58 C; neutralisation; formaldehyde distilled at 15-30 psig and recycled; evaporation to 44.5 % water and 20 % sodium formate; ethyl acetate extraction; distillation at 3 mm Hg; 90 % yield)", url: "https://patents.google.com/patent/US3183274"}
+  - {title: "Immel, O.; Schwarz, H.-H.; Quast, H.; Bandtel, E. (Bayer AG, priority 1982) US 4 514 578 A: Process for the preparation of trimethylolpropane (3-10 mol formaldehyde, NaOH or Ca(OH)2, methanol below 0.1 mol per mol formaldehyde, yields 88.9-94.5 % on butyraldehyde)", url: "https://patents.google.com/patent/US4514578"}
+  - {title: "Merger, F.; Hettinger, P.; Hupfer, L.; Paetsch, J. (BASF AG, priority 1983) US 4 594 461 A: Preparation of trimethylolalkanes from alkanals and formaldehyde (trialkylamine-catalysed aldol and hydrogenation, the variant of D-001)", url: "https://patents.google.com/patent/US4594461"}
+  - {title: "Wada, Y.; Ishihara, K. (Koei Chemical, priority 1969) US 3 740 322 A: Recovery of ditrimethylolpropane by vacuum distillation and recrystallization (still residue of TMP made with NaOH)", url: "https://patents.google.com/patent/US3740322A/en"}
+  - {title: "Mitsubishi Gas Chemical (priority 2000) EP 1 178 030 A2: Process for recovering ditrimethylolpropane (composition of a TMP still residue)", url: "https://patents.google.com/patent/EP1178030A2/en"}
+  - {title: "Supplee, C.; Laurel, R. W.; Seaman, G. C. (Hoechst Celanese, priority 1997) US 5 948 943 A: Process improvement to produce low color trimethylolpropane (extraction and four-column refining, by-products named)", url: "https://patents.google.com/patent/US5948943"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): heat capacities, heats of vaporization, vapour pressures, normal boiling points; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/trimethylolpropane-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

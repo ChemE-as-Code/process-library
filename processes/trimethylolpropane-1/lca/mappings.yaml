@@ -1,0 +1,21 @@
+# trimethylolpropane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the formalin, the caustic soda and the formic acid to their Atlas producers, the
+# dilution and wash water to deionised water and the three steam levels counted as heat
+# delivered (kWh). Electricity, cooling water and the effluent are linked by the shared
+# lci/mappings.yaml. The n-butyraldehyde and the ethyl acetate (no library producer), the heavy
+# residue and the methanol cut stay gaps; lca/lca.yaml names the activity each should connect to
+# (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:FORM": {dataset: {path: processes/formaldehyde-1/lca/dataset.yaml, product: "product:FORMALIN"}, source: "the Atlas producer formaldehyde-1, formalin 50 wt% counted by mass of the solution, as this exchange counts it (D-003), as mdi-1 and 1-4-butanediol-1 link it"}
+  "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-003)"}
+  "feed:FAC": {dataset: {path: processes/formic-acid-1/lca/dataset.yaml, product: "product:FA"}, source: "the Atlas producer formic-acid-1, formic acid 85 wt%, per kg of solution as this exchange counts it (D-003)"}
+  "feed:DMW": {use: water, source: "demineralised make-up dilution water by mass: the shared entry is water, deionised (D-004)"}
+  "feed:WASH": {use: water, source: "demineralised wash water of the extraction by mass: the shared entry is water, deionised (D-006)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a) to C-101 and C-301, counted as heat delivered (kWh), D-008"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 400 kPa(a) to C-202, counted as heat delivered (kWh), D-008"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 3000 kPa(a) to C-302, counted as heat delivered (kWh), D-008"}

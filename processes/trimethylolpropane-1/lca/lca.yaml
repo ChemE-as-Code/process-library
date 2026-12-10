@@ -1,0 +1,126 @@
+# Goal and scope of the trimethylolpropane-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of trimethylolpropane from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the formalin to formaldehyde-1, the caustic
+# soda to chlor-alkali-1, the formic acid to formic-acid-1, the two waters to deionised water and
+# the three steam levels as heat; the shared lci/mappings.yaml links electricity, cooling water
+# and the effluent's treatment through its proxies. There the n-butyraldehyde and the ethyl
+# acetate (no library producer), the heavy residue and the methanol cut stay gaps.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of trimethylolpropane made by the aldol addition
+  and crossed Cannizzaro reaction of n-butyraldehyde with excess formaldehyde and caustic soda,
+  with formaldehyde recovery, evaporation, ethyl acetate extraction, vacuum distillation and the
+  sodium formate crystallised as a co-product, at the concept stage: which raw materials,
+  utilities, wastes and emissions the plant exchanges per kg of trimethylolpropane, as the
+  foreground for a cradle-to-gate study with the library's formaldehyde, caustic soda and formic
+  acid.
+functional_unit: {product: TMPP, amount: 1, unit: kg, source: "1 kg of trimethylolpropane (modelled 99.97 wt%), molten at the plant gate to storage, stream S32 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "n-Butyraldehyde with 8 mol formaldehyde (20 wt% in the liquor) and 1.1 mol NaOH per mol in an adiabatic reactor from 301 to 333 K for about 1 h (US 3 183 274 A), 90 % of theory to TMP; the free caustic neutralised with formic acid; the excess formaldehyde stripped at 300 kPa(a) and recycled as 20 wt% formalin through a methanol column; the liquor evaporated to 44.5 wt% water on the stripper's overhead; TMP extracted with 3.24 parts ethyl acetate, the solvent stripped and recycled; dewatering and TMP distillation at 0.4 kPa(a); sodium formate crystallised from the raffinate; 40 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  # Mass allocation written as its shares: the products' masses per hour, S32 5001.6 and S35
+  # 3020.9 kg/h, give 0.6234 and 0.3766. `method: mass` would be the same, but core writes the
+  # dataset's default without a method when it is mass, and the library's strict LCI build then
+  # warns that the study's 'mass' differs from the dataset's None (process-library#322), as
+  # acetyl-chloride-1 explains.
+  method: shares
+  coproducts: [TMPP, NAFOP]
+  shares: {TMPP: 0.6234, NAFOP: 0.3766}
+  source: >-
+    D-011 (agent proposal, for the LCA practitioner to confirm): sodium formate is a co-product
+    of fixed stoichiometry (one mol per mol of TMP, from the crossed Cannizzaro reaction that
+    makes the TMP), crystallised and sold; 0.604 kg per kg of TMP. The library hierarchy
+    (docs/system-model.md) finds no physical relationship that splits the reaction between the
+    two (neither is a fuel; no exergy, no property package covers these solutions), so the WBCSD
+    rule applies; no prices are sourced, so mass allocation is taken: 62.3 % to the TMP.
+  deviation: >-
+    No prices are sourced at the concept stage. Trimethylolpropane is a specialty polyol and
+    sodium formate a low-priced salt; if a sourced price ratio per kg comes out above 5, the
+    WBCSD rule gives economic allocation, which would move most of the burden to the TMP. Mass
+    allocation is the provisional choice and a lower bound for the TMP; an economic split with
+    sourced prices (UN Comtrade unit values, scripts/fetch_prices.py) is an open item.
+flows:
+  # --- raw materials
+  - key: feed:BA
+    missing: "not mapped (an Atlas gap, D-011): no library process makes n-butyraldehyde (2-ethylhexanol-1 converts its n-butanal on site). Connect to: n-butyraldehyde from propylene hydroformylation (oxo process), per kg"
+    source: "flowsheet stream S1, 0.610 kg/kg (D-003, D-004)"
+  - key: feed:FORM
+    missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% with 0.28 wt% methanol, per kg of solution"
+    source: "flowsheet stream S2, 1.609 kg/kg of 50 wt% solution (D-003, D-004)"
+  - key: feed:NAOH
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution"
+    source: "flowsheet stream S3, 0.745 kg/kg of 50 wt% solution (D-003, D-004)"
+  - key: feed:FAC
+    missing: "linked to processes/formic-acid-1 (lca/mappings.yaml): formic acid 85 wt%, per kg of solution"
+    source: "flowsheet stream S11, 0.022 kg/kg of 85 wt% solution (D-005)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment (processes/demineralised-water-1), per kg"
+    source: "flowsheet stream S4, the reactor's make-up dilution water, 0.234 kg/kg (D-004)"
+  - key: feed:WASH
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment (processes/demineralised-water-1), per kg"
+    source: "flowsheet stream S19, the extraction's wash water, 0.571 kg/kg (D-006)"
+  - key: feed:ETF
+    missing: "not mapped (an Atlas gap, D-011): no library process makes ethyl acetate. Connect to: ethyl acetate by esterification of ethanol with acetic acid (or ethanol dehydrogenation, Tishchenko route), per kg"
+    source: "flowsheet stream S28, the solvent make-up, 5.2 g/kg (D-006)"
+  # --- utilities
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q1 (C-101) and Q13 (C-301), 4.27 kWh/kg before allocation (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 400 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q9 (C-202, the solvent stripper), 1.32 kWh/kg before allocation (D-008)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 3000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q15 (C-302, the TMP column), 0.27 kWh/kg before allocation (D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (pumps), P2 (vacuum pumps) and P3 (formate centrifuge, dryer fan, conveyors), 0.028 kWh/kg, ASSUMED allowances (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3, Q4, Q5, Q7, Q8, Q10, Q12, Q14, Q16, Q17 and Q19: the condensers and coolers, 6.25 kWh/kg (D-008)"
+  # --- wastes to treatment and by-products to the site's fuel
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the aqueous effluent: the dewatering column's overhead (water with ethyl acetate and a little TMP), the crystalliser's condensate (traces of formaldehyde) and the formate mother liquor (22 wt% sodium formate, 7 wt% TMP, 1.5 wt% heavies)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (TMP, formate, ethyl acetate, formaldehyde) and salt"
+    source: "flowsheet stream S37, 2.03 kg/kg (D-009, D-010)"
+  - key: product:RES
+    treatment: {kind: waste, route: "the heavy residue of the TMP column (about 89 wt% heavies standing for di-TMP and the formals, 10 wt% TMP) to incineration with heat recovery; its use as the feed of a di-TMP recovery (D-001 variant) is not modelled"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: incineration of a heavy organic residue with heat recovery, per kg, or, with a di-TMP recovery added to the plant, a co-product"
+    source: "flowsheet stream S33, 0.117 kg/kg (D-007)"
+  - key: product:MEOHX
+    treatment: {kind: waste, route: "the methanol cut of the formaldehyde recycle (41 wt% methanol, 27 % formaldehyde, 32 % water) to the formaldehyde plant's methanol feed or to the site's liquid fuel"}
+    missing: "not mapped (an Atlas gap, D-011); connect to: combustion of an aqueous methanol-formaldehyde cut in the site's boiler or a thermal oxidiser, per kg"
+    source: "flowsheet stream S16, 0.046 kg/kg (D-005)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of formaldehyde, n-butyraldehyde, methanol and ethyl acetate from flanges, seals and valves are not estimated at the concept stage (D-011)."}
+  - {id: vents, method: storage-tank, equipment: [R-101, C-201], reason: "The vents of the tanks, the reactor and the extraction section (ethyl acetate, formaldehyde) go to a vent scrubber or thermal oxidiser in a real plant; their losses and the vacuum pumps' off-gas are not estimated at the concept stage (D-011). The ethyl acetate the flowsheet loses leaves with the effluent (S37) and is counted there."}
+# Not inventoried, and not cut off: the formate dryer's air and the centrifuge's wash water (in
+# the allowances of the balance), and the inhibitors and antifoams of a real plant: no open source
+# read here gives them.
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with formaldehyde, caustic soda and steam supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1420, unreviewed"
