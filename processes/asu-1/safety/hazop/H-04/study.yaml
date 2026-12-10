@@ -32,10 +32,10 @@ modes:
 analysed:
   - {path: pid/P-04.dexpi.yaml, revision: 'sha256:c49f0afefc6f3325c7ea364c955e895c33fd7ac4cb3f92cf9d7c1d30506771c5', relation: analyses}
   - {path: control/cause-effect.yaml, revision: 'sha256:d9d0e70a70f47a0f2da6cc190d3b7d1b3b9427dcb4d61b724c6e3f67c6755b54', relation: analyses}
-  - {path: control/instrument-list.yaml, revision: 'sha256:3295b455c03f97c7272fdd4b39bee1b5e05295211ab6205a909f6d7a0d453368', relation: analyses}
-  - {path: equipment/equipment-list.yaml, revision: 'sha256:7dd6ae258db62812479ac0e0e7c520b82a46de4f02ee2020db2f5d4013870490', relation: analyses}
-  - {path: piping/line-list.yaml, revision: 'sha256:c1ba2f0448cfa47af8ef8dc45ad1b99a30c3a6885994d6088b3803e47f09031b', relation: analyses}
-  - {path: piping/special-items.yaml, revision: 'sha256:8071c9646730d15356f23923163a5416205ea568dbb9592a61fb49e9d19077d0', relation: analyses}
+  - {path: control/instrument-list.yaml, revision: 'sha256:c91d59781756d8a05186ebedb62120a4da1bcba74c04650574d5bd3e136b1ace', relation: analyses}
+  - {path: equipment/equipment-list.yaml, revision: 'sha256:b42741168c961c03835e5e4e468ba1c12d27ae60985f44c2504cc033a2d6c7ac', relation: analyses}
+  - {path: piping/line-list.yaml, revision: 'sha256:2624dfda8fb74e4376b712401f1d9d05d682240ebf798240200357ac64bfb7cf', relation: analyses}
+  - {path: piping/special-items.yaml, revision: 'sha256:96543a05330bcb80be15cbabddc8ff5feea285569d7a601bcf6d062a7a575900', relation: analyses}
   - {path: process/design-basis.yaml, revision: 'sha256:4f0fdd7e51029eafcf48243fd59f36669968a4b82652571a3fac69998f747f2e', relation: analyses}
   - {path: process/flowsheet.yaml, revision: 'sha256:55cd2ae5678e325e705eedf0b15cce079e9c606f611e4c853f84fd12fe6d439b', relation: analyses}
   - {path: control/loops.yaml, revision: 'sha256:15d7fb57f188a0436b405b61f1e8f7abca433b99f40494a90081ed66448e4ebe', relation: analyses}
@@ -76,6 +76,17 @@ notes: >-
   hazop-input-changed), the layout model, the layout report and the gates are unchanged. No
   node, deviation, scenario, safeguard, rating or action of this study changed; the other
   analysed inputs keep their revisions.
+
+  Re-stamped 2026-12-10 for a list format change only, not after a team reassessment: the
+  analysed lists control/instrument-list.yaml, equipment/equipment-list.yaml,
+  piping/line-list.yaml and piping/special-items.yaml were rewritten in place in the shared list
+  format by `cheme migrate --to plant-formats --write`, a lossless list format migration under
+  ADR 0095 of cheme-as-code (core v1.14.0). It was verified by the migration's model read-back
+  (every value of the shared lists reads back as the old lists read) and its comment check
+  (every comment lands once); the parsed lists, validate (apart from hazop-input-changed), the
+  equipment estimate, the layout report and the datasheets are unchanged. No node, deviation,
+  scenario, safeguard, rating or action of this study changed; the other analysed inputs keep
+  their revisions.
 nodes:
   # ---------------------------------------------------------------- GOX train
   - id: H04-N1

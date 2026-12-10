@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:58469b5f31a8acc67cf5c505c01f5f4f9237f701a528c9bdb59112745fd2a8d5
+# cheme-derived-from: process/flowsheet.yaml sha256:12f0e69bb66f0aabe38dcfe5df4c8dff013ca371b66d8250ff3b0edea95d7eda
+# cheme-derived-from: process/materials.yaml sha256:adb649caab4c3156f6e930da3f5cd83361b2cd672cd2fdba6f59508b64fe610e
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of core is qualified for dimethyl adipate, 1,6-hexanediol and
+# their esters with methanol and water (DESIGN.md L-2). This file only records the energy mode of
+# the hydrogenation reactor: R201 is an adiabatic fixed bed; its outlet temperature (S18) is the
+# adiabatic temperature of scripts/balance.py, and the heat of reaction leaves with the effluent
+# through the feed/effluent exchanger E-201 and the effluent cooler E-203 (D-005, D-008).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 30 kt/a of 1,6-hexanediol (3.75 t/h in 8000 h), D-002'
+    default: true
+
+specs:
+  R201: {}

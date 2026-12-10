@@ -92,6 +92,13 @@
 # the silicon conversion (90 to 98 %) and the product distribution (Wikipedia, Direct process)
 # are the dataset's own basis (DESIGN.md D-004), so a range derived from them would only check
 # the arithmetic; they are not bound here.
+# Allyl chloride (allyl-chloride-1, #1428): US 6 004 517 A (Dow), Table 1, Examples 1 to 4, gives
+# selectivities to allyl chloride of 84.06 to 86.44 mol% on the propylene converted in its
+# high-temperature chlorinator (444 to 504 C, propylene : chlorine 3 to 4), a range of the
+# propylene used per kg (0.6362 to 0.6542 kg/kg at full recovery of the unconverted propylene).
+# Independent of the dataset, whose selectivity is US 6 011 186 A's (Shell) Example 1. No open
+# source gives the chlorine use per kg; its stoichiometric floor is 0.9265 kg/kg.
+#
 schema: cheme-as-code/benchmarks/v1
 family: chlorinated-organics
 
@@ -322,6 +329,25 @@ kpis:
     title: Chlorine consumption per kg of benzyl chloride (side-chain chlorination)
     unit: kg/kg
     no_open_reference: "No open source with a plant's chlorine use per kg of benzyl chloride found (searched 2026-12-02: Google Patents CN 107473931 A, CN 101219927 A, US 3 816 287 A and EP 0 612 707 B1 read, none states a chlorine consumption per product; PubChem CID 7503 (HSDB) gives the yield on toluene only). CN 107473931 A's chlorination depth is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.560 kg/kg, is known."
+  alc-specific-propylene:
+    title: Propylene consumption per kg of allyl chloride (high-temperature chlorination)
+    unit: kg/kg
+    references:
+      - id: us6004517-alc-selectivity
+        range: [0.6362, 0.6542]
+        basis: unallocated
+        note: "The source's selectivities to allyl chloride, 84.06 to 86.44 mol% of the propylene converted (Examples 1 to 4), give 42.081 / 76.523 / 0.8644 = 0.6362 and / 0.8406 = 0.6542 kg of propylene per kg of allyl chloride, with every unconverted propylene recycled and none lost. A bound on the reaction, not a plant's measured use: purges and losses add to it. Independent of allyl-chloride-1, whose selectivity is US 6 011 186 A's Example 1 (89.37 mol%)."
+        conditions: {technology: "high-temperature chlorination of propylene in a CSTR zone followed by a plug-flow zone, 444-504 C, 1 atm, propylene : chlorine 3 to 4 mol/mol, 0.8-3.8 s"}
+        source:
+          citation: "Dow Chemical Co. (1999) Process to make allyl chloride and reactor useful in that process, US 6 004 517 A"
+          url: https://patents.google.com/patent/US6004517A/en
+          locator: "Table 1, Examples 1 to 4, selectivity to allyl chloride"
+          kind: other
+          accessed: "2026-12-10"
+  alc-specific-chlorine:
+    title: Chlorine consumption per kg of allyl chloride (high-temperature chlorination)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's chlorine use per kg of allyl chloride found (searched 2026-12-10: Google Patents US 6 011 186 A, US 6 004 517 A, US 4 319 062 A, US 5 118 889 A and US 3 085 117 A read; PubChem CID 7850 (HSDB) gives the route only). US 6 011 186 A's Example 1 is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.9265 kg/kg, is known."
 datasets:
   - process: vcm-1
     dataset: vinyl-chloride-monomer-by-the-balanced-edc-process-oxygen-based-oxychlorination-300-kt-a
@@ -414,3 +440,9 @@ datasets:
     kpis:
       bncl-specific-toluene: {expression: feed:TOL / product:BNCLP, per: product:BNCLP, reference: hsdb-bncl-yield-toluene}
       bncl-specific-chlorine: {expression: feed:CL2 / product:BNCLP, per: product:BNCLP}
+  - process: allyl-chloride-1
+    dataset: allyl-chloride-by-high-temperature-chlorination-of-propylene-one-reactor-train
+    conditions: {technology: "high-temperature chlorination of propylene in an adiabatic jet-mixed loop reactor at 505 C and 3.2 bar(a), propene : chlorine 4.2 (US 6 011 186 A, Example 1), HCl absorbed to 32 wt% acid, propylene dried and recycled with a propane purge, lights and allyl chloride columns", basis: "concept balance, the patent's selectivities, ASSUMED splits and purge (DESIGN.md D-004 to D-007)"}
+    kpis:
+      alc-specific-propylene: {expression: feed:C3F / product:ALCP, per: product:ALCP, reference: us6004517-alc-selectivity}
+      alc-specific-chlorine: {expression: feed:CL2 / product:ALCP, per: product:ALCP}

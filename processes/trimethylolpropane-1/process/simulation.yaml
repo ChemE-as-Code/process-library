@@ -1,0 +1,13 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for aqueous formaldehyde, the polyol
+# and the formate salt (DESIGN.md L-2).
+# This file only records the energy mode of the reaction steps (D-004, D-008): R-101 (R101 and
+# its Cannizzaro step R102) is adiabatic, as US 3 183 274 A runs it (27 to 58 C); its outlet
+# temperature, 333 K, comes from scripts/balance.py. The neutraliser R103 is adiabatic too (0.5 K
+# rise). Their heat leaves with the liquor and is removed downstream (C-101's overhead).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R101: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  R103: {mode: adiabatic}

@@ -1,0 +1,29 @@
+# Components and templates of tris-hydrochloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses from the formulas (IUPAC 2021 abridged atomic weights), boiling
+# points in K at 101.325 kPa.
+#
+# The salt is carried as molecular pseudo-components on an inventory basis (not a speciation): TRIS_S
+# is the purchased base crystals, TRISHCL the dissolved salt (the ion pair TrisH+ Cl-), TRISHCL_S the
+# salt crystals (phase: solid). Dissolved HCl is the acid's HCl. The pH of the end point is checked
+# separately with `cheme chemistry speciation` (DESIGN.md D-005), not carried by the flowsheet.
+#
+# Values (DESIGN.md SRC-3, D-006): thermo 0.6.1 and chemicals 1.5.2 package values (library ADR 0037)
+# for water, ethanol (liquid molar volume, heat capacity at 278 to 298 K, heat of vaporisation near
+# the boiling point); Tris crystals' heat capacity 170 J/(mol K), NIST WebBook (dossier of #1404);
+# the salt's heat capacity (190 kJ/(kmol K)) and molar volume (0.117 m3/kmol, about 1.35 g/cm3),
+# and dissolved HCl's (75 kJ/(kmol K), 0.018 m3/kmol): ASSUMED (no open data read).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, smiles: "O", molar_mass: 18.015, normal_boiling_point: 373.12, melting_point: 273.15, liquid_molar_volume: 0.018016, liquid_heat_capacity: 75.5, heat_of_vaporization: 40650, pmi_class: water}
+  - {id: ETOH, name: Ethanol, formula: C2H6O, cas: 64-17-5, smiles: "CCO", molar_mass: 46.069, normal_boiling_point: 351.57, melting_point: 159.05, liquid_molar_volume: 0.058, liquid_heat_capacity: 110.0, heat_of_vaporization: 39146, pmi_class: solvent}
+  - {id: HCL, name: Hydrogen chloride (dissolved), formula: HCl, cas: 7647-01-0, molar_mass: 36.461, liquid_molar_volume: 0.018, liquid_heat_capacity: 75.0, pmi_class: reagent}
+  - {id: TRIS_S, name: "Tris(hydroxymethyl)aminomethane (crystals, the purchased base)", formula: C4H11NO3, cas: 77-86-1, smiles: "NC(CO)(CO)CO", molar_mass: 121.135, phase: solid, liquid_molar_volume: 0.1017, liquid_heat_capacity: 170.0, pmi_class: reagent}
+  - {id: TRIS, name: Tris(hydroxymethyl)aminomethane (dissolved free base), formula: C4H11NO3, cas: 77-86-1, smiles: "NC(CO)(CO)CO", molar_mass: 121.135, liquid_molar_volume: 0.1017, liquid_heat_capacity: 170.0}
+  - {id: TRISHCL, name: Tris(hydroxymethyl)aminomethane hydrochloride (dissolved), formula: C4H12ClNO3, cas: 1185-53-1, smiles: "[Cl-].[NH3+]C(CO)(CO)CO", molar_mass: 157.595, liquid_molar_volume: 0.117, liquid_heat_capacity: 190.0}
+  - {id: TRISHCL_S, name: Tris(hydroxymethyl)aminomethane hydrochloride (crystals), formula: C4H12ClNO3, cas: 1185-53-1, smiles: "[Cl-].[NH3+]C(CO)(CO)CO", molar_mass: 157.595, phase: solid, liquid_molar_volume: 0.117, liquid_heat_capacity: 190.0}
+templates:
+  - {id: all, title: "Every component of the plant", components: [H2O, ETOH, HCL, TRIS_S, TRIS, TRISHCL, TRISHCL_S]}
+property_method:
+  adapter: thermo
+  status: placeholder

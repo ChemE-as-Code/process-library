@@ -1,0 +1,46 @@
+# Components and templates of isophorone-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-9): every value is a single fact as the
+# `chemicals` 1.5.2 or `thermo` 0.6.1 package gives it, with the package and its method named,
+# not open data (library ADR 0037); no table is copied. Normal boiling points: `chemicals` (Tb).
+# liquid_heat_capacity, kJ/(kmol K), at 350 K from thermo's HeatCapacityLiquid: acetone and
+# water HEOS_FIT; mesityl oxide ZABRANSKY_SPLINE_C; isophorone and HC DADGOSTAR_SHAW (an
+# estimation method, so ASSUMED in effect); KOH WEBBOOK_SHOMATE (the molten salt, standing for
+# the dissolved hydroxide, ASSUMED). scripts/balance.py integrates thermo's temperature-dependent
+# heat capacities instead (D-009). No benchmarked property package of core covers these liquids
+# (DESIGN.md L-2).
+#
+# Modelling choices (DESIGN.md D-004 to D-007):
+# - HC stands for all the higher condensates of acetone (xylitones, isoxylitones, tetralones,
+#   trimers and heavier; the open sources name them without amounts) as one C12H18O compound,
+#   four acetone units less three water, so that the element balance of the lump is exact. Its
+#   properties (boiling point, heat capacity, vapour pressure, formation enthalpy) are those of
+#   the C12H18O isomer 2-(1-cyclohexenyl)cyclohexanone (CAS 1502-22-3, the self-condensation
+#   product of cyclohexanone), which the `chemicals` package holds; ASSUMED stand-in.
+# - Diacetone alcohol, the first aldol, is not a component: at the reactor's 493 K it is
+#   dehydrated to mesityl oxide (US 3,497,558: diacetone alcohol is made below 50 degC), so its
+#   small equilibrium share is counted as mesityl oxide (D-004). Phorone and mesitylene are
+#   inside HC.
+# - KOH is the dissolved potassium hydroxide catalyst; it stays in the water and leaves with the
+#   wastewater (its neutralisation and the potassium salts of organic acids are not modelled, L-4).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: ACE, name: Acetone, formula: C3H6O, cas: 67-64-1, molar_mass: 58.080, normal_boiling_point: 329.22, liquid_heat_capacity: 133.5}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12, liquid_heat_capacity: 75.6}
+  - {id: MO, name: Mesityl oxide (4-methylpent-3-en-2-one), formula: C6H10O, cas: 141-79-7, molar_mass: 98.145, normal_boiling_point: 402.85, liquid_heat_capacity: 211.7}
+  - {id: IP, name: "Isophorone (3,5,5-trimethylcyclohex-2-en-1-one)", formula: C9H14O, cas: 78-59-1, molar_mass: 138.210, normal_boiling_point: 487.95, liquid_heat_capacity: 284.0}
+  - {id: HC, name: "Higher condensates of acetone (lumped as C12H18O; properties of 2-(1-cyclohexenyl)cyclohexanone)", formula: C12H18O, cas: 1502-22-3, molar_mass: 178.275, normal_boiling_point: 538.15, liquid_heat_capacity: 366.6}
+  - {id: KOH, name: Potassium hydroxide (dissolved catalyst), formula: KOH, cas: 1310-58-3, molar_mass: 56.105, liquid_heat_capacity: 83.1, pmi_class: reagent}   # consumed catalyst, counted in the PMI
+templates:
+  - id: liquid
+    title: "Acetone condensation mixture: acetone, water, mesityl oxide, isophorone, higher condensates, potassium hydroxide"
+    components: [ACE, H2O, MO, IP, HC, KOH]
+# property_method is a placeholder: no benchmarked package of core covers acetone, its
+# condensation products, water and dissolved KOH (DESIGN.md L-2); the temperatures and duties
+# come from scripts/balance.py (modified UNIFAC bubble points, thermo heat capacities).
+property_method:
+  adapter: thermo
+  status: placeholder

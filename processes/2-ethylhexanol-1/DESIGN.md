@@ -240,6 +240,10 @@ chlor-alkali-1, the make-up water as deionised water, the MP steam as heat; elec
 cooling water and the effluent through the shared proxies. Gaps: the synthesis gas (no library
 producer of the 1:1 grade), the off-gas, the light ends and the heavies to the site's fuel.
 
+Consumer (2026-12-10): neopentyl-glycol-1 is the first library process that takes the isobutanal
+co-product; its isobutyraldehyde feed links to this dataset's product:IBAL, kg for kg. Nothing
+in this design changes with it.
+
 Open inputs (not inventoried, not cut off): the rhodium lost from the catalyst phase (R-101
 holds about 40 kg) and the TPPTS make-up, and the copper and nickel catalysts' replacement. No
 open source read here gives their rates; a precious-metal catalyst is never cut off.

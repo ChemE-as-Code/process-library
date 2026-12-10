@@ -4,32 +4,33 @@
 # work-up follow Oxeno's US 7 179 948 B2 (DESIGN.md SRC-1); values marked ASSUMED are
 # engineering choices of this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dry tert-butanol from the bottoms of the tert-butanol column C-201, cooled to heated storage
-  product_t_per_d: 300                  # 12.5 t/h
+  product: {value: 300, unit: t/d}                  # 12.5 t/h
   product_kg_per_h: 12500               # 99.96 wt% tert-butanol; 100 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: C4 raffinate (raffinate-1), its isobutene converted
     terminal: IBC
     source_of_values: "US 7 179 948 B2's raffinate I with 45 wt% isobutene (SRC-1); the share the reactors convert, 80 % (ASSUMED, D-004); booked apart from the rest of the raffinate for the LCI (D-010); flow solved for 100 kt/a"
     composition_mol_percent: {isobutene: 100}
-    conditions: {pressure_kPa_a: 1400, temperature_K: 298.15}   # ASSUMED liquid from storage, pumped
+    conditions: {pressure: {value: 1400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED liquid from storage, pumped
   - name: C4 raffinate (raffinate-1), its isobutene that passes the reactors
     terminal: IBU
     source_of_values: "20 % of the raffinate's isobutene, 0.25 kg per kg converted (D-003, D-004); returned in the raffinate-2"
     composition_mol_percent: {isobutene: 100}
-    conditions: {pressure_kPa_a: 1400, temperature_K: 298.15}   # ASSUMED
+    conditions: {pressure: {value: 1400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: C4 raffinate (raffinate-1), its inert C4
     terminal: C4I
     source_of_values: "55 wt% of the raffinate, 1-butene standing for n-butane, isobutane, 1-butene and the 2-butenes of SRC-1's raffinate I (D-003)"
     composition_mol_percent: {1-butene: 100}
-    conditions: {pressure_kPa_a: 1400, temperature_K: 298.15}   # ASSUMED
+    conditions: {pressure: {value: 1400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
   - name: Demineralised process water
     terminal: DMW
     source_of_values: "the site's demineralised water, fed between the reactors; solved for 1.7 wt% water in the last reactor's effluent (ASSUMED, D-005)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
 products:
   - name: tert-Butanol (dry)
     terminal: TBAP
@@ -38,13 +39,13 @@ products:
     terminal: RAF2
     use: "the C4 overhead of C-101 with 14 wt% unconverted isobutene, about 400 ppm(wt) water and 140 ppm(wt) tert-butanol, back to the C4 supplier (for example to an MTBE unit for the isobutene left, as SRC-1 suggests), D-006, D-010"
 utilities:
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 421.1, use: "reboilers of C-101 (411 K bottoms) and C-201 (363 K)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); the reactors' coolers, both condensers, E-101 and E-201"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.1, unit: K, provenance: assumed}, use: "reboilers of C-101 (411 K bottoms) and C-201 (363 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); the reactors' coolers, both condensers, E-101 and E-201"}
   - {name: Electric power, use: "pumps (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site beside a C4 supplier (steam cracker with butadiene extraction) that takes the raffinate-2 back, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Four fixed-bed reactors of acidic ion-exchange resin in series at 67-70, 53-56, 42-46 and 38-42 degC with water fed between them and the first reactor's product partly circulated, after US 7 179 948 B2 (SRC-1, D-005); the train is one conversion step converting 80 % of the isobutene (ASSUMED in SRC-1's preferred 70-90 %, D-004)."
   - "No by-product: SRC-1 reports the oligomerisation practically suppressed; Nippon Oil's dimer rate at 85-91 degC (US 4 180 688 A) is an upper bound recorded in D-004, not modelled."

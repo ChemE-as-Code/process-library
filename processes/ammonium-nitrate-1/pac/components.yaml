@@ -1,0 +1,68 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:fd9710f1a90e88148ede21f88428c7f7243c8e1ac0253b2370add59dfcac1afe
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo 7664-41-7 7697-37-2 7732-18-5 7727-37-9
+# 7782-44-7 --fit 298.15,700` (core 1.13.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT formation
+# enthalpies, CRC entropies, heat capacities fitted to thermo's HEOS and TRC ideal-gas
+# correlations), single values with the package named (library ADR 0037; DESIGN.md SRC-6).
+# Ammonium nitrate has no ideal-gas data in chemicals (it decomposes before it boils); no step
+# needs it: every reaction gives its heat_of_reaction (D-004). Its normal boiling point is left
+# out for the same reason.
+#
+# liquid_heat_capacity, kJ/(kmol K), the constants core's liquid-basis duty of the conversion
+# steps uses (ADR 0059) and scripts/balance.py takes over (D-008):
+# - water: thermo 0.6.1 HeatCapacityLiquid at 380 K (HEOS_FIT);
+# - nitric acid: CRC's standard liquid value (chemicals 1.5.2, CRCSTD), at 298.15 K; the acid is
+#   counted as an ideal mixture of HNO3 and water (heat of mixing in the heat of reaction, D-004);
+# - ammonium nitrate: thermo 0.6.1's Dadgostar-Shaw estimate for the liquid at 420 K, an estimate
+#   for the concentrated solution and the melt (L-2);
+# - ammonia is a gas wherever a conversion step meets it (the neutraliser's feed is vaporised,
+#   the scrubbers take it from steam or air): its value is the ideal-gas heat capacity at 330 K
+#   (thermo HeatCapacityGas, HEOS_FIT), so that core's liquid-basis duty counts it as a gas, as
+#   the heat of reaction does (D-004); nitrogen and oxygen (prill tower air) likewise at 320 K.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: H3N
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: nitric_acid
+    Label: Nitric acid
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 356.15, unit: K}
+  - id: ammonium_nitrate
+    Label: Ammonium nitrate
+    CASRegistryNumber: 6484-52-2
+    MolecularFormula: H4N2O3
+    MolecularWeight: {value: 80.043, unit: kg/kmol}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}

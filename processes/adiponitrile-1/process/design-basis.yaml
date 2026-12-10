@@ -4,26 +4,27 @@
 # is in DESIGN.md. The capacity is a per-unit-product normalisation for the inventory, not a
 # claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: adiponitrile distilled overhead in the adiponitrile column, cooled to storage
-  product_t_per_d: 300                  # ASSUMED (D-002): 12.5 t/h
+  product: {value: 300, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 12.5 t/h
   product_kg_per_h: 12500               # 100 kt/a in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Acrylonitrile
     terminal: ANF
     source_of_values: "library process acrylonitrile-1 (product ACNP: 99.75 wt% acrylonitrile, 0.21 wt% water, 0.04 wt% acetonitrile, the last counted as acrylonitrile here), D-003"
-    composition_wt_percent: {AN: 99.79, water: 0.21}
-    conditions: {pressure_kPa_a: 300, temperature_K: 298.15}   # ASSUMED, pumped from storage
+    composition_wt: {AN: {value: 99.79, unit: "%"}, water: {value: 0.21, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, pumped from storage
   - name: Demineralised water
     terminal: DW
     source_of_values: "the site's demineralised water: the water the cells consume (the proton source and the anode's oxygen) and the water the purge and the propionitrile cut take, so that the organic phase holds 12 wt% water (US 4 789 442 A Example 1), D-005"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%"}}
   - name: Nitrogen
     terminal: N2F
     source_of_values: "library process asu-1 (gaseous nitrogen 99.97 mol%, 9 bar(a)) for the dilution of the cell gas to 8 mol% oxygen (ASSUMED, D-006)"
-    composition_mol_percent: {N2: 100}
+    composition: {basis: mole, unit: "%", values: {nitrogen_off_gas_dilution: 100}}
 products:
   - name: Adiponitrile
     terminal: ADNP
@@ -42,14 +43,14 @@ products:
     use: "a bleed of the aqueous phase (phosphate and borate salts, the quaternary ammonium salt, dissolved nitriles) to heavy-metal removal and biological treatment (ASSUMED, D-005)"
 utilities:
   - {name: Electric power, use: "the cells through transformer-rectifiers (30.4 MW DC), the emulsion circulation, the vacuum systems and pumps", note: "D-004, D-008"}
-  - {name: HP steam, pressure_kPa_a: 5000, saturation_K: 537.1, use: "the reboilers of C-201 (bottom 522 K) and C-203", note: "ASSUMED level (D-008)"}
-  - {name: LP steam, pressure_kPa_a: 350, saturation_K: 412.0, use: "the reboiler of C-202", note: "ASSUMED level (D-008)"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the cells' heat through the emulsion coolers (cells at 328 K), the rectifier losses, the condensers and the product cooler", note: ASSUMED}
+  - {name: HP steam, pressure: {value: 5000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 537.1, unit: K, provenance: assumed}, use: "the reboilers of C-201 (bottom 522 K) and C-203", note: "ASSUMED level (D-008)"}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 412.0, unit: K, provenance: assumed}, use: "the reboiler of C-202", note: "ASSUMED level (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the cells' heat through the emulsion coolers (cells at 328 K), the rectifier losses, the condensers and the product cooler", note: ASSUMED}
   - {name: Nitrogen, use: "dilution of the cell gas (a stream, S6) and blanketing of the acrylonitrile and adiponitrile tanks (not modelled)", note: "D-006, D-010"}
 site:
   location: ASSUMED generic site with acrylonitrile, nitrogen and power supply, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Cells at 328 K and 2 kA/m2 with a 2 mm gap and 1.5 m/s (US 4 789 442 A Example 1); 4.0 V per cell ASSUMED inside US 3 898 140 A's 3.8-4.6 V, D-004."
   - "89 % of the acrylonitrile converted to adiponitrile (US 4 789 442 A: 88.5-89.5 %); the rest to propionitrile (6.95 %) and the trimer (4.05 %) in ASSUMED shares; 1 % of the current to hydrogen (US 3 898 140 A), D-004."

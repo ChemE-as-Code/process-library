@@ -59,6 +59,9 @@
 # US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
 # independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
 # ethanolamines was found, so both KPIs record no_open_reference.
+# Ethylamines (ethylamines-1, #1434): the dataset takes its yields from US 4,314,084 A, so that
+# patent is not bound; the ethanol KPI is bound to the slates and carbon efficiency of
+# US 4,255,357 A's examples, another laboratory study; no open plant figure for the ammonia.
 # Adiponitrile (adiponitrile-1, #673): benchmarks must be independent of the dataset
 # (docs/benchmarks.md). The dataset takes its 89 % adiponitrile yield on acrylonitrile from
 # US 4 789 442 A (Asahi, lead cathode, potassium phosphate), so that patent is not bound. The
@@ -67,6 +70,20 @@
 # only as agreement: a cell selectivity, not a plant's net use with its recovery losses; the
 # stoichiometric floor is 0.981 kg/kg. No open source read gives a plant's electricity per kg
 # (a "less than 3 kWh/kg" seen only in a search summary was not read and is not bound).
+# Nitromethane and co-products (nitromethane-1, #1407): the four-product mix of the dataset takes its split from the
+# vapour-phase case of US 8,410,323 B2 (20.4 wt% nitromethane), so that patent is recorded but not bound; the
+# independent figure is the commercial process's "about 25 wt%" (WO2009129099A1, background). The propane use is bound
+# to the consumptions of US 4,260,838 (NO2 route, another nitrating agent, 10 bar). The nitric acid use has no open
+# plant figure: US 2,418,241 gives one acid-nitrogen split (37 % to nitroalkanes), not a use per kg.
+# Glycine (glycine-1, #1443): benchmarks must be independent of the dataset (docs/benchmarks.md).
+# The dataset takes its reaction ratios, methanol and yields from US 3 215 736 and US 3 510 515,
+# so they are not bound. CN 1136035 A gives a yield "above 80 %" for its batch recipe, a bound,
+# not a range of plants, so it is not recorded as one. The stoichiometric floor of the MCA,
+# 1.259 kg/kg, is a limit, not a range. No open figure for a plant's steam per kg of glycine.
+# Ethyleneamines (ethyleneamines-1, #1435): the dataset takes its reactor feed, conversion and
+# amine split from US 5 750 790 A, Example 41, and its MEA and ammonia use follow from that split
+# by stoichiometry, so the patent is not an independent reference; no open plant figure for the
+# MEA or ammonia use per tonne of ethyleneamines was found, so both KPIs record no_open_reference.
 # DL-Methionine (dl-methionine-1, #1441): benchmarks must be independent of the dataset
 # (docs/benchmarks.md). The dataset takes its yields and ratios from US 5,770,769 A, US 4,069,251 A,
 # US 5,352,837 A and US 7,119,233 B2, so those are not bound; no other open figure for a plant's
@@ -300,6 +317,94 @@ kpis:
     title: Ammonia consumption per kg of ethanolamines (MEA, DEA and TEA together)
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
+  cocarboxylase-specific-thiamine:
+    title: Thiamine chloride hydrochloride consumption per kg of cocarboxylase tetrahydrate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's thiamine use per kg of cocarboxylase tetrahydrate independent of the dataset found (searched 2026-12-10: US 5,047,223 Example 1 gives 18 % from thiamine without recycle, 3.7 kg/kg (200 g to 54 g), the dataset's own source; CN101787048B's pilot batch 20 kg to 9.5 kg, 2.1 kg/kg, a patent example). The stoichiometric floor is 0.679 kg/kg (337.263 / 496.365), a limit, not a range."
+  cocarboxylase-specific-phosphorus-pentoxide:
+    title: P2O5 consumption per kg of cocarboxylase tetrahydrate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's P2O5 use per kg of product found (searched 2026-12-10 as for cocarboxylase-specific-thiamine); US 5,047,223 Example 1A charges 1.0 kg per kg of thiamine in the laboratory, the dataset's own source."
+
+  thiamine-specific-acrylonitrile:
+    title: Acrylonitrile consumption per kg of thiamine chloride hydrochloride (Grewe diamine route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acrylonitrile use per kg of thiamine found independent of the dataset (searched 2026-12-10: the patents the dataset rests on, US 5 434 291 A, US 3 954 756 A, US 4 716 243 A, US 11 834 425 B2, give laboratory examples per step; the market data of the issue give volumes and prices only). The stoichiometric floor is 0.157 kg/kg (one mole of acrylonitrile per mole of thiamine, 53.06 / 337.26); thiamine-1's 0.58 kg/kg is that over its 0.79 amination selectivity, the 0.65 formylation derived from the no-CO example and the yields of the later steps."
+  thiamine-specific-hydrogen-peroxide:
+    title: Hydrogen peroxide (50 wt%) per kg of thiamine chloride hydrochloride
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's oxidant use per kg of thiamine found (searched 2026-12-10 as for thiamine-specific-acrylonitrile). US 11 834 425 B2 gives a molar ratio of 1 : 1.05 in Example 1 (range 1 : 0.9 to 5, preferred 1 : 1.2 to 4), which cannot give the sulfate; the element balance of the sulfate-forming oxidation needs 3 mol, as Yoshida and Udoki (Yakugaku Zasshi 72, 1952, 966) use (0.30 kg/kg of 100 % H2O2 at full yield; thiamine-1: 0.80 kg/kg of the 50 wt% solution with 5 % excess)."
+
+  nm-specific-propane:
+    title: Propane consumption (fresh) per kg of nitroalkanes (the four products together)
+    unit: kg/kg
+    references:
+      - id: us4260838-propane-per-nitroalkane
+        range: [0.82, 1.95]
+        basis: unallocated
+        note: "Propane consumed per kg of nitroparaffins produced in the patent's runs: 1.95 in the control run without 2-nitropropane recycle, 0.82 in a run with recycle (Example 2). Propane is consumed here, as the net of the recycle."
+        conditions: {technology: "gas-phase nitration of propane with NO2 (not nitric acid), 10 bar, 5.5 to 8.2 s, 300 to 340 C, laboratory reactor with air", year: 1981}
+        source:
+          citation: "US 4,260,838 A, Process of making nitroparaffins by nitration in the gaseous phase, granted 1981"
+          url: https://patents.google.com/patent/US4260838
+          locator: "Example 2, consumption figures"
+          kind: other
+          accessed: "2026-12-10"
+  nm-share-of-nitroalkanes:
+    title: Nitromethane share of the four nitroalkanes made (mass)
+    unit: kg/kg
+    references:
+      - id: wo2009129099-commercial-share
+        range: [0.25, 0.25]
+        basis: unallocated
+        note: "The commercial vapour-phase process: nitromethane is about 25 weight percent of the four primary products (background statement); a single figure, a zero-width range, not widened. The vapour-phase case of US 8,410,323 B2 (20.4 wt% in the crude) is the dataset's own source and is not bound."
+        conditions: {technology: "commercial vapour-phase nitration of propane with nitric acid, four products in essentially fixed relative concentrations", year: 2009}
+        source:
+          citation: "WO2009129099A1 / US 8,519,199 B2, Angus Chemical, Process for the manufacture of nitropropanes, background"
+          url: https://patents.google.com/patent/US8519199B2/en
+          locator: "Background, third paragraph"
+          kind: other
+          accessed: "2026-12-10"
+  nm-specific-nitric-acid:
+    title: Nitric acid (as 60 wt% solution) consumption per kg of nitroalkanes (the four together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's nitric acid use per kg of nitroalkanes found (searched 2026-12-10: Google Patents US 2,418,241, US 8,410,323 B2, US 8,519,199 B2, US 3,272,874, US 2,153,065, US 4,260,838 read; web search for the yield on nitric acid of vapour-phase propane nitration). US 2,418,241 states that about 37 mol% of the acid is converted to nitroalkanes and about 57 % is reduced to NO (recoverable); the net use depends on the NO recovery."
+  glycine-specific-mca:
+    title: Monochloroacetic acid consumption (as 100 % MCA) per kg of glycine
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's MCA use per kg of glycine found (searched 2026-12-10: Google Patents US 3 215 736, US 3 510 515, US 5 155 264, CN 1136035 A and CN 111362819 A read; web search for glycine production consumptions). US 3 215 736's and US 3 510 515's examples are the dataset's own sources; CN 1136035 A gives only a yield above 80 %. The stoichiometric floor is 1.259 kg/kg."
+  glycine-specific-steam:
+    title: Steam heat per kg of glycine
+    unit: kWh/kg
+    no_open_reference: "No open source with a glycine plant's steam or heat use found (searched 2026-12-10 as for glycine-specific-mca); the patents read give the methanol volumes and say the methanol is recovered by distillation, without a duty."
+
+  ethylamines-specific-ethanol:
+    title: Ethanol consumption per kg of ethylamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    references:
+      - id: us4255357-carbon-efficiency
+        range: [1.196, 1.280]
+        basis: unallocated
+        note: "Derived from US 4,255,357 A, Examples 1 to 4: the mono/di/tri ratios 4.0/3.3/1, 4.3/3.5/1, 2.8/2.2/1 and 1.2/3.1/1 (read as molar; the patent does not state the basis) with the carbon efficiency to ethylamines above 98 %: ethanol per kg of amines is (MEA + 2 DEA + 3 TEA) x 46.069 / (amine mass) / efficiency, 1.196 kg/kg (Example 2 at 100 %) to 1.280 kg/kg (Example 4 at 98 %). A laboratory reactor's yield at other slates, not a plant's net use with its recovery losses; independent of the dataset's yields (US 4,314,084 A)."
+        conditions: {technology: "vapour-phase amination of ethanol with ammonia and hydrogen over supported nickel or cobalt, 170 C, 235 psig, laboratory reactor", year: 1981}
+        source:
+          citation: "US 4,255,357 A, Catalytic process for preparing ethyl amines (1981)"
+          url: https://patents.google.com/patent/US4255357A/en
+          locator: "Examples 1 to 4"
+          kind: other
+          accessed: "2026-12-10"
+  ethylamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethylamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethylamines found (searched 2026-12-10: Google Patents US 4,314,084 A, US 4,255,357 A, EP 0 379 939 A1, US 7,642,382 B2, US 4,152,219 A, US 4,407,703 A, US 5,840,987 A read; they give feed ratios and yields, not a net use). The stoichiometric use is one NH3 per amine: 0.282 kg/kg at the dataset's 39.3/49.2/11.5 wt% MEA/DEA/TEA (0.378 kg/kg for pure MEA to 0.168 for pure TEA); the ammonia lost with the purge is a design assumption."
+  ethyleneamines-specific-mea:
+    title: Monoethanolamine consumption per kg of ethyleneamines (EDA, PIP, DETA, AEEA and heavy amines together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's MEA use per kg of ethyleneamines found (searched 2026-12-10: Google Patents US 5 750 790 A, US 4 400 539 A, US 8 188 318 B2 and US 11 492 324 B2 read, which give the reactor's conditions, conversions and amine splits but no consumption per tonne; RSC Advances 2018, 8, 8152 gives selectivities only). The value follows from the split by stoichiometry: 1.080 kg/kg at the dataset's split (1.016 kg/kg for pure EDA, 1.17 to 1.18 for pure AEEA or DETA, 1.42 for pure piperazine); that is the dataset's own source, not an independent reference."
+  ethyleneamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethyleneamines (EDA, PIP, DETA, AEEA and heavy amines together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethyleneamines found (searched 2026-12-10 as for ethyleneamines-specific-mea). The stoichiometric use at the dataset's split is 0.220 kg/kg (0.283 for pure EDA, none for piperazine and AEEA); the ammonia lost with the purge is a design assumption, not a measured figure."
 
   methionine-specific-acrolein:
     title: Acrolein consumption per kg of DL-methionine
@@ -408,6 +513,51 @@ datasets:
     kpis:
       ethanolamines-specific-ethylene-oxide: {expression: feed:EOF / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
       ethanolamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:MEAP}
+  - process: thiamine-1
+    dataset: thiamine-chloride-hydrochloride-by-the-grewe-diamine-route-2000-t-a
+    conditions: {technology: "Grewe diamine route from acrylonitrile (aminopropionitrile, enamine, acetamidine, hydrolysis), chloroketone from acetylbutyrolactone, CS2 thiazole build-up, H2O2 oxidation, ethanolic HCl; continuous year-average balance, 2000 t/a", basis: "concept mass balance by conversions and recoveries, ASSUMED yields and solvents", region: CN, year: 2026}
+    kpis:
+      thiamine-specific-acrylonitrile: {expression: feed:ACNF / product:THCL, per: product:THCL}
+      thiamine-specific-hydrogen-peroxide: {expression: feed:H2O2F / product:THCL, per: product:THCL}
+  - process: nitromethane-1
+    dataset: nitromethane-and-co-products-by-vapour-phase-propane-nitration-concept-625-kg-h-nitromethane
+    conditions: {technology: "vapour-phase nitration of propane with 70 wt% nitric acid at 370 C and 1.3 MPa, propane recycle with recovery, NOx recovery to recycled acid, four-product distillation", basis: "concept balance, DESIGN.md D-003 to D-007"}
+    kpis:
+      nm-specific-propane:
+        expression: feed:C3 / (product:NM + product:NE + product:NP2 + product:NP1)
+        per: product:NM
+        reference: us4260838-propane-per-nitroalkane
+        out_of_range_reason: "Another nitrating agent and laboratory runs: the dataset's 0.79 kg/kg is net of a complete propane recycle (99.8 % recovery) at 12.8 % per-pass conversion, below the patent's lowest run with 2-nitropropane recycle (0.82)."
+      nm-share-of-nitroalkanes:
+        expression: product:NM / (product:NM + product:NE + product:NP2 + product:NP1)
+        per: product:NM
+        reference: wo2009129099-commercial-share
+        out_of_range_reason: "The dataset takes the 20.4 wt% crude of US 8,410,323 B2's vapour-phase case (20.8 % of the products after purification), below the commercial process's about 25 wt%; the share is a design input, and mass allocation makes the burden per kg independent of it (DESIGN.md D-003, D-008)."
+      nm-specific-nitric-acid: {expression: feed:HNO3 / (product:NM + product:NE + product:NP2 + product:NP1), per: product:NM}
+  - process: glycine-1
+    dataset: glycine-by-ammonolysis-of-monochloroacetic-acid-with-hexamethylenetetramine-10-kt-a-concept
+    conditions: {technology: "continuous ammonolysis of a 75 wt% MCA solution with ammonia gas and 0.15 mol HMT per mol at 343 K, methanol precipitation at 293 K (3.5 kg methanol per kg water), methanol column, vacuum evaporative NH4Cl crystallizer, HMT liquor recycled with a 15 % purge", basis: "concept balance, the recipe of US 3 215 736 A, a mother liquor recycle after US 3 510 515 A and ASSUMED splits (DESIGN.md D-003 to D-009)"}
+    kpis:
+      glycine-specific-mca: {expression: 0.75 * feed:MCAF / product:PROD, per: product:PROD}
+      glycine-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+  - process: cocarboxylase-1
+    dataset: cocarboxylase-tetrahydrate-from-thiamine-chloride-hydrochloride-2-t-a
+    conditions: {technology: "batch polyphosphoric acid phosphorylation of thiamine with TMP recycle, quench and hydrolysis, amine extraction, weak-base and strong-acid resin columns, vacuum evaporation, antisolvent crystallisation with methanol, vacuum drying; 2 t/a", basis: "concept balance on US 5,047,223 Examples 1 to 3, ASSUMED recoveries (DESIGN.md D-005 to D-011)", region: EU, year: 2026}
+    kpis:
+      cocarboxylase-specific-thiamine: {expression: feed:THIAF / product:PROD, per: product:PROD}
+      cocarboxylase-specific-phosphorus-pentoxide: {expression: feed:P2O5F / product:PROD, per: product:PROD}
+  - process: ethylamines-1
+    dataset: ethylamines-mea-dea-tea-from-ethanol-ammonia-and-hydrogen-about-4-t-h
+    conditions: {technology: "gas-phase amination of ethanol with ammonia and hydrogen (4/1/1 mol) over cobalt on neutral alumina at 489 K and 1825 kPa(a), hydrogen loop with a water-washed purge, ammonia column, MEA/DEA columns, TEA by phase separation, ethanol recovery", basis: "concept balance, the reactor feed and yields of US 4,314,084 A, ASSUMED separator splits and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      ethylamines-specific-ethanol: {expression: feed:ETOHF / (product:MEAP + product:DEAP + product:TEAP), per: product:DEAP, reference: us4255357-carbon-efficiency}
+      ethylamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:DEAP}
+  - process: ethyleneamines-1
+    dataset: ethyleneamines-eda-pip-deta-aeea-teta-by-reductive-amination-of-monoethanolamine-50-kt-a
+    conditions: {technology: "reductive amination of MEA with ammonia (10 mol/mol) and hydrogen over a fixed-bed nickel-rhenium catalyst at 443 K and 12.6 MPa(a), hydrogen and ammonia recycle, EDA dewatering under pressure, EDA, piperazine, MEA recycle, DETA and AEEA columns", basis: "concept balance, the reactor feed, conversion and amine split of US 5 750 790 A, Example 41, ASSUMED separator splits and duties (DESIGN.md D-004 to D-009)"}
+    kpis:
+      ethyleneamines-specific-mea: {expression: feed:MEAF / (product:EDAP + product:PIPP + product:DETAP + product:AEEAP + product:HVYP), per: product:EDAP}
+      ethyleneamines-specific-ammonia: {expression: feed:NH3F / (product:EDAP + product:PIPP + product:DETAP + product:AEEAP + product:HVYP), per: product:EDAP}
   - process: dl-methionine-1
     dataset: dl-methionine-by-the-hydantoin-route-150-kt-a-concept
     conditions: {technology: "acrolein and methyl mercaptan to MMP, hydantoin with HCN, NH3 and CO2, saponification in a recycled potassium carbonate liquor, CO2 crystallisation, 2 % purge", basis: "concept balance on the patents' yields and ratios, ASSUMED separator splits and duties (DESIGN.md D-004 to D-012)"}

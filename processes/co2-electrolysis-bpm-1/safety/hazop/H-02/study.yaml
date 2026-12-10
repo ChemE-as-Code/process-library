@@ -69,16 +69,16 @@ modes:
   - {id: maintenance, title: Maintenance, description: "Isolation, draining and opening of the anolyte, the 5 M KOH and the cathode gas lines, probe calibration of AIC-201, instrument work, and the replacement of a stack (4000 h interval, ASSUMED): slid out at deck level onto a deck-height trolley from the frame's south edge (D-047)."}
 analysed:
   - {path: pid/P-02.xml, revision: 'sha256:e7d204654f2a8c02d45f09fdd9777e58e12bed70c7ec353d2527e34c533b78a0', relation: analyses}
-  - {path: equipment/equipment-list.yaml, revision: 'sha256:22452e84d02a9238b7f694c345f30f9cd0e446e34653bd3c667c686d617b1e3d', relation: analyses}
-  - {path: piping/line-list.yaml, revision: 'sha256:11fa2ac65bb6417c5c654ff924b6a402d91fa40672a8b3980b9f6f3d823fe12b', relation: analyses}
-  - {path: control/instrument-list.yaml, revision: 'sha256:24a481134f841969f10c6b68a83a342f6383f930cc51b3d92522c671eaa66b1b', relation: analyses}
+  - {path: equipment/equipment-list.yaml, revision: 'sha256:e678757005464aad506fe4954ceeda0e2f054064a955e00213928dbc183089ab', relation: analyses}
+  - {path: piping/line-list.yaml, revision: 'sha256:2d8738d05631031c1fb867e70152ff5b89fc8116c3deb41e0d95bf34441ee6cf', relation: analyses}
+  - {path: control/instrument-list.yaml, revision: 'sha256:5c1d575456bc863395d48133f073fa459474d725a63dab2f32da90ab45eb9302', relation: analyses}
   - {path: control/cause-effect.yaml, revision: 'sha256:d7275187a2fc3407109fd885207984a29f2497b022da73092b21c1be1a511dba', relation: analyses}
   - {path: control/loops.yaml, revision: 'sha256:bbb9109a429533c232099dfb344c9cd9e7c9012bccdc3167df00b6e202b2d619', relation: analyses}
   - {path: control/sequences.yaml, revision: 'sha256:39c9b116adc0925ea3d264c719dcfab6aac928cd85b022355ed74422c43c5cf2', relation: analyses}
   - {path: control/philosophy.md, revision: 'sha256:0c7a1bf4a374d1417332620bb106983ee210d118f053da44af5953b2d9f9d6e2', relation: analyses}
   - {path: layout/zones.yaml, revision: 'sha256:7a9e96af7a3c1587cb2136a62dd629a4a91ddbaba9d194dd8bfd732d1cdb0b78', relation: analyses}
-  - {path: process/flowsheet.yaml, revision: 'sha256:6d0c8de93f333d4d9849f37f6ff31a883828708bbbe33d7a642fb3a2b69f2dfc', relation: analyses}
-  - {path: process/design-basis.yaml, revision: 'sha256:c4cc253e90d70b18f520baa007cefac8af112653bb35dd77b8f8561eef5dc55b', relation: analyses}
+  - {path: process/flowsheet.yaml, revision: 'sha256:4dae858a2ceb63a7bdddf00c7740fe75c8471b7496db8dee8772bf983b8e794d', relation: analyses}
+  - {path: process/design-basis.yaml, revision: 'sha256:64bb9a2c780a021cc9ef7290e42ccfff23d7ba22bf3ff64639aac99d6ad01dde', relation: analyses}
   - {path: process/duties.yaml, revision: 'sha256:f511c63cff52403954915ef653b911f980ec918dd085a6251ea66a2cc6b92ca8', relation: analyses}
 risk_matrix: safety/risk-matrix.yaml
 assessment_basis: >-
@@ -160,6 +160,43 @@ notes: >-
   as drawn, with I-211 no longer credited where FV-202 failing open is the cause; the tail
   gas's low points (the new H02-N6-D12 / S615, safeguard H02-SG-N6-TG-DRIP, action H02-A605);
   the responses of H02-A302 and H02-A401.
+  Reassessed by an agent (Claude) on 2026-12-10 for the shared list format (PR #1557, commits
+  44d1273a and 2711bbb4, core ADR 0095), as H-01. This was an agent's check of the five
+  analysed inputs that changed. It was not a team HAZOP session, and no entry was accepted.
+  The changed inputs were the equipment, line and instrument lists (rewritten as
+  pac/...-list/0.2), the design basis (shared notation: bar(a) written bar{a}, and a
+  `provenance: specified` header) and the flowsheet. What was checked, between 44d1273a^
+  (the last stamp) and df7cae1f:
+  (1) The three lists were read through core's list reader, with every field compared, entry
+  by entry. Equipment: 26 = 26, the same tags, types, sheets, services, design pressures and
+  temperatures (24 in bar{g}, 26 in Cel), dimensions, weights and notes, including P-202's
+  notes with its 4.0 bar(g) integral relief and BPV-202 at 1.5 bar(g). Only the dimensions
+  fingerprint of T-101, T-201 and T-202 changed, which is the stack run's input digest.
+  Lines: 83 = 83, with no field changed. Instruments: 71 = 71, with no field changed. The
+  special items (not an analysed input, PSE-x01 0.5 bar(g)) are unchanged.
+  (2) Every numeric value in the raw YAML of the lists and the design basis is the same. The
+  instrument list carries no set point, and the trip and alarm values are in
+  control/cause-effect.yaml and loops.yaml, which did not change. Cause-effect, loops,
+  sequences, philosophy, zones, duties and P-02 are unchanged by their sha256.
+  (3) The design basis changed in two places only. The CO product pressure is 5.0 bar(a), now
+  written bar{a}, so K-231's 6 bar(a) discharge (5.0 plus the unchanged 1.0 bar PSA loss)
+  stands. The new header `provenance: specified` gives a provenance only to the design
+  campaign length of 1000 h, the owner's #330 duration (D-009); every other value keeps its
+  own provenance, including Skid B's steady state (pH 13.7, D-010). Two new shared-format
+  warnings (pac.field-unknown on the product purity's basis, pac.value-invalid on the unit
+  sccm of co2_feed_per_area) concern the document's form, not a value.
+  (4) The flowsheet changed in 86 values, all of them the run fingerprints 904205b9cc20e278 to
+  31aa7fc71981aa4c and eee5143171b47fb9 to 162635940985390d. With these replaced, the old and
+  new files are identical text.
+  (5) cheme safety hazop check: 0 errors (every member tag and reference still resolves).
+  cheme safety hazop rate: exit 0 (every band current).
+  Conclusion: no node, design intent, deviation, cause, consequence, safeguard, rating or action
+  is affected, and nothing in the study was changed. The revisions were re-stamped (cheme
+  safety hazop stamp H-02 --write). The line list now writes every described end (RL-201's
+  'atmosphere (safe location, vent at height)', KV-202's breather, the bleed BL-201 to site
+  effluent, the battery limits) as `boundary: utility_header`. Core reads it the same as
+  before, so the analysis is unaffected. It is a finding of the layout review
+  2026-12-10-layout-r6 (#1) for core's migrator.
 nodes:
   # ---------------------------------------------------------------- N1 anolyte loop
   - id: H02-N1

@@ -1,0 +1,84 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:326f14c968e9bca825ec2c052005394494b081d37ac9f1a5c962b973e1aab007
+#
+# The header of process/materials.yaml:
+# Components and templates of glycine-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (as the chemicals
+# package 1.5.2 gives it for the CAS number), normal_boiling_point in K at 101.325 kPa (chemicals
+# 1.5.2, Tb; the solutes that decompose before they boil have none).
+#
+# The liquors are written as molecular species in water and methanol, an inventory basis and
+# not a speciation: no ions, no zwitterion, no ammonium glycinate or ammonium iminodiacetate, no
+# pH (DESIGN.md L-2). Dissolved (GLY, NH4CL) and crystalline (GLY_s, NH4CL_s, phase: solid,
+# core ADR 0025) glycine and ammonium chloride are separate components: the crystallizers form
+# the solids from the dissolved species.
+#
+# liquid_heat_capacity, kJ/(kmol K), the constants of core's liquid-basis duty of the conversion
+# step R101 (ADR 0059), of the crystallizers and of scripts/glycine_balance.py (DESIGN.md D-009):
+# - water and methanol: thermo 0.6.1 HeatCapacityLiquid at 298.15 K (water 75.33; methanol
+#   81.21), single values with the package named (library ADR 0037);
+# - ammonia is a gas where it meets the reactor (vaporised in E101): its ideal-gas heat capacity
+#   at 320 K (thermo 0.6.1 HeatCapacityGas, 36.16), so that core's liquid-basis duty counts it as
+#   a gas, as the heat of reaction does (the convention of ammonium-sulfate-1);
+# - ammonium chloride (dissolved and crystals): CRC's standard solid value (chemicals 1.5.2,
+#   CRCSTD, 84.1);
+# - glycine, monochloroacetic acid, hexamethylenetetramine and iminodiacetic acid: no open value
+#   read; ASSUMED by Kopp's rule with the element contributions C 10.89, H 7.56, N 18.74, O 13.42,
+#   Cl 24.69 J/(mol K) (our estimate, DESIGN.md D-009). They are a small part of every liquor's
+#   heat capacity, so the duties depend little on them.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: mca
+    Label: Monochloroacetic acid (chloroacetic acid)
+    CASRegistryNumber: 79-11-8
+    MolecularFormula: C2H3ClO2
+    MolecularWeight: {value: 94.497, unit: kg/kmol}
+    NormalBoilingPoint: {value: 462.26, unit: K}
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: H3N
+    MolecularWeight: {value: 17.031, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.83, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: methanol
+    Label: Methanol
+    CASRegistryNumber: 67-56-1
+    MolecularFormula: CH4O
+    MolecularWeight: {value: 32.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.63, unit: K}
+  - id: glycine_dissolved
+    Label: Glycine (dissolved)
+    MolecularFormula: C2H5NO2
+    MolecularWeight: {value: 75.067, unit: kg/kmol}
+  - id: glycine_crystals
+    Label: 'Glycine, crystals'
+    MolecularFormula: C2H5NO2
+    MolecularWeight: {value: 75.067, unit: kg/kmol}
+  - id: ammonium_chloride_dissolved
+    Label: Ammonium chloride (dissolved)
+    MolecularFormula: ClH4N
+    MolecularWeight: {value: 53.491, unit: kg/kmol}
+  - id: ammonium_chloride_crystals
+    Label: 'Ammonium chloride, crystals'
+    MolecularFormula: ClH4N
+    MolecularWeight: {value: 53.491, unit: kg/kmol}
+  - id: hmt
+    Label: Hexamethylenetetramine (dissolved catalyst)
+    CASRegistryNumber: 100-97-0
+    MolecularFormula: C6H12N4
+    MolecularWeight: {value: 140.186, unit: kg/kmol}
+  - id: ida
+    Label: 'Iminodiacetic acid (by-product, dissolved)'
+    CASRegistryNumber: 142-73-4
+    MolecularFormula: C4H7NO4
+    MolecularWeight: {value: 133.103, unit: kg/kmol}

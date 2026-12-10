@@ -1,0 +1,47 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Isophorone by the liquid-phase self-condensation of acetone with dissolved potassium hydroxide
+# (ChemE-as-Code process library, issue #1415). Values marked ASSUMED are engineering choices of
+# this concept study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: isophorone from the top of the vacuum column C-302, cooled to storage
+  product: {value: 120, unit: t/d}                  # 5 t/h
+  product_kg_per_h: 5000                # as isophorone in the product; 40 kt/a, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Acetone
+    terminal: ACEF
+    source_of_values: "acetone-1's product, taken as pure acetone (D-003); flow solved for 40 kt/a of isophorone"
+    composition_wt: {acetone: {value: 100, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED, from storage
+  - name: Potassium hydroxide
+    terminal: KOHF
+    source_of_values: "counted as 100 % KOH, dissolved in the recycled flash water (US 8,889,914 B2); flow solved for 0.06 wt% KOH in the reactor feed (D-003, D-004)"
+    composition_wt: {potassium hydroxide: {value: 100, unit: "%"}}
+products:
+  - name: Isophorone
+    terminal: IPP
+    purity: "99.96 wt% isophorone, 0.04 wt% higher condensates (C-302's split, ASSUMED, D-007); the beta-isomer is not modelled (commercial isophorone holds up to about 3 % of it, Evonik's VESTASOL IP data sheet as quoted by a web search; the sheet itself was not reachable); no commercial specification read"
+  - name: Distillation residue
+    terminal: RES
+    use: "0.121 kg per kg of isophorone (higher condensates with 8 wt% isophorone) to incineration; US 9,035,102 B2 gives 0.12 kg/kg (D-006, D-007)"
+  - name: Wastewater
+    terminal: WW
+    use: "0.301 kg per kg of isophorone, water with 1.2 wt% KOH, to neutralisation and biological treatment (D-006)"
+utilities:
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "feed heater E-101 (to 442 K) and C-101's reboiler (380 K)", note: ASSUMED level}
+  - {name: HP steam, pressure: {value: 6000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 548.7, unit: K, provenance: assumed}, use: "reboilers of C-301 (502 K), C-302 (452 K) and the wastewater column C-401 (520 K at 3.75 MPa(a))", note: "ASSUMED level; a hot-oil system is the alternative (D-009)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-009); condensers and coolers"}
+  - {name: Electric power, use: "pumps and C-302's vacuum system (electric drives ASSUMED, D-009)"}
+site:
+  location: ASSUMED generic site, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Liquid-phase condensation with 0.06 wt% KOH and about 20 wt% water in the feed, adiabatic, outlet 493 K at 5.0 MPa(a); 28 % of the acetone converted per pass, 78/9/13 % to isophorone, mesityl oxide and higher condensates (DE 1 095 818 comparative test II, a NaOH example taken for KOH) (D-004)."
+  - "75 % of the mesityl oxide in the reactor takes up a third acetone to isophorone (ASSUMED, D-004)."
+  - "Hydrolysis at about 510 K and 3.6 MPa(a), heated by the wastewater column's vapour; 20 % of the higher condensates back to acetone, set to the 0.12 kg/kg residue of US 9,035,102 B2 (D-006)."
+  - "Columns, decanter and flash as component splits with ASSUMED shares and refluxes inside the patents' statements; duties from scripts/balance.py on modified UNIFAC bubble points (D-005 to D-009, L-1, L-2)."
+  - "No heat integration beyond the wastewater column's vapour into the hydrolysis (D-009)."

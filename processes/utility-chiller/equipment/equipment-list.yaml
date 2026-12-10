@@ -2,17 +2,36 @@
 # As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
 # with the duties scripts/balance.py gives. Design pressures, temperatures and materials are not
 # set (basic engineering is out of scope, DESIGN.md D-009). All values ASSUMED unless a source is named.
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: K-101, type: Compressor, service: "Semi-hermetic screw compressor, R-134a, motor cooled by the suction gas",
-     notes: "186.4 kW electric input at full load, 4 degC evaporating / 37 degC condensing, 24.6 t/h of refrigerant (D-003); capacity control by slide valve or speed (part load not modelled, L-6)."}
-  - {tag: E-101, type: TubularHeatExchanger, service: "Flooded evaporator: R-134a boiling in the shell, chilled water 12 to 6 degC in the tubes",
-     notes: "1017.4 kW (the 1000 kW delivered plus the chilled-water pump's heat), 2 K approach to the leaving chilled water (D-003, D-004)."}
-  - {tag: E-102, type: TubularHeatExchanger, service: "Water-cooled condenser: R-134a condensing in the shell, cooling water 25 to 35 degC in the tubes",
-     notes: "1203.8 kW, 2 K approach to the leaving cooling water; about 104 t/h of cooling water (D-003)."}
-  - {tag: D-101, type: Vessel, service: "Liquid receiver with the charging connection; holds the charge during service",
-     notes: "Charge of the circuit about 250 kg R-134a (0.25 kg/kW, ASSUMED, D-005); relief valve to a safe location outdoors (D-010)."}
-  - {tag: V-101, type: ProcessEquipment, service: "Electronic expansion valve (evaporator level control)",
-     notes: "937 to 338 kPa(a), isenthalpic, vapour quality 0.24 at the outlet (D-003)."}
-  - {tag: P-201, type: CentrifugalPump, service: "Chilled-water circulation pump (duty and standby)",
-     notes: "145.7 m3/h against 300 kPa, 17.3 kW at an efficiency of 0.70 (D-004); its energy stream E2 enters the evaporator step E101, where its heat is removed."}
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Semi-hermetic screw compressor, R-134a, motor cooled by the suction gas'
+    note: '186.4 kW electric input at full load, 4 degC evaporating / 37 degC condensing, 24.6 t/h of refrigerant (D-003); capacity control by slide valve or speed (part load not modelled, L-6).'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Flooded evaporator: R-134a boiling in the shell, chilled water 12 to 6 degC in the tubes'
+    note: '1017.4 kW (the 1000 kW delivered plus the chilled-water pump''s heat), 2 K approach to the leaving chilled water (D-003, D-004).'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Water-cooled condenser: R-134a condensing in the shell, cooling water 25 to 35 degC in the tubes'
+    note: '1203.8 kW, 2 K approach to the leaving cooling water; about 104 t/h of cooling water (D-003).'
+  - id: eq_d101
+    TagName: D-101
+    type: Vessel
+    EquipmentDescription: Liquid receiver with the charging connection; holds the charge during service
+    note: 'Charge of the circuit about 250 kg R-134a (0.25 kg/kW, ASSUMED, D-005); relief valve to a safe location outdoors (D-010).'
+  - id: eq_v101
+    TagName: V-101
+    type: ProcessEquipment
+    EquipmentDescription: Electronic expansion valve (evaporator level control)
+    note: '937 to 338 kPa(a), isenthalpic, vapour quality 0.24 at the outlet (D-003).'
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: Chilled-water circulation pump (duty and standby)
+    note: '145.7 m3/h against 300 kPa, 17.3 kW at an efficiency of 0.70 (D-004); its energy stream E2 enters the evaporator step E101, where its heat is removed.'

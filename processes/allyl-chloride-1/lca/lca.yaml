@@ -1,0 +1,109 @@
+# Goal and scope of the allyl-chloride-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of allyl chloride from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the propylene to propylene-pdh-1, the
+# chlorine to chlor-alkali-1, the LP steam as heat and the absorber water to deionised water; the
+# shared lci/mappings.yaml links electricity, cooling water and the wastewater through its
+# proxies; the light chlorides' and the purge's treatment stay gaps.
+#
+# Three outputs leave with a use: the allyl chloride (the reference product), the crude
+# dichlorides (heavies) and the 32 wt% hydrochloric acid. D-009 decides: both are co-products,
+# the allocation below.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of allyl chloride made by high-temperature
+  gas-phase chlorination of propylene in an adiabatic reactor, with the propylene and HCl
+  separated in a prefractionator, the HCl absorbed to 32 wt% hydrochloric acid, the propylene
+  dried and recycled and the allyl chloride distilled from the light chlorides and the crude
+  dichlorides, at the concept stage: which raw materials, utilities, wastes and co-products the
+  plant exchanges per kg of allyl chloride, as the foreground for a cradle-to-gate study with
+  the library's propylene and chlorine.
+functional_unit: {product: ALCP, amount: 1, unit: kg, source: "1 kg of allyl chloride (modelled 99.80 wt%) at the plant gate to storage, stream S21 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "High-temperature chlorination of propylene with chlorine (propene : chlorine 4.2 mol/mol) in an adiabatic jet-mixed loop reactor with a pipe reactor, 505 C outlet, 3.2 bar(a) (US 6 011 186 A, Example 1); feed-effluent exchanger, prefractionator with a refrigerated condenser at 233 K, HCl absorbed to 32 wt% hydrochloric acid, propylene chilled, dried on molecular sieves, compressed and recycled with a purge; lights column and allyl chloride column; one reactor train, about 18.3 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [ALCP, HEAVY, HCLAQ]
+  shares: {ALCP: 0.8922, HEAVY: 0.1078, HCLAQ: 0.0}
+  source: >-
+    D-009 (agent proposal, for the LCA practitioner to confirm): the allyl chloride (S21, 2285.4
+    kg/h) and the crude dichlorides (S22, 276.0 kg/h: 50 wt% 1,3-dichloropropene, 26 wt%
+    2,3-dichloropropene and heavy others, 19 wt% 1,2-dichloropropane, 4 wt% allyl chloride; the
+    raw material of 1,3-dichloropropene fumigant) share the burdens by mass, 2285.4 / 2561.3 =
+    0.8922 and 0.1078; the 32 wt% hydrochloric acid (S12, 1.755 kg per kg of allyl chloride)
+    takes none.
+  deviation: >-
+    The library hierarchy (docs/system-model.md) has no physical relationship here: the three
+    leave one chlorination and its separations, but the acid carries no energy content and no
+    property package covers HCl-water for an exergy. The WBCSD rule (step 3) would compare
+    prices: merchant hydrochloric acid is priced well below a chlorinated organic per kg, so it
+    gives economic allocation, under which the acid's share would be small. No prices are
+    sourced at the concept stage (the registry holds none), so the acid is given 0, as
+    benzyl-chloride-1 and benzoyl-chloride-1 give theirs (conservative for the organic
+    products), and the two organic co-products share by mass, which is what the WBCSD rule gives
+    for a price ratio below 5 (ASSUMED without a sourced price). Revisit once open prices are in
+    the registry.
+flows:
+  # --- raw materials
+  - key: feed:C3F
+    missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): polymer-grade propylene by propane dehydrogenation"
+    source: "flowsheet stream S1, 0.649 kg/kg with its 0.41 wt% propane (D-003); 84.9 % of the propylene's moles end in the product"
+  - key: feed:CL2
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): dry chlorine gas 400 kPa(a) from membrane electrolysis; this feed is taken free of oxygen (vaporised liquid chlorine), whose liquefaction is not counted"
+    source: "flowsheet stream S2, 1.110 kg/kg (US 6 011 186 A, Example 1's chlorine rate, D-002, D-003)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S11, the absorber water for 32 wt% acid, 1.215 kg/kg (D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (C-101's refrigeration), P2 (the dryer's chiller), P3 (the recycle compressor) and P4 (pumps), 0.206 kWh/kg (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 (chlorine heater), Q4, Q8 and Q10 (the three reboilers), 0.506 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3 (effluent cooler), Q5 (C-101's condenser with its refrigeration), Q6 (absorber), Q7 (dryer chiller), Q9 and Q11 (column condensers), 1.528 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:LIGHTS
+    treatment: {kind: waste, route: "the light chlorides (51 wt% 2-chloropropene, 17 wt% propylene, 16 wt% allyl chloride, 12 wt% 1-chloropropene, HCl and propane; 62 g per kg of allyl chloride) to the site's thermal oxidiser with HCl recovery (D-007)"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: thermal oxidation of chlorinated organic vent gas with HCl scrubbing, per kg, with the CO2 of its carbon"
+    source: "flowsheet stream S19, 0.0622 kg/kg (D-007)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the propylene purge (90 wt% propylene, 10 wt% propane) burned in the site's fuel-gas system (D-006)"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a propylene-rich fuel gas in a site furnace or flare, per kg, with its CO2"
+    source: "flowsheet stream S16, 0.0135 kg/kg (D-006)"
+  - key: product:WW
+    treatment: {kind: waste, route: "the dryer condensate (water with 1.3 wt% HCl) neutralised and treated in the site's wastewater treatment (D-006)"}
+    missing: "linked in the Atlas LCI by the shared wastewater mapping (wastewater-kg proxy), D-010; connect to: treatment of an acidic process wastewater, per kg"
+    source: "flowsheet stream S15, 0.0219 kg/kg (D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, chlorine, HCl and allyl chloride from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the allyl chloride, crude chlorides, dichlorides and acid tanks (nitrogen-blanketed, vented to the thermal oxidiser, ASSUMED) is not estimated (D-010)."}
+  - {id: decoking, method: non-routine, equipment: [R-101, E-101], reason: "The carbon burnt or cleaned out of the chlorinator and the feed-effluent exchanger at their periodic shutdowns (SRC-2, SRC-3) is not quantified by any open source read; not estimated (D-005, D-010)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34110 hydrocarbons and their halogenated derivatives, as ethylene-1 (to verify against UNSD)
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with propylene and chlorine by pipe, a thermal oxidiser with HCl recovery and a fuel-gas header, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1428, unreviewed"

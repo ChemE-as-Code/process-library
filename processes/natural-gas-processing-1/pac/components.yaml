@@ -1,0 +1,71 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:517d8b72ff0d507cae8458a461411d8b7e01e63707ba328618645fe07f577380
+#
+# The header of process/materials.yaml:
+# Components and templates of natural-gas-processing-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# ideal_gas: formation enthalpy (ATcT), entropy (CRC) and cp/R polynomial (Poling 5th ed.,
+# 50-1000 K) as printed by `cheme chemistry thermo` (the `chemicals` package); used by the
+# combustion balance of the fired heaters H601 and the heating values of scripts/balance.py
+# (D-006, D-011). The feed has no C4+ (Bullin and Krouskop 2009 report C1-C3, CO2 and N2 only,
+# D-003). MDEA and TEG are the circulating solvents of the amine and glycol loops (D-007,
+# D-008); no property package of cheme covers the amine (an electrolyte) or the
+# glycol-water-hydrocarbon system (D-012).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: methane
+    Label: Methane
+    CASRegistryNumber: 74-82-8
+    MolecularFormula: CH4
+    MolecularWeight: {value: 16.042, unit: kg/kmol}
+    NormalBoilingPoint: {value: 111.66, unit: K}
+  - id: ethane
+    Label: Ethane
+    CASRegistryNumber: 74-84-0
+    MolecularFormula: C2H6
+    MolecularWeight: {value: 30.069, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.57, unit: K}
+  - id: propane
+    Label: Propane
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.096, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.01, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.67, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: n_methyldiethanolamine
+    Label: N-Methyldiethanolamine
+    CASRegistryNumber: 105-59-9
+    MolecularFormula: C5H13NO2
+    MolecularWeight: {value: 119.163, unit: kg/kmol}
+  - id: triethylene_glycol
+    Label: Triethylene glycol
+    CASRegistryNumber: 112-27-6
+    MolecularFormula: C6H14O4
+    MolecularWeight: {value: 150.174, unit: kg/kmol}

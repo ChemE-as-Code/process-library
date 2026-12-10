@@ -1,0 +1,141 @@
+# Goal and scope of the thiamine-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca --inventory
+# --write` and `--coverage` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json); never edit those.
+#
+# Cradle-to-gate foreground inventory per kg of dried thiamine chloride hydrochloride at the plant gate
+# (DESIGN.md D-017): every exchange of the continuous plant with its amount from the flowsheet's year averages
+# (scripts/thiamine_balance.py). Purchased inputs that a library process makes are linked to it
+# (lca/mappings.yaml); the others stay open gaps, never zero, and no values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Cradle-to-gate life cycle inventory of thiamine chloride hydrochloride (vitamin B1, CAS 67-03-8) made by the
+  Grewe diamine route (acrylonitrile, 3-aminopropionitrile, enamine and acetamidine pyrimidine, carbon
+  disulfide and 3-chloro-4-oxopentyl acetate thiazole build-up, hydrogen peroxide oxidation, ethanolic HCl) in a
+  continuous concept plant: which raw materials, utilities and wastes it exchanges per kg, as the background
+  dataset for a later study of cocarboxylase. Impact totals follow only where every input has a background.
+functional_unit: {product: THCL, amount: 1, unit: kg, source: "1 kg of dried thiamine chloride hydrochloride (99.7 wt%) at the plant gate to packing, stream S101 (D-002, D-017)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: CN
+technology: "Continuous plant on the Grewe diamine route: acrylonitrile amination in liquid ammonia, formylation, 2-chlorophenyl enamine, acetamidine ring closure, alkaline hydrolysis; chlorination and acid opening of acetylbutyrolactone to 3-chloro-4-oxopentyl acetate; dithiocarbamate, HCl cyclisation, H2O2 oxidation and ethanolic HCl salt formation with solvent recoveries"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  # Economic allocation as shares (D-014): per hour THCL 250.9 kg x 28 USD/kg and MEOHR 789.6 kg x 0.4 USD/kg.
+  method: shares
+  coproducts: [THCL, MEOHR]
+  shares: {THCL: 0.9570, MEOHR: 0.0430}
+  source: >-
+    D-014 (agent proposal for the LCA practitioner to confirm): the plant returns 3.16 kg of recovered methanol
+    per kg of thiamine, most of it the solvent of the purchased methoxide solutions. No physical relationship
+    applies; the price ratio of a vitamin to methanol is far above 5, so economic allocation. The prices are
+    ASSUMED (thiamine 28 USD/kg, within the 50 to 550 RMB range the issue quotes for 2014 to 2018; methanol
+    0.4 USD/kg), no open source was read.
+  deviation: >-
+    The shares rest on ASSUMED prices. The conservative bound is all burdens to the thiamine (allocation
+    share 1); mass allocation would leave the thiamine only 24 %. A closed loop that returns the methanol to the methoxide supplier is the alternative treatment; the unallocated amounts of lca/dataset.yaml are the conservative case for a consumer.
+flows:
+  - key: feed:ACNF
+    missing: "linked to processes/acrylonitrile-1 (lca/mappings.yaml): acrylonitrile 99.75 wt%, kg for kg"
+    source: "streams S1 (D-005)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): liquid ammonia, kg for kg"
+    source: "stream S2 (D-005)"
+  - key: feed:MFF
+    missing: "not mapped yet (D-017); no library process makes methyl formate. Connect to: methyl formate by carbonylation of methanol with CO over sodium methoxide, or by methanol dehydrogenation"
+    source: "stream S10 (D-006)"
+  - key: feed:NAOMEF
+    missing: "not mapped yet (D-017); no library process makes sodium methoxide. Connect to: sodium methoxide 30 wt% in methanol from sodium hydroxide or sodium amalgam and methanol (methanol-1 for its solvent; the methanol returned in MEOHR is allocated, D-014)"
+    source: "streams S12, S30 (D-006, D-008)"
+  - key: feed:OCAF
+    missing: "not mapped yet (D-017); no library process makes 2-chloroaniline. Connect to: 2-chloroaniline by hydrogenation of 2-chloronitrobenzene (benzene nitration and chlorination route)"
+    source: "stream S17 (D-007)"
+  - key: feed:AMDHCLF
+    missing: "not mapped yet (D-017); no library process makes acetamidine hydrochloride. Connect to: acetamidine hydrochloride by the Pinner reaction (acetonitrile, methanol and HCl, then ammonia); acetonitrile has a registry entry, no process"
+    source: "stream S29 (D-008)"
+  - key: feed:DEKF
+    missing: "not mapped yet (D-017); no library process makes 3-pentanone. Connect to: 3-pentanone from propionic acid ketonisation or ethylene hydroformylation"
+    source: "stream S34 (D-008)"
+  - key: feed:BUF
+    missing: "not mapped yet (D-017); no library process makes 1-butanol. Connect to: 1-butanol by propylene hydroformylation"
+    source: "stream S44 (D-009)"
+  - key: feed:ABLF
+    missing: "not mapped yet (D-017); no library process makes alpha-acetyl-gamma-butyrolactone. Connect to: acetylbutyrolactone from gamma-butyrolactone (or ethylene oxide) and ethyl acetate with sodium ethoxide"
+    source: "stream S52 (D-010)"
+  - key: feed:CL2F
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): chlorine gas, kg for kg (the co-produced caustic soda and hydrogen are allocated in that dataset)"
+    source: "stream S53 (D-010)"
+  - key: feed:HOACF
+    missing: "linked to processes/acetic-acid-1 (lca/mappings.yaml): glacial acetic acid, kg for kg"
+    source: "stream S57 (D-010)"
+  - key: feed:EAF
+    missing: "not mapped yet (D-017); no library process makes ethyl acetate. Connect to: ethyl acetate by esterification of ethanol (ethanol-1) with acetic acid (acetic-acid-1), or Tishchenko"
+    source: "stream S66 (D-010)"
+  - key: feed:CS2F
+    missing: "not mapped yet (D-017); no library process makes carbon disulfide. Connect to: carbon disulfide from methane and sulfur (natural-gas route) or charcoal and sulfur"
+    source: "stream S74 (D-011)"
+  - key: feed:H2O2F
+    missing: "linked to processes/hydrogen-peroxide-1 (lca/mappings.yaml): hydrogen peroxide 50 wt% by the anthraquinone process, kg of solution for kg"
+    source: "stream S92 (D-012)"
+  - key: feed:ETOHF
+    missing: "linked to processes/ethanol-1 (lca/mappings.yaml): anhydrous ethanol, kg for kg"
+    source: "streams S104 (D-011)"
+  - key: feed:HCLAQF
+    missing: "linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%, kg of acid for kg"
+    source: "streams S19, S84 (D-007, D-011)"
+  - key: feed:HCLGF
+    missing: "not mapped yet (D-017); no library producer of anhydrous HCl (hydrogen-chloride-1 sells the 33 wt% acid; its synthesis step precedes the absorber). Connect to: hydrogen chloride from chlorine and hydrogen (chlor-alkali-1 products) or as a chlorination by-product"
+    source: "stream S96 (D-013)"
+  - key: feed:NAOHF
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt% (counted by mass of solution), allocated with the chlorine and hydrogen of that dataset"
+    source: "streams S25, S43, S64, S88 (D-009)"
+  - key: feed:WATERF
+    missing: "no background in this study; the Atlas build links it as deionised water through the shared lci/mappings.yaml; connect to: process water from the site water treatment"
+    source: "streams S21, S72, S86, S108, S109"
+  - key: feed:POWER
+    missing: "no background in this study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml (Chinese grid mix to be chosen at install time); connect to: electricity, medium voltage, grid mix of the site country"
+    source: "energy streams Q_POWER_* (D-015)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam from a natural-gas or coal-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "energy streams Q_MPS_* (D-015)"
+  - key: feed:HWT
+    missing: "linked as heat from steam (lca/mappings.yaml); the tempered hot water of the CS2 steps (353 K) is heated by low-pressure steam through a heat exchanger, counted as heat delivered (kWh)"
+    source: "energy streams Q_HWT_* (D-015, D-018)"
+  - key: product:CW
+    missing: "no background in this study; the Atlas build links it to the cooling-water proxy per kWh removed through the shared lci/mappings.yaml"
+    source: "energy streams Q_CW_* (D-015)"
+  - key: product:OFFG
+    treatment: {kind: waste, route: "scrubber and thermal oxidiser: the ammonia and the acrylonitrile lights (S8) burnt or washed; the NOx and the ammonium sulfate it forms are not estimated (D-005)"}
+    missing: "not mapped yet (D-017); connect to: thermal oxidation of an ammonia and acrylonitrile vent with its NOx, per kg"
+    source: "stream S8"
+  - {key: product:CO2V, emission: true, source: "stream S60: the CO2 of the decarboxylation of the chloro lactone, vented (D-010)"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "fossil carbon of the acetylbutyrolactone leaving as CO2 (0.23 kg per kg of thiamine, unallocated)"}
+  - key: product:RESID
+    treatment: {kind: waste, route: "hazardous-waste incineration: the bis-adduct and distillation residues (S9), the pyrimidine solvent residue (S42), the butanol residue (S50) and the thiazole residue (S83) with traces of chlorinated, sulfur-bearing and nitrogen-bearing organics (D-016)"}
+    missing: "not mapped yet (D-017); connect to: incineration of a liquid organic hazardous waste containing chlorine, sulfur and nitrogen (e.g. processes/waste-incineration-1), per kg"
+    source: "streams S9, S42, S50, S83"
+  - key: product:SOLIDW
+    treatment: {kind: waste, route: "landfill of the sodium chloride cake (S32, 100 % NaCl in the model, inert)"}
+    missing: "not linked yet: landfill of a salt cake; linked to the shared inert-waste-landfill entry through lca/mappings.yaml (D-016)"
+    source: "stream S32 (D-008)"
+  - key: product:WW
+    treatment: {kind: waste, route: "biological or advanced treatment of the neutralised effluent (stream S124, pH about 7: sodium chloride, sulfate, formate and acetate, 2-chloroaniline traces, unconverted intermediates, about 2 kg COD per kg of thiamine) (D-016)"}
+    missing: "no background in this study; the Atlas build links it to the wastewater treatment proxy per kg through the shared lci/mappings.yaml; connect to: treatment of a saline organic process effluent, per kg (the 2-chloroaniline needs its own treatment)"
+    source: "stream S124 (the five effluents after the neutralisation RW)"
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: solvent-handling, method: storage-tank, equipment: [CS2 and ethanol storage, filters, dryer], reason: "No P&ID yet: the breathing of the CS2, ethanol, ethyl acetate and butanol tanks and the filters' vents are not estimated beyond the recoveries of the balance (open for basic engineering)."}
+  - {id: ammonia-loop, method: storage-tank, equipment: [RA, SA1], reason: "The 25:1 liquid ammonia loop at 18 MPa: fugitive ammonia and the relief system are not estimated; the 0.5 % of the loop not recovered is carried to the scrubber stream S8 (D-005)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2100"}   # ISIC Rev.4 2100 Manufacture of basic pharmaceutical products and pharmaceutical preparations
+  modelling: {principle: attributional}
+  geography: {description: "Generic site in China with chlor-alkali, ammonia and acrylonitrile supply and hazardous-waste incineration, not chosen; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1408, unreviewed"

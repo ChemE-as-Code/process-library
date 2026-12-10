@@ -5,11 +5,12 @@
 # report on the Dutch bottle-grade PET industry (DESIGN.md source register); values marked ASSUMED
 # are engineering choices of this concept study, not owner, licensor or vendor data.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: crystallised, solid-state-polycondensed PET chips from the chip cooler E-201 to the silos
-  product_t_per_d: 1200                 # 50 t/h
+  product: {value: 1200, unit: t/d}                 # 50 t/h
   product_kg_per_h: 50000               # 400 kt/a, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Purified terephthalic acid
@@ -27,28 +28,28 @@ feeds:
   - name: Demineralised water (cutter water make-up)
     terminal: DMW
     source_of_values: "50 kg per t of chips, ASSUMED (D-006)"
-    composition_wt_percent: {water: 100}
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
   - name: Nitrogen (SSP loop make-up)
     terminal: N2
     source_of_values: "about 2 kg per t of chips, ASSUMED (D-006)"
-    composition_mol_percent: {nitrogen: 100}
+    composition: {basis: mole, unit: "%", values: {nitrogen: 100}}
   - name: Air (SSP gas cleaning)
     terminal: AIR
     source_of_values: "flow solved for 0.5 mol% O2 left after the catalytic oxidiser, ASSUMED (D-006)"
-    composition_mol_percent: {oxygen: 21, nitrogen: 79}
+    composition: {basis: mole, unit: "%", values: {oxygen: 21, nitrogen: 79}}
 products:
   - name: Bottle-grade PET chips
     terminal: PET
     purity: "IV about 0.80 dl/g (number-average 157 units counting every chain end, Mn about 30 400 g/mol, D-005), 2.6 wt% isophthalic acid of the diacids, about 1.3 wt% diethylene glycol, about 1 ppm acetaldehyde, about 17 mmol/kg carboxyl ends (all from the ASSUMED conversions and splits)"
 utilities:
-  - {name: Heat-transfer medium, supply_K: 603.15, return_K: 583.15, use: "esterifiers, prepolymerisers, finisher, the vapour lines and the ejectors' motive glycol", note: "ASSUMED, natural-gas-fired HTM heater (D-008)"}
-  - {name: MP steam, pressure_kPa_a: 2500, saturation_K: 497.1, use: "the crystallisers' and SSP nitrogen heaters", note: "ASSUMED level (D-008); MIDDEN: the nitrogen heated with steam"}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: "ASSUMED (D-008); process column condenser, spray condensers, after-condensers, cutter water cooler, chip cooler, SSP loop cooler"}
+  - {name: Heat-transfer medium, supply_temperature: {value: 603.15, unit: K, provenance: assumed}, return_temperature: {value: 583.15, unit: K, provenance: assumed}, use: "esterifiers, prepolymerisers, finisher, the vapour lines and the ejectors' motive glycol", note: "ASSUMED, natural-gas-fired HTM heater (D-008)"}
+  - {name: MP steam, pressure: {value: 2500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 497.1, unit: K, provenance: assumed}, use: "the crystallisers' and SSP nitrogen heaters", note: "ASSUMED level (D-008); MIDDEN: the nitrogen heated with steam"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); process column condenser, spray condensers, after-condensers, cutter water cooler, chip cooler, SSP loop cooler"}
   - {name: Electric power, use: "agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, blowers, conveying (D-008)"}
 site:
   location: ASSUMED generic site with PTA and glycol supplies, a nitrogen supply and a steam header, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Paste at 1.15 mol glycol per mol of diacids (MIDDEN; US 4 609 721 A: 1.05 to 1.35), the recovered glycol counted (D-004)."
   - "The two esterifiers lumped as one conversion step at the second one's 538 K and 110 kPa(a): 97 % of the acid esterified, an oligomer of about 7.7 units, 2.4 % of the terephthalic acid built in with diethylene glycol; conversions ASSUMED (D-005)."
