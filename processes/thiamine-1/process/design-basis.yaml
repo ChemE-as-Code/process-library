@@ -3,10 +3,11 @@
 # ChemE-as-Code/process-library#1408. Values marked ASSUMED are engineering choices of this concept study;
 # every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dried thiamine chloride hydrochloride (99.8 wt% THCL by the model) to packing at the battery limit
-  thiamine_t_per_year: 2000          # ASSUMED (D-002): about a fifth of the working value of 10^4 t/a world output (issue #1408), the size of one large producer's line
-  operating_hours_per_year: 8000     # ASSUMED (D-002)
+  thiamine: {value: 2000, unit: t/a, provenance: assumed}          # ASSUMED (D-002): about a fifth of the working value of 10^4 t/a world output (issue #1408), the size of one large producer's line
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
   kg_per_hour: 250.0
 feeds:
   - {name: Acrylonitrile (acrylonitrile-1), source_of_values: "ASSUMED grade 99.75 wt% (D-005)"}
@@ -15,17 +16,17 @@ feeds:
   - {name: "alpha-Acetyl-gamma-butyrolactone and chlorine (chlor-alkali-1)", source_of_values: "US 11 618 727 B2 Example 1 (D-010)"}
   - {name: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), anhydrous HCl, caustic soda 50 wt% (chlor-alkali-1), hydrogen peroxide 50 wt% (hydrogen-peroxide-1), acetic acid (acetic-acid-1), ethanol (ethanol-1), process water", source_of_values: "ratios of US 11 834 425 B2 Example 1 read as slight excesses over stoichiometry (D-012, D-013); the rest ASSUMED"}
 products:
-  - {name: Thiamine chloride hydrochloride, purity: "99.8 wt% THCL by the model, after one recrystallisation; impurities are not modelled (patent example 98.8 % purity)", delivery: {temperature_K: 298.15, pressure_kPa_a: 101.325, battery_limit: packing (not in the boundary)}}
+  - {name: Thiamine chloride hydrochloride, purity: "99.8 wt% THCL by the model, after one recrystallisation; impurities are not modelled (patent example 98.8 % purity)", delivery: {temperature: {value: 298.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: packing (not in the boundary)}}
   - {name: Recovered methanol co-product, note: "3.16 kg/kg (modelled as pure methanol); economic allocation with ASSUMED prices (D-014)"}
   - {name: Organic residues, note: "1.53 kg/kg to hazardous-waste incineration"}
   - {name: Aqueous effluents, note: "24.3 kg/kg, neutralised, with 0.59 kg/kg of NaCl cake separated; to treatment (2-chloroaniline traces controlled)"}
 utilities:
   - {name: Electric power, use: "agitators, pumps, the ammonia loop (D-015)", note: ASSUMED}
-  - {name: MP steam, pressure_kPa_a: 1100, use: "solvent recovery columns, evaporators and the dryer (D-015)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "condensers (D-015)", note: ASSUMED}
+  - {name: MP steam, pressure: {value: 1100, unit: "kPa{a}", provenance: assumed}, use: "solvent recovery columns, evaporators and the dryer (D-015)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "condensers (D-015)", note: ASSUMED}
 site:
   location: ASSUMED generic site in China, not chosen
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: acrylonitrile to the Grewe diamine through the 2-chlorophenyl enamine (US 4 716 243 A, US 3 954 756 A, EP 1 841 745 B1), then the continuous thiazole route of US 11 834 425 B2 with the chloroketone of US 11 618 727 B2 (D-001)."
