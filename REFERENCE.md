@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 170 public process folders: 170 engineering projects (a `plant.yaml` with a process
+The table lists 172 public process folders: 172 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -195,6 +195,8 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`thionyl-chloride-1`](processes/thionyl-chloride-1/) | Thionyl chloride from sulfur, chlorine and SO2 over activated carbon (3.75 t/h) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`titanium-dioxide-1`](processes/titanium-dioxide-1/) | Titanium dioxide by the chloride process (100 kt/a raw rutile TiO2) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`trimethylolpropane-1`](processes/trimethylolpropane-1/) | Trimethylolpropane by aldol and crossed Cannizzaro reaction with sodium formate co-product (40 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`tris-1`](processes/tris-1/) | Tris base by Henry condensation and Raney-nickel hydrogenation in methanol (2000 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
+| [`tris-hydrochloride-1`](processes/tris-hydrochloride-1/) | Tris hydrochloride from tris base and hydrochloric acid, drowning-out crystallisation with ethanol (500 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`urea-1`](processes/urea-1/) | Urea by CO2 stripping, total recycle, prilling (2000 t/d, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-chiller`](processes/utility-chiller/) | Chilled water at 6 degC from a water-cooled R-134a screw chiller, 1000 kW, refrigerant losses counted (library utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-cooling-tower`](processes/utility-cooling-tower/) | Cooling water, evaporative cooling tower, 25/35 degC (library utility: mechanical-draught wet tower, evaporation from its heat balance, drift, cycles and pump and fan power from the EU ICS BREF; treatment chemicals not yet counted) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
