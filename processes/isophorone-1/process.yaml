@@ -17,12 +17,13 @@ description: |
   250 degC and 5 to 50 bar is the one Evonik's patents describe (US 8,889,914 B2,
   US 8,884,066 B2, US 9,035,102 B2) and the one this entry models.
 
-  The reactor feed holds about 80 wt% acetone, 20 wt% water and 0.06 wt% KOH (US 3,497,558 A,
-  Example I); it is heated to 442 K and reacts adiabatically to 493 K at 5.0 MPa(a). 28 % of the
+  The reactor feed holds about 80 wt% acetone and 20 wt% water (DE 1 095 818) and 0.06 wt% KOH
+  (US 3,497,558 A, Example I); it is heated to 442 K and reacts adiabatically to 493 K at 5.0 MPa(a). 28 % of the
   acetone reacts per pass, of it 78 % to isophorone, 9 % to mesityl oxide and 13 % to higher
   condensates: the 220 degC example of DE 1 095 818 (Hibernia, 1960). A low-boiler column takes
   the acetone, the mesityl oxide and most of the water back to the reactor, where 75 % of the
-  recycled mesityl oxide takes up a third acetone (ASSUMED). The bottoms go to a hydrolysis at
+  recycled mesityl oxide takes up a third acetone, all of it to isophorone (ASSUMED: the source
+  says some goes to higher condensates; each 10 % lost so costs about 0.9 % more acetone). The bottoms go to a hydrolysis at
   about 510 K and 3.6 MPa(a) (US 9,035,102 B2's example conditions), heated by the vapour of a
   wastewater column at 3.7 MPa(a); 20 % of the higher condensates split back into acetone, set so
   that the residue is that patent's 0.12 kg per kg of isophorone. The hydrolysate is cooled to
@@ -59,13 +60,17 @@ validation:
     solves the feeds with two design specifications (40 kt/a of isophorone; 0.06 wt% KOH in the
     reactor feed, US 3,497,558 A) together with two tears (the reactor feed S3 and the wastewater
     column's vapour S11), the conversion steps R101 (DE 1 095 818's per-pass conversion and
-    yields), R102 (75 % of the mesityl oxide, ASSUMED) and R201 (20 % of the higher condensates,
+    yields at its single 220 degC set point, while the adiabatic bed runs from 442 to 493 K), R102
+    (75 % of the mesityl oxide, all to isophorone, ASSUMED) and R201 (20 % of the higher condensates,
     set to US 9,035,102 B2's residue) and six component separators with ASSUMED splits inside
     what US 8,889,914 B2 and US 8,884,066 B2 state. scripts/balance.py gives every duty and power
     on modified UNIFAC bubble points and thermo 0.6.1 heat capacities (single facts; no property
     package of core covers these liquids), the reactor's adiabatic inlet, the two-phase
-    hydrolysis and the flash (its adiabatic fraction 0.234 against the patent's 0.25), and
-    closes the plant's energy balance. Higher condensates lumped as one C12H18O compound with an
+    hydrolysis and the flash (its adiabatic fraction 0.234 against the patent's 0.25); the plant's
+    energy balance closes by construction (the reboilers and coolers are residuals; F-401's
+    -18 kW is the only free residual). The 12.1 GJ/t of steam is un-integrated, not a design
+    value: pairing E-201 (4.6 MW) with C-401's reboiler (4.8 MW HP steam) is the first
+    heat-integration step. Higher condensates lumped as one C12H18O compound with an
     isomer's properties. Preliminary gate-to-gate LCI, one product: acetone linked to acetone-1,
     steam as heat; the KOH linked through its slug; the residue's incineration is a gap. cheme maturity
     reaches no level (assumed splits); the claim `maturity: concept` is the lowest value of the

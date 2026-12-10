@@ -45,6 +45,12 @@ VOLATILE = list(CAS)
 
 # design choices (DESIGN.md D-004 to D-009), ASSUMED unless a source is named
 T_R101_OUT = 493.15  # DE 1 095 818 comparative test II, 220 degC (D-004)
+# share of the mesityl oxide R102 converts that goes to higher condensates (2 MO -> C12H18O +
+# H2O) instead of isophorone: 0 in the flowsheet (ASSUMED, D-004); the sensitivity below prints
+# what other shares would do to the acetone per kg of isophorone (a cross-check, not a balance
+# output)
+MO_TO_HEAVIES = (0.0, 0.1, 0.2, 0.5, 1.0)
+HYDROLYSIS = 0.20  # R201's conversion of the higher condensates (process/reactions.yaml HYDR)
 COLUMNS = {  # id: feed, top, bottom, head kPa(a), bottom kPa(a), reflux ratio (molar, ASSUMED)
     "C101": ("S7", "S8", "S9", 150.0, 180.0, 1.0),
     "C301": ("S15", "S17", "S18", 110.0, 130.0, 1.0),
@@ -209,6 +215,7 @@ def main() -> None:
     temps["S5"] = solve_t(lambda t: h_liq(n["S5"], t) + released - h7)
     temps["S6"] = temps["S7"] = T_R101_OUT
     p_bub_r101 = bubble_p(n["S7"], T_R101_OUT)
+    t_bub_r101 = bubble(n["S7"], pres["S7"])  # the effluent's bubble point at the reactor pressure
     q_e101 = h_liq(n["S5"], temps["S5"]) - h_liq(n["S4"], temps["S4"])
 
     # --- hydrolysis: S10 (liquid) and S11 (vapour) mixed at 3.6 MPa(a); R-201 adiabatic. The
@@ -273,7 +280,27 @@ def main() -> None:
     cooling = duty["C101"][1] + duty["C301"][1] + duty["C302"][1] + q_e201 + q_e301 + q_e401 + q_e402
     print(f"R-101: {released:.1f} kW released (IPF {xi['IPF']:.2f}, MOF {xi['MOF']:.2f}, HCF {xi['HCF']:.2f}, "
           f"MOIP {xi['MOIP']:.2f} kmol/h), inlet {temps['S5']:.2f} K, adiabatic rise {T_R101_OUT - temps['S5']:.1f} K")
-    print(f"R-101 bubble pressure at {T_R101_OUT} K: {p_bub_r101:.0f} kPa(a) against {pres['S7']} kPa(a)")
+    print(f"R-101 bubble pressure at {T_R101_OUT} K: {p_bub_r101:.0f} kPa(a) against {pres['S7']} kPa(a); "
+          f"bubble point at {pres['S7']} kPa(a): {t_bub_r101:.1f} K, {t_bub_r101 - T_R101_OUT:.1f} K above the outlet; "
+          f"acetone's critical temperature {chem('ACE').Tc:.1f} K, {chem('ACE').Tc - T_R101_OUT:.1f} K above the outlet")
+    # sensitivity: a share f of the mesityl oxide R102 converts goes to higher condensates instead
+    # of isophorone (D-004). Per kmol so diverted: one isophorone and one acetone (MOIP's) less
+    # are made and used; half a kmol of C12H18O more is formed, of which HYDROLYSIS is split back
+    # into 4 acetone each; the product is scaled back to 40 kt/a by the fresh acetone.
+    xi_moip = xi["MOIP"]
+    ip_kmol = n["S20"]["IP"]
+    ace_kmol = n["S1"]["ACE"]
+    base = ace_kmol / ip_kmol
+    print("sensitivity, share of the recycled mesityl oxide lost to higher condensates (flowsheet 0): "
+          "kg acetone per kg isophorone")
+    for f in MO_TO_HEAVIES:
+        d = f * xi_moip
+        ace = ace_kmol - d - HYDROLYSIS * 4.0 * d / 2.0
+        ip = ip_kmol - d
+        r = ace / ip
+        print(f"  {f:.1f}: {r * comps['ACE']['molar_mass'] / comps['IP']['molar_mass']:.4f} kg/kg "
+              f"({100 * (r / base - 1):+.2f} %), isophorone from recycled mesityl oxide "
+              f"{100 * (xi_moip - d) / ip:.1f} % of the product")
     print(f"R-201: feed {temps['S12']:.2f} K with {vf12:.3f} of its latent heat as vapour (molar basis, ASSUMED "
           f"equal heats), outlet {temps['S13']:.2f} K with {vf13:.3f}; hydrolysis heat {q_hyd_rx:.1f} kW")
     print(f"F-401: adiabatic flash from {temps['S22']:.1f} K to {t_flash:.1f} K vaporises {f_adiab:.3f} of the water "
@@ -297,8 +324,10 @@ def main() -> None:
     h_products = (h_liq(n["S20"], PRODUCT_K) + h_liq(n["S21"], temps["S21"]) + h_liq(n["S26"], given_t["S26"]))
     e_in = mps + hps + released + h_feeds
     e_out = cooling + h_products + q_hyd_rx + q_flash
-    print(f"energy closure (without the drives; F-401's surplus counted): in {e_in:.1f} kW, out {e_out:.1f} kW, "
-          f"difference {(e_in - e_out) / e_in * 100:.3f} %")
+    # closes by construction: every reboiler and cooler duty is the residual of its unit's balance;
+    # F-401's -18 kW (its flash share given, not its heat) is the only free residual (D-009)
+    print(f"energy closure (without the drives; by construction, F-401's {q_flash:.1f} kW the only free residual): "
+          f"in {e_in:.1f} kW, out {e_out:.1f} kW, difference {(e_in - e_out) / e_in * 100:.3f} %")
 
     target = os.environ.get("BALANCE_OUTPUT")
     if target:

@@ -24,8 +24,8 @@ heavies compound) and `acetic-anhydride-1` (Atlas manifest, LCI). Requires cheme
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
 | SRC-1 | Public issue ChemE-as-Code/process-library#1415 | the scope: isophorone from three acetone units; diacetone alcohol, mesityl oxide and hexylene glycol as boundary notes; MIBK in #1350; acetone from acetone-1 | read | D-001 |
-| SRC-2 | DE 1 095 818 B, Bergwerksgesellschaft Hibernia AG (filed 1958, published 1960-12-29), Verfahren zur Herstellung von Isophoron, https://patents.google.com/patent/DE1095818B/en | claim 1 and description: 150-250 degC, alkali below 0.1 wt% (about 0.07 %), water below 20 wt%, 10-80 atm (own pressure), 10-120 min, flash, the aqueous phase largely recycled, vacuum distillation; **comparative test II** (the invention): 80 parts acetone, 20 parts water, 0.04 parts NaOH, 220 degC, about 30 min: **28 % of the acetone converted, of it 78 % to isophorone, 9 % to mesityl oxide, 13 % to higher condensates**; comparative I(a) (prior art, 210 degC, 33 % water, 0.33 % NaOH): 36 % converted, 41/6/53 %; I(b) (180 degC, 1 % NaOH): 16 % converted, 47/31/22 %; the examples' yields partly illegible in the OCR | read (machine translation of the OCR text); patent, facts only | D-004, D-012 |
-| SRC-3 | US 3,497,558 A, Gulf Oil Canada Ltd (1970), Autocondensation of acetone, https://patents.google.com/patent/US3497558A/en | 0.001-0.5 wt% KOH or NaOH (0.005-0.1 preferred), fed as 25-50 wt% aqueous hydroxide; 130-235 degC for isophorone (claim 9); **Example I**: 0.06 wt% KOH, 2.0 wt% water, 215-220 degC, 5 min: 7.0 % mesityl oxide, 17.4 % isophorone, 6.4 % higher condensates, 8.8 % water, 60.4 % acetone; Example II (15 min): 8.5/18.4/9.6/9.8/53.7 %; Example IV (continuous, 0.025 wt% KOH, 30 min): 7.8/14.8/6.0/9.0/62.4 %; mesityl oxide reaches its equilibrium share within minutes and is then consumed | read (OCR, some table values illegible) | D-003, D-004, D-012 |
+| SRC-2 | DE 1 095 818 B, Bergwerksgesellschaft Hibernia AG (filed 1958, published 1960-12-29), Verfahren zur Herstellung von Isophoron, https://patents.google.com/patent/DE1095818B/en | claim 1 and description: 150-250 degC, alkali below 0.1 wt% (about 0.07 %), water below 20 wt%, 10-80 atm (own pressure), 10-120 min, flash, the aqueous phase largely recycled, a distillative workup (vacuum named only in comparative test I(a), the prior art); **comparative test II** (the invention): 80 parts acetone, 20 parts water, 0.04 parts NaOH, 220 degC, about 30 min: **28 % of the acetone converted, of it 78 % to isophorone, 9 % to mesityl oxide, 13 % to higher condensates**; comparative I(a) (prior art, 210 degC, 33 % water, 0.33 % NaOH): 36 % converted, 41/6/53 %; I(b) (180 degC, 1 % NaOH): 16 % converted, 47/31/22 %; the examples' yields partly illegible in the OCR | read (machine translation of the OCR text); patent, facts only | D-004, D-012 |
+| SRC-3 | US 3,497,558 A, Gulf Oil Canada Ltd (1970), Autocondensation of acetone, https://patents.google.com/patent/US3497558A/en | 0.001-0.5 wt% KOH or NaOH (0.005-0.1 preferred), fed as 25-50 wt% aqueous hydroxide; 130-235 degC for isophorone (claim 9); **Example I**: 0.06 wt% KOH, 2.0 wt% water, 215-220 degC, 5 min: 7.0 % mesityl oxide, 17.4 % isophorone, 6.4 % higher condensates, 8.8 % water, 60.4 % acetone; Example II (15 min): 8.5/18.4/9.6/9.8/53.7 %; Example IV (continuous, 0.025 wt% KOH, 0.83 wt% water, 30 min): 7.8/14.8/6.0/9.0/62.4 %; mesityl oxide reaches its equilibrium share within minutes and is then consumed | read (OCR, some table values illegible) | D-003, D-004, D-012 |
 | SRC-4 | US 8,889,914 B2, Evonik Degussa GmbH (2014), Method for producing isophorone, https://patents.google.com/patent/US8889914B2/en | description and claims 2-7: liquid phase 100-250 degC (180-250 preferred), 5-50 bar (20-50 preferred), NaOH or KOH below 1 wt% (below 0.2 preferred; NaOH 0.015-0.05 wt%), water below 40 wt%; hydrolysis 100-300 degC (210-260), 1-200 bar (20-60), water 30-90 wt%, catalyst 0.05-1 wt%; phase separation 20-70 degC, 20-60 bar; wastewater column 20-60 bar, vapour 200-300 degC, vapour to the hydrolysis; flash of the bottoms below the column's pressure, the water to the reaction; **Example**: crude cooled to 40-60 degC, organic to aqueous 1:4, the aqueous phase about 1 wt% isophorone; the wastewater distillation returns virtually all the isophorone and 75 wt% of the water to the hydrolysis, the flash a further 25 wt% of the water; prior art cited: KOH gives up to 7 % more isophorone than NaOH at the same selectivity (DE 25 20 681), Aristech's oxidic Mg/Al catalysts (gas phase) 30 % conversion at 76 % selectivity, Elf's hydrotalcite (liquid) 38 % at 51 %, Union Carbide's 24 % at 47 % | read | D-001, D-004, D-006 |
 | SRC-5 | US 9,035,102 B2, Evonik Degussa GmbH (2015), Hydrolysis of the residues obtained in the production of isophorone to recover isophorone and acetone, https://patents.google.com/patent/US9035102B2/en | the same process stages and ranges as SRC-4; **Example**: residue (after the first hydrolysis) 0.12 kg per kg isophorone; a second hydrolysis of the residue at 240 degC and 36 bar recovers 23 wt% of it as acetone, isophorone, phorone, diacetone alcohol and mesityl oxide, saving 0.04 kg acetone per kg isophorone | read | D-006, D-007 |
 | SRC-6 | US 8,884,066 B2, Evonik Degussa GmbH (2014), Process for preparing isophorone in the presence of at least one defoamer in the wastewater column in the workup section, https://patents.google.com/patent/US8884066B2/en | the stages: reaction (tubular reactor, reactive distillation or fixed bed); workup into a) acetone, water and low boilers to the reactor, b) a side stream with coloured substances, c) isophorone, higher condensates and water to the hydrolysis; hydrolysis preferably in a reactive distillation column; phase separation, the organic phase neutralised and distilled; wastewater column with a defoamer (0.01 wt% in the example); organic content of its feed below 5 wt% | read | D-001, D-005 to D-007 |
@@ -91,15 +91,25 @@ it below 50 degC).
 - **R101: the per-pass figures of SRC-2's comparative test II**: 28 % of the inlet acetone
   converted; of the converted acetone (acetone units) 78 % to isophorone, 9 % to mesityl oxide,
   13 % to higher condensates. As conversions of the inlet acetone: IPF 0.2184, MOF 0.0252, HCF
-  0.0364. That example ran with NaOH at 220 degC and 20 wt% water in the feed, which the design
-  matches (493.15 K outlet; about 20 wt% water, D-005).
-- **R102: 75 % of the mesityl oxide leaving R101 takes up a third acetone**, ASSUMED. The patents
-  recycle the mesityl oxide (SRC-6) and SRC-3 shows it reaching an equilibrium share within
-  minutes, so it is not lost; no open source gives its per-pass conversion. With 75 % the mesityl
-  oxide reaches a steady state in which R102 consumes as much as R101 forms (5.39 kmol/h each,
-  `cheme process streams`), so the value changes the recycle load, not the yield.
-- **Adiabatic reactor** at 5.0 MPa(a) (SRC-4: 5-50 bar; the effluent's bubble pressure is
-  3.37 MPa(a), scripts/balance.py): the reaction heat (1.52 MW) raises the feed from 442 K to
+  0.0364. That example ran with NaOH at one set point, 220 degC for about 30 min, with 20 wt%
+  water in the feed (SRC-2's figure; SRC-3's examples use 2 wt% or less). The design matches the
+  water (about 20 wt%, D-005) and the outlet (493.15 K), **but R-101 is an adiabatic bed that runs
+  from 442 to 493 K**: most of it is colder than SRC-2's 220 degC, so the residence time for 28 %
+  is unknown and longer than SRC-2's 30 min (open input).
+- **R102: 75 % of the mesityl oxide leaving R101 takes up a third acetone, and all of the
+  mesityl oxide converted goes to isophorone, none to higher condensates**: both ASSUMED. The
+  patents recycle the mesityl oxide (SRC-6); SRC-3 shows it reaching an equilibrium share within
+  minutes and then being consumed to isophorone **and** higher condensates, in a share no open
+  source gives. In the steady state R102 consumes as much mesityl oxide as R101 forms (5.39 kmol/h
+  each, `cheme process streams`), and that route makes 14.9 % of the isophorone; the 75 % sets the
+  recycle load, but the all-to-isophorone assumption lifts the yield. **Sensitivity**
+  (scripts/balance.py, `MO_TO_HEAVIES`): each 10 % of the converted mesityl oxide lost to higher
+  condensates instead raises the acetone by 0.9 % per kg of isophorone (with the acetone MOIP no
+  longer uses and the hydrolysis's 20 % credited; about 1.5 % without those credits); all of it
+  lost gives 1.564 kg/kg (+10 %).
+- **Adiabatic reactor** at 5.0 MPa(a) (SRC-4: 5-50 bar; the effluent's bubble pressure at 493 K
+  is 3.37 MPa(a), its bubble point at 5.0 MPa(a) 521 K, a margin of 28 K; acetone's critical
+  temperature, 508 K, is 15 K above the outlet; scripts/balance.py): the reaction heat (1.52 MW) raises the feed from 442 K to
   493 K. Residence time not sized (SRC-2: about 30 min; SRC-3: 5 to 30 min).
 - **Heats of reaction** (liquid, 298.15 K, SRC-9): IPF -133.7, MOF -9.6, HCF -152.7, MOIP
   -124.1 kJ/mol. Isophorone's liquid formation enthalpy is an estimate (Yaws gas value less a
@@ -113,7 +123,8 @@ condensates and 7 to 8.5 % mesityl oxide. The isophorone agrees; our mesityl oxi
 because R102 converts it, and our higher condensates lower because SRC-2's water-rich feed (its
 point) suppresses them.
 
-**Overall yield:** 1.418 kg acetone per kg isophorone, 88.9 % of the stoichiometric 1.261 kg/kg.
+**Overall yield:** 1.418 kg acetone per kg isophorone, 88.9 % of the stoichiometric 1.261 kg/kg,
+with all the recycled mesityl oxide to isophorone (the sensitivity above).
 
 ## D-005 Acetone recovery (2026-12-10)
 
@@ -178,24 +189,39 @@ phases left out of the bubble points (L-2). Results per kg of isophorone: MP ste
 (E-101 0.52, C-101 1.58), HP steam 1.24 kWh (C-301 0.20, C-302 0.08, C-401 0.96), together
 12.1 GJ/t; cooling water 3.63 kWh; electricity 0.026 kWh (pumps 0.021 by V dP at 0.65
 efficiency, the vacuum system an ASSUMED 25 kW). The plant's energy balance closes (scripts/
-balance.py: in = out to 0.000 %). Steam levels: MP 1500 kPa(a) (471 K) where the approach allows
+balance.py: in = out to 0.000 %) **by construction**: every reboiler and cooler duty is the
+residual of its unit's balance, so the closure checks the bookkeeping, not the design; F-401's
+-18 kW (its 25 % flash share is given, not computed from its heat; the adiabatic flash gives
+23.4 %) is the only free residual. Steam levels: MP 1500 kPa(a) (471 K) where the approach allows
 (E-101 29 K, C-101 91 K), HP 6000 kPa(a) (549 K) for C-301 (502 K), C-302 (452 K) and C-401
 (520 K, 29 K approach), ASSUMED; a hot-oil system is the alternative.
 
 **No heat integration** beyond C-401's vapour into the hydrolysis: the hydrolysate's 4.7 MW
 (E-201) and C-101's 11.6 MW condenser go to cooling water while E-101 and the reboilers take
 steam. A feed-effluent exchanger on R-101 would only move duty between E-101 and C-101's
-reboiler (the hot effluent feeds C-101). The steam is therefore high rather than low; heat
-integration is an open input.
+reboiler (the hot effluent feeds C-101). **The 12.1 GJ/t is therefore an un-integrated upper
+figure, not a design value.** The first heat-integration step is the pairing of E-201 (4.6 MW
+released between about 511 and 323 K, now to cooling water) with C-401's reboiler (4.8 MW of HP
+steam at about 520 K): the hydrolysate is too cold to boil C-401 directly, so this needs a heat
+pump, a lower C-401 pressure or a re-arranged hydrolysis, which is an open input, as are C-101's
+condenser and the other pairings.
 
 ## D-010 Hazards and operability (2026-12-10)
 
 - **Thermal screening** (`cheme process reactor-hazards`): R-101's design adiabatic rise is 51 K
   at the design conversion (scripts/balance.py). Core's screen takes the whole feed as
-  accumulated and fully converted: IPF alone gives an adiabatic rise of 229 K and an MTSR of
-  671 K, HCF 196 K. These are worst-case bounds; the real conversion is limited (28 % per pass at
-  about 30 min), but a reactor under pressure at 493 K with this potential needs the MTT and a
-  TD24 from calorimetry (open, L-3). R-102's step adds 10.5 K; R-201 0 K (endothermic).
+  accumulated and fully converted: IPF alone gives an adiabatic rise of 230.0 K and an MTSR of
+  672.2 K, HCF 197.1 K. These are worst-case bounds; the real conversion is limited (28 % per
+  pass), but the 28 % rests on SRC-2's single 220 degC set point while the adiabatic bed runs
+  from 442 to 493 K (D-004), and a reactor under pressure at 493 K with this potential needs the
+  MTT and a TD24 from calorimetry (open, L-3). R-102's step adds 10.6 K; R-201 0 K
+  (endothermic).
+- **Control basis of R-101 (concept, for the next stage):** the outlet temperature is held by
+  trimming E-101's feed temperature; the KOH is dosed in ratio to the reactor feed (the catalyst
+  sets the rate); a high outlet-temperature trip stops the KOH dosing and the feed heating; R-101
+  has relief sized for the runaway and fire cases. The effluent's bubble point at 5.0 MPa(a) is
+  521 K, 28 K above the outlet, and acetone's critical temperature 15 K above it: a temperature
+  excursion boils the reactor before it reaches the screen's MTSR.
 - **Acetone and mesityl oxide** are highly flammable liquids; R-101 holds about 31 t/h of a
   mainly acetone liquid at 493 K and 5.0 MPa(a), close to acetone's critical temperature
   (508 K, SRC-9): a leak flashes. Relief and the layout are next-stage items.
@@ -222,7 +248,7 @@ allocation.
 ## D-012 Benchmarks (2026-12-10)
 
 `benchmarks/oxygenates.yaml`:
-- `ip-specific-acetone`: 1.418 t per t, **inside** 1.261 to 1.617 t/t, our reading of SRC-2's
+- `ip-specific-acetone`: 1.418 t per t, against 1.261 to 1.617 t/t, our reading of SRC-2's
   comparative test II: the stoichiometric floor (3 x 58.08 / 138.21) and the consumption at its
   78 % isophorone yield on converted acetone without recycling the mesityl oxide or hydrolysing
   the condensates. Partly dependent: the dataset takes its per-pass yields from the same example;
@@ -244,24 +270,25 @@ entries.
 1. Capacity 40 kt/a and 8000 h (D-002).
 2. KOH counted as 100 % KOH, dissolved in the recycled flash water (D-003).
 3. SRC-2's NaOH yields taken for KOH (D-003, D-004).
-4. R-102: 75 % of the mesityl oxide to isophorone (D-004).
-5. Reactor pressure 5.0 MPa(a) and feed pump discharge 5.2 MPa(a) (D-004).
-6. C-101's split (acetone 0.999, mesityl oxide 0.99, water 0.70, isophorone 0.002), head 150 kPa(a), reflux 1 (D-005).
-7. R-201's conversion 0.20 of the higher condensates, set to SRC-5's residue (D-006).
-8. The hydrolysis products lumped as acetone (D-006).
-9. V-201's split (water 0.97, KOH 1, acetone 0.6, mesityl oxide 0.1, isophorone 0.016) (D-006).
-10. C-401: acetone and mesityl oxide all overhead (D-006); its pressure 3.7 MPa(a).
-11. F-401 at 300 kPa(a); the reading of SRC-4's 25 % (D-006).
-12. C-301's split and reflux 1, 110-130 kPa(a) (D-007).
-13. C-302's split (isophorone 0.99, HC 0.004), 10-15 kPa(a), reflux 0.5 (D-007).
-14. HC as one C12H18O compound with the properties of 2-(1-cyclohexenyl)cyclohexanone (D-008).
-15. Isophorone's liquid formation enthalpy (an estimate) (D-004).
-16. KOH's heat capacity as the molten salt's (materials.yaml).
-17. Steam levels MP 1500 and HP 6000 kPa(a); cooling water 298/308 K (D-009).
-18. Pump efficiency 0.65; vacuum system 25 kW (D-009).
-19. Product and wastewater cooled to 313 K; hydrolysate to 323 K inside SRC-4's 40-60 degC.
-20. No heat integration beyond C-401's vapour (D-009).
-21. The neutralisation, the coloured-substances side stream and the defoamer not modelled (D-006, D-007, L-4).
+4. R-102: 75 % of the mesityl oxide converted per pass (D-004).
+5. All the converted mesityl oxide to isophorone, none to higher condensates; sensitivity +0.9 % acetone per 10 % lost (D-004).
+6. Reactor pressure 5.0 MPa(a) and feed pump discharge 5.2 MPa(a) (D-004).
+7. C-101's split (acetone 0.999, mesityl oxide 0.99, water 0.70, isophorone 0.002), head 150 kPa(a), reflux 1 (D-005).
+8. R-201's conversion 0.20 of the higher condensates, set to SRC-5's residue (D-006).
+9. The hydrolysis products lumped as acetone (D-006).
+10. V-201's split (water 0.97, KOH 1, acetone 0.6, mesityl oxide 0.1, isophorone 0.016) (D-006).
+11. C-401: acetone and mesityl oxide all overhead (D-006); its pressure 3.7 MPa(a).
+12. F-401 at 300 kPa(a); the reading of SRC-4's 25 % (D-006).
+13. C-301's split and reflux 1, 110-130 kPa(a) (D-007).
+14. C-302's split (isophorone 0.99, HC 0.004), 10-15 kPa(a), reflux 0.5 (D-007).
+15. HC as one C12H18O compound with the properties of 2-(1-cyclohexenyl)cyclohexanone (D-008).
+16. Isophorone's liquid formation enthalpy (an estimate) (D-004).
+17. KOH's heat capacity as the molten salt's (materials.yaml).
+18. Steam levels MP 1500 and HP 6000 kPa(a); cooling water 298/308 K (D-009).
+19. Pump efficiency 0.65; vacuum system 25 kW (D-009).
+20. Product and wastewater cooled to 313 K; hydrolysate to 323 K inside SRC-4's 40-60 degC.
+21. No heat integration beyond C-401's vapour (D-009).
+22. The neutralisation, the coloured-substances side stream and the defoamer not modelled (D-006, D-007, L-4).
 
 ## Method and dependency table
 
@@ -300,7 +327,8 @@ entries.
 
 - An open plant figure for steam, electricity and acetone per t of isophorone (D-012); heat
   integration (D-009).
-- Per-pass data with KOH at the design point, the conversion of recycled mesityl oxide, and the
+- Per-pass data with KOH at the design point over the adiabatic bed's 442-493 K, the conversion
+  of recycled mesityl oxide and its split between isophorone and higher condensates, and the
   residence time (D-004).
 - The hydrolysis loop's water (SRC-4's 1:4 phase ratio against our 1:1.37) and the products of
   the hydrolysis (D-006).

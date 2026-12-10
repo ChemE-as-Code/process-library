@@ -55,10 +55,15 @@ cheme-as-code 1.14.0.
 ## What is weak
 
 - The per-pass conversion and yields come from one 1960 patent example (NaOH, taken for KOH);
-  the conversion of recycled mesityl oxide, every split and every reflux are assumed.
+  the adiabatic bed runs from 442 to 493 K, so the residence time is unknown; the conversion of
+  recycled mesityl oxide, every split and every reflux are assumed.
 - The higher condensates are one lumped C12H18O compound with an isomer's properties; the
   hydrolysis returns them as acetone only.
-- The steam (12.1 GJ/t) has no open plant figure to compare with and counts no heat integration.
+- The steam (12.1 GJ/t) has no open plant figure to compare with and counts no heat integration:
+  an upper figure, not a design value (pairing the hydrolysate cooler with the wastewater column's
+  reboiler is the first step).
+- All the recycled mesityl oxide is assumed to become isophorone; each 10 % lost to higher
+  condensates instead costs about 0.9 % more acetone.
 - The neutralisation of the organic phase and of the wastewater, the organics in the real
   wastewater and the residue's incineration are not in the LCI (a gap or exclusions).
 - The vapour-phase route over solid bases is not covered.
