@@ -37,7 +37,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 499999.896
+  amount: 500000.68799999997
   unit: kg/a
   source: product:PROD per hour x operation.hours_per_year (7920 h/a)
 classification:
@@ -52,7 +52,7 @@ exchanges:
 - key: feed:TRISF
   title: Tris base crystals (tris-1)
   type: input
-  amount: 48.7588
+  amount: 48.6535
   unit: kg
   link:
     source: tris base of the library process tris-1 (US Gulf Coast, the nitromethane a placeholder), kg
@@ -81,7 +81,7 @@ exchanges:
 - key: feed:HCLF
   title: Hydrochloric acid 33 wt% (hydrogen-chloride-1)
   type: input
-  amount: 44.4875
+  amount: 44.3915
   unit: kg
   link:
     source: hydrochloric acid 33 wt% of the library process hydrogen-chloride-1, the grade this feed takes,
@@ -110,7 +110,7 @@ exchanges:
 - key: feed:ETOHF
   title: Ethanol make-up (ethanol-1)
   type: input
-  amount: 14.3131
+  amount: 14.2869
   unit: kg
   link:
     source: 'ethanol of the library process ethanol-1, kg for kg, make-up 0.227 kg per kg (stream S8):
@@ -163,18 +163,20 @@ exchanges:
 - key: feed:LPS
   title: LP steam 350 kPa(a)
   type: input
-  amount: 212.75
+  amount: 300.167
   unit: kWh
   link:
     factor: steam-heat
     source: LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency
-      (project factor steam-heat, a UK factor for a German site), 3.37 kWh per kg
+      (project factor steam-heat, a UK factor for a German site), 4.75 kWh per kg with C-101 simulated
+      at 1.25 x its minimum reflux (D-007, D-011)
   streams:
   - Q7
   - Q3
   - Q5
   source: LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency
-    (project factor steam-heat, a UK factor for a German site), 3.37 kWh per kg
+    (project factor steam-heat, a UK factor for a German site), 4.75 kWh per kg with C-101 simulated at
+    1.25 x its minimum reflux (D-007, D-011)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -188,7 +190,7 @@ exchanges:
 - key: product:PROD
   title: Tris hydrochloride, dried crystals to packing
   type: product
-  amount: 63.1313
+  amount: 63.1314
   unit: kg
   provenance: calculated
   streams:
@@ -200,20 +202,20 @@ exchanges:
   state:
     pressure: 1.01325
     temperature: 50.0
-    purity: 0.979844
+    purity: 0.979606
     basis: mole
     component: TRISHCL_S
   carbon:
-    total: 0.305093554
+    total: 0.305049899
     biogenic_fraction: 0.0
     source: composition and formulas
   composition:
     fractions:
-      H2O: 0.000777862
-      ETOH: 0.002222136
-      HCL: 3.2443e-05
-      TRISHCL: 0.005841856
-      TRISHCL_S: 0.991125703
+      H2O: 0.000858489
+      ETOH: 0.002141511
+      HCL: 3.7736e-05
+      TRISHCL: 0.005638559
+      TRISHCL_S: 0.991323704
     formulas:
       H2O: H2O
       ETOH: C2H6O
@@ -224,7 +226,7 @@ exchanges:
 - key: product:WW
   title: Aqueous purge to wastewater treatment
   type: output
-  amount: 30.0463
+  amount: 29.0527
   unit: kg
   provenance: calculated
   link:
@@ -240,7 +242,7 @@ exchanges:
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   carbon:
-    total: 0.006579919
+    total: 0.004924209
     biogenic_fraction: 0.0
     source: composition and formulas
   treatment:
@@ -249,11 +251,11 @@ exchanges:
       2 wt% salt and ethanol)
   composition:
     fractions:
-      H2O: 0.980451446
-      ETOH: 0.002990555
-      HCL: 8.9622e-05
-      TRISHCL: 0.016137866
-      TRISHCL_S: 0.000330511
+      H2O: 0.985355777
+      ETOH: 0.00223675
+      HCL: 8.0842e-05
+      TRISHCL: 0.012079447
+      TRISHCL_S: 0.000247184
     formulas:
       H2O: H2O
       ETOH: C2H6O
@@ -264,16 +266,16 @@ exchanges:
 - key: product:EINC
   title: Ethanol losses to incineration (half of the 5 % not recovered, ASSUMED)
   type: output
-  amount: 7.19117
+  amount: 7.57415
   unit: kg
   provenance: calculated
   link:
-    source: stream S23, 0.114 kg per kg (D-006)
+    source: stream S23, 0.120 kg per kg (D-006, D-011)
     missing: the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background
       in this study; its direct CO2 is counted (emission_estimates)
   streams:
   - S23
-  source: stream S23, 0.114 kg per kg (D-006)
+  source: stream S23, 0.120 kg per kg (D-006, D-011)
   pedigree:
     scores: [3, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -289,8 +291,8 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      H2O: 0.020774412
-      ETOH: 0.979225588
+      H2O: 0.07004148
+      ETOH: 0.92995852
     formulas:
       H2O: H2O
       ETOH: C2H6O
@@ -298,7 +300,7 @@ exchanges:
 - key: product:EAIR
   title: 'Ethanol losses to air (half of the 5 % not recovered: vents, breathing, off-gas; ASSUMED)'
   type: output
-  amount: 7.19083
+  amount: 7.57385
   unit: kg
   provenance: calculated
   streams:
@@ -309,12 +311,12 @@ exchanges:
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   carbon:
-    total: 0.510602728
+    total: 0.484913143
     source: composition and formulas
   composition:
     fractions:
-      H2O: 0.020774412
-      ETOH: 0.979225588
+      H2O: 0.07004148
+      ETOH: 0.92995852
     formulas:
       H2O: H2O
       ETOH: C2H6O
@@ -322,18 +324,18 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 205.51931000000002
+  amount: 301.61828
   unit: kWh
   link:
     factor: cooling-water-kwh
-    source: heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 3.26
+    source: heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 4.78
       kWh per kg
   streams:
   - Q1
   - Q8
   - Q4
   - Q6
-  source: heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 3.26
+  source: heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 4.78
     kWh per kg
   pedigree:
     scores: [4, 4, 1, 1, 3]
@@ -346,7 +348,7 @@ exchanges:
 - key: product:BRINE
   title: Brine return (refrigeration at 263 K)
   type: output
-  amount: 6.51017
+  amount: 6.51253
   unit: kWh
   provenance: calculated
   link:
@@ -368,7 +370,7 @@ exchanges:
 - key: emission:ETOH
   title: ETOH to the environment
   type: emission
-  amount: 7.041444737748584
+  amount: 7.043366339939633
   unit: kg
   provenance: calculated
   link:
@@ -398,7 +400,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 0.14938526225141607
+  amount: 0.5304836600603662
   unit: kg
   provenance: calculated
   free: true
@@ -542,7 +544,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment (estimated)
   type: emission
-  amount: 13.4474879
+  amount: 13.45926455
   unit: kg
   provenance: estimated
   link:
@@ -563,9 +565,9 @@ exchanges:
   - emission_estimates.ethanol-incineration
   - product:EINC
   source: 'estimated (combustion, emission_estimates ethanol-incineration): complete combustion of the
-    incinerated ethanol losses (D-006, D-009); CO2 1.87 kg/kg (the carbon of stream S23 (ethanol 97.9
-    wt%, 0.5214 kg C per kg of ethanol; ethanol-1 makes it from fossil ethylene) x 44.01/12.011, burned
-    completely (ASSUMED))'
+    incinerated ethanol losses (D-006, D-009); CO2 1.777 kg/kg (the carbon of stream S23 (ethanol 93.0
+    wt%, D-011; 0.5214 kg C per kg of ethanol; ethanol-1 makes it from fossil ethylene) x 44.01/12.011,
+    burned completely (ASSUMED))'
   pedigree:
     scores: [3, 4, 3, 1, 3]
     rule: cheme default pedigree v1 (estimated, design maturity concept)
@@ -646,7 +648,7 @@ exchanges:
 - key: transport:inbound-road
   title: Inbound road transport of the purchased materials
   type: input
-  amount: 53.87255714285714
+  amount: 53.758807142857144
   unit: tkm
   link:
     factor: desnz-ghg-2026:lorry-hgv-gb
@@ -678,7 +680,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:44ad9fe9ea47e3dc9bdeb39d463293b5f4761b99d3a3cbaa99053cdb7311765e
-    process.yaml: sha256:5cf2028b82f700e62f4dc77570afb8201939d8912d8f26cf4d338141fb77c363
-    process/flowsheet.yaml: sha256:9b9f1c377b6c9af2b3213558fb66c5d0aaa185c8853225d91d01e39f0a9e53b6
+    lca/lca.yaml: sha256:219aff7d91c3cfc25c3f4d6c58f655b3d54d06c0474fe052dea6b34ef9b559d7
+    process.yaml: sha256:3e4acbb7d182e06b906bf07c07092a1f9caff9d5b39bb7821f4bfcadb7c2d336
+    process/flowsheet.yaml: sha256:cb05632d2416fe23bbe5434b2944b9e502fef5e65fe80a533a2e7a4a3bf6220b
     process/materials.yaml: sha256:d344bb4d75417ce9874360d46a347fc07ff09b49162024fa9cc6e4b221f1755a

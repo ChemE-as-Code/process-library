@@ -44,10 +44,10 @@ flows:
     source: "electricity of Germany (EEA ENER038, generation intensity 291 g CO2e/kWh, direct emissions, 2024), 0.52 kWh per kg (D-007, D-009)"
   - key: feed:LPS
     factor: steam-heat
-    source: "LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency (project factor steam-heat, a UK factor for a German site), 3.37 kWh per kg"
+    source: "LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency (project factor steam-heat, a UK factor for a German site), 4.75 kWh per kg with C-101 simulated at 1.25 x its minimum reflux (D-007, D-011)"
   - key: product:CW
     factor: cooling-water-kwh
-    source: "heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 3.26 kWh per kg"
+    source: "heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 4.78 kWh per kg"
   - key: product:BRINE
     factor: brine-kwh
     source: "refrigeration at 263 K by an electric chiller of COP 3 (ASSUMED), per kWh removed, 0.10 kWh per kg"
@@ -59,7 +59,7 @@ flows:
     source: "flowsheet stream S20 (D-009)"
   - key: product:EAIR
     emission: true
-    source: "half of the 5 % of the recovered ethanol not returned to use, to air (vents, breathing, the centrifuge's and dryer's off-gas; ASSUMED, the brief), stream S22, 0.114 kg per kg (D-006)"
+    source: "half of the 5 % of the recovered ethanol not returned to use, to air (vents, breathing, the centrifuge's and dryer's off-gas; ASSUMED, the brief), stream S22, 0.120 kg per kg (D-006, D-011)"
   - key: emission:ETOH
     elementary: {compartment: air, subcompartment: unspecified}
     source: "ethanol lost to air, an elementary emission: an NMVOC outside the IPCC GWP100 list, no burden in climate change; its carbon would oxidise to about 1.9 kg CO2 per kg in the atmosphere, not counted (screening note, D-009)"
@@ -84,7 +84,7 @@ flows:
   - key: product:EINC
     treatment: {kind: waste, route: "incineration of the ethanol lost from the recovery (still residues, off-spec cuts); the fossil CO2 of its carbon is the emission estimate ethanol-incineration", hazardous: true}
     missing: "the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates)"
-    source: "stream S23, 0.114 kg per kg (D-006)"
+    source: "stream S23, 0.120 kg per kg (D-006, D-011)"
 # What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core ADR 0053), with the
 # recipe's 1131 batches a year. The GMP finishing area's utilities are a separate, clearly labelled sub-activity
 # (gmp-hvac-*), included in the base case and removable as a sensitivity (D-009, scripts/gmp_overhead.py).
@@ -129,7 +129,7 @@ emission_estimates:
     title: Fossil CO2 of the incinerated ethanol losses
     method: combustion
     exchange: product:EINC
-    factors: {CO2: {value: 1.870, unit: kg/kg, source: "the carbon of stream S23 (ethanol 97.9 wt%, 0.5214 kg C per kg of ethanol; ethanol-1 makes it from fossil ethylene) x 44.01/12.011, burned completely (ASSUMED)"}}
+    factors: {CO2: {value: 1.777, unit: kg/kg, source: "the carbon of stream S23 (ethanol 93.0 wt%, D-011; 0.5214 kg C per kg of ethanol; ethanol-1 makes it from fossil ethylene) x 44.01/12.011, burned completely (ASSUMED)"}}
     cas: {CO2: 124-38-9}
     elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
     source: "complete combustion of the incinerated ethanol losses (D-006, D-009)"

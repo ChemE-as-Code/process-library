@@ -11,7 +11,9 @@ as `uvx --from git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087
 semi-batch reactors with on-demand hydrogen (ADR 0087), the antisolvent table (ADR 0091, used as a cross-check),
 reactor-hazard screening (ADR 0058), the recipe with its jacket check (ADR 0073), PMI (ADR 0086), the LCA with carbon
 accounting. Every number below was reproduced with this pin. The energetic-group screen (ADR 0088) needs core's
-`chemistry` extra (RDKit), which the pinned command does not install: it was not re-run at the pin (D-011).
+`chemistry` extra (RDKit), which the pinned command does not install: it was not re-run at the pin (D-011). The column
+and heat-integration scripts (D-015) need the `props` extra (thermo), as the library's balance-script check installs it:
+`uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/columns.py`.
 
 ## Revision after the independent review (2026-12-10)
 
@@ -27,6 +29,15 @@ The review's findings changed the design; each change is in the decision it belo
 - the hydrogenation of the excess formaldehyde (FORMRED) is ASSUMED with no source (D-004);
 - the LCA gaps the review listed are filled or estimated, the nitromethane-1 value is chained, and the screening
   files are relabelled (D-012); a GMP finishing sub-activity, purified water and the quality limits are added (D-014).
+
+## Revision: simulated distillation and heat integration (2026-12-10)
+
+The methanol recovery columns C-301 and C-401 are simulated stage by stage on an NRTL vapour-liquid equilibrium
+(scripts/columns.py) instead of the hand arithmetic at a reflux ratio of 1.5: the minimum reflux is the tangent pinch
+(0.62 and 0.65), the operating reflux 1.25 times it, and the LP steam falls from 9.4 to 7.4 kWh per kg; the old low end
+(5.8 kWh/kg at a reflux of 0.5) lay below the minimum reflux and is dropped. A pinch analysis on the stream table gives
+a heat-integrated target of 6.2 kWh/kg, which is not the base case. The rate laws carry an ASSUMED uncertainty and
+`cheme process reactor-uncertainty` gives the reactors' spread (D-015).
 
 ## Source register
 
@@ -216,19 +227,21 @@ condensates (E-101, E-301) carry 1.6 kg/h of formaldehyde and 21.5 kg/h of metha
 **D-010 Energy.** LP steam 350 kPa(a), cooling water 298/308 K, chilled water 283/288 K (an electric chiller of COP 4.5,
 ASSUMED, the middle of 4 to 5), brine 263/268 K (ASSUMED). The reactors', the crystallisers' and the dissolver's duties
 come from cheme's models (R-101 190 kW and R-201 397 kW year averages to chilled water, the stream table's Q3 and Q4); the dryer's from core's dryer
-formula; the evaporators' and the columns' are hand arithmetic from the stream table (scripts/duties.py, latent heats
-from the package values, the feed exchangers' heat recovery not credited), given as ASSUMED. The C-301 bottoms now
-leave at their bubble point and are cooled in E-301's concentrate cooler (12 kW on cooling water; review finding 7: the
-first build fed C-301 at 285 K and let its bottoms leave at 283 K, an implicit heat recovery). Per kg of tris: LP steam
-9.4 kWh (E-101 0.62, C-301 4.53, C-401 3.89, E-301 0.16, dryer and dissolver 0.15), 8.8 kWh to cooling water, 2.3 kWh to
-chilled water (0.52 kWh of chiller electricity), 0.40 kWh to brine, 0.88 kWh of electricity (ASSUMED agitators,
-impeller, pumps and vacuum pumps). *The steam is a range* (review finding 8): 9.4 kWh/kg is the conservative end, two
-columns at an ASSUMED reflux ratio of 1.5 with no heat recovery, distilling 10.2 kg of methanol per kg of product; the
-low end, 5.8 kWh/kg, is a stripping column with a short rectifying section at a reflux of 0.5 (the methanol-water split
-with a non-volatile solute is easy) and 70 % of the columns' sensible heat recovered in feed-bottoms exchangers
-(scripts/duties.py prints both). The reflux of 1.5 is kept in the model as the conservative value. Lower still: a
-cooling crystallisation of the refining from water (D-008), MVR on E-101 and C-301. The dossier's order of magnitude
-of 10 to 15 MJ/kg (2.8 to 4.2 kWh/kg) is below even the low end, because of the methanol circulated.
+formula; the columns' from the NRTL stage-to-stage simulation of scripts/columns.py (D-015); the evaporators' are hand
+arithmetic from the stream table (scripts/duties.py, latent heats from the package values), given as ASSUMED. The C-301
+bottoms leave at their bubble point (366.8 K, scripts/columns.py) and are cooled in E-301's concentrate cooler (11 kW on
+cooling water; review finding 7). C-401's bottoms preheat its feed in the feed/bottoms exchanger the stream table
+already held (S44 at 374.2 K to S45 at 330 K, 39 kW credited, D-015). Per kg of tris: LP steam 7.38 kWh (E-101 0.62,
+C-301 3.51, C-401 2.94, E-301 0.16, dryer and dissolver 0.15), 7.0 kWh to cooling water, 2.3 kWh to chilled water (0.52
+kWh of chiller electricity), 0.40 kWh to brine, 0.88 kWh of electricity (ASSUMED agitators, impeller, pumps and vacuum
+pumps). *The steam is a range* (review finding 8, narrowed by the simulation, D-015): 7.0 kWh/kg with both columns at
+1.05 times their minimum reflux (about 20 stages each), 7.9 kWh/kg at 1.5 times (which also covers the 4 to 5 % by which
+DWSIM's rigorous column puts the reboilers above the script); the first build's 9.4 (a reflux of 1.5 with no heat
+recovery) and its low end of 5.8 (a reflux of 0.5, below the minimum of 0.62 and 0.65, which no column reaches) are
+replaced. The methanol circulated, 10.2 kg per kg of product through the two columns, sets the load. Lower: the
+heat-integrated target of 6.2 kWh/kg (D-015), a cooling crystallisation of the refining from water (D-008), MVR on
+E-101 and C-301, or a double-effect pair of columns. The dossier's order of magnitude of 10 to 15 MJ/kg (2.8 to 4.2
+kWh/kg) is below even the heat-integrated target, because of the methanol circulated.
 
 **D-011 Hazards.** `cheme process reactor-hazards` (conservative heat basis, D-005): R-101 dT_ad 524 K (the
 condensation), the largest accumulation 0.092 at the end of the 3 h dosing, MTSR 357 K against an MTT of 337.6 K
@@ -294,18 +307,20 @@ design, proxies for several geographies.
   value built on it is a lower bound. Chained with this chain's factors: 3.207 + 1.5605 x 0.759 (nitric-acid-1, 60 wt%)
   + 0.7934 x 0.466 (propane as natural gas upstream) + 2.4646 x 0.236 (steam) + 0.023 (water, cooling water,
   wastewater) = 5.37 kg CO2-eq per kg of nitromethane.
-- *Results.* The committed lca/results.md (core's output) is partial: 3.64 kg CO2-eq per kg from what this study
-  characterises (steam 2.21, the incineration CO2 0.48, electricity 0.30, transport 0.19, effluent 0.18, chilled water
-  0.17, the rest 0.10). The screening chain (`cheme run scripts/lca_chain.py`, lca/screening/, not a library output)
-  gives 7.01 kg CO2-eq per kg with the placeholder: steam 2.21 (31.5 %), nitromethane placeholder 1.20 (17.2 %), formalin
-  1.06 (15.1 %), hydrogen 0.68 (9.8 %), incineration CO2 0.48 (6.9 %), methanol make-up 0.43 (6.1 %), electricity 0.30
-  (4.2 %), transport 0.19, effluent 0.18, chilled water 0.17, brine, cooling water and the GMP area 0.10. With
-  nitromethane-1 foreground only it is 7.65 (a lower bound); with nitromethane-1 chained, **8.90 kg CO2-eq per kg**, the
-  best screening estimate (nitromethane 35 %, steam 25 %, formalin 12 %, hydrogen 8 %).
-- *Sensitivity* (scripts/lca_sensitivity.py, lca/screening/chain-sensitivity.md, ASSUMED ranges, on the 7.01 base):
-  steam at the low end -12 %; solvent recovery as first built -11 %; FORMRED not running +2 %; yield 78 % +5 %, 90 % -1 %;
-  green hydrogen -9 %; renewable power -8 %; transport doubled +3 %; nitromethane-1 energy allocation 7.62, N-mole
-  shares 9.87, N2O x 3 11.30, N2O abated by 90 % 7.82; best case 6.09, worst case 12.73.
+- *Results* (after D-015, the columns simulated). The committed lca/results.md (core's output) is partial: 3.16 kg
+  CO2-eq per kg from what this study characterises (steam 1.74, the incineration CO2 0.48, electricity 0.30, transport
+  0.19, effluent 0.18, chilled water 0.17, the rest 0.10). The screening chain (`cheme run scripts/lca_chain.py`,
+  lca/screening/, not a library output) gives 6.54 kg CO2-eq per kg with the placeholder: steam 1.74 (26.7 %),
+  nitromethane placeholder 1.20 (18.4 %), formalin 1.06 (16.2 %), hydrogen 0.68 (10.5 %), incineration CO2 0.48 (7.4 %),
+  methanol make-up 0.43 (6.5 %), electricity 0.30 (4.5 %), transport 0.19, effluent 0.18, chilled water 0.17, brine,
+  cooling water and the GMP area 0.10. With nitromethane-1 foreground only it is 7.18 (a lower bound); with
+  nitromethane-1 chained, **8.43 kg CO2-eq per kg**, the best screening estimate (nitromethane 37 %, steam 21 %, formalin
+  13 %, hydrogen 8 %). The first build's columns at a reflux of 1.5 gave 7.01, 7.65 and 8.90.
+- *Sensitivity* (scripts/lca_sensitivity.py, lca/screening/chain-sensitivity.md, ASSUMED ranges, on the 6.54 base):
+  steam heat-integrated (the pinch target, D-015) -4 %; the columns at 1.05 x Rmin -2 %, at 1.5 x Rmin +2 %; solvent
+  recovery as first built -12 %; FORMRED not running +2 %; yield 78 % +5 %, 90 % -1 %; green hydrogen -9 %; renewable
+  power -9 %; transport doubled +3 %; nitromethane-1 energy allocation 7.15, N-mole shares 9.39, N2O x 3 10.83, N2O abated
+  by 90 % 7.34; best case 6.17, worst case 11.94.
 - *Geography proxies.* UK DESNZ factors for steam, water, wastewater and road transport at a US site; eGRID at generation
   (no T&D losses, no upstream) for the electricity; core flags the geography and the method mix, and the result is
   screening.
@@ -338,6 +353,102 @@ use. *Oxalate* (from the pH adjustment with oxalic acid) and *endotoxin* (biobur
 modelled: the compendial grades limit both, and the refining from purified water under GMP is the control. The
 compendial assay is not modelled beyond the 99.6 wt% of the model product.
 
+**D-015 The columns simulated, heat integration and the reactors' spread (2026-12-10).** The review left the energy as
+the weakest part: C-301 and C-401 were hand arithmetic at an ASSUMED reflux ratio of 1.5, and LP steam (9.4 kWh/kg, a
+quarter to a third of the footprint) was given as a range of 5.8 to 9.4.
+
+*What core 1.14.0 offers, and what was tried.* `cheme process simulate` (DWSIM 9.0.5) has a Fenske-Underwood-Gilliland
+shortcut column and a rigorous column with an NRTL package (core benchmarks it on ethanol-water bubble points only);
+`cheme process stills` has batch columns (`still: column:`, a batch shortcut on Raoult's law or UNIFAC); `cheme process
+phase` runs NRTL, Wilson or UNIFAC flashes on thermo with ChemSep's parameters (the `props` extra; methanol-water NRTL is
+reported as sourced); `cheme process pinch` gives pinch targets from a recorded simulation run, on core's problem table
+function. Tried on a scratch copy:
+
+- DWSIM refuses the flowsheet as built: the columns' pump power is a second incoming energy stream
+  (`cheme.process-sim-unmapped`), the crystal fines in the column feeds are a solid (`cheme.process-sim-solid`), and
+  TNM, the nitro diol, tris, serinol and N-methyl tris are not in DWSIM's database;
+- with those set aside (power moved, fines retained, the five solutes mapped to heavy amines and polyols as
+  surrogates), the shortcut converges but puts the minimum reflux at 0.29 (C-301) and 0.26 (C-401): Underwood's
+  equation at the feed's relative volatility, about half of what the methanol-water equilibrium curve allows, because
+  the pinch is a tangent pinch near the top;
+- the rigorous column does not converge once any non-volatile solute is in the feed (each surrogate tried alone,
+  several specifications and stage counts); on methanol and water alone it converges. *What is missing in core:* a
+  choice of DWSIM's column solving method or initial estimates in process/simulation.yaml, a way to declare a
+  non-volatile solute, and the solutes themselves in the simulator's database;
+- the batch column was not used: the flowsheet is a year-average continuous representation with four recycle tears
+  through the columns, and the batch shortcut takes one relative volatility for the whole column, a bound that is not
+  conservative for methanol-water (process-design skill).
+
+*The model used: scripts/columns.py*, a balance script (ADR 0027 contract, checked by scripts/check_balance_scripts.py):
+modified Raoult's law with an NRTL liquid on ChemSep's parameters as core's phase route builds it (thermo 0.6.1) and an
+ideal-gas vapour at 101.325 kPa(a); an energy-balanced stage-to-stage calculation from the total condenser down (no
+constant molar overflow), the optimal feed stage, the solutes as inert diluents in the bottoms' bubble point and as
+sensible heat in the balance; the minimum reflux as the least reflux at which 400 stages reach the bottoms; the
+columns' product compositions are the flowsheet's recoveries (D-009), unchanged.
+
+| column | Rmin | R (1.25 x Rmin) | theoretical stages (feed stage) | reboiler kW | condenser kW | bottoms | first build (R 1.5) |
+|---|---|---|---|---|---|---|---|
+| C-301 | 0.618 | 0.773 | 14 (9) | 887 (3.51 kWh/kg) | 841 | 366.8 K | 1145 kW, 4.53 kWh/kg |
+| C-401 | 0.648 | 0.810 | 13 (8) | 742 (2.94 kWh/kg) | 710 | 374.2 K | 983 kW, 3.89 kWh/kg |
+
+The condenser includes the distillate's subcooling to 313 K (22 and 19 kW); C-401's reboiler is net of its feed/bottoms
+exchanger (39 kW), which the stream table already held (S45 at 330 K) but the first build did not credit.
+
+*Why 1.25 x Rmin* (ASSUMED): the stages fall steeply up to about 1.2 x Rmin and slowly after (C-301: 24 stages at 1.05,
+19 at 1.1, 15 at 1.2, 14 at 1.25, 12 at 1.5; C-401: 19, 16, 13, 13, 11), while the reboiler rises by about 1.6 % per 0.05;
+1.25 is the knee, the middle of the usual 1.2 to 1.3.
+
+*Cross-check with DWSIM's rigorous column on the solute-free feeds* (a scratch copy, the script's stages, feed stage
+and reflux, the bottoms flow as the second specification): the distillates come out at 0.98825 and 0.9576 mole fraction
+methanol against the 0.98814 and 0.9552 required, so the stage counts hold with a margin; the condensers agree within
+0.5 %, the reboilers are 4 to 5 % higher in DWSIM (927 against 883 kW and 810 against about 777 kW without the solutes
+and the exchanger), a difference in the sensible and mixing terms of the two property implementations, taken as the
+uncertainty of the reboiler duties.
+
+*Steam* (D-010): 7.38 kWh per kg of tris (was 9.36), the range 6.96 (both columns at 1.05 x Rmin) to 7.91 (1.5 x Rmin,
+which covers DWSIM's +5 %). The first build's low end of 5.8 assumed a reflux of 0.5, below the minimum: it is dropped.
+Cooling water 7.0 kWh/kg (was 8.8). E-301 stays hand arithmetic (0.16 kWh/kg), now fed at the computed bubble point.
+
+*Heat integration* (scripts/heat_integration.py, core's problem table `pinch_analysis`; `cheme process pinch` needs a
+recorded simulation run, which this plant has not): stream data from the stream table (the condensers at 338 K with
+their subcooling, E-101's condenser at 318 K, E-301's vapour and concentrate, the dryer's condenser; the column feeds to
+their bubble points, the reboilers at the bottoms' temperature, E-101, E-301, the dissolver, the dryer; the reactors'
+chilled-water duties and the crystallisers' brine left out), dTmin 10 K (ASSUMED, the steam approach of D-010). Minimum
+hot utility 1565 kW, **6.20 kWh/kg** against 7.38 (-1.19 kWh/kg, -16 %), minimum cold utility 1474 kW; the pinch at
+376.8/366.8 K, the C-301 reboiler. 6.20 at dTmin 5 K, 6.37 at 20 K. The saving is the column condensers (338 K) heating
+E-101's evaporation (318 K), the column feeds up to about 328 K, the dryer and the dissolver. It is a target, not a
+network, and not the base case: those matches cross blocks and batch steps whose timing has to be aligned (buffer
+tanks or a tempered-water loop); only the feed/bottoms exchanger of C-401, already in the stream table, is in the base.
+Beyond the target: a double-effect pair of columns (C-301 under pressure reboiling C-401) or MVR, and the cooling
+crystallisation of D-008, which would remove most of the methanol circulated (10.2 kg per kg of product); not quantified.
+
+*Reactor uncertainty.* The rate laws are calibrated to the patents' times, not measured (D-005, D-006); each now carries
+an ASSUMED lognormal uncertainty of its pre-exponential factor, k within a factor of 3 either way at 95 % (Ea not
+sampled: the reactors run isothermal). `cheme process reactor-uncertainty` (200 draws, seed 1):
+
+| reactor | quantity | as declared | 5 % | median | 95 % |
+|---|---|---|---|---|---|
+| R-101 | nitromethane conversion | 1.000 | 0.998 | 1.000 | 1.000 |
+| R-101 | TNM out, kmol/h | 2.314 | 2.158 | 2.313 | 2.369 |
+| R-101 | nitro diol out, kmol/h | 0.072 | 0.017 | 0.072 | 0.227 |
+| R-201 | TNM conversion | 0.9999 | 0.9931 | 0.9999 | 1.000 |
+| R-201 | tris out, kmol/h | 2.305 | 2.283 | 2.301 | 2.309 |
+| R-201 | N-methyl tris out, kmol/h | 0.0087 | 0.0037 | 0.0099 | 0.0262 |
+| R-201 | formaldehyde left, kmol/h | 0.029 | 0.012 | 0.043 | 0.132 |
+
+The spread that matters is the condensation's selectivity: at the 5th percentile 6.7 % less TNM (more nitro diol, which
+becomes serinol), which takes the yield from 87 % to about 81 %, inside the LCA's 78 % sensitivity (D-012). The
+hydrogenation is robust (tris within -1 to +0.2 %), but 53 of its 200 draws do not solve: with a faster excess
+formaldehyde or methylation the batch draws up to 0.3 % more hydrogen than the fixed feed S14 supplies, so the R-201
+spread is of the 147 draws that solve, and the hydrogen feed would follow the draw (the CAP specification does so for the
+declared rates). The kLa and the heat bounds stay as in D-006 and D-011.
+
+*Footprint* (D-012): steam now gives 1.74 kg CO2-eq per kg (was 2.21). The committed partial result 3.16 (was
+3.64); the screening chain 6.54 with the nitromethane placeholder (was 7.01), 7.18 with nitromethane-1 foreground only
+(a lower bound, was 7.65), **8.43 with nitromethane-1 chained** (was 8.90). Steam is 27 % of the placeholder chain and
+21 % of the chained value (was 31.5 % and 25 %); the heat-integrated target would take the chain to 6.26 (-4 %).
+
+
 ## Core features used and limits
 
 Core 1.14.0 at 067587f: semi-batch with dosing and thermal screening; hydrogen on demand with a kLa-limited uptake;
@@ -348,8 +459,10 @@ with emission estimates, transport and carbon accounting.
 - **L-1** No open kinetics for either step: the rate laws (D-005, D-006) are ASSUMED and calibrated to the patents'
   times; calorimetry with the hydrogen uptake would replace them.
 - **L-2** No property package covers these liquors (methanol, water, tris, formaldehyde with its hemiformals and
-  polyoxymethylene species): the formaldehyde is the monomer unit, the VLE of the columns and evaporators is specified
-  recoveries, the duties lumped heat capacities and latent heats. No activity or electrolyte model.
+  polyoxymethylene species): the formaldehyde is the monomer unit. The columns' duties come from an NRTL stage-to-stage
+  simulation of the methanol-water part with the solutes as inert diluents (D-015); the columns' splits stay specified
+  recoveries, and the evaporators' duties lumped heat capacities and latent heats. DWSIM's rigorous column, as core
+  1.14.0 sets it up, does not converge with the non-volatile solutes in the feed (D-015).
 - **L-3** The pump-around exchangers (70 m2) are represented through the recipe's `jacket.area` (core has no external
   exchanger on a batch vessel); the margin is 2.3 to 3 at the declared dosing (D-003).
 - **L-4** No TD24 and no thermal data of TNM in solution: no Stoessel class; the energetic-group screen (not re-run at

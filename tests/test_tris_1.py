@@ -85,9 +85,12 @@ def test_tris_1_capacity_and_recipe() -> None:
     tris = sum(v for k, v in _mass(streams["S40"], mm).items() if k.startswith("TRIS")) / mm["TRIS"]
     assert tris / (nm / mm["NM"]) == pytest.approx(0.87, abs=0.005)
     assert "87 %" in (KIT / "processes" / "tris-1" / "DESIGN.md").read_text(encoding="utf-8")
-    # LP steam at the conservative end (reflux 1.5, no heat recovery), E-301 included
+    # LP steam with the columns simulated at 1.25 x their minimum reflux (scripts/columns.py, D-015), E-301 included
     steam = sum(_duty(streams, q) for q in ["Q1", "Q6", "Q9", "Q11", "Q13", "Q15"])
-    assert steam / product == pytest.approx(9.36, abs=0.05)
+    assert steam / product == pytest.approx(7.38, abs=0.05)
+    for q in ("Q6", "Q7", "Q13", "Q14"):
+        assert streams[q]["state"]["design"]["duty"]["source"].startswith("scripts/columns.py: "), q
+    assert "7.4 kWh LP steam" in (KIT / "processes" / "tris-1" / "README.md").read_text(encoding="utf-8")
     # the brief's 95 % methanol recovery: the make-up the losses need
     assert _total(streams, mm, "S50") / product == pytest.approx(0.508, abs=5e-3)
     loss = sum(_total(streams, mm, s) for s in ("S52", "S53", "S56", "S57"))
@@ -128,17 +131,21 @@ def test_tris_hydrochloride_1_capacity_ratios_and_recipe() -> None:
     base = _mass(streams["S1"], mm)["TRIS_S"] / mm["TRIS_S"]
     acid = _mass(streams["S2"], mm)["HCL"] / mm["HCL"]
     assert acid / base == pytest.approx(1.0003, abs=1e-4)
-    assert _total(streams, mm, "S1") / product == pytest.approx(0.772, abs=1.5e-3)
+    assert _total(streams, mm, "S1") / product == pytest.approx(0.771, abs=1.5e-3)
     # the brief's 95 % ethanol recovery
     loss = _total(streams, mm, "S22") + _total(streams, mm, "S23")
     assert loss / _total(streams, mm, "S21") == pytest.approx(0.05, rel=1e-3)
-    assert _total(streams, mm, "S2") / product == pytest.approx(0.705, abs=1.5e-3)
+    assert _total(streams, mm, "S2") / product == pytest.approx(0.703, abs=1.5e-3)
     # the crystalliser's feed: 1.2 kg of water per kg of salt, 3.0 kg of ethanol per kg of water
     s19 = _mass(streams["S19"], mm)
     assert s19["H2O"] / s19["TRISHCL"] == pytest.approx(1.2, rel=1e-3)
     assert _mass(streams["S9"], mm)["ETOH"] / s19["H2O"] == pytest.approx(3.0, rel=1e-3)
     steam = sum(_duty(streams, q) for q in ["Q3", "Q5", "Q7"])
-    assert steam / product == pytest.approx(3.37, abs=0.02)
+    assert steam / product == pytest.approx(4.75, abs=0.02)
+    assert streams["Q5"]["state"]["design"]["duty"]["source"].startswith("scripts/columns.py: ")
+    # the distillate below the ethanol-water azeotrope (0.876 mole fraction in the NRTL model, D-011)
+    s21 = streams["S21"]["state"]["design"]["composition"]
+    assert s21["basis"] == "mole_fraction" and s21["values"]["ETOH"] == pytest.approx(0.84, abs=0.005)
 
 
 @pytest.mark.parametrize("folder", FOLDERS)
