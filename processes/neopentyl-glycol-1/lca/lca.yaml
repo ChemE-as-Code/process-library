@@ -46,11 +46,11 @@ flows:
     source: "flowsheet stream S9, 0.0235 kg/kg (D-003, D-005)"
   - key: feed:NAOH
     missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%, per kg of solution"
-    source: "flowsheet stream S18, 0.0339 kg/kg of 50 wt% solution (D-006)"
+    source: "flowsheet stream S18, 0.0324 kg/kg of 50 wt% solution (D-006)"
   # --- utilities
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy stream Q8 (the caustic treatment in C-301's base), 0.055 kWh/kg; R-201's LP steam covers C-101 and C-302 inside the plant (D-009)"
+    source: "flowsheet energy stream Q8 (the caustic treatment vessel R-301), 0.055 kWh/kg; R-201's LP steam covers C-101 and C-302 inside the plant (D-009)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy streams Q9 (C-301), Q12 (E-303) and Q14 (C-304), 0.959 kWh/kg (D-009)"
@@ -64,7 +64,7 @@ flows:
   - key: product:WW
     treatment: {kind: waste, route: "biological treatment of C-302's water bottoms (the water of the formalin, the caustic and the reactions, with 0.18 wt% methanol, 0.32 wt% isobutanol, 0.29 wt% glycol and 0.1 wt% amine)"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
-    source: "flowsheet stream S25, 0.351 kg/kg (D-007)"
+    source: "flowsheet stream S25, 0.350 kg/kg (D-007)"
   - key: product:OFFGAS
     treatment: {kind: waste, route: "the hydrogen loop's purge (70 wt% hydrogen, 30 wt% nitrogen) to the site's fuel gas"}
     missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a hydrogen-rich off-gas in the site's boiler with its heat recovered, per kg"
@@ -74,7 +74,7 @@ flows:
     missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a waste alcohol fuel in the site's boiler with heat recovery (or sale as crude isobutanol), per kg"
     source: "flowsheet stream S24, 0.089 kg/kg (D-007)"
   - key: product:SALT
-    treatment: {kind: waste, route: "E-303's residue (54 wt% sodium hydroxypivalate, 19 wt% sodium formate, 25 wt% glycol) to an incinerator with heat recovery; the sodium leaves as ash or carbonate"}
+    treatment: {kind: waste, route: "E-303's residue (55 wt% sodium hydroxypivalate, 19 wt% sodium formate, 25 wt% glycol) to an incinerator with heat recovery; the sodium leaves as ash or carbonate"}
     missing: "not mapped (an Atlas gap, D-010); connect to: incineration of a salt-bearing organic residue (hazardous waste incineration), per kg"
     source: "flowsheet stream S27, 0.061 kg/kg (D-006, D-007)"
   - key: product:HEAVY
@@ -85,10 +85,13 @@ emission_exclusions:
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of isobutyraldehyde, formaldehyde, triethylamine, hydrogen and methanol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
   - {id: storage-breathing, method: storage-tank, reason: "The breathing of the isobutyraldehyde, formalin, amine and crude tanks (nitrogen-blanketed, vented to a scrubber or the fuel gas, ASSUMED) is not estimated (D-010)."}
   - {id: vacuum-vents, method: non-routine, equipment: [C-101, C-301, E-303, C-304], reason: "The vacuum pumps' vents (the air leaking in with the vapour it carries) are not estimated: no P&ID and no leak rates at the concept stage (D-010)."}
-# Not inventoried, and not cut off: the replacement of the copper chromite of R-201 (no open
-# catalyst life read; US 3 808 280 A reports no activity loss over 4000 h for its catalyst) and
-# its disposal as a chromium-bearing waste. An amount would be a guess; it is added as a
-# consumable once a rate is sourced (DESIGN.md D-010, Open inputs).
+consumables:
+  - id: copper-chromite
+    title: "Hydrogenation catalyst (Mn-promoted copper chromite) of R-201, replaced"
+    unit: t
+    per_year: 326
+    missing: "not mapped (an Atlas gap, D-010): no library process makes copper chromite catalyst; connect to: copper chromite catalyst from copper and chromium salts, calcined, per kg (with its disposal as a chromium-bearing waste)"
+    source: "A bounding guess, ASSUMED (DESIGN.md D-010): R-201's 163 t (SRC-1's WHSV 1.0 and 0.1 1/h on 14.8 t/h of feed) replaced every 4000 h, the time over which US 3 808 280 A saw no activity loss for its cobalt-copper-manganese catalyst (a lower bound of a life, for a different catalyst, so this overstates the replacement): 163 t x 8000/4000 = 326 t/a, 4.1 g per kg of NPG. Its disposal is not inventoried."
 operation:
   hours_per_year: 8000
   life_years: 20

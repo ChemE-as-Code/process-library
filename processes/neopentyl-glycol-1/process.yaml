@@ -29,7 +29,7 @@ description: |
   plant reproduces the patent's yields: neopentyl glycol formed 90.5 % on the isobutyraldehyde
   (the patent: 90.6 %) and 87.6 % on the formaldehyde (87 %); 88.2 % and 85.4 % reach the
   product. Per kg of neopentyl glycol: 0.783 kg isobutyraldehyde, 0.674 kg formalin, 0.023 kg
-  hydrogen, 0.034 kg caustic soda 50 wt%, 0.36 g triethylamine; 0.96 kWh of MP steam, 0.06 kWh
+  hydrogen, 0.032 kg caustic soda 50 wt%, 0.36 g triethylamine; 0.96 kWh of MP steam, 0.06 kWh
   of LP steam, 1.32 kWh to cooling water. The Cannizzaro variant (stoichiometric base, formate
   co-product) is described in DESIGN.md but not modelled. See DESIGN.md for every assumption.
 families: [oxygenates]
@@ -51,7 +51,7 @@ validation:
     within 4 ppm). cheme process propagate solves the feeds with five design specifications (80
     kt/a of neopentyl glycol; isobutyraldehyde : formaldehyde 1.1 and amine : formaldehyde 0.04
     mol at the aldol inlet, from US 4 855 515 A; 3 mol hydrogen per mol hydroxypivaldehyde and
-    0.05 wt% caustic left, ASSUMED) together with three tear streams (the stripper's recycle
+    the caustic spent in R-301 (10 ppm left), ASSUMED) together with three tear streams (the stripper's recycle
     S7, the amine recycle S23, the cycle hydrogen S10), the conversion steps and six component
     separators with ASSUMED splits. The conversions are fitted to the patent's overall yields,
     not predicted. scripts/balance.py gives every duty and power on a formation-enthalpy basis
@@ -65,7 +65,7 @@ validation:
     2-ethylhexanol-1, formaldehyde-1, hydrogen-1 and chlor-alkali-1, the steam counted as heat,
     electricity, cooling water and the effluent through the shared proxies; the triethylamine,
     the purge, the methanol-isobutanol cut, the salt residue and the heavies are gaps. The
-    copper chromite's replacement is an open input. cheme maturity reaches no level (assumed
+    copper chromite's replacement is a bounding guess (its whole 163 t every 4000 h, a gap). cheme maturity reaches no level (assumed
     splits); the claim `maturity: concept` is the lowest value of the schema, not an evidenced
     level. Built only from open sources (patents, open-access papers, PubChem, NIST). Not
     reviewed. Needs cheme-as-code 1.14.0.
@@ -74,11 +74,11 @@ chemistry:
     - {chemical: isobutyraldehyde, role: feedstock, inventory_key: "feed:IBAL", note: "Isobutyraldehyde 99.9 wt% (2-ethylhexanol-1's co-product), 0.783 kg/kg; 88.2 % of it ends in the product"}
     - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORM", note: "Formalin 50 wt% with 0.28 wt% methanol (formaldehyde-1), 0.674 kg of solution per kg; 85.4 % of the formaldehyde ends in the product"}
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% (hydrogen-1), 0.0235 kg/kg"}
-    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.034 kg of solution per kg: splits the amine formate and saponifies the ester"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.032 kg of solution per kg: splits the amine formate and saponifies the ester"}
     - {chemical: triethylamine, role: reactant, inventory_key: "feed:TEAF", note: "Triethylamine make-up of the aldol catalyst, 0.36 g/kg (98 % of the amine recycled); no library producer (a gap)"}
   outputs:
     - {chemical: neopentyl-glycol, role: main-product, inventory_key: "product:NPGP", note: "Neopentyl glycol, modelled 99.76 wt%, molten to the flaker and storage"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent (C-302's water bottoms with 0.18 wt% methanol, 0.32 wt% isobutanol, 0.29 wt% glycol, 0.1 wt% amine), 0.351 kg/kg, to biological treatment"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent (C-302's water bottoms with 0.18 wt% methanol, 0.32 wt% isobutanol, 0.29 wt% glycol, 0.1 wt% amine), 0.350 kg/kg, to biological treatment"}
   # The methanol-isobutanol cut (product:LIGHTS, 0.089 kg/kg, to the site's liquid fuel), the
   # salt residue (product:SALT, 0.061 kg/kg, sodium hydroxypivalate and formate in glycol, to
   # incineration), the heavies (product:HEAVY, 0.012 kg/kg) and the hydrogen purge
@@ -87,7 +87,7 @@ chemistry:
   # bought (DESIGN.md D-010). They stay gaps.
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.959 kWh/kg of MP steam 1500 kPa(a): the reboilers of C-301 and C-304 and the salt evaporator E-303"}
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.055 kWh/kg of LP steam 450 kPa(a): the caustic treatment in C-301's base; R-201's own LP steam covers C-101 and C-302"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.055 kWh/kg of LP steam 450 kPa(a): the caustic treatment vessel R-301; R-201's own LP steam covers C-101 and C-302"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.016 kWh/kg: the feed pump, the cycle-gas compressor, the circulation, column and vacuum pumps (an allowance)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.32 kWh/kg removed by cooling water: the reactor coolers, condensers and the effluent cooler"}
 basis:
@@ -99,12 +99,12 @@ references:
   - {title: "LG Chem, EP 0 935 594 B1: Process for the continuous production of neopentyl glycol (TEA aldol at 70-90 C, aldol product composition, Raney Ni hydrogenation at 150 C, 69 bar, distillation to 99.5 wt%)", url: "https://patents.google.com/patent/EP0935594B1/en"}
   - {title: "Mitsubishi Gas Chemical, US 7 368 612 B2 (aldol conditions; low-boiler stripping at 40-80 C and 25-95 kPa; crude hydroxypivaldehyde composition; ester formation in hot stripping)", url: "https://patents.google.com/patent/US7368612B2/en"}
   - {title: "OXEA GmbH, US 9 353 032 B2 and US 9 133 083 B2 (Ba/Mn-doped copper chromite hydrogenation of hydroxypivaldehyde: conversion and selectivity against temperature and LHSV)", url: "https://patents.google.com/patent/US9353032B2/en"}
-  - {title: "Chemische Werke Huels, US 4 250 337 A (two-stage copper chromite hydrogenation, 96.5-97.8 % selectivity, distillation at 124 mbar to 99.3-99.6 % NPG)", url: "https://patents.google.com/patent/US4250337A/en"}
+  - {title: "Chemische Werke Huels, US 4 250 337 A (two-stage copper chromite hydrogenation, 96.5-97.8 % selectivity, a product sample distilled at 124 mbar, 99.3 % NPG at its 180 C second stage, claims above 98 %)", url: "https://patents.google.com/patent/US4250337A/en"}
   - {title: "BASF AG, US 3 808 280 A (amine-catalysed aldol, amine recovery from its formate by caustic, hydrogenation, distillation; melting point of the product)", url: "https://patents.google.com/patent/US3808280A/en"}
   - {title: "Eastman Kodak Co., US 3 975 450 A (the Cannizzaro variant with sodium carbonate, yields up to 98.7 % on IBAL; the rejected variant of D-001)", url: "https://patents.google.com/patent/US3975450A/en"}
   - {title: "Review of the hydrogenation of hydroxypivaldehyde to neopentyl glycol (catalysts, conditions, world capacity), Molecules 26 (2021) 5822", doi: 10.3390/molecules26195822}
   - {title: "NIST Chemistry WebBook, 2,2-dimethyl-1,3-propanediol (solid formation enthalpy, enthalpy of vaporization, phase transitions)", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C126307"}
-  - {title: "OECD SIDS Initial Assessment Report, 2,2-dimethyl-1,3-propanediol, CAS 126-30-7 (toxicity, thermal decomposition in strong base above 120 C)", url: "https://hpvchemicals.oecd.org/"}
+  - {title: "OECD SIDS, Neopentyl glycol, CAS 126-30-7 (UNEP publications) (properties, thermal decomposition in strong base above 120 C, low priority for further work)", url: "https://hpvchemicals.oecd.org/ui/handler.axd?id=21fe8103-2fb5-4d44-bc41-5d4fc90a031c"}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, heat capacities, heats of vaporization; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
 lca:
   source: auto

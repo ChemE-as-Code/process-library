@@ -28,8 +28,8 @@ core features used and the limits hit.
 
 Headline numbers and their caveats:
 - Per kg of neopentyl glycol: 0.783 kg isobutyraldehyde, 0.674 kg formalin 50 wt%, 0.0235 kg
-  hydrogen, 0.034 kg caustic soda 50 wt%, 0.36 g triethylamine; 0.089 kg methanol-isobutanol cut
-  to fuel, 0.061 kg salt residue and 0.012 kg heavies to incineration, 0.351 kg effluent;
+  hydrogen, 0.032 kg caustic soda 50 wt%, 0.36 g triethylamine; 0.089 kg methanol-isobutanol cut
+  to fuel, 0.061 kg salt residue and 0.012 kg heavies to incineration, 0.350 kg effluent;
   0.959 kWh MP steam, 0.055 kWh LP steam, 1.32 kWh to cooling water, 0.016 kWh electricity.
 - The per-pass conversions are fitted so that the plant reproduces the patent's overall yields
   (NPG formed 90.5 % on isobutyraldehyde against 90.6 %, 87.6 % on formaldehyde against 87 %);
@@ -42,7 +42,9 @@ Headline numbers and their caveats:
 - The crossed Cannizzaro variant (stoichiometric base, formate co-product) is described in
   DESIGN.md D-001 but not modelled.
 - The LCI is single-product; the triethylamine, the salt residue, the heavies, the light cut
-  and the purge are gaps, the copper chromite's replacement an open input (D-010).
+  and the purge are gaps; the copper chromite's replacement is a bounding guess, also a gap (D-010).
+- Hazards (D-008): the aldol's cooling, the caustic spent before the hot columns (NPG decomposes
+  in strong base above 120 C), and the chromium(VI) of copper chromite catalysts.
 
 | path | what |
 |---|---|

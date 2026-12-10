@@ -185,7 +185,7 @@ def main() -> None:
 
     # ---- purification ------------------------------------------------------------------
     mix("S19", ("S17", "S18"))
-    # R301 (the base of C-301): the caustic's reactions and the crude heated to 378 K, on
+    # R301 (the caustic treatment vessel R-301): its reactions and the crude heated to 378 K, on
     # imported LP steam (Q8)
     q8 = h("S20") - h("S19")
     # C-301 (Q9 reboiler on MP steam, Q10 condenser and the distillate cooled to S21)

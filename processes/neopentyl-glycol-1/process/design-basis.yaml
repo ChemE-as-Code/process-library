@@ -4,41 +4,42 @@
 # concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The
 # capacity is a normalisation basis for the inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Neopentyl glycol from C-304's distillate, molten, to the flaker and storage
-  product_t_per_d: 240                  # ASSUMED (D-002): 10 t/h
+  product: {value: 240, unit: t/d, provenance: assumed}                  # ASSUMED (D-002): 10 t/h
   product_kg_per_h: 10000               # 80 kt/a in 8000 h, ASSUMED (D-002)
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Isobutyraldehyde
     terminal: IBAL
     source_of_values: "library process 2-ethylhexanol-1 (product IBAL: 99.9 wt% isobutanal, the oxo co-product), taken as pure, D-003"
-    composition_wt_percent: {isobutyraldehyde: 100.0}
-    conditions: {pressure_kPa_a: 300, temperature_K: 298.15}
+    composition_wt: {isobutyraldehyde: {value: 100.0, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 298.15, unit: K}}
   - name: Formalin 50 wt%
     terminal: FORM
-    source_of_values: "library process formaldehyde-1 (product FORMALIN: 50.0 wt% formaldehyde, 0.28 wt% methanol), D-003; the sources run 37-50 wt% (SRC-1: 44 %, SRC-5: 20-50 %)"
-    composition_wt_percent: {formaldehyde: 50.0, methanol: 0.28, water: 49.72}
-    conditions: {pressure_kPa_a: 300, temperature_K: 333.15}
+    source_of_values: "library process formaldehyde-1 (product FORMALIN: 50.0 wt% formaldehyde, 0.28 wt% methanol), D-003; the sources run 37-50 wt% (SRC-1: 44 %, SRC-2: 37 %, SRC-4: 38 %)"
+    composition_wt: {formaldehyde: {value: 50.0, unit: "%"}, methanol: {value: 0.28, unit: "%"}, water: {value: 49.72, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 333.15, unit: K}}
   - name: Triethylamine (make-up of the aldol catalyst)
     terminal: TEAF
     source_of_values: "commercial grade taken as pure, ASSUMED, D-003; no library producer"
-    composition_wt_percent: {triethylamine: 100.0}
+    composition_wt: {triethylamine: {value: 100.0, unit: "%", provenance: assumed}}
   - name: Hydrogen (pipeline)
     terminal: H2F
     source_of_values: "library process hydrogen-1 (product H2: 99.9 mol% H2, the rest N2, 2850 kPa(a)), compressed to 3700 kPa(a) at the battery limit (ASSUMED), D-003"
-    composition_mol_percent: {H2: 99.9, N2: 0.1}
-    conditions: {pressure_kPa_a: 3700, temperature_K: 313.15}
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, n2: 0.1}}
+    conditions: {pressure: {value: 3700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
   - name: Caustic soda 50 wt%
     terminal: NAOH
     source_of_values: "library process chlor-alkali-1, D-003"
-    composition_wt_percent: {NaOH: 50.0, water: 50.0}
+    composition_wt: {NaOH: {value: 50.0, unit: "%"}, water: {value: 50.0, unit: "%"}}
 products:
   - name: Neopentyl glycol
     terminal: NPGP
     purity: "99.76 wt% neopentyl glycol, 0.19 wt% hydroxypivaldehyde, 0.04 wt% water (calculated from the ASSUMED splits, D-007); commercial grades are at least 99.0 % (Eastman NPG 90 sales specification on a dry basis, SRC-11)"
-    delivery: {temperature_K: 413.15, state: molten, battery_limit: "flaker and storage (outside the boundary)"}
+    delivery: {temperature: {value: 413.15, unit: K, provenance: assumed}, state: molten, battery_limit: "flaker and storage (outside the boundary)"}
   - name: Methanol-isobutanol cut
     terminal: LIGHTS
     use: "C-302's side cut (61 wt% isobutanol, 35 wt% methanol, 4 wt% water) to the site's liquid fuel (ASSUMED, D-007)"
@@ -55,18 +56,18 @@ products:
     terminal: WW
     use: "C-302's water bottoms (water of the formalin, the caustic and the reactions, with traces of methanol, isobutanol, amine and glycol) to biological treatment (ASSUMED, D-007)"
 utilities:
-  - {name: LP steam raised in R-201, pressure_kPa_a: 300, use: "C-101's and C-302's reboilers (internal, D-009)", note: "ASSUMED level: 406.7 K saturation, about 30 K below R-201's 438 K"}
-  - {name: LP steam import, pressure_kPa_a: 450, saturation_K: 420.8, use: "the caustic treatment in C-301's base (D-009)", note: ASSUMED level}
-  - {name: MP steam import, pressure_kPa_a: 1500, saturation_K: 471.4, use: "the reboilers of C-301 and C-304 and the salt evaporator E-303 (D-009)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
+  - {name: LP steam raised in R-201, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, use: "C-101's and C-302's reboilers (internal, D-009)", note: "ASSUMED level: 406.7 K saturation, about 30 K below R-201's 438 K"}
+  - {name: LP steam import, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "the caustic treatment vessel R-301 (D-009)", note: ASSUMED level}
+  - {name: MP steam import, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "the reboilers of C-301 and C-304 and the salt evaporator E-303 (D-009)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
   - {name: Electric power, use: "feed pump, cycle-gas compressor, circulation, column and vacuum pumps (electric drives ASSUMED, D-009)"}
 site:
   location: ASSUMED generic site with isobutyraldehyde (an oxo plant), formaldehyde, hydrogen and steam supply, not chosen
-  atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  atmospheric_pressure: {value: 101.325, unit: "kPa{a}"}
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "Aldol as US 4 855 515 A: 363 K, 10 psig (170 kPa(a)), about 1 h; isobutyraldehyde : formaldehyde : triethylamine 1.1 : 1 : 0.04 mol at the reactor inlet (the patent's figures, held by design specifications); per pass 93.1 % of the formaldehyde to hydroxypivaldehyde, 1.5 % of it by the crossed Cannizzaro reaction, 4.8 % of the hydroxypivaldehyde to the ester (ASSUMED so that the plant reproduces the patent's overall yields), D-004."
   - "Hydrogenation as US 4 855 515 A: manganese-promoted copper chromite, 433-443 K, 3600 kPa(a), 99.8 % of the hydroxypivaldehyde converted; 3.4 % of it lost by retro-aldol to isobutanol and methanol, the isobutyraldehyde and formaldehyde left hydrogenated completely (ASSUMED); 3 mol hydrogen per mol hydroxypivaldehyde at the inlet (ASSUMED), D-005."
-  - "Caustic treatment as US 4 855 515 A: the amine formate split completely and 95 % of the ester saponified (ASSUMED), 0.05 wt% NaOH left (ASSUMED), D-006."
+  - "Caustic treatment as US 4 855 515 A: the amine formate split completely and 95 % of the ester saponified (ASSUMED) in a vessel R-301 at 378 K ahead of C-301, the caustic spent there (10 ppm(wt) NaOH left, ASSUMED) because NPG decomposes in strong base above 120 C (OECD SIDS), D-006."
   - "ASSUMED separator splits, the purge of 2 %, reflux ratios and column pressures, D-004 to D-007."
   - "No property package of core covers these aqueous, amine and glycol liquids: every duty comes from scripts/balance.py on a formation-enthalpy basis with constant liquid heat capacities and heats of vaporization, ASSUMED (D-009, L-2)."

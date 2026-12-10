@@ -43,6 +43,8 @@ Headline numbers and their caveats:
   (L-5).
 - The LCI allocates by mass between 2-ethylhexanol and isobutanal; the synthesis gas has no
   library producer (a gap), and the rhodium and catalyst make-up are open inputs (D-010).
+- The isobutanal co-product has its first library consumer in neopentyl-glycol-1, which links
+  its isobutyraldehyde feed to this dataset's product:IBAL (D-010).
 
 | path | what |
 |---|---|

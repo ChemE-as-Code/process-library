@@ -11,7 +11,7 @@
 #   crossed Cannizzaro (CANN) 1.55 mol HPA to NPG and formic acid (the formate salts on HCHO);
 #   Tishchenko ester (TISH) 4.6 mol HPA to 2.3 mol HPHP, saponified to NPG and sodium
 #   hydroxypivalate (SAP; the 2.3 % carboxylic salts on IBAL);
-#   retro-aldol in the hydrogenation (RETRO) about 3.1 mol HPA to isobutanol and methanol;
+#   retro-aldol in the hydrogenation (RETRO, an ASSUMED pathway) about 3.1 mol HPA to isobutanol and methanol;
 #   the formaldehyde not converted in the aldol hydrogenated to methanol (HFA).
 # The step conversions below are the fractions of each step's inlet that give these numbers
 # with the recycles of the flowsheet (the propagated yields are in DESIGN.md D-008).
@@ -66,9 +66,9 @@ reactions:
     stoichiometry: {HPA: -1, H2: -2, IBOL: 1, MEOH: 1}
     phase: mixed
     catalyst: manganese-promoted copper chromite (SRC-1)
-    conversion: {key: HPA, value: 0.034, provenance: assumed, source: "D-005: so that the isobutanol reaches US 4 855 515 A's 7.1 % on isobutyraldehyde (SRC-1); the hydrogenation's NPG selectivity is then 96.6 %, inside the 96.5-97.8 % of US 4 250 337 A (SRC-6) and below the 98-100 % of the newer catalysts of US 9 353 032 B2 (SRC-5)"}
+    conversion: {key: HPA, value: 0.034, provenance: assumed, source: "D-005: so that the isobutanol reaches US 4 855 515 A's 7.1 % on isobutyraldehyde (SRC-1); the pathway and the value ASSUMED; the hydrogenation's NPG selectivity is then 96.6 %, inside the 96.5-97.8 % of US 4 250 337 A Example 2.1 (SRC-6)"}
     heat_of_reaction: {value: -117380, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid isobutanol -334.7 + methanol -238.4 - HPA -455.72 kJ/mol"}
-    sources: ["US 9 133 083 B2 (OXEA): isobutanol from the retro-aldol and IBAL hydrogenation", "US 4 855 515 A (Eastman), example outlet"]
+    sources: ["ASSUMED pathway (D-005): no open source read names a retro-aldol; US 4 855 515 A (Eastman) gives the 7.1 % isobutanol on isobutyraldehyde it is fitted to"]
   - id: HYD
     title: Hydrogenation of hydroxypivaldehyde to neopentyl glycol
     equation: HOCH2C(CH3)2CHO + H2 -> HOCH2C(CH3)2CH2OH
@@ -84,9 +84,9 @@ reactions:
     stoichiometry: {IBAL: -1, H2: -1, IBOL: 1}
     phase: mixed
     catalyst: copper chromite (SRC-1)
-    conversion: {key: IBAL, value: 1.0, provenance: assumed, source: "D-005: the isobutyraldehyde left in the crude is hydrogenated completely, as aldehydes are in the sources (SRC-1, SRC-5)"}
+    conversion: {key: IBAL, value: 1.0, provenance: assumed, source: "D-005: the isobutyraldehyde left in the crude is hydrogenated completely, as aldehydes are in SRC-1; US 9 133 083 B2 (SRC-5, description): less isobutyraldehyde input means less isobutanol formed in the hydrogenation"}
     heat_of_reaction: {value: -87400, provenance: assumed, source: "chemicals 1.5.2 (SRC-12): liquid isobutanol -334.7 - isobutyraldehyde -247.3 kJ/mol (CRC)"}
-    sources: ["US 9 133 083 B2 (OXEA), Examples 2-3"]
+    sources: ["US 9 133 083 B2 (OXEA), description: the isobutanol formed in the hydrogenation from the isobutyraldehyde input"]
   - id: HFA
     title: Hydrogenation of the residual formaldehyde to methanol
     equation: HCHO + H2 -> CH3OH

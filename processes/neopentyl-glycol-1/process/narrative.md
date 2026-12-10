@@ -5,7 +5,7 @@ schema: cheme/narrative/v1
 sections:
   - {id: ALD, title: Aldol addition and stripping, equipment: [R-101, C-101], blocks: [ALD], cases: [design]}
   - {id: HYD, title: Hydrogenation, equipment: [P-201, R-201, V-201, K-201], blocks: [HYD], cases: [design]}
-  - {id: PUR, title: Caustic treatment and purification, equipment: [C-301, C-302, E-303, C-304], blocks: [PUR], cases: [design]}
+  - {id: PUR, title: Caustic treatment and purification, equipment: [R-301, C-301, C-302, E-303, C-304], blocks: [PUR], cases: [design]}
 #  - id: FEED
 #    title: Feed and flash
 #    equipment: [D-101]
@@ -57,9 +57,11 @@ recompressed and a small purge taken (D-005).
 amine, separates the salts and distils the product.
 **Boundaries.** The hydrogenated crude and caustic soda in; the recovered amine (to ALD), the
 methanol-isobutanol cut, the effluent, the salt residue, the heavies and the product out.
-**Normal operation.** Caustic is dosed to hold a small excess in the dewatering column's base;
-the overhead goes to the amine column; the bottoms are evaporated off the salts and the glycol
+**Normal operation.** Caustic is dosed into a stirred vessel ahead of the dewatering column on a
+measured alkalinity, so that it is spent there and no free caustic reaches the hot columns; the
+dewatering column's overhead goes to the amine column; the bottoms are evaporated off the salts and the glycol
 is distilled under vacuum and leaves molten (D-006, D-007).
 **Modes.** Not defined at this stage.
 **Assumptions and open points.** All splits ASSUMED; NPG decomposes in strong base above about
-120 C, so the base temperature and the caustic excess are limited (D-006).
+120 C, so the caustic vessel stays below that and the caustic is spent before the hot columns
+(D-006, O-8).

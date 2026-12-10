@@ -64,12 +64,12 @@ specs:
     vary: {stream: S9, initial: 230}
     target: {stream: S11, component: H2, quantity: ratio, per: {stream: S11, component: HPA}, basis: mole, value: 3.0}
     provenance: assumed
-    source: "D-005: 3 mol hydrogen per mol hydroxypivaldehyde at R-201's inlet, ASSUMED (no open source read gives the gas rate; US 4 250 337 A (SRC-6) runs a large cycle gas with a small fresh gas)"
+    source: "D-005: 3 mol hydrogen per mol hydroxypivaldehyde at R-201's inlet, ASSUMED (no open source read gives the gas rate)"
   - id: caustic
     vary: {stream: S18, initial: 420}
-    target: {stream: S20, component: NAOH, quantity: fraction, basis: mass, value: 0.0005}
+    target: {stream: S20, component: NAOH, quantity: fraction, basis: mass, value: 0.00001}
     provenance: assumed
-    source: "D-006: a small excess of caustic, 0.05 wt% NaOH left after the formate and ester are split, ASSUMED (US 3 808 280 A, SRC-7: pH 12-13)"
+    source: "D-006: the caustic dosed to be spent in R-301 (10 ppm(wt) NaOH left, ASSUMED), so that no free caustic reaches C-301's and E-303's hot bottoms, where NPG decomposes in strong base above 120 C (SRC-13)"
 
 feeds:
   - {id: IBAL, title: "Isobutyraldehyde (2-ethylhexanol-1's co-product)", category: raw_material, ports: [{id: out, direction: out}]}
@@ -320,11 +320,11 @@ steps:
       - {id: out, direction: out}
   - id: R301
     block: PUR
-    title: Caustic treatment (amine formate split, ester saponified; base of the dewatering column)
+    title: Caustic treatment vessel (amine formate split, ester saponified, the caustic spent; 378 K, ahead of C-301)
     class: ReactingChemicals
     reactions: [NEUT, SAP]
     reactor: conversion
-    links: [{target: equipment, ref: C-301}]
+    links: [{target: equipment, ref: R-301}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
@@ -387,7 +387,7 @@ steps:
       outlets:
         top: {NPG: 0.99, HPA: 1.0, H2O: 1.0, IBOL: 1.0, HPHP: 0.01}
       provenance: assumed
-      source: "D-007: ASSUMED split; US 4 855 515 A (SRC-1) refines the glycol overhead and separates the heavies (D6); US 4 250 337 A (SRC-6) distils at 124 mbar, 146-148 C, 99.3-99.6 % NPG"
+      source: "D-007: ASSUMED split; US 4 855 515 A (SRC-1) refines the glycol overhead and separates the heavies (D6); US 4 250 337 A (SRC-6) distils a sample for analysis at 124 mbar, main run 146-148 C, 99.3 % NPG at its 180 C second stage; it claims above 98 %"
     links: [{target: equipment, ref: C-304}]
     ports:
       - {id: in, direction: in}
@@ -409,7 +409,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {IBAL: 1.0}, provenance: assumed, source: "D-003: 2-ethylhexanol-1's isobutanal (99.9 wt%), taken as pure"}
-        flow: {value: 7851.99, provenance: calculated, source: 'cheme process propagate: spec rate (S28 NPG t/a 80000)', fingerprint: b62a432dcb9aa8f6}
+        flow: {value: 7851.99, provenance: calculated, source: 'cheme process propagate: spec rate (S28 NPG t/a 80000)', fingerprint: 4a846b9e13a16404}
   - id: S2
     title: Formalin 50 wt%
     from: FORM.out
@@ -421,7 +421,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {HCHO: 0.5, MEOH: 0.0028, H2O: 0.4972}, provenance: assumed, source: "D-003: formaldehyde-1's formalin, 50 wt% with 0.28 wt% methanol, as 1-4-butanediol-1 takes it"}
-        flow: {value: 6753.11, provenance: calculated, source: 'cheme process propagate: spec formalin (S4 IBAL per S4 HCHO (mole) 1.1)', fingerprint: b62a432dcb9aa8f6}
+        flow: {value: 6753.11, provenance: calculated, source: 'cheme process propagate: spec formalin (S4 IBAL per S4 HCHO (mole) 1.1)', fingerprint: 4a846b9e13a16404}
   - id: S3
     title: Triethylamine make-up
     from: TEAF.out
@@ -433,7 +433,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {TEA: 1.0}, provenance: assumed, source: "D-003: commercial triethylamine taken as pure"}
-        flow: {value: 3.64147, provenance: calculated, source: 'cheme process propagate: spec amine (S4 TEA per S4 HCHO (mole) 0.04)', fingerprint: b62a432dcb9aa8f6}
+        flow: {value: 3.64147, provenance: calculated, source: 'cheme process propagate: spec amine (S4 TEA per S4 HCHO (mole) 0.04)', fingerprint: 4a846b9e13a16404}
   - id: S4
     title: Aldol feed
     from: M101.out
@@ -444,8 +444,8 @@ streams:
         temperature: {value: 317.32, provenance: assumed, source: "scripts/balance.py: M101's inlets mixed adiabatically (D-009)"}
         pressure: {value: 170, provenance: assumed, source: "D-004: 10 psig, about 170 kPa(a) (SRC-1)"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 16249.7, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S7 S23', fingerprint: 1d8270576e49fe02}
-        composition: {basis: mole_fraction, values: {IBAL: 0.285071, HCHO: 0.259156, H2O: 0.442687, MEOH: 0.00271992, TEA: 0.0103662, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S7 S23', fingerprint: 11a7707f671d1101}
+        flow: {value: 16249.7, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S7 S23', fingerprint: d35ae44897b8082f}
+        composition: {basis: mole_fraction, values: {IBAL: 0.285071, HCHO: 0.259156, H2O: 0.442687, MEOH: 0.00271992, TEA: 0.0103662, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S7 S23', fingerprint: 067dec019d8c5c43}
   - id: S5
     title: Aldol product before the side reactions (internal to R-101)
     from: R101.out
@@ -480,8 +480,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-004: condensed at 40 kPa(a)"}
         pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 1462.56, provenance: calculated, source: 'cheme process propagate: recycle C101 from S6 (tear, broyden)', fingerprint: 88351ced1927c3b0}
-        composition: {basis: mole_fraction, values: {IBAL: 0.621903, HCHO: 0.0, H2O: 0.239948, MEOH: 0.0247869, TEA: 0.113362, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S6 (tear, broyden)', fingerprint: 88351ced1927c3b0}
+        flow: {value: 1462.56, provenance: calculated, source: 'cheme process propagate: recycle C101 from S6 (tear, broyden)', fingerprint: a8adb95c778f50ad}
+        composition: {basis: mole_fraction, values: {IBAL: 0.621903, HCHO: 0.0, H2O: 0.239948, MEOH: 0.0247869, TEA: 0.113362, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S6 (tear, broyden)', fingerprint: a8adb95c778f50ad}
   - id: S8
     title: Crude hydroxypivaldehyde
     from: C101.bot
@@ -517,7 +517,7 @@ streams:
         pressure: {value: 3700, provenance: assumed, source: "D-003: compressed from hydrogen-1's 2850 kPa(a) at the battery limit, ASSUMED delivered at 3700"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen-1's product, 99.9 mol% with nitrogen"}
-        flow: {value: 235.206, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S11 H2 per S11 HPA (mole) 3)', fingerprint: b62a432dcb9aa8f6}
+        flow: {value: 235.206, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S11 H2 per S11 HPA (mole) 3)', fingerprint: 4a846b9e13a16404}
   - id: S10
     title: Cycle hydrogen
     from: K201.out
@@ -528,8 +528,8 @@ streams:
         temperature: {value: 331.93, provenance: assumed, source: "scripts/balance.py: K-201's discharge, isentropic efficiency 0.75 (D-009)"}
         pressure: {value: 3700, provenance: assumed, source: "D-005"}
         phase: {value: vapor, provenance: assumed, source: "D-005"}
-        flow: {value: 519.02, provenance: calculated, source: 'cheme process propagate: recycle K201 from S16 (tear, broyden)', fingerprint: 88351ced1927c3b0}
-        composition: {basis: mole_fraction, values: {H2: 0.969436, N2: 0.0305635, IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 0.0, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K201 from S16 (tear, broyden)', fingerprint: 88351ced1927c3b0}
+        flow: {value: 519.02, provenance: calculated, source: 'cheme process propagate: recycle K201 from S16 (tear, broyden)', fingerprint: a8adb95c778f50ad}
+        composition: {basis: mole_fraction, values: {H2: 0.969436, N2: 0.0305635, IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 0.0, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K201 from S16 (tear, broyden)', fingerprint: a8adb95c778f50ad}
   - id: S11
     title: Hydrogenation feed
     from: M201.out
@@ -625,7 +625,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's caustic soda 50 wt%"}
-        flow: {value: 339.627, provenance: calculated, source: 'cheme process propagate: spec caustic (S20 NAOH mass fraction 0.0005)', fingerprint: b62a432dcb9aa8f6}
+        flow: {value: 324.582, provenance: calculated, source: 'cheme process propagate: spec caustic (S20 NAOH mass fraction 1e-05)', fingerprint: 4a846b9e13a16404}
   - id: S19
     title: Crude with caustic
     from: M301.out
@@ -633,11 +633,11 @@ streams:
     template: liquid
     state:
       design:
-        temperature: {value: 322.47, provenance: assumed, source: "scripts/balance.py: M301's inlets mixed adiabatically (D-009)"}
+        temperature: {value: 322.5, provenance: assumed, source: "scripts/balance.py: M301's inlets mixed adiabatically (D-009)"}
         pressure: {value: 120, provenance: assumed, source: "D-006: let down from V-201"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 15351.4, provenance: calculated, source: 'cheme process propagate: mixer M301 from S17 S18', fingerprint: 0f4830fe48f455ed}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.610057, MEOH: 0.031389, TEA: 0.00565405, HPA: 0.000595157, NPG: 0.302234, HPHP: 0.00788113, IBOL: 0.0235967, FA: 0.00525148, NAOH: 0.0133416, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S17 S18', fingerprint: a58218978a75c4d0}
+        flow: {value: 15336.4, provenance: calculated, source: 'cheme process propagate: mixer M301 from S17 S18', fingerprint: b2a0e2246abddbe1}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.609905, MEOH: 0.0314489, TEA: 0.00566483, HPA: 0.000596291, NPG: 0.302811, HPHP: 0.00789615, IBOL: 0.0236417, FA: 0.0052615, NAOH: 0.0127749, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S17 S18', fingerprint: 1e3a17db62347299}
   - id: S20
     title: Caustic-treated crude
     from: R301.out
@@ -645,11 +645,11 @@ streams:
     template: liquid
     state:
       design:
-        temperature: {value: 378.15, provenance: given, source: "US 4 855 515 A (SRC-1): the base of D2 about 104 C"}
+        temperature: {value: 378.15, provenance: given, source: "D-006: R-301 at 378 K, below the 393 K above which NPG decomposes in strong base (SRC-13); SRC-1's caustic column D2 runs its base at about 104 C"}
         pressure: {value: 120, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 15351.4, provenance: calculated, source: 'cheme process propagate: reactor R301 from S19', fingerprint: d2579a22b48c115b}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.615308, MEOH: 0.031389, TEA: 0.00565405, HPA: 0.000595157, NPG: 0.309721, HPHP: 0.000394056, IBOL: 0.0235967, FA: 0.0, NAOH: 0.000603046, NAFO: 0.00525148, NAHPV: 0.00748707, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S19', fingerprint: 205f9768ab1b229f}
+        flow: {value: 15336.4, provenance: calculated, source: 'cheme process propagate: reactor R301 from S19', fingerprint: 7cee124c548334d2}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.615166, MEOH: 0.0314489, TEA: 0.00566483, HPA: 0.000596291, NPG: 0.310312, HPHP: 0.000394807, IBOL: 0.0236417, FA: 0.0, NAOH: 1.20575e-05, NAFO: 0.0052615, NAHPV: 0.00750134, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S19', fingerprint: 3d4754c63ec7de13}
   - id: S21
     title: Water, light alcohols and amine (C-301 overhead)
     from: C301.top
@@ -660,8 +660,8 @@ streams:
         temperature: {value: 335.15, provenance: assumed, source: "D-007: condensed at 30 kPa(a)"}
         pressure: {value: 200, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 4592.38, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 403e007748a47528}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.909822, MEOH: 0.0464596, TEA: 0.0083687, HPA: 0.0, NPG: 0.000458426, HPHP: 0.0, IBOL: 0.0348911, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 403e007748a47528}
+        flow: {value: 4584.88, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 4bee075fedb4f3fe}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.909647, MEOH: 0.0465501, TEA: 0.00838498, HPA: 0.0, NPG: 0.000459318, HPHP: 0.0, IBOL: 0.034959, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 4bee075fedb4f3fe}
   - id: S22
     title: Crude glycol with the salts
     from: C301.bot
@@ -672,8 +672,8 @@ streams:
         temperature: {value: 433.15, provenance: assumed, source: "D-007: C-301's bottoms at 30 kPa(a)"}
         pressure: {value: 32, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 10759.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 403e007748a47528}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.00189687, MEOH: 0.0, TEA: 0.0, HPA: 0.00183475, NPG: 0.953851, HPHP: 0.00121479, IBOL: 7.27438e-05, FA: 0.0, NAOH: 0.00185907, NAFO: 0.0161892, NAHPV: 0.0230811, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 403e007748a47528}
+        flow: {value: 10751.5, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 4bee075fedb4f3fe}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.00189628, MEOH: 0.0, TEA: 0.0, HPA: 0.0018381, NPG: 0.955596, HPHP: 0.00121701, IBOL: 7.28768e-05, FA: 0.0, NAOH: 3.71679e-05, NAFO: 0.0162188, NAHPV: 0.0231233, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 4bee075fedb4f3fe}
   - id: S23
     title: Recovered amine (recycle to the aldol)
     from: C302.rec
@@ -684,8 +684,8 @@ streams:
         temperature: {value: 348.15, provenance: assumed, source: "D-007: near the amine-water azeotrope at 110 kPa(a)"}
         pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 178.432, provenance: calculated, source: 'cheme process propagate: recycle C302 from S21 (tear, broyden)', fingerprint: 88351ced1927c3b0}
-        composition: {basis: mole_fraction, values: {IBAL: 7.7001e-17, HCHO: 0.0, H2O: 2.08448e-15, MEOH: 0.0, TEA: 1.0, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C302 from S21 (tear, broyden)', fingerprint: 88351ced1927c3b0}
+        flow: {value: 178.432, provenance: calculated, source: 'cheme process propagate: recycle C302 from S21 (tear, broyden)', fingerprint: a8adb95c778f50ad}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 1.0, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C302 from S21 (tear, broyden)', fingerprint: a8adb95c778f50ad}
   - id: S24
     title: Methanol-isobutanol cut
     from: C302.lights
@@ -696,8 +696,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: cooled to storage"}
         pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 893.818, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 1097e678a31bc707}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.102432, MEOH: 0.512603, TEA: 0.0, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.384965, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 1097e678a31bc707}
+        flow: {value: 893.747, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 842a8fa620ee5302}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.102236, MEOH: 0.512716, TEA: 0.0, HPA: 0.0, NPG: 0.0, HPHP: 0.0, IBOL: 0.385048, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 842a8fa620ee5302}
   - id: S25
     title: Aqueous effluent
     from: C302.bot
@@ -708,8 +708,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: cooled before treatment"}
         pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 3520.13, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 1097e678a31bc707}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.997505, MEOH: 0.00102903, TEA: 0.000185358, HPA: 0.0, NPG: 0.000507683, HPHP: 0.0, IBOL: 0.000772802, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 1097e678a31bc707}
+        flow: {value: 3512.7, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 842a8fa620ee5302}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.9975, MEOH: 0.00103123, TEA: 0.000185753, HPA: 0.0, NPG: 0.000508766, HPHP: 0.0, IBOL: 0.000774451, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S21', fingerprint: 842a8fa620ee5302}
   - id: S26
     title: Evaporated glycol and esters
     from: C303.top
@@ -720,8 +720,8 @@ streams:
         temperature: {value: 423.15, provenance: assumed, source: "D-007: condensed at 10 kPa(a), above the glycol's melting point"}
         pressure: {value: 15, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 10144.9, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 6b4709fb716f0893}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.00200872, MEOH: 0.0, TEA: 0.0, HPA: 0.00194293, NPG: 0.994942, HPHP: 0.00102913, IBOL: 7.7033e-05, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 6b4709fb716f0893}
+        flow: {value: 10144.9, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 191f3d616b413ee8}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.00200443, MEOH: 0.0, TEA: 0.0, HPA: 0.00194294, NPG: 0.994946, HPHP: 0.00102914, IBOL: 7.70333e-05, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 191f3d616b413ee8}
   - id: S27
     title: Salt residue in glycol
     from: C303.bot
@@ -732,8 +732,8 @@ streams:
         temperature: {value: 443.15, provenance: assumed, source: "D-007"}
         pressure: {value: 10, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007: a melt or slurry of the salts in glycol"}
-        flow: {value: 614.104, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 6b4709fb716f0893}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 0.0, HPA: 0.0, NPG: 0.256964, HPHP: 0.00436346, IBOL: 0.0, FA: 0.0, NAOH: 0.0333884, NAFO: 0.290754, NAHPV: 0.414531, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 6b4709fb716f0893}
+        flow: {value: 606.583, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 191f3d616b413ee8}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 0.0, HPA: 0.0, NPG: 0.265657, HPHP: 0.00451107, IBOL: 0.0, FA: 0.0, NAOH: 0.000688848, NAFO: 0.30059, NAHPV: 0.428554, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C303 from S22', fingerprint: 191f3d616b413ee8}
   - id: S28
     title: Neopentyl glycol product (molten)
     from: C304.top
@@ -744,8 +744,8 @@ streams:
         temperature: {value: 413.15, provenance: assumed, source: "D-007: molten above the 400 K melting point (chemicals 1.5.2, SRC-12) to the flaker"}
         pressure: {value: 200, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 10023.6, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 67008fef273008f5}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.002031, MEOH: 0.0, TEA: 0.0, HPA: 0.00196448, NPG: 0.995916, HPHP: 1.04054e-05, IBOL: 7.78873e-05, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 67008fef273008f5}
+        flow: {value: 10023.6, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 764154ceeddaba9f}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.00202666, MEOH: 0.0, TEA: 0.0, HPA: 0.00196449, NPG: 0.995921, HPHP: 1.04055e-05, IBOL: 7.78876e-05, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 764154ceeddaba9f}
   - id: S29
     title: Heavy ends
     from: C304.bot
@@ -756,22 +756,22 @@ streams:
         temperature: {value: 453.15, provenance: assumed, source: "D-007: C-304's bottoms at 12 kPa(a)"}
         pressure: {value: 14, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 121.297, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 67008fef273008f5}
-        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 0.0, HPA: 0.0, NPG: 0.90711, HPHP: 0.0928897, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 67008fef273008f5}
+        flow: {value: 121.297, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 764154ceeddaba9f}
+        composition: {basis: mole_fraction, values: {IBAL: 0.0, HCHO: 0.0, H2O: 0.0, MEOH: 0.0, TEA: 0.0, HPA: 0.0, NPG: 0.90711, HPHP: 0.0928902, IBOL: 0.0, FA: 0.0, NAOH: 0.0, NAFO: 0.0, NAHPV: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C304 from S26', fingerprint: 764154ceeddaba9f}
   - {id: Q1, title: "R-101's coolers (aldol heat)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 567.5, provenance: assumed, source: "scripts/balance.py: R-101's balance: the aldol heat with the feed warmed to 363 K (D-004)"}}}}
   - {id: Q2, title: "R-101's coolers (side reactions)", kind: energy, from: R102.cw, to: CW.r102, state: {design: {duty: {value: 114.3, provenance: assumed, source: "scripts/balance.py: the heats of CANN and TISH in R-101 (D-004)"}}}}
   - {id: Q3, title: "LP steam (300 kPa(a)) raised in R-201 to C-101's reboiler", kind: energy, from: R202.stm1, to: C101.stm, state: {design: {duty: {value: 197.4, provenance: assumed, source: "scripts/balance.py: C-101's reboiler: its balance with the condenser Q4 (D-009)"}}}}
   - {id: Q4, title: "C-101's condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 347.8, provenance: assumed, source: "scripts/balance.py: the overhead at reflux 0.5 (ASSUMED) condensed at 318 K and cooled to 313 K (D-009)"}}}}
-  - {id: Q5, title: "LP steam (300 kPa(a)) raised in R-201 to C-302's reboiler", kind: energy, from: R202.stm2, to: C302.stm, state: {design: {duty: {value: 835.0, provenance: assumed, source: "scripts/balance.py: C-302's reboiler: its balance with Q11 (D-009)"}}}}
-  - {id: Q6, title: "R-201's trim cooler", kind: energy, from: R202.cw, to: CW.r201, state: {design: {duty: {value: 249.3, provenance: assumed, source: "scripts/balance.py: R-201's heat (R202 to 438 K) less Q3 and Q5 (D-009)"}}}}
+  - {id: Q5, title: "LP steam (300 kPa(a)) raised in R-201 to C-302's reboiler", kind: energy, from: R202.stm2, to: C302.stm, state: {design: {duty: {value: 834.5, provenance: assumed, source: "scripts/balance.py: C-302's reboiler: its balance with Q11 (D-009)"}}}}
+  - {id: Q6, title: "R-201's trim cooler", kind: energy, from: R202.cw, to: CW.r201, state: {design: {duty: {value: 249.8, provenance: assumed, source: "scripts/balance.py: R-201's heat (R202 to 438 K) less Q3 and Q5 (D-009)"}}}}
   - {id: Q7, title: "Effluent cooler before V-201", kind: energy, from: V201.cw, to: CW.v201, state: {design: {duty: {value: 1433.2, provenance: assumed, source: "scripts/balance.py: the hydrogenation effluent cooled from 438 to 323 K (D-009)"}}}}
-  - {id: Q8, title: "LP steam to the caustic treatment in C-301's base", kind: energy, from: LPS.r301, to: R301.stm, state: {design: {duty: {value: 554.0, provenance: assumed, source: "scripts/balance.py: the crude heated to 378 K with the heats of NEUT and SAP (D-009)"}}}}
-  - {id: Q9, title: "MP steam to C-301's reboiler", kind: energy, from: MPS.c301, to: C301.mp, state: {design: {duty: {value: 3298.2, provenance: assumed, source: "scripts/balance.py: C-301's balance with the condenser Q10 (D-009)"}}}}
-  - {id: Q10, title: "C-301's condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 3173.9, provenance: assumed, source: "scripts/balance.py: the overhead at reflux 0.3 (ASSUMED) condensed at 343 K, 30 kPa(a), and cooled to 335 K (D-009)"}}}}
-  - {id: Q11, title: "C-302's condenser and the product coolers", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 940.1, provenance: assumed, source: "scripts/balance.py: the amine and the methanol-isobutanol cut at reflux 2 (ASSUMED) condensed at 349 K and cooled, the water bottoms cooled from 376 to 313 K (D-009)"}}}}
+  - {id: Q8, title: "LP steam to the caustic treatment vessel R-301", kind: energy, from: LPS.r301, to: R301.stm, state: {design: {duty: {value: 552.8, provenance: assumed, source: "scripts/balance.py: the crude heated to 378 K with the heats of NEUT and SAP (D-009)"}}}}
+  - {id: Q9, title: "MP steam to C-301's reboiler", kind: energy, from: MPS.c301, to: C301.mp, state: {design: {duty: {value: 3292.1, provenance: assumed, source: "scripts/balance.py: C-301's balance with the condenser Q10 (D-009)"}}}}
+  - {id: Q10, title: "C-301's condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 3167.7, provenance: assumed, source: "scripts/balance.py: the overhead at reflux 0.3 (ASSUMED) condensed at 343 K, 30 kPa(a), and cooled to 335 K (D-009)"}}}}
+  - {id: Q11, title: "C-302's condenser and the product coolers", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 939.5, provenance: assumed, source: "scripts/balance.py: the amine and the methanol-isobutanol cut at reflux 2 (ASSUMED) condensed at 349 K and cooled, the water bottoms cooled from 376 to 313 K (D-009)"}}}}
   - {id: Q12, title: "MP steam to the salt evaporator", kind: energy, from: MPS.c303, to: C303.mp, state: {design: {duty: {value: 2087.6, provenance: assumed, source: "scripts/balance.py: C-303's balance with its condenser Q13 (D-009)"}}}}
   - {id: Q13, title: "Salt evaporator's condenser", kind: energy, from: C303.cw, to: CW.c303, state: {design: {duty: {value: 2145.2, provenance: assumed, source: "scripts/balance.py: the glycol vapour condensed at 423 K (D-009)"}}}}
-  - {id: Q14, title: "MP steam to C-304's reboiler", kind: energy, from: MPS.c304, to: C304.mp, state: {design: {duty: {value: 4228.6, provenance: assumed, source: "scripts/balance.py: C-304's balance with its condenser Q15 (D-009)"}}}}
+  - {id: Q14, title: "MP steam to C-304's reboiler", kind: energy, from: MPS.c304, to: C304.mp, state: {design: {duty: {value: 4228.5, provenance: assumed, source: "scripts/balance.py: C-304's balance with its condenser Q15 (D-009)"}}}}
   - {id: Q15, title: "C-304's condenser", kind: energy, from: C304.cw, to: CW.c304, state: {design: {duty: {value: 4285.3, provenance: assumed, source: "scripts/balance.py: the glycol overhead at reflux 1 (ASSUMED) condensed at 420 K, the product leaving molten at 413 K (D-009)"}}}}
   - {id: P1, title: "Hydrogenation feed pump P-201", kind: energy, from: POWER.p201, to: P201.pw, state: {design: {duty: {value: 24.3, provenance: assumed, source: "scripts/balance.py: S8 lifted from 45 to 3700 kPa(a) at 1000 kg/m3, pump efficiency 0.65 and drive 0.95, ASSUMED (D-009)"}}}}
   - {id: P2, title: "Cycle-gas compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 13.67, provenance: assumed, source: "scripts/balance.py: 3450 to 3700 kPa(a), isentropic 0.75, drive 0.95, ASSUMED (D-009)"}}}}
