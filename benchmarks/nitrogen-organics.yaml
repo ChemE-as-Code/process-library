@@ -59,6 +59,9 @@
 # US 5 545 757 A, and its feeds follow from that split by stoichiometry, so the patent is not an
 # independent reference; no open plant figure for the ethylene oxide or ammonia use per tonne of
 # ethanolamines was found, so both KPIs record no_open_reference.
+# Ethylamines (ethylamines-1, #1434): the dataset takes its yields from US 4,314,084 A, so that
+# patent is not bound; the ethanol KPI is bound to the slates and carbon efficiency of
+# US 4,255,357 A's examples, another laboratory study; no open plant figure for the ammonia.
 # Adiponitrile (adiponitrile-1, #673): benchmarks must be independent of the dataset
 # (docs/benchmarks.md). The dataset takes its 89 % adiponitrile yield on acrylonitrile from
 # US 4 789 442 A (Asahi, lead cathode, potassium phosphate), so that patent is not bound. The
@@ -77,6 +80,10 @@
 # so they are not bound. CN 1136035 A gives a yield "above 80 %" for its batch recipe, a bound,
 # not a range of plants, so it is not recorded as one. The stoichiometric floor of the MCA,
 # 1.259 kg/kg, is a limit, not a range. No open figure for a plant's steam per kg of glycine.
+# Ethyleneamines (ethyleneamines-1, #1435): the dataset takes its reactor feed, conversion and
+# amine split from US 5 750 790 A, Example 41, and its MEA and ammonia use follow from that split
+# by stoichiometry, so the patent is not an independent reference; no open plant figure for the
+# MEA or ammonia use per tonne of ethyleneamines was found, so both KPIs record no_open_reference.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -304,6 +311,14 @@ kpis:
     title: Ammonia consumption per kg of ethanolamines (MEA, DEA and TEA together)
     unit: kg/kg
     no_open_reference: "No open source with a plant's ammonia use per kg of ethanolamines found (searched 2026-12-02 as for ethanolamines-specific-ethylene-oxide). The stoichiometric use at the dataset's split is 0.217 kg/kg (one NH3 per amine); the ammonia lost with the vent and in the products is a design assumption, not a measured figure."
+  cocarboxylase-specific-thiamine:
+    title: Thiamine chloride hydrochloride consumption per kg of cocarboxylase tetrahydrate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's thiamine use per kg of cocarboxylase tetrahydrate independent of the dataset found (searched 2026-12-10: US 5,047,223 Example 1 gives 18 % from thiamine without recycle, 3.7 kg/kg (200 g to 54 g), the dataset's own source; CN101787048B's pilot batch 20 kg to 9.5 kg, 2.1 kg/kg, a patent example). The stoichiometric floor is 0.679 kg/kg (337.263 / 496.365), a limit, not a range."
+  cocarboxylase-specific-phosphorus-pentoxide:
+    title: P2O5 consumption per kg of cocarboxylase tetrahydrate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's P2O5 use per kg of product found (searched 2026-12-10 as for cocarboxylase-specific-thiamine); US 5,047,223 Example 1A charges 1.0 kg per kg of thiamine in the laboratory, the dataset's own source."
 
   thiamine-specific-acrylonitrile:
     title: Acrylonitrile consumption per kg of thiamine chloride hydrochloride (Grewe diamine route)
@@ -356,6 +371,34 @@ kpis:
     title: Steam heat per kg of glycine
     unit: kWh/kg
     no_open_reference: "No open source with a glycine plant's steam or heat use found (searched 2026-12-10 as for glycine-specific-mca); the patents read give the methanol volumes and say the methanol is recovered by distillation, without a duty."
+
+  ethylamines-specific-ethanol:
+    title: Ethanol consumption per kg of ethylamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    references:
+      - id: us4255357-carbon-efficiency
+        range: [1.196, 1.280]
+        basis: unallocated
+        note: "Derived from US 4,255,357 A, Examples 1 to 4: the mono/di/tri ratios 4.0/3.3/1, 4.3/3.5/1, 2.8/2.2/1 and 1.2/3.1/1 (read as molar; the patent does not state the basis) with the carbon efficiency to ethylamines above 98 %: ethanol per kg of amines is (MEA + 2 DEA + 3 TEA) x 46.069 / (amine mass) / efficiency, 1.196 kg/kg (Example 2 at 100 %) to 1.280 kg/kg (Example 4 at 98 %). A laboratory reactor's yield at other slates, not a plant's net use with its recovery losses; independent of the dataset's yields (US 4,314,084 A)."
+        conditions: {technology: "vapour-phase amination of ethanol with ammonia and hydrogen over supported nickel or cobalt, 170 C, 235 psig, laboratory reactor", year: 1981}
+        source:
+          citation: "US 4,255,357 A, Catalytic process for preparing ethyl amines (1981)"
+          url: https://patents.google.com/patent/US4255357A/en
+          locator: "Examples 1 to 4"
+          kind: other
+          accessed: "2026-12-10"
+  ethylamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethylamines (MEA, DEA and TEA together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethylamines found (searched 2026-12-10: Google Patents US 4,314,084 A, US 4,255,357 A, EP 0 379 939 A1, US 7,642,382 B2, US 4,152,219 A, US 4,407,703 A, US 5,840,987 A read; they give feed ratios and yields, not a net use). The stoichiometric use is one NH3 per amine: 0.282 kg/kg at the dataset's 39.3/49.2/11.5 wt% MEA/DEA/TEA (0.378 kg/kg for pure MEA to 0.168 for pure TEA); the ammonia lost with the purge is a design assumption."
+  ethyleneamines-specific-mea:
+    title: Monoethanolamine consumption per kg of ethyleneamines (EDA, PIP, DETA, AEEA and heavy amines together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's MEA use per kg of ethyleneamines found (searched 2026-12-10: Google Patents US 5 750 790 A, US 4 400 539 A, US 8 188 318 B2 and US 11 492 324 B2 read, which give the reactor's conditions, conversions and amine splits but no consumption per tonne; RSC Advances 2018, 8, 8152 gives selectivities only). The value follows from the split by stoichiometry: 1.080 kg/kg at the dataset's split (1.016 kg/kg for pure EDA, 1.17 to 1.18 for pure AEEA or DETA, 1.42 for pure piperazine); that is the dataset's own source, not an independent reference."
+  ethyleneamines-specific-ammonia:
+    title: Ammonia consumption per kg of ethyleneamines (EDA, PIP, DETA, AEEA and heavy amines together)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg of ethyleneamines found (searched 2026-12-10 as for ethyleneamines-specific-mea). The stoichiometric use at the dataset's split is 0.220 kg/kg (0.283 for pure EDA, none for piperazine and AEEA); the ammonia lost with the purge is a design assumption, not a measured figure."
 
 datasets:
   - process: caprolactam-1
@@ -482,3 +525,21 @@ datasets:
     kpis:
       glycine-specific-mca: {expression: 0.75 * feed:MCAF / product:PROD, per: product:PROD}
       glycine-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+  - process: cocarboxylase-1
+    dataset: cocarboxylase-tetrahydrate-from-thiamine-chloride-hydrochloride-2-t-a
+    conditions: {technology: "batch polyphosphoric acid phosphorylation of thiamine with TMP recycle, quench and hydrolysis, amine extraction, weak-base and strong-acid resin columns, vacuum evaporation, antisolvent crystallisation with methanol, vacuum drying; 2 t/a", basis: "concept balance on US 5,047,223 Examples 1 to 3, ASSUMED recoveries (DESIGN.md D-005 to D-011)", region: EU, year: 2026}
+    kpis:
+      cocarboxylase-specific-thiamine: {expression: feed:THIAF / product:PROD, per: product:PROD}
+      cocarboxylase-specific-phosphorus-pentoxide: {expression: feed:P2O5F / product:PROD, per: product:PROD}
+  - process: ethylamines-1
+    dataset: ethylamines-mea-dea-tea-from-ethanol-ammonia-and-hydrogen-about-4-t-h
+    conditions: {technology: "gas-phase amination of ethanol with ammonia and hydrogen (4/1/1 mol) over cobalt on neutral alumina at 489 K and 1825 kPa(a), hydrogen loop with a water-washed purge, ammonia column, MEA/DEA columns, TEA by phase separation, ethanol recovery", basis: "concept balance, the reactor feed and yields of US 4,314,084 A, ASSUMED separator splits and duties (DESIGN.md D-004 to D-008)"}
+    kpis:
+      ethylamines-specific-ethanol: {expression: feed:ETOHF / (product:MEAP + product:DEAP + product:TEAP), per: product:DEAP, reference: us4255357-carbon-efficiency}
+      ethylamines-specific-ammonia: {expression: feed:NH3F / (product:MEAP + product:DEAP + product:TEAP), per: product:DEAP}
+  - process: ethyleneamines-1
+    dataset: ethyleneamines-eda-pip-deta-aeea-teta-by-reductive-amination-of-monoethanolamine-50-kt-a
+    conditions: {technology: "reductive amination of MEA with ammonia (10 mol/mol) and hydrogen over a fixed-bed nickel-rhenium catalyst at 443 K and 12.6 MPa(a), hydrogen and ammonia recycle, EDA dewatering under pressure, EDA, piperazine, MEA recycle, DETA and AEEA columns", basis: "concept balance, the reactor feed, conversion and amine split of US 5 750 790 A, Example 41, ASSUMED separator splits and duties (DESIGN.md D-004 to D-009)"}
+    kpis:
+      ethyleneamines-specific-mea: {expression: feed:MEAF / (product:EDAP + product:PIPP + product:DETAP + product:AEEAP + product:HVYP), per: product:EDAP}
+      ethyleneamines-specific-ammonia: {expression: feed:NH3F / (product:EDAP + product:PIPP + product:DETAP + product:AEEAP + product:HVYP), per: product:EDAP}

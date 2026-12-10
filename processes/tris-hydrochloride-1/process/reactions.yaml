@@ -1,0 +1,18 @@
+# Reactions of tris-hydrochloride-1. Schema cheme/reactions/v1.
+#
+# NEUT: the purchased base crystals dissolved in dilute hydrochloric acid and neutralised to the 1:1
+# salt (the end point pH about 4 to 5, DESIGN.md D-005): a conversion step on the HCl, with the acid fed at 1.0003 mol per mol of base (the dosing is stopped on the pH, ASSUMED). The heat of reaction is the heat of solution of the
+# solid base in excess dilute hydrochloric acid, -29.8 kJ/mol, the calorimetric standard NBS SRM 724
+# (Kilday and Prosen, NBS report 10621, as quoted in the issue's dossier, not opened here): taken for
+# the dissolution plus the neutralisation (ASSUMED, no concentration correction).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NEUT
+    title: Dissolution of tris crystals in hydrochloric acid to the hydrochloride
+    equation: C4H11NO3 + HCl -> C4H12ClNO3
+    stoichiometry: {TRIS_S: -1, HCL: -1, TRISHCL: 1}
+    phase: liquid
+    conversion: {key: TRIS_S, value: 1.0, provenance: assumed, source: "all of the base dissolved and neutralised; the acid fed at 1.0003 mol per mol of base, so that the dosing ends slightly on the acid side (D-005)"}
+    heat_of_reaction: {value: -29800, provenance: assumed, source: "-29.8 kJ/mol: NBS SRM 724 solution calorimetry of tris in excess dilute hydrochloric acid (Kilday and Prosen, NBS report 10621, as given in issue #1404's dossier, section 4, not opened)"}
+    sources: ["USP-NF, Tromethamine Hydrochloride (proposed monograph, 2025), the process impurities named in its tests", "Lodeiro, Turner, Achterberg, Gregson, Reid, Clegg (2021), J. Chem. Eng. Data 66:437-455: pKa of TrisH+ 8.07 at 25 C quoted from Bates and Hetzer"]

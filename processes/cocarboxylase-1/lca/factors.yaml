@@ -1,0 +1,159 @@
+# The project's characterised factors of cocarboxylase-1. Schema: `cheme schema lca_factors`.
+# Climate change only (GWP100). Every project factor is derived from one published number, with
+# the arithmetic in `basis`; a derived or proxy factor is never PUBLISHED (DESIGN.md D-014).
+# Per kg of the stream as the flowsheet carries it (a 10 wt% NaOH solution is 0.10 of the value
+# per kg of NaOH). No licensed database values.
+schema: cheme/lca/v1
+kind: lca_factors
+include: [desnz-ghg-2026]
+categories:
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100", elementary: ipcc2021-gwp100}
+sources:
+  - id: eurochlor-2022
+    title: Euro Chlor 2022 Eco-profile of the European chlor-alkali industry (updated September 2022)
+    provider: Euro Chlor (via its news page of the study)
+    version: September 2022 update
+    url: https://eurochlor.org/news/2022-eco-profile-study-now-updated-with-improved-data
+    licence: "one numerical value quoted as a fact with its citation (Table 11); no table or text copied; the report states no licence terms (DESIGN.md D-014)"
+    publication: public
+    geography: EU
+    year: 2022
+    method: "cradle to gate, caustic soda in solution but excluding water (the 100 % basis), 0.66 kg CO2-eq per kg NaOH, EF climate-change method (not IPCC 2021), mass allocation, European 2019 grid"
+  - id: gresik-2024
+    title: Carbon footprint analysis of phosphoric acid production by the wet process at PT Petrokimia Gresik
+    provider: E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005
+    version: 2024 paper, abstract read in full
+    url: https://www.e3s-conferences.org/10.1051/e3sconf/202451708005
+    licence: "CC BY 4.0 (Crossref licence of the paper); one numerical value quoted with attribution (DESIGN.md D-014)"
+    publication: public
+    geography: ID
+    year: 2024
+    method: "one wet-process plant in Indonesia, CO2 only, coal-fired captive power, 36.8 % of it the sea transport of the rock; 1378.25 kg CO2 per tonne of P2O5"
+  - id: own-derivation
+    title: Arithmetic of cocarboxylase-1 on published or assumed numbers (DESIGN.md D-014)
+    provider: ChemE-as-Code process library
+    version: this change
+    licence: CC-BY-4.0 (the library's own derivations; the inputs are cited in each factor's source and basis)
+    publication: public
+    redistribution: true
+    year: 2026
+factors:
+  - id: naoh-100
+    title: Sodium hydroxide, 100 % basis, European chlor-alkali, cradle to gate
+    unit: kg
+    values: {climate-change: 0.66}
+    status: PUBLISHED
+    source: "Euro Chlor 2022 Eco-profile, updated September 2022: caustic soda 0.66 kg CO2 per kg (100 % basis)"
+    source_id: eurochlor-2022
+    year: 2022
+    location: EU
+  - id: naoh-20
+    title: Sodium hydroxide solution 20 wt%
+    unit: kg
+    values: {climate-change: 0.132}
+    status: ESTIMATE
+    source: "0.20 x 0.66 kg CO2 per kg of NaOH (Euro Chlor 2022)"
+    source_id: own-derivation
+    year: 2022
+    location: EU
+    basis: "the solution's NaOH at the published 100 % factor; its dilution water and the transport of the diluted solution are not counted"
+    validity: "European membrane-cell caustic; a 20 wt% solution as delivered"
+  - id: naoh-10
+    title: Sodium hydroxide solution 10 wt%
+    unit: kg
+    values: {climate-change: 0.066}
+    status: ESTIMATE
+    source: "0.10 x 0.66 kg CO2 per kg of NaOH (Euro Chlor 2022)"
+    source_id: own-derivation
+    year: 2022
+    location: EU
+    basis: "as naoh-20, diluted on site with deionised water (its burden below the rounding)"
+    validity: "as naoh-20"
+  - id: naoh-1.5
+    title: Sodium hydroxide solution 1.5 wt% (resin regenerant)
+    unit: kg
+    values: {climate-change: 0.0099}
+    status: ESTIMATE
+    source: "0.015 x 0.66 kg CO2 per kg of NaOH (Euro Chlor 2022)"
+    source_id: own-derivation
+    year: 2022
+    location: EU
+    basis: "as naoh-10"
+    validity: "as naoh-20"
+  - id: p2o5-proxy
+    title: Phosphorus pentoxide, proxied by wet-process P2O5 of one plant
+    unit: kg
+    values: {climate-change: 1.37825}
+    status: PROXY
+    source: "Gresik 2024: 1378.25 kg CO2 per tonne of P2O5 for a wet-process plant"
+    source_id: gresik-2024
+    year: 2024
+    location: ID
+    basis: "the P2O5 content of wet-process acid stands for merchant P2O5; the purchased material is made from white phosphorus (an electric-furnace route), whose footprint is higher, so this proxy is a lower bound that leaves out the furnace and the P4 combustion; unrepresentative in kind as well as in size (fertiliser-grade acid, CO2 only, coal-fired power, 37 % sea transport of the rock); the library's phosphoric-acid-1 is not linked because it makes the 54 wt% P2O5 wet-process acid, not the purified 85 % grade"
+    validity: "none beyond a lower bound; replace with a thermal-route dataset"
+  - id: h3po4-85-proxy
+    title: Phosphoric acid 85 wt%, proxied by wet-process P2O5
+    unit: kg
+    values: {climate-change: 0.8484}
+    status: PROXY
+    source: "0.85 kg H3PO4 per kg x 0.7242 kg P2O5 per kg H3PO4 (141.945 / 2 / 97.995) x 1.37825 kg CO2 per kg P2O5 (Gresik 2024) = 0.8484"
+    source_id: gresik-2024
+    year: 2024
+    location: ID
+    basis: "P2O5 content of 85 wt% acid, 0.6156 kg per kg, at the wet-process P2O5 factor; purified (thermal or solvent-extraction) acid has a higher footprint: a lower bound"
+    validity: "none beyond a lower bound"
+  - id: water-di
+    title: Water, mains supply stands for deionised water (per kg)
+    unit: kg
+    values: {climate-change: 0.0001913}
+    status: ESTIMATE
+    source: "DESNZ 2026 water supply (mains) 0.1913 kg CO2 per m3 (water-supply-gb), per kg at 1000 kg/m3"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "mains water; the deionisation (resin regeneration, electricity) is not counted"
+    validity: "UK mains water as a proxy for the site's"
+  - id: steam-heat
+    title: Heat from steam raised in a natural-gas boiler (per kWh of heat delivered)
+    unit: kWh
+    values: {climate-change: 0.2361}
+    status: ESTIMATE
+    source: "DESNZ 2026 natural gas 0.21252 kg CO2e per kWh gross CV (natural-gas-gb) / 0.90 boiler efficiency"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "a gas-fired boiler of 90 % efficiency (ASSUMED) on the gross calorific value; UK factor as proxy for the German site"
+    validity: "LP and MP steam alike; condensate return and boiler blow-down not counted"
+  - id: cooling-water-heat
+    title: Heat rejected to a cooling-water loop (per kWh of heat)
+    unit: kWh
+    values: {climate-change: 0.00184}
+    status: ESTIMATE
+    source: "0.01 kWh of electricity (fans and pumps) per kWh of heat rejected (ASSUMED) x 0.18436 kg CO2e per kWh (DESNZ 2026 electricity-gb)"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "ASSUMED electricity use of an evaporative cooling loop"
+    validity: "evaporative cooling tower; water make-up not counted"
+  - id: chilled-water-heat
+    title: Heat removed at 278 K by a chiller (per kWh of heat)
+    unit: kWh
+    values: {climate-change: 0.04609}
+    status: ESTIMATE
+    source: "1 / COP 4 (ASSUMED) kWh of electricity per kWh of heat x 0.18436 kg CO2e per kWh (DESNZ 2026 electricity-gb)"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "ASSUMED coefficient of performance 4 of a vapour-compression chiller at 278 K supply"
+    validity: "refrigerant leakage not counted"
+  - id: wastewater-treatment-kg
+    title: Treatment of waste water (per kg, at 1000 kg/m3)
+    unit: kg
+    values: {climate-change: 0.00017088}
+    status: PROXY
+    source: "DESNZ 2026 water treatment 0.17088 kg CO2e per m3 (water-treatment-gb), per kg at 1000 kg/m3"
+    source_id: own-derivation
+    year: 2026
+    location: GB
+    basis: "a municipal treatment factor stands for an industrial plant; the process effluent is a high-salt, phosphate-rich stream: the nitrification, phosphorus removal and sludge are not counted"
+    validity: "none beyond a screening proxy"

@@ -1,0 +1,152 @@
+# Goal and scope of the tris-hydrochloride-1 LCI/LCA. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, results.md, manifest.json); never edit those by hand.
+#
+# Cradle-to-gate carbon footprint of tris hydrochloride at the plant gate (unpackaged), a finishing plant in
+# Germany fed with tris base from tris-1 (the issue's brief: a gate-to-gate dataset a European finisher can replace
+# with plant data), compatible in form with the TfS PCF Guideline v3. The base is linked to tris-1's dataset, so the
+# chain (nitromethane placeholder included) is in the result; every proxy and gap is in lca/gaps.csv.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Cradle-to-gate carbon footprint of 1 kg of tris hydrochloride (multi-compendial buffer and excipient grade,
+  vacuum-dried, unpackaged) made from purchased tris base and 33 wt% hydrochloric acid by neutralisation,
+  drowning-out crystallisation with ethanol and drying in a batch plant at the concept stage: the raw materials
+  (the base through the tris-1 dataset), utilities and wastes per kg, with the GMP finishing area's utilities as a
+  separate labelled sub-activity. A screening result, not a supplier PCF: the base, the acid and the ethanol are
+  gaps here and are linked only in the screening chain (scripts/lca_chain.py), where tris-1's nitromethane is still a
+  stoichiometric placeholder.
+functional_unit: {product: PROD, amount: 1, unit: kg, source: "1 kg of dried tris hydrochloride (99.7 wt%, 0.3 wt% volatiles) at the plant gate to packing, stream S13; packaging excluded (D-002, D-009)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: DE
+technology: "Batch plant: tris base dissolved and neutralised with 33 wt% hydrochloric acid at 313 K, the acid's water evaporated under vacuum, the salt drowned out with ethanol at 278 K (80 % per pass, ASSUMED), centrifuged, vacuum-dried at 323 K; ethanol recovered by distillation, the aqueous bottoms recycled; 442 kg per batch, 1131 batches a year on a dedicated train"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [PROD]
+  source: "D-009: the plant has one product (mass allocation 100 %); the wastewater is a treated waste, not a co-product."
+flows:
+  # raw materials
+  - key: feed:TRISF
+    missing: "linked to processes/tris-1 (lca/mappings.yaml): tris base (99.6 wt%); linked in the screening chain of scripts/lca_chain.py (lca/screening/chain-results.md)"
+    source: "tris base of the library process tris-1 (US Gulf Coast, the nitromethane a placeholder), kg for kg, 0.772 kg per kg of salt (flowsheet stream S1); the road legs are in transport:, the sea leg from the US is not counted (screening note in DESIGN.md D-009)"
+  - key: feed:HCLF
+    missing: "linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%; linked in the screening chain of scripts/lca_chain.py"
+    source: "hydrochloric acid 33 wt% of the library process hydrogen-chloride-1, the grade this feed takes, kg for kg, 0.705 kg per kg (stream S2)"
+  - key: feed:ETOHF
+    missing: "linked to processes/ethanol-1 (lca/mappings.yaml): ethanol; a gap in the screening chain too (its ethylene has no open factor; screening estimate in DESIGN.md D-009)"
+    source: "ethanol of the library process ethanol-1, kg for kg, make-up 0.227 kg per kg (stream S8): the 5 % of the recovered ethanol lost at the brief's 95 % recovery, the purge and the product's residue (D-006)"
+  # utilities
+  - key: feed:POWER
+    factor: eea-ener038-2024:electricity-de
+    source: "electricity of Germany (EEA ENER038, generation intensity 291 g CO2e/kWh, direct emissions, 2024), 0.52 kWh per kg (D-007, D-009)"
+  - key: feed:LPS
+    factor: steam-heat
+    source: "LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency (project factor steam-heat, a UK factor for a German site), 3.37 kWh per kg"
+  - key: product:CW
+    factor: cooling-water-kwh
+    source: "heat rejected to a recirculating cooling-water system, per kWh removed (project factor), 3.26 kWh per kg"
+  - key: product:BRINE
+    factor: brine-kwh
+    source: "refrigeration at 263 K by an electric chiller of COP 3 (ASSUMED), per kWh removed, 0.10 kWh per kg"
+  # outputs
+  - key: product:WW
+    factor: wastewater-organic-kg
+    proxy: "UK water-treatment factor (DESNZ 2026) per tonne for a German effluent, plus the fossil CO2 of its organic carbon (ESTIMATE)"
+    treatment: {kind: waste, route: "biological treatment of the evaporator condensate and the bottoms purge (0.48 kg per kg, about 2 wt% salt and ethanol)"}
+    source: "flowsheet stream S20 (D-009)"
+  - key: product:EAIR
+    emission: true
+    source: "half of the 5 % of the recovered ethanol not returned to use, to air (vents, breathing, the centrifuge's and dryer's off-gas; ASSUMED, the brief), stream S22, 0.114 kg per kg (D-006)"
+  - key: emission:ETOH
+    elementary: {compartment: air, subcompartment: unspecified}
+    source: "ethanol lost to air, an elementary emission: an NMVOC outside the IPCC GWP100 list, no burden in climate change; its carbon would oxidise to about 1.9 kg CO2 per kg in the atmosphere, not counted (screening note, D-009)"
+  - key: emission:H2O
+    free: true
+    source: "water of the ethanol lost to air"
+  - key: emission:HCL
+    free: true
+    source: "the ethanol lost to air carries none (zero in the stream)"
+  - key: emission:TRIS
+    free: true
+    source: "the ethanol lost to air carries none (zero in the stream)"
+  - key: emission:TRIS_S
+    free: true
+    source: "the ethanol lost to air carries none (zero in the stream)"
+  - key: emission:TRISHCL
+    free: true
+    source: "the ethanol lost to air carries none (zero in the stream)"
+  - key: emission:TRISHCL_S
+    free: true
+    source: "the ethanol lost to air carries none (zero in the stream)"
+  - key: product:EINC
+    treatment: {kind: waste, route: "incineration of the ethanol lost from the recovery (still residues, off-spec cuts); the fossil CO2 of its carbon is the emission estimate ethanol-incineration", hazardous: true}
+    missing: "the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates)"
+    source: "stream S23, 0.114 kg per kg (D-006)"
+# What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core ADR 0053), with the
+# recipe's 1131 batches a year. The GMP finishing area's utilities are a separate, clearly labelled sub-activity
+# (gmp-hvac-*), included in the base case and removable as a sensitivity (D-009, scripts/gmp_overhead.py).
+consumables:
+  - id: activated-carbon
+    title: Activated carbon of the solution's treatment
+    unit: kg
+    per_batch: 1.3
+    source: "ASSUMED 0.003 kg per kg of product x 441.9 kg a batch (D-009)"
+    missing: "not mapped yet; connect to: activated carbon from coal or coconut shell"
+    disposal:
+      kind: waste
+      route: "spent carbon with the adsorbed organics to incineration"
+      source: "as charged"
+      missing: "not mapped yet; connect to: incineration of spent activated carbon, per kg"
+  - id: gmp-hvac-electricity
+    title: "GMP finishing area (grade D, ISO 8 at rest): fans and chillers of the air handling unit"
+    unit: kWh
+    per_batch: 104.18
+    factor: eea-ener038-2024:electricity-de
+    source: "scripts/gmp_overhead.py: a 150 m2 x 4 m room at 20 air changes per hour, SFP 4 (2000 W/(m3/s) per fan, supply and extract), 25 % outdoor air, around the clock: 117.8 MWh a year / 1131 batches; ASSUMED (no layout; core's constants, ADR 0093); a labelled sub-activity, removable (D-009)"
+  - id: gmp-hvac-heat
+    title: "GMP finishing area: heating of the outdoor air"
+    unit: kWh
+    per_batch: 65.25
+    factor: steam-heat
+    source: "scripts/gmp_overhead.py: 25 % outdoor air heated over 72 000 K h a year (a German site, ASSUMED), 73.8 MWh a year / 1131 batches; a labelled sub-activity, removable (D-009)"
+transport:
+  - id: inbound-road
+    title: Inbound road transport of the purchased materials
+    applies_to: [feed:TRISF, feed:HCLF, feed:ETOHF, consumable:activated-carbon]
+    distance_km: 500
+    factor: desnz-ghg-2026:lorry-hgv-gb
+    proxy: "UK average articulated HGV (DESNZ 2026, with well-to-tank) for German road transport"
+    source: "ASSUMED 500 km by road for every purchased material (for the base, its road legs; the sea leg from the US Gulf Coast is not counted: no open sea-freight factor is packaged, screening note in DESIGN.md D-009)"
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: "design basis operating_hours_per_year 7920 (ASSUMED); 20 a service life ASSUMED"
+emission_estimates:
+  - id: ethanol-incineration
+    title: Fossil CO2 of the incinerated ethanol losses
+    method: combustion
+    exchange: product:EINC
+    factors: {CO2: {value: 1.870, unit: kg/kg, source: "the carbon of stream S23 (ethanol 97.9 wt%, 0.5214 kg C per kg of ethanol; ethanol-1 makes it from fossil ethylene) x 44.01/12.011, burned completely (ASSUMED)"}}
+    cas: {CO2: 124-38-9}
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "complete combustion of the incinerated ethanol losses (D-006, D-009)"
+emission_exclusions:
+  - {id: ethanol-breathing, method: storage-tank, equipment: [CR-101, F-101, D-101, T-101], reason: "Ethanol vapour from the crystalliser, the centrifuge, the dryer's vacuum pump and the tank breathing (nitrogen-padded, to a vent condenser) is not estimated beyond the losses the balance counts (the 4 g/kg make-up covers them); open for basic engineering (D-010)."}
+carbon_accounting:
+  biogenic: minus-one-plus-one
+  ipcc: {report: AR6, gwp_horizon: 100}
+  content:
+    product:EINC: {total: 0.0, source: "the ethanol's carbon leaves the incinerator as the CO2 of the emission estimate ethanol-incineration; counted there, not twice in the carbon balance"}
+  source: "TfS PCF Guideline v3 form: fossil and biogenic reported apart; every carbon input is fossil (tris from natural gas and nitromethane, synthetic ethanol); direct emissions on IPCC AR6 GWP100, the background factors AR5-based (D-009)"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2100", cpc: "34150"}
+  modelling: {principle: attributional}
+  geography: {description: "Generic finishing site in Germany (EU grid, classified finishing area), not chosen; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code process library (agent-drafted concept design, issue #1404, unreviewed)"

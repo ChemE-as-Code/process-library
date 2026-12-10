@@ -1,0 +1,82 @@
+# Process Atlas manifest of tris-hydrochloride-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: tris-hydrochloride-1
+title: Tris hydrochloride from tris base and hydrochloric acid, drowning-out crystallisation with ethanol (500 t/a)
+summary: >-
+  A batch plant that neutralises purchased tris base with hydrochloric acid, drowns the salt out with ethanol, centrifuges and vacuum-dries it, and recovers the ethanol. Concept stage, 442 kg per batch; the salt step has no open source and is assumed.
+description: |
+  Tris base crystals (0.772 kg per kg of salt) are dissolved in the recycled aqueous bottoms and
+  33 wt% hydrochloric acid (1.0003 mol of HCl per mol of base, 0.705 kg of the acid per kg of salt) is dosed
+  to the pH end point of the 1:1 salt (4.4 to 4.6 at 0.1 to 0.3 mol/kg by cheme chemistry speciation,
+  pK 8.07). The neutralisation heat (-29.8 kJ/mol, the NBS solution-calorimetry standard) is removed at
+  313 K; the acid's water is evaporated under vacuum to 1.2 kg of water per kg of salt (45 wt%), the
+  solution carbon-treated and polish-filtered (consumables), and the salt drowned out with 3.0 kg of ethanol
+  per kg of water (chilled, 278 K) at an ASSUMED yield of 80 % per pass (D-004). The slurry is centrifuged
+  with an ethanol wash (0.15 kg of liquor per kg of cake) and the cake vacuum-dried at 323 K to 0.3 wt%
+  volatiles (ethanol 0.22, water 0.08 wt%). The mother liquor and the dryer's vapour go to a column: the
+  ethanol (95 wt%) is recovered at 95 % (the brief; 5 % lost, half to air and half to incineration, with a fresh
+  make-up of 0.23 kg per kg), the aqueous bottoms (the salt left in the liquor, 19 wt%) go back to the dissolver
+  with a 3.2 % purge that closes the water balance; 99.2 % of the base becomes product.
+
+  The flowsheet is calculated by cheme-as-code 1.14.0 (core commit 067587fa): a conversion step for the
+  neutralisation, an imposed-yield crystalliser, a centrifuge, core's dryer, component separators for the
+  evaporator and the column, two recycles at tears and three design specifications (capacity, water,
+  ethanol). The recipe closes the annual rate (7.0 h cycle, the ethanol still the bottleneck, 1131 batches a
+  year). See DESIGN.md for every assumption.
+families: [nitrogen-organics]
+keywords: [tris hydrochloride, tromethamine hydrochloride, buffer salt, pharmaceutical excipient, neutralisation, antisolvent crystallisation, ethanol, batch, GMP finishing, recycle, purge]
+facets:
+  feedstock_basis: [fossil, electricity, water]
+  product_classes: [chemicals]
+  unit_operations: [reaction, evaporation, crystallization, filtration, drying, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The salt step has no open source; the yield,
+# the solubility in water-ethanol, the batch times and the utilities are assumed.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept batch PFD with closed mass, component and element balances (cheme validate 0 errors, cheme
+    process propagate --check clean, two recycles and three design specifications converged). The
+    neutralisation (conversion step), the crystalliser (imposed yield), the centrifuge, the dryer and the
+    separators are calculated by cheme process propagate; the evaporator's and the column's duties are hand
+    arithmetic (scripts/duties.py). The recipe's year-average rate agrees with the flowsheet. No reaction
+    kinetics, no solubility of the salt in water-ethanol, no calorimetry. Revised after an independent review
+    (2026-12-10); not reviewed as a whole. Needs cheme-as-code 1.14.0 (core commit
+    067587fa5985952c087d02f14ed36b61f40fc86a).
+chemistry:
+  inputs:
+    - {chemical: tromethamine, role: feedstock, inventory_key: "feed:TRISF", note: "Tris base crystals (tris-1), 0.772 kg/kg"}
+    - {chemical: activated-carbon, role: feedstock, inventory_key: "consumable:activated-carbon", note: "Carbon of the solution's treatment, 1.3 kg per batch, 3 g/kg (ASSUMED), to incineration"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLF", note: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), 0.705 kg/kg"}
+    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ETOHF", note: "Ethanol make-up (ethanol-1), 0.227 kg/kg at the brief's 95 % recovery: 4.5 kg/kg circulate"}
+  outputs:
+    - {chemical: tromethamine-hydrochloride, role: main-product, inventory_key: "product:PROD", note: "Tris hydrochloride crystals, 0.3 wt% volatiles, vacuum-dried, to packing"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "The evaporator's condensate and the bottoms purge, 0.48 kg/kg, to biological treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.52 kWh/kg: agitators, vacuum pumps, centrifuge, column pumps (ASSUMED)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "3.37 kWh/kg of LP steam 350 kPa(a): the evaporator, the dryer, the column's reboiler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.26 kWh/kg removed by cooling water"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.10 kWh/kg removed by brine at 263 K"}
+basis:
+  capacity: "500 t/a dried tris hydrochloride: 1131 batches/a of 441.9 kg in 7920 h on a dedicated train (63.13 kg/h year average), ASSUMED (DESIGN.md D-002, D-003)"
+  operating_hours_per_year: 7920
+  location: ASSUMED finishing site in Germany with EU grid electricity (not chosen)
+references:
+  - {title: "USP-NF (proposed 2025), Tromethamine Hydrochloride monograph: process-impurity tests for ethanol, methanol and nitromethane (the route's inference, D-001)", url: "https://doi.usp.org/USPNF/USPNF_M11437_10101_01.html"}
+  - {title: "Lodeiro, P.; Turner, D. R.; Achterberg, E. P.; Gregson, F. K. A.; Reid, J. P.; Clegg, S. L. (2021) J. Chem. Eng. Data 66:437-455: solid-liquid equilibria of tris and tris hydrochloride solutions, 5 to 45 C; pKa of TrisH+ 8.07 at 25 C", url: "https://doi.org/10.1021/acs.jced.0c00744"}
+  - {title: "Schindler, P.; Robinson, R. A.; Bates, R. G. (1968) J. Res. Natl. Bur. Stand. 72A(2):141-148: solubility of tris in water-methanol mixtures (cross-check of the base's solubility)", url: "https://doi.org/10.6028/jres.072A.014"}
+  - {title: "thermo 0.6.1 and chemicals 1.5.2 (Caleb Bell and contributors, MIT): liquid volumes, heat capacities, latent heats, each with its method (library ADR 0037)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/tris-hydrochloride-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

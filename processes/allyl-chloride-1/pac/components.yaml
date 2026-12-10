@@ -1,0 +1,100 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:b5dec3788d8daaed605ea531438861a920a8484b90f68a82391454cb3de2b1a7
+#
+# The header of process/materials.yaml:
+# Components and templates of allyl-chloride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# abridged atomic weights applied to the formula, as chemicals/chemicals.yaml),
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-8), single facts with the package named
+# (library ADR 0037), no table copied:
+# - normal boiling and melting points: the `chemicals` 1.5.2 values (CRC Handbook tables as
+#   packaged there; propylene, propane, chlorine, HCl and water from the HEOS reference
+#   equations packaged there).
+# - liquid_heat_capacity at 320 K: thermo 0.6.1; 1,2-dichloropropane from the Zabransky spline
+#   packaged there, the chloropropenes and dichloropropenes Dadgostar-Shaw estimates (ASSUMED,
+#   no measured value packaged), water the HEOS fit.
+# - heat_of_vaporization at 320 K (the dichlorides at 350 K, their column's temperatures):
+#   thermo 0.6.1 (1,2-dichloropropane Perry's DIPPR 106; the chloropropenes and
+#   dichloropropenes Morgan-Kobayashi estimates, ASSUMED; water HEOS fit).
+# - ideal_gas of propylene, propane, chlorine, HCl and water: dHf_298 ATcT and S_298 CRC as
+#   packaged in chemicals 1.5.2, cp_R the Poling et al. (5th ed.) polynomials packaged there.
+#   The chlorinated C3 components have no Poling polynomial; scripts/balance.py holds their
+#   gas heat capacities (fits of thermo 0.6.1's TRC and Joback values) and formation
+#   enthalpies, with the source of each (DESIGN.md D-008, L-2).
+# cis- and trans-1,3-dichloropropene are one component (D13, the cis isomer's constants where
+# they differ): the patent's selectivity gives both, and both leave in the heavies. D23 lumps
+# 2,3-dichloropropene with the other heavy "others" of the patent (D-004).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: propylene_propene
+    Label: Propylene (propene)
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.53, unit: K}
+  - id: c3h8
+    Label: Propane (the impurity of the propylene)
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.097, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: chlorine
+    Label: Chlorine
+    CASRegistryNumber: 7782-50-5
+    MolecularFormula: Cl2
+    MolecularWeight: {value: 70.90, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.20, unit: K}
+  - id: hydrogen_chloride
+    Label: Hydrogen chloride
+    CASRegistryNumber: 7647-01-0
+    MolecularFormula: HCl
+    MolecularWeight: {value: 36.458, unit: kg/kmol}
+    NormalBoilingPoint: {value: 188.17, unit: K}
+  - id: allyl_chloride_3_chloropropene
+    Label: Allyl chloride (3-chloropropene)
+    CASRegistryNumber: 107-05-1
+    MolecularFormula: C3H5Cl
+    MolecularWeight: {value: 76.523, unit: kg/kmol}
+    NormalBoilingPoint: {value: 317.95, unit: K}
+  - id: cp2
+    Label: 2-Chloropropene
+    CASRegistryNumber: 557-98-2
+    MolecularFormula: C3H5Cl
+    MolecularWeight: {value: 76.523, unit: kg/kmol}
+    NormalBoilingPoint: {value: 296.15, unit: K}
+  - id: cp1
+    Label: '1-Chloropropene (cis and trans, with the light "others", D-004)'
+    CASRegistryNumber: 590-21-6
+    MolecularFormula: C3H5Cl
+    MolecularWeight: {value: 76.523, unit: kg/kmol}
+    NormalBoilingPoint: {value: 308.65, unit: K}
+  - id: dcp
+    Label: '1,2-Dichloropropane (propylene dichloride)'
+    CASRegistryNumber: 78-87-5
+    MolecularFormula: C3H6Cl2
+    MolecularWeight: {value: 112.981, unit: kg/kmol}
+    NormalBoilingPoint: {value: 369.55, unit: K}
+  - id: d13
+    Label: '1,3-Dichloropropene (cis and trans)'
+    CASRegistryNumber: 542-75-6
+    MolecularFormula: C3H4Cl2
+    MolecularWeight: {value: 110.965, unit: kg/kmol}
+    NormalBoilingPoint: {value: 381.15, unit: K}
+  - id: d23
+    Label: '2,3-Dichloropropene (with the heavy "others", D-004)'
+    CASRegistryNumber: 78-88-6
+    MolecularFormula: C3H4Cl2
+    MolecularWeight: {value: 110.965, unit: kg/kmol}
+    NormalBoilingPoint: {value: 366.15, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}

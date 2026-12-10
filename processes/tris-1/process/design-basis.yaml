@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Tris base by the Henry condensation of nitromethane and paraformaldehyde in methanol and Raney-nickel
+# hydrogenation, a batch plant on a dedicated train, issue ChemE-as-Code/process-library#1404. Values marked
+# ASSUMED are engineering choices of this concept study, not client or licensor data; every decision is in
+# DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: dried tris base crystals (two crystallisations, multi-compendial grade, before packaging) to packing at the battery limit
+  tris: {value: 2000, unit: t/a, provenance: assumed}                     # ASSUMED (D-002): the brief; single-site capacity of the Chinese producers (dossier of #1404)
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}            # ASSUMED (D-002)
+  batch: {value: 2399, unit: kg, provenance: assumed}                            # ASSUMED (D-003): one batch of dried product every 9.5 h
+  batches_per_year: 834                     # from the recipe (process/recipe.yaml)
+feeds:
+  - name: Formalin 50 wt% (formaldehyde-1), concentrated on site to paraformaldehyde (95 wt% CH2O)
+    source_of_values: "3.30 mol of formaldehyde per mol of nitromethane (CN113200877A: 3.6; WO2025023573A1: 3 to 5; CN100343226C: 3 to 3.5); D-004"
+  - name: Nitromethane (purchased; nitromethane-1 when it exists, else the stoichiometric proxy of lca/)
+    source_of_values: "0.577 kg per kg of product: 87 % of the nitromethane becomes product (CN113200877A: 87 to 90 %, CN100343226C: about 62 %); D-004, D-007"
+  - name: Hydrogen (hydrogen-1), on demand at 1.4 MPa(a)
+    source_of_values: "what the batch draws (cheme process reactors, 0.063 kg/kg), slightly above it (the vent); D-006"
+  - name: "Methanol (recovered at 95 %, the brief; fresh make-up from methanol-1, 0.51 kg per kg)"
+    source_of_values: "1 kg per kg of formaldehyde in the Henry charge and 3.5 kg per kg of the nitro compound as hydrogenation diluent (CN113200877A Example 1); 5 % of the recovered methanol lost, half to air and half to incineration (ASSUMED, the brief); D-004, D-009"
+  - name: Raney nickel (per batch, one charge fed and discharged, re-used about 50 times)
+    source_of_values: "4.9 wt% of the nitro compound (CN113200877A Example 1; EP 0003460: 5 wt%); the net use in lca/lca.yaml consumables (D-006)"
+  - name: Potassium hydroxide, triethylamine, oxalic acid, activated carbon (per batch, not in the balance)
+    source_of_values: "CN113200877A Example 1 (KOH 3.4 g/kg, triethylamine 0.7 g/kg); oxalic acid and carbon ASSUMED (lca/lca.yaml consumables, D-004)"
+  - name: Purified water (refining dissolver)
+    source_of_values: "1.3 kg per kg of tris in the dissolver (D-008)"
+products:
+  - name: Tris base
+    purity: "99.6 wt% tris (model): 0.18 wt% serinol, 0.12 wt% methanol, 0.08 wt% water, 0.03 wt% N-methyl tris; the compendial assay, the residual nickel, oxalate and endotoxin are not modelled (D-014, L-6)"
+    delivery: {temperature: {value: 323.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: packing (not in the boundary)}
+  - name: Mother-liquor purge to incineration
+    note: "0.24 kg/kg, aqueous, 40 wt% tris with the amino diols (30 % of the second crop's liquor, D-007)"
+  - name: Methanol losses
+    note: "0.25 kg/kg to incineration and 0.25 kg/kg to air: the 5 % of the recovered methanol not returned (D-009)"
+  - name: Wastewater
+    note: "the evaporators' condensates and the refining bottoms purge, 1.3 kg/kg, to biological treatment"
+  - name: Catalyst cake (spent nickel)
+    note: "0.099 kg/kg discharged (of which 98 % is re-used: the net waste in lca/lca.yaml), to regeneration and metal recovery"
+utilities:
+  - {name: Electric power, use: "agitators and the gas-induction impeller, vacuum pumps, centrifuges, dryer, column pumps (D-010)"}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "the formalin evaporator, the dissolver, the dryer, the reboilers of C-301 and C-401 (D-010)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the condensers and E-301's concentrate cooler (D-010)", note: ASSUMED}
+  - {name: Chilled water, supply_temperature: {value: 283.15, unit: K, provenance: assumed}, return_temperature: {value: 288.15, unit: K, provenance: assumed}, use: "the reactors' pump-around exchangers, R-101 and R-201 (D-003, D-010)", note: "ASSUMED; an electric chiller of COP 4.5"}
+  - {name: Brine, supply_temperature: {value: 263.15, unit: K, provenance: assumed}, return_temperature: {value: 268.15, unit: K, provenance: assumed}, use: "the crystallisers at 273 to 288 K (D-010)", note: "ASSUMED; from a refrigeration unit outside the boundary"}
+site:
+  location: ASSUMED US Gulf Coast site with a nitroparaffin supplier, hydrogen supply and a biological wastewater treatment (not chosen)
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Route of CN113200877A (Henry condensation and Raney-nickel hydrogenation, both in methanol) with the work-up of EP 0003460 / US 4 233 245 A (first crop at 0 C, mother-liquor concentration and second crop) and the refining by crystallisation from water-methanol on the solubility table of Schindler, Robinson and Bates (1968) (D-001)."
+  - "ASSUMED rate laws of the four reactions of each step, calibrated to the patents' times (D-005); ASSUMED kLa 0.05 1/s of the hydrogenator and a Henry constant of hydrogen in methanol from one point (Liu et al. 1996) with an assumed temperature dependence (D-006)."
+  - "ASSUMED crystalliser yields of the crude crop (80 %) and the refining (45 % per pass); the second crop from the solubility of tris in water (Lodeiro et al. 2021, Schindler et al. 1968) after the reaction water is evaporated (E-301); mother-liquor purges set the impurity level (D-007, D-008)."
+  - "All flows are year averages of the recipe (D-003); duties of the reactors, crystallisers and the dryer from cheme's models, the evaporator's and the columns' by hand (D-010); accuracy +/-30 % not demonstrated."
