@@ -1,0 +1,236 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg TRIS",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:6e2d373146d8a02392af03e80f5b88670569fd443a4b3ab14a02016219da2130",
+    "process/materials.yaml": "sha256:d0350f8572eae004e5378aacfb411933bbfa364c3292dad60b05b23b396ac7c2",
+    "process/flowsheet.yaml": "sha256:efcd9d549b0cfc30063aed2ccc6e3335291d44df174960e4d1fecb244ab78c93",
+    "lca/lca.yaml": "sha256:858b8b3761a53c038c4d3f7a65794a1c395ee777bbee5ddc736a66b71ea45ca4",
+    "lca/factors.yaml": "sha256:663f2c45f0f44245f01e7d9eace88642c77f9ddd7d4c82f0eeb650d3686b0881"
+  },
+  "results": "sha256:273a4302114a6728d8df0ff190c069066d05dcf36af42e514ef69388b40afb76",
+  "mapping": "sha256:4c2ee1063c6456ed0730dbf0a097d67283ef9651f7979f5def2dc345d71af4f1",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      },
+      {
+        "id": "egrid-2023",
+        "fingerprint": "sha256:3e2d08ac4dbd8b32d8938cdb8e6402bde2c63feb59a9dbda4dc08f1297cb0c3f"
+      }
+    ],
+    "sources": [
+      {
+        "id": "desnz-ghg-2026",
+        "title": "UK Government GHG Conversion Factors for Company Reporting 2026 (flat file)",
+        "provider": "UK Department for Energy Security and Net Zero (DESNZ)",
+        "version": "2026 v1.2 (flat file republished 2026-07-31)",
+        "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+        "licence": "OGL-3.0",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
+        "checksum": "sha256:a9a455ab396dae226d510c7be6233748416d490c41a5d20f3dc7a0c45feecd5e",
+        "publication": "public"
+      },
+      {
+        "id": "egrid-2023",
+        "title": "Emissions & Generation Resource Integrated Database (eGRID2023), revision 2",
+        "provider": "U.S. Environmental Protection Agency (EPA)",
+        "version": "eGRID2023 rev2 (data year 2023, released 2025-06-12)",
+        "url": "https://www.epa.gov/egrid/download-data",
+        "licence": "Public domain in the US (17 U.S.C. 105; https://edg.epa.gov/EPA_Data_License.html; https://www.usa.gov/publicdomain/label/1.0/)",
+        "attribution": "U.S. EPA, Emissions & Generation Resource Integrated Database (eGRID2023, rev2, 2025-06-12).",
+        "checksum": "sha256:895cd81dd8662406189ad8adf5a2578dcb362cdb5cff7cca81b10ee6bd2447c6",
+        "publication": "public"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100 (DESNZ 2026: AR4/AR5; eGRID: CO2e; direct emissions: IPCC 2021)"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 12,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:FORMALIN": "gap",
+      "feed:NMF": "gap",
+      "feed:H2F": "gap",
+      "feed:NIF": "none",
+      "feed:PW": "PROXY",
+      "feed:POWER": "PUBLISHED",
+      "feed:LPS": "PROXY",
+      "product:TRIS": "none",
+      "product:SNI": "gap",
+      "product:VENT": "none",
+      "product:WW": "PROXY",
+      "product:RES": "gap",
+      "product:MEOHX": "none",
+      "product:CW": "ESTIMATE",
+      "product:BRINE": "ESTIMATE",
+      "consumable:potassium-hydroxide": "gap",
+      "consumable:triethylamine": "gap",
+      "consumable:oxalic-acid": "gap",
+      "consumable:activated-carbon": "gap",
+      "disposal:consumable.activated-carbon": "gap",
+      "consumable:raney-nickel": "gap",
+      "disposal:consumable.raney-nickel": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 1.0,
+    "TiR": 1.0,
+    "dqr": 1.6667,
+    "P": 3.9836,
+    "C": 4.0,
+    "dqr_pef": 2.2459,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 18
+  },
+  "balance": {
+    "dataset": "tris-base-by-the-henry-condensation-of-nitromethane-and-paraformaldehyde-in-methanol-and-raney-nickel-hydrogenation-2000-t-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for product:VENT (no composition), consumable:potassium-hydroxide (no composition), consumable:triethylamine (no composition), consumable:oxalic-acid (no composition), consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition), consumable:raney-nickel (no composition), disposal:consumable.raney-nickel (no composition)",
+      "carbon balance not assessable: no composition for product:VENT (no composition), consumable:potassium-hydroxide (no composition), consumable:triethylamine (no composition), consumable:oxalic-acid (no composition), consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition), consumable:raney-nickel (no composition), disposal:consumable.raney-nickel (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 753.963894737,
+      "out": 752.242105263,
+      "residual": 1.721789474,
+      "relative": 0.002284,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 138.483211161,
+        "out": 138.48162868,
+        "residual": 0.001582481,
+        "relative": 1.1e-05,
+        "closed": true
+      },
+      "H": {
+        "in": 75.240491435,
+        "out": 75.239539549,
+        "residual": 0.000951886,
+        "relative": 1.3e-05,
+        "closed": true
+      },
+      "N": {
+        "in": 37.420994725,
+        "out": 37.420487892,
+        "residual": 0.000506833,
+        "relative": 1.4e-05,
+        "closed": true
+      },
+      "Ni": {
+        "in": 19.3438,
+        "out": 19.343849291,
+        "residual": -4.9291e-05,
+        "relative": -3e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 476.317502679,
+        "out": 476.314494775,
+        "residual": 0.003007904,
+        "relative": 6e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:activated-carbon": "no composition",
+      "consumable:oxalic-acid": "no composition",
+      "consumable:potassium-hydroxide": "no composition",
+      "consumable:raney-nickel": "no composition",
+      "consumable:triethylamine": "no composition",
+      "disposal:consumable.activated-carbon": "no composition",
+      "disposal:consumable.raney-nickel": "no composition",
+      "product:VENT": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 138.483211161,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 100.06936045,
+        "outputs": 38.412268231
+      },
+      "declared_outputs": {},
+      "in": 138.483211161,
+      "out": 138.48162868,
+      "residual": 0.001582481,
+      "relative": 1.1e-05,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 217.0,
+        "steam": 2598.0691,
+        "heat rejected": 3219.860003
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:BRINE": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:hydrogen-vent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:methanol-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

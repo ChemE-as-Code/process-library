@@ -1,0 +1,221 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PROD",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:855fab29bc164e4a9fd3699b654402ea8ce7efaacdcf5a238778710aebbfb974",
+    "process/materials.yaml": "sha256:d344bb4d75417ce9874360d46a347fc07ff09b49162024fa9cc6e4b221f1755a",
+    "process/flowsheet.yaml": "sha256:74a21d2ce9b18ddf86fc17b02d0dcb828586c1907989f877a1d352e7c15a6ee1",
+    "lca/lca.yaml": "sha256:853e586c1744ae3601bd987cf437a329e39f2821dbb8b30a809ee6349c382f5a",
+    "lca/factors.yaml": "sha256:fc755833ada17b43e56da210e04dfcc576c86ad12554a2cc8240ad8af1d17df5"
+  },
+  "results": "sha256:e643b37c1b2195d92f72bde05f5376859b3af206766f0fe6abece9203eaff7f8",
+  "mapping": "sha256:e516295587e4da6ff331d31b89757e27d0734e8245015126082aa8d52b6a72f1",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      },
+      {
+        "id": "eea-ener038-2024",
+        "fingerprint": "sha256:7654ee133a8be4d05c9694e06455583f934726b0c8a7bc3e91d639af18af6738"
+      }
+    ],
+    "sources": [
+      {
+        "id": "desnz-ghg-2026",
+        "title": "UK Government GHG Conversion Factors for Company Reporting 2026 (flat file)",
+        "provider": "UK Department for Energy Security and Net Zero (DESNZ)",
+        "version": "2026 v1.2 (flat file republished 2026-07-31)",
+        "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+        "licence": "OGL-3.0",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).",
+        "checksum": "sha256:a9a455ab396dae226d510c7be6233748416d490c41a5d20f3dc7a0c45feecd5e",
+        "publication": "public"
+      },
+      {
+        "id": "eea-ener038-2024",
+        "title": "Greenhouse gas emission intensity of electricity generation in Europe (indicator ENER038)",
+        "provider": "European Environment Agency (EEA)",
+        "version": "ENER038, data 1990-2024, published 2026-07-10",
+        "url": "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1",
+        "licence": "CC BY (version not stated) under the EEA legal notice (https://www.eea.europa.eu/en/legal-notice): re-use, including commercial, with the EEA acknowledged in each copy and the meaning not distorted",
+        "attribution": "Source: European Environment Agency (EEA), indicator ENER038 'Greenhouse gas emission intensity of electricity generation in Europe' (2026), https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1, CC BY; values converted from g to kg CO2e per kWh.",
+        "checksum": "sha256:7902614b4cbe71d06d813a8cd0edc7e154704a0fc44bfaa5e3f2336baf244774",
+        "publication": "public"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100 (DESNZ 2026: AR4/AR5; EEA: CO2e; direct emissions: IPCC 2021)"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.14"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 5,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:TRISF": "gap",
+      "feed:HCLF": "gap",
+      "feed:ETOHF": "gap",
+      "feed:POWER": "PUBLISHED",
+      "feed:LPS": "PROXY",
+      "product:PROD": "none",
+      "product:WW": "PROXY",
+      "product:CW": "ESTIMATE",
+      "product:BRINE": "ESTIMATE",
+      "consumable:activated-carbon": "gap",
+      "disposal:consumable.activated-carbon": "gap",
+      "consumable:gmp-hvac-electricity": "PUBLISHED",
+      "consumable:gmp-hvac-heat": "PROXY"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 1.0,
+    "TiR": 1.0,
+    "dqr": 1.6667,
+    "P": 3.9906,
+    "C": 4.0,
+    "dqr_pef": 2.2476,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 12
+  },
+  "balance": {
+    "dataset": "tris-hydrochloride-from-tris-base-and-hydrochloric-acid-by-drowning-out-crystallisation-with-ethanol-500-t-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition)",
+      "carbon balance not assessable: no composition for consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 93.748621286,
+      "out": 93.748514286,
+      "residual": 0.000107,
+      "relative": 1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 19.479199571,
+        "out": 19.479481906,
+        "residual": -0.000282335,
+        "relative": -1.4e-05,
+        "closed": true
+      },
+      "Cl": {
+        "in": 14.286782697,
+        "out": 14.285696039,
+        "residual": 0.001086657,
+        "relative": 7.6e-05,
+        "closed": true
+      },
+      "H": {
+        "in": 8.242752232,
+        "out": 8.242820224,
+        "residual": -6.7992e-05,
+        "relative": -8e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 5.642657787,
+        "out": 5.642739095,
+        "residual": -8.1308e-05,
+        "relative": -1.4e-05,
+        "closed": true
+      },
+      "O": {
+        "in": 45.911514713,
+        "out": 45.912062735,
+        "residual": -0.000548022,
+        "relative": -1.2e-05,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:activated-carbon": "no composition",
+      "disposal:consumable.activated-carbon": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 19.479199571,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 19.26089618,
+        "outputs": 0.218585726
+      },
+      "declared_outputs": {},
+      "in": 19.479199571,
+      "out": 19.479481906,
+      "residual": -0.000282335,
+      "relative": -1.4e-05,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 33.0,
+        "steam": 212.807,
+        "heat rejected": 212.06301
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [
+        "consumable:gmp-hvac-electricity",
+        "consumable:gmp-hvac-heat"
+      ],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "consumable:gmp-hvac-electricity": "energy: in the energy closure",
+      "consumable:gmp-hvac-heat": "energy: in the energy closure",
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:BRINE": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:ethanol-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+# The batch recipe of tris-1 (schema cheme/recipe/v1, `cheme process recipe`, DESIGN.md D-003). One batch makes
+# the dried tris of stream S40; the flowsheet's rates are the year averages: the batch x the batches a year /
+# 7920 h = 252.53 kg/h. The Henry condensation's dosing and post-reaction take their times from R101's
+# semi-batch model, the hydrogenation's from R201's (from: R101, R201), the drying from D401's drying rate;
+# every other duration is ASSUMED (D-003): no open source gives the batch times of the work-up.
+# `cheme process recipe --svg build/gantt.svg` draws one batch.
+schema: cheme/recipe/v1
+kind: recipe
+title: Tris base by Henry condensation and Raney-nickel hydrogenation in methanol
+batch_size: {value: 2399.0, unit: kg, stream: S40, provenance: assumed, source: "one batch of dried tris: 2000 t/a over the batches the bottleneck's cycle allows, batch = rate x cycle (252.53 kg/h x 9.5 h of REFINE, D-002, D-003)"}
+hours_per_year: {value: 7920, provenance: assumed, source: "330 days of 24 h (D-002)"}
+unit_procedures:
+  - id: PARAFORM
+    units: [E101]
+    title: Concentrate formalin to paraformaldehyde under vacuum (E-101, in campaign with the batches)
+    operations:
+      - {id: evaporate, kind: other, title: "Water evaporated, paraformaldehyde melt to the day tank", duration: {value: 4.0, provenance: assumed, source: D-003}}
+  - id: CONDENSE
+    units: [M101, R101]
+    title: Charge paraformaldehyde and methanol, dose nitromethane at 308 K, post-reaction (R-101)
+    vessel:
+      fill_fraction: 0.7
+      aspect_ratio: 1.3
+      jacket: {u: 1000, area: 70, coolant_temperature: 283.15, heating_temperature: 383.15, shortest_dosing: true, provenance: assumed, source: "the vessel with an external pump-around plate heat exchanger of 70 m2 (U 1000 W/(m2 K), chilled water at 283 K): ASSUMED, sized from the recipe's peak duty of the dosing (about 1.6 to 1.7 MW at the declared dosing times; the vessel's own jacket, 100 to 220 kW, cannot, D-003, D-011)"}
+      provenance: assumed
+      source: "a stainless steel stirred vessel filled to 70 % (D-003)"
+    operations:
+      - {id: charge, kind: charge, title: "Methanol, paraformaldehyde and the base (KOH, triethylamine)", duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: dose, kind: dose, title: "Dose the nitromethane into the formaldehyde and base (R101)", from: R101}
+      - {id: react, kind: react, title: "Post-reaction, then trim the pH to 8.5 with oxalic acid (R101)", from: R101}
+      - {id: transfer, kind: transfer, title: "Condensate to the hydrogenator feed tank", duration: {value: 0.5, provenance: assumed, source: D-003}}
+  - id: HYDROGENATE
+    units: [M201, R201, F201, V201]
+    title: Hydrogenate over Raney nickel at 308 K and 1.4 MPa(a), filter the catalyst, degas (R-201)
+    vessel:
+      fill_fraction: 0.6
+      aspect_ratio: 1.5
+      jacket: {u: 1000, area: 70, coolant_temperature: 283.15, heating_temperature: 383.15, shortest_dosing: true, provenance: assumed, source: "the vessel with an external pump-around plate heat exchanger of 70 m2 (U 1000 W/(m2 K), chilled water at 283 K): ASSUMED, sized from the recipe's peak duty of the dosing (about 1.6 to 1.7 MW at the declared dosing times; the vessel's own jacket, 100 to 220 kW, cannot, D-003, D-011)"}
+      provenance: assumed
+      source: "an autoclave filled to 60 % to leave head space for the hydrogen (D-003, D-006)"
+    operations:
+      - {id: charge, kind: charge, title: "Nickel slurry in methanol (the catalyst heel is kept in the vessel)", duration: {value: 1.0, provenance: assumed, source: D-003}}
+      - {id: dose, kind: dose, title: "Dose the condensate (R201), hydrogen on demand", from: R201}
+      - {id: react, kind: react, title: "Post-reaction under hydrogen (R201)", from: R201}
+      - {id: filter, kind: filter, title: "Filter the catalyst off under nitrogen (F201), degas (V201)", duration: {value: 1.5, provenance: assumed, source: D-003}}
+  - id: CRUDE
+    units: [CR301, F301]
+    title: Cool to 273 K, centrifuge the first crop (CR-301)
+    operations:
+      - {id: receive, kind: charge, title: Receive the filtrate, duration: {value: 0.5, provenance: assumed, source: D-003}}
+      - {id: cool, kind: cool, title: "Cool 308 to 273 K", duration: {value: 3.0, provenance: assumed, source: D-003}}
+      - {id: hold, kind: hold, title: "Hold at 273 K", duration: {value: 1.0, provenance: assumed, source: "EP 0003460: 2 h at 0 C (US 4 233 245)"}}
+      - {id: spin, kind: other, title: "Centrifuge (F301)", duration: {value: 3.0, provenance: assumed, source: D-003}}
+  - id: RECOVER1
+    units: [M301, C301, SP301]
+    title: Methanol recovery from the crude mother liquors (C-301, a batch still standing for the continuous column)
+    operations:
+      - {id: distil, kind: other, title: "Methanol distilled off to the recovery tank (C301), the aqueous concentrate cooled", duration: {value: 7.0, provenance: assumed, source: D-003}}
+  - id: SECOND
+    units: [CR302, F302, SP302]
+    title: Second crop from the aqueous concentrate (CR-302)
+    operations:
+      - {id: crystallise, kind: cool, title: "Cool the concentrate to 283 K, crystallise (CR302)", duration: {value: 2.5, provenance: assumed, source: D-003}}
+      - {id: spin, kind: other, title: "Centrifuge (F302), purge split (SP302)", duration: {value: 1.0, provenance: assumed, source: D-003}}
+  - id: REFINE
+    units: [M401, R401, SP402, CR401, F401]
+    title: Dissolve the crude crops in water, drown out with methanol, centrifuge (R-401, CR-401)
+    operations:
+      - {id: dissolve, kind: charge, title: "Crude cakes, water and the recycled bottoms at 308 K, carbon treatment, polish filtration (R401)", duration: {value: 2.5, provenance: assumed, source: D-003}}
+      - {id: dose, kind: dose, title: "Dose the chilled methanol over 2 h (CR401)", duration: {value: 2.0, provenance: assumed, source: D-003}}
+      - {id: cool, kind: cool, title: "Cool to 288 K, hold", duration: {value: 2.0, provenance: assumed, source: D-003}}
+      - {id: spin, kind: other, title: "Centrifuge with a methanol spray wash (F401)", duration: {value: 3.0, provenance: assumed, source: D-003}}
+  - id: DRY
+    units: [D401]
+    title: Vacuum drying at 323 K (D-401)
+    vessel: {fill_fraction: 0.6, aspect_ratio: 1.0, provenance: assumed, source: "an agitated vacuum dryer filled to 60 % (D-008)"}
+    operations:
+      - {id: receive, kind: charge, title: Receive the wet cake, duration: {value: 0.5, provenance: assumed, source: D-003}}
+      - {id: dry, kind: dry, title: Vacuum drying at 323 K (D401), from: D401}
+      - {id: discharge, kind: transfer, title: "Cool, break the vacuum with nitrogen, sieve, discharge to packing", duration: {value: 1.0, provenance: assumed, source: D-003}}
+  - id: RECOVER
+    units: [M403, C401, SP401]
+    title: Methanol recovery from the refining liquor (C-401)
+    operations:
+      - {id: distil, kind: other, title: "Methanol distilled off to the antisolvent tank, aqueous bottoms to the next dissolver", duration: {value: 7.0, provenance: assumed, source: D-003}}

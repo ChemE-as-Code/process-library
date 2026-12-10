@@ -1,0 +1,148 @@
+# Goal and scope of the tris-1 LCI/LCA. Schema: `cheme schema lca`. Outputs: `cheme assess lca --write`
+# (lca/inventory.csv, gaps.csv, dataset.yaml, results.md, manifest.json); never edit those by hand.
+#
+# Cradle-to-gate carbon footprint of tris base at the plant gate (unpackaged), US Gulf Coast base case of the
+# issue's brief, compatible in form with the TfS PCF Guideline v3 (a footprint per kg, cradle-to-gate,
+# allocation stated, data quality stated). Purchased inputs are linked to library entries
+# (formaldehyde-1, hydrogen-1) or to a documented proxy (nitromethane-proxy, the nitromethane of issue #1407
+# not yet built); every proxy and gap is listed in lca/gaps.csv and DESIGN.md D-012.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Cradle-to-gate carbon footprint of 1 kg of tris base (multi-compendial grade target, dried, unpackaged) made by the
+  Henry condensation of nitromethane and paraformaldehyde in methanol and Raney-nickel hydrogenation in a batch
+  plant at the concept stage, as the base of tris-hydrochloride-1 and the Tris of monoclonal-antibody-1: the
+  raw materials, utilities and wastes per kg with the purchased inputs linked to library entries or to a
+  stated proxy. A screening result: the nitromethane is a stoichiometric placeholder and several inputs are
+  gaps.
+functional_unit: {product: TRIS, amount: 1, unit: kg, source: "1 kg of dried tris base (99.7 wt%, two crystallisations, vacuum-dried) at the plant gate to packing, stream S40; packaging excluded (D-002, D-012)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: US
+technology: "Batch plant: formalin concentrated to paraformaldehyde; nitromethane dosed into the formaldehyde in methanol with KOH and triethylamine at 308 K (Henry condensation); hydrogenation over Raney nickel at 308 K and 1.4 MPa with hydrogen on demand; first and second crop from methanol, refining from water by drowning-out with methanol; methanol recovered by distillation; centrifuge and vacuum dryer; 2399 kg per batch, 834 batches a year on a dedicated train"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [TRIS]
+  source: >-
+    D-012: the plant has one product. The surplus methanol (0.089 kg per kg, the methanol the excess formaldehyde
+    makes) is a by-product leaving burden-free under the cut-off model (a recyclable, not a co-product; it
+    could also be sold, which would take a share of the burdens). The mass allocation of TRIS is therefore 100 %.
+  deviation: >-
+    None. If the methanol were allocated as a co-product by mass it would take 8.2 %; by economic value (the
+    price of methanol is a small fraction of tris's) well under 1 %.
+flows:
+  # raw materials
+  - key: feed:FORMALIN
+    missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% (kg of solution); linked in the screening chain of scripts/lca_chain.py (lca/chain-results.md)"
+    source: "formalin 50 wt% of the library process formaldehyde-1, the grade this feed takes; the paraformaldehyde is made on site (E-101, steam and cooling water counted) (D-004, D-012)"
+  - key: feed:NMF
+    missing: "not mapped yet: nitromethane-1 (issue #1407) does not exist; connect to it when it does (one line of lca/mappings.yaml). In the screening chain (scripts/lca_chain.py) a Tier 0 STOICHIOMETRIC placeholder stands in (scripts/nitromethane-proxy/: CH4 + HNO3 -> CH3NO2 + H2O at an ASSUMED 50 % efficiency, with the default energy), not a plant: valid as a screening of the order of magnitude only (D-012)"
+    source: "the purchased nitromethane, 0.646 kg per kg of tris (flowsheet stream S6)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming and PSA; linked in the screening chain of scripts/lca_chain.py"
+    source: "hydrogen of the library process hydrogen-1, kg for kg (D-004)"
+  - key: feed:NIF
+    free: true
+    source: "the nickel charge of R-201 (0.077 kg per kg of product) is re-used about 50 times in the vessel; the flowsheet shows one charge fed and discharged, the net use (2 % a batch) is the consumable raney-nickel below (D-006, D-012)"
+  - key: feed:PW
+    factor: water-kg
+    proxy: "UK mains water supply (DESNZ 2026) per tonne for a US process water, no purification counted"
+    source: "process water of the refining dissolver, 0.058 kg per kg (stream S32)"
+  # utilities
+  - key: feed:POWER
+    factor: egrid-2023:electricity-us-srmv
+    source: "electricity of the US Gulf Coast grid (eGRID2023 subregion SRMV, direct plant emissions at generation), 0.86 kWh per kg (D-010, D-012)"
+  - key: feed:LPS
+    factor: steam-heat
+    source: "LP steam 350 kPa(a), counted as heat delivered from a natural-gas boiler of 90 % efficiency (project factor steam-heat), 10.3 kWh per kg"
+  - key: product:CW
+    factor: cooling-water-kwh
+    source: "heat rejected to a recirculating cooling-water system, per kWh removed (project factor, pumps and fans only), 12.3 kWh per kg"
+  - key: product:BRINE
+    factor: brine-kwh
+    source: "refrigeration at 263 K by an electric chiller of COP 3 (ASSUMED), per kWh removed, 0.41 kWh per kg"
+  # outputs
+  - key: product:MEOHX
+    free: true
+    treatment: {kind: byproduct, route: "sold as methanol (the methanol that the excess formaldehyde makes in the hydrogenation); burden-free under the cut-off model"}
+    source: "flowsheet stream S48, 0.089 kg per kg (D-009, D-012)"
+  - key: product:SNI
+    treatment: {kind: waste, route: "the catalyst cake (nickel with its liquor) to the catalyst regeneration and metal recovery, nickel recovery cut off without credit (cut-off model)", hazardous: true}
+    missing: "no background in this study for the treatment of a spent nickel catalyst cake; connect to: nickel recovery from spent Raney nickel, per kg (0.10 kg per kg of tris is the discharged charge, of which 98 % is re-used: the net waste is the consumable raney-nickel's disposal)"
+    source: "flowsheet stream S16"
+  - key: product:VENT
+    free: true
+    source: "the hydrogen the batch does not take, purged with nitrogen to the vent (0.1 g per kg), burnt in the thermal oxidiser; no characterised emission (D-011)"
+  - key: product:WW
+    factor: wastewater-kg
+    proxy: "UK water-treatment factor (DESNZ 2026) per tonne: the organic load (formaldehyde 1.4 kg/h, tris, methanol) is not counted, an understatement"
+    treatment: {kind: waste, route: "biological treatment of the evaporator condensate and the bottoms purge (1.1 kg per kg, 3 wt% organics)"}
+    source: "flowsheet stream S47"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the second-crop mother-liquor purge (aqueous, 0.64 kg per kg, 31 wt% tris and the amino diols), the library's waste-incineration-1 yields electricity and heat, not a treatment per kg", hazardous: true}
+    missing: "not mapped yet; connect to: incineration of an aqueous organic liquid waste (31 wt% organics), per kg"
+    source: "flowsheet stream S31 (D-007)"
+# What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core ADR 0053),
+# converted with the recipe's 834 batches a year.
+consumables:
+  - id: potassium-hydroxide
+    title: Potassium hydroxide, the Henry step's base
+    unit: kg
+    per_batch: 8.06
+    source: "CN113200877A Example 1: 0.51 g on 151.8 g of tris, 3.36 g/kg x 2399 kg a batch (D-012)"
+    missing: "not mapped yet; connect to: potassium hydroxide from the chlor-alkali process"
+  - id: triethylamine
+    title: Triethylamine, the Henry step's co-catalyst
+    unit: kg
+    per_batch: 1.74
+    source: "CN113200877A Example 1: 0.11 g on 151.8 g, 0.72 g/kg x 2399 kg a batch (D-012)"
+    missing: "not mapped yet; connect to: triethylamine from ethanol and ammonia"
+  - id: oxalic-acid
+    title: Oxalic acid to the pH 8.5 of the condensate
+    unit: kg
+    per_batch: 6.5
+    source: "ASSUMED: half a mole per mole of KOH (CN113200877A gives the pH, not the amount): 2.7 g/kg x 2399 kg a batch (D-012)"
+    missing: "not mapped yet; connect to: oxalic acid"
+  - id: activated-carbon
+    title: Activated carbon of the decolourising and the refining (carried to incineration with the cakes)
+    unit: kg
+    per_batch: 48.0
+    source: "ASSUMED 0.02 kg per kg at scale (CN100343226C Example 1 used about 0.07 kg/kg at the lab): 0.02 x 2399 kg (D-012)"
+    missing: "not mapped yet; connect to: activated carbon from coal or coconut shell"
+    disposal:
+      kind: waste
+      route: "spent carbon with the adsorbed organics to incineration"
+      source: "as charged"
+      missing: "not mapped yet; connect to: incineration of spent activated carbon, per kg"
+  - id: raney-nickel
+    title: Raney nickel lost from R-201's catalyst charge (the net use)
+    unit: kg
+    per_batch: 3.7
+    catalyst: true
+    metals: {Ni: 0.9}
+    source: "ASSUMED 2 % of the charge (4.9 wt% of the nitro compound, CN113200877A Example 1: 183.8 kg a batch at 19.34 kg/h x 9.5 h) lost per batch, the rest re-used about 50 times; the nickel as 90 wt% of the catalyst (the rest aluminium and water, ASSUMED) (D-006, D-012)"
+    missing: "not mapped yet; connect to: Raney nickel catalyst (nickel-aluminium alloy leached with sodium hydroxide)"
+    disposal:
+      kind: waste
+      route: "spent nickel catalyst to metal recovery (cut off with no credit, the cut-off model)"
+      source: "as lost"
+      missing: "not mapped yet; connect to: treatment of spent nickel catalyst, per kg"
+operation:
+  hours_per_year: 7920
+  life_years: 20
+  source: "design basis operating_hours_per_year 7920 (ASSUMED); 20 a service life ASSUMED"
+emission_exclusions:
+  - {id: methanol-breathing, method: storage-tank, equipment: [R-101, R-201, CR-301, CR-401, T-301], reason: "Methanol vapour from the nitrogen-padded vessels, the centrifuges and the dryer's vacuum pump, and the formaldehyde and methanol of the off-gas (scrubbed or thermally oxidised): not estimated beyond the losses the balance counts (the 1.5 % of the methanol that C-301 and C-401 do not recover go to the purges); open for basic engineering (D-011)."}
+  - {id: hydrogen-vent, method: non-routine, equipment: [R-201, V-201], reason: "The hydrogen purged before the autoclave is opened and the nitrogen purges are not estimated (the batch's vent S19 carries the dissolved hydrogen only) (D-011)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2100"}
+  modelling: {principle: attributional}
+  geography: {description: "US Gulf Coast site integrated with a nitroparaffin supplier (the issue's base case, not chosen), eGRID SRMV electricity; one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1404, unreviewed"

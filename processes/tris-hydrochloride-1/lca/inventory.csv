@@ -1,0 +1,14 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:TRISF,Tris base crystals (tris-1),operation,input,material,48.7991,kg/h,0.772979,kg,assumed,missing: linked to processes/tris-1 (lca/mappings.yaml): tris base (99.7 wt%); linked in the screening chain of scripts/lca_chain.py (lca/chain-results.md),S1
+feed:HCLF,Hydrochloric acid 33 wt% (hydrogen-chloride-1),operation,input,material,44.5243,kg/h,0.705266,kg,assumed,missing: linked to processes/hydrogen-chloride-1 (lca/mappings.yaml): hydrochloric acid 33 wt%; linked in the screening chain of scripts/lca_chain.py,S2
+feed:ETOHF,Ethanol make-up (ethanol-1),operation,input,material,0.239507,kg/h,0.0037938,kg,assumed,missing: linked to processes/ethanol-1 (lca/mappings.yaml): ethanol; a gap in the screening chain (its ethylene has no open factor),S8
+feed:POWER,Electric power,operation,input,energy,33,kWh/h,0.522721,kWh,assumed,factor:eea-ener038-2024:electricity-de,P5 P1 P2 P3 P4
+feed:LPS,LP steam 350 kPa(a),operation,input,energy,212.807,kWh/h,3.37087,kWh,assumed,factor:steam-heat,Q7 Q3 Q5
+product:PROD,"Tris hydrochloride, dried crystals to packing",operation,output,material,63.1312,kg/h,1,kg,calculated,coproduct,S13
+product:WW,Aqueous purge to wastewater treatment,operation,output,material,30.4316,kg/h,0.482037,kg,calculated,factor:wastewater-kg,S20
+product:CW,Cooling water return,operation,output,energy,205.553,kWh/h,3.25597,kWh,assumed,factor:cooling-water-kwh,Q1 Q8 Q4 Q6
+product:BRINE,Brine return (refrigeration at 263 K),operation,output,energy,6.50986,kWh/h,0.103116,kWh,calculated,factor:brine-kwh,Q2
+consumable:activated-carbon,Activated carbon of the solution's treatment,operation,input,material,0.185714,kg/h,0.00294172,kg,assumed,missing: not mapped yet; connect to: activated carbon from coal or coconut shell,
+disposal:consumable.activated-carbon,Disposal: Activated carbon of the solution's treatment (spent carbon with the adsorbed organics to incineration),operation,output,material,0.185714,kg/h,0.00294172,kg,assumed,"missing: not mapped yet; connect to: incineration of spent activated carbon, per kg",consumable:activated-carbon
+consumable:gmp-hvac-electricity,"GMP finishing area (grade D, ISO 8 at rest): fans and chillers of the air handling unit",operation,input,energy,14.8829,kWh/h,0.235745,kWh,assumed,factor:eea-ener038-2024:electricity-de,
+consumable:gmp-hvac-heat,GMP finishing area: heating of the outdoor air,operation,input,energy,9.32143,kWh/h,0.147652,kWh,assumed,factor:steam-heat,

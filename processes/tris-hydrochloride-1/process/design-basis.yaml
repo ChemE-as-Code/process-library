@@ -1,0 +1,40 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Tris hydrochloride (tromethamine hydrochloride) from purchased tris base, a batch plant on a
+# dedicated train, issue ChemE-as-Code/process-library#1404. Values marked ASSUMED are engineering
+# choices of this concept study; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: dried tris hydrochloride crystals (multi-compendial buffer and excipient grade, before packaging) to packing at the battery limit
+  tris_hydrochloride_t_per_year: 500        # ASSUMED (D-002): the issue's brief
+  operating_hours_per_year: 7920            # ASSUMED (D-002)
+  batch_kg: 441.92                          # ASSUMED (D-003): one batch of dried product every 7.0 h
+  batches_per_year: 1131                    # from the recipe (process/recipe.yaml)
+feeds:
+  - name: Tris base crystals (tris-1; multi-compendial grade, 99.7 wt% taken as pure)
+    source_of_values: "ASSUMED (D-004): 0.773 kg per kg of salt (stoichiometric 0.769, the rest the mother-liquor purge and the cake's dissolved salt)"
+  - name: Hydrochloric acid 33 wt% (hydrogen-chloride-1)
+    source_of_values: "1.0003 mol of HCl per mol of tris (D-004, D-005); 0.705 kg of acid per kg of salt"
+  - name: Ethanol make-up (ethanol-1)
+    source_of_values: "ASSUMED (D-004): what the recovery, the purge and the product's residue take, 3.8 g per kg of salt"
+  - name: Activated carbon, nitrogen, cleaning (per batch, not in the balance)
+    source_of_values: "lca/lca.yaml consumables (D-009)"
+products:
+  - name: Tris hydrochloride
+    purity: "about 99.7 wt% salt with 0.3 wt% volatiles (water 0.08, ethanol 0.22; model, D-004); the compendial assay and impurity limits are not modelled"
+    delivery: {temperature_K: 323.15, pressure_kPa_a: 101.325, battery_limit: packing (not in the boundary)}
+  - name: Wastewater
+    note: "the evaporator's condensate and the bottoms purge, 0.48 kg/kg, to biological treatment"
+utilities:
+  - {name: Electric power, use: "agitators, vacuum pumps, centrifuge, dryer, column pumps (D-007)"}
+  - {name: LP steam, pressure_kPa_a: 350, use: "the evaporator, the dryer, the column's reboiler (D-007)", note: ASSUMED}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the neutralisation heat, the condensers (D-007)", note: ASSUMED}
+  - {name: Brine, supply_K: 263.15, return_K: 268.15, use: "the crystalliser at 278 K (D-007)", note: "ASSUMED; from a refrigeration unit outside the boundary"}
+site:
+  location: ASSUMED finishing site in Germany with EU grid electricity and a classified finishing area (not chosen)
+  design_ambient_K: 288.15                  # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "No open source describes the salt step: the route (neutralisation in water, drowning-out with ethanol, drying below 333 K) follows the dossier's inference from the USP-NF monograph's process-impurity tests (ethanol) and the salt's solubility and hygroscopicity (D-001, L-2)."
+  - "The crystallisation yield (80 % per pass) is ASSUMED: no solubility of the salt in water-ethanol was found; the mother liquor goes back, so the plant yield on tris is 98 % (D-004)."
+  - "The acid's water is removed in a vacuum evaporator; the mother-liquor loop's water balance fixes the bottoms purge (D-004, D-006)."
+  - "All flows are year averages of the recipe (D-003); the duties of the reactor, crystalliser and dryer from cheme's models, the evaporator's and the column's by hand (D-007); accuracy +/-30 % not demonstrated."

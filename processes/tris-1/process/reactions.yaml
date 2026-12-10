@@ -1,0 +1,138 @@
+# Reactions of tris-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+#
+# Route (DESIGN.md D-001): Henry (nitroaldol) condensation of nitromethane with three
+# formaldehyde units to tris(hydroxymethyl)nitromethane (TNM) in methanol, then hydrogenation of
+# the nitro group over Raney nickel to tris (EP 0003460 B1 / US 4 233 245 A; CN113200877A;
+# CN100343226C).
+#
+# No open kinetics exist for either step (dossier of issue #1404, section 9). The rate laws here
+# are ASSUMED, second order, one activation energy each, calibrated to the patents' times
+# (D-005): the condensation to 99.5 % in the dosing hour plus the hold of CN113200877A Example 1
+# (1.2 h dosing, 5 h at 30 to 40 C), the hydrogenation to complete uptake within the 2.5 h of
+# CN113200877A Example 1 and of the semi-batch feed of WO2025023573A1. The selectivities are
+# the ratios of the rate constants of the competing reactions (D-005).
+#
+# Heats of reaction (kJ/kmol of the reaction, D-005):
+# - NITROALDOL -290500: NIST WebBook formation enthalpies, TNM(s) -729.4 kJ/mol (Currie et al.
+#   1952), nitromethane(l) -113.1, formaldehyde(g) -108.6: -729.4 + 113.1 + 3 x 108.6 = -290.5
+#   (the dossier's value). It takes gaseous formaldehyde as the reactant and the solid as the
+#   product, so it is the upper bound: from paraformaldehyde the depolymerisation and from
+#   solution the solvation lower it. ASSUMED as the conservative basis of the hazard screen;
+#   calorimetry is open (L-3).
+# - HYD -557000: derived from the NIST solid formation enthalpies and liquid water, -547 to
+#   -560 kJ/mol tris, -4.6 MJ/kg (dossier, section 4); the value of the example of core
+#   (examples/process-hydrogenation).
+# - the others ASSUMED by analogy: DHN -195000 (two thirds of the condensation's), HYD_DHN
+#   -550000, FORMRED -130000 (formaldehyde(g) -108.6 and methanol(l) -239.2 kJ/mol, NIST: a
+#   bound, as NITROALDOL), MTRIS -120000 (reductive methylation).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NITROALDOL
+    title: Condensation of nitromethane with three formaldehyde units to TNM
+    equation: CH3NO2 + 3 CH2O -> C4H9NO5
+    stoichiometry: {NM: -1, CH2O: -3, TNM: 1}
+    phase: liquid
+    heat_of_reaction: {value: -290500, provenance: assumed, source: "NIST WebBook formation enthalpies (TNM(s) -729.4, nitromethane(l) -113.1, formaldehyde(g) -108.6 kJ/mol): the bound on gaseous formaldehyde and solid TNM; the dossier's -290 kJ/mol, ASSUMED as the conservative screening basis (D-005, L-3)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      # k = 3.0e-4 m3/(kmol s) at 308.15 K (D-005)
+      k: {A: 9.0e4, Ea: 50000}
+      orders: {NM: 1, CH2O: 1}
+      temperature_range: [293.15, 333.15]
+      provenance: assumed
+      source: "ASSUMED effective rate (D-005): second order, calibrated so that 1.2 h of dosing and the hold of CN113200877A Example 1 (5 h at 30 to 40 C) reach 99.5 % of the nitromethane; no open kinetics (dossier section 9)"
+    sources: ["CN113200877A (2021), description and Example 1", "EP 0003460 B1 (1979), claims and example", "WO2025023573A1 (Hanwha, 2023), comparative examples 1 to 3 (runaway to 70 to 75 C with homogeneous bases)"]
+  - id: DHN
+    title: Condensation with two formaldehyde units only (the under-hydroxymethylated nitro diol)
+    equation: CH3NO2 + 2 CH2O -> C3H7NO4
+    stoichiometry: {NM: -1, CH2O: -2, DHN: 1}
+    phase: liquid
+    heat_of_reaction: {value: -195000, provenance: assumed, source: "ASSUMED: two thirds of NITROALDOL's (D-005)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      # 3 % of the nitromethane that reacts: k_d = 0.031 k (D-005)
+      k: {A: 2.79e3, Ea: 50000}
+      orders: {NM: 1, CH2O: 1}
+      temperature_range: [293.15, 333.15]
+      provenance: assumed
+      source: "ASSUMED share of 3 % of the converted nitromethane stopping at two formaldehyde units (D-005): an under-hydroxymethylated impurity is chemically expected and CN113200877A's 87 to 90 % overall yield leaves room for it; no open source with its level read (wiley-gaps)"
+    sources: ["CN113200877A (2021), yield 87 to 90 % on nitromethane"]
+  - id: HYD
+    title: Hydrogenation of TNM to tris over Raney nickel
+    equation: C4H9NO5 + 3 H2 -> C4H11NO3 + 2 H2O
+    stoichiometry: {TNM: -1, H2: -3, TRIS: 1, H2O: 2}
+    phase: liquid
+    heat_of_reaction: {value: -557000, provenance: assumed, source: "derived from the NIST solid formation enthalpies and liquid water, -547 to -560 kJ/mol tris, -4.6 MJ/kg (dossier of issue #1404, section 4; core's examples/process-hydrogenation uses the same)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      # k = 0.05 m3/(kmol s) at 308.15 K, the catalyst loading (about 5 wt% of TNM) taken into k (D-005)
+      k: {A: 3.0e5, Ea: 40000}
+      orders: {TNM: 1, H2: 1}
+      temperature_range: [293.15, 333.15]
+      provenance: assumed
+      source: "ASSUMED effective rate (D-005): first order in TNM and dissolved hydrogen, the catalyst charge taken into k; calibrated to complete uptake within the 2.5 h of CN113200877A Example 1 (Raney nickel 4.9 wt% of TNM, 30 to 40 C, 1.3 MPa); no open kinetics (dossier section 9)"
+    sources: ["CN113200877A (2021), Example 1", "EP 0003460 B1, example (Raney nickel 5 wt% of TNM, 30 to 60 bar, 40 to 47 C)", "CN100343226C (2006), Examples (40 to 50 C, 2 to 3 MPa, 2 to 3 h)"]
+  - id: HYD_DHN
+    title: Hydrogenation of the nitro diol to serinol
+    equation: C3H7NO4 + 3 H2 -> C3H9NO2 + 2 H2O
+    stoichiometry: {DHN: -1, H2: -3, SER: 1, H2O: 2}
+    phase: liquid
+    heat_of_reaction: {value: -550000, provenance: assumed, source: "ASSUMED: as HYD (a nitro group reduced), D-005"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 3.0e5, Ea: 40000}
+      orders: {DHN: 1, H2: 1}
+      temperature_range: [293.15, 333.15]
+      provenance: assumed
+      source: "ASSUMED: as HYD (D-005)"
+    sources: ["US 3 338 970 A and US 3 527 808 A name serinol-type amino diols among the by-products of crude tris"]
+  - id: FORMRED
+    title: Hydrogenation of the excess formaldehyde to methanol
+    equation: CH2O + H2 -> CH4O
+    stoichiometry: {CH2O: -1, H2: -1, MEOH: 1}
+    phase: liquid
+    heat_of_reaction: {value: -130000, provenance: assumed, source: "NIST WebBook: formaldehyde(g) -108.6 and methanol(l) -239.2 kJ/mol, -130.6 kJ/mol: a bound as for NITROALDOL (D-005)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      # k = 0.01 m3/(kmol s) at 308.15 K (D-005)
+      k: {A: 6.0e4, Ea: 40000}
+      orders: {CH2O: 1, H2: 1}
+      temperature_range: [293.15, 333.15]
+      provenance: assumed
+      source: "ASSUMED (D-005): the excess formaldehyde (0.3 mol per mol of nitromethane) is hydrogenated on the nickel to methanol, a fraction of the nitro group's rate; the patents do not account for the excess formaldehyde; CN100343226C's higher consumption of paraformaldehyde and EP 0003460's note on reductive N-alkylation by free formaldehyde (US 3 651 144) point to it"
+    sources: ["US 3 651 144 A (Tindall, 1972), as restated in issue #1404: excess formaldehyde N-alkylates amines"]
+  - id: MTRIS
+    title: Reductive methylation of tris by free formaldehyde (N-methyl tris)
+    equation: C4H11NO3 + CH2O + H2 -> C5H13NO3 + H2O
+    stoichiometry: {TRIS: -1, CH2O: -1, H2: -1, MTRIS: 1, H2O: 1}
+    phase: liquid
+    heat_of_reaction: {value: -120000, provenance: assumed, source: "ASSUMED (D-005)"}
+    rate:
+      form: power_law
+      basis: volume
+      driving: concentration
+      k: {A: 60.0, Ea: 40000}
+      orders: {TRIS: 1, CH2O: 1}
+      temperature_range: [293.15, 333.15]
+      provenance: assumed
+      source: "ASSUMED (D-005): the impurity at the level of about one per cent of the tris (US 3 338 970, US 3 527 808 name N-methyl and N,N-dimethyl tris among the by-products); sets the purge of the mother-liquor loop"
+    sources: ["US 3 338 970 A (Schmitz and Tindall, 1967)", "US 3 527 808 A (Schmitz and Laine, 1970)"]
+  - id: DISSOLVE
+    title: Crude tris crystals dissolved for the refining crystallisation
+    equation: C4H11NO3 -> C4H11NO3
+    stoichiometry: {TRIS_S: -1, TRIS: 1}
+    phase: liquid
+    conversion: {key: TRIS_S, value: 1.0, provenance: assumed, source: "the dissolver is run below saturation (D-008)"}
+    heat_of_reaction: {value: 17000, provenance: assumed, source: "apparent dissolution enthalpy in water derived by van't Hoff from the 15, 25 and 35 C solubilities of Schindler, Robinson and Bates 1968, about +17 kJ/mol (dossier of issue #1404, section 1)"}
+    sources: ["Schindler, P.; Robinson, R. A.; Bates, R. G. (1968), J. Res. Natl. Bur. Stand. 72A(2), 141-148, Table 2"]

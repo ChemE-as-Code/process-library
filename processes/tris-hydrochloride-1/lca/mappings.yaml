@@ -1,0 +1,13 @@
+# tris-hydrochloride-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys (<kind>:<id>).
+#
+# Linked here (DESIGN.md D-009): the base to tris-1 (kg for kg), the hydrochloric acid 33 wt% to
+# hydrogen-chloride-1, the ethanol to ethanol-1, and the LP steam counted as heat delivered (kWh). The shared
+# lci/mappings.yaml links the electricity, the cooling water and the wastewater; the rest (carbon, the brine's
+# refrigeration, the incineration) are gaps (CONTRIBUTING, "Gaps").
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:TRISF": {dataset: {path: processes/tris-1/lca/dataset.yaml, product: "product:TRIS"}, source: "the Atlas producer tris-1, tris base (99.7 wt%), kg for kg (D-001, D-009)"}
+  "feed:HCLF": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, the grade this feed takes; kg for kg (D-004)"}
+  "feed:ETOHF": {dataset: {path: processes/ethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer ethanol-1, ethanol; kg for kg (D-004)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the evaporator, the dryer and the reboiler of C-101, counted as heat delivered (kWh), D-007"}

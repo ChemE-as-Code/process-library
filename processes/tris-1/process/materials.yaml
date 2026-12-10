@@ -1,0 +1,47 @@
+# Components and templates of tris-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# Molar masses in kg/kmol from the formulas (IUPAC 2021 abridged atomic weights), normal boiling
+# points in K at 101.325 kPa.
+#
+# The liquor is carried as molecular pseudo-components (an inventory basis, not a speciation):
+# formaldehyde is the monomer unit CH2O as charged from paraformaldehyde and is not resolved
+# into methylene glycol, hemiformals and polyoxymethylene species in methanol (DESIGN.md L-1);
+# the tris(hydroxymethyl)nitromethane (TNM) is the neutral nitro compound, not its nitronate.
+# Tris is carried both dissolved (TRIS) and as crystals (TRIS_S, phase: solid), as the
+# crystallisers and the dryer need (core ADR 0025). Raney nickel is the solid NI.
+#
+# Where the values come from (DESIGN.md SRC-4, D-006):
+# - package values from thermo 0.6.1 and chemicals 1.5.2 (C. Bell and contributors, MIT; library
+#   ADR 0037) at 308.15 K unless stated: liquid molar volume from the liquid density, liquid heat
+#   capacity (Cplm), heat of vaporisation (Hvapm, near the boiling point for methanol) and the
+#   normal boiling point of methanol, water and nitromethane; serinol's volume and heat capacity
+#   and tris's molar volume are package estimates (no experimental method named by the package
+#   for a liquid of these), taken as ASSUMED. The package's methods are the ones its Chemical
+#   object chose; the underlying works were not read here;
+# - tris crystals' heat capacity 170 J/(mol K): NIST WebBook, the solid at 298 K (167 to 171,
+#   dossier of issue #1404), standing for the dissolved solute (ASSUMED);
+# - TNM (liquid_molar_volume 0.105 m3/kmol, Cp 250 kJ/(kmol K)), di(hydroxymethyl)nitromethane
+#   (DHN), N-methyl tris (MTRIS), formaldehyde in methanol and the dissolved hydrogen: ASSUMED
+#   (no open data read: a group-additivity-order estimate by analogy with tris; formaldehyde's
+#   volume from paraformaldehyde's crystal density, 1.42 g/cm3, about 0.0211 m3/kmol);
+# - the SMILES of the nitro compounds feed core's energetic-group screen (ADR 0088).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, smiles: "O", molar_mass: 18.015, normal_boiling_point: 373.12, melting_point: 273.15, liquid_molar_volume: 0.018123, liquid_heat_capacity: 75.29, heat_of_vaporization: 40650, pmi_class: water}
+  - {id: MEOH, name: Methanol, formula: CH4O, cas: 67-56-1, smiles: "CO", molar_mass: 32.042, normal_boiling_point: 337.63, melting_point: 175.15, liquid_molar_volume: 0.041243, liquid_heat_capacity: 83.28, heat_of_vaporization: 35276, pmi_class: solvent}
+  - {id: CH2O, name: "Formaldehyde (monomer unit, charged as paraformaldehyde)", formula: CH2O, cas: 50-00-0, smiles: "C=O", molar_mass: 30.026, liquid_molar_volume: 0.0211, liquid_heat_capacity: 50.0}
+  - {id: NM, name: Nitromethane, formula: CH3NO2, cas: 75-52-5, smiles: "C[N+](=O)[O-]", molar_mass: 61.040, normal_boiling_point: 374.34, liquid_molar_volume: 0.054733, liquid_heat_capacity: 107.06, heat_of_vaporization: 37778}
+  - {id: TNM, name: Tris(hydroxymethyl)nitromethane, formula: C4H9NO5, cas: 126-11-4, smiles: "OCC(CO)(CO)[N+](=O)[O-]", molar_mass: 151.118, liquid_molar_volume: 0.105, liquid_heat_capacity: 250.0}
+  - {id: DHN, name: "2-Nitro-1,3-propanediol (di(hydroxymethyl)nitromethane)", formula: C3H7NO4, cas: 625-48-9, smiles: "OCC(CO)[N+](=O)[O-]", molar_mass: 121.092, liquid_molar_volume: 0.085, liquid_heat_capacity: 200.0}
+  - {id: TRIS, name: Tris(hydroxymethyl)aminomethane (dissolved), formula: C4H11NO3, cas: 77-86-1, smiles: "NC(CO)(CO)CO", molar_mass: 121.135, liquid_molar_volume: 0.1017, liquid_heat_capacity: 170.0}
+  - {id: TRIS_S, name: Tris(hydroxymethyl)aminomethane (crystals), formula: C4H11NO3, cas: 77-86-1, smiles: "NC(CO)(CO)CO", molar_mass: 121.135, phase: solid, liquid_molar_volume: 0.1017, liquid_heat_capacity: 170.0}
+  - {id: SER, name: "2-Amino-1,3-propanediol (serinol)", formula: C3H9NO2, cas: 534-03-2, smiles: "NC(CO)CO", molar_mass: 91.109, liquid_molar_volume: 0.0731, liquid_heat_capacity: 166.8}
+  - {id: MTRIS, name: N-Methyl tris, formula: C5H13NO3, smiles: "CNC(CO)(CO)CO", molar_mass: 135.163, liquid_molar_volume: 0.118, liquid_heat_capacity: 240.0}
+  - {id: H2, name: Hydrogen (dissolved or gas), formula: H2, cas: 1333-74-0, smiles: "[H][H]", molar_mass: 2.016, normal_boiling_point: 20.37, liquid_molar_volume: 0.025, liquid_heat_capacity: 29.1}
+  - {id: NI, name: Nickel (Raney nickel catalyst), formula: Ni, cas: 7440-02-0, molar_mass: 58.693, phase: solid, liquid_molar_volume: 0.00659, liquid_heat_capacity: 26.1, pmi_class: reagent}
+templates:
+  - {id: all, title: "Every component of the plant (methanolic liquor, slurry, crystals)", components: [H2O, MEOH, CH2O, NM, TNM, DHN, TRIS, TRIS_S, SER, MTRIS, H2, NI]}
+  - {id: gas, title: "Hydrogen feed and vents", components: [H2]}
+property_method:
+  adapter: thermo
+  status: placeholder

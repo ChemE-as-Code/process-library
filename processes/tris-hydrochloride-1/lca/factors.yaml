@@ -1,0 +1,80 @@
+# tris-hydrochloride-1's characterised factors (DESIGN.md D-009). Schema: `cheme schema lca_factors`.
+#
+# Background: the packaged open profiles desnz-ghg-2026 (UK DESNZ 2026, OGL v3.0) and eea-ener038-2024 (European
+# Environment Agency indicator ENER038, greenhouse-gas intensity of electricity generation, CC BY): climate change
+# only. The site is a finishing plant in Germany (the brief): electricity is the German generation intensity
+# (291 g CO2e/kWh, direct emissions, 2024). Below are the plant's own estimates derived from them, each with its
+# basis. Flows no open factor covers are gaps in lca/lca.yaml, never 0.
+schema: cheme/lca/v1
+kind: lca_factors
+include: [desnz-ghg-2026, eea-ener038-2024]
+categories:
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100 (DESNZ 2026: AR4/AR5; EEA: CO2e; direct emissions: IPCC 2021)", elementary: ipcc2021-gwp100}
+factors:
+  - id: steam-heat
+    title: LP steam from a natural-gas boiler, per kWh of heat delivered
+    unit: kWh
+    values: {climate-change: 0.2361}
+    status: PROXY
+    source: "desnz-ghg-2026:natural-gas-gb 0.21252 kg CO2e per kWh gross calorific value (combustion plus upstream) / 0.9 boiler efficiency (ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "gas burned in a boiler of 90 % efficiency on the gross calorific value (ASSUMED); the UK combustion and upstream factors stand in for a German site"
+    validity: "heat from a natural-gas-fired steam boiler at the site"
+  - id: natural-gas-upstream-kg
+    title: Natural gas (as methane), upstream only, per kg
+    unit: kg
+    values: {climate-change: 0.4658}
+    status: ESTIMATE
+    source: "desnz-ghg-2026 well-to-tank natural gas 0.03021 kg CO2e per kWh gross calorific value x 15.42 kWh/kg (gross calorific value of methane 55.5 MJ/kg, ASSUMED from general knowledge)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "the extraction, processing and delivery of the gas; the combustion or reforming CO2 is a characterised direct emission of the dataset that burns it (no double count)"
+    validity: "natural gas taken as methane, upstream of a plant's own emissions"
+  - id: water-kg
+    title: Process water supply, per kg
+    unit: kg
+    values: {climate-change: 0.0001913}
+    status: PROXY
+    source: "desnz-ghg-2026:water-supply-gb 0.1913 kg CO2e per m3, per tonne (density 1000 kg/m3, ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "mains water supply; no purification counted"
+    validity: "process water of a site's mains supply"
+  - id: cooling-water-kwh
+    title: Cooling water system, per kWh of heat rejected
+    unit: kWh
+    values: {climate-change: 0.00291}
+    status: ESTIMATE
+    source: "0.01 kWh electricity per kWh rejected (pumps and fans, ASSUMED) x eea-ener038-2024:electricity-de 0.291 kg CO2e/kWh"
+    source_id: eea-ener038-2024
+    year: 2024
+    location: DE
+    basis: "the circulating pumps' and cooling-tower fans' electricity only (ASSUMED 10 kWh/MWh rejected)"
+    validity: "a recirculating cooling water system with a mechanical-draught tower on the German grid"
+  - id: brine-kwh
+    title: Refrigeration at 263 K (brine), per kWh of heat removed
+    unit: kWh
+    values: {climate-change: 0.0970}
+    status: ESTIMATE
+    source: "electric vapour-compression chiller, coefficient of performance 3 (ASSUMED): 0.3333 kWh electricity per kWh removed x eea-ener038-2024:electricity-de 0.291 kg CO2e/kWh"
+    source_id: eea-ener038-2024
+    year: 2024
+    location: DE
+    basis: "the compressor's electricity only; refrigerant leakage not counted"
+    validity: "a brine circuit at 263 K; the COP is ASSUMED"
+  - id: wastewater-kg
+    title: Wastewater treatment, per kg
+    unit: kg
+    values: {climate-change: 0.00017088}
+    status: PROXY
+    source: "desnz-ghg-2026:water-treatment-gb 0.17088 kg CO2e per m3, per tonne (density 1000 kg/m3, ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "the UK water-treatment factor stands in for biological treatment of a dilute aqueous effluent; the small organic load is not counted"
+    validity: "a dilute aqueous effluent"
+sources: []

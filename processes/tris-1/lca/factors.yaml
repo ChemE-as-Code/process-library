@@ -1,0 +1,92 @@
+# tris-1's characterised factors (DESIGN.md D-012). Schema: `cheme schema lca_factors`.
+#
+# Background: the packaged open profiles desnz-ghg-2026 (UK Government GHG Conversion Factors 2026, DESNZ,
+# Open Government Licence v3.0) and egrid-2023 (US EPA eGRID2023 rev. 2, public domain): climate change
+# only. The site is the US Gulf Coast (the brief): electricity is the eGRID subregion SRMV (SERC
+# Mississippi Valley, total output rate, direct plant emissions, at generation). Below are tris-1's own
+# estimates derived from them, each with its basis; no value of a licensed database. Flows no open factor
+# covers are declared missing in lca/lca.yaml: they are gaps (lca/gaps.csv), never 0.
+schema: cheme/lca/v1
+kind: lca_factors
+include: [desnz-ghg-2026, egrid-2023]
+categories:
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100 (DESNZ 2026: AR4/AR5; eGRID: CO2e; direct emissions: IPCC 2021)", elementary: ipcc2021-gwp100}
+factors:
+  - id: steam-heat
+    title: LP steam from a natural-gas boiler, per kWh of heat delivered
+    unit: kWh
+    values: {climate-change: 0.2361}
+    status: PROXY
+    source: "desnz-ghg-2026:natural-gas-gb 0.21252 kg CO2e per kWh gross calorific value (combustion plus upstream) / 0.9 boiler efficiency (ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "gas burned in a boiler of 90 % efficiency on the gross calorific value (ASSUMED); the UK combustion and upstream factors stand in for a US Gulf Coast site; the boiler feed water and blowdown are not counted"
+    validity: "heat from a natural-gas-fired steam boiler at the site; not for a waste-heat or electric supply"
+  - id: natural-gas-kg
+    title: Natural gas (as methane), burned, per kg
+    unit: kg
+    values: {climate-change: 3.277}
+    status: ESTIMATE
+    source: "desnz-ghg-2026:natural-gas-gb 0.21252 kg CO2e per kWh gross calorific value x 15.42 kWh/kg (gross calorific value of methane 55.5 MJ/kg, ASSUMED from general knowledge)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "the feedstock methane of the nitromethane placeholder counted as burned fuel: combustion plus upstream (an upper bound for a chemical feedstock whose carbon stays in the product)"
+    validity: "screening of a methane feedstock only"
+  - id: natural-gas-upstream-kg
+    title: Natural gas (as methane), upstream only, per kg
+    unit: kg
+    values: {climate-change: 0.4658}
+    status: ESTIMATE
+    source: "desnz-ghg-2026 well-to-tank natural gas 0.03021 kg CO2e per kWh gross calorific value x 15.42 kWh/kg (gross calorific value of methane 55.5 MJ/kg, ASSUMED from general knowledge)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "the extraction, processing and delivery of the gas; the combustion or reforming CO2 is a characterised direct emission of the dataset that burns it (no double count)"
+    validity: "natural gas taken as methane, upstream of a plant's own emissions"
+  - id: cooling-water-kwh
+    title: Cooling water system, per kWh of heat rejected
+    unit: kWh
+    values: {climate-change: 0.003364}
+    status: ESTIMATE
+    source: "0.01 kWh electricity per kWh rejected (pumps and fans, ASSUMED) x egrid-2023:electricity-us-srmv 0.336448 kg CO2e/kWh"
+    source_id: egrid-2023
+    year: 2023
+    location: US
+    basis: "the circulating pumps' and cooling-tower fans' electricity only (ASSUMED 10 kWh/MWh rejected); make-up water and chemicals not counted"
+    validity: "a recirculating cooling water system with a mechanical-draught tower on the SRMV grid"
+  - id: brine-kwh
+    title: Refrigeration at 263 K (brine), per kWh of heat removed
+    unit: kWh
+    values: {climate-change: 0.1121}
+    status: ESTIMATE
+    source: "electric vapour-compression chiller, coefficient of performance 3 (ASSUMED): 0.3333 kWh electricity per kWh removed x egrid-2023:electricity-us-srmv 0.336448 kg CO2e/kWh"
+    source_id: egrid-2023
+    year: 2023
+    location: US
+    basis: "the compressor's electricity only; the refrigerant's leakage and the cooling of the condenser not counted"
+    validity: "a brine circuit at 263 K; the COP is ASSUMED"
+  - id: wastewater-kg
+    title: Wastewater treatment, per kg
+    unit: kg
+    values: {climate-change: 0.00017088}
+    status: PROXY
+    source: "desnz-ghg-2026:water-treatment-gb 0.17088 kg CO2e per m3, taken per tonne of wastewater (density 1000 kg/m3, ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "the UK water-treatment factor stands in for biological treatment of the process effluent; the organic load (methanol, tris, formaldehyde) is not counted, so the burden is understated"
+    validity: "a dilute aqueous effluent"
+  - id: water-kg
+    title: Process water supply, per kg
+    unit: kg
+    values: {climate-change: 0.0001913}
+    status: PROXY
+    source: "desnz-ghg-2026:water-supply-gb 0.1913 kg CO2e per m3, per tonne (density 1000 kg/m3, ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "mains water supply; the purification to process water is not counted"
+    validity: "process water of a site's mains supply"
+sources: []
