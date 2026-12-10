@@ -10,7 +10,7 @@ schema: cheme/lca/v1
 kind: lca_factors
 include: [desnz-ghg-2026, egrid-2023]
 categories:
-  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100 (DESNZ 2026: AR4/AR5; eGRID: CO2e; direct emissions: IPCC 2021)", elementary: ipcc2021-gwp100}
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100: direct emissions IPCC 2021 (AR6); the DESNZ 2026 and eGRID2023 factors are AR5-based (not re-characterised, see DESIGN.md D-012)", elementary: ipcc2021-gwp100}
 factors:
   - id: steam-heat
     title: LP steam from a natural-gas boiler, per kWh of heat delivered
@@ -89,4 +89,48 @@ factors:
     location: GB
     basis: "mains water supply; the purification to process water is not counted"
     validity: "process water of a site's mains supply"
+  - id: chilled-water-kwh
+    title: Chilled water at 283 K, per kWh of heat removed
+    unit: kWh
+    values: {climate-change: 0.07477}
+    status: ESTIMATE
+    source: "electric chiller, coefficient of performance 4.5 (ASSUMED, the middle of 4 to 5 for a water-cooled chiller at 283 K): 0.2222 kWh electricity per kWh removed x egrid-2023:electricity-us-srmv 0.336448 kg CO2e/kWh"
+    source_id: egrid-2023
+    year: 2023
+    location: US
+    basis: "the compressor's electricity only; the condenser's cooling water and the refrigerant's leakage not counted"
+    validity: "chilled water at 283/288 K for the reactors' pump-around exchangers (R-101, R-201)"
+  - id: purified-water-kg
+    title: Purified water (reverse osmosis and electrodeionisation from mains water), per kg
+    unit: kg
+    values: {climate-change: 0.001032}
+    status: ESTIMATE
+    source: "desnz-ghg-2026:water-supply-gb 0.1913 kg CO2e per m3 plus 2.5 kWh electricity per m3 for the purification (ASSUMED) x egrid-2023:electricity-us-srmv 0.336448 kg CO2e/kWh, per tonne"
+    source_id: egrid-2023
+    year: 2023
+    location: US
+    basis: "mains water purified to a compendial purified-water grade; the purification's electricity only (pretreatment chemicals, sanitisation and the reject water not counted); the UK supply factor is a proxy"
+    validity: "purified water of the refining dissolver"
+  - id: wastewater-organic-kg
+    title: Biological treatment of tris-1's effluent, per kg, with its organic carbon oxidised
+    unit: kg
+    values: {climate-change: 0.13956}
+    status: ESTIMATE
+    source: "desnz-ghg-2026:water-treatment-gb 0.17088 kg CO2e per m3 (per tonne, 0.00017) plus the fossil CO2 of the effluent's organic carbon, 0.03804 kg C per kg (streams S47 and S58: methanol, formaldehyde, tris and the amino diols) x 44.01/12.011 = 0.13939 kg CO2 per kg, all of it oxidised aerobically (ASSUMED: no methane, no carbon to the sludge)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "a screening estimate of the organic load: the carbon of the effluent is fossil (it comes from methanol, formaldehyde and nitromethane) and leaves the treatment as CO2; the aeration's extra electricity and the sludge are not counted"
+    validity: "tris-1's aqueous effluent only (about 4 wt% organic carbon in this design)"
+  - id: syngas-smr-kg
+    title: Synthesis gas from steam reforming of natural gas, per kg (screening estimate for methanol-1's feed)
+    unit: kg
+    values: {climate-change: 0.4613}
+    status: ESTIMATE
+    source: "methanol-1's syngas (131 521 kg/h for 103 734 kg/h of methanol): natural gas for feed and fuel 31.5 GJ (LHV) per t of methanol (ASSUMED, a typical reforming-based plant; no open source read), 65 352 kg/h of methane at 50.0 MJ/kg; the reformer's CO2 = the gas's carbon (48 929 kg C/h) less the methanol's (38 885) and the exported fuel gas's (1 794, ASSUMED 0.5 kg C/kg) x 44.01/12.011 = 30 228 kg/h, 0.2298 kg per kg syngas; the gas's upstream 65 352 x natural-gas-upstream-kg 0.4658 = 30 441 kg/h, 0.2315 per kg syngas"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "the reformer's fossil CO2 and the natural gas's upstream, per kg of the syngas methanol-1 takes; the reformer's power, water and steam balance are not counted; a screening estimate that replaces the chain's earlier mapping of the syngas as methane upstream only (0.4658 per kg), which left the reformer's CO2 out"
+    validity: "methanol-1's syngas feed in tris-1's screening chain only"
 sources: []

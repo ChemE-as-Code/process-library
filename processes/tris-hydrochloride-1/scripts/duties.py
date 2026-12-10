@@ -76,7 +76,7 @@ def compute() -> dict[str, tuple[float, str]]:
     q_dry = (mw * 1.5 * (323.15 - temp(wet)) + v.get("ETOH", 0) * LAT["ETOH_323"] + v.get("H2O", 0) * LAT["H2O_323"]) / 0.7 / 3600
     out["Q3"] = (q_dry, f"dryer D-101: (wet cake {mw:.2f} kg/h x 1.5 kJ/(kg K) x {323.15 - temp(wet):.0f} K + {v.get('ETOH', 0):.2f} kg/h of ethanol x 920 + {v.get('H2O', 0):.2f} kg/h of water x 2380 kJ/kg) / 0.7 efficiency / 3600 = {q_dry:.2f} kW (core's dryer formula, cheme process crystallizers; scripts/duties.py, D-007)")
     # C-101: condenser (1 + R) D lambda; reboiler from the energy balance
-    d = mass_flows(S["S7"])
+    d = mass_flows(S["S21"])
     b = mass_flows(S["S16"])
     f = mass_flows(S["S15"])
     lam = d.get("ETOH", 0) * LAT["ETOH_bp"] + d.get("H2O", 0) * LAT["H2O_373"]

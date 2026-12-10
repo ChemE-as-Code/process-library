@@ -6,18 +6,24 @@ batch plant at the concept stage (issue
 given with its source or marked ASSUMED; the numbers live in the YAML files, this file keeps the
 decisions and the reasons. Maturity `concept`, validation `unreviewed`.
 
-Tools: cheme-as-code core 1.14.0 with the merges of 2026-12-10 (core `main` at 2513faf1a55f8f1166d2000b2a69b78de18cab71,
-"Merge pull request #467", 2026-12-10), run as `uv run --project core-new cheme ...`.
+Tools: cheme-as-code core 1.14.0 at commit 067587fa5985952c087d02f14ed36b61f40fc86a (release 1.14.0, 2026-12-10), run
+as `uvx --from git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a cheme ...`; every
+number below was reproduced with this pin.
+
+Revised after the independent review of 2026-12-10: the brief's 95 % ethanol recovery with make-up and losses (D-006),
+the neutralisation heat and the salt's solubility corrected (D-004, D-005), the yield 99.2 % (D-004), and the LCA's gaps
+filled or estimated with tris-1's own factors kept in the chain (D-009).
 
 ## Source register
 
 | id | source | what it gives | read |
 |---|---|---|---|
-| SRC-1 | Issue #1404, the desk-research dossier of 8 Dec 2026 and the brief decisions of 9 Dec (the "Ullmann's review" comment is NOT used, it restates a licensed chapter) | the salt step is "ASSUMED, no primary source"; neutralisation heat -29.8 kJ/mol (NBS SRM 724, Kilday and Prosen, NBS report 10621, quoted, not opened); the salt's solubility in water 561 g/L at 20 C (Merck via PubChem, quoted); the USP-NF proposed monograph's impurity tests (residual TN, nitromethane, methanol, ethanol, polyoxymethylene dimethyl ethers) which point at ethanol in the finishing | 2026-12-10 |
+| SRC-1 | Issue #1404, the desk-research dossier of 8 Dec 2026 and the brief decisions of 9 Dec (an issue comment that restates a licensed handbook chapter is not used) | the salt step is "ASSUMED, no primary source"; neutralisation heat -29.8 kJ/mol (NBS SRM 724, Kilday and Prosen, NBS report 10621, quoted, not opened); the salt's solubility in water 561 g/L at 20 C (Merck via PubChem, quoted; per litre of water 0.56 kg/kg, per litre of solution about 0.88 kg/kg); the brief's 95 % solvent recovery; the USP-NF proposed monograph's impurity tests (residual TN, nitromethane, methanol, ethanol, polyoxymethylene dimethyl ethers) which point at ethanol in the finishing | 2026-12-10 |
 | SRC-2 | Lodeiro, Turner, Achterberg, Gregson, Reid, Clegg (2021), J. Chem. Eng. Data 66:437-455, doi:10.1021/acs.jced.0c00744 (accepted manuscript, NSF PAR 10280688) | solid-liquid equilibria of tris and of tris in aqueous tris hydrochloride, NaCl and tris sulfate solutions, 5 to 45 C; independent tris solubility in water (278.2 K 3.628 to 318.2 K 8.663 mol/kg); the thermodynamic pKa of TrisH+ 8.07 at 25 C (quoted from Bates and Hetzer). It reports no solubility of solid tris hydrochloride | opened 2026-12-10 |
 | SRC-3 | thermo 0.6.1 and chemicals 1.5.2 (C. Bell and contributors, MIT), package values (library ADR 0037) | liquid molar volume, heat capacity and latent heat of water and ethanol, each with its method (process/materials.yaml); underlying works not read here | 2026-12-10 |
 | SRC-4 | cheme chemistry speciation (core, `acid_base.yml`, Davies, refused above I = 0.5 mol/kg) | end point pH of the 1:1 salt 4.64 at 0.1 mol/kg and 4.43 at 0.3 mol/kg, pK' 8.08; the demand 1 mol of HCl per mol of tris | run 2026-12-10 |
-| SRC-5 | Supplier product pages (Sigma-Aldrich tris hydrochloride, found by web search): water solubility 0.667 g/mL, melting point about 150 to 152 C, loss on drying at 110 C of at most 0.2 %, as listed | order of the salt's solubility, the drying limit; no process information | read as search snippets 2026-12-10, facts only |
+| SRC-5 | Supplier product pages (a supplier's tris hydrochloride page, found by web search): water solubility 0.667 g/mL (0.67 to 0.9 kg/kg by the same two readings), melting point about 150 to 152 C, loss on drying at 110 C of at most 0.2 %, as listed | order of the salt's solubility, the drying limit; no process information | read as search snippets 2026-12-10, facts only |
+| SRC-6 | UN Statistics Division, correspondence HS 2022 to CPC Ver. 2.1 (as listed on worldoftaxonomy.com) | HS 2922.19 (amino-alcohols and their salts) maps to CPC 34150 | read 2026-12-10 |
 
 Searched without success (2026-12-10): a patent, paper or handbook describing the preparation and
 crystallisation of tris hydrochloride (Google Patents and web searches in English and Chinese return the
@@ -49,24 +55,30 @@ drying-rate model, every other duration is ASSUMED. The recipe closes the flowsh
 **D-004 Feeds, ratios and the crystallisation.** Set by three design specifications (core ADR 0070): the capacity
 (the base feed, with the acid at 1.0003 mol per mol of base, a 0.03 % excess so that the dosing ends on the acid
 side of the end point), the water in the crystalliser's feed (1.2 kg per kg of salt, 45 wt%, set by the bottoms
-purge: there is no fresh water, the acid's 0.61 kg of water per kg of base leaves with the evaporator's
-condensate and the purge), and the ethanol (3.0 kg per kg of water, the make-up being the 3.8 g/kg that the
-recovery, the purge and the product's residue take). All ASSUMED: no open source gives the concentration, the
-antisolvent ratio or the yield. The yield is imposed at 80 % of the dissolved salt per pass (the 20 % goes back
-with the recycled bottoms, so the plant yield on tris is 98 %, the purge and the product's dissolved salt the
-loss); the salt's solubility at 20 C in water (561 g/L, 0.667 g/mL on a supplier page) bounds the solution's
-concentration (45 wt%), and the ethanol is the same antisolvent that the dossier infers (USP-NF test). The
-centrifuge cake holds 0.15 kg of liquor per kg after an ethanol wash; the dryer takes it to 0.3 wt% volatiles
-(ethanol 0.22, water 0.08 wt%), at 323 K because the salt is hygroscopic (SRC-5). The model product is 99.7 wt%
-salt; the compendial assay (the monograph is proposed, not final) is not modelled.
+purge, 3.2 %: there is no fresh water, the acid's 0.61 kg of water per kg of base leaves with the evaporator's
+condensate and the purge), and the ethanol (3.0 kg per kg of water; the make-up, 0.227 kg per kg of salt, replaces
+the 5 % recovery loss of D-006, the purge's and the product's ethanol). All ASSUMED: no open source gives the
+concentration, the antisolvent ratio or the yield. The yield is imposed at 80 % of the dissolved salt per pass (the
+20 % goes back with the recycled bottoms, so the plant yield on tris is 99.2 %, the purge and the product's dissolved
+salt the loss; corrected after review from 98 %). *Solubility (corrected after review):* the one point found, 561 g/L
+at 20 C (SRC-1) and 0.667 g/mL (SRC-5), is 0.56 to 0.9 kg of salt per kg of water depending on whether the litre is of
+water or of solution, not 1.5 kg/kg as first stated; the crystalliser's feed of 0.83 kg per kg (45 wt%, at 313 K) is
+therefore near saturation, and above it on the lower reading at 20 C. A measured solubility would set the evaporator's
+end point; until then the feed is kept warm (313 K) to the crystalliser. The ethanol is the antisolvent that the
+dossier infers (USP-NF test). The centrifuge cake holds 0.15 kg of liquor per kg after an ethanol wash; the dryer
+takes it to 0.3 wt% volatiles (ethanol 0.22, water 0.08 wt%), at 323 K because the salt is hygroscopic (SRC-5). The
+model product is 99.7 wt% salt; the compendial assay (the monograph is proposed, not final) is not modelled.
 
 **D-005 Neutralisation.** A conversion step on the base: the base crystals dissolve and react with the acid to
 the dissolved salt, all of the base converting, the acid fed at 1.0003 mol per mol. The heat of reaction is the
 heat of solution of solid tris in excess dilute hydrochloric acid, -29.8 kJ/mol (NBS SRM 724, SRC-1), taken for
-the dissolution and the neutralisation together (ASSUMED, no concentration correction): 8.8 kW year average
-(0.28 GJ a batch). By hand, the adiabatic rise of the charge (201.9 kg/h x about 3.0 kJ/(kg K), 31.7 MJ/h) is
-about 50 K, from 298 K to about 348 K, below the boiling point of the solution: no decomposition is possible
-(neither tris nor its salt is an energetic compound), so no Stoessel class applies and the screening is not
+the dissolution and the neutralisation together (ASSUMED, no concentration correction): 0.403 kmol/h x 29.8 MJ/kmol
+= 12.0 MJ/h, 3.33 kW as a year average, about 0.084 GJ a batch released over the hour of dosing (about 23 kW).
+*Corrected after review:* the first build stated 8.8 kW; that is the cooling duty Q1 of the conversion step, which
+also carries the agitator's ASSUMED 8 kW, less the 2.5 kW that warm the charge to 313 K; the recipe repeated it and is
+corrected. The adiabatic rise of the charge (201.9 kg/h x about 3.1 kJ/(kg K), 12.0 MJ/h) is 19.1 K, from 298 K to
+about 317 K (not about 50 K as first stated), well below the boiling point of the solution: no decomposition is
+possible (neither tris nor its salt is an energetic compound), so no Stoessel class applies and the screening is not
 run by core (no semi-batch); the dosing is on the pH. End point (SRC-4): pH 4.64 at 0.1 mol/kg and 4.43 at 0.3
 mol/kg, 1 mol of HCl per mol of base; the speciation is refused above 0.5 mol/kg, so the solution at 3 mol/kg is
 not covered (L-3). The solution is carbon-treated and polish-filtered (lca consumables).
@@ -75,8 +87,12 @@ not covered (L-3). The solution is carbon-treated and polish-filtered (lca consu
 water under vacuum (ASSUMED; with the recycle this removes the acid's water), the condensate to wastewater.
 C-101 is a component separator standing for the recipe's batch still: 99 % of the ethanol and 6 % of the water to
 the overhead (a distillate of about 5 wt% water, near the azeotrope at 95.6 wt% ethanol: a dehydration is not
-modelled, L-4), the salt non-volatile; the aqueous bottoms (19 wt% salt) go back to the dissolver with a 3.5 %
-purge that closes the water balance (D-004). The recycles are converged at S4 and S7 (core ADR 0060).
+modelled, L-4), the salt non-volatile; the aqueous bottoms (19 wt% salt) go back to the dissolver with a 3.2 %
+purge that closes the water balance (D-004). *The brief governs the recovery* (review finding 2): 95 % of the
+distillate returns to use and 5 % is lost (ASSUMED, the brief), half to air (vents, breathing, the centrifuge's and
+the dryer's off-gas: EAIR) and half to incineration (EINC), through the splitter L101; the make-up (ethanol-1) is
+0.227 kg per kg of salt. The first build's recovery (99 % with no further loss, 3.8 g/kg of make-up) is a scenario of
+the LCA (D-009). The recycles are converged at S7 and S4 (core ADR 0060).
 
 **D-007 Energy.** LP steam 350 kPa(a), cooling water 298/308 K, brine 263/268 K (ASSUMED). The reactor's, the
 crystalliser's duties come from cheme's models; the dryer's from core's dryer formula; the evaporator's and the
@@ -85,27 +101,46 @@ thermo package values, an ASSUMED reflux ratio of 1.5, the feed exchanger's heat
 as ASSUMED. Power ASSUMED per unit. Per kg of salt: 3.37 kWh of LP steam, 3.26 kWh to cooling water, 0.10 kWh to
 brine, 0.52 kWh of electricity.
 
-**D-008 PMI.** `cheme assess metrics`: PMI 1.48 kg/kg counting the acid's water (reagents 1.01, water 0.47,
-solvents 0.004, with the ethanol 4.5 kg/kg circulating and recovered); the PMI of the chain with tris-1 is in
-tris-1's DESIGN.md D-012 and the REPORT of the build.
+**D-008 PMI.** `cheme assess metrics`: PMI 1.71 kg/kg counting the acid's water (reagents 1.01, water 0.47,
+solvents 0.23: the ethanol make-up at the 95 % recovery, with 4.5 kg/kg circulating and recovered); of the ethanol
+leaving, 0.11 kg/kg is incinerated and 0.11 emitted. With tris-1's PMI (3.19 kg per kg of base, D-013 there) in place of
+the base's own mass, the chain's PMI is about 3.4 kg per kg of salt.
 
 **D-009 LCI and LCA.** lca/lca.yaml: a cradle-to-gate inventory per kg of dried salt at the plant gate,
-unpackaged (functional unit; the brief), with the base linked to tris-1's dataset, the acid to
-hydrogen-chloride-1, the ethanol to ethanol-1 (Atlas links, lca/mappings.yaml), the electricity of Germany
-(EEA ENER038 generation intensity, CC BY) and the steam as heat from natural gas (UK DESNZ factor, a PROXY for a
-German boiler); the GMP finishing area's utilities (scripts/gmp_overhead.py: fans, outdoor air heating,
-cooling) a separate, labelled sub-activity included in the base case and removable (sensitivity in results.md);
-the carbon, nitrogen and cleaning per batch are consumables, ASSUMED. Co-products: none; the wastewater is a
-treatment flow.
+unpackaged (functional unit; the brief), in the form of the TfS PCF Guideline v3; a *screening value, not a supplier
+PCF*. The base is linked to tris-1's dataset, the acid to hydrogen-chloride-1, the ethanol to ethanol-1 (Atlas links,
+lca/mappings.yaml; declared missing in this study, linked in the screening chain except the ethanol), the electricity
+of Germany (EEA ENER038 generation intensity, CC BY) and the steam as heat from natural gas (UK DESNZ factor, a PROXY for
+a German boiler); the GMP finishing area's utilities (scripts/gmp_overhead.py: fans, outdoor air heating, cooling) a
+separate, labelled sub-activity included in the base case and removable; the carbon, nitrogen and cleaning per batch
+are consumables, ASSUMED. Co-products: none; the wastewater is a treatment flow.
 
-Results. The committed lca/results.md: 1.07 kg CO2-eq per kg of salt from the utilities alone (LP steam 0.80, 74 %;
-electricity 0.15; the GMP finishing area 0.10, 10 %), the inputs being gaps. The screening chain (`cheme run
-scripts/lca_chain.py` after tris-1's, lca/chain-results.md) gives 6.00 kg CO2-eq per kg of tris hydrochloride, cradle-to-gate,
-climate change only, partial: the tris base 4.71 (79 %, 6.10 kg CO2-eq per kg of base from tris-1's chain), LP steam 0.80
-(13 %), hydrochloric acid 0.21 (3.5 %), electricity 0.15 (2.5 %), the GMP sub-activity 0.10 (1.7 %), brine and cooling water 0.02;
-the ethanol and the carbon are gaps. Sensitivity (lca/chain-sensitivity.md): the base's range from tris-1's best and worst cases
--29 % to +68 %; LP steam x 0.5 to x 1.5 -7 % to +7 %; without the GMP area -2 %; a 60 % crystallisation yield +5 %; renewable
-power -4 %. The result is the base's: the salt step adds about 1.3 kg CO2-eq per kg (steam, electricity, GMP, acid).
+- *Added after review* (finding 11): the incineration of the ethanol losses as a direct fossil CO2 emission (1.87 kg
+  per kg of waste, complete combustion, 0.21 kg per kg of salt); the effluent's organic carbon as fossil CO2
+  (wastewater-organic-kg); inbound road transport, 500 km (ASSUMED) for the base, the acid, the ethanol and the carbon;
+  `carbon_accounting:` (-1/+1, AR6 for the direct emissions; every carbon input fossil, including the synthetic
+  ethanol); ISIC 2100, CPC 34150 (SRC-6). The sea leg of the base from the US Gulf Coast (about 9000 km) is not counted:
+  no open sea-freight factor is packaged; at an ASSUMED 0.015 kg CO2-eq per t km it would add 0.10 kg per kg of salt.
+  The ethanol stays a gap (ethanol-1's ethylene has no open factor); at an ASSUMED 1 to 2 kg CO2-eq per kg it would add
+  0.23 to 0.45 kg per kg of salt. The ethanol lost to air is an NMVOC outside the IPCC list.
+- *The chain keeps tris-1's factors* (finding 14): the salt's chain copies tris-1's chain datasets into their own
+  folder and gives them tris-1's own factors (US grid, its estimates) under a prefix, so that the base is valued at
+  tris-1's chain value (7.01 kg CO2-eq per kg) and not re-valued with German factors.
+- *Results.* The committed lca/results.md is partial: 1.40 kg CO2-eq per kg of salt from what this study characterises
+  (LP steam 0.80, the incineration CO2 0.21, electricity 0.15, transport 0.11, the GMP area 0.10). The screening chain
+  (`cheme run scripts/lca_chain.py` after tris-1's, lca/screening/, not a library output) gives 7.03 kg CO2-eq per kg
+  of tris hydrochloride with tris-1's nitromethane placeholder: the base 5.41 (77 %), LP steam 0.80 (11 %), the
+  incineration CO2 0.21 (3 %), hydrochloric acid 0.21 (3 %), electricity 0.15, transport 0.11, the GMP area 0.10,
+  effluent, brine and cooling water 0.03. With nitromethane-1 chained in tris-1, **8.49 kg CO2-eq per kg** (8.7 to 8.9 with
+  the ethanol at an ASSUMED 1 to 2 kg/kg); with nitromethane-1 foreground only 7.52 (a lower bound).
+- *Sensitivity* (lca/screening/chain-sensitivity.md, ASSUMED ranges, on the 7.03 base): the base at tris-1's best and worst
+  cases -10 % and +63 %; tris-1's steam at its low end -9 %; the ethanol recovery as first built -3 %; the sea leg +1 %;
+  LP steam x 0.6 -5 %; without the GMP area -1 %; GMP area x 3 +3 %; acid x 2 +3 %; renewable power -3 %; a 60 %
+  crystallisation yield +5 %. The result is the base's: the salt step adds about 1.6 kg CO2-eq per kg.
+- *Data quality.* Core's TfS rating of the committed dataset (climate change, 15 exchanges): DQR 1.77 (TeR 3.00, GeR
+  1.00, TiR 1.30); PEF-style 2.28; primary data share 0 %; the weakest is the technological representativeness.
+  Geography proxies: UK DESNZ factors for steam, wastewater and road transport at a German site; the base made in the
+  US. Background factors AR5-based, direct emissions AR6 (core flags the method mix).
 
 **D-010 Hazards.** Hydrochloric acid 33 wt% is corrosive (glass-lined or rubber-lined vessels, scrubbed vents);
 ethanol is flammable (nitrogen-inerted crystalliser, centrifuge and dryer, grounding, Ex-rated area; the vapour

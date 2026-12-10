@@ -31,6 +31,9 @@ MM = {"H2O": 18.015, "MEOH": 32.042, "TRIS": 121.135, "TRIS_S": 121.135}
 METHANOL_WT = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 TRIS_15C = [4.593, 3.940, 3.363, 2.845, 2.382, 1.920, 1.455, 1.022, 0.6727, 0.3700, 0.2186]
 TRIS_25C = [5.780, 5.092, 4.450, 3.821, 3.223, 2.622, 2.009, 1.440, 0.9359, 0.5368, 0.2918]
+# 35 C at 70 wt% methanol: 2.503 as read from the archive.org text; it breaks the trend of its row (about 2.0 expected
+# from the 15 and 25 C rows) and may be an OCR error, not re-checked against the scanned page. The check at 288 K
+# uses the 15 C row only, so it does not depend on it.
 TRIS_35C = [7.261, 6.550, 5.827, 5.087, 4.366, 3.610, 2.813, 2.503, 1.356, 0.8443, 0.4266]
 SOURCE = "Schindler, Robinson, Bates 1968, J. Res. NBS 72A(2):141-148, Table 2"
 

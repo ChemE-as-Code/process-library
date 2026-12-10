@@ -5,14 +5,14 @@
   "boundary": "cradle-to-gate",
   "allocation": "mass",
   "inputs": {
-    "process.yaml": "sha256:b64b15d8eeae64b6b4f4576733f71de89c476a8f98c509cfc152e93adcc2d877",
+    "process.yaml": "sha256:5cf2028b82f700e62f4dc77570afb8201939d8912d8f26cf4d338141fb77c363",
     "process/materials.yaml": "sha256:d344bb4d75417ce9874360d46a347fc07ff09b49162024fa9cc6e4b221f1755a",
-    "process/flowsheet.yaml": "sha256:88f37c78bef2d28777e825ae093193d962e3109ce0ad608c535750c890ed871e",
-    "lca/lca.yaml": "sha256:853e586c1744ae3601bd987cf437a329e39f2821dbb8b30a809ee6349c382f5a",
-    "lca/factors.yaml": "sha256:fc755833ada17b43e56da210e04dfcc576c86ad12554a2cc8240ad8af1d17df5"
+    "process/flowsheet.yaml": "sha256:9b9f1c377b6c9af2b3213558fb66c5d0aaa185c8853225d91d01e39f0a9e53b6",
+    "lca/lca.yaml": "sha256:73adb13adcef1a68768e17b7b75ee302b0f38019f57cd7581136c900088cb49e",
+    "lca/factors.yaml": "sha256:7fa26cf80df10f8e4fbc308038b5bdd2902be36c3755138c42197dcd7b9ae9b8"
   },
-  "results": "sha256:e643b37c1b2195d92f72bde05f5376859b3af206766f0fe6abece9203eaff7f8",
-  "mapping": "sha256:e516295587e4da6ff331d31b89757e27d0734e8245015126082aa8d52b6a72f1",
+  "results": "sha256:6b5ec8c1abd9338671e2dbb95edc54dc922f54daee77a30054a1f3ff28c80c21",
+  "mapping": "sha256:fcd3c838dd1354139be8b2818a146d3a1d9e98cc02dd3efb62f5b977b61dbbf6",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -54,7 +54,7 @@
     {
       "id": "climate-change",
       "unit": "kg CO2-eq",
-      "method": "GWP100 (DESNZ 2026: AR4/AR5; EEA: CO2e; direct emissions: IPCC 2021)"
+      "method": "GWP100: direct emissions IPCC 2021 (AR6); the DESNZ 2026 and EEA factors are AR5-based (not re-characterised, see DESIGN.md D-009)"
     }
   ],
   "settings": {
@@ -69,7 +69,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 5,
+    "gaps": 6,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -81,27 +81,66 @@
       "feed:LPS": "PROXY",
       "product:PROD": "none",
       "product:WW": "PROXY",
+      "product:EINC": "gap",
+      "product:EAIR": "none",
       "product:CW": "ESTIMATE",
       "product:BRINE": "ESTIMATE",
+      "emission:ETOH": "none",
+      "emission:H2O": "none",
+      "emission:HCL": "none",
+      "emission:TRIS": "none",
+      "emission:TRISHCL": "none",
+      "emission:TRISHCL_S": "none",
+      "emission:TRIS_S": "none",
+      "emission:CO2": "PUBLISHED",
       "consumable:activated-carbon": "gap",
       "disposal:consumable.activated-carbon": "gap",
       "consumable:gmp-hvac-electricity": "PUBLISHED",
-      "consumable:gmp-hvac-heat": "PROXY"
+      "consumable:gmp-hvac-heat": "PROXY",
+      "transport:inbound-road": "PROXY"
     }
   },
   "data_quality": {
     "TeR": 3.0,
     "GeR": 1.0,
-    "TiR": 1.0,
-    "dqr": 1.6667,
-    "P": 3.9906,
+    "TiR": 1.3035,
+    "dqr": 1.7678,
+    "P": 3.833,
     "C": 4.0,
-    "dqr_pef": 2.2476,
+    "dqr_pef": 2.2841,
     "primary_share": 0.0,
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 12
+    "exchanges": 15
+  },
+  "pcf": {
+    "category": "climate-change",
+    "unit": "kg CO2-eq",
+    "functional_unit": "1 kg PROD",
+    "biogenic_method": "minus-one-plus-one",
+    "ccu_rule": "cut-off",
+    "ccs": "technosphere",
+    "fossil": 1.403663815,
+    "dluc": 0.0,
+    "other_biogenic": 0.0,
+    "biogenic_co2_characterised": 0.0,
+    "excluding": 1.403663815,
+    "withdrawal": -0.0,
+    "withdrawal_other": 0.0,
+    "stored_biogenic": 0.0,
+    "including": 1.403663815,
+    "product_carbon": 0.305093554,
+    "biogenic_carbon": 0.0,
+    "fossil_carbon": 0.305093554,
+    "ccu_carbon": 0.0,
+    "ccu_non_fossil_carbon": 0.0,
+    "biogenic_co2_emitted": 0.0,
+    "biogenic_co2_uptake": 0.0,
+    "stored_co2": 0.0,
+    "background_uptake": [],
+    "problems": [],
+    "headline": 1.403663815
   },
   "balance": {
     "dataset": "tris-hydrochloride-from-tris-base-and-hydrochloric-acid-by-drowning-out-crystallisation-with-ethanol-500-t-a",
@@ -119,46 +158,46 @@
     ],
     "mass": {
       "unit": "kg",
-      "in": 93.748621286,
-      "out": 93.748514286,
-      "residual": 0.000107,
-      "relative": 1e-06,
+      "in": 107.745114286,
+      "out": 107.745314286,
+      "residual": -0.0002,
+      "relative": -2e-06,
       "closed": true
     },
     "mass_unassessable": null,
     "elements": {
       "C": {
-        "in": 19.479199571,
-        "out": 19.479481906,
-        "residual": -0.000282335,
-        "relative": -1.4e-05,
+        "in": 26.801683426,
+        "out": 26.802143352,
+        "residual": -0.000459925,
+        "relative": -1.7e-05,
         "closed": true
       },
       "Cl": {
-        "in": 14.286782697,
-        "out": 14.285696039,
-        "residual": 0.001086657,
-        "relative": 7.6e-05,
+        "in": 14.274974457,
+        "out": 14.273929271,
+        "residual": 0.001045186,
+        "relative": 7.3e-05,
         "closed": true
       },
       "H": {
-        "in": 8.242752232,
-        "out": 8.242820224,
-        "residual": -6.7992e-05,
-        "relative": -8e-06,
+        "in": 10.083568631,
+        "out": 10.083670137,
+        "residual": -0.000101505,
+        "relative": -1e-05,
         "closed": true
       },
       "N": {
-        "in": 5.642657787,
-        "out": 5.642739095,
-        "residual": -8.1308e-05,
-        "relative": -1.4e-05,
+        "in": 5.637997883,
+        "out": 5.63809186,
+        "residual": -9.3977e-05,
+        "relative": -1.7e-05,
         "closed": true
       },
       "O": {
-        "in": 45.911514713,
-        "out": 45.912062735,
-        "residual": -0.000548022,
+        "in": 50.761175602,
+        "out": 50.76176538,
+        "residual": -0.000589778,
         "relative": -1.2e-05,
         "closed": true
       }
@@ -170,20 +209,23 @@
     "carbon": {
       "unit": "kg C",
       "inputs": {
-        "fossil": 19.479199571,
+        "fossil": 26.801683401,
         "biogenic": 0.0,
         "atmospheric": 0.0
       },
       "outputs": {
-        "products": 19.26089618,
-        "outputs": 0.218585726
+        "products": 19.260952686,
+        "outputs": 0.19770222,
+        "emissions": 3.671657413
       },
-      "declared_outputs": {},
-      "in": 19.479199571,
-      "out": 19.479481906,
-      "residual": -0.000282335,
-      "relative": -1.4e-05,
-      "closed": true,
+      "declared_outputs": {
+        "fossil": 19.458654906
+      },
+      "in": 26.801683401,
+      "out": 23.130312319,
+      "residual": 3.671371083,
+      "relative": 0.136983,
+      "closed": false,
       "mismatched": [],
       "problems": []
     },
@@ -191,8 +233,8 @@
       "unit": "kWh",
       "inputs": {
         "electricity": 33.0,
-        "steam": 212.807,
-        "heat rejected": 212.06301
+        "steam": 212.75,
+        "heat rejected": 212.02948
       },
       "outputs": {},
       "closure": 0.0,
@@ -205,10 +247,13 @@
     "excluded": {
       "consumable:gmp-hvac-electricity": "energy: in the energy closure",
       "consumable:gmp-hvac-heat": "energy: in the energy closure",
+      "emission:CO2": "estimated (emission_estimates ethanol-incineration): an emission-factor estimate, outside the flowsheet's mass balance",
       "feed:LPS": "energy: in the energy closure",
       "feed:POWER": "energy: in the energy closure",
       "product:BRINE": "energy: in the energy closure",
-      "product:CW": "energy: in the energy closure"
+      "product:CW": "energy: in the energy closure",
+      "product:EAIR": "counted by its emission:* or resource:* exchanges",
+      "transport:inbound-road": "unit tkm: not a mass"
     },
     "cutoff": {
       "emission-excluded:ethanol-breathing": {

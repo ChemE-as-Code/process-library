@@ -1,6 +1,7 @@
 """The cradle-to-gate screening chain of tris-1 (DESIGN.md D-012): the library's upstream entries linked into the study.
 
-Run with `cheme run scripts/lca_chain.py` (about 5 minutes). Why a script: core resolves a `dataset:` background
+Run with `cheme run scripts/lca_chain.py` (about 5 minutes) with the pinned core (cheme-as-code 1.14.0 at
+067587fa5985952c087d02f14ed36b61f40fc86a; the script calls the `cheme` on the PATH). Why a script: core resolves a `dataset:` background
 only inside the study's own folder, and the library's datasets (hydrogen-1, formaldehyde-1, ...) leave their own
 inputs (natural gas, power, steam, water, cooling water) without a background: linked from lca/lca.yaml alone, they
 are all gaps and the footprint has no total (the library's rule, ADR 0029). This script builds, in build/chain/ (a copy,
@@ -9,18 +10,24 @@ never the committed files), the chain that open factors allow:
 1. copies of the library datasets of the purchased inputs and of their own purchased inputs (hydrogen-1,
    formaldehyde-1, methanol-1, nitric-acid-1, ammonia-1) into build/chain/lca/datasets/, and gives each exchange
    that lacks a background the open factor of its kind (MAP below): natural gas by its upstream (well-to-tank)
-   factor only, because its combustion CO2 is already a characterised emission of the dataset, electricity the US
+   factor only, because its combustion CO2 is already a characterised emission of the dataset; methanol-1's syngas
+   by the screening estimate syngas-smr-kg (the reformer's CO2 and the gas's upstream, lca/factors.yaml); electricity the US
    Gulf Coast grid, steam heat, cooling water, process water and wastewater the project factors of lca/factors.yaml;
 2. the nitromethane placeholder: scripts/nitromethane-proxy/ (a Tier 0 stoichiometric estimate, CH4 + HNO3 ->
    CH3NO2 + H2O at an ASSUMED efficiency) generated with `cheme assess lci-estimate --write`, its inputs linked to
    the nitric-acid-1 copy and to natural gas, its energy to the project factors;
-3. lca/lca.yaml with the three `missing:` flows (formalin, nitromethane, hydrogen) turned into `dataset:` links;
-4. `cheme assess lca --write` in build/chain/, and the results copied to lca/chain-results.md and
-   lca/chain-contributions.csv (the committed lca/results.md stays the library's partial result).
+3. lca/lca.yaml with the four `missing:` flows (formalin, nitromethane, hydrogen, methanol make-up) turned into
+   `dataset:` links;
+4. `cheme assess lca --write` in build/chain/, and the results copied to lca/screening/chain-results.md and
+   lca/screening/chain-contributions.csv (the committed lca/results.md stays the library's partial result);
+5. two probes, in a separate copy (build/chain-probe/): the same study with the process water relinked to nitric-acid-1's acid and to methanol-1's
+   methanol, so that their cradle-to-gate factors per kg (as linked here) are written to
+   lca/screening/chain-probes.csv for scripts/lca_sensitivity.py (the nitromethane-1 arithmetic).
 
-The gaps that remain (KOH, triethylamine, oxalic acid, carbon, Raney nickel, the incineration and metal recovery,
-the syngas of methanol-1 counted as natural gas upstream only: the reformer's CO2 is not in it) are listed in
-lca/chain-results.md: the chain is a screening carbon footprint, never a complete LCA.
+The files in lca/screening/ are NOT outputs of the library's `cheme assess lca --write`: they are this script's
+screening, run on a scratch copy. The gaps that remain (KOH, triethylamine, oxalic acid, carbon, Raney nickel, the
+incinerator's own inputs and the metal recovery) are listed in lca/screening/chain-results.md: the chain is a
+screening carbon footprint, never a complete LCA.
 """
 
 from __future__ import annotations
@@ -43,7 +50,7 @@ COPY = ["hydrogen-1", "formaldehyde-1", "methanol-1", "nitric-acid-1", "ammonia-
 # exchange key -> (factor id, note): the open factor of its kind (projects' lca/factors.yaml)
 MAP = {
     "feed:NG": "natural-gas-upstream-kg", "feed:NGF": "natural-gas-upstream-kg", "feed:NATGAS": "natural-gas-upstream-kg",
-    "feed:SYNGAS": "natural-gas-upstream-kg",
+    "feed:SYNGAS": "syngas-smr-kg",
     "feed:DMW": "water-kg", "feed:PW": "water-kg", "feed:WATER": "water-kg", "feed:BFW": "water-kg",
     "feed:POWER": "egrid-2023:electricity-us-srmv",
     "feed:LPS": "steam-heat", "feed:MPS": "steam-heat", "feed:HPS": "steam-heat",
@@ -60,7 +67,15 @@ FLOWS = {
     "feed:FORMALIN": ("formaldehyde-1", "product:FORMALIN"),
     "feed:H2F": ("hydrogen-1", "product:H2"),
     "feed:NMF": ("nitromethane-proxy", "product:NM"),
+    "feed:MUF": ("methanol-1", "product:MEOH"),
 }
+OUT = ROOT / "lca" / "screening"
+PROBES = {"nitric-acid-1": "product:ACID", "methanol-1": "product:MEOH"}
+HEADER = ("# Screening chain of tris-1 (scripts/lca_chain.py)\n\n"
+          "Not a library LCA output. Written by `cheme run scripts/lca_chain.py`, which links the library's upstream datasets to open "
+          "factors in a scratch copy (build/chain/) and runs `cheme assess lca --write` there; core's report follows, and its own "
+          "\"generated by\" line refers to that scratch run. A screening carbon footprint, not a complete LCA and not a supplier PCF; "
+          "the committed lca/results.md is the library's partial result.\n\n")
 
 
 def run(args: list[str], cwd: Path) -> str:
@@ -123,19 +138,41 @@ def main() -> int:
             name, product = FLOWS[f["key"]]
             f.pop("missing", None)
             f["dataset"] = {"path": f"lca/datasets/{name}.yaml", "product": product}
-    (WORK / "lca" / "lca.yaml").write_text(yaml.safe_dump(lca, sort_keys=False, width=200, allow_unicode=True), encoding="utf-8")
+    lca_text = yaml.safe_dump(lca, sort_keys=False, width=200, allow_unicode=True)
+    (WORK / "lca" / "lca.yaml").write_text(lca_text, encoding="utf-8")
     log = run(["assess", "lca", "--write"], WORK)
     (ROOT / "build").mkdir(exist_ok=True)
     (ROOT / "build" / "chain.log").write_text(log, encoding="utf-8")
     res = WORK / "lca" / "results.md"
-    if res.exists():
-        head = ("# Screening chain of tris-1 (scripts/lca_chain.py)\n\nThe library's upstream datasets linked to open factors; a screening carbon footprint, not a complete LCA. "
-                "Generated by `cheme run scripts/lca_chain.py`; the committed lca/results.md is the library's partial result.\n\n")
-        (ROOT / "lca" / "chain-results.md").write_text(head + res.read_text(encoding="utf-8"), encoding="utf-8")
-        shutil.copy(WORK / "lca" / "results.csv", ROOT / "lca" / "chain-contributions.csv")
-        print("written lca/chain-results.md")
-    else:
+    if not res.exists():
         print("no results; see build/chain.log")
+        return 1
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "chain-results.md").write_text(HEADER + res.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    (OUT / "chain-contributions.csv").write_text((WORK / "lca" / "results.csv").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    print("written lca/screening/chain-results.md")
+    # probes: the cradle-to-gate factor per kg of a linked dataset, read through the process water's row
+    rows = ["dataset,product,kg_co2e_per_kg"]
+    probe = ROOT / "build" / "chain-probe"   # a separate copy: build/chain/ stays the chain tris-hydrochloride-1 reads
+    if probe.exists():
+        shutil.rmtree(probe)
+    shutil.copytree(WORK, probe)
+    for name, product in PROBES.items():
+        study = yaml.safe_load(lca_text)
+        for f in study["flows"]:
+            if f["key"] == "feed:PW":
+                for k in ("factor", "proxy"):
+                    f.pop(k, None)
+                f["dataset"] = {"path": f"lca/datasets/{name}.yaml", "product": product}
+        (probe / "lca" / "lca.yaml").write_text(yaml.safe_dump(study, sort_keys=False, width=200, allow_unicode=True), encoding="utf-8")
+        run(["assess", "lca", "--write"], probe)
+        with (probe / "lca" / "results.csv").open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("scenario") == "baseline" and r.get("key") == "feed:PW" and float(r.get("quantity") or 0) > 0:
+                    val = float(r["impact"]) / float(r["quantity"])
+                    rows.append(f"{name},{product},{val:.5f}")
+                    print(f"probe {name} {product}: {val:.4f} kg CO2-eq per kg")
+    (OUT / "chain-probes.csv").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     return 0
 
 

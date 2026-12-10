@@ -1,9 +1,12 @@
 """Sensitivity of tris-1's screening chain to the assumptions that drive it (DESIGN.md D-012).
 
-Run with `cheme run scripts/lca_sensitivity.py` after `scripts/lca_chain.py`. It reads lca/chain-contributions.csv (the
-contribution of each flow to the climate-change result of the chain, kg CO2-eq per kg of tris) and re-scales the flows
-a driver touches; the model is linear in the flows, so the arithmetic is exact for these scalings. Writes
-lca/chain-sensitivity.md. The scalings are ASSUMED ranges, not data: they show which assumption moves the result.
+Run with `cheme run scripts/lca_sensitivity.py` after `scripts/lca_chain.py`. It reads
+lca/screening/chain-contributions.csv (the contribution of each flow to the climate-change result of the chain, kg CO2-eq
+per kg of tris) and lca/screening/chain-probes.csv (the chain's factors per kg of nitric-acid-1's acid and of
+methanol-1's methanol), re-scales the flows a driver touches and adds what a scenario adds; the model is linear in the
+flows, so the arithmetic is exact for these scalings. Writes lca/screening/chain-sensitivity.md. The scalings are
+ASSUMED ranges, not data: they show which assumption moves the result. Nothing here is an output of
+`cheme assess lca --write`.
 """
 
 from __future__ import annotations
@@ -12,49 +15,96 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = {}
-with (ROOT / "lca" / "chain-contributions.csv").open(encoding="utf-8") as fh:
+SCR = ROOT / "lca" / "screening"
+BASE: dict[str, float] = {}
+QTY: dict[str, float] = {}
+with (SCR / "chain-contributions.csv").open(encoding="utf-8") as fh:
     for row in csv.DictReader(fh):
-        if row["key"] != "total":
-            BASE[row["key"]] = float(row["impact"])
+        if row["scenario"] == "baseline" and row["category"] == "climate-change" and row["key"] != "total" and row["impact"]:
+            BASE[row["key"]] = BASE.get(row["key"], 0.0) + float(row["impact"])
+            QTY[row["key"]] = float(row["quantity"] or 0)
+PROBE: dict[str, float] = {}
+with (SCR / "chain-probes.csv").open(encoding="utf-8") as fh:
+    for row in csv.DictReader(fh):
+        PROBE[row["dataset"]] = float(row["kg_co2e_per_kg"])
 
+STEAM = "feed:LPS"
 FEEDS = ["feed:FORMALIN", "feed:NMF", "feed:H2F"]
-# nitromethane-1 (the reviewed library entry, branch feat/nitromethane-1, not yet on main): per kg of nitromethane,
-# mass-allocated foreground screening, as the coordinator reported it (N2O 2.09, CO2 0.90, electricity 0.22); the Atlas
-# build reads the dataset through lca/mappings.yaml, these numbers only scale the chain's placeholder line here
-NM1 = {"mass allocation": 3.21, "energy allocation": 1.88, "N-mole allocation": 4.22, "N2O 0.15 %": 1.4, "N2O 3 %": 7.3}
-PLACEHOLDER_PER_KG = BASE["feed:NMF"] / 0.645774  # the placeholder's kg CO2-eq per kg of nitromethane
+GRID = ["feed:POWER", "product:CW", "product:CHW", "product:BRINE", "consumable:gmp-hvac-electricity"]
+NM_KG = QTY["feed:NMF"]                       # kg of nitromethane per kg of tris
+PLACEHOLDER = BASE["feed:NMF"] / NM_KG        # the placeholder's kg CO2-eq per kg of nitromethane
+EF_MEOH = PROBE["methanol-1"]
+EF_ACID = PROBE["nitric-acid-1"]
+EF_H2 = BASE["feed:H2F"] / QTY["feed:H2F"]
+# direct CO2 of the two incineration estimates, kg per kg of tris (lca/lca.yaml emission_estimates):
+# purge 0.2382 kg x 0.5889, methanol losses 0.2546 kg x 1.3526
+CO2_PURGE, CO2_MLINC = 0.1403, 0.3443
+
+# nitromethane-1 (the reviewed entry, branch feat/nitromethane-1, not yet on main), per kg of nitromethane, mass
+# allocation (20.8 %): foreground only 3.207 (N2O 2.085, CO2 0.898, electricity 0.224); its inputs that are gaps there,
+# per kg of nitromethane: nitric acid 60 wt% 1.5605 kg, propane 0.7934 kg, LP steam 2.4646 kWh, process water 0.4920 kg,
+# cooling water 6.792 kWh, wastewater 1.6787 kg; chained here with this chain's factors (propane as natural gas
+# upstream only, ASSUMED: its carbon leaving as CO2 is already in the 0.898)
+NM1_FOREGROUND = 3.207
+NM1_CHAINED = (NM1_FOREGROUND + 1.5605 * EF_ACID + 0.7934 * 0.4658 + 2.4646 * 0.2361 + 0.4920 * 0.0001913
+               + 6.792 * 0.003364 + 1.6787 * 0.00017088)
+NM1_ARITH = (f"{NM1_FOREGROUND} + 1.5605 kg acid x {EF_ACID:.3f} + 0.7934 kg propane x 0.4658 + 2.4646 kWh steam x 0.2361 "
+             f"+ water, cooling water and wastewater 0.026 = {NM1_CHAINED:.2f}")
+FORMRED_CH2O = 0.0916   # kg CH2O per kg of tris that FORMRED turns into 0.0977 kg of methanol (S7 + S12 less S15, D-006)
+
+
+def total(scale: dict[str, float], add: float = 0.0) -> float:
+    return sum(v * scale.get(k, 1.0) for k, v in BASE.items()) + add
+
+
+def nm(v: float) -> dict[str, float]:
+    return {"feed:NMF": v / PLACEHOLDER}
+
+
 SCENARIOS = [
-    ("base case (chain)", {}),
-    ("LP steam x 0.5 (heat integration or MVR on the columns, reflux 1.0)", {"feed:LPS": 0.5}),
-    ("LP steam x 1.5 (no recovery of the feed exchangers, reflux 2.0)", {"feed:LPS": 1.5}),
-    ("nitromethane placeholder x 0.5 (a better route than the 50 % placeholder)", {"feed:NMF": 0.5}),
-    ("nitromethane placeholder x 2 (a poorer route)", {"feed:NMF": 2.0}),
-    ("nitromethane placeholder x 4", {"feed:NMF": 4.0}),
-    ("yield on nitromethane 90 % instead of 78 % (mother-liquor purge 2 % instead of 6 %): the three feeds x 0.867", {k: 0.867 for k in FEEDS}),
-    ("formalin x 1.5 (the methanol's reforming CO2 is missing in the chain)", {"feed:FORMALIN": 1.5}),
-    ("hydrogen x 0.1 (green hydrogen)", {"feed:H2F": 0.1}),
-    ("grid electricity x 0 (renewable power: power, cooling water and brine)", {"feed:POWER": 0.0, "product:CW": 0.0, "product:BRINE": 0.0}),
-    *[(f"nitromethane-1 instead of the placeholder, {k} ({v} kg CO2-eq per kg of nitromethane)", {"feed:NMF": v / PLACEHOLDER_PER_KG}) for k, v in NM1.items()],
-    ("steam x 0.5, nitromethane x 0.5, yield 90 %", {"feed:LPS": 0.5, "feed:NMF": 0.5 * 0.867, "feed:FORMALIN": 0.867, "feed:H2F": 0.867}),
-    ("steam x 1.5, nitromethane x 4, yield 78 %", {"feed:LPS": 1.5, "feed:NMF": 4.0}),
+    ("base case (chain; steam at the conservative reflux 1.5, the nitromethane placeholder)", {}, 0.0),
+    ("LP steam at the low end of D-010 (reflux 0.5, 70 % of the sensible heat recovered: 5.83 instead of 9.36 kWh/kg)", {STEAM: 5.83 / 9.36}, 0.0),
+    ("LP steam x 1.2 (reflux 2.0)", {STEAM: 1.2}, 0.0),
+    ("solvent recovery as first built (98.5 % and 99.5 %, no 5 % loss): no make-up, no methanol incinerated; methanol-neutral, so no by-product to allocate",
+     {"feed:MUF": 0.0, "transport:inbound-road": 1 - 0.508 / 2.995}, -CO2_MLINC),
+    ("FORMRED does not run: the excess formaldehyde survives (formals) to the purges and effluent: +0.098 kg methanol make-up, -0.006 kg hydrogen, its carbon to CO2",
+     {}, 0.0977 * EF_MEOH - 0.0062 * EF_H2 + FORMRED_CH2O * 12.011 / 30.026 * 44.01 / 12.011),
+    ("yield on nitromethane 78 % instead of 87 % (the first build's purge-limited loop): the three feeds x 1.115", {k: 1.115 for k in FEEDS}, 0.0),
+    ("yield on nitromethane 90 %: the three feeds x 0.967", {k: 0.967 for k in FEEDS}, 0.0),
+    ("hydrogen x 0.1 (green hydrogen)", {"feed:H2F": 0.1}, 0.0),
+    ("grid electricity x 0 (renewable power: power, cooling, chilled water, brine, GMP area)", {k: 0.0 for k in GRID}, 0.0),
+    ("transport x 2 (1000 km)", {"transport:inbound-road": 2.0}, 0.0),
+    ("without the GMP finishing sub-activity", {"consumable:gmp-hvac-electricity": 0.0, "consumable:gmp-hvac-heat": 0.0}, 0.0),
+    ("nitromethane placeholder x 0.5", {"feed:NMF": 0.5}, 0.0),
+    ("nitromethane placeholder x 2", {"feed:NMF": 2.0}, 0.0),
+    (f"nitromethane-1, foreground only, mass allocation ({NM1_FOREGROUND} per kg NM): a LOWER BOUND", nm(NM1_FOREGROUND), 0.0),
+    (f"nitromethane-1 chained, mass allocation ({NM1_CHAINED:.2f} per kg NM: {NM1_ARITH})", nm(NM1_CHAINED), 0.0),
+    ("nitromethane-1 chained, energy allocation (x 12.2/20.8)", nm(NM1_CHAINED * 12.2 / 20.8), 0.0),
+    ("nitromethane-1 chained, N-mole shares (x 27.3/20.8)", nm(NM1_CHAINED * 27.3 / 20.8), 0.0),
+    ("nitromethane-1 chained, N2O x 3 (its ASSUMED N2O, 2.085 of the 3.207)", nm(NM1_CHAINED + 2 * 2.085), 0.0),
+    ("nitromethane-1 chained, N2O abated by 90 %", nm(NM1_CHAINED - 0.9 * 2.085), 0.0),
+    ("best case: steam low end, nitromethane-1 chained with N2O abated by 90 %, yield 90 %, recovery as first built",
+     {STEAM: 5.83 / 9.36, "feed:NMF": (NM1_CHAINED - 0.9 * 2.085) / PLACEHOLDER * 0.967, "feed:FORMALIN": 0.967, "feed:H2F": 0.967, "feed:MUF": 0.0}, -CO2_MLINC),
+    ("worst case: steam x 1.2, nitromethane-1 chained with N2O x 3, yield 78 %, FORMRED does not run",
+     {STEAM: 1.2, "feed:NMF": (NM1_CHAINED + 2 * 2.085) / PLACEHOLDER * 1.115, "feed:FORMALIN": 1.115, "feed:H2F": 1.115},
+     0.0977 * EF_MEOH - 0.0062 * EF_H2 + FORMRED_CH2O * 12.011 / 30.026 * 44.01 / 12.011),
 ]
-
-
-def total(scale: dict[str, float]) -> float:
-    return sum(v * scale.get(k, 1.0) for k, v in BASE.items())
 
 
 def main() -> int:
     base = total({})
     lines = ["# Sensitivity of the screening chain of tris-1 (scripts/lca_sensitivity.py)", "",
-             f"Climate change, kg CO2-eq per kg of tris base, cradle-to-gate; base case {base:.2f} (partial: gaps listed in lca/chain-results.md). "
-             "The scalings are ASSUMED ranges.", "", "| scenario | kg CO2-eq per kg | change |", "|---|---|---|"]
-    for name, scale in SCENARIOS:
-        t = total(scale)
+             "Not a library LCA output: arithmetic on lca/screening/chain-contributions.csv (scripts/lca_chain.py). "
+             f"Climate change, kg CO2-eq per kg of tris base, cradle-to-gate; base case {base:.2f} (partial: the gaps are listed in "
+             "lca/screening/chain-results.md). The scalings are ASSUMED ranges. Chain factors used: methanol-1 "
+             f"{EF_MEOH:.3f} per kg, nitric-acid-1 (60 wt%) {EF_ACID:.3f} per kg, hydrogen-1 {EF_H2:.2f} per kg; the placeholder "
+             f"nitromethane {PLACEHOLDER:.2f} per kg; {NM_KG:.4f} kg of nitromethane per kg of tris.", "",
+             "| scenario | kg CO2-eq per kg | change |", "|---|---|---|"]
+    for name, scale, add in SCENARIOS:
+        t = total(scale, add)
         lines.append(f"| {name} | {t:.2f} | {100 * (t / base - 1):+.0f} % |")
     out = "\n".join(lines) + "\n"
-    (ROOT / "lca" / "chain-sensitivity.md").write_text(out, encoding="utf-8")
+    (SCR / "chain-sensitivity.md").write_text(out, encoding="utf-8", newline="\n")
     print(out)
     return 0
 

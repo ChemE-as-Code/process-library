@@ -9,7 +9,7 @@ schema: cheme/lca/v1
 kind: lca_factors
 include: [desnz-ghg-2026, eea-ener038-2024]
 categories:
-  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100 (DESNZ 2026: AR4/AR5; EEA: CO2e; direct emissions: IPCC 2021)", elementary: ipcc2021-gwp100}
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100: direct emissions IPCC 2021 (AR6); the DESNZ 2026 and EEA factors are AR5-based (not re-characterised, see DESIGN.md D-009)", elementary: ipcc2021-gwp100}
 factors:
   - id: steam-heat
     title: LP steam from a natural-gas boiler, per kWh of heat delivered
@@ -77,4 +77,15 @@ factors:
     location: GB
     basis: "the UK water-treatment factor stands in for biological treatment of a dilute aqueous effluent; the small organic load is not counted"
     validity: "a dilute aqueous effluent"
+  - id: wastewater-organic-kg
+    title: Biological treatment of the salt plant's effluent, per kg, with its organic carbon oxidised
+    unit: kg
+    values: {climate-change: 0.02407}
+    status: ESTIMATE
+    source: "desnz-ghg-2026:water-treatment-gb 0.17088 kg CO2e per m3 (per tonne, 0.00017) plus the fossil CO2 of the effluent's organic carbon, 0.00652 kg C per kg (stream S20: 0.49 kg/h of the salt and 0.09 kg/h of ethanol in 30.05 kg/h) x 44.01/12.011 = 0.0239 kg CO2 per kg, all of it oxidised aerobically (ASSUMED)"
+    source_id: desnz-ghg-2026
+    year: 2026
+    location: GB
+    basis: "a screening estimate of the organic load; the aeration's extra electricity and the sludge are not counted"
+    validity: "tris-hydrochloride-1's aqueous effluent only"
 sources: []

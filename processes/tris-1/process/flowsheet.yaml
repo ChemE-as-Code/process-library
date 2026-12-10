@@ -16,11 +16,14 @@
 #   CR301, CR302: crystallisers on an imposed yield and on the solubility of tris in water
 #   (D-007); CR401: the drowning-out crystallisation from water and methanol on the solubility
 #   table of Schindler, Robinson and Bates (core ADR 0091, D-008); D401: core's dryer; C301,
-#   C401: component separators (D-009); mixers and splitters; all calculated by `cheme process
+#   C401: component separators (D-009); E301: the evaporator of the C-301 bottoms with its
+#   concentrate cooler, a component separator (D-007); L301, L401: the 5 % methanol losses of the
+#   brief's 95 % recovery, to air and incineration, with the fresh make-up S50 (D-009); the
+#   reactors' heat to chilled water (CHW, D-003); mixers and splitters; all calculated by `cheme process
 #   propagate --fill` with the recycles converged at their tears and the feeds set by the design
 #   specifications (core ADRs 0060, 0070);
 # - the duties of the reactors, crystallisers and the dryer are written by propagate from the
-#   models; the evaporator's and the columns' are hand arithmetic from the stream table
+#   models; the evaporators' and the columns' are hand arithmetic from the stream table
 #   (scripts/duties.py, D-010), given as ASSUMED.
 schema: cheme/process/v1
 kind: flowsheet
@@ -95,7 +98,7 @@ specs:
   provenance: assumed
   source: '1.0 kg of methanol per kg of formaldehyde in the Henry charge (CN113200877A Example 1: 153 g of methanol on 149.6 g of paraformaldehyde) (D-004)'
 - id: MEOH2
-  vary: {node: SP301, port: b, initial: 0.2, low: 0.0, high: 0.9}
+  vary: {stream: S50, initial: 120.0, low: 0.0, high: 1000.0}
   target:
     stream: S12
     component: MEOH
@@ -104,8 +107,8 @@ specs:
     basis: mass
     per: {stream: S7, component: TNM}
   provenance: assumed
-  source: 'diluent methanol of the hydrogenation 3.5 kg per kg of the nitro compound (CN113200877A Example 1: 750 g on 210 g, 3.6 kg/kg, besides the condensate''s own 153 g); the recovered methanol beyond
-    the two uses leaves as a co-product (the methanol the excess formaldehyde makes, D-004)'
+  source: 'diluent methanol of the hydrogenation 3.5 kg per kg of the nitro compound (CN113200877A Example 1: 750 g on 210 g, 3.6 kg/kg, besides the condensate''s own 153 g); the fresh methanol make-up
+    S50 closes it, the losses of the 95 % recovery being larger than the methanol the excess formaldehyde makes (D-004, D-009)'
 - id: WATER
   vary: {stream: S32, initial: 30.0, low: 0.0, high: 3000.0}
   target:
@@ -128,8 +131,8 @@ specs:
     basis: mass
     per: {stream: S34, component: H2O}
   provenance: assumed
-  source: '1.5 kg of methanol added per kg of water of the solution: the solute-free methanol fraction of CR401''s liquor about 0.6 (D-008); the rest of the recovered methanol goes to the hydrogenator''s
-    diluent (no make-up to the refining)'
+  source: '1.5 kg of methanol added per kg of water of the solution: the solute-free methanol fraction of CR401''s liquor about 0.6 (D-008); the rest of the recovered and make-up methanol goes to the hydrogenator''s
+    diluent'
 feeds:
 - id: FORMALIN
   title: Formalin 50 wt% (formaldehyde-1)
@@ -148,6 +151,11 @@ feeds:
   - {id: out, direction: out}
 - id: NIF
   title: Raney nickel make-up
+  category: raw_material
+  ports:
+  - {id: out, direction: out}
+- id: MUF
+  title: Fresh methanol make-up (methanol-1)
   category: raw_material
   ports:
   - {id: out, direction: out}
@@ -170,6 +178,7 @@ feeds:
   - {id: p7, direction: out, kind: energy}
   - {id: p8, direction: out, kind: energy}
   - {id: p9, direction: out, kind: energy}
+  - {id: p10, direction: out, kind: energy}
 - id: LPS
   title: LP steam 350 kPa(a)
   category: utility
@@ -185,6 +194,7 @@ feeds:
   - {id: c401, direction: out, kind: energy}
   - {id: d401, direction: out, kind: energy}
   - {id: cr302, direction: out, kind: energy}
+  - {id: e301, direction: out, kind: energy}
 products:
 - id: TRIS
   title: Tris base, dried crystals to packing
@@ -206,16 +216,24 @@ products:
   category: wastewater
   ports:
   - {id: in, direction: in}
+  - {id: e301, direction: in}
 - id: RES
   title: Organic residue (mother-liquor purge) to incineration
   category: solid_waste
   ports:
   - {id: in, direction: in}
-- id: MEOHX
-  title: Surplus methanol (from the excess formaldehyde) to storage or sale
-  category: by_product
+- id: MLINC
+  title: Methanol losses to incineration (half of the 5 % not recovered, ASSUMED)
+  category: solid_waste
   ports:
-  - {id: in, direction: in}
+  - {id: c301, direction: in}
+  - {id: c401, direction: in}
+- id: MLAIR
+  title: 'Methanol losses to air (half of the 5 % not recovered: vents, breathing, off-gas; ASSUMED)'
+  category: emission
+  ports:
+  - {id: c301, direction: in}
+  - {id: c401, direction: in}
 - id: CW
   title: Cooling water return
   category: utility
@@ -225,12 +243,25 @@ products:
     return_temperature: {value: 308.15, provenance: assumed, source: design basis (D-010)}
     min_approach: {value: 5, provenance: assumed, source: D-010}
   ports:
-  - {id: r101, direction: in, kind: energy}
-  - {id: r201, direction: in, kind: energy}
   - {id: e101, direction: in, kind: energy}
   - {id: c301, direction: in, kind: energy}
   - {id: c401, direction: in, kind: energy}
   - {id: d401, direction: in, kind: energy}
+  - {id: e301, direction: in, kind: energy}
+  - {id: e301c, direction: in, kind: energy}
+- id: CHW
+  title: Chilled water return (283/288 K, electric chiller)
+  category: utility
+  utility:
+    kind: refrigerant
+    level: chilled water
+    supply_temperature: {value: 283.15, provenance: assumed, source: 'design basis (D-010): chilled water at 283 K for the reactors'' pump-around exchangers, the coolant temperature of the recipe''s jacket
+        check (D-003)'}
+    return_temperature: {value: 288.15, provenance: assumed, source: design basis (D-010)}
+    min_approach: {value: 5, provenance: assumed, source: D-010}
+  ports:
+  - {id: r101, direction: in, kind: energy}
+  - {id: r201, direction: in, kind: energy}
 - id: BRINE
   title: Brine return (refrigeration at 263 K)
   category: utility
@@ -286,7 +317,6 @@ blocks:
   - {id: s8, direction: out}
   - {id: s20, direction: in}
   - {id: s22, direction: out}
-  - {id: s48, direction: out}
   - {id: s28, direction: out}
   - {id: s31, direction: out}
   - {id: q5, direction: out, kind: energy}
@@ -295,6 +325,13 @@ blocks:
   - {id: q8, direction: out, kind: energy}
   - {id: p4, direction: in, kind: energy}
   - {id: p5, direction: in, kind: energy}
+  - {id: s52, direction: out}
+  - {id: s53, direction: out}
+  - {id: s58, direction: out}
+  - {id: q15, direction: in, kind: energy}
+  - {id: q16, direction: out, kind: energy}
+  - {id: q17, direction: out, kind: energy}
+  - {id: p10, direction: in, kind: energy}
 - id: REFINE
   title: Refining crystallisation, drying and methanol recovery
   class: Crystallizing
@@ -316,6 +353,9 @@ blocks:
   - {id: p7, direction: in, kind: energy}
   - {id: p8, direction: in, kind: energy}
   - {id: p9, direction: in, kind: energy}
+  - {id: s50, direction: in}
+  - {id: s56, direction: out}
+  - {id: s57, direction: out}
 steps:
 - id: E101
   block: FORM
@@ -351,12 +391,13 @@ steps:
   energy_port: q
   batch:
     dosing:
-    - {stream: S6, time: 4320}
+    - {stream: S6, time: 10800}
     time: 18000
     heat: isothermal
     provenance: assumed
-    source: 'nitromethane dosed over 1.2 h into the formaldehyde and methanol at 308.15 K, then 5 h of post-reaction (CN113200877A Example 1: 1.2 h of addition, 5 h at 30 to 40 C); the dosing is the safety
-      basis: no premixing of nitromethane with the base (D-005, D-011)'
+    source: 'nitromethane dosed over 3 h into the formaldehyde and methanol at 308.15 K, then 5 h of post-reaction (CN113200877A Example 1: 1.2 h of addition, 5 h at 30 to 40 C; the dosing lengthened to
+      3 h after review so that the peak duty halves and the pump-around exchanger keeps more than twice the margin, within the 9.5 h cycle of the bottleneck, D-003); the dosing is the safety basis: no premixing
+      of nitromethane with the base (D-005, D-011)'
   hazard: {mtt: 337.6, provenance: assumed, source: 'MTT: the normal boiling point of methanol, 337.6 K, the lowest of the mass at about atmospheric pressure (the vessel is vented to the vent condenser,
       D-011)'}
   ports:
@@ -383,7 +424,7 @@ steps:
   energy_port: q
   batch:
     dosing:
-    - {stream: S7, time: 9000}
+    - {stream: S7, time: 18000}
     - stream: S14
       on_demand:
         gas: H2
@@ -404,8 +445,9 @@ steps:
     solids:
       NI: {density: 8900, provenance: assumed, source: nickel metal's density; a Raney nickel particle is porous (ASSUMED)}
     provenance: assumed
-    source: 'TNM solution dosed over 2.5 h into the nickel slurry in methanol at 308 K and 1.4 MPa(a), then 0.5 h of post-reaction (CN113200877A Example 1: 2.5 h at 30 to 40 C and 1.3 MPa; WO2025023573A1:
-      the TNM solution fed over 2.5 h, 0.5 h of stirring); semi-batch so that the dosing limits the heat (D-005, D-006)'
+    source: 'TNM solution dosed over 5 h into the nickel slurry in methanol at 308 K and 1.4 MPa(a), then 0.5 h of post-reaction (CN113200877A Example 1: 2.5 h at 30 to 40 C and 1.3 MPa; WO2025023573A1:
+      the TNM solution fed over 2.5 h, 0.5 h of stirring; lengthened to 5 h after review so that the peak duty and the hydrogen draw halve, D-003, D-006); semi-batch so that the dosing limits the heat (D-005,
+      D-006)'
   hazard: {mtt: 337.6, provenance: assumed, source: 'MTT: the normal boiling point of methanol, 337.6 K, the lowest of the mass at about atmospheric pressure (the vessel is vented to the vent condenser,
       D-011)'}
   ports:
@@ -506,15 +548,43 @@ steps:
   - {id: qs, direction: in, kind: energy, delegates: q6}
   - {id: qc, direction: out, kind: energy, delegates: q7}
   - {id: power, direction: in, kind: energy, delegates: p5}
+- id: L301
+  block: CRUDE
+  title: 'Methanol losses of C-301''s recovery (5 % of the distillate, ASSUMED per the brief: half to air, half to incineration)'
+  class: SplittingMaterial
+  split: {rec: 0.95, air: 0.025}
+  ports:
+  - {id: in, direction: in}
+  - {id: rec, direction: out}
+  - {id: air, direction: out, delegates: s52}
+  - {id: inc, direction: out, delegates: s53}
 - id: SP301
   block: CRUDE
-  title: Recovered methanol split (to the Henry charge, to the hydrogenator, the surplus out)
+  title: Recovered methanol split (to the Henry charge and the hydrogenator)
   class: SplittingMaterial
   ports:
   - {id: in, direction: in}
   - {id: a, direction: out, delegates: s4}
   - {id: b, direction: out, delegates: s8}
-  - {id: c, direction: out, delegates: s48}
+- id: E301
+  block: CRUDE
+  title: 'Evaporator E-301: the reaction water off the C-301 bottoms as vapour, concentrate cooled to 308 K'
+  class: Distilling
+  recovery:
+    outlets:
+      vap: {H2O: 0.3, MEOH: 1.0, CH2O: 1.0, NM: 1.0}
+    provenance: assumed
+    source: 'D-007 (after review): 30% of the bottoms'' water, and the methanol, formaldehyde and nitromethane left in them, evaporated at about 370 K to the condenser and wastewater (ASSUMED), so that
+      the water the reactions make leaves as vapour rather than with the purge (the concentration of US 3 338 970, dossier of #1404, not read); tris, the nitro compounds and the amino diols non-volatile;
+      the concentrate cooled to 308 K on cooling water before CR-302'
+  ports:
+  - {id: in, direction: in}
+  - {id: conc, direction: out}
+  - {id: vap, direction: out, delegates: s58}
+  - {id: qs, direction: in, kind: energy, delegates: q15}
+  - {id: qc, direction: out, kind: energy, delegates: q16}
+  - {id: qcool, direction: out, kind: energy, delegates: q17}
+  - {id: power, direction: in, kind: energy, delegates: p10}
 - id: CR302
   block: CRUDE
   title: 'Second crop: cooling crystallisation of the concentrate to 283 K'
@@ -565,9 +635,9 @@ steps:
   - {id: filtrate, direction: out}
 - id: SP302
   block: CRUDE
-  title: Purge of the concentrate's mother liquor (impurity bleed)
+  title: Purge of the concentrate's mother liquor (impurity bleed, 30 %, ASSUMED, D-007)
   class: SplittingMaterial
-  split: {rec: 0.94}
+  split: {rec: 0.7}
   ports:
   - {id: in, direction: in}
   - {id: rec, direction: out}
@@ -594,6 +664,24 @@ steps:
   - {id: out, direction: out}
   - {id: q, direction: in, kind: energy, delegates: q9}
   - {id: power, direction: in, kind: energy, delegates: p6}
+- id: L401
+  block: REFINE
+  title: 'Methanol losses of C-401''s recovery (5 % of the distillate, ASSUMED per the brief: half to air, half to incineration)'
+  class: SplittingMaterial
+  split: {rec: 0.95, air: 0.025}
+  ports:
+  - {id: in, direction: in}
+  - {id: rec, direction: out}
+  - {id: air, direction: out, delegates: s56}
+  - {id: inc, direction: out, delegates: s57}
+- id: M402
+  block: REFINE
+  title: Recovered methanol with the fresh make-up
+  class: Mixing
+  ports:
+  - {id: rec, direction: in}
+  - {id: mu, direction: in, delegates: s50}
+  - {id: out, direction: out}
 - id: SP402
   block: REFINE
   title: Recovered methanol split (antisolvent; surplus to the hydrogenator's diluent)
@@ -723,7 +811,7 @@ streams:
         values: {CH2O: 0.5, H2O: 0.5}
         provenance: assumed
         source: formalin 50 wt% of formaldehyde-1 (product:FORMALIN), methanol-free as stabiliser-free, D-004
-      flow: {value: 531.947, provenance: calculated, source: 'cheme process propagate: spec CAP (3.262 x S6)', fingerprint: d3ab69fa2e7cc1e9}
+      flow: {value: 475.065, provenance: calculated, source: 'cheme process propagate: spec CAP (3.262 x S6)', fingerprint: 77befa29b9b85fe6}
 - id: S2
   title: Paraformaldehyde (95 wt% CH2O)
   from: E101.pf
@@ -733,13 +821,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 330.0, provenance: assumed, source: the concentrate leaves the vacuum evaporator warm (D-004)}
-      flow: {value: 278.74, provenance: calculated, source: 'cheme process propagate: separator E101 from S1', fingerprint: d16d70fb35232dc9}
+      flow: {value: 248.934, provenance: calculated, source: 'cheme process propagate: separator E101 from S1', fingerprint: b7711431c2e18780}
       composition:
         basis: mole_fraction
         values: {H2O: 0.081541, MEOH: 0.0, CH2O: 0.918459, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: separator E101 from S1'
-        fingerprint: d16d70fb35232dc9
+        fingerprint: b7711431c2e18780
 - id: S3
   title: Evaporator condensate (water with 0.5 % of the formaldehyde)
   from: E101.vap
@@ -749,13 +837,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-004)}
-      flow: {value: 253.207, provenance: calculated, source: 'cheme process propagate: separator E101 from S1', fingerprint: d16d70fb35232dc9}
+      flow: {value: 226.131, provenance: calculated, source: 'cheme process propagate: separator E101 from S1', fingerprint: b7711431c2e18780}
       composition:
         basis: mole_fraction
         values: {H2O: 0.996842, MEOH: 0.0, CH2O: 0.00315779, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: separator E101 from S1'
-        fingerprint: d16d70fb35232dc9
+        fingerprint: b7711431c2e18780
 - id: S4
   title: Methanol to the charge (recovered)
   from: SP301.a
@@ -765,13 +853,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: recovered methanol warm from C-301's condenser (D-009)}
-      flow: {value: 279.676, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S25', fingerprint: 6ff1273f4e4082ab}
+      flow: {value: 238.009, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S49', fingerprint: 6ef6b87193e578f5}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.0900251, MEOH: 0.908895, CH2O: 0.0010759, NM: 4.03655e-06, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
-        source: 'cheme process propagate: splitter SP301 from S25'
-        fingerprint: d3cf6b63d9e7a7ef
+        source: 'cheme process propagate: splitter SP301 from S49'
+        fingerprint: 7fb89faf6fa69a18
 - id: S5
   title: Charge of R-101 (paraformaldehyde in methanol)
   from: M101.out
@@ -781,13 +869,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: charge held at the condensation temperature (D-005)}
-      flow: {value: 558.416, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S4', fingerprint: 5d56a1d0c595d54f}
+      flow: {value: 486.943, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S4', fingerprint: b82e6fa8671b7f1a}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.0856674, MEOH: 0.442063, CH2O: 0.472268, NM: 1.96327e-06, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0490969, MEOH: 0.459938, CH2O: 0.490965, NM: 1.52329e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: mixer M101 from S2 S4'
-        fingerprint: 84752db299f6d9b3
+        fingerprint: f4063ca5e9b97b64
 - id: S6
   title: Nitromethane (dosed)
   from: NMF.out
@@ -802,7 +890,7 @@ streams:
         values: {NM: 1.0}
         provenance: assumed
         source: nitromethane, impurities (nitroethane, nitropropanes) not modelled (D-004)
-      flow: {value: 163.074, provenance: calculated, source: 'cheme process propagate: spec CAP (S40 t/a 2000)', fingerprint: d3ab69fa2e7cc1e9}
+      flow: {value: 145.636, provenance: calculated, source: 'cheme process propagate: spec CAP (S40 t/a 2000)', fingerprint: 77befa29b9b85fe6}
 - id: S7
   title: 'Condensate: tris(hydroxymethyl)nitromethane in methanol'
   from: R101.out
@@ -812,13 +900,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: design basis}
-      flow: {value: 721.49, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5 S6', fingerprint: 84d907eeba311ccb}
+      flow: {value: 632.579, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5 S6', fingerprint: 68e478d8fc4f7abb}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.11926, MEOH: 0.615408, CH2O: 0.0662654, NM: 7.74682e-06, TNM: 0.193074, DHN: 0.00598529, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0694503, MEOH: 0.650608, CH2O: 0.0694919, NM: 5.66071e-06, TNM: 0.204117, DHN: 0.00632762, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: reactor R101 from S5 S6'
-        fingerprint: fd6bbf5cb0ccd51a
+        fingerprint: e9f944e091b269a8
 - id: S8
   title: Diluent methanol (recovered) to the hydrogenator
   from: SP301.b
@@ -828,13 +916,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: D-009}
-      flow: {value: 1392.53, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S25', fingerprint: 6ff1273f4e4082ab}
+      flow: {value: 1110.52, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S49 S4', fingerprint: 370eb01affa90b65}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.0900251, MEOH: 0.908895, CH2O: 0.0010759, NM: 4.03655e-06, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
-        source: 'cheme process propagate: splitter SP301 from S25'
-        fingerprint: d3cf6b63d9e7a7ef
+        source: 'cheme process propagate: splitter SP301 from S49'
+        fingerprint: 7fb89faf6fa69a18
 - id: S10
   title: Raney nickel make-up
   from: NIF.out
@@ -849,7 +937,7 @@ streams:
         values: {NI: 1.0}
         provenance: assumed
         source: the nickel of the alloy's leached catalyst, taken as nickel (water and residual aluminium of the commercial slurry not modelled, D-006)
-      flow: {value: 19.3438, provenance: calculated, source: 'cheme process propagate: spec NI (S12 NI per S7 TNM (mass) 0.0494)', fingerprint: d3ab69fa2e7cc1e9}
+      flow: {value: 17.2754, provenance: calculated, source: 'cheme process propagate: spec NI (S12 NI per S7 TNM (mass) 0.0494)', fingerprint: 77befa29b9b85fe6}
 - id: S12
   title: Hydrogenator charge (nickel slurry in methanol)
   from: M201.out
@@ -859,13 +947,13 @@ streams:
     design:
       pressure: {value: 1400.0, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 1466.11, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S10 S36', fingerprint: 26f3f2123c8b661b}
+      flow: {value: 1251.86, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S10 S36', fingerprint: 8a5d8ccba6c50e25}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.08775, MEOH: 0.90425, CH2O: 0.00102913, NM: 3.86109e-06, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.00696754}
+        values: {H2O: 0.0146304, MEOH: 0.977561, CH2O: 0.000276028, NM: 2.91701e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0075325}
         provenance: calculated
         source: 'cheme process propagate: mixer M201 from S8 S10 S36'
-        fingerprint: f58be736221604f4
+        fingerprint: 7d7db214ac7d0d69
 - id: S14
   title: Hydrogen (on demand)
   from: H2F.out
@@ -880,7 +968,7 @@ streams:
         values: {H2: 1.0}
         provenance: assumed
         source: hydrogen of hydrogen-1, taken as pure (D-004)
-      flow: {value: 17.9137, provenance: calculated, source: 'cheme process propagate: spec CAP (0.10985 x S6)', fingerprint: d3ab69fa2e7cc1e9}
+      flow: {value: 15.9981, provenance: calculated, source: 'cheme process propagate: spec CAP (0.10985 x S6)', fingerprint: 77befa29b9b85fe6}
 - id: S15
   title: Hydrogenated slurry
   from: R201.out
@@ -890,13 +978,14 @@ streams:
     design:
       pressure: {value: 1400.0, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: design basis}
-      flow: {value: 2205.51, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S12 S14', fingerprint: 4ea9cdc24c16db8c}
+      flow: {value: 1900.44, provenance: calculated, source: 'cheme process propagate: reactor R201 from S7 S12 S14', fingerprint: 42dbe54bd2b9a712}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.168066, MEOH: 0.785517, CH2O: 0.000985787, NM: 4.33827e-06, TNM: 9.36347e-06, DHN: 2.90268e-07, TRIS: 0.0390603, TRIS_S: 0.0, SER: 0.0012156, MTRIS: 0.00015276, H2: 0.0, NI: 0.00498873}
+        values: {H2O: 0.111226, MEOH: 0.839532, CH2O: 0.00051833, NM: 1.36929e-06, TNM: 5.39984e-06, DHN: 1.67395e-07, TRIS: 0.0417648, TRIS_S: 0.0, SER: 0.0012996, MTRIS: 0.000157691, H2: 0.000161539,
+          NI: 0.00533288}
         provenance: calculated
         source: 'cheme process propagate: reactor R201 from S7 S12 S14'
-        fingerprint: d8773366ac619e6b
+        fingerprint: 5ce447b29cb8a15e
 - id: S16
   title: Catalyst cake (wet), discharged
   from: F201.cake
@@ -906,13 +995,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 25.147, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: 5f509083839bcc4b}
+      flow: {value: 22.4582, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e9ee3ec487a3c2b9}
       composition:
         basis: mole_fraction
-        values: {TRIS_S: 0.0, NI: 0.653833, H2O: 0.0584706, MEOH: 0.273283, CH2O: 0.000342958, NM: 1.5093e-06, TNM: 3.25757e-06, DHN: 1.00985e-07, TRIS: 0.0135892, SER: 0.00042291, MTRIS: 5.31456e-05, H2: 0.0}
+        values: {TRIS_S: 0.0, NI: 0.660803, H2O: 0.0379298, MEOH: 0.286293, CH2O: 0.000176759, NM: 4.66949e-07, TNM: 1.84143e-06, DHN: 5.70843e-08, TRIS: 0.0142424, SER: 0.000443184, MTRIS: 5.37751e-05,
+          H2: 5.50873e-05}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F201 from S15'
-        fingerprint: 5f509083839bcc4b
+        fingerprint: e9ee3ec487a3c2b9
 - id: S18
   title: Filtrate (tris in methanol)
   from: F201.filtrate
@@ -922,13 +1012,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 2180.36, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: 5f509083839bcc4b}
+      flow: {value: 1877.98, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S15', fingerprint: e9ee3ec487a3c2b9}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.168909, MEOH: 0.789455, CH2O: 0.000990729, NM: 4.36002e-06, TNM: 9.41041e-06, DHN: 2.91723e-07, TRIS: 0.0392561, TRIS_S: 0.0, SER: 0.00122169, MTRIS: 0.000153526, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.111822, MEOH: 0.844033, CH2O: 0.000521109, NM: 1.37663e-06, TNM: 5.42879e-06, DHN: 1.68293e-07, TRIS: 0.0419887, TRIS_S: 0.0, SER: 0.00130657, MTRIS: 0.000158536, H2: 0.000162405,
+          NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F201 from S15'
-        fingerprint: 5f509083839bcc4b
+        fingerprint: e9ee3ec487a3c2b9
 - id: S19
   title: Hydrogen vent
   from: V201.vent
@@ -938,13 +1029,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 0.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 24675887cbc21b4a}
+      flow: {value: 0.0179248, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 8944816ba27343b1}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.168909, MEOH: 0.789455, CH2O: 0.000990729, NM: 4.36002e-06, TNM: 9.41041e-06, DHN: 2.91723e-07, TRIS: 0.0392561, TRIS_S: 0.0, SER: 0.00122169, MTRIS: 0.000153526, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 1.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: separator V201 from S18'
-        fingerprint: 24675887cbc21b4a
+        fingerprint: 8944816ba27343b1
 - id: S20
   title: Degassed filtrate to the crude crystalliser
   from: V201.out
@@ -954,13 +1045,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: D-006}
-      flow: {value: 2180.36, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 24675887cbc21b4a}
+      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: separator V201 from S18', fingerprint: 8944816ba27343b1}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.168909, MEOH: 0.789455, CH2O: 0.000990729, NM: 4.36002e-06, TNM: 9.41041e-06, DHN: 2.91723e-07, TRIS: 0.0392561, TRIS_S: 0.0, SER: 0.00122169, MTRIS: 0.000153526, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.11184, MEOH: 0.844171, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42968e-06, DHN: 1.6832e-07, TRIS: 0.0419955, TRIS_S: 0.0, SER: 0.00130678, MTRIS: 0.000158562, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: separator V201 from S18'
-        fingerprint: 24675887cbc21b4a
+        fingerprint: 8944816ba27343b1
 - id: S21
   title: Crude slurry at 273 K
   from: CR301.out
@@ -970,13 +1061,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 273.15, provenance: assumed, source: the crystalliser's temperature (D-007)}
-      flow: {value: 2180.36, provenance: calculated, source: 'cheme process propagate: crystallizer CR301 from S20', fingerprint: fcaebeac5a42b497}
+      flow: {value: 1877.96, provenance: calculated, source: 'cheme process propagate: crystallizer CR301 from S20', fingerprint: cd659e926d0dfa43}
       composition:
         basis: mole_fraction
-        values: {TRIS: 0.00785122, MEOH: 0.789455, TRIS_S: 0.0314049, H2O: 0.168909, CH2O: 0.000990729, NM: 4.36002e-06, TNM: 9.41041e-06, DHN: 2.91723e-07, SER: 0.00122169, MTRIS: 0.000153526}
+        values: {TRIS: 0.0083991, MEOH: 0.844171, TRIS_S: 0.0335964, H2O: 0.11184, CH2O: 0.000521194, NM: 1.37685e-06, TNM: 5.42968e-06, DHN: 1.6832e-07, SER: 0.00130678, MTRIS: 0.000158562}
         provenance: calculated
         source: 'cheme process propagate: crystallizer CR301 from S20'
-        fingerprint: fcaebeac5a42b497
+        fingerprint: cd659e926d0dfa43
 - id: S22
   title: Crude crop 1 (cake)
   from: F301.cake
@@ -986,13 +1077,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 273.15, provenance: assumed, source: D-007}
-      flow: {value: 310.198, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 6907182c76fa8e04}
+      flow: {value: 277.069, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 2d766df02bf95d2f}
       composition:
         basis: mole_fraction
-        values: {TRIS_S: 0.501025, NI: 0.0, H2O: 0.087014, MEOH: 0.40669, CH2O: 0.000510377, NM: 2.24608e-06, TNM: 4.8478e-06, DHN: 1.50282e-07, TRIS: 0.00404458, SER: 0.000629358, MTRIS: 7.90894e-05, H2: 0.0}
+        values: {TRIS_S: 0.508167, NI: 0.0, H2O: 0.0569189, MEOH: 0.429625, CH2O: 0.000265252, NM: 7.00723e-07, TNM: 2.76334e-06, DHN: 8.56634e-08, TRIS: 0.00427457, SER: 0.000665062, MTRIS: 8.06972e-05,
+          H2: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F301 from S21'
-        fingerprint: 6907182c76fa8e04
+        fingerprint: 2d766df02bf95d2f
 - id: S23
   title: Mother liquor 1
   from: F301.filtrate
@@ -1002,14 +1094,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 273.15, provenance: assumed, source: D-007}
-      flow: {value: 1870.16, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 6907182c76fa8e04}
+      flow: {value: 1600.89, provenance: calculated, source: 'cheme process propagate: solid-separation F301 from S21', fingerprint: 2d766df02bf95d2f}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.174356, MEOH: 0.814915, CH2O: 0.00102268, NM: 4.50063e-06, TNM: 9.7139e-06, DHN: 3.01131e-07, TRIS: 0.00810442, TRIS_S: 0.000167469, SER: 0.00126109, MTRIS: 0.000158477, H2: 0.0,
+        values: {H2O: 0.115707, MEOH: 0.873361, CH2O: 0.000539216, NM: 1.42446e-06, TNM: 5.61743e-06, DHN: 1.7414e-07, TRIS: 0.00868953, TRIS_S: 0.00017981, SER: 0.00135197, MTRIS: 0.000164045, H2: 0.0,
           NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F301 from S21'
-        fingerprint: 6907182c76fa8e04
+        fingerprint: 2d766df02bf95d2f
 - id: S24
   title: Mother-liquor feed of the methanol column
   from: M301.out
@@ -1019,58 +1111,205 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 285.0, provenance: assumed, source: 'the mix of the two liquors, preheated in the column''s feed exchanger (D-009)'}
-      flow: {value: 4416.05, provenance: calculated, source: 'cheme process propagate: mixer M301 from S23 S30', fingerprint: 02ad261d72d2df3f}
+      flow: {value: 1741.24, provenance: calculated, source: 'cheme process propagate: mixer M301 from S23 S30', fingerprint: 6e7a694df388a7f3}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.625087, MEOH: 0.320348, CH2O: 0.000747038, NM: 7.00699e-06, TNM: 6.15533e-05, DHN: 1.90815e-06, TRIS: 0.044685, TRIS_S: 6.72644e-05, SER: 0.00799109, MTRIS: 0.00100423, H2: 0.0,
+        values: {H2O: 0.187672, MEOH: 0.793527, CH2O: 0.000489926, NM: 1.29425e-06, TNM: 1.50728e-05, DHN: 4.67258e-07, TRIS: 0.014046, TRIS_S: 0.000180617, SER: 0.00362763, MTRIS: 0.000440165, H2: 0.0,
           NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: mixer M301 from S23 S30'
-        fingerprint: 347c656a78b0aef3
-- id: S48
-  title: Surplus methanol
-  from: SP301.c
-  to: MEOHX.in
-  template: all
-  state:
-    design:
-      pressure: {value: 101.325, provenance: assumed, source: design basis}
-      temperature: {value: 313.15, provenance: assumed, source: D-009}
-      flow: {value: 22.504, provenance: calculated, source: 'cheme process propagate: splitter SP301 from S25 S4 S8', fingerprint: f91579948817073c}
-      composition:
-        basis: mole_fraction
-        values: {H2O: 0.0900251, MEOH: 0.908895, CH2O: 0.0010759, NM: 4.03655e-06, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
-        provenance: calculated
-        source: 'cheme process propagate: splitter SP301 from S25'
-        fingerprint: d3cf6b63d9e7a7ef
+        fingerprint: bbc5aef15f99e89b
 - id: S25
   title: Recovered methanol
   from: C301.dist
-  to: SP301.in
+  to: L301.in
   template: all
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-009)}
-      flow: {value: 1694.71, provenance: calculated, source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)', fingerprint: db472e3c1c37fe83}
-      composition: {basis: mole_fraction, values: {H2O: 0.0900251, MEOH: 0.908895, CH2O: 0.0010759, NM: 4.03655e-06, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)', fingerprint: db472e3c1c37fe83}
+      flow: {value: 1419.51, provenance: calculated, source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: recycle C301 from S24 (tear, broyden)'
+        fingerprint: 8ace54807bcad3f3
 - id: S26
-  title: Aqueous tris concentrate
+  title: C-301 bottoms (aqueous tris concentrate) to the evaporator
   from: C301.btm
+  to: E301.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 370.0, provenance: assumed, source: 'C-301 bottoms at about their bubble point (aqueous, about 25 wt% organics, at atmospheric pressure; D-009, after review: no implicit cooling)'}
+      flow: {value: 321.73, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 52a352b5f74c5243}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.854087, MEOH: 0.0570207, CH2O: 0.00117349, NM: 4.96007e-06, TNM: 7.2206e-05, DHN: 2.23839e-06, TRIS: 0.0672871, TRIS_S: 0.000865243, SER: 0.0173781, MTRIS: 0.0021086, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator C301 from S24'
+        fingerprint: 52a352b5f74c5243
+- id: S49
+  title: Recovered methanol (C-301) to use
+  from: L301.rec
+  to: SP301.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 1348.53, provenance: calculated, source: 'cheme process propagate: splitter L301 from S25', fingerprint: 4e87fe40515dea36}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L301 from S25'
+        fingerprint: 17bd658505da83bf
+- id: S52
+  title: C-301 methanol losses to air
+  from: L301.air
+  to: MLAIR.c301
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 35.4877, provenance: calculated, source: 'cheme process propagate: splitter L301 from S25', fingerprint: 4e87fe40515dea36}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L301 from S25'
+        fingerprint: 17bd658505da83bf
+- id: S53
+  title: C-301 methanol losses to incineration
+  from: L301.inc
+  to: MLINC.c301
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 35.4923, provenance: calculated, source: 'cheme process propagate: splitter L301 from S25 S49 S52', fingerprint: e730673aab82dd1e}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0118592, MEOH: 0.987831, CH2O: 0.000309585, NM: 3.27164e-07, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L301 from S25'
+        fingerprint: 17bd658505da83bf
+- id: S50
+  title: Fresh methanol make-up
+  from: MUF.out
+  to: M402.mu
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 298.15, provenance: assumed, source: design basis}
+      composition:
+        basis: mass_fraction
+        values: {MEOH: 1.0}
+        provenance: assumed
+        source: methanol (methanol-1, Grade AA taken as pure); the flow set by the spec MEOH2 (D-004, D-009)
+      flow: {value: 128.219, provenance: calculated, source: 'cheme process propagate: spec MEOH2 (S12 MEOH per S7 TNM (mass) 3.5)', fingerprint: 77befa29b9b85fe6}
+- id: S54
+  title: Recovered methanol (C-401) to use
+  from: L401.rec
+  to: M402.rec
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 1094.22, provenance: calculated, source: 'cheme process propagate: splitter L401 from S43', fingerprint: 5aa14abde2f839b6}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0448402, MEOH: 0.95516, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L401 from S43'
+        fingerprint: 2da5a49a0e1be0fd
+- id: S55
+  title: Recovered and make-up methanol to the split
+  from: M402.out
+  to: SP402.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 1222.44, provenance: calculated, source: 'cheme process propagate: mixer M402 from S50 S54', fingerprint: 737d62e5a158ffcc}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0402198, MEOH: 0.95978, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: mixer M402 from S50 S54'
+        fingerprint: 3bc94a4c09933e70
+- id: S56
+  title: C-401 methanol losses to air
+  from: L401.air
+  to: MLAIR.c401
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 28.7952, provenance: calculated, source: 'cheme process propagate: splitter L401 from S43', fingerprint: 5aa14abde2f839b6}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0448402, MEOH: 0.95516, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L401 from S43'
+        fingerprint: 2da5a49a0e1be0fd
+- id: S57
+  title: C-401 methanol losses to incineration
+  from: L401.inc
+  to: MLINC.c401
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-009}
+      flow: {value: 28.7948, provenance: calculated, source: 'cheme process propagate: splitter L401 from S43 S54 S56', fingerprint: 3eda3e10986f0bd1}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0448402, MEOH: 0.95516, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L401 from S43'
+        fingerprint: 2da5a49a0e1be0fd
+- id: S58
+  title: E-301 condensate (the reaction water) to wastewater
+  from: E301.vap
+  to: WW.e301
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-007)}
+      flow: {value: 76.1146, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 7bfe1cf7dca450f7}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.814903, MEOH: 0.181349, CH2O: 0.00373217, NM: 1.5775e-05, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator E301 from S26'
+        fingerprint: 7bfe1cf7dca450f7
+- id: S59
+  title: Cooled concentrate to the second crop
+  from: E301.conc
   to: CR302.in
   template: all
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
-      temperature: {value: 283.2, provenance: assumed, source: cooled to the second crop's temperature in the column's bottoms cooler (D-009)}
-      flow: {value: 2721.34, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 05aae56dc1f64d1f}
+      temperature: {value: 308.15, provenance: assumed, source: 'the concentrate cooled to 308 K on cooling water in E-301''s cooler (D-007, after review)'}
+      flow: {value: 245.615, provenance: calculated, source: 'cheme process propagate: separator E301 from S26', fingerprint: 7bfe1cf7dca450f7}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.909631, MEOH: 0.00736062, CH2O: 0.000572155, NM: 8.58663e-06, TNM: 9.42872e-05, DHN: 2.9229e-06, TRIS: 0.0684483, TRIS_S: 0.000103035, SER: 0.0122407, MTRIS: 0.00153828, H2: 0.0,
-          NI: 0.0}
+        values: {H2O: 0.872058, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000105322, DHN: 3.26498e-06, TRIS: 0.098147, TRIS_S: 0.00126207, SER: 0.0253482, MTRIS: 0.00307567, H2: 0.0, NI: 0.0}
         provenance: calculated
-        source: 'cheme process propagate: separator C301 from S24'
-        fingerprint: 05aae56dc1f64d1f
+        source: 'cheme process propagate: separator E301 from S26'
+        fingerprint: 7bfe1cf7dca450f7
 - id: S27
   title: Second-crop slurry at 283 K
   from: CR302.out
@@ -1080,13 +1319,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 2721.34, provenance: calculated, source: 'cheme process propagate: crystallizer CR302 from S26', fingerprint: 7b747fe71d42bd5e}
+      flow: {value: 245.615, provenance: calculated, source: 'cheme process propagate: crystallizer CR302 from S59', fingerprint: bbbf03e42848bdf6}
       composition:
         basis: mole_fraction
-        values: {TRIS: 0.0677828, H2O: 0.909631, TRIS_S: 0.000768519, MEOH: 0.00736062, CH2O: 0.000572155, NM: 8.58663e-06, TNM: 9.42872e-05, DHN: 2.9229e-06, SER: 0.0122407, MTRIS: 0.00153828}
+        values: {TRIS: 0.064983, H2O: 0.872058, TRIS_S: 0.0344261, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000105322, DHN: 3.26498e-06, SER: 0.0253482, MTRIS: 0.00307567}
         provenance: calculated
-        source: 'cheme process propagate: crystallizer CR302 from S26'
-        fingerprint: 7b747fe71d42bd5e
+        source: 'cheme process propagate: crystallizer CR302 from S59'
+        fingerprint: bbbf03e42848bdf6
 - id: S28
   title: Crude crop 2 (cake)
   from: F302.cake
@@ -1096,14 +1335,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 12.9479, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: f292cbce0e18b119}
+      flow: {value: 45.1192, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 1f87901a40903b36}
       composition:
         basis: mole_fraction
-        values: {TRIS_S: 0.382024, NI: 0.0, H2O: 0.562563, MEOH: 0.00455219, CH2O: 0.00035385, NM: 5.31042e-06, TNM: 5.83121e-05, DHN: 1.80767e-06, TRIS: 0.0419204, SER: 0.00757028, MTRIS: 0.000951352,
-          H2: 0.0}
+        values: {TRIS_S: 0.391361, NI: 0.0, H2O: 0.549693, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 6.63886e-05, DHN: 2.05805e-06, TRIS: 0.0409614, SER: 0.015978, MTRIS: 0.00193872, H2: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F302 from S27'
-        fingerprint: f292cbce0e18b119
+        fingerprint: 1f87901a40903b36
 - id: S29
   title: Mother liquor 2
   from: F302.filtrate
@@ -1113,14 +1351,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 2708.39, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: f292cbce0e18b119}
+      flow: {value: 200.496, provenance: calculated, source: 'cheme process propagate: solid-separation F302 from S27', fingerprint: 1f87901a40903b36}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.910327, MEOH: 0.00736625, CH2O: 0.000572593, NM: 8.5932e-06, TNM: 9.43594e-05, DHN: 2.92514e-06, TRIS: 0.0678347, TRIS_S: 3.8503e-06, SER: 0.0122501, MTRIS: 0.00153946, H2: 0.0,
-          NI: 0.0}
+        values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109057, DHN: 3.38075e-06, TRIS: 0.0672872, TRIS_S: 0.000188641, SER: 0.026247, MTRIS: 0.00318473, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F302 from S27'
-        fingerprint: f292cbce0e18b119
+        fingerprint: 1f87901a40903b36
 - id: S30
   title: Mother liquor 2 back to the methanol column
   from: SP302.rec
@@ -1130,8 +1367,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 2545.89, provenance: calculated, source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)', fingerprint: db472e3c1c37fe83}
-      composition: {basis: mole_fraction, values: {H2O: 0.910327, MEOH: 0.00736629, CH2O: 0.000572601, NM: 8.59312e-06, TNM: 9.43593e-05, DHN: 2.92514e-06, TRIS: 0.0678347, TRIS_S: 3.85082e-06, SER: 0.0122501, MTRIS: 0.00153945, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)', fingerprint: db472e3c1c37fe83}
+      flow: {value: 140.348, provenance: calculated, source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109056, DHN: 3.38074e-06, TRIS: 0.0672872, TRIS_S: 0.000188639, SER: 0.0262469, MTRIS: 0.0031847, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: recycle SP302 from S29 (tear, broyden)'
+        fingerprint: 8ace54807bcad3f3
 - id: S31
   title: Mother-liquor purge to incineration
   from: SP302.purge
@@ -1141,14 +1383,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 283.2, provenance: assumed, source: D-007}
-      flow: {value: 162.5, provenance: calculated, source: 'cheme process propagate: splitter SP302 from S29 S30', fingerprint: 05a3df489ff5b975}
+      flow: {value: 60.149, provenance: calculated, source: 'cheme process propagate: splitter SP302 from S29 S30', fingerprint: 4d49670035fc0e85}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.910327, MEOH: 0.00736625, CH2O: 0.000572593, NM: 8.5932e-06, TNM: 9.43594e-05, DHN: 2.92514e-06, TRIS: 0.0678347, TRIS_S: 3.8503e-06, SER: 0.0122501, MTRIS: 0.00153946, H2: 0.0,
-          NI: 0.0}
+        values: {H2O: 0.90298, MEOH: 0.0, CH2O: 0.0, NM: 0.0, TNM: 0.000109057, DHN: 3.38075e-06, TRIS: 0.0672872, TRIS_S: 0.000188641, SER: 0.026247, MTRIS: 0.00318473, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: splitter SP302 from S29'
-        fingerprint: 666966d764e74b73
+        fingerprint: 4fa8269824e046b2
 - id: S32
   title: Process water
   from: PW.out
@@ -1163,7 +1404,7 @@ streams:
         values: {H2O: 1.0}
         provenance: assumed
         source: purified process water (D-004)
-      flow: {value: 14.5275, provenance: calculated, source: 'cheme process propagate: spec WATER (S34 H2O per S34 TRIS (mass) 1.3)', fingerprint: d3ab69fa2e7cc1e9}
+      flow: {value: 15.189, provenance: calculated, source: 'cheme process propagate: spec WATER (S34 H2O per S34 TRIS (mass) 1.3)', fingerprint: 77befa29b9b85fe6}
 - id: S33
   title: Dissolver feed
   from: M401.out
@@ -1173,13 +1414,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 303.0, provenance: assumed, source: the crude cakes at 273 to 283 K with water at 298 K and the recycled bottoms (D-008)}
-      flow: {value: 1337.31, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45', fingerprint: b2d1ffdf96b54ad6}
+      flow: {value: 1353.29, provenance: calculated, source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45', fingerprint: bd6d8b0808b0c4f0}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.8589, MEOH: 0.0396447, CH2O: 0.00100622, NM: 4.7903e-06, TNM: 1.48629e-05, DHN: 4.60749e-07, TRIS: 0.0520801, TRIS_S: 0.0461767, SER: 0.00192955, MTRIS: 0.000242483, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.857233, MEOH: 0.03708, CH2O: 0.000445635, NM: 1.17734e-06, TNM: 2.64795e-05, DHN: 8.20866e-07, TRIS: 0.0523967, TRIS_S: 0.0456699, SER: 0.00637292, MTRIS: 0.000773269, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: mixer M401 from S22 S28 S32 S45'
-        fingerprint: 463d3bdd7fcb30e4
+        fingerprint: a092bb7f958e649a
 - id: S34
   title: Tris solution at 308 K
   from: R401.out
@@ -1189,13 +1430,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 308.15, provenance: assumed, source: dissolver at 308 K (D-008)}
-      flow: {value: 1337.31, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 70abc4a2ba1491e7}
+      flow: {value: 1353.29, provenance: calculated, source: 'cheme process propagate: reactor R401 from S33', fingerprint: 86d7aa27088c48ea}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.8589, MEOH: 0.0396447, CH2O: 0.00100622, NM: 4.7903e-06, TNM: 1.48629e-05, DHN: 4.60749e-07, TRIS: 0.0982568, TRIS_S: 0.0, SER: 0.00192955, MTRIS: 0.000242483, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.857233, MEOH: 0.03708, CH2O: 0.000445635, NM: 1.17734e-06, TNM: 2.64795e-05, DHN: 8.20866e-07, TRIS: 0.0980666, TRIS_S: 0.0, SER: 0.00637292, MTRIS: 0.000773269, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: reactor R401 from S33'
-        fingerprint: e20380b08d997307
+        fingerprint: a1ad31a902ab71ab
 - id: S35
   title: 'Antisolvent: methanol'
   from: SP402.a
@@ -1205,13 +1446,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: chilled before the crystalliser (D-008)}
-      flow: {value: 1102.86, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S43 S36', fingerprint: f17fb8e7cc20576d}
+      flow: {value: 1098.38, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S55 S36', fingerprint: 5c3190ae63207eaa}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.0448771, MEOH: 0.955123, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0402198, MEOH: 0.95978, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
-        source: 'cheme process propagate: splitter SP402 from S43'
-        fingerprint: f94602cd87e7a4ef
+        source: 'cheme process propagate: splitter SP402 from S55'
+        fingerprint: e8492006fff48021
 - id: S36
   title: Surplus recovered methanol to the hydrogenator
   from: SP402.b
@@ -1221,13 +1462,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: D-009}
-      flow: {value: 54.2337, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S43', fingerprint: 61372c64af2ca345}
+      flow: {value: 124.061, provenance: calculated, source: 'cheme process propagate: splitter SP402 from S55', fingerprint: 50e2b8207b391296}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.0448771, MEOH: 0.955123, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.0402198, MEOH: 0.95978, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
         provenance: calculated
-        source: 'cheme process propagate: splitter SP402 from S43'
-        fingerprint: f94602cd87e7a4ef
+        source: 'cheme process propagate: splitter SP402 from S55'
+        fingerprint: e8492006fff48021
 - id: S37
   title: Refined slurry at 288 K
   from: CR401.out
@@ -1237,13 +1478,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: D-008}
-      flow: {value: 2440.17, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S34 S35', fingerprint: 9b0342ffbc2c1a01}
+      flow: {value: 2451.67, provenance: calculated, source: 'cheme process propagate: crystallizer CR401 from S34 S35', fingerprint: b4e0148402086d0c}
       composition:
         basis: mole_fraction
-        values: {TRIS: 0.0307335, H2O: 0.507815, TRIS_S: 0.0251456, MEOH: 0.434487, CH2O: 0.000572241, NM: 2.72426e-06, TNM: 8.45259e-06, DHN: 2.6203e-07, SER: 0.00109734, MTRIS: 0.000137901}
+        values: {TRIS: 0.0307639, H2O: 0.506221, TRIS_S: 0.0251705, MEOH: 0.433498, CH2O: 0.000254177, NM: 6.71521e-07, TNM: 1.51031e-05, DHN: 4.68198e-07, SER: 0.00363493, MTRIS: 0.000441051}
         provenance: calculated
         source: 'cheme process propagate: crystallizer CR401 from S34 S35'
-        fingerprint: 9b0342ffbc2c1a01
+        fingerprint: b4e0148402086d0c
 - id: S38
   title: Refined cake (wet)
   from: F401.cake
@@ -1253,14 +1494,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: D-008}
-      flow: {value: 283.723, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: 870e828df474a710}
+      flow: {value: 283.359, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: e0fe2dc2a5653fc9}
       composition:
         basis: mole_fraction
-        values: {TRIS_S: 0.603228, NI: 0.0, H2O: 0.206684, MEOH: 0.176839, CH2O: 0.000232906, NM: 1.10879e-06, TNM: 3.44026e-06, DHN: 1.06648e-07, TRIS: 0.0125087, SER: 0.000446624, MTRIS: 5.61266e-05,
-          H2: 0.0}
+        values: {TRIS_S: 0.605064, NI: 0.0, H2O: 0.205087, MEOH: 0.175625, CH2O: 0.000102976, NM: 2.72056e-07, TNM: 6.11878e-06, DHN: 1.89683e-07, TRIS: 0.0124635, SER: 0.00147263, MTRIS: 0.000178685, H2: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F401 from S37'
-        fingerprint: 870e828df474a710
+        fingerprint: e0fe2dc2a5653fc9
 - id: S39
   title: Refining mother liquor
   from: F401.filtrate
@@ -1270,14 +1510,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 288.15, provenance: assumed, source: D-008}
-      flow: {value: 2156.45, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: 870e828df474a710}
+      flow: {value: 2168.31, provenance: calculated, source: 'cheme process propagate: solid-separation F401 from S37', fingerprint: e0fe2dc2a5653fc9}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.520845, MEOH: 0.445636, CH2O: 0.000586924, NM: 2.79416e-06, TNM: 8.66948e-06, DHN: 2.68754e-07, TRIS: 0.0315221, TRIS_S: 0.000131168, SER: 0.0011255, MTRIS: 0.000141439, H2: 0.0,
-          NI: 0.0}
+        values: {H2O: 0.519224, MEOH: 0.444633, CH2O: 0.000260706, NM: 6.8877e-07, TNM: 1.5491e-05, DHN: 4.80224e-07, TRIS: 0.0315541, TRIS_S: 0.000131287, SER: 0.0037283, MTRIS: 0.00045238, H2: 0.0, NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F401 from S37'
-        fingerprint: 870e828df474a710
+        fingerprint: e0fe2dc2a5653fc9
 - id: S40
   title: Tris base, dried
   from: D401.product
@@ -1287,14 +1526,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 323.15, provenance: assumed, source: the dryer's temperature (D-008)}
-      flow: {value: 252.525, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 51366610372a460a}
+      flow: {value: 252.526, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 15e6cf87a947246e}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.00528865, MEOH: 0.00452498, CH2O: 0.000374094, NM: 1.78094e-06, TNM: 5.52575e-06, DHN: 1.71298e-07, TRIS: 0.0200915, TRIS_S: 0.968906, SER: 0.000717368, MTRIS: 9.01506e-05, H2: 0.0,
+        values: {H2O: 0.00528471, MEOH: 0.00452553, CH2O: 0.00016465, NM: 4.34995e-07, TNM: 9.78341e-06, DHN: 3.03287e-07, TRIS: 0.0199281, TRIS_S: 0.967446, SER: 0.00235461, MTRIS: 0.000285702, H2: 0.0,
           NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: dryer D401 from S38'
-        fingerprint: 51366610372a460a
+        fingerprint: 15e6cf87a947246e
 - id: S41
   title: Dryer vapour (methanol, water)
   from: D401.vapour
@@ -1304,13 +1543,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 323.15, provenance: assumed, source: D-008}
-      flow: {value: 31.1977, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 51366610372a460a}
+      flow: {value: 30.8334, provenance: calculated, source: 'cheme process propagate: dryer D401 from S38', fingerprint: 15e6cf87a947246e}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.538909, MEOH: 0.461091}
+        values: {H2O: 0.538693, MEOH: 0.461307}
         provenance: calculated
         source: 'cheme process propagate: dryer D401 from S38'
-        fingerprint: 51366610372a460a
+        fingerprint: 15e6cf87a947246e
 - id: S42
   title: Liquors to C-401
   from: M403.out
@@ -1320,25 +1559,30 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 300.0, provenance: assumed, source: the condensed vapour with the mother liquor (D-009)}
-      flow: {value: 2187.65, provenance: calculated, source: 'cheme process propagate: mixer M403 from S39 S41', fingerprint: fe548eb7411f11e5}
+      flow: {value: 2199.14, provenance: calculated, source: 'cheme process propagate: mixer M403 from S39 S41', fingerprint: 63605a0ab51c49a3}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.521135, MEOH: 0.445884, CH2O: 0.000577493, NM: 2.74926e-06, TNM: 8.53017e-06, DHN: 2.64435e-07, TRIS: 0.0310156, TRIS_S: 0.00012906, SER: 0.00110741, MTRIS: 0.000139166, H2: 0.0,
+        values: {H2O: 0.519534, MEOH: 0.444898, CH2O: 0.000256556, NM: 6.77807e-07, TNM: 1.52444e-05, DHN: 4.7258e-07, TRIS: 0.0310519, TRIS_S: 0.000129197, SER: 0.00366896, MTRIS: 0.00044518, H2: 0.0,
           NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: mixer M403 from S39 S41'
-        fingerprint: a1fb6c3bb22831ae
+        fingerprint: a3293407b74d6864
 - id: S43
   title: Recovered methanol to the antisolvent
   from: C401.dist
-  to: SP402.in
+  to: L401.in
   template: all
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed at 313 K on cooling water (D-009)}
-      flow: {value: 1157.09, provenance: calculated, source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)', fingerprint: db472e3c1c37fe83}
-      composition: {basis: mole_fraction, values: {H2O: 0.0448771, MEOH: 0.955123, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)', fingerprint: db472e3c1c37fe83}
+      flow: {value: 1151.81, provenance: calculated, source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0448402, MEOH: 0.95516, CH2O: 0.0, NM: 0.0, TNM: 0.0, DHN: 0.0, TRIS: 0.0, TRIS_S: 0.0, SER: 0.0, MTRIS: 0.0, H2: 0.0, NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: recycle C401 from S42 (tear, broyden)'
+        fingerprint: 8ace54807bcad3f3
 - id: S44
   title: Aqueous tris bottoms
   from: C401.btm
@@ -1348,13 +1592,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 370.0, provenance: assumed, source: the column's bottoms near the boiling point of water (D-009)}
-      flow: {value: 1030.55, provenance: calculated, source: 'cheme process propagate: separator C401 from S42', fingerprint: eb43cf83f38077ad}
+      flow: {value: 1047.33, provenance: calculated, source: 'cheme process propagate: separator C401 from S42', fingerprint: 87a7ee21e92e1be7}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.934249, MEOH: 0.00416325, CH2O: 0.00107842, NM: 5.13401e-06, TNM: 1.59294e-05, DHN: 4.9381e-07, TRIS: 0.057919, TRIS_S: 0.000241009, SER: 0.002068, MTRIS: 0.000259881, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.929563, MEOH: 0.00414595, CH2O: 0.000478163, NM: 1.26328e-06, TNM: 2.84121e-05, DHN: 8.80783e-07, TRIS: 0.0578738, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829716, H2: 0.0,
+          NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: separator C401 from S42'
-        fingerprint: eb43cf83f38077ad
+        fingerprint: 87a7ee21e92e1be7
 - id: S45
   title: Bottoms back to the dissolver
   from: SP401.rec
@@ -1364,8 +1609,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 330.0, provenance: assumed, source: cooled in the feed exchanger (D-009)}
-      flow: {value: 999.634, provenance: calculated, source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)', fingerprint: db472e3c1c37fe83}
-      composition: {basis: mole_fraction, values: {H2O: 0.934249, MEOH: 0.00416325, CH2O: 0.00107842, NM: 5.13401e-06, TNM: 1.59294e-05, DHN: 4.9381e-07, TRIS: 0.057919, TRIS_S: 0.00024101, SER: 0.00206801, MTRIS: 0.000259883, H2: 0.0, NI: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)', fingerprint: db472e3c1c37fe83}
+      flow: {value: 1015.91, provenance: calculated, source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)', fingerprint: 8ace54807bcad3f3}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.929563, MEOH: 0.00414594, CH2O: 0.000478165, NM: 1.26329e-06, TNM: 2.84124e-05, DHN: 8.80786e-07, TRIS: 0.0578737, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829714, H2: 0.0,
+          NI: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: recycle SP401 from S44 (tear, broyden)'
+        fingerprint: 8ace54807bcad3f3
 - id: S46
   title: Bottoms purge
   from: SP401.purge
@@ -1375,13 +1626,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 330.0, provenance: assumed, source: D-009}
-      flow: {value: 30.917, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S44 S45', fingerprint: a4f26b35c151f3b5}
+      flow: {value: 31.42, provenance: calculated, source: 'cheme process propagate: splitter SP401 from S44 S45', fingerprint: 39ff98af6dbd6ba6}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.934249, MEOH: 0.00416325, CH2O: 0.00107842, NM: 5.13401e-06, TNM: 1.59294e-05, DHN: 4.9381e-07, TRIS: 0.057919, TRIS_S: 0.000241009, SER: 0.002068, MTRIS: 0.000259881, H2: 0.0, NI: 0.0}
+        values: {H2O: 0.929563, MEOH: 0.00414595, CH2O: 0.000478163, NM: 1.26328e-06, TNM: 2.84121e-05, DHN: 8.80783e-07, TRIS: 0.0578738, TRIS_S: 0.000240794, SER: 0.00683812, MTRIS: 0.000829716, H2: 0.0,
+          NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: splitter SP401 from S44'
-        fingerprint: cb45cb377db40fa4
+        fingerprint: 34d4a7d37317e73c
 - id: S47
   title: Aqueous purges to wastewater treatment
   from: M601.out
@@ -1391,14 +1643,14 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: D-009}
-      flow: {value: 284.124, provenance: calculated, source: 'cheme process propagate: mixer M601 from S3 S46', fingerprint: 9f7e5cc6adb60b11}
+      flow: {value: 257.551, provenance: calculated, source: 'cheme process propagate: mixer M601 from S3 S46', fingerprint: 293ec50878deec96}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.99163, MEOH: 0.000346668, CH2O: 0.00298464, NM: 4.27501e-07, TNM: 1.32642e-06, DHN: 4.11188e-08, TRIS: 0.00482283, TRIS_S: 2.00685e-05, SER: 0.000172199, MTRIS: 2.16399e-05, H2: 0.0,
+        values: {H2O: 0.990633, MEOH: 0.000382606, CH2O: 0.0029105, NM: 1.16581e-07, TNM: 2.62199e-06, DHN: 8.12825e-08, TRIS: 0.00534085, TRIS_S: 2.22215e-05, SER: 0.000631052, MTRIS: 7.65698e-05, H2: 0.0,
           NI: 0.0}
         provenance: calculated
         source: 'cheme process propagate: mixer M601 from S3 S46'
-        fingerprint: bffdfeeb897be34c
+        fingerprint: b88a5882e16e0ac8
 - id: Q1
   title: Paraformaldehyde evaporator E-101, LP steam
   kind: energy
@@ -1406,8 +1658,8 @@ streams:
   to: E101.qs
   state:
     design:
-      duty: {value: 175.854, provenance: assumed, source: 'E-101: 251.9 kg/h of water x 2390 kJ/kg (latent near 318 K, vacuum) / 3600 = 167.2 kW plus the formalin 532 kg/h x 2.92 kJ/(kg K) x 20 K / 3600
-          = 8.6 kW on LP steam (scripts/duties.py, D-010)'}
+      duty: {value: 157.05, provenance: assumed, source: 'E-101: 224.9 kg/h of water x 2390 kJ/kg (latent near 318 K, vacuum) / 3600 = 149.3 kW plus the formalin 475 kg/h x 2.92 kJ/(kg K) x 20 K / 3600
+          = 7.7 kW on LP steam (scripts/duties.py, D-010)'}
 - id: Q2
   title: E-101 condenser to cooling water
   kind: energy
@@ -1415,23 +1667,23 @@ streams:
   to: CW.e101
   state:
     design:
-      duty: {value: 169.571, provenance: assumed, source: 'E-101 condenser: the 253.2 kg/h of vapour condensed and cooled to 313 K, 169.6 kW to cooling water (scripts/duties.py, D-010)'}
+      duty: {value: 151.439, provenance: assumed, source: 'E-101 condenser: the 226.1 kg/h of vapour condensed and cooled to 313 K, 151.4 kW to cooling water (scripts/duties.py, D-010)'}
 - id: Q3
-  title: Heat of condensation to cooling water (R-101)
+  title: Heat of condensation to chilled water (R-101 pump-around exchanger)
   kind: energy
   from: R101.q
-  to: CW.r101
+  to: CHW.r101
   state:
     design:
-      duty: {value: 212.652, provenance: calculated, source: 'cheme process propagate: semibatch duty R101 from S5 S6', fingerprint: 68c6e336e0f135e8}
+      duty: {value: 189.912, provenance: calculated, source: 'cheme process propagate: semibatch duty R101 from S5 S6', fingerprint: c3b801461dd1ef69}
 - id: Q4
-  title: Heat of hydrogenation to cooling water (R-201)
+  title: Heat of hydrogenation to chilled water (R-201 pump-around exchanger)
   kind: energy
   from: R201.q
-  to: CW.r201
+  to: CHW.r201
   state:
     design:
-      duty: {value: 444.583, provenance: calculated, source: 'cheme process propagate: semibatch duty R201 from S7 S12 S14', fingerprint: 095ca15b9f2c881f}
+      duty: {value: 396.739, provenance: calculated, source: 'cheme process propagate: semibatch duty R201 from S7 S12 S14', fingerprint: d2735f97f64ba7e7}
 - id: Q5
   title: First crop cooled to 273 K on brine
   kind: energy
@@ -1439,7 +1691,7 @@ streams:
   to: BRINE.cr301
   state:
     design:
-      duty: {value: 69.0534, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR301 from S20', fingerprint: 82f56a5cc9fcd564}
+      duty: {value: 59.7855, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR301 from S20', fingerprint: 4eab38928a323d68}
 - id: Q6
   title: C-301 reboiler, LP steam
   kind: energy
@@ -1447,7 +1699,7 @@ streams:
   to: C301.qs
   state:
     design:
-      duty: {value: 1398.211, provenance: assumed, source: 'C-301 reboiler: the condenser''s 1367.0 kW plus the sensible heats of the bottoms and the distillate less the feed, 1398.2 kW on LP steam, the
+      duty: {value: 1145.167, provenance: assumed, source: 'C-301 reboiler: the condenser''s 1092.9 kW plus the sensible heats of the bottoms and the distillate less the feed, 1145.2 kW on LP steam, the
           feed exchanger''s recovery not credited (scripts/duties.py, D-010)'}
 - id: Q7
   title: C-301 condenser to cooling water
@@ -1456,8 +1708,8 @@ streams:
   to: CW.c301
   state:
     design:
-      duty: {value: 1366.987, provenance: assumed, source: 'C-301 condenser: (1 + R) D lambda with R = 1.5 (ASSUMED), D = 1694.7 kg/h (MEOH 1603.6 x 1101, H2O 89.3 x 2257, CH2O 1.8 x 740, NM 0.0 x 620 kg/h
-          x kJ/kg), 1367.0 kW to cooling water (scripts/duties.py, D-010)'}
+      duty: {value: 1092.867, provenance: assumed, source: 'C-301 condenser: (1 + R) D lambda with R = 1.5 (ASSUMED), D = 1419.5 kg/h (MEOH 1409.6 x 1101, H2O 9.5 x 2257, CH2O 0.4 x 740, NM 0.0 x 620 kg/h
+          x kJ/kg), 1092.9 kW to cooling water (scripts/duties.py, D-010)'}
 - id: Q8
   title: Second crop cooled to 283 K on brine
   kind: energy
@@ -1465,7 +1717,7 @@ streams:
   to: BRINE.cr302
   state:
     design:
-      duty: {value: 0.324603, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR302 from S26', fingerprint: 6e860e302b8a92a0}
+      duty: {value: 6.36512, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR302 from S59', fingerprint: ec525fb919b95c75}
 - id: Q9
   title: Dissolver heat (LP steam)
   kind: energy
@@ -1473,7 +1725,7 @@ streams:
   to: R401.q
   state:
     design:
-      duty: {value: 10.7311, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S33 S34', fingerprint: c0aada1591cea887}
+      duty: {value: 10.6618, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S33 S34', fingerprint: 7ce3f2bfa171efbd}
 - id: Q10
   title: Refining crystalliser cooled to 288 K on brine
   kind: energy
@@ -1481,7 +1733,7 @@ streams:
   to: BRINE.cr401
   state:
     design:
-      duty: {value: 34.16, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR401 from S34 S35', fingerprint: 9e8d41451fd10753}
+      duty: {value: 34.4406, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR401 from S34 S35', fingerprint: b727a2d379611783}
 - id: Q11
   title: Dryer D-401, LP steam
   kind: energy
@@ -1489,8 +1741,8 @@ streams:
   to: D401.steam
   state:
     design:
-      duty: {value: 26.601, provenance: assumed, source: 'dryer D-401: (wet cake 283.7 kg/h x 1.7 kJ/(kg K) x 35 K + 18.83 kg/h of methanol x 1100 + 12.37 kg/h of water x 2380 kJ/kg) / 0.7 efficiency /
-          3600 = 26.60 kW (core''s dryer formula, cheme process crystallizers; scripts/duties.py, D-010)'}
+      duty: {value: 26.357, provenance: assumed, source: 'dryer D-401: (wet cake 283.4 kg/h x 1.7 kJ/(kg K) x 35 K + 18.61 kg/h of methanol x 1100 + 12.22 kg/h of water x 2380 kJ/kg) / 0.7 efficiency /
+          3600 = 26.36 kW (core''s dryer formula, cheme process crystallizers; scripts/duties.py, D-010)'}
 - id: Q12
   title: Dryer condenser to cooling water
   kind: energy
@@ -1498,7 +1750,7 @@ streams:
   to: CW.d401
   state:
     design:
-      duty: {value: 13.931, provenance: assumed, source: 'dryer condenser: 18.83 kg/h of methanol x 1100 and 12.37 kg/h of water x 2380 kJ/kg / 3600 = 13.93 kW to cooling water (scripts/duties.py, D-010)'}
+      duty: {value: 13.766, provenance: assumed, source: 'dryer condenser: 18.61 kg/h of methanol x 1100 and 12.22 kg/h of water x 2380 kJ/kg / 3600 = 13.77 kW to cooling water (scripts/duties.py, D-010)'}
 - id: Q13
   title: C-401 reboiler, LP steam
   kind: energy
@@ -1506,7 +1758,7 @@ streams:
   to: C401.qs
   state:
     design:
-      duty: {value: 986.672, provenance: assumed, source: 'C-401 reboiler: the condenser''s 908.6 kW plus the sensible heats of the bottoms and the distillate less the feed, 986.7 kW on LP steam, the feed
+      duty: {value: 982.877, provenance: assumed, source: 'C-401 reboiler: the condenser''s 904.4 kW plus the sensible heats of the bottoms and the distillate less the feed, 982.9 kW on LP steam, the feed
           exchanger''s recovery not credited (scripts/duties.py, D-010)'}
 - id: Q14
   title: C-401 condenser to cooling water
@@ -1515,8 +1767,34 @@ streams:
   to: CW.c401
   state:
     design:
-      duty: {value: 908.598, provenance: assumed, source: 'C-401 condenser: (1 + R) D lambda with R = 1.5 (ASSUMED), D = 1157.1 kg/h (MEOH 1127.3 x 1101, H2O 29.8 x 2257 kg/h x kJ/kg), 908.6 kW to cooling
+      duty: {value: 904.432, provenance: assumed, source: 'C-401 condenser: (1 + R) D lambda with R = 1.5 (ASSUMED), D = 1151.8 kg/h (MEOH 1122.2 x 1101, H2O 29.6 x 2257 kg/h x kJ/kg), 904.4 kW to cooling
           water (scripts/duties.py, D-010)'}
+- id: Q15
+  title: E-301 evaporator heat (LP steam)
+  kind: energy
+  from: LPS.e301
+  to: E301.qs
+  state:
+    design:
+      duty: {value: 40.651, provenance: assumed, source: 'E-301: the vapour 76.1 kg/h (H2O 54.2, MEOH 21.5, CH2O 0.4 kg/h) x its latent heats (water 2257, methanol 1101, formaldehyde 740 kJ/kg) / 3600 =
+          40.7 kW on LP steam, the feed at its bubble point (scripts/duties.py, D-007, D-010)'}
+- id: Q16
+  title: E-301 condenser to cooling water
+  kind: energy
+  from: E301.qc
+  to: CW.e301
+  state:
+    design:
+      duty: {value: 45.122, provenance: assumed, source: 'E-301 condenser: the vapour condensed and the condensate cooled to 313 K, 45.1 kW to cooling water (scripts/duties.py, D-010)'}
+- id: Q17
+  title: E-301 concentrate cooler to cooling water (370 to 308 K)
+  kind: energy
+  from: E301.qcool
+  to: CW.e301c
+  state:
+    design:
+      duty: {value: 12.115, provenance: assumed, source: 'E-301 concentrate cooler: 245.6 kg/h x 2.87 kJ/(kg K) x 61.9 K / 3600 = 12.1 kW to cooling water, from the bubble point to 308 K (scripts/duties.py,
+          D-007, D-010)'}
 - id: P1
   title: Vacuum pump of E-101
   kind: energy
@@ -1589,6 +1867,14 @@ streams:
   state:
     design:
       duty: {value: 10.0, provenance: assumed, source: ASSUMED (D-010)}
+- id: P10
+  title: Power of E-301 (vacuum and pumps)
+  kind: energy
+  from: POWER.p10
+  to: E301.power
+  state:
+    design:
+      duty: {value: 5.0, provenance: assumed, source: 'ASSUMED 5 kW: the evaporator''s circulation and condensate pumps (D-010)'}
 layout:
   bfd: {}
   pfd: {}

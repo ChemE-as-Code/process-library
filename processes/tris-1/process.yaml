@@ -5,30 +5,33 @@ schema: cheme-as-code/process/v1
 id: tris-1
 title: Tris base by Henry condensation and Raney-nickel hydrogenation in methanol (2000 t/a)
 summary: >-
-  A batch plant for tris base: nitromethane dosed into paraformaldehyde in methanol, the nitro triol hydrogenated over Raney nickel with hydrogen on demand, crystallised from methanol and water, methanol recycled. Concept stage, 2399 kg per batch, reactor-hazard screen, PMI and a carbon footprint.
+  A batch plant for tris base: nitromethane dosed into paraformaldehyde in methanol, the nitro triol hydrogenated over Raney nickel with hydrogen on demand, crystallised from methanol and water, methanol recovered at 95 %. Concept stage, 2399 kg per batch, reactor-hazard screen, PMI and a carbon footprint.
 description: |
   Formalin (50 wt%) is concentrated under vacuum to paraformaldehyde (95 wt% CH2O); in R-101 it is charged with
-  recycled methanol and the nitromethane (0.646 kg per kg of product, 3.3 mol of formaldehyde per mol) is dosed into
-  it over 1.2 h at 308 K with KOH and triethylamine, never the reverse (CN113200877A Example 1): 99.9 % of the
-  nitromethane converts, 97 % of it to tris(hydroxymethyl)nitromethane (TNM), 3 % stopping at the nitro diol (ASSUMED
-  rate laws; no open kinetics). The condensate is dosed over 2.5 h into a Raney-nickel slurry in methanol in R-201 at
-  308 K and 1.4 MPa(a), hydrogen on demand (core ADR 0087, kLa 0.05 1/s ASSUMED, Henry constant of hydrogen in
-  methanol from Liu et al. 1996): TNM to tris, the nitro diol to serinol, the excess formaldehyde to methanol, a little
-  N-methyl tris. The nickel is filtered under nitrogen, the filtrate degassed and cooled to 273 K (first crop, 80 %
-  imposed); the mother liquors are stripped of methanol (98.5 % recovered) and the aqueous concentrate cooled to 283 K
-  for a second crop on the solubility of tris in water (Lodeiro et al. 2021; Schindler et al. 1968), with a 6 % purge.
-  The crude crops are dissolved in water at 308 K and drowned out with methanol at 288 K (45 % per pass, ASSUMED; the
-  methanol, the aqueous bottoms and the water balance recycled), centrifuged and vacuum-dried at 323 K to 0.2 wt%
-  volatiles. The product is 99.7 wt% tris; 78 % of the nitromethane becomes product.
+  recovered methanol and the nitromethane (0.577 kg per kg of product, 3.3 mol of formaldehyde per mol) is dosed into
+  it over 3 h at 308 K with KOH and triethylamine, never the reverse (CN113200877A Example 1 doses over 1.2 h; the
+  dosing is lengthened for the cooling margin): 99.9 % of the nitromethane converts, 97 % of it to
+  tris(hydroxymethyl)nitromethane (TNM), 3 % stopping at the nitro diol (ASSUMED rate laws; no open kinetics). The
+  condensate is dosed over 5 h into a Raney-nickel slurry in methanol in R-201 at 308 K and 1.4 MPa(a), hydrogen on
+  demand (core ADR 0087, kLa 0.05 1/s ASSUMED, Henry constant of hydrogen in methanol from Liu et al. 1996): TNM to
+  tris, the nitro diol to serinol, the excess formaldehyde to methanol (ASSUMED, no source), a little N-methyl tris.
+  Both reactors reject their heat to chilled water at 283 K through external pump-around exchangers. The nickel is
+  filtered under nitrogen, the filtrate degassed and cooled to 273 K (first crop, 80 % imposed); the mother liquors
+  are stripped of methanol, the reaction water is evaporated off the aqueous concentrate (E-301) and the concentrate
+  cooled to 283 K for a second crop on the solubility of tris in water (Lodeiro et al. 2021; Schindler et al. 1968),
+  with a 30 % purge of its liquor as the impurity bleed. The crude crops are dissolved in purified water at 308 K and
+  drowned out with methanol at 288 K (45 % per pass, ASSUMED), centrifuged and vacuum-dried at 323 K to 0.2 wt%
+  volatiles. Methanol is recovered at 95 % (the brief; 5 % lost, half to air and half to incineration) with a fresh
+  make-up of 0.51 kg per kg. The product is 99.6 wt% tris; 87 % of the nitromethane becomes product.
 
-  The flowsheet is calculated by cheme-as-code (core 1.14.0 and main of 2026-12-10): two semi-batch reactors with
+  The flowsheet is calculated by cheme-as-code 1.14.0 (core commit 067587fa): two semi-batch reactors with
   ASSUMED rate laws, a hydrogen on-demand uptake model, filters, imposed-yield and solubility-based crystallisers,
-  core's dryer, component separators for the evaporator and the columns, four recycles at tears and five design
-  specifications. The recipe gives a 9.5 h cycle (the refining the bottleneck, 834 batches a year) and sizes R-101
-  (10 m3), R-201 (50 m3) and D-401 (6.3 m3). Thermal screening: R-101 dT_ad 505 K on the conservative heat bound
-  (-290 kJ/mol), accumulation 0.16, MTSR 391 K against an MTT of 337.6 K (methanol's boiling point), R-201 dT_ad
-  255 K, accumulation 0.20, MTSR 323 K; no TD24 is sourced, so no criticality class. See DESIGN.md for every
-  assumption.
+  core's dryer, component separators for the evaporators and the columns, four recycles at tears and five design
+  specifications. The recipe gives a 9.5 h cycle (the condensation and the refining the bottlenecks, 834 batches a
+  year) and sizes R-101 (8 m3), R-201 (40 m3) and D-401 (6.3 m3). Thermal screening: R-101 dT_ad 524 K on the
+  conservative heat bound (-290 kJ/mol), accumulation 0.09, MTSR 357 K against an MTT of 337.6 K (methanol's boiling
+  point), R-201 dT_ad 270 K, accumulation 0.10, MTSR 316 K; no TD24 is sourced, so the class is not assigned (at
+  least Stoessel class 3). See DESIGN.md for every assumption.
 families: [nitrogen-organics]
 keywords: [tris, tromethamine, tris(hydroxymethyl)aminomethane, THAM, Henry reaction, nitroaldol, nitromethane, formaldehyde, paraformaldehyde, Raney nickel, hydrogenation, hydrogen on demand, kLa, methanol recovery, crystallisation, antisolvent, batch, semi-batch, reactor hazard, buffer, pharmaceutical excipient]
 facets:
@@ -44,30 +47,37 @@ validation:
   status: unreviewed
   notes: >-
     Concept batch PFD with closed mass, component and element balances (cheme validate 0 errors, cheme process
-    propagate --check clean, four recycles and five design specifications converged). The two semi-batch reactors
+    propagate --check clean, four recycles and five design specifications converged), revised after an independent
+    review (2026-12-10). The two semi-batch reactors
     (ASSUMED rate laws calibrated to the patents' times), the filters, the crystallisers (an imposed yield for the
     crude crop and the refining, the solubility of tris in water for the second crop), the dryer, the evaporator
-    and the column recoveries (specified) are calculated by cheme process propagate; the evaporator's and the
+    and the column recoveries (specified) are calculated by cheme process propagate; the evaporators' and the
     columns' duties are hand arithmetic (scripts/duties.py). The recipe's year-average rate agrees with the
-    flowsheet; its external heat exchangers carry the dosing's peak duty (1.6 to 1.7 MW). Thermal screening with a
+    flowsheet; its external chilled-water exchangers carry the dosing's peak duty (0.59 and 0.76 MW) with a margin
+    above two. Thermal screening with a
     conservative heat bound; no TD24 (none sourced), so no Stoessel class; calorimetry open. Cradle-to-gate carbon
     footprint with the nitromethane linked to nitromethane-1 (resolves once it merges; a stoichiometric placeholder in the screening chain). Not reviewed.
-    Needs cheme-as-code 1.14.0 with the merges of 2026-12-10.
+    Needs cheme-as-code 1.14.0 (core commit 067587fa5985952c087d02f14ed36b61f40fc86a).
 chemistry:
   inputs:
-    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORMALIN", note: "Formalin 50 wt% (formaldehyde-1), 2.11 kg/kg, concentrated on site to paraformaldehyde"}
-    - {chemical: nitromethane, role: feedstock, inventory_key: "feed:NMF", note: "Nitromethane (purchased; nitromethane-1), 0.646 kg/kg"}
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen (hydrogen-1), on demand, 71 g/kg"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water of the refining dissolver, 0.058 kg/kg"}
+    - {chemical: formaldehyde, role: feedstock, inventory_key: "feed:FORMALIN", note: "Formalin 50 wt% (formaldehyde-1), 1.88 kg/kg, concentrated on site to paraformaldehyde"}
+    - {chemical: nitromethane, role: feedstock, inventory_key: "feed:NMF", note: "Nitromethane (purchased; nitromethane-1), 0.577 kg/kg"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen (hydrogen-1), on demand, 63 g/kg"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MUF", note: "Fresh methanol make-up (methanol-1), 0.51 kg/kg: the losses of the 95 % recovery"}
+    - {chemical: potassium-hydroxide, role: feedstock, inventory_key: "consumable:potassium-hydroxide", note: "The Henry step's base, 8.06 kg per batch, 3.4 g/kg (CN113200877A Example 1)"}
+    - {chemical: triethylamine, role: feedstock, inventory_key: "consumable:triethylamine", note: "The Henry step's co-catalyst, 1.74 kg per batch, 0.7 g/kg (CN113200877A Example 1)"}
+    - {chemical: oxalic-acid, role: feedstock, inventory_key: "consumable:oxalic-acid", note: "The pH 8.5 trim of the condensate, 6.5 kg per batch, 2.7 g/kg (ASSUMED)"}
+    - {chemical: activated-carbon, role: feedstock, inventory_key: "consumable:activated-carbon", note: "Decolourising and refining carbon, 48 kg per batch, 0.02 kg/kg (ASSUMED), to incineration"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Purified water of the refining dissolver, 0.060 kg/kg"}
   outputs:
-    - {chemical: tromethamine, role: main-product, inventory_key: "product:TRIS", note: "Tris base crystals, 99.7 wt%, vacuum-dried, to packing"}
-    - {chemical: methanol, role: by-product, inventory_key: "product:MEOHX", note: "Surplus methanol (95 wt%), 0.089 kg/kg, from the excess formaldehyde; burden-free under cut-off"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Evaporator condensate and bottoms purge, 1.1 kg/kg, to biological treatment"}
+    - {chemical: tromethamine, role: main-product, inventory_key: "product:TRIS", note: "Tris base crystals, 99.6 wt%, vacuum-dried, to packing"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "The evaporators' condensates and the bottoms purge, 1.3 kg/kg, to biological treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.86 kWh/kg: agitators, the gas-induction impeller, vacuum pumps, centrifuges, dryer (ASSUMED)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "10.3 kWh/kg of LP steam 350 kPa(a): the formalin evaporator, the dryer and the reboilers of C-301 and C-401 (reflux ratio 1.5 ASSUMED)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "12.3 kWh/kg removed by cooling water: the reactors' heat and the condensers"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.41 kWh/kg removed by brine at 263 K: the crystallisers"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.88 kWh/kg: agitators, the gas-induction impeller, vacuum pumps, centrifuges, dryer (ASSUMED)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "9.4 kWh/kg of LP steam 350 kPa(a) at the conservative reflux ratio 1.5 (5.8 at the low end): the evaporators, the dryer and the reboilers of C-301 and C-401"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "8.8 kWh/kg removed by cooling water: the condensers and the concentrate cooler"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "2.3 kWh/kg removed by chilled water at 283 K: the reactors' pump-around exchangers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.40 kWh/kg removed by brine at 263 K: the crystallisers"}
 basis:
   capacity: "2000 t/a dried tris base: 834 batches/a of 2399 kg in 7920 h on a dedicated train (252.53 kg/h year average), ASSUMED (DESIGN.md D-002, D-003)"
   operating_hours_per_year: 7920
@@ -75,7 +85,7 @@ basis:
 references:
   - {title: "CN113200877A (2021, Shexian Jindong): Henry condensation of nitromethane with paraformaldehyde in methanol and Raney-nickel hydrogenation, Example 1 (loadings, times, yields); read in English machine translation on Google Patents", url: "https://patents.google.com/patent/CN113200877A/en"}
   - {title: "EP 0003460 B1 / US 4 233 245 A (Soc. Chimique de la Grande Paroisse, 1978): preparation of tris(hydroxymethyl)aminomethane, Raney nickel 5 wt%, 30 to 60 bar, 40 to 47 C, first crop at 0 C 62 %, second crop, total above 90 %", url: "https://patents.google.com/patent/US4233245A/en"}
-  - {title: "WO2025023573A1 (Hanwha, priority 2023): formaldehyde 3 to 5 mol per mol of nitromethane, basic alumina, homogeneous-base runaways to 70 to 75 C in a laboratory flask, TNM solution fed to the hydrogenation over 2.5 h", url: "https://patents.google.com/patent/WO2025023573A1/en"}
+  - {title: "WO2025023573A1 (Hanwha, priority 2023): formaldehyde 3 to 5 mol per mol of nitromethane, basic alumina at 60 C with 37 wt% formalin, homogeneous bases held below 60 C with an ice bath, TNM solution fed to the hydrogenation over 2.5 h", url: "https://patents.google.com/patent/WO2025023573A1/en"}
   - {title: "CN100343226C (2006): nitromethane, paraformaldehyde and nickel route with methanol recovery, plant example", url: "https://patents.google.com/patent/CN100343226C/en"}
   - {title: "Schindler, P.; Robinson, R. A.; Bates, R. G. (1968) J. Res. Natl. Bur. Stand. 72A(2):141-148, Table 2: solubility of tris in water-methanol mixtures, 15 to 35 C", url: "https://doi.org/10.6028/jres.072A.014"}
   - {title: "Lodeiro, P.; Turner, D. R.; Achterberg, E. P.; Gregson, F. K. A.; Reid, J. P.; Clegg, S. L. (2021) J. Chem. Eng. Data 66:437-455, Table 1: solubility of tris in water, 5 to 45 C", url: "https://doi.org/10.1021/acs.jced.0c00744"}

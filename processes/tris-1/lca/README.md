@@ -12,6 +12,7 @@ The life cycle assessment of the plant's operation (ISO 14040/44), per functiona
 | `manifest.json` | what the results rest on (inputs, mappings, background versions, methods, settings, software), their class and publication policy | `cheme assess lca --write` |
 | `dataset.yaml` | the plant's unallocated LCI dataset (`kind: lci_dataset`, per hour of operation): what other studies and a process library reference (`dataset: {path, product, allocation}`) | `cheme assess lca --write` |
 | `datasets/*.yaml` | LCI datasets of other processes, written by hand, copied from a library or estimated, used as backgrounds; and the datasets of this plant's other design cases (`<dataset id>-<case>.yaml`, never edit them: `cheme assess lca --check --case <case>` finds them stale) | people; `cheme assess lci-estimate`; `cheme assess lca --write --case <case>` |
+| `screening/` | this folder's screening chain: the library's upstream datasets linked to open factors in a scratch copy (`chain-results.md`, `chain-contributions.csv`, `chain-probes.csv` where present) and the sensitivity arithmetic on it (`chain-sensitivity.md`); not outputs of the library's `cheme assess lca --write` and not a supplier PCF (DESIGN.md) | `cheme run scripts/lca_chain.py`, `cheme run scripts/lca_sensitivity.py` |
 
 A minimal `lca.yaml`:
 

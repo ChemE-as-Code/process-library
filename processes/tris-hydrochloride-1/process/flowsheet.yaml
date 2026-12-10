@@ -124,6 +124,16 @@ products:
   category: wastewater
   ports:
   - {id: in, direction: in}
+- id: EINC
+  title: Ethanol losses to incineration (half of the 5 % not recovered, ASSUMED)
+  category: solid_waste
+  ports:
+  - {id: in, direction: in}
+- id: EAIR
+  title: 'Ethanol losses to air (half of the 5 % not recovered: vents, breathing, off-gas; ASSUMED)'
+  category: emission
+  ports:
+  - {id: in, direction: in}
 - id: CW
   title: Cooling water return
   category: utility
@@ -190,6 +200,8 @@ blocks:
   - {id: q5, direction: in, kind: energy}
   - {id: q6, direction: out, kind: energy}
   - {id: p4, direction: in, kind: energy}
+  - {id: s22, direction: out}
+  - {id: s23, direction: out}
 steps:
 - id: M101
   block: SALT
@@ -247,9 +259,9 @@ steps:
     crystal: TRISHCL_S
     basis: yield
     temperature: 278.15
-    yield: {value: 0.8, provenance: assumed, source: 'ASSUMED 80 % of the dissolved salt per pass (D-004, L-2): no open solubility of tris hydrochloride in water-ethanol was found (water: 561 g/L at 20
-        C, Merck via PubChem as given in the dossier of issue #1404, 0.667 g/mL on a supplier''s product page, both about 1.5 kg of salt per kg of water; no ethanol data); the unrecovered 20 % goes back
-        with the recycled bottoms'}
+    yield: {value: 0.8, provenance: assumed, source: 'ASSUMED 80 % of the dissolved salt per pass (D-004, L-2): no open solubility of tris hydrochloride in water-ethanol was found; in water 561 g/L at 20
+        C (Merck via PubChem as given in the dossier of issue #1404) and 0.667 g/mL (a supplier''s product page) give about 0.56 to 0.9 kg of salt per kg of water depending on whether the litre is of water
+        or of solution, so the crystalliser''s feed of 0.83 kg per kg (45 wt%) is near saturation (corrected after review); no ethanol data; the unrecovered 20 % goes back with the recycled bottoms'}
     energy: {heat_capacity: 2.9, heat_of_crystallization: -90.0, provenance: assumed, source: aqueous-ethanolic solution 2.9 kJ/(kg K) (ASSUMED); heat of crystallisation ASSUMED -90 kJ/kg (the salt's heat
         of solution is not in the sources read)}
     spectators: [ETOH, HCL, TRIS]
@@ -330,11 +342,21 @@ steps:
       is not modelled, L-3), the salt and the free acid non-volatile (ASSUMED)'
   ports:
   - {id: in, direction: in}
-  - {id: dist, direction: out, delegates: s7}
+  - {id: dist, direction: out}
   - {id: btm, direction: out}
   - {id: qs, direction: in, kind: energy, delegates: q5}
   - {id: qc, direction: out, kind: energy, delegates: q6}
   - {id: power, direction: in, kind: energy, delegates: p4}
+- id: L101
+  block: RECOV
+  title: 'Ethanol losses of C-101''s recovery (5 % of the distillate, ASSUMED per the brief: half to air, half to incineration)'
+  class: SplittingMaterial
+  split: {rec: 0.95, air: 0.025}
+  ports:
+  - {id: in, direction: in}
+  - {id: rec, direction: out, delegates: s7}
+  - {id: air, direction: out, delegates: s22}
+  - {id: inc, direction: out, delegates: s23}
 - id: SP101
   block: RECOV
   title: Bottoms split (back to the dissolver; purge)
@@ -358,7 +380,7 @@ streams:
         values: {TRIS_S: 1.0}
         provenance: assumed
         source: tris base of tris-1 (99.7 wt%, impurities not modelled, D-004)
-      flow: {value: 48.7991, provenance: calculated, source: 'cheme process propagate: spec CAP (S13 t/a 500)', fingerprint: aeab7cd866f21c61}
+      flow: {value: 48.7588, provenance: calculated, source: 'cheme process propagate: spec CAP (S13 t/a 500)', fingerprint: a174895a96ab2e4b}
 - id: S2
   title: Hydrochloric acid 33 wt%
   from: HCLF.out
@@ -373,7 +395,7 @@ streams:
         values: {HCL: 0.33, H2O: 0.67}
         provenance: assumed
         source: the 33 wt% hydrochloric acid of hydrogen-chloride-1 (product:HCLACID)
-      flow: {value: 44.5243, provenance: calculated, source: 'cheme process propagate: spec CAP (0.9124 x S1)', fingerprint: aeab7cd866f21c61}
+      flow: {value: 44.4875, provenance: calculated, source: 'cheme process propagate: spec CAP (0.9124 x S1)', fingerprint: a174895a96ab2e4b}
 - id: S4
   title: Bottoms back to the dissolver
   from: SP101.rec
@@ -383,8 +405,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 305.0, provenance: assumed, source: cooled in the column's feed exchanger (D-006)}
-      flow: {value: 108.58, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 6e026dfd53cda24c}
-      composition: {basis: mole_fraction, values: {H2O: 0.969613, ETOH: 0.011486, HCL: 0.000410852, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0181194, TRISHCL_S: 0.000371087}, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 6e026dfd53cda24c}
+      flow: {value: 108.668, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)', fingerprint: 93eb3e4da7ea4f72}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.969495, ETOH: 0.0115216, HCL: 0.000436327, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0181749, TRISHCL_S: 0.000372231}
+        provenance: calculated
+        source: 'cheme process propagate: recycle SP101 from S16 (tear, broyden)'
+        fingerprint: 93eb3e4da7ea4f72
 - id: S5
   title: Dissolver feed
   from: M101.out
@@ -394,13 +421,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 298.15, provenance: assumed, source: mix of streams at 298 K (D-004)}
-      flow: {value: 201.903, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S4', fingerprint: ff2d1ce102323a22}
+      flow: {value: 201.914, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S4', fingerprint: 443495f9becbbb00}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.874061, ETOH: 0.00779012, HCL: 0.0529517, TRIS_S: 0.052656, TRIS: 0.0, TRISHCL: 0.0122891, TRISHCL_S: 0.000251681}
+        values: {H2O: 0.874059, ETOH: 0.00781726, HCL: 0.0529266, TRIS_S: 0.0526136, TRIS: 0.0, TRISHCL: 0.0123314, TRISHCL_S: 0.000252554}
         provenance: calculated
         source: 'cheme process propagate: mixer M101 from S1 S2 S4'
-        fingerprint: 2da284376932fc15
+        fingerprint: c89af6d623f14aef
 - id: S6
   title: Salt solution at 313 K
   from: R101.out
@@ -410,13 +437,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: 'the neutralisation''s heat warms the solution to about 313 K, held by the jacket (D-005)'}
-      flow: {value: 201.903, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 6bc425c45bc2834d}
+      flow: {value: 201.914, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: d890ac24562f62f3}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.922644, ETOH: 0.00822312, HCL: 0.000312136, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.068555, TRISHCL_S: 0.00026567}
+        values: {H2O: 0.9226, ETOH: 0.00825139, HCL: 0.000330382, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0685517, TRISHCL_S: 0.00026658}
         provenance: calculated
         source: 'cheme process propagate: reactor R101 from S5'
-        fingerprint: 3e2520b398eef226
+        fingerprint: ca5ef8ea75e8368d
 - id: S18
   title: Evaporator condensate (water)
   from: E101.vap
@@ -426,13 +453,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed on cooling water (D-004)}
-      flow: {value: 26.5029, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: a0477c5458ac308f}
+      flow: {value: 26.5023, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: be64df3417fdd7e7}
       composition:
         basis: mole_fraction
         values: {H2O: 1.0, ETOH: 0.0, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
         provenance: calculated
         source: 'cheme process propagate: separator E101 from S6'
-        fingerprint: a0477c5458ac308f
+        fingerprint: be64df3417fdd7e7
 - id: S19
   title: Concentrated salt solution
   from: E101.out
@@ -442,24 +469,77 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: 'the evaporator runs at about 50 to 60 C, the solution held at 313 K (D-004)'}
-      flow: {value: 175.4, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: a0477c5458ac308f}
+      flow: {value: 175.412, provenance: calculated, source: 'cheme process propagate: separator E101 from S6', fingerprint: be64df3417fdd7e7}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.902943, ETOH: 0.0103174, HCL: 0.00039163, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0860143, TRISHCL_S: 0.00033333}
+        values: {H2O: 0.902889, ETOH: 0.0103527, HCL: 0.000414517, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0860091, TRISHCL_S: 0.000334468}
         provenance: calculated
         source: 'cheme process propagate: separator E101 from S6'
-        fingerprint: a0477c5458ac308f
-- id: S7
-  title: Recovered ethanol
+        fingerprint: be64df3417fdd7e7
+- id: S21
+  title: C-101 distillate
   from: C101.dist
+  to: L101.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: condensed on cooling water (D-006)}
+      flow: {value: 287.633, provenance: calculated, source: 'cheme process propagate: separator C101 from S15', fingerprint: 15d005f591fdb3a8}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0514607, ETOH: 0.948539, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: separator C101 from S15'
+        fingerprint: 15d005f591fdb3a8
+- id: S7
+  title: Recovered ethanol to use (95 % of the distillate)
+  from: L101.rec
   to: M102.rec
   template: all
   state:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 313.15, provenance: assumed, source: condensed on cooling water (D-006)}
-      flow: {value: 287.649, provenance: calculated, source: 'cheme process propagate: recycle C101 from S15 (tear, broyden)', fingerprint: 6e026dfd53cda24c}
-      composition: {basis: mole_fraction, values: {H2O: 0.051618, ETOH: 0.948382, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S15 (tear, broyden)', fingerprint: 6e026dfd53cda24c}
+      flow: {value: 273.252, provenance: calculated, source: 'cheme process propagate: recycle L101 from S21 (tear, broyden)', fingerprint: 93eb3e4da7ea4f72}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0514607, ETOH: 0.948539, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: recycle L101 from S21 (tear, broyden)'
+        fingerprint: 93eb3e4da7ea4f72
+- id: S22
+  title: Ethanol losses to air
+  from: L101.air
+  to: EAIR.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-006}
+      flow: {value: 7.19083, provenance: calculated, source: 'cheme process propagate: splitter L101 from S21', fingerprint: 55f18a966de068a8}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0514607, ETOH: 0.948539, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L101 from S21'
+        fingerprint: 2616f3ff9bd24832
+- id: S23
+  title: Ethanol losses to incineration
+  from: L101.inc
+  to: EINC.in
+  template: all
+  state:
+    design:
+      pressure: {value: 101.325, provenance: assumed, source: design basis}
+      temperature: {value: 313.15, provenance: assumed, source: D-006}
+      flow: {value: 7.19117, provenance: calculated, source: 'cheme process propagate: splitter L101 from S21 S7 S22', fingerprint: 1aac101e8cd13378}
+      composition:
+        basis: mole_fraction
+        values: {H2O: 0.0514607, ETOH: 0.948539, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
+        provenance: calculated
+        source: 'cheme process propagate: splitter L101 from S21'
+        fingerprint: 2616f3ff9bd24832
 - id: S8
   title: Ethanol make-up (ethanol-1)
   from: ETOHF.out
@@ -474,7 +554,7 @@ streams:
         values: {ETOH: 1.0}
         provenance: assumed
         source: ethanol, taken as pure (D-004)
-      flow: {value: 0.239507, provenance: calculated, source: 'cheme process propagate: spec ANTI (S9 ETOH per S19 H2O (mass) 3)', fingerprint: aeab7cd866f21c61}
+      flow: {value: 14.3131, provenance: calculated, source: 'cheme process propagate: spec ANTI (S9 ETOH per S19 H2O (mass) 3)', fingerprint: a174895a96ab2e4b}
 - id: S9
   title: 'Antisolvent: ethanol'
   from: M102.out
@@ -484,13 +564,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 278.15, provenance: assumed, source: chilled to the crystalliser's temperature (D-004)}
-      flow: {value: 287.889, provenance: calculated, source: 'cheme process propagate: mixer M102 from S7 S8', fingerprint: f4ab25e4a9608c19}
+      flow: {value: 287.565, provenance: calculated, source: 'cheme process propagate: mixer M102 from S7 S8', fingerprint: b77bf0c7ef999426}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.0515764, ETOH: 0.948424, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
+        values: {H2O: 0.0489757, ETOH: 0.951024, HCL: 0.0, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0, TRISHCL_S: 0.0}
         provenance: calculated
         source: 'cheme process propagate: mixer M102 from S7 S8'
-        fingerprint: 89237c828566fe54
+        fingerprint: 48cc6332799c60bc
 - id: S10
   title: Slurry at 278 K
   from: CR101.out
@@ -500,13 +580,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 278.15, provenance: assumed, source: D-004}
-      flow: {value: 463.289, provenance: calculated, source: 'cheme process propagate: crystallizer CR101 from S19 S9', fingerprint: 1426d8a3d26ba3eb}
+      flow: {value: 462.977, provenance: calculated, source: 'cheme process propagate: crystallizer CR101 from S19 S9', fingerprint: b245c891cab357d5}
       composition:
         basis: mole_fraction
-        values: {TRISHCL: 0.00815802, H2O: 0.453757, TRISHCL_S: 0.0326321, ETOH: 0.505268, HCL: 0.000185004, TRIS: 0.0}
+        values: {TRISHCL: 0.00816969, H2O: 0.452955, TRISHCL_S: 0.0326788, ETOH: 0.506, HCL: 0.000196105, TRIS: 0.0}
         provenance: calculated
         source: 'cheme process propagate: crystallizer CR101 from S19 S9'
-        fingerprint: 1426d8a3d26ba3eb
+        fingerprint: b245c891cab357d5
 - id: S11
   title: Wet cake
   from: F101.cake
@@ -516,13 +596,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 278.15, provenance: assumed, source: D-004}
-      flow: {value: 71.9571, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S10', fingerprint: 393b58bd47798931}
+      flow: {value: 71.9567, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S10', fingerprint: 122ee0f81be6f98a}
       composition:
         basis: mole_fraction
-        values: {TRIS_S: 0.0, TRISHCL_S: 0.588796, H2O: 0.192881, ETOH: 0.214777, HCL: 7.86407e-05, TRIS: 0.0, TRISHCL: 0.00346777}
+        values: {TRIS_S: 0.0, TRISHCL_S: 0.588966, H2O: 0.19247, ETOH: 0.215009, HCL: 8.33289e-05, TRIS: 0.0, TRISHCL: 0.00347146}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F101 from S10'
-        fingerprint: 393b58bd47798931
+        fingerprint: 122ee0f81be6f98a
 - id: S12
   title: Mother liquor
   from: F101.filtrate
@@ -532,13 +612,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 278.15, provenance: assumed, source: D-004}
-      flow: {value: 391.332, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S10', fingerprint: 393b58bd47798931}
+      flow: {value: 391.02, provenance: calculated, source: 'cheme process propagate: solid-separation F101 from S10', fingerprint: 122ee0f81be6f98a}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.468982, ETOH: 0.522222, HCL: 0.000191212, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00843176, TRISHCL_S: 0.000172683}
+        values: {H2O: 0.468176, ETOH: 0.523004, HCL: 0.000202695, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00844423, TRISHCL_S: 0.000172942}
         provenance: calculated
         source: 'cheme process propagate: solid-separation F101 from S10'
-        fingerprint: 393b58bd47798931
+        fingerprint: 122ee0f81be6f98a
 - id: S13
   title: Tris hydrochloride, dried
   from: D101.product
@@ -548,13 +628,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 323.15, provenance: assumed, source: the dryer's temperature (D-004)}
-      flow: {value: 63.1312, provenance: calculated, source: 'cheme process propagate: dryer D101 from S11', fingerprint: 92dc5c20f27cd842}
+      flow: {value: 63.1313, provenance: calculated, source: 'cheme process propagate: dryer D101 from S11', fingerprint: 91ebc498d3d4435f}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.00674327, ETOH: 0.00750877, HCL: 0.00013087, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0057709, TRISHCL_S: 0.979846}
+        values: {H2O: 0.00672727, ETOH: 0.00751506, HCL: 0.000138632, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00577536, TRISHCL_S: 0.979844}
         provenance: calculated
         source: 'cheme process propagate: dryer D101 from S11'
-        fingerprint: 92dc5c20f27cd842
+        fingerprint: 91ebc498d3d4435f
 - id: S14
   title: Dryer vapour (ethanol, water)
   from: D101.vapour
@@ -564,13 +644,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 323.15, provenance: assumed, source: D-004}
-      flow: {value: 8.82585, provenance: calculated, source: 'cheme process propagate: dryer D101 from S11', fingerprint: 92dc5c20f27cd842}
+      flow: {value: 8.82541, provenance: calculated, source: 'cheme process propagate: dryer D101 from S11', fingerprint: 91ebc498d3d4435f}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.473144, ETOH: 0.526856}
+        values: {H2O: 0.472343, ETOH: 0.527657}
         provenance: calculated
         source: 'cheme process propagate: dryer D101 from S11'
-        fingerprint: 92dc5c20f27cd842
+        fingerprint: 91ebc498d3d4435f
 - id: S15
   title: Liquors to C-101
   from: M103.out
@@ -580,13 +660,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 300.0, provenance: assumed, source: 'condensed vapour with the mother liquor, preheated (D-006)'}
-      flow: {value: 400.158, provenance: calculated, source: 'cheme process propagate: mixer M103 from S12 S14', fingerprint: a7b69edb76f7fa25}
+      flow: {value: 399.845, provenance: calculated, source: 'cheme process propagate: mixer M103 from S12 S14', fingerprint: c3006fbc25791736}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.469077, ETOH: 0.522328, HCL: 0.00018686, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00823984, TRISHCL_S: 0.000168752}
+        values: {H2O: 0.468271, ETOH: 0.52311, HCL: 0.000198078, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00825188, TRISHCL_S: 0.000169003}
         provenance: calculated
         source: 'cheme process propagate: mixer M103 from S12 S14'
-        fingerprint: 1c88a92b51bb92ad
+        fingerprint: 6448a5c66aa96fbc
 - id: S16
   title: Aqueous bottoms
   from: C101.btm
@@ -596,13 +676,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 370.0, provenance: assumed, source: the column's bottoms near the boiling point of water (D-006)}
-      flow: {value: 112.508, provenance: calculated, source: 'cheme process propagate: separator C101 from S15', fingerprint: 139112487bc712b9}
+      flow: {value: 112.212, provenance: calculated, source: 'cheme process propagate: separator C101 from S15', fingerprint: 15d005f591fdb3a8}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.969613, ETOH: 0.011486, HCL: 0.000410906, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0181194, TRISHCL_S: 0.000371087}
+        values: {H2O: 0.969495, ETOH: 0.0115216, HCL: 0.000436271, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.018175, TRISHCL_S: 0.000372233}
         provenance: calculated
         source: 'cheme process propagate: separator C101 from S15'
-        fingerprint: 139112487bc712b9
+        fingerprint: 15d005f591fdb3a8
 - id: S17
   title: Bottoms purge
   from: SP101.purge
@@ -612,13 +692,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 305.0, provenance: assumed, source: D-006}
-      flow: {value: 3.92866, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S16', fingerprint: 4b63cdfff2ddaf06}
+      flow: {value: 3.54401, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S16', fingerprint: 6e7c58ace2b36a20}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.969613, ETOH: 0.011486, HCL: 0.000410906, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.0181194, TRISHCL_S: 0.000371087}
+        values: {H2O: 0.969495, ETOH: 0.0115216, HCL: 0.000436271, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.018175, TRISHCL_S: 0.000372233}
         provenance: calculated
         source: 'cheme process propagate: splitter SP101 from S16'
-        fingerprint: 343f6715fa20e4bc
+        fingerprint: 0f39e41d313ea53e
 - id: S20
   title: Aqueous purges to wastewater treatment
   from: M104.out
@@ -628,13 +708,13 @@ streams:
     design:
       pressure: {value: 101.325, provenance: assumed, source: design basis}
       temperature: {value: 310.0, provenance: assumed, source: D-006}
-      flow: {value: 30.4316, provenance: calculated, source: 'cheme process propagate: mixer M104 from S18 S17', fingerprint: e1f5dac911216d00}
+      flow: {value: 30.0463, provenance: calculated, source: 'cheme process propagate: mixer M104 from S18 S17', fingerprint: 4106dc66deb5c83c}
       composition:
         basis: mole_fraction
-        values: {H2O: 0.996561, ETOH: 0.00129991, HCL: 4.65036e-05, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00205063, TRISHCL_S: 4.19971e-05}
+        values: {H2O: 0.996852, ETOH: 0.001189, HCL: 4.50219e-05, TRIS_S: 0.0, TRIS: 0.0, TRISHCL: 0.00187561, TRISHCL_S: 3.84134e-05}
         provenance: calculated
         source: 'cheme process propagate: mixer M104 from S18 S17'
-        fingerprint: 4a607363a1c172c6
+        fingerprint: d01c5b171c7f793e
 - id: Q1
   title: Heat of neutralisation to cooling water
   kind: energy
@@ -642,7 +722,7 @@ streams:
   to: CW.r101
   state:
     design:
-      duty: {value: 8.80815, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S5 S6', fingerprint: c1e3b2eba0159b41}
+      duty: {value: 8.80531, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S5 S6', fingerprint: b906f00713bf6b62}
 - id: Q7
   title: E-101 evaporator, LP steam
   kind: energy
@@ -675,7 +755,7 @@ streams:
   to: BRINE.cr101
   state:
     design:
-      duty: {value: 6.50986, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR101 from S19 S9', fingerprint: 0635326c8e77a01e}
+      duty: {value: 6.51017, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR101 from S19 S9', fingerprint: a20ea16213baf12c}
 - id: Q3
   title: Dryer D-101, LP steam
   kind: energy
@@ -683,7 +763,7 @@ streams:
   to: D101.steam
   state:
     design:
-      duty: {value: 6.479, provenance: assumed, source: 'dryer D-101: (wet cake 71.96 kg/h x 1.5 kJ/(kg K) x 45 K + 6.53 kg/h of ethanol x 920 + 2.29 kg/h of water x 2380 kJ/kg) / 0.7 efficiency / 3600
+      duty: {value: 6.475, provenance: assumed, source: 'dryer D-101: (wet cake 71.96 kg/h x 1.5 kJ/(kg K) x 45 K + 6.54 kg/h of ethanol x 920 + 2.29 kg/h of water x 2380 kJ/kg) / 0.7 efficiency / 3600
           = 6.48 kW (core''s dryer formula, cheme process crystallizers; scripts/duties.py, D-007)'}
 - id: Q4
   title: Dryer condenser to cooling water
@@ -692,7 +772,7 @@ streams:
   to: CW.d101
   state:
     design:
-      duty: {value: 3.186, provenance: assumed, source: 'dryer condenser: 6.53 kg/h of ethanol x 920 and 2.29 kg/h of water x 2380 kJ/kg / 3600 = 3.19 kW to cooling water (scripts/duties.py, D-007)'}
+      duty: {value: 3.183, provenance: assumed, source: 'dryer condenser: 6.54 kg/h of ethanol x 920 and 2.29 kg/h of water x 2380 kJ/kg / 3600 = 3.18 kW to cooling water (scripts/duties.py, D-007)'}
 - id: Q5
   title: C-101 reboiler, LP steam
   kind: energy
@@ -700,7 +780,7 @@ streams:
   to: C101.qs
   state:
     design:
-      duty: {value: 186.354, provenance: assumed, source: 'C-101 reboiler: the condenser''s 175.65 kW plus the sensible heats of the bottoms (370 K) and the distillate (313 K) less the feed (300 K), 186.35
+      duty: {value: 186.301, provenance: assumed, source: 'C-101 reboiler: the condenser''s 175.62 kW plus the sensible heats of the bottoms (370 K) and the distillate (313 K) less the feed (300 K), 186.30
           kW on LP steam, the feed exchanger''s recovery not credited (scripts/duties.py, D-007)'}
 - id: Q6
   title: C-101 condenser to cooling water
@@ -709,7 +789,7 @@ streams:
   to: CW.c101
   state:
     design:
-      duty: {value: 175.65, provenance: assumed, source: 'C-101 condenser: (1 + R) D lambda with R = 1.5 (ASSUMED), D = 287.6 kg/h (ethanol 281.7 x 850, water 6.0 x 2257 kJ/kg), 175.65 kW to cooling water
+      duty: {value: 175.622, provenance: assumed, source: 'C-101 condenser: (1 + R) D lambda with R = 1.5 (ASSUMED), D = 287.6 kg/h (ethanol 281.7 x 850, water 6.0 x 2257 kJ/kg), 175.62 kW to cooling water
           (scripts/duties.py, D-007)'}
 - id: P1
   title: R-101 agitator and pumps

@@ -5,14 +5,14 @@
   "boundary": "cradle-to-gate",
   "allocation": "mass",
   "inputs": {
-    "process.yaml": "sha256:09e2763f8b07ec5f3c996c9a123b0880502a85be0bbe7985c3fec5ad417839e7",
-    "process/materials.yaml": "sha256:d0350f8572eae004e5378aacfb411933bbfa364c3292dad60b05b23b396ac7c2",
-    "process/flowsheet.yaml": "sha256:c32f4544564aa4b3189b45520449e667e5f1620e981bce9f0617fcfef5eca4a6",
-    "lca/lca.yaml": "sha256:de7fed29978741a9711232c552f1b16b939d9c1f119f0a86c7893855c6cdf711",
-    "lca/factors.yaml": "sha256:663f2c45f0f44245f01e7d9eace88642c77f9ddd7d4c82f0eeb650d3686b0881"
+    "process.yaml": "sha256:8ed0769b6439f71cc3af35722b8b1bcb17162331867ce063d58e589afc8b1b39",
+    "process/materials.yaml": "sha256:7ff53551f179fa943cd6c5baa39e1c30d31dc06a6535b0953b0cd9b8159b4989",
+    "process/flowsheet.yaml": "sha256:9bad1fdb1d34819178aeeb5c30a9eecca8f3a2eba7cf1dfa62167f462257ce31",
+    "lca/lca.yaml": "sha256:c59213722655c8822fef074228b355f3f4ae8305eb133ac795be873a37db4289",
+    "lca/factors.yaml": "sha256:00872551aea20b91f69a60b064321e2c08a90edb1261bde5ddd1a1f4e93321a4"
   },
-  "results": "sha256:273a4302114a6728d8df0ff190c069066d05dcf36af42e514ef69388b40afb76",
-  "mapping": "sha256:77c66a19d55935488548c3f4b38c985dbd37aa609f3b5a84f37d88b71df3c76f",
+  "results": "sha256:eeb6038616e38d55ec1a8598b73c6340284baf1ad34ee65c21104a972df58d71",
+  "mapping": "sha256:b444ed24915871b5fcdcd6bce867f3f162b3164a58a9226d8bc60496e1ff876e",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -54,7 +54,7 @@
     {
       "id": "climate-change",
       "unit": "kg CO2-eq",
-      "method": "GWP100 (DESNZ 2026: AR4/AR5; eGRID: CO2e; direct emissions: IPCC 2021)"
+      "method": "GWP100: direct emissions IPCC 2021 (AR6); the DESNZ 2026 and eGRID2023 factors are AR5-based (not re-characterised, see DESIGN.md D-012)"
     }
   ],
   "settings": {
@@ -69,7 +69,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 12,
+    "gaps": 14,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -78,6 +78,7 @@
       "feed:NMF": "gap",
       "feed:H2F": "gap",
       "feed:NIF": "none",
+      "feed:MUF": "gap",
       "feed:PW": "PROXY",
       "feed:POWER": "PUBLISHED",
       "feed:LPS": "PROXY",
@@ -86,31 +87,77 @@
       "product:VENT": "none",
       "product:WW": "PROXY",
       "product:RES": "gap",
-      "product:MEOHX": "none",
+      "product:MLINC": "gap",
+      "product:MLAIR": "none",
       "product:CW": "ESTIMATE",
+      "product:CHW": "ESTIMATE",
       "product:BRINE": "ESTIMATE",
+      "emission:CH2O": "none",
+      "emission:DHN": "none",
+      "emission:H2": "none",
+      "emission:H2O": "none",
+      "emission:MEOH": "none",
+      "emission:MTRIS": "none",
+      "emission:NI": "none",
+      "emission:NM": "none",
+      "emission:SER": "none",
+      "emission:TNM": "none",
+      "emission:TRIS": "none",
+      "emission:TRIS_S": "none",
+      "emission:CO2": "PUBLISHED",
       "consumable:potassium-hydroxide": "gap",
       "consumable:triethylamine": "gap",
       "consumable:oxalic-acid": "gap",
       "consumable:activated-carbon": "gap",
       "disposal:consumable.activated-carbon": "gap",
       "consumable:raney-nickel": "gap",
-      "disposal:consumable.raney-nickel": "gap"
+      "disposal:consumable.raney-nickel": "gap",
+      "consumable:gmp-hvac-electricity": "PUBLISHED",
+      "consumable:gmp-hvac-heat": "PROXY",
+      "transport:inbound-road": "PROXY"
     }
   },
   "data_quality": {
     "TeR": 3.0,
     "GeR": 1.0,
-    "TiR": 1.0,
-    "dqr": 1.6667,
-    "P": 3.9836,
+    "TiR": 1.2665,
+    "dqr": 1.7555,
+    "P": 3.756,
     "C": 4.0,
-    "dqr_pef": 2.2459,
+    "dqr_pef": 2.2556,
     "primary_share": 0.0,
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 18
+    "exchanges": 25
+  },
+  "pcf": {
+    "category": "climate-change",
+    "unit": "kg CO2-eq",
+    "functional_unit": "1 kg TRIS",
+    "biogenic_method": "minus-one-plus-one",
+    "ccu_rule": "cut-off",
+    "ccs": "technosphere",
+    "fossil": 3.63680979,
+    "dluc": 0.0,
+    "other_biogenic": 0.0,
+    "biogenic_co2_characterised": 0.0,
+    "excluding": 3.63680979,
+    "withdrawal": -0.0,
+    "withdrawal_other": 0.0,
+    "stored_biogenic": 0.0,
+    "including": 3.63680979,
+    "product_carbon": 0.396283846,
+    "biogenic_carbon": 0.0,
+    "fossil_carbon": 0.396283846,
+    "ccu_carbon": 0.0,
+    "ccu_non_fossil_carbon": 0.0,
+    "biogenic_co2_emitted": 0.0,
+    "biogenic_co2_uptake": 0.0,
+    "stored_co2": 0.0,
+    "background_uptake": [],
+    "problems": [],
+    "headline": 3.63680979
   },
   "balance": {
     "dataset": "tris-base-by-the-henry-condensation-of-nitromethane-and-paraformaldehyde-in-methanol-and-raney-nickel-hydrogenation-2000-t-a",
@@ -123,52 +170,52 @@
       "lci-carbon-origin": "not-assessable"
     },
     "problems": [
-      "element balance not assessable: no composition for product:VENT (no composition), consumable:potassium-hydroxide (no composition), consumable:triethylamine (no composition), consumable:oxalic-acid (no composition), consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition), consumable:raney-nickel (no composition), disposal:consumable.raney-nickel (no composition)",
-      "carbon balance not assessable: no composition for product:VENT (no composition), consumable:potassium-hydroxide (no composition), consumable:triethylamine (no composition), consumable:oxalic-acid (no composition), consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition), consumable:raney-nickel (no composition), disposal:consumable.raney-nickel (no composition)"
+      "element balance not assessable: no composition for consumable:potassium-hydroxide (no composition), consumable:triethylamine (no composition), consumable:oxalic-acid (no composition), consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition), consumable:raney-nickel (no composition), disposal:consumable.raney-nickel (no composition)",
+      "carbon balance not assessable: no composition for consumable:potassium-hydroxide (no composition), consumable:triethylamine (no composition), consumable:oxalic-acid (no composition), consumable:activated-carbon (no composition), disposal:consumable.activated-carbon (no composition), consumable:raney-nickel (no composition), disposal:consumable.raney-nickel (no composition)"
     ],
     "mass": {
       "unit": "kg",
-      "in": 753.963894737,
-      "out": 752.242105263,
-      "residual": 1.721789474,
-      "relative": 0.002284,
+      "in": 804.540394737,
+      "out": 802.828830063,
+      "residual": 1.711564674,
+      "relative": 0.002127,
       "closed": true
     },
     "mass_unassessable": null,
     "elements": {
       "C": {
-        "in": 138.483211161,
-        "out": 138.48162868,
-        "residual": 0.001582481,
-        "relative": 1.1e-05,
+        "in": 171.738039533,
+        "out": 171.739555201,
+        "residual": -0.001515668,
+        "relative": -9e-06,
         "closed": true
       },
       "H": {
-        "in": 75.240491435,
-        "out": 75.239539549,
-        "residual": 0.000951886,
-        "relative": 1.3e-05,
+        "in": 83.577114458,
+        "out": 83.57765991,
+        "residual": -0.000545451,
+        "relative": -7e-06,
         "closed": true
       },
       "N": {
-        "in": 37.420994725,
-        "out": 37.420487892,
-        "residual": 0.000506833,
-        "relative": 1.4e-05,
+        "in": 33.41945367,
+        "out": 33.419315259,
+        "residual": 0.00013841,
+        "relative": 4e-06,
         "closed": true
       },
       "Ni": {
-        "in": 19.3438,
-        "out": 19.343849291,
-        "residual": -4.9291e-05,
-        "relative": -3e-06,
+        "in": 17.2754,
+        "out": 17.275543869,
+        "residual": -0.000143869,
+        "relative": -8e-06,
         "closed": true
       },
       "O": {
-        "in": 476.317502679,
-        "out": 476.314494775,
-        "residual": 0.003007904,
-        "relative": 6e-06,
+        "in": 491.372492339,
+        "out": 491.374650621,
+        "residual": -0.002158282,
+        "relative": -4e-06,
         "closed": true
       }
     },
@@ -179,46 +226,57 @@
       "consumable:raney-nickel": "no composition",
       "consumable:triethylamine": "no composition",
       "disposal:consumable.activated-carbon": "no composition",
-      "disposal:consumable.raney-nickel": "no composition",
-      "product:VENT": "no composition"
+      "disposal:consumable.raney-nickel": "no composition"
     },
     "carbon": {
       "unit": "kg C",
       "inputs": {
-        "fossil": 138.483211161,
+        "fossil": 171.738039344,
         "biogenic": 0.0,
         "atmospheric": 0.0
       },
       "outputs": {
-        "products": 100.06936045,
-        "outputs": 38.412268231
+        "products": 100.071974495,
+        "outputs": 14.539183256,
+        "emissions": 23.730083833
       },
-      "declared_outputs": {},
-      "in": 138.483211161,
-      "out": 138.48162868,
-      "residual": 0.001582481,
-      "relative": 1.1e-05,
-      "closed": true,
+      "declared_outputs": {
+        "fossil": 114.611157751
+      },
+      "in": 171.738039344,
+      "out": 138.341241584,
+      "residual": 33.39679776,
+      "relative": 0.194464,
+      "closed": false,
       "mismatched": [],
       "problems": []
     },
     "energy": {
       "unit": "kWh",
       "inputs": {
-        "electricity": 217.0,
-        "steam": 2598.0691,
-        "heat rejected": 3219.860003
+        "electricity": 222.0,
+        "steam": 2362.7638,
+        "heat rejected": 2906.98322
       },
       "outputs": {},
       "closure": 0.0,
-      "unclassified": [],
+      "unclassified": [
+        "consumable:gmp-hvac-electricity",
+        "consumable:gmp-hvac-heat"
+      ],
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
+      "consumable:gmp-hvac-electricity": "energy: in the energy closure",
+      "consumable:gmp-hvac-heat": "energy: in the energy closure",
+      "emission:CO2": "estimated (emission_estimates purge-incineration, methanol-incineration): an emission-factor estimate, outside the flowsheet's mass balance",
       "feed:LPS": "energy: in the energy closure",
       "feed:POWER": "energy: in the energy closure",
       "product:BRINE": "energy: in the energy closure",
-      "product:CW": "energy: in the energy closure"
+      "product:CHW": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:MLAIR": "counted by its emission:* or resource:* exchanges",
+      "transport:inbound-road": "unit tkm: not a mass"
     },
     "cutoff": {
       "emission-excluded:hydrogen-vent": {

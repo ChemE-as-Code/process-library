@@ -77,16 +77,22 @@ def test_tris_1_capacity_and_recipe() -> None:
     assert recipe["batch_size"]["stream"] == "S40"
     assert recipe["batch_size"]["value"] == pytest.approx(product * 9.5, rel=1e-3)
     nm = _total(streams, mm, "S6")
-    assert nm / product == pytest.approx(0.646, abs=1.5e-3)
+    assert nm / product == pytest.approx(0.577, abs=1.5e-3)
     # 3.30 mol of formaldehyde per mol of nitromethane after the evaporator's loss
     ch2o = _mass(streams["S2"], mm)["CH2O"] / mm["CH2O"]
     assert ch2o / (nm / mm["NM"]) == pytest.approx(3.30, rel=0.01)
     # the molar yield on nitromethane
     tris = sum(v for k, v in _mass(streams["S40"], mm).items() if k.startswith("TRIS")) / mm["TRIS"]
-    assert tris / (nm / mm["NM"]) == pytest.approx(0.78, abs=0.005)
-    assert "78 %" in (KIT / "processes" / "tris-1" / "DESIGN.md").read_text(encoding="utf-8")
-    steam = sum(_duty(streams, q) for q in ["Q1", "Q6", "Q9", "Q11", "Q13"])
-    assert steam / product == pytest.approx(10.3, abs=0.05)
+    assert tris / (nm / mm["NM"]) == pytest.approx(0.87, abs=0.005)
+    assert "87 %" in (KIT / "processes" / "tris-1" / "DESIGN.md").read_text(encoding="utf-8")
+    # LP steam at the conservative end (reflux 1.5, no heat recovery), E-301 included
+    steam = sum(_duty(streams, q) for q in ["Q1", "Q6", "Q9", "Q11", "Q13", "Q15"])
+    assert steam / product == pytest.approx(9.36, abs=0.05)
+    # the brief's 95 % methanol recovery: the make-up the losses need
+    assert _total(streams, mm, "S50") / product == pytest.approx(0.508, abs=5e-3)
+    loss = sum(_total(streams, mm, s) for s in ("S52", "S53", "S56", "S57"))
+    recovered = _total(streams, mm, "S25") + _total(streams, mm, "S43")
+    assert loss / recovered == pytest.approx(0.05, rel=1e-3)
 
 
 def test_tris_1_hydrogen_is_what_the_batch_draws() -> None:
@@ -105,7 +111,12 @@ def test_tris_1_hazard_settings_are_recorded() -> None:
     on_demand = next(d for d in r201["batch"]["dosing"] if "on_demand" in d)["on_demand"]
     assert on_demand["gas"] == "H2" and on_demand["kla"] == 0.05
     text = (KIT / "processes" / "tris-1" / "DESIGN.md").read_text(encoding="utf-8")
-    assert "MTSR 391 K" in text and "no TD24" in text
+    assert "MTSR 357 K" in text and "No TD24" in text
+    # the reactors reject their heat to the declared chilled water, as the recipe's jacket check assumes
+    to = {s["id"]: s["to"] for s in fs["streams"]}
+    assert to["Q3"].startswith("CHW.") and to["Q4"].startswith("CHW.")
+    chw = next(p for p in fs["products"] if p["id"] == "CHW")
+    assert chw["utility"]["supply_temperature"]["value"] == pytest.approx(283.15)
 
 
 def test_tris_hydrochloride_1_capacity_ratios_and_recipe() -> None:
@@ -117,7 +128,10 @@ def test_tris_hydrochloride_1_capacity_ratios_and_recipe() -> None:
     base = _mass(streams["S1"], mm)["TRIS_S"] / mm["TRIS_S"]
     acid = _mass(streams["S2"], mm)["HCL"] / mm["HCL"]
     assert acid / base == pytest.approx(1.0003, abs=1e-4)
-    assert _total(streams, mm, "S1") / product == pytest.approx(0.773, abs=1.5e-3)
+    assert _total(streams, mm, "S1") / product == pytest.approx(0.772, abs=1.5e-3)
+    # the brief's 95 % ethanol recovery
+    loss = _total(streams, mm, "S22") + _total(streams, mm, "S23")
+    assert loss / _total(streams, mm, "S21") == pytest.approx(0.05, rel=1e-3)
     assert _total(streams, mm, "S2") / product == pytest.approx(0.705, abs=1.5e-3)
     # the crystalliser's feed: 1.2 kg of water per kg of salt, 3.0 kg of ethanol per kg of water
     s19 = _mass(streams["S19"], mm)
@@ -133,9 +147,14 @@ def test_public_manifest_registry_and_coverage(folder: str) -> None:
     assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     assert manifest["maturity"] == "concept" and manifest["validation"]["status"] == "unreviewed"
     slugs = {c["slug"] for c in yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))["chemicals"]}
+    # a slug that a library entry not yet merged adds (nitromethane-1 adds nitromethane; integration PR)
+    pending = {"nitromethane": "nitromethane-1"}
     for group in ("inputs", "outputs", "utilities"):
         for flow in manifest["chemistry"][group]:
-            assert flow["chemical"] in slugs, flow["chemical"]
+            slug = flow["chemical"]
+            if slug in pending and not (KIT / "processes" / pending[slug]).exists():
+                continue
+            assert slug in slugs, slug
     coverage = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))
     assert any(c["process"] == folder for i in coverage["entries"] for c in i.get("covered_by", []))
 
