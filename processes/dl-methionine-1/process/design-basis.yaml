@@ -1,0 +1,68 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# DL-methionine by the hydantoin route, public candidate issue ChemE-as-Code/process-library#1441.
+# Acrolein, methyl mercaptan and HCN are boundary feeds (DESIGN.md D-003). Values marked ASSUMED
+# are engineering choices of this concept study, not client or licensor data; every decision is
+# in DESIGN.md. Built from open sources only (patents, PubChem, producer press releases).
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Dried feed-grade DL-methionine to bagging and silos
+  product: {value: 150000, unit: t/a, provenance: assumed}             # ASSUMED (D-002): the size Evonik gives for each of its two Singapore complexes (press release 2019)
+  product_kg_per_h: 18750             # = 150 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
+feeds:
+  - name: Acrolein (boundary feed)
+    source_of_values: ASSUMED (D-003)
+    composition: "taken as pure (commercial acrolein is about 97 wt% with water, acetaldehyde and a polymerisation inhibitor, not modelled)"
+    origin: "outside the boundary: catalytic oxidation of propylene (no library process yet)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 288.15, unit: K, provenance: assumed}}
+    flow: "set by the product rate (design specification rate); stream S1 of process/flowsheet.yaml"
+  - name: Methyl mercaptan (boundary feed)
+    composition: taken as pure, liquid under pressure (D-003)
+    origin: "outside the boundary: methanol and hydrogen sulfide over an alumina catalyst (no library process yet)"
+    rate: "0.2 % above the MMP formed, about 0.981 mol per mol acrolein fed (D-004; US 7,119,233 B2: 0.05-0.2 % excess)"
+  - name: Hydrogen cyanide (boundary feed)
+    composition: taken as pure, stabilised liquid (D-003)
+    origin: "outside the boundary: Andrussow or BMA process, usually on the same site (no library producer exports it)"
+    rate: "1.005 mol per mol MMP at the hydantoin reactor (US 5,770,769 A: preferably 1.005-1.05)"
+  - name: Ammonia make-up
+    rate: "set so that the hydantoin reactor sees 3.0 mol NH3 per mol MMP (D-005); ammonia-1 of this library makes ammonia"
+  - name: Potassium hydroxide (50 wt% lye)
+    rate: "set so that the saponification sees 2.8 mol potassium carrier per mol hydantoin, K+/(hydantoin + methionine) 2.0 (D-006): it replaces the potassium of the purge and the product"
+  - name: Carbon dioxide make-up
+    rate: "set so that 5 % CO2 above the methioninate leaves the crystalliser as vent (D-007)"
+  - name: Demineralised wash water
+    rate: "1.37 kg per kg product (US 4,069,251 A Example 1)"
+products:
+  - name: DL-Methionine, feed grade
+    purity: "99.55 wt% methionine, 0.41 wt% potassium hydrogen carbonate, traces of formate (model); feed-grade methionine is sold at 99 % or more (D-002)"
+    delivery: {pressure: {value: 101.3, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: bagging and silos (outside the boundary)}
+  - name: MMP off-gas (unreacted acrolein and methyl mercaptan)
+    use: thermal oxidation with SO2 scrubbing outside the boundary (D-004)
+  - name: MMP column residue (heavy ends)
+    use: incineration outside the boundary (D-004)
+  - name: Mother-liquor purge (2 % of the filtrate)
+    use: treatment outside the boundary; its methionine and potassium are not recovered in this study (D-007)
+  - name: Evaporator condensate
+    use: biological wastewater treatment outside the boundary (D-007)
+  - name: Crystalliser CO2 vent and dryer exhaust
+    use: to atmosphere (D-007, D-008)
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-011)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: MMP column reboiler, mother-liquor evaporator, dryer, note: ASSUMED level (D-011)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: saponification heater and NH3/CO2 stripper reboiler, note: ASSUMED level (D-011)}
+  - {name: Electric power, use: pumps, centrifuges, agitators, dryer fans, note: ASSUMED electric drives (D-012)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "MMP: a loop reactor, 10 kg MMP circulated per kg drawn, the feeds dosed separately into it; acrolein conversion 0.995 per pass and 0.98 mol MMP per mol converted at 40 C and 200 kPa(a), the loss lumped as acrolein dimer (D-004), ASSUMED between US 7,119,233 B2 and US 5,352,837 A."
+  - "Hydantoin: 99.8 % on MMP at 115 C and 1.6 MPa (US 5,770,769 A Examples 1, 3, 4); NH3/MMP 3.0 mol/mol ASSUMED inside the patent's preferred 2-4 (D-005)."
+  - "Saponification: 99.5 % of the hydantoin per pass at 165 C and 0.8 MPa, ASSUMED inside the 99.0-100 % of US 5,770,769 A; the excess HCN hydrolysed to potassium formate (US 10,800,736 B2); the carbonate/bicarbonate speciation lumped on KHCO3 (D-006)."
+  - "Crystallisation: quantitative CO2 liberation at 35 C and 300 kPa(a); 62.5 % of the methionine to the cake per pass, as US 5,770,769 A Example 7 (D-007)."
+  - "Purge 2 % of the filtrate (US 4,069,251 A: 1-2 %), no recovery of its methionine and potassium (D-007)."
+  - "Separator splits of the stripper, condenser-absorber, evaporator, centrifuges and dryer are ASSUMED (D-006 to D-008)."
+  - "Heats of reaction: MMP and acrolein dimer from gas-phase formation enthalpies (chemicals 1.5.2); formate and KOH uptake from NBS aqueous formation enthalpies; hydantoin -60, saponification +35 and CO2 liberation -70 MJ/kmol ASSUMED (D-012)."
+  - "No property package of core covers these liquors; temperatures are design values and duties come from constant heat capacities (thermo 0.6.1) in core's conversion model and scripts/balance.py; accuracy not stated (D-012)."

@@ -1,0 +1,942 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# DL-methionine by the hydantoin route (D-001): acrolein and methyl mercaptan to MMP, MMP with
+# HCN, NH3 and CO2 to the hydantoin, saponification in the recycled potassium liquor with NH3
+# and CO2 stripped back to the hydantoin step, methionine liberated with CO2 and crystallised,
+# centrifuged, washed and dried; the mother liquor is purged (2 %), concentrated and recycled.
+# Where the values come from:
+# - the reactors R101 (MMP), R201 (hydantoin), R301 (saponification) and R401 (CO2
+#   liberation) are conversion steps with the patent conversions of process/reactions.yaml;
+#   separators are component splits (`recovery:`, ASSUMED unless a source is named); mixers,
+#   the purge splitter and the recycles are solved by `cheme process propagate --fill` with two
+#   tears (S3R MMP circulation, S24 NH3/CO2 liquor, S51 potassium liquor) and eight design
+#   specifications;
+# - temperatures and pressures are design values from the patents or ASSUMED; the duties come
+#   from scripts/balance.py (D-012): core has no property package for these liquors.
+schema: cheme/process/v1
+kind: flowsheet
+title: DL-Methionine by the hydantoin route (150 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 150 kt/a of feed-grade DL-methionine in 8000 h (D-002)"
+    default: true
+    capacity: 18.75 t/h DL-methionine product
+    provenance: assumed
+    source: "D-002: 150 kt/a ASSUMED, the size Evonik gives for each of its two Singapore methionine complexes (press release 2019); 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3R
+    initial: {flow: 136000, unit: kg/h, basis: mass_fraction, composition: {MMP: 0.9867, ADIM: 0.011, ACR: 0.0003, MESH: 0.002}}
+  - stream: S24
+    initial: {flow: 83000, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.079, CO2: 0.12, H2O: 0.8007, MMP: 0.0003}}
+  - stream: S51
+    initial: {flow: 190000, unit: kg/h, basis: mass_fraction, composition: {KHCO3: 0.18, MET: 0.058, HCOOK: 0.014, HYD: 0.001, H2O: 0.747}}
+convergence: {method: wegstein, max_iterations: 400, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 7400}
+    target: {stream: S53, quantity: annual, value: 150000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 150 kt/a of dried product in 8000 h, ASSUMED"
+  - id: mesh-ratio
+    vary: {stream: S2, initial: 6200}
+    target: {stream: S5, component: MESH, quantity: ratio, basis: mole, per: {stream: S6, component: MMP}, value: 0.002}
+    provenance: assumed
+    source: "D-004: 0.2 % methyl mercaptan above the MMP formed, the top of the 0.05-0.2 % excess of US 7,119,233 B2 (and inside the 1.00-1.02 of US 5,352,837 A): the excess leaves with the V-101 off-gas; the acrolein that dimerises takes no mercaptan"
+  - id: hcn-ratio
+    vary: {stream: S10, initial: 3470}
+    target: {stream: S12, component: HCN, quantity: ratio, basis: mole, per: {stream: S12, component: MMP}, value: 1.005}
+    provenance: given
+    source: "US 5,770,769 A: HCN/MMP preferably 1.005-1.05 mol/mol; the lower end taken (D-005)"
+  - id: nh3-ratio
+    vary: {stream: S11, initial: 100}
+    target: {stream: S12, component: NH3, quantity: ratio, basis: mole, per: {stream: S12, component: MMP}, value: 3.0}
+    provenance: assumed
+    source: "D-005: NH3/MMP 3.0 mol/mol, inside the preferred 2.0-4.0 of US 5,770,769 A"
+  - id: koh-ratio
+    vary: {stream: S30, initial: 450}
+    target: {stream: S31, component: KHCO3, quantity: ratio, basis: mole, per: {stream: S31, component: HYD}, value: 2.8}
+    provenance: assumed
+    source: "D-006: 2.7 mol potassium carrier per mol hydantoin at the saponification inlet, so that K+/(hydantoin + methionine) is about 1.7 with the recycled methionine (US 5,770,769 A: preferably 1.5-2)"
+  - id: lye-water
+    vary: {stream: S30W, initial: 450}
+    target: {stream: S30W, quantity: ratio, basis: mass, per: {stream: S30}, value: 1.0}
+    provenance: assumed
+    source: "D-006: a 50 wt% KOH lye, 1 kg water per kg KOH"
+  - id: co2-excess
+    vary: {stream: S40, initial: 700}
+    target: {stream: S45, component: CO2, quantity: ratio, basis: mole, per: {stream: S42, component: METK}, value: 0.05}
+    provenance: assumed
+    source: "D-007: 5 % CO2 above the methioninate vented from the crystalliser, ASSUMED (the CO2 is in practice recompressed; the vent stands for its losses)"
+  - id: wash-ratio
+    vary: {stream: S41, initial: 25700}
+    target: {stream: S41, quantity: ratio, basis: mass, per: {stream: S53}, value: 1.37}
+    provenance: given
+    source: "US 4,069,251 A Example 1: 100 g of wash water on 73 g of methionine (1.37 kg/kg), D-007"
+
+feeds:
+  - {id: ACRF, title: "Acrolein, liquid (boundary feed; propylene oxidation, D-003)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MESHF, title: "Methyl mercaptan, liquid (boundary feed; methanol and H2S, D-003)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HCNF, title: "Hydrogen cyanide, liquid (boundary feed; Andrussow or BMA, D-003)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3F, title: "Ammonia make-up (ammonia-1 makes it)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: KOHF, title: "Potassium hydroxide (potassium make-up; delivered as 50 wt% lye, counted as KOH)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LYEW, title: "Water of the 50 wt% KOH lye", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: CO2F, title: "Carbon dioxide make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WASHF, title: "Demineralised wash water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-011"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-011"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: ev401, direction: out, kind: energy}
+      - {id: d501, direction: out, kind: energy}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-011"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-011"}
+    ports:
+      - {id: r301, direction: out, kind: energy}
+      - {id: t301, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pumps, direction: out, kind: energy}
+      - {id: solids, direction: out, kind: energy}
+products:
+  - {id: METP, title: "DL-Methionine, feed grade, dried, to bagging and silos", category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: "MMP stripper off-gas (acrolein, methyl mercaptan) to thermal oxidation", category: emission, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "MMP column residue (heavy ends) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Mother-liquor purge to treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Evaporator condensate to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Crystalliser CO2 vent", category: emission, ports: [{id: in, direction: in}]}
+  - {id: DRYV, title: "Dryer exhaust (water vapour)", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-011"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-011"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: v302, direction: in, kind: energy}
+      - {id: r401, direction: in, kind: energy}
+      - {id: ev401, direction: in, kind: energy}
+
+blocks:
+  - id: MMP
+    title: MMP synthesis (acrolein and methyl mercaptan, lights stripping, MMP column)
+    class: ReactingChemicals
+    ports:
+      - {id: acr, direction: in}
+      - {id: mesh, direction: in}
+      - {id: mmp, direction: out}
+      - {id: offgas, direction: out}
+      - {id: res, direction: out}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+  - id: HYD
+    title: Hydantoin synthesis (MMP, HCN and the recycled NH3/CO2 liquor)
+    class: ReactingChemicals
+    ports:
+      - {id: mmp, direction: in}
+      - {id: hcn, direction: in}
+      - {id: nh3, direction: in}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: SAP
+    title: Saponification in the potassium liquor and NH3/CO2 stripping
+    class: ReactingChemicals
+    ports:
+      - {id: hyd, direction: in}
+      - {id: liq, direction: in}
+      - {id: koh, direction: in}
+      - {id: lyew, direction: in}
+      - {id: rec, direction: out}
+      - {id: co2, direction: out}
+      - {id: out, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: CRY
+    title: CO2 liberation and crystallisation, centrifuges, purge and mother-liquor evaporation
+    class: Crystallizing
+    ports:
+      - {id: in, direction: in}
+      - {id: co2, direction: in}
+      - {id: co2mu, direction: in}
+      - {id: wash, direction: in}
+      - {id: vent, direction: out}
+      - {id: cake, direction: out}
+      - {id: purge, direction: out}
+      - {id: cond, direction: out}
+      - {id: liq, direction: out}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: DRY
+    title: Drying of the methionine
+    class: Drying
+    ports:
+      - {id: cake, direction: in}
+      - {id: prod, direction: out}
+      - {id: vap, direction: out}
+      - {id: stm, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- MMP synthesis (D-004)
+  - id: M101
+    block: MMP
+    title: "Loop feed point (modelling mixer: the fresh acrolein and mercaptan are dosed separately into the circulating MMP, D-004, D-013)"
+    class: Mixing
+    ports:
+      - {id: acr, direction: in, delegates: acr}
+      - {id: mesh, direction: in, delegates: mesh}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: MMP
+    title: MMP loop reactor R-101 (40 C, amine catalyst)
+    class: ReactingChemicals
+    reactions: [MMPF, ADIM]
+    reactor: conversion
+    selectivity:
+      key: ACR
+      conversion: 0.995
+      products: {MMP: 0.98, ADIM: 0.01}
+      provenance: assumed
+      source: "D-004: acrolein conversion 0.995 and 0.98 kmol MMP per kmol converted, ASSUMED between US 7,119,233 B2 (conversion >99 %, MMP yield >96 % in batch) and US 5,352,837 A (Example 1: 94.35 mol% on acrolein); the 2 % loss lumped as acrolein dimer"
+    # D-013: MTT = the bubble point of the circulating MMP-rich content at R-101's 200 kPa(a)
+    # (core, from the components' normal boiling points and heats of vaporisation).
+    hazard: {mtt_from: bubble-point, provenance: calculated, source: "D-013: bubble point of the loop content (MMP with about 0.4 mol% mercaptan and 0.1 mol% acrolein) at 200 kPa(a), Raoult with Clausius-Clapeyron from materials.yaml (thermo 0.6.1 normal boiling points and heats of vaporisation); no TD24 (never estimated)"}
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: X101
+    block: MMP
+    title: "R-101 loop circulation (10 kg circulated per kg drawn, D-004)"
+    class: SplittingMaterial
+    split: {rec: 0.909091, out: 0.090909}
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: out, direction: out}
+  - id: V101
+    block: MMP
+    title: Lights stripper V-101 (unreacted acrolein and methyl mercaptan to the off-gas)
+    class: SeparatingByFlash
+    recovery:
+      outlets:
+        vap: {ACR: 1.0, MESH: 1.0}
+      provenance: assumed
+      source: "D-004: the unreacted acrolein and the mercaptan excess leave with the vent gas to thermal oxidation (US 5,352,837 A sends its vent to an incinerator); no MMP carried over, ASSUMED"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: offgas}
+      - {id: liq, direction: out}
+  - id: C101
+    block: MMP
+    title: MMP column C-101 (vacuum; MMP overhead, heavy ends at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MMP: 0.995}
+      provenance: assumed
+      source: "D-004: 99.5 % of the MMP overhead, the heavy ends and 0.5 % of the MMP as residue, ASSUMED (US 7,119,233 B2 distils its MMP; residue 0.15-0.19 % in its batch examples)"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: mmp}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- hydantoin (D-005)
+  - id: M201
+    block: HYD
+    title: Hydantoin reactor feed (MMP, HCN, ammonia make-up, recycled NH3/CO2 liquor)
+    class: Mixing
+    ports:
+      - {id: mmp, direction: in, delegates: mmp}
+      - {id: hcn, direction: in, delegates: hcn}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: R201
+    block: HYD
+    title: Hydantoin reactor R-201 (loop and tubular after-reactor, 115 C, 1600 kPa(a))
+    class: ReactingChemicals
+    reactions: [HYDF]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- saponification (D-006)
+  - id: M301
+    block: SAP
+    title: Saponification feed (hydantoin solution, recycled liquor, KOH make-up)
+    class: Mixing
+    ports:
+      - {id: hyd, direction: in, delegates: hyd}
+      - {id: liq, direction: in, delegates: liq}
+      - {id: koh, direction: in, delegates: koh}
+      - {id: lyew, direction: in, delegates: lyew}
+      - {id: out, direction: out}
+  - id: E301
+    block: SAP
+    title: Feed/effluent interchanger E-301, cold side (saponification feed)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: R301
+    block: SAP
+    title: Saponification reactor R-301 (165 C, 800 kPa(a))
+    class: ReactingChemicals
+    reactions: [SAP, FORM, KOHC]
+    reactor: conversion
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+  - id: T301
+    block: SAP
+    title: NH3/CO2 stripper T-301 (overhead NH3, CO2, MMP and water)
+    class: StrippingDistilling
+    recovery:
+      outlets:
+        top: {NH3: 0.99, CO2: 1.0, MMP: 1.0, H2O: 0.32}
+      provenance: assumed
+      source: "D-006: US 5,770,769 A strips NH3, CO2 and water overhead and returns them to the hydantoin step; 99 % of the NH3 and all free CO2 and MMP overhead, the water share ASSUMED so that the NH3/CO2 liquor carries about 11 wt% NH3 and 16 wt% CO2 (US 5,770,769 A Example 1: 9.6 and 15.2 wt%)"
+    links: [{target: equipment, ref: T-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+  - id: E302
+    block: SAP
+    title: Feed/effluent interchanger E-301, hot side (stripper bottoms)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: V302
+    block: SAP
+    title: Overhead condenser-absorber V-302 (NH3/CO2 liquor; surplus CO2 to the crystalliser)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {CO2: 0.36}
+      provenance: assumed
+      source: "D-006: 36 % of the stripped CO2 stays uncondensed (aqueous NH3 absorbs CO2 up to about its own moles), so that the liquor returns at NH3/CO2 about 1.7 mol/mol (US 5,770,769 A: preferably 1.6-1.8); the gas, about one CO2 per methionine, liberates the methionine in R-401, ASSUMED"
+    links: [{target: equipment, ref: V-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: liq, direction: out, delegates: rec}
+      - {id: gas, direction: out, delegates: co2}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- crystallisation (D-007)
+  - id: M401
+    block: CRY
+    title: Crystalliser feed (methioninate liquor, CO2 from V-302 and make-up)
+    class: Mixing
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: co2, direction: in, delegates: co2}
+      - {id: co2mu, direction: in, delegates: co2mu}
+      - {id: out, direction: out}
+  - id: R401
+    block: CRY
+    title: CO2 crystalliser R-401 (35 C, 300 kPa(a); methionine liberated and crystallised)
+    class: ReactingChemicals
+    reactions: [CRYS]
+    reactor: conversion
+    links: [{target: equipment, ref: R-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: V401
+    block: CRY
+    title: Crystalliser degassing V-401 (surplus CO2 to the vent)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        vent: {CO2: 1.0}
+      provenance: assumed
+      source: "D-007: the free CO2 left after the liberation leaves as gas, ASSUMED"
+    links: [{target: equipment, ref: V-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: slurry, direction: out}
+  - id: F401
+    block: CRY
+    title: Centrifuges F-401 with cake wash
+    class: SeparatingByCentrifugalForce
+    recovery:
+      outlets:
+        cake: {MET: 0.625, H2O: 0.0155, KHCO3: 0.0022, HCOOK: 0.0022, HYD: 0.0022, NH3: 0.0022}
+      provenance: assumed
+      source: "D-007: 62.5 % of the methionine to the cake, as US 5,770,769 A Example 7 (66.5 kg/h crystallised of 66.6 kg/h formed plus 39.77 kg/h recycled); the cake's water for about 12 wt% moisture and its washed salts for about 0.4 wt% in the product (US 4,069,251 A Example 1: 0.5 % KHCO3), ASSUMED"
+    links: [{target: equipment, ref: F-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: liq, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: X401
+    block: CRY
+    title: Mother-liquor purge
+    class: SplittingMaterial
+    split: {purge: 0.02, rec: 0.98}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: rec, direction: out}
+  - id: EV401
+    block: CRY
+    title: Mother-liquor evaporator EV-401 (two effects)
+    class: Evaporating
+    recovery:
+      outlets:
+        vap: {H2O: 0.21, NH3: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-007: the water the wash, the reactions and the lye bring in is evaporated so that the recycled liquor keeps its potassium concentration (US 4,069,251 A Example 1 concentrates its filtrate by evaporation before reuse); share ASSUMED"
+    links: [{target: equipment, ref: EV-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: cond}
+      - {id: conc, direction: out, delegates: liq}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- drying (D-008)
+  - id: D501
+    block: DRY
+    title: Fluid-bed dryer DR-501
+    class: Drying
+    recovery:
+      outlets:
+        vap: {H2O: 1.0, NH3: 1.0}
+      provenance: assumed
+      source: "D-008: the cake's water and ammonia evaporated, the solids to the product, ASSUMED"
+    links: [{target: equipment, ref: DR-501}]
+    ports:
+      - {id: in, direction: in, delegates: cake}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+
+streams:
+  # ---------------------------------------------------------------- feeds
+  - id: S1
+    title: Acrolein
+    from: ACRF.out
+    to: M101.acr
+    template: process
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-003: stabilised liquid acrolein from storage"}
+        pressure: {value: 300, provenance: assumed, source: D-003}
+        phase: {value: liquid, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {ACR: 1.0}, provenance: assumed, source: "D-003: taken as pure (commercial acrolein is about 97 wt% with water and acetaldehyde, not modelled)"}
+        flow: {value: 7281.46, provenance: calculated, source: 'cheme process propagate: spec rate (S53 t/a 150000)', fingerprint: 0a826f345cdcb56b}
+  - id: S2
+    title: Methyl mercaptan
+    from: MESHF.out
+    to: M101.mesh
+    template: process
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-003: liquid under pressure"}
+        pressure: {value: 400, provenance: assumed, source: D-003}
+        phase: {value: liquid, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {MESH: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
+        flow: {value: 6132.61, provenance: calculated, source: 'cheme process propagate: spec mesh-ratio (S5 MESH per S6 MMP (mole) 0.002)', fingerprint: 0a826f345cdcb56b}
+  - id: S10
+    title: Hydrogen cyanide
+    from: HCNF.out
+    to: M201.hcn
+    template: process
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-003: stabilised liquid HCN from cooled storage, ASSUMED"}
+        pressure: {value: 1700, provenance: assumed, source: "D-005: pumped to the reactor pressure"}
+        phase: {value: liquid, provenance: assumed, source: D-003}
+        composition: {basis: mass_fraction, values: {HCN: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
+        flow: {value: 3445.0, provenance: calculated, source: 'cheme process propagate: spec hcn-ratio (S12 HCN per S12 MMP (mole) 1.005)', fingerprint: 0a826f345cdcb56b}
+  - id: S11
+    title: Ammonia make-up
+    from: NH3F.out
+    to: M201.nh3
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-005}
+        pressure: {value: 1700, provenance: assumed, source: D-005}
+        phase: {value: liquid, provenance: assumed, source: D-005}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005: anhydrous liquid ammonia"}
+        flow: {value: 50.0618, provenance: calculated, source: 'cheme process propagate: spec nh3-ratio (S12 NH3 per S12 MMP (mole) 3)', fingerprint: 0a826f345cdcb56b}
+  - id: S30
+    title: Potassium hydroxide (as KOH)
+    from: KOHF.out
+    to: M301.koh
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-006}
+        pressure: {value: 900, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: "D-006: dissolved in its lye water S30W"}
+        composition: {basis: mass_fraction, values: {KOH: 1.0}, provenance: assumed, source: "D-006: the KOH of a commercial 50 wt% lye, counted as KOH so that the LCI links it per kg KOH; US 10,800,736 B2 exchanges the bleed with fresh potassium hydroxide"}
+        flow: {value: 502.633, provenance: calculated, source: 'cheme process propagate: spec koh-ratio (S31 KHCO3 per S31 HYD (mole) 2.8)', fingerprint: 0a826f345cdcb56b}
+  - id: S30W
+    title: Water of the KOH lye
+    from: LYEW.out
+    to: M301.lyew
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-006}
+        pressure: {value: 900, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: the lye's water"}
+        flow: {value: 502.633, provenance: calculated, source: 'cheme process propagate: spec lye-water (S30W per S30 (mass) 1)', fingerprint: 0a826f345cdcb56b}
+  - id: S40
+    title: CO2 make-up
+    from: CO2F.out
+    to: M401.co2mu
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-007}
+        pressure: {value: 400, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        composition: {basis: mass_fraction, values: {CO2: 1.0}, provenance: assumed, source: "D-007: technical CO2, taken as pure"}
+        flow: {value: 634.321, provenance: calculated, source: 'cheme process propagate: spec co2-excess (S45 CO2 per S42 METK (mole) 0.05)', fingerprint: 0a826f345cdcb56b}
+  - id: S41
+    title: Wash water
+    from: WASHF.out
+    to: F401.wash
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007: demineralised water"}
+        flow: {value: 25687.5, provenance: calculated, source: 'cheme process propagate: spec wash-ratio (S41 per S53 (mass) 1.37)', fingerprint: 0a826f345cdcb56b}
+  # ---------------------------------------------------------------- MMP
+  - id: S3
+    title: R-101 feed
+    from: M101.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 310.88, provenance: assumed, source: "scripts/balance.py: S1, S2 and the circulating MMP S3R mixed adiabatically (D-004, D-012)"}
+        pressure: {value: 250, provenance: assumed, source: "D-004: loop pressure at the feed point"}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 147555.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3R', fingerprint: dfca321cc5fae9b8}
+        composition: {basis: mole_fraction, values: {ACR: 0.0844097, MESH: 0.0841186, MMP: 0.823073, ADIM: 0.0083987, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3R', fingerprint: 5b69b9ea310df533}
+  - id: S4
+    title: R-101 loop outlet
+    from: R101.out
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: 40 C (US 5,352,837 A: preferably 40-45 C; US 7,119,233 B2: 30-50 C), held by the loop cooler"}
+        pressure: {value: 200, provenance: assumed, source: "D-004: 200 kPa(a), inside the 1-2 atm (gauge not stated) of US 5,352,837 A, with margin above the loop's bubble point"}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 147555.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S3', fingerprint: aacd9824914709e1}
+        composition: {basis: mole_fraction, values: {ACR: 0.000460323, MESH: 0.00197491, MMP: 0.987488, ADIM: 0.0100764, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S3', fingerprint: e62882dbd4fdfbde}
+  - id: S3R
+    title: Circulating MMP (tear)
+    from: X101.rec
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: the loop at 40 C"}
+        pressure: {value: 250, provenance: assumed, source: "D-004: after the circulation pump"}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 134141.0, provenance: calculated, source: 'cheme process propagate: recycle X101 from S4 (tear, broyden)', fingerprint: ffc94c14c1f6668a}
+        composition: {basis: mole_fraction, values: {ACR: 0.000460324, MESH: 0.00197498, MMP: 0.987488, ADIM: 0.0100764, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S4 (tear, broyden)', fingerprint: ffc94c14c1f6668a}
+  - id: S4B
+    title: Crude MMP drawn from the loop
+    from: X101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-004}
+        pressure: {value: 200, provenance: assumed, source: D-004}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 13414.1, provenance: calculated, source: 'cheme process propagate: splitter X101 from S4', fingerprint: 4a0d3c245e74b8b1}
+        composition: {basis: mole_fraction, values: {ACR: 0.000460323, MESH: 0.00197491, MMP: 0.987488, ADIM: 0.0100764, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S4', fingerprint: e66ff614f4f85540}
+  - id: S5
+    title: MMP off-gas to thermal oxidation
+    from: V101.vap
+    to: OFFGAS.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-004}
+        pressure: {value: 110, provenance: assumed, source: D-004}
+        phase: {value: vapor, provenance: assumed, source: D-004}
+        flow: {value: 15.5651, provenance: calculated, source: 'cheme process propagate: separator V101 from S4B', fingerprint: b84421161903f96a}
+        composition: {basis: mole_fraction, values: {ACR: 0.189026, MESH: 0.810974, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4B', fingerprint: b84421161903f96a}
+  - id: S6
+    title: Stripped crude MMP
+    from: V101.liq
+    to: C101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-004}
+        pressure: {value: 110, provenance: assumed, source: D-004}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 13398.5, provenance: calculated, source: 'cheme process propagate: separator V101 from S4B', fingerprint: b84421161903f96a}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.989899, ADIM: 0.010101, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S4B', fingerprint: b84421161903f96a}
+  - id: S7
+    title: Distilled MMP
+    from: C101.top
+    to: M201.mmp
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: condensed and cooled"}
+        pressure: {value: 1700, provenance: assumed, source: "D-005: pumped to the hydantoin reactor"}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 13186.7, provenance: calculated, source: 'cheme process propagate: separator C101 from S6', fingerprint: 454253e8aa28bff7}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 1.0, ADIM: 0.0, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S6', fingerprint: 454253e8aa28bff7}
+  - id: S8
+    title: MMP column residue
+    from: C101.bot
+    to: RES.in
+    template: process
+    state:
+      design:
+        temperature: {value: 383.15, provenance: assumed, source: "D-004: column bottom at about 15 kPa(a)"}
+        pressure: {value: 300, provenance: assumed, source: D-004}
+        phase: {value: liquid, provenance: assumed, source: D-004}
+        flow: {value: 211.827, provenance: calculated, source: 'cheme process propagate: separator C101 from S6', fingerprint: 454253e8aa28bff7}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.328859, ADIM: 0.671141, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S6', fingerprint: 454253e8aa28bff7}
+  # ---------------------------------------------------------------- hydantoin
+  - id: S12
+    title: Hydantoin reactor feed
+    from: M201.out
+    to: R201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 367.97, provenance: assumed, source: "scripts/balance.py: S7, S10, S11 and S24 mixed adiabatically (D-005, D-012)"}
+        pressure: {value: 1700, provenance: assumed, source: D-005}
+        phase: {value: liquid, provenance: assumed, source: D-005}
+        flow: {value: 68679.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S10 S11 S7 S24', fingerprint: 3479ca1cf1c625ee}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0443688, ADIM: 0.0, HCN: 0.0445905, NH3: 0.133106, CO2: 0.0736839, H2O: 0.704251, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S10 S11 S7 S24', fingerprint: cc299e2dfad4c744}
+  - id: S13
+    title: Hydantoin solution
+    from: R201.out
+    to: M301.hyd
+    template: process
+    state:
+      design:
+        temperature: {value: 388.15, provenance: given, source: "US 5,770,769 A Examples 3 and 4: 115 C"}
+        pressure: {value: 1600, provenance: given, source: "US 5,770,769 A Examples 3 and 4: 16 bar"}
+        phase: {value: liquid, provenance: assumed, source: D-005}
+        flow: {value: 68679.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: c3afcdf7a8057bd2}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 9.73598e-05, ADIM: 0.0, HCN: 0.000340601, NH3: 0.0974567, CO2: 0.0322609, H2O: 0.821262, HYD: 0.0485825, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: 53cae700f56afd6e}
+  - id: S24
+    title: Recycled NH3/CO2 liquor (tear)
+    from: V302.liq
+    to: M201.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 375.15, provenance: assumed, source: "D-006: V-302 condenses and absorbs at 102 C, 450 kPa(a), ASSUMED so that R-201 is cooled, not heated"}
+        pressure: {value: 1700, provenance: assumed, source: "D-006: pumped to the hydantoin reactor"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 51997.2, provenance: calculated, source: 'cheme process propagate: recycle V302 from S33 (tear, broyden)', fingerprint: ffc94c14c1f6668a}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 9.7503e-05, ADIM: 0.0, HCN: 0.0, NH3: 0.145124, CO2: 0.0809623, H2O: 0.773816, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V302 from S33 (tear, broyden)', fingerprint: ffc94c14c1f6668a}
+  # ---------------------------------------------------------------- saponification
+  - id: S31
+    title: Saponification feed
+    from: M301.out
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 359.85, provenance: assumed, source: "scripts/balance.py: S13, S51, S30 and S30W mixed adiabatically (D-006, D-012)"}
+        pressure: {value: 900, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 196307.0, provenance: calculated, source: 'cheme process propagate: mixer M301 from S30 S30W S13 S51', fingerprint: 83a43b37ef4f5fa9}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 3.44526e-05, ADIM: 0.0, HCN: 0.000120528, NH3: 0.0344868, CO2: 0.0114161, H2O: 0.871766, HYD: 0.0172763, MET: 0.00998777, METK: 0.0, KHCO3: 0.0483734, HCOOK: 0.00532169, KOH: 0.00121667}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S30 S30W S13 S51', fingerprint: 460a1d4a856c7865}
+  - id: S31B
+    title: Preheated saponification feed
+    from: E301.out
+    to: R301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 408.15, provenance: assumed, source: "D-006: preheated against the stripper bottoms to 15 K below their temperature, ASSUMED approach"}
+        pressure: {value: 850, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 196307.0, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S31', fingerprint: aa3199cca343b1fe}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 3.44526e-05, ADIM: 0.0, HCN: 0.000120528, NH3: 0.0344868, CO2: 0.0114161, H2O: 0.871766, HYD: 0.0172763, MET: 0.00998777, METK: 0.0, KHCO3: 0.0483734, HCOOK: 0.00532169, KOH: 0.00121667}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S31', fingerprint: aa3199cca343b1fe}
+  - id: S32
+    title: Saponified liquor
+    from: R301.out
+    to: T301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 438.15, provenance: given, source: "US 5,770,769 A Example 6: 165 C"}
+        pressure: {value: 800, provenance: given, source: "US 5,770,769 A Example 6: 7 bar(g); preferably 7-9 bar"}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 196307.0, provenance: calculated, source: 'cheme process propagate: reactor R301 from S31B', fingerprint: 09112ec5245056d1}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 3.39109e-05, ADIM: 0.0, HCN: 0.0, NH3: 0.0509829, CO2: 0.043997, H2O: 0.841022, HYD: 8.50234e-05, MET: 0.00983074, METK: 0.0169197, KHCO3: 0.0317721, HCOOK: 0.00535666, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S31B', fingerprint: d7c4793ea380d763}
+  - id: S33
+    title: Stripper overhead vapour
+    from: T301.top
+    to: V302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 418.15, provenance: assumed, source: "D-006: estimate"}
+        pressure: {value: 500, provenance: assumed, source: "D-006: after the pressure-keeping valve"}
+        phase: {value: vapor, provenance: assumed, source: D-006}
+        flow: {value: 57211.7, provenance: calculated, source: 'cheme process propagate: separator T301 from S32', fingerprint: fe9ba85e0323b44b}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 9.32563e-05, ADIM: 0.0, HCN: 0.0, NH3: 0.138803, CO2: 0.120994, H2O: 0.74011, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T301 from S32', fingerprint: fe9ba85e0323b44b}
+  - id: S34
+    title: Methioninate liquor to the crystalliser
+    from: T301.bot
+    to: E302.in
+    template: process
+    state:
+      design:
+        temperature: {value: 423.15, provenance: assumed, source: "D-006: stripper bottom, estimate"}
+        pressure: {value: 500, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 139095.0, provenance: calculated, source: 'cheme process propagate: separator T301 from S32', fingerprint: fe9ba85e0323b44b}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000801153, CO2: 0.0, H2O: 0.898684, HYD: 0.000133607, MET: 0.0154482, METK: 0.0265879, KHCO3: 0.0499272, HCOOK: 0.00841754, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator T301 from S32', fingerprint: fe9ba85e0323b44b}
+  - id: S34B
+    title: Cooled methioninate liquor to the crystalliser
+    from: E302.out
+    to: M401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 349.61, provenance: assumed, source: "scripts/balance.py: S34 cooled by E-301's duty QX (D-006)"}
+        pressure: {value: 450, provenance: assumed, source: D-006}
+        phase: {value: liquid, provenance: assumed, source: D-006}
+        flow: {value: 139095.0, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S34', fingerprint: 89056f1a64c8fa4d}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000801153, CO2: 0.0, H2O: 0.898684, HYD: 0.000133607, MET: 0.0154482, METK: 0.0265879, KHCO3: 0.0499272, HCOOK: 0.00841754, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S34', fingerprint: 89056f1a64c8fa4d}
+  - id: S35
+    title: Surplus CO2 to the crystalliser
+    from: V302.gas
+    to: M401.co2
+    template: process
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: D-006}
+        pressure: {value: 450, provenance: assumed, source: D-006}
+        phase: {value: vapor, provenance: assumed, source: D-006}
+        flow: {value: 5214.69, provenance: calculated, source: 'cheme process propagate: separator V302 from S33', fingerprint: 1fd98a596da9773e}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.0, CO2: 1.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S33', fingerprint: 1fd98a596da9773e}
+  # ---------------------------------------------------------------- crystallisation
+  - id: S42
+    title: Crystalliser feed
+    from: M401.out
+    to: R401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 349.8, provenance: assumed, source: "scripts/balance.py: S34B, S35 and S40 mixed adiabatically (D-007, D-012)"}
+        pressure: {value: 400, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 144944.0, provenance: calculated, source: 'cheme process propagate: mixer M401 from S40 S34B S35', fingerprint: d430adef994ce685}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000779395, CO2: 0.0271591, H2O: 0.874277, HYD: 0.000129978, MET: 0.0150286, METK: 0.0258658, KHCO3: 0.0485712, HCOOK: 0.00818893, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S40 S34B S35', fingerprint: 96b5b138e3803e88}
+  - id: S43
+    title: Methionine slurry
+    from: R401.out
+    to: V401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: given, source: "US 5,770,769 A: preferably 20-35 C; the top taken for cooling water"}
+        pressure: {value: 300, provenance: given, source: "US 5,770,769 A Example 7: CO2 at 2-3 bar"}
+        phase: {value: liquid, provenance: assumed, source: "D-007: slurry"}
+        flow: {value: 144944.0, provenance: calculated, source: 'cheme process propagate: reactor R401 from S42', fingerprint: fd4a345e62703d9b}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.00080009, CO2: 0.00132764, H2O: 0.870939, HYD: 0.000133429, MET: 0.0419803, METK: 0.0, KHCO3: 0.0764135, HCOOK: 0.00840637, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S42', fingerprint: 63f4f75ba73b9485}
+  - id: S45
+    title: Crystalliser CO2 vent
+    from: V401.vent
+    to: VENT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: D-007}
+        pressure: {value: 110, provenance: assumed, source: D-007}
+        phase: {value: vapor, provenance: assumed, source: D-007}
+        flow: {value: 278.526, provenance: calculated, source: 'cheme process propagate: separator V401 from S43', fingerprint: d4e511218e28032f}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.0, CO2: 1.0, H2O: 0.0, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S43', fingerprint: d4e511218e28032f}
+  - id: S44
+    title: Degassed slurry to the centrifuges
+    from: V401.slurry
+    to: F401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: D-007}
+        pressure: {value: 150, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: "D-007: slurry"}
+        flow: {value: 144665.0, provenance: calculated, source: 'cheme process propagate: separator V401 from S43', fingerprint: d4e511218e28032f}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000801153, CO2: 0.0, H2O: 0.872097, HYD: 0.000133606, MET: 0.0420361, METK: 0.0, KHCO3: 0.0765151, HCOOK: 0.00841754, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S43', fingerprint: d4e511218e28032f}
+  - id: S46
+    title: Washed wet cake
+    from: F401.cake
+    to: D501.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: D-007}
+        pressure: {value: 101.3, provenance: assumed, source: D-007}
+        flow: {value: 20307.5, provenance: calculated, source: 'cheme process propagate: separator F401 from S41 S44', fingerprint: 2de4d9fc9955b26e}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 3.94996e-05, CO2: 0.0, H2O: 0.406981, HYD: 6.58724e-06, MET: 0.588786, METK: 0.0, KHCO3: 0.00377246, HCOOK: 0.000415014, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F401 from S41 S44', fingerprint: 2de4d9fc9955b26e}
+  - id: S47
+    title: Mother liquor and wash filtrate
+    from: F401.liq
+    to: X401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 306.15, provenance: assumed, source: D-007}
+        pressure: {value: 150, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 150045.0, provenance: calculated, source: 'cheme process propagate: separator F401 from S41 S44', fingerprint: 2de4d9fc9955b26e}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000637014, CO2: 0.0, H2O: 0.919163, HYD: 0.000106233, MET: 0.0125616, METK: 0.0, KHCO3: 0.0608388, HCOOK: 0.00669297, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F401 from S41 S44', fingerprint: 2de4d9fc9955b26e}
+  - id: S48
+    title: Mother-liquor purge
+    from: X401.purge
+    to: PURGE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 306.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 3000.9, provenance: calculated, source: 'cheme process propagate: splitter X401 from S47', fingerprint: 9b133b58e42a8167}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000637014, CO2: 0.0, H2O: 0.919163, HYD: 0.000106233, MET: 0.0125616, METK: 0.0, KHCO3: 0.0608388, HCOOK: 0.00669297, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X401 from S47', fingerprint: ede1b425132ee61a}
+  - id: S49
+    title: Mother liquor to the evaporator
+    from: X401.rec
+    to: EV401.in
+    template: process
+    state:
+      design:
+        temperature: {value: 306.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 147044.0, provenance: calculated, source: 'cheme process propagate: splitter X401 from S47', fingerprint: 9b133b58e42a8167}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.000637014, CO2: 0.0, H2O: 0.919163, HYD: 0.000106233, MET: 0.0125616, METK: 0.0, KHCO3: 0.0608388, HCOOK: 0.00669297, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X401 from S47', fingerprint: ede1b425132ee61a}
+  - id: S50
+    title: Evaporator condensate
+    from: EV401.vap
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: D-007}
+        pressure: {value: 300, provenance: assumed, source: D-007}
+        phase: {value: liquid, provenance: assumed, source: "D-007: condensed"}
+        flow: {value: 20421.7, provenance: calculated, source: 'cheme process propagate: separator EV401 from S49', fingerprint: ac2ff16e1b019d7e}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.00328932, CO2: 0.0, H2O: 0.996711, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EV401 from S49', fingerprint: ac2ff16e1b019d7e}
+  - id: S51
+    title: Concentrated liquor to the saponification (tear)
+    from: EV401.conc
+    to: M301.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-007: last effect at about 30 kPa(a)"}
+        pressure: {value: 900, provenance: assumed, source: "D-006: pumped to the saponification"}
+        phase: {value: liquid, provenance: assumed, source: D-007}
+        flow: {value: 126623.0, provenance: calculated, source: 'cheme process propagate: recycle EV401 from S49 (tear, broyden)', fingerprint: ffc94c14c1f6668a}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.900539, HYD: 0.000131748, MET: 0.0155785, METK: 0.0, KHCO3: 0.0754507, HCOOK: 0.00830054, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle EV401 from S49 (tear, broyden)', fingerprint: ffc94c14c1f6668a}
+  # ---------------------------------------------------------------- drying
+  - id: S52
+    title: Dryer exhaust
+    from: D501.vap
+    to: DRYV.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: D-008}
+        pressure: {value: 101.3, provenance: assumed, source: D-008}
+        phase: {value: vapor, provenance: assumed, source: D-008}
+        flow: {value: 1557.58, provenance: calculated, source: 'cheme process propagate: separator D501 from S46', fingerprint: 863c200fd4b75f7f}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 9.70457e-05, CO2: 0.0, H2O: 0.999903, HYD: 0.0, MET: 0.0, METK: 0.0, KHCO3: 0.0, HCOOK: 0.0, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D501 from S46', fingerprint: 863c200fd4b75f7f}
+  - id: S53
+    title: DL-Methionine product
+    from: D501.prod
+    to: METP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled after the dryer"}
+        pressure: {value: 101.3, provenance: assumed, source: D-008}
+        flow: {value: 18749.9, provenance: calculated, source: 'cheme process propagate: separator D501 from S46', fingerprint: 863c200fd4b75f7f}
+        composition: {basis: mole_fraction, values: {ACR: 0.0, MESH: 0.0, MMP: 0.0, ADIM: 0.0, HCN: 0.0, NH3: 0.0, CO2: 0.0, H2O: 0.0, HYD: 1.11087e-05, MET: 0.992927, METK: 0.0, KHCO3: 0.00636187, HCOOK: 0.000699879, KOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D501 from S46', fingerprint: 863c200fd4b75f7f}
+  # ---------------------------------------------------------------- energy (scripts/balance.py)
+  - {id: Q1, title: "R-101 cooling", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 2217.12, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S3 S4', fingerprint: 9874c186f5764745}}}}
+  - {id: Q2, title: "C-101 reboiler", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 2717.9, provenance: assumed, source: "scripts/balance.py: C-101 condenser duty plus the products' heating from the feed temperature (D-004, D-012)"}}}}
+  - {id: Q3, title: "C-101 condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 2711.3, provenance: assumed, source: "scripts/balance.py: MMP distillate at reflux 0.5 (ASSUMED), latent heat 47.43 MJ/kmol (thermo 0.6.1 at 340 K), cooled to S7 (D-004)"}}}}
+  - {id: Q4, title: "R-201 cooling", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 1260.71, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S12 S13', fingerprint: 3e9213e1cf16659a}}}}
+  - {id: Q5, title: "R-301 heating", kind: energy, from: MPS.r301, to: R301.stm, state: {design: {duty: {value: 7093.31, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S31B S32', fingerprint: ede6935eb95bd7c2}}}}
+  - {id: QX, title: "E-301 interchanger duty", kind: energy, from: E302.heat, to: E301.heat, state: {design: {duty: {value: 7976.8, provenance: assumed, source: "scripts/balance.py: S31 heated to 15 K below the stripper bottoms S34 (D-006)"}}}}
+  - {id: Q6, title: "T-301 reboiler", kind: energy, from: MPS.t301, to: T301.stm, state: {design: {duty: {value: 27654.8, provenance: assumed, source: "scripts/balance.py: the overhead water at 38.4 MJ/kmol (thermo 0.6.1, 418 K), NH3 desorbed at 30 and CO2 at 65 MJ/kmol (ASSUMED, I-03), less the liquor's sensible heat (D-006, D-012)"}}}}
+  - {id: Q7, title: "V-302 condenser-absorber", kind: energy, from: V302.cw, to: CW.v302, state: {design: {duty: {value: 30798.9, provenance: assumed, source: "scripts/balance.py: the water condensed at 40.65 MJ/kmol (thermo 0.6.1, 373 K), NH3 and the liquor's CO2 absorbed at 30 and 65 MJ/kmol (ASSUMED, I-03), the vapour cooled to S24 (D-006)"}}}}
+  - {id: Q8, title: "R-401 cooling", kind: energy, from: R401.cw, to: CW.r401, state: {design: {duty: {value: 7255.47, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S42 S43', fingerprint: 1b66062d4d996487}}}}
+  - {id: Q9, title: "EV-401 steam", kind: energy, from: LPS.ev401, to: EV401.stm, state: {design: {duty: {value: 12907.9, provenance: assumed, source: "scripts/balance.py: the water evaporated at 42.03 MJ/kmol (thermo 0.6.1, 343 K) over a steam economy of 1.6 (two effects at 0.8, as propylene-glycol-1 D-005 after the EU FDM BREF 2019), plus the feed heated to 343 K (D-007)"}}}}
+  - {id: Q10, title: "EV-401 condenser", kind: energy, from: EV401.cw, to: CW.ev401, state: {design: {duty: {value: 8720.4, provenance: assumed, source: "scripts/balance.py: the evaporator's energy balance closed by its condenser (D-007)"}}}}
+  - {id: Q11, title: "DR-501 dryer steam", kind: energy, from: LPS.d501, to: D501.stm, state: {design: {duty: {value: 1723.0, provenance: assumed, source: "scripts/balance.py: the cake's water evaporated at 41.6 MJ/kmol (thermo 0.6.1, 353 K) and the solids warmed, over a dryer efficiency of 0.65, ASSUMED (D-008)"}}}}
+  - {id: P1, title: "Pumps", kind: energy, from: POWER.pumps, to: R201.pw, state: {design: {duty: {value: 109.2, provenance: assumed, source: "scripts/balance.py: V dP / 0.65 of the liquor pumps (density 1100 kg/m3) times 1.25 for the small pumps, ASSUMED (D-012)"}}}}
+  - {id: P2, title: "Centrifuges, crystalliser agitators and dryer fans", kind: energy, from: POWER.solids, to: F401.pw, state: {design: {duty: {value: 562.5, provenance: assumed, source: "scripts/balance.py: 30 kWh per t of product for the centrifuges, crystalliser agitators, dryer fans and conveying, ASSUMED (D-012)"}}}}
+layout: {bfd: {}, pfd: {}}

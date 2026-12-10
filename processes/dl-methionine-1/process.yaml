@@ -1,0 +1,111 @@
+# Process Atlas manifest of dl-methionine-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: dl-methionine-1
+title: DL-Methionine by the hydantoin route (acrolein, methyl mercaptan, HCN; 150 kt/a, concept)
+summary: >-
+  Acrolein and methyl mercaptan to methional (MMP) in a circulating loop, MMP with HCN, ammonia
+  and CO2 to the methionine hydantoin, saponification in a recycled potassium carbonate liquor with the NH3 and
+  CO2 stripped back, methionine liberated with CO2, crystallised, centrifuged and dried. Concept
+  stage from open patents, 150 kt/a, preliminary gate-to-gate LCI.
+description: |
+  Acrolein and methyl mercaptan are dosed separately into a circulating MMP loop at 40 C over an
+  amine catalyst and form 3-(methylthio)propanal (MMP), the mercaptan 0.2 % above the MMP formed;
+  the unreacted lights go to thermal oxidation and a vacuum column takes the MMP overhead from
+  the heavy ends. MMP, HCN (1.005 mol/mol) and an aqueous NH3/CO2 liquor (3 mol NH3 per mol MMP)
+  form 5-(2-methylthioethyl)hydantoin at 115 C and 1.6 MPa (99.8 % on MMP, US 5,770,769 A). The
+  hydantoin solution is saponified at 165 C and 0.8 MPa in the recycled potassium liquor (about
+  8 wt% potassium, K+/(hydantoin + methionine) 2.0); NH3, CO2 and water are stripped overhead,
+  condensed and returned to the hydantoin step, and the uncondensed CO2 goes to the
+  crystallisers, where CO2 at 300 kPa(a) and 35 C liberates the methionine from its potassium
+  salt (US 5,770,769 A Example 7). The crystals are centrifuged, washed (1.37 kg water per kg,
+  US 4,069,251 A) and dried; 2 % of the mother liquor is purged (US 4,069,251 A: 1-2 %), the
+  rest is concentrated in a two-effect evaporator and recycled. KOH lye makes up the potassium
+  the purge removes (US 10,800,736 B2).
+
+  The balance is solved by cheme-as-code with three recycles and eight design specifications:
+  0.388 kg acrolein, 0.327 kg methyl mercaptan and 0.184 kg HCN per kg of 99.53 wt% methionine
+  (96.3 % on acrolein). The purge (10.5 wt% potassium, 1.2 wt% formate, 7.5 wt% methionine) is
+  compared with the ranges US 10,800,736 B2 gives for a real purge. The potassium
+  carbonate/bicarbonate speciation is lumped on KHCO3, temperatures and several reaction and
+  stripping heats are assumed, and no property package covers these liquors: duties from
+  scripts/balance.py and core's conversion models (2.8 kWh steam, about 10 GJ/t and not
+  validated, and 0.036 kWh power per kg). The methionine hydroxy analogue (MHA) route shares the
+  MMP step and is described as a variant in DESIGN.md, not modelled.
+families: [nitrogen-organics]
+keywords: [methionine, DL-methionine, feed additive, amino acid, acrolein, methyl mercaptan, methanethiol, methional, MMP, 3-(methylthio)propanal, hydrogen cyanide, hydantoin, Bucherer-Bergs, saponification, potassium carbonate, CO2 crystallisation, mother liquor recycle, methionine hydroxy analogue, MHA]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, stripping, crystallization, centrifugation, evaporation, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances on every block and step
+    (cheme validate, cheme process streams: 5 blocks and 20 steps within tolerance; the plant's
+    44 236 kg/h in and out and its C, H, K, N, O and S close to 1e-4). The three recycles (S3R,
+    S24, S51) and the eight design specifications converged by cheme process propagate
+    (Broyden). The reactors are conversion steps on the open patents' conversions (US 5,770,769
+    A, US 5,352,837 A, US 7,119,233 B2); the separators' splits are ASSUMED except the
+    centrifuge's methionine split (US 5,770,769 A Example 7) and the purge share (US 4,069,251 A).
+    Duties: the four reactors by core's conversion model on the reactions' heats (NBS aqueous
+    formation enthalpies where they exist, else ASSUMED bounds) and thermo 0.6.1 liquid heat
+    capacities; the column, stripper, condenser-absorber, evaporator, dryer and drives by
+    scripts/balance.py (checked by scripts/check_balance_scripts.py). Energy closure is not
+    evaluable in core (no property package for the potassium liquors, MMP or the hydantoin); the
+    steam (10.0 GJ/t) has no independent open plant figure to check against. Thermal screen of
+    the MMP loop reactor: 37 K adiabatic rise at the feed point, MTSR 348 K against an MTT of
+    391 K (the loop content's bubble point at 250 kPa(a)); the margin needs the circulation.
+    Preliminary gate-to-gate LCI: acrolein, methyl mercaptan, HCN and the off-gas, residue and
+    purge treatments are gaps; in the Atlas the ammonia links to ammonia-1, KOH, steam, water,
+    CO2, power, cooling water and wastewater to shared backgrounds. Built clean-room from open
+    sources only. Reviewed once independently (fixes applied); review status unreviewed until a
+    review record is filed.
+chemistry:
+  inputs:
+    - {chemical: acrolein, role: feedstock, inventory_key: "feed:ACRF", note: "Liquid acrolein, 0.388 kg/kg (stoichiometric 0.376); no library producer (a gap)"}
+    - {chemical: methanethiol, role: feedstock, inventory_key: "feed:MESHF", note: "Methyl mercaptan, 0.327 kg/kg (stoichiometric 0.322), 0.2 % above the MMP formed; no library producer (a gap)"}
+    - {chemical: hydrogen-cyanide, role: feedstock, inventory_key: "feed:HCNF", note: "Liquid HCN, 0.184 kg/kg (stoichiometric 0.181); no library producer exports it (a gap)"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Make-up of the NH3 loop, 2.7 g/kg (ammonia-1)"}
+    - {chemical: potassium-hydroxide, role: feedstock, inventory_key: "feed:KOHF", note: "Potassium hydroxide, 0.027 kg/kg counted as KOH (delivered as 50 wt% lye, its water feed:LYEW): the potassium the purge and the product take out"}
+    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:CO2F", note: "Make-up of the CO2 loop, 0.034 kg/kg (merchant liquid CO2)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:LYEW", note: "Water of the 50 wt% KOH lye, 0.027 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WASHF", note: "Demineralised wash water for the centrifuge cake, 1.37 kg/kg"}
+  outputs:
+    - {chemical: methionine, role: main-product, inventory_key: "product:METP", note: "Dried feed-grade DL-methionine, 99.53 wt% (0.47 wt% potassium salts), to bagging and silos"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Evaporator condensate, 1.09 kg/kg with about 0.3 wt% NH3, to biological treatment; the 0.16 kg/kg mother-liquor purge (product:PURGE, salt-rich) is a separate gap"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "The crystalliser's CO2 vent, 0.015 kg/kg"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.036 kWh/kg: pumps, centrifuges, agitators and dryer fans (ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS and feed:MPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.93 kWh/kg (MMP column, evaporator, dryer; feed:LPS); MP steam 1500 kPa(a), 1.85 kWh/kg (saponification and NH3/CO2 stripper; feed:MPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.83 kWh/kg removed, 25/35 C (ASSUMED)"}
+basis:
+  capacity: "150 kt/a dried DL-methionine (18.75 t/h), ASSUMED: the size Evonik gives for each of its Singapore complexes"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Degussa AG (1998) US 5,770,769 A: Process for the preparation of D,L-methionine or the salt thereof (hydantoin from MMP, HCN, NH3 and CO2, Examples 1-4; saponification in potassium liquor with NH3/CO2 stripping, Examples 5-6; CO2 liberation and crystallisation, Example 7)", url: "https://patents.google.com/patent/US5770769A/en"}
+  - {title: "Deutsche Gold- und Silber-Scheideanstalt (1978) US 4,069,251 A: Continuous process for the manufacture of methionine (hydrolysis with a recycled alkali carbonate liquor, CO2 precipitation, 1-2 % purge, wash, Examples 1-5)", url: "https://patents.google.com/patent/US4069251A/en"}
+  - {title: "Novus International (1994) US 5,352,837 A: Process for the preparation of 3-(methylthio)propanal (acrolein and methyl mercaptan, conditions, ratios, yields, vent to incineration)", url: "https://patents.google.com/patent/US5352837A/en"}
+  - {title: "Degussa GmbH (2006) US 7,119,233 B2: Method for preparing 3-(methylthio)propanal (catalysts, 30-50 C, mercaptan excess, conversions and yields)", url: "https://patents.google.com/patent/US7119233B2/en"}
+  - {title: "Evonik (2020) US 10,800,736 B2: Process for preparing methionine (formate from HCN residues, composition of the process solution and the purge, KOH make-up)", url: "https://patents.google.com/patent/US10800736B2/en"}
+  - {title: "Novus International (2002) US 6,458,997 B2: Continuous hydrolysis process for the preparation of 2-hydroxy-4-methylthiobutanoic acid (MHA variant: sulfuric acid 0.6-1.5 mol per mol nitrile; not modelled)", url: "https://patents.google.com/patent/US6458997B2/en"}
+  - {title: "Evonik Industries (2019) press release: second MetAMINO complex in Singapore, 150 000 t/a each (capacity basis)", url: "https://corporate.evonik.com/en/investor-relations/evonik-commissions-second-complex-for-metamino-production-in-singapore-113902.html"}
+  - {title: "PubChem CIDs 7847 (acrolein), 878 (methanethiol), 18635 (MMP), 567982 (methionine hydantoin), 876 (DL-methionine), 516893 (KHCO3), 2735122 (potassium formate) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+lca:
+  source: none   # every feed background but the ammonia is a gap in this study: no footprint claimed (D-014)
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/dl-methionine-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
