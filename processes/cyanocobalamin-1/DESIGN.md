@@ -203,7 +203,7 @@ hazards that matter are qualitative and listed as open items: HCN release if the
 ## Open items
 - I-1 A measured B12 fermentation (OUR, kLa, vvm, agitator power, off-gas O2/CO2, sugar consumed, cobalt dose) to replace Y_p/s, m_s, the aeration, the compressor figures and the power factor; the van 't Riet constants against the paper.
 - I-2 Producer data on the downstream yields, the resin and alumina capacities and the crystallisation yield and solubility.
-- I-3 Ullmann's "Vitamins" (B12 section), not read: the pointers are in W/priority/b12/wiley-gaps.md (the folder holds nothing from it).
+- I-3 a review-article overview of industrial B12 production was not used; only the open sources in the register are cited.
 - I-4 ecoinvent or Agribalyse values for molasses, corn steep liquor, betaine, DMBI, cobalt chloride, cyanide, to replace the proxies (licence: local only).
 - I-5 Cyanide handling design: scrubber, HCN monitoring, the destruction's residual limit, detoxification of the cell cake.
 - I-6 Heat integration and a real effluent treatment (SRC-6: Fenton, UF/RO, evaporation), cobalt removal, sulfate and H2S control.
