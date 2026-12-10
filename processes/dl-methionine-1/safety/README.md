@@ -1,5 +1,18 @@
 # Safety: HAZOP studies
 
+> **dl-methionine-1, concept stage: no HAZOP yet.** The thermal screen and the hazardous
+> substances are in DESIGN.md D-013 and D-016. In short:
+>
+> - **R-101 (MMP loop reactor).** Acrolein and methyl mercaptan are dosed separately into the
+>   circulating MMP (10 kg circulated per kg drawn). At the feed point (310.9 K) the MMP formation
+>   at once would raise the content 37 K: MTSR 348 K against an MTT of 391 K, the loop content's
+>   bubble point at 250 kPa(a). Without the circulation the same feed would rise 552 K. So loss of
+>   circulation or cooling must trip both feeds. Acrolein polymerises with bases and amines, and
+>   the amine catalyst is used as its acetate. There is no TD24 and no calorimetry yet.
+> - **R-201 (hydantoin).** HCN is dosed into the ammoniacal liquor at 1.6 MPa(a). The ASSUMED heat
+>   gives about a 32 K rise; the MTT is not known.
+> - **Off-gas S5.** About 80 mol% methyl mercaptan goes to the thermal oxidiser.
+
 | path | what |
 |---|---|
 | `safety/hazop/<study-id>/study.yaml` | one HAZOP study (`cheme schema hazop-study`): the one authoritative file, edited by the team and by agents |

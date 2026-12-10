@@ -18,7 +18,7 @@ goal: >-
   the library yet (D-014). Flows are concept estimates on patent conversions and assumed
   separations and duties (D-004 to D-012).
 functional_unit: {product: METP, amount: 1, unit: kg, source: "1 kg of dried DL-methionine (99.55 wt%) at the plant gate, stream S53 (D-002)"}
-boundary: cradle-to-gate
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-014)
 case: design
 location: GLO   # generic site, country not chosen
 year: 2026
@@ -30,7 +30,8 @@ flows:
   - {key: feed:MESHF, missing: "no background chosen yet: methyl mercaptan from methanol and hydrogen sulfide (no library process), per kg", source: "stream S2 (D-003)"}
   - {key: feed:HCNF, missing: "no background chosen yet: hydrogen cyanide, liquid, from the Andrussow or BMA process (no library producer exports it; acrylonitrile-1 recovers some as a co-product), per kg", source: "stream S10 (D-003)"}
   - {key: feed:NH3F, missing: "linked to processes/ammonia-1 in the Atlas build (lca/mappings.yaml); connect to: ammonia, anhydrous, liquid, per kg", source: "stream S11, the NH3 loop's make-up (D-005)"}
-  - {key: feed:KOHF, missing: "no background chosen yet: potassium hydroxide 50 wt% solution counted by mass of the solution (KCl electrolysis); the shared entry counts 100 % KOH and is not scaled by hand", source: "stream S30, the potassium make-up (D-006)"}
+  - {key: feed:KOHF, missing: "linked to the shared potassium-hydroxide entry (100 % KOH) in the Atlas build (lca/mappings.yaml); connect to: potassium hydroxide from KCl electrolysis, per kg KOH", source: "stream S30, the potassium make-up counted as KOH (D-006)"}
+  - {key: feed:LYEW, missing: "linked as deionised water in the Atlas build (lca/mappings.yaml); the water of the 50 wt% lye", source: "stream S30W (D-006)"}
   - {key: feed:CO2F, missing: "linked to the shared carbon-dioxide-liquid entry in the Atlas build (lca/mappings.yaml); connect to: carbon dioxide, liquid, merchant, per kg", source: "stream S40, the CO2 loop's make-up (D-007)"}
   - {key: feed:WASHF, missing: "linked as deionised water in the Atlas build (lca/mappings.yaml); connect to: water, demineralised, per kg", source: "stream S41, the cake wash (D-007)"}
   # ---- utilities
@@ -67,18 +68,18 @@ flows:
   - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "ammonia stripped from the cake in the dryer (D-008)"}
   - {key: emission:H2O, free: true, source: "water vapour of the dryer exhaust"}
   # The other components of the vent and exhaust template: 0 kg in the model (the separators V401
-  # and D501 send none of them to these outlets); identified so the inventory is complete.
-  - {key: emission:ACR, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "acrolein, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:MESH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "methyl mercaptan, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:MMP, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "MMP, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:ADIM, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "acrolein dimer, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:HCN, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydrogen cyanide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:HYD, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "hydantoin, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:MET, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "methionine (as dust: see dryer-dust), 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:METK, missing: "0 kg: potassium methioninate is fully converted in R-401, none reaches the vent S45 or the dryer exhaust S52; it has no CAS number to identify it as an elementary flow", source: "D-007, D-008"}
-  - {key: emission:KHCO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium hydrogen carbonate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:HCOOK, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium formate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
-  - {key: emission:KOH, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "potassium hydroxide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  # and DR501 send none of them to these outlets): free, they carry no exchange.
+  - {key: emission:ACR, free: true, source: "acrolein, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MESH, free: true, source: "methyl mercaptan, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MMP, free: true, source: "MMP, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:ADIM, free: true, source: "acrolein dimer, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HCN, free: true, source: "hydrogen cyanide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HYD, free: true, source: "hydantoin, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:MET, free: true, source: "methionine (as dust: see dryer-dust), 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:METK, free: true, source: "potassium methioninate, 0 kg: fully converted in R-401, none reaches the vent S45 or the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:KHCO3, free: true, source: "potassium hydrogen carbonate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:HCOOK, free: true, source: "potassium formate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
+  - {key: emission:KOH, free: true, source: "potassium hydroxide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)"}
 
 emission_exclusions:
   - id: fugitive-leaks

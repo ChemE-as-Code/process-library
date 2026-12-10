@@ -8,7 +8,7 @@ capacities of process/materials.yaml. This script reads the propagated streams a
 core has no model for, on the same constant heat capacities (materials.yaml) and an enthalpy
 basis of liquids at 298.15 K:
 
-- the temperatures of the three mixers M201, M301 and M401 (adiabatic mixing; the heats of
+- the temperatures of the four mixers M101, M201, M301 and M401 (adiabatic mixing; the heats of
   mixing and of the NH3/CO2 dissolution are left out) and of the interchanger's hot outlet S34B;
 - the duties: the interchanger E-301 (QX), the MMP column C-101 (Q2, Q3), the NH3/CO2 stripper
   T-301 (Q6) and its overhead condenser-absorber V-302 (Q7), the mother-liquor evaporator
@@ -98,8 +98,9 @@ def main() -> None:
     out: dict[str, dict] = {}
 
     # mixers (adiabatic, constant heat capacities)
+    t3 = mix([(cpflow(n[k], cp), temp(s[k])) for k in ("S1", "S2", "S3R")])
     t12 = mix([(cpflow(n[k], cp), temp(s[k])) for k in ("S7", "S10", "S11", "S24")])
-    t31 = mix([(cpflow(n[k], cp), temp(s[k])) for k in ("S13", "S51", "S30")])
+    t31 = mix([(cpflow(n[k], cp), temp(s[k])) for k in ("S13", "S51", "S30", "S30W")])
     # interchanger E-301: the cold side to 15 K below the stripper bottoms
     c31 = cpflow(n["S31"], cp)
     t31b = temp(s["S34"]) - T_APPROACH_E301
@@ -146,7 +147,7 @@ def main() -> None:
     p1 = 1.25 * sum(mass[k] / RHO / 3600.0 * dp / PUMP_EFF for k, dp in pumps.items())
     p2 = P_SOLIDS * mass["S53"] / 1000.0
 
-    for sid, t in (("S12", t12), ("S31", t31), ("S34B", t34b), ("S42", t42)):
+    for sid, t in (("S3", t3), ("S12", t12), ("S31", t31), ("S34B", t34b), ("S42", t42)):
         out[sid] = {"temperature": round(t, 2)}
     energy = {"QX": qx, "Q2": q2, "Q3": q3, "Q6": q6, "Q7": q7, "Q9": q9, "Q10": q10, "Q11": q11,
               "P1": p1, "P2": p2}

@@ -65,7 +65,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 149998400.0
+  amount: 149999200.0
   unit: kg/a
   source: product:METP per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -80,7 +80,7 @@ exchanges:
 - key: feed:ACRF
   title: Acrolein, liquid (boundary feed; propylene oxidation, D-003)
   type: input
-  amount: 7315.82
+  amount: 7281.46
   unit: kg
   link:
     source: stream S1 (D-003)
@@ -102,7 +102,7 @@ exchanges:
 - key: feed:MESHF
   title: Methyl mercaptan, liquid (boundary feed; methanol and H2S, D-003)
   type: input
-  amount: 6290.18
+  amount: 6132.61
   unit: kg
   link:
     source: stream S2 (D-003)
@@ -124,7 +124,7 @@ exchanges:
 - key: feed:HCNF
   title: Hydrogen cyanide, liquid (boundary feed; Andrussow or BMA, D-003)
   type: input
-  amount: 3445.53
+  amount: 3445.0
   unit: kg
   link:
     source: stream S10 (D-003)
@@ -146,7 +146,7 @@ exchanges:
 - key: feed:NH3F
   title: Ammonia make-up (ammonia-1 makes it)
   type: input
-  amount: 50.0705
+  amount: 50.0618
   unit: kg
   link:
     source: stream S11, the NH3 loop's make-up (D-005)
@@ -166,33 +166,53 @@ exchanges:
       NH3: NH3
     source: stream table (S11)
 - key: feed:KOHF
-  title: Potassium hydroxide lye 50 wt% (potassium make-up)
+  title: Potassium hydroxide (potassium make-up; delivered as 50 wt% lye, counted as KOH)
   type: input
-  amount: 973.069
+  amount: 502.633
   unit: kg
   link:
-    source: stream S30, the potassium make-up (D-006)
-    missing: 'no background chosen yet: potassium hydroxide 50 wt% solution counted by mass of the solution
-      (KCl electrolysis); the shared entry counts 100 % KOH and is not scaled by hand'
+    source: stream S30, the potassium make-up counted as KOH (D-006)
+    missing: 'linked to the shared potassium-hydroxide entry (100 % KOH) in the Atlas build (lca/mappings.yaml);
+      connect to: potassium hydroxide from KCl electrolysis, per kg KOH'
   streams:
   - S30
-  source: stream S30, the potassium make-up (D-006)
+  source: stream S30, the potassium make-up counted as KOH (D-006)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.5
-      KOH: 0.5
+      KOH: 1.0
     formulas:
-      H2O: H2O
       KOH: KOH
     source: stream table (S30)
+- key: feed:LYEW
+  title: Water of the 50 wt% KOH lye
+  type: input
+  amount: 502.633
+  unit: kg
+  link:
+    source: stream S30W (D-006)
+    missing: linked as deionised water in the Atlas build (lca/mappings.yaml); the water of the 50 wt%
+      lye
+  streams:
+  - S30W
+  source: stream S30W (D-006)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      H2O: 1.0
+    formulas:
+      H2O: H2O
+    source: stream table (S30W)
 - key: feed:CO2F
   title: Carbon dioxide make-up
   type: input
-  amount: 621.731
+  amount: 634.321
   unit: kg
   link:
     source: stream S40, the CO2 loop's make-up (D-007)
@@ -236,7 +256,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 17929.0
+  amount: 17348.8
   unit: kWh
   link:
     source: energy streams Q2 (C-101), Q9 (EV-401) and Q11 (DR-501), D-011
@@ -260,7 +280,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1500 kPa(a)
   type: input
-  amount: 37838.020000000004
+  amount: 34748.11
   unit: kWh
   link:
     source: energy streams Q5 (R-301) and Q6 (T-301), D-011
@@ -283,7 +303,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 681.9
+  amount: 671.7
   unit: kWh
   link:
     source: energy streams P1 (pumps) and P2 (centrifuges, agitators, dryer fans), D-012
@@ -304,7 +324,7 @@ exchanges:
 - key: product:METP
   title: DL-Methionine, feed grade, dried, to bagging and silos
   type: product
-  amount: 18749.8
+  amount: 18749.9
   unit: kg
   provenance: calculated
   streams:
@@ -316,15 +336,15 @@ exchanges:
   state:
     pressure: 1.013
     temperature: 40.0
-    purity: 0.993153
+    purity: 0.992927
     basis: mole
     component: MET
   composition:
     fractions:
-      HYD: 1.3004e-05
-      MET: 0.99546475
-      KHCO3: 0.00412667
-      HCOOK: 0.000395576
+      HYD: 1.3002e-05
+      MET: 0.995312669
+      KHCO3: 0.004278833
+      HCOOK: 0.000395497
     formulas:
       HYD: C6H10N2O2S
       MET: C5H11NO2S
@@ -334,7 +354,7 @@ exchanges:
 - key: product:OFFGAS
   title: MMP stripper off-gas (acrolein, methyl mercaptan) to thermal oxidation
   type: output
-  amount: 205.458
+  amount: 15.5651
   unit: kg
   provenance: calculated
   link:
@@ -355,8 +375,8 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      ACR: 0.178035498
-      MESH: 0.821964502
+      ACR: 0.213609642
+      MESH: 0.786390358
     formulas:
       ACR: C3H4O
       MESH: CH4S
@@ -364,7 +384,7 @@ exchanges:
 - key: product:RES
   title: MMP column residue (heavy ends) to incineration
   type: output
-  amount: 211.859
+  amount: 211.827
   unit: kg
   provenance: calculated
   link:
@@ -393,7 +413,7 @@ exchanges:
 - key: product:PURGE
   title: Mother-liquor purge to treatment
   type: output
-  amount: 3247.7
+  amount: 3000.9
   unit: kg
   provenance: calculated
   link:
@@ -415,12 +435,12 @@ exchanges:
       and potassium, not modelled
   composition:
     fractions:
-      NH3: 0.000399189
-      H2O: 0.693130697
-      HYD: 0.000680998
-      MET: 0.068965024
-      KHCO3: 0.216108318
-      HCOOK: 0.020715775
+      NH3: 0.000431951
+      H2O: 0.659282675
+      HYD: 0.000736894
+      MET: 0.074626086
+      KHCO3: 0.242507209
+      HCOOK: 0.022415186
     formulas:
       NH3: NH3
       H2O: H2O
@@ -432,7 +452,7 @@ exchanges:
 - key: product:WW
   title: Evaporator condensate to wastewater treatment
   type: output
-  amount: 19918.0
+  amount: 20421.7
   unit: kg
   provenance: calculated
   link:
@@ -452,8 +472,8 @@ exchanges:
     route: evaporator condensate with about 0.3 wt% ammonia to the site's biological wastewater treatment
   composition:
     fractions:
-      NH3: 0.00318936
-      H2O: 0.99681064
+      NH3: 0.003110211
+      H2O: 0.996889789
     formulas:
       NH3: NH3
       H2O: H2O
@@ -461,7 +481,7 @@ exchanges:
 - key: product:VENT
   title: Crystalliser CO2 vent
   type: output
-  amount: 278.63
+  amount: 278.526
   unit: kg
   provenance: calculated
   streams:
@@ -480,7 +500,7 @@ exchanges:
 - key: product:DRYV
   title: Dryer exhaust (water vapour)
   type: output
-  amount: 1772.2
+  amount: 1557.58
   unit: kg
   provenance: calculated
   streams:
@@ -492,8 +512,8 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      NH3: 8.0648e-05
-      H2O: 0.999919352
+      NH3: 9.1745e-05
+      H2O: 0.999908255
     formulas:
       NH3: NH3
       H2O: H2O
@@ -501,7 +521,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 55076.25
+  amount: 52963.9
   unit: kWh
   link:
     source: energy streams Q1, Q3, Q4, Q7, Q8 and Q10 (D-011)
@@ -530,10 +550,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: acrolein, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 107-02-8
   streams:
   - S45
@@ -555,10 +572,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: acrolein dimer, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 100-73-2
   streams:
   - S45
@@ -577,7 +591,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 278.63
+  amount: 278.526
   unit: kg
   provenance: calculated
   link:
@@ -613,7 +627,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 1772.057076331074
+  amount: 1557.4370991461578
   unit: kg
   provenance: calculated
   free: true
@@ -638,10 +652,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: hydrogen cyanide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 74-90-8
   streams:
   - S45
@@ -663,10 +674,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: potassium formate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 590-29-4
   streams:
   - S45
@@ -688,10 +696,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: hydantoin, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 13253-44-6
   streams:
   - S45
@@ -713,10 +718,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: potassium hydrogen carbonate, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 298-14-6
   streams:
   - S45
@@ -738,10 +740,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: potassium hydroxide, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 1310-58-3
   streams:
   - S45
@@ -763,10 +762,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: methyl mercaptan, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 74-93-1
   streams:
   - S45
@@ -788,11 +784,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: 'methionine (as dust: see dryer-dust), 0 kg in the vent S45 and the dryer exhaust S52 (D-007,
-      D-008)'
+  free: true
   cas: 59-51-8
   streams:
   - S45
@@ -815,14 +807,12 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    source: D-007, D-008
-    missing: '0 kg: potassium methioninate is fully converted in R-401, none reaches the vent S45 or the
-      dryer exhaust S52; it has no CAS number to identify it as an elementary flow'
+  free: true
   streams:
   - S45
   - S52
-  source: D-007, D-008
+  source: 'potassium methioninate, 0 kg: fully converted in R-401, none reaches the vent S45 or the dryer
+    exhaust S52 (D-007, D-008)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -839,10 +829,7 @@ exchanges:
   amount: 0.0
   unit: kg
   provenance: calculated
-  link:
-    elementary:
-      subcompartment: non-urban-high-stack
-    source: MMP, 0 kg in the vent S45 and the dryer exhaust S52 (D-007, D-008)
+  free: true
   cas: 3268-49-3
   streams:
   - S45
@@ -861,7 +848,7 @@ exchanges:
 - key: emission:NH3
   title: NH3 to the environment
   type: emission
-  amount: 0.1429236689260851
+  amount: 0.14290085384202955
   unit: kg
   provenance: calculated
   link:
@@ -898,8 +885,8 @@ provenance:
   plant: DL-Methionine by the hydantoin route (150 kt/a, concept)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:2486185c0fe538161f100ddc586e748109f39de0e5ddb4e63f5e110fd777b0f7
-    lca/lca.yaml: sha256:3de0c88d2036d35a7252ff5d08a67d35fe7cb4be1b9335f555b1c272fa3a6021
-    process.yaml: sha256:047e5ccce6d6148493e9a6453e623ae844d5f99ccb395f04d04f568a2b45816f
-    process/flowsheet.yaml: sha256:2e8ea63e4adfd6e6ecf314bac7da1c3e930bcec263d0f1f74a334cf498021439
-    process/materials.yaml: sha256:87c9f1dfffc3ea8f611e9c9d905aa0a7dcdb71b108f0dbd8b37afd7adc933eb8
+    equipment/equipment-list.yaml: sha256:3bdca33bd29ce99d4e146d2edd3922e0b6674170bb6b64d3b5755c162d2803d9
+    lca/lca.yaml: sha256:3e9cdde07482adb7fcebd44150f7328072c4773480bdb6a014b1394c6c173777
+    process.yaml: sha256:ddc8ada15e2744ef508eb6e853725ae4e13933f0fcc0c12da80e1ce67cc0ff20
+    process/flowsheet.yaml: sha256:5b1e1471ff66b47a10772bf4e2214beab13c4fa0b03d975d140921560556f3d9
+    process/materials.yaml: sha256:8dbe06cafa23d52a8286c26598772383da7bd995ae3fb2cd0ea4cb1775ebb3ee

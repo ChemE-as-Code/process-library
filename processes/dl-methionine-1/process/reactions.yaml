@@ -8,7 +8,9 @@
 # The potassium carbonate loop (D-006) is lumped on potassium hydrogen carbonate: the
 # carbonate/bicarbonate speciation of the hot liquor (2 KHCO3 <-> K2CO3 + CO2 + H2O) is not
 # resolved; SAP and CRYS together give the net saponification hydantoin + 2 H2O -> methionine +
-# NH3 + CO2 with the potassium returned as KHCO3.
+# NH3 + CO2 with the potassium returned as KHCO3. Heats of the aqueous reactions: NBS standard
+# aqueous formation enthalpies (public domain) where every species has one, else ASSUMED bounds
+# (DESIGN.md D-012, I-03).
 schema: cheme/reactions/v1
 kind: reactions
 reactions:
@@ -51,9 +53,9 @@ reactions:
     reversible: false
     conversion: {key: HYD, value: 0.995, provenance: assumed, source: "D-006: US 5,770,769 A gives a methioninate yield of typically 99.0-100 % (Example 6: 100 % with zirconium internals; Example 5 without: 94.5 %); 0.995 per pass ASSUMED, the rest returns with the mother liquor"}
     heat_of_reaction:
-      value: 0.0
+      value: 35000.0
       provenance: assumed
-      source: "D-012: not estimated (no open formation enthalpy of the dissolved salts, the hydantoin or the methioninate read); taken as 0, so the step's duty is its sensible heat only (open item I-03)"
+      source: "D-012: ASSUMED +35 MJ/kmol, the middle of a +30 to +40 MJ/kmol bound for the hydrolysis with the NH3 and CO2 dissolved (no open formation enthalpy of the hydantoin or the methioninate); their release as gas is counted in T-301 (I-03)"
     catalyst: none (alkaline hydrolysis in the potassium carbonate/bicarbonate liquor)
     sources: ["US 5,770,769 A: 120-250 C (preferably 160-180 C), 5-30 bar (preferably 7-9), K+ 100-200 g/l, K+/(hydantoin + methionine) 1.3-5 (preferably 1.5-2), residence 10-20 min; NH3, CO2 and water stripped overhead to the hydantoin step", "US 4,069,251 A (Degussa, 1978): 120-220 C, Example 5 continuous at 155-180 C, methionine yield 99.1 %"]
   - id: FORM
@@ -62,9 +64,9 @@ reactions:
     reversible: false
     conversion: {key: HCN, value: 1.0, provenance: assumed, source: "D-006: the HCN excess of the hydantoin step hydrolysed to potassium formate in the hot alkaline liquor (US 10,800,736 B2: alkali formate forms from the residues of hydrocyanic acid; process solution 0.7-1.1 wt% formate)"}
     heat_of_reaction:
-      value: 0.0
-      provenance: assumed
-      source: "D-012: not estimated (no open formation enthalpy of the dissolved salts, the hydantoin or the methioninate read); taken as 0, so the step's duty is its sensible heat only (open item I-03)"
+      value: -48900.0
+      provenance: calculated
+      source: "D-012: NBS tables (Wagman et al. 1982, J. Phys. Chem. Ref. Data 11, Suppl. 2), standard aqueous formation enthalpies at 298.15 K, products dissolved: HCOO- -425.55, K+ -252.38, NH3(ao) -80.29, CO2(ao) -413.80 against HCN(ao) +107.1, HCO3- -691.99, K+ -252.38, H2O(l) -285.83 kJ/mol (-28.6 MJ/kmol with the CO2 as gas)"
     catalyst: none
     sources: ["US 10,800,736 B2 (Evonik, 2020), description: formate from HCN residues, inactivating the alkali; purged with the bleed"]
   - id: KOHC
@@ -73,9 +75,9 @@ reactions:
     reversible: false
     conversion: {key: KOH, value: 1.0, provenance: assumed, source: "D-006: the potassium make-up taken up as bicarbonate in the CO2-rich liquor"}
     heat_of_reaction:
-      value: 0.0
-      provenance: assumed
-      source: "D-012: not estimated (no open formation enthalpy of the dissolved salts, the hydantoin or the methioninate read); taken as 0, so the step's duty is its sensible heat only (open item I-03)"
+      value: -48200.0
+      provenance: calculated
+      source: "D-012: NBS tables (Wagman et al. 1982, J. Phys. Chem. Ref. Data 11, Suppl. 2), standard aqueous formation enthalpies at 298.15 K: K+ -252.38, HCO3- -691.99 against K+ -252.38, OH- -229.99 and CO2(ao) -413.80 kJ/mol, the CO2 taken from the dissolved CO2 of the liquor (-68.5 MJ/kmol from CO2 gas)"
     catalyst: none (neutralisation)
     sources: ["stoichiometry"]
   - id: CRYS
@@ -84,8 +86,8 @@ reactions:
     reversible: false
     conversion: {key: METK, value: 1.0, provenance: given, source: "US 5,770,769 A Example 7: methionine liberated with CO2 at 2-3 bar and 25 C, yield quantitative"}
     heat_of_reaction:
-      value: 0.0
+      value: -70000.0
       provenance: assumed
-      source: "D-012: not estimated (no open formation enthalpy of the dissolved salts, the hydantoin or the methioninate read); taken as 0, so the step's duty is its sensible heat only (open item I-03)"
+      source: "D-012: ASSUMED -70 MJ/kmol, the middle of a -60 to -80 MJ/kmol bound: CO2(g) + H2O(l) -> H+ + HCO3- -12.6 MJ/kmol (NBS tables), protonation of the amino group about -45 MJ/kmol (typical of amino acids, ASSUMED) and the crystallisation of the methionine about -15 to -20 MJ/kmol (ASSUMED) (I-03)"
     catalyst: none (neutralisation with CO2 to pH about 7.5-8.5)
     sources: ["US 5,770,769 A: 0-100 C (preferably 20-35 C), 1-30 bar (preferably 2-5 bar), end at pH 7-9", "US 4,069,251 A Examples 1-3: pH falls from about 11.5 to 7.5 under CO2"]

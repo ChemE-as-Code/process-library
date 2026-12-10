@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 172 public process folders: 172 engineering projects (a `plant.yaml` with a process
+The table lists 173 public process folders: 173 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -91,6 +91,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`demineralised-water-1`](processes/demineralised-water-1/) | Demineralised water by media filtration, two-stage reverse osmosis and mixed-bed ion exchange regenerated with HCl and NaOH (50 m3/h site utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`di-tert-butyl-dicarbonate-1`](processes/di-tert-butyl-dicarbonate-1/) | Di-tert-butyl dicarbonate (Boc2O) by semi-batch carbonation and phosgenation of potassium tert-butoxide in hexane with a CO2 vent through a vent condenser, hexane strip, wash and vacuum distillation (500 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`direct-air-capture-1`](processes/direct-air-capture-1/) | Carbon dioxide by direct air capture: aqueous KOH in cross-flow contactors, causticisation in pellet reactors, steam slaker and oxy-fired calciner on natural gas, CO2 compressed to 15 MPa, grid power (885 kt/a from the air, continuous) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`dl-methionine-1`](processes/dl-methionine-1/) | DL-Methionine by the hydantoin route: acrolein and methyl mercaptan to MMP in a circulating loop, hydantoin with HCN, NH3 and CO2, saponification in a recycled potassium carbonate liquor with NH3/CO2 stripping, CO2 crystallisation, centrifuges, purge, evaporation and drying (150 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`dmf-1`](processes/dmf-1/) | N,N-Dimethylformamide by carbonylation of dimethylamine (50 kt/a, sodium methoxide in methanol) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`e-fuels-1`](processes/e-fuels-1/) | Fischer-Tropsch e-kerosene, e-diesel and naphtha from CO2 and electrolytic hydrogen: fired RWGS reformer at 900 C, cobalt slurry FT (ASF alpha 0.85) with internal and external recycle, wax hydrocracking to extinction, fractionation; CO2 from carbon-capture-1 (100 MW H2, 4.99 t/h fuels) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`e-methane-1`](processes/e-methane-1/) | e-Methane (synthetic natural gas) by two-stage catalytic CO2 methanation of electrolytic hydrogen after the STORE&GO Falkenhagen demonstration: honeycomb reactor (92 %), knock-out, polishing fixed bed to equilibrium, adsorption drying, grid injection; CO2 from carbon-capture-1 (289 t/a SNG, 98.99 mol% CH4) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

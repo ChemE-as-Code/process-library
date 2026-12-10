@@ -21,10 +21,12 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 ## MMP MMP synthesis
 
 **Purpose.** Adds methyl mercaptan to acrolein to make 3-(methylthio)propanal (MMP).
-**Boundaries.** From the acrolein and mercaptan feeds (S1, S2) to the distilled MMP (S7), the
+**Boundaries.** From the acrolein and mercaptan feeds (S1, S2) and the loop's circulation (S3R) to the distilled MMP (S7), the
 off-gas to thermal oxidation (S5) and the heavy-ends residue (S8).
-**Normal operation.** Both feeds enter the circulating MMP medium of the loop reactor R-101 at
-40 C with a small mercaptan excess; cooling water removes the heat of addition (Q1). The lights
+**Normal operation.** Both feeds are dosed separately into the circulating MMP of the loop
+reactor R-101 (about 10 kg circulated per kg drawn) at 40 C, the mercaptan 0.2 % above the MMP
+formed; cooling water removes the heat of addition (Q1). M101 in the flowsheet is a modelling
+mixer for the two feed points. The lights
 stripper V-101 sends the unreacted acrolein and mercaptan to the off-gas; the vacuum column
 C-101 takes MMP overhead.
 **Assumptions and open points.** The feed ratio must be held tightly: an acrolein excess
@@ -46,7 +48,7 @@ excess (hydrolysed to formate downstream) need a HAZOP at basic engineering.
 
 **Purpose.** Hydrolyses the hydantoin to potassium methioninate and recovers the NH3 and CO2.
 **Boundaries.** From the hydantoin solution (S13), the recycled potassium liquor (S51) and the
-KOH make-up (S30) to the methioninate liquor (S34B), the NH3/CO2 liquor (S24) and the CO2 to
+KOH make-up and its lye water (S30, S30W) to the methioninate liquor (S34B), the NH3/CO2 liquor (S24) and the CO2 to
 the crystallisers (S35).
 **Normal operation.** The mixed feed is preheated against the stripper bottoms in E-301,
 heated to 165 C in R-301 at 0.8 MPa(a); the stripper T-301 drives NH3, CO2 and water
