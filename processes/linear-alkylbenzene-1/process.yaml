@@ -19,9 +19,9 @@ description: |
   The C10-C13 cut is represented by C12 surrogates (n-dodecane, dodecene, 1-phenyldodecane). The
   dehydrogenation runs at 485 C with 11.6 % conversion and 94.1 % mono-olefin selectivity (an
   industrial run, He et al. 2015) and 6 mol hydrogen per mol hydrocarbon; the alkylation at
-  135 C with 20 mol benzene per mol olefin and 91.5 wt% monoalkylate (US 5 196 574 A). Core
+  135 C with 20 mol benzene per mol olefin and 0.915 mol LAB per mol olefin (US 5 196 574 A). Core
   solves the mass balance (three tears, two design specifications); temperatures and duties come
-  from an independent balance script. Per t LAB: 0.796 t paraffin and 0.336 t benzene, against
+  from an independent balance script. Per t LAB: 0.784 t paraffin and 0.333 t benzene, against
   0.78 and 0.33 in an open review of Detal plants. The HF variant is not modelled.
 families: [aromatics]
 keywords: [linear alkylbenzene, LAB, detergent alkylate, n-paraffins, dehydrogenation, Pacol, DeFine, PEP, Detal, solid acid, fluorided silica-alumina, benzene alkylation, heavy alkylate]
@@ -36,7 +36,7 @@ validation:
   status: unreviewed
   notes: >-
     Concept PFD with closed mass, component and element balances on every block and step (cheme
-    validate, cheme process streams; overall 14 150 kg/h in and out). The three reactors are
+    validate, cheme process streams; overall 13 958 kg/h in and out). The three reactors are
     conversion reactors with sourced per-pass conversions and selectivities (EP 0 589 511 B1,
     He et al. 2015, US 5 196 574 A) and ASSUMED by-product splits; the separators are component
     splits with ASSUMED recoveries. Energy closure is not evaluable in core (no property package
@@ -47,12 +47,12 @@ validation:
     reviewed.
 chemistry:
   inputs:
-    - {chemical: n-paraffins-c10-c13, role: feedstock, inventory_key: "feed:PAR", note: "Purchased linear paraffins C10-C13, modelled as n-dodecane, 0.796 kg per kg LAB"}
-    - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF", note: "Benzene, 0.336 kg per kg LAB (e.g. from hda-1 or btx-1, not chosen)"}
+    - {chemical: n-paraffins-c10-c13, role: feedstock, inventory_key: "feed:PAR", note: "Purchased linear paraffins C10-C13, modelled as n-dodecane, 0.784 kg per kg LAB"}
+    - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF", note: "Benzene, 0.333 kg per kg LAB (e.g. from hda-1 or btx-1, not chosen)"}
   outputs:
     - {chemical: linear-alkylbenzene, role: main-product, inventory_key: "product:LAB", note: "LAB (1-phenyldodecane surrogate) to storage"}
-    - {chemical: heavy-alkylate, role: co-product, inventory_key: "product:HEAVY", note: "Dialkylbenzenes with about 2 wt% LAB, 0.095 kg per kg LAB"}
-    - {chemical: hydrogen, role: co-product, inventory_key: "product:NETGAS", note: "Net hydrogen-rich gas, 99 mol% H2 with light ends, 0.0115 kg per kg LAB"}
+    - {chemical: heavy-alkylate, role: co-product, inventory_key: "product:HEAVY", note: "Dialkylbenzenes with about 2.5 wt% LAB, 0.080 kg per kg LAB"}
+    - {chemical: hydrogen, role: co-product, inventory_key: "product:NETGAS", note: "Net hydrogen-rich gas, 99 mol% H2 with light ends, 0.0113 kg per kg LAB"}
     - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:LIGHTS", note: "Stripper light ends (H2, C3 light ends, benzene slip) to the site fuel gas"}
     # No inventory_key: no registry entry fits a C12 alkylaromatic extract; the exchange is
     # product:AROX (rejected aromatics to fuel, 0.019 kg per kg LAB, D-009).

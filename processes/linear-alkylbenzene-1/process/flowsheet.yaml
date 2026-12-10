@@ -25,26 +25,26 @@ units:
   enthalpy: kJ/kmol
   enthalpy_reference: {state: ideal_gas, temperature: 298.15}
 cases:
-  - {id: design, description: "Design case: 12.5 t/h LAB; Pacol conversion 0.116 per pass at 485 C, 6 mol H2 per mol hydrocarbon; Detal at 135 C, 20 mol benzene per mol olefin (D-002, D-007, D-010)", default: true}
+  - {id: design, description: "Design case: 12.5 t/h LAB; Pacol conversion 0.116 per pass at 485 C, 6 mol H2 per mol hydrocarbon; Detal at 135 C, 20 mol benzene per mol olefin, 0.915 mol LAB per mol olefin converted (D-002, D-007, D-010)", default: true}
 tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
 
 # Three recycles: paraffins (S30), hydrogen-rich gas (S3), benzene (S23); D-006.
 tears:
   - stream: S30
-    initial: {flow: 76127.52, unit: kg/h, basis: mole_fraction, composition: {NC12: 0.998951, C12E: 0.000634, ARO: 0.000172, BZ: 0.000242}}
+    initial: {flow: 74928.03, unit: kg/h, basis: mole_fraction, composition: {NC12: 0.998951, C12E: 0.000634, ARO: 0.000172, BZ: 0.000242}}
   - stream: S3
-    initial: {flow: 7373.2, unit: kg/h, basis: mole_fraction, composition: {C3H8: 0.009345, H2: 0.990655}}
+    initial: {flow: 7257.02, unit: kg/h, basis: mole_fraction, composition: {C3H8: 0.009345, H2: 0.990655}}
   - stream: S23
-    initial: {flow: 84412.55, unit: kg/h, basis: mole_fraction, composition: {BZ: 1.0}}
+    initial: {flow: 83051.26, unit: kg/h, basis: mole_fraction, composition: {BZ: 1.0}}
 convergence: {method: wegstein, max_iterations: 3000, tolerance: {abs: 1.0e-4, rel: 1.0e-7}}
 specs:
   - id: rate
-    vary: {stream: S1, initial: 9952.35}
+    vary: {stream: S1, initial: 9795.54}
     target: {stream: S32, component: LAB, quantity: annual, value: 100000, unit: t, hours: 8000}
     provenance: assumed
-    source: "D-002: 100 kt/a of LAB in 8000 h, ASSUMED (a single-train size in the range of the plants named in Shokri and Karimi 2022)"
+    source: "D-002: 100 kt/a of LAB in 8000 h, ASSUMED (Detal plants of 90-220 kt/a in Shokri and Karimi 2022, Table 5)"
   - id: benzene
-    vary: {stream: S22, initial: 4197.67}
+    vary: {stream: S22, initial: 4162.8}
     target: {stream: S24, component: BZ, quantity: fraction, basis: mole, value: 0.69267}
     provenance: assumed
     source: "D-010: 20 mol benzene per mol olefin at the alkylation reactor inlet (US 5 196 574 A: 8-20 preferred, its examples 15 and 25), expressed as the benzene mole fraction of S24 that scripts/lab_balance.py gives for that ratio"
@@ -353,7 +353,7 @@ steps:
     links: [{target: equipment, ref: R-401}]
     reactions: [ALK, DIALK]
     reactor: conversion
-    selectivity: {key: C12E, conversion: 0.995, products: {LAB: 0.900583, HAB: 0.0497085}, provenance: assumed, source: "D-010: olefin conversion 0.995 (US 5 196 574 A: at least 98 %, its examples 100 %); 91.5 wt% of the alkylate monoalkylbenzene (US 5 196 574 A, Example 4, catalyst G), the rest dialkylbenzene: 0.9006 mol LAB and 0.0497 mol heavy alkylate per mol olefin converted (scripts/lab_balance.py)"}
+    selectivity: {key: C12E, conversion: 0.995, products: {LAB: 0.915, HAB: 0.0425}, provenance: assumed, source: "D-010: olefin conversion 0.995 (US 5 196 574 A: at least 98 %, its examples 100 %); 0.915 mol LAB per mol olefin converted, US 5 196 574 A Example 4 (catalyst G, 135 C, 25:1); the patent defines selectivity in moles of monoalkylbenzene per mole of olefin consumed (its examples table labels the column wt%), read here on the molar basis; measured at 25:1 and applied at 20:1, where it would be somewhat lower; the rest dialkylbenzene, 0.0425 mol per mol olefin"}
     hazard: {mtt: 536.3, reactions: [ALK, DIALK], provenance: assumed, source: "D-014: MTT = the boiling point of benzene (the liquid's main component) at 3.55 MPa(a), thermo vapour pressure; no TD24, no calorimetry read"}
     ports:
       - {id: in, direction: in}
@@ -407,7 +407,7 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-003: from storage"}
         pressure: {value: 500.0, provenance: assumed, source: "D-003: feed pump discharge"}
         composition: {basis: mole_fraction, values: {NC12: 1.0}, provenance: assumed, source: "D-003: the C10-C13 n-paraffins as n-dodecane (D-004)"}
-        flow: {value: 9952.36, provenance: calculated, source: 'cheme process propagate: spec rate (S32 LAB t/a 100000)', fingerprint: fdc8baaf7f75fc9e}
+        flow: {value: 9795.54, provenance: calculated, source: 'cheme process propagate: spec rate (S32 LAB t/a 100000)', fingerprint: d56517c35944b3a7}
   - id: S30
     title: "Paraffin recycle (C-502 distillate)"
     from: C502.top
@@ -417,8 +417,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-011: condensed and cooled to 313 K"}
         pressure: {value: 500.0, provenance: assumed, source: "D-011: recycle pump discharge"}
-        flow: {value: 76127.5, provenance: calculated, source: 'cheme process propagate: recycle C502 from S29 (tear, broyden)', fingerprint: ae3e9433397eae5f}
-        composition: {basis: mole_fraction, values: {NC12: 0.998951, C12E: 0.000634463, C12DE: 0.0, ARO: 0.000172423, C3H8: 0.0, H2: 0.0, BZ: 0.000241787, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C502 from S29 (tear, broyden)', fingerprint: ae3e9433397eae5f}
+        flow: {value: 74928.0, provenance: calculated, source: 'cheme process propagate: recycle C502 from S29 (tear, broyden)', fingerprint: 884ee01ec79d0979}
+        composition: {basis: mole_fraction, values: {NC12: 0.998951, C12E: 0.000634463, C12DE: 0.0, ARO: 0.000172423, C3H8: 0.0, H2: 0.0, BZ: 0.000241696, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C502 from S29 (tear, broyden)', fingerprint: 884ee01ec79d0979}
   - id: S3
     title: "Recycle gas"
     from: SP101.rec
@@ -428,8 +428,8 @@ streams:
       design:
         temperature: {value: 403.42, provenance: assumed, source: "scripts/lab_balance.py: K-101 discharge (polytropic efficiency 0.75)"}
         pressure: {value: 320.0, provenance: assumed, source: "D-007: K-101 discharge"}
-        flow: {value: 7373.12, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S12 (tear, broyden)', fingerprint: ae3e9433397eae5f}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S12 (tear, broyden)', fingerprint: ae3e9433397eae5f}
+        flow: {value: 7256.95, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S12 (tear, broyden)', fingerprint: 884ee01ec79d0979}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP101 from S12 (tear, broyden)', fingerprint: 884ee01ec79d0979}
   - id: S4
     title: "Combined Pacol feed"
     from: M101.out
@@ -439,8 +439,8 @@ streams:
       design:
         temperature: {value: 340.6, provenance: assumed, source: "scripts/lab_balance.py: adiabatic mix of the liquid paraffins and the warm gas"}
         pressure: {value: 310.0, provenance: assumed, source: "D-007"}
-        flow: {value: 93453.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S30 S3', fingerprint: 2dc57879ace5f1e1}
-        composition: {basis: mole_fraction, values: {NC12: 0.141607, C12E: 7.95321e-05, C12DE: 0.0, ARO: 2.16138e-05, C3H8: 0.00802023, H2: 0.850241, BZ: 3.03088e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S30 S3', fingerprint: 87e51b2d991094f2}
+        flow: {value: 91980.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S30 S3', fingerprint: cf7ebdca823f9281}
+        composition: {basis: mole_fraction, values: {NC12: 0.141607, C12E: 7.95321e-05, C12DE: 0.0, ARO: 2.16138e-05, C3H8: 0.00802023, H2: 0.850241, BZ: 3.02974e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S30 S3', fingerprint: 8d446e2999446ccb}
   - id: S5
     title: "Combined feed from the feed/effluent exchanger"
     from: E101.out
@@ -450,8 +450,8 @@ streams:
       design:
         temperature: {value: 693.15, provenance: assumed, source: "D-007: cold-side outlet 693 K, ASSUMED"}
         pressure: {value: 270.0, provenance: assumed, source: "D-007"}
-        flow: {value: 93453.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 83c9507b853931e1}
-        composition: {basis: mole_fraction, values: {NC12: 0.141607, C12E: 7.95321e-05, C12DE: 0.0, ARO: 2.16138e-05, C3H8: 0.00802023, H2: 0.850241, BZ: 3.03088e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 83c9507b853931e1}
+        flow: {value: 91980.5, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 72a94c99e6308700}
+        composition: {basis: mole_fraction, values: {NC12: 0.141607, C12E: 7.95321e-05, C12DE: 0.0, ARO: 2.16138e-05, C3H8: 0.00802023, H2: 0.850241, BZ: 3.02974e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 72a94c99e6308700}
   - id: S6
     title: "Reactor feed"
     from: H101.out
@@ -461,8 +461,8 @@ streams:
       design:
         temperature: {value: 758.15, provenance: assumed, source: "EP 0 589 511 B1, Example 1: 485 C"}
         pressure: {value: 250.0, provenance: assumed, source: "D-007: reactor inlet, ASSUMED"}
-        flow: {value: 93453.0, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S5', fingerprint: bb4ba4507f606f4e}
-        composition: {basis: mole_fraction, values: {NC12: 0.141607, C12E: 7.95321e-05, C12DE: 0.0, ARO: 2.16138e-05, C3H8: 0.00802023, H2: 0.850241, BZ: 3.03088e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S5', fingerprint: bb4ba4507f606f4e}
+        flow: {value: 91980.5, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S5', fingerprint: e5af5c89a848dfe5}
+        composition: {basis: mole_fraction, values: {NC12: 0.141607, C12E: 7.95321e-05, C12DE: 0.0, ARO: 2.16138e-05, C3H8: 0.00802023, H2: 0.850241, BZ: 3.02974e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H101 from S5', fingerprint: e5af5c89a848dfe5}
   - id: S7
     title: "Reactor effluent"
     from: R101.out
@@ -472,8 +472,8 @@ streams:
       design:
         temperature: {value: 737.15, provenance: assumed, source: "scripts/lab_balance.py: adiabatic outlet of the endothermic bed"}
         pressure: {value: 200.0, provenance: assumed, source: "D-007: about EP 0 589 511 B1 Example 1's 196 kPa"}
-        flow: {value: 93453.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 026a708068b152a1}
-        composition: {basis: mole_fraction, values: {NC12: 0.122977, C12E: 0.0152633, C12DE: 0.00040343, ARO: 0.000424664, C3H8: 0.00845997, H2: 0.852442, BZ: 2.97752e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 1335f4ab76330a70}
+        flow: {value: 91980.5, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: c6241e6e89787e6c}
+        composition: {basis: mole_fraction, values: {NC12: 0.122977, C12E: 0.0152633, C12DE: 0.00040343, ARO: 0.000424664, C3H8: 0.00845997, H2: 0.852442, BZ: 2.9764e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 86a37433d6da021d}
   - id: S8
     title: "Effluent from the feed/effluent exchanger"
     from: E102.out
@@ -483,8 +483,8 @@ streams:
       design:
         temperature: {value: 384.29, provenance: assumed, source: "scripts/lab_balance.py: hot-side outlet from E-101's duty (C12 range partly condensed, Raoult with dodecane's vapour pressure)"}
         pressure: {value: 190.0, provenance: assumed, source: "D-007"}
-        flow: {value: 93453.0, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: c9520a3be1ac913c}
-        composition: {basis: mole_fraction, values: {NC12: 0.122977, C12E: 0.0152633, C12DE: 0.00040343, ARO: 0.000424664, C3H8: 0.00845997, H2: 0.852442, BZ: 2.97752e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: c9520a3be1ac913c}
+        flow: {value: 91980.5, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: b9515b0a4b9edc5c}
+        composition: {basis: mole_fraction, values: {NC12: 0.122977, C12E: 0.0152633, C12DE: 0.00040343, ARO: 0.000424664, C3H8: 0.00845997, H2: 0.852442, BZ: 2.9764e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: b9515b0a4b9edc5c}
   - id: S9
     title: "Cooled effluent"
     from: E103.out
@@ -494,8 +494,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: 313 K"}
         pressure: {value: 160.0, provenance: assumed, source: "D-007"}
-        flow: {value: 93453.0, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S8', fingerprint: 07751451de906b61}
-        composition: {basis: mole_fraction, values: {NC12: 0.122977, C12E: 0.0152633, C12DE: 0.00040343, ARO: 0.000424664, C3H8: 0.00845997, H2: 0.852442, BZ: 2.97752e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S8', fingerprint: 07751451de906b61}
+        flow: {value: 91980.5, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S8', fingerprint: 7a384894126a66fa}
+        composition: {basis: mole_fraction, values: {NC12: 0.122977, C12E: 0.0152633, C12DE: 0.00040343, ARO: 0.000424664, C3H8: 0.00845997, H2: 0.852442, BZ: 2.9764e-05, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S8', fingerprint: 7a384894126a66fa}
   - id: S10
     title: "Separator gas"
     from: V101.gas
@@ -505,8 +505,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-007"}
         pressure: {value: 160.0, provenance: assumed, source: "D-007"}
-        flow: {value: 7520.92, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: a7fc2ccfa3fb6a05}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: a7fc2ccfa3fb6a05}
+        flow: {value: 7402.42, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: 48259e74e54c3303}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: 48259e74e54c3303}
   - id: S11
     title: "Dehydrogenate (paraffins, olefins, diolefins, aromatics)"
     from: V101.liq
@@ -516,8 +516,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-007"}
         pressure: {value: 160.0, provenance: assumed, source: "D-007"}
-        flow: {value: 85932.1, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: a7fc2ccfa3fb6a05}
-        composition: {basis: mole_fraction, values: {NC12: 0.878737, C12E: 0.109065, C12DE: 0.00288273, ARO: 0.00303445, C3H8: 0.00302255, H2: 0.00304558, BZ: 0.00021276, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: a7fc2ccfa3fb6a05}
+        flow: {value: 84578.1, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: 48259e74e54c3303}
+        composition: {basis: mole_fraction, values: {NC12: 0.878737, C12E: 0.109065, C12DE: 0.00288273, ARO: 0.00303445, C3H8: 0.00302255, H2: 0.00304558, BZ: 0.00021268, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S9', fingerprint: 48259e74e54c3303}
   - id: S12
     title: "Compressed gas"
     from: K101.out
@@ -527,8 +527,8 @@ streams:
       design:
         temperature: {value: 403.42, provenance: assumed, source: "scripts/lab_balance.py: K-101 discharge"}
         pressure: {value: 320.0, provenance: assumed, source: "D-007"}
-        flow: {value: 7520.92, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: b6c7442f881d7da7}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: b6c7442f881d7da7}
+        flow: {value: 7402.42, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: 092dc19fbb496c59}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: 092dc19fbb496c59}
   - id: S13
     title: "Hydrogen-rich gas to DeFine"
     from: SP101.define
@@ -538,8 +538,8 @@ streams:
       design:
         temperature: {value: 403.42, provenance: assumed, source: "scripts/lab_balance.py: K-101 discharge"}
         pressure: {value: 320.0, provenance: assumed, source: "D-007"}
-        flow: {value: 4.0989, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12', fingerprint: 50d8a07d44009287}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12', fingerprint: d02dda5aeb63924d}
+        flow: {value: 4.03432, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12', fingerprint: 643238ba35470bfe}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12', fingerprint: 71c06fdcffc008ff}
   - id: S14
     title: "Net gas (hydrogen-rich) to export"
     from: SP101.net
@@ -549,8 +549,8 @@ streams:
       design:
         temperature: {value: 403.42, provenance: assumed, source: "scripts/lab_balance.py: K-101 discharge"}
         pressure: {value: 320.0, provenance: assumed, source: "D-007"}
-        flow: {value: 143.701, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12 S3 S13', fingerprint: 1bd50044530e0738}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12', fingerprint: d02dda5aeb63924d}
+        flow: {value: 141.436, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12 S3 S13', fingerprint: 120419fb54a13e34}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.00934474, H2: 0.990655, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S12', fingerprint: 71c06fdcffc008ff}
   - id: S15
     title: "Dehydrogenate to DeFine"
     from: P201.out
@@ -560,8 +560,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-007"}
         pressure: {value: 350.0, provenance: assumed, source: "D-008: pump discharge"}
-        flow: {value: 85932.1, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 812adfbcb9a5fd3a}
-        composition: {basis: mole_fraction, values: {NC12: 0.878737, C12E: 0.109065, C12DE: 0.00288273, ARO: 0.00303445, C3H8: 0.00302255, H2: 0.00304558, BZ: 0.00021276, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 812adfbcb9a5fd3a}
+        flow: {value: 84578.1, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 39acced707a370ea}
+        composition: {basis: mole_fraction, values: {NC12: 0.878737, C12E: 0.109065, C12DE: 0.00288273, ARO: 0.00303445, C3H8: 0.00302255, H2: 0.00304558, BZ: 0.00021268, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S11', fingerprint: 39acced707a370ea}
   - id: S34
     title: "Heated dehydrogenate"
     from: E201.out
@@ -571,8 +571,8 @@ streams:
       design:
         temperature: {value: 353.14, provenance: assumed, source: "scripts/lab_balance.py: heated so that the mix with S13 is at 353 K"}
         pressure: {value: 320.0, provenance: assumed, source: "D-008"}
-        flow: {value: 85932.1, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S15', fingerprint: c367f85e094f9868}
-        composition: {basis: mole_fraction, values: {NC12: 0.878737, C12E: 0.109065, C12DE: 0.00288273, ARO: 0.00303445, C3H8: 0.00302255, H2: 0.00304558, BZ: 0.00021276, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S15', fingerprint: c367f85e094f9868}
+        flow: {value: 84578.1, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S15', fingerprint: ed8519f56fc3a128}
+        composition: {basis: mole_fraction, values: {NC12: 0.878737, C12E: 0.109065, C12DE: 0.00288273, ARO: 0.00303445, C3H8: 0.00302255, H2: 0.00304558, BZ: 0.00021268, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S15', fingerprint: ed8519f56fc3a128}
   - id: S16
     title: "DeFine reactor feed"
     from: M201.out
@@ -582,8 +582,8 @@ streams:
       design:
         temperature: {value: 353.15, provenance: assumed, source: "EP 0 589 511 B1, Example 3: 80 C"}
         pressure: {value: 300.0, provenance: assumed, source: "EP 0 589 511 B1, Example 3: 3 kg/cm2, taken as 300 kPa(a)"}
-        flow: {value: 85936.2, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S34', fingerprint: 349bac70457340cf}
-        composition: {basis: mole_fraction, values: {NC12: 0.875804, C12E: 0.108701, C12DE: 0.00287311, ARO: 0.00302432, C3H8: 0.00304365, H2: 0.00634236, BZ: 0.00021205, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S34', fingerprint: 77e1aad9c1337d3b}
+        flow: {value: 84582.1, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S34', fingerprint: 2bd18846938787f1}
+        composition: {basis: mole_fraction, values: {NC12: 0.875804, C12E: 0.108701, C12DE: 0.00287311, ARO: 0.00302432, C3H8: 0.00304365, H2: 0.00634236, BZ: 0.00021197, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S13 S34', fingerprint: 63c5a37fc9a4a806}
   - id: S17
     title: "DeFine effluent"
     from: R201.out
@@ -593,8 +593,8 @@ streams:
       design:
         temperature: {value: 354.13, provenance: assumed, source: "scripts/lab_balance.py: adiabatic outlet"}
         pressure: {value: 280.0, provenance: assumed, source: "D-008"}
-        flow: {value: 85936.2, provenance: calculated, source: 'cheme process propagate: reactor R201 from S16', fingerprint: c1c8d245b8e4f0e7}
-        composition: {basis: mole_fraction, values: {NC12: 0.878868, C12E: 0.11164, C12DE: 0.0, ARO: 0.00303391, C3H8: 0.0030533, H2: 0.00319203, BZ: 0.000212722, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S16', fingerprint: 94c63d52a4cdf3d4}
+        flow: {value: 84582.1, provenance: calculated, source: 'cheme process propagate: reactor R201 from S16', fingerprint: bba010dee81908a9}
+        composition: {basis: mole_fraction, values: {NC12: 0.878869, C12E: 0.11164, C12DE: 0.0, ARO: 0.00303391, C3H8: 0.0030533, H2: 0.00319203, BZ: 0.000212642, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S16', fingerprint: 1552123f81f993b8}
   - id: S18
     title: "Stripper light ends (hydrogen, C3, benzene slip) to fuel gas"
     from: C201.top
@@ -604,8 +604,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-008: overhead condenser 313 K"}
         pressure: {value: 250.0, provenance: assumed, source: "D-008"}
-        flow: {value: 80.1164, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 5831410035481c11}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.47279, H2: 0.494271, BZ: 0.032939, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 5831410035481c11}
+        flow: {value: 78.8508, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 0e8d99a6a949a87c}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.472795, H2: 0.494277, BZ: 0.0329271, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 0e8d99a6a949a87c}
   - id: S19
     title: "Stripped olefin/paraffin"
     from: C201.bot
@@ -615,8 +615,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled to 313 K"}
         pressure: {value: 260.0, provenance: assumed, source: "D-008"}
-        flow: {value: 85856.1, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 5831410035481c11}
-        composition: {basis: mole_fraction, values: {NC12: 0.884581, C12E: 0.112366, C12DE: 0.0, ARO: 0.00305363, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 5831410035481c11}
+        flow: {value: 84503.2, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 0e8d99a6a949a87c}
+        composition: {basis: mole_fraction, values: {NC12: 0.884581, C12E: 0.112366, C12DE: 0.0, ARO: 0.00305363, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S17', fingerprint: 0e8d99a6a949a87c}
   - id: S20
     title: "Rejected aromatics (PEP extract) to fuel"
     from: A301.aro
@@ -626,8 +626,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-009"}
         pressure: {value: 240.0, provenance: assumed, source: "D-009"}
-        flow: {value: 237.623, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 4737fe0ce7adda60}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 1.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 4737fe0ce7adda60}
+        flow: {value: 233.879, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 0a6fa599c29500ab}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 1.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 0a6fa599c29500ab}
   - id: S21
     title: "Olefin/paraffin to alkylation"
     from: A301.out
@@ -637,8 +637,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-009"}
         pressure: {value: 240.0, provenance: assumed, source: "D-009"}
-        flow: {value: 85618.5, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 4737fe0ce7adda60}
-        composition: {basis: mole_fraction, values: {NC12: 0.887154, C12E: 0.112693, C12DE: 0.0, ARO: 0.000153126, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 4737fe0ce7adda60}
+        flow: {value: 84269.3, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 0a6fa599c29500ab}
+        composition: {basis: mole_fraction, values: {NC12: 0.887154, C12E: 0.112693, C12DE: 0.0, ARO: 0.000153126, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A301 from S19', fingerprint: 0a6fa599c29500ab}
   - id: S22
     title: "Fresh benzene"
     from: BZF.out
@@ -649,7 +649,7 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-003: from storage"}
         pressure: {value: 300.0, provenance: assumed, source: "D-003: feed pump discharge"}
         composition: {basis: mole_fraction, values: {BZ: 1.0}, provenance: assumed, source: "D-003: benzene taken as pure"}
-        flow: {value: 4197.67, provenance: calculated, source: 'cheme process propagate: spec benzene (S24 BZ mole fraction 0.69267)', fingerprint: fdc8baaf7f75fc9e}
+        flow: {value: 4162.8, provenance: calculated, source: 'cheme process propagate: spec benzene (S24 BZ mole fraction 0.69267)', fingerprint: d56517c35944b3a7}
   - id: S23
     title: "Benzene recycle (C-501 distillate)"
     from: C501.top
@@ -659,8 +659,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-011: condensed and cooled to 313 K"}
         pressure: {value: 300.0, provenance: assumed, source: "D-011: reflux pump discharge"}
-        flow: {value: 84412.5, provenance: calculated, source: 'cheme process propagate: recycle C501 from S27 (tear, broyden)', fingerprint: ae3e9433397eae5f}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 1.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C501 from S27 (tear, broyden)', fingerprint: ae3e9433397eae5f}
+        flow: {value: 83051.2, provenance: calculated, source: 'cheme process propagate: recycle C501 from S27 (tear, broyden)', fingerprint: 884ee01ec79d0979}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 1.0, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C501 from S27 (tear, broyden)', fingerprint: 884ee01ec79d0979}
   - id: S24
     title: "Alkylation feed"
     from: M401.out
@@ -670,8 +670,8 @@ streams:
       design:
         temperature: {value: 312.94, provenance: assumed, source: "scripts/lab_balance.py: adiabatic mix"}
         pressure: {value: 240.0, provenance: assumed, source: "D-010"}
-        flow: {value: 174229.0, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S22 S23', fingerprint: 2a717dff434f52da}
-        composition: {basis: mole_fraction, values: {NC12: 0.272649, C12E: 0.034634, C12DE: 0.0, ARO: 4.70602e-05, C3H8: 0.0, H2: 0.0, BZ: 0.69267, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S22 S23', fingerprint: 29abc0fd311ba299}
+        flow: {value: 171483.0, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S22 S23', fingerprint: 61b8970f89d9a8f9}
+        composition: {basis: mole_fraction, values: {NC12: 0.272649, C12E: 0.0346339, C12DE: 0.0, ARO: 4.70602e-05, C3H8: 0.0, H2: 0.0, BZ: 0.69267, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S21 S22 S23', fingerprint: f804605b45ce832c}
   - id: S25
     title: "Pumped alkylation feed"
     from: P401.out
@@ -681,8 +681,8 @@ streams:
       design:
         temperature: {value: 313.94, provenance: assumed, source: "scripts/lab_balance.py: pump heat about 1 K"}
         pressure: {value: 3650.0, provenance: assumed, source: "D-010: 500 psig at the reactor plus 100 kPa"}
-        flow: {value: 174229.0, provenance: calculated, source: 'cheme process propagate: pass-through P401 from S24', fingerprint: b5ad6b9b93453f51}
-        composition: {basis: mole_fraction, values: {NC12: 0.272649, C12E: 0.034634, C12DE: 0.0, ARO: 4.70602e-05, C3H8: 0.0, H2: 0.0, BZ: 0.69267, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P401 from S24', fingerprint: b5ad6b9b93453f51}
+        flow: {value: 171483.0, provenance: calculated, source: 'cheme process propagate: pass-through P401 from S24', fingerprint: 034475e72e30da54}
+        composition: {basis: mole_fraction, values: {NC12: 0.272649, C12E: 0.0346339, C12DE: 0.0, ARO: 4.70602e-05, C3H8: 0.0, H2: 0.0, BZ: 0.69267, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P401 from S24', fingerprint: 034475e72e30da54}
   - id: S26
     title: "Alkylation reactor feed"
     from: E401.out
@@ -692,8 +692,8 @@ streams:
       design:
         temperature: {value: 408.15, provenance: assumed, source: "US 5 196 574 A, Example 4: 135 C"}
         pressure: {value: 3600.0, provenance: assumed, source: "US 5 196 574 A examples: 500 psig, plus 50 kPa"}
-        flow: {value: 174229.0, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S25', fingerprint: 984f5c196a7a2401}
-        composition: {basis: mole_fraction, values: {NC12: 0.272649, C12E: 0.034634, C12DE: 0.0, ARO: 4.70602e-05, C3H8: 0.0, H2: 0.0, BZ: 0.69267, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S25', fingerprint: 984f5c196a7a2401}
+        flow: {value: 171483.0, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S25', fingerprint: 83a5bbc3735580d2}
+        composition: {basis: mole_fraction, values: {NC12: 0.272649, C12E: 0.0346339, C12DE: 0.0, ARO: 4.70602e-05, C3H8: 0.0, H2: 0.0, BZ: 0.69267, LAB: 0.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E401 from S25', fingerprint: 83a5bbc3735580d2}
   - id: S27
     title: "Alkylation reactor effluent"
     from: R401.out
@@ -701,10 +701,10 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 420.49, provenance: assumed, source: "scripts/lab_balance.py: adiabatic outlet of the exothermic bed"}
+        temperature: {value: 420.48, provenance: assumed, source: "scripts/lab_balance.py: adiabatic outlet of the exothermic bed"}
         pressure: {value: 3550.0, provenance: assumed, source: "US 5 196 574 A examples: 500 psig"}
-        flow: {value: 174229.0, provenance: calculated, source: 'cheme process propagate: reactor R401 from S26', fingerprint: 834fec6ec51a83c5}
-        composition: {basis: mole_fraction, values: {NC12: 0.28238, C12E: 0.000179351, C12DE: 0.0, ARO: 4.87398e-05, C3H8: 0.0, H2: 0.0, BZ: 0.683475, LAB: 0.0321425, HAB: 0.00177413}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S26', fingerprint: 37c2a7043ff3578b}
+        flow: {value: 171483.0, provenance: calculated, source: 'cheme process propagate: reactor R401 from S26', fingerprint: 054629b9bb83c08f}
+        composition: {basis: mole_fraction, values: {NC12: 0.28238, C12E: 0.00017935, C12DE: 0.0, ARO: 4.87398e-05, C3H8: 0.0, H2: 0.0, BZ: 0.683218, LAB: 0.032657, HAB: 0.00151685}, provenance: calculated, source: 'cheme process propagate: reactor R401 from S26', fingerprint: 168a8a9388284655}
   - id: S29
     title: "Benzene column bottoms"
     from: C501.bot
@@ -714,8 +714,8 @@ streams:
       design:
         temperature: {value: 518.98, provenance: assumed, source: "scripts/lab_balance.py: dodecane boiling at 1.3 x the top pressure (thermo vapour pressure)"}
         pressure: {value: 195.0, provenance: assumed, source: "D-011"}
-        flow: {value: 89816.4, provenance: calculated, source: 'cheme process propagate: separator C501 from S27', fingerprint: 4feb22b9793f1097}
-        composition: {basis: mole_fraction, values: {NC12: 0.891934, C12E: 0.000566503, C12DE: 0.0, ARO: 0.000153951, C3H8: 0.0, H2: 0.0, BZ: 0.000215884, LAB: 0.101526, HAB: 0.00560382}, provenance: calculated, source: 'cheme process propagate: separator C501 from S27', fingerprint: 4feb22b9793f1097}
+        flow: {value: 88432.0, provenance: calculated, source: 'cheme process propagate: separator C501 from S27', fingerprint: 2a75b3c5882ef070}
+        composition: {basis: mole_fraction, values: {NC12: 0.89121, C12E: 0.00056604, C12DE: 0.0, ARO: 0.000153826, C3H8: 0.0, H2: 0.0, BZ: 0.000215628, LAB: 0.103068, HAB: 0.00478728}, provenance: calculated, source: 'cheme process propagate: separator C501 from S27', fingerprint: 2a75b3c5882ef070}
   - id: S31
     title: "Paraffin column bottoms (crude alkylate)"
     from: C502.bot
@@ -725,8 +725,8 @@ streams:
       design:
         temperature: {value: 542.24, provenance: assumed, source: "scripts/lab_balance.py: LAB boiling at 1.3 x the top pressure"}
         pressure: {value: 26.0, provenance: assumed, source: "D-011"}
-        flow: {value: 13688.8, provenance: calculated, source: 'cheme process propagate: separator C502 from S29', fingerprint: 718bc9d7f279fe38}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.947691, HAB: 0.0523087}, provenance: calculated, source: 'cheme process propagate: separator C502 from S29', fingerprint: 718bc9d7f279fe38}
+        flow: {value: 13504.3, provenance: calculated, source: 'cheme process propagate: separator C502 from S29', fingerprint: 081641b103f388e3}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.955614, HAB: 0.0443861}, provenance: calculated, source: 'cheme process propagate: separator C502 from S29', fingerprint: 081641b103f388e3}
   - id: S32
     title: "Linear alkylbenzene to storage"
     from: C503.top
@@ -736,8 +736,8 @@ streams:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-011: cooled to 313 K"}
         pressure: {value: 300.0, provenance: assumed, source: "D-011: product pump discharge"}
-        flow: {value: 12500.2, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 8159ee8121f25c29}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 1.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 8159ee8121f25c29}
+        flow: {value: 12500.1, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 2fa4981d338475c5}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 1.0, HAB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 2fa4981d338475c5}
   - id: S33
     title: "Heavy alkylate to storage"
     from: C503.bot
@@ -747,23 +747,23 @@ streams:
       design:
         temperature: {value: 333.15, provenance: assumed, source: "D-011: cooled to 333 K"}
         pressure: {value: 300.0, provenance: assumed, source: "D-011: pump discharge"}
-        flow: {value: 1188.6, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 8159ee8121f25c29}
-        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0349675, HAB: 0.965032}, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 8159ee8121f25c29}
+        flow: {value: 1004.18, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 2fa4981d338475c5}
+        composition: {basis: mole_fraction, values: {NC12: 0.0, C12E: 0.0, C12DE: 0.0, ARO: 0.0, C3H8: 0.0, H2: 0.0, BZ: 0.0, LAB: 0.0412816, HAB: 0.958718}, provenance: calculated, source: 'cheme process propagate: separator C503 from S31', fingerprint: 2fa4981d338475c5}
   # --- energy ----------------------------------------------------------------------
-  - {id: Q1, title: "E-101 feed/effluent exchanger duty", kind: energy, from: E102.q, to: E101.q, state: {design: {duty: {value: 38258.1, provenance: assumed, source: "scripts/lab_balance.py (D-007: the cold side from S4 to 693 K, the hot side from S7)"}}}}
-  - {id: Q2, title: "H-101 charge heater absorbed duty", kind: energy, from: FUEL.h101, to: H101.q, state: {design: {duty: {value: 6623.1, provenance: assumed, source: "scripts/lab_balance.py (D-007: S5 from 693 K to 758 K, ideal gas)"}}}}
-  - {id: Q3, title: "E-103 trim cooler", kind: energy, from: E103.q, to: CW.e103, state: {design: {duty: {value: 6737.6, provenance: assumed, source: "scripts/lab_balance.py (D-007: S8 to 313 K with the C12 range condensed)"}}}}
-  - {id: P1, title: "K-101 recycle gas compressor", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 2319.0, provenance: assumed, source: "scripts/lab_balance.py (D-012: 160 to 320 kPa(a), polytropic efficiency 0.75, ASSUMED)"}}}}
-  - {id: P2, title: "P-201 dehydrogenate pump", kind: energy, from: POWER.p201, to: P201.power, state: {design: {duty: {value: 9.3, provenance: assumed, source: "scripts/lab_balance.py (D-012: efficiency 0.65, ASSUMED)"}}}}
-  - {id: Q4, title: "E-201 DeFine feed heater", kind: energy, from: LPS.e201, to: E201.q, state: {design: {duty: {value: 2235.9, provenance: assumed, source: "scripts/lab_balance.py (D-008)"}}}}
-  - {id: Q5, title: "C-201 stripper reboiler (hot oil)", kind: energy, from: FUEL.c201, to: C201.reb, state: {design: {duty: {value: 539.9, provenance: assumed, source: "scripts/lab_balance.py (D-008: boil-up 0.10 mol per mol feed, ASSUMED)"}}}}
-  - {id: Q6, title: "C-201 condenser and bottoms cooler", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 2832.0, provenance: assumed, source: "scripts/lab_balance.py (D-008: energy balance of the stripper)"}}}}
-  - {id: P3, title: "P-401 alkylation feed pump", kind: energy, from: POWER.p401, to: P401.power, state: {design: {duty: {value: 313.6, provenance: assumed, source: "scripts/lab_balance.py (D-012: efficiency 0.65, ASSUMED)"}}}}
-  - {id: Q7, title: "E-401 alkylation feed heater", kind: energy, from: MPS.e401, to: E401.q, state: {design: {duty: {value: 10311.6, provenance: assumed, source: "scripts/lab_balance.py (D-010: S25 to 408 K; no feed/effluent exchange (D-013))"}}}}
-  - {id: Q8, title: "C-501 benzene column reboiler (hot oil)", kind: energy, from: FUEL.c501, to: C501.reb, state: {design: {duty: {value: 18677.3, provenance: assumed, source: "scripts/lab_balance.py (D-011: reflux ratio 0.6, ASSUMED; column energy balance)"}}}}
-  - {id: Q9, title: "C-501 condenser and benzene cooler", kind: energy, from: C501.cw, to: CW.c501, state: {design: {duty: {value: 16845.0, provenance: assumed, source: "scripts/lab_balance.py (D-011)"}}}}
-  - {id: Q10, title: "C-502 paraffin column reboiler (hot oil)", kind: energy, from: FUEL.c502, to: C502.reb, state: {design: {duty: {value: 3878.1, provenance: assumed, source: "scripts/lab_balance.py (D-011: reflux ratio 0.5, ASSUMED; column energy balance)"}}}}
-  - {id: Q11, title: "C-502 condenser and paraffin cooler", kind: energy, from: C502.cw, to: CW.c502, state: {design: {duty: {value: 15465.7, provenance: assumed, source: "scripts/lab_balance.py (D-011)"}}}}
-  - {id: Q12, title: "C-503 LAB column reboiler (hot oil)", kind: energy, from: FUEL.c503, to: C503.reb, state: {design: {duty: {value: 899.1, provenance: assumed, source: "scripts/lab_balance.py (D-011: reflux ratio 0.5, ASSUMED; column energy balance)"}}}}
-  - {id: Q13, title: "C-503 condenser, LAB and heavy alkylate coolers", kind: energy, from: C503.cw, to: CW.c503, state: {design: {duty: {value: 3014.3, provenance: assumed, source: "scripts/lab_balance.py (D-011)"}}}}
+  - {id: Q1, title: "E-101 feed/effluent exchanger duty", kind: energy, from: E102.q, to: E101.q, state: {design: {duty: {value: 37655.3, provenance: assumed, source: "scripts/lab_balance.py (D-007: the cold side from S4 to 693 K, the hot side from S7)"}}}}
+  - {id: Q2, title: "H-101 charge heater absorbed duty", kind: energy, from: FUEL.h101, to: H101.q, state: {design: {duty: {value: 6518.8, provenance: assumed, source: "scripts/lab_balance.py (D-007: S5 from 693 K to 758 K, ideal gas)"}}}}
+  - {id: Q3, title: "E-103 trim cooler", kind: energy, from: E103.q, to: CW.e103, state: {design: {duty: {value: 6631.5, provenance: assumed, source: "scripts/lab_balance.py (D-007: S8 to 313 K with the C12 range condensed)"}}}}
+  - {id: P1, title: "K-101 recycle gas compressor", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 2282.4, provenance: assumed, source: "scripts/lab_balance.py (D-012: 160 to 320 kPa(a), polytropic efficiency 0.75, ASSUMED)"}}}}
+  - {id: P2, title: "P-201 dehydrogenate pump", kind: energy, from: POWER.p201, to: P201.power, state: {design: {duty: {value: 9.2, provenance: assumed, source: "scripts/lab_balance.py (D-012: efficiency 0.65, ASSUMED)"}}}}
+  - {id: Q4, title: "E-201 DeFine feed heater", kind: energy, from: LPS.e201, to: E201.q, state: {design: {duty: {value: 2200.7, provenance: assumed, source: "scripts/lab_balance.py (D-008)"}}}}
+  - {id: Q5, title: "C-201 stripper reboiler (hot oil)", kind: energy, from: FUEL.c201, to: C201.reb, state: {design: {duty: {value: 531.4, provenance: assumed, source: "scripts/lab_balance.py (D-008: boil-up 0.10 mol per mol feed, ASSUMED)"}}}}
+  - {id: Q6, title: "C-201 condenser and bottoms cooler", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 2787.3, provenance: assumed, source: "scripts/lab_balance.py (D-008: energy balance of the stripper)"}}}}
+  - {id: P3, title: "P-401 alkylation feed pump", kind: energy, from: POWER.p401, to: P401.power, state: {design: {duty: {value: 308.6, provenance: assumed, source: "scripts/lab_balance.py (D-012: efficiency 0.65, ASSUMED)"}}}}
+  - {id: Q7, title: "E-401 alkylation feed heater", kind: energy, from: MPS.e401, to: E401.q, state: {design: {duty: {value: 10149.3, provenance: assumed, source: "scripts/lab_balance.py (D-010: S25 to 408 K; no feed/effluent exchange (D-013))"}}}}
+  - {id: Q8, title: "C-501 benzene column reboiler (hot oil)", kind: energy, from: FUEL.c501, to: C501.reb, state: {design: {duty: {value: 18381.8, provenance: assumed, source: "scripts/lab_balance.py (D-011: reflux ratio 0.6, ASSUMED; column energy balance)"}}}}
+  - {id: Q9, title: "C-501 condenser and benzene cooler", kind: energy, from: C501.cw, to: CW.c501, state: {design: {duty: {value: 16573.4, provenance: assumed, source: "scripts/lab_balance.py (D-011)"}}}}
+  - {id: Q10, title: "C-502 paraffin column reboiler (hot oil)", kind: energy, from: FUEL.c502, to: C502.reb, state: {design: {duty: {value: 3817.5, provenance: assumed, source: "scripts/lab_balance.py (D-011: reflux ratio 0.5, ASSUMED; column energy balance)"}}}}
+  - {id: Q11, title: "C-502 condenser and paraffin cooler", kind: energy, from: C502.cw, to: CW.c502, state: {design: {duty: {value: 15222.0, provenance: assumed, source: "scripts/lab_balance.py (D-011)"}}}}
+  - {id: Q12, title: "C-503 LAB column reboiler (hot oil)", kind: energy, from: FUEL.c503, to: C503.reb, state: {design: {duty: {value: 897.1, provenance: assumed, source: "scripts/lab_balance.py (D-011: reflux ratio 0.5, ASSUMED; column energy balance)"}}}}
+  - {id: Q13, title: "C-503 condenser, LAB and heavy alkylate coolers", kind: energy, from: C503.cw, to: CW.c503, state: {design: {duty: {value: 2985.8, provenance: assumed, source: "scripts/lab_balance.py (D-011)"}}}}
 layout: {bfd: {}, pfd: {}}

@@ -23,12 +23,12 @@ unconverted paraffins and LAB are recovered in three columns. Why the boundary i
 n-paraffins and why a solid acid rather than HF: `DESIGN.md` D-001.
 
 Headline numbers and their caveats:
-- 0.796 t n-paraffin and 0.336 t benzene per t LAB (an open review of Detal plants: 0.78 and
-  0.33); 95 kg heavy alkylate and 11.5 kg of hydrogen-rich net gas per t (D-016).
+- 0.784 t n-paraffin and 0.333 t benzene per t LAB (an open review of Detal plants: 0.78 and
+  0.33); 80 kg heavy alkylate and 11.3 kg of hydrogen-rich net gas per t (D-016).
 - Conversions and selectivities from open patents and an industrial run (He et al. 2015,
   US 5 196 574 A, EP 0 589 511 B1); by-product splits, separations and utilities ASSUMED.
 - C12 surrogates for the C10-C13 cut: LAB quality (linearity, 2-phenyl isomers) is not modelled.
-- Energy: 8.8 GJ fired heat, 3.6 GJ steam and 211 kWh electricity per t LAB, without heat
+- Energy: 8.7 GJ fired heat, 3.6 GJ steam and 208 kWh electricity per t LAB, without heat
   integration beyond the feed/effluent exchanger (D-013).
 - LCA: foreground inventory only; the n-paraffins and benzene are gaps, so no footprint.
 

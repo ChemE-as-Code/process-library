@@ -21,7 +21,7 @@ Facts are restated in our own words; no table, figure or text is copied.
 | SRC-2 | UOP (Kocal), US 5 196 574 A (1993) "Detergent alkylation process using a fluorided silica-alumina", https://patents.google.com/patent/US5196574A/en | claims, general procedure, Examples 2 to 4 | full text (Google Patents) | fluorided amorphous silica-alumina (75:25, 2.5 wt% F); 80-140 C, 200-1000 psig, LHSV 0.3-6, benzene/olefin 5-30 (8-20 preferred); targets: olefin conversion at least 98 %, monoalkylbenzene selectivity at least 85 %, linearity at least 90 %; Example 4 (catalyst G, 135 C, 500 psig, 25:1): 100 % conversion, linearity 92.6 %, selectivity 91.5 %; lower temperature gives higher linearity |
 | SRC-3 | He, S. et al. (2015) industrial PACOL dehydrogenation of C10-C13 n-paraffins on Pt-Sn-K-Mg/Al2O3, Chem. Eng. J., doi:10.1016/j.cej.2015.04.050 | abstract | abstract statement only, as a search engine quoted it; the University of Twente repository page returned HTTP 403 | conversion 11.6 % per pass and mono-olefin selectivity 94.1 % over a 72-day industrial run (D-007) |
 | SRC-4 | Monsanto (Dyroff), US 5 324 880 A (1994) "Process for dehydrogenation of paraffin", https://patents.google.com/patent/US5324880A/en | claims, Examples 1-6 | full text to about three quarters (Google Patents) | per-pass conversion 5-15 % preferred; H2/HC 0.5-1.9 claimed against a prior teaching of at least 2; inlet up to about 450 C, 1-3 atm; endothermic, single bed or two with reheat; aromatics rise across the bed |
-| SRC-5 | Shokri, A., Karimi, S. (2022) "A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry", Russ. J. Appl. Chem. 94(11) 1546-1559, doi:10.1134/S1070427221110094, PMC8867685 (open access in PMC) | Tables 1-3, sections on HF variables, LAB market | full text (PMC) | process shares (dehydrogenation/alkylation 81 %, chlorination 10 %, olefins 9 %); Detal vs HF: LAB content, linearity, 2-phenyl; per t LAB 0.78 t paraffin, 0.33 t benzene, 281 kWh (Detal); HF at about 38 C and benzene/olefin about 10; paraffin feed above 98 % purity; world capacity 1.4 Mt (2018); Detal unit sizes 80-100 kt/a. Some table cells are garbled in the PMC text (noted where used) |
+| SRC-5 | Shokri, A., Karimi, S. (2022) "A Review in Linear Alkylbenzene (LAB) Production Processes in the Petrochemical Industry", Russ. J. Appl. Chem. 94(11) 1546-1559, doi:10.1134/S1070427221110094, PMC8867685 (open access in PMC) | Tables 1-3, sections on HF variables, LAB market | full text (PMC) | process shares (dehydrogenation/alkylation 81 %, chlorination 10 %, olefins 9 %); Detal vs HF: LAB content, linearity, 2-phenyl; per t LAB 0.78 t paraffin, 0.33 t benzene, 281 kWh (Detal); HF at about 38 C and benzene/olefin about 10; paraffin feed above 98 % purity; world capacity 1.4 Mt (2018); Detal plants of 90-220 kt/a in Table 5 (Qatar 100 kt/a); 80 kt/a is the review's cost-comparison basis; by-product hydrogen of 95 mol%. Some table cells are garbled in the PMC text (noted where used) |
 | SRC-6 | Sasol Technology, US 7 737 312 B2 (2010) "Production of linear alkyl benzene", https://patents.google.com/patent/US7737312B2/en | detailed description | about 80 % of the text (Google Patents) | Pacol at 400-500 C and 300 kPa(a), Pt on alumina, conversion limited to 10-15 %; DeFine hydrogenates dienes to mono-olefins, PEP removes cyclic compounds; Detal above 100 C, LAB linearity above 92 % |
 | SRC-7 | He, S. et al. (2019) kinetics of n-dodecane dehydrogenation over a commercial Pt-Sn-K-Mg/Al2O3, Applied Catalysis A (open access, CC BY-NC-ND) | abstract | abstract statement only, as a search engine quoted it; the repository PDF returned HTTP 403 | industrial operation at 475-490 C and 0.1-0.25 MPa; experiments at 450-470 C (context for D-007; no number taken into the model) |
 | SRC-8 | `chemicals` 1.5.x and `thermo` packages (Caleb Bell) via `cheme chemistry thermo` and `cheme run` | CRC, ATcT, API TDB, Yaws, WebBook formation data; TRC/Joback ideal-gas Cp; liquid Cp, Hvap, vapour pressure correlations | used | process/materials.yaml, heats of reaction, the script's enthalpies, temperatures (ADR 0037: single facts with the package named) |
@@ -58,8 +58,9 @@ Table 2), and the only route with open numerical data for the catalyst (SRC-2). 
 chlorination routes stay listed in coverage.yaml as uncovered variants.
 
 ## D-002 Capacity and operating hours (2026-12-10)
-Decision: 100 kt/a LAB at 8000 h/a (12.5 t/h). ASSUMED: one train in the 80-100 kt/a range of the
-plants SRC-5 names. 8000 h allow for catalyst changes in the dehydrogenation and swings in the
+Decision: 100 kt/a LAB at 8000 h/a (12.5 t/h). ASSUMED: one train at the low end of the Detal plants
+of 90-220 kt/a in SRC-5 (Table 5; Qatar 100 kt/a); the review's 80 kt/a is its cost-comparison basis, not
+a plant size. 8000 h allow for catalyst changes in the dehydrogenation and swings in the
 alkylation; neither is modelled.
 
 ## D-003 Feeds (2026-12-10)
@@ -114,7 +115,9 @@ effluent to 693 K (ASSUMED approach) and the fired heater H-101 takes it to 758 
 at 313 K and 160 kPa(a): 99.95 % of the hydrogen and 95 % of the light ends to the gas, ASSUMED.
 Compressor K-101 160 to 320 kPa(a). Splitter: 98.03 % of the gas recycled, 0.055 % to the
 selective hydrogenation, 1.91 % net gas, the fractions from the script for the 6:1 ratio and
-1.15 mol H2 per mol diolefin.
+1.15 mol H2 per mol diolefin. The model's net gas is 99 mol% H2; SRC-5 gives 95 mol% for the
+by-product hydrogen of real plants, so the real net gas is leaner (more cracking and light ends
+than the ASSUMED 0.9 % split and V-101 recoveries give); no model change at the concept stage.
 
 ## D-008 Selective hydrogenation (DeFine-type) and stripper (2026-12-10)
 Decision: liquid-phase fixed bed R-201 on Pd/alumina at 353 K and 300 kPa(a) with 1.15 mol H2 per
@@ -132,9 +135,13 @@ paraffins) and alkylate to heavy by-products (SRC-6: PEP removes the cyclics).
 Decision: adiabatic fixed bed R-401 of fluorided silica-alumina, liquid phase, 408 K inlet and
 3.55 MPa(a) (SRC-2 Example 4: 135 C, 500 psig), 20 mol benzene per mol olefin (SRC-2: 8-20
 preferred, examples 15 and 25), olefin conversion 0.995 (SRC-2: at least 98 %, the examples
-100 %), 91.5 wt% of the alkylate monoalkylbenzene (SRC-2 Example 4), the rest taken as
-dialkylbenzene: 0.9006 mol LAB and 0.0497 mol heavy alkylate per mol olefin converted. The
-outlet is 420.5 K (script). The benzene ratio is a core design specification on S24's benzene
+100 %), selectivity 0.915 mol LAB per mol olefin converted (SRC-2 Example 4), the rest taken as
+dialkylbenzene: 0.0425 mol heavy alkylate per mol olefin converted. Selectivity basis: SRC-2
+defines selectivity as moles of monoalkylbenzene per mole of olefin consumed, while its
+examples table labels the column wt%; the definition is followed (molar reading). A wt%
+reading would give 0.9006 mol LAB and about 0.095 kg heavy alkylate per kg LAB instead of 0.080.
+The value was measured at 25:1 benzene/olefin and is applied at 20:1, where monoalkylate
+selectivity would be somewhat lower (ASSUMED unchanged). The outlet is 420.5 K (script). The benzene ratio is a core design specification on S24's benzene
 mole fraction (0.69267, from the script for 20:1) that sets the fresh benzene. The catalyst's
 benzene-wash regeneration in a swing bed is not modelled (no open data on its benzene and heat
 use). Rejected: the 25:1 of the examples (more benzene to distil for no modelled benefit).
@@ -144,24 +151,24 @@ Decision: three columns as component splits with ASSUMED recoveries: C-501 (150 
 99.99 % of the benzene overhead, the slip going with the paraffins and leaving with the stripper's
 light ends (it is the benzene loop's only exit besides the reaction, so core's tear converges);
 C-502 (vacuum, 20 kPa(a) top) all of the C12 range overhead to the dehydrogenation; C-503
-(vacuum, 5 kPa(a) top) 99.8 % of the LAB overhead, 0.2 % in the heavy alkylate (about 2 wt% of
+(vacuum, 5 kPa(a) top) 99.8 % of the LAB overhead, 0.2 % in the heavy alkylate (about 2.5 wt% of
 it, inside SRC-1's 0.8-3 %). Reflux ratios 0.6, 0.5, 0.5 (ASSUMED); bottoms 1.3 times the top
 pressure (ASSUMED); the heavy alkylate's bottoms temperature is LAB's boiling point plus 60 K
 (ASSUMED). Reboilers on hot oil (D-013), condensers and coolers on cooling water.
 
 ## D-012 Machines (2026-12-10)
 Decision: compressor polytropic efficiency 0.75, pump efficiency 0.65 (ASSUMED); liquid densities
-of 750-876 kg/m3 for the pump powers (ASSUMED round values). The flowsheet's 211 kWh/t of LAB
+of 750-876 kg/m3 for the pump powers (ASSUMED round values). The flowsheet's 208 kWh/t of LAB
 counts K-101, P-201 and P-401 only; vacuum, reflux and transfer pumps, air coolers and the
 adsorber's loop are not counted (SRC-5: 281 kWh/t for a Detal complex). Open item O-05.
 
 ## D-013 Utilities and heat supply (2026-12-10)
 Decision: fired heat for the charge heater and a hot-oil heater serving the four reboilers (their
-bottoms are at 519-556 K), counted as heat absorbed (8.8 GJ per t LAB); LP steam 450 kPa(a) for
+bottoms are at 519-556 K), counted as heat absorbed (8.7 GJ per t LAB; steam 3.6 GJ per t); LP steam 450 kPa(a) for
 the DeFine feed heater, MP steam 1500 kPa(a) for the alkylation feed heater; cooling water
 298/308 K. No heat integration beyond the Pacol feed/effluent exchanger (Q1 38 MW): the
-alkylation feed heater (10.3 MW of MP steam) and the benzene column's condenser (16.8 MW) could
-largely be integrated; not studied (O-03).
+alkylation feed heater (10.1 MW of MP steam) and the benzene column's condenser (16.6 MW) could
+largely be integrated (a feed/effluent exchanger on R-401, whose 420 K effluent goes straight to C-501); not studied (O-03).
 
 ## D-014 Reactor hazards (2026-12-10)
 `cheme process reactor-hazards`: R-401 (alkylation) dT_ad 17.5 K, MTSR 425.7 K below the MTT of
@@ -177,8 +184,8 @@ up to 758 K), fired heater, vacuum columns at up to 556 K.
 
 ## D-015 LCA (2026-12-10)
 Decision: cradle-to-gate, foreground only (`cheme assess lca --write`), per kg LAB, energy (LHV)
-allocation among LAB (86.9 %), heavy alkylate (8.3 %), net gas (2.5 %), rejected aromatics
-(1.6 %) and light ends (0.6 %), with mass for comparison (LAB 88.3 %); an agent proposal for an
+allocation among LAB (88.1 %), heavy alkylate (7.1 %), net gas (2.5 %), rejected aromatics
+(1.6 %) and light ends (0.6 %), with mass for comparison (LAB 89.6 %); an agent proposal for an
 LCA practitioner to confirm. Fired heat linked as heat from natural gas, steam as heat, electricity
 and cooling water by their shared entries; the n-paraffins (no library producer) and benzene
 (supplier not chosen, as cumene-1) stay gaps, so `process.yaml` has `lca.source: none` and no
@@ -186,10 +193,13 @@ footprint is claimed. Catalyst and adsorbent consumption is not in the inventory
 O-04).
 
 ## D-016 Cross-check (2026-12-10)
-Per t LAB: n-paraffin 0.796 t (SRC-5 Detal 0.78; SRC-1 AlCl3 route 0.79-0.87), benzene 0.336 t
-(SRC-5 0.33; SRC-1 0.33-0.35), heavy alkylate 95 kg (SRC-1 52-155 kg on its AlCl3 route),
-electricity 211 kWh (SRC-5 281, D-012). The surrogate's higher molar mass explains most of the
-paraffin difference (D-004). Bound as KPIs in benchmarks/aromatics.yaml.
+Per t LAB: n-paraffin 0.784 t (SRC-5 Detal 0.78; SRC-1 AlCl3 route 0.79-0.87), benzene 0.333 t
+(SRC-5 0.33; SRC-1 0.33-0.35), heavy alkylate 80 kg (SRC-1 52-155 kg on its AlCl3 route),
+electricity 208 kWh (SRC-5 281, D-012). SRC-5 Table 2 gives 95 wt% LAB in Detal alkylate, which
+implies about 50 kg of heavies per t LAB, less than the model's 80 kg: the ASSUMED dialkylate
+share (SRC-2's selectivity at 25:1, no isomerisation or oligomer losses) is on the high side.
+Heat is not benchmarked: SRC-5 Table 3's fuel row ("million m3", 3.04) has a unit that cannot be
+read per t, and no other open figure was found. Bound as KPIs in benchmarks/aromatics.yaml.
 
 ## ASSUMED values (list)
 1. Capacity 100 kt/a and 8000 h/a (D-002).

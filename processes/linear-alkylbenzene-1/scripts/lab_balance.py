@@ -80,7 +80,8 @@ STRIP_BOILUP = 0.10         # D-008: stripper vapour per mol feed, ASSUMED
 PEP_ARO_REMOVAL = 0.95      # D-009: aromatics adsorbed, ASSUMED
 BZ_OLEFIN = 20.0            # D-010: mol benzene per mol olefin (US 5 196 574: 8-20 preferred)
 X_OLEFIN = 0.995            # D-010: olefin conversion (US 5 196 574: at least 98 %)
-SEL_MONO_MASS = 0.915       # D-010: monoalkylate share of the alkylate by mass (US 5 196 574 Ex. 4)
+SEL_MONO = 0.915            # D-010: mol monoalkylbenzene per mol olefin converted (US 5 196 574:
+                            # selectivity defined in moles; Example 4 at 25:1, applied at 20:1)
 T_DETAL_IN = 408.15         # D-010: 135 C (US 5 196 574, Example 4)
 P_DETAL = 3550.0            # D-010: 500 psig (US 5 196 574 examples)
 BZ_TOP_C501 = 0.9999        # D-011: benzene recovered overhead in C-501, ASSUMED
@@ -89,9 +90,8 @@ REFLUX = {"C501": 0.6, "C502": 0.5, "C503": 0.5}            # D-011, ASSUMED
 P_COL = {"C501": 150.0, "C502": 20.0, "C503": 5.0}          # D-011, ASSUMED top pressures
 ETA_COMP, ETA_PUMP = 0.75, 0.65                              # D-012, ASSUMED
 
-# molar fraction of the converted olefin that forms LAB from the mass selectivity
-_y = MW["LAB"] * (1 - SEL_MONO_MASS) / (SEL_MONO_MASS * MW["HAB"])   # mol HAB per mol LAB
-F_LAB = 1.0 / (1.0 + 2.0 * _y)
+# fraction of the converted olefin that forms LAB; the rest forms dialkylbenzene (2 olefins each)
+F_LAB = SEL_MONO
 
 _chem = {}
 
