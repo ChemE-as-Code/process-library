@@ -27,25 +27,27 @@ recorded as variants in DESIGN.md D-001 and are not modelled.
 | section | what | source |
 |---|---|---|
 | Reactor R-101 | 75 wt% MCA solution and ammonia gas at 343 K, pH about 7, 0.15 mol HMT per mol MCA; 0.95 of the MCA to glycine, 0.05 to iminodiacetic acid | US 3,215,736 Examples I and II; split ASSUMED |
-| Glycine crystallizer CR-201 | methanol at 3.5 kg per kg water, cooled to 293 K, 0.96 of the glycine crystallises, NH4Cl stays dissolved | US 3,215,736 (2 to 3 volumes of methanol, 15 to 20 degC); yield derived |
+| Glycine crystallizer CR-201 | methanol at 3.4 kg per kg glycine, cooled to 293 K, 0.96 of the glycine crystallises, NH4Cl stays dissolved | US 3,215,736 Example II (1300 L methanol on 290 kg glycine, 15 to 20 degC); yield derived |
 | Centrifuge CF-201, dryer DR-201 | 10 wt% liquid in the cake, methanol wash 0.545 kg/kg, dried to 99.8 wt% | US 3,510,515; US 3,215,736 Example II |
 | Methanol column T-301 | 99.9 % of the methanol recovered and recycled, reflux ratio 1.0 | CN 111362819 A (temperatures); split ASSUMED |
 | NH4Cl crystallizer CR-401 | vacuum evaporation at 323 K, mother liquor saturated on NH4Cl's solubility in water; salt centrifuged and dried | solubility data (Wikipedia); evaporation ASSUMED |
 | Catalyst recycle | the salt's mother liquor (with the HMT) back to the reactor, 15 % purged; the condensate dilutes the reactor | US 3,510,515 (mother liquor recycle); purge ASSUMED |
 
-Per kg of glycine (99.8 wt%): 1.776 kg of 75 wt% MCA solution (molar yield 94.5 %), 0.475 kg
-ammonia, 52 g HMT, 3.3 g methanol, 7.28 kWh of steam heat (5.97 of it in the methanol column),
-0.092 kWh of electricity, 7.70 kWh to cooling water and 0.24 kWh to chilled water; 0.744 kg of
-technical ammonium chloride (96 wt%), 0.185 kg of liquor purge and 0.377 kg of condensate to
-treatment.
+Per kg of glycine (99.8 wt%): 1.776 kg of 75 wt% MCA solution (molar yield 94.5 %), 0.480 kg
+ammonia, 52 g HMT, 2.6 g methanol, 4.46 kWh of steam heat (3.09 of it in the methanol column),
+0.084 kWh of electricity, 4.90 kWh to cooling water and 0.21 kWh to chilled water; 0.742 kg of
+technical ammonium chloride (96 wt%), 0.195 kg of liquor purge and 0.373 kg of condensate to
+treatment. With the higher methanol ratio of other examples (8.1 kg per kg glycine) the steam
+rises to 7.28 kWh/kg (DESIGN.md D-005).
 
 ## What is weak
 
-- **The reaction split and the crystallizer yield are derived from two patent examples.** The
-  open sources give yields and purities, not selectivities or solubilities in the liquor.
+- **The reaction split and the crystallizer yield are derived from two patent examples, and the
+  model is optimistic.** The recycled glycine passes the reactor inert, so the plant reaches
+  94.5 % on MCA where the patents isolate 91.5 to 92 %, and the product carries almost no NH4Cl.
 - **No electrolyte model.** The liquors have no pH. The salt's solubility is taken from pure
   water, and NH4Cl is assumed to stay dissolved in the methanol (DESIGN.md L-2, L-5).
-- **The methanol column is a split, not a column model.** The reboiler (5.97 kWh/kg) dominates the
+- **The methanol column is a split, not a column model.** The reboiler (3.09 kWh/kg) dominates the
   energy and rests on an ASSUMED reflux ratio.
 - **Heats of solution are left out** (L-4). The reactor-hazard screen flags the fully accumulated
   feed, and calorimetry is needed (D-010).

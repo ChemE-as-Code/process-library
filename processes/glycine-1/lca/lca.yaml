@@ -32,7 +32,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Continuous stirred reactor at 343 K and about pH 7: 75 wt% monochloroacetic acid solution aminated with ammonia gas, hexamethylenetetramine 0.15 mol per mol as catalyst (US 3,215,736), 0.95 to glycine and 0.05 to iminodiacetic acid; glycine precipitated with methanol (3.5 kg per kg water) at 293 K, centrifuged, washed with methanol and dried; methanol distilled off the mother liquor (reflux ratio 1.0) and recycled; ammonium chloride crystallised in a vacuum evaporative crystallizer at 323 K, centrifuged and dried as a co-product; its mother liquor with the catalyst recycled to the reactor, 15 % purged; the evaporator condensate is the reactor's dilution water; 10 kt/a of glycine in 8000 h"
+technology: "Continuous stirred reactor at 343 K and about pH 7: 75 wt% monochloroacetic acid solution aminated with ammonia gas, hexamethylenetetramine 0.15 mol per mol as catalyst (US 3,215,736), 0.95 to glycine and 0.05 to iminodiacetic acid; glycine precipitated with methanol (3.4 kg per kg glycine) at 293 K, centrifuged, washed with methanol and dried; methanol distilled off the mother liquor (reflux ratio 1.0) and recycled; ammonium chloride crystallised in a vacuum evaporative crystallizer at 323 K, centrifuged and dried as a co-product; its mother liquor with the catalyst recycled to the reactor, 15 % purged; the evaporator condensate is the reactor's dilution water; 10 kt/a of glycine in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
@@ -45,7 +45,7 @@ allocation:
     has no HS subheading of its own), so the WBCSD price ratio cannot be computed and the
     library's fallback, mass, is used (docs/registry.md, "Missing prices").
   deviation: >-
-    Mass gives the technical-grade salt (0.744 kg per kg of glycine) about 43 % of the burden.
+    Mass gives the technical-grade salt (0.742 kg per kg of glycine) about 43 % of the burden.
     Glycine is very likely more than five times dearer per kg than ammonium chloride, in which
     case the WBCSD rule asks for economic allocation and glycine's share would be much larger; to
     be redone once open prices are sourced (DESIGN.md open items).
@@ -56,35 +56,35 @@ flows:
     source: "flowsheet stream S01, 1.776 kg of 75 wt% solution per kg (1.332 kg MCA, D-003)"
   - key: feed:NHF
     missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
-    source: "flowsheet stream S02, 0.475 kg/kg (D-003)"
+    source: "flowsheet stream S02, 0.480 kg/kg (D-003, D-006)"
   - key: feed:HMTF
     missing: "no library producer of hexamethylenetetramine yet; connect to: hexamethylenetetramine from formaldehyde and ammonia, per kg"
     source: "flowsheet stream S04, 0.052 kg/kg, the catalyst the purge, the salt and the product take out of the recycled liquor (D-006)"
   - key: feed:MEF
     missing: "linked to processes/methanol-1 (lca/mappings.yaml), kg for kg; connect otherwise to: methanol at the plant gate"
-    source: "flowsheet stream S07, 3.3 g/kg: the methanol leaving with the product, the salt and the purge; vent and storage losses are not modelled (emission_exclusions, D-006)"
+    source: "flowsheet stream S07, 2.6 g/kg: the methanol leaving with the product, the salt and the purge; vent and storage losses are not modelled (emission_exclusions, D-006)"
   # --- utilities
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a) saturated, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q01 (ammonia vaporiser), Q04 (glycine dryer), Q06 (methanol column reboiler), Q08 (ammonium chloride crystallizer), Q09 (salt dryer): 7.28 kWh/kg, of which the methanol column 5.97 (D-006, D-009)"
+    source: "flowsheet energy streams Q01 (ammonia vaporiser), Q04 (glycine dryer), Q06 (methanol column reboiler), Q08 (ammonium chloride crystallizer), Q09 (salt dryer): 4.46 kWh/kg, of which the methanol column 3.09 (D-006, D-009)"
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1, P2 and P3, 0.092 kWh/kg, ASSUMED allowances (D-009)"
+    source: "flowsheet energy streams P1, P2 and P3, 0.084 kWh/kg, ASSUMED allowances (D-009)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q02 (reactor), Q05 (dryer vapour condenser), Q07 (methanol column condenser), Q10 (evaporator condenser), 7.70 kWh/kg (D-009)"
+    source: "flowsheet energy streams Q02 (reactor), Q05 (dryer vapour condenser), Q07 (methanol column condenser), Q10 (evaporator condenser), 4.90 kWh/kg (D-009)"
   - key: product:CHW
     missing: "no curated entry for chilled water yet; connect to: chilled water at 280 K from a compression chiller (processes/utility-chiller), per kWh removed"
-    source: "flowsheet energy stream Q03, the glycine crystallizer cooled to 293 K, 0.237 kWh/kg (D-005)"
+    source: "flowsheet energy stream Q03, the glycine crystallizer cooled to 293 K, 0.214 kWh/kg (D-005)"
   # --- wastes to treatment
   - key: product:PURGE
-    treatment: {kind: waste, route: "the liquor purge (34 wt% water, 23 wt% HMT, 21 wt% iminodiacetic acid, 17 wt% NH4Cl, 3 wt% glycine) to wastewater treatment; its organic and nitrogen load is high, so pretreatment or incineration may be needed (D-006, open item)"}
+    treatment: {kind: waste, route: "the liquor purge (34 wt% water, 22 wt% HMT, 20 wt% iminodiacetic acid, 17 wt% NH4Cl, 3 wt% glycine, 2.6 wt% ammonia) to wastewater treatment; its organic and nitrogen load is high, so pretreatment or incineration may be needed (D-006, open item)"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy that does not see its load); connect to: treatment of a concentrated organic, ammonium-rich liquor, per kg"
-    source: "flowsheet stream S25, 0.185 kg/kg (D-006)"
+    source: "flowsheet stream S25, 0.195 kg/kg (D-006)"
   - key: product:WW
-    treatment: {kind: waste, route: "the surplus evaporator condensate (water with 0.01 wt% methanol) to the site's water treatment"}
+    treatment: {kind: waste, route: "the surplus evaporator condensate (water with about 0.004 wt% methanol) to the site's water treatment"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water, per kg (processes/utility-wwtp)"
-    source: "flowsheet stream S31, 0.377 kg/kg (D-007)"
+    source: "flowsheet stream S31, 0.373 kg/kg (D-007)"
 emission_exclusions:
   - {id: methanol-vents, method: non-routine, reason: "The methanol vapour of the crystallizer, the centrifuge, the dryer and the column vents (under nitrogen blanket) is not modelled: the flowsheet has no vent stream, so neither the methanol to air nor the make-up it would add is counted (D-006, D-011)."}
   - {id: ammonia-vents, method: non-routine, reason: "Ammonia from the reactor's off-gas and the evaporator's vacuum vent is not modelled: the model holds the free ammonia in the liquor (L-2); a vent scrubber is expected (D-010, D-011)."}

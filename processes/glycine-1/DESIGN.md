@@ -23,12 +23,12 @@ in this work (2026-12-10, through the Google Patents full-text pages; OCR gaps n
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | Guinot, H. (Rhone-Poulenc) (1965) Preparation of amino acids, US 3,215,736, https://patents.google.com/patent/US3215736A/en | Example I: 5 mol MCA (96 % commercial acid) dissolved in one third of its weight of water, 0.75 mol HMT in 105 g water, 28 Be aqueous ammonia, 2 h addition at 75 to 80 degC, pH about 6; 5 L methanol; 346 g glycine, 92 %, 98.5 % purity, under 0.12 % NH4Cl. Example II: HMT from 360 kg of 30 % formaldehyde saturated with ammonia; 400 kg MCA; 60 to 70 degC, pH about 7 with gaseous ammonia, 6 h; 1300 L methanol, cooled to 15 to 20 degC; cake washed with 200 L methanol; 290 kg glycine, 91.5 %, 99.5 % purity; recrystallisation from water with charcoal for the pharmacopoeia grade, 98 % recovery. Examples III and IV: HMT 0.075 and 0.21 mol/mol give about 89 % and 94 to 95 % crude. Description: yield highest near 0.15 mol HMT per mol MCA (FIG. 1); yield nearly flat from pH 5.5 to 8 (FIG. 2); 40 to 90 degC, preferably 50 to 80; continuous variant (FIG. 3) at 75 to 85 degC with minutes of residence; methanol 2 to 3 times the solution volume; HMT recoverable from the mother liquor; mother liquor to methanol distillation | read (OCR text; some gram figures garbled); expired US patent, facts only | D-001, D-003 to D-006 |
+| SRC-1 | Guinot, H. (Societe de Produits Chimiques Industriels S.P.C.I.) (1965) Preparation of amino acids, US 3,215,736, https://patents.google.com/patent/US3215736A/en | Example I: 5 mol MCA (96 % commercial acid) dissolved in one third of its weight of water, 0.75 mol HMT in 105 g water, 28 Be aqueous ammonia, 2 h addition at 75 to 80 degC, pH about 6; 5 L methanol; 346 g glycine, 92 %, 98.5 % purity, under 0.12 % NH4Cl. Example II: HMT from 360 kg of 30 % formaldehyde saturated with ammonia; 400 kg MCA; 60 to 70 degC, pH about 7 with gaseous ammonia, 6 h; 1300 L methanol, cooled to 15 to 20 degC; cake washed with 200 L methanol; 290 kg glycine, 91.5 %, 99.5 % purity; recrystallisation from water with charcoal for the pharmacopoeia grade, 98 % recovery. Examples III and IV: HMT 0.075 and 0.21 mol/mol give about 89 % and 94 to 95 % crude. Description: yield highest near 0.15 mol HMT per mol MCA (FIG. 1), while at least 0.075 is preferred and more than about 0.5 uneconomic, the lower ratios trading a few % of yield for less catalyst; yield nearly flat from pH 5.5 to 8 (FIG. 2); 40 to 90 degC, preferably 50 to 80; continuous variant (FIG. 3) at 75 to 85 degC with minutes of residence; methanol 2 to 3 times the solution volume; HMT recoverable from the mother liquor; mother liquor to methanol distillation | read (OCR text; some gram figures garbled); expired US patent, facts only | D-001, D-003 to D-006 |
 | SRC-2 | Colburn, C.B. (Chattem) (1970) Method of making glycine, US 3,510,515, https://patents.google.com/patent/US3510515A/en | reaction at pH 6.0 to 7.5 and 70 to 85 degC, about 90 % of the MCA to glycine per reaction; cooling to about 25 degC co-precipitates glycine and NH4Cl; mother liquor recycled to save HMT, a part removed each cycle (fresh HMT 15.8 % of a single batch's at equilibrium); centrifuge leaves under 10 % mother liquor in the cake; technical MCA about 75 % MCA, 2 % dichloroacetic, 2 % acetic acid, 20 % water | read (OCR text, partly garbled); expired US patent, facts only | D-003, D-005, D-006 |
 | SRC-3 | Hubei Taisheng Chemical (2020) Process and device for producing glycine by alcohol phase method, CN 111362819 A, https://patents.google.com/patent/CN111362819A/en | ammonolysis in methanol with urotropine at 40 to 64.5 degC, pH 7 to 9.5; mixed crystals dissolved in water and glycine extracted with 75 to 82 % methanol; filtrate rectified (bottom 95 to 110 degC, top 60 to 70 degC) to recover methanol; the residue evaporated in a thin-film evaporator to ammonium chloride, the evaporated water reused | read (machine translation on Google Patents); patent application, facts only | D-005 to D-007 |
-| SRC-4 | Donghua Chemical Industry General Co., Hebei (1996) Preparation of amino-acetic acid, CN 1136035 A, https://patents.google.com/patent/CN1136035A/en | per 500 L batch: 180 to 210 kg liquid chloroacetic acid, 60 to 70 kg liquid ammonia, 20 to 40 kg HMT, 100 to 150 kg water, 70 to 85 degC, pH 7 to 8, 3 to 4 h; about 2 m3 of 95 % methanol, cooled to 30 to 45 degC; yield above 80 %, purity above 97.5 %; methanol recovered by continuous rectification, ammonium chloride from the still residue | read (machine translation); withdrawn application, facts only | D-005, D-006 (cross-check of the methanol ratio) |
+| SRC-4 | Donghua Chemical Industry General Co., Hebei (1996) Preparation of amino-acetic acid, CN 1136035 A, https://patents.google.com/patent/CN1136035A/en | per 500 L batch: 180 to 210 kg liquid chloroacetic acid, 60 to 70 kg liquid ammonia, 20 to 40 kg HMT, 100 to 150 kg water, 70 to 85 degC, pH 6.5 to 8 (7 to 8 in its example), 3 to 4 h; about 2 m3 of 95 % methanol, cooled to 30 to 45 degC; yield above 80 %, purity above 97.5 %; methanol recovered by continuous rectification, ammonium chloride from the still residue | read (machine translation); withdrawn application, facts only | D-005, D-006 (cross-check of the methanol ratio) |
 | SRC-5 | Chen, M.F. (Hakko Tsusho) (1992) Process for preparing glycine in high yield, US 5,155,264 (family of EP 0 474 334 A2), https://patents.google.com/patent/US5155264A/en | background: the Strecker process (aminoacetonitrile hydrolysed) as the main prior route; the MCA-ammonia route gives iminodiacetic and nitrilotriacetic acids as by-products, needs much ammonia (at least 3 mol per mol MCA for 90 % in one cited process) and makes the NH4Cl separation hard; an HMT process cited at only 70 to 80 % conversion with separation hindered by HMT | read (background); expired US patent, facts only | D-001, D-004 |
-| SRC-6 | Mitsui Toatsu Chemicals (1993) Process for preparing glycine, US 5,202,479, https://patents.google.com/patent/US5202479A/en | glycolonitrile with ammonia, carbon dioxide and water at 100 to 200 degC (150 to 170 preferred), 4 to 9 mol ammonia per mol; by-products hydantoic acid, glycylglycine, hydantoin, diketopiperazine; isolated yield at most about 60 % without and 75 to 90 % with mother liquor recycle; Example 1: 150 degC, 50 kg/cm2, 5 h, 86 % isolated, 98.6 % purity | read (Google Patents summary); expired US patent, facts only | D-001 (variant) |
+| SRC-6 | Mitsui Toatsu Chemicals (1993) Process for preparing glycine, US 5,202,479, https://patents.google.com/patent/US5202479A/en | glycolonitrile with ammonia, carbon dioxide and water at 100 to 200 degC (150 to 170 preferred), 4 to 9 mol ammonia per mol; by-products hydantoic acid, glycylglycine, hydantoin, diketopiperazine; isolated yield at most about 60 % without and 75 % or more with mother liquor recycle (86 % in Example 1, rising to about 90 % in the continuous run); Example 1: 150 degC, 50 kg/cm2, 5 h residence, 98.6 % purity | read (Google Patents summary); expired US patent, facts only | D-001 (variant) |
 | SRC-7 | Asahi Kasei (2005) Process for producing glycine, US 6,916,638 B2, https://patents.google.com/patent/US6916638B2/en | glycinonitrile from formaldehyde, hydrogen cyanide and ammonia; hydrolysed by a nitrile-hydrolysing enzyme without alkali; ammonium glycinate concentrated and crystallised, about 90 % overall in the continuous pilot | read (first part of the page); US patent, facts only | D-001 (variant) |
 | SRC-8 | Wikipedia, Ammonium chloride and Glycine (read 2026-12-10), https://en.wikipedia.org/wiki/Ammonium_chloride, https://en.wikipedia.org/wiki/Glycine | NH4Cl solubility in water 294, 383.0, 454.4 and 740.8 g/L at 0, 25, 40 and 100 degC; decomposes at 337.6 degC; its dominant use as a nitrogen fertiliser. Glycine: chloroacetic acid with ammonia and the Strecker synthesis as the industrial routes (Strecker the main one in the US and Japan); about 15 kt/a; glycine solubility 249.9 g/L at 25 degC | read; CC BY-SA text, single facts only, restated | D-002, D-007, coverage |
 | SRC-9 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT), queried in core's environment | formation enthalpies (CRC: MCA solid -509.7, glycine solid -528.5, NH4Cl solid -314.4, iminodiacetic acid solid -932.6 kJ/mol; ATcT: ammonia gas -45.558); CRC standard heat capacity of NH4Cl solid 84.1 J/(mol K); liquid heat capacities of water and methanol, ideal-gas heat capacities, heats of vaporization and vapour pressures (methanol 35.25 kJ/mol at 338 K, water 42.91 kJ/mol at 323 K, ammonia 20.35 kJ/mol at its 291 K saturation at 800 kPa(a)); normal boiling points | open-source packages, single values with their source (library ADR 0037); not open data; the underlying works not read here | materials, reactions, scripts/glycine_balance.py |
@@ -84,14 +84,18 @@ Decided:
   ammonia vaporised on LP steam in E-101;
 - **343 K** (SRC-1 Example II 60 to 70 degC; SRC-2 70 to 85 degC; SRC-4 70 to 85 degC), about
   200 kPa(a), pH about 7 held with ammonia;
-- ammonia at **1.985 mol per mol MCA** at the reactor inlet: the 1.975 the reactions consume
-  (0.95 x 2 + 0.05 x 1.5) and 0.01 mol/mol free ammonia, ASSUMED (the model has no pH, L-2); the
-  free ammonia stays in the liquor and leaves with the purge;
-- dilution: **0.43 kg NH4Cl per kg water** in the reactor outlet, our derivation from SRC-1
-  Example I (about 4.85 mol NH4Cl in about 598 g of water from the MCA solution, the HMT solution
-  and the 28 Be ammonia), below the solubility of about 0.60 kg/kg at 343 K (SRC-8 interpolated).
-  Since this plant feeds gaseous ammonia, the water comes from the evaporator condensate (S30),
-  set by a design specification.
+- ammonia: what the reactions consume (0.95 x 2 + 0.05 x 1.5 = 1.975 mol per mol MCA) plus
+  **one mol of free ammonia per mol of iminodiacetic acid** in the reactor liquor, which holds the
+  acid in solution as its monoammonium salt (D-006), ASSUMED (the model has no pH, L-2). With the
+  recycled iminodiacetic acid this is about 0.14 mol free ammonia per mol MCA; it circulates
+  with the liquor and leaves with the purge and the salt (0.48 kg fresh ammonia per kg glycine);
+- dilution: **0.41 kg NH4Cl per kg water** in the reactor outlet, our derivation from SRC-1
+  Example II, the example with gaseous ammonia like this plant: about 226 kg NH4Cl (4230 mol
+  chloride) in about 550 kg of water (252 kg from the 360 kg of 30 % formalin, 65 kg formed with
+  the HMT, 100 L added in the reactor, and about 133 kg dissolving the MCA, ASSUMED as in Example
+  I since the OCR text loses that volume). Example I with aqueous ammonia gives a similar 0.43.
+  Both lie below the solubility of about 0.60 kg/kg at 343 K (SRC-8 interpolated). The water
+  comes from the evaporator condensate (S30), set by a design specification.
 - Residence time 30 min in a continuous stirred tank, ASSUMED (SRC-1 FIG. 3: 8 to 20 min at
   75 degC in the continuous variant).
 
@@ -113,22 +117,39 @@ reactions.yaml), a conversion model.
   -405.3 kJ/mol of iminodiacetic acid formed. The heats of solution of MCA and of the products
   are left out (L-4).
 
+**The model is optimistic** against the patents, and this is a known bias, not a finding:
+- the glycine recycled with the catalyst liquor (about 3 % of the reactor's glycine) passes the
+  reactor inert, while at 343 K beside MCA part of it would be alkylated to iminodiacetic acid;
+  with the 0.96 crystal yield applied to all of it and the recycle recovering the rest, the plant
+  reaches **94.5 % on MCA** where SRC-1's examples isolate 91.5 to 92 %;
+- the product is **99.5 mol% glycine** (99.8 wt%, the rest the dryer's residual methanol) where
+  SRC-1 reports 98.5 to 99.5 %; its NH4Cl is about **10 ppm by mass** (the washed cake keeps
+  0.04 % of its liquor) where SRC-1 Example I reports under 0.12 %, because the model has no
+  occlusion or co-precipitation of NH4Cl (L-5).
+Lower bounds would follow from letting the recycled glycine react (a third reaction keyed on
+glycine) and from a crystal yield fitted to 91.5 %; both are open items.
+
 Source conflict: SRC-5 cites an HMT process at only 70 to 80 % conversion; SRC-1 and SRC-2 report
 90 % and more. This entry follows the primary examples (SRC-1, SRC-2).
 
 ## D-005 Glycine precipitation, centrifuge and dryer (2026-12-10)
 
 Decided:
-- methanol at **3.5 kg per kg water** in the crystallizer feed: our reading of SRC-1's 2 to 3
-  volumes of methanol per volume of reaction liquor (2.5 volumes; liquor about 1.2 kg/L) and
-  inside SRC-3's 75 to 82 wt% methanol. Per kg of glycine this is 8.1 kg of methanol in the
-  crystallizer; SRC-4's recipe (about 2 m3 of methanol per 180 to 210 kg of MCA, over 80 % yield)
-  gives about 9 to 11 kg per kg and SRC-1 Example I about 11, so the choice is at the low end;
+- methanol at **3.4 kg per kg of dissolved glycine** in the crystallizer feed (about 3.5 kg per
+  kg of product, 4.2 t/h): SRC-1 Example II, 1300 L of methanol (about 1029 kg) on about 302 kg
+  of glycine in its liquor; plus the wash of 0.545 kg/kg below. The solvent is then about 59 wt%
+  methanol. **Sensitivity:** the first version of this entry used 3.5 kg methanol per kg of water
+  (8.1 kg per kg glycine, about 75 wt% methanol, after SRC-1's general 2 to 3 volumes and SRC-3's
+  75 to 82 wt%; SRC-1 Example I and SRC-4 use about 11 and 9 to 11 kg/kg). That case (commit
+  8ebcbcb6 of this branch) needed 7.46 MW in the column reboiler instead of 3.86 MW, 7.28 instead
+  of 4.46 kWh of steam per kg of glycine, with the same yields (the crystal yield is imposed);
+  more methanol lowers the NH4Cl co-precipitation risk (L-5);
 - crystallizer CR-201 at **293 K** (SRC-1 Example II: 15 to 20 degC), core's crystallizer on an
   **imposed yield of 0.96** of the dissolved glycine, our derivation from SRC-1 Example II
   (91.5 % isolated over the 0.95 of D-004), ASSUMED; the ammonium chloride, HMT, iminodiacetic
   acid and methanol are spectators (L-5: no solubility of NH4Cl in the methanol-water liquor was
-  checked; SRC-1 Example I's product holds under 0.12 % NH4Cl);
+  checked; SRC-1 Example I's product holds under 0.12 % NH4Cl; at Example II's methanol the
+  solvent holds about 0.16 kg NH4Cl per kg, so co-precipitation is the main risk of this choice);
 - centrifuge CF-201: all crystals to the cake (fines not modelled, L-6), **10 wt% liquid** in the
   cake (SRC-2), a methanol displacement wash of **0.545 kg per kg glycine** (SRC-1 Example II,
   200 L per 290 kg) at a wash efficiency of 0.8 (ASSUMED);
@@ -142,25 +163,30 @@ Decided:
 
 Decided:
 - methanol column T-301 as a **component split**: 99.9 % of the methanol and 6 % of the water
-  overhead (about 98.4 wt% methanol), ASSUMED; reflux ratio 1.0 (ASSUMED; scripts/glycine_
+  overhead (about 96.5 wt% methanol), ASSUMED; reflux ratio 1.0 (ASSUMED; scripts/glycine_
   balance.py), bottoms 378 K, top condensed at about 338 K (SRC-3: bottom 95 to 110, top 60 to
-  70 degC). The column is not designed in stages (open item). SRC-4 recycles 95 % methanol; our
-  split gives a drier distillate, a small difference for the balance;
+  70 degC). The column is not designed in stages (open item). SRC-4 recycles 95 % methanol, close to
+  this distillate;
 - the distillate splits into the wash (spec wash) and the crystallizer's methanol (spec
-  methanol); the make-up S07 replaces what leaves with the products and the purge (3.3 g/kg). Vent
+  methanol); the make-up S07 replaces what leaves with the products and the purge (2.6 g/kg). Vent
   losses are not modelled (emission_exclusions of lca/lca.yaml), so the real make-up is higher;
 - the **ammonium chloride mother liquor returns to the reactor with the HMT** (SRC-2 recycles
   the glycine mother liquor for the same purpose; SRC-1 names HMT recovery from the mother
   liquor), **15 % purged** (ASSUMED, close to SRC-2's 15.8 % fresh HMT at equilibrium) to bleed
   the iminodiacetic acid;
 - HMT make-up by the design specification catalyst (0.15 mol/mol at the reactor inlet,
-  SRC-1): 0.052 kg per kg glycine.
+  SRC-1): 0.052 kg per kg glycine. SRC-1 prefers at least 0.075 mol/mol and finds the yield
+  highest at 0.15; at 0.075 the make-up would halve for a few % less yield (Example III, about 89 %),
+  a cost choice this entry leaves open (0.15 kept for the yield).
 
-The purge (0.185 kg/kg) holds about 23 wt% HMT, 21 wt% iminodiacetic acid and 17 wt% NH4Cl: its
-treatment (biological after dilution, or incineration) and an HMT or iminodiacetic acid recovery
-are open items. At this purge the iminodiacetic acid reaches about 0.62 kg per kg water in the
-salt's mother liquor; the free acid is far less soluble, so in the plant it must be held as an
-ammonium salt or the purge raised (L-2, open item).
+The purge (0.195 kg/kg) holds about 22 wt% HMT, 20 wt% iminodiacetic acid, 17 wt% NH4Cl and
+2.6 wt% free ammonia: its treatment (biological after dilution, or incineration) and an HMT or
+iminodiacetic acid recovery are open items. At this purge the iminodiacetic acid reaches about
+0.59 kg per kg water in the salt's mother liquor. The free acid is far less soluble, so **the
+ammonia specification keeps one mol of ammonia per mol of iminodiacetic acid in the liquor**
+(D-003): the acid circulates as its monoammonium salt, which the model counts as the acid and
+ammonia side by side (L-2). Its solubility at this concentration is still unchecked (L-5); the
+alternative, a larger purge, costs HMT and salt in proportion.
 
 ## D-007 Ammonium chloride recovery (2026-12-10)
 
@@ -196,25 +222,32 @@ drives; all ASSUMED levels.
   constant liquid heat capacities of process/materials.yaml (water and methanol from thermo
   0.6.1; NH4Cl CRC; the organic solutes by Kopp's rule, ASSUMED), the convention of core's
   liquid-basis conversion-step duty (ADR 0059);
-- core gives the reactor's duty (Q02, 1.07 MW: 1.17 MW of reaction heat less the feed's heating
-  from 319 K), the crystallizers' (Q03 chilled water 0.30 MW; Q08 steam 1.22 MW) and the dryers'
+- core gives the reactor's duty (Q02, 1.06 MW: 1.17 MW of reaction heat less the feed's heating
+  from 319 K), the crystallizers' (Q03 chilled water 0.27 MW; Q08 steam 1.29 MW) and the dryers'
   (Q04, Q09, entered from `cheme process crystallizers`);
 - scripts/glycine_balance.py gives the mixed-stream temperatures and the other duties: ammonia
-  vaporiser 0.24 MW, methanol column reboiler 7.46 MW and condenser 7.05 MW (reflux ratio 1.0),
-  the dryer vapour condenser 46 kW, the evaporator condenser 1.46 MW, and power allowances
-  (114 kW in total). The script's balance-output follows library ADR 0027;
+  vaporiser 0.24 MW, methanol column reboiler 3.86 MW and condenser 3.47 MW (reflux ratio 1.0),
+  the dryer vapour condenser 47 kW, the evaporator condenser 1.55 MW, and power allowances
+  (105 kW in total). The script's balance-output follows library ADR 0027;
 - heats of solution and crystallization are left out consistently (L-4).
 
-Per kg of glycine: 7.28 kWh of steam heat (5.97 in the methanol column, so the methanol ratio of
-D-005 drives the plant's energy), 7.70 kWh to cooling water, 0.24 kWh to chilled water, 0.092 kWh
-electricity. Heat integration (the column's condenser cannot heat anything useful at 338 K, but a
-vapour-recompression column or a multiple-effect evaporator could cut steam) is an open item.
+Per kg of glycine: 4.46 kWh of steam heat (3.09 in the methanol column, so the methanol ratio of
+D-005 drives the plant's energy; 7.28 at the 8.1 kg/kg sensitivity), 4.90 kWh to cooling water,
+0.21 kWh to chilled water, 0.084 kWh electricity. Heat integration is an open item: the column
+feed (S17, 294 K) could be preheated against its bottoms (S19, 378 K, going to a vacuum
+crystallizer at 323 K, about 0.23 MW available if the bottoms are cooled to 323 K); the column's condenser cannot heat anything
+useful at 338 K, but a vapour-recompression column or a multiple-effect evaporator could cut
+steam.
 
 ## D-010 Hazards at concept level (2026-12-10)
 
 - **Reactor.** `cheme process reactor-hazards` on R-101 (conversion model, accumulation 1, the
-  fresh feed at 319 K): adiabatic rise 269 K, MTSR 589 K, above the MTT of 373 K (boiling of the
-  liquor, ASSUMED). The ammonolysis is strongly exothermic; in the plant the MCA and the ammonia
+  fresh feed at 319 K): adiabatic rise 258 K, MTSR 578 K, above the MTT of 393 K (boiling of water
+  at the reactor's 200 kPa(a), ASSUMED; the salts raise it a few K). Before the liquor boils, the
+  free ammonia (about 0.14 mol per mol MCA, D-003) and the ammonia in the sparger are released:
+  at 343 K the liquor's ammonia partial pressure is already significant, so a loss of pressure or
+  a temperature excursion vents ammonia first; the reactor's vent goes to a scrubber (not
+  designed). The ammonolysis is strongly exothermic; in the plant the MCA and the ammonia
   are dosed into a liquor that reacts within minutes (SRC-1: continuous at minutes of residence,
   batch additions over 2 to 6 h), so the accumulation is far below 1, but this is not shown by
   the model. A dosing interlock on cooling failure and temperature, and calorimetry (heat of
@@ -237,7 +270,7 @@ kg of dried glycine.
   shared entries for electricity, cooling water and wastewater. Gaps: the MCA solution (no
   producer, #911), HMT (no producer) and chilled water (no curated entry). A correct gap is kept
   rather than a doubtful proxy.
-- **Allocation by mass** between glycine (57.3 %) and ammonium chloride (42.7 %): one reaction
+- **Allocation by mass** between glycine (57.4 %) and ammonium chloride (42.6 %): one reaction
   makes them in fixed proportion and one train separates them, so subdivision is impossible; no
   open, dated price of either product was sourced (glycine has no HS subheading of its own), so
   the WBCSD price ratio cannot be computed and the library's fallback, mass, applies
@@ -268,9 +301,10 @@ kg of dried glycine.
 
 1. Capacity 10 kt/a and 8000 h (D-002).
 2. Reaction split 0.95 glycine / 0.05 iminodiacetic acid, MCA fully converted (D-004).
-3. Free ammonia 0.01 mol/mol MCA (D-003).
-4. Reactor 343 K picked from the sources' ranges; 200 kPa(a); 30 min residence (D-003).
-5. Methanol ratio 3.5 kg/kg water, read from the sources' ranges (D-005).
+3. Free ammonia one mol per mol of iminodiacetic acid in the reactor liquor (D-003, D-006).
+4. Reactor 343 K picked from the sources' ranges; 200 kPa(a); 30 min residence; the water that
+   dissolves the MCA in SRC-1 Example II (D-003).
+5. Methanol ratio 3.4 kg per kg dissolved glycine, read from SRC-1 Example II (D-005).
 6. Glycine crystallizer yield 0.96 (derived from SRC-1, D-005).
 7. Wash efficiency 0.8; dryer residual 0.2 wt%; dryer 353 K and efficiency 0.6 (D-005).
 8. Methanol column split (99.9 % methanol, 6 % water overhead) and reflux ratio 1.0 (D-006).
@@ -282,7 +316,7 @@ kg of dried glycine.
     the flowsheet (D-009).
 13. Heat capacities of glycine, MCA, HMT and iminodiacetic acid by Kopp's rule (D-009).
 14. Power allowances (agitation, centrifuges, fans, pumps, vacuum pump) (D-009).
-15. MTT 373 K for the reactor screen (D-010).
+15. MTT 393 K for the reactor screen (D-010).
 16. Mass allocation as the library's fallback, not a sourced choice (D-011).
 
 ## Open items
@@ -293,7 +327,8 @@ kg of dried glycine.
   acid in the recycled liquor; HMT stability in the reactor and evaporator (D-004 to D-007).
 - Purge treatment or HMT/iminodiacetic acid recovery (D-006).
 - Methanol column stages and reflux from a VLE model; vent and storage methanol losses (D-006).
-- Heat integration (vapour recompression on the column or the evaporator) (D-009).
+- Heat integration: column feed (S17) against its bottoms (S19); vapour recompression on the
+  column or the evaporator (D-009).
 - Salt grade (washing or recrystallising) against a buyer's specification (D-007).
 - Food or pharmacopoeia grade: recrystallisation from water with activated carbon (D-005).
 - Open prices of glycine and ammonium chloride for the WBCSD allocation test (D-011).

@@ -4,24 +4,25 @@
 # Values marked ASSUMED are engineering choices of this concept study, not client or licensor
 # data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: Dried glycine, technical grade, to packing
-  product_t_per_a: 10000              # ASSUMED (D-002): one continuous train; world output is a few tens of kt/a (Wikipedia: about 15 kt/a by the chemical routes, no year)
+  product: {value: 10000, unit: t/a, provenance: assumed}              # ASSUMED (D-002): one continuous train; world output is a few tens of kt/a (Wikipedia: about 15 kt/a by the chemical routes, no year)
   product_kg_per_h: 1250              # = 10 000 t/a / 8000 h/a
-  operating_hours_per_year: 8000      # ASSUMED (D-002)
-  turndown_percent: 50                # ASSUMED, not checked
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
   - name: Monochloroacetic acid (MCA), 75 wt% aqueous solution
     source_of_values: "US 3,215,736 Example I (MCA dissolved in one third of its weight of water), D-003"
     composition: "taken as MCA and water only; the technical acid's dichloroacetic and acetic acids (about 2 wt% each in the technical acid US 3,510,515 describes) are not modelled (L-3)"
     origin: "outside the boundary; chlorination of acetic acid (no library process yet, #911)"
-    conditions: {pressure_kPa_a: 300, temperature_K: 323.15}
+    conditions: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 323.15, unit: K}}
     flow: set by the product rate (spec rate), stream S01 of process/flowsheet.yaml
   - name: Ammonia, refrigerated liquid
     composition: taken as pure
     origin: ammonia-1 of this library
-    conditions: {pressure_kPa_a: 800, temperature_K: 240.15}
-    rate: "1.985 mol per mol MCA at the reactor inlet, the recycled free ammonia included (D-003, ASSUMED: 0.01 mol/mol free ammonia)"
+    conditions: {pressure: {value: 800, unit: "kPa{a}", provenance: assumed}, temperature: {value: 240.15, unit: K, provenance: assumed}}
+    rate: "what the reactions consume plus one mol of free ammonia per mol of iminodiacetic acid in the reactor liquor (its monoammonium salt), the recycled ammonia included (D-003, D-006, ASSUMED)"
   - name: Hexamethylenetetramine (catalyst make-up)
     rate: "keeps 0.15 mol HMT per mol MCA at the reactor inlet (US 3,215,736: maximum yield at about 0.15), D-006"
   - name: Methanol (make-up)
@@ -29,29 +30,29 @@ feeds:
 products:
   - name: Glycine
     purity: "99.8 wt% glycine, 0.2 wt% methanol and water (D-005; US 3,215,736 Example II reaches 99.5 % before recrystallisation; a food or pharmacopoeia grade needs a recrystallisation from water with charcoal, not included)"
-    delivery: {pressure_kPa_a: 101.3, temperature_K: 313.15, battery_limit: packing (outside the boundary)}
+    delivery: {pressure: {value: 101.3, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: packing (outside the boundary)}
   - name: Ammonium chloride (co-product)
     purity: "about 96 wt% NH4Cl with HMT, iminodiacetic acid and glycine dried on (D-007); a fertiliser or technical grade, to be checked against a buyer's specification"
-    delivery: {pressure_kPa_a: 101.3, temperature_K: 323.15, battery_limit: bagging (outside the boundary)}
+    delivery: {pressure: {value: 101.3, unit: "kPa{a}"}, temperature: {value: 323.15, unit: K}, battery_limit: bagging (outside the boundary)}
   - name: Liquor purge
     use: "wastewater treatment (or incineration) outside the boundary, 15 % of the salt's mother liquor (D-006)"
   - name: Surplus evaporator condensate
     use: wastewater treatment outside the boundary (D-007)
 utilities:
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-009)}
-  - {name: Chilled water, supply_K: 280.15, return_K: 285.15, use: glycine crystallizer at 293 K, note: ASSUMED (D-009)}
-  - {name: LP steam, pressure_kPa_a: 450, saturation_K: 420.8, use: "ammonia vaporiser, dryers, methanol column reboiler, ammonium chloride crystallizer", note: ASSUMED level (D-009)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}, use: glycine crystallizer at 293 K, note: ASSUMED (D-009)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "ammonia vaporiser, dryers, methanol column reboiler, ammonium chloride crystallizer", note: ASSUMED level (D-009)}
   - {name: Electric power, use: "agitators, pumps, centrifuges, dryer fans, vacuum pump", note: ASSUMED allowances (D-009)}
   - {name: Nitrogen, use: inerting of the methanol equipment, note: not sized (D-010)}
 site:
   location: ASSUMED generic site, not chosen
-  design_ambient_K: 303.15            # ASSUMED
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Ammonolysis at 343 K and about pH 7 with 0.15 mol HMT per mol MCA (US 3,215,736 Examples I and II; US 3,510,515: 70 to 85 degC, pH 6.0 to 7.5). MCA fully converted, 0.95 to glycine and 0.05 to iminodiacetic acid, ASSUMED (D-004). A sourced conversion model, not kinetics."
-  - "Reactor liquor at 0.43 kg ammonium chloride per kg water, the ratio of US 3,215,736 Example I (our derivation), so that the salt stays dissolved (D-003)."
-  - "Glycine precipitated with 3.5 kg methanol per kg water at 293 K, 0.96 of the dissolved glycine crystallising, ammonium chloride staying in solution, ASSUMED from US 3,215,736 (D-005); methanol wash 0.545 kg per kg glycine (Example II)."
-  - "Methanol column as a component split: 99.9 % and 6 % of the water overhead, about 98.4 wt% methanol, reflux ratio 1.0, ASSUMED (D-006)."
+  - "Reactor liquor at 0.41 kg ammonium chloride per kg water, our derivation from US 3,215,736 Example II (gaseous ammonia), so that the salt stays dissolved (D-003)."
+  - "Glycine precipitated with 3.4 kg methanol per kg dissolved glycine at 293 K (US 3,215,736 Example II; 8.1 kg/kg kept as a sensitivity), 0.96 of the dissolved glycine crystallising, ammonium chloride staying in solution, ASSUMED from US 3,215,736 (D-005); methanol wash 0.545 kg per kg glycine (Example II)."
+  - "Methanol column as a component split: 99.9 % and 6 % of the water overhead, about 96.5 wt% methanol, reflux ratio 1.0, ASSUMED (D-006)."
   - "Ammonium chloride crystallised by evaporating 80 % of the bottoms' water at 323 K, the mother liquor saturated on the solubility in pure water (Wikipedia data, other solutes without effect, ASSUMED, D-007)."
   - "Salt mother liquor recycled to the reactor with the HMT, 15 % purged, ASSUMED (US 3,510,515 recycles the mother liquor, its fresh HMT 15.8 % of a single batch's), D-006."
   - "Heats of solution left out throughout: the reaction is counted on the solids' formation enthalpies, the crystallizers take no heat of crystallization (D-009, L-4)."
