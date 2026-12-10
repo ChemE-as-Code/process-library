@@ -60,6 +60,8 @@ feeds:
     direction: out
   - id: o2
     direction: out
+  - id: o3
+    direction: out
 - id: HCLGF
   title: Hydrogen chloride, anhydrous
   category: raw_material
@@ -79,6 +81,10 @@ feeds:
   - id: o4
     direction: out
   - id: o5
+    direction: out
+  - id: o6
+    direction: out
+  - id: o7
     direction: out
 - id: AMDHCLF
   title: Acetamidine hydrochloride
@@ -103,6 +109,8 @@ feeds:
   - id: o3
     direction: out
   - id: o4
+    direction: out
+  - id: o5
     direction: out
 - id: BUF
   title: 1-Butanol make-up
@@ -158,34 +166,34 @@ feeds:
   utility:
     kind: electricity
   ports:
-  - id: apn
+  - id: ra_power
     direction: out
     kind: energy
-  - id: form
+  - id: rb_power
     direction: out
     kind: energy
-  - id: enam
+  - id: rc_power
     direction: out
     kind: energy
-  - id: pyr
+  - id: rl_power
     direction: out
     kind: energy
-  - id: gda
+  - id: re_power
     direction: out
     kind: energy
-  - id: ck
+  - id: rk1_power
     direction: out
     kind: energy
-  - id: thia
+  - id: rt1_power
     direction: out
     kind: energy
-  - id: oxid
+  - id: ro_power
     direction: out
     kind: energy
-  - id: salt
+  - id: rs_power
     direction: out
     kind: energy
-  - id: solv
+  - id: rn_power
     direction: out
     kind: energy
 - id: MPS
@@ -195,28 +203,62 @@ feeds:
     kind: steam
     level: MP
   ports:
-  - id: apn
+  - id: sa1_heat
     direction: out
     kind: energy
-  - id: form
+  - id: sa2_heat
     direction: out
     kind: energy
-  - id: pyr
+  - id: sb_heat
     direction: out
     kind: energy
-  - id: gda
+  - id: sd_heat
     direction: out
     kind: energy
-  - id: ck
+  - id: se2_heat
     direction: out
     kind: energy
-  - id: thia
+  - id: sk3_heat
     direction: out
     kind: energy
-  - id: salt
+  - id: sk5_heat
     direction: out
     kind: energy
-  - id: solv
+  - id: se3_heat
+    direction: out
+    kind: energy
+  - id: ds_heat
+    direction: out
+    kind: energy
+  - id: rb_heat
+    direction: out
+    kind: energy
+  - id: rd_heat
+    direction: out
+    kind: energy
+  - id: re_heat
+    direction: out
+    kind: energy
+  - id: rk2_heat
+    direction: out
+    kind: energy
+  - id: rt2_heat
+    direction: out
+    kind: energy
+  - id: rs_heat
+    direction: out
+    kind: energy
+- id: HWT
+  title: Tempered hot water 353 K (for the CS2 steps)
+  category: utility
+  utility:
+    kind: steam
+    level: LP
+  ports:
+  - id: st_heat
+    direction: out
+    kind: energy
+  - id: rt1_heat
     direction: out
     kind: energy
 products:
@@ -268,15 +310,7 @@ products:
   title: Aqueous effluents to wastewater treatment
   category: wastewater
   ports:
-  - id: o1
-    direction: in
-  - id: o2
-    direction: in
-  - id: o3
-    direction: in
-  - id: o4
-    direction: in
-  - id: o5
+  - id: in
     direction: in
 - id: CW
   title: Cooling water return
@@ -284,28 +318,52 @@ products:
   utility:
     kind: cooling_water
   ports:
-  - id: apn
+  - id: sa1_cooling
     direction: in
     kind: energy
-  - id: form
+  - id: sa2_cooling
     direction: in
     kind: energy
-  - id: pyr
+  - id: sb_cooling
     direction: in
     kind: energy
-  - id: gda
+  - id: sd_cooling
     direction: in
     kind: energy
-  - id: ck
+  - id: se2_cooling
     direction: in
     kind: energy
-  - id: thia
+  - id: sk3_cooling
     direction: in
     kind: energy
-  - id: salt
+  - id: sk5_cooling
     direction: in
     kind: energy
-  - id: solv
+  - id: st_cooling
+    direction: in
+    kind: energy
+  - id: se3_cooling
+    direction: in
+    kind: energy
+  - id: ds_cooling
+    direction: in
+    kind: energy
+  - id: rf_cooling
+    direction: in
+    kind: energy
+  - id: rq_cooling
+    direction: in
+    kind: energy
+  - id: rt3_cooling
+    direction: in
+    kind: energy
+  - id: rn_cooling
+    direction: in
+    kind: energy
+  - id: rw_cooling
+    direction: in
+    kind: energy
+  - id: ro_cooling
     direction: in
     kind: energy
 blocks:
@@ -323,13 +381,19 @@ blocks:
     direction: out
   - id: s9
     direction: out
-  - id: q_steam
+  - id: q_sa1_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_sa1_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_sa2_heat
+    direction: in
+    kind: energy
+  - id: q_sa2_cooling
+    direction: out
+    kind: energy
+  - id: q_ra_power
     direction: in
     kind: energy
 - id: FORM
@@ -346,13 +410,16 @@ blocks:
     direction: out
   - id: s16
     direction: out
-  - id: q_steam
+  - id: q_sb_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_sb_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_rb_heat
+    direction: in
+    kind: energy
+  - id: q_rb_power
     direction: in
     kind: energy
 - id: ENAM
@@ -377,7 +444,10 @@ blocks:
     direction: out
   - id: s41
     direction: in
-  - id: q_power
+  - id: q_rf_cooling
+    direction: out
+    kind: energy
+  - id: q_rc_power
     direction: in
     kind: energy
 - id: PYR
@@ -402,13 +472,16 @@ blocks:
     direction: out
   - id: s42
     direction: out
-  - id: q_steam
+  - id: q_sd_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_sd_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_rd_heat
+    direction: in
+    kind: energy
+  - id: q_rl_power
     direction: in
     kind: energy
 - id: GDA
@@ -429,13 +502,16 @@ blocks:
     direction: out
   - id: s108
     direction: in
-  - id: q_steam
+  - id: q_se2_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_se2_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_re_heat
+    direction: in
+    kind: energy
+  - id: q_re_power
     direction: in
     kind: energy
 - id: CK
@@ -466,13 +542,25 @@ blocks:
     direction: out
   - id: s109
     direction: in
-  - id: q_steam
+  - id: q_sk3_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_sk3_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_sk5_heat
+    direction: in
+    kind: energy
+  - id: q_sk5_cooling
+    direction: out
+    kind: energy
+  - id: q_rk2_heat
+    direction: in
+    kind: energy
+  - id: q_rq_cooling
+    direction: out
+    kind: energy
+  - id: q_rk1_power
     direction: in
     kind: energy
 - id: THIA
@@ -503,13 +591,22 @@ blocks:
     direction: out
   - id: s91
     direction: out
-  - id: q_steam
+  - id: q_st_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_st_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_rt2_heat
+    direction: in
+    kind: energy
+  - id: q_rt1_heat
+    direction: in
+    kind: energy
+  - id: q_rt3_cooling
+    direction: out
+    kind: energy
+  - id: q_rt1_power
     direction: in
     kind: energy
 - id: OXID
@@ -526,7 +623,12 @@ blocks:
     direction: out
   - id: s105
     direction: in
-  - id: q_power
+  - id: s110
+    direction: in
+  - id: q_ro_cooling
+    direction: out
+    kind: energy
+  - id: q_ro_power
     direction: in
     kind: energy
 - id: SALT
@@ -545,22 +647,39 @@ blocks:
     direction: out
   - id: s106
     direction: in
-  - id: q_steam
+  - id: s113
+    direction: in
+  - id: s114
+    direction: in
+  - id: s118
+    direction: out
+  - id: q_ds_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_ds_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_rs_heat
+    direction: in
+    kind: energy
+  - id: q_rs_power
     direction: in
     kind: energy
 - id: SOLV
   title: Ethanol recovery and distribution
   class: Distilling
   ports:
+  - id: s28
+    direction: in
+  - id: s48
+    direction: in
+  - id: s69
+    direction: in
   - id: s77
     direction: out
   - id: s82
+    direction: in
+  - id: s91
     direction: in
   - id: s95
     direction: in
@@ -568,21 +687,35 @@ blocks:
     direction: in
   - id: s100
     direction: in
-  - id: s103
-    direction: out
   - id: s104
     direction: in
   - id: s105
     direction: out
   - id: s106
     direction: out
-  - id: q_steam
+  - id: s114
+    direction: out
+  - id: s118
+    direction: in
+  - id: s120
+    direction: in
+  - id: s123
+    direction: in
+  - id: s124
+    direction: out
+  - id: q_se3_heat
     direction: in
     kind: energy
-  - id: q_cooling
+  - id: q_se3_cooling
     direction: out
     kind: energy
-  - id: q_power
+  - id: q_rn_cooling
+    direction: out
+    kind: energy
+  - id: q_rw_cooling
+    direction: out
+    kind: energy
+  - id: q_rn_power
     direction: in
     kind: energy
 steps:
@@ -605,18 +738,10 @@ steps:
     direction: in
   - id: s4
     direction: out
-  - id: q_steam
-    direction: in
-    kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_ra_power
 - id: SA1
   block: APN
   title: Ammonia flash and recycle
@@ -634,6 +759,14 @@ steps:
     direction: out
   - id: s6
     direction: out
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_sa1_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_sa1_cooling
 - id: SA2
   block: APN
   title: Aminopropionitrile distillation (lights, bis-adduct residue)
@@ -659,6 +792,14 @@ steps:
   - id: s9
     direction: out
     delegates: s9
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_sa2_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_sa2_cooling
 - id: RB
   block: FORM
   title: Formylation reactor
@@ -680,18 +821,14 @@ steps:
     direction: in
   - id: s13
     direction: out
-  - id: q_steam
+  - id: q_heat
     direction: in
     kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
+    delegates: q_rb_heat
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_rb_power
 - id: SB
   block: FORM
   title: Methyl formate and methanol recovery
@@ -715,6 +852,14 @@ steps:
   - id: s16
     direction: out
     delegates: s16
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_sb_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_sb_cooling
 - id: RC
   block: ENAM
   title: Enamine reactor (aqueous HCl, pH 1.2 to 1.5)
@@ -749,7 +894,7 @@ steps:
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_rc_power
 - id: FC
   block: ENAM
   title: Enamine filter and wash
@@ -786,6 +931,10 @@ steps:
     delegates: s25
   - id: s26
     direction: out
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_rf_cooling
 - id: SF
   block: ENAM
   title: 2-Chloroaniline recovery from the filtrate
@@ -820,18 +969,10 @@ steps:
     delegates: s30
   - id: s31
     direction: out
-  - id: q_steam
-    direction: in
-    kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_rl_power
 - id: FL
   block: PYR
   title: Sodium chloride filter
@@ -870,6 +1011,10 @@ steps:
     direction: in
   - id: s36
     direction: out
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_rd_heat
 - id: FD
   block: PYR
   title: Formylaminomethylpyrimidine filter
@@ -920,6 +1065,14 @@ steps:
   - id: s42
     direction: out
     delegates: s42
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_sd_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_sd_cooling
 - id: RE
   block: GDA
   title: Hydrolysis reactor (20 wt% NaOH, butanol, 333 to 358 K)
@@ -944,18 +1097,14 @@ steps:
     delegates: s108
   - id: s46
     direction: out
-  - id: q_steam
+  - id: q_heat
     direction: in
     kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
+    delegates: q_re_heat
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_re_power
 - id: SE
   block: GDA
   title: Phase separator (butanol phase / aqueous formate)
@@ -1005,6 +1154,14 @@ steps:
   - id: s51
     direction: out
     delegates: s51
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_se2_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_se2_cooling
 - id: RK1
   block: CK
   title: Chlorination of acetylbutyrolactone
@@ -1021,18 +1178,10 @@ steps:
     delegates: s53
   - id: s54
     direction: out
-  - id: q_steam
-    direction: in
-    kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_rk1_power
 - id: SK1
   block: CK
   title: HCl gas separator
@@ -1070,6 +1219,10 @@ steps:
     delegates: s109
   - id: s59
     direction: out
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_rk2_heat
 - id: SK2
   block: CK
   title: CO2 let-down
@@ -1107,6 +1260,14 @@ steps:
     direction: out
   - id: s63
     direction: out
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_sk3_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_sk3_cooling
 - id: RQ
   block: CK
   title: Quench with sodium hydroxide
@@ -1123,6 +1284,10 @@ steps:
     delegates: s64
   - id: s65
     direction: out
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_rq_cooling
 - id: XK
   block: CK
   title: Ethyl acetate extraction
@@ -1165,6 +1330,14 @@ steps:
   - id: s71
     direction: out
     delegates: s71
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_sk5_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_sk5_cooling
 - id: AH
   block: CK
   title: HCl absorber (33 wt% acid)
@@ -1216,18 +1389,14 @@ steps:
     direction: in
   - id: s78
     direction: out
-  - id: q_steam
+  - id: q_heat
     direction: in
     kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
+    delegates: q_rt1_heat
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_rt1_power
 - id: FT1
   block: THIA
   title: Dithiocarbamate filter
@@ -1255,7 +1424,7 @@ steps:
       s81:
         CS2: 0.9
       s82:
-        ETOH: 0.95
+        ETOH: 0.99
     provenance: assumed
     source: recoveries ASSUMED (DESIGN.md D-016); cuts of what the patents' work-ups name, no separation data read
   ports:
@@ -1269,6 +1438,14 @@ steps:
   - id: s83
     direction: out
     delegates: s83
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_st_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_st_cooling
 - id: RT2
   block: THIA
   title: Cyclisation with HCl (351 K)
@@ -1290,6 +1467,10 @@ steps:
     delegates: s86
   - id: s87
     direction: out
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_rt2_heat
 - id: RT3
   block: THIA
   title: Neutralisation to pH 7
@@ -1306,6 +1487,10 @@ steps:
     delegates: s88
   - id: s89
     direction: out
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_rt3_cooling
 - id: FT2
   block: THIA
   title: Thiothiamine filter
@@ -1340,18 +1525,22 @@ steps:
   - id: s92
     direction: in
     delegates: s92
-  - id: s105
+  - id: s110
     direction: in
-    delegates: s105
+    delegates: s110
   - id: s93
     direction: out
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_ro_cooling
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_ro_power
 - id: FO
   block: OXID
-  title: Thiamine sulfate filter (273 K)
+  title: Alcohol precipitation and thiamine sulfate filter (273 K)
   class: SeparatingMechanically
   recovery:
     outlets:
@@ -1364,6 +1553,9 @@ steps:
   ports:
   - id: s93
     direction: in
+  - id: s105
+    direction: in
+    delegates: s105
   - id: s94
     direction: out
     delegates: s94
@@ -1387,20 +1579,18 @@ steps:
   - id: s106
     direction: in
     delegates: s106
+  - id: s119
+    direction: in
   - id: s97
     direction: out
-  - id: q_steam
+  - id: q_heat
     direction: in
     kind: energy
-    delegates: q_steam
-  - id: q_cooling
-    direction: out
-    kind: energy
-    delegates: q_cooling
+    delegates: q_rs_heat
   - id: q_power
     direction: in
     kind: energy
-    delegates: q_power
+    delegates: q_rs_power
 - id: FS
   block: SALT
   title: Product filter (273 K)
@@ -1420,6 +1610,45 @@ steps:
   - id: s99
     direction: out
     delegates: s99
+- id: XR
+  block: SALT
+  title: Recrystallisation (water and ethanol, carbon, 353 K to 278 K), filter
+  class: Separating
+  recovery:
+    outlets:
+      s115:
+        THCL: 0.9
+        ETOH: 0.02
+        H2O: 0.02
+    provenance: assumed
+    source: recoveries ASSUMED (DESIGN.md D-016); cuts of what the patents' work-ups name, no separation data read
+  ports:
+  - id: s98
+    direction: in
+  - id: s113
+    direction: in
+    delegates: s113
+  - id: s114
+    direction: in
+    delegates: s114
+  - id: s115
+    direction: out
+  - id: s116
+    direction: out
+- id: SPM
+  block: SALT
+  title: Mother liquor split (95 % to the salt reactor, 5 % purge)
+  class: SplittingMaterial
+  split:
+    S119: 0.95
+  ports:
+  - id: s116
+    direction: in
+  - id: s119
+    direction: out
+  - id: s118
+    direction: out
+    delegates: s118
 - id: DS
   block: SALT
   title: Vacuum dryer
@@ -1432,7 +1661,7 @@ steps:
     provenance: assumed
     source: recoveries ASSUMED (DESIGN.md D-016); cuts of what the patents' work-ups name, no separation data read
   ports:
-  - id: s98
+  - id: s115
     direction: in
   - id: s100
     direction: out
@@ -1440,6 +1669,72 @@ steps:
   - id: s101
     direction: out
     delegates: s101
+  - id: q_heat
+    direction: in
+    kind: energy
+    delegates: q_ds_heat
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_ds_cooling
+- id: RN
+  block: SOLV
+  title: Neutralisation of the salt filtrate (H2SO4, HCl) before the ethanol column
+  class: ReactingChemicals
+  reactions:
+  - NEUT_W1
+  - NEUT_W2
+  reactor: conversion
+  ports:
+  - id: s99
+    direction: in
+    delegates: s99
+  - id: s120
+    direction: in
+    delegates: s120
+  - id: s121
+    direction: out
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_rn_cooling
+  - id: q_power
+    direction: in
+    kind: energy
+    delegates: q_rn_power
+- id: RW
+  block: SOLV
+  title: Effluent neutralisation
+  class: ReactingChemicals
+  reactions:
+  - NEUT_W1
+  - NEUT_W2
+  reactor: conversion
+  ports:
+  - id: s28
+    direction: in
+    delegates: s28
+  - id: s48
+    direction: in
+    delegates: s48
+  - id: s69
+    direction: in
+    delegates: s69
+  - id: s91
+    direction: in
+    delegates: s91
+  - id: s103
+    direction: in
+  - id: s123
+    direction: in
+    delegates: s123
+  - id: s124
+    direction: out
+    delegates: s124
+  - id: q_cooling
+    direction: out
+    kind: energy
+    delegates: q_rw_cooling
 - id: SE3
   block: SOLV
   title: Ethanol column (filtrates and dryer vapour)
@@ -1447,43 +1742,41 @@ steps:
   recovery:
     outlets:
       s102:
-        ETOH: 0.95
+        ETOH: 0.99
     provenance: assumed
     source: recoveries ASSUMED (DESIGN.md D-016); cuts of what the patents' work-ups name, no separation data read
   ports:
   - id: s95
     direction: in
     delegates: s95
-  - id: s99
+  - id: s121
     direction: in
-    delegates: s99
   - id: s100
     direction: in
     delegates: s100
+  - id: s118
+    direction: in
+    delegates: s118
   - id: s102
     direction: out
   - id: s103
     direction: out
-    delegates: s103
-  - id: q_steam
+  - id: q_heat
     direction: in
     kind: energy
-    delegates: q_steam
+    delegates: q_se3_heat
   - id: q_cooling
     direction: out
     kind: energy
-    delegates: q_cooling
-  - id: q_power
-    direction: in
-    kind: energy
-    delegates: q_power
+    delegates: q_se3_cooling
 - id: SPE
   block: SOLV
   title: Ethanol header (recovered and fresh, to the three users)
   class: SplittingMaterial
   split:
-    S77: 0.194825
-    S105: 0.269551
+    S77: 0.192008
+    S105: 0.265654
+    S106: 0.188223
   ports:
   - id: s82
     direction: in
@@ -1502,6 +1795,9 @@ steps:
   - id: s106
     direction: out
     delegates: s106
+  - id: s114
+    direction: out
+    delegates: s114
 streams:
 - id: S1
   from: ACNF.out
@@ -1512,13 +1808,13 @@ streams:
       temperature:
         value: 323.15
         provenance: assumed
-        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+        source: amination loop condition of US 5 434 291 A Example 2 (50 C), a reactor condition, not ambient
       pressure:
         value: 18000.0
         provenance: assumed
-        source: ambient default
+        source: 'amination loop condition (US 5 434 291 A: 15 to 23 MPa; 18 MPa(a) ASSUMED)'
       flow:
-        value: 99.231057
+        value: 144.730796
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1536,13 +1832,13 @@ streams:
       temperature:
         value: 323.15
         provenance: assumed
-        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+        source: amination loop condition of US 5 434 291 A Example 2 (50 C), a reactor condition, not ambient
       pressure:
         value: 18000.0
         provenance: assumed
-        source: ambient default
+        source: 'amination loop condition (US 5 434 291 A: 15 to 23 MPa; 18 MPa(a) ASSUMED)'
       flow:
-        value: 32.263636
+        value: 47.521777
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1560,22 +1856,22 @@ streams:
       temperature:
         value: 323.15
         provenance: assumed
-        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+        source: amination loop condition of US 5 434 291 A Example 2 (50 C), a reactor condition, not ambient
       pressure:
         value: 18000.0
         provenance: assumed
-        source: ambient default
+        source: 'amination loop condition (US 5 434 291 A: 15 to 23 MPa; 18 MPa(a) ASSUMED)'
       flow:
-        value: 895.441356
+        value: 1398.925264
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ACN: 0.00066491
-          NH3: 0.85743816
-          APN: 0.11579079
-          BIS: 0.02610614
+          ACN: 0.00062075
+          NH3: 0.86690576
+          APN: 0.10810107
+          BIS: 0.02437242
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S5
@@ -1587,13 +1883,13 @@ streams:
       temperature:
         value: 323.15
         provenance: assumed
-        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+        source: amination loop condition of US 5 434 291 A Example 2 (50 C), a reactor condition, not ambient
       pressure:
         value: 18000.0
         provenance: assumed
-        source: ambient default
+        source: 'amination loop condition (US 5 434 291 A: 15 to 23 MPa; 18 MPa(a) ASSUMED)'
       flow:
-        value: 763.946664
+        value: 1206.672691
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1617,16 +1913,16 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 131.494693
+        value: 192.252573
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ACN: 0.00452784
-          NH3: 0.02919455
-          APN: 0.78850224
-          BIS: 0.17777538
+          ACN: 0.0045169
+          NH3: 0.03154019
+          APN: 0.78659708
+          BIS: 0.17734584
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S7
@@ -1644,7 +1940,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 101.610183
+        value: 148.200806
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1668,14 +1964,14 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 4.434314
+        value: 6.932067
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          NH3: 0.86573204
-          ACN: 0.13426796
+          NH3: 0.87472931
+          ACN: 0.12527069
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S9
@@ -1693,7 +1989,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 25.450196
+        value: 37.1197
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1718,7 +2014,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 165.833646
+        value: 209.49562
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1742,7 +2038,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 274.097436
+        value: 399.777463
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1767,17 +2063,17 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 584.631897
+        value: 1157.420073
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          APN: 0.01303515
-          MF: 0.08189509
-          NAOME: 0.0167442
-          MEOH: 0.54865674
-          FNA: 0.33966882
+          APN: 0.04481543
+          MF: 0.38394413
+          NAOME: 0.03947474
+          MEOH: 0.35591984
+          FNA: 0.17584585
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S14
@@ -1795,7 +2091,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 43.090632
+        value: 399.946183
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1819,7 +2115,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 311.139367
+        value: 399.590305
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1843,17 +2139,17 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 230.401898
+        value: 357.883585
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          APN: 0.03307596
-          MF: 0.02078042
-          NAOME: 0.04248747
-          MEOH: 0.04176557
-          FNA: 0.86189058
+          APN: 0.14493619
+          MF: 0.12417017
+          NAOME: 0.12766401
+          MEOH: 0.03453208
+          FNA: 0.56869756
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S17
@@ -1871,7 +2167,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 28.002751
+        value: 28.700249
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1895,7 +2191,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 116.324207
+        value: 193.671116
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1920,7 +2216,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 81.462022
+        value: 81.957583
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1945,7 +2241,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2204.155763
+        value: 2259.057266
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -1969,21 +2265,21 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2820.507905
+        value: 3085.420387
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          APN: 0.00270191
-          MF: 0.00169751
-          MEOH: 0.00547026
-          FNA: 0.00492843
-          OCA: 0.01031016
-          HCL: 0.00467973
-          H2O: 0.836423
-          EN: 0.10419664
-          NACL: 0.02959235
+          APN: 0.01681141
+          MF: 0.01440273
+          MEOH: 0.01278815
+          FNA: 0.0046175
+          OCA: 0.0096597
+          HCL: 0.00438449
+          H2O: 0.79948691
+          EN: 0.09762288
+          NACL: 0.04022623
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S23
@@ -2001,16 +2297,16 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 364.172182
+        value: 375.094363
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          EN: 0.80296632
-          H2O: 0.19434249
-          OCA: 0.00039926
-          NACL: 0.00229192
+          EN: 0.7990032
+          H2O: 0.19729061
+          OCA: 0.00039729
+          NACL: 0.0033089
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S24
@@ -2028,21 +2324,21 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2456.335723
+        value: 2710.326024
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          APN: 0.00310249
-          MF: 0.00194918
-          MEOH: 0.00628127
-          FNA: 0.00565911
-          OCA: 0.01177954
-          HCL: 0.00537354
-          H2O: 0.93161677
-          EN: 0.00059822
-          NACL: 0.03363987
+          APN: 0.01913802
+          MF: 0.01639598
+          MEOH: 0.01455796
+          FNA: 0.00525654
+          OCA: 0.01094156
+          HCL: 0.00499128
+          H2O: 0.88282759
+          EN: 0.00055567
+          NACL: 0.04533539
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S25
@@ -2060,7 +2356,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 28.96097
+        value: 29.682335
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2085,20 +2381,20 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2485.296693
+        value: 2740.008359
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          APN: 0.00306634
-          MF: 0.00192647
-          MEOH: 0.00620807
-          FNA: 0.00559317
-          OCA: 0.01164227
-          H2O: 0.92921146
-          EN: 0.00059125
-          NACL: 0.04176097
+          APN: 0.0189307
+          MF: 0.01621837
+          MEOH: 0.01440026
+          FNA: 0.00519959
+          OCA: 0.01082303
+          H2O: 0.88112007
+          EN: 0.00054965
+          NACL: 0.05275833
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S27
@@ -2116,7 +2412,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 26.041044
+        value: 26.689679
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2127,7 +2423,7 @@ streams:
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S28
   from: SF.s28
-  to: WW.o1
+  to: RW.s28
   template: all
   state:
     design:
@@ -2140,20 +2436,20 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2459.255648
+        value: 2713.31868
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          APN: 0.00309881
-          MF: 0.00194687
-          MEOH: 0.00627381
-          FNA: 0.0056524
-          OCA: 0.00117655
-          H2O: 0.93905088
-          EN: 0.00059751
-          NACL: 0.04220317
+          APN: 0.01911691
+          MF: 0.0163779
+          MEOH: 0.01454191
+          FNA: 0.00525074
+          OCA: 0.00109295
+          H2O: 0.88978725
+          EN: 0.00055505
+          NACL: 0.05327729
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S29
@@ -2171,7 +2467,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 234.613358
+        value: 240.457149
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2195,7 +2491,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 446.882587
+        value: 458.013618
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2220,7 +2516,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 681.495945
+        value: 698.470767
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2246,7 +2542,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 145.023425
+        value: 148.635694
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2270,7 +2566,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 536.47252
+        value: 549.835073
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2295,7 +2591,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 57.387032
+        value: 58.816438
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2319,20 +2615,20 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1631.689697
+        value: 1674.183428
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          EN: 0.01792118
-          H2O: 0.04337475
-          OCA: 0.08739727
-          NACL: 0.00051153
-          MEOH: 0.24044556
-          AMD: 0.04858583
-          DEK: 0.44802942
-          FAMP: 0.11373447
+          EN: 0.01790136
+          H2O: 0.0442022
+          OCA: 0.08730063
+          NACL: 0.00074135
+          MEOH: 0.24017967
+          AMD: 0.0485321
+          DEK: 0.44753399
+          FAMP: 0.1136087
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S37
@@ -2350,17 +2646,17 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 215.102971
+        value: 220.615069
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          FAMP: 0.85843288
-          DEK: 0.10195745
-          OCA: 0.00662963
-          H2O: 0.03290244
-          NACL: 7.761e-05
+          FAMP: 0.85783258
+          DEK: 0.10188615
+          OCA: 0.00662499
+          H2O: 0.03354376
+          NACL: 0.00011252
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S38
@@ -2378,20 +2674,20 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1416.586726
+        value: 1453.568359
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          EN: 0.02064244
-          H2O: 0.04496493
-          OCA: 0.09966151
-          NACL: 0.00057742
-          MEOH: 0.27695624
-          AMD: 0.05596339
-          DEK: 0.50057906
-          FAMP: 0.00065502
+          EN: 0.02061834
+          H2O: 0.04581989
+          OCA: 0.09954516
+          NACL: 0.00083679
+          MEOH: 0.2766329
+          AMD: 0.05589805
+          DEK: 0.49999463
+          FAMP: 0.00065426
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S39
@@ -2409,7 +2705,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 380.562561
+        value: 390.04168
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2433,7 +2729,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 673.657963
+        value: 690.437555
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2457,7 +2753,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 134.120219
+        value: 137.460909
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2481,20 +2777,20 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 228.245983
+        value: 235.628215
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          EN: 0.12811529
-          H2O: 0.27907048
-          OCA: 0.03092698
-          NACL: 0.00358368
-          MEOH: 0.05156707
-          AMD: 0.34733137
-          DEK: 0.15533979
-          FAMP: 0.00406534
+          EN: 0.12719258
+          H2O: 0.28265858
+          OCA: 0.03070424
+          NACL: 0.00516205
+          MEOH: 0.05119567
+          AMD: 0.34482983
+          DEK: 0.154221
+          FAMP: 0.00403606
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S43
@@ -2512,7 +2808,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 133.325192
+        value: 95.652256
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2537,7 +2833,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 35.386606
+        value: 36.268022
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2561,21 +2857,21 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1656.324729
+        value: 1547.424347
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          FAMP: 0.00222965
-          DEK: 0.01324097
-          OCA: 0.00086097
-          H2O: 0.16526216
-          NACL: 1.008e-05
-          NAOH: 0.0139524
-          NBUOH: 0.66889587
-          GDA: 0.09083861
-          HCOONA: 0.04470929
+          FAMP: 0.00464742
+          DEK: 0.01452583
+          OCA: 0.00094452
+          H2O: 0.09750308
+          NACL: 1.604e-05
+          NAOH: 0.00259029
+          NBUOH: 0.73380309
+          GDA: 0.09782289
+          HCOONA: 0.04814684
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S47
@@ -2593,22 +2889,22 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1253.209412
+        value: 1279.013039
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          GDA: 0.11945804
-          NBUOH: 0.85753546
-          DEK: 0.01750015
-          OCA: 0.00113792
-          H2O: 0.00436843
+          GDA: 0.11776006
+          NBUOH: 0.86116372
+          DEK: 0.01757419
+          OCA: 0.00114273
+          H2O: 0.0023593
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S48
   from: SE.s48
-  to: WW.o2
+  to: RW.s48
   template: all
   state:
     design:
@@ -2621,19 +2917,19 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 403.115317
+        value: 268.411308
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          FAMP: 0.00916122
-          H2O: 0.66545038
-          NACL: 4.141e-05
-          NAOH: 0.05732776
-          NBUOH: 0.08245101
-          GDA: 0.00186619
-          HCOONA: 0.18370202
+          FAMP: 0.02679295
+          H2O: 0.55087497
+          NACL: 9.248e-05
+          NAOH: 0.01493337
+          NBUOH: 0.12691396
+          GDA: 0.00281981
+          HCOONA: 0.27757247
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S49
@@ -2651,7 +2947,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1072.522172
+        value: 1099.236744
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2675,15 +2971,15 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 28.831958
+        value: 26.956765
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          DEK: 0.76066113
-          OCA: 0.04946082
-          H2O: 0.18987805
+          DEK: 0.83383965
+          OCA: 0.05421914
+          H2O: 0.11194121
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S51
@@ -2701,14 +2997,14 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 151.855283
+        value: 152.81953
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          GDA: 0.98584611
-          NBUOH: 0.01415389
+          GDA: 0.98558509
+          NBUOH: 0.01441491
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S52
@@ -2726,7 +3022,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 180.699289
+        value: 181.798543
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2750,7 +3046,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 96.991518
+        value: 97.581549
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2774,7 +3070,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 277.690806
+        value: 279.380092
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2800,7 +3096,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 48.877213
+        value: 49.17455
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2824,7 +3120,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 228.813593
+        value: 230.205542
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2850,7 +3146,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 99.567503
+        value: 100.173205
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2874,25 +3170,25 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 942.650096
+        value: 799.116557
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ABL: 0.00575079
-          CLABL: 0.00943702
-          HCL: 0.01058181
-          HOAC: 0.43923306
-          H2O: 0.22484549
-          CK: 0.24883924
-          CO2: 0.0613126
+          ABL: 0.00682498
+          CLABL: 0.01119977
+          HCL: 0.0125584
+          HOAC: 0.52127795
+          H2O: 0.0800534
+          CK: 0.29532024
+          CO2: 0.07276526
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S60
   from: SK2.s60
   to: CO2V.in
-  template: all
+  template: co2
   state:
     design:
       temperature:
@@ -2904,7 +3200,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 57.796329
+        value: 58.147923
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -2928,18 +3224,18 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 884.853767
+        value: 740.968633
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ABL: 0.00612641
-          CLABL: 0.01005342
-          HCL: 0.01127298
-          HOAC: 0.46792261
-          H2O: 0.23953181
-          CK: 0.26509277
+          ABL: 0.00736058
+          CLABL: 0.01207868
+          HCL: 0.01354392
+          HOAC: 0.56218553
+          H2O: 0.08633563
+          CK: 0.31849566
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S62
@@ -2957,15 +3253,15 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 582.476406
+        value: 459.142009
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          HOAC: 0.67529075
-          H2O: 0.3092967
-          HCL: 0.01541255
+          HOAC: 0.86189837
+          H2O: 0.11843002
+          HCL: 0.0196716
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S63
@@ -2983,18 +3279,18 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 302.377361
+        value: 281.826624
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ABL: 0.01792786
-          CLABL: 0.02941955
-          HCL: 0.00329884
-          HOAC: 0.06846463
-          H2O: 0.10514211
-          CK: 0.77574702
+          ABL: 0.01935217
+          CLABL: 0.03175683
+          HCL: 0.00356092
+          HOAC: 0.07390392
+          H2O: 0.03404859
+          CK: 0.83737757
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S64
@@ -3012,7 +3308,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 29.765545
+        value: 29.946619
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3037,18 +3333,18 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 332.142906
+        value: 311.773243
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ABL: 0.01632122
-          CLABL: 0.02678306
-          H2O: 0.16071003
-          CK: 0.70622714
-          NAOAC: 0.08514457
-          NACL: 0.00481396
+          ABL: 0.01749334
+          CLABL: 0.02870651
+          H2O: 0.10043588
+          CK: 0.75694531
+          NAOAC: 0.09125929
+          NACL: 0.00515968
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S66
@@ -3066,7 +3362,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 27.937089
+        value: 28.107039
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3090,7 +3386,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 928.890609
+        value: 934.54136
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3102,7 +3398,7 @@ streams:
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S69
   from: XK.s69
-  to: WW.o3
+  to: RW.s69
   template: all
   state:
     design:
@@ -3115,19 +3411,19 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 106.957304
+        value: 85.217762
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ABL: 0.05068358
-          CLABL: 0.08317155
-          H2O: 0.49906547
-          CK: 0.02193103
-          NAOAC: 0.26440612
-          NACL: 0.01494918
-          EA: 0.06579308
+          ABL: 0.06400023
+          CLABL: 0.10502413
+          H2O: 0.36744944
+          CK: 0.0276932
+          NAOAC: 0.33387645
+          NACL: 0.01887694
+          EA: 0.08307961
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S70
@@ -3145,7 +3441,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 675.767918
+        value: 679.878839
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3169,7 +3465,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 253.122691
+        value: 254.662521
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3194,7 +3490,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 99.235554
+        value: 99.839237
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3218,7 +3514,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 148.112767
+        value: 149.013787
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3243,7 +3539,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 82.732313
+        value: 83.235602
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3267,7 +3563,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 598.823758
+        value: 602.466603
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3291,19 +3587,19 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1111.032049
+        value: 1117.831288
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          GDA: 0.00404235
-          NBUOH: 0.00193455
-          CS2: 0.02449975
-          CK: 0.04006126
-          EA: 0.01881137
-          ETOH: 0.53897973
-          DTC: 0.37167099
+          GDA: 0.0040422
+          NBUOH: 0.00197067
+          CS2: 0.02449886
+          CK: 0.04005981
+          EA: 0.01881069
+          ETOH: 0.53896023
+          DTC: 0.37165754
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S79
@@ -3321,7 +3617,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 440.814881
+        value: 443.496505
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3346,19 +3642,19 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 670.217167
+        value: 674.334783
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          GDA: 0.00670108
-          NBUOH: 0.00320694
-          CS2: 0.04061371
-          CK: 0.06641033
-          EA: 0.03118398
-          ETOH: 0.84880334
-          DTC: 0.00308063
+          GDA: 0.00670068
+          NBUOH: 0.00326674
+          CS2: 0.04061127
+          CK: 0.06640634
+          EA: 0.03118211
+          ETOH: 0.84875241
+          DTC: 0.00308045
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S81
@@ -3376,7 +3672,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 24.498003
+        value: 24.647033
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3400,7 +3696,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 540.438442
+        value: 566.61984
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3424,19 +3720,19 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 105.280722
+        value: 83.06791
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          GDA: 0.04265907
-          NBUOH: 0.02041535
-          CS2: 0.02585469
-          CK: 0.4227682
-          EA: 0.19851724
-          ETOH: 0.27017414
-          DTC: 0.0196113
+          GDA: 0.05439525
+          NBUOH: 0.02651902
+          CS2: 0.03296771
+          CK: 0.53907829
+          EA: 0.25313241
+          ETOH: 0.06890065
+          DTC: 0.02500667
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S84
@@ -3454,7 +3750,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 106.64092
+        value: 107.289653
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3479,7 +3775,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 66.650745
+        value: 67.056204
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3504,7 +3800,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 821.747386
+        value: 826.74635
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3528,7 +3824,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1435.853933
+        value: 1444.588711
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3557,7 +3853,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 276.044355
+        value: 277.723624
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3582,7 +3878,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1711.898288
+        value: 1722.312335
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3611,7 +3907,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 389.972342
+        value: 392.344674
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3623,7 +3919,7 @@ streams:
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S91
   from: FT2.s91
-  to: WW.o4
+  to: RW.s91
   template: all
   state:
     design:
@@ -3636,7 +3932,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1321.925945
+        value: 1329.967661
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3665,7 +3961,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 199.656511
+        value: 200.871088
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3690,16 +3986,15 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1418.133466
+        value: 1426.760445
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
           TT: 0.00389481
-          H2O: 0.17384178
+          H2O: 0.75806367
           H2O2: 0.00469294
-          ETOH: 0.58422189
           TSUL: 0.23334857
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
@@ -3718,15 +4013,15 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 361.515886
+        value: 388.721448
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          TSUL: 0.91078936
-          ETOH: 0.06875255
-          H2O: 0.02045809
+          TSUL: 0.85219854
+          ETOH: 0.06432972
+          H2O: 0.08347175
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S95
@@ -3744,17 +4039,17 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1056.61758
+        value: 1871.583679
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          TT: 0.0052274
-          H2O: 0.22632117
-          H2O2: 0.00629861
-          ETOH: 0.76058689
-          TSUL: 0.00156594
+          TT: 0.00296912
+          H2O: 0.56055629
+          H2O2: 0.00357756
+          TSUL: 0.00088944
+          ETOH: 0.43200758
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S96
@@ -3772,7 +4067,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 76.182471
+        value: 76.645914
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3796,23 +4091,23 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2084.022469
+        value: 2354.98439
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          TSUL: 0.02843907
-          ETOH: 0.80190078
-          H2O: 0.00354887
-          HCL: 0.01048984
-          THCL: 0.12056313
-          H2SO4: 0.0350583
+          TSUL: 0.02532
+          ETOH: 0.7139519
+          H2O: 0.10162961
+          HCL: 0.00933936
+          THCL: 0.11854586
+          H2SO4: 0.03121326
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S98
   from: FS.s98
-  to: DS.s98
+  to: XR.s98
   template: all
   state:
     design:
@@ -3825,19 +4120,19 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 283.423585
+        value: 311.40469
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          THCL: 0.88207197
-          ETOH: 0.11792803
+          THCL: 0.8920154
+          ETOH: 0.1079846
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S99
   from: FS.s99
-  to: SE3.s99
+  to: RN.s99
   template: all
   state:
     design:
@@ -3850,18 +4145,18 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1800.598884
+        value: 2043.579701
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          TSUL: 0.03291553
-          ETOH: 0.90956164
-          H2O: 0.00410748
-          HCL: 0.01214099
-          THCL: 0.0006977
-          H2SO4: 0.04057666
+          TSUL: 0.02917832
+          ETOH: 0.80629039
+          H2O: 0.11711613
+          HCL: 0.01076251
+          THCL: 0.00068305
+          H2SO4: 0.0359696
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S100
@@ -3879,13 +4174,14 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 32.755113
+        value: 26.436865
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          ETOH: 1.0
+          ETOH: 0.84869613
+          H2O: 0.15130387
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S101
@@ -3903,14 +4199,15 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 250.668472
+        value: 250.90234
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          THCL: 0.99733324
-          ETOH: 0.00266676
+          THCL: 0.99640362
+          ETOH: 0.00182499
+          H2O: 0.00177138
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S102
@@ -3928,7 +4225,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 2350.45224
+        value: 2522.112119
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3939,7 +4236,7 @@ streams:
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S103
   from: SE3.s103
-  to: WW.o5
+  to: RW.s103
   template: all
   state:
     design:
@@ -3952,20 +4249,20 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 539.519336
+        value: 1656.030025
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
         basis: mass_fraction
         values:
-          TT: 0.01023756
-          H2O: 0.45694535
-          H2O2: 0.01233546
-          ETOH: 0.22929301
-          TSUL: 0.11291952
-          HCL: 0.04051951
-          THCL: 0.00232852
-          H2SO4: 0.13542107
+          TT: 0.00335559
+          H2O: 0.8606801
+          H2O2: 0.00404323
+          TSUL: 0.03701193
+          ETOH: 0.0076532
+          THCL: 0.00168159
+          NACL: 0.02128895
+          NA2SO4: 0.06428541
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S104
@@ -3983,7 +4280,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 182.761801
+        value: 48.978588
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -3994,7 +4291,7 @@ streams:
         source: 'scripts/thiamine_balance.py: mass balance'
 - id: S105
   from: SPE.s105
-  to: RO.s105
+  to: FO.s105
   template: all
   state:
     design:
@@ -4007,7 +4304,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 828.504613
+        value: 833.544683
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -4031,7 +4328,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 1646.324112
+        value: 590.588151
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -4055,7 +4352,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 199.987788
+        value: 95.652256
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -4079,7 +4376,7 @@ streams:
         provenance: assumed
         source: ambient default
       flow:
-        value: 31.792594
+        value: 9.5958
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
       composition:
@@ -4088,289 +4385,778 @@ streams:
           H2O: 1.0
         provenance: assumed
         source: 'scripts/thiamine_balance.py: mass balance'
-- id: Q_MPS_APN
-  title: steam of APN
+- id: S110
+  from: WATERF.o6
+  to: RO.s110
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 833.544683
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S113
+  from: WATERF.o7
+  to: XR.s113
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 222.222222
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S114
+  from: SPE.s114
+  to: XR.s114
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 1111.111111
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          ETOH: 1.0
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S115
+  from: XR.s115
+  to: DS.s115
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 277.339205
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          THCL: 0.90142322
+          ETOH: 0.08255148
+          H2O: 0.0160253
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S116
+  from: XR.s116
+  to: SPM.s116
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 1367.398818
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          THCL: 0.02031432
+          ETOH: 0.82042141
+          H2O: 0.15926427
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S118
+  from: SPM.s118
+  to: SE3.s118
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 68.369941
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          THCL: 0.02031432
+          ETOH: 0.82042141
+          H2O: 0.15926427
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S119
+  from: SPM.s119
+  to: RS.s119
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 1299.028877
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          THCL: 0.02031432
+          ETOH: 0.82042141
+          H2O: 0.15926427
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S120
+  from: NAOHF.o5
+  to: RN.s120
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 168.171958
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          NAOH: 0.5
+          H2O: 0.5
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S121
+  from: RN.s121
+  to: SE3.s121
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 2211.751659
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          TSUL: 0.02695972
+          ETOH: 0.74498358
+          H2O: 0.16335251
+          THCL: 0.00063111
+          NACL: 0.01593992
+          NA2SO4: 0.04813315
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S123
+  from: HCLAQF.o3
+  to: RW.s123
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 11.071592
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          HCL: 0.33
+          H2O: 0.67
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: S124
+  from: RW.s124
+  to: WW.in
+  template: all
+  state:
+    design:
+      temperature:
+        value: 298.15
+        provenance: assumed
+        source: ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ambient default
+      flow:
+        value: 6064.017027
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)'
+      composition:
+        basis: mass_fraction
+        values:
+          APN: 0.00855378
+          MF: 0.00732822
+          MEOH: 0.00650672
+          FNA: 0.00234942
+          OCA: 0.00048904
+          H2O: 0.83417544
+          EN: 0.00024836
+          NACL: 0.05522106
+          FAMP: 0.00118594
+          NBUOH: 0.00561759
+          GDA: 0.00012481
+          HCOONA: 0.01228618
+          ABL: 0.0008994
+          CLABL: 0.00147591
+          CK: 0.00038917
+          NAOAC: 0.01750104
+          EA: 0.00116752
+          DTC: 0.00681682
+          ETOH: 0.00705758
+          TT: 0.0013792
+          H2O2: 0.00110417
+          TSUL: 0.01010764
+          THCL: 0.00045923
+          NA2SO4: 0.01755578
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: mass balance'
+- id: Q_MPS_SA1_heat
+  title: heat of SA1
   kind: energy
-  from: MPS.apn
-  to: RA.q_steam
+  from: MPS.sa1_heat
+  to: SA1.q_heat
   state:
     design:
       duty:
-        value: 511.9894
+        value: 402.2242
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_APN
-  title: cooling of APN
+- id: Q_CW_SA1_cooling
+  title: cooling of SA1
   kind: energy
-  from: RA.q_cooling
-  to: CW.apn
+  from: SA1.q_cooling
+  to: CW.sa1_cooling
   state:
     design:
       duty:
-        value: 486.3899
+        value: 382.113
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_APN
-  title: power of APN
+- id: Q_MPS_SA2_heat
+  title: heat of SA2
   kind: energy
-  from: POWER.apn
+  from: MPS.sa2_heat
+  to: SA2.q_heat
+  state:
+    design:
+      duty:
+        value: 4.2354
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SA2_cooling
+  title: cooling of SA2
+  kind: energy
+  from: SA2.q_cooling
+  to: CW.sa2_cooling
+  state:
+    design:
+      duty:
+        value: 4.0237
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_SB_heat
+  title: heat of SB
+  kind: energy
+  from: MPS.sb_heat
+  to: SB.q_heat
+  state:
+    design:
+      duty:
+        value: 346.4025
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SB_cooling
+  title: cooling of SB
+  kind: energy
+  from: SB.q_cooling
+  to: CW.sb_cooling
+  state:
+    design:
+      duty:
+        value: 329.0824
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_SD_heat
+  title: heat of SD
+  kind: energy
+  from: MPS.sd_heat
+  to: SD.q_heat
+  state:
+    design:
+      duty:
+        value: 422.3362
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SD_cooling
+  title: cooling of SD
+  kind: energy
+  from: SD.q_cooling
+  to: CW.sd_cooling
+  state:
+    design:
+      duty:
+        value: 401.2194
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_SE2_heat
+  title: heat of SE2
+  kind: energy
+  from: MPS.se2_heat
+  to: SE2.q_heat
+  state:
+    design:
+      duty:
+        value: 360.3054
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SE2_cooling
+  title: cooling of SE2
+  kind: energy
+  from: SE2.q_cooling
+  to: CW.se2_cooling
+  state:
+    design:
+      duty:
+        value: 342.2901
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_SK3_heat
+  title: heat of SK3
+  kind: energy
+  from: MPS.sk3_heat
+  to: SK3.q_heat
+  state:
+    design:
+      duty:
+        value: 157.0304
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SK3_cooling
+  title: cooling of SK3
+  kind: energy
+  from: SK3.q_cooling
+  to: CW.sk3_cooling
+  state:
+    design:
+      duty:
+        value: 149.1789
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_SK5_heat
+  title: heat of SK5
+  kind: energy
+  from: MPS.sk5_heat
+  to: SK5.q_heat
+  state:
+    design:
+      duty:
+        value: 149.1956
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SK5_cooling
+  title: cooling of SK5
+  kind: energy
+  from: SK5.q_cooling
+  to: CW.sk5_cooling
+  state:
+    design:
+      duty:
+        value: 141.7359
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_HWT_ST_heat
+  title: heat of ST
+  kind: energy
+  from: HWT.st_heat
+  to: ST.q_heat
+  state:
+    design:
+      duty:
+        value: 269.352
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_ST_cooling
+  title: cooling of ST
+  kind: energy
+  from: ST.q_cooling
+  to: CW.st_cooling
+  state:
+    design:
+      duty:
+        value: 255.8844
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_SE3_heat
+  title: heat of SE3
+  kind: energy
+  from: MPS.se3_heat
+  to: SE3.q_heat
+  state:
+    design:
+      duty:
+        value: 1176.9857
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_SE3_cooling
+  title: cooling of SE3
+  kind: energy
+  from: SE3.q_cooling
+  to: CW.se3_cooling
+  state:
+    design:
+      duty:
+        value: 1118.1364
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_DS_heat
+  title: heat of DS
+  kind: energy
+  from: MPS.ds_heat
+  to: DS.q_heat
+  state:
+    design:
+      duty:
+        value: 15.4861
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_DS_cooling
+  title: cooling of DS
+  kind: energy
+  from: DS.q_cooling
+  to: CW.ds_cooling
+  state:
+    design:
+      duty:
+        value: 14.7118
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_RB_heat
+  title: heat of RB
+  kind: energy
+  from: MPS.rb_heat
+  to: RB.q_heat
+  state:
+    design:
+      duty:
+        value: 18.0847
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_RD_heat
+  title: heat of RD
+  kind: energy
+  from: MPS.rd_heat
+  to: RD.q_heat
+  state:
+    design:
+      duty:
+        value: 14.5328
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_RE_heat
+  title: heat of RE
+  kind: energy
+  from: MPS.re_heat
+  to: RE.q_heat
+  state:
+    design:
+      duty:
+        value: 40.2975
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_RK2_heat
+  title: heat of RK2
+  kind: energy
+  from: MPS.rk2_heat
+  to: RK2.q_heat
+  state:
+    design:
+      duty:
+        value: 31.9092
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_RT2_heat
+  title: heat of RT2
+  kind: energy
+  from: MPS.rt2_heat
+  to: RT2.q_heat
+  state:
+    design:
+      duty:
+        value: 26.5844
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_MPS_RS_heat
+  title: heat of RS
+  kind: energy
+  from: MPS.rs_heat
+  to: RS.q_heat
+  state:
+    design:
+      duty:
+        value: 28.6196
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_HWT_RT1_heat
+  title: heat of RT1
+  kind: energy
+  from: HWT.rt1_heat
+  to: RT1.q_heat
+  state:
+    design:
+      duty:
+        value: 9.7034
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_RF_cooling
+  title: cooling of RF
+  kind: energy
+  from: RF.q_cooling
+  to: CW.rf_cooling
+  state:
+    design:
+      duty:
+        value: 5.8854
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_RQ_cooling
+  title: cooling of RQ
+  kind: energy
+  from: RQ.q_cooling
+  to: CW.rq_cooling
+  state:
+    design:
+      duty:
+        value: 5.9378
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_RT3_cooling
+  title: cooling of RT3
+  kind: energy
+  from: RT3.q_cooling
+  to: CW.rt3_cooling
+  state:
+    design:
+      duty:
+        value: 55.0667
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_RN_cooling
+  title: cooling of RN
+  kind: energy
+  from: RN.q_cooling
+  to: CW.rn_cooling
+  state:
+    design:
+      duty:
+        value: 33.3449
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_RW_cooling
+  title: cooling of RW
+  kind: energy
+  from: RW.q_cooling
+  to: CW.rw_cooling
+  state:
+    design:
+      duty:
+        value: 1.5895
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_CW_RO_cooling
+  title: cooling of RO
+  kind: energy
+  from: RO.q_cooling
+  to: CW.ro_cooling
+  state:
+    design:
+      duty:
+        value: 231.4462
+        provenance: assumed
+        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
+- id: Q_POWER_RA_power
+  title: power of RA
+  kind: energy
+  from: POWER.ra_power
   to: RA.q_power
   state:
     design:
       duty:
-        value: 37.9217
+        value: 59.3871
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_FORM
-  title: steam of FORM
+- id: Q_POWER_RB_power
+  title: power of RB
   kind: energy
-  from: MPS.form
-  to: RB.q_steam
-  state:
-    design:
-      duty:
-        value: 201.1528
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_FORM
-  title: cooling of FORM
-  kind: energy
-  from: RB.q_cooling
-  to: CW.form
-  state:
-    design:
-      duty:
-        value: 191.0951
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_FORM
-  title: power of FORM
-  kind: energy
-  from: POWER.form
+  from: POWER.rb_power
   to: RB.q_power
   state:
     design:
       duty:
-        value: 17.539
+        value: 34.7226
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_ENAM
-  title: power of ENAM
+- id: Q_POWER_RC_power
+  title: power of RC
   kind: energy
-  from: POWER.enam
+  from: POWER.rc_power
   to: RC.q_power
   state:
     design:
       duty:
-        value: 84.6152
+        value: 92.5626
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_PYR
-  title: steam of PYR
+- id: Q_POWER_RL_power
+  title: power of RL
   kind: energy
-  from: MPS.pyr
-  to: RL.q_steam
-  state:
-    design:
-      duty:
-        value: 412.0723
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_PYR
-  title: cooling of PYR
-  kind: energy
-  from: RL.q_cooling
-  to: CW.pyr
-  state:
-    design:
-      duty:
-        value: 391.4687
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_PYR
-  title: power of PYR
-  kind: energy
-  from: POWER.pyr
+  from: POWER.rl_power
   to: RL.q_power
   state:
     design:
       duty:
-        value: 48.9507
+        value: 50.2255
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_GDA
-  title: steam of GDA
+- id: Q_POWER_RE_power
+  title: power of RE
   kind: energy
-  from: MPS.gda
-  to: RE.q_steam
-  state:
-    design:
-      duty:
-        value: 351.5489
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_GDA
-  title: cooling of GDA
-  kind: energy
-  from: RE.q_cooling
-  to: CW.gda
-  state:
-    design:
-      duty:
-        value: 333.9715
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_GDA
-  title: power of GDA
-  kind: energy
-  from: POWER.gda
+  from: POWER.re_power
   to: RE.q_power
   state:
     design:
       duty:
-        value: 49.6897
+        value: 46.4227
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_CK
-  title: steam of CK
+- id: Q_POWER_RK1_power
+  title: power of RK1
   kind: energy
-  from: MPS.ck
-  to: RK1.q_steam
-  state:
-    design:
-      duty:
-        value: 462.5031
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_CK
-  title: cooling of CK
-  kind: energy
-  from: RK1.q_cooling
-  to: CW.ck
-  state:
-    design:
-      duty:
-        value: 439.378
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_CK
-  title: power of CK
-  kind: energy
-  from: POWER.ck
+  from: POWER.rk1_power
   to: RK1.q_power
   state:
     design:
       duty:
-        value: 36.6102
+        value: 32.3549
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_THIA
-  title: steam of THIA
+- id: Q_POWER_RT1_power
+  title: power of RT1
   kind: energy
-  from: MPS.thia
-  to: RT1.q_steam
-  state:
-    design:
-      duty:
-        value: 257.1042
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_THIA
-  title: cooling of THIA
-  kind: energy
-  from: RT1.q_cooling
-  to: CW.thia
-  state:
-    design:
-      duty:
-        value: 244.249
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_THIA
-  title: power of THIA
-  kind: energy
-  from: POWER.thia
+  from: POWER.rt1_power
   to: RT1.q_power
   state:
     design:
       duty:
-        value: 76.4066
+        value: 76.8726
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_OXID
-  title: power of OXID
+- id: Q_POWER_RO_power
+  title: power of RO
   kind: energy
-  from: POWER.oxid
+  from: POWER.ro_power
   to: RO.q_power
   state:
     design:
       duty:
-        value: 42.544
+        value: 42.8028
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_SALT
-  title: steam of SALT
+- id: Q_POWER_RS_power
+  title: power of RS
   kind: energy
-  from: MPS.salt
-  to: RS.q_steam
-  state:
-    design:
-      duty:
-        value: 15.2857
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_SALT
-  title: cooling of SALT
-  kind: energy
-  from: RS.q_cooling
-  to: CW.salt
-  state:
-    design:
-      duty:
-        value: 14.5214
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_SALT
-  title: power of SALT
-  kind: energy
-  from: POWER.salt
+  from: POWER.rs_power
   to: RS.q_power
   state:
     design:
       duty:
-        value: 62.5207
+        value: 70.6495
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_MPS_SOLV
-  title: steam of SOLV
+- id: Q_POWER_RN_power
+  title: power of RN
   kind: energy
-  from: MPS.solv
-  to: SE3.q_steam
+  from: POWER.rn_power
+  to: RN.q_power
   state:
     design:
       duty:
-        value: 1096.8777
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_CW_SOLV
-  title: cooling of SOLV
-  kind: energy
-  from: SE3.q_cooling
-  to: CW.solv
-  state:
-    design:
-      duty:
-        value: 1042.0338
-        provenance: assumed
-        source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'
-- id: Q_POWER_SOLV
-  title: power of SOLV
-  kind: energy
-  from: POWER.solv
-  to: SE3.q_power
-  state:
-    design:
-      duty:
-        value: 70.5136
+        value: 75.6634
         provenance: assumed
         source: 'scripts/thiamine_balance.py: ASSUMED utility duty (D-015)'

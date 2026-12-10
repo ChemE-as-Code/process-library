@@ -26,7 +26,7 @@ COMP = {
     "ACN": ("Acrylonitrile", "C3H3N", "107-13-1", None),
     "NH3": ("Ammonia", "NH3", "7664-41-7", None),
     "APN": ("3-Aminopropionitrile", "C3H6N2", "151-18-8", None),
-    "BIS": ("Bis(2-cyanoethyl)amine", "C6H9N3", "1555-58-4", None),
+    "BIS": ("3,3'-Iminodipropionitrile (bis(2-cyanoethyl)amine)", "C6H9N3", "111-94-4", None),
     "MF": ("Methyl formate", "C2H4O2", "107-31-3", None),
     "MEOH": ("Methanol", "CH4O", "67-56-1", "solvent"),
     "NAOME": ("Sodium methoxide", "CH3NaO", "124-41-4", None),
@@ -58,6 +58,7 @@ COMP = {
     "H2O2": ("Hydrogen peroxide", "H2O2", "7722-84-1", None),
     "TSUL": ("Thiamine hydrogen sulfate", "C12H18N4O5S2", None, None),
     "ETOH": ("Ethanol", "C2H6O", "64-17-5", "solvent"),
+    "NA2SO4": ("Sodium sulfate", "Na2SO4", "7757-82-6", None),
     "H2SO4": ("Sulfuric acid", "H2SO4", "7664-93-9", None),
     "THCL": ("Thiamine chloride hydrochloride", "C12H18Cl2N4OS", "67-03-8", None),
 }
@@ -85,8 +86,8 @@ RXN = {
     "APN": ("ACN + NH3 -> APN", {"ACN": -1, "NH3": -1, "APN": 1}, "ACN", 0.791,
             "US 5 434 291 A Example 2 (Amberlyst 15, 50 C, 180 bar, 99.4 % conversion; 81.0 wt% APN and 18.2 wt% bis-adduct in the product): moles give 79.6 % of the converted ACN to APN"),
     "BIS": ("2 ACN + NH3 -> BIS", {"ACN": -2, "NH3": -1, "BIS": 1}, "ACN", 0.203, "same example: 20.4 % of the converted ACN to bis(2-cyanoethyl)amine"),
-    "FORM": ("APN + 2 MF + NAOME -> FNA + 3 MEOH", {"APN": -1, "MF": -2, "NAOME": -1, "FNA": 1, "MEOH": 3}, "APN", 0.925,
-             "US 3 954 756 A (sodium salt 92.5 % yield, purity 71 %): the formylation of beta-aminopropionitrile with methyl formate and sodium methylate"),
+    "FORM": ("APN + 2 MF + NAOME -> FNA + 3 MEOH", {"APN": -1, "MF": -2, "NAOME": -1, "FNA": 1, "MEOH": 3}, "APN", 0.65,
+             "DERIVED from US 3 954 756 A Example 3 (no carbon monoxide: 300 parts methyl formate, 59.5 parts sodium methylate, 70 parts aminopropionitrile, 70 C, 4 h: 120 parts of salt at 80 % purity = 96 g of 148.1 g/mol from 0.999 mol, about 65 %); the patent's 92.5 % is the run under carbon monoxide (30 to 80 kg/cm2), not modelled"),
     "NEUT1": ("NAOME + HCL -> NACL + MEOH", {"NAOME": -1, "HCL": -1, "NACL": 1, "MEOH": 1}, "NAOME", 1.0, "unreacted methoxide neutralised by the acid of the enamine step (stoichiometry)"),
     "ENAM": ("FNA + OCA + HCL -> EN + NACL + H2O", {"FNA": -1, "OCA": -1, "HCL": -1, "EN": 1, "NACL": 1, "H2O": 1}, "FNA", 0.93,
              "US 4 716 243 A Examples 1a, 2a, 3 and 4a: 92.6 to 97.6 % of the sodium salt to the o-chlorophenyl enamine in water at pH 1.2 to 1.5, 25 to 40 C"),
@@ -94,8 +95,8 @@ RXN = {
             "US 4 716 243 A Examples 1b to 4d: 83 to 95.5 % with 2 mol of acetamidine per mol of enamine at 50 C; 0.90 taken (ASSUMED mid-range)"),
     "LIB": ("AMDHCL + NAOME -> AMD + NACL + MEOH", {"AMDHCL": -1, "NAOME": -1, "AMD": 1, "NACL": 1, "MEOH": 1}, "AMDHCL", 1.0,
             "free base from the hydrochloride with sodium methoxide in methanol, NaCl filtered (US 8 658 793 B2, Example 3 uses the same imidate/NaOMe pairing; stoichiometry)"),
-    "HYD": ("FAMP + NAOH -> GDA + HCOONA", {"FAMP": -1, "NAOH": -1, "GDA": 1, "HCOONA": 1}, "FAMP", 0.98,
-            "EP 1 841 745 B1: aqueous NaOH (15 to 28 wt%) with a water-immiscible alcohol, 40 to 85 C, yield of 98 % or more preferred (a general statement; no run's yield given)"),
+    "HYD": ("FAMP + NAOH -> GDA + HCOONA", {"FAMP": -1, "NAOH": -1, "GDA": 1, "HCOONA": 1}, "FAMP", 0.962,
+            "EP 1 841 745 B1 Example 16: 1.05 mol NaOH per mol, 25.35 wt% aqueous NaOH, butan-1-ol, 100 C, 3.5 h, 96.2 % isolated (Table 10 gives 98.2 to 98.4 % in other runs)"),
     "CHL": ("ABL + CL2 -> CLABL + HCL", {"ABL": -1, "CL2": -1, "CLABL": 1, "HCL": 1}, "ABL", 0.97,
             "US 11 618 727 B2: chlorination of acetylbutyrolactone with chlorine gas, complete conversion in the examples; 0.97 of the ABL to the chloro lactone (ASSUMED split of the 93 % two-step yield of Example 1)"),
     "OPEN": ("CLABL + HOAC -> CK + CO2", {"CLABL": -1, "HOAC": -1, "CK": 1, "CO2": 1}, "CLABL", 0.96,
@@ -112,29 +113,32 @@ RXN = {
              "US 11 834 425 B2 Example 1: ethanolic HCl on the sulfate cake, 60 C, 15 min, filtration at 0 C; the 0.82 closes the sourced overall 70.2 % (ASSUMED split)"),
     "NEUT_Q": ("HOAC + NAOH -> NAOAC + H2O", {"HOAC": -1, "NAOH": -1, "NAOAC": 1, "H2O": 1}, "HOAC", 1.0, "residual acid of the chloroketone quench: stoichiometry"),
     "NEUT_QH": ("HCL + NAOH -> NACL + H2O", {"HCL": -1, "NAOH": -1, "NACL": 1, "H2O": 1}, "HCL", 1.0, "residual HCl of the chloroketone quench: stoichiometry"),
+    "NEUT_W1": ("HCL + NAOH -> NACL + H2O", {"HCL": -1, "NAOH": -1, "NACL": 1, "H2O": 1}, "HCL", 1.0, "free HCl of the salt filtrate and the effluents neutralised: stoichiometry"),
+    "NEUT_W2": ("H2SO4 + 2 NAOH -> NA2SO4 + 2 H2O", {"H2SO4": -1, "NAOH": -2, "NA2SO4": 1, "H2O": 2}, "H2SO4", 1.0, "the sulfuric acid of the salt step neutralised: stoichiometry"),
     "NEUT_F": ("HCL + NAOH -> NACL + H2O", {"HCL": -1, "NAOH": -1, "NACL": 1, "H2O": 1}, "HCL", 1.0, "free acid of the enamine filtrate before 2-chloroaniline recovery: stoichiometry"),
 }
 
 # --- ASSUMED / SOURCED operating parameters ---------------------------------------------------
 P = dict(
     capacity_t_a=2000.0, hours=8000.0,                       # D-002
-    nh3_per_acn=25.0, nh3_recovery=0.995,                    # D-005: US 5 434 291 A (ratio derived from volumes) / ASSUMED recovery
+    nh3_per_acn=27.0, nh3_recovery=0.995,                    # D-005: US 5 434 291 A (ratio derived from volumes) / ASSUMED recovery
     apn_dist_recovery=0.98,
-    mf_per_apn=2.4, naome_per_apn=1.05,                      # D-006 ASSUMED
+    mf_per_apn=4.8, naome_per_apn=1.05,                      # D-006 ASSUMED
     mf_recovery=0.90, meoh_recovery=0.97,
     oca_per_fna=1.10, hcl_per_fna=1.20, water_per_en=7.5,    # D-007: US 4 716 243 A Ex. 4a (derived)
     cake_en=0.995, filtrate_oca_recovery=0.90,
     amd_per_en=2.0, dek_per_en=2.5,                          # D-008: US 4 716 243 A (2 mol; DEK volumes derived)
     dek_recovery=0.95, oca_recovery=0.95, meoh_p_recovery=0.97,
-    naoh_per_famp=1.5, naoh_wt=0.20, naoh_feed_wt=0.50, bu_per_famp=6.0,       # D-009: EP 1 841 745 B1 (15-28 wt%); butanol ASSUMED
+    naoh_per_famp=1.05, naoh_wt=0.25, naoh_feed_wt=0.50, bu_per_famp=6.0,       # D-009: EP 1 841 745 B1 (15-28 wt%); butanol ASSUMED
     bu_recovery=0.998,
-    cl2_per_abl=1.0, hoac_per_clabl=6.0, water_per_hoac=0.43, # D-010: US 11 618 727 B2 Ex. 1 (mol ratio read as 1:6)
+    cl2_per_abl=1.0, hoac_per_clabl=6.0, water_per_hoac=0.129, # D-010: US 11 618 727 B2 Ex. 1 (mol ratio read as 1:6)
     acid_recovery_hoac=0.95, acid_recovery_h2o=0.85, acid_recovery_hcl=0.90,
     ea_per_ck=3.0, ea_recovery=0.97, hcl_gas_absorb=0.98, hcl_acid_wt=0.33,
     ck_per_gda=1.2, cs2_per_gda=1.3, etoh_t_per_gda=4.0,    # D-011: US 11 834 425 B2 Ex. 1 ratios
-    cs2_recovery=0.90, etoh_recovery=0.95,
+    cs2_recovery=0.90, etoh_recovery=0.99, etoh_recovery_col=0.995,
     hcl_cyc_per_dtc=1.5, water_cyc_per_dtc=2.0,
-    h2o2_per_tt=3.15, h2o2_wt=0.50, etoh_o_per_tt=3.0,      # D-012: stoichiometry 3 (the patent's 1.05 read as 5 % excess)
+    h2o2_per_tt=3.15, h2o2_wt=0.50, water_ox_per_tt=3.0, etoh_ppt_per_tt=3.0,
+    etoh_x_per_crude=4.0, water_x_per_crude=0.8, xr_yield=0.90, ml_purge=0.05,      # D-012: stoichiometry 3 (the patent's 1.05 read as 5 % excess)
     hcl_salt_per_tsul=2.3, etoh_s_per_tsul=5.0,             # D-013: stoichiometry 2 (1.15 read as 15 % excess)
     dryer_etoh_removal=0.98,
 )
@@ -202,7 +206,7 @@ def sep(inflow, outlets):
 def solve():
     # recycle guesses
     R = dict(nh3=Flow(NH3=0.0), mf=Flow(MF=0.0), oca=Flow(OCA=0.0), dek=Flow(DEK=0.0), bu=Flow(NBUOH=0.0),
-             acid=Flow(), ea=Flow(EA=0.0), cs2=Flow(CS2=0.0), etoh=Flow(ETOH=0.0), hclint=Flow(), gda=1.0)
+             acid=Flow(), ea=Flow(EA=0.0), cs2=Flow(CS2=0.0), etoh=Flow(ETOH=0.0), hclint=Flow(), ml=Flow(), gda=1.0)
     S = {}
     for it in range(400):
         S = {}
@@ -323,25 +327,48 @@ def solve():
         S["S88"] = naoh_sol(nneut * MW["NAOH"])
         effT4, _ = react(mix(S["S87"], S["S88"]), ["NEUT_HCL", "NEUT_AC"]); S["S89"] = effT4
         sT3 = sep(effT4, {"cake": {"TT": 0.99, "H2O": 0.10}, "filtrate": None}); S["S90"] = sT3["cake"]; S["S91"] = sT3["filtrate"]
-        # ---- O: oxidation
+        # ---- O: oxidation in water (Yoshida and Udoki 1952), alcohol only as antisolvent after the peroxide is spent
         ntt = kmol("TT", S["S90"]["TT"])
         h2o2_kg = P["h2o2_per_tt"] * ntt * MW["H2O2"]
         S["S92"] = Flow(H2O2=h2o2_kg, H2O=h2o2_kg * (1 - P["h2o2_wt"]) / P["h2o2_wt"])
-        etoh_O = P["etoh_o_per_tt"] * S["S90"]["TT"]
-        effO, _ = react(mix(S["S90"], S["S92"], Flow(ETOH=etoh_O)), ["OX"]); S["S93"] = effO
-        sO = sep(effO, {"cake": {"TSUL": 0.995, "ETOH": 0.03, "H2O": 0.03}, "filtrate": None}); S["S94"] = sO["cake"]; S["S95"] = sO["filtrate"]
-        # ---- S: salt formation
+        S["S110"] = Flow(H2O=P["water_ox_per_tt"] * S["S90"]["TT"])
+        effO, _ = react(mix(S["S90"], S["S92"], S["S110"]), ["OX"]); S["S93"] = effO
+        etoh_O = P["etoh_ppt_per_tt"] * S["S90"]["TT"]
+        S["S105"] = Flow(ETOH=etoh_O)
+        sO = sep(mix(effO, S["S105"]), {"cake": {"TSUL": 0.995, "ETOH": 0.03, "H2O": 0.03}, "filtrate": None}); S["S94"] = sO["cake"]; S["S95"] = sO["filtrate"]
+        # ---- S: salt formation (the mother liquor of the recrystallisation returns here)
         ntsul = kmol("TSUL", S["S94"]["TSUL"])
         hcl_S = P["hcl_salt_per_tsul"] * ntsul * MW["HCL"]
         S["S96"] = Flow(HCL=hcl_S)
         etoh_S = P["etoh_s_per_tsul"] * S["S94"]["TSUL"]
-        effS, _ = react(mix(S["S94"], S["S96"], Flow(ETOH=etoh_S)), ["SALT"]); S["S97"] = effS
+        S["S119"] = Flow(R["ml"])
+        S["S106"] = Flow(ETOH=max(etoh_S - S["S119"].get("ETOH", 0.0), 0.0))
+        effS, _ = react(mix(S["S94"], S["S96"], S["S106"], S["S119"]), ["SALT"]); S["S97"] = effS
         sS = sep(effS, {"cake": {"THCL": 0.995, "ETOH": 0.02}, "filtrate": None}); S["S98"] = sS["cake"]; S["S99"] = sS["filtrate"]
-        sS2 = sep(S["S98"], {"vap": {"ETOH": P["dryer_etoh_removal"], "H2O": 0.9}, "prod": None}); S["S100"] = sS2["vap"]; S["S101"] = sS2["prod"]
+        # ---- X: recrystallisation to the pharma grade (water/ethanol, carbon, cooling): ASSUMED
+        S["S113"] = Flow(H2O=P["water_x_per_crude"] * S["S98"]["THCL"])
+        etoh_X = P["etoh_x_per_crude"] * S["S98"]["THCL"]
+        S["S114"] = Flow(ETOH=etoh_X)
+        sX = sep(mix(S["S98"], S["S113"], S["S114"]), {"cake": {"THCL": P["xr_yield"], "ETOH": 0.02, "H2O": 0.02}, "ml": None})
+        S["S115"] = sX["cake"]; S["S116"] = sX["ml"]
+        S["S118"] = Flow({c: v * P["ml_purge"] for c, v in S["S116"].items()})
+        newR_ml = Flow({c: v * (1 - P["ml_purge"]) for c, v in S["S116"].items()})
+        sS2 = sep(S["S115"], {"vap": {"ETOH": P["dryer_etoh_removal"], "H2O": 0.9}, "prod": None}); S["S100"] = sS2["vap"]; S["S101"] = sS2["prod"]
+        # ---- N: neutralise the sulfuric acid and HCl of the salt filtrate before the ethanol column
+        nbase = kmol("HCL", S["S99"].get("HCL", 0.0)) + 2 * kmol("H2SO4", S["S99"].get("H2SO4", 0.0))
+        S["S120"] = naoh_sol(nbase * MW["NAOH"])
+        effN, _ = react(mix(S["S99"], S["S120"]), ["NEUT_W1", "NEUT_W2"]); S["S121"] = effN
         # ---- E: ethanol recovery
-        sEt = sep(mix(S["S95"], S["S99"], S["S100"]), {"etoh": {"ETOH": P["etoh_recovery"]}, "ww": None}); S["S102"] = sEt["etoh"]; S["S103"] = sEt["ww"]
-        etoh_dem = etoh_T + etoh_O + etoh_S
-        # ethanol supply: recovered streams of T (S82) and E (S102), split to T, O, S in proportion; fresh makes up
+        sEt = sep(mix(S["S95"], S["S121"], S["S100"], S["S118"]), {"etoh": {"ETOH": P["etoh_recovery_col"]}, "ww": None}); S["S102"] = sEt["etoh"]; S["S103"] = sEt["ww"]
+        etoh_dem = etoh_T + etoh_O + etoh_S - S["S119"].get("ETOH", 0.0) + etoh_X
+        # ---- W: effluent neutralisation
+        wmix = mix(S["S28"], S["S48"], S["S69"], S["S91"], S["S103"])
+        net = kmol("HCL", wmix.get("HCL", 0.0)) + 2 * kmol("H2SO4", wmix.get("H2SO4", 0.0)) - kmol("NAOH", wmix.get("NAOH", 0.0))
+        S["S122"] = naoh_sol(max(net, 0.0) * MW["NAOH"]) if net > 0 else Flow()
+        hcl_need = max(-net, 0.0) * MW["HCL"]
+        S["S123"] = Flow(HCL=hcl_need, H2O=hcl_need * (1 - P["hcl_acid_wt"]) / P["hcl_acid_wt"]) if net < 0 else Flow()
+        effW, _ = react(mix(wmix, S["S122"], S["S123"]), ["NEUT_W1", "NEUT_W2"]); S["S124"] = effW
+        # ethanol supply: recovered streams of T (S82) and E (S102), split to the four users; fresh makes up
         etoh_rec = mix(S["S82"], S["S102"]).get("ETOH", 0.0)
         tot_fresh = max(etoh_dem - etoh_rec, 0.0)
         S["S104"] = Flow(ETOH=tot_fresh)
@@ -349,7 +376,7 @@ def solve():
         #  the fresh feed is S104 and the recovered is S82+S102 into the same header)
         # convergence update
         new = dict(nh3=newR_nh3, mf=newR_mf, oca=mix(newR_oca_C, newR_oca_D), dek=newR_dek, bu=newR_bu, acid=newR_acid,
-                   ea=newR_ea, cs2=newR_cs2, etoh=Flow(ETOH=etoh_rec), hclint=S["S73"], gda=g)
+                   ea=newR_ea, cs2=newR_cs2, etoh=Flow(ETOH=etoh_rec), hclint=S["S73"], ml=newR_ml, gda=g)
         diff = 0.0
         for k in new:
             if k == "gda": diff += abs(new[k] - R[k]); continue
@@ -360,8 +387,7 @@ def solve():
     # internal HCl acid consumed / surplus: S73 total produced; consumers took S20 + S85
     used = S["S20"].get("HCL", 0.0) + S["S85"].get("HCL", 0.0)
     surplus = max(S["S73"]["HCL"] - used, 0.0)
-    S["S105"] = Flow(ETOH=P["etoh_o_per_tt"] * S["S90"]["TT"])
-    S["S106"] = Flow(ETOH=P["etoh_s_per_tsul"] * S["S94"]["TSUL"])
+    S["S77"] = Flow(ETOH=P["etoh_t_per_gda"] * S["S51"]["GDA"])
     return S, R, surplus, it
 
 
@@ -418,13 +444,17 @@ U = [
     ("RT2", "THIA", "ReactingChemicals", "Cyclisation with HCl (351 K)", ["S79", "S84", "S85", "S86"], ["S87"], "react", {"reactions": ["CYC"]}),
     ("RT3", "THIA", "ReactingChemicals", "Neutralisation to pH 7", ["S87", "S88"], ["S89"], "react", {"reactions": ["NEUT_HCL", "NEUT_AC"]}),
     ("FT2", "THIA", "SeparatingMechanically", "Thiothiamine filter", ["S89"], ["S90", "S91"], "sep", {"rec": {"S90": {"TT": 0.99, "H2O": 0.10}}}),
-    ("RO", "OXID", "ReactingChemicals", "Oxidation reactor (hydrogen peroxide, 298 K)", ["S90", "S92", "S105"], ["S93"], "react", {"reactions": ["OX"]}),
-    ("FO", "OXID", "SeparatingMechanically", "Thiamine sulfate filter (273 K)", ["S93"], ["S94", "S95"], "sep", {"rec": {"S94": {"TSUL": 0.995, "ETOH": 0.03, "H2O": 0.03}}}),
-    ("RS", "SALT", "ReactingChemicals", "Chloride hydrochloride reactor (ethanolic HCl, 333 K)", ["S94", "S96", "S106"], ["S97"], "react", {"reactions": ["SALT"]}),
+    ("RO", "OXID", "ReactingChemicals", "Oxidation reactor (hydrogen peroxide, 298 K)", ["S90", "S92", "S110"], ["S93"], "react", {"reactions": ["OX"]}),
+    ("FO", "OXID", "SeparatingMechanically", "Alcohol precipitation and thiamine sulfate filter (273 K)", ["S93", "S105"], ["S94", "S95"], "sep", {"rec": {"S94": {"TSUL": 0.995, "ETOH": 0.03, "H2O": 0.03}}}),
+    ("RS", "SALT", "ReactingChemicals", "Chloride hydrochloride reactor (ethanolic HCl, 333 K)", ["S94", "S96", "S106", "S119"], ["S97"], "react", {"reactions": ["SALT"]}),
     ("FS", "SALT", "SeparatingMechanically", "Product filter (273 K)", ["S97"], ["S98", "S99"], "sep", {"rec": {"S98": {"THCL": 0.995, "ETOH": 0.02}}}),
-    ("DS", "SALT", "Drying", "Vacuum dryer", ["S98"], ["S100", "S101"], "sep", {"rec": {"S100": {"ETOH": "dryer_etoh_removal", "H2O": 0.9}}}),
-    ("SE3", "SOLV", "Distilling", "Ethanol column (filtrates and dryer vapour)", ["S95", "S99", "S100"], ["S102", "S103"], "sep", {"rec": {"S102": {"ETOH": "etoh_recovery"}}}),
-    ("SPE", "SOLV", "SplittingMaterial", "Ethanol header (recovered and fresh, to the three users)", ["S82", "S102", "S104"], ["S77", "S105", "S106"], "split", {}),
+    ("XR", "SALT", "Separating", "Recrystallisation (water and ethanol, carbon, 353 K to 278 K), filter", ["S98", "S113", "S114"], ["S115", "S116"], "sep", {"rec": {"S115": {"THCL": "xr_yield", "ETOH": 0.02, "H2O": 0.02}}}),
+    ("SPM", "SALT", "SplittingMaterial", "Mother liquor split (95 % to the salt reactor, 5 % purge)", ["S116"], ["S119", "S118"], "split", {}),
+    ("DS", "SALT", "Drying", "Vacuum dryer", ["S115"], ["S100", "S101"], "sep", {"rec": {"S100": {"ETOH": "dryer_etoh_removal", "H2O": 0.9}}}),
+    ("RN", "SOLV", "ReactingChemicals", "Neutralisation of the salt filtrate (H2SO4, HCl) before the ethanol column", ["S99", "S120"], ["S121"], "react", {"reactions": ["NEUT_W1", "NEUT_W2"]}),
+    ("RW", "SOLV", "ReactingChemicals", "Effluent neutralisation", ["S28", "S48", "S69", "S91", "S103", "S123"], ["S124"], "react", {"reactions": ["NEUT_W1", "NEUT_W2"]}),
+    ("SE3", "SOLV", "Distilling", "Ethanol column (filtrates and dryer vapour)", ["S95", "S121", "S100", "S118"], ["S102", "S103"], "sep", {"rec": {"S102": {"ETOH": "etoh_recovery"}}}),
+    ("SPE", "SOLV", "SplittingMaterial", "Ethanol header (recovered and fresh, to the three users)", ["S82", "S102", "S104"], ["S77", "S105", "S106", "S114"], "split", {}),
 ]
 # feeds: id -> (title, [(stream, port)])
 FEEDS = {
@@ -433,12 +463,12 @@ FEEDS = {
     "MFF": ("Methyl formate make-up", [("S10", "out")]),
     "NAOMEF": ("Sodium methoxide 30 wt% in methanol", [("S12", "o1"), ("S30", "o2")]),
     "OCAF": ("2-Chloroaniline make-up", [("S17", "out")]),
-    "HCLAQF": ("Hydrochloric acid 33 wt% make-up (hydrogen-chloride-1)", [("S19", "o1"), ("S84", "o2")]),
+    "HCLAQF": ("Hydrochloric acid 33 wt% make-up (hydrogen-chloride-1)", [("S19", "o1"), ("S84", "o2"), ("S123", "o3")]),
     "HCLGF": ("Hydrogen chloride, anhydrous", [("S96", "out")]),
-    "WATERF": ("Process water", [("S21", "o1"), ("S72", "o2"), ("S86", "o3"), ("S108", "o4"), ("S109", "o5")]),
+    "WATERF": ("Process water", [("S21", "o1"), ("S72", "o2"), ("S86", "o3"), ("S108", "o4"), ("S109", "o5"), ("S110", "o6"), ("S113", "o7")]),
     "AMDHCLF": ("Acetamidine hydrochloride", [("S29", "out")]),
     "DEKF": ("3-Pentanone make-up", [("S34", "out")]),
-    "NAOHF": ("Sodium hydroxide 50 wt% solution (chlor-alkali-1)", [("S25", "o1"), ("S64", "o2"), ("S88", "o3"), ("S43", "o4")]),
+    "NAOHF": ("Sodium hydroxide 50 wt% solution (chlor-alkali-1)", [("S25", "o1"), ("S64", "o2"), ("S88", "o3"), ("S43", "o4"), ("S120", "o5")]),
     "BUF": ("1-Butanol make-up", [("S44", "out")]),
     "ABLF": ("alpha-Acetyl-gamma-butyrolactone", [("S52", "out")]),
     "CL2F": ("Chlorine (chlor-alkali-1)", [("S53", "out")]),
@@ -455,23 +485,39 @@ PRODUCTS = {  # id: (title, category, [(stream, port)])
     "CO2V": ("Carbon dioxide vent of the ring opening", "off_gas", [("S60", "in")]),
     "RESID": ("Organic residues to incineration", "solid_waste", [("S9", "o1"), ("S42", "o2"), ("S50", "o3"), ("S83", "o4")]),
     "SOLIDW": ("Sodium chloride cake to landfill", "solid_waste", [("S32", "in")]),
-    "WW": ("Aqueous effluents to wastewater treatment", "wastewater", [("S28", "o1"), ("S48", "o2"), ("S69", "o3"), ("S91", "o4"), ("S103", "o5")]),
+    "WW": ("Aqueous effluents to wastewater treatment", "wastewater", [("S124", "in")]),
 }
 STREAM_TITLES = {}
 
 
-def duties(S, scale):
-    """ASSUMED utility duties per block (kW): steam for the overhead of each recovery, power by throughput."""
-    over = {"APN": ["S5", "S8"], "FORM": ["S14", "S15"], "PYR": ["S39", "S40", "S41"], "GDA": ["S49"],
-            "CK": ["S62", "S70"], "THIA": ["S81", "S82"], "SOLV": ["S102"], "SALT": ["S100"]}
-    ref = 1.0  # extra boil-up as reflux ratio (ASSUMED 1, i.e. twice the latent heat)
-    out = {}
-    for blk, lst in over.items():
-        q = 0.0
-        for sid in lst:
-            for c, m in S[sid].items():
-                q += m * scale * LAT.get(c, 400) * (1 + ref) / 3600.0
-        out[blk] = q
+HEAT_UP = {"RB": 343.15, "RD": 323.15, "RE": 373.15, "RK2": 413.15, "RT2": 351.15, "RS": 333.15, "RT1": 323.15}
+OVER = {"SA1": ["S5"], "SA2": ["S8"], "SB": ["S14", "S15"], "SD": ["S39", "S40", "S41"], "SE2": ["S49"], "SK3": ["S62"],
+        "SK5": ["S70"], "ST": ["S81", "S82"], "SE3": ["S102"], "DS": ["S100"]}
+DH_NEUT = 57.1      # kJ/mol of NaOH neutralised by a strong acid (textbook value, 298 K)
+DH_OX = 907.0       # kJ/mol of thiothiamine: S0 + 3 H2O2 -> H2SO4 + 2 H2O from formation enthalpies (DESIGN.md L-2)
+NEUT_STEPS = {"RF": ("S25", "NAOH"), "RQ": ("S64", "NAOH"), "RT3": ("S88", "NAOH"), "RN": ("S120", "NAOH"), "RW": ("S123", "HCL")}
+
+
+def energy(S, scale):
+    """ASSUMED utility duties per step (kW): (utility, step, kind, kW). Steam only where a column or evaporator boils;
+    hot water at 353 K (not steam) on every step that holds carbon disulfide (RT1, ST)."""
+    out = []
+    reflux = 1.0   # ASSUMED: boil-up at twice the overhead's latent heat
+    for u, lst in OVER.items():
+        rf = 0.0 if u == "SA1" else reflux     # the ammonia flash has no reflux
+        q = sum(m * scale * LAT.get(c, 400) * (1 + rf) / 3600.0 for sid in lst for c, m in S[sid].items())
+        ut = "HWT" if u == "ST" else "MPS"
+        out.append((ut, u, "heat", q))
+        out.append(("CW", u, "cooling", 0.95 * q))
+    for u, T in HEAT_UP.items():
+        feed = sum(sum(S[i].values()) for un in U if un[0] == u for i in un[4]) * scale
+        q = feed * 2.5 * (T - 298.15) * 0.5 / 3600.0      # cp 2.5 kJ/(kg K) ASSUMED, half recovered
+        out.append(("HWT" if u == "RT1" else "MPS", u, "heat", q))
+    for u, (sid, comp) in NEUT_STEPS.items():
+        n = S[sid][comp] * scale / MW[comp]
+        out.append(("CW", u, "cooling", n * DH_NEUT * 1000.0 / 3600.0))
+    nox = 0.98 * S["S90"]["TT"] * scale / MW["TT"]
+    out.append(("CW", "RO", "cooling", nox * DH_OX * 1000.0 / 3600.0))
     return out
 
 
@@ -505,14 +551,15 @@ def write_files(S, scale, it):
         if pmi: d["pmi_class"] = pmi
         comps.append(d)
     mat = {"schema": "cheme/process/v1", "kind": "materials", "components": comps,
-           "templates": [{"id": "all", "title": "Every component of the plant (each stream carries its own)", "components": list(COMP)}],
+           "templates": [{"id": "all", "title": "Every component of the plant (each stream carries its own)", "components": list(COMP)},
+                         {"id": "co2", "title": "The CO2 vent (an emission to air)", "components": ["CO2"]}],
            "property_method": {"adapter": "thermo", "status": "placeholder"}}
     hdr_m = ("# Components of thiamine-1. Schema cheme/process/v1 (`cheme schema process-materials`). Molar masses in\n"
              "# kg/kmol from IUPAC 2021 abridged standard atomic weights applied to the formula; CAS numbers where one is\n"
              "# registered for the species, otherwise none (intermediates named for this route only). GENERATED by\n"
              "# scripts/thiamine_balance.py: edit the script. No thermodynamic data are given: the balances are\n"
              "# mass, component and element balances only (DESIGN.md L-1).\n")
-    (HERE / "process" / "materials.yaml").write_text(hdr_m + yaml.safe_dump(mat, sort_keys=False, width=200), encoding="utf-8")
+    (HERE / "process" / "materials.yaml").write_text(hdr_m + yaml.safe_dump(mat, sort_keys=False, width=200), encoding="utf-8", newline="\n")
     # ---- reactions
     used = {r for u in U for r in u[7].get("reactions", [])}
     rx = []
@@ -531,7 +578,7 @@ def write_files(S, scale, it):
              "# the steps' (process/flowsheet.yaml, `conversion:`); their sources are the patents named in each\n"
              "# reaction's `sources` (DESIGN.md SRC-1..SRC-9). No heats of reaction are given (no open data read;\n"
              "# DESIGN.md L-2): `cheme process reactor-hazards` is therefore not run.\n")
-    (HERE / "process" / "reactions.yaml").write_text(hdr_r + yaml.safe_dump(rxdoc, sort_keys=False, width=250), encoding="utf-8")
+    (HERE / "process" / "reactions.yaml").write_text(hdr_r + yaml.safe_dump(rxdoc, sort_keys=False, width=250), encoding="utf-8", newline="\n")
     # ---- flowsheet
     blkof = {u[0]: u[1] for u in U}
     stream_from, stream_to = {}, {}
@@ -545,7 +592,6 @@ def write_files(S, scale, it):
     # duplicates of recycle streams (a stream consumed by one unit is produced by one)
     streams = []
     allids = sorted({s for u in U for s in u[4] + u[5]}, key=lambda x: int(x[1:]))
-    dur = duties(S, scale)
     thr = throughput(S, scale)
     steps, blocks_ports = [], {b: [] for b, _ in BLOCKS}
     Tmap = {"S1": (323.15, 18000.0), "S2": (323.15, 18000.0), "S4": (323.15, 18000.0), "S5": (323.15, 18000.0)}
@@ -563,18 +609,16 @@ def write_files(S, scale, it):
         if ba: blocks_ports[ba].append({"id": sid.lower(), "direction": "out"})
         if bb: blocks_ports[bb].append({"id": sid.lower(), "direction": "in"})
     # energy
-    ENERGY = []
+    ENERGY = energy(S, scale)
+    thr = throughput(S, scale)
     for blk, _ in BLOCKS:
-        first = next(u[0] for u in U if u[1] == blk)
-        if dur.get(blk, 0) > 0:
-            ENERGY.append(("MPS", blk, first, "steam", dur[blk]))
-            ENERGY.append(("CW", blk, first, "cooling", dur[blk] * 0.95))
-        # power: ASSUMED 0.02 kWh per kg of the block's reactor throughput plus the NH3 loop pump
-        p = P_POWER * thr[blk] / 1.0
+        step = next((u[0] for u in U if u[1] == blk and u[6] == "react"), next(u[0] for u in U if u[1] == blk))
+        p = P_POWER * thr[blk]
         if blk == "APN":
             nh3 = S["S2"]["NH3"] * scale + S["S5"]["NH3"] * scale
             p += nh3 * 18.0e6 / 600.0 / 0.6 / 3.6e6   # kW: pumping liquid NH3 to 18 MPa, 600 kg/m3, eta 0.6
-        ENERGY.append(("POWER", blk, first, "power", p))
+        ENERGY.append(("POWER", step, "power", p))
+    dur = {}
     # steps
     for u in U:
         uid, blk, cls, title, ins, outs, kind, extra = u
@@ -597,24 +641,25 @@ def write_files(S, scale, it):
             d = {"id": s.lower(), "direction": "out"}
             if blocks_ports_has(blocks_ports, blk, s, "out"): d["delegates"] = s.lower()
             ports.append(d)
-        for (ut, b, first, kind_e, q) in ENERGY:
-            if b == blk and first == uid:
-                ports.append({"id": f"q_{kind_e}", "direction": "in" if ut != "CW" else "out", "kind": "energy", "delegates": f"q_{kind_e}"})
+        for (ut, stp, kind_e, q) in ENERGY:
+            if stp == uid:
+                ports.append({"id": f"q_{kind_e}", "direction": "in" if ut != "CW" else "out", "kind": "energy", "delegates": f"q_{uid.lower()}_{kind_e}"})
         st["ports"] = ports
         steps.append(st)
     blocks = []
     for b, title in BLOCKS:
         bp = list(blocks_ports[b])
-        for (ut, bb, first, kind_e, q) in ENERGY:
-            if bb == b: bp.append({"id": f"q_{kind_e}", "direction": "in" if ut != "CW" else "out", "kind": "energy"})
+        for (ut, stp, kind_e, q) in ENERGY:
+            if blkof[stp] == b: bp.append({"id": f"q_{stp.lower()}_{kind_e}", "direction": "in" if ut != "CW" else "out", "kind": "energy"})
         blocks.append({"id": b, "title": title, "class": "ReactingChemicals" if b not in ("SOLV",) else "Distilling", "ports": bp})
     # feeds / products
     feeds = [{"id": fid, "title": t, "category": "raw_material", "ports": [{"id": p, "direction": "out"} for _, p in pl]} for fid, (t, pl) in FEEDS.items()]
     UT = {"POWER": ("Electric power", {"kind": "electricity"}, "in"), "MPS": ("MP steam 1100 kPa(a)", {"kind": "steam", "level": "MP"}, "in"),
+          "HWT": ("Tempered hot water 353 K (for the CS2 steps)", {"kind": "steam", "level": "LP"}, "in"),
           "CW": ("Cooling water return", {"kind": "cooling_water"}, "out")}
     uts, prods_cw = [], []
     for ut, (t, uk, _d) in UT.items():
-        ports = [{"id": blk.lower(), "direction": "out" if ut != "CW" else "in", "kind": "energy"} for (u2, blk, first, ke, q) in ENERGY if u2 == ut]
+        ports = [{"id": f"{stp.lower()}_{ke}", "direction": "out" if ut != "CW" else "in", "kind": "energy"} for (u2, stp, ke, q) in ENERGY if u2 == ut]
         (prods_cw if ut == "CW" else uts).append({"id": ut, "title": t, "category": "utility", "utility": uk, "ports": [dict(p, direction="in") if ut == "CW" else p for p in ports]})
     prods = [{"id": pid, "title": t, "category": cat, "ports": [{"id": p, "direction": "in"} for _, p in pl]} for pid, (t, cat, pl) in PRODUCTS.items()] + prods_cw
     # streams
@@ -622,18 +667,18 @@ def write_files(S, scale, it):
     for sid in allids:
         f = flows[sid]
         T, Pr = Tmap.get(sid, (298.15, 101.325))
-        sd = {"id": sid, "from": stream_from[sid], "to": stream_to[sid], "template": "all",
+        sd = {"id": sid, "from": stream_from[sid], "to": stream_to[sid], "template": "co2" if sid == "S60" else "all",
               "state": {"design": {
-                  "temperature": {"value": T, "provenance": "assumed", "source": "ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)"},
-                  "pressure": {"value": Pr, "provenance": "assumed", "source": "ambient default"},
+                  "temperature": {"value": T, "provenance": "assumed", "source": ("amination loop condition of US 5 434 291 A Example 2 (50 C), a reactor condition, not ambient" if sid in Tmap else "ambient default; operating temperatures of the reactors are in DESIGN.md (not modelled)")},
+                  "pressure": {"value": Pr, "provenance": "assumed", "source": ("amination loop condition (US 5 434 291 A: 15 to 23 MPa; 18 MPa(a) ASSUMED)" if sid in Tmap else "ambient default")},
                   "flow": {"value": round(f["flow"], 6), "provenance": "assumed", "source": src_prefix + "mass balance, conversions and recoveries of PARAMS, scaled to 2000 t/a (D-002)"},
                   "composition": {"basis": "mass_fraction", "values": {c: round(v, 8) for c, v in f["composition"].items()}, "provenance": "assumed",
                                   "source": src_prefix + "mass balance"}}}}
         streams.append(sd)
-    for (ut, blk, first, kind_e, q) in ENERGY:
-        src = f"{ut}.{blk.lower()}"; dst = f"{first}.q_{kind_e}"
-        if ut == "CW": src, dst = f"{first}.q_{kind_e}", f"CW.{blk.lower()}"
-        streams.append({"id": f"Q_{ut}_{blk}", "title": f"{kind_e} of {blk}", "kind": "energy", "from": src, "to": dst,
+    for (ut, stp, kind_e, q) in ENERGY:
+        src = f"{ut}.{stp.lower()}_{kind_e}"; dst = f"{stp}.q_{kind_e}"
+        if ut == "CW": src, dst = f"{stp}.q_{kind_e}", f"CW.{stp.lower()}_{kind_e}"
+        streams.append({"id": f"Q_{ut}_{stp}_{kind_e}", "title": f"{kind_e} of {stp}", "kind": "energy", "from": src, "to": dst,
                         "state": {"design": {"duty": {"value": round(q, 4), "provenance": "assumed",
                                                       "source": src_prefix + "ASSUMED utility duty (D-015)"}}}})
     # spec-free flowsheet
@@ -648,7 +693,7 @@ def write_files(S, scale, it):
              "# the script's mass balance (ADR 0027), every one ASSUMED or derived from patent examples named in\n"
              "# reactions.yaml and DESIGN.md. 10 blocks, 8 recycles (NH3, methyl formate, 2-chloroaniline, 3-pentanone,\n"
              "# butanol, acetic acid/water, ethyl acetate, CS2) and the ethanol header, converged by fixed-point iteration.\n")
-    (HERE / "process" / "flowsheet.yaml").write_text(hdr_f + yaml.safe_dump(fs, sort_keys=False, width=400), encoding="utf-8")
+    (HERE / "process" / "flowsheet.yaml").write_text(hdr_f + yaml.safe_dump(fs, sort_keys=False, width=400), encoding="utf-8", newline="\n")
     return flows, dur, thr, ENERGY
 
 
@@ -667,10 +712,10 @@ if __name__ == "__main__":
     prod = S["S101"]["THCL"] * scale
     print(f"iterations {it}; product {prod:.3f} kg/h; surplus internal HCl {surplus*scale:.3f} kg/h (basis)")
     cases = {"design": {sid: {"flow": round(f["flow"], 6), "composition": {c: round(v, 8) for c, v in f["composition"].items()}} for sid, f in flows.items()}}
-    for (ut, blk, first, kind_e, q) in ENERGY:
-        cases["design"][f"Q_{ut}_{blk}"] = {"duty": round(q, 4)}
+    for (ut, stp, kind_e, q) in ENERGY:
+        cases["design"][f"Q_{ut}_{stp}_{kind_e}"] = {"duty": round(q, 4)}
     target = os.environ.get("BALANCE_OUTPUT")
     if target:
-        Path(target).write_text(json.dumps({"contract": "balance-output/1", "script": "scripts/thiamine_balance.py", "cases": cases}, indent=1), encoding="utf-8")
+        Path(target).write_text(json.dumps({"contract": "balance-output/1", "script": "scripts/thiamine_balance.py", "cases": cases}, indent=1), encoding="utf-8", newline="\n")
     (HERE / "lca").mkdir(exist_ok=True)
-    (HERE / "lca" / "utilities.json").write_text(json.dumps({"duties_kW_steam": dur, "throughput_kg_h": thr}, indent=1), encoding="utf-8")
+    (HERE / "lca" / "utilities.json").write_text(json.dumps({"duties_kW": [list(e) for e in ENERGY], "throughput_kg_h": thr}, indent=1) + "\n", encoding="utf-8", newline="\n")

@@ -4,35 +4,35 @@ Per kg of THCL (component THCL): 250 kg/h.
 
 | metric | kg/kg |
 |---|---|
-| PMI | 25.47 |
-| PMI reagents | 6.879 |
-| PMI solvents | 3.233 |
-| PMI water | 15.36 |
+| PMI | 30.8 |
+| PMI reagents | 7.887 |
+| PMI solvents | 3.09 |
+| PMI water | 19.83 |
 | PMI consumables | 0 |
 | PMI unclassified | 0 |
-| complete E-factor (cEF = PMI - 1) | 24.47 |
-| simple E-factor (sEF, no solvents or water) | 5.879 |
-| solvent intensity | 3.233 |
-| water intensity | 15.36 |
+| complete E-factor (cEF = PMI - 1) | 29.8 |
+| simple E-factor (sEF, no solvents or water) | 6.887 |
+| solvent intensity | 3.09 |
+| water intensity | 19.83 |
 
-Solvents leaving the plant (kg/kg): recovered 2.767, incinerated 0.4826, other waste 0.8374, in product 0.002674
+Solvents leaving the plant (kg/kg): recovered 3.159, incinerated 0.3993, other waste 0.4936, in product 0.001832
 
 Classes: ACN reagents (reactant of APN); NH3 reagents (reactant of APN); MF reagents (reactant of FORM); MEOH solvents (declared pmi_class solvent); NAOME reagents (reactant of FORM); OCA reagents (reactant of ENAM); HCL reagents (reactant of NEUT1); H2O water (formula H2O); AMDHCL reagents (reactant of LIB); DEK solvents (declared pmi_class solvent); NAOH reagents (reactant of HYD); NBUOH solvents (declared pmi_class solvent); ABL reagents (reactant of CHL); CL2 reagents (reactant of CHL); HOAC reagents (reactant of OPEN); EA solvents (declared pmi_class solvent); CS2 reagents (reactant of DTC); H2O2 reagents (reactant of OX); ETOH solvents (declared pmi_class solvent)
 
-Left out (utilities): POWER, MPS.
+Left out (utilities): POWER, MPS, HWT.
 
 | step | PMI (kg/kg final product) | reagents | solvents | water | consumables | unclassified | upstream | cumulative PMI |
 |---|---|---|---|---|---|---|---|---|
-| APN | 0.526 | 0.526 | 0 | 0 | 0 | 0 | - | 0.526 |
-| FORM | 1.76 | 0.9923 | 0.7675 | 0 | 0 | 0 | APN | 2.286 |
-| ENAM | 9.51 | 0.3235 | 0 | 9.186 | 0 | 0 | APN, CK, FORM, PYR | 17.01 |
-| PYR | 2.956 | 1.475 | 1.481 | 0 | 0 | 0 | APN, CK, ENAM, FORM | 17.01 |
-| GDA | 1.475 | 0.2667 | 0.1415 | 1.067 | 0 | 0 | APN, CK, ENAM, FORM, PYR | 18.49 |
-| CK | 2.264 | 1.569 | 0.1117 | 0.5836 | 0 | 0 | - | 2.264 |
-| THIA | 5.149 | 1.024 | 0 | 4.125 | 0 | 0 | APN, CK, ENAM, FORM, GDA, OXID, PYR, SALT, SOLV | 25.47 |
-| OXID | 0.7986 | 0.3993 | 0 | 0.3993 | 0 | 0 | APN, CK, ENAM, FORM, GDA, PYR, SALT, SOLV, THIA | 25.47 |
-| SALT | 0.3047 | 0.3047 | 0 | 0 | 0 | 0 | APN, CK, ENAM, FORM, GDA, OXID, PYR, SOLV, THIA | 25.47 |
-| SOLV | 0.731 | 0 | 0.731 | 0 | 0 | 0 | APN, CK, ENAM, FORM, GDA, OXID, PYR, SALT, THIA | 25.47 |
+| APN | 0.769 | 0.769 | 0 | 0 | 0 | 0 | - | 0.769 |
+| FORM | 2.437 | 1.318 | 1.119 | 0 | 0 | 0 | APN | 3.206 |
+| ENAM | 10.04 | 0.4298 | 0 | 9.615 | 0 | 0 | APN, CK, FORM, PYR | 18.47 |
+| PYR | 3.029 | 1.511 | 1.518 | 0 | 0 | 0 | APN, CK, ENAM, FORM | 18.47 |
+| GDA | 0.9103 | 0.1913 | 0.1451 | 0.5739 | 0 | 0 | APN, CK, ENAM, FORM, PYR | 19.38 |
+| CK | 2.188 | 1.578 | 0.1124 | 0.4976 | 0 | 0 | - | 2.188 |
+| THIA | 5.18 | 1.03 | 0 | 4.15 | 0 | 0 | APN, CK, ENAM, FORM, GDA, OXID, PYR, SALT, SOLV | 30.8 |
+| OXID | 4.138 | 0.4017 | 0 | 3.736 | 0 | 0 | APN, CK, ENAM, FORM, GDA, PYR, SALT, SOLV, THIA | 30.8 |
+| SALT | 1.195 | 0.3066 | 0 | 0.8889 | 0 | 0 | APN, CK, ENAM, FORM, GDA, OXID, PYR, SOLV, THIA | 30.8 |
+| SOLV | 0.9129 | 0.351 | 0.1959 | 0.366 | 0 | 0 | APN, CK, ENAM, FORM, GDA, OXID, PYR, SALT, THIA | 30.8 |
 
 Atom economy (Trost 1991):
 - APN: APN 1 (desired)
@@ -53,8 +53,10 @@ Atom economy (Trost 1991):
 - SALT: THCL 0.7747 (desired), H2SO4 0.2253
 - NEUT_Q: NAOAC 0.8199, H2O 0.1801
 - NEUT_QH: NACL 0.7644, H2O 0.2356
+- NEUT_W1: NACL 0.7644, H2O 0.2356
+- NEUT_W2: NA2SO4 0.7977, H2O 0.2023
 - NEUT_F: NACL 0.7644, H2O 0.2356
 
 Reaction mass efficiency (Constable et al. 2002):
-- RT1: DTC 0.8442 (412.938 kg/h formed from 489.159 kg/h of CK, CS2, GDA)
-- RS: THCL 0.6197 (251.256 kg/h formed from 405.447 kg/h of HCL, TSUL)
+- RT1: DTC 0.8442 (415.45 kg/h formed from 492.135 kg/h of CK, CS2, GDA)
+- RS: THCL 0.6197 (252.785 kg/h formed from 407.914 kg/h of HCL, TSUL)

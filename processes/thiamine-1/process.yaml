@@ -8,14 +8,14 @@ summary: >-
   through the 2-chlorophenyl enamine and acetamidine, then CS2 and 3-chloro-4-oxopentyl acetate, H2O2 oxidation
   and ethanolic HCl. Balanced BFD and PFD, PMI, cradle-to-gate LCI; most yields and all solvents ASSUMED.
 description: |
-  Route (all current commercial thiamine follows it; Ullmann's chapter named in the issue is not reproduced here):
+  Route (the one of the patents cited below; the issue reports it as the route of all current commercial thiamine):
   1. Pyrimidine part. Acrylonitrile and a 25-fold molar excess of liquid ammonia over an acidic ion exchanger
      (50 C, 18 MPa; US 5 434 291 A Example 2) give 3-aminopropionitrile, 79.6 % of the converted acrylonitrile
-     (20.4 % to the bis-adduct, a residue). It is formylated with methyl formate and sodium methoxide in methanol
-     to the sodium enolate (92.5 %, US 3 954 756 A), turned in water at pH 1.2 to 1.5 with 2-chloroaniline and HCl
+     (20.4 % to the bis-adduct, a residue). It is formylated with methyl formate (4.8 mol) and sodium methoxide in methanol
+     to the sodium enolate (about 65 %, derived from US 3 954 756 A Example 3, run without carbon monoxide), turned in water at pH 1.2 to 1.5 with 2-chloroaniline and HCl
      into the crystalline enamine (93 %, US 4 716 243 A), and closed with two equivalents of acetamidine to
      2-methyl-4-amino-5-formylaminomethylpyrimidine (90 % ASSUMED within 83 to 95 %); 2-chloroaniline is
-     recovered and recycled. Aqueous NaOH in butanol (EP 1 841 745 B1) releases the Grewe diamine (98 %) and
+     recovered and recycled. 1.05 mol NaOH (25 wt%) in butanol (EP 1 841 745 B1 Example 16) releases the Grewe diamine (96.2 %) and
      sodium formate.
   2. Side chain. alpha-Acetyl-gamma-butyrolactone is chlorinated with Cl2 and opened with acetic acid and water
      at 140 C (US 11 618 727 B2 Example 1, 93 % over both steps); the acid is recovered, the residue quenched with
@@ -23,13 +23,13 @@ description: |
      the plant.
   3. Thiazole build-up and salt (US 11 834 425 B2, continuous flow, Example 1: diamine : CS2 : chloroketone
      1 : 1.3 : 1.2, overall 70.2 % from the diamine): addition at 50 C, filtration, HCl cyclisation and
-     hydrolysis to thiothiamine at pH 7, oxidation with H2O2 to thiamine sulfate, ethanolic HCl to the chloride
-     hydrochloride, filtration and vacuum drying; ethanol, CS2, butanol, 3-pentanone, ethyl acetate and
+     hydrolysis to thiothiamine at pH 7, oxidation with H2O2 (3.15 mol, in water) to thiamine sulfate, ethanolic HCl to the chloride
+     hydrochloride, recrystallisation from water and ethanol, filtration and vacuum drying; ethanol, CS2, butanol, 3-pentanone, ethyl acetate and
      ammonia are recovered by distillation.
   The flowsheet is a mass balance, not a simulation: conversions and recoveries are given, the balances
   (mass, component, C/H/N/O/S/Cl/Na elements) close in cheme, and eight recycles are solved in
   scripts/thiamine_balance.py. No heats of reaction or thermodynamic data are used (DESIGN.md L-1, L-2).
-families: [oxygenates]
+families: [nitrogen-organics]
 keywords: [thiamine, vitamin B1, Grewe diamine, acrylonitrile, carbon disulfide, thiothiamine, 3-chloro-4-oxopentyl acetate, hydrogen peroxide, vitamin, active pharmaceutical ingredient, feed additive, continuous, concept]
 facets:
   feedstock_basis: [fossil, electricity, water]
@@ -44,43 +44,44 @@ validation:
   status: unreviewed
   notes: >-
     Concept continuous flowsheet with closed mass, component and element balances (cheme validate 0 errors;
-    cheme process streams: every block and step closes with reaction extents). All 125 stream values and the
+    cheme process streams: every block and step closes with reaction extents). All stream values and the
     utility duties are ASSUMED values written by scripts/thiamine_balance.py from conversions and recoveries
     (patent examples where named in reactions.yaml, otherwise ASSUMED); cheme propagate does not recalculate
     them. No heats of reaction, no thermodynamics, no TD24: thermal screening of the H2O2 oxidation, the CS2
     addition and the chlorination is not done (DESIGN.md L-2). The cradle-to-gate LCI maps the purchased
     inputs that exist in the library to their producers and leaves the others open as gaps. Not reviewed.
-    Needs cheme-as-code 1.14.
+    Needs cheme-as-code 1.14 (checked with the library pin 067587f).
 chemistry:
   inputs:
-    - {chemical: acrylonitrile, role: feedstock, inventory_key: "feed:ACNF", note: "Acrylonitrile (acrylonitrile-1), 0.396 kg/kg"}
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Ammonia make-up (ammonia-1), 0.129 kg/kg; the 25:1 loop is recycled at 99.5 %"}
-    - {chemical: methyl-formate, role: feedstock, inventory_key: "feed:MFF", note: "Methyl formate make-up, 0.662 kg/kg (no library producer)"}
-    - {chemical: sodium-methoxide, role: feedstock, inventory_key: "feed:NAOMEF", note: "Sodium methoxide 30 wt% in methanol, 2.88 kg/kg, formylation and acetamidine liberation (no library producer)"}
-    - {chemical: 2-chloroaniline, role: feedstock, inventory_key: "feed:OCAF", note: "2-Chloroaniline make-up, 0.112 kg/kg (recycled at about 90 %; no library producer)"}
-    - {chemical: acetamidine-hydrochloride, role: feedstock, inventory_key: "feed:AMDHCLF", note: "Acetamidine hydrochloride, 0.936 kg/kg (no library producer)"}
-    - {chemical: 3-pentanone, role: feedstock, inventory_key: "feed:DEKF", note: "3-Pentanone make-up (antisolvent), 0.229 kg/kg"}
-    - {chemical: n-butanol, role: feedstock, inventory_key: "feed:BUF", note: "1-Butanol make-up, 0.141 kg/kg"}
-    - {chemical: alpha-acetyl-gamma-butyrolactone, role: feedstock, inventory_key: "feed:ABLF", note: "alpha-Acetyl-gamma-butyrolactone, 0.721 kg/kg (no library producer)"}
-    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2F", note: "Chlorine (chlor-alkali-1), 0.387 kg/kg"}
-    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HOACF", note: "Acetic acid make-up (acetic-acid-1), 0.397 kg/kg"}
+    - {chemical: acrylonitrile, role: feedstock, inventory_key: "feed:ACNF", note: "Acrylonitrile (acrylonitrile-1), 0.579 kg/kg"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Ammonia make-up (ammonia-1), 0.190 kg/kg; the 27:1 loop is recycled at 99.5 %"}
+    - {chemical: methyl-formate, role: feedstock, inventory_key: "feed:MFF", note: "Methyl formate make-up, 0.838 kg/kg (no library producer)"}
+    - {chemical: sodium-methoxide, role: feedstock, inventory_key: "feed:NAOMEF", note: "Sodium methoxide 30 wt% in methanol, 3.43 kg/kg, formylation and acetamidine liberation (no library producer)"}
+    - {chemical: 2-chloroaniline, role: feedstock, inventory_key: "feed:OCAF", note: "2-Chloroaniline make-up, 0.115 kg/kg (recycled at about 90 %; no library producer)"}
+    - {chemical: acetamidine-hydrochloride, role: feedstock, inventory_key: "feed:AMDHCLF", note: "Acetamidine hydrochloride, 0.962 kg/kg (no library producer)"}
+    - {chemical: 3-pentanone, role: feedstock, inventory_key: "feed:DEKF", note: "3-Pentanone make-up (antisolvent), 0.235 kg/kg"}
+    - {chemical: n-butanol, role: feedstock, inventory_key: "feed:BUF", note: "1-Butanol make-up, 0.145 kg/kg"}
+    - {chemical: alpha-acetyl-gamma-butyrolactone, role: feedstock, inventory_key: "feed:ABLF", note: "alpha-Acetyl-gamma-butyrolactone, 0.727 kg/kg (no library producer)"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2F", note: "Chlorine (chlor-alkali-1), 0.390 kg/kg"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HOACF", note: "Acetic acid make-up (acetic-acid-1), 0.401 kg/kg"}
     - {chemical: ethyl-acetate, role: feedstock, inventory_key: "feed:EAF", note: "Ethyl acetate make-up, 0.112 kg/kg"}
-    - {chemical: carbon-disulfide, role: feedstock, inventory_key: "feed:CS2F", note: "Carbon disulfide make-up, 0.330 kg/kg (no library producer)"}
-    - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "feed:H2O2F", note: "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1), 0.797 kg/kg"}
-    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ETOHF", note: "Ethanol make-up (ethanol-1), 0.729 kg/kg"}
-    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLAQF", note: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), 0.890 kg/kg, after the 0.267 kg/kg made by the chlorination"}
-    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLGF", note: "Hydrogen chloride, anhydrous, 0.304 kg/kg (ethanolic HCl of the salt step; no library producer of the anhydrous grade)"}
-    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% (chlor-alkali-1), 1.87 kg/kg of solution"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:WATERF", note: "Process water, 13.4 kg/kg"}
+    - {chemical: carbon-disulfide, role: feedstock, inventory_key: "feed:CS2F", note: "Carbon disulfide make-up, 0.333 kg/kg (no library producer)"}
+    - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "feed:H2O2F", note: "Hydrogen peroxide 50 wt% (hydrogen-peroxide-1), 0.804 kg/kg (3.15 mol per mol thiothiamine)"}
+    - {chemical: ethanol, role: feedstock, inventory_key: "feed:ETOHF", note: "Ethanol make-up (ethanol-1), 0.196 kg/kg (about 6 kg/kg circulate)"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLAQF", note: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), 1.25 kg/kg, after the 0.27 kg/kg made by the chlorination"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLGF", note: "Hydrogen chloride, anhydrous, 0.307 kg/kg (ethanolic HCl of the salt step; no library producer of the anhydrous grade)"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% (chlor-alkali-1), 2.40 kg/kg of solution"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATERF", note: "Process water, 17.4 kg/kg"}
   outputs:
-    - {chemical: thiamine-chloride-hydrochloride, role: main-product, inventory_key: "product:THCL", note: "product:THCL: thiamine chloride hydrochloride 99.7 wt% (0.27 wt% ethanol), dried, to packing"}
-    - {chemical: methanol, role: co-product, inventory_key: "product:MEOHR", note: "Recovered methanol, 2.76 kg/kg (the solvent of the methoxide solutions plus the methanol released); economic allocation with ASSUMED prices"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluents (NaCl, sodium formate and acetate, sulfate, traces of organics and 2-chloroaniline), 19.3 kg/kg"}
-    - {chemical: carbon-dioxide, role: waste, inventory_key: "product:CO2V", note: "CO2 of the ring opening, 0.231 kg/kg, vented"}
+    - {chemical: thiamine-chloride-hydrochloride, role: main-product, inventory_key: "product:THCL", note: "product:THCL: thiamine chloride hydrochloride after one recrystallisation, dried, to packing; impurities are not modelled (the pharmacopoeial grade is not demonstrated)"}
+    - {chemical: methanol, role: co-product, inventory_key: "product:MEOHR", note: "Recovered methanol, 3.16 kg/kg (the solvent of the methoxide solutions plus the methanol released; modelled as pure methanol, its purity ASSUMED); economic allocation with ASSUMED prices"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised aqueous effluent (NaCl, Na2SO4, formate and acetate, ethanol, butanol, traces of 2-chloroaniline), 24.3 kg/kg"}
+    - {chemical: carbon-dioxide, role: waste, inventory_key: "product:CO2V", note: "CO2 of the ring opening, 0.233 kg/kg, vented (fossil carbon)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "2.1 kWh/kg (ASSUMED 0.03 kWh per kg of reactor throughput plus the ammonia loop's pumping)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "13.2 kWh/kg of MP steam heat for the solvent recoveries (ASSUMED, latent heat at twice the overhead)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "12.5 kWh/kg removed (95 % of the steam's heat; reaction heats not counted)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "2.3 kWh/kg (ASSUMED 0.03 kWh per kg of reactor throughput plus the ammonia loop's pumping)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "14.4 kWh/kg of MP steam heat for the solvent recoveries and the reactors' heat-up (ASSUMED, latent heat at twice the overhead)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HWT", note: "1.1 kWh/kg as tempered hot water at 353 K for the CS2 steps (heated by LP steam), ASSUMED"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "15.4 kWh/kg removed (95 % of the columns' steam heat, the neutralisation heats and the oxidation heat of 907 kJ/mol thiothiamine)"}
 basis:
   capacity: "2000 t/a thiamine chloride hydrochloride, 250 kg/h in 8000 h, continuous year averages, ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000
