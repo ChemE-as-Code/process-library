@@ -295,11 +295,14 @@ that a declared proxy discloses but does not bridge. A scenario missing data the
 is not comparable as well.
 
 CI (`.github/workflows/validate.yml`, on pull requests, pushes to main, weekly and by hand):
-each `processes/*/plant.yaml` is validated with `cheme` in its folder, one job per plant. A
+each `processes/*/plant.yaml` is validated with `cheme` in its folder, one job per plant, the
+slowest first and the slowest few in three parallel parts (validate, LCA checks, gates). A
 change checks only the plant folders it touches (and their balance scripts; the engineering
-tests when a process they name changed); a change outside `processes/` and the documentation,
-the weekly and the manual run check every plant (`scripts/ci_scope.py`). A new push to a pull
-request cancels its older run. The library job runs the tests (including the Brightway round trip) and builds
+tests when a process they name or their test modules changed); a change to the registries
+(`chemicals/`, `coverage.yaml`, `lci/`, `markets/`, `taxonomy/`) or `tests/` checks no plant;
+any other change outside `processes/` and the documentation, the weekly and the manual run
+check every plant (`scripts/ci_scope.py`, ADR 0046). A new push to a pull
+request cancels its older run. The library job runs the tests on all cores (including the Brightway round trip) and builds
 the catalog and the LCI database, and the public catalog (`--public`: only processes with
 `publication.status: public` and a licence, placeholder footprints withheld; see CONTRIBUTING.md). Nothing is
 published. `.github/workflows/release.yml` (started by hand) drafts an LCI release with its
