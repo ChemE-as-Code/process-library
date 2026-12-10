@@ -1,0 +1,27 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:9066a764a2b8e3554cb9eca8bcffbf452131af9cb61c183973aae4907f6243c1
+# cheme-derived-from: process/flowsheet.yaml sha256:13346fc342cd18fb638f00cde390cde127358310bbb7739f3ad37b4c9ae15ac5
+# cheme-derived-from: process/materials.yaml sha256:88bd2c01d6993de8c106deb09e9dedaa8c7055a6f6d2c45ecba6cd298d4a4298
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: the DWSIM route takes no pseudocomponents and no property package is qualified for the
+# vacuum gas oil surrogates with hydrogen, H2S and water (DESIGN.md L-1). This file only records the
+# energy mode of the reactors (D-008): R-101 and R-102 are adiabatic (insulated, heat losses
+# neglected), their heat of reaction stays in the effluent with the quench gas, and their outlet
+# temperatures come from scripts/balance.py. The heaters' combustion steps B101 and B102 give their
+# heat to the process coils by Q1 and Q6.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 200 t/h of Johan Sverdrup vacuum gas oil (1.00 wt-% S) to LPG, naphtha, kerosene and diesel at 97.5 % overall conversion, start of run (D-002 to D-007)'
+    default: true
+
+specs:
+  R101: {}
+  R102: {}

@@ -1,0 +1,99 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:441efc24983d4340d30c6c60493e84e097c287c38c8ce0a0078fb07586070642
+#
+# The header of process/materials.yaml:
+# Components and templates of maleic-anhydride-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa.
+#
+# Property sources (DESIGN.md source register SRC-6, SRC-7):
+# - ideal-gas data (formation enthalpy and entropy at 298.15 K, the heat-capacity polynomial)
+#   from `cheme chemistry thermo` on the `chemicals` 1.5.2 / `thermo` packages of core's
+#   environment: ATcT, CRC, YAWS and WebBook formation data, Poling's (5th ed.) heat capacities,
+#   acrylic acid's fitted to thermo's TRCIG and dibutyl phthalate's to a Joback estimate;
+#   single facts with the package and the method named, not open data (library ADR 0037);
+# - maleic anhydride: thermo has no ideal-gas heat capacity of it. Its formation enthalpy is
+#   chemicals' gas value (-398.3 kJ/mol), which agrees with the NIST WebBook's solid value
+#   (-469.6 +/- 0.3 kJ/mol, Parks et al. 1950) plus its enthalpy of sublimation (71.5 +/- 5.0
+#   kJ/mol, Winstrom and Kulp 1949); cp_R is our quadratic through the four gas heat capacities
+#   the NIST WebBook lists (273.15 K 83.94, 298.15 K 90.04, 500 K 128.54, 800 K 159.65 J/(mol K);
+#   within 0.2 J/(mol K) of each), used to 800 K; S_298 is Joshi's (1970) statistical value
+#   quoted there (300.75 J/(mol K));
+# - normal boiling points from the CRC tables packaged in `chemicals` 1.5.2 (CRC_ORG for the
+#   organics and CO, CRC_INORG for O2, N2, Ar and water); CO2 has no CRC entry there and its
+#   194.7 K is the sublimation point of the Yaws table packaged in `chemicals` (194.67 K). The
+#   printed CRC Handbook and Yaws' handbook were not read here (library ADR 0037).
+# Liquids are not modelled thermally: the absorber, the stripper and the column are component
+# separators (core ADR 0070); their heats are scripts/balance.py's (D-007, D-008).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: n_butane
+    Label: n-Butane
+    CASRegistryNumber: 106-97-8
+    MolecularFormula: C4H10
+    MolecularWeight: {value: 58.124, unit: kg/kmol}
+    NormalBoilingPoint: {value: 272.65, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.998, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.3, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.6, unit: K}
+  - id: carbon_dioxide
+    Label: Carbon dioxide
+    CASRegistryNumber: 124-38-9
+    MolecularFormula: CO2
+    MolecularWeight: {value: 44.009, unit: kg/kmol}
+    NormalBoilingPoint: {value: 194.7, unit: K}
+  - id: maleic_anhydride
+    Label: Maleic anhydride
+    CASRegistryNumber: 108-31-6
+    MolecularFormula: C4H2O3
+    MolecularWeight: {value: 98.057, unit: kg/kmol}
+    NormalBoilingPoint: {value: 475.15, unit: K}
+  - id: acetic_acid
+    Label: Acetic acid
+    CASRegistryNumber: 64-19-7
+    MolecularFormula: C2H4O2
+    MolecularWeight: {value: 60.052, unit: kg/kmol}
+    NormalBoilingPoint: {value: 391.05, unit: K}
+  - id: acrylic_acid
+    Label: Acrylic acid
+    CASRegistryNumber: 79-10-7
+    MolecularFormula: C3H4O2
+    MolecularWeight: {value: 72.063, unit: kg/kmol}
+    NormalBoilingPoint: {value: 415.15, unit: K}
+  - id: dibutyl_phthalate
+    Label: Dibutyl phthalate
+    CASRegistryNumber: 84-74-2
+    MolecularFormula: C16H22O4
+    MolecularWeight: {value: 278.348, unit: kg/kmol}
+    NormalBoilingPoint: {value: 611.15, unit: K}

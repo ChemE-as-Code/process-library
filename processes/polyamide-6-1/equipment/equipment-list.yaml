@@ -3,25 +3,56 @@
 # with the duties the balance gives (per hour of the 50 kt/a design case, 6.25 t/h of chips).
 # Design pressures, temperatures and materials are not set yet (basic engineering). All values
 # ASSUMED unless a source is named (DESIGN.md).
-schema: cheme/equipment/v1
+schema: pac/equipment-list/0.2
+provenance: assumed
 equipment:
-  - {tag: V-101, type: Vessel, service: "VK tube feed tank: fresh molten caprolactam, acetic acid and the recovered concentrate, kept above 353 K under nitrogen",
-     notes: "7.0 t/h, 1.08 wt% water (D-004, D-007)."}
-  - {tag: R-101, type: Reactor, service: "VK tube (vertical, atmospheric, heat-transfer oil jackets and internal heaters): top zone with the water boiled off, reaction zones to 533 K",
-     notes: "EU POL BREF 2006: 15 to 20 h, below 300 C; at 17.5 h about 120 m3 of melt (ASSUMED 1000 kg/m3), one tube for 150 t/d; top zone 573 kW (Q1), reaction zones 33 kW (Q2, core) from the heat-transfer oil (D-004, D-008)."}
-  - {tag: E-101, type: HeatExchanger, service: "Reflux column and condenser on the VK tube's vapour (caprolactam back to the tube)",
-     notes: "75 kg/h of condensate, 42 kW to cooling water (Q3) (D-004)."}
-  - {tag: P-101, type: Pump, service: "Melt discharge pump (gear pump) to the strand die",
-     notes: "6.9 t/h of melt at 533 K; inside the 94 kW of P1 (ASSUMED, D-008)."}
-  - {tag: X-201, type: Package, service: "Strand die, water bath, strand cutter, cutting water loop and the fume scrubber",
-     notes: "1.17 MW to cooling water (Q4), 125 kW (P2, ASSUMED); 8 g caprolactam per t to air after the scrubber (EU POL BREF 2006 Table 9.3: 6 to 10 g/t) (D-006)."}
-  - {tag: E-301, type: HeatExchanger, service: "Extraction water heater to 373 K on LP steam",
-     notes: "685 kW (Q5) for the extraction's heat (D-006, D-008)."}
-  - {tag: C-301, type: Column, service: "Counter-current extraction column: chips down, demineralised water at 373 K up",
-     notes: "1.2 kg water per kg of chips (US 5 218 080 A); the chips from 10 to 0.45 wt% extractables on the dry chips (ASSUMED) and 12.5 wt% water (POL BREF 12 to 13 %); residence time not sized (D-006)."}
-  - {tag: D-401, type: Dryer, service: "Chip dryer with a closed hot-nitrogen loop at 393 K, condenser and cooling zone",
-     notes: "0.89 t/h of water evaporated to 0.06 wt% (ASSUMED); 725 kW LP steam (Q6), 923 kW to cooling water (Q7), 313 kW for the nitrogen blowers, conveying and silos (P4, ASSUMED) (D-006)."}
-  - {tag: T-501, type: Tank, service: "Evaporator feed tank (extract water, VK vapour condensate, dryer condensate)",
-     notes: "9.05 t/h, 7.5 wt% organics (D-007)."}
-  - {tag: E-501, type: Package, service: "Three-effect evaporator concentrating the extract water to 90 wt% caprolactam and oligomers, with condensers",
-     notes: "8.3 t/h of water evaporated; 2.08 MW LP steam at an economy of 2.5 (ASSUMED, Q8), 2.44 MW to cooling water (Q9), 50 kW (P5) (D-007)."}
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'VK tube feed tank: fresh molten caprolactam, acetic acid and the recovered concentrate, kept above 353 K under nitrogen'
+    note: '7.0 t/h, 1.08 wt% water (D-004, D-007).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'VK tube (vertical, atmospheric, heat-transfer oil jackets and internal heaters): top zone with the water boiled off, reaction zones to 533 K'
+    note: 'EU POL BREF 2006: 15 to 20 h, below 300 C; at 17.5 h about 120 m3 of melt (ASSUMED 1000 kg/m3), one tube for 150 t/d; top zone 573 kW (Q1), reaction zones 33 kW (Q2, core) from the heat-transfer oil (D-004, D-008).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Reflux column and condenser on the VK tube's vapour (caprolactam back to the tube)
+    note: '75 kg/h of condensate, 42 kW to cooling water (Q3) (D-004).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: Melt discharge pump (gear pump) to the strand die
+    note: '6.9 t/h of melt at 533 K; inside the 94 kW of P1 (ASSUMED, D-008).'
+  - id: eq_x201
+    TagName: X-201
+    type: Package
+    EquipmentDescription: 'Strand die, water bath, strand cutter, cutting water loop and the fume scrubber'
+    note: '1.17 MW to cooling water (Q4), 125 kW (P2, ASSUMED); 8 g caprolactam per t to air after the scrubber (EU POL BREF 2006 Table 9.3: 6 to 10 g/t) (D-006).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Extraction water heater to 373 K on LP steam
+    note: '685 kW (Q5) for the extraction''s heat (D-006, D-008).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Counter-current extraction column: chips down, demineralised water at 373 K up'
+    note: 1.2 kg water per kg of chips (US 5 218 080 A); the chips from 10 to 0.45 wt% extractables on the dry chips (ASSUMED) and 12.5 wt% water (POL BREF 12 to 13 %); residence time not sized (D-006).
+  - id: eq_d401
+    TagName: D-401
+    type: Dryer
+    EquipmentDescription: 'Chip dryer with a closed hot-nitrogen loop at 393 K, condenser and cooling zone'
+    note: '0.89 t/h of water evaporated to 0.06 wt% (ASSUMED); 725 kW LP steam (Q6), 923 kW to cooling water (Q7), 313 kW for the nitrogen blowers, conveying and silos (P4, ASSUMED) (D-006).'
+  - id: eq_t501
+    TagName: T-501
+    type: Tank
+    EquipmentDescription: 'Evaporator feed tank (extract water, VK vapour condensate, dryer condensate)'
+    note: '9.05 t/h, 7.5 wt% organics (D-007).'
+  - id: eq_e501
+    TagName: E-501
+    type: Package
+    EquipmentDescription: 'Three-effect evaporator concentrating the extract water to 90 wt% caprolactam and oligomers, with condensers'
+    note: '8.3 t/h of water evaporated; 2.08 MW LP steam at an economy of 2.5 (ASSUMED, Q8), 2.44 MW to cooling water (Q9), 50 kW (P5) (D-007).'

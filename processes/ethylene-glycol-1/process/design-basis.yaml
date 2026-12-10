@@ -4,23 +4,24 @@
 # vendor data; every decision is in DESIGN.md. The capacity is a per-unit-product
 # normalisation for the inventory, not a claim about a commercial plant (issue #172 notes).
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: MEG product at the MEG column top (fibre-grade quality aimed at), glycols-only plant (no high-purity EO product)
-  product_t_per_d: 1200                 # ASSUMED (D-002): normalisation basis, not an owner figure
+  product: {value: 1200, unit: t/d, provenance: assumed}                 # ASSUMED (D-002): normalisation basis, not an owner figure
   product_kg_per_h: 50000               # = 1200 t/d / 24 h; 400 kt/a at 8000 h/a
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Ethylene (pipeline, polymer grade)
     terminal: ETH
     source_of_values: ASSUMED (D-003); in the library, an olefins (steam cracker) process would supply it - none exists yet
-    composition_mol_percent: {C2H4: 99.95, C2H6: 0.05}   # ASSUMED; sulfur and acetylene below catalyst limits (not modelled)
-    conditions: {pressure_kPa_a: 2400, temperature_K: 298.15}   # ASSUMED pipeline delivery above loop pressure
+    composition: {basis: mole, unit: "%", values: {ethylene: 99.95, ethane_ethylene_impurity: 0.05}}   # ASSUMED; sulfur and acetylene below catalyst limits (not modelled)
+    conditions: {pressure: {value: 2400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED pipeline delivery above loop pressure
   - name: Oxygen (pipeline GOX)
     terminal: OXY
     source_of_values: "library process asu-1 (product GOXP: >= 99.5 mol% O2 at 30 barg), D-003"
-    composition_mol_percent: {O2: 99.5, Ar: 0.5}           # rest counted as argon
-    conditions: {pressure_kPa_a: 2400, temperature_K: 298.15}   # let down from the asu-1 pipeline pressure
+    composition: {basis: mole, unit: "%", values: {oxygen: 99.5, ar: 0.5}}           # rest counted as argon
+    conditions: {pressure: {value: 2400, unit: "kPa{a}"}, temperature: {value: 298.15, unit: K}}   # let down from the asu-1 pipeline pressure
   - name: Methane (ballast make-up)
     terminal: MET
     source_of_values: ASSUMED pure methane (natural gas impurities neglected, D-004)
@@ -50,14 +51,14 @@ products:
     terminal: WW
     use: "to biological waste water treatment (BREF LVOC 7.3.2.2)"
 utilities:
-  - {name: MP steam import, pressure_kPa_a: 2800, saturation_K: 503.6, use: "reboilers of the drying and glycol columns (D-008)", note: ASSUMED level}
-  - {name: Steam raised in R-101, pressure_kPa_a: 2800, use: "EO stripper, CO2 regenerator, evaporators, MEG column (internal, D-008)", note: ASSUMED level}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-008)}
+  - {name: MP steam import, pressure: {value: 2800, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 503.6, unit: K, provenance: assumed}, use: "reboilers of the drying and glycol columns (D-008)", note: ASSUMED level}
+  - {name: Steam raised in R-101, pressure: {value: 2800, unit: "kPa{a}", provenance: assumed}, use: "EO stripper, CO2 regenerator, evaporators, MEG column (internal, D-008)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
   - {name: Electric power, use: "recycle gas compressor, pumps, auxiliaries (electric drives ASSUMED, D-008)"}
 site:
   location: ASSUMED generic site, not chosen
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 288.15
+  design_ambient_temperature: {value: 288.15, unit: K}
 assumptions:
   - "ASSUMED per-pass ethylene conversion 9 % and EO selectivity 85 mol% (BREF LVOC 2017 7.2.1.1.1: 8-10 % and 75-90 %), D-004."
   - "ASSUMED reactor inlet 30 mol% C2H4, 8 mol% O2, 1 mol% CO2, methane ballast; loop 2000-2200 kPa(a), reactor 523 K (BREF: 200-300 C, 15-25 bar), D-004."

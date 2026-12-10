@@ -1,0 +1,108 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:d640c26e62fff857e455dc093c5b84db1c8076180b426f58bd41751adbb25108
+# cheme-derived-from: process/flowsheet.yaml sha256:c350f33c2d705d399966d972ebbb5951d60f8053dbeebbccdd1ec77deaed24b5
+# cheme-derived-from: process/materials.yaml sha256:65992e30170087ca1aa063d9c839cd433876cb2845206efcc6e94d26b74dbaa7
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of hydrogen-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decisions D-015 (scope, property package, the adiabatic shift bed) and D-016 (first run,
+# 2026-11-01: converged, results filled; run record process/simulation-run.json) in DESIGN.md.
+# Every spec repeats a design choice of DESIGN.md (source given) or a value of the concept
+# balance scripts/h2_balance.py (D-006), ASSUMED with its source.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 43, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'The selection (Carlson tree) recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for a polar mixture at 43 bar(a) without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as the executable substitute of PR-MHV2 (it loses the excess-Gibbs-energy mixing rule). Used as in ammonia-1 for the same water-bearing synthesis gas. Proposed by the agent (D-015), not yet accepted by the owner or a reviewer (as of 2026-11-01): until then the maturity pass on the property package is not earned (D-015). PR rather than SRK: DWSIM''s SRK has no kij even for the N2/O2/Ar pairs, PR carries DWSIM''s database kij. Known weak spots, all outside the range core claims for PR (methods.yml: N2, O2, Ar only; the core issue on property qualification is open): water condensation and CO2 solubility at V-201 (313 K, 2950 kPa(a)) on DWSIM''s own kij, and the enthalpy of steam at 4300 kPa(a) in the steam mixing M-102.'
+
+cases:
+  - id: design
+    description: 'Design case: 100 000 Nm3/h hydrogen 99.9 mol% from the D-004 natural gas, S/C 3.0, reformer outlet 1143 K, HT shift, PSA, steam export (D-002, D-007)'
+    default: true
+
+exclude: [H301, E305, STM]
+
+tear_streams: [S2]
+
+specs:
+  # ---- FPT (D-005)
+  E101:
+    outlet_temperature: {value: 643.15, unit: K, source: 'D-005: feed preheated to 643 K (design basis)'}
+    pressure_drop: {value: 100, unit: kPa, source: 'D-005: S3 4000 -> S4 3900 kPa(a)'}
+  R101:
+    unit: heater  # the hydrogenator and ZnO beds take no heat; sulfur is not balanced (D-004, D-005)
+    duty: {value: 0, unit: kW, source: 'D-005: no heat of reaction in R-101'}
+    pressure_drop: {value: 50, unit: kPa, source: 'D-005: S4 3900 -> S5 3850 kPa(a)'}
+  # ---- REF (D-003, D-007). Mixers take no pressure drop in DWSIM: the 50 kPa the flowsheet
+  # gives M-102 (S5 3850 -> S7 3800 kPa(a)) is put on E-102
+  E102:
+    outlet_temperature: {value: 893.15, unit: K, source: 'D-007: reformer inlet 893 K'}
+    pressure_drop: {value: 350, unit: kPa, source: 'D-007: S7 3800 -> S8 3500 kPa(a), plus the 50 kPa of M-102'}
+  R102:
+    # equilibrium reactor (SMR, WGS, ETH_REF, PRO_REF, approach -10 K from the flowsheet) at the
+    # design outlet temperature; its duty is the radiant heat Q4
+    outlet_temperature: {value: 1143.15, unit: K, source: 'D-007: reformer outlet 1143 K'}
+    pressure_drop: {value: 300, unit: kPa, source: 'D-007: 3500 -> 3200 kPa(a)'}
+  E104:
+    outlet_temperature: {value: 623.15, unit: K, source: 'D-007: waste heat boiler to the HT shift inlet, 623 K'}
+    pressure_drop: {value: 50, unit: kPa, source: 'D-007: S9 3200 -> S10 3150 kPa(a)'}
+  # ---- SFT (D-007, D-010)
+  R201:
+    # Adiabatic as designed (D-003, D-007), but DWSIM 9.0.5's equilibrium reactor in adiabatic
+    # mode fails its flash (core #58, reproduced on ammonia-1's HT shift bed). Run at a fixed
+    # outlet temperature; the simulated duty is the check of the adiabatic assumption (D-015).
+    # The concept balance's 691.77 K gave +206.8 kW in DWSIM (3.3 % of the WGS reaction heat,
+    # above the 3 % criterion of D-015), so the temperature was re-solved to zero duty (D-016):
+    # 689.00 K gave -103.5 kW, 689.92 K gives -0.4 kW
+    outlet_temperature: {value: 689.92, unit: K, source: 'D-016: the adiabatic assumption of D-007, solved numerically in DWSIM (PR) to zero R-201 duty (-0.4 kW); concept balance scripts/h2_balance.py gave 691.77 K'}
+    pressure_drop: {value: 100, unit: kPa, source: 'D-007: 3150 -> 3050 kPa(a)'}
+  E201:
+    # the heat the boiler feed water needs from 345 to 503 K (D-010); the gas outlet
+    # temperature (428.33 K in the concept balance, with condensation) is the check
+    duty: {value: -36573.5, unit: kW, source: 'D-010: Q8 of scripts/h2_balance.py, boiler feed water 345 -> 503 K (IAPWS-IF97)'}
+    pressure_drop: {value: 50, unit: kPa, source: 'D-007: S11 3050 -> S12 3000 kPa(a)'}
+  E202:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-007: cooling to 313 K before the separator'}
+    pressure_drop: {value: 50, unit: kPa, source: 'D-007: S12 3000 -> S13 2950 kPa(a)'}
+  V201: {}
+    # outlets (not carried): adiabatic at the trim cooler outlet, 313.15 K, 2950 kPa(a)
+  # ---- PSA (D-008): a specified split, not a cycle model
+  U301:
+    recovery_outlet: prod
+    # N2 0.176966: the fraction that gives the 99.9 mol% product at the design feed (S14, S16)
+    recoveries:
+      hydrogen: {value: 0.88, unit: "1"}
+      nitrogen: {value: 0.176966, unit: "1"}
+      methane: {value: 0.0, unit: "1"}
+      carbon_monoxide: {value: 0.0, unit: "1"}
+      carbon_dioxide: {value: 0.0, unit: "1"}
+      water: {value: 0.0, unit: "1"}
+      ethane: {value: 0.0, unit: "1"}
+      propane: {value: 0.0, unit: "1"}
+    basis_source: 'D-008 (ASSUMED, no vendor or cited value): H2 recovery 0.88 into a 99.9 mol% H2 product, remainder N2; CH4, CO, CO2 and water all to the tail gas. The N2 fraction is the one that gives that purity on the concept balance''s PSA feed (S14, scripts/h2_balance.py)'
+    operating_basis: 'adsorption at 2950 kPa(a) and 313 K on the water-saturated V-201 gas; product 2850, tail gas 130 kPa(a) (D-008); cycle average'
+  K101:
+    outlet_pressure: {value: 4100, unit: "kPa{a}", source: 'D-005: recycle hydrogen 2850 -> 4100 kPa(a)'}
+    efficiency: {value: 0.75, unit: "1", source: 'D-012: isentropic efficiency'}
+  # ---- FUR without H301 and E305 (D-009, D-012)
+  K301:
+    outlet_pressure: {value: 106.325, unit: "kPa{a}", source: 'D-012: forced draft fan, 5 kPa rise from 101.325 kPa(a)'}
+    efficiency: {value: 0.70, unit: "1", source: 'D-012: fans 0.70'}
+  K302:
+    outlet_pressure: {value: 103.0, unit: "kPa{a}", source: 'D-012: induced draft fan, 4 kPa rise from 99 kPa(a)'}
+    efficiency: {value: 0.70, unit: "1", source: 'D-012: fans 0.70'}

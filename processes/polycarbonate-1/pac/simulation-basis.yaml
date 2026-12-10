@@ -1,0 +1,26 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:561c768606e227bb35ea0ad2d236345a3becc62eab8a7c16c1a7379819f74d50
+# cheme-derived-from: process/flowsheet.yaml sha256:05578b189f3c4c3bab6dfe96ff3886efd009eced2f255dab2b60880cf833e283
+# cheme-derived-from: process/materials.yaml sha256:dcb502e4ee6335831103f2f9227f39b4e44a4836924824d7dbb5e353f8eedd48
+#
+# The header of process/simulation.yaml:
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route is qualified for the polymer solution, the brine
+# with its salts or the polycarbonate melt (DESIGN.md L-2). This file only records the energy mode of
+# two steps (D-006): the acid wash R201 and the brine neutralisation R401 have no cooler; their
+# neutralisation heats are below 1 kW and a few kW (scripts/balance.py prints them), so they have
+# no energy stream.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 100 kt/a of polycarbonate pellets in 8000 h (D-002)'
+    default: true
+
+specs:
+  R201: {}
+  R401: {}

@@ -1,0 +1,91 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:7cd2e9da41048e315a63419820f3a247a66ca230b923ee31b791589f5d087972
+#
+# The header of process/materials.yaml:
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (from the
+# formula with IUPAC atomic masses, as scripts/has_balance.py uses them), normal_boiling_point
+# in K at 101.325 kPa. Identities: PubChem.
+#
+# The product solution is represented by molecular salts, not ions (DESIGN.md D-004):
+# hydroxylammonium sulfate (NH3OH)2SO4 and ammonium sulfate (NH4)2SO4 dissolved in water with
+# free H2SO4 and a little HNO3. No speciation (HSO4-/SO4--, NH3OH+) is modelled: core has no
+# weak-electrolyte or speciation method (issue #182 comment of 27 Oct 2026).
+# "NO" is always quoted: unquoted YAML reads it as false.
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ammonia
+    Label: Ammonia
+    CASRegistryNumber: 7664-41-7
+    MolecularFormula: NH3
+    MolecularWeight: {value: 17.0305, unit: kg/kmol}
+    NormalBoilingPoint: {value: 239.82, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.9988, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.0134, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.36, unit: K}
+  - id: argon
+    Label: Argon
+    CASRegistryNumber: 7440-37-1
+    MolecularFormula: Ar
+    MolecularWeight: {value: 39.948, unit: kg/kmol}
+    NormalBoilingPoint: {value: 87.30, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.01528, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: nitric_oxide
+    Label: Nitric oxide
+    CASRegistryNumber: 10102-43-9
+    MolecularFormula: 'NO'
+    MolecularWeight: {value: 30.0061, unit: kg/kmol}
+    NormalBoilingPoint: {value: 121.4, unit: K}
+  - id: nitrous_oxide
+    Label: Nitrous oxide
+    CASRegistryNumber: 10024-97-2
+    MolecularFormula: N2O
+    MolecularWeight: {value: 44.0128, unit: kg/kmol}
+    NormalBoilingPoint: {value: 184.67, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.01588, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: nitric_acid
+    Label: Nitric acid
+    CASRegistryNumber: 7697-37-2
+    MolecularFormula: HNO3
+    MolecularWeight: {value: 63.0128, unit: kg/kmol}
+    NormalBoilingPoint: {value: 356.15, unit: K}
+  - id: sulfuric_acid
+    Label: Sulfuric acid
+    CASRegistryNumber: 7664-93-9
+    MolecularFormula: H2SO4
+    MolecularWeight: {value: 98.0785, unit: kg/kmol}
+  # Hydroxylamine sulfate (2:1), PubChem CID 24914; dissolved in the product. 1 kmol carries
+  # 2 kmol NH2OH (33.0299 kg/kmol).
+  - id: hydroxylammonium_sulfate
+    Label: Hydroxylammonium sulfate
+    CASRegistryNumber: 10039-54-0
+    MolecularFormula: H8N2O6S
+    MolecularWeight: {value: 164.1383, unit: kg/kmol}
+  - id: ammonium_sulfate
+    Label: Ammonium sulfate
+    CASRegistryNumber: 7783-20-2
+    MolecularFormula: H8N2O4S
+    MolecularWeight: {value: 132.1395, unit: kg/kmol}

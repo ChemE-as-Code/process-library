@@ -4,18 +4,19 @@
 # licensor or vendor data; every decision is in DESIGN.md. The capacity is a normalisation basis
 # for the inventory, not a claim about a commercial plant.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: mixed municipal solid waste as received, incinerated on one grate line
-  feed_t_per_h: 20                      # ASSUMED (D-002)
+  feed: {value: 20, unit: t/h, provenance: assumed}                      # ASSUMED (D-002)
   feed_kt_per_a: 160                    # 20 t/h in 8000 h
-  operating_hours_per_year: 8000        # ASSUMED (D-002)
-  thermal_input_MW: 50.0                # 20 t/h x 9 GJ/t (WI BREF Table 2.10 average LHV)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  thermal_input_power: {value: 50.0, unit: MW}                # 20 t/h x 9 GJ/t (WI BREF Table 2.10 average LHV)
   turndown_percent: null                # not set at this stage
 feeds:
   - name: Mixed municipal solid waste
     terminal: MSW
     source_of_values: "WI BREF (2019) Table 1.6 (German municipal waste, ranges; the midpoints), Table 2.10 (LHV 9 GJ/t), section 3.2.1 (fossil share of the CO2); D-003"
-    composition_wt_percent: {water: 27.5, combustible_fossil: 18.35, combustible_biogenic: 25.87, mineral: 28.27}
+    composition_wt: {water: {value: 27.5, unit: "%", provenance: assumed}, combustible_fossil: {value: 18.35, unit: "%", provenance: assumed}, combustible_biogenic: {value: 25.87, unit: "%", provenance: assumed}, mineral: {value: 28.27, unit: "%", provenance: assumed}}
     note: "dry waste: C 37.78 % (closed on the LHV, ASSUMED), H 3 %, O 18.5 %, N 0.85 %, S 0.3 %, Cl 0.55 %, F 0.0225 %, the rest mineral matter"
   - name: Natural gas (support burners)
     terminal: NG
@@ -52,13 +53,13 @@ products:
     terminal: FGCR
     use: "to hazardous-waste disposal, 37.5 kg/t (WI BREF Table 4.23 midpoint), D-007"
 utilities:
-  - {name: Live steam raised in the boiler, pressure_kPa_a: 4000, temperature_K: 673.15, use: "back-pressure turbine X-201", note: "ASSUMED (D-009)"}
-  - {name: Exhaust steam to the district-heating condenser, pressure_kPa_a: 170, use: "district heating and the plant's own heat users", note: "WI BREF Table 8.4 (D-009)"}
+  - {name: Live steam raised in the boiler, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 673.15, unit: K, provenance: assumed}, use: "back-pressure turbine X-201", note: "ASSUMED (D-009)"}
+  - {name: Exhaust steam to the district-heating condenser, pressure: {value: 170, unit: "kPa{a}"}, use: "district heating and the plant's own heat users", note: "WI BREF Table 8.4 (D-009)"}
   - {name: Electric power, use: "from the plant's own generator: feed pump, ID fan, fans, drives, FGC (D-009)"}
 site:
   location: ASSUMED generic EU site with a district-heating network that takes the full exhaust heat at the design case
   atmospheric_pressure_kPa: 101.325
-  design_ambient_K: 298.15
+  design_ambient_temperature: {value: 298.15, unit: K}
 assumptions:
   - "ASSUMED: one line of 20 t/h, 8000 h/a (D-002)"
   - "ASSUMED: the carbon of the dry waste closed on the 9 GJ/t LHV; the S, Cl, F and N follow the carbon in both lumps (D-003)"

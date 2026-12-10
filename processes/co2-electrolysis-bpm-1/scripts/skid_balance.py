@@ -119,8 +119,9 @@ def _rel_close(a: float, b: float, rel: float) -> bool:
     return abs(a - b) <= rel * max(abs(a), abs(b), 1e-300)
 
 
-#: pressures to kPa
-KPA = {"bar(a)": 100.0, "bar": 100.0, "kPa(a)": 1.0, "kPa": 1.0, "MPa(a)": 1000.0}
+#: pressures to kPa (bar(a) as cheme-as-code writes it, bar{a} as the shared design basis does,
+#: core ADR 0080)
+KPA = {"bar(a)": 100.0, "bar{a}": 100.0, "bar": 100.0, "kPa(a)": 1.0, "kPa": 1.0, "MPa(a)": 1000.0}
 
 
 def _kpa(q: dict, what: str) -> float:

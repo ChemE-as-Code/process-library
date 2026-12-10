@@ -1,0 +1,25 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:a0e9dba07876122254ae6d7fced24b2fda1f737757eae0b588720b901c68452d
+# cheme-derived-from: process/flowsheet.yaml sha256:acbdd13631bdf910cbe20a91053289b624ea000f3dae8002d529e6d2f006716b
+# cheme-derived-from: process/materials.yaml sha256:6a40eb7f65a7dc643a26d9bd8bb663d2e7b2a3fdc99d5abc109bb58c60f12f3c
+#
+# The header of process/simulation.yaml:
+# Simulation specs. Schema: `cheme schema process-simulation`.
+# The flowsheet is NOT simulated: no benchmarked property package covers EO-water-glycol
+# liquids or the methane-ethylene-oxygen loop gas with EO (DESIGN.md D-007). This
+# file only records which reactor steps exchange no heat with a utility (D-008):
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+
+cases:
+  - id: design
+    description: 'Design case: 50 t/h MEG (1200 t/d, 400 kt/a at 8000 h/a), fresh-catalyst selectivity 85 % (D-002, D-004)'
+    default: true
+
+specs:
+  # adiabatic pipe reactor: the hydration heat warms the effluent (423 -> ~478 K) and is used
+  # by the evaporators (credited in Q3, D-008)
+  R401: {}

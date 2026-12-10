@@ -3,23 +3,24 @@
 # plant, issue ChemE-as-Code/process-library#507. Values marked ASSUMED are engineering choices
 # of this concept study, not client or licensor data; every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
 capacity:
   basis: dried salicylic acid crystals to packing at the battery limit
-  salicylic_acid_t_per_year: 1000      # ASSUMED (D-002): about one aspirin train's feed (acetylsalicylic-acid-1, in progress)
-  operating_hours_per_year: 7920        # ASSUMED (D-002): 330 days of 24 h, batch operation
+  salicylic_acid: {value: 1000, unit: t/a, provenance: assumed}      # ASSUMED (D-002): about one aspirin train's feed (acetylsalicylic-acid-1, in progress)
+  operating_time: {value: 7920, unit: h/a, provenance: assumed}        # ASSUMED (D-002): 330 days of 24 h, batch operation
   batches: "from the recipe (process/recipe.yaml, D-003); the kneader-reactor R-102 is the bottleneck"
 feeds:
   - name: Phenol (acetone-1, molten)
     source_of_values: ASSUMED (D-004)
     composition: "phenol 100 % (impurities not modelled)"
-    conditions: {temperature_K: 343.15, pressure_kPa_a: 101.325}
+    conditions: {temperature: {value: 343.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}}
   - name: Caustic soda 50 wt% (chlor-alkali-1)
     source_of_values: "US 4 376 867 A (25 to 55 % NaOH; Example I 40 %), ASSUMED 50 % as delivered (D-004)"
     composition: "NaOH 50 wt% in water"
   - name: Carbon dioxide (carbon-capture-1, let down from dense phase)
     source_of_values: ASSUMED (D-004)
     composition: "CO2 99.95 mol% (its water not modelled)"
-    conditions: {temperature_K: 298.15, pressure_kPa_a: 700}
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}, pressure: {value: 700, unit: "kPa{a}", provenance: assumed}}
   - name: Sulfuric acid 98.5 wt% (sulfuric-acid-1)
     source_of_values: ASSUMED (D-004, D-007)
   - name: Process water (dissolution, about 9 kg per kg of sodium salicylate, and the cake wash)
@@ -27,20 +28,20 @@ feeds:
 products:
   - name: Salicylic acid
     purity: "the model's product is 99.7 wt% salicylic acid with sodium sulfate, phenol and water traces (D-008); the source states 99.5 % for the conventional work-up; colour, ash, 4-hydroxybenzoic acid and phenol limits of a pharmacopoeia grade not modelled (ASSUMED)"
-    delivery: {temperature_K: 303.15, pressure_kPa_a: 101.325, battery_limit: packing (bags or big bags; not in the boundary)}
+    delivery: {temperature: {value: 303.15, unit: K, provenance: assumed}, pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, battery_limit: packing (bags or big bags; not in the boundary)}
   - name: Sodium sulfate liquor to wastewater treatment
     note: "the mother liquor after the second crop with the wash filtrate and the condensates, after phenol recovery: about 4.5 wt% sodium sulfate, dissolved salicylic acid, 4-hydroxybenzoic acid and the phenol not recovered (D-008, D-010)"
   - name: CO2 vented
     note: "the CO2 dosed but not taken up: the kneader's head space, about 0.48 kmol a batch at 500 kPa(a), let down after the hold (D-005)"
 utilities:
   - {name: Electric power, use: "agitators, the kneader's drive, vacuum pumps, centrifuge, phenol recovery pumps (D-009)"}
-  - {name: HP steam, pressure_kPa_a: 4100, use: "the kneader's hot-oil circuit for drying the phenoxide to 463 K (D-009)", note: ASSUMED}
-  - {name: LP steam, pressure_kPa_a: 350, use: "the acidifier's dissolution water to 328 K, the product dryer, the phenol recovery (D-009)", note: ASSUMED}
-  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, use: "the neutraliser, the kneader's hot-oil cooler during the carboxylation and the cool-down to 373 K, the condensers E-102 and E-202", note: ASSUMED}
-  - {name: Chilled water, supply_K: 278.15, return_K: 283.15, use: "the second-crop crystalliser at 298 K", note: "ASSUMED; from a refrigeration unit outside the boundary"}
+  - {name: HP steam, pressure: {value: 4100, unit: "kPa{a}", provenance: assumed}, use: "the kneader's hot-oil circuit for drying the phenoxide to 463 K (D-009)", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, use: "the acidifier's dissolution water to 328 K, the product dryer, the phenol recovery (D-009)", note: ASSUMED}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the neutraliser, the kneader's hot-oil cooler during the carboxylation and the cool-down to 373 K, the condensers E-102 and E-202", note: ASSUMED}
+  - {name: Chilled water, supply_temperature: {value: 278.15, unit: K, provenance: assumed}, return_temperature: {value: 283.15, unit: K, provenance: assumed}, use: "the second-crop crystalliser at 298 K", note: "ASSUMED; from a refrigeration unit outside the boundary"}
 site:
   location: ASSUMED generic fine-chemicals site with phenol, caustic, sulfuric acid and CO2 supply, not chosen
-  design_ambient_K: 298.15            # ASSUMED
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325
 assumptions:
   - "Route: the one-stage Kolbe-Schmitt carboxylation of dry sodium phenoxide at 463 K of US 4 376 867 A, Example I (D-001)."
