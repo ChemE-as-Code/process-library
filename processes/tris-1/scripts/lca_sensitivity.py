@@ -29,6 +29,10 @@ with (SCR / "chain-probes.csv").open(encoding="utf-8") as fh:
         PROBE[row["dataset"]] = float(row["kg_co2e_per_kg"])
 
 STEAM = "feed:LPS"
+# LP steam per kg of tris (D-010, D-015): the stream table's 7.38 kWh/kg (columns at 1.25 x Rmin, scripts/columns.py);
+# the columns at 1.05 x Rmin 6.96 and at 1.5 x Rmin 7.91 (the reboiler duties scripts/columns.py prints); the pinch
+# target at dTmin 10 K 6.20 (scripts/heat_integration.py)
+STEAM_BASE, STEAM_RMIN, STEAM_HIGH, STEAM_PINCH = 7.381, 6.959, 7.909, 6.196
 FEEDS = ["feed:FORMALIN", "feed:NMF", "feed:H2F"]
 GRID = ["feed:POWER", "product:CW", "product:CHW", "product:BRINE", "consumable:gmp-hvac-electricity"]
 NM_KG = QTY["feed:NMF"]                       # kg of nitromethane per kg of tris
@@ -69,9 +73,10 @@ def nm(v: float) -> dict[str, float]:
 
 
 SCENARIOS = [
-    ("base case (chain; steam at the conservative reflux 1.5, the nitromethane placeholder)", {}, 0.0),
-    ("LP steam at the low end of D-010 (reflux 0.5, 70 % of the sensible heat recovered: 5.83 instead of 9.36 kWh/kg)", {STEAM: 5.83 / 9.36}, 0.0),
-    ("LP steam x 1.2 (reflux 2.0)", {STEAM: 1.2}, 0.0),
+    ("base case (chain; the columns simulated at 1.25 x Rmin, the nitromethane placeholder)", {}, 0.0),
+    (f"LP steam, heat-integrated (the pinch target at dTmin 10 K: {STEAM_PINCH:.2f} instead of {STEAM_BASE:.2f} kWh/kg)", {STEAM: STEAM_PINCH / STEAM_BASE}, 0.0),
+    (f"LP steam with the columns at 1.05 x Rmin ({STEAM_RMIN:.2f} kWh/kg, the least reflux a column of about 20 stages runs at)", {STEAM: STEAM_RMIN / STEAM_BASE}, 0.0),
+    (f"LP steam with the columns at 1.5 x Rmin ({STEAM_HIGH:.2f} kWh/kg)", {STEAM: STEAM_HIGH / STEAM_BASE}, 0.0),
     ("solvent recovery as first built (98.5 % and 99.5 %, no 5 % loss): no make-up, no methanol incinerated; methanol-neutral, so no by-product to allocate",
      {"feed:MUF": 0.0, "transport:inbound-road": 1 - 0.508 / 2.995}, -CO2_MLINC),
     (f"FORMRED does not run: the excess formaldehyde survives (formals) to the purges and effluent: +{FORMRED_MEOH:.3f} kg methanol make-up, -{FORMRED_H2:.3f} kg hydrogen, its carbon to CO2",
@@ -90,10 +95,10 @@ SCENARIOS = [
     ("nitromethane-1 chained, N-mole shares (x 27.3/20.8)", nm(NM1_CHAINED * 27.3 / 20.8), 0.0),
     ("nitromethane-1 chained, N2O x 3 (its ASSUMED N2O, 2.085 of the 3.207)", nm(NM1_CHAINED + 2 * 2.085), 0.0),
     ("nitromethane-1 chained, N2O abated by 90 %", nm(NM1_CHAINED - 0.9 * 2.085), 0.0),
-    ("best case: steam low end, nitromethane-1 chained with N2O abated by 90 %, yield 90 %, recovery as first built",
-     {STEAM: 5.83 / 9.36, "feed:NMF": (NM1_CHAINED - 0.9 * 2.085) / PLACEHOLDER * 0.967, "feed:FORMALIN": 0.967, "feed:H2F": 0.967, "feed:MUF": 0.0}, -CO2_MLINC),
-    ("worst case: steam x 1.2, nitromethane-1 chained with N2O x 3, yield 78 %, FORMRED does not run",
-     {STEAM: 1.2, "feed:NMF": (NM1_CHAINED + 2 * 2.085) / PLACEHOLDER * 1.115, "feed:FORMALIN": 1.115, "feed:H2F": 1.115},
+    ("best case: steam heat-integrated, nitromethane-1 chained with N2O abated by 90 %, yield 90 %, recovery as first built",
+     {STEAM: STEAM_PINCH / STEAM_BASE, "feed:NMF": (NM1_CHAINED - 0.9 * 2.085) / PLACEHOLDER * 0.967, "feed:FORMALIN": 0.967, "feed:H2F": 0.967, "feed:MUF": 0.0}, -CO2_MLINC),
+    ("worst case: steam with the columns at 1.5 x Rmin, nitromethane-1 chained with N2O x 3, yield 78 %, FORMRED does not run",
+     {STEAM: STEAM_HIGH / STEAM_BASE, "feed:NMF": (NM1_CHAINED + 2 * 2.085) / PLACEHOLDER * 1.115, "feed:FORMALIN": 1.115, "feed:H2F": 1.115},
      FORMRED_OFF),
 ]
 

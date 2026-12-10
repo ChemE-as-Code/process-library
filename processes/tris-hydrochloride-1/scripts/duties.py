@@ -3,13 +3,13 @@
 Run with `cheme run scripts/duties.py` (prints the arithmetic; `--write` puts the values into the
 energy streams as ASSUMED with the arithmetic in their source). The reactor's, the crystalliser's
 and the dryer's duties are written by `cheme process propagate --fill` from core's models; this
-script covers the evaporator E101, the column C101 and the dryer's condenser, which core's
-component separators do not calculate.
+script covers the evaporator E101 and the dryer's heat and condenser, which core's component separators do not
+calculate; the column C-101's duties come from scripts/columns.py (an NRTL stage-to-stage simulation, D-011).
 
 Inputs: the stream table of process/flowsheet.yaml (flows and compositions), the components' molar
 masses and liquid heat capacities of process/materials.yaml, latent heats (thermo 0.6.1 package
 values, library ADR 0037): water 2370 kJ/kg at 328 K (E-101) and 2257 kJ/kg at 373 K, ethanol 850
-kJ/kg at its boiling point and 920 kJ/kg at 323 K (ASSUMED reflux ratio 1.5).
+kJ/kg at its boiling point and 920 kJ/kg at 323 K.
 """
 
 from __future__ import annotations
@@ -25,7 +25,6 @@ MAT = yaml.safe_load((ROOT / "process" / "materials.yaml").read_text(encoding="u
 MM = {c["id"]: c["molar_mass"] for c in MAT["components"]}
 CP = {c["id"]: c.get("liquid_heat_capacity", 100.0) / c["molar_mass"] for c in MAT["components"]}  # kJ/(kg K)
 LAT = {"H2O_328": 2370.0, "H2O_373": 2257.0, "ETOH_bp": 850.0, "ETOH_323": 920.0, "H2O_323": 2380.0}
-REFLUX = 1.5
 
 
 def streams():
@@ -75,18 +74,6 @@ def compute() -> dict[str, tuple[float, str]]:
     mw = sum(mass_flows(wet).values())
     q_dry = (mw * 1.5 * (323.15 - temp(wet)) + v.get("ETOH", 0) * LAT["ETOH_323"] + v.get("H2O", 0) * LAT["H2O_323"]) / 0.7 / 3600
     out["Q3"] = (q_dry, f"dryer D-101: (wet cake {mw:.2f} kg/h x 1.5 kJ/(kg K) x {323.15 - temp(wet):.0f} K + {v.get('ETOH', 0):.2f} kg/h of ethanol x 920 + {v.get('H2O', 0):.2f} kg/h of water x 2380 kJ/kg) / 0.7 efficiency / 3600 = {q_dry:.2f} kW (core's dryer formula, cheme process crystallizers; scripts/duties.py, D-007)")
-    # C-101: condenser (1 + R) D lambda; reboiler from the energy balance
-    d = mass_flows(S["S21"])
-    b = mass_flows(S["S16"])
-    f = mass_flows(S["S15"])
-    lam = d.get("ETOH", 0) * LAT["ETOH_bp"] + d.get("H2O", 0) * LAT["H2O_373"]
-    q_cond = (1 + REFLUX) * lam / 3600
-    h_in = sum(f.values()) * cp_mass(f) * (temp(S["S15"]) - 298.15)
-    h_b = sum(b.values()) * cp_mass(b) * (temp(S["S16"]) - 298.15)
-    h_d = sum(d.values()) * cp_mass(d) * (313.15 - 298.15)
-    q_reb = q_cond + (h_b + h_d - h_in) / 3600
-    out["Q6"] = (q_cond, f"C-101 condenser: (1 + R) D lambda with R = {REFLUX} (ASSUMED), D = {sum(d.values()):.1f} kg/h (ethanol {d.get('ETOH', 0):.1f} x {LAT['ETOH_bp']:.0f}, water {d.get('H2O', 0):.1f} x {LAT['H2O_373']:.0f} kJ/kg), {q_cond:.2f} kW to cooling water (scripts/duties.py, D-007)")
-    out["Q5"] = (q_reb, f"C-101 reboiler: the condenser's {q_cond:.2f} kW plus the sensible heats of the bottoms (370 K) and the distillate (313 K) less the feed (300 K), {q_reb:.2f} kW on LP steam, the feed exchanger's recovery not credited (scripts/duties.py, D-007)")
     return out
 
 
@@ -95,17 +82,19 @@ def main() -> int:
     for k, (v, src) in res.items():
         print(f"{k}: {v:8.2f} kW  {src}")
     if "--write" in sys.argv:
-        text, doc, S = streams()
-        head = []
-        for line in text.splitlines():
-            if line.startswith("#"):
-                head.append(line)
-            else:
-                break
+        text = FS.read_text(encoding="utf-8")
+        lines = text.split("\n")
         for k, (v, src) in res.items():
-            S[k]["state"] = {"design": {"duty": {"value": round(v, 3), "provenance": "assumed", "source": src}}}
-        body = yaml.safe_dump(doc, sort_keys=False, width=200, default_flow_style=None, allow_unicode=True)
-        FS.write_text("\n".join(head) + "\n" + body, encoding="utf-8")
+            start = lines.index(f"- id: {k}")
+            for i in range(start + 1, len(lines)):
+                if lines[i].startswith("      duty: "):
+                    entry = yaml.safe_dump({"value": round(v, 3), "provenance": "assumed", "source": src},
+                                           default_flow_style=True, width=10**6, allow_unicode=True, sort_keys=False).strip()
+                    lines[i] = f"      duty: {entry}"
+                    while i + 1 < len(lines) and lines[i + 1].startswith("        "):  # the old value's continuation lines
+                        del lines[i + 1]
+                    break
+        FS.write_text("\n".join(lines), encoding="utf-8", newline="\n")
         print("written", FS)
     return 0
 

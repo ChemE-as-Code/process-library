@@ -28,11 +28,11 @@ after an independent review (2026-12-10); not reviewed as a whole. The salt is
 | product | 99.6 wt% tris (model; serinol 0.18, methanol 0.12, water 0.08, N-methyl tris 0.03 wt%) |
 | yield | 87 % of the nitromethane becomes product |
 | per kg product | 0.577 kg nitromethane, 1.88 kg formalin 50 wt%, 63 g hydrogen, 0.51 kg methanol make-up, 0.068 kg nickel charged (net 2 % a batch), 0.060 kg purified water |
-| utilities per kg | 9.4 kWh LP steam (conservative end; 5.8 at the low end), 8.8 kWh cooling water, 2.3 kWh chilled water, 0.40 kWh brine, 0.88 kWh electricity |
+| utilities per kg | 7.4 kWh LP steam (range 7.0 to 7.9; heat-integrated target 6.2), 7.0 kWh cooling water, 2.3 kWh chilled water, 0.40 kWh brine, 0.88 kWh electricity |
 | PMI | 3.27 kg/kg (reagents 1.69, solvents 0.52, water 1.03), complete E-factor 2.27, simple E-factor 0.72 |
 | vessels | R-101 8 m3, R-201 40 m3 (external pump-around exchangers of 70 m2 on chilled water), D-401 6.3 m3 (sized by the recipe) |
 | thermal screening | R-101 dT_ad 524 K (conservative heat bound), accumulation 0.09, MTSR 357 K against an MTT of 338 K; R-201 dT_ad 270 K, MTSR 316 K; no TD24 sourced, so no class is assigned (at least Stoessel 3) |
-| carbon footprint | screening chain 7.0 kg CO2-eq/kg with the nitromethane placeholder, 8.9 with nitromethane-1 chained (lca/screening/); the committed lca/results.md is partial |
+| carbon footprint | screening chain 6.5 kg CO2-eq/kg with the nitromethane placeholder, 8.4 with nitromethane-1 chained (lca/screening/); the committed lca/results.md is partial |
 
 ## How it is modelled
 
@@ -40,9 +40,11 @@ The flowsheet (`process/flowsheet.yaml`) is calculated by cheme-as-code 1.14.0 (
 reactors from assumed rate laws, hydrogen fed on demand with a kLa-limited uptake, filters, imposed-yield and
 solubility-based crystallisers (the solubility of tris in water-methanol is Table 2 of Schindler, Robinson and Bates 1968),
 core's dryer, component separators for the evaporators and the columns, four recycles and five design specifications that
-set the feeds and splits. The recipe (`process/recipe.yaml`) gives the cycle and sizes the vessels;
+set the feeds and splits. The columns' duties come from `scripts/columns.py`: an energy-balanced stage-to-stage simulation
+on an NRTL vapour-liquid equilibrium (core's phase route), with the minimum reflux and the operating reflux at 1.25 times
+it; `scripts/heat_integration.py` gives the pinch target with core's problem table (DESIGN.md D-015). The recipe (`process/recipe.yaml`) gives the cycle and sizes the vessels;
 `cheme process reactor-hazards` screens the two reactors; `scripts/kla_check.py` gives the kLa sensitivity;
-`scripts/duties.py` the hand duties and the steam range; `scripts/solubility_check.py` the table cross-check of the
+`scripts/duties.py` the evaporators' hand duties and the steam per kg; `scripts/solubility_check.py` the table cross-check of the
 refining; `scripts/gmp_overhead.py` the GMP finishing area. `scripts/lca_chain.py` and `scripts/lca_sensitivity.py`
 write a screening chain to `lca/screening/` (not a library LCA output). Every decision, source and assumption is in
 [DESIGN.md](DESIGN.md).
@@ -58,13 +60,18 @@ cheme process reactors            # H2 on demand: drawn, peak, share limited by 
 cheme assess metrics --component TRIS_S
 cheme assess lca --check
 cheme run scripts/kla_check.py
+cheme process reactor-uncertainty R101   # and R201: the spread from the rate laws' ASSUMED uncertainty
+# the columns and the pinch target need core's props extra:
+uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/columns.py
+uvx --from "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@067587fa5985952c087d02f14ed36b61f40fc86a" cheme run scripts/heat_integration.py
 cheme run scripts/lca_chain.py && cheme run scripts/lca_sensitivity.py
 ```
 
 ## Limits
 
 Kinetics, the kLa, the crystallisers' yields, the separations, the fate of the excess formaldehyde and the batch times
-are assumed; no property package covers these liquors; no TD24 for the nitro compounds (calorimetry is the first open
+are assumed (the rate laws with an ASSUMED factor-of-3 uncertainty); the columns are simulated on the methanol-water part
+only (DWSIM's rigorous column does not converge with the solutes, DESIGN.md D-015); no TD24 for the nitro compounds (calorimetry is the first open
 item); the nitromethane of the LCA links to nitromethane-1 (a stoichiometric placeholder in the screening chain until it
 merges); the residual nickel, oxalate, endotoxin and the compendial specification are not modelled. No P&IDs, layout,
 HAZOP or cost estimate yet.

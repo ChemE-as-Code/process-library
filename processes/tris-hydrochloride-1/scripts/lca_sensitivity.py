@@ -42,11 +42,15 @@ TRIS = {
     "nitromethane-1 chained, N2O x 3": tris_value("nitromethane-1 chained, N2O x 3"),
     "tris-1 best case": tris_value("best case"),
     "tris-1 worst case": tris_value("worst case"),
-    "tris-1 steam at the low end": tris_value("LP steam at the low end"),
+    "tris-1 steam heat-integrated": tris_value("LP steam, heat-integrated"),
 }
 with (ROOT / "lca" / "inventory.csv").open(encoding="utf-8") as fh:   # the ethanol is a gap: no row in the contributions
     ETOH_KG = next(float(r["quantity"]) for r in csv.DictReader(fh) if r["key"] == "feed:ETOHF")
-CO2_EINC = 0.2130   # kg CO2 per kg of salt: ethanol losses to incineration (lca/lca.yaml ethanol-incineration)
+CO2_EINC = 0.2132   # kg CO2 per kg of salt: ethanol losses to incineration (lca/lca.yaml ethanol-incineration)
+# LP steam per kg of salt (D-007, D-011): the stream table's 4.75 kWh/kg (C-101 at 1.25 x Rmin, scripts/columns.py); C-101
+# at 1.05 x Rmin 4.30 and at 1.5 x Rmin 5.33 (the reboiler duties scripts/columns.py prints); the pinch target at
+# dTmin 10 K 4.23 (scripts/heat_integration.py)
+STEAM_BASE, STEAM_RMIN, STEAM_HIGH, STEAM_PINCH = 4.755, 4.296, 5.329, 4.234
 SEA = 0.015 * QTY["feed:TRISF"] / 1000 * 9000  # ASSUMED container ship 0.015 kg CO2e/tkm, 9000 km
 
 
@@ -61,8 +65,9 @@ SCENARIOS = [
     ("base nitromethane-1 chained, plus the ethanol at an ASSUMED 2.0 kg CO2-eq/kg", tris(TRIS["nitromethane-1 chained, mass allocation"]), 2.0 * ETOH_KG),
     ("ethanol recovery as first built (99 %, no 5 % loss): make-up 3.8 g/kg, no ethanol incinerated", {"transport:inbound-road": 1 - (ETOH_KG - 0.0038) / (QTY["transport:inbound-road"] / 0.5)}, -CO2_EINC),
     ("plus the sea leg of the base from the US Gulf Coast (9000 km at an ASSUMED 0.015 kg CO2-eq/tkm)", {}, SEA),
-    ("LP steam x 0.6 (reflux 0.5, heat recovery)", {"feed:LPS": 0.6}, 0.0),
-    ("LP steam x 1.2", {"feed:LPS": 1.2}, 0.0),
+    (f"LP steam, heat-integrated (the pinch target at dTmin 10 K: {STEAM_PINCH:.2f} instead of {STEAM_BASE:.2f} kWh/kg)", {"feed:LPS": STEAM_PINCH / STEAM_BASE}, 0.0),
+    (f"LP steam with C-101 at 1.05 x Rmin ({STEAM_RMIN:.2f} kWh/kg, about 65 stages)", {"feed:LPS": STEAM_RMIN / STEAM_BASE}, 0.0),
+    (f"LP steam with C-101 at 1.5 x Rmin ({STEAM_HIGH:.2f} kWh/kg)", {"feed:LPS": STEAM_HIGH / STEAM_BASE}, 0.0),
     ("without the GMP finishing area (sub-activity removed)", {"consumable:gmp-hvac-electricity": 0.0, "consumable:gmp-hvac-heat": 0.0}, 0.0),
     ("GMP finishing area x 3 (a larger or a grade C room)", {"consumable:gmp-hvac-electricity": 3.0, "consumable:gmp-hvac-heat": 3.0}, 0.0),
     ("hydrochloric acid x 2 (the chlorine chain is partial in the chain)", {"feed:HCLF": 2.0}, 0.0),
