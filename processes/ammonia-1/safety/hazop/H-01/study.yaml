@@ -51,9 +51,9 @@ analysed:
   - {path: pid/P-112.xml, revision: 'sha256:b6c4cd2edfdf2b5373b1db2b108e3a5cdd85c06b0a1c45485270a3edcf0fe8b6', relation: analyses}
   - {path: pid/P-113.xml, revision: 'sha256:fd9ee9ef99cebecf1aa4b702ac01a62006bf0da07894c3fc6d49afdd9ca05c38', relation: analyses}
   - {path: pid/P-114.xml, revision: 'sha256:001dbe1f9416f7b8acdb9e16ed20c511764a8cfaf1cecaf2f194985abc73ca51', relation: analyses}
-  - {path: control/cause-effect.yaml, revision: 'sha256:a4600010165c5d1ea624c569f6f7f7917426c9b725fdb02e9e9a501550a72037', relation: analyses}
-  - {path: control/loops.yaml, revision: 'sha256:5127028fd21fe05176c6aef4676eacaf98f8e4d0c6a39a50333d72537c10cfb9', relation: analyses}
-  - {path: piping/special-items.yaml, revision: 'sha256:ddfaa6816dfea5395b8a62405ca851b34b17822f5ff70712c6853efd1df83e1f', relation: analyses}
+  - {path: control/cause-effect.yaml, revision: 'sha256:d830e6c4366407832d3e49fa26e5f84b2c80afb17bfc860297156a127d09767a', relation: analyses}
+  - {path: control/loops.yaml, revision: 'sha256:4aaf540df91c364879622beb1727148c840cc42941c2e954f000e8e454b1081f', relation: analyses}
+  - {path: piping/special-items.yaml, revision: 'sha256:eaac1ab9307e442cbc41c06ba6f6b6f69f80da0218d53a3ed4c7401089747d00', relation: analyses}
 risk_matrix: safety/risk-matrix.yaml
 assessment_basis: >-
   Rated against safety/risk-matrix.yaml, the project matrix ammonia-1-5x5 (S5c, D-042): an
@@ -120,7 +120,26 @@ notes: >-
   Not re-checked: the design-intent values quoted from process/flowsheet.yaml (not an analysed
   input) beyond the loop setpoints, and the actions A11, A17, A18, A26, A28, A30, A36, A42, A45
   that D-033 answers in part (they stay proposed and open for the team). The analysed revisions
-  were then recorded with cheme safety hazop stamp H-01 --write.
+  were then recorded with cheme safety hazop stamp H-01 --write. (5) Reassessment of
+  2026-12-11, by the independent reviewer of branch fix/ammonia-1-followups (an agent, not the
+  author of D-052 to D-056), not a team HAZOP: nothing accepted, every entry stays proposed.
+  Inputs changed since the stamp of (4): control/loops.yaml (D-055: FIC-1006 setpoint 92,566.7
+  kg/h and ratio 3.340, FIC-1201 ratio 2.477; D-056: LIC-1405 LAH, LZ-1308 operator response),
+  control/cause-effect.yaml (D-056: I-104 note, I-105 and I-107 bypass texts) and
+  piping/special-items.yaml (D-054: relief loads on the D-040 case, no set pressure, governing
+  case or device changed). What was checked: every scenario naming FIC-1006, FIC-1201, LIC-1405,
+  LIC-1307, LZ-1308, LV-1307, LV-1405, LV-1903, I-104, I-105, I-107 or a PSV. Result: the ratio
+  and setpoint change removes the cause of S76 (A50 answered, proposed) and changes no other
+  scenario; the LIC-1405 LAH is the new proposed safeguard SG61 on S24 (same transmitter as the
+  loop, not credited, rating unchanged); the bypass texts and sequence steps are the proposed
+  answer to A19 and add no safeguard to S23 or S42 (a procedure, not credited); the relief loads
+  change by under 2.2 % (PSV-1212) and no rating rests on them. The first LZ-1308 response
+  opened LV-1307 by hand whenever LIC-1307 read lower, a new cause of S18 (V-201 has no third
+  level indication); it was corrected in b7ab62dd before the stamp (review
+  2026-12-11-change-followups#1), so S18 keeps its analysed causes. Updated: N1 design intent
+  (the ratio link now reads 3.340) and the S77 cause (PSV-1310 load on the D-040 case). No
+  rating changed. The analysed revisions were then recorded with cheme safety hazop stamp H-01
+  --write.
 nodes:
   # ------------------------------------------------------------------ P-101
   - id: N1
@@ -130,8 +149,8 @@ nodes:
       (27,717 kg/h process gas in the design case since D-040; 29,508 kg/h when drafted),
       desulphurise it in V-101 at about 643 K and 4400 kPa(a) (total sulphur after V-101 on AI-1005), mix it with MP steam from SM-1005 at
       the steam to carbon ratio of FIC-1006 (steam to carbon 3.0, D-007: S6/S3 3.340 kg steam per kg gas
-      in the D-040 design case; the ratio link in control/loops.yaml still reads 3.146, the
-      pre-D-040 value, see S1 and A50) and prereform it in
+      in the D-040 design case; the ratio link of control/loops.yaml reads 3.340 since D-055, it
+      read the pre-D-040 3.146 before, see S76 and A50) and prereform it in
       R-100 (inlet about 773 K) to the reheat coil E-103; a branch FG-1002 takes fuel gas to the
       burners of H-101.
     members: [NG-1001, NG-1004, SM-1005, FG-1002, PG-1007, V-101, R-100, XV-1001, FV-1002, FV-1006, FIC-1002, FIC-1006, FZ-1007, US-1001, AI-1005, PDI-1004, PDI-1009, TI-1003, TI-1008, TI-1010, PI-1001]
@@ -1544,7 +1563,7 @@ nodes:
                 - {category: people, severity: "4", likelihood: B, basis: "Vessel overpressure in a power failure: fatality credible (matrix 4); B.", status: proposed, by: agent, band: {value: high, provenance: calculated, source: 'cheme safety hazop rate: ammonia-1-5x5 (safety/risk-matrix.yaml)', fingerprint: 19a559886278ba93, inputs: {matrix: a0967b2b314ebc90, category: people, severity: '4', likelihood: B}}}
             notes: "2026-12-10 reassessment: the relief study (D-033, R-5) finds that a single device at its governing case already overloads its tail pipe and the header (PSV-1310 alone in a plant power failure): scenario S77. This scenario, several devices together, stays as drafted; the governing header load is the power failure, about 139 t/h through PSV-1310 (cooling water failure about 66 t/h through PSV-1704)."
           - id: S77
-            cause: "Plant power failure: K-101, K-501, K-502 and K-701 stop while the front end is still fed through its pneumatic valves; the front end is blocked at the K-501 suction and PSV-1310 relieves its governing case alone (139,409 kg/h of raw synthesis gas, D-033) through its tail pipe PG-1055 (DN 150, ASSUMED) into FLR-1146 (DN 300, ASSUMED)."
+            cause: "Plant power failure: K-101, K-501, K-502 and K-701 stop while the front end is still fed through its pneumatic valves; the front end is blocked at the K-501 suction and PSV-1310 relieves its governing case alone (138,686 kg/h of raw synthesis gas on the D-040 case, D-033, D-054; 139,409 kg/h when drafted) through its tail pipe PG-1055 (DN 150, ASSUMED) into FLR-1146 (DN 300, ASSUMED)."
             consequence: "The relief study's own arithmetic gives about 1,900 m/s in PG-1055 and about 470 m/s in FLR-1146 at that load, against a speed of sound of about 490 m/s: the flow chokes in the tail pipe, the built-up back pressure far exceeds what a conventional spring-loaded valve tolerates, PSV-1310 cannot pass its required capacity, and V-201 and the front end back to R-102 are overpressured toward the supply pressures (44 to 45 barg against 33 to 38 barg design); with R-1 (S72) below V-201 as well. Rupture or joint failure of hydrogen-rich equipment, fire."
             refs: [PSV-1310, PG-1055, FLR-1146, V-201, K-501, XV-1604]
             safeguards: [SG23]
