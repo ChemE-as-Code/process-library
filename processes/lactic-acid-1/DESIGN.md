@@ -15,8 +15,8 @@ feeds and splits for design specifications and splits component separators on th
 (ADR 0059) and derives a batch cycle from a recipe (ADR 0051). It has no qualified model of
 fermentation broths, calcium salts, gypsum slurries or lactic acid with its esters (L-1).
 Templates: `biodiesel-1` (a recent continuous entry: structure, specs, hand duties, LCA) and
-`oxalyl-chloride-1` (a batch entry: recipe, per-batch consumables). Requires cheme-as-code 1.13
-(plant.yaml).
+`oxalyl-chloride-1` (a batch entry: recipe, per-batch consumables). Required cheme-as-code 1.13
+then; 1.16 since 2026-12-11 (plant.yaml, "Core features used").
 
 ## Source register
 
@@ -1299,7 +1299,9 @@ Open review findings by area (the review records in `reviews/` hold the text):
 | separation duties | hand estimates | D-009 | Q4, Q5, Q7 to Q10, Q12 to Q16 |
 | LCI | cheme assess lca | lca/lca.yaml, mappings | lca/ |
 
-## Core features used (core 1.13.0)
+## Core features used (core 1.13.0 to 1.16.0)
+The concept was built on core 1.13.0; the library pins 1.16.0 now, and the plant needs it
+(plant.yaml `requires`).
 - Design specifications on feeds and on a splitter's outlet, solved with the tears (ADR 0070).
 - Three tear streams converged together (ADR 0060).
 - Component separators with stated recoveries (ADR 0070), one outlet taking the rest.
@@ -1307,6 +1309,10 @@ Open review findings by area (the review records in `reviews/` hold the text):
 - The batch recipe with a unit in parallel and the `cheme.recipe-basis` check (ADR 0051).
 - Per-batch LCA consumables (ADR 0053).
 - BFD/PFD generation (`cheme process build`).
+- The equipment, line, instrument and special-item lists in the shared format
+  (`pac/...`, core 1.14.0, ADR 0095), with described line ends (core 1.15.0, D-046).
+- The relief classes of the P&ID authoring API and the layout model (core 1.16.0, ADR 0099,
+  D-045).
 
 ## Core limits hit (each a candidate core issue)
 - L-1: no property package for fermentation broths, dissolved calcium salts, gypsum slurries,
