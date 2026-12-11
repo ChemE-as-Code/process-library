@@ -75,19 +75,24 @@ design:
       5 degC, D-032; maximum operating 313.15 K: condensing 313.15 K (D-017)'
     assumed: true
   minimum_design_metal_temperature_degc:
-    value: -50.0
+    value: -40.0
     unit: degC
-    source: 'minimum design metal temperature = minimum operating temperature - 14 K (25 degF, Towler
-      and Sinnott 2013 as summarised by the Northwestern Process Design wiki, Pressure Vessels), rounded
-      down to 5 degC, D-032; minimum operating 238.70 K: flash gas S88 238.7 K (calculated)'
+    source: 'minimum design metal temperature = coldest credible metal temperature - 5 K margin (ASSUMED),
+      rounded down to 5 degC, D-053: the liquid ammonia inventory depressured to atmosphere (blowdown,
+      relief or maintenance) boils at 239.83 K (-33.3 degC) at 101.325 kPa (thermo 0.6.1, Chemical(''ammonia'').Tsat);
+      -40 degC is the ammonia boiling point at about 72 kPa(a), so it also covers a shell drawn below
+      atmospheric and the flash gas S88 (238.7 K) that the flowsheet lumps into this item'
     assumed: true
 materials:
   main:
-    value: carbon steel (grade by the materials review)
-    material_class: carbon_steel
+    value: low-temperature carbon steel, impact tested at -40 degC or colder, all pressure welds post-weld
+      heat treated (grade by the materials review)
+    material_class: low_temperature_carbon_steel
     assumed: true
     source: 'DESIGN.md D-032: preliminary material class by service (ammonia refrigerant condensing at
-      40 degC); the materials selection review is open'
+      40 degC; the liquid ammonia inventory autorefrigerates to -33 degC when depressured to atmosphere:
+      impact-tested steel to the MDMT, welds post-weld heat treated against stress corrosion cracking
+      in anhydrous ammonia (D-053)); the materials selection review is open'
 dimensions:
   orientation: horizontal
   outside_diameter:

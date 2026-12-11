@@ -91,6 +91,27 @@ LINED = ("steel shell with internal refractory lining (by the vendor)", "lined_s
 HP = ("centrifugally cast heat-resistant alloy tubes (grade by the furnace vendor)", "other")
 PKG = ("package materials by the vendor (cryogenic cold box)", "other")
 
+
+def _e701_mdmt():
+    """E-701 MDMT (D-053): the coldest credible metal temperature is the liquid ammonia inventory
+    depressured to atmosphere (boiling point at 101.325 kPa), less a 5 K margin (ASSUMED), rounded
+    down to 5 degC."""
+    from thermo import Chemical
+    tb = Chemical("ammonia").Tsat(101325.0)
+    value = math.floor((tb - 273.15 - 5.0) / 5.0 + 1e-9) * 5.0
+    src = (f"minimum design metal temperature = coldest credible metal temperature - 5 K margin (ASSUMED), "
+           f"rounded down to 5 degC, D-053: the liquid ammonia inventory depressured to atmosphere (blowdown, "
+           f"relief or maintenance) boils at {tb:.2f} K ({tb - 273.15:.1f} degC) at 101.325 kPa (thermo 0.6.1, "
+           f"Chemical('ammonia').Tsat); {value:g} degC is the ammonia boiling point at about 72 kPa(a), so it also "
+           f"covers a shell drawn below atmospheric and the flash gas S88 (238.7 K) that the flowsheet lumps "
+           f"into this item")
+    return value, src
+
+
+E701_MDMT = _e701_mdmt()
+E701_MAT = (f"low-temperature carbon steel, impact tested at {E701_MDMT[0]:g} degC or colder, all pressure welds "
+            f"post-weld heat treated (grade by the materials review)")
+
 H2_HOT = "hydrogen-bearing gas above the carbon-steel range of API RP 941 (Nelson curves)"
 WET_CO2 = "wet CO2 condensate (carbonic acid corrosion of carbon steel)"
 COLD = "below -29 degC minimum metal temperature: impact-tested steel"
@@ -280,10 +301,17 @@ ITEMS = {
               "design_note": "the design temperature covers the flash-gas stages (K702); the refrigeration circuit's own staging and discharge temperatures are the package vendor's",
               "ts": {"fluid_power_kw": (q("Q27") + q("Q32"), "kW", "Q27 refrigeration compressor (assumed, 0.55 of Carnot, scripts/packages_on_simulated_duties.py, D-017, D-026) + Q32 flash-gas stages (calculated, " + SIM + " unit K702)", True)},
               "markers": {"number_of_stages": ("supplier", "refrigeration package vendor: the refrigeration circuit is an energy-only package (D-026); the flash-gas stages are 2 (process/simulation.yaml K702)")}},
-    "E-701": {"mat": (*CS, "ammonia refrigerant condensing at 40 degC"),
+    # D-053: impact-tested LTCS to the MDMT below, welds PWHT (anhydrous ammonia SCC)
+    "E-701": {"mat": (E701_MAT, "low_temperature_carbon_steel",
+                      "ammonia refrigerant condensing at 40 degC; the liquid ammonia inventory autorefrigerates to "
+                      "-33 degC when depressured to atmosphere: impact-tested steel to the MDMT, welds post-weld heat "
+                      "treated against stress corrosion cracking in anhydrous ammonia (D-053)"),
               "sides": {"refrigerant": ("const", 1700.0, "flash-gas stages discharge 1700 kPa(a) condensing here (Q33, D-017), above the refrigerant's settle-out 1554.5 kPa(a) at 313.15 K"),
                         "cooling_water": ("marker",) + CW_SIDE},
-"t_points": [(313.15, "condensing 313.15 K (D-017)"), (238.7, "flash gas S88 238.7 K (calculated)")],
+              # the flash gas S88 (238.7 K) is lumped into E-701 by the flowsheet (K702 node); in the
+              # plant it reaches the condenser compressed and hot, so it is no metal temperature here
+              "t_points": [(313.15, "condensing 313.15 K (D-017)")],
+              "mdmt": E701_MDMT,
               "ts": {"duty_kw": (q("Q28") + q("Q33"), "kW", "Q28 refrigerant condenser (assumed, scripts/packages_on_simulated_duties.py, D-026) + Q33 flash-gas intercooler and condenser (calculated, " + SIM + " unit K702 cooling_kW)", True)},
               "manual_area": {"u_row": "condenser/organic-vapours-water", "why": "wrong-node",
                               "hot": (313.15, 313.15, "ammonia condensing, D-017"),
@@ -576,6 +604,8 @@ def inputs():
         if tmin < 273.15:
             tsrc = next(s for t, s in t_pts if t == tmin)
             design["minimum_design_metal_temperature_degc"] = qty(mdmt(tmin), "degC", f"{RULE_MDMT}; minimum operating {tmin:.2f} K: {tsrc}", True)
+        if c.get("mdmt"):
+            design["minimum_design_metal_temperature_degc"] = qty(c["mdmt"][0], "degC", c["mdmt"][1], True)
         if tmax - 273.15 > 345:
             design["note"] = ("above 345 degC the D-032 margin is a process allowance; the metal temperature "
                               "(refractory, tube wall, flue-gas side) is the vendor's")

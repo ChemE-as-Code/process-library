@@ -2051,6 +2051,60 @@ Rejected: copying the flagged values by hand (the dependent sizes, design temper
 drawings would have been left behind); rerunning `inputs` alone (it keeps existing operating
 values, so it would not have refreshed them).
 
+## D-053 E-701 material: MDMT from autorefrigeration, impact-tested LTCS, PWHT (2026-12-11)
+Decision: the refrigerant condenser E-701 is designed for a minimum design metal temperature of
+-40 degC and made of low-temperature carbon steel impact tested at -40 degC or colder, with all
+pressure-retaining welds post-weld heat treated (datasheet and equipment list; the grade stays
+with the materials review). The S7 script `scripts/complete_datasheets.py` carries the basis
+(`_e701_mdmt`, the E-701 `mdmt` entry), so `inputs` writes it.
+- **MDMT basis.** E-701 condenses ammonia at 313.15 K (D-017); in operation it is never cold.
+  The coldest credible metal temperature is an upset: its liquid ammonia inventory depressured
+  to atmosphere (blowdown, a lifting relief valve, draining for maintenance) autorefrigerates to
+  its boiling point, 239.83 K (-33.3 degC) at 101.325 kPa (thermo 0.6.1, `Chemical('ammonia').Tsat`,
+  own calculation). Margin 5 K (ASSUMED), rounded down to 5 degC: -40 degC. That is ammonia's
+  boiling point at about 72 kPa(a) (own calculation, same package), so a shell pulled somewhat
+  below atmospheric is covered too. The D-032 rule (minimum operating - 14 K) is a margin on an
+  operating temperature; it is not added to a thermodynamic limit that is already the upset.
+- **The S88 flash gas.** The flowsheet lumps the flash-gas stages into E-701 (step K702), so the
+  sheet's inlet S88 (238.7 K, -34.5 degC) set the old MDMT of -50 degC by the D-032 rule. In the
+  plant the flash gas is compressed by the K-701 flash-gas stages before it reaches the
+  condenser; 238.7 K is the suction of K-701, not a metal temperature of E-701. The -40 degC
+  MDMT still lies below it.
+- **Material.** Below -29 degC carbon steel needs impact testing (ASME VIII-1 UG-20(f), UCS-66,
+  as `cheme.datasheet-material-temperature` states); -40 degC is within the usual range of
+  impact-tested low-temperature carbon steel, so no alloy steel is needed. The class is the same
+  as V-701 and K-701 (LTCS, D-032).
+- **Stress corrosion cracking in anhydrous ammonia** (requirements for the vessel specification;
+  the values are ASSUMED until the materials review and the package vendor confirm them):
+  (1) all pressure-retaining welds post-weld heat treated (stress relieved), and dished heads
+  hot formed or stress relieved after cold forming; (2) oxygen kept out: the loop's low side runs
+  at 110 kPa(a) (S88), above atmospheric, so no air enters in normal operation; the circuit is
+  evacuated or nitrogen purged before the first fill and after every opening; (3) water content
+  of the ammonia charge kept at or above about 0.2 wt% as an inhibitor (ASSUMED, open, see below).
+  Sources (read 2026-12-11, facts in our own words): Technical Safety BC, "How to manage stress
+  corrosion cracking in new ammonia vessels" (2021-04-30): SCC in carbon steel ammonia vessels
+  needs oxygen together with high residual or applied stress, is controlled by keeping air out,
+  by water in the ammonia and by stress relieving; it reports that IIAR 2 (2014) recommends
+  stress relieving pressure vessels before anhydrous ammonia service (IIAR 2 itself not read).
+  Inspectioneering, topic page on ammonia stress corrosion cracking: about 0.2 % water inhibits
+  it. The National Board's summary of Radd and Oertle argues that oxygen control, not water, is
+  the decisive measure; the literature disagrees on the water limit, which is why (3) is left to
+  the materials review and the refrigeration package vendor (whose charge specification
+  governs), while (1) and (2) are requirements here.
+- **Open, not changed here.** E-701's design temperature (70 degC, condensing 313.15 K) does not
+  cover a hot flash-gas discharge (K-701 flash-gas stage discharge about 466 K in K702) if the
+  intercooler of the flash-gas stages is physically part of E-701; the flowsheet lumps it, the
+  K-701 package vendor decides where it sits. To be settled with the refrigeration package.
+Result: `cheme.datasheet-material-temperature` 2 -> 0 (E-701 datasheet and equipment list).
+`cheme assess equipment`, `tea` and `mto` stay current (the E-701 cost does not depend on the
+material class); `layout/plant-model.yaml` records the list's new fingerprint.
+Reason: E-701 had an MDMT of -50 degC from a lumped stream and plain carbon steel, which is not
+allowed at that temperature without impact testing (D-032 follow-up).
+Rejected: plain carbon steel by a UCS-66 exemption (no thickness and stress ratio are known);
+keeping -50 degC (based on a lumped stream that is no metal temperature of E-701); an austenitic
+or nickel steel (not needed at -40 degC); leaving the SCC measures to the vendor without stating
+them (PWHT and oxygen exclusion decide the shell's fabrication and the commissioning procedure).
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3
