@@ -2105,7 +2105,7 @@ keeping -50 degC (based on a lumped stream that is no metal temperature of E-701
 or nickel steel (not needed at -40 degC); leaving the SCC measures to the vendor without stating
 them (PWHT and oxygen exclusion decide the shell's fabrication and the commissioning procedure).
 
-## D-054 Relief loads on the D-040 design case; HAZOP actions A54 and A11 closed (2026-12-11)
+## D-054 Relief loads on the D-040 design case; HAZOP actions A54 and A11 answered (2026-12-11)
 Decision: the preliminary relief study (D-033) is brought to the D-040 design case by re-running
 its provenance script `cheme run scripts/relief_loads.py`; nothing else of D-033 changes.
 - **New loads** (kg/h, before -> now): PSV-1212 blocked discharge 67,184 -> 68,660 (S13 is now
@@ -2123,12 +2123,13 @@ its provenance script `cheme run scripts/relief_loads.py`; nothing else of D-033
   finding R-1 to R-5; the velocities quoted for R-5 (about 1,900 m/s in PG-1055, 470 m/s in
   FLR-1146, 27 m3/s through PG-1090) round to the same values; the common-cause flare loads stay
   about 139 t/h (power failure) and 66 t/h (cooling water failure).
-- **HAZOP H-01**: A54 (re-run on D-040) is closed by this change. A11 (PSV-1212 case and set
-  pressure against PA-1022) is closed as answered: D-033 made the K-101 blocked discharge with
+- **HAZOP H-01**: A54 (re-run on D-040) is answered by this change. A11 (PSV-1212 case and set
+  pressure against PA-1022) is answered by D-033, which made the K-101 blocked discharge with
   the blow-off stuck closed its governing case and set it at the 38.5 barg design pressure of
   K-101, E-104, PA-1022 and PA-1023; the remaining parts are other actions (A51 orifice and
-  tail pipe, A12 the vendor's maximum discharge pressure). Both are closed by agent with a
-  response and remain for the HAZOP team to verify; no rating changed.
+  tail pipe, A12 the vendor's maximum discharge pressure). Both stay `status: proposed`: the
+  agent writes the proposed closure as their `response`, and the HAZOP team closes them (an
+  agent never accepts, AGENTS.md); no rating changed.
 Reason: H-01 A54; the relief study predated D-040.
 Rejected: leaving the study on the old case until the orifice sizing (A51), because the
 special-items list and the safeguards would keep quoting loads no stream gives any more.
@@ -2154,7 +2155,8 @@ before the change.
   is not drawn and is a P&ID change for the team; the mass ratio holds steam to carbon at 3.0
   only for the D-040 gas, so the operator note of FIC-1006 (never below the design ratio) and
   the low-low steam trip I-101 stay the protections against carbon formation (with A3, open).
-- **HAZOP H-01**: A50 closed by agent with this change, for the team to verify; S76's rating is
+- **HAZOP H-01**: A50 is answered by this change; it stays `status: proposed` with the proposed
+  closure as its `response`, for the team to verify and close; S76's rating is
   not changed by the agent (the team re-rates it).
 Reason: H-01 A50; the loops must match the case the plant is designed on.
 Rejected: widening `cheme.control-case` (a core change, and it would not cover ratio links);
@@ -2162,7 +2164,8 @@ configuring FIC-1006 as a molar ratio now (needs an analyser on the P&ID).
 
 ## D-056 Start-up bypasses, level alarms and the I-104 decision; H-01 A15, A19, A20 (2026-12-11)
 Decision: three HAZOP H-01 actions that need no new instrument, valve or vendor data are
-answered in the control records; each is closed by agent with a response, for the team to verify.
+answered in the control records; each stays `status: proposed` with the proposed closure as its
+`response`, for the team to verify and close (an agent never accepts, AGENTS.md).
 - **A20, LIC-1405 high level** (S24): `control/loops.yaml` gives LIC-1405 an LAH alarm with its
   operator response (check LV-1405 and a spurious closure of XV-1406 by I-105, reduce the lean
   solvent FIC-1407, watch PDI-1402). Proposed safeguard SG61 on S24. It is a configured alarm on
