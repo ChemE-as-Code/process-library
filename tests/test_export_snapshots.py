@@ -140,10 +140,10 @@ def test_cache_hit_copies_the_snapshot_without_exporting(repo: Path, tmp_path: P
         assert (tmp_path / "snaps" / pid / "manifest.json").is_file()
     key = json.loads((tmp_path / "cache" / "fixture-electrolysis" / "preview" / "key.json").read_text())
     assert key["tool"] == "cheme-as-code 0.0.0" and key["args"] == {"public": False, "exclude": []}
-    assert len(key["commit"]) == 40
+    assert len(key["tree"]) == 40
 
 
-def test_cache_misses_when_the_folder_commit_changes(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+def test_cache_misses_when_the_folder_content_changes(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
     _cached_run(repo, tmp_path, monkeypatch, capsys)
     _git(repo, "commit", "-q", "--allow-empty", "-m", "elsewhere")  # a library commit outside the folder
     plant = repo / "processes" / "fixture-electrolysis" / "plant.yaml"
@@ -198,3 +198,20 @@ def test_library_outside_git_is_exported_and_not_cached(library: Path, tmp_path:
         calls, report = _cached_run(library, tmp_path, monkeypatch, capsys)
         assert sorted(calls) == BOTH and set(report.values()) == {"exported"}
     assert not any((tmp_path / "cache").glob("*/*/key.json"))
+
+
+def test_cache_key_is_the_folder_content_so_a_shallow_clone_hits(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    """CI checks out the library shallow: the key must not depend on the folder's history."""
+    _cached_run(repo, tmp_path, monkeypatch, capsys)
+    clone = tmp_path / "shallow"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{repo}", str(clone)], check=True, capture_output=True)
+    _git(repo, "commit", "-q", "--allow-empty", "-m", "elsewhere")
+    calls, report = _cached_run(clone, tmp_path, monkeypatch, capsys)
+    assert calls == {} and report == {pid: "cached" for pid in BOTH}
+
+
+def test_jobs_exports_every_process_once(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    calls, report = _cached_run(repo, tmp_path, monkeypatch, capsys, "--jobs", "4")
+    assert sorted(calls) == BOTH and report == {pid: "exported" for pid in BOTH}
+    for pid in BOTH:
+        assert (tmp_path / "snaps" / pid / "manifest.json").is_file()
