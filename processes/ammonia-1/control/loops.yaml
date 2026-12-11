@@ -42,12 +42,12 @@ loops:
     final_elements:
       - {tag: FV-1006, kind: valve, actuator: pneumatic, fail: open}
     targets:
-      - {kind: setpoint, value: 92833.6, unit: kg/h, provenance: assumed, source: "process/flowsheet.yaml design case (S6 ASSUMED, D-007)",
+      - {kind: setpoint, value: 92566.7, unit: kg/h, provenance: assumed, source: "process/flowsheet.yaml design case (S6 ASSUMED: steam to carbon 3.0 on the D-040 feed gas, D-007, D-055)",
          cases: [design], stream: S6, property: flow}
     modes: [manual, auto, cascade]
     normal_mode: cascade
     links:
-      - {type: ratio, loop: FIC-1002, ratio: 3.146, notes: "kg steam per kg process natural gas, S6/S3 of the design case"}
+      - {type: ratio, loop: FIC-1002, ratio: 3.340, notes: "kg steam per kg process natural gas, S6/S3 of the design case (D-040); molar steam to carbon 3.0 on the D-040 gas (D-055)"}
     transitions:
       - {from: auto, to: cascade, by: operator, condition: {loop: FIC-1002, state: in auto}}
     alarms:
@@ -171,7 +171,7 @@ loops:
     modes: [manual, auto, cascade]
     normal_mode: cascade
     links:
-      - {type: ratio, loop: FIC-1002, ratio: 2.277, notes: "kg process air per kg process natural gas, S12/S3 of the design case"}
+      - {type: ratio, loop: FIC-1002, ratio: 2.477, notes: "kg process air per kg process natural gas, S12/S3 of the design case (D-040, D-055)"}
       - {type: cascade, loop: AIC-1804, notes: AIC-1804 trims the air to gas ratio}
     transitions:
       - {from: auto, to: cascade, by: operator, condition: {all: [{loop: FIC-1002, state: in auto}, {loop: AIC-1804, state: in auto}]}}

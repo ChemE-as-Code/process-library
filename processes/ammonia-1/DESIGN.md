@@ -2133,6 +2133,33 @@ Reason: H-01 A54; the relief study predated D-040.
 Rejected: leaving the study on the old case until the orifice sizing (A51), because the
 special-items list and the safeguards would keep quoting loads no stream gives any more.
 
+## D-055 Loop ratios and the FIC-1006 setpoint on the D-040 case, with a gate (2026-12-11)
+Decision: `control/loops.yaml` follows the D-040 design case: FIC-1006 setpoint 92,833.6 ->
+92,566.7 kg/h (S6) and its ratio link to FIC-1002 3.146 -> 3.340 kg steam per kg gas (S6/S3 =
+92,566.7 / 27,716.6); FIC-1201's ratio link 2.277 -> 2.477 kg air per kg gas (S12/S3 = 68,660 /
+27,716.6). A new basic-stage gate `loops-follow-flowsheet` (`kind: command`,
+`cheme run scripts/check_loop_targets.py`) compares every loop target that names a stream (in
+the flowsheet's unit) with the design case to its written precision (0.05 K, 0.01 % for flows and
+pressures) and every ratio link whose notes name `S<a>/S<b>` with the flow ratio to three
+decimals; it lists 19 comparisons, all equal now, and failed on exactly the three values above
+before the change.
+- **Why a gate**: `cheme.control-case` compares stream setpoints only within its general
+  tolerance (the 0.3 % FIC-1006 difference passed) and does not read ratio links, so the D-040
+  re-simulation left the ratios 6 % (steam) and 8 % (air) low without a finding (H-01 S76).
+- **Steam to carbon**: the D-040 S6 is the steam for a molar steam to carbon ratio of 3.0 on the
+  D-040 gas (`scripts/plant_balance.py`, D-007): 5,138 kmol/h steam on 1,644 kmol/h gas of
+  M 16.856 with 1.0416 mol of hydrocarbon carbon per mol (own arithmetic from S3). The mass
+  ratio station is kept, as drawn (FIC-1002 and FIC-1006 are mass flow measurements). A molar
+  steam to carbon ratio computed from the gas composition would need a feed gas analyser that
+  is not drawn and is a P&ID change for the team; the mass ratio holds steam to carbon at 3.0
+  only for the D-040 gas, so the operator note of FIC-1006 (never below the design ratio) and
+  the low-low steam trip I-101 stay the protections against carbon formation (with A3, open).
+- **HAZOP H-01**: A50 closed by agent with this change, for the team to verify; S76's rating is
+  not changed by the agent (the team re-rates it).
+Reason: H-01 A50; the loops must match the case the plant is designed on.
+Rejected: widening `cheme.control-case` (a core change, and it would not cover ratio links);
+configuring FIC-1006 as a molar ratio now (needs an analyser on the P&ID).
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3

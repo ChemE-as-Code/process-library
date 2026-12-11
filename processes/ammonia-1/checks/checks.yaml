@@ -254,6 +254,14 @@ checks:
     tags: [PSV-1212, PSV-1310, PSV-1513, PSV-1704, PSV-1911, PSV-1912, PSV-2010, PSV-2210]
     classes: [SafetyValve]
     connected: true
+  # D-055 (HAZOP H-01 A50): the stream setpoints and the ratio links of control/loops.yaml equal
+  # the flowsheet's design case to their written precision, so a re-simulation cannot leave them
+  # behind again (cheme.control-case has a wider tolerance and does not check ratio links).
+  - id: loops-follow-flowsheet
+    title: Loop setpoints and ratio links follow the design case
+    stage: basic
+    kind: command
+    command: cheme run scripts/check_loop_targets.py
 
   # Open items (plant.yaml issues:): every action, engineering hold, technical query and design
   # change labelled gate:<stage> (or an earlier stage) is closed out before the stage is signed
