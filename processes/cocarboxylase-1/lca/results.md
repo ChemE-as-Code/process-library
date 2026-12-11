@@ -114,6 +114,9 @@ It does not check:
 | Persson, Persson and Astrom (2021), Phosphorus recovery and chemical use at wastewater treatment plants, Sustainability 13(13), 7416 (MDPI Sustainability, doi 10.3390/su13137416) | 2021 paper, read in full (section 4) | CC BY 4.0; one numerical value quoted with attribution (DESIGN.md D-014) | public |
 
 Contains public sector information licensed under the Open Government Licence v3.0 (UK Government GHG Conversion Factors for Company Reporting 2026, DESNZ).
+PT Petrokimia Gresik carbon footprint study, E3S Web of Conferences 517, 08005 (2024), doi 10.1051/e3sconf/202451708005, CC BY 4.0
+ChemE-as-Code process library, processes/cocarboxylase-1, CC BY 4.0
+Persson, Persson and Astrom (2021), Sustainability 13(13), 7416, doi 10.3390/su13137416, CC BY 4.0
 
 ## Limitations
 
