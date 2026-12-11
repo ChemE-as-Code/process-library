@@ -677,6 +677,7 @@ print(f"  P-1102A/B rated flow {V_P1102:g} m3/h (selected, D-069) = {V_P1102 / (
       f"{v_dcac + v_3105:.4g} m3/h loop (110 % ASSUMED margin as the minimum)")
 # D-080 (2): the pumps discharge into the DCAC at the column's gas pressure: the lower section at S2,
 # the upper section at S3 (D-089: 6.02 / 5.92 bara; D-079 5.98 / 5.88, before it 5.8 / 5.7)
+installed: dict[str, list[tuple[str, pumps.PumpDuty, float]]] = {}  # D-118: per installed set
 for tag, t, vflow, p_src, p_dst, src, dst in (
     ("P-1101A", 298.15, 250.0, 501.3, kpa("S2"), "pipe:P-01/Line_CW1001_S1:start", "C-1101"),
     ("P-1101B", 298.15, 250.0, 501.3, kpa("S2"), "pipe:P-01/Line_CW1001_S1:start", "C-1101"),
@@ -695,6 +696,24 @@ for tag, t, vflow, p_src, p_dst, src, dst in (
         vapour_pressure_kpa=pv, efficiency=eta, allowance_kpa=allowance,
     )
     show_pump(duty)
+    installed.setdefault(tag[:-1], []).append((tag, duty, vflow))
+
+# D-118: an installed spare carries the duty of the set. Each position above is sized along its own
+# routed pipes; the rating of the set is the governing one: the highest flow, the highest head and
+# the shaft power at that head, and the lowest NPSH available of the positions. Since D-118 the
+# P-1101A/B datasheets carry this rated duty; P-1102A/B still give their per-position values (0.1 %
+# apart, inside the spare tolerance), open until their next datasheet revision.
+for base, members in installed.items():
+    q_set = max(v for _, _, v in members)
+    gov = max(members, key=lambda e: (e[2], e[1].differential_head_m))
+    low = min(members, key=lambda e: e[1].npsh_available_m)
+    print(
+        f"{base}A/B rated duty (D-118, the set): {q_set:g} m3/h; H {gov[1].differential_head_m:.4g} m and "
+        f"shaft power {gov[1].shaft_power_kw:.4g} kW of {gov[0]} (governing position, the longer routed "
+        f"path; {', '.join(f'{t} {d.differential_head_m:.4g} m' for t, d, _ in members)}); NPSHa "
+        f"{low[1].npsh_available_m:.4g} m of {low[0]} (the lowest; "
+        f"{', '.join(f'{t} {d.npsh_available_m:.4g} m' for t, d, _ in members)})"
+    )
 
 # D-076 (review11#4 (a)): air blow-by through the chimney-tray draw-off when the seal is lost, the bound
 # of the C-1102 relief case: choked ideal-gas flow of S3 air (dry, 12 C, 5.92 bara since D-089) through the full DN150
