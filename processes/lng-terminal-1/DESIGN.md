@@ -3501,6 +3501,50 @@ occupancy rules, LZT-8119 and its bad-signal action) is the design owner's D-039
    317 of 317 routed with no new unaccepted finding in the bay; lifting study, cable schedule (P-8103
    feeder 393 m, MC-JB-A9 388 m), take-off and estimate rewritten (total 541,474.59 with the example rates).
 
+**D-041 Loading arm flow share and velocity criterion.** (2026-12-11) `cheme validate` (core 1.16.0,
+`cheme.line-velocity`) found LNG-5011 and LNG-6011, the two lines the loading stream S4 links (one per
+berth), at 14.8 m/s against the 3 m/s pipe guideline: with nothing stated, the rule splits S4 equally over
+the two lines. Neither half is what a line carries. Decided, for the next core release (`line_flow_shares`,
+core ADR 0101):
+1. Flow share. One carrier loads at a time (D-014, D-034), on one berth, through three 16 inch arms: the
+   two liquid arms and the hybrid arm as the third liquid arm (line-up (a), D-026.6). Each arm line
+   (LNG-n011, LNG-n013, LNG-n014) carries a third of S4 while its berth loads, ~4,000 m3/h. S4 links only
+   the first liquid arm of each berth, LNG-5011 and LNG-6011, as the stream's representative paths; each
+   states `share: 0.333` in `process/design-basis.yaml`. The berths alternate, so the two shares are
+   alternatives and are not meant to add up to 1. The share is the nominal equal split and is marked
+   ASSUMED (`provenance: assumed`): the three arms of a berth have no flow control of their own (FIC-4101
+   / FIC-4102 set the loading lines, D-034), so each arm takes the flow its path's resistance gives it.
+   The hybrid path is the longest (D-034), so the two liquid arms run slightly above a third. In line-up
+   (b) the rate falls to ~8,000 m3/h over the two liquid arms (D-026.6), again ~4,000 m3/h each: no
+   line-up puts more than ~4,000 m3/h through one arm.
+2. Velocity criterion. 12 m/s in the liquid arm lines LNG-5011 / 5013 / 5014 and LNG-6011 / 6013 / 6014
+   (ASSUMED, the arm vendor confirms). The 1-3 m/s guideline is for pipe runs, where friction over long
+   lengths, surge and erosion set an economic size. A loading arm is different: a short vendor-built
+   assembly (~40 m with its swivels, D-034) whose size the vendor rates for a transfer rate. The berth
+   needs ~4,000 m3/h per arm. The as-built berth's 16 inch arms (S-01) run near 10 m/s at that rate; 3 m/s
+   would need a bore of ~0.69 m, a 28 inch arm on every connection. What the
+   velocity costs is already counted. D-034's pump head includes the arm path at 9.3 m/s, ~140 kPa (40 m,
+   7 swivels, 6 elbows, ERS valves and coupler, QCDC). D-023 (5) checks the surge of one arm's ERS closure
+   with that flow. The arm ends at the carrier manifold pressure of D-011 (350 kPa(a), ASSUMED), so the
+   velocity changes no hydraulic result. The rule screens 9.8 m/s: a third of S4 (~4,040 m3/h at 440.7
+   kg/m3) in a DN 400 schedule 40 bore (381 mm, the rule's ASSUMED wall; D-034 took 390 mm, hence its
+   9.3 m/s). 12 m/s is ~20 % above that, for the liquid arms' uneven share in item 1, and still below
+   any flow the line-ups give (12 m/s is ~4,900 m3/h through a 381 mm bore). A finding above it would mean
+   a line-up that is not in this design: two arms carrying the full 12,000 m3/h (~14.6 m/s). That
+   line-up is the arm vendor's and the design owner's to refuse or rate, not the criterion's to absorb.
+   The vapour arms BOG-5012 / BOG-6012 take the 40 m/s of D-023 (2) (ASSUMED) as their gas criterion. No
+   stream links them today, so this entry only applies once one does.
+3. Not covered, recorded with the reason. LNG-n002 / LNG-n003 and the LNG-n001 segments S7-S9 are the
+   DN 400 shore spools at the arm bases, with the isolation valve and the thermal relief tee. They carry
+   the same ~4,000 m3/h at the same velocity, but they are pipe, not arms, so the arm criterion does not
+   name them. No stream links them, so the rule does not screen them either. D-034 does not say whether its
+   arm path counts their few metres (it names the 40 m of arm, then its own "XV-n101, strainer, header"
+   column). Open for the design owner: count them in the arm path or give them a reducer to DN 500 at the
+   header tee. The berth headers LNG-n001 (6.8 m/s at 12,000 m3/h, D-034) are not linked either.
+   Files: `process/design-basis.yaml` (`line_flow_shares`, two `line_velocities` entries). Expected with
+   the core release that reads `line_flow_shares`: no `cheme.line-velocity` finding left on this plant.
+   Core 1.16.0 does not know the key and refuses the design basis until the pin moves.
+
 ## 3. Results (concept)
 
 `cheme run scripts/terminal_sizing.py` prints the sizing summary. Headline numbers:
