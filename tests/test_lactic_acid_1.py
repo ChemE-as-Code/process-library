@@ -18,7 +18,8 @@ mappings are checked against them:
 - every heat stream reaches the LCI, the feeds' carbon is biogenic, and the ethanol holders have
   an emission exclusion;
 - the stated specific consumptions follow from the streams;
-- the process is public with CC-BY-4.0 and requires cheme-as-code 1.13.
+- the process is public with CC-BY-4.0 and requires cheme-as-code 1.16 (shared lists, relief
+  classes).
 """
 
 from __future__ import annotations
@@ -263,5 +264,5 @@ def test_manifest() -> None:
     assert outputs["lactic-acid"]["role"] == "main-product"
     assert outputs["lactic-acid"]["inventory_key"] == "product:LAP"
     plant = _load("plant.yaml")
-    assert plant["requires"] == "cheme-as-code>=1.13"
+    assert plant["requires"] == "cheme-as-code>=1.16"
     assert "#517" in plant["description"]
