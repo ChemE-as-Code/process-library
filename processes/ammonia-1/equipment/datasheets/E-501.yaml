@@ -12,12 +12,12 @@ operating:
     source: 'process/flowsheet.yaml stream S41 (case design), assumed: D-011'
     assumed: true
   S41_cold_in_temperature:
-    value: 311.91
+    value: 311.913
     unit: K
     source: 'process/flowsheet.yaml stream S41 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S41_cold_in_flow:
-    value: 293991.0
+    value: 294703.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S41 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -27,12 +27,12 @@ operating:
     source: 'process/flowsheet.yaml stream S42 (case design), assumed: D-011'
     assumed: true
   S42_cold_out_temperature:
-    value: 493.843
+    value: 493.804
     unit: K
     source: 'process/flowsheet.yaml stream S42 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S42_cold_out_flow:
-    value: 293991.0
+    value: 294703.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S42 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -47,7 +47,7 @@ operating:
     source: 'process/flowsheet.yaml stream S44 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S44_hot_in_flow:
-    value: 293991.0
+    value: 294703.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S44 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -62,7 +62,7 @@ operating:
     source: 'process/flowsheet.yaml stream S45 (case design), assumed: D-011: above the NH3 dew point'
     assumed: true
   S45_hot_out_flow:
-    value: 293989.0
+    value: 294702.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S45 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -153,17 +153,17 @@ dimensions:
       source: triangular, 1.25 x OD (ASSUMED); DESIGN.md D-043
       assumed: true
     count:
-      value: 11100
+      value: 11063
       unit: ''
-      source: 122096 tubes = area / (pi x OD x length), area 44544 m2 from the datasheet (cheme datasheets
+      source: 121690 tubes = area / (pi x OD x length), area 44396 m2 from the datasheet (cheme datasheets
         fill, D-032); 11 identical shells in parallel (each above 2.5 m otherwise, ASSUMED limit); per
         shell; DESIGN.md D-043
   inside_diameter:
     value: 2.45
     unit: m
-    source: 'bundle diameter 2.43 m for 11100 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
+    source: 'bundle diameter 2.43 m for 11063 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
       Engineering Vol. 6, 4th ed. (2005), section 12.5.4, eq. 12.3b, Table 12.4 (triangular pitch 1.25
-      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 44544 m2
+      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 44396 m2
       from the datasheet (cheme datasheets fill, D-032); 11 identical shells in parallel (each above 2.5
       m otherwise, ASSUMED limit); DESIGN.md D-043'
     assumed: true
@@ -210,14 +210,14 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 46588.7
+    value: 46456.1
     unit: kW
     source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit E501
   area_m2:
-    value: 44544.0
+    value: 44396.0
     unit: m2
-    source: 'A = Q / (U LMTD) = 46588.7 kW / (30 x 34.86 K), no margin, by scripts/complete_datasheets.py:
+    source: 'A = Q / (U LMTD) = 46456.1 kW / (30 x 34.88 K), no margin, by scripts/complete_datasheets.py:
       cheme datasheets fill (core v1.0.x) sizes an exchanger only from a linked node with one material
       inlet and one outlet; this item is one two-stream exchanger node of the flowsheet, so the same method
       (counter-current LMTD, Table 12.1 middle U, no margin) is applied here; DESIGN.md D-032'
@@ -242,9 +242,9 @@ type_specific:
   u_service: exchanger/gases-gases
   arrangement: counter-current
   lmtd_k:
-    value: 34.86
+    value: 34.88
     unit: K
-    source: LMTD counter-current, hot 532.60 -> 343.15 K (S44 -> S45), cold 311.91 -> 493.84 K (S41 ->
+    source: LMTD counter-current, hot 532.60 -> 343.15 K (S44 -> S45), cold 311.91 -> 493.80 K (S41 ->
       S42); DESIGN.md D-032
     assumed: true
   overall_u_w_m2k:

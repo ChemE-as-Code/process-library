@@ -12,12 +12,12 @@ operating:
     source: 'process/flowsheet.yaml stream S62 (case design), assumed: D-014'
     assumed: true
   S62_cold_in_temperature:
-    value: 293.787
+    value: 293.786
     unit: K
     source: 'process/flowsheet.yaml stream S62 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S62_cold_in_flow:
-    value: 165407.0
+    value: 168004.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S62 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -32,7 +32,7 @@ operating:
     source: 'process/flowsheet.yaml stream S63 (case design), assumed: D-014'
     assumed: true
   S63_cold_out_flow:
-    value: 165407.0
+    value: 168004.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S63 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -42,12 +42,12 @@ operating:
     source: 'process/flowsheet.yaml stream S83 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S83_hot_in_temperature:
-    value: 598.714
+    value: 636.631
     unit: K
     source: 'process/flowsheet.yaml stream S83 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S83_hot_in_flow:
-    value: 176411.0
+    value: 178547.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S83 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -57,12 +57,12 @@ operating:
     source: 'process/flowsheet.yaml stream S84 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S84_hot_out_temperature:
-    value: 406.893
+    value: 445.942
     unit: K
     source: 'process/flowsheet.yaml stream S84 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S84_hot_out_flow:
-    value: 176411.0
+    value: 178547.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S84 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -74,20 +74,22 @@ design:
     source: air preheater ducting and casing design pressure (draft, fan shut-off) by the vendor
     reason: air preheater ducting and casing design pressure (draft, fan shut-off) by the vendor
   temperature_degc:
-    value: 355.0
+    value: 395.0
     unit: degC
     source: 'design temperature = maximum operating temperature + 28 K (50 degF of Towler and Sinnott,
       Chemical Engineering Design, 2nd ed., 2013 / UOP and of Walas 1988, as summarised by the Northwestern
       University Process Design wiki, ''Pressure Vessels''; at least Turton''s 25 degC), rounded up to
-      5 degC, D-032; maximum operating 598.71 K: stream S83 (calculated: cheme process simulate: DWSIM
+      5 degC, D-032; maximum operating 636.63 K: stream S83 (calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR))'
     assumed: true
+  note: above 345 degC the D-032 margin is a process allowance; the metal temperature (refractory, tube
+    wall, flue-gas side) is the vendor's
 materials:
   main:
     value: carbon steel (grade by the materials review)
     material_class: carbon_steel
     assumed: true
-    source: 'DESIGN.md D-032: preliminary material class by service (air to 250 degC, flue gas from 326
+    source: 'DESIGN.md D-032: preliminary material class by service (air to 250 degC, flue gas from 363
       degC; cold-end dew point to be checked by the vendor); the materials selection review is open'
 dimensions:
   overall_length:
@@ -169,14 +171,14 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 10728.6
+    value: 10897.0
     unit: kW
     source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit E106
   area_m2:
-    value: 3842.0
+    value: 2754.0
     unit: m2
-    source: 'A = Q / (U LMTD) = 10728.6 kW / (30 x 93.08 K), no margin, by scripts/complete_datasheets.py:
+    source: 'A = Q / (U LMTD) = 10897.0 kW / (30 x 131.87 K), no margin, by scripts/complete_datasheets.py:
       cheme datasheets fill (core v1.0.x) sizes an exchanger only from a linked node with one material
       inlet and one outlet; this item is one two-stream exchanger node of the flowsheet, so the same method
       (counter-current LMTD, Table 12.1 middle U, no margin) is applied here; DESIGN.md D-032'
@@ -201,9 +203,9 @@ type_specific:
   u_service: exchanger/gases-gases
   arrangement: counter-current
   lmtd_k:
-    value: 93.08
+    value: 131.87
     unit: K
-    source: LMTD counter-current, hot 598.71 -> 406.89 K (S83 -> S84), cold 293.79 -> 523.15 K (S62 ->
+    source: LMTD counter-current, hot 636.63 -> 445.94 K (S83 -> S84), cold 293.79 -> 523.15 K (S62 ->
       S63); DESIGN.md D-032
     assumed: true
   overall_u_w_m2k:

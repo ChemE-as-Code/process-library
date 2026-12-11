@@ -51,7 +51,7 @@ interlocks:
     latching: false
     reset: automatic   # the alarm clears when the level falls below the high-high point
     bypass: None.
-    notes: D-027, D-030. An alarm only for the operator to act on LIC-1307. The S3a draft also opened LV-1307, the control valve of LIC-1307; a trip acting on the loop's own valve is not independent of the loop it backs up, so S4 removed that effect (D-030). Whether a trip of the feed is needed is left for the HAZOP (S6).
+    notes: D-027, D-030. An alarm only for the operator to act on LIC-1307. The S3a draft also opened LV-1307, the control valve of LIC-1307; a trip acting on the loop's own valve is not independent of the loop it backs up, so S4 removed that effect (D-030). Whether a trip of the feed is needed was left for the HAZOP (S6); D-056 keeps it an alarm (H-01 S19 is an asset consequence rated low) with the operator response given in control/loops.yaml (LIC-1307, LZ-1308), for the HAZOP team to confirm.
   - id: I-105
     title: CO2 absorber sump level low-low (gas blow-by to the regenerator)
     cause: {tag: LZ-1406, condition: LL}
@@ -62,7 +62,7 @@ interlocks:
     delay: {value: 2, unit: s}
     latching: true
     reset: manual   # once the sump level is above the trip point and LIC-1405 is in manual
-    bypass: A timed start-up bypass with operator permission while the sump is first filled with solvent (SEQ-START-CO2R); removed automatically when the level has been above the trip point for 60 s or after 30 min.
+    bypass: A timed start-up bypass with operator permission while the sump is first filled with solvent (SEQ-START-CO2R); removed automatically when the level has been above the trip point for 60 s or after 30 min. Granted only by the shift supervisor (ASSUMED role) and logged; bypass status and remaining time shown on the operator station; LIC-1405 in manual with LV-1405 closed while it is active (SEQ-START-CO2R S1, D-056).
     notes: D-028, D-030. PSV-1513 on C-302 is the relief layer behind it (relief case open, S8). Confirmation by the HAZOP (S6).
   - id: I-106
     title: Methanator bed temperature high-high (CO / CO2 breakthrough)
@@ -86,5 +86,5 @@ interlocks:
     delay: {value: 2, unit: s}
     latching: true
     reset: manual   # once the separator level is above the trip point and LIC-1903 is in manual
-    bypass: A timed start-up bypass with operator permission until the separator has first made a level (SEQ-START-SYN); removed automatically when the level has been above the trip point for 60 s or after 60 min.
+    bypass: A timed start-up bypass with operator permission until the separator has first made a level (SEQ-START-SYN); removed automatically when the level has been above the trip point for 60 s or after 60 min. Granted only by the shift supervisor (ASSUMED role) and logged; bypass status and remaining time shown on the operator station; LIC-1903 in manual with LV-1903 closed while it is active (SEQ-START-SYN S5, D-056).
     notes: D-029, D-030. Proposed; V-501 at 14,700 kPa(a) above V-502 at 2500 kPa(a); whether PSV-1912 must take the full blow-by is for S8 and the HAZOP (S6).

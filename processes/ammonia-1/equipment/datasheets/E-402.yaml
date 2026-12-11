@@ -12,18 +12,18 @@ operating:
   - S31
   - Q19
   inlet_pressure:
-    value: 2950.0
+    value: 2950
     unit: kPa(a)
     source: 'process/flowsheet.yaml stream S30 (case design), assumed: D-010'
     assumed: true
   inlet_temperature:
-    value: 590.171
+    value: 589.819
     unit: K
     source: 'process/flowsheet.yaml stream S30 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
     origin: simulated
   inlet_flow:
-    value: 66368.1
+    value: 66180.1
     unit: kg/h
     source: 'process/flowsheet.yaml stream S30 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -55,12 +55,12 @@ design:
     reason: 'cooling-water side design pressure: the site cooling-water system''s design pressure (owner''s
       utility specification; the design basis gives temperatures only, D-012)'
   temperature_degc:
-    value: 350.0
+    value: 345.0
     unit: degC
     source: 'design temperature = maximum operating temperature + 28 K (50 degF of Towler and Sinnott,
       Chemical Engineering Design, 2nd ed., 2013 / UOP and of Walas 1988, as summarised by the Northwestern
       University Process Design wiki, ''Pressure Vessels''; at least Turton''s 25 degC), rounded up to
-      5 degC, D-032; maximum operating 590.17 K: stream S30 (calculated: cheme process simulate: DWSIM
+      5 degC, D-032; maximum operating 589.82 K: stream S30 (calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR))'
     assumed: true
 materials:
@@ -112,16 +112,16 @@ dimensions:
       source: triangular, 1.25 x OD (ASSUMED); DESIGN.md D-043
       assumed: true
     count:
-      value: 3336
+      value: 3328
       unit: ''
-      source: 3336 tubes = area / (pi x OD x length), area 1217 m2 from the datasheet (cheme datasheets
+      source: 3328 tubes = area / (pi x OD x length), area 1214 m2 from the datasheet (cheme datasheets
         fill, D-032); per shell; DESIGN.md D-043
   inside_diameter:
     value: 1.43
     unit: m
-    source: 'bundle diameter 1.41 m for 3336 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
+    source: 'bundle diameter 1.41 m for 3328 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
       Engineering Vol. 6, 4th ed. (2005), section 12.5.4, eq. 12.3b, Table 12.4 (triangular pitch 1.25
-      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 1217 m2 from
+      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 1214 m2 from
       the datasheet (cheme datasheets fill, D-032); DESIGN.md D-043'
     assumed: true
 weights:
@@ -162,20 +162,20 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 17716.4
+    value: 17658.6
     unit: kW
     source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit E402 (= Q19)
   area_m2:
-    value: 1217.0
+    value: 1214.0
     unit: m2
-    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 1.772e+04 kW / (160 x 1 x 91.01
+    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 1.766e+04 kW / (160 x 1 x 90.93
       K) x 1; U 160 W/(m2 K) ASSUMED as design typical (middle of 20-300), Sinnott, Coulson & Richardson''s
       Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: cooler, gases / water; no margin
-      (none declared); Q given type_specific.duty_kw 17716.4 (process/simulation-run.json (case design,
+      (none declared); Q given type_specific.duty_kw 17658.6 (process/simulation-run.json (case design,
       cheme process simulate, DWSIM 9.0.5, Peng-Robinson, D-026) unit E402 (= Q19))'
     assumed: true
-    fingerprint: dc179ef9ca73dac1
+    fingerprint: 59c4e6aa418da47e
     inputs:
     - table:overall-coefficients/cooler/gases-water
     - datasheet:type_specific.duty_kw
@@ -212,14 +212,14 @@ type_specific:
     source: DESIGN.md D-012 cooling water return 308.15 K
     assumed: true
   lmtd_k:
-    value: 91.01
+    value: 90.93
     unit: K
-    source: 'cheme datasheets fill: LMTD, counter-current (datasheet type_specific.arrangement), hot 590.17
+    source: 'cheme datasheets fill: LMTD, counter-current (datasheet type_specific.arrangement), hot 589.82
       -> 313.15 K, cold 298.15 -> 308.15 K (streams S30 -> S31; other side 25.0 (ASSUMED: DESIGN.md D-012
       cooling water supply 298.15 K) -> 35.0 (ASSUMED: DESIGN.md D-012 cooling water return 308.15 K)
       degC)'
     assumed: true
-    fingerprint: 8584705cf22eeaea
+    fingerprint: a8bd70c4c1e87303
     inputs:
     - param:utility_inlet_temperature_degc
     - param:utility_outlet_temperature_degc
@@ -232,7 +232,7 @@ type_specific:
       Coulson & Richardson''s Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: cooler,
       gases / water'
     assumed: true
-    fingerprint: f662a5a6cb87a2fd
+    fingerprint: fc58c576514294d4
     inputs:
     - table:overall-coefficients/cooler/gases-water
     - param:overall_u_w_m2k

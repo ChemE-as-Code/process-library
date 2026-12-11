@@ -17,7 +17,7 @@ operating:
     source: 'process/flowsheet.yaml stream S88 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S88_in_flow:
-    value: 7274.49
+    value: 7340.51
     unit: kg/h
     source: 'process/flowsheet.yaml stream S88 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -32,7 +32,7 @@ operating:
     source: 'process/flowsheet.yaml stream S89 (case design), assumed: D-017: condensing at 313 K'
     assumed: true
   S89_out_flow:
-    value: 7274.52
+    value: 7340.52
     unit: kg/h
     source: 'process/flowsheet.yaml stream S89 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -79,15 +79,21 @@ design:
     unit: degC
     source: 'minimum design metal temperature = minimum operating temperature - 14 K (25 degF, Towler
       and Sinnott 2013 as summarised by the Northwestern Process Design wiki, Pressure Vessels), rounded
-      down to 5 degC, D-032; minimum operating 238.70 K: flash gas S88 238.7 K (calculated)'
+      down to 5 degC, D-032, with the coldest credible metal temperature as the minimum (D-053): the liquid
+      ammonia inventory depressured to atmosphere (blowdown, relief or maintenance) boils at 239.83 K
+      (-33.3 degC) at 101.325 kPa (thermo 0.6.1, Chemical(''ammonia'').Tsat); it also covers the flash
+      gas S88 (238.7 K) that the flowsheet lumps into this item; the same MDMT as V-701 and K-701'
     assumed: true
 materials:
   main:
-    value: carbon steel (grade by the materials review)
-    material_class: carbon_steel
+    value: low-temperature carbon steel, impact tested at -50 degC or colder, all pressure welds post-weld
+      heat treated (grade by the materials review)
+    material_class: low_temperature_carbon_steel
     assumed: true
     source: 'DESIGN.md D-032: preliminary material class by service (ammonia refrigerant condensing at
-      40 degC); the materials selection review is open'
+      40 degC; the liquid ammonia inventory autorefrigerates to -33 degC when depressured to atmosphere:
+      impact-tested steel to the MDMT, welds post-weld heat treated against stress corrosion cracking
+      in anhydrous ammonia (D-053)); the materials selection review is open'
 dimensions:
   orientation: horizontal
   outside_diameter:
@@ -187,7 +193,7 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 35807.1
+    value: 35805.3
     unit: kW
     source: Q28 refrigerant condenser (assumed, scripts/packages_on_simulated_duties.py, D-026) + Q33
       flash-gas intercooler and condenser (calculated, process/simulation-run.json (case design, cheme
@@ -196,7 +202,7 @@ type_specific:
   area_m2:
     value: 4628.0
     unit: m2
-    source: 'A = Q / (U LMTD) = 35807.1 kW / (850 x 9.10 K), no margin, by scripts/complete_datasheets.py:
+    source: 'A = Q / (U LMTD) = 35805.3 kW / (850 x 9.10 K), no margin, by scripts/complete_datasheets.py:
       the linked flowsheet nodes (K702, K701) are the flash-gas compressor''s, so cheme datasheets fill
       would take the wrong sides; same method applied here; DESIGN.md D-032'
     assumed: true

@@ -12,18 +12,18 @@ operating:
   - S75
   - Q13
   inlet_pressure:
-    value: 3300.0
+    value: 3300
     unit: kPa(a)
     source: 'process/flowsheet.yaml stream S19 (case design), assumed: D-008'
     assumed: true
   inlet_temperature:
-    value: 716.9
+    value: 717.1
     unit: K
     source: 'process/flowsheet.yaml stream S19 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
     origin: simulated
   inlet_flow:
-    value: 189526.0
+    value: 188943.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S19 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -63,7 +63,7 @@ design:
     source: 'design temperature = maximum operating temperature + 28 K (50 degF of Towler and Sinnott,
       Chemical Engineering Design, 2nd ed., 2013 / UOP and of Walas 1988, as summarised by the Northwestern
       University Process Design wiki, ''Pressure Vessels''; at least Turton''s 25 degC), rounded up to
-      5 degC, D-032; maximum operating 716.90 K: stream S19 (calculated: cheme process simulate: DWSIM
+      5 degC, D-032; maximum operating 717.10 K: stream S19 (calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR))'
     assumed: true
   note: above 345 degC the D-032 margin is a process allowance; the metal temperature (refractory, tube
@@ -117,16 +117,16 @@ dimensions:
       source: triangular, 1.25 x OD (ASSUMED); DESIGN.md D-043
       assumed: true
     count:
-      value: 4109
+      value: 4107
       unit: ''
-      source: 4109 tubes = area / (pi x OD x length), area 1499 m2 from the datasheet (cheme datasheets
+      source: 4107 tubes = area / (pi x OD x length), area 1498 m2 from the datasheet (cheme datasheets
         fill, D-032); per shell; DESIGN.md D-043
   inside_diameter:
     value: 1.57
     unit: m
-    source: 'bundle diameter 1.55 m for 4109 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
+    source: 'bundle diameter 1.55 m for 4107 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
       Engineering Vol. 6, 4th ed. (2005), section 12.5.4, eq. 12.3b, Table 12.4 (triangular pitch 1.25
-      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 1499 m2 from
+      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 1498 m2 from
       the datasheet (cheme datasheets fill, D-032); DESIGN.md D-043'
     assumed: true
 weights:
@@ -167,20 +167,20 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 12155.6
+    value: 12156.8
     unit: kW
     source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit E201 (= Q13)
   area_m2:
-    value: 1499.0
+    value: 1498.0
     unit: m2
-    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 1.216e+04 kW / (65 x 1 x 124.7 K)
+    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 1.216e+04 kW / (65 x 1 x 124.8 K)
       x 1; U 65 W/(m2 K) ASSUMED as design typical (middle of 30-100), Sinnott, Coulson & Richardson''s
       Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: heater, flue gases / steam; no
-      margin (none declared); Q given type_specific.duty_kw 12155.6 (process/simulation-run.json (case
+      margin (none declared); Q given type_specific.duty_kw 12156.8 (process/simulation-run.json (case
       design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson, D-026) unit E201 (= Q13))'
     assumed: true
-    fingerprint: ada9e3f33efb49e3
+    fingerprint: ac2119bbbe030dd6
     inputs:
     - table:overall-coefficients/heater/flue-gases-steam
     - datasheet:type_specific.duty_kw
@@ -217,14 +217,14 @@ type_specific:
     source: saturation of MP steam at 4600 kPa(a), 531.93 K (stream S69, IAPWS, D-015)
     assumed: true
   lmtd_k:
-    value: 124.7
+    value: 124.8
     unit: K
-    source: 'cheme datasheets fill: LMTD, counter-current (datasheet type_specific.arrangement), hot 716.9
+    source: 'cheme datasheets fill: LMTD, counter-current (datasheet type_specific.arrangement), hot 717.1
       -> 611.2 K, cold 531.93 -> 531.93 K (streams S19 -> S75; other side 258.78 (ASSUMED: saturation
       of MP steam at 4600 kPa(a), 531.93 K (stream S69, IAPWS, D-015)) -> 258.78 (ASSUMED: saturation
       of MP steam at 4600 kPa(a), 531.93 K (stream S69, IAPWS, D-015)) degC)'
     assumed: true
-    fingerprint: a8764d790dc14bed
+    fingerprint: 535987f0ce75d59b
     inputs:
     - param:utility_inlet_temperature_degc
     - param:utility_outlet_temperature_degc
@@ -237,7 +237,7 @@ type_specific:
       Coulson & Richardson''s Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: heater,
       flue gases / steam'
     assumed: true
-    fingerprint: 986fbc52c5c6287c
+    fingerprint: b1d9774a8f3df18d
     inputs:
     - table:overall-coefficients/heater/flue-gases-steam
     - param:overall_u_w_m2k

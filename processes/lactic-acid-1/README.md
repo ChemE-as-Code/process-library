@@ -38,7 +38,9 @@ ester); the other feeds follow the syrup (core ADR 0070). Three recycles converg
 columns on specified recoveries. The reactors' duties come from core's conversion model
 (ADR 0059), the separations' from hand estimates. The batch recipe's year averages are what
 the flowsheet carries (ADR 0051), and the fermenters' cleaning per batch enters the LCI (ADR
-0053). Needs cheme-as-code 1.13.0. DESIGN.md lists the core limits this entry hit (L-1 to L-8).
+0053). Needs cheme-as-code 1.16.0: the lists are in the shared format (1.14.0, ADR 0095) and the
+relief valves in their DEXPI class (1.16.0, ADR 0099). DESIGN.md lists the core limits this
+entry hit (L-1 to L-12).
 
 ## Key numbers (design case, per kg of lactic acid as 100 %, unallocated)
 

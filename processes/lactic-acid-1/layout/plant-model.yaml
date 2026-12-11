@@ -17,7 +17,7 @@ provenance:
     pid/P-102.xml: sha256:89dc409dac8f2f4ff946a11b3560e647f20442cbe173e01426090d6c8075460c
     pid/P-103.xml: sha256:23a4f7127526caff71397baf7d0b0dccc164f4a0aa86fa1930c2e4fd62599a31
     pid/P-201.xml: sha256:fb8f8c27f962e717a93517ed00f469241740ae882b58d26e9457cc8ca04c817b
-    pid/P-202.xml: sha256:513a82ef2c4e7d8a1d161815669468a22b04e02a80270c0ad049a07d5a470e80
+    pid/P-202.xml: sha256:952bbb06d64372eeb395bc27ea14d19ca92d104b6f7d04b631a669e536909f50
     pid/P-203.xml: sha256:8cef3b1c01b68c1dba318ccd081b528e4972c1333aff00f3250bf4c70a17bf20
     pid/P-204.xml: sha256:383159c63a2f0371819482e60f5b7436b302ee28e6c5b9f5634c0c246b03e7b5
     pid/P-205.xml: sha256:737b4ae770d4b2e248ac30ece74a88239df31c35e3878f42c70d3265d8c3b64a
@@ -26,13 +26,13 @@ provenance:
     pid/P-208.xml: sha256:9cef67207b294e6cfc6c835cdb5571d0e00023de4b4f9d96d3ec190b5a1eee97
     pid/P-301.xml: sha256:f27a40e373335b9f879ccdbb8bd87fccecf358c91104477da8b946a29555ab63
     pid/P-401.xml: sha256:6d92651d04bb2bc944fee3e5ef625b6092ccd934958081ab274af7d8ff3a09c9
-    pid/P-402.xml: sha256:27e8bc7cbadbd788937d4acf2ec527f3535006bf5956db2c08e217d29b832cc2
-    pid/P-403.xml: sha256:a9946630769aa19a33937b9082a076456f5819b00bb828250e0910f37bcaca44
+    pid/P-402.xml: sha256:e477878cb99d633279db20abe65ea2377fb2baa444aa2fb5725a6a70b6aa703b
+    pid/P-403.xml: sha256:31fb48d529fe862775b3585df3c90e2a963bdee0279fefb891c1af2bbbed3b5c
     pid/P-404.xml: sha256:724ff74689d77d648c37e2d01d2c06e280158e676654e156df668ce5b090777f
-    piping/line-list.yaml: sha256:b88745bf9c322154529a4eee6132db8733544f25b898e0fcf56b416ca9526281
+    piping/line-list.yaml: sha256:7e2a2e551aade3a828e15f904cc0458d99f319799c13843786681d5ff3f5b6a9
     piping/routing.yaml: sha256:4279ed270e126adade488ce704737a0173fa072af57fdb0d591da973212141ef
-    piping/special-items.yaml: sha256:343ff2e515cdaff0f55b7630410b8a65193aa1707eafd1b041dc2789248613f1
-  output_sha256: 4ae12fecf106f0047c6e3430f496bae73cb27e69ff67b53b3b38c677f8117e05
+    piping/special-items.yaml: sha256:d808a48df810dc86f970b94c4f0d630cb73a5e1bb294bee0cd2e861673b7351b
+  output_sha256: 9166aa88e2d3d1ebbe0a3bf84e7286c13f50d992042c827429dfb79242c181ff
 units: m
 site:
   id: site
@@ -390586,8 +390586,8 @@ inline:
 - id: P-202/NS_PSV2046A
   refs: {tag: PSV-2046A, dexpi: NS_PSV2046A, sheet: pid/P-202.xml, lines: [150-NS-2026A], segments: [Line_150NS2026A_S1]}
   source: generated
-  kind: check_valve
-  dexpi_class: CheckValve
+  kind: safety_valve
+  dexpi_class: SpringLoadedGlobeSafetyValve
   tag: PSV-2046A
   point: [114.0, 126.5, 25.263]
   direction: [0.0, 0.0, -1.0]
@@ -390616,20 +390616,55 @@ inline:
   - id: P-202/NS_PSV2046A/body
     refs: {lines: [150-NS-2026A]}
     source: generated
+    kind: sphere
+    material: valve
+    radius: 0.125
+    centre: [114.0, 126.5, 25.263]
+    lod: 2
+  - id: P-202/NS_PSV2046A/body-ends
+    refs: {lines: [150-NS-2026A]}
+    source: generated
     kind: cylinder
     material: valve
     start: [114.0, 126.5, 25.438]
     end: [114.0, 126.5, 25.089]
-    radius: 0.116
+    radius: 0.086
     lod: 2
-  - id: P-202/NS_PSV2046A/cover
+  - id: P-202/NS_PSV2046A/bonnet
+    refs: {lines: [150-NS-2026A]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [114.084, 126.5, 25.263]
+    end: [114.502, 126.5, 25.263]
+    radius: 0.076
+    lod: 2
+  - id: P-202/NS_PSV2046A/cap
+    refs: {lines: [150-NS-2026A]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [114.502, 126.5, 25.263]
+    end: [114.582, 126.5, 25.263]
+    radius: 0.049
+    lod: 2
+  - id: P-202/NS_PSV2046A/outlet
     refs: {lines: [150-NS-2026A]}
     source: generated
     kind: cylinder
     material: valve
     start: [114.0, 126.5, 25.263]
-    end: [114.154, 126.5, 25.263]
-    radius: 0.079
+    end: [114.0, 126.215, 25.263]
+    radius: 0.126
+    lod: 2
+  - id: P-202/NS_PSV2046A/outlet-flange
+    refs: {lines: [150-NS-2026A]}
+    source: generated
+    kind: cylinder
+    material: flange
+    start: [114.0, 126.215, 25.263]
+    end: [114.0, 126.182, 25.263]
+    radius: 0.215
     lod: 2
 - id: P-202/PW_HV
   refs: {dexpi: PW_HV, sheet: pid/P-202.xml, lines: [25-PW-2032A], segments: [Line_25PW2032A_S1]}
@@ -411300,8 +411335,8 @@ inline:
 - id: P-402/PSV4105
   refs: {tag: PSV-4105, dexpi: PSV4105, sheet: pid/P-402.xml, lines: [80-RV-4106], segments: [Line_80RV4106_S1]}
   source: generated
-  kind: check_valve
-  dexpi_class: CheckValve
+  kind: safety_valve
+  dexpi_class: SpringLoadedGlobeSafetyValve
   tag: PSV-4105
   point: [261.55, 232.0, 25.803]
   direction: [0.0, 0.0, 1.0]
@@ -411330,26 +411365,61 @@ inline:
   - id: P-402/PSV4105/body
     refs: {lines: [80-RV-4106]}
     source: generated
+    kind: sphere
+    material: valve
+    radius: 0.076
+    centre: [261.55, 232.0, 25.803]
+    lod: 2
+  - id: P-402/PSV4105/body-ends
+    refs: {lines: [80-RV-4106]}
+    source: generated
     kind: cylinder
     material: valve
     start: [261.55, 232.0, 25.691]
     end: [261.55, 232.0, 25.914]
-    radius: 0.068
+    radius: 0.05
     lod: 2
-  - id: P-402/PSV4105/cover
+  - id: P-402/PSV4105/bonnet
+    refs: {lines: [80-RV-4106]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [261.506, 232.0, 25.803]
+    end: [261.167, 232.0, 25.803]
+    radius: 0.054
+    lod: 2
+  - id: P-402/PSV4105/cap
+    refs: {lines: [80-RV-4106]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [261.167, 232.0, 25.803]
+    end: [261.087, 232.0, 25.803]
+    radius: 0.036
+    lod: 2
+  - id: P-402/PSV4105/outlet
     refs: {lines: [80-RV-4106]}
     source: generated
     kind: cylinder
     material: valve
     start: [261.55, 232.0, 25.803]
-    end: [261.45, 232.0, 25.803]
-    radius: 0.051
+    end: [261.55, 231.787, 25.803]
+    radius: 0.067
+    lod: 2
+  - id: P-402/PSV4105/outlet-flange
+    refs: {lines: [80-RV-4106]}
+    source: generated
+    kind: cylinder
+    material: flange
+    start: [261.55, 231.787, 25.803]
+    end: [261.55, 231.761, 25.803]
+    radius: 0.135
     lod: 2
 - id: P-402/PSV4206
   refs: {tag: PSV-4206, dexpi: PSV4206, sheet: pid/P-402.xml, lines: [150-RV-4206], segments: [Line_150RV4206_S1]}
   source: generated
-  kind: check_valve
-  dexpi_class: CheckValve
+  kind: safety_valve
+  dexpi_class: SpringLoadedGlobeSafetyValve
   tag: PSV-4206
   point: [277.326, 232.0, 30.851]
   direction: [0.0, 0.0, 1.0]
@@ -411378,20 +411448,55 @@ inline:
   - id: P-402/PSV4206/body
     refs: {lines: [150-RV-4206]}
     source: generated
+    kind: sphere
+    material: valve
+    radius: 0.125
+    centre: [277.326, 232.0, 30.851]
+    lod: 2
+  - id: P-402/PSV4206/body-ends
+    refs: {lines: [150-RV-4206]}
+    source: generated
     kind: cylinder
     material: valve
     start: [277.326, 232.0, 30.676]
     end: [277.326, 232.0, 31.025]
-    radius: 0.116
+    radius: 0.086
     lod: 2
-  - id: P-402/PSV4206/cover
+  - id: P-402/PSV4206/bonnet
+    refs: {lines: [150-RV-4206]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [277.242, 232.0, 30.851]
+    end: [276.823, 232.0, 30.851]
+    radius: 0.076
+    lod: 2
+  - id: P-402/PSV4206/cap
+    refs: {lines: [150-RV-4206]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [276.823, 232.0, 30.851]
+    end: [276.743, 232.0, 30.851]
+    radius: 0.049
+    lod: 2
+  - id: P-402/PSV4206/outlet
     refs: {lines: [150-RV-4206]}
     source: generated
     kind: cylinder
     material: valve
     start: [277.326, 232.0, 30.851]
-    end: [277.172, 232.0, 30.851]
-    radius: 0.079
+    end: [277.326, 231.715, 30.851]
+    radius: 0.126
+    lod: 2
+  - id: P-402/PSV4206/outlet-flange
+    refs: {lines: [150-RV-4206]}
+    source: generated
+    kind: cylinder
+    material: flange
+    start: [277.326, 231.715, 30.851]
+    end: [277.326, 231.682, 30.851]
+    radius: 0.215
     lod: 2
 - id: P-402/PV4102
   refs: {tag: PV-4102, dexpi: PV4102, sheet: pid/P-402.xml, lines: [150-VP-4105], segments: [Line_150VP4105_S1]}
@@ -412655,8 +412760,8 @@ inline:
 - id: P-403/PSV4309
   refs: {tag: PSV-4309, dexpi: PSV4309, sheet: pid/P-403.xml, lines: [80-RV-4309], segments: [Line_80RV4309_S1]}
   source: generated
-  kind: check_valve
-  dexpi_class: CheckValve
+  kind: safety_valve
+  dexpi_class: SpringLoadedGlobeSafetyValve
   tag: PSV-4309
   point: [293.55, 232.0, 30.803]
   direction: [0.0, 0.0, 1.0]
@@ -412685,26 +412790,61 @@ inline:
   - id: P-403/PSV4309/body
     refs: {lines: [80-RV-4309]}
     source: generated
+    kind: sphere
+    material: valve
+    radius: 0.076
+    centre: [293.55, 232.0, 30.803]
+    lod: 2
+  - id: P-403/PSV4309/body-ends
+    refs: {lines: [80-RV-4309]}
+    source: generated
     kind: cylinder
     material: valve
     start: [293.55, 232.0, 30.692]
     end: [293.55, 232.0, 30.914]
-    radius: 0.068
+    radius: 0.05
     lod: 2
-  - id: P-403/PSV4309/cover
+  - id: P-403/PSV4309/bonnet
+    refs: {lines: [80-RV-4309]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [293.506, 232.0, 30.803]
+    end: [293.167, 232.0, 30.803]
+    radius: 0.054
+    lod: 2
+  - id: P-403/PSV4309/cap
+    refs: {lines: [80-RV-4309]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [293.167, 232.0, 30.803]
+    end: [293.087, 232.0, 30.803]
+    radius: 0.036
+    lod: 2
+  - id: P-403/PSV4309/outlet
     refs: {lines: [80-RV-4309]}
     source: generated
     kind: cylinder
     material: valve
     start: [293.55, 232.0, 30.803]
-    end: [293.45, 232.0, 30.803]
-    radius: 0.051
+    end: [293.55, 231.787, 30.803]
+    radius: 0.067
+    lod: 2
+  - id: P-403/PSV4309/outlet-flange
+    refs: {lines: [80-RV-4309]}
+    source: generated
+    kind: cylinder
+    material: flange
+    start: [293.55, 231.787, 30.803]
+    end: [293.55, 231.761, 30.803]
+    radius: 0.135
     lod: 2
 - id: P-403/PSV4406
   refs: {tag: PSV-4406, dexpi: PSV4406, sheet: pid/P-403.xml, lines: [80-RV-4406], segments: [Line_80RV4406_S1]}
   source: generated
-  kind: check_valve
-  dexpi_class: CheckValve
+  kind: safety_valve
+  dexpi_class: SpringLoadedGlobeSafetyValve
   tag: PSV-4406
   point: [330.489, 232.0, 10.33]
   direction: [0.0, 0.0, 1.0]
@@ -412733,26 +412873,61 @@ inline:
   - id: P-403/PSV4406/body
     refs: {lines: [80-RV-4406]}
     source: generated
+    kind: sphere
+    material: valve
+    radius: 0.076
+    centre: [330.489, 232.0, 10.33]
+    lod: 2
+  - id: P-403/PSV4406/body-ends
+    refs: {lines: [80-RV-4406]}
+    source: generated
     kind: cylinder
     material: valve
     start: [330.489, 232.0, 10.219]
     end: [330.489, 232.0, 10.441]
-    radius: 0.068
+    radius: 0.05
     lod: 2
-  - id: P-403/PSV4406/cover
+  - id: P-403/PSV4406/bonnet
+    refs: {lines: [80-RV-4406]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [330.445, 232.0, 10.33]
+    end: [330.106, 232.0, 10.33]
+    radius: 0.054
+    lod: 2
+  - id: P-403/PSV4406/cap
+    refs: {lines: [80-RV-4406]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [330.106, 232.0, 10.33]
+    end: [330.026, 232.0, 10.33]
+    radius: 0.036
+    lod: 2
+  - id: P-403/PSV4406/outlet
     refs: {lines: [80-RV-4406]}
     source: generated
     kind: cylinder
     material: valve
     start: [330.489, 232.0, 10.33]
-    end: [330.389, 232.0, 10.33]
-    radius: 0.051
+    end: [330.489, 231.787, 10.33]
+    radius: 0.067
+    lod: 2
+  - id: P-403/PSV4406/outlet-flange
+    refs: {lines: [80-RV-4406]}
+    source: generated
+    kind: cylinder
+    material: flange
+    start: [330.489, 231.787, 10.33]
+    end: [330.489, 231.761, 10.33]
+    radius: 0.135
     lod: 2
 - id: P-403/PSV4509
   refs: {tag: PSV-4509, dexpi: PSV4509, sheet: pid/P-403.xml, lines: [80-RV-4509], segments: [Line_80RV4509_S1]}
   source: generated
-  kind: check_valve
-  dexpi_class: CheckValve
+  kind: safety_valve
+  dexpi_class: SpringLoadedGlobeSafetyValve
   tag: PSV-4509
   point: [310.539, 232.0, 28.794]
   direction: [0.0, 0.0, 1.0]
@@ -412781,20 +412956,55 @@ inline:
   - id: P-403/PSV4509/body
     refs: {lines: [80-RV-4509]}
     source: generated
+    kind: sphere
+    material: valve
+    radius: 0.076
+    centre: [310.539, 232.0, 28.794]
+    lod: 2
+  - id: P-403/PSV4509/body-ends
+    refs: {lines: [80-RV-4509]}
+    source: generated
     kind: cylinder
     material: valve
     start: [310.539, 232.0, 28.683]
     end: [310.539, 232.0, 28.905]
-    radius: 0.068
+    radius: 0.05
     lod: 2
-  - id: P-403/PSV4509/cover
+  - id: P-403/PSV4509/bonnet
+    refs: {lines: [80-RV-4509]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [310.495, 232.0, 28.794]
+    end: [310.156, 232.0, 28.794]
+    radius: 0.054
+    lod: 2
+  - id: P-403/PSV4509/cap
+    refs: {lines: [80-RV-4509]}
+    source: generated
+    kind: cylinder
+    material: valve
+    start: [310.156, 232.0, 28.794]
+    end: [310.076, 232.0, 28.794]
+    radius: 0.036
+    lod: 2
+  - id: P-403/PSV4509/outlet
     refs: {lines: [80-RV-4509]}
     source: generated
     kind: cylinder
     material: valve
     start: [310.539, 232.0, 28.794]
-    end: [310.439, 232.0, 28.794]
-    radius: 0.051
+    end: [310.539, 231.787, 28.794]
+    radius: 0.067
+    lod: 2
+  - id: P-403/PSV4509/outlet-flange
+    refs: {lines: [80-RV-4509]}
+    source: generated
+    kind: cylinder
+    material: flange
+    start: [310.539, 231.787, 28.794]
+    end: [310.539, 231.761, 28.794]
+    radius: 0.135
     lod: 2
 - id: P-403/TV4302
   refs: {tag: TV-4302, dexpi: TV4302, sheet: pid/P-403.xml, lines: [250-LS-4314], segments: [Line_250LS4314_S1]}
