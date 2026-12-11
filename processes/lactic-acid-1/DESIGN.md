@@ -1228,9 +1228,13 @@ shared list tells another tool.
   limit.
 - `utility_header` kept (10): the relief and vent lines 80-RV-4106, 150-RV-4206, 80-RV-4309,
   80-RV-4406, 80-RV-4509 and 80-VT-4207, 80-VT-4208, 25-VT-4312, 25-VT-4512, 80-VT-4611
-  (`VENT`). Their notes and the sheets ("vent hdr") end them at the plant vent header to the
-  scrubber (D-012, D-041, D-042), a collection header as the flare header is, which core's
-  words also call a `utility_header` (`header`, `flare`). `end_boundary("VENT")` gives
+  (`VENT`). The line notes, the sheet notes of P-402 and P-403 and the off-page text "vent hdr"
+  (25-VT-4312, 25-VT-4512, 80-VT-4611; the other seven ends carry no destination text yet,
+  S7b#1) end them at the plant vent header, for the ethanol (D-012). The header and its
+  scrubber are not designed yet (left open in D-041 and D-042). It is a collection header, as
+  the flare header is, which core's words also call a `utility_header` (`header`, `flare`).
+  (Corrected 2026-12-11, review 2026-12-11-design#3: this item first cited D-012 for the
+  scrubber and the "vent hdr" text for every end.) `end_boundary("VENT")` gives
   `battery_limit`, which would tell a relief-case tool that the PSVs discharge at the battery
   limit rather than into a header with its back pressure.
 
