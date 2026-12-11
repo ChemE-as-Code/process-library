@@ -2179,8 +2179,13 @@ answered in the control records; each stays `status: proposed` with the proposed
   lost production; no people or environment category), and a front-end feed trip on V-201 level
   would itself demand SEQ-TRIP-FE with its thermal cycling of the reformer and flaring, for a
   consequence the operator can act on: the C&E note says so. LZ-1308 gets an operator response in
-  `control/loops.yaml` (under LIC-1307, whose backup it is): compare with LIC-1307, open LV-1307
-  by hand, then reduce the load and watch PDI-1402 and AI-1403 for carry-over.
+  `control/loops.yaml` (under LIC-1307, whose backup it is): compare with LIC-1307; both high,
+  check LV-1307; if the two disagree, V-201 is not drained by hand on LZ-1308 alone, because
+  V-201 has no third level indication and a hand-opened LV-1307 on a false high would empty
+  V-201 into the condensate stripper (H-01 S18); then reduce the load and watch PDI-1402 and
+  AI-1403 for carry-over. (Corrected 2026-12-11 in the independent review
+  `reviews/2026-12-11-change-followups.md`: the first wording opened LV-1307 by hand whenever
+  LIC-1307 read lower, which added an unanalysed cause to S18.)
 - **A19, start-up bypasses of I-105 and I-107** (S23, S42): `control/sequences.yaml` makes the
   valve positions explicit: SEQ-START-CO2R S1 closes LV-1405 (LIC-1405 in manual, a permissive
   already) for the bypass window; SEQ-START-SYN S5 used to put LIC-1903 and the let-down loops
