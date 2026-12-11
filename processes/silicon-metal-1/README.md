@@ -27,7 +27,7 @@ from Nostvold et al. (2025) and the furnace relations of Voldsund et al. (2026).
   heats, the fuels' formation enthalpies from their heating values, the checks against the BREF
   and the allocation shares.
 - `lca/`: the gate-to-gate LCI written from the flowsheet by `cheme assess lca --write`.
-- `DESIGN.md`: every decision with its source (D-001 to D-012), the core limits (L-1 to L-6).
+- `DESIGN.md`: every decision with its source (D-001 to D-013), the core limits (L-1 to L-6).
 
 ## Key numbers (per t of tapped metal unless stated)
 
@@ -51,7 +51,10 @@ from Nostvold et al. (2025) and the furnace relations of Voldsund et al. (2026).
   yield is ASSUMED, checked only through the microsilica it gives (L-3). The energy balances are in
   the script, not in core (L-1); the electricity is a sourced specific energy, not a prediction.
 - **Compositions and the mix are ASSUMED.** Typical quartz, coal, charcoal and woodchip analyses;
-  the charcoal and woodchip rates (and so the 46 % biogenic carbon) are design choices.
+  the charcoal and woodchip rates (and so the 46 % biogenic carbon) are design choices. The
+  reductant split is plant-specific: an open LCA inventory of the route (Pastor-Valles et al.
+  2025, CC BY 4.0) carries about twice the coal, no charcoal and a third of the woodchips by
+  mass, and the model rerun on that mix gives about 1.5 times the fossil CO2 (D-013).
 - **Allocation rests on an ASSUMED microsilica price.** Economic shares 0.9655 / 0.0345 by the
   WBCSD rule; mass allocation would give the microsilica 26 % (D-011).
 - **Gaps.** No background for quartz, coal, charcoal, woodchips and the electrode; the electricity
