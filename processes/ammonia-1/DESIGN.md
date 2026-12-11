@@ -2007,6 +2007,206 @@ Rejected: re-stamping without reassessment; changing the P&ID, loops or relief d
 finding (the team and the discipline owners decide; each is an action); crediting a relief
 device whose case exists but whose relief path is not sized.
 
+## D-052 Datasheets brought to the D-040 balance (2026-12-11)
+Decision: every equipment datasheet now carries the D-040 design case (the S5c re-simulation of
+`process/flowsheet.yaml` and `process/simulation-run.json`), as D-043 said it should be. The
+S7 workflow of D-032 was run again with a new mode of its provenance script,
+`cheme run scripts/complete_datasheets.py refresh`: (1) every operating value whose source names
+a flowsheet stream takes the stream's current value and provenance (the source text keeps naming
+the stream and the case it now comes from); (2) `inputs` runs again, so the design pressure and
+temperature (D-032 rule), the material class, the simulated duties and machine powers, the
+script's own areas (the two-stream coils and exchangers, E-701) and the P-801 pump follow the
+current streams; (3) the values `cheme datasheets fill` had written (area, LMTD and U of E-105,
+E-201, E-203, E-402, E-502, E-503, E-504; the reactor duties of R-100, R-201, R-202, R-401,
+R-501) were set back to TBD and refilled by `cheme datasheets fill`; (4) `final`, then
+`scripts/datasheet_dimensions.py` recomputed the D-043 tube counts and shell diameters from the
+new areas; (5) `cheme datasheets drawing --write` regenerated the 46 outline drawings that were
+no longer current. Texts of the script that quoted a stream temperature (E-102, E-105, E-106,
+E-107 material reasons, the E-107 area marker) now read it from the flowsheet.
+- **What moved**: flows by -6 % (S3, process gas) to +4 % (S70, S68 steam system), the flue gas
+  in the convection section 28-39 K hotter (S80 1037.5 K, S82 767.6 K, S83 636.6 K, S84 445.9 K).
+  H-101 and R-101 absorbed duty 68,616 -> 69,829 kW (Q9); E-105 74,849 kW (Q10); E-107 2,723 kW
+  (Q8, the D-040 spec; the sheet still had the concept 590 kW). The hotter flue gas raises the
+  LMTD of the coils, so their areas fall: E-101 682 -> 551, E-102 717 -> 623, E-103 809 -> 737,
+  E-104 1,378 -> 1,154, E-106 3,842 -> 2,754 m2; the other exchangers change by under 0.5 %.
+- **Design temperatures** (D-032 rule, sheet and equipment list): E-105 1020 -> 1030 degC
+  (S17 1272.8 K), R-102 1315 -> 1330 degC, E-106 355 -> 395 degC (flue gas in at 636.6 K; carbon
+  steel kept, inside its usual range), E-107 165 -> 205 degC (flue gas in at 445.9 K), R-401 and
+  E-402 350 -> 345 degC. No design pressure changed, so no relief set pressure (D-033) changes.
+- **Consequences, done here**: `cheme layout build` (the model records the list's new
+  fingerprint, nothing else changes); `cheme assess equipment --write` and `cheme assess tea
+  --write`: the items priced live from the sheets (E-101 to E-103) move, bare module cost
+  106.76 -> 106.52 MUSD, fixed capital 551.7 -> 551.3 MEUR, LCOP 688.1 -> 688.0 EUR/t, NPV
+  -845.4 -> -845.0 MEUR, decision unchanged.
+- **Not done, open**: the cost-basis entries priced by hand as split units (D-044, D-045:
+  E-104, E-106, H-101 and the other split items) keep the sizes they were priced on, now a few
+  per cent to 28 % (E-106) above the sheets; they are re-priced with the next estimate update
+  (an upper estimate meanwhile). The equipment-list notes that quote concept duties (e.g. E-105
+  "73.5 MW", E-701 "34.7 MW") are list text, not changed. `lca/dataset.yaml` records the
+  equipment list's fingerprint, so `cheme assess lca --check` reports it stale (fingerprint
+  only); it is rewritten in the library's Linux container, not on macOS.
+Result: `cheme.datasheet-process-mismatch` 64 -> 0 and `cheme.datasheet-stale` 12 -> 0.
+Reason: the datasheets still carried the balance from before D-040 (follow-up of D-043).
+Rejected: copying the flagged values by hand (the dependent sizes, design temperatures and
+drawings would have been left behind); rerunning `inputs` alone (it keeps existing operating
+values, so it would not have refreshed them).
+
+## D-053 E-701 material: MDMT from autorefrigeration, impact-tested LTCS, PWHT (2026-12-11)
+Decision: the refrigerant condenser E-701 is designed for a minimum design metal temperature of
+-50 degC and made of low-temperature carbon steel impact tested at -50 degC or colder, with all
+pressure-retaining welds post-weld heat treated (datasheet and equipment list; the grade stays
+with the materials review). The S7 script `scripts/complete_datasheets.py` carries the basis
+(`_e701_mdmt`, the E-701 `mdmt` entry), so `inputs` writes it.
+- **MDMT basis.** E-701 condenses ammonia at 313.15 K (D-017); in operation it is never cold.
+  The coldest credible metal temperature is an upset: its liquid ammonia inventory depressured
+  to atmosphere (blowdown, a lifting relief valve, draining for maintenance) autorefrigerates to
+  its boiling point, 239.83 K (-33.3 degC) at 101.325 kPa (thermo 0.6.1, `Chemical('ammonia').Tsat`,
+  own calculation). The plant's own MDMT rule of D-032 is applied to it, with this temperature as
+  the minimum: -33.3 - 14 K = -47.3 degC, rounded down to 5 degC, -50 degC. This is the same MDMT
+  as V-701 and K-701 on the same refrigeration circuit, and it also covers a shell drawn somewhat
+  below atmospheric.
+- **The S88 flash gas.** The flowsheet lumps the flash-gas stages into E-701 (step K702), so the
+  sheet's inlet S88 (238.7 K, -34.5 degC) set the earlier MDMT of -50 degC by the D-032 rule. In
+  the plant the flash gas is compressed by the K-701 flash-gas stages before it reaches the
+  condenser; 238.7 K is the suction of K-701, not a metal temperature of E-701. The MDMT now
+  rests on the depressuring case instead and is the same number.
+- **Material.** Below -29 degC carbon steel needs impact testing (ASME VIII-1 UG-20(f), UCS-66,
+  as `cheme.datasheet-material-temperature` states): low-temperature carbon steel with its
+  impact test at the MDMT, -50 degC, as for V-701 and K-701 (LTCS, D-032). The materials review
+  confirms a grade qualified by impact testing at -50 degC in the product forms needed (plate,
+  forgings, tubes); a nickel steel only if none is.
+- **Stress corrosion cracking in anhydrous ammonia** (requirements for the vessel specification;
+  the values are ASSUMED until the materials review and the package vendor confirm them):
+  (1) all pressure-retaining welds post-weld heat treated (stress relieved), and dished heads
+  hot formed or stress relieved after cold forming; (2) oxygen kept out: the loop's low side runs
+  at 110 kPa(a) (S88), above atmospheric, so no air enters in normal operation; the circuit is
+  evacuated or nitrogen purged before the first fill and after every opening; (3) water content
+  of the ammonia charge kept at or above about 0.2 wt% as an inhibitor (ASSUMED, open, see below).
+  Sources (read 2026-12-11, facts in our own words): Technical Safety BC, "How to manage stress
+  corrosion cracking in new ammonia vessels" (2021-04-30): SCC in carbon steel ammonia vessels
+  needs oxygen together with high residual or applied stress, is controlled by keeping air out,
+  by water in the ammonia and by stress relieving; it reports that IIAR 2 (2014) recommends
+  stress relieving pressure vessels before anhydrous ammonia service (IIAR 2 itself not read).
+  Inspectioneering, topic page on ammonia stress corrosion cracking: about 0.2 % water inhibits
+  it. The National Board's summary of Radd and Oertle argues that oxygen control, not water, is
+  the decisive measure; the literature disagrees on the water limit, which is why (3) is left to
+  the materials review and the refrigeration package vendor (whose charge specification
+  governs), while (1) and (2) are requirements here.
+- **Open, not changed here.** E-701's design temperature (70 degC, condensing 313.15 K) does not
+  cover a hot flash-gas discharge (K-701 flash-gas stage discharge about 466 K in K702) if the
+  intercooler of the flash-gas stages is physically part of E-701; the flowsheet lumps it, the
+  K-701 package vendor decides where it sits. To be settled with the refrigeration package.
+Result: `cheme.datasheet-material-temperature` 2 -> 0 (E-701 datasheet and equipment list).
+`cheme assess equipment`, `tea` and `mto` stay current (the E-701 cost does not depend on the
+material class); `layout/plant-model.yaml` records the list's new fingerprint.
+Reason: E-701 had an MDMT of -50 degC from a lumped stream and plain carbon steel, which is not
+allowed at that temperature without impact testing (D-032 follow-up).
+Rejected: plain carbon steel by a UCS-66 exemption (no thickness and stress ratio are known);
+a separate 5 K margin on the depressuring temperature (-40 degC), first written in this
+decision: a margin of its own for one item would depart from D-032 and from V-701 and K-701 on
+the same circuit (corrected 2026-12-11); an austenitic or nickel steel (not needed while an LTCS
+grade qualifies at -50 degC); leaving the SCC measures to the vendor without stating
+them (PWHT and oxygen exclusion decide the shell's fabrication and the commissioning procedure).
+
+## D-054 Relief loads on the D-040 design case; HAZOP actions A54 and A11 answered (2026-12-11)
+Decision: the preliminary relief study (D-033) is brought to the D-040 design case by re-running
+its provenance script `cheme run scripts/relief_loads.py`; nothing else of D-033 changes.
+- **New loads** (kg/h, before -> now): PSV-1212 blocked discharge 67,184 -> 68,660 (S13 is now
+  the given 68,660 of D-040); PSV-1310 blocked outlet 139,409 -> 138,686; PSV-1513 blocked vent
+  74,528 -> 73,982, E-202 tube rupture 5,181 -> 5,178, indicative LV-1405 blow-by 127,000 ->
+  126,000; PSV-1704 65,958 -> 65,707; PSV-1912 per Kv of LV-1903 1,566 -> 1,570, PV-1906 closed
+  997 -> 1,005; PSV-2210 process steam blocked 92,834 -> 92,567, export blocked 60,099 -> 63,727,
+  E-502 tube rupture 17,725 -> 17,765. Fire cases are unchanged (they depend on geometry).
+- **Where**: `safety/relief/relief-study.md` (summary, device sections, relief lines and
+  cumulative loads), the `relief_case` and notes of `piping/special-items.yaml`, the relief line
+  notes of `piping/line-list.yaml` (PA-1054, PG-1055, CO2-1076, PG-1090, SM-1143), and the titles
+  and notes of the H-01 relief safeguards SG17, SG23, SG26, SG39, SG47, SG57. The scenario notes
+  of the 2026-12-10 reassessment keep the loads of that date; they are dated.
+- **Unchanged**: every governing case, set pressure (no design pressure changed in D-052) and
+  finding R-1 to R-5; the velocities quoted for R-5 (about 1,900 m/s in PG-1055, 470 m/s in
+  FLR-1146, 27 m3/s through PG-1090) round to the same values; the common-cause flare loads stay
+  about 139 t/h (power failure) and 66 t/h (cooling water failure).
+- **HAZOP H-01**: A54 (re-run on D-040) is answered by this change. A11 (PSV-1212 case and set
+  pressure against PA-1022) is answered by D-033, which made the K-101 blocked discharge with
+  the blow-off stuck closed its governing case and set it at the 38.5 barg design pressure of
+  K-101, E-104, PA-1022 and PA-1023; the remaining parts are other actions (A51 orifice and
+  tail pipe, A12 the vendor's maximum discharge pressure). Both stay `status: proposed`: the
+  agent writes the proposed closure as their `response`, and the HAZOP team closes them (an
+  agent never accepts, AGENTS.md); no rating changed.
+Reason: H-01 A54; the relief study predated D-040.
+Rejected: leaving the study on the old case until the orifice sizing (A51), because the
+special-items list and the safeguards would keep quoting loads no stream gives any more.
+
+## D-055 Loop ratios and the FIC-1006 setpoint on the D-040 case, with a gate (2026-12-11)
+Decision: `control/loops.yaml` follows the D-040 design case: FIC-1006 setpoint 92,833.6 ->
+92,566.7 kg/h (S6) and its ratio link to FIC-1002 3.146 -> 3.340 kg steam per kg gas (S6/S3 =
+92,566.7 / 27,716.6); FIC-1201's ratio link 2.277 -> 2.477 kg air per kg gas (S12/S3 = 68,660 /
+27,716.6). A new basic-stage gate `loops-follow-flowsheet` (`kind: command`,
+`cheme run scripts/check_loop_targets.py`) compares every loop target that names a stream (in
+the flowsheet's unit) with the design case to its written precision (0.05 K, 0.01 % for flows and
+pressures) and every ratio link whose notes name `S<a>/S<b>` with the flow ratio to three
+decimals; it lists 19 comparisons, all equal now, and failed on exactly the three values above
+before the change.
+- **Why a gate**: `cheme.control-case` compares stream setpoints only within its general
+  tolerance (the 0.3 % FIC-1006 difference passed) and does not read ratio links, so the D-040
+  re-simulation left the ratios 6 % (steam) and 8 % (air) low without a finding (H-01 S76).
+- **Steam to carbon**: the D-040 S6 is the steam for a molar steam to carbon ratio of 3.0 on the
+  D-040 gas (`scripts/plant_balance.py`, D-007): 5,138 kmol/h steam on 1,644 kmol/h gas of
+  M 16.856 with 1.0416 mol of hydrocarbon carbon per mol (own arithmetic from S3). The mass
+  ratio station is kept, as drawn (FIC-1002 and FIC-1006 are mass flow measurements). A molar
+  steam to carbon ratio computed from the gas composition would need a feed gas analyser that
+  is not drawn and is a P&ID change for the team; the mass ratio holds steam to carbon at 3.0
+  only for the D-040 gas, so the operator note of FIC-1006 (never below the design ratio) and
+  the low-low steam trip I-101 stay the protections against carbon formation (with A3, open).
+- **HAZOP H-01**: A50 is answered by this change; it stays `status: proposed` with the proposed
+  closure as its `response`, for the team to verify and close; S76's rating is
+  not changed by the agent (the team re-rates it).
+Reason: H-01 A50; the loops must match the case the plant is designed on.
+Rejected: widening `cheme.control-case` (a core change, and it would not cover ratio links);
+configuring FIC-1006 as a molar ratio now (needs an analyser on the P&ID).
+
+## D-056 Start-up bypasses, level alarms and the I-104 decision; H-01 A15, A19, A20 (2026-12-11)
+Decision: three HAZOP H-01 actions that need no new instrument, valve or vendor data are
+answered in the control records; each stays `status: proposed` with the proposed closure as its
+`response`, for the team to verify and close (an agent never accepts, AGENTS.md).
+- **A20, LIC-1405 high level** (S24): `control/loops.yaml` gives LIC-1405 an LAH alarm with its
+  operator response (check LV-1405 and a spurious closure of XV-1406 by I-105, reduce the lean
+  solvent FIC-1407, watch PDI-1402). Proposed safeguard SG61 on S24. It is a configured alarm on
+  the existing transmitter, not a new instrument, so it does not see a transmitter failing low;
+  the agent does not re-rate S24.
+- **A15, I-104** (S19): I-104 (LZ-1308 high-high on V-201, own transmitter) stays an alarm and
+  does not trip the feed. Reason: S19 is an asset consequence rated low (absorber upset, days of
+  lost production; no people or environment category), and a front-end feed trip on V-201 level
+  would itself demand SEQ-TRIP-FE with its thermal cycling of the reformer and flaring, for a
+  consequence the operator can act on: the C&E note says so. LZ-1308 gets an operator response in
+  `control/loops.yaml` (under LIC-1307, whose backup it is): compare with LIC-1307; both high,
+  check LV-1307; if the two disagree, V-201 is not drained by hand on LZ-1308 alone, because
+  V-201 has no third level indication and a hand-opened LV-1307 on a false high would empty
+  V-201 into the condensate stripper (H-01 S18); then reduce the load and watch PDI-1402 and
+  AI-1403 for carry-over. (Corrected 2026-12-11 in the independent review
+  `reviews/2026-12-11-change-followups.md`: the first wording opened LV-1307 by hand whenever
+  LIC-1307 read lower, which added an unanalysed cause to S18.)
+- **A19, start-up bypasses of I-105 and I-107** (S23, S42): `control/sequences.yaml` makes the
+  valve positions explicit: SEQ-START-CO2R S1 closes LV-1405 (LIC-1405 in manual, a permissive
+  already) for the bypass window; SEQ-START-SYN S5 used to put LIC-1903 and the let-down loops
+  in auto in the same step that granted the I-107 bypass, so it is split: S5 makes the V-501
+  level with LV-1903 closed until LZ-1904 has been above the trip point for 60 s and I-107 is
+  healthy, the new S5B then puts LIC-1903, PIC-1906, LIC-1907 and LIC-2005 in auto. Both steps
+  and the C&E bypass texts say who grants the bypass, the shift supervisor (ASSUMED role, until
+  the owner's bypass authorisation procedure is known), that it is logged, and that the
+  operator station shows the bypass and its remaining time. The written operating procedure is
+  still for operations before commissioning; the timed removal of D-030 is unchanged.
+- **Inputs of H-01 changed**: `control/loops.yaml` and `control/cause-effect.yaml` are analysed
+  inputs, so `cheme.hazop-input-changed` reports them (with `piping/special-items.yaml` of D-054).
+  The study is not re-stamped by the agent: the changes are the answers to its own actions and
+  the team (or an independent reviewer) checks them before the revision is recorded.
+Reason: the three actions ask for an alarm, a decision and a procedure note, all within the
+control records.
+Rejected: a feed trip on I-104 (the consequence does not justify a plant trip; the team may
+overrule); a second, independent level transmitter for the LIC-1405 high alarm (a P&ID change
+for the team, not asked by A20); leaving the I-107 bypass step as it was (it let LIC-1903 open
+LV-1903 before a level was made, the S42 cause).
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3

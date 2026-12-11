@@ -42,12 +42,12 @@ loops:
     final_elements:
       - {tag: FV-1006, kind: valve, actuator: pneumatic, fail: open}
     targets:
-      - {kind: setpoint, value: 92833.6, unit: kg/h, provenance: assumed, source: "process/flowsheet.yaml design case (S6 ASSUMED, D-007)",
+      - {kind: setpoint, value: 92566.7, unit: kg/h, provenance: assumed, source: "process/flowsheet.yaml design case (S6 ASSUMED: steam to carbon 3.0 on the D-040 feed gas, D-007, D-055)",
          cases: [design], stream: S6, property: flow}
     modes: [manual, auto, cascade]
     normal_mode: cascade
     links:
-      - {type: ratio, loop: FIC-1002, ratio: 3.146, notes: "kg steam per kg process natural gas, S6/S3 of the design case"}
+      - {type: ratio, loop: FIC-1002, ratio: 3.340, notes: "kg steam per kg process natural gas, S6/S3 of the design case (D-040); molar steam to carbon 3.0 on the D-040 gas (D-055)"}
     transitions:
       - {from: auto, to: cascade, by: operator, condition: {loop: FIC-1002, state: in auto}}
     alarms:
@@ -171,7 +171,7 @@ loops:
     modes: [manual, auto, cascade]
     normal_mode: cascade
     links:
-      - {type: ratio, loop: FIC-1002, ratio: 2.277, notes: "kg process air per kg process natural gas, S12/S3 of the design case"}
+      - {type: ratio, loop: FIC-1002, ratio: 2.477, notes: "kg process air per kg process natural gas, S12/S3 of the design case (D-040, D-055)"}
       - {type: cascade, loop: AIC-1804, notes: AIC-1804 trims the air to gas ratio}
     transitions:
       - {from: auto, to: cascade, by: operator, condition: {all: [{loop: FIC-1002, state: in auto}, {loop: AIC-1804, state: in auto}]}}
@@ -273,6 +273,7 @@ loops:
     alarms:
       - {tag: LIC-1307, condition: LAH, response: Check LV-1307; liquid carried over reaches the CO2 absorber (I-104 at high-high).}
       - {tag: LIC-1307, condition: LAL, response: Check LV-1307 closes; gas blow-by into the condensate stripper.}
+      - {tag: LZ-1308, condition: LAHH, response: "I-104, own transmitter (D-056): compare with LIC-1307. Both high: LV-1307 is not passing; check it (stuck closed, LIC-1307 output). LIC-1307 reads lower: one of the two transmitters is wrong and V-201 has no third level indication, so do not drain V-201 by hand on LZ-1308 alone (opening LV-1307 on a false high empties V-201 into the condensate stripper, H-01 S18); have the level instruments checked. In both cases, if the high level persists, reduce the load at FIC-1002 and watch PDI-1402 and AI-1403 at C-301 for carry-over (foaming, CO2 slip)."}
     interlocks: [I-104]
     rationale: Level on the outlet valve; fails closed against gas blow-by into the low-pressure stripper.
   # ---------------------------------------------------------------------------- CO2R: aMDEA loop
@@ -293,6 +294,7 @@ loops:
     normal_mode: auto
     alarms:
       - {tag: LIC-1405, condition: LAL, response: Check LV-1405; the low-low trip I-105 closes XV-1406 against gas blow-by.}
+      - {tag: LIC-1405, condition: LAH, response: "Check LV-1405 and XV-1406 (a spurious I-105 closes it); a flooded sump reaches the gas inlet and solvent is carried with the treated gas to E-401 and the methanator R-401: reduce the lean solvent flow FIC-1407 and watch PDI-1402 (D-056, HAZOP H-01 A20)."}
     interlocks: [I-105]
     rationale: Level on the rich solvent letdown; fails closed against gas blow-by from 3100 to 150 kPa(a). The trip has its own transmitter LZ-1406 and valve XV-1406.
   - id: FIC-1407

@@ -12,18 +12,18 @@ operating:
   - S48
   - Q25
   inlet_pressure:
-    value: 14750.0
+    value: 14750
     unit: kPa(a)
     source: 'process/flowsheet.yaml stream S47 (case design), assumed: D-011'
     assumed: true
   inlet_temperature:
-    value: 301.929
+    value: 301.99
     unit: K
     source: 'process/flowsheet.yaml stream S47 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
     origin: simulated
   inlet_flow:
-    value: 293990.0
+    value: 294701.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S47 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -63,7 +63,7 @@ design:
     source: 'design temperature = maximum operating temperature + 28 K (50 degF of Towler and Sinnott,
       Chemical Engineering Design, 2nd ed., 2013 / UOP and of Walas 1988, as summarised by the Northwestern
       University Process Design wiki, ''Pressure Vessels''; at least Turton''s 25 degC), rounded up to
-      5 degC, D-032; maximum operating 301.93 K: stream S47 (calculated: cheme process simulate: DWSIM
+      5 degC, D-032; maximum operating 301.99 K: stream S47 (calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR))'
     assumed: true
   minimum_design_metal_temperature_degc:
@@ -122,17 +122,17 @@ dimensions:
       source: triangular, 1.25 x OD (ASSUMED); DESIGN.md D-043
       assumed: true
     count:
-      value: 8689
+      value: 8679
       unit: ''
-      source: 26067 tubes = area / (pi x OD x length), area 9510 m2 from the datasheet (cheme datasheets
+      source: 26037 tubes = area / (pi x OD x length), area 9499 m2 from the datasheet (cheme datasheets
         fill, D-032); 3 identical shells in parallel (each above 2.5 m otherwise, ASSUMED limit); per
         shell; DESIGN.md D-043
   inside_diameter:
     value: 2.2
     unit: m
-    source: 'bundle diameter 2.18 m for 8689 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
+    source: 'bundle diameter 2.18 m for 8679 tubes per shell (Sinnott, Coulson and Richardson''s Chemical
       Engineering Vol. 6, 4th ed. (2005), section 12.5.4, eq. 12.3b, Table 12.4 (triangular pitch 1.25
-      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 9510 m2 from
+      OD, 2 passes: K1 0.249, n1 2.207)) + 20 mm clearance (ASSUMED, fixed tube sheet); area 9499 m2 from
       the datasheet (cheme datasheets fill, D-032); 3 identical shells in parallel (each above 2.5 m otherwise,
       ASSUMED limit); DESIGN.md D-043'
     assumed: true
@@ -183,20 +183,20 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 22521.7
+    value: 22515.5
     unit: kW
     source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit E504 (= Q25)
   area_m2:
-    value: 9510.0
+    value: 9499.0
     unit: m2
-    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 2.252e+04 kW / (132.5 x 1 x 17.87
+    source: 'cheme datasheets fill: A = Q / (U F LMTD) (1 + margin) = 2.252e+04 kW / (132.5 x 1 x 17.89
       K) x 1; U 132.5 W/(m2 K) ASSUMED as design typical (middle of 15-250), Sinnott, Coulson & Richardson''s
       Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: cooler, gases / brine; no margin
-      (none declared); Q given type_specific.duty_kw 22521.7 (process/simulation-run.json (case design,
+      (none declared); Q given type_specific.duty_kw 22515.5 (process/simulation-run.json (case design,
       cheme process simulate, DWSIM 9.0.5, Peng-Robinson, D-026) unit E504 (= Q25))'
     assumed: true
-    fingerprint: 76329184a39bc47e
+    fingerprint: 9000bf7b6bab81f0
     inputs:
     - table:overall-coefficients/cooler/gases-brine
     - datasheet:type_specific.duty_kw
@@ -233,14 +233,14 @@ type_specific:
     source: DESIGN.md D-017 ammonia refrigerant evaporating at 258.15 K
     assumed: true
   lmtd_k:
-    value: 17.87
+    value: 17.89
     unit: K
-    source: 'cheme datasheets fill: LMTD, counter-current (datasheet type_specific.arrangement), hot 301.93
+    source: 'cheme datasheets fill: LMTD, counter-current (datasheet type_specific.arrangement), hot 301.99
       -> 263.15 K, cold 258.15 -> 258.15 K (streams S47 -> S48; other side -15.0 (ASSUMED: DESIGN.md D-017
       ammonia refrigerant evaporating at 258.15 K) -> -15.0 (ASSUMED: DESIGN.md D-017 ammonia refrigerant
       evaporating at 258.15 K) degC)'
     assumed: true
-    fingerprint: d385efe61c73b37e
+    fingerprint: 2207c867b77845b9
     inputs:
     - param:utility_inlet_temperature_degc
     - param:utility_outlet_temperature_degc
@@ -253,7 +253,7 @@ type_specific:
       Coulson & Richardson''s Chemical Engineering Vol. 6, 4th ed. (2005), Table 12.1, p. 637: cooler,
       gases / brine'
     assumed: true
-    fingerprint: 60959e17b8ee0727
+    fingerprint: a428a220cf91b0f3
     inputs:
     - table:overall-coefficients/cooler/gases-brine
     - param:overall_u_w_m2k

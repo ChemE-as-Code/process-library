@@ -12,12 +12,12 @@ operating:
     source: 'process/flowsheet.yaml stream S7 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S7_cold_in_temperature:
-    value: 657.585
+    value: 657.662
     unit: K
     source: 'process/flowsheet.yaml stream S7 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S7_cold_in_flow:
-    value: 122342.0
+    value: 120283.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S7 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -32,7 +32,7 @@ operating:
     source: 'process/flowsheet.yaml stream S8 (case design), assumed: D-007'
     assumed: true
   S8_cold_out_flow:
-    value: 122342.0
+    value: 120283.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S8 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -42,12 +42,12 @@ operating:
     source: 'process/flowsheet.yaml stream S80 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S80_hot_in_temperature:
-    value: 1009.78
+    value: 1037.51
     unit: K
     source: 'process/flowsheet.yaml stream S80 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S80_hot_in_flow:
-    value: 176411.0
+    value: 178547.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S80 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -57,12 +57,12 @@ operating:
     source: 'process/flowsheet.yaml stream S81 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S81_hot_out_temperature:
-    value: 849.548
+    value: 881.68
     unit: K
     source: 'process/flowsheet.yaml stream S81 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S81_hot_out_flow:
-    value: 176411.0
+    value: 178547.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S81 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -106,7 +106,7 @@ materials:
     value: austenitic stainless steel (grade by the materials review)
     material_class: stainless_steel
     assumed: true
-    source: 'DESIGN.md D-032: preliminary material class by service (flue gas to 737 degC, mixed feed
+    source: 'DESIGN.md D-032: preliminary material class by service (flue gas to 764 degC, mixed feed
       to 500 degC: tube metal temperature); the materials selection review is open'
 dimensions:
   overall_length:
@@ -188,14 +188,14 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   duty_kw:
-    value: 9950.4
+    value: 9863.0
     unit: kW
     source: process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit E102
   area_m2:
-    value: 717.0
+    value: 623.0
     unit: m2
-    source: 'A = Q / (U LMTD) = 9950.4 kW / (65 x 213.52 K), no margin, by scripts/complete_datasheets.py:
+    source: 'A = Q / (U LMTD) = 9863.0 kW / (65 x 243.63 K), no margin, by scripts/complete_datasheets.py:
       cheme datasheets fill (core v1.0.x) sizes an exchanger only from a linked node with one material
       inlet and one outlet; this item is one two-stream exchanger node of the flowsheet, so the same method
       (counter-current LMTD, Table 12.1 middle U, no margin) is applied here; DESIGN.md D-032'
@@ -220,9 +220,9 @@ type_specific:
   u_service: heater/flue-gases-hydrocarbon-vapours
   arrangement: counter-current
   lmtd_k:
-    value: 213.52
+    value: 243.63
     unit: K
-    source: LMTD counter-current, hot 1009.78 -> 849.55 K (S80 -> S81), cold 657.59 -> 773.15 K (S7 ->
+    source: LMTD counter-current, hot 1037.51 -> 881.68 K (S80 -> S81), cold 657.66 -> 773.15 K (S7 ->
       S8); DESIGN.md D-032
     assumed: true
   overall_u_w_m2k:

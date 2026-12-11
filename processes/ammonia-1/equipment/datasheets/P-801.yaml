@@ -17,10 +17,10 @@ operating:
     source: 'process/flowsheet.yaml stream S6 (case design), assumed: design basis, D-015'
     assumed: true
   S6_steam_flow:
-    value: 92833.61
+    value: 92566.67
     unit: kg/h
     source: 'process/flowsheet.yaml stream S6 (case design), assumed: scripts/plant_balance.py: steam
-      to carbon 3.0 (D-007)'
+      to carbon 3.0 (D-007), on the D-040 feed gas'
     assumed: true
   S25_cond1_pressure:
     value: 3100
@@ -33,7 +33,7 @@ operating:
     source: 'process/flowsheet.yaml stream S25 (case design), assumed: D-012'
     assumed: true
   S25_cond1_flow:
-    value: 50117.4
+    value: 50257.7
     unit: kg/h
     source: 'process/flowsheet.yaml stream S25 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -48,7 +48,7 @@ operating:
     source: 'process/flowsheet.yaml stream S33 (case design), assumed: D-012'
     assumed: true
   S33_cond2_flow:
-    value: 754.353
+    value: 745.875
     unit: kg/h
     source: 'process/flowsheet.yaml stream S33 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -63,26 +63,28 @@ operating:
     source: 'process/flowsheet.yaml stream S35 (case design), assumed: D-010'
     assumed: true
   S35_cond3_flow:
-    value: 346.062
+    value: 345.588
     unit: kg/h
     source: 'process/flowsheet.yaml stream S35 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S70_dmw_pressure:
     value: 500
     unit: kPa(a)
-    source: 'process/flowsheet.yaml stream S70 (case design), assumed: D-015'
-    assumed: true
+    source: 'process/flowsheet.yaml stream S70 (case design), given: representative feed specification
+      approved by the owner (I-006, 2026-10-30, D-040): demineralised water header pressure of the design
+      basis (D-015)'
   S70_dmw_temperature:
     value: 298.15
     unit: K
-    source: 'process/flowsheet.yaml stream S70 (case design), assumed: D-015'
-    assumed: true
+    source: 'process/flowsheet.yaml stream S70 (case design), given: representative feed specification
+      approved by the owner (I-006, D-040): demineralised water at 25 C (D-015)'
   S70_dmw_flow:
-    value: 105076.9
+    value: 108373.6
     unit: kg/h
-    source: 'process/flowsheet.yaml stream S70 (case design), assumed: scripts/packages_on_simulated_duties.py:
-      steam system water balance on the simulated boiler duties and condensates (D-015, D-026)'
-    assumed: true
+    source: 'process/flowsheet.yaml stream S70 (case design), given: representative feed specification
+      approved by the owner (I-006, D-040): the flow follows from the design capacity of process/design-basis.yaml
+      (1500 t/d NH3, D-002), the steam system water balance on the simulated boiler duties and condensates
+      (scripts/packages_on_simulated_duties.py, D-015, D-026)'
   S68_export_pressure:
     value: 4600
     unit: kPa(a)
@@ -94,7 +96,7 @@ operating:
     source: 'process/flowsheet.yaml stream S68 (case design), assumed: design basis, D-015'
     assumed: true
   S68_export_flow:
-    value: 60098.6
+    value: 63727.3
     unit: kg/h
     source: 'process/flowsheet.yaml stream S68 (case design), assumed: scripts/packages_on_simulated_duties.py:
       steam raised from the simulated boiler duties less process steam and LP let-down (D-015, D-026)'
@@ -110,7 +112,7 @@ operating:
     source: 'process/flowsheet.yaml stream S69 (case design), assumed: saturation at 4600 kPa(a), D-015'
     assumed: true
   S69_bd_flow:
-    value: 3067.8
+    value: 3134.6
     unit: kg/h
     source: 'process/flowsheet.yaml stream S69 (case design), assumed: scripts/packages_on_simulated_duties.py:
       2 % of steam raised (D-015, D-026)'
@@ -127,7 +129,7 @@ operating:
     source: 'process/flowsheet.yaml stream S87 (case design), assumed: D-024, ASSUMED'
     assumed: true
   S87_vent_flow:
-    value: 294.68
+    value: 294.11
     unit: kg/h
     source: 'process/flowsheet.yaml stream S87 (case design), assumed: D-024: the gases dissolved in the
       simulated process condensates S25, S33, S35 (scripts/packages_on_simulated_duties.py), all stripped;
@@ -217,9 +219,9 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   flow_m3_h:
-    value: 157.7
+    value: 161.1
     unit: m3/h
-    source: 'm / rho = 156457.8 / 992.2; by scripts/complete_datasheets.py: cheme datasheets fill sizes
+    source: 'm / rho = 159864.6 / 992.2; by scripts/complete_datasheets.py: cheme datasheets fill sizes
       a pump only from a linked node with one inlet and one outlet or from end points in the layout model;
       P-801 is linked to the lumped steam system U801; pressures at the pump, no static head or line loss
       counted (ASSUMED); DESIGN.md D-032'
@@ -242,9 +244,9 @@ type_specific:
       pump, no static head or line loss counted (ASSUMED); DESIGN.md D-032'
     assumed: true
   shaft_power_kw:
-    value: 344.1
+    value: 351.6
     unit: kW
-    source: 'P = m g H / eta = 156457.8 kg/h x 9.80665 x 565.1 m / 0.7; by scripts/complete_datasheets.py:
+    source: 'P = m g H / eta = 159864.6 kg/h x 9.80665 x 565.1 m / 0.7; by scripts/complete_datasheets.py:
       cheme datasheets fill sizes a pump only from a linked node with one inlet and one outlet or from
       end points in the layout model; P-801 is linked to the lumped steam system U801; pressures at the
       pump, no static head or line loss counted (ASSUMED); DESIGN.md D-032'
@@ -307,7 +309,7 @@ type_specific:
     title: BFW pump power
     source: process/flowsheet.yaml (case design)
   mass_flow_kg_h:
-    value: 156457.8
+    value: 159864.6
     unit: kg/h
     source: steam raised plus blowdown = S69 / 0.02 x 1.02 (blowdown 2 % of the steam raised, D-015; S69
       assumed, scripts/packages_on_simulated_duties.py)
