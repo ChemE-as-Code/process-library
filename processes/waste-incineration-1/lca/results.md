@@ -33,7 +33,7 @@ ISO 14067 and the TfS PCF Guideline v3: emissions, removals and the product's ca
 | direct land-use change emissions | 0 | kg CO2-eq |
 | biogenic GHG emissions other than CO2 | 0 | kg CO2-eq |
 | PCF excluding biogenic CO2 emissions and removals | 0.66531 | kg CO2-eq |
-| biogenic carbon withdrawal (the product's biogenic carbon) | -0 | kg CO2-eq |
+| biogenic carbon withdrawal (the product's biogenic carbon) | 0 | kg CO2-eq |
 | uptake of biogenic carbon leaving as CH4, CO or in a non-product output | -0.00618393 | kg CO2-eq |
 | biogenic CO2 to permanent storage (CCS) | 0 | kg CO2-eq |
 | PCF including biogenic CO2 emissions and removals | 0.659127 | kg CO2-eq |
@@ -103,7 +103,7 @@ Counted as fossil (no biogenic fraction declared): feed:NG, feed:AC.
 | emission:ORGF (output) | operation | 0 kg | calculated | free |
 | emission:SO2 (output) | operation | 0.00018177 kg | calculated | elementary:air/non-urban-high-stack, fossil |
 | emission:Hg (output) | operation | 1.00983e-07 kg | estimated | elementary:air/non-urban-high-stack, fossil |
-| emission:PCDD-F (output) | operation | 2.82753e-13 kg | estimated | missing: PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011) |
+| emission:PCDD-F (output) | operation | 0 kg | estimated | missing: PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011) |
 
 Co-products are listed with what is made alongside one functional unit.
 Without burden (free): feed:MSW, feed:AIR, product:AMBIENT, emission:AC, emission:AR, emission:CACL2, emission:CAF2, emission:CAO, emission:CAOH2, emission:CASO4, emission:H2O, emission:N2, emission:O2, emission:ORGB, emission:ORGF.
@@ -124,7 +124,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | product:FGCR | 0.0541003 kg | declared missing: no background available (not linked (a reported gap): disposal of MSWI FGC residue (fly ash, CaCl2, CaSO4, excess lime, spent carbon), hazardous, per kg; no shared treatment entry yet (D-011)) |
 | climate-change | emission:ASH | 2.82751e-05 kg | declared missing: no background available (dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air' (PM2.5 after a bag filter, ASSUMED size), as the Tier 1 dataset did (D-011)) |
 | climate-change | emission:NMVOC | 6.13249e-05 kg | declared missing: no background available (a lumped VOC has no CAS number: the elementary flow 'NMVOC, non-methane volatile organic compounds, to air' (crosswalk id nmvoc); the Atlas build links the component NMVOC by the shared lci/mappings.yaml biosphere entry) |
-| climate-change | emission:PCDD-F | 2.82753e-13 kg | declared missing: no background available (PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011)) |
+| climate-change | emission:PCDD-F | 0 kg | declared missing: no background available (PCDD/F (I-TEQ) have no single CAS number: the elementary flow is 'Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin, to air', which the Atlas build links by the shared lci/mappings.yaml biosphere entry PCDD-F (D-011)) |
 
 ## Outside the methods (baseline)
 
