@@ -2105,6 +2105,34 @@ keeping -50 degC (based on a lumped stream that is no metal temperature of E-701
 or nickel steel (not needed at -40 degC); leaving the SCC measures to the vendor without stating
 them (PWHT and oxygen exclusion decide the shell's fabrication and the commissioning procedure).
 
+## D-054 Relief loads on the D-040 design case; HAZOP actions A54 and A11 closed (2026-12-11)
+Decision: the preliminary relief study (D-033) is brought to the D-040 design case by re-running
+its provenance script `cheme run scripts/relief_loads.py`; nothing else of D-033 changes.
+- **New loads** (kg/h, before -> now): PSV-1212 blocked discharge 67,184 -> 68,660 (S13 is now
+  the given 68,660 of D-040); PSV-1310 blocked outlet 139,409 -> 138,686; PSV-1513 blocked vent
+  74,528 -> 73,982, E-202 tube rupture 5,181 -> 5,178, indicative LV-1405 blow-by 127,000 ->
+  126,000; PSV-1704 65,958 -> 65,707; PSV-1912 per Kv of LV-1903 1,566 -> 1,570, PV-1906 closed
+  997 -> 1,005; PSV-2210 process steam blocked 92,834 -> 92,567, export blocked 60,099 -> 63,727,
+  E-502 tube rupture 17,725 -> 17,765. Fire cases are unchanged (they depend on geometry).
+- **Where**: `safety/relief/relief-study.md` (summary, device sections, relief lines and
+  cumulative loads), the `relief_case` and notes of `piping/special-items.yaml`, the relief line
+  notes of `piping/line-list.yaml` (PA-1054, PG-1055, CO2-1076, PG-1090, SM-1143), and the titles
+  and notes of the H-01 relief safeguards SG17, SG23, SG26, SG39, SG47, SG57. The scenario notes
+  of the 2026-12-10 reassessment keep the loads of that date; they are dated.
+- **Unchanged**: every governing case, set pressure (no design pressure changed in D-052) and
+  finding R-1 to R-5; the velocities quoted for R-5 (about 1,900 m/s in PG-1055, 470 m/s in
+  FLR-1146, 27 m3/s through PG-1090) round to the same values; the common-cause flare loads stay
+  about 139 t/h (power failure) and 66 t/h (cooling water failure).
+- **HAZOP H-01**: A54 (re-run on D-040) is closed by this change. A11 (PSV-1212 case and set
+  pressure against PA-1022) is closed as answered: D-033 made the K-101 blocked discharge with
+  the blow-off stuck closed its governing case and set it at the 38.5 barg design pressure of
+  K-101, E-104, PA-1022 and PA-1023; the remaining parts are other actions (A51 orifice and
+  tail pipe, A12 the vendor's maximum discharge pressure). Both are closed by agent with a
+  response and remain for the HAZOP team to verify; no rating changed.
+Reason: H-01 A54; the relief study predated D-040.
+Rejected: leaving the study on the old case until the orifice sizing (A51), because the
+special-items list and the safeguards would keep quoting loads no stream gives any more.
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3
