@@ -111,27 +111,31 @@ type_specific:
     source: equipment/equipment-list.yaml notes (~250 m3/h)
     assumed: true
   differential_head_m:
-    value: 33.28
+    value: 34.13
     unit: m
-    source: 'scripts/datasheet_sizing.py (D-053 (9), rerun D-090): H = (602 - 501.3) kPa / (rho g) 10.30
-      m + static 7.39 m (C-1101/N3 at z 12.5 m - CW-1001 battery limit end at z 5.11 m, layout/plant-model.yaml)
-      + line losses 5.37 m (Darcy-Weisbach / Colebrook along the routed CW-1001 S1, S2, S4, S6, schedule
-      40, commercial steel roughness, fittings K of Perry''s 7th ed. Table 6-4; the suction ball valve
-      has no K there and is not counted) + allowance 100 kPa 10.23 m for the flow control valve, strainer
-      and the C-1101 liquid distributor (ASSUMED, D-053); water IAPWS-95 at 25 C'
+    source: 'rated duty of the installed set P-1101A/B (DESIGN.md D-118), governing position P-1101B:
+      scripts/datasheet_sizing.py (D-053 (9), rerun D-090, set rating D-118): H = (602 - 501.3) kPa / (rho
+      g) 10.30 m + static 7.39 m (C-1101/N3 at z 12.5 m - CW-1001 battery limit end at z 5.11 m, layout/plant-model.yaml)
+      + line losses 6.22 m (Darcy-Weisbach / Colebrook along the routed CW-1001 S1, S3, S5, S6 of P-1101B,
+      the longer path, schedule 40, commercial steel roughness, fittings K of Perry''s 7th ed. Table 6-4;
+      the suction ball valve has no K there and is not counted) + allowance 100 kPa 10.23 m for the flow
+      control valve, strainer and the C-1101 liquid distributor (ASSUMED, D-053); water IAPWS-95 at 25
+      C. P-1101A''s own path (CW-1001 S1, S2, S4, S6, line losses 5.37 m) needs 33.28 m'
     assumed: true
   npsh_available_m:
     value: 53.29
     unit: m
-    source: 'scripts/datasheet_sizing.py (D-053 (9), rerun D-090): NPSHa = (501.3 - 3.17) kPa / (rho g)
-      + 4.38 m (battery limit end z 5.11 m above suction N1 z 0.73 m) - suction losses 2.02 m; p_vap IAPWS-95
-      at 25 C'
+    source: 'rated duty of the installed set P-1101A/B (DESIGN.md D-118), the lower NPSHa of the two positions,
+      P-1101A: scripts/datasheet_sizing.py (D-053 (9), rerun D-090, set rating D-118): NPSHa = (501.3 -
+      3.17) kPa / (rho g) + 4.38 m (battery limit end z 5.11 m above suction N1 z 0.73 m) - suction losses
+      2.02 m (CW-1001 S1, S2); p_vap IAPWS-95 at 25 C. P-1101B''s own suction (S1, S3) gives 53.56 m'
     assumed: true
   shaft_power_kw:
-    value: 30.13
+    value: 30.91
     unit: kW
-    source: 'scripts/datasheet_sizing.py (D-053 (9), rerun D-090): P = m g H / eta = 69.25 kg/s x 9.80665
-      x 33.28 m / 0.75 (pump efficiency ASSUMED, D-053)'
+    source: 'rated duty of the installed set P-1101A/B (DESIGN.md D-118), at the governing head of P-1101B:
+      scripts/datasheet_sizing.py (D-053 (9), rerun D-090, set rating D-118): P = m g H / eta = 69.25 kg/s
+      x 9.80665 x 34.13 m / 0.75 (pump efficiency ASSUMED, D-053)'
     assumed: true
 sizing_basis: []
 notes: ~250 m3/h, duty. ASSUMED.

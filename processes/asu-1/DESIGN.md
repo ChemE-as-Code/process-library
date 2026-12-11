@@ -5994,3 +5994,35 @@ basis (V2101) and the plant energy closure (D-097). The `process.yaml` maturity 
 validation notes cite this decision. No engineering number changes.
 
 Reason: keep DESIGN.md and `process.yaml` saying the same thing about the evidence.
+
+## D-118 DCAC cooling water pumps P-1101A/B rated on one duty, the governing position (2026-12-11)
+Since D-053 (9) `scripts/datasheet_sizing.py` sizes each pump along its own routed pipes, and the
+two datasheets carried two duties: P-1101A 33.28 m, 30.13 kW shaft, NPSHa 53.29 m (CW-1001 S1,
+S2, S4, S6); P-1101B 34.13 m, 30.91 kW, NPSHa 53.56 m (S1, S3, S5, S6, the longer discharge
+branch). `cheme validate` warned `cheme.datasheet-spare-mismatch` on the head and the power.
+
+Decision:
+- (1) **One rated duty for the installed set.** P-1101A and P-1101B are identical pumps, either
+  of which runs while the other stands by, so both are bought to the duty of the position that
+  governs: 250 m3/h (the same at both, ASSUMED as before), **34.13 m** and **30.91 kW** shaft of
+  the P-1101B path, and **NPSHa 53.29 m**, the lower of the two suctions (P-1101A). The script
+  prints this set rating after the per-position sizing (`P-1101A/B rated duty (D-118, the set)`);
+  both datasheets cite it and name each position's own figure. Nothing in the sizing basis
+  (D-053, D-090: pressures, allowance, efficiency, routes) changes.
+- (2) **Motor.** 45 kW (electrical list, ASSUMED) holds at 30.9 kW shaft; the list's basis text now
+  gives the set rating instead of the two positions. Estimate rerun (`cheme assess equipment
+  --write`): P-1101A at 30.91 kW, purchased equipment of the correlation items USD 4,105,426 ->
+  4,105,594 (+168); the TEA (given ISBL, D-082) and the LCA do not move.
+- (3) **P-1102A/B (open).** The chilled water pumps follow the same rule; the script prints their
+  set rating (78.06 m, 12.47 kW of P-1102B, NPSHa 11.77 m) but their datasheets still give the
+  per-position values (77.97 / 78.06 m), 0.1 % apart and inside the spare tolerance. They take the
+  set rating at their next datasheet revision.
+
+Reason: an installed spare must take over the full duty from either position; a pump rated on the
+shorter path would run back on its curve, short of flow, from the longer one. The governing
+duty is the highest flow and head and the lowest NPSH available of the positions. Rating both on
+it costs ~0.8 kW of shaft margin on P-1101A, well inside the 45 kW motor and the ASSUMED 100 kPa
+allowance.
+
+Rejected: two duties on one pump type (the supplier would quote two pumps, and the spare-mismatch
+rule exists to stop that); different tags for non-identical pumps (they are a duty / standby pair).

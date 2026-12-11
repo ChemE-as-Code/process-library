@@ -16,6 +16,13 @@ final   - the fields core does not calculate (rating, mechanical design, corrosi
           relief) and the values awaited from a licensor or vendor become `supplier` markers
           with what is awaited; every other TBD is reported and keeps the sheet a draft;
         - a sheet without a TBD loses `draft: true`.
+refresh - (D-052) bring sheets written on an earlier balance back to the current flowsheet and
+          simulation: every operating value that names a flowsheet stream gets the stream's
+          current value and provenance, then `inputs` runs again (design conditions, materials,
+          duties and powers, the script's own areas and pump); the values `cheme datasheets fill`
+          wrote (area, LMTD, U, reactor duty) become TBD again with `draft: true`, and the main
+          dimensions D-043 derived from an area are dropped. Then run `cheme datasheets fill`
+          on those sheets, `final`, and scripts/datasheet_dimensions.py.
 """
 
 import json
@@ -84,6 +91,24 @@ LINED = ("steel shell with internal refractory lining (by the vendor)", "lined_s
 HP = ("centrifugally cast heat-resistant alloy tubes (grade by the furnace vendor)", "other")
 PKG = ("package materials by the vendor (cryogenic cold box)", "other")
 
+
+def _e701_mdmt():
+    """E-701 MDMT (D-053): the D-032 rule applied to the coldest credible metal temperature, the
+    liquid ammonia inventory depressured to atmosphere (boiling point at 101.325 kPa)."""
+    from thermo import Chemical
+    tb = Chemical("ammonia").Tsat(101325.0)
+    value = math.floor((tb - 273.15 - 14.0) / 5.0 + 1e-9) * 5.0
+    src = (f"{RULE_MDMT}, with the coldest credible metal temperature as the minimum (D-053): the liquid "
+           f"ammonia inventory depressured to atmosphere (blowdown, relief or maintenance) boils at {tb:.2f} K "
+           f"({tb - 273.15:.1f} degC) at 101.325 kPa (thermo 0.6.1, Chemical('ammonia').Tsat); it also covers "
+           f"the flash gas S88 (238.7 K) that the flowsheet lumps into this item; the same MDMT as V-701 and K-701")
+    return value, src
+
+
+E701_MDMT = _e701_mdmt()
+E701_MAT = (f"low-temperature carbon steel, impact tested at {E701_MDMT[0]:g} degC or colder, all pressure welds "
+            f"post-weld heat treated (grade by the materials review)")
+
 H2_HOT = "hydrogen-bearing gas above the carbon-steel range of API RP 941 (Nelson curves)"
 WET_CO2 = "wet CO2 condensate (carbonic acid corrosion of carbon steel)"
 COLD = "below -29 degC minimum metal temperature: impact-tested steel"
@@ -107,6 +132,21 @@ def q(sid):
 def sim(unit, key="duty_kW"):
     return abs(UNITS[unit][key])
 
+
+def t_k(sid):
+    """The stream's current design temperature, K."""
+    return STREAMS[sid]["state"]["design"]["temperature"]["value"]
+
+
+def t_c(sid):
+    """The stream's current design temperature, degC, rounded (for the reasons written on a sheet)."""
+    return f"{t_k(sid) - 273.15:.0f}"
+
+
+def sim_t(sid):
+    """The simulated temperature of a stream in process/simulation-run.json, K."""
+    return next(s["values"]["temperature"]["value"] for s in RUN["streams"] if s["id"] == sid)
+
 ITEMS = {
     "V-101": {"mat": (*LA, H2_HOT + ": hydrogenation feed at 370 degC")},
     "R-100": {"mat": (*LA, H2_HOT),
@@ -123,7 +163,7 @@ ITEMS = {
               "sides": {"process": ["S3", "S4"], "flue_gas": ("marker",) + FLUE_SIDE},
               "ts": {"duty_kw": (sim("E101"), "kW", f"{SIM} unit E101", False)}, "two": (("S82", "S83"), ("S3", "S4")),
               "u": "heater/flue-gases-hydrocarbon-vapours", "arr": "counter-current"},
-    "E-102": {"mat": (*SS, "flue gas to 737 degC, mixed feed to 500 degC: tube metal temperature"),
+    "E-102": {"mat": (*SS, f"flue gas to {t_c('S80')} degC, mixed feed to {t_c('S8')} degC: tube metal temperature"),
               "sides": {"process": ["S7", "S8"], "flue_gas": ("marker",) + FLUE_SIDE},
               "ts": {"duty_kw": (sim("E102"), "kW", f"{SIM} unit E102", False)}, "two": (("S80", "S81"), ("S7", "S8")),
               "u": "heater/flue-gases-hydrocarbon-vapours", "arr": "counter-current"},
@@ -135,15 +175,15 @@ ITEMS = {
               "sides": {"process_air": ["S13", "S14"], "flue_gas": ("marker",) + FLUE_SIDE},
               "ts": {"duty_kw": (sim("E104"), "kW", f"{SIM} unit E104", False)}, "two": (("S81", "S82"), ("S13", "S14")),
               "u": "exchanger/gases-gases", "arr": "counter-current"},
-    "E-106": {"mat": (*CS, "air to 250 degC, flue gas from 326 degC; cold-end dew point to be checked by the vendor"),
+    "E-106": {"mat": (*CS, f"air to {t_c('S63')} degC, flue gas from {t_c('S83')} degC; cold-end dew point to be checked by the vendor"),
               "design_p_marker": "air preheater ducting and casing design pressure (draft, fan shut-off) by the vendor",
               "ts": {"duty_kw": (sim("E106"), "kW", f"{SIM} unit E106", False)}, "two": (("S83", "S84"), ("S62", "S63")),
               "u": "exchanger/gases-gases", "arr": "counter-current"},
-    "E-107": {"mat": (*CS, "boiler feed water and flue gas below 150 degC"),
+    "E-107": {"mat": (*CS, f"boiler feed water, flue gas entering at {t_c('S84')} degC"),
               "sides": {"bfw": ("const",) + MP_SIDE, "flue_gas": ("marker",) + FLUE_SIDE},
-              "t_points": [(406.893, "flue gas inlet S84 (calculated): the boiler feed water stays below it")],
+              "t_points": [(t_k("S84"), "flue gas inlet S84 (calculated): the boiler feed water stays below it")],
               "ts": {"duty_kw": (q("Q8"), "kW", "process/flowsheet.yaml Q8 (calculated; the duty specified in process/simulation.yaml E107 is the concept balance's, D-014, D-024)", True)},
-              "markers": {"area_m2": ("supplier", "the boiler-feed-water side belongs to the lumped steam system U-801 (D-015) and its temperatures are not modelled; flue gas 406.9 K in (S84, calculated) and 396.7 K stack (simulated, D-026; S66 keeps the assumed 423.15 K); area by the furnace vendor with the BFW conditions")}},
+              "markers": {"area_m2": ("supplier", "the boiler-feed-water side belongs to the lumped steam system U-801 (D-015) and its temperatures are not modelled; flue gas " + f"{t_k('S84'):.1f} K in (S84, calculated) and {sim_t('S66'):.1f} K stack (simulated, D-026, D-040; S66 keeps the assumed {t_k('S66'):.2f} K); area by the furnace vendor with the BFW conditions")}},
     "K-101": {"mat": (*CS, "air at 15-160 degC"),
               "stages": [("S12", 288.15, 2.4415), ("S12", 313.15, 2.4415), ("S86", 313.15, 3600 / 1474.6)],
               "ts": {"fluid_power_kw": (q("Q1") + q("Q37"), "kW", f"gas power Q1 + Q37 (stages 1-3 and 4), {SIM} units K101, K101D, isentropic efficiency 0.78 (D-016)", True),
@@ -159,7 +199,7 @@ ITEMS = {
               "flow_from": "S66"},
     "R-102": {"mat": (*LINED, "burner zone at about 1290 degC: refractory-lined shell"),
               "markers": {k: ("supplier", CAT_VENDOR) for k in ("catalyst_mass_kg", "catalyst_volume_m3", "pressure_drop_kpa", "volume_m3")}},
-    "E-105": {"mat": (*LA, "process gas from 992 degC (refractory-lined hot channel by the vendor) in hydrogen service"),
+    "E-105": {"mat": (*LA, f"process gas from {t_c('S17')} degC (refractory-lined hot channel by the vendor) in hydrogen service"),
               "sides": {"process": ["S17", "S18"], "steam": ("const",) + MP_SIDE},
               "ts": {"duty_kw": (sim("E105"), "kW", f"{SIM} unit E105 (= Q10)", False)},
               "u": "heater/flue-gases-steam", "arr": "counter-current", "util": MP_BOIL},
@@ -258,10 +298,17 @@ ITEMS = {
               "design_note": "the design temperature covers the flash-gas stages (K702); the refrigeration circuit's own staging and discharge temperatures are the package vendor's",
               "ts": {"fluid_power_kw": (q("Q27") + q("Q32"), "kW", "Q27 refrigeration compressor (assumed, 0.55 of Carnot, scripts/packages_on_simulated_duties.py, D-017, D-026) + Q32 flash-gas stages (calculated, " + SIM + " unit K702)", True)},
               "markers": {"number_of_stages": ("supplier", "refrigeration package vendor: the refrigeration circuit is an energy-only package (D-026); the flash-gas stages are 2 (process/simulation.yaml K702)")}},
-    "E-701": {"mat": (*CS, "ammonia refrigerant condensing at 40 degC"),
+    # D-053: impact-tested LTCS to the MDMT below, welds PWHT (anhydrous ammonia SCC)
+    "E-701": {"mat": (E701_MAT, "low_temperature_carbon_steel",
+                      "ammonia refrigerant condensing at 40 degC; the liquid ammonia inventory autorefrigerates to "
+                      "-33 degC when depressured to atmosphere: impact-tested steel to the MDMT, welds post-weld heat "
+                      "treated against stress corrosion cracking in anhydrous ammonia (D-053)"),
               "sides": {"refrigerant": ("const", 1700.0, "flash-gas stages discharge 1700 kPa(a) condensing here (Q33, D-017), above the refrigerant's settle-out 1554.5 kPa(a) at 313.15 K"),
                         "cooling_water": ("marker",) + CW_SIDE},
-"t_points": [(313.15, "condensing 313.15 K (D-017)"), (238.7, "flash gas S88 238.7 K (calculated)")],
+              # the flash gas S88 (238.7 K) is lumped into E-701 by the flowsheet (K702 node); in the
+              # plant it reaches the condenser compressed and hot, so it is no metal temperature here
+              "t_points": [(313.15, "condensing 313.15 K (D-017)")],
+              "mdmt": E701_MDMT,
               "ts": {"duty_kw": (q("Q28") + q("Q33"), "kW", "Q28 refrigerant condenser (assumed, scripts/packages_on_simulated_duties.py, D-026) + Q33 flash-gas intercooler and condenser (calculated, " + SIM + " unit K702 cooling_kW)", True)},
               "manual_area": {"u_row": "condenser/organic-vapours-water", "why": "wrong-node",
                               "hot": (313.15, 313.15, "ammonia condensing, D-017"),
@@ -489,7 +536,8 @@ def shared_list_update(text, rows):
             parts.append(f'    UpperLimitDesignPressure: {{value: {p:g}, unit: "bar{{g}}"}}\n')
         limit = "Lower" if t < 0 else "Upper"
         parts.append(f"    {limit}LimitDesignTemperature: {{value: {t:g}, unit: Cel}}\n")
-        parts.append("    MaterialOfConstructionCode: '" + m.replace("'", "''") + "'\n")
+        plain = not re.search(r"(: | #|,|^[-?:\[\]{}#&*!|>'\"%@`])", m)  # quoted as the migration wrote it
+        parts.append("    MaterialOfConstructionCode: " + (m if plain else "'" + m.replace("'", "''") + "'") + "\n")
         new, n = pat.subn(lambda mo: mo.group(1) + "".join(parts), text)
         if n != 1:
             raise SystemExit(f"{tag}: {n} matches in the equipment list")
@@ -553,6 +601,8 @@ def inputs():
         if tmin < 273.15:
             tsrc = next(s for t, s in t_pts if t == tmin)
             design["minimum_design_metal_temperature_degc"] = qty(mdmt(tmin), "degC", f"{RULE_MDMT}; minimum operating {tmin:.2f} K: {tsrc}", True)
+        if c.get("mdmt"):
+            design["minimum_design_metal_temperature_degc"] = qty(c["mdmt"][0], "degC", c["mdmt"][1], True)
         if tmax - 273.15 > 345:
             design["note"] = ("above 345 degC the D-032 margin is a process allowance; the metal temperature "
                               "(refractory, tube wall, flue-gas side) is the vendor's")
@@ -731,5 +781,72 @@ def final():
     print(f"{len(left)} datasheet(s) left as drafts")
 
 
+STREAM_SRC = re.compile(r"^process/flowsheet\.yaml stream (S\d+) \(case design\)")
+PROPS = (("_pressure", "pressure"), ("_temperature", "temperature"), ("_flow", "flow"))
+REFILL = ("area_m2", "lmtd_k", "overall_u_w_m2k", "duty_kw")  # the values cheme datasheets fill writes
+
+
+def refresh_operating(d):
+    """Every operating value that names a flowsheet stream: the stream's current value and provenance."""
+    changed = []
+    for k, v in (d.get("operating") or {}).items():
+        if not isinstance(v, dict):
+            continue
+        m = STREAM_SRC.match(v.get("source", ""))
+        prop = next((p for suffix, p in PROPS if k.endswith(suffix)), None)
+        if not m or prop is None or val(m.group(1), prop) is None:
+            continue
+        sid = m.group(1)
+        new = val(sid, prop)
+        if new != v.get("value"):
+            changed.append(f"{k} {v.get('value')} -> {new}")
+        v["value"] = new
+        v["source"] = f"process/flowsheet.yaml stream {sid} (case design), {prov(sid, prop)}"
+        if state(sid)[prop].get("provenance") == "assumed":
+            v["assumed"] = True
+        else:
+            v.pop("assumed", None)
+    return changed
+
+
+def refresh():
+    for path in sorted(DS.glob("*.yaml")):
+        _, header, d = load(path.stem)
+        changed = refresh_operating(d)
+        ts = d.get("type_specific") or {}
+        refill = []
+        for k in REFILL:
+            v = ts.get(k)
+            if isinstance(v, dict) and "fingerprint" in v:
+                ts[k] = {"value": "TBD", "unit": v.get("unit", ""), "source": "TBD: refilled on the current flowsheet (D-052)"}
+                refill.append(k)
+        if refill:
+            d["draft"] = True
+        # markers whose reason quotes stream values: written again with the current ones
+        for k, (kind, reason) in (cfg(d["tag"]).get("markers") or {}).items():
+            v = ts.get(k)
+            if isinstance(v, dict) and v.get("value") in ("supplier", "not_applicable") and v.get("reason") != reason:
+                ts[k] = marker(kind, reason, v.get("unit", ""))
+        # D-043 dimensions derived from the area: recomputed by scripts/datasheet_dimensions.py
+        dims = d.get("dimensions") or {}
+        dropped = []
+        def derived(v):
+            return (isinstance(v, dict) and isinstance(v.get("value"), (int, float))
+                    and "D-043" in str(v.get("source", "")) and "area" in str(v.get("source", "")))
+        for k in ("inside_diameter", "shell_passes"):
+            if derived(dims.get(k)) or (k == "shell_passes" and isinstance(dims.get(k), dict) and "D-043" in str(dims[k].get("source", ""))):
+                dims.pop(k)
+                dropped.append(k)
+        tubes = dims.get("tubes") or {}
+        if derived(tubes.get("count")):
+            tubes.pop("count")
+            dropped.append("tubes.count")
+        dump(path, header, d)
+        print(f"{d['tag']}: {len(changed)} operating value(s) changed; refill {refill or '-'}; dropped {dropped or '-'}")
+        for c in changed:
+            print(f"    {c}")
+    inputs()
+
+
 if __name__ == "__main__":
-    {"inputs": inputs, "final": final}[sys.argv[1]]()
+    {"inputs": inputs, "final": final, "refresh": refresh}[sys.argv[1]]()
