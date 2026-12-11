@@ -43,7 +43,7 @@ ISO 14067 and the TfS PCF Guideline v3: emissions, removals and the product's ca
 | direct land-use change emissions | 0 | kg CO2-eq |
 | biogenic GHG emissions other than CO2 | 0 | kg CO2-eq |
 | PCF excluding biogenic CO2 emissions and removals | 9.04429e-05 | kg CO2-eq |
-| biogenic carbon withdrawal (the product's biogenic carbon) | -0 | kg CO2-eq |
+| biogenic carbon withdrawal (the product's biogenic carbon) | 0 | kg CO2-eq |
 | uptake of biogenic carbon leaving as CH4, CO or in a non-product output | 0 | kg CO2-eq |
 | biogenic CO2 to permanent storage (CCS) | 0 | kg CO2-eq |
 | PCF including biogenic CO2 emissions and removals | 9.04429e-05 | kg CO2-eq |
