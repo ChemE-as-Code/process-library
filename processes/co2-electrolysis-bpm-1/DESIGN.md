@@ -3354,3 +3354,66 @@ records (the records lose the two offpage-not-on-edge warnings); H-01 and H-02 r
 Open: the human design review (round 1 #18 and the crossings' reasons, now 14 accepted ids);
 the stale agent design review (pid/, checks.yaml and DESIGN.md changed after r4).
 
+## D-073 Boundaries of the described line ends (2026-12-11)
+Decision (the project lead's re-classification, due at this review round): the shared-list
+migration of #1557 wrote all 37 described line ends of `piping/line-list.yaml` (an end named
+by words, not by a listed item) as `boundary: utility_header`. Each end now carries the
+boundary of the system it actually ends at, read against its sheet text, the line's note and
+the decisions named there. Core's `shared_lists.end_boundary` (the words of the description)
+is the starting point; it is right for 31 ends and wrong for 6, which depart from it below.
+Only the boundary word changes; every description stays as written. cheme-as-code reads the
+description (the sheets, the routing and the layout use it), so the boundary changes only
+what the shared list tells another tool (a relief, drain or utility tool).
+
+As core's words give it (31):
+- `atmosphere` (7): the reservoir O2 vents O2V-101 and O2V-201 and the day tank's breather
+  KV-202 (sheet "to atmosphere", D-017); the cooler's capped high-point vents AV-111 and
+  AV-211 (sheet "vent, capped", D-055); the cathode relief lines RL-101 and RL-201 through
+  PSE-x01 to the vent outlet on a post west of each frame, 5.5 m above grade (D-060, D-068).
+  That outlet also takes the condensate collection's vent, but it is an open outlet to the
+  air with no header, scrubber or flare behind it, so `atmosphere` and not `utility_header`
+  (which lactic-acid-1 D-046 kept for relief lines into a vent header to a scrubber).
+- `battery_limit` (21): the supplies and the product crossing the skid boundary: the KOH
+  fills KOH-101, KOH-201 and the 5 M refill KOH-202, the tempered water TWS-x01 and TWR-x01
+  (one unit per skid off the frame, not a site header, D-052, D-056), the CO2 supply CO2-x01
+  (the supplier's regulator, D-060), the CO product CO-x01; the spent anolyte SP-x01 and the
+  bleed BL-201 to the site effluent (SP-x01 ends at a hose coupling at the frame's west end
+  for a tanker or IBCs, D-019, `piping/routing.yaml`; the host site's effluent is reached off
+  the plot, as lactic-acid-1 D-046 treats wastewater off-plot); the capped pump-outs PO-101,
+  PO-201, PO-202 and the tail gas drip-leg drains DR-102, DR-103, DR-202, DR-203, each emptied
+  by hose into a closed IBC or container (D-055, D-068): the liquid leaves the plant's piping
+  into a portable container, not into a drain system.
+- `utility_header` (3): the demineralised water W-101, W-201 and W-202 from the host site's
+  water supply at a tie-in whose backflow preventer is the site's (D-062): a site utility.
+
+Departures from core's words (6):
+- **DR-101, DR-201** (`closed IBC (low-point drain)`): `battery_limit`, not `drain`. The
+  anolyte loop's low-point drains are valved, capped points emptied by hose into a closed
+  IBC (D-055), exactly as the drip-leg drains DR-x02/DR-x03 and the pump-outs, which core
+  already gives `battery_limit`; core's `drain` comes only from the word "drain" in the
+  description. A `drain` boundary would tell a tool that caustic anolyte goes into a drain
+  system (as lng-terminal-1's oily-water and jetty drains do), which nothing on the skid does.
+- **CD-101, CD-201** (`vented condensate collection (then site effluent)`): `drain`, not
+  `utility_header`. Core's word "condensate" means a steam-condensate return header; this is
+  the cathode gas separator's water let down through LV-x22 and the trip valve XV-x25 into a
+  vented liquid collection, then the site effluent (D-061, D-072: "goes to another system").
+  The collection is a near-atmospheric drain collection on the plot, its vent on the skid's
+  own vent outlet (D-068), and D-061 itself calls the route "the drain"; it is no utility.
+- **AIR-101, AIR-201** (`battery limit (air)`): `atmosphere`, not `battery_limit`. The
+  oxidiser's combustion air is drawn from the open air by the package's own fan through a
+  hooded, screened intake south of the package (D-057, `piping/routing.yaml`); there is no air
+  supply behind it. The routing's `BL-x-air` are the route's start points, not a supply; the
+  description is left as written (the sheet says "air"), as for every other end.
+
+Why: the boundary says where a line ends, before what it carries; the migrator's blanket
+`utility_header` told a consumer that every vent, drain, supply and product ends in a header.
+Rejected: `drain` for every capped drain point (the receiving system is a portable container,
+not a drain system); `drain` for SP-x01 and BL-201 (a hose coupling for a tanker or IBCs, and
+an off-plot effluent, as lactic-acid-1 D-046); changing the descriptions to match (not this
+change: the sheets and routing read them).
+
+Results: `cheme validate` 0 errors, no new finding but `cheme.hazop-input-changed` for
+`piping/line-list.yaml` in H-01 and H-02 (an analysed input; not re-stamped here, the
+reviewer's); `cheme layout build` changes only the line list's sha256 in the model's
+provenance.
+

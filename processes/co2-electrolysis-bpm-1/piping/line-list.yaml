@@ -100,14 +100,14 @@ lines:
     LineNumber: O2V-101
     NominalDiameterRepresentation: DN25
     from: eq_t101
-    to: {boundary: utility_header, description: atmosphere (safe location)}
+    to: {boundary: atmosphere, description: atmosphere (safe location)}
     sheet: P-01
     service: Oxygen
     note: 'reservoir vent, anode O2 and vapour; vent sizing and H2 crossover open (D-017)'
   - id: ln_koh_101
     LineNumber: KOH-101
     NominalDiameterRepresentation: DN25
-    from: {boundary: utility_header, description: battery limit (1 M KOH fill)}
+    from: {boundary: battery_limit, description: battery limit (1 M KOH fill)}
     to: eq_t101
     sheet: P-01
     service: KOH solution
@@ -116,7 +116,7 @@ lines:
     LineNumber: SP-101
     NominalDiameterRepresentation: DN25
     from: eq_t101
-    to: {boundary: utility_header, description: site effluent (spent anolyte)}
+    to: {boundary: battery_limit, description: site effluent (spent anolyte)}
     sheet: P-01
     service: Anolyte
     note: end-of-run drain; HV-103
@@ -124,7 +124,7 @@ lines:
     LineNumber: PO-101
     NominalDiameterRepresentation: DN15
     from: eq_t101
-    to: {boundary: utility_header, description: pump-out connection (closed IBC)}
+    to: {boundary: battery_limit, description: pump-out connection (closed IBC)}
     sheet: P-01
     service: Anolyte
     note: 'bottom outlet N11, HV-108, capped camlock coupling for a portable pump: empties the heel below the gravity drain SP-101 (SEQ-A-DRAIN, D-055)'
@@ -132,7 +132,7 @@ lines:
     LineNumber: DR-101
     NominalDiameterRepresentation: DN15
     from: ln_an_103
-    to: {boundary: utility_header, description: closed IBC (low-point drain)}
+    to: {boundary: battery_limit, description: closed IBC (low-point drain)}
     sheet: P-01
     service: Anolyte
     note: 'low-point drain of the anolyte loop at the supply header''s level east end; HV-106, capped (D-047 item 4, D-055)'
@@ -140,14 +140,14 @@ lines:
     LineNumber: AV-111
     NominalDiameterRepresentation: DN15
     from: eq_e111
-    to: {boundary: utility_header, description: 'atmosphere (vent, capped)'}
+    to: {boundary: atmosphere, description: 'atmosphere (vent, capped)'}
     sheet: P-01
     service: Anolyte
     note: 'high-point vent of the cooler''s anolyte outlet channel N5, the supply side''s high point; HV-107, capped (D-055)'
   - id: ln_tws_101
     LineNumber: TWS-101
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: 'battery limit (tempered-water unit, off the skid)'}
+    from: {boundary: battery_limit, description: 'battery limit (tempered-water unit, off the skid)'}
     to: eq_e111
     sheet: P-01
     service: Tempered water
@@ -156,13 +156,13 @@ lines:
     LineNumber: TWR-101
     NominalDiameterRepresentation: DN15
     from: eq_e111
-    to: {boundary: utility_header, description: battery limit (tempered-water unit)}
+    to: {boundary: battery_limit, description: battery limit (tempered-water unit)}
     sheet: P-01
     service: Tempered water return
   - id: ln_co2_101
     LineNumber: CO2-101
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: battery limit (CO2 supply)}
+    from: {boundary: battery_limit, description: battery limit (CO2 supply)}
     to: eq_e101a
     sheet: P-01
     service: CO2
@@ -171,7 +171,7 @@ lines:
     LineNumber: RL-101
     NominalDiameterRepresentation: DN15
     from: ln_co2_101
-    to: {boundary: utility_header, description: 'atmosphere (safe location, vent at height)'}
+    to: {boundary: atmosphere, description: 'atmosphere (safe location, vent at height)'}
     sheet: P-01
     service: CO2
     note: 'the cathode side''s relief through the bursting disc PSE-101 (D-060), its burst indicator XS-101 (D-067); to the vent outlet reserved west of the frame at (3.5, 10.0), 5.5 m above grade, with the condensate collection''s vent (zone Z-VENT-A, D-068); its size, back-pressure and final outlet the relief and vent study''s'
@@ -267,7 +267,7 @@ lines:
     LineNumber: CD-101
     NominalDiameterRepresentation: DN15
     from: eq_v121
-    to: {boundary: utility_header, description: vented condensate collection (then site effluent)}
+    to: {boundary: drain, description: vented condensate collection (then site effluent)}
     sheet: P-01
     service: Cathode condensate
     note: 'LV-122 (LIC-122), then the tight shut-off XV-125 on the independent low-low level (I-118); the collection drum vented to a safe location (D-061): to the vent outlet RL-101 goes to, west of the frame (Z-VENT-A, D-068)'
@@ -275,7 +275,7 @@ lines:
     LineNumber: CO-101
     NominalDiameterRepresentation: DN15
     from: eq_x131
-    to: {boundary: utility_header, description: battery limit (CO product)}
+    to: {boundary: battery_limit, description: battery limit (CO product)}
     sheet: P-01
     service: CO
     note: product pressure PV-131 (PIC-131)
@@ -291,7 +291,7 @@ lines:
     LineNumber: DR-102
     NominalDiameterRepresentation: DN15
     from: ln_tg_101
-    to: {boundary: utility_header, description: capped (drained to a closed container by hand)}
+    to: {boundary: battery_limit, description: capped (drained to a closed container by hand)}
     sheet: P-01
     service: Tail gas condensate
     note: 'drip leg at the foot of TG-101''s riser, upstream of XV-133; HV-111, capped; trace-heated (D-068)'
@@ -299,14 +299,14 @@ lines:
     LineNumber: DR-103
     NominalDiameterRepresentation: DN15
     from: ln_tg_101
-    to: {boundary: utility_header, description: capped (drained to a closed container by hand)}
+    to: {boundary: battery_limit, description: capped (drained to a closed container by hand)}
     sheet: P-01
     service: Tail gas condensate
     note: 'drip leg at the foot of TG-101''s drop before X-132''s N1; HV-112, capped; trace-heated (D-068)'
   - id: ln_air_101
     LineNumber: AIR-101
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: battery limit (air)}
+    from: {boundary: atmosphere, description: battery limit (air)}
     to: eq_x132
     sheet: P-01
     service: Air
@@ -403,14 +403,14 @@ lines:
     LineNumber: O2V-201
     NominalDiameterRepresentation: DN25
     from: eq_t201
-    to: {boundary: utility_header, description: atmosphere (safe location)}
+    to: {boundary: atmosphere, description: atmosphere (safe location)}
     sheet: P-02
     service: Oxygen
     note: 'reservoir vent, anode O2 and vapour; vent sizing and H2 crossover open (D-017)'
   - id: ln_koh_201
     LineNumber: KOH-201
     NominalDiameterRepresentation: DN25
-    from: {boundary: utility_header, description: battery limit (1 M KOH fill)}
+    from: {boundary: battery_limit, description: battery limit (1 M KOH fill)}
     to: eq_t201
     sheet: P-02
     service: KOH solution
@@ -419,7 +419,7 @@ lines:
     LineNumber: SP-201
     NominalDiameterRepresentation: DN25
     from: eq_t201
-    to: {boundary: utility_header, description: site effluent (spent anolyte)}
+    to: {boundary: battery_limit, description: site effluent (spent anolyte)}
     sheet: P-02
     service: Anolyte
     note: end-of-run drain; HV-203; the bleed BL-201 branches off upstream of HV-203 (DN 15 branch)
@@ -427,7 +427,7 @@ lines:
     LineNumber: PO-201
     NominalDiameterRepresentation: DN15
     from: eq_t201
-    to: {boundary: utility_header, description: pump-out connection (closed IBC)}
+    to: {boundary: battery_limit, description: pump-out connection (closed IBC)}
     sheet: P-02
     service: Anolyte
     note: 'bottom outlet N11, HV-208, capped camlock coupling for a portable pump (SEQ-B-DRAIN, D-055)'
@@ -435,7 +435,7 @@ lines:
     LineNumber: DR-201
     NominalDiameterRepresentation: DN15
     from: ln_an_203
-    to: {boundary: utility_header, description: closed IBC (low-point drain)}
+    to: {boundary: battery_limit, description: closed IBC (low-point drain)}
     sheet: P-02
     service: Anolyte
     note: 'low-point drain of the anolyte loop, as DR-101; HV-206, capped (D-055)'
@@ -443,14 +443,14 @@ lines:
     LineNumber: AV-211
     NominalDiameterRepresentation: DN15
     from: eq_e211
-    to: {boundary: utility_header, description: 'atmosphere (vent, capped)'}
+    to: {boundary: atmosphere, description: 'atmosphere (vent, capped)'}
     sheet: P-02
     service: Anolyte
     note: 'high-point vent of the cooler''s anolyte outlet channel N5, as AV-111; HV-207, capped (D-055)'
   - id: ln_tws_201
     LineNumber: TWS-201
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: 'battery limit (tempered-water unit, off the skid)'}
+    from: {boundary: battery_limit, description: 'battery limit (tempered-water unit, off the skid)'}
     to: eq_e211
     sheet: P-02
     service: Tempered water
@@ -459,13 +459,13 @@ lines:
     LineNumber: TWR-201
     NominalDiameterRepresentation: DN15
     from: eq_e211
-    to: {boundary: utility_header, description: battery limit (tempered-water unit)}
+    to: {boundary: battery_limit, description: battery limit (tempered-water unit)}
     sheet: P-02
     service: Tempered water return
   - id: ln_co2_201
     LineNumber: CO2-201
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: battery limit (CO2 supply)}
+    from: {boundary: battery_limit, description: battery limit (CO2 supply)}
     to: eq_e201a
     sheet: P-02
     service: CO2
@@ -474,7 +474,7 @@ lines:
     LineNumber: RL-201
     NominalDiameterRepresentation: DN15
     from: ln_co2_201
-    to: {boundary: utility_header, description: 'atmosphere (safe location, vent at height)'}
+    to: {boundary: atmosphere, description: 'atmosphere (safe location, vent at height)'}
     sheet: P-02
     service: CO2
     note: 'as RL-101, through PSE-201 (D-060), XS-201; to the vent outlet reserved west of Skid B''s frame at (18.3, 9.6), 5.5 m above grade (zone Z-VENT-B, D-068)'
@@ -570,7 +570,7 @@ lines:
     LineNumber: CD-201
     NominalDiameterRepresentation: DN15
     from: eq_v221
-    to: {boundary: utility_header, description: vented condensate collection (then site effluent)}
+    to: {boundary: drain, description: vented condensate collection (then site effluent)}
     sheet: P-02
     service: Cathode condensate
     note: 'LV-222 (LIC-222), then XV-225 (I-218), as CD-101 (D-061)'
@@ -578,7 +578,7 @@ lines:
     LineNumber: CO-201
     NominalDiameterRepresentation: DN15
     from: eq_x231
-    to: {boundary: utility_header, description: battery limit (CO product)}
+    to: {boundary: battery_limit, description: battery limit (CO product)}
     sheet: P-02
     service: CO
     note: product pressure PV-231 (PIC-231)
@@ -594,7 +594,7 @@ lines:
     LineNumber: DR-202
     NominalDiameterRepresentation: DN15
     from: ln_tg_201
-    to: {boundary: utility_header, description: capped (drained to a closed container by hand)}
+    to: {boundary: battery_limit, description: capped (drained to a closed container by hand)}
     sheet: P-02
     service: Tail gas condensate
     note: as DR-102; HV-211 (D-068)
@@ -602,14 +602,14 @@ lines:
     LineNumber: DR-203
     NominalDiameterRepresentation: DN15
     from: ln_tg_201
-    to: {boundary: utility_header, description: capped (drained to a closed container by hand)}
+    to: {boundary: battery_limit, description: capped (drained to a closed container by hand)}
     sheet: P-02
     service: Tail gas condensate
     note: as DR-103; HV-212 (D-068)
   - id: ln_air_201
     LineNumber: AIR-201
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: battery limit (air)}
+    from: {boundary: atmosphere, description: battery limit (air)}
     to: eq_x232
     sheet: P-02
     service: Air
@@ -624,7 +624,7 @@ lines:
   - id: ln_koh_202
     LineNumber: KOH-202
     NominalDiameterRepresentation: DN15
-    from: {boundary: utility_header, description: battery limit (5 M KOH)}
+    from: {boundary: battery_limit, description: battery limit (5 M KOH)}
     to: eq_t202
     sheet: P-02
     service: KOH solution
@@ -641,7 +641,7 @@ lines:
     LineNumber: KV-202
     NominalDiameterRepresentation: DN15
     from: eq_t202
-    to: {boundary: utility_header, description: atmosphere (safe location)}
+    to: {boundary: atmosphere, description: atmosphere (safe location)}
     sheet: P-02
     service: Air
     note: 'breather of the 5 M KOH day tank: the weekly fill and the continuous draw by P-202 (caustic mist; the breather type with the vendor)'
@@ -649,7 +649,7 @@ lines:
     LineNumber: PO-202
     NominalDiameterRepresentation: DN15
     from: eq_t202
-    to: {boundary: utility_header, description: pump-out connection (closed IBC)}
+    to: {boundary: battery_limit, description: pump-out connection (closed IBC)}
     sheet: P-02
     service: KOH solution
     note: 'bottom outlet N5 of the 5 M KOH day tank, HV-209, capped camlock coupling for a portable pump (T-202 had no drain; D-055)'
@@ -673,7 +673,7 @@ lines:
     LineNumber: BL-201
     NominalDiameterRepresentation: DN15
     from: ln_sp_201
-    to: {boundary: utility_header, description: site effluent (bleed)}
+    to: {boundary: battery_limit, description: site effluent (bleed)}
     sheet: P-02
     service: Anolyte
     note: 'continuous bleed from the reservoir bottom, FV-203 (FIC-203); gravity flow at about 1.9 L/h, a metering pump is the alternative (D-017)'
