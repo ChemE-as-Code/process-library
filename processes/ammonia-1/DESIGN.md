@@ -2160,6 +2160,42 @@ Reason: H-01 A50; the loops must match the case the plant is designed on.
 Rejected: widening `cheme.control-case` (a core change, and it would not cover ratio links);
 configuring FIC-1006 as a molar ratio now (needs an analyser on the P&ID).
 
+## D-056 Start-up bypasses, level alarms and the I-104 decision; H-01 A15, A19, A20 (2026-12-11)
+Decision: three HAZOP H-01 actions that need no new instrument, valve or vendor data are
+answered in the control records; each is closed by agent with a response, for the team to verify.
+- **A20, LIC-1405 high level** (S24): `control/loops.yaml` gives LIC-1405 an LAH alarm with its
+  operator response (check LV-1405 and a spurious closure of XV-1406 by I-105, reduce the lean
+  solvent FIC-1407, watch PDI-1402). Proposed safeguard SG61 on S24. It is a configured alarm on
+  the existing transmitter, not a new instrument, so it does not see a transmitter failing low;
+  the agent does not re-rate S24.
+- **A15, I-104** (S19): I-104 (LZ-1308 high-high on V-201, own transmitter) stays an alarm and
+  does not trip the feed. Reason: S19 is an asset consequence rated low (absorber upset, days of
+  lost production; no people or environment category), and a front-end feed trip on V-201 level
+  would itself demand SEQ-TRIP-FE with its thermal cycling of the reformer and flaring, for a
+  consequence the operator can act on: the C&E note says so. LZ-1308 gets an operator response in
+  `control/loops.yaml` (under LIC-1307, whose backup it is): compare with LIC-1307, open LV-1307
+  by hand, then reduce the load and watch PDI-1402 and AI-1403 for carry-over.
+- **A19, start-up bypasses of I-105 and I-107** (S23, S42): `control/sequences.yaml` makes the
+  valve positions explicit: SEQ-START-CO2R S1 closes LV-1405 (LIC-1405 in manual, a permissive
+  already) for the bypass window; SEQ-START-SYN S5 used to put LIC-1903 and the let-down loops
+  in auto in the same step that granted the I-107 bypass, so it is split: S5 makes the V-501
+  level with LV-1903 closed until LZ-1904 has been above the trip point for 60 s and I-107 is
+  healthy, the new S5B then puts LIC-1903, PIC-1906, LIC-1907 and LIC-2005 in auto. Both steps
+  and the C&E bypass texts say who grants the bypass, the shift supervisor (ASSUMED role, until
+  the owner's bypass authorisation procedure is known), that it is logged, and that the
+  operator station shows the bypass and its remaining time. The written operating procedure is
+  still for operations before commissioning; the timed removal of D-030 is unchanged.
+- **Inputs of H-01 changed**: `control/loops.yaml` and `control/cause-effect.yaml` are analysed
+  inputs, so `cheme.hazop-input-changed` reports them (with `piping/special-items.yaml` of D-054).
+  The study is not re-stamped by the agent: the changes are the answers to its own actions and
+  the team (or an independent reviewer) checks them before the revision is recorded.
+Reason: the three actions ask for an alarm, a decision and a procedure note, all within the
+control records.
+Rejected: a feed trip on I-104 (the consequence does not justify a plant trip; the team may
+overrule); a second, independent level transmitter for the LIC-1405 high alarm (a P&ID change
+for the team, not asked by A20); leaving the I-107 bypass step as it was (it let LIC-1903 open
+LV-1903 before a level was made, the S42 cause).
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3

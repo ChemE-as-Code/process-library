@@ -273,6 +273,7 @@ loops:
     alarms:
       - {tag: LIC-1307, condition: LAH, response: Check LV-1307; liquid carried over reaches the CO2 absorber (I-104 at high-high).}
       - {tag: LIC-1307, condition: LAL, response: Check LV-1307 closes; gas blow-by into the condensate stripper.}
+      - {tag: LZ-1308, condition: LAHH, response: "I-104, own transmitter (D-056): compare with LIC-1307; if LIC-1307 reads lower, take it to manual and open LV-1307 by hand to bring the level down. If the level does not fall within a few minutes, reduce the load at FIC-1002 and watch PDI-1402 and AI-1403 at C-301 for carry-over (foaming, CO2 slip)."}
     interlocks: [I-104]
     rationale: Level on the outlet valve; fails closed against gas blow-by into the low-pressure stripper.
   # ---------------------------------------------------------------------------- CO2R: aMDEA loop
@@ -293,6 +294,7 @@ loops:
     normal_mode: auto
     alarms:
       - {tag: LIC-1405, condition: LAL, response: Check LV-1405; the low-low trip I-105 closes XV-1406 against gas blow-by.}
+      - {tag: LIC-1405, condition: LAH, response: "Check LV-1405 and XV-1406 (a spurious I-105 closes it); a flooded sump reaches the gas inlet and solvent is carried with the treated gas to E-401 and the methanator R-401: reduce the lean solvent flow FIC-1407 and watch PDI-1402 (D-056, HAZOP H-01 A20)."}
     interlocks: [I-105]
     rationale: Level on the rich solvent letdown; fails closed against gas blow-by from 3100 to 150 kPa(a). The trip has its own transmitter LZ-1406 and valve XV-1406.
   - id: FIC-1407

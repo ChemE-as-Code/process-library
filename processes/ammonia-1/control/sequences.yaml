@@ -118,11 +118,13 @@ sequences:
         title: Fill the absorber sump and start the lean solvent pump
         entry: {interlock: I-105, state: start-up bypass granted}
         actions:
+          - {tag: LV-1405, action: close, by: operator}
           - {tag: P-301A, action: start, by: operator}
           - {loop: FIC-1407, action: auto, by: operator}
         complete: {tag: LZ-1406, state: above the trip point, delay: {value: 60, unit: s}}
         timeout: {value: 30, unit: min}
         on_timeout: abort
+        operator: "Start-up bypass of I-105 (D-056, HAZOP H-01 A19): granted only by the shift supervisor (ASSUMED role, the site's bypass authorisation procedure governs) and entered in the shift log; the operator station shows the bypass active and its remaining time until it is removed. LIC-1405 stays in manual with LV-1405 closed (output 0 %) for the whole of this step; LV-1405 and any bypass of it are not opened, by hand or from the station, until LZ-1406 has been above the trip point for 60 s and the bypass has gone."
       - id: S2
         title: Circulate the solvent through the regenerator
         actions:
@@ -206,15 +208,24 @@ sequences:
         timeout: {value: 4, unit: h}
         on_timeout: abort
       - id: S5
-        title: Separator level, let-down and product
+        title: Make the separator level with the let-down closed
         entry: {interlock: I-107, state: start-up bypass granted}
+        actions:
+          - {tag: LV-1903, action: close, by: operator}
+        complete: {all: [{tag: LZ-1904, state: above the trip point, delay: {value: 60, unit: s}}, {interlock: I-107, state: healthy}]}
+        timeout: {value: 2, unit: h}
+        on_timeout: abort
+        operator: "Start-up bypass of I-107 (D-056, HAZOP H-01 A19): granted only by the shift supervisor (ASSUMED role, the site's bypass authorisation procedure governs) and entered in the shift log; the operator station shows the bypass active and its remaining time until it is removed. LIC-1903 stays in manual with LV-1903 closed (output 0 %) until LZ-1904 has been above the trip point for 60 s and the bypass has gone; LV-1903 and any bypass of it are not opened before, by hand or from the station."
+        notes: "Split from the former single step in D-056: the let-down loops go to auto only in S5B, after the level is made and I-107 is healthy."
+      - id: S5B
+        title: Let-down and product
         actions:
           - {loop: LIC-1903, action: auto, by: operator}
           - {loop: PIC-1906, action: auto, by: operator}
           - {loop: LIC-1907, action: auto, by: operator}
           - {loop: LIC-2005, action: auto, by: operator}
-        complete: {all: [{tag: LZ-1904, state: above the trip point, delay: {value: 60, unit: s}}, {interlock: I-107, state: healthy}]}
-        timeout: {value: 2, unit: h}
+        complete: {all: [{loop: LIC-1903, state: in auto}, {loop: LIC-1907, state: in auto}]}
+        timeout: {value: 1, unit: h}
         on_timeout: abort
         operator: Send off-specification product to the storage only with the storage operator's agreement.
       - id: S6
