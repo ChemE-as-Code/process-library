@@ -3545,6 +3545,31 @@ core ADR 0101):
    the core release that reads `line_flow_shares`: no `cheme.line-velocity` finding left on this plant.
    Core 1.16.0 does not know the key and refuses the design basis until the pin moves.
 
+**D-042 Line ends re-classified.** (2026-12-11) The migration to the shared line list (`807782d1`,
+core ADR 0095) wrote every described line end as `boundary: utility_header`. The shared format has five
+boundaries (`battery_limit`, `atmosphere`, `drain`, `road_tanker`, `utility_header`). Each of the 34
+described ends now has the one core's `end_boundary` gives by its words, the library's fix of
+2026-12-10 applied to this plant only. Each was then checked against its sheet, its note and D-001. 26
+change, 8 stay, and none departs from the word list:
+- `battery_limit` (14). The four train rundowns LNG-1001 / 1012 / 1013 / 1014 "BL (train n)" and the
+  compressed BOG BOG-7002 "BL (trains)": the trains are outside the terminal (D-001), and these are
+  process streams, not utilities. The carrier connections LNG-n011 / n013 / n014 "carrier manifold"
+  and BOG-n012 "carrier vapour manifold" (n = 5, 6): the scope ends at the carrier's manifold
+  (D-001). The format has no ship boundary, and `road_tanker` would be wrong for a carrier, so the
+  battery limit is the right word. LNG-8001 "BL (liquid burner)": a dedicated line to the site's liquid
+  burner derrick, outside the scope (D-001, S-02). It is a line to one disposal device, not a header
+  that several users share, so it stays at the battery limit and is not treated like the flare.
+- `atmosphere` (10). The pump column vent and N2 purge connections BOG-n011..n015 "atmosphere (roof) / N2
+  hose" (n = 2, 3): blind-flanged and normally closed. Opened, they release N2 with traces of methane at
+  the tank roof (D-026.9). The N2 hose is a temporary connection, not a header.
+- `drain` (2). W-8002 "BL (oily water)" (P-8102 to the site oily water system) and W-8003 "BL (jetty
+  drain)" (P-8103 to the jetty drain): both go to drainage systems.
+- `utility_header`, unchanged (8). FG-1001 "BL (trains' fuel gas system)", FG-8001 / FG-8002 "BL (fuel
+  gas)", N-4001 / N-4002 / N-8001 "BL (site N2)", and IA-8001 "BL (site instrument air)" to
+  "instrument users": each comes from or goes to a site utility header.
+Only the boundary word changes: the descriptions, the sheets and the routes stay. `layout/plant-model.yaml`
+records the line list's new fingerprint (`cheme layout build`, one line).
+
 ## 3. Results (concept)
 
 `cheme run scripts/terminal_sizing.py` prints the sizing summary. Headline numbers:
