@@ -17,6 +17,7 @@ the electrolyte regime as unsupported); solids closed (not needed for this scope
 | ULL | Meessen, J.H., *Urea*, Ullmann's Encyclopedia of Industrial Chemistry, [doi:10.1002/14356007.a27_333.pub2](https://doi.org/10.1002/14356007.a27_333.pub2) | — | identity verified (issue #120); not read in this run | licensed: no content may be copied | none numerically; the audit is open (O-3) |
 | CIT | Meessen (2014), *Urea synthesis*, Chem. Ing. Tech. 86:2180–2189, [doi:10.1002/cite.201400064](https://doi.org/10.1002/cite.201400064) | abstract | abstract only (per issue #120) | licensed | none numerically; the audit is open (O-3) |
 | SKILL | `tech-petchem-ammonia-and-urea` skill (after Speight 2011, ch. 8) | urea rows | read | library skill | cross-check only: the 140–155 bar, 182–190 °C rows; the stoichiometric 567/733 kg/t |
+| ZEC | Zecca, N.; Lücking, L.; van Dijk, H. A. J.; Manzolini, G. (2025), *Techno-Economic Assessment of Industrial Symbiosis Between Steel and Urea Plants: The INITIATE Process*, Energy & Fuels 39(46):22293–22310, [doi:10.1021/acs.energyfuels.5c04026](https://doi.org/10.1021/acs.energyfuels.5c04026) | sections "Base Urea Plants" (3.3) and "Urea Plant Modeling" (4.2); "Ammonia Plant Modeling" (4.1) and "Ammonia and Urea Plants" (5.2) for the compressor drives and on-site power | full text (open access, PMC12641467) | CC BY 4.0 (© 2025 The Authors, published by the American Chemical Society); facts and numbers used with attribution, in our own words; no text, table or figure copied | D-015: independent open check of the MP steam figure and of the electricity boundary |
 
 No vendor or licensor data, and no licensed database values, are used.
 
@@ -38,8 +39,9 @@ No vendor or licensor data, and no licensed database values, are used.
 | treated condensate | 1 ppm(wt) NH3 and urea | BAT for new plants (BREF Table 8.20) |
 | LP absorber vent NH3 | 70 g/t | BREF Table 8.10 (CO2 stripping, LP scrubber) |
 | prilling exhaust | dust 35, NH3 30 mg/Nm3 after water scrubbing | ASSUMED inside the BAT ranges 15–55 and 3–35 (BREF §8.5) (D-009) |
-| MP steam | 0.8 t/t at 24 bar | BREF Table 8.5 (CO2 stripping, electric CO2 compression) (D-010) |
-| power, cooling water | hand estimates: 96 kWh/t, 45 m3/t | calculated (D-010); BREF Tables 8.6/8.4 report 110 kWh/t and 60 m3/t |
+| MP steam | 0.8 t/t at 24 bar | BREF Table 8.5 (CO2 stripping, electric CO2 compression) (D-010); inside the 0.77–0.9 t/t that ZEC gives for CO2 stripping (D-015) |
+| power | hand estimate 96 kWh/t **with the electric CO2 compressor K-101 inside the boundary** (K-101 82.3 kWh/t; pumps and prilling fan 13.8 kWh/t, of which the pumps alone 7.6 kWh/t) | calculated (D-010, D-015); BREF Table 8.6 reports 110 kWh/t. Literature figures of about 20 kWh/t (ZEC) leave the CO2 compressor drive out: compare them with 13.8 kWh/t, not 96 |
+| cooling water | hand estimate 45 m3/t | calculated (D-010); BREF Table 8.4 reports 60 m3/t |
 
 ## D-001 Route and boundary: CO2-stripping total recycle to prilled urea (2026-10-27)
 Decision: Synthesis by high-pressure CO2 stripping with total recycle: HP stripper, HP carbamate
@@ -219,6 +221,9 @@ reports both configurations). The steam total is the one sourced energy figure; 
 the other duties are labelled estimates.
 Assumptions: the LCI inherits the low power and cooling water estimates. They are open inputs
 for the energy basis (O-4).
+Boundary of the power figure (added 2026-12-11): the 96 kWh/t includes the electric CO2
+compressor; without it the plant needs 13.8 kWh/t. See D-015 before comparing it with a
+literature value.
 
 ## D-011 LCI scope (2026-10-27)
 Decision: preliminary gate-to-gate inventory per 1 kg prilled urea (`lca/lca.yaml`, `boundary:
@@ -278,6 +283,55 @@ feed:MPS have overrides in `lca/mappings.yaml`, and emission:BIURET is a curated
 feed:CO2 (no `carbon-dioxide` technosphere entry; the supply is the ammonia plant's CO2 removal,
 O-1) and emission:UREA (no biosphere identity for urea dust; its size split is unknown).
 Consequence: the process is marked preliminary, as `process.yaml` `validation.notes` now says.
+
+## D-015 Electricity boundary: the CO2 compressor is inside the 96 kWh/t (2026-12-11)
+Decision: the plant electricity stays 96 kWh/t with the electric CO2 compressor K-101 inside
+the boundary (D-010). The energy summary (basis table, `process.yaml` `validation.notes`,
+`process/design-basis.yaml`) now states that boundary and the figure without K-101, so that a
+reader comparing with a literature value compares like with like. The MP steam stays 0.8 t/t;
+ZEC is added as a second, open source for it. No value in the flowsheet, the script or the LCI
+changes.
+Figures from `scripts/urea_balance.py` (run 2026-12-11, 83.33 t/h urea):
+
+| consumer | kW | kWh/t urea |
+|---|---|---|
+| K-101 CO2 compressor (Q1) | 6857 | 82.3 |
+| P-101 HP ammonia pump (Q2) | 422 | 5.1 |
+| P-102 HP carbamate pump (Q3) | 213 | 2.6 |
+| prilling fan (Q4) | 519 | 6.2 |
+| total with K-101 | 8012 | 96.1 |
+| without K-101 (Q2–Q4) | 1154 | 13.8 |
+| without K-101 and the prilling fan (Q2–Q3) | 635 | 7.6 |
+
+What ZEC reports (own summary): a 1500 t/d CO2-stripping urea plant modelled in Aspen Plus,
+delivering liquid urea (no prilling or granulation in the boundary), with an electricity input
+set at 20 kWh/t urea and a steam import of 2.20 GJ/t urea (section 4.2); typical steam use of
+0.77–0.9 t/t for CO2 stripping against 1.6–1.8 t/t for conventional total recycle (section
+3.3).
+Reason (boundary): ZEC does not name the drive of its urea plant's CO2 compressor. Three
+things show that its 20 kWh/t leaves that drive out. (1) Size: the library's own K-101 alone
+needs 82.3 kWh/t to bring about 0.74 t CO2 feed gas per t urea from 160 to 14 500 kPa(a), four times
+ZEC's whole figure; no electric CO2 compressor fits inside 20 kWh/t. (2) Drives: ZEC states
+that its large-scale plants drive their major compressors with steam turbines on site steam
+(section 4.1, said of the ammonia plants) and generate their power on site (section 5.2). (3)
+Use: ZEC sets the 20 kWh/t as a fixed model input for both plant sizes, not as a simulated
+compressor result. The comparable library figure is therefore 13.8 kWh/t (7.6 kWh/t on ZEC's
+liquid-urea boundary, without the prilling fan). It lies below 20 kWh/t because the library's
+estimate still misses the vacuum, condensate, scrubber and cooling-water pumps (D-010, O-4).
+With the electric compressor counted, 96 kWh/t is consistent with the 110 kWh/t of BREF Table
+8.6. The two literature figures differ by their boundary, not by the plant.
+Reason (steam): the library's 0.8 t/t lies inside ZEC's 0.77–0.9 t/t for CO2 stripping, an
+independent open check of the BREF Table 8.5 figure. ZEC's 2.20 GJ/t steam import is not
+compared one to one: ZEC does not give its pressure, heat basis or what it covers. The
+library's MP steam is 1.47 GJ/t as latent heat at 2400 kPa(a) (0.8 t/t × 1836 kJ/kg, the
+script's basis).
+Rejected: lowering the library's power to about 20 kWh/t. That would move the CO2 compressor
+out of the boundary and leave its drive without an exchange in the LCI, which D-004 and D-010
+keep inside (the CO2 is not taken as pressure-ready). A steam-turbine K-101 is a valid
+alternative configuration (BREF reports both), to be studied as its own case with steam in
+place of power.
+Assumptions: none new; the reading of ZEC's boundary is an inference from the three points
+above, not a statement of the paper.
 
 ## Open inputs
 - O-1 Ammonia plant interface (issue #304): NH3 and CO2 conditions, CO2 impurities (H2, see
