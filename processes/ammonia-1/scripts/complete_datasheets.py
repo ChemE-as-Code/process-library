@@ -93,18 +93,15 @@ PKG = ("package materials by the vendor (cryogenic cold box)", "other")
 
 
 def _e701_mdmt():
-    """E-701 MDMT (D-053): the coldest credible metal temperature is the liquid ammonia inventory
-    depressured to atmosphere (boiling point at 101.325 kPa), less a 5 K margin (ASSUMED), rounded
-    down to 5 degC."""
+    """E-701 MDMT (D-053): the D-032 rule applied to the coldest credible metal temperature, the
+    liquid ammonia inventory depressured to atmosphere (boiling point at 101.325 kPa)."""
     from thermo import Chemical
     tb = Chemical("ammonia").Tsat(101325.0)
-    value = math.floor((tb - 273.15 - 5.0) / 5.0 + 1e-9) * 5.0
-    src = (f"minimum design metal temperature = coldest credible metal temperature - 5 K margin (ASSUMED), "
-           f"rounded down to 5 degC, D-053: the liquid ammonia inventory depressured to atmosphere (blowdown, "
-           f"relief or maintenance) boils at {tb:.2f} K ({tb - 273.15:.1f} degC) at 101.325 kPa (thermo 0.6.1, "
-           f"Chemical('ammonia').Tsat); {value:g} degC is the ammonia boiling point at about 72 kPa(a), so it also "
-           f"covers a shell drawn below atmospheric and the flash gas S88 (238.7 K) that the flowsheet lumps "
-           f"into this item")
+    value = math.floor((tb - 273.15 - 14.0) / 5.0 + 1e-9) * 5.0
+    src = (f"{RULE_MDMT}, with the coldest credible metal temperature as the minimum (D-053): the liquid "
+           f"ammonia inventory depressured to atmosphere (blowdown, relief or maintenance) boils at {tb:.2f} K "
+           f"({tb - 273.15:.1f} degC) at 101.325 kPa (thermo 0.6.1, Chemical('ammonia').Tsat); it also covers "
+           f"the flash gas S88 (238.7 K) that the flowsheet lumps into this item; the same MDMT as V-701 and K-701")
     return value, src
 
 

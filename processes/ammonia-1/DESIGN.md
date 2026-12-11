@@ -2053,7 +2053,7 @@ values, so it would not have refreshed them).
 
 ## D-053 E-701 material: MDMT from autorefrigeration, impact-tested LTCS, PWHT (2026-12-11)
 Decision: the refrigerant condenser E-701 is designed for a minimum design metal temperature of
--40 degC and made of low-temperature carbon steel impact tested at -40 degC or colder, with all
+-50 degC and made of low-temperature carbon steel impact tested at -50 degC or colder, with all
 pressure-retaining welds post-weld heat treated (datasheet and equipment list; the grade stays
 with the materials review). The S7 script `scripts/complete_datasheets.py` carries the basis
 (`_e701_mdmt`, the E-701 `mdmt` entry), so `inputs` writes it.
@@ -2061,19 +2061,20 @@ with the materials review). The S7 script `scripts/complete_datasheets.py` carri
   The coldest credible metal temperature is an upset: its liquid ammonia inventory depressured
   to atmosphere (blowdown, a lifting relief valve, draining for maintenance) autorefrigerates to
   its boiling point, 239.83 K (-33.3 degC) at 101.325 kPa (thermo 0.6.1, `Chemical('ammonia').Tsat`,
-  own calculation). Margin 5 K (ASSUMED), rounded down to 5 degC: -40 degC. That is ammonia's
-  boiling point at about 72 kPa(a) (own calculation, same package), so a shell pulled somewhat
-  below atmospheric is covered too. The D-032 rule (minimum operating - 14 K) is a margin on an
-  operating temperature; it is not added to a thermodynamic limit that is already the upset.
+  own calculation). The plant's own MDMT rule of D-032 is applied to it, with this temperature as
+  the minimum: -33.3 - 14 K = -47.3 degC, rounded down to 5 degC, -50 degC. This is the same MDMT
+  as V-701 and K-701 on the same refrigeration circuit, and it also covers a shell drawn somewhat
+  below atmospheric.
 - **The S88 flash gas.** The flowsheet lumps the flash-gas stages into E-701 (step K702), so the
-  sheet's inlet S88 (238.7 K, -34.5 degC) set the old MDMT of -50 degC by the D-032 rule. In the
-  plant the flash gas is compressed by the K-701 flash-gas stages before it reaches the
-  condenser; 238.7 K is the suction of K-701, not a metal temperature of E-701. The -40 degC
-  MDMT still lies below it.
+  sheet's inlet S88 (238.7 K, -34.5 degC) set the earlier MDMT of -50 degC by the D-032 rule. In
+  the plant the flash gas is compressed by the K-701 flash-gas stages before it reaches the
+  condenser; 238.7 K is the suction of K-701, not a metal temperature of E-701. The MDMT now
+  rests on the depressuring case instead and is the same number.
 - **Material.** Below -29 degC carbon steel needs impact testing (ASME VIII-1 UG-20(f), UCS-66,
-  as `cheme.datasheet-material-temperature` states); -40 degC is within the usual range of
-  impact-tested low-temperature carbon steel, so no alloy steel is needed. The class is the same
-  as V-701 and K-701 (LTCS, D-032).
+  as `cheme.datasheet-material-temperature` states): low-temperature carbon steel with its
+  impact test at the MDMT, -50 degC, as for V-701 and K-701 (LTCS, D-032). The materials review
+  confirms a grade qualified by impact testing at -50 degC in the product forms needed (plate,
+  forgings, tubes); a nickel steel only if none is.
 - **Stress corrosion cracking in anhydrous ammonia** (requirements for the vessel specification;
   the values are ASSUMED until the materials review and the package vendor confirm them):
   (1) all pressure-retaining welds post-weld heat treated (stress relieved), and dished heads
@@ -2101,8 +2102,10 @@ material class); `layout/plant-model.yaml` records the list's new fingerprint.
 Reason: E-701 had an MDMT of -50 degC from a lumped stream and plain carbon steel, which is not
 allowed at that temperature without impact testing (D-032 follow-up).
 Rejected: plain carbon steel by a UCS-66 exemption (no thickness and stress ratio are known);
-keeping -50 degC (based on a lumped stream that is no metal temperature of E-701); an austenitic
-or nickel steel (not needed at -40 degC); leaving the SCC measures to the vendor without stating
+a separate 5 K margin on the depressuring temperature (-40 degC), first written in this
+decision: a margin of its own for one item would depart from D-032 and from V-701 and K-701 on
+the same circuit (corrected 2026-12-11); an austenitic or nickel steel (not needed while an LTCS
+grade qualifies at -50 degC); leaving the SCC measures to the vendor without stating
 them (PWHT and oxygen exclusion decide the shell's fabrication and the commissioning procedure).
 
 ## D-054 Relief loads on the D-040 design case; HAZOP actions A54 and A11 answered (2026-12-11)
