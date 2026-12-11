@@ -1206,6 +1206,34 @@ relief classes, and all six are now `SpringLoadedGlobeSafetyValve` on the sheets
 - Rejected: `BreatherValve` for any of the six (no atmospheric tank among them; T-402's
   PVRV, S9#3, is not drawn yet and will be one when it is).
 
+## D-046 Boundaries of the described line ends (2026-12-11)
+
+The shared-list migration (807782d1) wrote every described line end of `piping/line-list.yaml`
+(71, an end named by words such as `CW` or `SAMPLE`, not by a listed item) as
+`boundary: utility_header`. 46 are utility headers (CW, CWR, LS, MS, LCR, MCR, PW). The other
+25 are now classified by core's `shared_lists.end_boundary` (the words of the description),
+read one by one against the sheet and the line's note. cheme-as-code reads only the
+description (it is what the sheets and the layout use), so the boundary changes only what the
+shared list tells another tool.
+
+- `battery_limit` (14): the nine aseptic sample points 15-BR-2158x to 2160x (`SAMPLE`: the
+  line leaves the plant's piping into a sample container), 50-CM-3006 and 40-RS-4214 (`AD`,
+  anaerobic digestion off-plot), 200-GC-3019 (`CONVEYOR`, the chute to the belt conveyor to the
+  gypsum store), 125-PC-4019 and 25-PL-4614 (`WWT`, wastewater treatment off-plot; 25-PL-4614
+  is drawn into an open drain hub, which S9#5 asks to replace, so its boundary follows the
+  destination, not the hub).
+- `road_tanker` (1): 100-PL-4811 (`LOADING`): P-481A/B fill road tankers at the truck loading
+  bay (D-026, D-044). `end_boundary` gives `battery_limit`, because `LOADING` is not one of its
+  words (`tanker`, `truck`); the line ends at a tanker inside the site, not at the battery
+  limit.
+- `utility_header` kept (10): the relief and vent lines 80-RV-4106, 150-RV-4206, 80-RV-4309,
+  80-RV-4406, 80-RV-4509 and 80-VT-4207, 80-VT-4208, 25-VT-4312, 25-VT-4512, 80-VT-4611
+  (`VENT`). Their notes and the sheets ("vent hdr") end them at the plant vent header to the
+  scrubber (D-012, D-041, D-042), a collection header as the flare header is, which core's
+  words also call a `utility_header` (`header`, `flare`). `end_boundary("VENT")` gives
+  `battery_limit`, which would tell a relief-case tool that the PSVs discharge at the battery
+  limit rather than into a header with its back pressure.
+
 ## Basic-engineering status (2026-11-26, S9)
 
 Stage basic is in progress and not signed off; the branch `stage/basic-lactic-acid-fermentation`

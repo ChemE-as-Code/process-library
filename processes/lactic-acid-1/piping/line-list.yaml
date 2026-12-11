@@ -3,6 +3,9 @@
 # DN from the flow and a velocity basis in each note (ASSUMED limits: liquids 1 to 2.5 m/s,
 # slurries 1.5 m/s or more, gas and steam up to 30 m/s). R-201B to P repeat R-201A's branches
 # with their own letter; they are listed when P-203 is drawn. Headers end at their last user.
+# A described end's `boundary` is the one core's end_boundary() gives its words, except VENT
+# (the plant vent header to the scrubber: utility_header) and LOADING (truck loading:
+# road_tanker), D-046.
 schema: pac/line-list/0.2
 lines:
   # P-101 medium preparation and steriliser (campaigns at 200 t/h, D-014, D-015)
@@ -580,7 +583,7 @@ lines:
     LineNumber: 15-BR-2158A
     NominalDiameterRepresentation: DN15
     from: eq_r211a
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-201
     service: Broth
     note: 'Aseptic sampling valve, steam-sterilisable (S3#2, D-036).'
@@ -589,7 +592,7 @@ lines:
     LineNumber: 15-BR-2159A
     NominalDiameterRepresentation: DN15
     from: eq_r212a
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-201
     service: Broth
     note: As 15-BR-2158A.
@@ -598,7 +601,7 @@ lines:
     LineNumber: 15-BR-2160A
     NominalDiameterRepresentation: DN15
     from: eq_r213a
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-201
     service: Broth
     note: As 15-BR-2158A; the transfer release sample (D-036).
@@ -959,7 +962,7 @@ lines:
     LineNumber: 15-BR-2158B
     NominalDiameterRepresentation: DN15
     from: eq_r211b
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-205
     service: Broth
     x-cheme: {to_area: A-120}
@@ -967,7 +970,7 @@ lines:
     LineNumber: 15-BR-2159B
     NominalDiameterRepresentation: DN15
     from: eq_r212b
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-205
     service: Broth
     x-cheme: {to_area: A-120}
@@ -975,7 +978,7 @@ lines:
     LineNumber: 15-BR-2160B
     NominalDiameterRepresentation: DN15
     from: eq_r213b
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-205
     service: Broth
     x-cheme: {to_area: A-120}
@@ -1241,7 +1244,7 @@ lines:
     LineNumber: 15-BR-2158C
     NominalDiameterRepresentation: DN15
     from: eq_r211c
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-208
     service: Broth
     x-cheme: {to_area: A-120}
@@ -1249,7 +1252,7 @@ lines:
     LineNumber: 15-BR-2159C
     NominalDiameterRepresentation: DN15
     from: eq_r212c
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-208
     service: Broth
     x-cheme: {to_area: A-120}
@@ -1257,7 +1260,7 @@ lines:
     LineNumber: 15-BR-2160C
     NominalDiameterRepresentation: DN15
     from: eq_r213c
-    to: {boundary: utility_header, description: SAMPLE}
+    to: {boundary: battery_limit, description: SAMPLE}
     sheet: P-208
     service: Broth
     x-cheme: {to_area: A-120}
@@ -3305,7 +3308,7 @@ lines:
     LineNumber: 50-CM-3006
     NominalDiameterRepresentation: DN50
     from: eq_p301a
-    to: {boundary: utility_header, description: AD}
+    to: {boundary: battery_limit, description: AD}
     sheet: P-301
     service: Cell mass cake
     note: 'To anaerobic digestion off-plot, 2 m3/h at 0.3 m/s (thick paste, ASSUMED).'
@@ -3402,7 +3405,7 @@ lines:
     LineNumber: 200-GC-3019
     NominalDiameterRepresentation: DN200
     from: eq_s302
-    to: {boundary: utility_header, description: CONVEYOR}
+    to: {boundary: battery_limit, description: CONVEYOR}
     sheet: P-301
     service: Gypsum cake
     note: 'Discharge chute to the belt conveyor to the gypsum store A-310, 20.2 t/h (S13); not a pipe, listed for the drawing.'
@@ -3634,7 +3637,7 @@ lines:
     LineNumber: 125-PC-4019
     NominalDiameterRepresentation: DN125
     from: eq_p401a
-    to: {boundary: utility_header, description: WWT}
+    to: {boundary: battery_limit, description: WWT}
     sheet: P-401
     service: Process condensate
     note: 95 m3/h (83 t/h S15) at 2.1 m/s; LV-4004.
@@ -3850,7 +3853,7 @@ lines:
     LineNumber: 40-RS-4214
     NominalDiameterRepresentation: DN40
     from: eq_p422a
-    to: {boundary: utility_header, description: AD}
+    to: {boundary: battery_limit, description: AD}
     sheet: P-402
     service: Ester column residue
     note: 'S23 3.1 t/h, about 3 m3/h, hot (about 423 K) and traced to anaerobic digestion off-plot (D-041).'
@@ -4252,7 +4255,7 @@ lines:
     LineNumber: 25-PL-4614
     NominalDiameterRepresentation: DN25
     from: eq_p461a
-    to: {boundary: utility_header, description: WWT}
+    to: {boundary: battery_limit, description: WWT}
     sheet: P-404
     service: Hydrolysis water purge
     note: S30 about 1.1 t/h at 0.6 m/s on FIC-4614; to the process drain hub and sewer to WWT (D-044).
@@ -4307,7 +4310,7 @@ lines:
     LineNumber: 100-PL-4811
     NominalDiameterRepresentation: DN100
     from: eq_p481a
-    to: {boundary: utility_header, description: LOADING}
+    to: {boundary: road_tanker, description: LOADING}
     sheet: P-404
     service: Lactic acid 88 wt% product
     note: To the truck loading bay (D-026).
