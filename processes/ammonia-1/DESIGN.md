@@ -2007,6 +2007,50 @@ Rejected: re-stamping without reassessment; changing the P&ID, loops or relief d
 finding (the team and the discipline owners decide; each is an action); crediting a relief
 device whose case exists but whose relief path is not sized.
 
+## D-052 Datasheets brought to the D-040 balance (2026-12-11)
+Decision: every equipment datasheet now carries the D-040 design case (the S5c re-simulation of
+`process/flowsheet.yaml` and `process/simulation-run.json`), as D-043 said it should be. The
+S7 workflow of D-032 was run again with a new mode of its provenance script,
+`cheme run scripts/complete_datasheets.py refresh`: (1) every operating value whose source names
+a flowsheet stream takes the stream's current value and provenance (the source text keeps naming
+the stream and the case it now comes from); (2) `inputs` runs again, so the design pressure and
+temperature (D-032 rule), the material class, the simulated duties and machine powers, the
+script's own areas (the two-stream coils and exchangers, E-701) and the P-801 pump follow the
+current streams; (3) the values `cheme datasheets fill` had written (area, LMTD and U of E-105,
+E-201, E-203, E-402, E-502, E-503, E-504; the reactor duties of R-100, R-201, R-202, R-401,
+R-501) were set back to TBD and refilled by `cheme datasheets fill`; (4) `final`, then
+`scripts/datasheet_dimensions.py` recomputed the D-043 tube counts and shell diameters from the
+new areas; (5) `cheme datasheets drawing --write` regenerated the 46 outline drawings that were
+no longer current. Texts of the script that quoted a stream temperature (E-102, E-105, E-106,
+E-107 material reasons, the E-107 area marker) now read it from the flowsheet.
+- **What moved**: flows by -6 % (S3, process gas) to +4 % (S70, S68 steam system), the flue gas
+  in the convection section 28-39 K hotter (S80 1037.5 K, S82 767.6 K, S83 636.6 K, S84 445.9 K).
+  H-101 and R-101 absorbed duty 68,616 -> 69,829 kW (Q9); E-105 74,849 kW (Q10); E-107 2,723 kW
+  (Q8, the D-040 spec; the sheet still had the concept 590 kW). The hotter flue gas raises the
+  LMTD of the coils, so their areas fall: E-101 682 -> 551, E-102 717 -> 623, E-103 809 -> 737,
+  E-104 1,378 -> 1,154, E-106 3,842 -> 2,754 m2; the other exchangers change by under 0.5 %.
+- **Design temperatures** (D-032 rule, sheet and equipment list): E-105 1020 -> 1030 degC
+  (S17 1272.8 K), R-102 1315 -> 1330 degC, E-106 355 -> 395 degC (flue gas in at 636.6 K; carbon
+  steel kept, inside its usual range), E-107 165 -> 205 degC (flue gas in at 445.9 K), R-401 and
+  E-402 350 -> 345 degC. No design pressure changed, so no relief set pressure (D-033) changes.
+- **Consequences, done here**: `cheme layout build` (the model records the list's new
+  fingerprint, nothing else changes); `cheme assess equipment --write` and `cheme assess tea
+  --write`: the items priced live from the sheets (E-101 to E-103) move, bare module cost
+  106.76 -> 106.52 MUSD, fixed capital 551.7 -> 551.3 MEUR, LCOP 688.1 -> 688.0 EUR/t, NPV
+  -845.4 -> -845.0 MEUR, decision unchanged.
+- **Not done, open**: the cost-basis entries priced by hand as split units (D-044, D-045:
+  E-104, E-106, H-101 and the other split items) keep the sizes they were priced on, now a few
+  per cent to 28 % (E-106) above the sheets; they are re-priced with the next estimate update
+  (an upper estimate meanwhile). The equipment-list notes that quote concept duties (e.g. E-105
+  "73.5 MW", E-701 "34.7 MW") are list text, not changed. `lca/dataset.yaml` records the
+  equipment list's fingerprint, so `cheme assess lca --check` reports it stale (fingerprint
+  only); it is rewritten in the library's Linux container, not on macOS.
+Result: `cheme.datasheet-process-mismatch` 64 -> 0 and `cheme.datasheet-stale` 12 -> 0.
+Reason: the datasheets still carried the balance from before D-040 (follow-up of D-043).
+Rejected: copying the flagged values by hand (the dependent sizes, design temperatures and
+drawings would have been left behind); rerunning `inputs` alone (it keeps existing operating
+values, so it would not have refreshed them).
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3

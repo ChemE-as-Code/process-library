@@ -9,31 +9,33 @@ operating:
   S12_in_pressure:
     value: 101.325
     unit: kPa(a)
-    source: 'process/flowsheet.yaml stream S12 (case design), assumed: design basis, site'
-    assumed: true
+    source: 'process/flowsheet.yaml stream S12 (case design), given: representative feed specification
+      approved by the owner (I-006, 2026-10-30, D-040): standard reference pressure, 101.325 kPa (ISO
+      13443)'
   S12_in_temperature:
     value: 288.15
     unit: K
-    source: 'process/flowsheet.yaml stream S12 (case design), assumed: design basis, site'
-    assumed: true
+    source: 'process/flowsheet.yaml stream S12 (case design), given: representative feed specification
+      approved by the owner (I-006, D-040): standard reference temperature, 15 C (ISO 13443)'
   S12_in_flow:
-    value: 67184.1
+    value: 68660.0
     unit: kg/h
-    source: 'process/flowsheet.yaml stream S12 (case design), assumed: D-026: retuned on the simulated
-      loop for H2/N2 = 3.0 at the converter inlet (D-007); concept balance 67281.64'
-    assumed: true
+    source: 'process/flowsheet.yaml stream S12 (case design), given: representative feed specification
+      approved by the owner (I-006, D-040): the flow follows from the design capacity of process/design-basis.yaml
+      (1500 t/d NH3, D-002) and H2/N2 = 3.0 at the converter inlet (D-007), retuned on the simulated loop
+      (D-026); scripts/plant_balance.py on the D-040 gas gives 68747.45'
   S13_out_pressure:
     value: 3600
     unit: kPa(a)
     source: 'process/flowsheet.yaml stream S13 (case design), assumed: D-007'
     assumed: true
   S13_out_temperature:
-    value: 429.231
+    value: 429.23
     unit: K
     source: 'process/flowsheet.yaml stream S13 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
   S13_out_flow:
-    value: 67184.1
+    value: 68660.0
     unit: kg/h
     source: 'process/flowsheet.yaml stream S13 (case design), calculated: cheme process simulate: DWSIM
       9.0.5.0, Peng-Robinson (PR)'
@@ -54,7 +56,7 @@ design:
     source: 'design temperature = maximum operating temperature + 28 K (50 degF of Towler and Sinnott,
       Chemical Engineering Design, 2nd ed., 2013 / UOP and of Walas 1988, as summarised by the Northwestern
       University Process Design wiki, ''Pressure Vessels''; at least Turton''s 25 degC), rounded up to
-      5 degC, D-032; maximum operating 429.71 K: stage discharge 429.7 K = T1 (1 + (r^((k-1)/k) - 1) /
+      5 degC, D-032; maximum operating 429.70 K: stage discharge 429.7 K = T1 (1 + (r^((k-1)/k) - 1) /
       eta), T1 313.15 K, r 2.4415, eta 0.78 (D-016), ideal gas k 1.400 from cp/R of process/materials.yaml
       at T1 for the composition of S12; DESIGN.md D-032'
     assumed: true
@@ -137,7 +139,7 @@ type_specific:
     unit: m
     source: equipment/equipment-list.yaml dimensions
   fluid_power_kw:
-    value: 8567.9
+    value: 8755.9
     unit: kW
     source: gas power Q1 + Q37 (stages 1-3 and 4), process/simulation-run.json (case design, cheme process
       simulate, DWSIM 9.0.5, Peng-Robinson, D-026) units K101, K101D, isentropic efficiency 0.78 (D-016)
@@ -185,7 +187,7 @@ type_specific:
       D-024
     assumed: true
   intercooler_duty_kw:
-    value: 5975.6
+    value: 6106.8
     unit: kW
     source: Q2, process/simulation-run.json (case design, cheme process simulate, DWSIM 9.0.5, Peng-Robinson,
       D-026) unit K101 cooling_kW
