@@ -48,7 +48,7 @@ def _run(library: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *extra:
     log = tmp_path / "calls.jsonl"
     log.unlink(missing_ok=True)
     monkeypatch.setenv("FAKE_CHEME_LOG", str(log))
-    cli = f"{sys.executable} {fake}"
+    cli = f"{sys.executable} {fake}".replace(chr(92), "/")
     assert export_snapshots.main(["--library", str(library), "--out", str(tmp_path / "snaps"), "--cli", cli, *extra]) == 0
     calls = [json.loads(line) for line in log.read_text().splitlines()] if log.is_file() else []
     return {Path(call[1]).name: call for call in calls}
