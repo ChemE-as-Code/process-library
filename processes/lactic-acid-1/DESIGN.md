@@ -683,7 +683,7 @@ Changes to D-016 to D-021, each ASSUMED unless a source is named:
   at -0.05 barg, own tapping) closes TV-2011A and the medium inlet; the sequence permits coil
   cooling, fill and CIP only with the headspace above +0.1 barg under N2 (control/sequences.yaml,
   stage S9). PSV-2046A (vacuum relief at -0.2 barg, drawn as a check valve, no vacuum-valve class
-  in the authoring API) admits air through F-202A for the loss of N2 make-up during the controlled
+  in the authoring API; a SpringLoadedGlobeSafetyValve since D-045) admits air through F-202A for the loss of N2 make-up during the controlled
   cool-down, 1300 m3/h (D-019). If the HAZOP/LOPA does not credit I-204 and the permissives, the
   fermenters must be rated for full vacuum: an open item for the HAZOP of the fermentation area.
 - **Vent filter wetting (S1#4).** During CIP the hydrophobic cartridge of F-201A is isolated by
@@ -999,7 +999,7 @@ by the ethanol make-up on P-403, not on this sheet.
   downstream). For the review: if the receiver needs it below 373 K, add a cooler at S9.
 - **Relief:** PSV-4105 (R-401) and PSV-4206 (C-401) at the 3.5 barg design pressure to the vent
   header; cases named, not sized (piping/special-items.yaml). Drawn as check valves with PSV tags
-  (no safety valve class in the authoring API, as PSV-2046A, D-031).
+  (no safety valve class in the authoring API, as PSV-2046A, D-031; retyped by D-045).
 - **Vapour line DN** R-401 to C-401 DN150 ASSUMED (the flowsheet has no vapour load for it); the
   overhead DN1000 for 26 t/h at 20 kPa(a), 0.3 kg/m3 ASSUMED, 31 m/s; reboiler return DN600
   ASSUMED. DEXPI's DN standard lacks DN300 to DN1000: kept in the line numbers and the list.
@@ -1039,7 +1039,7 @@ process (alcohol recovery loop vs. product finishing and tank farm). Rejected: o
   24 m/s; CW DN250 (E-432) and DN300 (E-452) at 2 m/s.
 - **Relief:** PSV-4309 (C-402), PSV-4406 (R-402), PSV-4509 (C-403) at the 3.5 barg design
   pressure to the vent header, cases named, not sized (piping/special-items.yaml), drawn as
-  check valves (D-031). Ethanol throughout: flammable area for area classification (D-012).
+  check valves (D-031; retyped by D-045). Ethanol throughout: flammable area for area classification (D-012).
 - Accepted on the sheet: one crossing (R-402's relief line 80-RV-4406 crosses the C-403
   distillate 65-ET-4505 on its way to the top edge); DN changes without a drawn reducer at the
   pump suctions (DN150 header, DN100 nozzles), at P-431A's discharge (DN65 to 50-ET-4101) and
@@ -1178,6 +1178,34 @@ for the layout review and S9 or detail engineering:
   - XV-4807A/B and XV-4704 print their tags as valve labels; their instrument-list checks are
     accepted as XV-3013's. Rejected: separate XV bubbles (the tag twice).
 
+## D-045 The six relief valves in their DEXPI class (2026-12-11)
+
+Until core 1.16.0 the P&ID authoring API had no safety-valve class (L-12), so PSV-2046A
+(D-031), PSV-4105, PSV-4206 (D-041), PSV-4309, PSV-4406 and PSV-4509 (D-042) were drawn as
+`CheckValve` with a PSV tag, and since the shared-list migration the special-item list
+published them as check valves (review 2026-12-10-design#1). Core 1.16.0 (ADR 0099) added the
+relief classes, and all six are now `SpringLoadedGlobeSafetyValve` on the sheets and in
+`piping/special-items.yaml`, tag in `PositionNumber` (DEXPI gives a safety valve no
+`PipingComponentNumber`), symbol ISO 10628-2 X2124 (straight through, spring to the side).
+
+- **Class by drawing.** Each of the six sits in a straight vertical run: the five pressure
+  relief valves between the vessel's top relief nozzle and the off-page connector to the vent
+  header, PSV-2046A in the vertical air inlet below the N2 line. None turns the flow on the
+  sheet, so none is drawn as `SpringLoadedAngleGlobeSafetyValve`. The nodes stay where they
+  were (1.78 mm either side of the old centre instead of 2 mm); the routes and DN are unchanged.
+  In the field the five pressure relief valves will be angle-body valves (inlet from below,
+  outlet to the side); redrawing them as angle valves with a turning outlet belongs with the
+  relief-line sizing and legibility of S7b#1, where the outlet DN changes too.
+- **PSV-2046A is a vacuum relief, not a breather.** R-201A is a 2.5 barg vessel with its own
+  pressure relief (PSE-2045A); PSV-2046A only admits air at -0.2 barg. DEXPI's `BreatherValve`
+  relieves pressure and vacuum (a tank's PVRV), which would claim a second pressure relief path
+  that does not exist. DEXPI has no vacuum-only relief class, so it is a spring-loaded safety
+  valve whose set pressure (-0.2 barg in the list) says it relieves vacuum. R-201B to P carry
+  it "as R-201A" (D-035): P-203 and P-206 draw no relief device of their own, so no other
+  sheet changes.
+- Rejected: `BreatherValve` for any of the six (no atmospheric tank among them; T-402's
+  PVRV, S9#3, is not drawn yet and will be one when it is).
+
 ## Basic-engineering status (2026-11-26, S9)
 
 Stage basic is in progress and not signed off; the branch `stage/basic-lactic-acid-fermentation`
@@ -1279,6 +1307,14 @@ Open review findings by area (the review records in `reviews/` hold the text):
 - L-11: a building level has no extent and an item in a clad building must be mounted on a
   building level, so the platforms of the vessels inside a building cover the whole floor in
   the model (headroom findings over the whole floor, D-043).
+- L-12: the P&ID authoring API (`cheme fragment valve --class`, core 1.14.0) had no
+  safety-valve or vacuum-relief class, so the six relief valves were drawn as `CheckValve` with
+  PSV tags (D-031, D-041, D-042), and the shared special-item list published them as check
+  valves (review 2026-12-10-design#1). **Resolved 2026-12-11 with core 1.16.0** (ADR 0099:
+  `SpringLoadedGlobeSafetyValve`, `SpringLoadedAngleGlobeSafetyValve`, `BreatherValve`,
+  `--tag` writing `PositionNumber`): the six retyped (D-045). Still open in core: no
+  vacuum-only relief class in DEXPI, and the layout model treats a `BreatherValve` as an
+  ordinary valve (ADR 0099 limitation; none is drawn here).
 
 ## Open inputs
 - The steriliser's re-sterilisation steam (about 0.3 MW year average) and water (about 50 m3 per
