@@ -19,15 +19,14 @@ concurrency:
 permissions:
   contents: read
 
-# core v1.17.0 0168cdd (the v1.17.0 release, 2026-12-11): LCA records written to 10 significant
-# digits with |x| < 1e-12 as 0, so --check passes on every platform (core #504); the ipcc2021
-# method's published AR6 SF6 values (#505); equilibrium and Gibbs step duties on their heat stream
-# (#507); line_flow_shares (ADR 0101), splitter fractions as quantities (ADR 0100); LCA datasets,
-# run manifests and scenario records rewritten for the new version. Earlier: core v1.16.0 e4d2e8d
-# (the v1.16.0 release, 2026-12-10): consistency rules across layers (ADR 0098; warnings only on
-# the library), relief-device classes in P&ID authoring (ADR 0099), Aspen Plus verified live; LCA
-# run manifests and scenario records rewritten for the new version (on linux/amd64). Earlier:
-# core v1.15.0 62510ec (the v1.15.0 release, 2026-12-10): a described line
+# core v1.17.0 0168cdd (the v1.17.0 release, 2026-12-11): the design basis states the share of a
+# stream's flow a line carries (line_flow_shares, ADR 0101; lng-terminal-1 uses it), splitter
+# fractions as quantities (ADR 0100), LCA records rounded to 10 significant digits so they match
+# across platforms, the published AR6 SF6 values; LCA run manifests and scenario records rewritten
+# (on linux/amd64). Earlier: core v1.16.0 e4d2e8d (the v1.16.0 release, 2026-12-10): consistency rules across layers (ADR 0098;
+# warnings only on the library), relief-device classes in P&ID authoring (ADR 0099), Aspen Plus
+# verified live; LCA run manifests and scenario records rewritten for the new version (on
+# linux/amd64). Earlier: core v1.15.0 62510ec (the v1.15.0 release, 2026-12-10): a described line
 # end of a shared line list gets the boundary its words name, review records of one date are ordered
 # by round, every written file is LF, Aspen Plus as an experimental worker (ADR 0097); LCA run
 # manifests and scenario records rewritten for the new version (on linux/amd64; only their software
@@ -109,8 +108,11 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      # core v1.17.0, pinned by commit (tests/test_workflows.py)
-      - run: uv tool install "git+https://github.com/ChemE-as-Code/core.git@0168cddcb93e601394ea7411c400abf8fee0a146"
+      # core v1.17.0, pinned by commit (tests/test_workflows.py), with the props extra: the
+      # consistency rules that screen a stream's phase and density (cheme.line-velocity and the
+      # line_flow_shares check, ADR 0098/0101) find nothing without it. Every plant's LCA files
+      # check current with and without it (linux/amd64, 2026-12-11).
+      - run: uv tool install "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@0168cddcb93e601394ea7411c400abf8fee0a146"
       - if: matrix.part == 'all' || matrix.part == 'validate'
         run: cheme fmt --check
       - if: matrix.part == 'all' || matrix.part == 'validate'

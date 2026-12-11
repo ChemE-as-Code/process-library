@@ -35,6 +35,7 @@ means the passage named was read in this work.
 | SRC-5 | Channiwala, S. A., Parikh, P. P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81, 1051-1063, doi:10.1016/S0016-2361(01)00131-4 | the correlation HHV = 0.3491 C + 1.1783 H + 0.1005 S - 0.1034 O - 0.0151 N - 0.0211 A (MJ/kg, wt% dry) | the coefficients, recalled (not re-read here); a published correlation, single facts | D-004, D-008 |
 | SRC-6 | McBride, B. J., Gordon, S., Reno, M. A. (1993) NASA TM-4513, the NASA Glenn polynomials as Cantera 3.2 ships them (nasa_condensed.yaml, nasa_gas.yaml) | enthalpies of Si (crystal, liquid), SiO2 (quartz forms, liquid), Fe, Al, Ca (solid, liquid), Fe2O3, Al2O3, CaO, C (graphite), S, and the gases CO, CO2, H2O, N2, O2, Ar, SO2, SiO | queried; single facts (library ADR 0037) | scripts/balance.py, D-005, D-008 |
 | SRC-7 | PubChem PUG View, GHS Classification of CID 5461123 (silicon) and CID 281 (carbon monoxide) | silicon: not classified by most notifiers (H228 flammable solid in some, fine powder); CO: H220, H331, H360D, H372 | read (PUG View JSON, 2026-12-03); facts only | D-012 |
+| SRC-8 | Pastor-Valles, E., Abadias Llamas, A., Pettersen, J. B. (2025) Carbon-Neutral Silicon via Aluminothermic Reduction? Exploring Industrial Symbiosis through Life Cycle Assessment. ACS Sustainable Chem. Eng. 13 (36), 14893-14902, doi:10.1021/acssuschemeng.5c04666 | Table 1, column C (the carbothermic route, per t MG-Si, from the authors' HSC Chemistry process simulation with literature emission factors): quartz 2.68 t, hard coal 1.72 t, woodchips 0.49 t, CaCO3 0.08 t, electricity 13.52 MWh, microsilica 0.27 t, CO2 5.86 t and biogenic CO2 0.89 t listed apart; no charcoal or electrode line. Methods: biogenic CO2 discounted from the total (IPCC practice), a European reductant feed of about 35 % biocarbon described as 65 % coal and 35 % woodchips; sensitivity: substituting biocarbon for coal lowers the climate impact but needs more woodchips per unit of fixed carbon | read (full text, PMC12442225 JATS XML, 2026-12-11); CC BY 4.0, values quoted with attribution | D-013 |
 
 ## D-001 Route and boundary (2026-12-03)
 
@@ -112,7 +113,8 @@ then has 29.5 MJ/kg against 31.2 by the correlation (5 % lower, accepted; L-2).
 **Biogenic share.** Charcoal and woodchips carry 46.1 % of the carbon that enters (654 of 1418
 kg C per t of product; coal 662, electrode 102); the LCI traces it (D-011). The share is a design
 choice: SRC-2 compares a traditional mix of fossil and biocarbon with a fully biobased one; its
-tables with the mixes were not retrieved, so no source sets this share.
+tables with the mixes were not retrieved, so no source sets this share. An open LCA inventory with
+a fossil-heavier mix (SRC-8) and a sensitivity run of the model on that mix are in D-013.
 **Reason.** SRC-1 and SRC-3 name these reductants for silicon; low ash keeps impurities out of the
 metal; woodchips keep the charge permeable. The quartz per t is below SRC-1's 2700 kg/t because the
 model counts the quartz charged and no handling or fines losses (cut-off `quartz-fines`).
@@ -287,6 +289,66 @@ At the concept stage, for the next stage's HAZOP; nothing here is a safeguard de
   (SRC-1: the reason for bypasses), so the off-gas temperature before it needs control (E101).
 - **Oxygen.** Oxygen-enriched gas in the ladle: oxygen service cleanliness of the supply line.
 
+## D-013 Open-literature cross-check of the reductant mix; base case kept (2026-12-11)
+
+**Context.** The reductant mix is one of the inventory's key assumptions: it sets the coal, the
+biogenic share of the stack CO2 and so the fossil CO2 that dominates the direct climate result
+(D-004, D-010, D-011). SRC-8, an open-access LCA from the same research group as SRC-2, publishes a
+full inventory of the carbothermic route (its Table 1, column C, per t MG-Si). It is a process
+simulation with literature emission factors, not plant data, so it is a second model to compare
+with, not a measurement.
+
+**Comparison** (model per t of product, from D-011 and scripts/balance.py; SRC-8 per t MG-Si):
+
+| | model base case | SRC-8 | reading |
+|---|---|---|---|
+| coal | 0.89 t | 1.72 t hard coal | about twice the model's |
+| charcoal | 0.31 t (ASSUMED) | none listed | SRC-8 carries no charcoal |
+| woodchips | 1.44 t fresh, 45 % water (ASSUMED) | 0.49 t (moisture not stated) | about a third of the model's as received |
+| limestone | none | 0.08 t CaCO3 | not in the model's charge |
+| electricity | 11.90 MWh (furnace 11.4 per t tapped) | 13.52 MWh | at and slightly above the top of SRC-2's 11-13 MWh/t; above SRC-1's 10 800-12 000 kWh/t |
+| microsilica | 0.354 t | 0.27 t | less fume, which implies a higher silicon yield (about 0.9) than the model's ASSUMED 0.86 (D-005) |
+| CO2 to air | 2.79 t fossil, 2.39 t biogenic | 5.86 t, with 0.89 t biogenic listed apart | fossil about twice the model's |
+
+SRC-8's inventory is fossil-heavy: its biogenic CO2 is a small part of the stack CO2, although its
+text describes a European feed of about 35 % biocarbon (65 % coal, 35 % woodchips); the basis of
+that 35 % (mass, fixed carbon or carbon) is not stated, and the table lists no electrode, so the
+two cannot be reconciled from the paper alone.
+
+**Sensitivity run (not committed as a case).** The model was rerun on a mix close to SRC-8's in a
+scratch copy of this folder, with the pinned core (cheme-as-code at e4d2e8dc, extra cantera):
+spec `charcoal` 0.0 and spec `woodchips` 0.49 (t per t of tapped metal, the model's fresh
+woodchips), everything else unchanged; `cheme process propagate --fill` and `cheme run
+scripts/balance.py` were run in turn until the two script-set targets stopped moving (`coverage`
+1.76740, `hood-air` 55.420). The script's output: coal 1410 kg per t of tapped metal (from 865),
+biogenic share of the carbon in 0.105 (from 0.461), stack CO2 4805 kg per t of product of which
+4300 fossil and 504 biogenic (base case 2789 fossil, 2389 biogenic), SO2 22.5 kg per t tapped
+(above SRC-1 Table 8.18's 12-18, from the coal's ASSUMED sulfur), microsilica and yield unchanged
+(345 kg/t tapped, 0.86). The ladle conversions are set by hand for the base case (L-4) and were
+not re-tuned, so the variant's product has Al 0.246 and Ca 0.027 wt% instead of the targets; this
+does not change the carbon balance. With the same mix the model's fossil CO2 is 4.30 t against
+SRC-8's 5.86 t per t: the mix explains most of the gap between the base case and SRC-8, and the
+rest sits in what the two models do differently (SRC-8's coal, 1.72 t against the variant's
+1.41 t per t of tapped metal; its reductant analyses, which the table does not give; and which
+carbon its 5.86 t counts, which the paper does not break down). The variant's woodchips are below
+SRC-1 Table 8.7's 1000-2000 kg/t: it is a sensitivity on SRC-8's feed, not a BREF-range case.
+
+**Decided.** The base case stays as it is: its reductant amounts sit inside SRC-1 Table 8.7's
+ranges (BREF, from European plant data), and the use of charcoal and woodchips varies widely from
+plant to plant. **The reductant split is plant-specific**: a plant that runs on coal with few
+woodchips has about 1.5 times the base case's fossil CO2 by this model (4.30 against 2.79 t per t
+of product), and SRC-8's inventory sits higher still. Anyone using this dataset for a specific
+plant or region must replace the mix (specs `charcoal`, `woodchips`; the coal follows from
+`coverage`). The electricity and the microsilica of SRC-8 are recorded as cross-checks; the base
+case's 11.4 MWh/t furnace electricity and yield 0.86 are not changed (D-005, D-008), but SRC-8
+points to the upper end of the electricity range and a somewhat higher yield.
+**Rejected.**
+- Swapping the base case to SRC-8's numbers: they are a simulation for one assumed feed, not plant
+  data, and their electricity lies outside SRC-1's range.
+- Committing the fossil-heavy mix as a second flowsheet case now: it needs its own case values for
+  the hood air and the coverage, the hand-set ladle conversions re-tuned and its own case dataset
+  (library ADR 0034); left as an open input.
+
 ## Method and dependency table
 
 | step | status | basis |
@@ -338,6 +400,9 @@ At the concept stage, for the next stage's HAZOP; nothing here is a safeguard de
 - Microsilica price (allocation; open sources searched without result, D-011), refining slag
   amount and its metal content, refining gas use.
 - Energy recovery as a variant (D-001), with its electricity co-product.
+- A fossil-heavy reductant mix as a committed flowsheet case with its own dataset (D-013: the
+  sensitivity run on SRC-8's feed gave 4.30 t fossil CO2 per t of product; SRC-8 reports 5.86 t),
+  and a second yield near 0.9 to match SRC-8's lower microsilica.
 - Emission data: CO slip, NOx of the specific furnace, PAH and metals.
 
 ## Consumers (2026-12-03)
