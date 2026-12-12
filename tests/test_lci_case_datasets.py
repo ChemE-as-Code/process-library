@@ -141,6 +141,7 @@ def skids_build(tmp_path_factory) -> tuple[Path, dict[str, dict]]:
     shutil.copy(KIT / "chemicals" / "chemicals.yaml", library / "chemicals")
     (library / "lci").mkdir()
     shutil.copy(KIT / "lci" / "mappings.yaml", library / "lci")
+    shutil.copytree(KIT / "lci" / "open", library / "lci" / "open")  # the mappings' open: targets resolve here
     out = tmp / "out"
     report = build_lci.build(library, out, "0.1.0", commit="skids")
     assert report.errors == [], report.errors
