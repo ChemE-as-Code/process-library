@@ -14,12 +14,25 @@ year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: Propylene hydroformylation at 5 MPa and 393 K with an aqueous Rh/TPPTS catalyst phase (US
   4 684 750 A), the dissolved propylene stripped by the synthesis gas (US 4 523 036 A), n/iso-butanal
-  column of 100 theoretical plates at 50-80 kPa(a) with the reactor's heat in its reboiler; aldol condensation
+  column of 100 theoretical plates at 100-170 kPa(a) with the reactor's heat in its reboiler; aldol condensation
   with 1.5 wt% aqueous NaOH at 413 K and phase separation at 333 K; hydrogenation in the gas phase over
   Cu at 423-433 K raising LP steam and in the liquid phase over Ni at 2.3 MPa; light-ends, product and
   after-run columns; 120 kt/a in 8000 h, yield 97.73 % of theory on n-butanal
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: cutoff:tppts-make-up
+  title: TPPTS ligand make-up of the aqueous catalyst phase
+  reason: 'make-up rate not sourced (D-010): no open source read gives the ligand''s oxidation or loss
+    per tonne of aldehyde; should connect to the sulfonation of triphenylphosphine and the spent ligand''s
+    treatment'
+  catalyst: true
+  contains:
+  - C
+  - H
+  - O
+  - P
+  - S
+  - Na
 - key: emission-excluded:fugitive-losses
   title: equipment-leaks emissions of the plant
   direction: output
@@ -32,7 +45,7 @@ cutoff:
     the flowsheet carries; the breathing of the aldehyde and alcohol tanks and of V-201 (nitrogen-blanketed,
     vented to the fuel gas, ASSUMED) is not estimated (D-010).
 uuid: 38654723-c8eb-5a00-893d-6a4585f4e603
-version: 0.1.0
+version: 0.2.0
 geography:
   description: Generic site with propylene, synthesis gas, hydrogen and steam supply, not chosen (GLO);
     one design case
@@ -49,11 +62,16 @@ classification:
   isic: '2011'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation shares: D-010: mass allocation
-    between 2-ethylhexanol and the isobutanal co-product, the two products of the same hydroformylation
-    (isomeric aldehydes of the same propylene, CO and hydrogen, so mass is also the moles and the carbon),
-    written as its shares; the exported LP steam raised from R-301''s heat leaves without a burden and
-    without a credit (conservative for the products), as phthalic-anhydride-1 does.'
+  multifunctionality: 'unallocated multi-output dataset; default allocation shares: D-010 amendment: energy
+    (LHV) allocation between 2-ethylhexanol, the isobutanal co-product and the off-gas (S49) exported
+    to the site''s fuel gas header, written as its shares. The off-gas is an exported fuel, so a co-product
+    allocated by energy in the cut-off build and credited only in the substitution variant (docs/system-model.md
+    section 2); energy is then the one physical basis for all three. LHV at 25 C with product water as
+    vapour, from the formation enthalpies of SRC-6 (chemicals 1.5.2: ATcT for the gases, CRC for the liquids;
+    CO2 -393.51 and H2O(g) -241.826 kJ/mol, CODATA 1989) and the streams'' compositions: 2-ethylhexanol
+    product 37.56, isobutanal 31.81, off-gas 25.45 MJ/kg. The exported LP steam raised from R-301''s heat
+    leaves without a burden and without a credit (conservative for the products), as phthalic-anhydride-1
+    does.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #511, unreviewed'
@@ -89,9 +107,11 @@ exchanges:
   unit: kg
   link:
     source: flowsheet stream S2, 0.530 kg/kg (D-003, D-004)
-    missing: 'not mapped (an Atlas gap, D-010): no library process makes a 1:1 H2/CO synthesis gas (acetylene-1''s
-      synthesis gas is H2-rich, about 2:1). Connect to: synthesis gas H2/CO 1:1 from partial oxidation
-      of natural gas or residue, or from a steam-reformer syngas adjusted in a cold box, per kg'
+    missing: 'linked in the Atlas LCI to the estimate proxy synthesis-gas-h2-co-1-1 (lca/mappings.yaml,
+      library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2, without the reforming energy, so
+      low (D-010). No library process makes a 1:1 H2/CO synthesis gas (acetylene-1''s is H2-rich, about
+      2:1). Connect to: synthesis gas H2/CO 1:1 from steam reforming with CO2 import, partial oxidation
+      of natural gas or residue, or a steam-reformer syngas adjusted in a cold box, per kg'
   streams:
   - S2
   source: flowsheet stream S2, 0.530 kg/kg (D-003, D-004)
@@ -209,11 +229,11 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 485.1
+  amount: 468.4
   unit: kWh
   link:
-    source: flowsheet energy streams P1 (K-101), P2 (K-301), P3 and P6 (the pumps), P4 and P5 (the vacuum
-      pumps), 0.032 kWh/kg (D-009)
+    source: flowsheet energy streams P1 (K-101), P2 (K-301), P3 and P6 (the pumps), P4 (C-102's vent compressor
+      K-102) and P5 (the vacuum pumps), 0.031 kWh/kg (D-009)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage),
       D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
@@ -223,8 +243,8 @@ exchanges:
   - P6
   - P4
   - P5
-  source: flowsheet energy streams P1 (K-101), P2 (K-301), P3 and P6 (the pumps), P4 and P5 (the vacuum
-    pumps), 0.032 kWh/kg (D-009)
+  source: flowsheet energy streams P1 (K-101), P2 (K-301), P3 and P6 (the pumps), P4 (C-102's vent compressor
+    K-102) and P5 (the vacuum pumps), 0.031 kWh/kg (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -359,26 +379,23 @@ exchanges:
     source: stream table (S48)
 - key: product:OFFGAS
   title: Purge and vent gases to the site's fuel gas
-  type: output
+  type: product
   amount: 582.913
   unit: kg
   provenance: calculated
-  link:
-    source: flowsheet stream S49, 0.039 kg/kg (D-004, D-006, D-008)
-    missing: 'not mapped (an Atlas gap, D-010); connect to: combustion of a CO- and hydrocarbon-rich off-gas
-      in the site''s boiler or a thermal oxidiser, with the CO2 of its carbon and the heat recovered,
-      per kg'
   streams:
   - S49
-  source: flowsheet stream S49, 0.039 kg/kg (D-004, D-006, D-008)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
-  treatment:
-    kind: waste
-    route: the oxo purge, C-102's vent and the hydrogenation purge (CO, inerts, propane, hydrogen, propylene,
-      some butanal) to the site's fuel gas header
+  state:
+    phase: gas
+    pressure: 1.5
+    temperature: 93.96
+    purity: 0.584017
+    basis: mole
+    component: H2
   composition:
     fractions:
       C3H6: 0.026802536
@@ -484,39 +501,71 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
+- key: consumable:rhodium-loss
+  title: Rhodium lost from the aqueous catalyst phase (upper bound)
+  type: input
+  amount: 1.81e-05
+  unit: kg
+  link:
+    source: 'D-010 amendment: < 1 ppb Rh lost (Wikipedia, Hydroformylation, Ruhrchemie/Rhone-Poulenc process,
+      read 2026-12-12; a secondary source, the textbook it cites not read); the basis per kg of aldehyde
+      made ASSUMED; an upper bound, as n-butyraldehyde-1'
+    missing: linked in the Atlas LCI to rhodium (lca/mappings.yaml); the rhodium recovered from a spent
+      charge is not credited (D-010)
+  source: 'D-010 amendment: < 1 ppb Rh lost (Wikipedia, Hydroformylation, Ruhrchemie/Rhone-Poulenc process,
+    read 2026-12-12; a secondary source, the textbook it cites not read); the basis per kg of aldehyde
+    made ASSUMED; an upper bound, as n-butyraldehyde-1'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  metals:
+    Rh: 1.0
 allocation:
   method: shares
   coproducts:
   - EHP
   - IBAL
+  - OFFGAS
   - LPSX
   shares:
-    EHP: 0.9446
-    IBAL: 0.0554
+    EHP: 0.9294
+    IBAL: 0.0462
+    OFFGAS: 0.0244
     LPSX: 0.0
   substitution:
+    OFFGAS:
+      source: 'flowsheet stream S49, 0.039 kg/kg: the oxo purge, C-102''s vent and the hydrogenation purge
+        to the fuel gas header (D-004, D-006, D-008)'
+      missing: not mapped yet (D-010); should connect to the avoided natural gas fired in the site's boilers,
+        by the off-gas's LHV (25.4 MJ/kg), per MJ
     LPSX:
       source: 'flowsheet energy stream Q4: the surplus of R-301''s LP steam after R-302''s feed heater
         (D-009)'
       missing: not mapped yet (D-010); should connect to the avoided LP steam 300 kPa(a) from a natural-gas
         boiler (processes/utility-steam-ng-boiler), per kWh
-  source: 'D-010: mass allocation between 2-ethylhexanol and the isobutanal co-product, the two products
-    of the same hydroformylation (isomeric aldehydes of the same propylene, CO and hydrogen, so mass is
-    also the moles and the carbon), written as its shares; the exported LP steam raised from R-301''s
-    heat leaves without a burden and without a credit (conservative for the products), as phthalic-anhydride-1
-    does.'
-  deviation: The isobutanal is allocated by mass though it carries only the oxo step and the n/iso column
-    (not the aldol, hydrogenation and distillation that only the n-butanal sees), which puts slightly
-    too much burden on it; no co-product prices are sourced for the WBCSD price test. The library hierarchy
-    allocates exported steam by energy or exergy (docs/system-model.md); a zero share is the conservative
-    bound. Sourced prices and a substitution of the steam are to be compared.
+  source: 'D-010 amendment: energy (LHV) allocation between 2-ethylhexanol, the isobutanal co-product
+    and the off-gas (S49) exported to the site''s fuel gas header, written as its shares. The off-gas
+    is an exported fuel, so a co-product allocated by energy in the cut-off build and credited only in
+    the substitution variant (docs/system-model.md section 2); energy is then the one physical basis for
+    all three. LHV at 25 C with product water as vapour, from the formation enthalpies of SRC-6 (chemicals
+    1.5.2: ATcT for the gases, CRC for the liquids; CO2 -393.51 and H2O(g) -241.826 kJ/mol, CODATA 1989)
+    and the streams'' compositions: 2-ethylhexanol product 37.56, isobutanal 31.81, off-gas 25.45 MJ/kg.
+    The exported LP steam raised from R-301''s heat leaves without a burden and without a credit (conservative
+    for the products), as phthalic-anhydride-1 does.'
+  deviation: Energy allocation is the library's rule for the exported fuel; applied to the two chemical
+    products too it splits them by heating value, for want of sourced prices for the WBCSD price test.
+    The isobutanal carries only the oxo step and the n/iso column (not the aldol, hydrogenation and distillation
+    that only the n-butanal sees), which the split does not reflect. The library hierarchy allocates exported
+    steam by energy or exergy; the steam has no heating value and a zero share is the conservative bound.
+    Sourced prices and the substitution variant are to be compared.
 provenance:
   generator: cheme assess lca
   plant: 2-Ethylhexanol by propylene hydroformylation, aldol condensation and hydrogenation (120 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:c4055bae34fa5637bdf7364997910856e0141ea1e359f4182f4c25011b499e49
-    lca/lca.yaml: sha256:c6bf3a68489c4dba70d2390d789636ce6404f5c888aaf5c075648e505008c70d
-    process.yaml: sha256:39030432b6902a9f8561ce0145dd940f6823ebad93ca8341a9bdeeef2b9619eb
-    process/flowsheet.yaml: sha256:3f2a9c3c0957a3575fc445a4e20829374574230b9464dee1ba35a969ebafd44f
+    equipment/equipment-list.yaml: sha256:a1e1520508004118ec9fad5a8c245a673aa8d8948aeb6b6c944dcc7846635b58
+    lca/lca.yaml: sha256:3e519ce65902e8d7f0b1d58d491c0f2e9853ef039bf69abc9ce07b1d7b70e1f5
+    process.yaml: sha256:be2f0f075467667f99a386f3b69fee88a0cd2e679166626cccbb5a002d963901
+    process/flowsheet.yaml: sha256:58452ec2980339d72f1befc40e6d4edfa58295e6b16aeeb60407dcf886a498de
     process/materials.yaml: sha256:441a94111e8e084308a739fa9913a4d643a8b910ff416b2cb2d1218ab4e1907a
