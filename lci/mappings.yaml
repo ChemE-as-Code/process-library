@@ -177,9 +177,26 @@ technosphere:
       counts heat from steam in MJ: the unit proxy below converts by the steam's enthalpy.
   heat-from-steam:
     activity: {name: "market for heat, from steam, in chemical industry", reference_product: "heat, from steam, in chemical industry", unit: megajoule, location: RER}
+    open:
+      activity: heat-from-steam
+      source: >-
+        The open profile (ADR 0052): the open background activity heat-from-steam (lci/open/heat-from-steam.yaml),
+        whose one input is the library's steam (processes/utility-steam-ng-boiler, kg of 11 bar(a) steam) at
+        1/2.717571 kg per MJ, the inverse of the steam-mp proxy's enthalpy (screening, own work). No Atlas
+        product is in MJ. The boiler does not use this entry (its inputs are water, natural gas, electricity),
+        so the chain is not circular. Does not fit completely: natural-gas boiler steam only, no
+        distribution loss or other fuels (#1759).
     source: The background's steam heat for the chemical industry; used by the steam-mp proxy only.
   water:
     activity: {name: "market for water, deionised", reference_product: "water, deionised", unit: kilogram, location: RoW}
+    open:
+      atlas: water/demineralised
+      source: >-
+        The open profile (ADR 0052): the Atlas market of demineralised water (market:water/demineralised:GLO,
+        markets/water.yaml, supplied by demineralised-water-1: RO and mixed-bed ion exchange), in kilogram, the
+        background entry's grade (deionised). Does not fit completely: demineralised-water-1 counts its
+        electricity only, not the raw water intake, the chemicals or the brine (UNVERIFIED completeness, see
+        its dataset), so the water is under-counted at the intake; the market is GLO where the entry is RoW (#1760).
     source: >-
       Demineralised water (boiler feedwater of utility-steam-ng-boiler, process water). This is
       the background alternative: with install(prefer_atlas=True) (the default) a consumer's
@@ -193,6 +210,14 @@ technosphere:
       counts it by volume: the unit proxy below converts it.
   natural-gas-m3:
     activity: {name: "market for natural gas, high pressure", reference_product: "natural gas, high pressure", unit: cubic meter, location: site}
+    open:
+      activity: natural-gas-supply
+      fallback: GLO
+      source: >-
+        The open profile (ADR 0052): the well-to-tank of natural gas per cubic meter from the UK
+        Government GHG conversion factors 2026 (OGL v3.0), GB data used as a proxy for every site
+        (version GLO, the fallback), a CO2e figure carried as fossil CO2 (lci/open/fuels-waste.yaml,
+        #1759). Per-country versions are a later step.
     source: Natural gas from the site's high-pressure grid; used by the natural-gas-kg proxy only.
   wastewater:
     proxy: wastewater-kg
@@ -202,6 +227,14 @@ technosphere:
       m3. With prefer_atlas a consumer links processes/utility-wwtp instead.
   wastewater-treatment:
     activity: {name: "treatment of wastewater, average, wastewater treatment", reference_product: "wastewater, average", unit: cubic meter, location: RoW}
+    open:
+      activity: wastewater-treatment
+      source: >-
+        The open profile (ADR 0052): the open background activity wastewater-treatment
+        (lci/open/wastewater-treatment.yaml), which takes 1000 kg of the Atlas wastewater service
+        (processes/utility-wwtp, activated sludge, per kg) per m3: the entry is in m3 and the Atlas
+        product in kg, so it cannot be linked directly. A treatment entry: 1 m3 sent to treatment adds the
+        service's burden. Does not fit completely: the BSM1 influent, not the consumer's (#1760).
     treatment: true
     source: >-
       Average municipal-type wastewater treatment (a treatment activity, production -1); used by
@@ -232,6 +265,12 @@ technosphere:
       heater; the unit proxy below converts it to the background's MJ.
   heat-natural-gas-furnace:
     activity: {name: "market for heat, district or industrial, natural gas", reference_product: "heat, district or industrial, natural gas", unit: megajoule, location: "Europe without Switzerland"}
+    open:
+      activity: heat-natural-gas-furnace
+      source: >-
+        The open profile (ADR 0052): heat per MJ from natural gas (natural-gas-m3 at an ASSUMED
+        furnace efficiency of 0.87) with the combustion CO2, CH4 and N2O of the UK Government GHG
+        conversion factors 2026 (OGL v3.0), lci/open/fuels-waste.yaml (#1759).
     source: >-
       Heat from natural gas in an industrial furnace, combustion emissions included in the
       background activity; used by the heat-natural-gas-kwh proxy only.
@@ -242,6 +281,16 @@ technosphere:
   # slug the substance would get, so that it also serves an inventory_key once it has one.
   hydrogen:
     activity: {name: "market for hydrogen, gaseous, low pressure", reference_product: "hydrogen, gaseous, low pressure", unit: kilogram, location: RER}
+    open:
+      atlas: hydrogen
+      source: >-
+        The open profile (ADR 0052): the Atlas production mix of hydrogen in Europe (market:hydrogen:RER,
+        markets/hydrogen.yaml: natural-gas reforming is hydrogen-1, 99.9 mol% H2 by PSA at 28.5 bar(a); the
+        shares of the other routes (coal gasification, by-product, electrolysis) that no Atlas process covers
+        are gaps of the market), in kilogram of H2, at the entry's location. Pressure fits: the background's
+        low pressure is below the plant's 28.5 bar(a), the product needs no compression for it. Grade fits:
+        the registry has no purity or pressure grade for hydrogen, the product is pure; the by-product
+        hydrogen of chlor-alkali-1 (68 wt% H2, wet, 1.4 bar) is NOT taken, it is not equivalent (#1756).
     source: >-
       Merchant or refinery hydrogen, by mass of H2. With prefer_atlas a consumer's hydrogen links
       the Atlas producer (hydrogen-1) instead. TODO check the name (the background's pressure
@@ -253,6 +302,15 @@ technosphere:
       of the mixture: the proxy splits it into hydrogen and natural gas by mass fraction.
   toluene:
     activity: {name: "market for toluene, liquid", reference_product: "toluene, liquid", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:TOLUENE"}
+      source: >-
+        The open profile (ADR 0052): btx-1's toluene (99.88 wt% toluene, liquid, RER, per kg), chosen by the
+        curator as hda-1's fresh toluene feed. No Atlas market of toluene exists, so the plant is pinned; the
+        by-product toluene of styrene-1 is not taken (a co-product, not a supply). Fits: grade, unit and
+        boundary (plant gate, no delivery; the background market is GLO and includes transport, not counted
+        here). ASSUMED that btx-1's own inputs (steam heat, natural gas, electricity) are accounted by their
+        open targets; until those exist the chain is a gap (#1756).
     source: Fresh toluene, liquid (hda-1 feed:TOLF).
   ammonia:
     activity: {name: "market for ammonia, anhydrous, liquid", reference_product: "ammonia, anhydrous, liquid", unit: kilogram, location: RER}
@@ -269,14 +327,38 @@ technosphere:
       registry slug `ammonia` links its region's market (markets/ammonia.yaml) instead.
   sodium-chloride:
     activity: {name: "market for sodium chloride, powder", reference_product: "sodium chloride, powder", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-chloride-rock-salt
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of mined rock salt counted as NaCl: an
+        ASSUMED electricity of mining and crushing; lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Rock salt to brine saturation (chlor-alkali-1 feed:SALT, about 98.8 wt-% NaCl), counted
       1:1 as sodium chloride.
   sodium-carbonate:
     activity: {name: "market for soda ash, dense", reference_product: "soda ash, dense", unit: kilogram, location: GLO}
+    open:
+      atlas: sodium-carbonate
+      source: >-
+        The open profile (ADR 0052): the Atlas market of sodium carbonate (market:sodium-carbonate:GLO,
+        markets/sodium-carbonate.yaml, supplied by soda-ash-1), in kilogram. Does not fit: soda-ash-1 makes
+        LIGHT soda ash (99.5 wt% Na2CO3, 160 degC) where the entry is DENSE soda ash. ASSUMED that
+        densification (an extra hydration and drying or compaction step, not modelled in the library) is a
+        small burden next to the soda-ash process itself and is not counted (no figure is at hand to check
+        it); chlor-alkali-1 (brine treatment) and sodium-nitrite-1 use soda ash as a minor reagent.
+        Shares of the market that no Atlas route covers are gaps of the market (#1756).
     source: Soda ash, dense, for brine treatment (chlor-alkali-1 feed:NA2CO3).
   hydrochloric-acid:
     activity: {name: "market for hydrochloric acid, without water, in 30% solution state", reference_product: "hydrochloric acid, without water, in 30% solution state", unit: kilogram, location: RER}
+    open:
+      dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}
+      content: {component: HCl, fraction: 0.33}
+      source: >-
+        The open profile (ADR 0052): hydrogen-chloride-1's acid (33 wt-% HCl in water, GLO, per kg of
+        solution), pinned because no Atlas market of hydrogen chloride exists, counted as HCl without water,
+        the entry's basis: 1 kg of HCl takes 1/0.33 kg of the solution (`content`, ADR 0043, checked against the
+        product's stated composition). The by-product acid of oxalyl-chloride-1 (about 30 wt-%) is not taken.
+        The dilution water of the solution is part of the product, so it is counted once (#1756).
     source: >-
       Hydrochloric acid counted as HCl without water, the background's basis; used by the
       hydrochloric-acid-32 proxy (a dataset counting the solution) and by a dataset counting HCl.
@@ -288,6 +370,12 @@ technosphere:
     source: Hydrochloric acid 32 wt-% counted by mass of the solution (chlor-alkali-1 feed:HCL).
   ferric-chloride:
     activity: {name: "market for iron(III) chloride, without water, in 40% solution state", reference_product: "iron(III) chloride, without water, in 40% solution state", unit: kilogram, location: GLO}
+    open:
+      activity: ferric-chloride-scrap-iron-chlorine
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of FeCl3 (without water) from scrap
+        iron (cut-off, burden-free) and the chlorine of chlor-alkali-1; lci/open/chemicals-
+        tier0.yaml (#1756).
     source: >-
       Ferric chloride counted as FeCl3 without water, the background's basis (utility-wwtp
       feed:ferric-chloride, the phosphorus precipitant, by its link.factor). No library process
@@ -295,12 +383,25 @@ technosphere:
       wrote the reference product "iron (III) chloride, ..."), as the default background 3.11 uses.
   sodium-sulfite:
     activity: {name: "market for sodium sulfite", reference_product: "sodium sulfite", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-sulfite-soda-ash-sulfur-dioxide
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of Na2SO3 from the soda ash of soda-
+        ash-1 and SO2 of the sulfur of sulfur-recovery-1, with the CO2 of the reaction;
+        lci/open/chemicals-tier0.yaml (#1756).
     source: Sodium sulfite for brine dechlorination (chlor-alkali-1 feed:NA2SO3).
   # co2-electrolysis-bpm-1 (#331): the KOH anolyte and the merchant CO2 of the pilot skids. The
   # names follow ecoinvent 3.11 and are not checked: no ecoinvent licence (ADR 0017); install()
   # reports one that does not link.
   potassium-hydroxide:
     activity: {name: "market for potassium hydroxide", reference_product: "potassium hydroxide", unit: kilogram, location: GLO}
+    open:
+      activity: potassium-hydroxide-kcl-electrolysis
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of KOH 100 % by membrane electrolysis
+        of the library's potassium chloride, electricity and steam heat scaled from chlor-
+        alkali-1, chlorine and hydrogen allocated by mass (ASSUMED, no credit);
+        lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Potassium hydroxide counted as KOH 100 % (the background's basis); used by the
       potassium-hydroxide-1m and -5m proxies, which count the solutions.
@@ -315,6 +416,12 @@ technosphere:
     notes: "not checked: no ecoinvent licence"
   carbon-dioxide-liquid:
     activity: {name: "market for carbon dioxide, liquid", reference_product: "carbon dioxide, liquid", unit: kilogram, location: RER}
+    open:
+      activity: carbon-dioxide-liquid-capture-liquefaction
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: the dense-phase CO2 of carbon-
+        capture-1 plus an ASSUMED liquefaction electricity (the capture burden is carried,
+        not a merchant by-product's); lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Merchant liquefied CO2 (co2-electrolysis-bpm-1 feed:CO2, a fossil industrial by-product,
       ASSUMED in its DESIGN.md D-016). ASSUMED that the background's CO2 includes the capture,
@@ -322,11 +429,26 @@ technosphere:
     notes: "not checked: no ecoinvent licence"
   sulfuric-acid:
     activity: {name: "market for sulfuric acid", reference_product: "sulfuric acid", unit: kilogram, location: RER}
+    open:
+      atlas: sulfuric-acid
+      source: >-
+        The open profile (ADR 0052): the Atlas market of sulfuric acid in Europe (market:sulfuric-acid:RER,
+        markets/sulfuric-acid.yaml, supplied by sulfuric-acid-1: contact process, 98.5 wt% H2SO4, GLO), in
+        kilogram. The basis is the acid as sold: the consumers count 93 to 98 wt% acid 1:1 with this entry, and
+        98.5 wt% lies within a few percent of that, so no `content` is applied (ASSUMED; the background entry's
+        own basis, 100 % or as sold, is not checked). Shares of the market that no Atlas route covers are gaps
+        of the market, as everywhere (#1756).
     source: >-
       Sulfuric acid, contact process (chlor-alkali-1 feed:H2SO4, 98 wt-%, counted 1:1). ASSUMED
       that the background counts the acid as sold; TODO check its basis (100 % H2SO4 or not).
   sulfur-trioxide:
     activity: {name: "market for sulfur trioxide", reference_product: "sulfur trioxide", unit: kilogram, location: RER}
+    open:
+      activity: sulfur-trioxide-contact-process
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of SO3 100 % by the contact process,
+        sulfur, electricity and SO2 slip taken from sulfuric-acid-1 per kg of the SO3 in its
+        acid; lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Sulfur trioxide, liquid, from a contact plant (the SO3 part of the chlorosulfonic-acid
       estimate proxy, ADR 0039). The library's sulfuric-acid-1 makes no SO3 or oleum product: its
@@ -358,12 +480,25 @@ technosphere:
       takes precedence automatically.
   sulfur:
     activity: {name: "market for sulfur", reference_product: "sulfur", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/sulfur-recovery-1/lca/dataset.yaml, product: "product:SULF"}
+      source: >-
+        The open profile (ADR 0052): sulfur-recovery-1's sulfur (Claus recovery of acid-gas sulfur, liquid S8 at
+        160 degC, 5 bar, RER, per kg of S), pinned because no Atlas market of sulfur exists. Does not fit
+        completely: the background's sulfur is a market with solid sulfur and delivery, this is molten sulfur at
+        the plant gate (no melting, transport or storage, and the sulfur of a sour-gas plant is a co-product
+        whose burden the Atlas allocation decides). ASSUMED that this is within a screening result's
+        uncertainty (#1756).
     source: >-
       Elemental sulfur, by mass of S (sulfuric-acid-1 feed:SULFUR, molten, from Claus sulfur
       recovery). ASSUMED that the background's sulfur includes no melting or transport to the
       plant; TODO check the name and location in a recorded check.
   limestone:
     activity: {name: "market for limestone, crushed, washed", reference_product: "limestone, crushed, washed", unit: kilogram, location: RoW}
+    open:
+      activity: limestone
+      source: >-
+        The open profile (ADR 0052): crushed limestone from one quarry's electricity and diesel use (Kittipongvises 2017, its numbers as cited facts); explosives not yet counted (lci/open/metals-minerals.yaml, #1757); screening.
     source: >-
       Crushed and screened kiln-grade limestone, counted 1:1 by mass as charged (soda-ash-1
       feed:LST, 96 wt-% CaCO3, 1 % moisture). TODO check the name (crushed, washed vs. for mill)
@@ -378,6 +513,12 @@ technosphere:
     source: Coke from a coke oven plant, counted in MJ; used by the coke-kg proxy only.
   sodium-chloride-brine:
     activity: {name: "market for sodium chloride, brine solution", reference_product: "sodium chloride, brine solution", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-chloride-brine-solution-mining
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of solution-mined brine counted as
+        NaCl: the dissolution water of a 26 wt-% brine and an estimated pumping electricity;
+        lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Sodium chloride as a brine from solution mining; used by the sodium-chloride-brine-26 proxy
       only. ASSUMED that the background counts the NaCl, not the solution; TODO check its basis.
@@ -388,15 +529,31 @@ technosphere:
   # --- construction materials, in the units the datasets use ------------------------------------
   steel-sections:
     activity: {name: "market for steel, low-alloyed, hot rolled", reference_product: "steel, low-alloyed, hot rolled", unit: kilogram, location: GLO}
+    open:
+      activity: steel-sections
+      source: >-
+        The open profile (ADR 0052): the library's crude steel (iron-steel-1) plus reheating fuel, rolling electricity and scale loss from the European Commission's ferrous metals processing reference document (lci/open/metals-minerals.yaml, #1757); screening.
     source: Structural steel, carbon-steel shells and casings (ASU-1 construction:steel, equipment-cs).
   stainless-steel:
     activity: {name: "market for steel, chromium steel 18/8, hot rolled", reference_product: "steel, chromium steel 18/8, hot rolled", unit: kilogram, location: GLO}
     source: Stainless equipment (material SS*).
   aluminium:
     activity: {name: "market for aluminium, primary, ingot", reference_product: "aluminium, primary, ingot", unit: kilogram, location: "IAI Area, EU27 & EFTA"}
+    open:
+      atlas: aluminium
+      source: >-
+        The open profile (ADR 0052): the Atlas market of primary aluminium in Europe (market:aluminium:RER,
+        markets/aluminium.yaml, supplied by aluminium-1: Hall-Heroult primary ingot, unalloyed, per kg), the
+        nearest to the background's IAI Area EU27 and EFTA. Does not fit completely: the aluminium-1 chain has
+        gaps (prebaked anode, AlF3, bath, bauxite) that the open variant lists as gaps until open datasets for
+        them exist; forming (casting, rolling, brazing) is not counted, as in the entry itself (#1757).
     source: Brazed aluminium exchangers and cold box internals; primary ingot (forming not counted, screening).
   concrete:
     activity: {name: "market for concrete, normal strength", reference_product: "concrete, normal strength", unit: cubic meter, location: RoW}
+    open:
+      activity: concrete
+      source: >-
+        The open profile (ADR 0052): a C25/30 mix design on the library's cement clinker (cement-clinker-1) with limestone as the aggregate proxy, water and ASSUMED mixing electricity (lci/open/metals-minerals.yaml, #1757); screening.
     source: Plinths, foundations and ring walls (m3).
   pipe:
     proxy: pipe
@@ -417,16 +574,45 @@ technosphere:
     source: Molecular sieve 13X and activated alumina of the TSA beds; zeolite powder as the proxy.
   lube-oil:
     activity: {name: "market for lubricating oil", reference_product: "lubricating oil", unit: kilogram, location: RER}
+    open:
+      activity: lube-oil
+      source: >-
+        The open profile (ADR 0052): no open production dataset of lubricating oil exists; the
+        well-to-tank of lubricants from the UK Government GHG conversion factors 2026 (OGL v3.0), a
+        fuel-supply figure used as a screening proxy of the production burden, CO2e carried as fossil
+        CO2 (lci/open/fuels-waste.yaml, #1756).
     source: Machine lubricating oil top-up.
   1-1-1-2-tetrafluoroethane:
     activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
+    open:
+      activity: r134a-from-ethylene-chlorine-hf
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of R-134a from the library's ethylene,
+        chlorine and anhydrous HF at stoichiometry (via trichloroethylene), energy ASSUMED,
+        HCl not credited; lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Refrigerant R-134a (registry slug 1-1-1-2-tetrafluoroethane) bought as make-up for the
       losses of a refrigeration circuit (processes/utility-chiller). Not checked against a
       licensed background yet (scripts/check_mappings.py).
   lorry:
     activity: {name: "market for transport, freight, lorry, unspecified", reference_product: "transport, freight, lorry, unspecified", unit: ton kilometer, location: RER}
+    open:
+      activity: lorry-freight
+      source: >-
+        The open profile (ADR 0052): the average heavy goods vehicle of the UK Government GHG
+        conversion factors 2026 (OGL v3.0), per tonne-kilometre at the fleet's average load, location
+        GLO as a screening proxy (lci/open/lorry.yaml, #1761).
     source: Road transport of construction materials, spares and consumables.
+  diesel:
+    activity: {name: "market for diesel", reference_product: "diesel", unit: kilogram, location: RER}
+    open:
+      activity: diesel-supply
+      source: >-
+        The open profile (ADR 0052): well-to-tank of road diesel per kg from the UK Government GHG
+        conversion factors 2026 (OGL v3.0), a CO2e figure carried as fossil CO2 (lci/open/lorry.yaml, #1761).
+    source: >-
+      Road diesel bought as the fuel of a vehicle; used by the open lorry activity (lorry-freight) only.
+    notes: "not checked: no ecoinvent licence"
   platinum:
     activity: {name: "market for platinum", reference_product: "platinum", unit: kilogram, location: GLO}
     source: Platinum; used by the pt-rh-gauze proxy only.
@@ -475,6 +661,12 @@ technosphere:
       by ADR 0050); a library producer of it, once one exists, takes precedence automatically.
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
+    open:
+      activity: inert-waste-landfill
+      source: >-
+        The open profile (ADR 0052): the disposal factor of construction aggregates in landfill from
+        the UK Government GHG conversion factors 2026 (OGL v3.0), CO2e carried as fossil CO2
+        (lci/open/fuels-waste.yaml, #1760).
     treatment: true
     source: >-
       Landfill of a mineral, non-hazardous solid waste (a treatment activity, production -1):
