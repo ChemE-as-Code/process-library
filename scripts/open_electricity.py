@@ -262,13 +262,21 @@ def build(library: Path) -> str:
                     ),
                 }
             )
-    body = yaml.safe_dump(
+    body = yaml.dump(
         {"schema": "cheme-as-code/lci-open-background/v1", "activities": activities},
+        Dumper=_NoAliases,
         sort_keys=False,
         allow_unicode=True,
         width=1000,
     )
     return HEADER + body
+
+
+class _NoAliases(yaml.SafeDumper):
+    """Write repeated flows and sources in full: a reader sees each row without anchors."""
+
+    def ignore_aliases(self, data: object) -> bool:
+        return True
 
 
 def main(argv: list[str] | None = None) -> int:
