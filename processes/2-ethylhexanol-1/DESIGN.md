@@ -283,13 +283,15 @@ Amendment (2026-12-12, #1764 and the oxo-chain gaps):
   n-butyraldehyde-1. The copper and nickel catalysts stay open inputs.
 - **Synthesis gas** is linked to the shared estimate proxy synthesis-gas-h2-co-1-1 (library
   ADR 0039; lci/mappings.yaml): 0.267 kg methane and 0.733 kg CO2 per kg by CH4 + CO2 ->
-  2 CO + 2 H2, the CO2 carbon-capture-1's conditioned by-product CO2 of an ammonia plant. **The
-  proxy omits the reformer energy**: the reaction alone takes 4.12 MJ per kg of gas (+247.3
-  kJ/mol), at least 0.082 kg of methane fired (0.226 kg of fossil CO2) per kg of gas before any
-  furnace loss, about 0.040 kg of methane and 0.11 kg of CO2 per kg of 2-ethylhexanol at this
-  plant's 0.530 kg/kg (0.493 kg/kg after allocation); nor does it count the gas plant's
-  compression, CO2 removal and losses.
-  The linked burden is therefore low, an estimate marked as one (TeR 4); the gas's 1 mol%
+  2 CO + 2 H2, the CO2 carbon-capture-1's conditioned by-product CO2 of an ammonia plant.
+  **What the proxy counts** (amended later on 2026-12-12, see the next amendment): the reactants
+  and the reforming heat, 4.1185 MJ per kg of gas at the standard reaction enthalpy (+247.32
+  kJ/mol), as fired heat from natural gas (`heat-natural-gas-furnace`, the background's
+  industrial furnace with its own efficiency and combustion CO2). At this plant's 0.530 kg/kg
+  (0.493 kg/kg after allocation) that is 2.03 MJ of heat, at least 0.041 kg of methane fired and
+  0.11 kg of fossil CO2 per kg of 2-ethylhexanol. **Not counted**: furnace losses beyond the
+  background's, unrecovered sensible heat, the gas plant's compression, CO2 removal and recycle.
+  The link stays an estimate marked as one (TeR 4) and a lower bound; the gas's 1 mol%
   inerts are counted as synthesis gas (ASSUMED). A library producer of the 1:1 grade
   (`synthesis-gas/h2-co-1-1`) would take precedence; acetylene-1's H2-rich gas is another grade
   and is refused.
@@ -304,6 +306,36 @@ Amendment (2026-12-12, #1764 and the oxo-chain gaps):
   steam keeps its zero share (no heating value; the conservative bound). The light ends and
   heavies to the site's liquid fuel stay gaps: they are liquids whose fate (sale as crude
   butanol, or fuel) is a next-stage decision.
+
+Amendment (2026-12-12, open points of the oxo chain):
+
+- **Reforming heat counted.** The shared syngas proxy now takes 4.1185 MJ of fired natural-gas
+  heat per kg of gas (`use: heat-natural-gas-furnace`), allowed by ADR 0039 for its `basis:
+  non-mass` proxy. The furnace efficiency and the combustion CO2 come from the background
+  activity (ASSUMED to hold for a reformer furnace). An own stated efficiency would need a
+  proxy with an elementary CO2 output, which the schema has not got (an ADR), or a library
+  fired-heater utility. The heat is a background input, so the Atlas-foreground reference
+  impact does not change; a background-linked install counts it (n-butyraldehyde-1 D-009 gives
+  the same reasoning).
+- **Purge and per-pass conversion: searched again, not found.** The 90 % per-pass conversion,
+  0.5 % to propane and 5 % purge of D-004 stay ASSUMED. Read 2026-12-12 (Google Patents), facts
+  only:
+  - US 4 593 126 A and US 4 801 754 A (Ruhrchemie, aqueous process) give throughput and
+    space-time yield at a constant propylene partial pressure, with no conversion fraction and
+    no vent.
+  - US 4 593 127 A (Union Carbide, homogeneous low-pressure process) gives simulated vent
+    compositions and overall propylene efficiencies of 85 to 96 %, with no purge fraction and
+    no per-pass conversion.
+
+  Open reviews of aqueous biphasic hydroformylation found by search are qualitative. This
+  plant's 98.0 % of the propylene to aldehydes lies above that range; the review item of D-004
+  stands.
+- **Rhodium: searched again, not found.** No open patent or paper read gives a rhodium loss per
+  kg of aldehyde for the aqueous process:
+  - US 4 593 126 A and US 4 801 754 A give only the rhodium in the catalyst solution.
+  - US 6 863 872 B2 (Celanese) concerns a homogeneous crude.
+
+  SRC-8 and SRC-9 stay the secondary sources of the upper bound.
 
 ## Core features used and limits
 

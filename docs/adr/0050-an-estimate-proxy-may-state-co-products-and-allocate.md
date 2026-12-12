@@ -94,6 +94,10 @@ catalog's `estimated`) applies unchanged.
   registry holds prices.
 - Not decided here: a substitution credit for a proxy's co-product (option 2), co-products of a
   `non-mass` proxy, and co-products counted in another unit than kg.
+- Related, also open: a proxy has no emissions field, so a route that burns part of its feed
+  (its own combustion CO2, as the reforming heat of the synthesis-gas proxy) cannot state that
+  emission; adding one changes the proxy schema and needs its own ADR. This ADR adds outputs of
+  products only.
 
 ## Evidence
 
