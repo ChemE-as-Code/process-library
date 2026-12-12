@@ -75,6 +75,24 @@ def _exchange(activity: dict, key: str) -> dict:
     return next(e for e in activity["exchanges"] if e.get("atlas key") == key)
 
 
+# --- the library's production mixes -----------------------------------------------------------
+
+
+def test_library_route_shares_are_sourced_and_sum_to_one() -> None:
+    markets, problems = mk.load(KIT / "markets", SCHEMA, reg.load(yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))), KIT)
+    assert problems == []
+    mixes = [m for m in markets if m.statistic]
+    assert {m.code for m in mixes} >= {"market:chlorine:RER", "market:chlorine:DE"}
+    for market in mixes:
+        coverage = market.coverage()
+        assert coverage["atlas"] + coverage["proxy"] + coverage["gap"] == pytest.approx(1, abs=1e-9), market.code
+        for supplier in market.suppliers:
+            share = supplier["share"]
+            assert share["status"] in ("cited", "calculated") and share["url"].startswith("http") and share["accessed"], (market.code, supplier)
+    rer = next(m for m in mixes if m.code == "market:chlorine:RER").coverage()
+    assert (rer["atlas"], rer["gap"]) == (pytest.approx(0.822), pytest.approx(0.178))  # diaphragm and others: gaps, not renormalised
+
+
 # --- the build ---------------------------------------------------------------------------------
 
 

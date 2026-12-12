@@ -79,7 +79,9 @@ def test_library_markets_load_without_problems() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
     assert sorted(m.code for m in markets) == [
-        "market:ammonia:RER", "market:argon/gar:RER", "market:argon/lar:RER", "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET,
+        "market:ammonia:RER", "market:argon/gar:RER", "market:argon/lar:RER",
+        "market:chlorine:BE", "market:chlorine:DE", "market:chlorine:ES", "market:chlorine:FR", "market:chlorine:NL", "market:chlorine:RER",
+        "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET,
         "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER", "market:water/demineralised:GLO",
     ]
     # every number has a status and a source; nothing in the liquid markets is presented as cited

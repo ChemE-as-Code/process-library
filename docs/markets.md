@@ -230,6 +230,7 @@ not to the plant gate.
 | `market:argon/lar:RER`, `market:argon/gar:RER` | none: ASU-1 has no argon column | | | planned |
 | `market:water/demineralised:GLO` | demineralised-water-1 (400000 t/a, calculated) | on-site pipeline header, 1 km, ASSUMED (no recompression) | none counted | exported |
 | `market:ammonia:RER` | ammonia-1 (499774 t/a, calculated from the dataset) | road tanker (lorry), 100 km, ASSUMED | none counted (no open source read) | exported |
+| `market:chlorine:<region>` (RER, DE, FR, ES, BE, NL) | route shares of installed capacity, January 2026 (Euro Chlor): membrane cells (chlor-alkali-1) 68 to 100 %, diaphragm cells and other processes as gaps | none counted (no open source read; mostly used on or next to the site) | none counted | exported, the first production mixes with route shares (ADR 0047) |
 
 What is behind the numbers:
 
@@ -266,7 +267,10 @@ What is behind the numbers:
   ammonia-1 for ammonia and demineralised-water-1 for demineralised water. A market stands for
   that plant's technology (cryogenic air separation; natural-gas steam reforming with a
   Haber-Bosch loop; reverse osmosis and mixed-bed ion exchange), not for the region's actual
-  production, and the build's caveats say so.
+  production, and the build's caveats say so. The chlorine markets are the first with route
+  shares: membrane cells are chlor-alkali-1, and the diaphragm cells and Euro Chlor's other
+  processes (hydrochloric acid electrolysis, oxygen-depolarised cathodes, molten salt, alcoholates)
+  are gaps with their shares, 17.8 % of European capacity and 31.9 % of German capacity.
 
 A utility market (steam, cooling water) follows when the utility processes exist (#45). The
 first site utility with a market is demineralised water (a substance grade, see above): an
