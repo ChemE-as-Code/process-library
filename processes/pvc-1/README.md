@@ -51,9 +51,10 @@ Headline numbers and their caveats:
 - Steam is 0.91 t/t of resin (the BREF's example plant uses 0.879 t/t) and thermal energy
   2.0 GJ/t (BREF 2 to 3 GJ/t). Electricity is 139 kWh/t without the chiller. Wastewater is
   1.28 t/t (BREF 1 to 4 m3/t). All three cross-checks are in D-008.
-- The preliminary LCI links the VCM to vcm-1. The suspending agent, the initiator, the
-  short-stop, the chilled water and the vent treatment are gaps, and so is the dryer's VCM to
-  air, which has no biosphere flow identity yet: six gaps (D-011).
+- The preliminary LCI links the VCM to vcm-1 and the chilled water to the Atlas chiller
+  (`utility-chiller`). The suspending agent, the initiator, the short-stop and the vent
+  treatment are gaps, and so is the dryer's VCM to air, which has no biosphere flow identity
+  yet: five gaps (D-011).
 
 | path | what |
 |---|---|

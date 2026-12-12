@@ -373,6 +373,59 @@ def test_a_consumer_outside_the_range_is_refused(tmp_path: Path) -> None:
     assert (refused["kind"], refused["compatible"]) == ("refused", False) and "40 bar(a)" in refused["checks"]["carrier"]["text"]
 
 
+def _chilled_water_consumer(tmp: Path, temperature: float, override: dict | None = None) -> Path:
+    """The synthetic consumer with heat to chilled water (an output, ADR 0042) at *temperature*."""
+    consumer = _consumer({"carrier": {"kind": "steam", "pressure": 6.0}})
+    consumer["exchanges"].append({"key": "product:CHW", "title": "Chilled water return", "type": "output", "amount": 0.3, "unit": "kWh",
+                                  "carrier": {"kind": "cold", "temperature": temperature}})
+    library = _library(tmp, consumer)
+    path = library / "processes" / "test-consumer" / "process.yaml"
+    manifest = yaml.safe_load(path.read_text())
+    manifest["chemistry"]["utilities"] = [{"chemical": "chilled-water", "role": "utility", "inventory_key": "product:CHW"}]
+    path.write_text(yaml.safe_dump(manifest, sort_keys=False))
+    if override is not None:
+        (library / "processes" / "test-consumer" / "lca" / "mappings.yaml").write_text(yaml.safe_dump(
+            {"schema": "cheme-as-code/lci-process-mappings/v1", "exchanges": {"product:CHW": override}}, sort_keys=False))
+    return library
+
+
+def test_heat_to_chilled_water_links_the_chiller_in_its_range(tmp_path: Path) -> None:
+    """ADR 0048: chilled water is a treatment entry with the chiller's range (6 degC or warmer)."""
+    report = _build(_chilled_water_consumer(tmp_path, 10.0), tmp_path)
+    assert (report.errors, report.warnings, report.gaps) == ([], [], [])
+    chw = _exchange(_activities(tmp_path)["test-consumer:consumer:product:x"], "product:CHW")
+    assert chw["atlas activity"] == "Chilled water at 6 degC from an electric chiller"
+    assert chw["name"].startswith("chilled water service, 6 degC supply")  # the background alternative (screening proxy)
+    assert chw["amount"] == pytest.approx(0.3)  # an input of the service: the heat the plant gives to it
+
+
+def test_heat_to_colder_chilled_water_or_brine_is_a_gap(tmp_path: Path) -> None:
+    report = _build(_chilled_water_consumer(tmp_path, -15.0), tmp_path)
+    assert (report.errors, report.warnings) == ([], [])
+    (gap,) = [g for g in report.gaps if g["key"] == "product:CHW"]
+    assert "-15 degC is below the supply's 6 degC" in gap["reason"] and "ADR 0048" in gap["reason"]
+    # an override that names the entry for it is an error, as an explicit link.dataset outside the range is
+    errors = _build(_chilled_water_consumer(tmp_path / "use", -15.0, {"use": "chilled-water", "source": "test"}), tmp_path / "use").errors
+    assert any("product:CHW" in e and "outside its operating range" in e for e in errors), errors
+
+
+def test_the_chilled_water_proxy_follows_the_chiller_dataset() -> None:
+    """The proxy's amounts are the chiller's per kWh of cold (and the cooling-water proxy's pumps
+    and fans for its condenser heat), so that a change of the chiller shows here."""
+    mappings = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text())
+    proxy = {i["use"]: i["amount"] for i in mappings["proxies"]["chilled-water"]["inputs"]}
+    chiller = _amounts(_load("utility-chiller"))
+    cold = chiller["product:cold"]
+    tower = mappings["proxies"]["cooling-water"]["inputs"][0]["amount"]
+    assert proxy["electricity"] == pytest.approx((chiller["feed:electricity"] + tower * chiller["product:heat-rejected"]) / cold, rel=1e-4)
+    assert proxy["1-1-1-2-tetrafluoroethane"] == pytest.approx(chiller["feed:R134A"] / cold, rel=1e-4)
+    assert proxy["lube-oil"] == pytest.approx(chiller["consumable:lube-oil"] / cold, rel=1e-4)
+    entry = mappings["technosphere"]["chilled-water"]
+    assert entry["treatment"] is True
+    product = next(e for e in _load("utility-chiller")["exchanges"] if e["key"] == "product:cold")
+    assert entry["carrier"]["temperature"] == product["carrier"]["temperature"]
+
+
 def test_an_explicit_link_outside_the_range_is_an_error(tmp_path: Path) -> None:
     link = {"dataset": {"path": "processes/utility-steam-ng-boiler/lca/dataset.yaml", "product": "steam"}}
     consumer = _consumer({"carrier": {"kind": "steam", "pressure": 40.0}, "link": link})

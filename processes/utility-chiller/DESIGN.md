@@ -185,13 +185,16 @@ water a year, ASSUMED), infrastructure. In the plant's own assessment the inputs
 HFC-134a is characterised by core's packaged method since core#428 (L-5): 2.64164 kg CO2-eq per
 1000 kWh cold.
 
-**Consumers.** No library plant links this dataset today: 32 exchanges of 30 plants name
-`chilled-water` for an output of heat (`product:CHW`, `product:BRINE`, ...). chlor-alkali-1's
-`product:CHW` is mapped free (its chiller's power is in its auxiliary power); the other 31, of 29
-plants, are reported gaps because the shared mappings have no treatment entry for chilled water,
-and several of them are brines below 6 degC
-that this level would refuse. Linking them needs a shared decision (a treatment entry for
-`chilled-water` and colder levels), not this entry.
+**Consumers.** When this entry was written no library plant linked this dataset: the shared
+mappings had no treatment entry for chilled water. Library ADR 0048 (2026-12-12) added one,
+`chilled-water`, with this product's carrier as its operating range (6 degC; a screening proxy
+from this dataset's inputs as its background alternative). Of the 38 exchanges of 35 plants that
+named `chilled-water` for an output of heat (`product:CHW`, `product:BRINE`, ...) and were gaps
+for want of that entry, the six at 6 to
+10 degC now link this dataset; the 32 colder ones (13 chilled waters at 0 to 5 degC, 19 brines)
+stay reported gaps with the range as their reason, until a utility of their level exists.
+chlor-alkali-1's `product:CHW` keeps its own override (mapped free, its chiller's power in its
+auxiliary power).
 
 ## D-009 Scope (2026-12-03)
 
