@@ -119,29 +119,26 @@ flows:
   - {key: emission:HCN, elementary: {compartment: air, subcompartment: unspecified}, source: "0 only because complete destruction of the 0.1 % HCN slip in B-301 is ASSUMED (D-009)"}
   - {key: emission:NH3, elementary: {compartment: air, subcompartment: unspecified}, source: "0 in the stack: the NH3 slip is absorbed in C-201 and leaves with the process water (D-006, D-007)"}
 consumables:
-  - id: pt-rh-gauze
-    title: Pt/Rh 90/10 gauze pack of the converter (R-101)
-    unit: t
-    per_replacement: 0.05
-    every_years: 0.5
+  # Pt/Rh is never cut. The gauze charge itself is refined and returned (its fabrication and
+  # refining services are the cut-off gauze-fabrication-refining below); what the plant consumes
+  # is the metal lost from the gauze (review 2026-10-28-pfd-lci-review#5, D-012).
+  - id: pt-rh-gauze-loss
+    title: Pt/Rh 90/10 gauze metal lost in the converter (R-101)
+    unit: kg
+    per_year: 3
     catalyst: true
-    metals: {Pt: 0.045, Rh: 0.005}
-    missing: "no background: platinum-rhodium gauze production (and the refining of the spent gauze) not mapped yet"
-    uncertainty: {gsd2: 3.0, source: "ASSUMED inventory and campaign length: very wide"}
+    metals: {Pt: 0.9, Rh: 0.1}
+    missing: "linked in the Atlas build (lca/mappings.yaml) to the shared pt-rh-gauze proxy (platinum and rhodium by mass), per kg of metal lost; no credit for metal caught in downstream filters (D-012)"
+    uncertainty: {gsd2: 3.0, source: "the loss is an order of magnitude (US 6,096,173 A), on an ASSUMED charge and campaign; its patent's 1 to 2 year runs would give a 2 to 4 times smaller loss per year"}
     source: >-
-      ASSUMED without an open source: about 50 kg of Pt/Rh 90/10 gauze in the converters
-      (roughly 11 m2 of gauze area from the specific output of about 300 kg HCN per h and m2 of
-      US 6,596,251 B2 in air operation, several layers), renewed twice a year (the patents
-      describe the selectivity falling until the gauze is renewed). The irrecoverable platinum
-      loss per kg HCN, which drives this exchange in reality, is not known in this run (open
-      input). WHEN MAPPED (review 2026-10-28-pfd-lci-review#5): model the net, irrecoverable
-      Pt/Rh loss per kg HCN (or the charge with the refined metal returned), not the primary
-      production of the whole charge every campaign; until then this stays a gap.
-    disposal:
-      kind: recyclable
-      route: precious-metal refining of the spent gauze (refiner)
-      missing: "no background: precious-metal refining of spent Pt/Rh gauze not mapped yet"
-      source: "ASSUMED: the spent gauze and the metal caught in the downstream filters go to a precious-metal refiner"
+      3 % of the installed gauze lost per cycle, the order of the typical Andrussow loss that
+      US 6,096,173 A (Degussa, 2000, background section) states, on an ASSUMED charge of about
+      50 kg of Pt/Rh 90/10 gauze (roughly 11 m2 of gauze area from the specific output of about
+      300 kg HCN per h and m2 of US 6,596,251 B2 in air operation, several layers) renewed twice
+      a year (ASSUMED; the cycle is taken as the campaign): 0.03 x 50 kg = 1.5 kg per campaign,
+      3 kg/a. Counted as lost without recovery (an upper bound: some of it is caught in filters
+      and refined; that recovery belongs to the refiner under cut-off). Used up: no disposal
+      exchange.
   # Supplies that exist but are not flowsheet streams (review 2026-10-28-pfd-lci-review#2):
   # listed here so that each is an exchange and a gap, not silently left out. DESIGN.md D-012.
   # Boiler feed water, ASSUMED from the steam duties of process/flowsheet.yaml (D-010, D-012):
@@ -206,6 +203,8 @@ consumables:
       HCN to R-401, where the caustic neutralises it; the sodium sulfate stays in the product
       (not modelled in the flowsheet: about 39 t/a Na2SO4, 27 t/a x 142.04/98.08, about 0.08 % of
       the product mass), so no disposal exchange.
+cutoff:
+  - {id: gauze-fabrication-refining, title: "Gauze fabrication and refining of the spent gauze (service)", unit: kg, reason: "the about 50 kg gauze charge (ASSUMED) is refined and its metal returned each campaign, so its net metal consumption is the loss counted in consumables pt-rh-gauze-loss; only the weaving and refining services are left out (D-012)"}
 emission_exclusions:
   - id: fugitive-leaks
     method: equipment-leaks
@@ -242,7 +241,7 @@ operation:
   life_years: 25
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED"
 dataset:
-  version: 0.1.0
+  version: 0.2.0   # 0.2.0: the gauze metal loss in place of the gauze charge, linked (D-012)
   geography: {description: "One generic concept design; no site chosen, no country-specific data"}
   classification: {isic: "2011"}
   system_model: cutoff

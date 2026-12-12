@@ -45,8 +45,9 @@ Headline numbers and their caveats:
   or alkaline. The product is kept ammonia-free, cooled to 283 K and stabilised with about
   0.1 wt% phosphoric acid (D-013).
 - The LCI puts all burdens on the HCN (shares 1/0 against the steam, recorded deviation, D-012).
-  It links ammonia to ammonia-1 and both acid uses to phosphoric-acid-1. Chilled water, the Pt/Rh
-  gauze loss and the boiler NOx/CO are gaps. Atlas GWP100: 2.68 kg CO2-eq per kg (preliminary).
+  It links ammonia to ammonia-1, both acid uses to phosphoric-acid-1 and the Pt/Rh metal lost
+  from the gauze (3 % of the ASSUMED charge per campaign) to the shared platinum-rhodium gauze
+  proxy. Chilled water and the boiler NOx/CO are gaps. Atlas GWP100: 2.68 kg CO2-eq per kg (preliminary).
 - dl-methionine-1 and methyl-methacrylate-1 link their HCN feed to this dataset's `product:HCNP`,
   counting the HCN content (D-012).
 

@@ -17,6 +17,11 @@ technology: air-operated Andrussow converter on Pt/Rh gauze, waste heat boiler, 
   NaOH, vacuum evaporative crystallisation, steam drying, tail gas boiler; 6.25 t/h solid NaCN
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: cutoff:gauze-fabrication-refining
+  title: Gauze fabrication and refining of the spent gauze (service)
+  reason: the about 50 kg gauze charge (ASSUMED) is refined and its metal returned each campaign, so its
+    net metal consumption is the loss counted in consumables pt-rh-gauze-loss; only the weaving and refining
+    services are left out (D-012)
 - key: emission-excluded:fugitive-leaks
   title: equipment-leaks emissions of the plant
   direction: output
@@ -46,7 +51,7 @@ cutoff:
   reason: Ammonia, caustic and intermediate HCN/NaCN solution tanks (breathing to a scrubber) are not
     designed at concept stage; liquid HCN is not stored (fed directly to R-401). Open gap.
 uuid: c9b4056c-9c59-54c8-9ecc-e9fd63749206
-version: 0.1.0
+version: 0.2.0
 geography:
   description: One generic concept design; no site chosen, no country-specific data
 time:
@@ -627,59 +632,39 @@ exchanges:
     formulas:
       O2: O2
     source: stream table (S31)
-- key: consumable:pt-rh-gauze
-  title: Pt/Rh 90/10 gauze pack of the converter (R-101)
+- key: consumable:pt-rh-gauze-loss
+  title: Pt/Rh 90/10 gauze metal lost in the converter (R-101)
   type: input
-  amount: 0.0125
+  amount: 0.000375
   unit: kg
   link:
-    source: 'ASSUMED without an open source: about 50 kg of Pt/Rh 90/10 gauze in the converters (roughly
-      11 m2 of gauze area from the specific output of about 300 kg HCN per h and m2 of US 6,596,251 B2
-      in air operation, several layers), renewed twice a year (the patents describe the selectivity falling
-      until the gauze is renewed). The irrecoverable platinum loss per kg HCN, which drives this exchange
-      in reality, is not known in this run (open input). WHEN MAPPED (review 2026-10-28-pfd-lci-review#5):
-      model the net, irrecoverable Pt/Rh loss per kg HCN (or the charge with the refined metal returned),
-      not the primary production of the whole charge every campaign; until then this stays a gap.'
-    missing: 'no background: platinum-rhodium gauze production (and the refining of the spent gauze) not
-      mapped yet'
+    source: '3 % of the installed gauze lost per cycle, the order of the typical Andrussow loss that US
+      6,096,173 A (Degussa, 2000, background section) states, on an ASSUMED charge of about 50 kg of Pt/Rh
+      90/10 gauze (roughly 11 m2 of gauze area from the specific output of about 300 kg HCN per h and
+      m2 of US 6,596,251 B2 in air operation, several layers) renewed twice a year (ASSUMED; the cycle
+      is taken as the campaign): 0.03 x 50 kg = 1.5 kg per campaign, 3 kg/a. Counted as lost without recovery
+      (an upper bound: some of it is caught in filters and refined; that recovery belongs to the refiner
+      under cut-off). Used up: no disposal exchange.'
+    missing: linked in the Atlas build (lca/mappings.yaml) to the shared pt-rh-gauze proxy (platinum and
+      rhodium by mass), per kg of metal lost; no credit for metal caught in downstream filters (D-012)
   uncertainty:
     gsd2: 3.0
-    source: 'ASSUMED inventory and campaign length: very wide'
-  source: 'ASSUMED without an open source: about 50 kg of Pt/Rh 90/10 gauze in the converters (roughly
-    11 m2 of gauze area from the specific output of about 300 kg HCN per h and m2 of US 6,596,251 B2 in
-    air operation, several layers), renewed twice a year (the patents describe the selectivity falling
-    until the gauze is renewed). The irrecoverable platinum loss per kg HCN, which drives this exchange
-    in reality, is not known in this run (open input). WHEN MAPPED (review 2026-10-28-pfd-lci-review#5):
-    model the net, irrecoverable Pt/Rh loss per kg HCN (or the charge with the refined metal returned),
-    not the primary production of the whole charge every campaign; until then this stays a gap.'
+    source: the loss is an order of magnitude (US 6,096,173 A), on an ASSUMED charge and campaign; its
+      patent's 1 to 2 year runs would give a 2 to 4 times smaller loss per year
+  source: '3 % of the installed gauze lost per cycle, the order of the typical Andrussow loss that US
+    6,096,173 A (Degussa, 2000, background section) states, on an ASSUMED charge of about 50 kg of Pt/Rh
+    90/10 gauze (roughly 11 m2 of gauze area from the specific output of about 300 kg HCN per h and m2
+    of US 6,596,251 B2 in air operation, several layers) renewed twice a year (ASSUMED; the cycle is taken
+    as the campaign): 0.03 x 50 kg = 1.5 kg per campaign, 3 kg/a. Counted as lost without recovery (an
+    upper bound: some of it is caught in filters and refined; that recovery belongs to the refiner under
+    cut-off). Used up: no disposal exchange.'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   metals:
-    Pt: 0.045
-    Rh: 0.005
-- key: disposal:consumable.pt-rh-gauze
-  title: 'Disposal: Pt/Rh 90/10 gauze pack of the converter (R-101) (precious-metal refining of the spent
-    gauze (refiner))'
-  type: output
-  amount: 0.0125
-  unit: kg
-  free: true
-  streams:
-  - consumable:pt-rh-gauze
-  source: 'ASSUMED: the spent gauze and the metal caught in the downstream filters go to a precious-metal
-    refiner'
-  pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
-  treatment:
-    kind: recyclable
-    route: precious-metal refining of the spent gauze (refiner)
-  metals:
-    Pt: 0.045
-    Rh: 0.005
+    Pt: 0.9
+    Rh: 0.1
 - key: consumable:bfw-export
   title: Boiler feed water (demineralised, deaerated) leaving as the exported MP steam
   type: input
@@ -846,8 +831,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:11f69b5acb52a4b7c57bac55e52bbd7b00c8b2a4f2fb7520d33048c5053653e5
-    lca/lca.yaml: sha256:2a949e30edf3f323460894d260ca2fc14a5225c0a3825f8f2601c415e1cf6bc0
-    process.yaml: sha256:3d5499179cce1568a7f14d71f389755bb139a4cd8fbea4d5680e875822ddaa87
+    lca/lca.yaml: sha256:44803ddcaa97893b741c54e1841dc4f9dfce0b34a3aa9cc678bc4fba2a88eb7b
+    process.yaml: sha256:3ff3b3778e81cbec9e15f4284be1824f53867d41709de05b5dc1010bd98b1661
     process/flowsheet.yaml: sha256:d4fcc591402f1b379dbba36a1457cd64c95d032e56da91aa799df7bcd77b1bde
     process/materials.yaml: sha256:3096a2fcec28ae0584bbf2dcbebc58e157a168f86a0eb5e9c0f01310fd129b7e
     process/simulation.yaml: sha256:d773c443221e9940e748ac8c8d9debde69570cc7ca14baec7f25b8d24620dc8d

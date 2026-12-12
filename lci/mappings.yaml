@@ -358,8 +358,43 @@ technosphere:
   pt-rh-gauze:
     proxy: pt-rh-gauze
     source: >-
-      Precious-metal catalyst gauze lost in ammonia oxidation (nitric-acid-1 consumable:pt-rh-gauze-loss),
-      counted by mass of the alloy. Precious metal catalysts are never cut (docs/system-model.md).
+      Precious-metal catalyst gauze lost in ammonia oxidation (nitric-acid-1 consumable:pt-rh-gauze-loss)
+      and in the Andrussow converter (hydrogen-cyanide-1 and sodium-cyanide-1
+      consumable:pt-rh-gauze-loss), counted by mass of the alloy. Precious metal catalysts are
+      never cut (docs/system-model.md).
+  # Catalyst metals as their oxides, for the ADR 0039 component proxies of catalysts. Each name was
+  # confirmed to exist in ecoinvent 3.11 cut-off (GLO, kilogram) in ecoinvent's public
+  # Correspondence File v3.10.1 - v3.11 (Cut-off sheet, the 3.11 columns, read 2026-12-12); not
+  # checked with scripts/check_mappings.py (no licence). Bismuth, caesium and iron oxide have no
+  # market activity in that file, so the Bi-Mo, Fe-Bi-Mo and Cs-W catalysts stay gaps.
+  molybdenum-trioxide:
+    activity: {name: "market for molybdenum trioxide", reference_product: "molybdenum trioxide", unit: kilogram, location: GLO}
+    source: >-
+      Molybdenum trioxide (MoO3), the molybdenum of a catalyst counted as its oxide; used by the
+      cobalt-molybdenum-catalyst proxy. ASSUMED that the background counts MoO3 as 100 %.
+    notes: "name and location confirmed in ecoinvent's public correspondence file v3.10.1 - v3.11 (cut-off); not checked: no ecoinvent licence"
+  cobalt-oxide:
+    activity: {name: "market for cobalt oxide", reference_product: "cobalt oxide", unit: kilogram, location: GLO}
+    source: >-
+      Cobalt oxide, the cobalt of a catalyst counted as its oxide; used by the
+      cobalt-molybdenum-catalyst proxy. ASSUMED that the background's cobalt oxide stands for the
+      CoO the catalyst compositions state (the background does not name the oxidation state).
+    notes: "name and location confirmed in ecoinvent's public correspondence file v3.10.1 - v3.11 (cut-off); not checked: no ecoinvent licence"
+  cobalt-molybdenum-catalyst:
+    proxy: cobalt-molybdenum-catalyst
+    source: >-
+      Cobalt-molybdenum oxide on alumina hydrotreating catalyst (registry
+      cobalt-molybdenum-catalyst), as charged (oxide form): no library process makes it and no
+      background activity is curated for it, so the estimate proxy below stands for it (ADR 0039).
+      Used by hydrotreating-1 (consumable:como-catalyst) and methanethiol-1
+      (consumable:h2s-catalyst).
+  hydroquinone:
+    proxy: hydroquinone
+    source: >-
+      Hydroquinone (registry hydroquinone), the polymerisation inhibitor of acrolein-1 and
+      acrylic-acid-1: no library process makes it and no background activity is curated for it,
+      so the estimate proxy below stands for it (ADR 0039, with its co-product acetone allocated
+      by ADR 0050); a library producer of it, once one exists, takes precedence automatically.
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
     treatment: true
@@ -645,6 +680,57 @@ proxies:
       feed preheat, compression, CO2 removal and recycle, losses and transport. So the proxy is
       low by at least that amount: an estimate, never a design value. Used by n-butyraldehyde-1
       and 2-ethylhexanol-1 for feed:SYN (their DESIGN.md D-009 and D-010).
+  cobalt-molybdenum-catalyst:
+    name: "cobalt-molybdenum oxide on alumina catalyst, by its components (Atlas estimate proxy)"
+    reference_product: "cobalt-molybdenum-alumina catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: cobalt-molybdenum-catalyst
+    basis: mass
+    inputs:
+      - {use: molybdenum-trioxide, amount: 0.14, source: "14 wt% MoO3, ASSUMED at the midpoint of the 12 to 16 wt% that US 4,097,413 A (Union Oil, 1978, background) gives for virtually all commercial cobalt-molybdenum-alumina catalysts"}
+      - {use: cobalt-oxide, amount: 0.035, source: "3.5 wt% CoO, ASSUMED at the midpoint of the 2 to 5 wt% of the same passage of US 4,097,413 A"}
+      - {dataset: {path: processes/alumina-1/lca/dataset.yaml, product: "product:ALU"}, amount: 0.833333, content: {component: Al2O3, fraction: 0.99}, source: "the alumina support, the rest of the catalyst's mass: 1 - 0.14 - 0.035 = 0.825 kg Al2O3, counted by the Al2O3 of the library's alumina-1 (smelter-grade, 99.0 wt% Al2O3): 0.825 / 0.99 kg. ASSUMED that Bayer alumina stands for the gamma-alumina support; its precipitation as a pseudo-boehmite, extrusion and calcination are not counted"}
+    source: >-
+      Estimate of a cobalt-molybdenum hydrotreating catalyst as charged (oxide form), by its
+      components: MoO3 and CoO on an alumina support, the support counted (US 4,097,413 A: 12 to
+      16 wt% MoO3 and 2 to 5 wt% CoO on alumina in virtually all commercial ones; the midpoints
+      ASSUMED). Not counted: the impregnation salts (ammonium molybdate and cobalt nitrate, made
+      from the oxides or metals) and their NOx and ammonia, the support's forming, drying and
+      calcination, promoters (phosphorus), the sulfiding, packaging and transport; so the proxy
+      is low by an unknown amount. Used by hydrotreating-1 (consumable:como-catalyst, D-011 there)
+      and methanethiol-1 (consumable:h2s-catalyst, D-012 there).
+  hydroquinone:
+    name: "hydroquinone, by the diisopropylbenzene (Hock) route, acetone co-product allocated (Atlas estimate proxy)"
+    reference_product: "hydroquinone, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: hydroquinone
+    basis: stoichiometric
+    reaction: "C6H6 + 2 C3H6 + 2 O2 -> C6H6O2 + 2 C3H6O"
+    inputs:
+      - {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:BENZENE"}, amount: 0.710365, content: {component: BZ, fraction: 0.998648}, source: "78.114 / 110.112 = 0.709405 kg benzene per kg hydroquinone by the reaction (registry molar masses, IUPAC 2021), counted by the benzene of the library's btx-1 (99.86 wt%): 0.709405 / 0.998648 kg"}
+      - {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, amount: 0.767465, content: {component: C3H6, fraction: 0.995916}, source: "2 x 42.081 / 110.112 = 0.764331 kg propylene per kg hydroquinone by the reaction (registry molar masses), counted by the propylene of the library's propylene-pdh-1 (99.59 wt%): 0.764331 / 0.995916 kg"}
+      - {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, amount: 0.583289, content: {component: O2, fraction: 0.996401}, source: "2 x 31.998 / 110.112 = 0.581190 kg O2 per kg hydroquinone by the reaction (registry molar masses), counted by the O2 of the library's asu-1 gaseous oxygen (99.64 wt%): 0.581190 / 0.996401 kg. US 4,801,758 A oxidises with oxygen; ASSUMED from an air separation unit (a plant oxidising with air takes it free, so this counts the ASU's power on top)"}
+    coproducts:
+      - {chemical: acetone, amount: 1.054926, source: "2 x 58.080 / 110.112 kg acetone per kg hydroquinone by the reaction (registry molar masses): the acid cleavage of the dihydroperoxide gives two acetone per hydroquinone (US 4,801,758 A)"}
+    allocation:
+      method: mass
+      source: >-
+        docs/system-model.md section 2, step 3: no price of hydroquinone or acetone is recorded
+        in the registry (docs/registry.md, missing prices), so the hierarchy falls back to mass:
+        hydroquinone takes 1 / 2.054926 = 0.4866 of the route's inputs.
+    source: >-
+      Stoichiometric estimate of hydroquinone by the Hock route: benzene alkylated with propylene
+      to p-diisopropylbenzene (the cumene chemistry), oxidised with oxygen to its dihydroperoxide,
+      which is cleaved with acid to hydroquinone and two acetone (US 4,801,758 A, Neste, 1989:
+      oxidation with oxygen, the p-dihydroperoxide crystallised, acid cleavage, acetone
+      co-product). The phenol and hydrogen peroxide route
+      (catechol co-product) is not used: its catechol/hydroquinone split varies by process. Not
+      counted: the selectivity losses (the meta isomer and monohydroperoxides, recycled or lost),
+      the solvent (methyl isobutyl ketone), the acid catalyst, the heat, utilities, purification
+      and transport; so the proxy is low by an unknown amount. Used by acrolein-1
+      (consumable:hydroquinone-inhibitor, D-011 there) and acrylic-acid-1 (feed:HQ).
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the

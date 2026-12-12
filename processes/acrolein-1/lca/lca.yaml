@@ -103,7 +103,7 @@ consumables:
     title: Hydroquinone, polymerisation inhibitor of the recovery columns and the product
     unit: kg
     per_year: 90000
-    missing: "not mapped (D-011, D-014): no library process makes hydroquinone, and no ADR 0039 estimate proxy is sound: every open route has a co-product (acetone by diisopropylbenzene oxidation, catechol and water from phenol and hydrogen peroxide), which a proxy's mass-basis inputs cannot carry. Connect to: hydroquinone, per kg"
+    missing: "linked in the Atlas build by its registry slug to the estimate proxy hydroquinone (the diisopropylbenzene route from btx-1's benzene, propylene-pdh-1's propylene and asu-1's oxygen, the acetone co-product allocated by mass; ADR 0039, ADR 0050), per kg (D-011, D-014)"
     source: "ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically used to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in the original); the column dosing is taken to leave with the product (D-011)"
   # A catalyst is never cut: counted with an ASSUMED charge and life until sourced ones exist.
   - id: oxidation-catalyst
@@ -112,7 +112,7 @@ consumables:
     per_replacement: 35000
     every_years: 4
     catalyst: true
-    missing: "not mapped (D-014): no library process makes it, and no estimate proxy is sound: its metal contents are not known for this design and the library has no producer or background entry of a molybdenum or bismuth compound, the catalyst's main metals, to build one from. Connect to: manufacture of a multicomponent Mo-Bi-Fe-Co oxide catalyst coated on inert carriers, per kg"
+    missing: "not mapped (D-014): no library process makes it, and no ADR 0039 estimate proxy by components is sound: the background has MoO3 and cobalt oxide (lci/mappings.yaml) but no bismuth or iron compound (none in ecoinvent 3.11 cut-off), and bismuth, a critical raw material, cannot be cut; its metal contents are not known for this design either. Connect to: manufacture of a multicomponent Mo-Bi-Fe-Co oxide catalyst coated on inert carriers, per kg"
     disposal: {kind: waste, route: "spent catalyst returned for molybdenum and bismuth recovery", missing: "not mapped yet (D-014); connect to: metal recovery from spent molybdenum catalyst, per kg", source: "ASSUMED: the whole replaced charge leaves as spent catalyst"}
     source: "ASSUMED (D-014): about 29.5 m3 of coated catalyst, the 20.8 m3 of US 5,821,390 A Example A (15 700 tubes of 25 mm with 2.7 m of catalyst for 40 960 m3(STP)/h, about 1970 1/h) scaled to this reactor's 58 050 m3(STP)/h, at 1.2 t/m3 bulk density (ASSUMED), replaced every 4 years (ASSUMED; no open catalyst life read)"
 emission_exclusions:
@@ -123,7 +123,7 @@ emission_exclusions:
   - {id: incinerator-pollutants, method: combustion, equipment: [X-502], reason: "the NOx, CO and products of incomplete combustion of the acid-water incinerator are not estimated (no open emission factor read for this design); the flowsheet carries its CO2, water and the 0.01 % unburnt organics and methane (D-016)"}
   - {id: catalyst-change, method: non-routine, equipment: [R-101], reason: "the Bi-Mo catalyst is replaced every few years; the dust and organics released when the tubes are emptied and refilled are not estimated (D-014)"}
 dataset:
-  version: 0.2.0   # 0.2.0: the acid water burnt in the foreground incinerator (D-016)
+  version: 0.3.0   # 0.2.0: the acid water burnt in the foreground incinerator (D-016); 0.3.0: hydroquinone linked to its estimate proxy (D-011)
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
   geography: {description: "Generic petrochemical site with a propylene supply and a steam header, not chosen (GLO); one design case"}
