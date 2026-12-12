@@ -16,7 +16,7 @@ is the boundary (D-001), the product (D-005) and the column model (D-008).
 Facts are restated in our own words; nothing is copied. "Read" means the passage named was read
 in this work or in 2-ethylhexanol-1's (its source register, whose rows SRC-1 to SRC-7 are the
 same works). The ids keep 2-ethylhexanol-1's numbering; its SRC-4 (registry identifiers) is not
-needed here, and SRC-8 is new.
+needed here, and SRC-8 and SRC-9 are new.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ needed here, and SRC-8 is new.
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | the formation enthalpies, heats of vaporization and heat capacities of 2-ethylhexanol-1's SRC-6 for the components of this plant (propylene, propane, CO, hydrogen, nitrogen, n- and isobutanal, water, butyl butyrate); liquid densities of n-butanal at 391 K (703 kg/m3) and propylene at 298 K (506 kg/m3); the isobutanal vapour pressure behind D-005's head pressure | open-source packages queried in #511; single values, facts only, with their source; not open data (library ADR 0037) | materials, reactions, scripts/balance.py |
 | SRC-7 | Ullmann's Encyclopedia of Industrial Chemistry, "Butanals"; Cornils and Kuntz's reviews of the Ruhrchemie/Rhone-Poulenc process | - | not read (licensed); leads for the per-pass conversion, the rhodium losses and the merchant n-butanal grade | route lead only |
 | SRC-8 | DWSIM 9.0.5 (GPL-3.0), in cheme-as-code's Docker image | its NRTL package and compound data (n-butanal, 2-methylpropanal, n-hexyl acetate), its shortcut column (Fenske-Underwood-Gilliland) | open-source software, run here | D-005, D-008 |
+| SRC-9 | US 7 935 850 B2, R. F. Caers, E. T. A. Van Driessche (ExxonMobil Chemical Patents Inc.), priority 2004-03-22: Process for hydroformylation of propylene, https://patents.google.com/patent/US7935850 | Table 1, a calculated material balance of a low-pressure Rh oxo plant with gas recycle and vent to fuel: propylene feed 0.642 and 0.683 kg, vent 0.078 and 0.120 kg per kg of n- plus isobutyraldehyde at 99.5 and 95.0 mol% propylene; syngas H2/CO 1.18 with 2 mol% methane and CO2; the loss mainly the propane purge, which takes propylene with it | read 2026-12-12 (Google Patents); patent, facts only | D-009 (benchmark) |
 
 ## D-001 Route, boundary and why a process of its own (2026-12-12)
 
@@ -203,6 +204,15 @@ Consumer (2026-12-12): trimethylolpropane-1's n-butyraldehyde feed (`feed:BA`, w
 n-butanal) links to this dataset's `product:NBAL` with `content: {component: NBAL, fraction:
 0.987182}` (ADR 0043): 1.013 kg of product per kg of n-butanal counted, the heavies and the
 isobutanal bought with it.
+
+Benchmarks (`benchmarks/oxygenates.yaml`): the propylene feed per kg of n- plus isobutanal,
+0.591 kg/kg, and the off-gas, 0.031 kg/kg, are bound to the calculated plant balance of a
+low-pressure Rh oxo plant (SRC-9): 0.642 to 0.683 kg/kg of propylene and 0.078 to 0.120 kg/kg of vent at 99.5
+to 95.0 mol% propylene. Both values lie below the range, explained there: this plant turns
+99.3 % of the propylene fed into aldehydes because D-004's stripping and 5 % purge are
+ASSUMED, where the reference vents propane with propylene and converts about 94.6 %. The
+difference is a review item of D-004 (and of 2-ethylhexanol-1's D-004), not a sourced advantage
+of the aqueous process.
 
 Open inputs (not inventoried, not cut off): the rhodium lost from the catalyst phase (R-101
 holds about 33 kg) and the TPPTS make-up. No open source read here gives their rates; a

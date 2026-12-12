@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 174 public process folders: 174 engineering projects (a `plant.yaml` with a process
+The table lists 175 public process folders: 175 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -145,6 +145,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`mtbe-1`](processes/mtbe-1/) | Methyl tert-butyl ether by catalytic distillation of a C4 raffinate with methanol over acidic resin (500 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`mto-olefins-1`](processes/mto-olefins-1/) | Ethylene and propylene from methanol by MTO in a fluidised bed with catalyst regeneration (1800 kt/a methanol, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`n-bromosuccinimide-1`](processes/n-bromosuccinimide-1/) | N-Bromosuccinimide by semi-batch bromination of succinimide in aqueous NaOH, precipitation, reslurry wash and filter-drying (500 t/a, the first batch entry) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
+| [`n-butyraldehyde-1`](processes/n-butyraldehyde-1/) | n-Butyraldehyde by propylene hydroformylation (aqueous Rh/TPPTS) and n/iso-butanal distillation (120 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`natural-gas-processing-1`](processes/natural-gas-processing-1/) | Natural gas processing (amine CO2 removal, TEG dehydration, turbo-expander NGL recovery) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`neopentyl-glycol-1`](processes/neopentyl-glycol-1/) | Neopentyl glycol by aldol addition of isobutyraldehyde and formaldehyde with triethylamine and hydrogenation of hydroxypivaldehyde over copper chromite, caustic treatment, amine recovery and vacuum distillation (80 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`nitric-acid-1`](processes/nitric-acid-1/) | Weak nitric acid by dual-pressure ammonia oxidation (1000 t/d HNO3 as 60 wt% acid) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
