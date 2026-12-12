@@ -173,7 +173,8 @@ def test_allocation_and_links(streams, mw):
 
 def test_syngas_proxy_is_stoichiometric():
     """The shared proxy: CH4 + CO2 -> 2 CO + 2 H2 by the registry's molar masses, the methane
-    counted by volume at natural-gas-kg's density; acetylene-1's H2-rich gas is another grade."""
+    counted by volume at natural-gas-kg's density, the reforming heat as fired natural-gas heat;
+    acetylene-1's H2-rich gas is another grade."""
     mappings = _load("lci/mappings.yaml", KIT)
     proxy = mappings["proxies"]["synthesis-gas-h2-co-1-1"]
     reg = {c["slug"]: c for c in _load("chemicals/chemicals.yaml", KIT)["chemicals"]}
@@ -186,6 +187,11 @@ def test_syngas_proxy_is_stoichiometric():
     assert amounts["product:CO2"] == pytest.approx(m["carbon-dioxide"] / gas, abs=1e-6)
     assert proxy["chemical"] == "synthesis-gas" and proxy["basis"] == "non-mass"
     assert "reforming heat" in proxy["source"]
+    # the reforming heat as fired natural-gas heat at the standard reaction enthalpy
+    # (CH4 -74.873 NIST-JANAF; CO2 -393.51, CO -110.53 kJ/mol CODATA), MJ per kg of gas
+    dh = 2 * -110.53 - (-74.873) - (-393.51)
+    assert amounts["heat-natural-gas-furnace"] == pytest.approx(dh / gas, abs=1e-4)
+    assert mappings["technosphere"]["heat-natural-gas-furnace"]["activity"]["unit"] == "megajoule"
     grades = {g["slug"] for g in reg["synthesis-gas"]["grades"]}
     assert {"h2-co-1-1", "acetylene-pox"} <= grades
     assert _load("chemicals/chemicals.yaml", KIT)["flow_grades"]["acetylene-1/product:SYNGAS"] == "synthesis-gas/acetylene-pox"
