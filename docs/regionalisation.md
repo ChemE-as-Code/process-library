@@ -92,8 +92,12 @@ recorded with the implementation.
 The world regions follow common LCI practice (for example `RER` for Europe, `RNA` for North
 America, `RAS` for Asia, `RLA` for Latin America, `RAF` for Africa, `RME` for the Middle East);
 the exact list, and which country belongs where, is a data file of the library with its source.
-Today the markets schema allows ISO 3166-1 alpha-2 codes, `GLO`, `RER` and `RoW`; the schema is
-extended with the implementation.
+Today the markets schema allows ISO 3166-1 alpha-2 codes, `GLO`, `RoW` and the world regions
+`RER`, `RNA`, `RLA`, `RAS`, `RME`, `RAF` and `OCE` (Oceania), so that a statistic of a world
+region can be filed ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)); each
+such market states its countries in `statistic.area`. The country membership and the fallback
+from a country to its world region come with #1752; until then a world-region market is chosen
+only by a consumer located in that code, and a country falls back to `GLO`, then `RER`, as before.
 
 **Fallback rule.** A link asks for the most specific region (the site's country). If no target
 exists there, it tries the parent region, then `GLO`. Every fallback is written into the install
@@ -106,7 +110,7 @@ markets.
 *Today (#1751, [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)): the format,
 the build and the coverage report; statistics for chlorine, crude steel, ammonia, hydrogen,
 methanol, ethanol, primary aluminium, polyvinyl chloride, propylene, sulfuric acid, soda ash,
-titanium dioxide and cement clinker ([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
+titanium dioxide, cement clinker and wood pulp ([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
 `production-mix` layer of [Markets](markets.md): the producers of one product grade in one
 region, weighted by production. Regionalised, it answers "which routes make this product in this
 region, and in what proportion".

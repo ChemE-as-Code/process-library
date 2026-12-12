@@ -51,6 +51,14 @@ ROUTE_SHARE_STATUS = ("cited", "calculated")
 COVERED_BY = ("atlas", "proxy", "gap")
 #: A consumer in a region without its own market links to the first of these that exists.
 FALLBACK_REGIONS = ("GLO", "RER")
+#: The world regions a market may cover besides a country, GLO and RoW (ecoinvent-style codes,
+#: docs/regionalisation.md section 4). Which country belongs to which is #1752's data file; until
+#: then a world-region market is chosen only by a consumer located in that very code (``choose``),
+#: and a country never falls back to its world region.
+WORLD_REGIONS = {
+    "RER": "Europe", "RNA": "North America", "RLA": "Latin America and the Caribbean", "RAS": "Asia",
+    "RME": "Middle East", "RAF": "Africa", "OCE": "Oceania",
+}
 LAYERS = {
     "technology": "technology-specific: one technology, one region",
     "production-mix": "production mix: the region's producers weighted by production volume",
@@ -182,6 +190,8 @@ def _check(market: Market, products: reg.Registry) -> list[str]:
         problems.append("a route without an Atlas process (gap, proxy) belongs in a production mix with route shares (statistic: basis, year)")
     if statistic:
         problems.extend(_route_problems(suppliers))
+        if market.region in WORLD_REGIONS and not statistic.get("area"):
+            problems.append(f"{market.region} has no country list yet (#1752): a world region's statistic states the area it covers (statistic.area)")
     layer = market.layer
     if layer == "technology":
         if not data.get("technology"):
@@ -294,7 +304,9 @@ def choose(markets: list[Market], chemical: str, grade: str | None, location: st
     other regional markets of the product: the market of the consumer's region, else the first
     of :data:`FALLBACK_REGIONS`, else the only one, unless that one holds the route shares of
     another region (ADR 0047: a region is never given another region's shares; the fallback to
-    ``GLO`` and ``RER`` is the hierarchy). None when there is none, or when only markets of
+    ``GLO`` and ``RER`` is the hierarchy). A world region (:data:`WORLD_REGIONS`) other than
+    ``RER`` is matched only as the consumer's own location: no country is mapped to its world
+    region before #1752. None when there is none, or when only markets of
     other regions exist (the caller reports it). Technology markets and planned markets are
     never chosen by default; neither is a market whose only Atlas supplier is *exclude* (the
     consumer's own process; its gap and proxy routes do not count)."""

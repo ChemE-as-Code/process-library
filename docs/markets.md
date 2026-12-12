@@ -37,7 +37,7 @@ one file per substance with any number of markets:
 schema: cheme-as-code/markets/v1
 markets:
   - product: nitrogen/lin          # a registry slug or <slug>/<grade>
-    region: RER                    # ISO 3166-1 alpha-2, GLO, RER, RoW
+    region: RER                    # ISO 3166-1 alpha-2, GLO, a world region (RER, RNA, RLA, RAS, RME, RAF, OCE), RoW
     layer: production-mix
     consumption: {equals_production: true, reason: "..."}
     suppliers:
@@ -121,6 +121,13 @@ the library has a process of it or not:
   only the per-route figures in our own form, never a source's table.
 - **A region whose routes are all gaps** has no Atlas supplier: it is `planned`, and keeps its
   sourced gap routes.
+- **World regions.** A statistic of a world region (`RNA`, `RLA`, `RAS`, `RME`, `RAF`, `OCE`, and
+  `RER`) states the countries it covers in `statistic.area`: the regions have no country list
+  yet (#1752). A statistic of another grouping (an association's region, such as IAI's Gulf
+  Cooperation Council) is filed under the nearest code with its area.
+- **Grades.** A market of the substance (no grade) takes a supplier's product of one grade of it
+  when the supplier makes the substance under no other grade: `market:wood-pulp:<region>` takes
+  kraft-pulp-1's `wood-pulp/bleached-kraft`. A market of a grade takes only that grade.
 - **Coverage.** `datapackage.json` `markets[].coverage` gives the statistic and the share of the
   region's production covered by Atlas processes (`atlas`), proxies (`proxy`) and gaps (`gap`),
   with every route (`routes`); a market without a statistic gives `null`, since it states no
@@ -153,7 +160,9 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    only the substance) is the default target: the market of the consumer's region, else `GLO`,
    else `RER`, else the only one (`markets.choose`), unless that one holds another country's route
    shares ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)). A market supplied
-   only by the consumer's own process is never chosen.
+   only by the consumer's own process is never chosen. A world-region market (`RAS`, `RAF`, ...)
+   is chosen only by a consumer located in that code: countries are not mapped to their world
+   region before the hierarchy of #1752.
 3. **The plant** stays beside the market (`atlas plant activity`) for pinning:
    `install(prefer_atlas="plant")` links every Atlas input to its plant, and
    `install(pin=["<activity code>"])` (or `"<code>/<atlas key>"`) pins single inputs. A dataset
@@ -232,18 +241,19 @@ not to the plant gate.
 | `market:water/demineralised:GLO` | demineralised-water-1 (400000 t/a, calculated) | on-site pipeline header, 1 km, ASSUMED (no recompression) | none counted | exported |
 | `market:ammonia:RER` | route shares of the EU's hydrogen capacity for ammonia, 2025 (European Hydrogen Observatory): steam reforming (ammonia-1) 99.4 %, electrolysis and by-product hydrogen as gaps | road tanker (lorry), 100 km, ASSUMED | none counted (no open source read) | exported |
 | `market:ammonia:<region>` (GLO, IN, US; CN) | IEA Ammonia Technology Roadmap, 2020: natural gas (ammonia-1) 72 %, coal, oil products and other routes as gaps; China 85 % coal; India all natural gas (CEEW, 2023); United States 97.6 % natural gas, petroleum coke 2.4 % as an upper bound (EPA and a Form 10-K, 2023) | none counted | none counted | exported; CN planned |
-| `market:aluminium:<region>` (GLO, CN, CA, RER) | primary aluminium, all Hall-Héroult (aluminium-1), with the smelters' 2019 power mix (IAI) in the statistic's note; aluminium-1 takes its site's grid electricity | none counted | none counted | exported (primary aluminium only) |
+| `market:aluminium:<region>` (GLO, CN, CA, RER, RAF, RAS, RME, RNA, OCE, RLA) | primary aluminium, all Hall-Héroult (aluminium-1), with the smelters' 2019 power mix (IAI) in the statistic's note; IAI's regions are filed under the world-region codes with their countries in `statistic.area` (Russia and Eastern Europe has no code and is left out); aluminium-1 takes its site's grid electricity | none counted | none counted | exported (primary aluminium only) |
 | `market:ethanol:<region>` (RER, BR, AR, US, IN; TH) | fermentation ethanol by feedstock: corn (bioethanol-1) 27 to 99 %, wheat, other cereals, sugarcane, sugar beet, molasses, cassava and lignocellulosic ethanol as gaps (ePURE 2024, Conab 2025/26, Argentina 2025, EIA 2024, India 2024-25, Thailand 2025) | none counted | none counted | exported; TH planned (no corn) |
 | `market:chlorine:<region>` (RER, DE, FR, ES, BE, NL; CN, JP, IN; US) | route shares of installed capacity, January 2026 (Euro Chlor): membrane cells (chlor-alkali-1) 68 to 100 %, diaphragm cells and other processes as gaps; China 2019, Japan 1999 and India 2011 from national statements; US half diaphragm cells (2026) | none counted (no open source read; mostly used on or next to the site) | none counted | exported, the first production mixes with route shares (ADR 0047); US planned |
 | `market:crude-steel:<region>` (GLO, RER, 17 countries; SA, EG) | worldsteel, 2025 production by process: oxygen route (iron-steel-1) 4 to 89 %, electric furnaces and other processes as gaps | none counted | none counted | exported; SA and EG planned (electric furnaces only) |
-| `market:hydrogen:<region>` (GLO, RER, US; CN) | IEA Global Hydrogen Review 2026 (GLO 2025), European Hydrogen Observatory (EU capacity 2025), US DOE: natural-gas reforming (hydrogen-1) 61 to 95 %, coal, by-product hydrogen, electrolysis as gaps; China 60 % coal | none counted | none counted | exported; CN planned |
+| `market:hydrogen:<region>` (GLO, RER, US, RAF; CN) | IEA Global Hydrogen Review 2026 (GLO 2025, Africa 2024), European Hydrogen Observatory (EU capacity 2025), US DOE: natural-gas reforming (hydrogen-1) 61 to 95 %, coal, by-product hydrogen, electrolysis as gaps; China 60 % coal | none counted | none counted | exported; CN planned |
 | `market:methanol:<region>` (GLO, CN, EG; RER, ZA) | IRENA (GLO 2019), China Nitrogen Fertilizer Industry Association (2023), IEA (Egypt, South Africa), European Hydrogen Observatory (EU): natural gas (methanol-1) 5 to 100 %, coal and coke oven gas as gaps | none counted | none counted | exported; RER and ZA planned |
-| `market:polyvinyl-chloride:<region>` (GLO, RER, CN, IN) | vinyl chloride from ethylene (pvc-1) 28 to 99 %, from carbide acetylene as a gap (Healthy Building Network 2018, LVOC BREF 2016, China Chlor-Alkali Industry Association 2025) | none counted | none counted | exported |
+| `market:polyvinyl-chloride:<region>` (GLO, RER, CN, IN, RAS) | vinyl chloride from ethylene (pvc-1) 28 to 99 %, from carbide acetylene as a gap (Healthy Building Network 2018, also for Asia as a whole, LVOC BREF 2016, China Chlor-Alkali Industry Association 2025) | none counted | none counted | exported |
 | `market:propylene:<region>` (CN; US, RER) | China 2024 capacity (Zhengzhou Commodity Exchange): propane dehydrogenation (propylene-pdh-1) 32 %, methanol to olefins (mto-olefins-1) 16 %, steam cracking and catalytic cracking as gaps | none counted | none counted | CN exported; US and RER planned |
 | `market:sulfuric-acid:<region>` (RER, CN, CL; JP, US) | sulfur burning (sulfuric-acid-1) 13 to 44 %, smelter off-gas, pyrite, spent acid and other sources as gaps (LVIC-AAF BREF 2005, China Sulphuric Acid Industry Association 2024, Cochilco 2023); Japan 82 % smelter acid (2014) and the United States 7 % smelter acid (2025, a rough calculation), the rest unsplit | none counted | none counted | exported; JP and US planned |
 | `market:sodium-carbonate:<region>` (GLO, CN, DE; US, KE, BW) | world production 2024 (USGS): synthetic (soda-ash-1, Solvay) 73.9 %, natural soda ash 26.1 % as a gap; China 2025 capacity: Solvay 31 %, combined (Hou) process and natural as gaps; Germany Solvay only | none counted | none counted | exported; US, KE and BW planned (natural soda ash only) |
 | `market:titanium-dioxide:<region>` (US, CN, JP, IN, GLO) | chloride process (titanium-dioxide-1) 17 to 100 %, the sulfate process as a gap (USGS 2022, China TiO2 alliance 2023, Japan 2022, Indian Minerals Yearbook 2022, a producer's 10-K for the world 2024) | none counted | none counted | exported |
 | `market:cement-clinker:<region>` (US, RER, CN, IN, AT) | dry kilns (cement-clinker-1) 90 to 99 %, wet, semi-dry and other kilns as gaps (USGS 2023, CLM BREF 2007, a 2022 paper for China, WBCSD for India, TU Wien for Austria) | none counted | none counted | exported |
+| `market:wood-pulp:<region>` (GLO, RER, 13 countries) | FAOSTAT 2024 production by pulp grade (CC BY 4.0): bleached kraft (kraft-pulp-1, the grade `wood-pulp/bleached-kraft`) 21 to 100 %, unbleached kraft, sulphite, mechanical and semi-chemical and dissolving pulp as gaps | none counted | none counted | exported |
 
 What is behind the numbers:
 

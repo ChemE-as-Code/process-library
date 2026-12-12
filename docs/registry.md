@@ -27,6 +27,13 @@ carbon-capture-1 make (MEA post-combustion capture and high-purity conditioning;
 liquid CO2 (co2-electrolysis-bpm-1, graded through `flow_grades`) is not linked to the pipeline
 product.
 
+Wood pulp is one substance, `wood-pulp` (air-dry pulp, as FAOSTAT counts it), whose grades are
+the pulps of one process: `wood-pulp/bleached-kraft` is kraft-pulp-1's product. It replaced the
+substance `bleached-kraft-pulp`, so that a production mix of wood pulp (`market:wood-pulp:<region>`,
+[ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)) can weigh the pulps of its
+routes: a market of the substance takes a supplier's single grade of it ([Markets](markets.md)).
+A consumer that needs bleached kraft pulp names the grade.
+
 ## How a flow names its grade
 
 A flow in `process.yaml` may name `chemical: <slug>/<grade>`. When it names only the substance,
