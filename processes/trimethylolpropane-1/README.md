@@ -38,7 +38,8 @@ Headline numbers and their caveats:
   solutions, L-2). The steam is dominated by the formaldehyde excess and the solvent ratio
   (D-008).
 - The LCI allocates by mass between TMP and sodium formate (62.3 : 37.7) without sourced prices;
-  n-butyraldehyde and ethyl acetate have no library producer (gaps, D-011).
+  the n-butyraldehyde is linked to n-butyraldehyde-1 at its n-butanal content (since
+  2026-12-12); ethyl acetate has no library producer (a gap, D-011).
 - The hydrogenation route (trialkylamine aldol, hydrogenation, no formate) is the recorded
   variant, not modelled (D-001).
 
