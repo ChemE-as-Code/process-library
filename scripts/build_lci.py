@@ -131,12 +131,21 @@ guess, dropped or zero-filled. ``--strict`` does not fail on gaps.
 Deterministic: sorted, no timestamps (the workbook's document properties and zip entry dates
 are fixed), so two runs on the same input are byte-identical.
 
+``--background open`` (ADR 0052) builds the open background variant
+``cheme-as-code-atlas-<version>-open`` (cut-off only): every technosphere entry links its
+``open:`` target at build time (an Atlas market or product, a proxy, or an open background
+activity of ``lci/open/*.yaml``, schema ``lci-open-background.schema.json``, code ``open:<id>``
+or ``open:<id>:<location>`` for one that follows the site), never an Atlas producer picked
+automatically; an exchange whose entry or chain has no target is a gap of link ``open``
+(``lci/gaps.json`` ``open``), which fails ``--strict`` in that variant. The default build ignores
+``open:`` and is unchanged by it; every build checks the open files and targets.
+
 ``--public`` exports only the processes with ``publication.status: public`` (``publication.py``);
 an input another, unpublished process makes is then not linked to it. The LCI carries no
 characterisation factors, so placeholder factors stay a caveat, as in the preview build.
 
     uv run build_lci.py --library ../process-library --out dist [--version 0.1.0] [--public]
-        [--system-model substitution] [--previous <earlier build>]
+        [--system-model substitution | --background open] [--previous <earlier build>]
 """
 
 from __future__ import annotations
@@ -250,6 +259,15 @@ SYSTEM_MODELS = {
     "cutoff": "attributional, cut-off",
     "substitution": "attributional, substitution variant (avoided-burden credits at end of life)",
 }
+#: ADR 0052: the background profiles a build can link to. The default (None) links background
+#: inputs by name to a licensed background chosen at install; ``open`` builds the labelled variant
+#: ``cheme-as-code-atlas-<version>-open``, whose every input links inside the database: an Atlas
+#: activity, a proxy or an open background activity (``lci/open/*.yaml``), the entry's ``open:``.
+BACKGROUNDS = {"open": "open background profile: no licensed background; every input links inside this database (ADR 0052)"}
+OPEN_SCHEMA = "cheme-as-code/lci-open-background/v1"
+#: ADR 0052: a tripwire, not a proof: an open activity whose source names a licensed database in
+#: its licence is refused (the rule: no open dataset may be derived from licensed data or results).
+LICENSED_SOURCES = re.compile(r"ecoinvent|gabi|sphera|proprietary", re.IGNORECASE)
 CHANGES_SCHEMA = "cheme-as-code/lci-changes/v2"  # v2: impact is an object (reference_impacts.py)
 #: WBCSD (2014) rule, hierarchy step 3: economic allocation above this price ratio, else mass.
 PRICE_RATIO = 5.0
@@ -286,6 +304,7 @@ EXCHANGE_COLUMNS = (
     "atlas pedigree",
     "atlas carrier",
     "atlas location rule",
+    "atlas open fallback",
     "atlas activity",
     "atlas reference product",
     "atlas location",
@@ -326,6 +345,13 @@ CAVEATS = (
     "Atmospheric pass-through emissions and the ambient air intake are not exported (curated "
     "decision in lci/mappings.yaml).",
 )
+#: ADR 0052: the first caveat of the open background variant, in place of CAVEATS[0].
+OPEN_CAVEAT = (
+    "Open background variant (ADR 0052): no licensed background is needed or linked. Every input links inside this database: an "
+    "Atlas activity, a proxy or an open background activity (code open:*, lci/open/*.yaml, each with its data quality: screening or "
+    "sourced). An input whose background entry has no open target yet is a gap (lci/gaps.json, link open): exported unlinked, so "
+    "results are incomplete until the open profile is."
+)
 
 
 class BuildError(Exception):
@@ -342,6 +368,17 @@ class GapError(BuildError):
         self.link = link
 
 
+class OpenGap(GapError):
+    """ADR 0052: in the open background variant, an exchange whose entry (or a link of its
+    chain: a proxy's input, an open activity's input) has no ``open:`` target. A gap like any
+    other (exported unlinked, ``lci/gaps.json``), with link ``open``; ``--strict`` fails on it in
+    that variant. *missing* names the technosphere entries that lack a target."""
+
+    def __init__(self, message: str, missing: frozenset[str]) -> None:
+        super().__init__(message, "open")
+        self.missing = missing
+
+
 @dataclass
 class Report:
     errors: list[str] = field(default_factory=list)
@@ -354,6 +391,20 @@ class Report:
     #: exchanges linked to an estimate proxy (ADR 0039): neither errors nor gaps; one entry per
     #: dataset exchange (``datapackage.json`` ``processes[].estimates``, ``index.json`` ``estimated``)
     estimates: list[dict] = field(default_factory=list)
+    #: ADR 0052, the open variant only: exchanges of markets without an open target (a transport
+    #: leg, a route's proxy); those of datasets are in ``gaps`` with link ``open``
+    open_other: list[dict] = field(default_factory=list)
+    #: ADR 0052: technosphere entry -> the number of exchanges a missing open target leaves unlinked
+    open_missing: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def open_gaps(self) -> int:
+        """The exchanges without an open target (ADR 0052): ``--strict`` fails on them in the open variant."""
+        return sum(1 for g in self.gaps if g["link"] == "open") + len(self.open_other)
+
+    def missing_open(self, failure: OpenGap) -> None:
+        for tid in failure.missing:
+            self.open_missing[tid] = self.open_missing.get(tid, 0) + 1
 
     def error(self, where: str, message: str) -> None:
         self.errors.append(f"{where}: {message}")
@@ -614,6 +665,94 @@ def merge_process_mappings(library: Path, mappings: dict, report: Report) -> Non
                 report.error(where, f"exchanges.{key} is also overridden in lci/mappings.yaml (exchanges.{pid}/{key}): keep one, in this file")
                 continue
             mappings["exchanges"][f"{pid}/{key}"] = entry
+
+
+def _entry_unit(entry: dict, proxies: dict) -> str:
+    """The unit a technosphere entry counts in: its activity's, or its proxy's."""
+    return entry["activity"]["unit"] if "activity" in entry else proxies[entry["proxy"]]["unit"]
+
+
+def load_open_background(directory: Path, mappings: dict) -> tuple[dict[str, list[dict]], set[str], list[str]]:
+    """The open background activities of ``<directory>/*.yaml`` (ADR 0052, schema
+    ``schemas/lci-open-background.schema.json``) by id, the ids an entry with ``location: site``
+    follows (exported per location as ``open:<id>:<location>``), and the problems: a file failing
+    its schema, an id and location twice, a source whose licence names a licensed database, an
+    input ``use`` that is no technosphere entry, and every ``open:`` target of the mappings that
+    names an unknown activity or proxy, has another unit than its entry, names one id from a site
+    entry and a fixed one, a fixed entry naming an id with several locations, or a site entry
+    without a ``fallback`` among the id's locations. Read in every build (a typo fails the default
+    build too); exported in the open variant only."""
+    found: dict[str, list[dict]] = {}
+    problems: list[str] = []
+    for path in sorted(directory.glob("*.yaml")) if directory.is_dir() else []:
+        where = f"{directory.name}/{path.name}"
+        try:
+            data = _yaml(path) or {}
+        except yaml.YAMLError as failure:
+            problems.append(f"{where}: not YAML: {failure}")
+            continue
+        errors = _schema_problems(data, "lci-open-background.schema.json")
+        problems += [f"{where}: {e}" for e in errors]
+        if errors:
+            continue
+        for activity in data["activities"]:
+            label = f"{where}: {activity['id']} ({activity['location']})"
+            if any(a["location"] == activity["location"] for a in found.get(activity["id"], [])):
+                problems.append(f"{label}: this id and location are defined twice")
+                continue
+            if activity["location"] == "site":
+                problems.append(f"{label}: an open activity has a location; `site` is the entry's, and the activity is defined per location")
+            for source in activity["data_quality"]["sources"]:
+                if LICENSED_SOURCES.search(source["licence"]):
+                    problems.append(f"{label}: source {source['citation']!r} under {source['licence']!r}: an open activity takes no data from a licensed database (ADR 0052)")
+            for item in activity.get("inputs") or []:
+                if "use" in item and item["use"] not in mappings["technosphere"]:
+                    problems.append(f"{label}: input {item['use']!r} is not a technosphere entry of lci/mappings.yaml")
+            activity["_file"] = where
+            found.setdefault(activity["id"], []).append(activity)
+    site_ids: set[str] = set()
+    fixed_ids: set[str] = set()
+    for tid, entry in sorted(mappings["technosphere"].items()):
+        target = entry.get("open")
+        if not target:
+            continue
+        where = f"lci/mappings.yaml technosphere.{tid}.open"
+        unit = entry["activity"]["unit"]
+        site = entry["activity"]["location"] == "site"
+        if "proxy" in target:
+            proxy = mappings["proxies"].get(target["proxy"])
+            if proxy is None:
+                problems.append(f"{where}: unknown proxy {target['proxy']!r}")
+            elif proxy["unit"] != unit:
+                problems.append(f"{where}: proxy {target['proxy']!r} is in {proxy['unit']}, the entry in {unit}")
+        if "activity" not in target:
+            continue
+        versions = found.get(target["activity"])
+        if not versions:
+            problems.append(f"{where}: no open background activity {target['activity']!r} (lci/open/*.yaml)")
+            continue
+        for version in versions:
+            if version["unit"] != unit:
+                problems.append(f"{where}: {target['activity']} ({version['location']}) is in {version['unit']}, the entry in {unit}")
+        locations = sorted(v["location"] for v in versions)
+        if site:
+            site_ids.add(target["activity"])
+            if not target.get("fallback"):
+                problems.append(f"{where}: the entry follows the site: name the `fallback` location of {target['activity']} ({', '.join(locations)})")
+            elif target["fallback"] not in locations:
+                problems.append(f"{where}: fallback {target['fallback']!r} is not a location of {target['activity']} ({', '.join(locations)})")
+        else:
+            fixed_ids.add(target["activity"])
+            if target.get("fallback"):
+                problems.append(f"{where}: a fallback belongs to an entry with location: site")
+            if len(versions) > 1:
+                problems.append(f"{where}: {target['activity']} has several locations ({', '.join(locations)}), but the entry does not follow the site")
+    for oid in sorted(site_ids & fixed_ids):
+        problems.append(f"lci/mappings.yaml: open activity {oid!r} is named by an entry that follows the site and by a fixed one: give each its own activity")
+    for oid, versions in sorted(found.items()):
+        if len(versions) > 1 and oid not in site_ids:
+            problems.append(f"{versions[0]['_file']}: {oid} has several locations, but no technosphere entry with location: site names it")
+    return found, site_ids, problems
 
 
 def profile(mappings: dict, model: str) -> dict:
@@ -1134,6 +1273,15 @@ class Linker:
     refused: dict[str, str] = field(default_factory=dict)
     #: the refused estimate proxies an exchange was mapped to
     attempted: set[str] = field(default_factory=set)
+    #: ADR 0052: ``open`` in the open background variant, else None (the default build)
+    background: str | None = None
+    #: open background activities by id (``load_open_background``), and the ids that follow the site
+    open_activities: dict[str, list[dict]] = field(default_factory=dict)
+    open_site: set[str] = field(default_factory=set)
+    #: the open activity ids an exported exchange links (each exported with all its locations)
+    open_used: set[str] = field(default_factory=set)
+    #: technosphere id -> (problem, entries without an open target) of its chain; None: complete
+    _open_chains: dict[str, tuple[str | None, frozenset[str]]] = field(default_factory=dict)
 
     def known(self, tid: str | None) -> bool:
         return bool(tid) and (tid in self.mappings["technosphere"] or tid in self.mappings["cutoff_exclusions"])
@@ -1212,24 +1360,34 @@ class Linker:
             raise BuildError(f"{where}: {tid!r} is excluded under cut-off and has no {self.model} mapping (lci/mappings.yaml substitution.technosphere)")
         return "excluded", " ".join(excluded["decision"].split())
 
+    def _proxy_target(self, pid: str) -> dict:
+        proxy = self.mappings["proxies"][pid]
+        if not proxy.get("basis"):
+            self.proxies_used.add(pid)
+        # an estimate proxy (ADR 0039) is resolved by the caller (``build_activities``): a library
+        # producer of its chemical takes precedence, also over a proxy this build cannot use or
+        # refuses; without one the exchange is marked as an estimate, or is a gap
+        return {
+            "name": proxy["name"],
+            "reference product": proxy["reference_product"],
+            "unit": proxy["unit"],
+            "location": proxy["location"],
+            "database": self.db_name,
+            "atlas location rule": "fixed",
+            **({"_estimate": pid} if proxy.get("basis") else {}),
+        }
+
     def technosphere(self, tid: str, unit: str, where: str) -> dict:
         entry = self.mappings["technosphere"][tid]
+        if self.background == "open":
+            # ADR 0052: the entry's open target (or a unit proxy whose chain is open), else an OpenGap
+            problem, missing = self.open_chain(tid)
+            if problem:
+                raise OpenGap(f"{where}: no open target: {problem}", missing)
         if "proxy" in entry:
-            proxy = self.mappings["proxies"][entry["proxy"]]
-            if not proxy.get("basis"):
-                self.proxies_used.add(entry["proxy"])
-            # an estimate proxy (ADR 0039) is resolved by the caller (``build_activities``): a library
-            # producer of its chemical takes precedence, also over a proxy this build cannot use or
-            # refuses; without one the exchange is marked as an estimate, or is a gap
-            target = {
-                "name": proxy["name"],
-                "reference product": proxy["reference_product"],
-                "unit": proxy["unit"],
-                "location": proxy["location"],
-                "database": self.db_name,
-                "atlas location rule": "fixed",
-                **({"_estimate": entry["proxy"]} if proxy.get("basis") else {}),
-            }
+            target = self._proxy_target(entry["proxy"])
+        elif self.background == "open":
+            target = self.open_link(tid, entry, where)
         else:
             activity = entry["activity"]
             site = activity["location"] == "site"
@@ -1243,6 +1401,117 @@ class Linker:
         if target["unit"] != unit:
             raise BuildError(f"{where}: mapped to {tid!r} in {target['unit']}, but the exchange is in {unit}")
         return target
+
+    # --- the open background profile (ADR 0052) --------------------------------------------------
+
+    def open_atlas_row(self, spec: str, entry: dict) -> dict | None:
+        """The Atlas activity an ``open: {atlas: <chemical>[/<grade>]}`` target links, as
+        install(prefer_atlas=True) picks for an input: the market of the chemical and grade at the
+        entry's location (``markets.choose``: else GLO, RER), else its first producer (of the
+        grade), a current study dataset first. None when the build has none."""
+        chemical, _, grade = spec.partition("/")
+        location = entry["activity"]["location"]
+        market, _ = mk.choose(self.markets, chemical, grade or None, None if location == "site" else location)
+        row = self.market_rows.get(market.code) if market else None
+        if row is not None:
+            return row
+        plants = [r for _, r in self.producers.get(chemical, []) if not grade or r.get("grade") == grade]
+        plants.sort(key=lambda r: (r.get("deprecated", False), r.get("design_case") is not None, r["code"]))
+        return plants[0] if plants else None
+
+    def open_chain(self, tid: str) -> tuple[str | None, frozenset[str]]:
+        """Whether the technosphere entry *tid* resolves under the open profile, all the way: its
+        ``open:`` target exists in the build, and a proxy's or open activity's inputs resolve in
+        turn. ``(None, ())`` when it does, else the problem and the entries without a target. A
+        cycle (an open activity reaching itself) is no problem: Brightway solves it."""
+        if tid in self._open_chains:
+            return self._open_chains[tid]
+        self._open_chains[tid] = (None, frozenset())  # in progress: a cycle resolves
+        entry = self.mappings["technosphere"].get(tid)
+        result: tuple[str | None, frozenset[str]] = (None, frozenset())
+        if entry is None:
+            result = (f"{tid!r} is not a technosphere entry", frozenset([tid]))
+        elif "proxy" in entry:
+            result = self._open_inputs(self.mappings["proxies"][entry["proxy"]]["inputs"], f"{tid} -> proxy:{entry['proxy']}")
+        elif not entry.get("open"):
+            result = (f"{tid} ({entry['activity']['name']}) has none", frozenset([tid]))
+        else:
+            target = entry["open"]
+            if "atlas" in target and self.open_atlas_row(target["atlas"], entry) is None:
+                result = (f"{tid}: no Atlas activity of {target['atlas']} in this build", frozenset([tid]))
+            elif "dataset" in target and (target["dataset"]["path"], target["dataset"]["product"]) not in self.by_dataset:
+                result = (f"{tid}: {target['dataset']['path']}#{target['dataset']['product']} is not in this build", frozenset([tid]))
+            elif "proxy" in target:
+                pid = target["proxy"]
+                problem = self.refused.get(pid) or self.unavailable.get(pid)
+                if problem:
+                    result = (f"{tid} -> proxy:{pid}: {problem}", frozenset([tid]))
+                else:
+                    result = self._open_inputs(self.mappings["proxies"][pid]["inputs"], f"{tid} -> proxy:{pid}")
+            elif "activity" in target:
+                inputs = [i for version in self.open_activities[target["activity"]] for i in version.get("inputs") or []]
+                result = self._open_inputs(inputs, f"{tid} -> open:{target['activity']}")
+        self._open_chains[tid] = result
+        return result
+
+    def _open_inputs(self, inputs: list[dict], via: str) -> tuple[str | None, frozenset[str]]:
+        problems, missing = [], set()
+        for item in inputs:
+            if "use" in item:
+                problem, lacking = self.open_chain(item["use"])
+                if problem:
+                    problems.append(problem)
+                    missing |= lacking
+            elif (item["dataset"]["path"], item["dataset"]["product"]) not in self.by_dataset:
+                problems.append(f"{_input_label(item)} is not in this build")
+        if not problems:
+            return None, frozenset()
+        return f"{via}: {'; '.join(sorted(set(problems)))}", frozenset(missing)
+
+    def open_link(self, tid: str, entry: dict, where: str) -> dict:
+        """The link fields of the entry's ``open:`` target, whose chain ``open_chain`` found
+        complete: an Atlas activity (``atlas``, ``dataset`` with an optional ``content``), a proxy
+        or an open background activity (``open:<id>``, or ``open:<id>:<location>`` for one that
+        follows the site: the default site location when the activity has it, else the entry's
+        ``fallback``; ``atlas open fallback`` tells the installer which location to take where
+        the install site has no version)."""
+        target = entry["open"]
+        unit = entry["activity"]["unit"]
+        if "proxy" in target:
+            return self._proxy_target(target["proxy"])
+        if "activity" in target:
+            oid = target["activity"]
+            versions = {a["location"]: a for a in self.open_activities[oid]}
+            site = entry["activity"]["location"] == "site"
+            location = (self.mappings["default_site_location"] if self.mappings["default_site_location"] in versions else target["fallback"]) if site else next(iter(versions))
+            chosen = versions[location]
+            self.open_used.add(oid)
+            return {
+                "name": chosen["name"], "reference product": chosen["reference_product"], "unit": chosen["unit"], "location": location,
+                "database": self.db_name, "atlas location rule": "site" if site else "fixed", **({"atlas open fallback": target["fallback"]} if site else {}),
+                "atlas code": f"open:{oid}:{location}" if oid in self.open_site else f"open:{oid}", "atlas link": "open",
+            }
+        if "atlas" in target:
+            row = self.open_atlas_row(target["atlas"], entry)
+            chemical, _, grade = target["atlas"].partition("/")
+            kind = "market" if row.get("market") else "plant"
+        else:
+            row = self.by_dataset[(target["dataset"]["path"], target["dataset"]["product"])]
+            chemical, grade, kind = row.get("chemical"), row.get("grade"), "pinned"
+        if row["unit"] != unit:
+            raise BuildError(f"{where}: the open target of {tid!r} is {row['code']}, in {row['unit']}, but the entry is in {unit} (ADR 0052)")
+        check = self.check(chemical, grade or None, row, kind)
+        found = {**self._own(row), "atlas location rule": "fixed", "atlas code": row["code"], "atlas link": "open", "atlas check": check["text"]}
+        if target.get("content"):
+            label = f"{target['dataset']['path']}#{target['dataset']['product']}"
+            if unit != "kilogram":
+                raise BuildError(f"{where}: the open target of {tid!r} counts a content of {label}, which is in {unit}: a mass fraction scales kilogram only (ADR 0043)")
+            problem = self.content_problem(row, target["dataset"]["product"], target["content"])
+            if problem:
+                raise BuildError(f"{where}: the open target of {tid!r}, {label}: {problem} (ADR 0043)")
+            fraction = target["content"]["fraction"]
+            found.update({"amount factor": 1.0 / fraction, "atlas content": f"counts {target['content']['component']}: {label} holds {fraction:g} mass fraction of it (its stated composition), so {1.0 / fraction:.6g} kg of the product per kg (ADR 0043)"})
+        return found
 
     def resolve(self, process: Process, dataset: Dataset, exchange: dict) -> tuple[str, dict | str]:
         """``("skip", why)``, ``("excluded", why)``, ``("technosphere", fields)`` or ``("biosphere", fields)``."""
@@ -1290,6 +1559,8 @@ class Linker:
             flow = link["biosphere"]
             return "biosphere", {"name": flow["name"], "categories": list(flow.get("categories") or []), "unit": unit}
         if link.get("activity"):
+            if self.background == "open":
+                raise OpenGap(f"{where}: no open target: the dataset links the background activity {link['activity'].get('name')!r} by name (link.activity)", frozenset())
             activity = link["activity"]
             location = activity.get("location")
             return "technosphere", {
@@ -1973,6 +2244,8 @@ class Built:
     market_entries: list[dict] = field(default_factory=list)
     #: every Atlas-to-Atlas link with its compatibility check
     links: list[dict] = field(default_factory=list)
+    #: ADR 0052: the open background activities of the open variant (code open:<id>[:<location>])
+    open_activities: list[Activity] = field(default_factory=list)
 
 
 # --- estimate proxies (ADR 0039) -------------------------------------------------------------
@@ -2154,12 +2427,15 @@ def penalised_rating(dataset: Dataset, penalties: dict[str, tuple[list[int] | No
     }
 
 
-def build_activities(processes: list[Process], mappings: dict, products: reg.Registry, db_name: str, commit: str | None, version: str, report: Report, model: str = "cutoff", excluded_log: list[dict] | None = None, markets: list[mk.Market] | None = None, public: bool = False, library: Path | None = None) -> Built:
+def build_activities(processes: list[Process], mappings: dict, products: reg.Registry, db_name: str, commit: str | None, version: str, report: Report, model: str = "cutoff", excluded_log: list[dict] | None = None, markets: list[mk.Market] | None = None, public: bool = False, library: Path | None = None, background: str | None = None, open_activities: dict[str, list[dict]] | None = None, open_site: set[str] | None = None) -> Built:
     """*mappings* is the profile of *model* (``profile()``); every exchange the cut-off model
     excludes is appended to *excluded_log*. *library* tells a library product an estimate proxy
-    names that a public build does not hold from one the library does not have (ADR 0039)."""
+    names that a public build does not hold from one the library does not have (ADR 0039).
+    *background* ``open`` builds the open variant (ADR 0052) from *open_activities* (by id) and
+    the ids that follow the site, *open_site*."""
     utilities = {slug for slug, entry in products.chemicals.items() if entry.get("kind") == "utility"}
-    linker = Linker(mappings, db_name, set(products.chemicals), utilities=utilities, model=model, markets=list(markets or []))
+    linker = Linker(mappings, db_name, set(products.chemicals), utilities=utilities, model=model, markets=list(markets or []),
+                    background=background, open_activities=dict(open_activities or {}), open_site=set(open_site or ()))
     excluded_log = [] if excluded_log is None else excluded_log
     links: list[dict] = []
     rows_by_process: dict[str, list[tuple[Dataset, dict]]] = {}
@@ -2221,6 +2497,9 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     continue
                 try:
                     kind, target = linker.resolve(process, dataset, exchange)
+                except OpenGap as failure:
+                    # ADR 0052: exported unlinked below, as a gap of link open (counted apart from the mapping gaps)
+                    kind, target = "technosphere", {"name": _name(exchange), "unit": BW_UNITS[exchange["unit"]], "_open_gap": failure}
                 except GapError as failure:
                     # a gap of a preliminary LCI, public or not (ADR 0026): exported unlinked (no database, no guess), never dropped
                     reason = str(failure).removeprefix(f"{dataset.path} {exchange['key']}: ")
@@ -2254,6 +2533,7 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                         report.errors.append(refusal)
                     continue
                 estimate = target.pop("_estimate", None) if kind == "technosphere" else None
+                open_gap = target.pop("_open_gap", None)
                 entry = {"amount": amount, "type": kind, "atlas key": exchange["key"], **target}
                 entry["_unallocated"] = _number(unallocated)  # per basis, for the multi-output formats (not a workbook column)
                 scored = exchange
@@ -2307,8 +2587,21 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                             list((exchange.get("pedigree") or {}).get("scores") or []) or None,
                             list((scored.get("pedigree") or {}).get("scores") or []) or None,
                         )
-                else:
+                elif background != "open":
                     link_atlas(linker, process, exchange, row, entry, target, report, links)
+                else:
+                    # ADR 0052: the open variant links an entry to its explicit open target only, never to an Atlas
+                    # producer picked automatically (prefer_atlas would take any plant that exports the product, e.g. a
+                    # steel works' surplus electricity for every consumer of grid power); no install-time alternative
+                    if open_gap is not None:
+                        reason = str(open_gap).removeprefix(f"{dataset.path} {exchange['key']}: ")
+                        before = len(report.gaps)
+                        report.gap(process.pid, dataset, exchange, "open", reason)
+                        if len(report.gaps) > before:  # once per exchange, not per co-product
+                            report.missing_open(open_gap)
+                        unlinked.append(f"{exchange['key']} ({reason})")
+                        entry = {"amount": amount, "type": kind, "atlas key": exchange["key"], "name": _name(exchange), "unit": BW_UNITS[exchange["unit"]],
+                                 "atlas gap": f"unlinked, {reason}", "_unallocated": entry["_unallocated"]}
                 entry.update(_uncertainty(scored, amount))
                 kind_of = (exchange.get("uncertainty") or {}).get("distribution", "lognormal")
                 if kind_of != "lognormal":
@@ -2349,6 +2642,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 metadata["atlas estimates"] = len(estimated)
             activities.append(Activity(row, comment, metadata, exchanges))
 
+    if background == "open":
+        open_closure(linker)
     proxies: list[Activity] = []
     for pid in sorted(linker.proxies_used):
         proxy = mappings["proxies"][pid]
@@ -2379,7 +2674,12 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
             else:
                 target = linker.technosphere(item["use"], mappings["technosphere"][item["use"]]["activity"]["unit"], f"proxies.{pid}")
                 key = f"proxy:{item['use']}"
-            exchanges.append({"amount": _number(item["amount"] * share), "type": "technosphere", "atlas key": key, "comment": comment, **target})
+            factor = 1.0
+            if background == "open":  # ADR 0052: an open target may count a content, or be an estimate proxy
+                factor = target.pop("amount factor", 1.0)
+                if target.get("_estimate"):
+                    target["atlas proxy"] = target.pop("_estimate")
+            exchanges.append({"amount": _number(item["amount"] * share * factor), "type": "technosphere", "atlas key": key, "comment": comment, **target})
         inputs = "Inputs" + (" of the whole route, before allocation" if allocation else "") + ": " + "; ".join(f"{_input_label(i)} {i['amount']:g}: {i['source']}" for i in proxy["inputs"])
         if proxy.get("basis"):
             stated = {"stoichiometric": f"stoichiometric basis ({proxy.get('reaction', '')}, mass conserved)", "mass": "mass basis (mass conserved)", "non-mass": f"non-mass basis ({proxy.get('basis_reason', '')})"}[proxy["basis"]]
@@ -2401,6 +2701,7 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 "atlas coproducts": "; ".join(f"{slug} {mass:g} kg/kg" for slug, mass in allocation["outputs"].items() if slug != proxy["chemical"]),
             })
         proxies.append(Activity(row, comment, metadata, exchanges))
+    open_built = open_background_activities(linker, version, commit) if background == "open" else []
     report_refused_proxies(linker, report)
     circular_proxies(activities, proxies, market_activities, report)
     for process in processes:
@@ -2409,7 +2710,93 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 dataset.data_quality = penalised_rating(dataset, penalties[dataset.path])
 
     by_process = {pid: [r for _, r in rows] for pid, rows in rows_by_process.items()}
-    return Built(activities, proxies, market_activities, by_process, market_entries, links)
+    return Built(activities, proxies, market_activities, by_process, market_entries, links, open_built)
+
+
+def _open_input_target(linker: Linker, item: dict, where: str) -> dict:
+    """An open activity's or a proxy's input resolved under the open profile (ADR 0052): a
+    technosphere entry by ``use``, or an Atlas product by ``dataset`` (with ``amount factor``
+    for a ``content``)."""
+    if "use" in item:
+        entry = linker.mappings["technosphere"][item["use"]]
+        target = linker.technosphere(item["use"], _entry_unit(entry, linker.mappings["proxies"]), where)
+        if target.get("_estimate"):
+            linker.proxies_used.add(target["_estimate"])
+        return target
+    ref = item["dataset"]
+    row = linker.by_dataset[(ref["path"], ref["product"])]
+    check = linker.check(row.get("chemical"), row.get("grade"), row, "pinned")
+    target = {**linker._own(row), "atlas location rule": "fixed", "atlas code": row["code"], "atlas link": "open", "atlas check": check["text"]}
+    if item.get("content"):
+        problem = linker.content_problem(row, ref["product"], item["content"])
+        if problem or row["unit"] != "kilogram":
+            raise BuildError(f"{where}: input {_input_label(item)}: {problem or 'a content scales kilogram only'} (ADR 0043)")
+        target["amount factor"] = 1.0 / item["content"]["fraction"]
+    return target
+
+
+def open_closure(linker: Linker) -> None:
+    """Mark every proxy and open activity the exported ones reach through their inputs (ADR
+    0052), until nothing is added: each is exported once, whatever links it."""
+    while True:
+        size = (len(linker.proxies_used), len(linker.open_used))
+        for pid in sorted(linker.proxies_used):
+            for item in linker.mappings["proxies"][pid]["inputs"]:
+                if "use" in item:
+                    _open_input_target(linker, item, f"proxies.{pid}")
+        for oid in sorted(linker.open_used):
+            for version in linker.open_activities[oid]:
+                for item in version.get("inputs") or []:
+                    _open_input_target(linker, item, f"{version['_file']} {oid}")
+        if (len(linker.proxies_used), len(linker.open_used)) == size:
+            return
+
+
+def open_background_activities(linker: Linker, version: str, commit: str | None) -> list[Activity]:
+    """The open background activities an exported exchange reaches (ADR 0052), every location of
+    one that follows the site, as activities of the database: code ``open:<id>``, or
+    ``open:<id>:<location>``; inputs resolved under the open profile; emissions and resources by
+    their biosphere3 UUID (an entry of ``biosphere:`` keyed by it corrects name and categories);
+    the data-quality block in the metadata."""
+    built: list[Activity] = []
+    for oid in sorted(linker.open_used):
+        for activity in sorted(linker.open_activities[oid], key=lambda a: a["location"]):
+            code = f"open:{oid}:{activity['location']}" if oid in linker.open_site else f"open:{oid}"
+            where = f"{activity['_file']} {oid} ({activity['location']})"
+            row = {"code": code, "name": activity["name"], "reference product": activity["reference_product"], "unit": activity["unit"], "location": activity["location"]}
+            exchanges = [{"name": row["name"], "amount": 1.0, "unit": row["unit"], "type": "production", "database": linker.db_name, "reference product": row["reference product"], "location": row["location"]}]
+            for item in activity.get("inputs") or []:
+                target = _open_input_target(linker, item, where)
+                factor = target.pop("amount factor", 1.0)
+                if target.get("_estimate"):
+                    target["atlas proxy"] = target.pop("_estimate")
+                key = f"open:{item['use']}" if "use" in item else f"open:{target['atlas code']}"
+                exchanges.append({"amount": _number(item["amount"] * factor), "type": "technosphere", "atlas key": key, "comment": " ".join(item["source"].split()), **target})
+            for kind in ("emissions", "resources"):
+                for item in activity.get(kind) or []:
+                    flow = item["flow"]
+                    named = (linker.mappings["biosphere"].get(flow["uuid"]) or {}).get("flow") or flow
+                    exchanges.append({
+                        "amount": _number(item["amount"]), "type": "biosphere", "name": named["name"], "categories": "::".join(named["categories"]), "unit": flow["unit"],
+                        "atlas key": f"{kind[:-1]}:{named['name']}", "atlas flow uuid": flow["uuid"], "comment": " ".join(item["source"].split()),
+                    })
+            quality = activity["data_quality"]
+            sources = "; ".join(f"{s['citation']} ({s['licence']})" for s in quality["sources"])
+            comment = "\n".join([
+                f"Atlas open background activity (lci/open, ADR 0052), {quality['status']}: {' '.join(activity['source'].split())}",
+                f"Data quality: {quality['status']}; reference year {quality['reference_year']}; geography: {' '.join(quality['geography'].split())}. Sources: {sources}.",
+                "Built from open data only: no licensed database's names, values or results.",
+                f"Atlas LCI {version}; library commit {commit or 'unknown'}.",
+            ])
+            metadata = {
+                "code": code, "reference product": row["reference product"], "unit": row["unit"], "location": row["location"], "type": "process", "production amount": 1,
+                "comment": comment, "atlas open": oid, "atlas data quality": quality["status"], "atlas reference year": quality["reference_year"],
+                "atlas geography": " ".join(quality["geography"].split()), "atlas sources": sources,
+            }
+            row["data_quality"] = {k: quality[k] for k in ("status", "sources", "reference_year", "geography") if k in quality}
+            row["file"] = f"lci/{activity['_file']}"
+            built.append(Activity(row, comment, metadata, exchanges))
+    return built
 
 
 def _link(consumer: dict, exchange: dict | str, provider: dict, kind: str, check: dict, plant: dict | None = None) -> dict:
@@ -2637,15 +3024,22 @@ def _route(linker: Linker, market: mk.Market, row: dict, supplier: dict, weight:
             return None, route
         try:
             target = linker.technosphere(use, row["unit"], f"{where} {key}")
+        except OpenGap as failure:  # ADR 0052: the open variant, a route whose proxy has no open target
+            target = None
+            gap = str(failure).removeprefix(f"{where} {key}: ")
+            report.open_other.append({"activity": market.code, "path": market.path, "key": key, "reason": gap})
+            report.missing_open(failure)
         except BuildError as failure:
             report.errors.append(str(failure))
             return None, route
-        estimate = target.pop("_estimate", None)
+        estimate = target.pop("_estimate", None) if target is not None else None
         if estimate and linker.mappings["proxies"][estimate]["chemical"] != market.chemical:
             report.error(where, f"route {technology}: proxy uses the estimate proxy {estimate!r}, which stands for {linker.mappings['proxies'][estimate]['chemical']}, not {market.chemical}")
             return None, route
         problem = (linker.refused.get(estimate) or linker.unavailable.get(estimate)) if estimate else None
-        if problem:
+        if target is None:
+            pass  # a gap, below
+        elif problem:
             if estimate in linker.refused:
                 linker.attempted.add(estimate)
             gap = f"its proxy, the estimate proxy {estimate!r}, cannot be used in this build: {problem}"
@@ -2653,6 +3047,8 @@ def _route(linker: Linker, market: mk.Market, row: dict, supplier: dict, weight:
             if estimate:
                 linker.proxies_used.add(estimate)
                 exchange["atlas proxy"] = estimate
+            if "amount factor" in target:  # ADR 0052: an open target counting a content of a product
+                exchange["amount"] = _number(exchange["amount"] * target.pop("amount factor"))
             exchange.update({
                 **target,
                 "atlas estimate": f"ESTIMATE (ADR 0047): the route {technology} has no Atlas process; {target['name']} ({use}) stands in for it: {reason}",
@@ -2762,6 +3158,8 @@ def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: li
     if market.statistic:
         coverage = market.coverage(routes)
         metadata["atlas coverage"] = f"atlas {coverage['atlas']:.4g}, proxy {coverage['proxy']:.4g}, gap {coverage['gap']:.4g} ({market.statistic['basis']} {market.statistic['year']})"
+    # ADR 0052: in the open variant a transport leg without an open target is a gap of the market too
+    unlinked += [e["atlas key"] for e in exchanges if e.get("atlas gap") and not str(e["atlas key"]).startswith("route:")]
     if unlinked:
         metadata["atlas gaps"] = len(unlinked)
         metadata["atlas preliminary"] = True
@@ -2796,6 +3194,14 @@ def _leg(linker: Linker, market: mk.Market, leg: dict, mass: float, key: str, ex
         return True
     try:
         target = linker.technosphere(leg["use"], "ton kilometer", f"{market.path} {market.code} {key}")
+    except OpenGap as failure:
+        # ADR 0052: the open variant, a transport without an open target: exported unlinked, a gap of the market
+        reason = str(failure).removeprefix(f"{market.path} {market.code} {key}: ")
+        report.open_other.append({"activity": market.code, "path": market.path, "key": key, "reason": reason})
+        report.missing_open(failure)
+        exchanges.append({"amount": _number(mass / 1000.0 * distance), "type": "technosphere", "name": f"transport, {leg['mode']}", "unit": "ton kilometer",
+                          "atlas key": key, "comment": text, "atlas gap": f"unlinked, {reason}"})
+        return False
     except BuildError as failure:
         report.errors.append(str(failure))
         return True
@@ -2890,7 +3296,7 @@ def _activity_block(activity: Activity) -> list[list[Any]]:
     return rows
 
 
-def write_workbook(path: Path, db_name: str, database_meta: dict, activities: list[Activity], proxies: list[Activity], about: list[str], markets: list[Activity] | None = None) -> None:
+def write_workbook(path: Path, db_name: str, database_meta: dict, activities: list[Activity], proxies: list[Activity], about: list[str], markets: list[Activity] | None = None, open_activities: list[Activity] | None = None) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "about"
@@ -2918,6 +3324,11 @@ def write_workbook(path: Path, db_name: str, database_meta: dict, activities: li
     if proxies:
         ws = wb.create_sheet("proxies")
         for activity in proxies:
+            for row in _activity_block(activity):
+                ws.append(row)
+    if open_activities:  # ADR 0052, the open variant only
+        ws = wb.create_sheet("open background")
+        for activity in open_activities:
             for row in _activity_block(activity):
                 ws.append(row)
     wb.properties.creator = "ChemE-as-Code Process Atlas (build_lci.py)"
@@ -3241,7 +3652,7 @@ def _content_sha256(data: dict) -> str:
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
 
 
-def build(library: Path, out: Path, version: str, commit: str | None = None, mappings_path: Path | None = None, public: bool = False, system_model: str | None = None, previous: Path | None = None) -> Report:
+def build(library: Path, out: Path, version: str, commit: str | None = None, mappings_path: Path | None = None, public: bool = False, system_model: str | None = None, previous: Path | None = None, background: str | None = None) -> Report:
     report = Report()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]*", version):
         report.error("--version", f"{version!r}: letters, digits and . + _ - only")
@@ -3256,6 +3667,12 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         mappings = load_mappings(mappings_path)
     except BuildError as failure:
         report.errors.append(str(failure))
+        return report
+    # ADR 0052: the open background activities beside the mappings, checked in every build
+    open_activities, open_site, problems = load_open_background(mappings_path.parent / "open", mappings)
+    for message in problems:
+        report.errors.append(f"{mappings_path.parent.name}/{message}" if message.startswith("open/") else message)
+    if report.errors:
         return report
     foreign = frozenset() if mappings_path.resolve().parent == (library / "lci").resolve() else frozenset(mappings["exchanges"])
     merge_process_mappings(library, mappings, report)
@@ -3292,6 +3709,12 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     if model not in SYSTEM_MODELS:
         report.error("--system-model", f"{model!r} is not one of {', '.join(SYSTEM_MODELS)}")
         return report
+    if background is not None and background not in BACKGROUNDS:
+        report.error("--background", f"{background!r} is not one of {', '.join(BACKGROUNDS)}")
+        return report
+    if background == "open" and model != mappings["system_model"]:
+        report.error("--background", f"the open background variant is built with the {mappings['system_model']} system model only, not {model} (ADR 0052): build them separately")
+        return report
 
     own_repo = _git(library, "rev-parse", "--show-toplevel") == str(library)
     if commit is None and own_repo:
@@ -3304,8 +3727,12 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     resolve_successors(processes, report)
     # the default model's database carries the plain name; a variant is labelled in its name
     db_name = f"cheme-as-code-atlas-{version}" if model == mappings["system_model"] else f"cheme-as-code-atlas-{version}-{model}"
+    if background:
+        db_name += f"-{background}"  # ADR 0052: a labelled variant, never mixed with the default database
+    default = model == mappings["system_model"] and background is None
     excluded: list[dict] = []
-    built = build_activities(processes, profile(mappings, model), products, db_name, commit, version, report, model, excluded, markets, public, library)
+    built = build_activities(processes, profile(mappings, model), products, db_name, commit, version, report, model, excluded, markets, public, library,
+                             background, open_activities, open_site)
     activities, proxies, by_process = built.activities, built.proxies, built.by_process
     checks = {d.path: property_checks(p, d, products, mappings, report) for p in processes for d in p.datasets}
     kpis = benchmark_results(processes, benchmarks, public, report)
@@ -3325,30 +3752,38 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "exported unlinked, without a background link (column atlas gap, lci/gaps.json); those activities are marked atlas preliminary. "
         "install() refuses the database until they are mapped."
     )
+    caveat_list = [OPEN_CAVEAT, *CAVEATS[1:]] if background == "open" else list(CAVEATS)
+    install_line = (
+        "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, location=<site country>): "
+        "no background database, the biosphere only (ADR 0052)."
+        if background == "open" else
+        "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, background=<your ecoinvent database>, location=<site country>)."
+    )
     about = [
         f"ChemE-as-Code Process Atlas: LCI foreground database {db_name}.",
         "Brightway 2.5 (bw2io ExcelImporter) format. This sheet is skipped by the importer (A1 = skip).",
-        "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, background=<your ecoinvent database>, location=<site country>).",
+        install_line,
         f"Library commit: {commit or 'unknown'}. Mappings: lci/mappings.yaml. Details per process: datapackage.json.",
         f"System model: {SYSTEM_MODELS[model]} ({METHODOLOGY_DOCUMENT}, methodology {METHODOLOGY_VERSION}).",
-        *CAVEATS,
+        *caveat_list,
         *([preliminary_note] if report.gaps else []),
     ]
     database_meta = {
         "format": "ChemE-as-Code Process Atlas LCI (bw2io Excel)",
         "atlas version": version,
         "atlas library commit": commit or "unknown",
-        "atlas default background": DEFAULT_BACKGROUND,
+        "atlas default background": "" if background == "open" else DEFAULT_BACKGROUND,
         "atlas default site location": mappings["default_site_location"],
         "atlas system model": model,
         "atlas methodology version": METHODOLOGY_VERSION,
+        **({"atlas background profile": background} if background else {}),
     }
-    write_workbook(lci / xlsx_name, db_name, database_meta, activities, proxies, about, built.markets)
+    write_workbook(lci / xlsx_name, db_name, database_meta, activities, proxies, about, built.markets, built.open_activities)
     # the other exchange formats (process-library#51): written from the same activities
     try:
         formats = export_formats.write_formats(
-            lci, db_name, multi_output_datasets(processes, activities, products), built.markets, proxies, model, model == mappings["system_model"],
-            mappings["default_site_location"], database_meta, about[:1] + about[3:5], list(CAVEATS),
+            lci, db_name, multi_output_datasets(processes, activities, products), built.markets, [*proxies, *built.open_activities], model, default,
+            mappings["default_site_location"], database_meta, about[:1] + about[3:5], caveat_list,
         )
     except export_formats.FormatError as failure:
         report.errors.append(str(failure))
@@ -3380,6 +3815,11 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
             "(lci/mappings.yaml substitution). Do not mix it with the cut-off database in one study."
         )
     ]
+    if background == "open":
+        variant_caveats.append(
+            f"This is the open background variant ({db_name}), not the default database: install it without a background database "
+            f"and never mix it with the default one in one study. {report.open_gaps} exchange(s) have no open target yet (lci/gaps.json open)."
+        )
     if built.markets:
         variant_caveats.append(
             "Markets (code market:*) without route shares mix the Atlas's own producers of a product, not the region's actual production; most of their "
@@ -3431,7 +3871,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "system_model": {
             "id": model,
             "label": SYSTEM_MODELS[model],
-            "default": model == mappings["system_model"],
+            "default": default,
             "methodology": {"document": METHODOLOGY_DOCUMENT, "version": METHODOLOGY_VERSION},
             "excluded": excluded,
             "allocation_findings": findings,
@@ -3439,18 +3879,25 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "governance": {"document": "docs/governance.md", "versioning": "semantic: database release and every dataset"},
         "format": "bw2io ExcelImporter workbook",
         "library": {"commit": commit, "dirty": dirty},
-        "brightway": {"database": db_name, "default_background": DEFAULT_BACKGROUND, "default_biosphere": DEFAULT_BIOSPHERE, "default_site_location": mappings["default_site_location"], "background_check": background_check},
+        "brightway": {"database": db_name, "default_background": None if background == "open" else DEFAULT_BACKGROUND, "default_biosphere": DEFAULT_BIOSPHERE, "default_site_location": mappings["default_site_location"], "background_check": background_check},
         "resources": [{"path": f["name"], **{k: v for k, v in f.items() if k != "name"}} for f in (workbook_format, *formats)],
         "processes": process_entries,
         "proxies": activity_list([p.row for p in proxies]),
         "markets": built.market_entries,
         "atlas_links": built.links,
-        "caveats": [*CAVEATS, *variant_caveats],
+        "caveats": [*caveat_list, *variant_caveats],
     }
+    if background == "open":
+        # ADR 0052: the profile, its open activities with their data quality, and what still has no target
+        datapackage["background"] = {
+            "profile": background, "label": BACKGROUNDS[background], "decision": "docs/adr/0052-open-background-profile-as-a-build-variant.md",
+            "open_activities": [{**activity_list([a.row])[0], "data_quality": a.row["data_quality"], "file": a.row["file"]} for a in built.open_activities],
+            "gap_count": report.open_gaps, "missing_targets": dict(sorted(report.open_missing.items())),
+        }
     # per activity, what its Atlas page shows (website#37): scripts/lci_activities.py
     datapackage["activities"] = lci_activities.entries(
         activities, proxies, processes, products, taxonomy, db_name, model, SYSTEM_MODELS[model], datapackage["resources"], library, version, mappings["default_site_location"],
-        markets=built.markets, market_entries=built.market_entries, default=model == mappings["system_model"],
+        markets=built.markets, market_entries=built.market_entries, default=default, open_activities=built.open_activities,
     )
     datapackage["pedigree_indicators"] = list(lci_activities.PEDIGREE_INDICATORS)
     _write_json(lci / "datapackage.json", datapackage)
@@ -3458,7 +3905,16 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     rows = [{"process": e["id"], "dataset": d["id"], **k} for e in process_entries for d in e["datasets"] for k in d["benchmarks"]]
     _write_json(lci / "benchmarks.json", bm.report(rows, "public" if public else "preview", {"commit": commit, "dirty": dirty}))
     # the mapping gaps (ADR 0022, ADR 0026): what to map before a process stops being preliminary
-    _write_json(lci / "gaps.json", {"schema": GAPS_SCHEMA, "version": version, "database": db_name, "library_commit": commit, "count": len(report.gaps), "preliminary": preliminary, "processes": gaps_by_process})
+    gaps = {"schema": GAPS_SCHEMA, "version": version, "database": db_name, "library_commit": commit, "count": len(report.gaps), "preliminary": preliminary, "processes": gaps_by_process}
+    if background == "open":
+        # ADR 0052: the exchanges without an open target (datasets' gaps of link open, and markets'), and the entries that lack one
+        gaps["open"] = {
+            "count": report.open_gaps, "dataset_exchanges": sum(1 for g in report.gaps if g["link"] == "open"), "market_exchanges": len(report.open_other),
+            # the gaps the default build has too (no mapping, no biosphere identity), counted apart
+            "mapping_gaps": sum(1 for g in report.gaps if g["link"] != "open"),
+            "missing_targets": dict(sorted(report.open_missing.items())), "markets": report.open_other,
+        }
+    _write_json(lci / "gaps.json", gaps)
 
     reports = []
     if previous is not None:
@@ -3476,8 +3932,8 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     file_formats["benchmarks.json"] = {"format": "Atlas benchmark report", "format_version": bm.REPORT_SCHEMA}
     file_formats["gaps.json"] = {"format": "Atlas LCI mapping gaps", "format_version": GAPS_SCHEMA}
     file_formats.update({name: {"format": "Atlas LCI change report", "format_version": CHANGES_SCHEMA} for name in reports})
-    caveats = [*CAVEATS, *variant_caveats]
-    if background_check["status"] != "verified":
+    caveats = [*caveat_list, *variant_caveats]
+    if background_check["status"] != "verified" and background != "open":
         detail = background_check.get("note") or f"{background_check['unmatched']} name(s) did not match {background_check['background']['database']} {background_check['background']['version']}"
         caveats.append(f"Background names (lci/mappings.yaml): {background_check['status']}, {detail} (datapackage.json brightway.background_check).")
     for entry in process_entries:
@@ -3494,6 +3950,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
             for name in (xlsx_name, *(f["name"] for f in formats), "datapackage.json", "benchmarks.json", "gaps.json", *reports)
         ],
         "system_model": model,
+        **({"background": background, "open_activities": [a.row["code"] for a in built.open_activities], "open_gaps": report.open_gaps} if background else {}),
         "methodology_version": METHODOLOGY_VERSION,
         "processes": {e["id"]: [{"code": a["code"], "name": a["name"], "reference_product": a["reference_product"], "unit": a["unit"], **({"preliminary": True} if e["preliminary"] else {}), **({"estimated": True} if e["estimated"] else {})} for a in e["activities"]] for e in process_entries},
         "markets": [
@@ -3527,11 +3984,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--public", action="store_true", help="published processes only (publication.status: public)")
     parser.add_argument("--system-model", choices=sorted(SYSTEM_MODELS), help="default: the mappings' system_model (cutoff); substitution builds the labelled variant")
     parser.add_argument("--previous", type=Path, help="an earlier build (folder with lci/): write lci/changes.json and lci/CHANGES.md")
+    parser.add_argument("--background", choices=sorted(BACKGROUNDS), help="open: build the open background variant <name>-open (ADR 0052); default: link the background by name at install")
     args = parser.parse_args(argv)
 
     report = build(
         args.library.resolve(), args.out.resolve(), args.version, args.commit, args.mappings.resolve() if args.mappings else None, args.public,
-        args.system_model, args.previous.resolve() if args.previous else None,
+        args.system_model, args.previous.resolve() if args.previous else None, args.background,
     )
     for gap in report.gaps:
         print(f"gap: {gap['process']}: {gap['path']} {gap['key']}: {gap['reason']}", file=sys.stderr)
@@ -3539,7 +3997,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"warning: {message}", file=sys.stderr)
     for message in report.errors:
         print(f"error: {message}", file=sys.stderr)
-    failed = bool(report.errors or (args.strict and report.strict_failures))
+    # ADR 0052: in the open variant an exchange without an open target fails --strict (other gaps do not, ADR 0026)
+    failed = bool(report.errors or (args.strict and (report.strict_failures or (args.background and report.open_gaps))))
     if not failed:
         index = json.loads((args.out / "lci" / "index.json").read_text(encoding="utf-8"))
         count = sum(len(v) for v in index["processes"].values())
@@ -3547,6 +4006,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"lci: {count} activit{'y' if count == 1 else 'ies'} from {len(index['processes'])} process(es), {markets} market(s) -> {args.out / 'lci'}")
         if report.gaps:
             print(f"lci: {len(report.gaps)} mapping gap(s) in {len(index['gaps'])} preliminary process(es), exported unlinked -> {args.out / 'lci' / 'gaps.json'}")
+        if args.background:
+            missing = ", ".join(f"{tid} ({n})" for tid, n in sorted(report.open_missing.items()))
+            mapping = sum(1 for g in report.gaps if g["link"] != "open")
+            print(
+                f"lci: {args.background} background: {report.open_gaps} exchange(s) without an open target ({report.open_gaps - len(report.open_other)} of datasets, "
+                f"{len(report.open_other)} of markets), apart from the {mapping} mapping gap(s) the default build has too; {len(index.get('open_activities', []))} open "
+                f"activities; entries without a target (exchanges): {missing or 'none'}"
+            )
         mixes = [m for m in index.get("markets", []) if m.get("coverage")]
         if mixes:
             products = len({m["code"].split(":")[1] for m in mixes})
@@ -3555,6 +4022,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"lci: {len(mixes)} production mix(es) with route shares for {products} product(s); {len(partial)} not fully covered by Atlas processes "
                 f"(proxies or gaps, datapackage.json markets[].coverage)"
             )
+    elif args.background and args.strict and report.open_gaps and not report.errors:
+        print(f"error: {report.open_gaps} exchange(s) have no open target (--strict, ADR 0052): lci/gaps.json open", file=sys.stderr)
     return 1 if failed else 0
 
 

@@ -810,3 +810,186 @@ def test_the_atlas_alternative_of_an_output_is_a_treatment_service_only() -> Non
     assert alternative("output", "water") is None
     assert alternative("output", "instrument-air") is None
     assert alternative("input", "water").target["code"] == "water-plant"
+
+
+# --- the open background variant (ADR 0052) --------------------------------------------------
+
+OPEN = f"{DB}-open"
+OPEN_FIXTURE = FIXTURES / "open-background" / "fixture.yaml"
+GRID = "open:grid-electricity-mv"
+NITROGEN_PROXY = {
+    "name": "nitrogen, liquid, per kg (fixture screening proxy)", "reference_product": "nitrogen, liquid, screening", "unit": "kilogram", "location": "GLO",
+    "inputs": [{"use": "electricity", "amount": 0.5, "source": "fixture: synthetic liquefaction power"}], "source": "fixture",
+}
+
+
+def _open_library(library: Path, hydrogen: bool = True, nitrogen_input: str = "electricity") -> None:
+    """The fixture library with `open:` targets on its entries and the open background fixture in
+    lci/open/: grid electricity follows the site (fallback GLO), nitrogen goes through a proxy whose
+    input is *nitrogen_input*, hydrogen links its Atlas market only when *hydrogen*."""
+    path = library / "lci" / "mappings.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    tech = data["technosphere"]
+    tech["electricity"]["open"] = {"activity": "grid-electricity-mv", "fallback": "GLO", "source": "fixture"}
+    tech["water"]["open"] = {"activity": "water-deionised", "source": "fixture"}
+    tech["wastewater"]["open"] = {"activity": "wastewater-treatment", "source": "fixture"}
+    tech["steel-sections"]["open"] = {"activity": "steel", "source": "fixture"}
+    tech["nitrogen"]["open"] = {"proxy": "nitrogen-screening", "source": "fixture"}
+    if hydrogen:
+        tech["hydrogen"]["open"] = {"atlas": "hydrogen", "source": "fixture: the Atlas market"}
+    data["proxies"] = {"nitrogen-screening": {**NITROGEN_PROXY, "inputs": [{**NITROGEN_PROXY["inputs"][0], "use": nitrogen_input}]}}
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    (library / "lci" / "open").mkdir(exist_ok=True)
+    shutil.copy(OPEN_FIXTURE, library / "lci" / "open" / "fixture.yaml")
+
+
+def _build_open(library: Path, out: Path) -> build_lci.Report:
+    return build_lci.build(library, out, "0.1.0", commit="fixture", background="open")
+
+
+def test_open_variant_links_every_input_inside_its_own_database(library: Path, tmp_path: Path) -> None:
+    _open_library(library)
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.gaps == [] and report.open_gaps == 0
+    lci = tmp_path / "out" / "lci"
+    assert (lci / f"{OPEN}.xlsx").is_file()
+    found = _activities(lci / f"{OPEN}.xlsx")
+    # every technosphere exchange links inside the database: nothing is left for a background
+    for code, activity in found.items():
+        for e in activity["exchanges"]:
+            if e["type"] == "technosphere":
+                assert e["database"] == OPEN, (code, e)
+    power = _exchange(found[H2], "feed:POWER")
+    assert (power["name"], power["location"], power["atlas location rule"], power["atlas open fallback"], power["atlas code"]) == (
+        "electricity, medium voltage, grid mix (fixture open background)", "DE", "site", "GLO", f"{GRID}:DE")
+    assert _exchange(found[H2], "feed:WATER")["atlas code"] == "open:water-deionised"
+    assert _exchange(found[H2], "waste:WASTEWATER")["atlas code"] == "open:wastewater-treatment"
+    hydrogen = _exchange(found[NH3], "feed:hydrogen")
+    assert (hydrogen["atlas code"], hydrogen["atlas link"]) == (H2_MARKET, "open") and "atlas activity" not in hydrogen
+    assert _exchange(found[NH3], "feed:nitrogen")["name"] == NITROGEN_PROXY["name"]
+    # the site-following activity in every location, the fixed ones once; a proxy's input resolves too
+    assert {c for c in found if c.startswith("open:")} == {f"{GRID}:DE", f"{GRID}:GLO", "open:water-deionised", "open:wastewater-treatment", "open:steel"}
+    assert _exchange(found["proxy:nitrogen-screening"], "proxy:electricity")["atlas code"] == f"{GRID}:DE"
+    co2 = found[f"{GRID}:GLO"]["exchanges"][1]
+    assert (co2["type"], co2["atlas flow uuid"], co2["amount"], co2["unit"]) == ("biosphere", "349b29d1-3e58-4c66-98b9-9d1a076efd2e", 0.5, "kilogram")
+    assert found["open:water-deionised"]["meta"]["atlas data quality"] == "sourced"
+
+    package = _json(lci / "datapackage.json")
+    assert package["name"] == OPEN and package["system_model"]["default"] is False and package["brightway"]["default_background"] is None
+    assert package["background"]["profile"] == "open" and package["background"]["gap_count"] == 0
+    steel = next(a for a in package["background"]["open_activities"] if a["code"] == "open:steel")
+    assert steel["data_quality"]["status"] == "screening" and steel["file"] == "lci/open/fixture.yaml"
+    assert next(a for a in package["activities"] if a["code"] == "open:steel")["kind"] == "open"
+    assert package["caveats"][0].startswith("Open background variant")
+    assert _json(lci / "gaps.json")["open"]["count"] == 0
+    index = _json(lci / "index.json")
+    assert index["background"] == "open" and f"{GRID}:GLO" in index["open_activities"]
+
+
+def test_open_variant_links_an_entry_only_to_its_explicit_target(library: Path, tmp_path: Path, capsys) -> None:
+    """An entry without `open:` is a gap with link open, even when an Atlas process makes the
+    product: prefer_atlas's automatic pick (here market:hydrogen:GLO) is never the open link."""
+    _open_library(library, hydrogen=False)
+    assert _build(library, tmp_path / "default").errors == []
+    default = _exchange(_activities(tmp_path / "default" / "lci" / f"{DB}.xlsx")[NH3], "feed:hydrogen")
+    assert default["atlas code"] == H2_MARKET  # the default build names the Atlas alternative
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.open_gaps == 1
+    [gap] = report.gaps
+    assert (gap["process"], gap["key"], gap["link"]) == ("fixture-ammonia", "feed:hydrogen", "open") and gap["reason"].startswith("no open target: hydrogen")
+    exchange = _exchange(_activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")[NH3], "feed:hydrogen")
+    assert "database" not in exchange and "atlas activity" not in exchange and "atlas code" not in exchange
+    assert exchange["atlas gap"].startswith("unlinked, no open target")
+    gaps = _json(tmp_path / "out" / "lci" / "gaps.json")
+    assert gaps["open"] == {"count": 1, "dataset_exchanges": 1, "market_exchanges": 0, "mapping_gaps": 0, "missing_targets": {"hydrogen": 1}, "markets": []}
+    assert gaps["processes"]["fixture-ammonia"][0]["link"] == "open"
+    # --strict fails on an exchange without an open target in the open variant only
+    args = ["--library", str(library), "--version", "0.1.0", "--strict"]
+    assert build_lci.main([*args, "--out", str(tmp_path / "strict-default")]) == 0
+    assert build_lci.main([*args, "--out", str(tmp_path / "strict-open"), "--background", "open"]) == 1
+    assert "1 exchange(s) have no open target" in capsys.readouterr().err
+    assert build_lci.main(["--library", str(library), "--version", "0.1.0", "--out", str(tmp_path / "open"), "--background", "open"]) == 0
+    assert "1 exchange(s) without an open target" in capsys.readouterr().out
+
+
+def test_a_proxy_whose_input_has_no_open_target_is_a_gap_of_its_consumer(library: Path, tmp_path: Path) -> None:
+    _open_library(library, nitrogen_input="nitrogen-feed")
+    path = library / "lci" / "mappings.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data["technosphere"]["nitrogen-feed"] = {"activity": {"name": "market for nitrogen, gaseous", "reference_product": "nitrogen, gaseous", "unit": "kilogram", "location": "RER"}, "source": "fixture"}
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == []
+    [gap] = report.gaps
+    assert gap["key"] == "feed:nitrogen" and "nitrogen -> proxy:nitrogen-screening: nitrogen-feed (market for nitrogen, gaseous) has none" in gap["reason"]
+    assert report.open_missing == {"nitrogen-feed": 1}
+    assert "proxy:nitrogen-screening" not in _activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")  # never a partial proxy
+
+
+def test_a_site_entry_falls_back_where_the_default_site_has_no_version(library: Path, tmp_path: Path) -> None:
+    _open_library(library)
+    data = yaml.safe_load(OPEN_FIXTURE.read_text(encoding="utf-8"))
+    data["activities"] = [a for a in data["activities"] if a["location"] != "DE"]
+    (library / "lci" / "open" / "fixture.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    assert _build_open(library, tmp_path / "out").errors == []
+    power = _exchange(_activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")[H2], "feed:POWER")
+    assert (power["location"], power["atlas location rule"], power["atlas code"]) == ("GLO", "site", f"{GRID}:GLO")
+
+
+def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path: Path) -> None:
+    _build(library, tmp_path / "before")
+    _open_library(library)
+    report = _build(library, tmp_path / "after")
+    assert report.errors == [] and report.open_gaps == 0
+    names = sorted(p.name for p in (tmp_path / "before" / "lci").iterdir())
+    assert names == sorted(p.name for p in (tmp_path / "after" / "lci").iterdir())
+    for name in names:
+        assert (tmp_path / "before" / "lci" / name).read_bytes() == (tmp_path / "after" / "lci" / name).read_bytes(), name
+
+
+def test_the_open_variant_is_built_with_the_cutoff_model_only(library: Path, tmp_path: Path) -> None:
+    report = build_lci.build(library, tmp_path / "out", "0.1.0", commit="fixture", system_model="substitution", background="open")
+    assert any("--background" in e and "cutoff system model only" in e for e in report.errors)
+    assert not (tmp_path / "out" / "lci").exists()
+
+
+def _edit_yaml(path: Path, change) -> None:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    change(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda m, o: m["technosphere"]["water"]["open"].update(activity="no-such-activity"), "no open background activity 'no-such-activity'"),
+        (lambda m, o: m["technosphere"]["electricity"]["open"].pop("fallback"), "name the `fallback` location"),
+        (lambda m, o: m["technosphere"]["electricity"]["open"].update(fallback="FR"), "fallback 'FR' is not a location"),
+        (lambda m, o: m["technosphere"]["hydrogen"].update(open={"activity": "grid-electricity-mv", "source": "x" * 3}), "named by an entry that follows the site and by a fixed one"),
+        (lambda m, o: m["technosphere"]["hydrogen"]["open"].update(atlas="hydrogen", proxy="nitrogen-screening"), "technosphere/hydrogen/open"),
+        (lambda m, o: m["technosphere"]["water"]["open"].update(activity="grid-electricity-mv"), "kilowatt hour, the entry in kilogram"),
+        (lambda m, o: m["technosphere"]["nitrogen"]["open"].update(proxy="missing"), "unknown proxy 'missing'"),
+        (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "a database", "licence": "ecoinvent EULA"}), "takes no data from a licensed database"),
+        (lambda m, o: o["activities"][2]["inputs"][0].update(use="unknown-entry"), "input 'unknown-entry' is not a technosphere entry"),
+        (lambda m, o: o["activities"].append({**o["activities"][4], "location": "DE"}), "steel has several locations"),
+        (lambda m, o: o["activities"][4].pop("data_quality"), "'data_quality' is a required property"),
+        (lambda m, o: m["technosphere"]["steel-sections"].update(proxy="nitrogen-screening"), "technosphere"),  # open on a proxy entry: schema
+    ],
+)
+def test_open_background_files_and_targets_are_checked_in_every_build(library: Path, tmp_path: Path, change, message: str) -> None:
+    _open_library(library)
+    mappings, fixture = library / "lci" / "mappings.yaml", library / "lci" / "open" / "fixture.yaml"
+    m, o = yaml.safe_load(mappings.read_text(encoding="utf-8")), yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    change(m, o)
+    mappings.write_text(yaml.safe_dump(m, sort_keys=False), encoding="utf-8")
+    fixture.write_text(yaml.safe_dump(o, sort_keys=False), encoding="utf-8")
+    report = _build(library, tmp_path / "out")  # the default build checks them too
+    assert any(message in e for e in report.errors), report.errors
+
+
+def test_library_mappings_open_targets_resolve() -> None:
+    """The library's own `open:` targets load and name what exists (lci/open/ may be empty)."""
+    mappings = build_lci.load_mappings(KIT / "lci" / "mappings.yaml")
+    _, _, problems = build_lci.load_open_background(KIT / "lci" / "open", mappings)
+    assert problems == []
+    assert {tid for tid, e in mappings["technosphere"].items() if e.get("open")} >= {"ammonia", "nitrogen"}

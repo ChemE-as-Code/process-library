@@ -32,6 +32,13 @@
 # override `use:` or `link.factor` naming a supply for an output is an error; an output whose
 # inventory key's chemical maps to a supply is a reported gap (the key names the substance, not
 # where it goes).
+# Open background profile (ADR 0052): an entry's `open:` names what it links to in the open variant
+# (build_lci.py --background open, database cheme-as-code-atlas-<version>-open): an Atlas activity
+# (`atlas: <chemical>[/<grade>]`, its market as prefer_atlas picks it, else its plant; or an explicit
+# `dataset`), a proxy, or an open background activity of lci/open/*.yaml (`activity`; `fallback`
+# for an entry at `location: site`). The default build ignores it. In the open variant an entry
+# without one, or a unit proxy whose inputs reach one, leaves its exchanges unlinked as gaps with
+# link `open` (lci/gaps.json `open`), never linked to an Atlas producer picked automatically.
 # Emissions and resources (emission:<component>, resource:<component>) are linked to the
 # biosphere by, in this order: the biosphere3 UUID of the exchange's `flow:` identity (core's
 # elementary-flow crosswalk; an entry of `biosphere:` keyed by that UUID may correct the name and
@@ -143,7 +150,8 @@ technosphere:
   # Each utility product carries a registry slug (steam, wastewater, cooling-water, ...). A
   # consumer's input of it, or its output of a utility service (heat to cooling water,
   # wastewater, gas to flare), links to the Atlas utility by default (prefer_atlas) and to the
-  # entry here when the installer is told prefer_atlas=False. Provider profiles that select a
+  # entry here when the installer is told prefer_atlas=False. (The open background variant, ADR
+  # 0052, links an entry's own `open:` target instead.) Provider profiles that select a
   # background per study do not exist yet; until then this is the only alternative.
   # Utilities without an entry here (instrument-air, flare-gas) have no curated background name
   # yet: a consumer of one is a gap until it is added (TODO). chilled-water has one above, with
@@ -186,6 +194,12 @@ technosphere:
       the wastewater-kg proxy only.
   nitrogen:
     activity: {name: "market for nitrogen, liquid", reference_product: "nitrogen, liquid", unit: kilogram, location: RER}
+    open:
+      atlas: nitrogen/lin
+      source: >-
+        The open profile (ADR 0052): the Atlas market of liquid nitrogen in Europe
+        (market:nitrogen/lin:RER, markets/nitrogen.yaml, supplied by asu-1), the grade the background
+        name stands for (the registry crosswalk name of nitrogen/lin), in kilogram (#1756).
     source: >-
       The nitrogen utility. With prefer_atlas a consumer's nitrogen links ASU-1 (its GANP or LIN,
       by the grade the consumer names); this background alternative is merchant liquid nitrogen,
@@ -228,6 +242,12 @@ technosphere:
     source: Fresh toluene, liquid (hda-1 feed:TOLF).
   ammonia:
     activity: {name: "market for ammonia, anhydrous, liquid", reference_product: "ammonia, anhydrous, liquid", unit: kilogram, location: RER}
+    open:
+      atlas: ammonia
+      source: >-
+        The open profile (ADR 0052): the Atlas production mix of ammonia in Europe
+        (market:ammonia:RER, markets/ammonia.yaml, its hydrogen routes with ammonia-1), anhydrous
+        ammonia counted by mass as the background entry is (#1756).
     source: >-
       Anhydrous liquid ammonia (nitric-acid-1 feed:NH3; the refrigerant make-up of
       utility-ice-water, utility-brine-minus-15 and utility-brine-minus-30). This is the

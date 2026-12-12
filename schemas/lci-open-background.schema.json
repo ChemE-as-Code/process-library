@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.cheme-as-code.org/schemas/lci-open-background/v1.json",
+  "title": "Atlas open background activities (lci/open/*.yaml)",
+  "description": "ADR 0052: background activities built from open data only, exported in the open background variant of the Atlas LCI database (build_lci.py --background open) with codes open:<id>, or open:<id>:<location> for an activity that follows the site. A technosphere entry of lci/mappings.yaml names one by its `open: {activity: <id>}`. Inputs resolve under the open profile (a technosphere entry by `use`, or an Atlas product by `dataset`); emissions and resources are elementary flows by their biosphere3 UUID with name, categories and unit. Every row has a source; every activity a data-quality block. Never ecoinvent names, never values from a licensed database, and no value calibrated against or derived from a licensed database's results.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "activities"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cheme-as-code/lci-open-background/v1"
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/activity"
+      }
+    }
+  },
+  "$defs": {
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "reference_product",
+        "unit",
+        "location",
+        "data_quality",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Several activities may share an id with different locations only when a technosphere entry with `location: site` names it (one version per location)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Our own name, never a licensed database's activity name."
+        },
+        "reference_product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "description": "A location code (ISO 3166 country, a region, GLO); not `site`."
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amount",
+              "source"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "use"
+                ]
+              },
+              {
+                "required": [
+                  "dataset"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "content": [
+                "dataset"
+              ]
+            },
+            "properties": {
+              "use": {
+                "$ref": "#/$defs/id",
+                "description": "A technosphere entry of lci/mappings.yaml, resolved under the open profile (its `open:` target, or a unit proxy's inputs)."
+              },
+              "dataset": {
+                "$ref": "#/$defs/dataset_ref"
+              },
+              "content": {
+                "$ref": "#/$defs/content"
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Per unit of the activity, in the unit of the input's entry or product."
+              },
+              "source": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
+          }
+        },
+        "emissions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/elementary"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/elementary"
+          }
+        },
+        "data_quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "sources",
+            "reference_year",
+            "geography"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "screening",
+                "sourced"
+              ],
+              "description": "screening: a Tier-0 estimate, a single factor or a proxy; sourced: built from cited data for this activity."
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "citation",
+                  "licence"
+                ],
+                "properties": {
+                  "citation": {
+                    "type": "string",
+                    "minLength": 3
+                  },
+                  "licence": {
+                    "type": "string",
+                    "minLength": 2,
+                    "description": "The source's licence (CC BY 4.0, OGL v3.0, public domain, ...): open, and allowing publication of derived data under CC BY 4.0."
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "reference_year": {
+              "type": "integer",
+              "minimum": 1990,
+              "maximum": 2100
+            },
+            "geography": {
+              "type": "string",
+              "minLength": 2,
+              "description": "What the data represent geographically, in words."
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 3,
+          "description": "What the activity models and leaves out."
+        }
+      }
+    },
+    "elementary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flow",
+        "amount",
+        "source"
+      ],
+      "properties": {
+        "flow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "uuid",
+            "name",
+            "categories",
+            "unit"
+          ],
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "The flow's biosphere3 UUID (ecoinvent elementary flows as shipped with bw2io, BSD-3-Clause); an entry of lci/mappings.yaml biosphere keyed by it corrects the name and categories."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "categories": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "unit": {
+              "enum": [
+                "kilogram",
+                "cubic meter",
+                "megajoule",
+                "square meter-year",
+                "kilo Becquerel",
+                "standard cubic meter",
+                "kilowatt hour",
+                "square meter"
+              ]
+            }
+          }
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Per unit of the activity, in the flow's unit."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "unit": {
+      "enum": [
+        "kilogram",
+        "kilowatt hour",
+        "megajoule",
+        "meter",
+        "square meter",
+        "cubic meter",
+        "unit",
+        "ton kilometer"
+      ]
+    },
+    "dataset_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "product"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^processes/[a-z0-9-]+/lca/.+[.]yaml$"
+        },
+        "product": {
+          "type": "string",
+          "pattern": "^product:[A-Za-z0-9_.\\-]+$"
+        }
+      }
+    },
+    "content": {
+      "description": "One component of a library product that is a mixture (ADR 0043): its key in the product's stated composition and its mass fraction there; the link takes 1/fraction kg of the product.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "fraction"
+      ],
+      "properties": {
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}
