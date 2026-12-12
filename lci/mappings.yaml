@@ -210,6 +210,14 @@ technosphere:
       counts it by volume: the unit proxy below converts it.
   natural-gas-m3:
     activity: {name: "market for natural gas, high pressure", reference_product: "natural gas, high pressure", unit: cubic meter, location: site}
+    open:
+      activity: natural-gas-supply
+      fallback: GLO
+      source: >-
+        The open profile (ADR 0052): the well-to-tank of natural gas per cubic meter from the UK
+        Government GHG conversion factors 2026 (OGL v3.0), GB data used as a proxy for every site
+        (version GLO, the fallback), a CO2e figure carried as fossil CO2 (lci/open/fuels-waste.yaml,
+        #1759). Per-country versions are a later step.
     source: Natural gas from the site's high-pressure grid; used by the natural-gas-kg proxy only.
   wastewater:
     proxy: wastewater-kg
@@ -257,6 +265,12 @@ technosphere:
       heater; the unit proxy below converts it to the background's MJ.
   heat-natural-gas-furnace:
     activity: {name: "market for heat, district or industrial, natural gas", reference_product: "heat, district or industrial, natural gas", unit: megajoule, location: "Europe without Switzerland"}
+    open:
+      activity: heat-natural-gas-furnace
+      source: >-
+        The open profile (ADR 0052): heat per MJ from natural gas (natural-gas-m3 at an ASSUMED
+        furnace efficiency of 0.87) with the combustion CO2, CH4 and N2O of the UK Government GHG
+        conversion factors 2026 (OGL v3.0), lci/open/fuels-waste.yaml (#1759).
     source: >-
       Heat from natural gas in an industrial furnace, combustion emissions included in the
       background activity; used by the heat-natural-gas-kwh proxy only.
@@ -506,6 +520,13 @@ technosphere:
     source: Molecular sieve 13X and activated alumina of the TSA beds; zeolite powder as the proxy.
   lube-oil:
     activity: {name: "market for lubricating oil", reference_product: "lubricating oil", unit: kilogram, location: RER}
+    open:
+      activity: lube-oil
+      source: >-
+        The open profile (ADR 0052): no open production dataset of lubricating oil exists; the
+        well-to-tank of lubricants from the UK Government GHG conversion factors 2026 (OGL v3.0), a
+        fuel-supply figure used as a screening proxy of the production burden, CO2e carried as fossil
+        CO2 (lci/open/fuels-waste.yaml, #1756).
     source: Machine lubricating oil top-up.
   1-1-1-2-tetrafluoroethane:
     activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
@@ -580,6 +601,12 @@ technosphere:
       by ADR 0050); a library producer of it, once one exists, takes precedence automatically.
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
+    open:
+      activity: inert-waste-landfill
+      source: >-
+        The open profile (ADR 0052): the disposal factor of construction aggregates in landfill from
+        the UK Government GHG conversion factors 2026 (OGL v3.0), CO2e carried as fossil CO2
+        (lci/open/fuels-waste.yaml, #1760).
     treatment: true
     source: >-
       Landfill of a mineral, non-hazardous solid waste (a treatment activity, production -1):
