@@ -1,0 +1,151 @@
+# Factors and provenance of lci/open/electricity.yaml (generator: scripts/open_electricity.py, #1758).
+# Every number carries its source. Single published factors are used, each with its table cited;
+# no table is copied. Values marked ASSUMED are modelling choices without a source.
+schema: cheme-as-code/lci-open-electricity-factors/v1
+generation_year: 2024
+
+sources:
+  ember:
+    citation: "Ember, Yearly Electricity Data (generation by source, 2024)"
+    licence: "CC BY 4.0"
+    url: "https://ember-energy.org/data/yearly-electricity-data/"
+    file_url: "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv"
+    attribution: "Ember, Yearly Electricity Data, CC BY 4.0, https://ember-energy.org/data/yearly-electricity-data/, accessed 2026-12-12"
+    downloaded: "2026-12-12"
+    last_modified: "2026-12-01"
+    sha256: 130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81
+    bytes: 16149413
+    extract: >-
+      lci/open/sources/ember-2024-generation.csv holds the rows of Year 2024 for the locations below,
+      for the nine electricity sources plus Total generation and Net imports, and the columns Area,
+      ISO 3 code, Year, Area type, Electricity source, Generation (TWh). Written by
+      `scripts/open_electricity.py --extract <full csv>`, which checks the sha256 above. Ember's emission
+      columns are not used and not committed.
+  ipcc-2006:
+    citation: "IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.2 (default emission factors, energy industries)"
+    licence: "IPCC publication; single published factors used with the table cited (reuse terms: see the note in the generator's output header)"
+    url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+  ipcc-ar5:
+    citation: "IPCC AR5 WGIII (2014), Annex III Technology-specific cost and performance parameters: Table A.III.1 (efficiency) and Table A.III.2 (life cycle emissions, g CO2eq/kWh)"
+    licence: "IPCC publication; single published factors used with the table cited (reuse terms: see the note in the generator's output header)"
+    url: "https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf"
+  eurostat:
+    citation: "Eurostat, Complete energy balances (nrg_bal_c), electricity (E7000), Distribution losses (DL) and Final energy consumption (FC_E), GWh, 2024"
+    licence: "Eurostat reuse policy (CC BY 4.0 equivalent; source and access date stated)"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table"
+    accessed: "2026-12-12"
+    query: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&lang=EN&nrg_bal=DL&nrg_bal=FC_E&siec=E7000&unit=GWH&time=2024&geo=<code>"
+  eia:
+    citation: "US EIA, Frequently asked questions: How much electricity is lost in transmission and distribution in the United States? (about 5 % in 2018 through 2022)"
+    licence: "US government publication, public domain (attribution requested)"
+    url: "https://www.eia.gov/tools/faqs/faq.php?id=105&t=3"
+    accessed: "2026-12-12"
+
+# Locations: the 30 countries of #1758 (ISO 3166-1 alpha-2, as lci/mappings.yaml uses them), GLO from
+# Ember's World and EU from Ember's EU aggregate (no ISO code: Ember's own name, area type Region).
+# `ember` is the Ember Area name (a country is joined by its ISO 3 code, an aggregate by its name).
+locations:
+  AE: {iso3: ARE, ember: United Arab Emirates}
+  AU: {iso3: AUS, ember: Australia}
+  BE: {iso3: BEL, ember: Belgium, eurostat: BE}
+  BR: {iso3: BRA, ember: Brazil}
+  CA: {iso3: CAN, ember: Canada}
+  CH: {iso3: CHE, ember: Switzerland}
+  CN: {iso3: CHN, ember: China}
+  DE: {iso3: DEU, ember: Germany, eurostat: DE}
+  ES: {iso3: ESP, ember: Spain, eurostat: ES}
+  FR: {iso3: FRA, ember: France, eurostat: FR}
+  GB: {iso3: GBR, ember: United Kingdom}
+  ID: {iso3: IDN, ember: Indonesia}
+  IN: {iso3: IND, ember: India}
+  IR: {iso3: IRN, ember: Iran}
+  IT: {iso3: ITA, ember: Italy, eurostat: IT}
+  JP: {iso3: JPN, ember: Japan}
+  KR: {iso3: KOR, ember: South Korea}
+  MX: {iso3: MEX, ember: Mexico}
+  MY: {iso3: MYS, ember: Malaysia}
+  NL: {iso3: NLD, ember: Netherlands, eurostat: NL}
+  PL: {iso3: POL, ember: Poland, eurostat: PL}
+  QA: {iso3: QAT, ember: Qatar}
+  RU: {iso3: RUS, ember: Russia}
+  SA: {iso3: SAU, ember: Saudi Arabia}
+  SE: {iso3: SWE, ember: Sweden, eurostat: SE}
+  SG: {iso3: SGP, ember: Singapore}
+  TH: {iso3: THA, ember: Thailand}
+  TR: {iso3: TUR, ember: "Türkiye"}
+  TW: {iso3: TWN, ember: Taiwan (China)}
+  US: {iso3: USA, ember: United States}
+  EU: {ember: EU, eurostat: EU27_2020}
+  GLO: {ember: World}
+
+# Technologies per kWh generated. Ember source -> factors.
+technologies:
+  coal:
+    ember_source: Coal
+    kind: fossil
+    efficiency: {value: 0.39, source: "IPCC AR5 WGIII Annex III Table A.III.1, coal PC, median 39 % (33 to 48)"}
+    fuel: "other bituminous coal (Ember does not split coal by rank in the global file)"
+    direct_kg_per_tj: {co2: 94600, ch4: 1, n2o: 1.5}
+    direct_source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, other bituminous coal, defaults, kg/TJ on a net calorific basis"
+    upstream_g_co2_per_kwh: {value: 60, source: "IPCC AR5 WGIII Annex III Table A.III.2, coal PC: life cycle median 820 minus direct median 760 g CO2eq/kWh"}
+  gas:
+    ember_source: Gas
+    kind: fossil
+    efficiency: {value: 0.55, source: "IPCC AR5 WGIII Annex III Table A.III.1, gas combined cycle, median 55 % (41 to 60)"}
+    fuel: "natural gas"
+    direct_kg_per_tj: {co2: 56100, ch4: 1, n2o: 0.1}
+    direct_source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, defaults, kg/TJ on a net calorific basis"
+    upstream_g_co2_per_kwh: {value: 120, source: "IPCC AR5 WGIII Annex III Table A.III.2, gas combined cycle: life cycle median 490 minus direct median 370 g CO2eq/kWh"}
+  oil:
+    ember_source: Other fossil
+    kind: fossil
+    efficiency: {value: 0.35, source: "ASSUMED (no open source read for an oil-fired or mixed fleet; AR5 Table A.III.1 has no oil row). Ember's Other fossil is oil and petroleum products, manufactured gases and waste."}
+    fuel: "residual fuel oil"
+    direct_kg_per_tj: {co2: 77400, ch4: 3, n2o: 0.6}
+    direct_source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, residual fuel oil, defaults, kg/TJ on a net calorific basis"
+    upstream_g_co2_per_kwh: {value: 90, source: "ASSUMED: the mean of the coal (60) and gas (120) upstream values; AR5 Table A.III.2 has no oil row"}
+  nuclear:
+    ember_source: Nuclear
+    kind: lifecycle
+    g_co2eq_per_kwh: {value: 12, source: "IPCC AR5 WGIII Annex III Table A.III.2, nuclear, life cycle median (3.7 to 110)"}
+  hydro:
+    ember_source: Hydro
+    kind: lifecycle
+    g_co2eq_per_kwh: {value: 24, source: "IPCC AR5 WGIII Annex III Table A.III.2, hydropower, life cycle median (1.0 to 2200; includes reservoir methane)"}
+  wind:
+    ember_source: Wind
+    kind: lifecycle
+    g_co2eq_per_kwh: {value: 11, source: "IPCC AR5 WGIII Annex III Table A.III.2, wind onshore, life cycle median (7.0 to 56); Ember does not split onshore and offshore (offshore median 12)"}
+  solar:
+    ember_source: Solar
+    kind: lifecycle
+    g_co2eq_per_kwh: {value: 48, source: "IPCC AR5 WGIII Annex III Table A.III.2, solar PV utility, life cycle median (18 to 180); Ember's Solar includes rooftop (41) and CSP (27)"}
+  bioenergy:
+    ember_source: Bioenergy
+    kind: lifecycle
+    g_co2eq_per_kwh: {value: 230, source: "IPCC AR5 WGIII Annex III Table A.III.2, biomass dedicated, life cycle median (130 to 420); supply chain and infrastructure; the CO2 of the stack is biogenic and not emitted as a flow (AR5 values dedicated crops and residues, not forest biomass)"}
+  other-renewables:
+    ember_source: Other renewables
+    kind: lifecycle
+    g_co2eq_per_kwh: {value: 38, source: "IPCC AR5 WGIII Annex III Table A.III.2, geothermal, life cycle median (6.0 to 79); Ember's Other renewables is geothermal, tidal and wave"}
+
+# Transmission and distribution losses, as a share of the electricity leaving the grid.
+losses:
+  total_default: {value: 0.08, source: "ASSUMED, one default for a location without an open reading in this file (the Eurostat readings below span 0.041 to 0.094, the US 0.05)"}
+  transmission_share: {fraction: [1, 3], source: "ASSUMED: one third of the total loss occurs at transmission (high voltage); medium voltage carries transmission and distribution"}
+  eurostat_definition: "L = DL / (DL + FC_E): Eurostat distribution losses over losses plus final energy consumption of electricity, 2024; the energy sector's own use is not in the denominator"
+  eurostat_gwh:
+    BE: {dl: 3316.6, fc_e: 76877.8}
+    DE: {dl: 26093.0, fc_e: 453015.0}
+    ES: {dl: 23863.394, fc_e: 229901.0}
+    EU27_2020: {dl: 176897.043, fc_e: 2370100.851}
+    FR: {dl: 39054.974, fc_e: 397784.436}
+    IT: {dl: 19185.564, fc_e: 283993.909}
+    NL: {dl: 4957.0, fc_e: 103418.887}
+    PL: {dl: 8633.0, fc_e: 141028.417}
+    SE: {dl: 9428.0, fc_e: 121837.63}
+  fixed: {US: {value: 0.05, source: "US EIA FAQ id 105: about 5 % in 2018 through 2022"}}
+
+# Imports: ignored in phase 1. The net import share (Ember Net imports / (generation + net imports))
+# is recorded per activity; above 10 % in 2024: Italy, Thailand, Belgium.
+imports: "ignored in phase 1 (net imports above 10 % of demand only for Italy 16 %, Thailand 13 %, Belgium 12 % in 2024; a first-order correction is phase 2)"

@@ -65,12 +65,26 @@ technosphere:
   # --- utilities -----------------------------------------------------------------------------
   electricity:
     activity: {name: "market for electricity, medium voltage", reference_product: "electricity, medium voltage", unit: kilowatt hour, location: site}
+    open:
+      activity: electricity-mv
+      fallback: GLO
+      source: >-
+        The open profile (ADR 0052): grid electricity at medium voltage of the site's country, the
+        2024 generation mix of Ember with IPCC factors and the grid loss (lci/open/electricity.yaml,
+        #1758); a country without a version takes GLO (the world mix).
     source: >-
       The library default for industrial power whose supply voltage the design does not state:
       grid supply at medium voltage (ecoinvent: 1 to 24 kV; coordinator decision, process-library#52).
       The country is the site's.
   electricity-high-voltage:
     activity: {name: "market for electricity, high voltage", reference_product: "electricity, high voltage", unit: kilowatt hour, location: site}
+    open:
+      activity: electricity-hv
+      fallback: GLO
+      source: >-
+        The open profile (ADR 0052): grid electricity at high voltage of the site's country (the
+        transmission loss only), lci/open/electricity.yaml (#1758); a country without a version takes
+        GLO (the world mix).
     source: >-
       Grid supply at high voltage (ecoinvent: above 24 kV), for a design that states a supply above
       24 kV (an exchanges override names it). The reference product is the crosswalk name of the

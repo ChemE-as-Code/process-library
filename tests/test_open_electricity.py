@@ -1,0 +1,113 @@
+"""scripts/open_electricity.py: open grid electricity per country (#1758, ADR 0052)."""
+
+from __future__ import annotations
+
+import csv
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import open_electricity as oe  # noqa: E402
+
+CO2 = oe.CO2["uuid"]
+CH4 = oe.CH4["uuid"]
+N2O = oe.N2O["uuid"]
+#: AR6 GWP100 (fossil methane 29.8, N2O 273), for the hand calculation only.
+GWP = {CO2: 1.0, CH4: 29.8, N2O: 273.0}
+
+
+@pytest.fixture(scope="module")
+def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    lib = tmp_path_factory.mktemp("lib")
+    (lib / "lci/open/sources").mkdir(parents=True)
+    for name in (oe.FACTORS, oe.EXTRACT, oe.OUTPUT):
+        shutil.copy(ROOT / name, lib / name)
+    return lib
+
+
+def _activities(lib: Path) -> dict[tuple[str, str], dict]:
+    data = yaml.safe_load((lib / oe.OUTPUT).read_text(encoding="utf-8"))
+    return {(a["id"], a["location"]): a for a in data["activities"]}
+
+
+def _co2eq(activity: dict) -> float:
+    return sum(e["amount"] * GWP[e["flow"]["uuid"]] for e in activity["emissions"])
+
+
+def test_committed_output_is_current() -> None:
+    assert oe.main(["--library", str(ROOT), "--check"]) == 0
+
+
+def test_deterministic_and_check_fails_when_stale(library: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert oe.build(library) == oe.build(library) == (ROOT / oe.OUTPUT).read_text(encoding="utf-8")
+    target = library / oe.OUTPUT
+    original = target.read_bytes()
+    try:
+        target.write_bytes(original + b"# stale\n")
+        assert oe.main(["--library", str(library), "--check"]) == 1
+        assert "stale" in capsys.readouterr().err
+        assert oe.main(["--library", str(library)]) == 0
+        assert target.read_bytes() == original
+        assert oe.main(["--library", str(library), "--check"]) == 0
+    finally:
+        target.write_bytes(original)
+
+
+def test_locations_and_flows(library: Path) -> None:
+    acts = _activities(library)
+    factors = oe.load_factors(library)
+    assert len(factors["locations"]) == 32  # the 30 countries, EU and GLO
+    for code in factors["locations"]:
+        for vid in ("electricity-mv", "electricity-hv"):
+            a = acts[(vid, code)]
+            assert a["data_quality"]["status"] == "screening" and a["data_quality"]["reference_year"] == 2024
+            assert a["unit"] == "kilowatt hour" and a["emissions"] and a["data_quality"]["sources"]
+            assert {e["flow"]["uuid"] for e in a["emissions"]} <= {CO2, CH4, N2O}
+        mv, hv = acts[("electricity-mv", code)], acts[("electricity-hv", code)]
+        assert _co2eq(hv) < _co2eq(mv)  # high voltage carries a third of the loss only
+
+
+def test_shares_sum_to_one_per_country(library: Path) -> None:
+    factors = oe.load_factors(library)
+    rows = oe.read_extract(library / oe.EXTRACT)
+    for code, loc in factors["locations"].items():
+        gen = oe.generation(rows, code, loc, factors["generation_year"])
+        total = sum(gen.get(s, 0.0) for s in oe.EMBER_SOURCES)
+        assert total > 0
+        assert abs(total - gen["Total generation"]) <= oe.TOTAL_TOLERANCE * gen["Total generation"], code
+        assert sum(gen.get(s, 0.0) / total for s in oe.EMBER_SOURCES) == pytest.approx(1.0), code
+
+
+def test_synthetic_gas_only_mix_by_hand() -> None:
+    gas = oe.load_factors(ROOT)["technologies"]["gas"]
+    mix = oe.mix_emissions({"gas": 1.0}, {"gas": gas})
+    fuel_tj = 3.6 / 0.55 / 1e6
+    assert mix["co2"] == pytest.approx(56100 * fuel_tj + 0.120, rel=1e-12)  # 0.36720 + 0.120 kg/kWh
+    assert mix["co2"] == pytest.approx(0.4872, abs=1e-4)
+    assert mix["ch4"] == pytest.approx(1 * fuel_tj) and mix["n2o"] == pytest.approx(0.1 * fuel_tj)
+
+
+def test_france_medium_voltage_by_hand(library: Path) -> None:
+    """kg CO2-eq/kWh of FR at medium voltage, from the extract's TWh and literal factors."""
+    twh: dict[str, float] = {}
+    with (ROOT / oe.EXTRACT).open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row["ISO 3 code"] == "FRA":
+                twh[row["Electricity source"]] = float(row["Generation (TWh)"])
+    total = sum(twh.get(s, 0.0) for s in oe.EMBER_SOURCES)
+    per_kwh = {  # kg CO2-eq per kWh generated: fossil CO2 + CH4 + N2O (AR6) + upstream, else the AR5 median
+        "Coal": (94600 * 3.6 / 0.39 / 1e6 + 0.060) + 29.8 * 1 * 3.6 / 0.39 / 1e6 + 273 * 1.5 * 3.6 / 0.39 / 1e6,
+        "Gas": (56100 * 3.6 / 0.55 / 1e6 + 0.120) + 29.8 * 1 * 3.6 / 0.55 / 1e6 + 273 * 0.1 * 3.6 / 0.55 / 1e6,
+        "Other fossil": (77400 * 3.6 / 0.35 / 1e6 + 0.090) + 29.8 * 3 * 3.6 / 0.35 / 1e6 + 273 * 0.6 * 3.6 / 0.35 / 1e6,
+        "Nuclear": 0.012, "Hydro": 0.024, "Wind": 0.011, "Solar": 0.048, "Bioenergy": 0.230, "Other renewables": 0.038,
+    }
+    busbar = sum(twh.get(s, 0.0) / total * v for s, v in per_kwh.items())
+    loss = 39054.974 / (39054.974 + 397784.436)  # Eurostat 2024, FR
+    expected = busbar / (1 - loss)
+    assert _co2eq(_activities(library)[("electricity-mv", "FR")]) == pytest.approx(expected, rel=1e-4)
+    assert 0.04 < expected < 0.08  # nuclear-dominated: about 55 g CO2-eq/kWh
