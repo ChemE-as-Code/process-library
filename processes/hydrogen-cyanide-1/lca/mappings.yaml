@@ -8,13 +8,14 @@
 # water (product:CW) and wastewater treatment (product:WW, disposal:consumable.bfw-makeup).
 # What stays unmapped is a gap (lci/gaps.json) and marks this process preliminary (ADR 0026):
 # chilled water (product:CHW at 2 degC, below the 6 degC range of the shared entry chilled-water,
-# library ADR 0048), the Pt/Rh gauze and its refining (the net metal
-# loss is not known), the phosphate load of the wastewater (disposal:consumable.phosphate-makeup)
-# and the HCN emission identity (0 kg in this design).
+# library ADR 0048), the phosphate load of the wastewater (disposal:consumable.phosphate-makeup)
+# and the HCN emission identity (0 kg in this design). The Pt/Rh metal lost from the gauze links
+# the shared pt-rh-gauze proxy (D-012).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:NG": {use: natural-gas, source: "natural gas by mass, taken as methane (the shared unit proxy), as sodium-cyanide-1; not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas", atlas: false}
   "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia, pinned as sodium-cyanide-1 and dl-methionine-1 pin it: the GLO ammonia market's coal, oil and electrolysis routes have no Atlas process and would enter as gaps (D-012)"}
+  "consumable:pt-rh-gauze-loss": {use: pt-rh-gauze, source: "Pt/Rh 90/10 gauze metal lost in the converter, 3 % of the ASSUMED 50 kg charge per ASSUMED half-year campaign (the typical Andrussow loss of US 6,096,173 A), as its metals; no credit for metal recovered from filters (D-012)"}
   "consumable:bfw-export": {use: water, source: "boiler feed water, demineralised; deaeration not counted"}
   "consumable:bfw-makeup": {use: water, source: "boiler feed water, demineralised; deaeration not counted"}
   "disposal:consumable.bfw-makeup": {use: wastewater, source: "blowdown and condensate drains to the site wastewater treatment, by mass"}

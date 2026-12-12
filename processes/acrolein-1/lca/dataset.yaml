@@ -57,7 +57,7 @@ cutoff:
   reason: the Bi-Mo catalyst is replaced every few years; the dust and organics released when the tubes
     are emptied and refilled are not estimated (D-014)
 uuid: be3d426b-4ea6-5030-91a8-d8bfb7d2eb62
-version: 0.2.0
+version: 0.3.0
 geography:
   description: Generic petrochemical site with a propylene supply and a steam header, not chosen (GLO);
     one design case
@@ -743,10 +743,9 @@ exchanges:
     source: ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically
       used to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in
       the original); the column dosing is taken to leave with the product (D-011)
-    missing: 'not mapped (D-011, D-014): no library process makes hydroquinone, and no ADR 0039 estimate
-      proxy is sound: every open route has a co-product (acetone by diisopropylbenzene oxidation, catechol
-      and water from phenol and hydrogen peroxide), which a proxy''s mass-basis inputs cannot carry. Connect
-      to: hydroquinone, per kg'
+    missing: linked in the Atlas build by its registry slug to the estimate proxy hydroquinone (the diisopropylbenzene
+      route from btx-1's benzene, propylene-pdh-1's propylene and asu-1's oxygen, the acetone co-product
+      allocated by mass; ADR 0039, ADR 0050), per kg (D-011, D-014)
   source: ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically used
     to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in the original);
     the column dosing is taken to leave with the product (D-011)
@@ -764,10 +763,11 @@ exchanges:
       A (15 700 tubes of 25 mm with 2.7 m of catalyst for 40 960 m3(STP)/h, about 1970 1/h) scaled to
       this reactor''s 58 050 m3(STP)/h, at 1.2 t/m3 bulk density (ASSUMED), replaced every 4 years (ASSUMED;
       no open catalyst life read)'
-    missing: 'not mapped (D-014): no library process makes it, and no estimate proxy is sound: its metal
-      contents are not known for this design and the library has no producer or background entry of a
-      molybdenum or bismuth compound, the catalyst''s main metals, to build one from. Connect to: manufacture
-      of a multicomponent Mo-Bi-Fe-Co oxide catalyst coated on inert carriers, per kg'
+    missing: 'not mapped (D-014): no library process makes it, and no ADR 0039 estimate proxy by components
+      is sound: the background has MoO3 and cobalt oxide (lci/mappings.yaml) but no bismuth or iron compound
+      (none in ecoinvent 3.11 cut-off), and bismuth, a critical raw material, cannot be cut; its metal
+      contents are not known for this design either. Connect to: manufacture of a multicomponent Mo-Bi-Fe-Co
+      oxide catalyst coated on inert carriers, per kg'
   source: 'ASSUMED (D-014): about 29.5 m3 of coated catalyst, the 20.8 m3 of US 5,821,390 A Example A
     (15 700 tubes of 25 mm with 2.7 m of catalyst for 40 960 m3(STP)/h, about 1970 1/h) scaled to this
     reactor''s 58 050 m3(STP)/h, at 1.2 t/m3 bulk density (ASSUMED), replaced every 4 years (ASSUMED;
@@ -802,8 +802,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:8058bce6c178e6f2bb17ae3224bb6be6948a8e8b70c434af681ee347e25b14c4
-    lca/lca.yaml: sha256:40bc057bdc8baffdf946ccb991944ba7cbef9f5bb7318fb02e94600d67d7ae1a
-    process.yaml: sha256:c91ef84bfc85afa8f84488d3a3adace5699274bee19b4e23b255487dc38f5f79
+    lca/lca.yaml: sha256:efef898bbd5e1c1d9b8b2eb0d132189b89092132a905fe51d424da7b10fe0715
+    process.yaml: sha256:f946fcf0b43827ffce8493fe2a3ae8b1b806fd728c7d3abdba34625c4a7b8f54
     process/flowsheet.yaml: sha256:87bc8aaca53111df8674ecd8a72d99401fd5d403b728d487936c4acd52b204db
     process/materials.yaml: sha256:ff8d61310920750028b3f72fd512d14c42a32c0fdcf72978531db9625d618e64
     process/simulation.yaml: sha256:3742466213416d69f44ce7a240616a7fa1104bb7f437a582a485faf32a132588

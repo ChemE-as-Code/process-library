@@ -205,6 +205,17 @@ ADR 0039 does not provide (it would need an ADR). The gap is small: 1.5 g per kg
 taken to leave with the product, so the consumable has no disposal. lca/lca.yaml consumable
 hydroquinone-inhibitor.
 
+Revised 2026-12-12 (library ADR 0050): an estimate proxy may now state its route's co-products,
+and the build allocates its inputs by the hierarchy of docs/system-model.md. The shared proxy
+hydroquinone takes the Hock route (benzene from btx-1, propylene from propylene-pdh-1, oxygen
+from asu-1, by C6H6 + 2 C3H6 + 2 O2 -> C6H6O2 + 2 C3H6O; US 4,801,758 A for the oxidation with
+oxygen and the acid cleavage to hydroquinone and acetone) with 1.055 kg of acetone per kg as a
+co-product, allocated by mass because no open prices are recorded (0.487 of the inputs to the
+hydroquinone). The consumable links it by its registry slug. Not counted: the route's losses,
+solvent, utilities and purification, so the estimate is low; and the oxidation is counted with
+ASU oxygen, which a plant oxidising with air would not buy. The gap is closed; the exchange is
+marked an estimate.
+
 ## D-012 Simulation scope and property method (2026-12-12)
 Decision: DWSIM (cheme process simulate, process/simulation.yaml) solves the gas section (RXN,
 QCH, ABS, TOX) with the off-gas recycle torn at S12; the recovery section REC is excluded and
@@ -265,7 +276,12 @@ Checked on 2026-12-12: lci/mappings.yaml has no technosphere or treatment entry 
 or a Mo-Bi oxide catalyst, and no library process makes them; none is mapped to a guess, and no
 ADR 0039 estimate proxy is sound for either (D-011 for hydroquinone; the catalyst's metal
 contents are unknown and the library has no producer or background entry of a molybdenum or
-bismuth compound). The acid water, first a gap here, is burnt in the foreground (D-016). One
+bismuth compound). Revised 2026-12-12: hydroquinone links the shared estimate proxy (D-011,
+library ADR 0050). The catalyst stays a gap: the shared vocabulary now has MoO3 and cobalt oxide,
+but ecoinvent 3.11 cut-off has no bismuth or iron compound (its public correspondence file), and
+bismuth, a critical raw material and a main metal of the catalyst, is never cut; a proxy of the
+molybdenum, cobalt and carrier alone would leave it out. The acid water, first a gap here, is
+burnt in the foreground (D-016). One
 product: since D-015 no steam is exported, so nothing is allocated (the earlier exergy
 allocation of the HP steam export, 92.5 % to acrolein, and its script are withdrawn).
 Fossil CO2: 0.213 kg/kg from the reactor and the oxidiser and 0.312 kg/kg from the incinerator
@@ -382,10 +398,10 @@ destruction, fan data and the fan's heat neglected in the script (D-016).
 - I-05 Closed 2026-12-12: the reactor's steam heats the reboilers (D-015). Open within it: the
   steam system's losses and a back-pressure turbine on K-101 as a variant.
 - I-06 Closed 2026-12-12: SRC-6 and SRC-8 read in the original PDFs (source register, D-013).
-- I-07 Catalyst charge, life and composition from an open source; library entries for
-  hydroquinone and the catalyst (D-014): none exists today and no ADR 0039 estimate proxy is
-  sound (D-011, D-014), so they stay gaps. The acid water's treatment is closed by the
-  foreground incinerator (D-016).
+- I-07 Catalyst charge, life and composition from an open source, and a background for its
+  bismuth (and iron) so that a component proxy can be built (D-014); until then it stays a gap.
+  Hydroquinone closed 2026-12-12 by the shared estimate proxy (D-011). The acid water's
+  treatment is closed by the foreground incinerator (D-016).
 - I-08 The incinerator's heat recovery (a waste-heat boiler would cover part of the LP steam
   make-up), flue-gas cleaning, NOx and CO, and its start-up fuel; the regenerative oxidiser's
   start-up fuel (D-009, D-016).

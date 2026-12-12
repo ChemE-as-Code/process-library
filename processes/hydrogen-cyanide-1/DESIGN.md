@@ -29,6 +29,7 @@ and its values are reused here unchanged. SRC-6 and SRC-7 are new.
 | SRC-4 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | ideal-gas formation enthalpies and heat-capacity fits of process/materials.yaml (sodium-cyanide-1's SRC-4); new here: the liquid heat capacity of HCN, 70.6 J/(mol K) (`chemicals` CRC standard table, method CRCSTD), and its vapour pressure, 199.7 kPa at 318.15 K and 54.5 kPa at 283 K (thermo VaporPressure, method DIPPR_PERRY_8E), and its normal boiling point, 298.85 K (`chemicals`), queried 2026-12-12 | package queried; the underlying works not read | open-source package; single values, facts only, with their source; not open data (library ADR 0037) | materials, reactions, scripts/hcn_balance.py, E-203 (D-007) |
 | SRC-5 | `cheme chemistry library hcn_andrussow` | - | tool output | packaged | stoichiometry and the catalyst entry |
 | SRC-6 | PubChem, hydrogen cyanide, CID 768, https://pubchem.ncbi.nlm.nih.gov/compound/768: GHS classification (aggregated from ECHA C&L notifications), Stability/Shelf Life, Reactivity Profile (citing Bond, Loss Prev. Bull. 101 (1991) 3, and Wohler et al., Chem. Ztg. 50 (1926) 761, not read) | sections named | read 2026-12-12 (PUG View); GHS classes also read in dl-methionine-1's SRC-12 (2026-12-10) | public record; facts only | D-013: H224, H300, H310, H330. Anhydrous HCN keeps at or below room temperature when inhibited with acid (0.1 % sulfuric acid is the example given). Phosphoric acid is named as a stabiliser. Without one it may polymerise explosively, autocatalytically through the ammonia it forms, at 50-60 C or with traces of alkali. |
+| SRC-8 | US 6,096,173 A, *Method of producing hydrogen cyanide* (Degussa, 2000), https://patents.google.com/patent/US6096173A/en | background section (the Andrussow method) | read 2026-12-12 (Google Patents) | patent, facts only, restated | D-012: typical gauze metal losses of the order of 3 % of the installed weight per cycle; a representative Andrussow gauze of 90 % Pt and 10 % Rh; reactors running 1 to 2 years before the catalyst is regenerated or replaced (said of the Andrussow and BMA methods together) |
 | SRC-7 | processes/sodium-cyanide-1, processes/dl-methionine-1, processes/methyl-methacrylate-1, processes/acrylonitrile-1, processes/ammonia-1, processes/phosphoric-acid-1 (this library) | DESIGN.md and lca/ of each | library | library | the basis (D-001); the consumers' HCN feeds and states (D-002, D-012); the acrylonitrile-1 co-product and why it is not linked (D-001); the ammonia and phosphoric acid backgrounds (D-012) |
 
 ## D-001 Route, boundary and why a process of its own (2026-12-12)
@@ -242,7 +243,16 @@ written as sodium-cyanide-1 D-012. The Atlas build links (lca/mappings.yaml):
 - cooling water, and process water to wastewater treatment by mass;
 - boiler feed water to demineralised water, and its blowdown to wastewater;
 - the phosphate make-up of C-101 (20 t/a, ASSUMED as in sodium-cyanide-1) and the HCN stabiliser
-  (27.7 t/a, D-013) to phosphoric-acid-1's merchant-grade acid at its H3PO4 content (ADR 0043).
+  (27.7 t/a, D-013) to phosphoric-acid-1's merchant-grade acid at its H3PO4 content (ADR 0043);
+- the Pt/Rh metal lost from the gauze (consumable pt-rh-gauze-loss, 3 kg/a, about 0.11 g per t
+  of HCN) to the shared pt-rh-gauze proxy (platinum and rhodium by mass), as nitric-acid-1 links
+  its gauze loss. The loss is 3 % of the installed gauze per cycle, the order of the typical
+  Andrussow loss that US 6,096,173 A (Degussa, background section; SRC-8) states, on the ASSUMED
+  50 kg charge renewed twice a year (the cycle taken as the campaign; the patent's 1 to 2 year
+  runs would give a 2 to 4 times smaller loss). No credit for metal caught in filters and
+  refined (an upper bound; the recovery belongs to the refiner under cut-off). The charge itself
+  is refined and returned: its weaving and refining services are the recorded cut-off
+  `gauze-fabrication-refining` (revised 2026-12-12; before, the whole charge was a gap).
 
 Gaps, each named in lca/gaps.csv:
 - chilled water. The shared chilled-water entry (utility-chiller's cold) serves 6 C or warmer
@@ -250,8 +260,6 @@ Gaps, each named in lca/gaps.csv:
   at 278 K (5 C). E-203 alone (283 K product) could take 6 C water, but it is 88 kW of the
   4.98 MW, all on one exchange. A 6 C chiller would understate the electricity of colder cold,
   so the exchange is not linked to it;
-- the Pt/Rh gauze, whose net loss per kg HCN is unknown, so the whole charge is not counted as
-  primary metal;
 - the phosphate's load on the wastewater treatment;
 - the HCN emission identity (0 kg);
 - the emission exclusions: fugitive leaks, boiler NOx/CO, start-up and flaring, storage.
@@ -311,8 +319,9 @@ Containment, HCN gas detection, the flare and the HAZOP are basic-engineering wo
 
 ## Open items
 
-1. Converter basis from an open plant or licensor source: gauze area, heat loss, preheat, the net
-   Pt/Rh loss per kg HCN. Until then the steam export is an upper bound (D-004, D-010).
+1. Converter basis from an open plant or licensor source: gauze area and charge, campaign
+   length, heat loss, preheat; a sourced net Pt/Rh loss per kg HCN in place of the 3 % per cycle
+   on the ASSUMED charge (D-012). Until then the steam export is an upper bound (D-004, D-010).
 2. Ammonia recovery split, stripping steam and phosphate make-up (D-006, D-012).
 3. HCN absorber and rectifier recoveries and duties, and the stabiliser dose (D-007, D-013).
 4. The chemical exergy of HCN, for the exergy allocation of the exported steam (D-012).
