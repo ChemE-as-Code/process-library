@@ -223,11 +223,14 @@ def _library(tmp: Path, consumer: dict | None = None, mappings_change=None) -> P
     """The utilities and ASU-1 (its dataset only) with the real registry and mappings, plus an
     optional synthetic manifest-only consumer."""
     library = tmp / "library"
-    for folder in ("chemicals", "lci", "markets", "taxonomy"):
-        # markets/water.yaml is left out: its supplier demineralised-water-1 is not in this
-        # fixture, so the boiler's feedwater stays on the background, as before it existed;
-        # markets/ammonia.yaml likewise (its supplier ammonia-1 is not in the fixture)
-        shutil.copytree(KIT / folder, library / folder, ignore=shutil.ignore_patterns("water.yaml", "ammonia.yaml"))
+    for folder in ("chemicals", "lci", "taxonomy"):
+        shutil.copytree(KIT / folder, library / folder)
+    # the markets of ASU-1's products only: the other markets' suppliers (demineralised-water-1,
+    # ammonia-1, chlor-alkali-1, ...) are not in this fixture, so the boiler's feedwater stays on
+    # the background, as before demineralised-water-1 existed
+    (library / "markets").mkdir()
+    for name in ("argon.yaml", "nitrogen.yaml", "oxygen.yaml"):
+        shutil.copy(KIT / "markets" / name, library / "markets")
     for pid in UTILITIES:
         shutil.copytree(KIT / "processes" / pid, library / "processes" / pid)
     (library / "processes" / "asu-1" / "lca").mkdir(parents=True)

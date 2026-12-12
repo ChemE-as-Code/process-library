@@ -1,0 +1,390 @@
+# Markets of ethanol: production mixes with route shares by feedstock (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Fermentation ethanol by feedstock: corn is bioethanol-1 (a corn dry-grind plant); wheat, other
+# cereals, sugarcane, sugar beet, molasses, cassava and lignocellulosic ethanol have no Atlas
+# process and are gaps. Sources: ePURE (Europe 2024), Conab (Brazil 2025/26), Secretaría de
+# Agricultura (Argentina 2025), US EIA (2024), Government of India via the trade press (2024-25)
+# and DEDE via Krungsri Research (Thailand 2025). Synthetic ethanol (ethanol-1) is not in these
+# statistics.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: ethanol
+    region: RER
+    layer: production-mix
+    title: Ethanol, production mix of Europe (by feedstock)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      area: >-
+        ePURE's members and the other European producers of renewable (fermentation) ethanol (the EU
+        and the United Kingdom)
+      note: Shares of the 6.82 billion litres of renewable ethanol produced in 2024, by feedstock.
+    suppliers:
+      - process: bioethanol-1
+        technology: corn-fermentation
+        share:
+          value: 0.496
+          status: cited
+          source: >-
+            ePURE (European renewable ethanol association), European renewable ethanol - key figures
+            2024.
+          url: https://www.epure.org/wp-content/uploads/2025/09/250908-DEF-PR-European-renewable-ethanol-Key-figures-2024.pdf
+          locator: >-
+            p. 1, Feedstock used to produce renewable ethanol: shares of 2024 production by
+            feedstock
+          accessed: "2026-12-12"
+      - technology: wheat-fermentation
+        gap: >-
+          Ethanol from wheat starch by fermentation: no Atlas process (bioethanol-1 is a corn
+          dry-grind plant). Add one to cover this route.
+        share:
+          value: 0.234
+          status: cited
+          source: >-
+            ePURE (European renewable ethanol association), European renewable ethanol - key figures
+            2024.
+          url: https://www.epure.org/wp-content/uploads/2025/09/250908-DEF-PR-European-renewable-ethanol-Key-figures-2024.pdf
+          locator: >-
+            p. 1, Feedstock used to produce renewable ethanol: shares of 2024 production by
+            feedstock
+          accessed: "2026-12-12"
+      - technology: sugar-fermentation
+        gap: "Ethanol from sugar beet juice, syrups and molasses by fermentation: no Atlas process."
+        share:
+          value: 0.119
+          status: cited
+          source: >-
+            ePURE (European renewable ethanol association), European renewable ethanol - key figures
+            2024.
+          url: https://www.epure.org/wp-content/uploads/2025/09/250908-DEF-PR-European-renewable-ethanol-Key-figures-2024.pdf
+          locator: >-
+            p. 1, Feedstock used to produce renewable ethanol: shares of 2024 production by
+            feedstock
+          accessed: "2026-12-12"
+      - technology: lignocellulosic-and-other
+        gap: >-
+          Ethanol from lignocellulosic and other feedstocks (residues and wastes): no Atlas process.
+        share:
+          value: 0.1
+          status: cited
+          source: >-
+            ePURE (European renewable ethanol association), European renewable ethanol - key figures
+            2024.
+          url: https://www.epure.org/wp-content/uploads/2025/09/250908-DEF-PR-European-renewable-ethanol-Key-figures-2024.pdf
+          locator: >-
+            p. 1, Feedstock used to produce renewable ethanol: shares of 2024 production by
+            feedstock
+          accessed: "2026-12-12"
+      - technology: other-starch-fermentation
+        gap: "Ethanol from other cereals and starch-rich crops by fermentation: no Atlas process."
+        share:
+          value: 0.051
+          status: cited
+          source: >-
+            ePURE (European renewable ethanol association), European renewable ethanol - key figures
+            2024.
+          url: https://www.epure.org/wp-content/uploads/2025/09/250908-DEF-PR-European-renewable-ethanol-Key-figures-2024.pdf
+          locator: >-
+            p. 1, Feedstock used to produce renewable ethanol: shares of 2024 production by
+            feedstock
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."
+
+  - product: ethanol
+    region: BR
+    layer: production-mix
+    title: Ethanol, production mix of Brazil (by feedstock)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+      note: >-
+        Crop year 2025/26 (April 2025 to March 2026), the fourth survey; corn ethanol includes other
+        cereals.
+    suppliers:
+      - process: bioethanol-1
+        technology: corn-fermentation
+        share:
+          value: 0.271262
+          status: calculated
+          source: >-
+            Conab - Companhia Nacional de Abastecimento, Acompanhamento da safra brasileira de
+            cana-de-açúcar, v. 12 - Safra 2025/26, 4º levantamento (abril 2026). Calculated:
+            10,173,444.2 thousand litres of ethanol from corn and other cereals divided by
+            37,504,383.7 m3.
+          url: https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-cana-de-acucar/arquivos-boletins/4o-levantamento-safra-2025-26/e-book_boletim-de-safras-cana_4o-lev-2025-26.pdf
+          locator: >-
+            Tabela 3 (ethanol from sugarcane, row BRASIL, 2025/26) and Tabela 4 (ethanol from corn,
+            row BRASIL, 2025/26)
+          accessed: "2026-12-12"
+      - technology: sugarcane-fermentation
+        gap: >-
+          Ethanol from sugarcane juice and molasses by fermentation: no Atlas process. Add one to
+          cover this route.
+        share:
+          value: 0.728738
+          status: calculated
+          source: >-
+            Conab - Companhia Nacional de Abastecimento, Acompanhamento da safra brasileira de
+            cana-de-açúcar, v. 12 - Safra 2025/26, 4º levantamento (abril 2026). Calculated:
+            27,330,939.5 m3 of ethanol from sugarcane divided by the sum with corn ethanol,
+            37,504,383.7 m3, rounded to six decimals.
+          url: https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-cana-de-acucar/arquivos-boletins/4o-levantamento-safra-2025-26/e-book_boletim-de-safras-cana_4o-lev-2025-26.pdf
+          locator: >-
+            Tabela 3 (ethanol from sugarcane, row BRASIL, 2025/26) and Tabela 4 (ethanol from corn,
+            row BRASIL, 2025/26)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."
+
+  - product: ethanol
+    region: AR
+    layer: production-mix
+    title: Ethanol, production mix of Argentina (by feedstock)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: bioethanol-1
+        technology: corn-fermentation
+        share:
+          value: 0.591273
+          status: calculated
+          source: >-
+            Secretaría de Agricultura, Ganadería y Pesca, Ministerio de Economía (Argentina), Área
+            de Bioenergía, Informe Anual Bioetanol 2025 (250000_Informe Anual (2025)). Calculated:
+            765,625 m3 of maize bioethanol divided by the total 1,294,884 m3 (provisional 2025 data
+            of the Secretaría de Energía), rounded to six decimals.
+          url: https://www.magyp.gob.ar/sitio/areas/bioenergia/informes/_archivos-2/000001_Informe%20Anual%202025/250000_Informe%20Anual%20(2025).pdf
+          locator: >-
+            p. 6, Tabla 1: 2025 bioethanol production by feedstock (sugarcane, maize), row TOTAL
+          accessed: "2026-12-12"
+      - technology: sugarcane-fermentation
+        gap: >-
+          Ethanol from sugarcane juice and molasses by fermentation: no Atlas process. Add one to
+          cover this route.
+        share:
+          value: 0.408727
+          status: calculated
+          source: >-
+            Secretaría de Agricultura, Ganadería y Pesca, Ministerio de Economía (Argentina), Área
+            de Bioenergía, Informe Anual Bioetanol 2025 (250000_Informe Anual (2025)). Calculated:
+            529,259 m3 of sugarcane bioethanol divided by 1,294,884 m3.
+          url: https://www.magyp.gob.ar/sitio/areas/bioenergia/informes/_archivos-2/000001_Informe%20Anual%202025/250000_Informe%20Anual%20(2025).pdf
+          locator: >-
+            p. 6, Tabla 1: 2025 bioethanol production by feedstock (sugarcane, maize), row TOTAL
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."
+
+  - product: ethanol
+    region: US
+    layer: production-mix
+    title: Ethanol, production mix of the United States (by feedstock)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        Feedstock mass (corn and grain sorghum, of similar starch yield) stands for ethanol
+        production; the residue and other feedstock columns are withheld by EIA and not counted.
+    suppliers:
+      - process: bioethanol-1
+        technology: corn-fermentation
+        share:
+          value: 0.994103
+          status: calculated
+          source: >-
+            U.S. Energy Information Administration (EIA), Monthly Biofuels Capacity and Feedstocks
+            Update - Table 2a. U.S. Feedstocks consumed for production of biofuels. Calculated:
+            309,032 million lb of corn consumed for biofuels in 2024 (sum of the months) divided by
+            corn plus grain sorghum, 310,865 million lb, rounded to six decimals.
+          url: https://www.eia.gov/biofuels/update/table2.pdf
+          locator: >-
+            Table 2a, columns Corn and Grain Sorghum, rows January to December 2024 (million pounds)
+          accessed: "2026-12-12"
+      - technology: other-starch-fermentation
+        gap: >-
+          Ethanol from grain sorghum and other cereals by fermentation: no Atlas process
+          (bioethanol-1 is a corn dry-grind plant).
+        share:
+          value: 0.005897
+          status: calculated
+          source: >-
+            U.S. Energy Information Administration (EIA), Monthly Biofuels Capacity and Feedstocks
+            Update - Table 2a. U.S. Feedstocks consumed for production of biofuels. Calculated:
+            1,833 million lb of grain sorghum divided by 310,865 million lb.
+          url: https://www.eia.gov/biofuels/update/table2.pdf
+          locator: >-
+            Table 2a, columns Corn and Grain Sorghum, rows January to December 2024 (million pounds)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."
+
+  - product: ethanol
+    region: IN
+    layer: production-mix
+    title: Ethanol, production mix of India (by feedstock)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+      note: >-
+        Fuel ethanol received by the public oil marketing companies in the Ethanol Supply Year
+        2024-25 (November 2024 to October 2025), from a Government reply reported by the trade
+        press; the rest is mainly rice and damaged grain and C-heavy molasses.
+    suppliers:
+      - process: bioethanol-1
+        technology: corn-fermentation
+        share:
+          value: 0.479281
+          status: calculated
+          source: >-
+            ChiniMandi (citing reply of MoS Petroleum & Natural Gas Suresh Gopi to an unstarred
+            Rajya Sabha question), OMCs' ethanol procurement bill crosses Rs 74,000 crore in
+            ESY24-25 as maize emerges top feedstock. Calculated: 498.49 crore litres of maize
+            ethanol received by the oil marketing companies divided by the total 1,040.08 crore
+            litres (Ethanol Supply Year 2024-25), rounded to six decimals.
+          url: https://www.chinimandi.com/omcs-ethanol-procurement-bill-crosses-rs-74000-crore-in-esy24-25-as-maize-emerges-top-feedstock/
+          locator: >-
+            the article of 3 August 2026: ESY 2024-25 ethanol receipts by feedstock and in total
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: "Production the source does not assign to a named feedstock: no route can be linked."
+        share:
+          value: 0.228318
+          status: calculated
+          source: >-
+            ChiniMandi (citing reply of MoS Petroleum & Natural Gas Suresh Gopi to an unstarred
+            Rajya Sabha question), OMCs' ethanol procurement bill crosses Rs 74,000 crore in
+            ESY24-25 as maize emerges top feedstock. Calculated: the total minus the three named
+            feedstocks, 237.47 crore litres, divided by 1,040.08.
+          url: https://www.chinimandi.com/omcs-ethanol-procurement-bill-crosses-rs-74000-crore-in-esy24-25-as-maize-emerges-top-feedstock/
+          locator: >-
+            the article of 3 August 2026: ESY 2024-25 ethanol receipts by feedstock and in total
+          accessed: "2026-12-12"
+      - technology: sugarcane-juice-fermentation
+        gap: "Ethanol from sugarcane juice, sugar and syrup by fermentation: no Atlas process."
+        share:
+          value: 0.15894
+          status: calculated
+          source: >-
+            ChiniMandi (citing reply of MoS Petroleum & Natural Gas Suresh Gopi to an unstarred
+            Rajya Sabha question), OMCs' ethanol procurement bill crosses Rs 74,000 crore in
+            ESY24-25 as maize emerges top feedstock. Calculated: 165.31 crore litres from sugarcane
+            juice, sugar and syrup divided by 1,040.08.
+          url: https://www.chinimandi.com/omcs-ethanol-procurement-bill-crosses-rs-74000-crore-in-esy24-25-as-maize-emerges-top-feedstock/
+          locator: >-
+            the article of 3 August 2026: ESY 2024-25 ethanol receipts by feedstock and in total
+          accessed: "2026-12-12"
+      - technology: molasses-fermentation
+        gap: "Ethanol from cane molasses by fermentation: no Atlas process."
+        share:
+          value: 0.133461
+          status: calculated
+          source: >-
+            ChiniMandi (citing reply of MoS Petroleum & Natural Gas Suresh Gopi to an unstarred
+            Rajya Sabha question), OMCs' ethanol procurement bill crosses Rs 74,000 crore in
+            ESY24-25 as maize emerges top feedstock. Calculated: 138.81 crore litres from B-heavy
+            molasses divided by 1,040.08.
+          url: https://www.chinimandi.com/omcs-ethanol-procurement-bill-crosses-rs-74000-crore-in-esy24-25-as-maize-emerges-top-feedstock/
+          locator: >-
+            the article of 3 August 2026: ESY 2024-25 ethanol receipts by feedstock and in total
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."
+
+  - product: ethanol
+    region: TH
+    layer: production-mix
+    title: Ethanol, production mix of Thailand (by feedstock)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+      note: >-
+        Department of Alternative Energy Development and Efficiency (DEDE) data, quoted by Krungsri
+        Research.
+    suppliers:
+      - technology: molasses-fermentation
+        gap: "Ethanol from cane molasses by fermentation: no Atlas process."
+        share:
+          value: 0.602
+          status: cited
+          source: >-
+            Krungsri Research (Bank of Ayudhya), citing DEDE (Department of Alternative Energy
+            Development and Efficiency, Thailand), Industry Outlook 2027-2029: Ethanol Industry (30
+            Sep 2026).
+          url: https://www.krungsri.com/en/research/industry/industry-outlook/energy-utilities/ethanol/io/io-ethanol-2027
+          locator: "Overview, Figure 3: 2025 ethanol production by feedstock (DEDE data)"
+          accessed: "2026-12-12"
+      - technology: cassava-fermentation
+        gap: "Ethanol from cassava by fermentation: no Atlas process."
+        share:
+          value: 0.349
+          status: cited
+          source: >-
+            Krungsri Research (Bank of Ayudhya), citing DEDE (Department of Alternative Energy
+            Development and Efficiency, Thailand), Industry Outlook 2027-2029: Ethanol Industry (30
+            Sep 2026).
+          url: https://www.krungsri.com/en/research/industry/industry-outlook/energy-utilities/ethanol/io/io-ethanol-2027
+          locator: "Overview, Figure 3: 2025 ethanol production by feedstock (DEDE data)"
+          accessed: "2026-12-12"
+      - technology: sugarcane-juice-fermentation
+        gap: "Ethanol from sugarcane juice, sugar and syrup by fermentation: no Atlas process."
+        share:
+          value: 0.049
+          status: cited
+          source: >-
+            Krungsri Research (Bank of Ayudhya), citing DEDE (Department of Alternative Energy
+            Development and Efficiency, Thailand), Industry Outlook 2027-2029: Ethanol Industry (30
+            Sep 2026).
+          url: https://www.krungsri.com/en/research/industry/industry-outlook/energy-utilities/ethanol/io/io-ethanol-2027
+          locator: "Overview, Figure 3: 2025 ethanol production by feedstock (DEDE data)"
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Thailand's ethanol has an Atlas process. The sourced shares are kept; the market
+      is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Synthetic ethanol (ethylene hydration, ethanol-1): not in the statistics read, which count fermentation ethanol."

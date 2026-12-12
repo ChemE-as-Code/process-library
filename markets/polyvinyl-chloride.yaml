@@ -1,0 +1,224 @@
+# Markets of polyvinyl chloride: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# The route of PVC is the route of its vinyl chloride: from ethylene (the balanced EDC process,
+# pvc-1 with vcm-1 upstream) or from acetylene made of calcium carbide (a gap: no Atlas process).
+# Sources: the China Chlor-Alkali Industry Association (via Futures Daily), the Healthy Building
+# Network's inventory of PVC plants (2019, open with attribution) and the LVOC BREF (2017, EU).
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: polyvinyl-chloride
+    region: CN
+    layer: production-mix
+    title: Polyvinyl chloride, production mix of China (by vinyl chloride route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2025
+      note: >-
+        The China Chlor-Alkali Industry Association's split of PVC capacity at the end of 2025 into
+        the ethylene and the carbide (acetylene) route; the ethylene route includes plants on bought
+        ethylene, EDC or vinyl chloride.
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-route
+        share:
+          value: 0.28
+          status: cited
+          source: >-
+            期货日报 via finance.sina.cn, 2026-01-21, PVC有望走出独立行情 (Futures Daily / 期货日报, author 国贸期货;
+            reposted by 新华财经 on Sina Finance).
+          url: https://finance.sina.cn/2026-01-21/detail-inhhzihc5590868.d.html?vt=4
+          locator: >-
+            the paragraph on 2025 PVC capacity (China Chlor-Alkali Industry Association statistic):
+            the ethylene-route share
+          accessed: "2026-12-12"
+      - technology: acetylene-route
+        gap: >-
+          PVC from vinyl chloride made by hydrochlorination of acetylene from calcium carbide: no
+          Atlas process (pvc-1 polymerises vinyl chloride of the ethylene-based balanced process).
+          Add one to cover this route.
+        share:
+          value: 0.72
+          status: calculated
+          source: >-
+            期货日报 via finance.sina.cn, 2026-01-21, PVC有望走出独立行情 (Futures Daily / 期货日报, author 国贸期货;
+            reposted by 新华财经 on Sina Finance). Calculated: 1 - 0.28 (ethylene-route share); Chinese
+            statistics split PVC capacity into only two routes, 电石法 (carbide) and 乙烯法 (ethylene).
+          url: https://finance.sina.cn/2026-01-21/detail-inhhzihc5590868.d.html?vt=4
+          locator: >-
+            the paragraph on 2025 PVC capacity (China Chlor-Alkali Industry Association statistic):
+            the ethylene-route share
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: polyvinyl-chloride
+    region: GLO
+    layer: production-mix
+    title: Polyvinyl chloride, world production mix (by vinyl chloride route)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: capacity
+      year: 2018
+      area: >-
+        the 113 PVC plants of the Healthy Building Network inventory (the largest producers, 42,761
+        kt/a), not every plant of the world
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-route
+        share:
+          value: 0.718907
+          status: calculated
+          source: >-
+            Healthy Building Network (J. Vallette et al.), March 2019, Chlorine and Building
+            Materials: A Global Inventory of Production Technologies and Markets, Phase 2: Asia
+            (including worldwide findings). Calculated: 30,741 kt/a of PVC capacity on
+            ethylene-route vinyl chloride divided by the inventory's 42,761 kt/a, rounded to six
+            decimals.
+          url: https://habitablefuture.org/wp-content/uploads/2024/03/58-Chlorine-Building-Materials-Phase-2-Asia.pdf
+          locator: >-
+            p. 16 (PDF p. 19), table 'PVC Production Chain Technologies (by plant size)', row 'All
+            PVC Plants in the HBN Inventory (Phase 1 and Phase 2)'
+          accessed: "2026-12-12"
+      - technology: acetylene-route
+        gap: >-
+          PVC from vinyl chloride made by hydrochlorination of acetylene from calcium carbide: no
+          Atlas process (pvc-1 polymerises vinyl chloride of the ethylene-based balanced process).
+          Add one to cover this route.
+        share:
+          value: 0.281093
+          status: calculated
+          source: >-
+            Healthy Building Network (J. Vallette et al.), March 2019, Chlorine and Building
+            Materials: A Global Inventory of Production Technologies and Markets, Phase 2: Asia
+            (including worldwide findings). Calculated: 12,020 kt/a of PVC capacity on
+            acetylene-route vinyl chloride divided by 42,761 kt/a.
+          url: https://habitablefuture.org/wp-content/uploads/2024/03/58-Chlorine-Building-Materials-Phase-2-Asia.pdf
+          locator: >-
+            p. 16 (PDF p. 19), table 'PVC Production Chain Technologies (by plant size)', row 'All
+            PVC Plants in the HBN Inventory (Phase 1 and Phase 2)'
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: polyvinyl-chloride
+    region: IN
+    layer: production-mix
+    title: Polyvinyl chloride, production mix of India (by vinyl chloride route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2017
+      note: >-
+        The one acetylene-route plant's capacity divided by India's capacity, estimated by the
+        source as production over utilisation.
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-route
+        share:
+          value: 0.953
+          status: calculated
+          source: >-
+            Healthy Building Network (J. Vallette et al.), March 2019, Chlorine and Building
+            Materials: A Global Inventory of Production Technologies and Markets, Phase 2: Asia
+            (including worldwide findings). Calculated: 1 - 0.047 (only acetylene plant is Kota; all
+            other Indian PVC is ethylene/EDC/VCM-based).
+          url: https://habitablefuture.org/wp-content/uploads/2024/03/58-Chlorine-Building-Materials-Phase-2-Asia.pdf
+          locator: >-
+            p. 16 (PDF p. 19), table 'PVC Production Chain Technologies (by plant size)', row 'All
+            PVC Plants in the HBN Inventory (Phase 1 and Phase 2)'
+          accessed: "2026-12-12"
+      - technology: acetylene-route
+        gap: >-
+          PVC from vinyl chloride made by hydrochlorination of acetylene from calcium carbide: no
+          Atlas process (pvc-1 polymerises vinyl chloride of the ethylene-based balanced process).
+          Add one to cover this route.
+        share:
+          value: 0.047
+          status: calculated
+          source: >-
+            Healthy Building Network (J. Vallette et al.), March 2019, Chlorine and Building
+            Materials: A Global Inventory of Production Technologies and Markets, Phase 2: Asia
+            (including worldwide findings). Calculated: DCM Shriram Kota 70 kt PVC (2016), 'the only
+            plant in India to use the acetylene route'; India capacity ~ 1.46 Mt production / 0.979
+            utilisation (FY2016-17) = 1,491 kt; 70 / 1,491.
+          url: https://habitablefuture.org/wp-content/uploads/2024/03/58-Chlorine-Building-Materials-Phase-2-Asia.pdf
+          locator: >-
+            p. 16 (PDF p. 19), table 'PVC Production Chain Technologies (by plant size)', row 'All
+            PVC Plants in the HBN Inventory (Phase 1 and Phase 2)'
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: polyvinyl-chloride
+    region: RER
+    layer: production-mix
+    title: Polyvinyl chloride, production mix of Europe (by vinyl chloride route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2016
+      area: >-
+        the vinyl chloride plants of the 27 member states of the European Union in the LVOC BREF's
+        table (EDC-only, closed, Norwegian and UK sites left out)
+      note: >-
+        Vinyl chloride capacity stands for PVC capacity: European PVC is made from European vinyl
+        chloride. The other route is one plant partly on acetylene, so its share is an upper bound
+        for that route.
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-route
+        share:
+          value: 0.987
+          status: calculated
+          source: >-
+            European Commission, Joint Research Centre, 2017, Best Available Techniques (BAT)
+            Reference Document for the Production of Large Volume Organic Chemicals (JRC EUR 28882
+            EN). Calculated: VCM capacity of EU27 plants in Table 11.1 (excluding EDC-only, closed,
+            Norway and UK sites) = 6,688 kt; all except Novaky (90 kt, 'partly by acetylene
+            process') are ethylene-based: (6,688 - 90) / 6,688.
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: >-
+            Chapter 11 (EDC/VCM), Table 11.1, PDF pp. 526-527, and the paragraph on the acetylene
+            (mercury catalyst) route
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: >-
+          Capacity the source does not assign to the ethylene route (a plant partly on acetylene):
+          no route can be linked.
+        share:
+          value: 0.013
+          status: calculated
+          source: >-
+            European Commission, Joint Research Centre, 2017, Best Available Techniques (BAT)
+            Reference Document for the Production of Large Volume Organic Chemicals (JRC EUR 28882
+            EN). Calculated: 1 - sum of stated shares; = Novaky 90 kt / 6,688 kt, plant 'partly by
+            acetylene process' (upper bound for acetylene route).
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: >-
+            Chapter 11 (EDC/VCM), Table 11.1, PDF pp. 526-527, and the paragraph on the acetylene
+            (mercury catalyst) route
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

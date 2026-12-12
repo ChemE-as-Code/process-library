@@ -1,0 +1,270 @@
+# Markets of Portland cement clinker: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Sources: U.S. Geological Survey, Minerals Yearbook 2023, Cement (public domain), table 7; the
+# CLM BREF (2013, data of 2007, Europe); Xu et al. 2022 (China, CC BY 4.0); WBCSD/IEA (India);
+# TU Wien for the Austrian cement industry (2023). Routes: the dry process is cement-clinker-1 (a
+# dry rotary kiln with cyclone preheater and precalciner), to which a source's whole dry share is
+# mapped when it does not split it; wet, semi-dry and other kilns have no Atlas process.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: cement-clinker
+    region: US
+    layer: production-mix
+    title: Cement clinker, production mix of the United States (dry and wet kilns)
+    consumption:
+      equals_production: false
+      reason: >-
+        The United States imports clinker and cement (USGS, Minerals Yearbook 2023, Cement, tables
+        17 and 21); no trade data is packaged, so the market stands for production, not
+        consumption.
+    statistic:
+      basis: production
+      year: 2023
+      note: >-
+        USGS's dry process includes long dry kilns, kilns with preheaters only and with
+        precalciners, and one semiwet and one semidry plant (its footnote 8): the whole dry share
+        is mapped to cement-clinker-1, a preheater-precalciner kiln. Puerto Rico is excluded.
+    suppliers:
+      - process: cement-clinker-1
+        technology: dry-process
+        share: &usgs-cement
+          value: 0.981651
+          status: calculated
+          source: >-
+            U.S. Geological Survey, Minerals Yearbook 2023, Cement (tables-only release), table 7:
+            clinker produced in 2023 by dry kilns 75,380 kt divided by the total 76,789 kt, rounded
+            to six decimals.
+          url: https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/myb1-2023-cemen-ERT.xlsx
+          locator: "sheet T7, rows 2023: Dry, Wet and Total, column Production quantity (thousand metric tons)"
+          accessed: "2026-12-12"
+      - technology: wet-process
+        gap: >-
+          Wet-process clinker kilns (slurry feed): no Atlas process (cement-clinker-1 is a dry
+          preheater-precalciner kiln). Add one to cover this route.
+        share:
+          <<: *usgs-cement
+          value: 0.018349
+          source: >-
+            U.S. Geological Survey, Minerals Yearbook 2023, Cement (tables-only release), table 7:
+            clinker produced in 2023 by wet kilns 1,409 kt divided by the total 76,789 kt, rounded
+            to six decimals.
+    excluded:
+      - "Transport from the clinker plant to the cement grinding plant: not counted, as no open source with a distance was read; most clinker is ground on the site that makes it."
+
+  - product: cement-clinker
+    region: CN
+    layer: production-mix
+    title: Cement clinker, production mix of China (by kiln process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2021
+      note: >-
+        Modelled by the paper's authors from the China Cement Almanac; the remainder is shaft kilns
+        and other rotary kilns.
+    suppliers:
+      - process: cement-clinker-1
+        technology: dry-process
+        share:
+          value: 0.99
+          status: cited
+          source: >-
+            Springer Nature (Communications Earth & Environment), Modernizing cement manufacturing
+            in China leads to substantial environmental gains (Xu et al., Communications Earth &
+            Environment 3, 2022).
+          url: https://doi.org/10.1038/s43247-022-00579-3
+          locator: >-
+            Abstract and Results, Fig. 1a: market share of new suspension preheater (precalciner)
+            rotary kilns in 2021
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: >-
+          Production the source does not assign to the dry process (shaft kilns, wet and semi-dry
+          kilns): no route can be linked.
+        share:
+          value: 0.01
+          status: calculated
+          source: >-
+            Springer Nature (Communications Earth & Environment), Modernizing cement manufacturing
+            in China leads to substantial environmental gains (Xu et al., Communications Earth &
+            Environment 3, 2022). Calculated: 1 - 0.99 (NSP share); remainder = shaft kilns and
+            other rotary kilns (wet-process, dry hollow, vertical preheater kilns) per the paper.
+          url: https://doi.org/10.1038/s43247-022-00579-3
+          locator: >-
+            Abstract and Results, Fig. 1a: market share of new suspension preheater (precalciner)
+            rotary kilns in 2021
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the clinker plant to the cement grinding plant: not counted, as no open source with a distance was read; most clinker is ground on the site that makes it."
+
+  - product: cement-clinker
+    region: IN
+    layer: production-mix
+    title: Cement clinker, production mix of India (by kiln process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2017
+      note: >-
+        The source's dry kilns are not split into kilns with and without preheater and precalciner:
+        the whole dry share is mapped to cement-clinker-1, a preheater-precalciner kiln.
+    suppliers:
+      - process: cement-clinker-1
+        technology: dry-process
+        share:
+          value: 0.99
+          status: cited
+          source: >-
+            WBCSD Cement Sustainability Initiative / IEA, Low Carbon Technology Roadmap for the
+            Indian Cement Sector: Status Review 2018.
+          url: https://archive.wbcsd.org/contentwbc/download/6071/84963/1
+          locator: "Key findings, p. 5: share of installed capacity using the dry process"
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: >-
+          Production the source does not assign to the dry process (shaft kilns, wet and semi-dry
+          kilns): no route can be linked.
+        share:
+          value: 0.01
+          status: calculated
+          source: >-
+            WBCSD Cement Sustainability Initiative / IEA, Low Carbon Technology Roadmap for the
+            Indian Cement Sector: Status Review 2018. Calculated: 1 - 0.99 (dry-process capacity
+            share).
+          url: https://archive.wbcsd.org/contentwbc/download/6071/84963/1
+          locator: "Key findings, p. 5: share of installed capacity using the dry process"
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the clinker plant to the cement grinding plant: not counted, as no open source with a distance was read; most clinker is ground on the site that makes it."
+
+  - product: cement-clinker
+    region: RER
+    layer: production-mix
+    title: Cement clinker, production mix of Europe (by kiln process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2007
+      area: the European cement industry of the BREF (the European Union of 2007, 377 kilns)
+      note: >-
+        The source's dry kilns are not split into kilns with and without preheater and precalciner:
+        the whole dry share is mapped to cement-clinker-1, a preheater-precalciner kiln.
+    suppliers:
+      - process: cement-clinker-1
+        technology: dry-process
+        share:
+          value: 0.9
+          status: cited
+          source: >-
+            European Commission, Joint Research Centre (EIPPCB), Best Available Techniques (BAT)
+            Reference Document for the Production of Cement, Lime and Magnesium Oxide (CLM BREF,
+            2013).
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf
+          locator: >-
+            Section 1.1 (cement industry overview), PDF p. 32, text after Table 1.2 (source
+            CEMBUREAU 2006-2008)
+          accessed: "2026-12-12"
+      - technology: semi-dry-process
+        gap: >-
+          Semi-dry and semi-wet clinker kilns (grate preheater, Lepol): no Atlas process
+          (cement-clinker-1 is a dry preheater-precalciner kiln).
+        share:
+          value: 0.075
+          status: cited
+          source: >-
+            European Commission, Joint Research Centre (EIPPCB), Best Available Techniques (BAT)
+            Reference Document for the Production of Cement, Lime and Magnesium Oxide (CLM BREF,
+            2013).
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf
+          locator: >-
+            Section 1.1 (cement industry overview), PDF p. 32, text after Table 1.2 (source
+            CEMBUREAU 2006-2008)
+          accessed: "2026-12-12"
+      - technology: wet-process
+        gap: >-
+          Wet-process clinker kilns (slurry feed): no Atlas process (cement-clinker-1 is a dry
+          preheater-precalciner kiln). Add one to cover this route.
+        share:
+          value: 0.025
+          status: cited
+          source: >-
+            European Commission, Joint Research Centre (EIPPCB), Best Available Techniques (BAT)
+            Reference Document for the Production of Cement, Lime and Magnesium Oxide (CLM BREF,
+            2013).
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf
+          locator: >-
+            Section 1.1 (cement industry overview), PDF p. 32, text after Table 1.2 (source
+            CEMBUREAU 2006-2008)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the clinker plant to the cement grinding plant: not counted, as no open source with a distance was read; most clinker is ground on the site that makes it."
+
+  - product: cement-clinker
+    region: AT
+    layer: production-mix
+    title: Cement clinker, production mix of Austria (by kiln process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2023
+      note: >-
+        Seven of the eight cyclone-preheater kilns have a precalciner; all eight are mapped to
+        cement-clinker-1.
+    suppliers:
+      - process: cement-clinker-1
+        technology: dry-process
+        share:
+          value: 0.922784
+          status: calculated
+          source: >-
+            Technische Universität Wien / Vereinigung der Österreichischen Zementindustrie
+            (zement.at), Emissionen aus Anlagen der österreichischen Zementindustrie - Berichtsjahr
+            2023 (G. Mauschitz, TU Wien, May 2024). Calculated: 4,995,400 t/a of clinker capacity of
+            the eight cyclone-preheater rotary kilns divided by the total 5,413,400 t/a, rounded to
+            six decimals.
+          url: https://zement.at/wp-content/uploads/Emissionen_aus_Anlagen_der_oesterreichischen_Zementindustrie_Bilanzjahr_2023.pdf
+          locator: >-
+            Tabelle 3-1 (PDF p. 9), I Anlagedaten: Anlagenzahl and Klinkerkapazität; kiln list
+            Ofentechnik (PDF p. 7)
+          accessed: "2026-12-12"
+      - technology: semi-dry-process
+        gap: >-
+          Semi-dry and semi-wet clinker kilns (grate preheater, Lepol): no Atlas process
+          (cement-clinker-1 is a dry preheater-precalciner kiln).
+        share:
+          value: 0.077216
+          status: calculated
+          source: >-
+            Technische Universität Wien / Vereinigung der Österreichischen Zementindustrie
+            (zement.at), Emissionen aus Anlagen der österreichischen Zementindustrie - Berichtsjahr
+            2023 (G. Mauschitz, TU Wien, May 2024). Calculated: 418,000 t/a of clinker capacity of
+            the two Lepol (grate preheater) kilns divided by 5,413,400 t/a.
+          url: https://zement.at/wp-content/uploads/Emissionen_aus_Anlagen_der_oesterreichischen_Zementindustrie_Bilanzjahr_2023.pdf
+          locator: >-
+            Tabelle 3-1 (PDF p. 9), I Anlagedaten: Anlagenzahl and Klinkerkapazität; kiln list
+            Ofentechnik (PDF p. 7)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the clinker plant to the cement grinding plant: not counted, as no open source with a distance was read; most clinker is ground on the site that makes it."

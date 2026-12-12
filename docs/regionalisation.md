@@ -19,9 +19,9 @@ follow the region, while the foreground of a process stays one design.
 | grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)` | open grid mix per country under the open profile ([Background](background.md), 3.3) |
 | natural gas supply | upstream methane emissions per supplying region | **follows the site** (background) | open gas supply per region ([Background](background.md), 3.4) |
 | steam and heat | coal-fired versus gas-fired industrial steam | **does not follow the site**: fixed to `RER` | site steam market, section 3 (#1750) |
-| route mix of a product | coal-based versus gas-based methanol | one Atlas design per product; production mixes only for `RER` and `GLO` | production mixes per region, section 5 (#1751) |
+| route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
 | origin of the inputs | imports of a feedstock from other regions | production taken as consumption | consumption mixes, section 6 (#1753) |
-| regional supply chains | a plant in one country buying that country's intermediates | markets of `RER` and `GLO` only | region hierarchy and regional markets, sections 4 and 7 (#1752) |
+| regional supply chains | a plant in one country buying that country's intermediates | markets of a few countries, `RER` and `GLO`, chosen for the consumer dataset's location at build time | region hierarchy and regional markets, sections 4 and 7 (#1752) |
 | plant performance | older or smaller plants, other efficiencies | one design case per process | design cases and deployments (outside this page) |
 
 The first two rows cost the library almost nothing: they are links to datasets of the site's
@@ -39,7 +39,7 @@ country; otherwise the exchange does not link and `install()` refuses to write t
 What follows the site today: grid electricity (medium and high voltage) and natural gas at high
 pressure. What does not: steam and heat (`heat-from-steam` and the furnace heat entry have fixed
 locations), transport, and every input that another Atlas process makes (those link to Atlas
-markets, which exist only for `RER` and `GLO`).
+markets chosen at build time for the consumer dataset's own location, else `GLO`, else `RER`, not for the install location).
 
 A regional result today is therefore "this design, at a plant in country X, with country X's
 grid and gas, and European steam and supply chains". The install report states the location
@@ -103,9 +103,13 @@ markets.
 
 ## 5. Production mixes per region
 
-*Planned (#1751).* A production mix is the `production-mix` layer of [Markets](markets.md): the
-producers of one product grade in one region, weighted by production. Regionalised, it answers
-"which routes make this product in this region, and in what proportion".
+*Today (#1751, [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)): the format,
+the build and the coverage report; statistics for chlorine, crude steel, ammonia, hydrogen,
+methanol, ethanol, primary aluminium, polyvinyl chloride, propylene, sulfuric acid, soda ash,
+titanium dioxide and cement clinker ([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
+`production-mix` layer of [Markets](markets.md): the producers of one product grade in one
+region, weighted by production. Regionalised, it answers "which routes make this product in this
+region, and in what proportion".
 
 **Method.**
 
@@ -115,11 +119,12 @@ producers of one product grade in one region, weighted by production. Regionalis
 2. **Routes.** For each product and region, the routes in operation and their shares. A share is
    computed from capacity (as a proxy for production, stated as such) or taken from a production
    statistic by route where one is published.
-3. **Suppliers.** Each route links to an Atlas process of that route, in the region's variant
-   (site location set to the region). A route without an Atlas process is named in the market,
+3. **Suppliers.** Each route links to an Atlas process of that route; the region's variant (site
+   location set to the region) follows with the regional export (#1754), and until then the
+   supplier is the design as built. A route without an Atlas process is named in the market,
    with its share, and linked to a proxy or left as a stated gap; **shares are never renormalised
    over the routes the Atlas happens to have**. `datapackage.json` reports, per market, the share
-   of production covered by Atlas processes, by proxies and by gaps.
+   of production covered by Atlas processes, by proxies and by gaps (`markets[].coverage`).
 4. **Sources.** Company reports and permits, the EU industrial emissions registers and EU ETS
    installation data, US EPA Greenhouse Gas Reporting Program facility data, USGS minerals
    statistics for inorganic products, national statistics. No licensed capacity or plant
@@ -127,10 +132,17 @@ producers of one product grade in one region, weighted by production. Regionalis
 
 **Deployments and census.** [Deployments](deployments.md) records real plants as **a sample, not
 a census**: a missing plant is not evidence that it does not exist (ADR 0045). A production mix
-needs shares, which a sample cannot give. #1751 decides, in an ADR, whether shares come from a
-capacity census per product and region (a new record kind, or deployment files marked as
-complete for one product and region, with their own completeness check) or directly from
-published statistics by route.
+needs shares, which a sample cannot give. [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)
+decides that the shares come directly from published statistics by route, recorded on the market
+(`statistic: {basis, year}`, each share with its source, locator and access date). A capacity
+census from an open register that lists every plant stays an optional upgrade for single
+products and regions, with completeness rules set in its own ADR; deployment files are never
+summed into shares.
+
+**Regions without data.** A region gets a production mix only where a statistic gives its route
+shares; it is never given another region's. A consumer in a region without one falls back as
+today (`GLO`, else `RER`, else the only market unless it holds another country's route shares;
+section 4 and #1752 add the parent region and record each fallback).
 
 ## 6. Consumption mixes
 
@@ -199,7 +211,7 @@ default only in its grid and gas, which `install(location=...)` already provides
 | step | issue | priority | depends on |
 |---|---|---|---|
 | steam and heat follow the site | #1750 | P1 | boiler utilities (#45) |
-| production mixes for the core products | #1751 | P2 | an ADR on census versus statistics |
+| production mixes for the core products | #1751 | P2 | ADR 0047 (statistics, not a census): format and build done, data per product |
 | region hierarchy and regional supply chains | #1752 | P2 | #1751 |
 | consumption mixes from trade data | #1753 | P3 | trade data terms, #1751 |
 | regional export | #1754 | P3 | #1750, #1751, #1752 |

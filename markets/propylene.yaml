@@ -1,0 +1,193 @@
+# Markets of propylene: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Routes: propane dehydrogenation is propylene-pdh-1 and methanol-to-olefins is mto-olefins-1.
+# Steam-cracker co-product propylene (naphtha and other liquid feeds) and refinery propylene
+# from fluid catalytic cracking are gaps: ethylene-1 cracks ethane, and fcc-1 exports its C3 cut
+# inside liquefied petroleum gas. Sources: Zhengzhou Commodity Exchange (China capacity), US EIA,
+# Clean Air Task Force (EU).
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: propylene
+    region: CN
+    layer: production-mix
+    title: Propylene, production mix of China (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2024
+    suppliers:
+      - process: propylene-pdh-1
+        technology: propane-dehydrogenation
+        share:
+          value: 0.323247
+          status: calculated
+          source: >-
+            郑州商品交易所 (Zhengzhou Commodity Exchange), republished by 申万期货 (Shenwan Futures),
+            丙烯品种基础知识专栏（二）｜丙烯供需概况. Calculated: 22.54 Mt/a of propane (and mixed alkane)
+            dehydrogenation capacity divided by 69.73 Mt/a.
+          url: https://m.sywgqh.com.cn/h5/research_news/shenwan_news/128304
+          locator: >-
+            the paragraph on 2024 propylene capacity by route (steam cracking, propane
+            dehydrogenation, catalytic cracking, coal and methanol)
+          accessed: "2026-12-12"
+      - process: mto-olefins-1
+        technology: methanol-to-olefins
+        share:
+          value: 0.163918
+          status: calculated
+          source: >-
+            郑州商品交易所 (Zhengzhou Commodity Exchange), republished by 申万期货 (Shenwan Futures),
+            丙烯品种基础知识专栏（二）｜丙烯供需概况. Calculated: 11.43 Mt/a of coal and methanol to olefins capacity
+            divided by 69.73 Mt/a.
+          url: https://m.sywgqh.com.cn/h5/research_news/shenwan_news/128304
+          locator: >-
+            the paragraph on 2024 propylene capacity by route (steam cracking, propane
+            dehydrogenation, catalytic cracking, coal and methanol)
+          accessed: "2026-12-12"
+      - technology: steam-cracking
+        gap: >-
+          Propylene co-produced by steam crackers on naphtha and other liquid feeds: no Atlas
+          process (ethylene-1 cracks ethane, a different feed and yield). Add one to cover this
+          route.
+        share:
+          value: 0.336871
+          status: calculated
+          source: >-
+            郑州商品交易所 (Zhengzhou Commodity Exchange), republished by 申万期货 (Shenwan Futures),
+            丙烯品种基础知识专栏（二）｜丙烯供需概况. Calculated: 23.49 Mt/a of steam-cracking propylene capacity
+            divided by the sum of the four routes, 69.73 Mt/a, rounded to six decimals.
+          url: https://m.sywgqh.com.cn/h5/research_news/shenwan_news/128304
+          locator: >-
+            the paragraph on 2024 propylene capacity by route (steam cracking, propane
+            dehydrogenation, catalytic cracking, coal and methanol)
+          accessed: "2026-12-12"
+      - technology: fluid-catalytic-cracking
+        gap: >-
+          Refinery propylene from fluid catalytic cracking: fcc-1 exports its C3 cut inside
+          liquefied petroleum gas, not propylene, so the route cannot be linked. A gap.
+        share:
+          value: 0.175964
+          status: calculated
+          source: >-
+            郑州商品交易所 (Zhengzhou Commodity Exchange), republished by 申万期货 (Shenwan Futures),
+            丙烯品种基础知识专栏（二）｜丙烯供需概况. Calculated: 12.27 Mt/a of catalytic cracking capacity divided by
+            69.73 Mt/a.
+          url: https://m.sywgqh.com.cn/h5/research_news/shenwan_news/128304
+          locator: >-
+            the paragraph on 2024 propylene capacity by route (steam cracking, propane
+            dehydrogenation, catalytic cracking, coal and methanol)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: propylene
+    region: US
+    layer: production-mix
+    title: Propylene, production mix of the United States (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2020
+      note: >-
+        Refinery propylene, mostly from fluid catalytic cracking, includes refinery-grade propylene
+        used inside refineries; the EIA gives it as an estimate (about 60 %).
+    suppliers:
+      - technology: fluid-catalytic-cracking
+        gap: >-
+          Refinery propylene from fluid catalytic cracking: fcc-1 exports its C3 cut inside
+          liquefied petroleum gas, not propylene, so the route cannot be linked. A gap.
+        share:
+          value: 0.6
+          status: cited
+          source: >-
+            U.S. Energy Information Administration (EIA), Short-Term Energy Outlook Model
+            Documentation: Hydrocarbon Gas Liquids Module.
+          url: https://www.eia.gov/analysis/handbook/pdf/STEO_Hydrocarbon_Gas_Liquids.pdf
+          locator: >-
+            Section 3.4.2 Propylene produced at refineries: the refinery share of 2020 US propylene
+          accessed: "2026-12-12"
+      - technology: petrochemical-plants
+        gap: >-
+          Propylene of petrochemical plants (steam crackers and propane dehydrogenation together,
+          not split by the source): no route can be linked without a split.
+        share:
+          value: 0.4
+          status: calculated
+          source: >-
+            U.S. Energy Information Administration (EIA), Short-Term Energy Outlook Model
+            Documentation: Hydrocarbon Gas Liquids Module. Calculated: 1 - 0.60 (refinery share);
+            source: 'The remainder was produced at petrochemical plants'.
+          url: https://www.eia.gov/analysis/handbook/pdf/STEO_Hydrocarbon_Gas_Liquids.pdf
+          locator: >-
+            Section 3.4.2 Propylene produced at refineries: the refinery share of 2020 US propylene
+          accessed: "2026-12-12"
+    planned: >-
+      No route of the United States' propylene has an Atlas process. The sourced shares are kept;
+      the market is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: propylene
+    region: RER
+    layer: production-mix
+    title: Propylene, production mix of Europe (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+      area: the 27 member states of the European Union
+      note: >-
+        An approximate statement (a third from refineries and propane dehydrogenation), the year of
+        the report.
+    suppliers:
+      - technology: steam-cracking
+        gap: >-
+          Propylene co-produced by steam crackers on naphtha and other liquid feeds: no Atlas
+          process (ethylene-1 cracks ethane, a different feed and yield). Add one to cover this
+          route.
+        share:
+          value: 0.67
+          status: calculated
+          source: >-
+            Clean Air Task Force (CATF), Building Blocks. EU Petrochemicals: Foundations and
+            Pressures. Calculated: 1 - 0.33 ('a third' from refineries and PDH).
+          url: https://www.catf.us/wp-content/uploads/2026/06/Building-Blocks-EU-Petrochemicals-Foundations-and-Pressures-CATF.pdf
+          locator: >-
+            pp. 23-24: the share of EU propylene supplied by refineries and propane dehydrogenation
+          accessed: "2026-12-12"
+      - technology: refineries-and-dehydrogenation
+        gap: >-
+          Propylene of refineries and propane dehydrogenation together (not split by the source): no
+          route can be linked without a split.
+        share:
+          value: 0.33
+          status: cited
+          source: >-
+            Clean Air Task Force (CATF), Building Blocks. EU Petrochemicals: Foundations and
+            Pressures.
+          url: https://www.catf.us/wp-content/uploads/2026/06/Building-Blocks-EU-Petrochemicals-Foundations-and-Pressures-CATF.pdf
+          locator: >-
+            pp. 23-24: the share of EU propylene supplied by refineries and propane dehydrogenation
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Europe's propylene has an Atlas process. The sourced shares are kept; the market
+      is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
