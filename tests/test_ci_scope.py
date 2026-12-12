@@ -1,9 +1,10 @@
 """The validate workflow checks the plant folders a change touches (scripts/ci_scope.py): a
-process change checks that plant, a documentation, registry or test change no plant, anything
-else every plant; slow plants first and in parts (ADR 0046)."""
+process change checks that plant, a documentation, registry, test or library-tooling change no
+plant, anything else every plant; slow plants first and in parts (ADR 0046, 0051)."""
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -57,7 +58,8 @@ def test_deployment_records_check_no_plant(tmp_path):
 def test_other_changes_and_unknown_check_everything(tmp_path):
     lib = _library(tmp_path)
     every = ["processes/a-1", "processes/b-1", "processes/pilot-1"]
-    for changed in (["scripts/build_lci.py"], [".github/workflows/validate.yml"], ["schemas/x.json"], None):
+    unlisted = ["scripts/ci_scope.py", "scripts/a_new_script.py", "schemas/x.yaml", "schemas/sub/x.schema.json"]
+    for changed in ([".github/workflows/validate.yml"], ["templates/x.md"], *([p] for p in unlisted), None):
         got = ci_scope.scope(lib, changed)
         assert got["full"] is True and got["plants"] == every and got["engineering"] is True
         assert got["processes"] == ["a-1", "b-1", "no-plant", "pilot-1"]
@@ -79,6 +81,114 @@ def test_registry_and_test_changes_check_no_plant(tmp_path):
     ]
     got = ci_scope.scope(lib, changed)
     assert got == {"full": False, "plants": ["processes/a-1"], "processes": ["a-1"], "engineering": False}
+
+
+LIBRARY_ONLY = [
+    "scripts/build_lci.py",
+    "scripts/lci_activities.py",
+    "schemas/lci-mappings.schema.json",
+    "schemas/process.schema.json",
+    "python/cheme_as_code_lci/install.py",
+    "python/pyproject.toml",
+]
+
+
+def test_library_only_tooling_checks_no_plant(tmp_path):
+    """The validate job runs core's cheme in the plant folder and reads none of the library's
+    tooling, so a tooling-only change checks no plant, no balance script and no engineering
+    test (ADR 0051); the library job checks it."""
+    lib = _library(tmp_path)
+    nothing = {"full": False, "plants": [], "processes": [], "engineering": False}
+    for path in LIBRARY_ONLY:
+        assert ci_scope.scope(lib, [path]) == nothing, path
+    assert ci_scope.scope(lib, LIBRARY_ONLY) == nothing
+    # next to a plant change, only that plant
+    got = ci_scope.scope(lib, [*LIBRARY_ONLY, "processes/a-1/DESIGN.md"])
+    assert got == {"full": False, "plants": ["processes/a-1"], "processes": ["a-1"], "engineering": False}
+
+
+def test_what_a_plant_job_reads_still_checks_every_plant(tmp_path):
+    lib = _library(tmp_path)
+    for path in (
+        ".github/workflows/validate.yml",  # the core pin
+        "scripts/ci_scope.py",  # decides the scope
+        "scripts/a_new_script.py",  # not listed: safe until a test shows no job reads it
+        "schemas/notes.md",
+    ):
+        got = ci_scope.scope(lib, [path])
+        assert got["full"] is True and len(got["plants"]) == 3, path
+
+
+def test_balance_checker_checks_every_process_but_no_plant(tmp_path):
+    lib = _library(tmp_path)
+    for path in ("scripts/check_balance_scripts.py", "scripts/balance_known_deviations.yaml"):
+        got = ci_scope.scope(lib, [path])
+        assert got["full"] is False and got["plants"] == [] and got["engineering"] is False
+        assert got["processes"] == ["a-1", "b-1", "no-plant", "pilot-1"], path
+
+
+def _workflow():
+    import yaml
+
+    return yaml.safe_load((KIT / ".github" / "workflows" / "validate.yml").read_text())
+
+
+def _job_text(job: dict) -> str:
+    """The commands and arguments of a job's steps, and its environment."""
+    parts = [str(job.get("env", {}))]
+    for step in job["steps"]:
+        parts += [step.get("run", ""), str(step.get("with", {})), str(step.get("env", {}))]
+    return "\n".join(parts)
+
+
+def test_tooling_is_not_read_by_a_plant_job():
+    """ADR 0051: no step of the validate or balance-scripts job names a script, schema or
+    package of the library tooling; they run only core's cheme and the balance checker. The
+    engineering job installs ./python for the tests, but its marked modules import no tooling."""
+    import ast
+
+    workflow = _workflow()
+    scripts = {p.name for p in (KIT / "scripts").iterdir() if p.is_file()}
+    listed = {f"{name}.py" for name in ci_scope.TOOLING_SCRIPTS}
+    assert listed <= scripts, f"TOOLING_SCRIPTS names a script that is gone: {listed - scripts}"
+    assert not listed & {"ci_scope.py", "check_balance_scripts.py"}
+    for name in ("validate", "balance-scripts"):
+        text = _job_text(workflow["jobs"][name])
+        for script in listed:
+            assert script not in text, (name, script)
+        assert "schemas/" not in text and "./python" not in text and "cheme_as_code_lci" not in text, name
+        used = set(re.findall(r"scripts/([\w.\-]+)", text))
+        assert used <= {"ci_scope.py", "check_balance_scripts.py"}, (name, used)
+    # the balance job's checker reads its list of known deviations
+    assert "balance_known_deviations.yaml" in (KIT / "scripts" / "check_balance_scripts.py").read_text()
+    assert not any(rule.fullmatch("scripts/balance_known_deviations.yaml") for rule in ci_scope.TOOLING)
+    # the engineering job: marked modules import nothing from scripts/ or python/
+    tooling_modules = set(ci_scope.TOOLING_SCRIPTS) | {"cheme_as_code_lci"}
+    for module in sorted((KIT / "tests").glob("test_*.py")):
+        text = module.read_text(encoding="utf-8")
+        if not ci_scope.MARKER.search(text):
+            continue
+        imported = set()
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, ast.Import):
+                imported |= {a.name.split(".")[0] for a in node.names}
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                imported.add(node.module.split(".")[0])
+        assert not imported & tooling_modules, (module.name, imported & tooling_modules)
+
+
+def test_every_script_is_classified():
+    """Each .py file of scripts/ is a listed tooling script, the balance checker, or ci_scope.py
+    (checks every plant); a new script starts as an unlisted one that checks every plant until
+    it is added to ci_scope.TOOLING_SCRIPTS here, after the test above shows no job reads it."""
+    for path in sorted((KIT / "scripts").glob("*.py")):
+        rel = f"scripts/{path.name}"
+        tooling = any(rule.fullmatch(rel) for rule in ci_scope.TOOLING)
+        balance = any(rule.fullmatch(rel) for rule in ci_scope.BALANCE)
+        assert not (tooling and balance), rel
+        assert tooling or balance or path.name == "ci_scope.py", (
+            f"{rel} checks every plant: add it to ci_scope.TOOLING_SCRIPTS if no plant job reads it"
+        )
 
 
 def test_engineering_runs_when_its_tests_change(tmp_path):

@@ -363,24 +363,32 @@ refused); the default build does not change with anything below.
   the database (`atlas link: open`, with the compatibility check of an Atlas target). No Atlas
   alternative is attached: an entry is never linked to a producer picked automatically (with
   `prefer_atlas` most electricity inputs would get a steel works' exported power). An override's
-  or a dataset's own `dataset:` link stays; a dataset's `link.activity` (a background activity by
-  name) has no open target.
+  or a dataset's own `dataset:` link stays, and so does ADR 0039's rule that a library producer of
+  an estimate proxy's chemical replaces the proxy; a dataset's `link.activity` (a background
+  activity by name) has no open target. A linked Atlas target may have gaps of its own (the
+  seeds' markets have a road leg without an open target): they are counted at that market or
+  process, not at each consumer.
 - **Open background activities** (`lci/open/*.yaml`, schema
   `schemas/lci-open-background.schema.json`, `cheme-as-code/lci-open-background/v1`): `id`,
   `name`, `reference_product`, `unit`, `location`, `inputs` (`use` a technosphere entry, or a
   `dataset`), `emissions` and `resources` (biosphere3 UUID with name, categories and unit), an
   amount and a `source` per row, a `source`, and `data_quality`: `status` `screening` or
-  `sourced`, `sources` with their licence, `reference_year`, `geography`. Exported in this
+  `sourced`, `sources` with their licence (an allow-list: `CC0-1.0`, `CC-BY-4.0`,
+  `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain`, `own-work`, `cited-facts` for single numbers from a work that is not
+  openly licensed, cited by table; the reuse terms in words in `terms`), `reference_year`, `geography`. Exported in this
   variant only, when an exchange reaches them, on the sheet `open background` with code
   `open:<id>` and in `datapackage.json` (`activities` of kind `open`, `background.open_activities`
   with their data quality). Built from open data only: never a licensed database's names or
-  values, and never calibrated against or derived from licensed results; a source licence that
-  names a licensed database is refused. Every build checks the files and the targets that name
-  them. `lci/open/lorry.yaml` holds the first two (road diesel well-to-tank and the average HGV per tonne-kilometre, DESNZ 2026, OGL v3.0, attribution in `lci/open/NOTICE.md`); the tests use a synthetic fixture.
+  values, and never calibrated against or derived from licensed results; an activity whose text
+  names a licensed database (ecoinvent, GaBi, Sphera, ...), even to deny using it, is refused.
+  Every build checks the files and the targets that name them: a typo in an id, a chemical, a
+  grade or a dataset path fails the default build; versions of one id share name, reference
+  product and unit; no two activities share name, reference product, location and unit. `lci/open/lorry.yaml` holds the first two (road diesel well-to-tank and the average HGV per tonne-kilometre, DESNZ 2026, OGL v3.0, attribution in `lci/open/NOTICE.md`); the tests use a synthetic fixture.
 - **Site location.** Several activities may share an id, one per location, when an entry with
   `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,
-  and the entry's target names a `fallback` location. The exchange links the version at the
-  default site location (`DE`), else the fallback, and keeps `atlas location rule: site` with
+  and the entry's target names a `fallback` location (such an entry takes an `activity:` target
+  only). The exchange links the version at the default site location (`DE`), else the fallback
+  (an advisory in the build log), and keeps `atlas location rule: site` with
   `atlas open fallback`. `install(location="FR")` takes the version for FR, else the fallback,
   with a warning in the report.
 - **Gaps.** An exchange whose entry has no `open:` target, or whose chain reaches one without (a
@@ -388,7 +396,10 @@ refused); the default build does not change with anything below.
   (`atlas gap: unlinked, no open target: <chain>`) and listed in `lci/gaps.json` with link `open`;
   a market's transport leg without one is a gap of the market. `gaps.json` `open` counts them
   apart from the mapping gaps of the default build (`mapping_gaps`) and names each entry without
-  a target with its number of exchanges (`missing_targets`). `--strict` fails on them in this
+  a target with its number of exchanges (`missing_targets`: per entry, an exchange lacking two
+  entries counts under both, so the sum exceeds `open.count`). The top-level `count` includes the
+  markets' legs; `processes` lists the datasets' gaps. On a cycle of open activities a gap
+  anywhere on it is a gap of every entry on it. `--strict` fails on them in this
   variant. CI builds it in the library job, report only.
 - **Install** with no background database, the biosphere only:
 

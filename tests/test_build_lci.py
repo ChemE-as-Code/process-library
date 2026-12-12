@@ -902,6 +902,7 @@ def test_open_variant_links_an_entry_only_to_its_explicit_target(library: Path, 
     assert exchange["atlas gap"].startswith("unlinked, no open target")
     gaps = _json(tmp_path / "out" / "lci" / "gaps.json")
     assert gaps["open"] == {"count": 1, "dataset_exchanges": 1, "market_exchanges": 0, "mapping_gaps": 0, "missing_targets": {"hydrogen": 1}, "markets": []}
+    assert gaps["count"] == 1
     assert gaps["processes"]["fixture-ammonia"][0]["link"] == "open"
     # --strict fails on an exchange without an open target in the open variant only
     args = ["--library", str(library), "--version", "0.1.0", "--strict"]
@@ -910,6 +911,21 @@ def test_open_variant_links_an_entry_only_to_its_explicit_target(library: Path, 
     assert "1 exchange(s) have no open target" in capsys.readouterr().err
     assert build_lci.main(["--library", str(library), "--version", "0.1.0", "--out", str(tmp_path / "open"), "--background", "open"]) == 0
     assert "1 exchange(s) without an open target" in capsys.readouterr().out
+
+
+def test_a_market_leg_without_an_open_target_is_counted_with_the_gaps(library: Path, tmp_path: Path) -> None:
+    """gaps.json count is every exchange exported unlinked: a market's transport leg too."""
+    _open_library(library)
+    _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"].update(lorry={
+        "activity": {"name": "transport, freight, lorry", "reference_product": "transport, freight, lorry", "unit": "ton kilometer", "location": "RER"}, "source": "fixture"}))
+    _edit_yaml(library / "markets" / "hydrogen.yaml", lambda d: d["markets"][0]["distribution"].append(
+        {"mode": "lorry", "use": "lorry", "distance": {"value": 100, "unit": "km", "status": "assumed", "source": "fixture: synthetic road leg"}}))
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.gaps == [] and report.open_gaps == 1
+    gaps = _json(tmp_path / "out" / "lci" / "gaps.json")
+    assert gaps["count"] == 1 and gaps["processes"] == {}
+    assert (gaps["open"]["count"], gaps["open"]["market_exchanges"], gaps["open"]["missing_targets"]) == (1, 1, {"lorry": 1})
+    assert [m["activity"] for m in gaps["open"]["markets"]] == [H2_MARKET]
 
 
 def test_a_proxy_whose_input_has_no_open_target_is_a_gap_of_its_consumer(library: Path, tmp_path: Path) -> None:
@@ -931,20 +947,71 @@ def test_a_site_entry_falls_back_where_the_default_site_has_no_version(library: 
     data = yaml.safe_load(OPEN_FIXTURE.read_text(encoding="utf-8"))
     data["activities"] = [a for a in data["activities"] if a["location"] != "DE"]
     (library / "lci" / "open" / "fixture.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
-    assert _build_open(library, tmp_path / "out").errors == []
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == []
     power = _exchange(_activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")[H2], "feed:POWER")
     assert (power["location"], power["atlas location rule"], power["atlas code"]) == ("GLO", "site", f"{GRID}:GLO")
+    # the author learns that the default site has no version (the installer warns at each install too)
+    assert any("technosphere.electricity.open" in a and "no version at the default site location DE" in a for a in report.advisories), report.advisories
 
 
-def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path: Path) -> None:
-    _build(library, tmp_path / "before")
+def test_a_gap_on_a_cycle_of_open_activities_is_a_gap_of_every_entry_on_it(library: Path, tmp_path: Path) -> None:
+    """water -> open:water-deionised takes wastewater and steel (no target); wastewater ->
+    open:wastewater-treatment takes water: a cycle with a gap on it. Whichever exchange is resolved
+    first, both entries are gaps (never a complete link to an activity whose input is a gap)."""
     _open_library(library)
-    report = _build(library, tmp_path / "after")
-    assert report.errors == [] and report.open_gaps == 0
-    names = sorted(p.name for p in (tmp_path / "before" / "lci").iterdir())
-    assert names == sorted(p.name for p in (tmp_path / "after" / "lci").iterdir())
-    for name in names:
-        assert (tmp_path / "before" / "lci" / name).read_bytes() == (tmp_path / "after" / "lci" / name).read_bytes(), name
+    for first in ("water", "wastewater"):
+        _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["steel-sections"].pop("open", None))
+        fixture = library / "lci" / "open" / "fixture.yaml"
+
+        def cycle(o: dict) -> None:
+            water, wastewater = o["activities"][2], o["activities"][3]
+            water["inputs"] = [{"use": "wastewater", "amount": 0.001, "source": "fixture"}, {"use": "steel-sections", "amount": 0.0001, "source": "fixture"}]
+            wastewater["inputs"] = [{"use": "water", "amount": 1.0, "source": "fixture"}]
+            if first == "wastewater":  # the H2 dataset resolves feed:WATER before waste:WASTEWATER; prime the other order
+                o["activities"][0]["inputs"] = [{"use": "wastewater", "amount": 0.001, "source": "fixture"}]
+
+        _edit_yaml(fixture, cycle)
+        report = _build_open(library, tmp_path / first)
+        assert report.errors == [], report.errors
+        reasons = {g["key"]: g["reason"] for g in report.gaps if g["process"] == "fixture-electrolysis"}
+        assert "steel-sections" in reasons["feed:WATER"] and "steel-sections" in reasons["waste:WASTEWATER"], reasons
+        found = _activities(tmp_path / first / "lci" / f"{OPEN}.xlsx")
+        assert "open:water-deionised" not in found and "open:wastewater-treatment" not in found
+        shutil.rmtree(library / "lci" / "open")
+        _open_library(library)
+
+
+def test_an_open_activity_is_told_apart_from_the_atlas_activities(library: Path, tmp_path: Path) -> None:
+    _open_library(library)
+    assert _build(library, tmp_path / "default").errors == []
+    market = _activities(tmp_path / "default" / "lci" / f"{DB}.xlsx")[H2_MARKET]
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", lambda o: o["activities"][4].update(
+        name=market["name"], reference_product=market["meta"]["reference product"], location=market["meta"]["location"], unit=market["meta"]["unit"]))
+    market = {"location": market["meta"]["location"]}
+    report = _build(library, tmp_path / "out")
+    assert any(f"steel ({market['location']}) has the name, reference product, location and unit of {H2_MARKET}" in e for e in report.errors), report.errors
+
+
+@pytest.mark.parametrize("hydrogen", ["atlas", "dataset"])
+def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path: Path, hydrogen: str) -> None:
+    """Every kind of target (an open activity that follows the site and fixed ones, a proxy, an
+    Atlas market or a dataset) and lci/open/ change no byte of the default build, nor of the
+    public one. (The library's own default build was compared against its base the same way.)"""
+    for public in (False, True):
+        build_lci.build(library, tmp_path / f"before-{public}", "0.1.0", commit="fixture", public=public)
+    _open_library(library)
+    if hydrogen == "dataset":
+        _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["hydrogen"].update(
+            open={"dataset": {"path": "processes/fixture-electrolysis/lca/dataset.yaml", "product": "product:H2"}, "source": "fixture"}))
+    for public in (False, True):
+        before, after = tmp_path / f"before-{public}" / "lci", tmp_path / f"after-{public}" / "lci"
+        report = build_lci.build(library, after.parent, "0.1.0", commit="fixture", public=public)
+        assert report.errors == [] and report.open_gaps == 0
+        names = sorted(p.name for p in before.iterdir())
+        assert names == sorted(p.name for p in after.iterdir())
+        for name in names:
+            assert (before / name).read_bytes() == (after / name).read_bytes(), (public, name)
 
 
 def test_the_open_variant_is_built_with_the_cutoff_model_only(library: Path, tmp_path: Path) -> None:
@@ -969,11 +1036,30 @@ def _edit_yaml(path: Path, change) -> None:
         (lambda m, o: m["technosphere"]["hydrogen"]["open"].update(atlas="hydrogen", proxy="nitrogen-screening"), "technosphere/hydrogen/open"),
         (lambda m, o: m["technosphere"]["water"]["open"].update(activity="grid-electricity-mv"), "kilowatt hour, the entry in kilogram"),
         (lambda m, o: m["technosphere"]["nitrogen"]["open"].update(proxy="missing"), "unknown proxy 'missing'"),
-        (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "a database", "licence": "ecoinvent EULA"}), "takes no data from a licensed database"),
+        # the licence is on an allow-list (schema); every text is searched for a licensed database's name (ADR 0052)
+        (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "a database", "licence": "CC BY-NC 4.0"}), "is not one of ['CC0-1.0'"),
+        (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "ecoinvent 3.11, market for steel", "licence": "CC-BY-4.0"}), "names 'ecoinvent'"),
+        (lambda m, o: o["activities"][4]["emissions"][0].update(source="scaled from the GaBi steel dataset"), "names 'gabi'"),
+        (lambda m, o: o["activities"][4]["data_quality"].update(notes="values: all rights reserved"), "names 'all rights reserved'"),
+        (lambda m, o: m["technosphere"]["water"]["open"].update(source="as in Sphera's water dataset"), "technosphere.water.open: names 'Sphera'"),
+        # the versions of one id are one activity per location; two activities the installer cannot tell apart
+        (lambda m, o: o["activities"][1].update(name="electricity, world average (fixture)"), "the versions of grid-electricity-mv differ in name"),
+        (lambda m, o: o["activities"].append({**o["activities"][4], "id": "steel-b"}), "steel-b (GLO) has the name, reference product, location and unit of steel (GLO)"),
+        # an atlas: or dataset: target names what exists (a typo is an error, not a silent gap)
+        (lambda m, o: m["technosphere"]["hydrogen"]["open"].update(atlas="hydrogenn"), "atlas: 'hydrogenn' is not a chemical"),
+        (lambda m, o: m["technosphere"]["hydrogen"]["open"].update(atlas="hydrogen/no-such-grade"), "'no-such-grade' is not a grade of hydrogen"),
+        (lambda m, o: m["technosphere"]["hydrogen"].update(open={"dataset": {"path": "processes/fixture-electrolysis/lca/dataset.yaml", "product": "product:H3"}, "source": "fixture"}),
+         "dataset: processes/fixture-electrolysis/lca/dataset.yaml#product:H3 is not a product of a dataset"),
+        (lambda m, o: o["activities"][4].update(inputs=[{"dataset": {"path": "processes/nope/lca/dataset.yaml", "product": "product:H2"}, "amount": 1.0, "source": "x" * 3}]),
+         "input processes/nope/lca/dataset.yaml#product:H2 is not a product of a dataset"),
+        # a site entry needs versions per location: a target of one location would ignore the install site
+        (lambda m, o: m["technosphere"]["electricity"].update(open={"proxy": "nitrogen-screening", "source": "fixture"}), "the entry follows the site, but"),
         (lambda m, o: o["activities"][2]["inputs"][0].update(use="unknown-entry"), "input 'unknown-entry' is not a technosphere entry"),
         (lambda m, o: o["activities"].append({**o["activities"][4], "location": "DE"}), "steel has several locations"),
         (lambda m, o: o["activities"][4].pop("data_quality"), "'data_quality' is a required property"),
-        (lambda m, o: m["technosphere"]["steel-sections"].update(proxy="nitrogen-screening"), "technosphere"),  # open on a proxy entry: schema
+        # an entry mapped to a proxy takes no open target (its proxy's inputs resolve under the open profile)
+        (lambda m, o: m["technosphere"].update({"steel-sections": {"proxy": "nitrogen-screening", "open": m["technosphere"]["steel-sections"]["open"], "source": "fixture"}}),
+         "should not be valid under {'required': ['proxy', 'open']}"),
     ],
 )
 def test_open_background_files_and_targets_are_checked_in_every_build(library: Path, tmp_path: Path, change, message: str) -> None:
@@ -988,8 +1074,21 @@ def test_open_background_files_and_targets_are_checked_in_every_build(library: P
 
 
 def test_library_mappings_open_targets_resolve() -> None:
-    """The library's own `open:` targets load and name what exists (lci/open/ may be empty)."""
+    """The library's own `open:` targets load and name what exists: an open activity of lci/open/,
+    a chemical and grade of the registry, a product of a library dataset (the default build checks
+    the same, check_open_targets; whether the open build holds an Atlas activity of the chemical,
+    its CI step reports as a gap)."""
     mappings = build_lci.load_mappings(KIT / "lci" / "mappings.yaml")
-    _, _, problems = build_lci.load_open_background(KIT / "lci" / "open", mappings)
+    found, _, problems = build_lci.load_open_background(KIT / "lci" / "open", mappings)
     assert problems == []
-    assert {tid for tid, e in mappings["technosphere"].items() if e.get("open")} >= {"ammonia", "nitrogen"}
+    products = build_lci.reg.load(yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8")))
+    targets = {tid: e["open"] for tid, e in mappings["technosphere"].items() if e.get("open")}
+    assert set(targets) >= {"ammonia", "nitrogen"}
+    for tid, target in targets.items():
+        if "atlas" in target:
+            chemical, _, grade = target["atlas"].partition("/")
+            assert chemical in products.chemicals and (not grade or (chemical, grade) in products.grades), tid
+        elif "dataset" in target:
+            assert build_lci._library_product(KIT, target["dataset"]["path"], target["dataset"]["product"]), tid
+        elif "activity" in target:
+            assert target["activity"] in found, tid
