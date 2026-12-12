@@ -82,6 +82,7 @@ NO_REGISTRY_IDENTITY = {
     "cyanocobalamin-1/consumable:alumina-adsorbent": SORBENT,
     "4-aminophenol-1/consumable:catalyst-pt-c": CATALYST,
     "4-aminophenol-1/consumable:surfactant": "a dimethylalkylamine oxide surfactant of mixed alkyl chains (C8 to C20, mostly dodecyl), not one substance",
+    "acrolein-1/consumable:oxidation-catalyst": CATALYST,
     "acrylonitrile-1/consumable:ammox-catalyst": CATALYST,
     "adiponitrile-1/consumable:cathode-lead": ARTICLE,
     "adiponitrile-1/consumable:potassium-phosphate": "the electrolyte's potassium phosphate, which the source names without saying which orthophosphate (mono-, di- or tripotassium), not one substance",

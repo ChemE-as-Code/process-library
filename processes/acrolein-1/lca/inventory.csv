@@ -1,0 +1,25 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:C3F,"Propylene, polymer grade, vapour (propylene-pdh-1 makes it)",operation,input,material,6376.66,kg/h,0.85022,kg,assumed,"missing: linked to processes/propylene-pdh-1 in the Atlas build (lca/mappings.yaml): propylene by propane dehydrogenation, per kg of the feed (its 0.4 mol% propane counted with it)",S1
+feed:AIRF,Atmospheric air,operation,input,material,29731.4,kg/h,3.96418,kg,assumed,free,S2
+feed:STMF,Process steam 1100 kPa(a) (diluent),operation,input,material,3193.62,kg/h,0.425815,kg,assumed,"missing: linked to processes/utility-steam-ng-boiler in the Atlas build (lca/mappings.yaml): steam 11 bar(a) from the natural-gas boiler, by mass",S4
+feed:LPS,LP steam 450 kPa(a),operation,input,energy,1070.3,kWh/h,0.142706,kWh,assumed,"missing: linked as heat from steam in the Atlas build (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat",Q12
+feed:POWER,Electric power,operation,input,energy,1325.85,kWh/h,0.17678,kWh,assumed,"missing: not mapped yet (D-014); connect to: electricity, medium voltage, grid mix of the (undecided) site country",Q1 Q2 Q11
+product:ACRP,"Acrolein, commercial grade (about 97 wt%, inhibited), to storage",operation,output,material,7500.01,kg/h,1,kg,calculated,coproduct,S23
+product:AWW,Acid water (acrylic and acetic acid) from the quench to incineration,operation,output,material,4208.42,kg/h,0.561122,kg,calculated,"missing: not mapped yet (D-014): the library has no treatment entry for aqueous organic waste (lci/mappings.yaml has none, waste-incineration-1 burns municipal solid waste); connect to: incineration of aqueous organic (non-halogenated) waste, per kg",S10
+product:WW,Lean-water purge to biological wastewater treatment,operation,output,material,1889.52,kg/h,0.251936,kg,calculated,"missing: not mapped yet (D-014); connect to: treatment of industrial wastewater with aldehyde traces, per kg (processes/utility-wwtp is a candidate)",S20
+product:FLUE,Thermal oxidiser flue gas to the stack,operation,output,material,25703.8,kg/h,3.42717,kg,calculated,emission,S26
+product:CW,Cooling water return,operation,output,energy,22936.3,kWh/h,3.05817,kWh,assumed,"missing: not mapped yet (D-014); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q4 Q7 Q8 Q10
+emission:AA,AA to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:ACH,ACH to the environment,operation,output,emission,0.246374,kg/h,3.28498e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:ACR,ACR to the environment,operation,output,emission,0.0896188,kg/h,1.19492e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:C3H6,C3H6 to the environment,operation,output,emission,0.692594,kg/h,9.23458e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:C3H8,C3H8 to the environment,operation,output,emission,0.133618,kg/h,1.78158e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:CO,CO to the environment,operation,output,emission,0.620188,kg/h,8.26917e-05,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:CO2,CO2 to the environment,operation,output,emission,1599.45,kg/h,0.21326,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:H2O,H2O to the environment,operation,output,emission,714.095,kg/h,0.0952125,kg,calculated,free,S26
+emission:HAC,HAC to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S26
+emission:N2,N2 to the environment,operation,output,emission,22806.5,kg/h,3.04086,kg,calculated,free,S26
+emission:O2,O2 to the environment,operation,output,emission,581.988,kg/h,0.0775983,kg,calculated,free,S26
+consumable:hydroquinone-inhibitor,"Hydroquinone, polymerisation inhibitor of the recovery columns and the product",operation,input,material,11.25,kg/h,0.0015,kg,assumed,"missing: not mapped yet (D-014); no library process makes hydroquinone. Connect to: hydroquinone (e.g. by diisopropylbenzene oxidation or from phenol and hydrogen peroxide), per kg",
+consumable:oxidation-catalyst,"Bi-Mo mixed-oxide coated catalyst of R-101, replaced charge",operation,input,material,1.09375,kg/h,0.000145833,kg,assumed,"missing: not mapped yet (D-014); no library process makes it. Connect to: manufacture of a multicomponent Mo-Bi-Fe-Co oxide catalyst coated on inert carriers, per kg (its metal contents not known for this design)",
+disposal:consumable.oxidation-catalyst,"Disposal: Bi-Mo mixed-oxide coated catalyst of R-101, replaced charge (spent catalyst returned for molybdenum and bismuth recovery)",operation,output,material,1.09375,kg/h,0.000145833,kg,assumed,"missing: not mapped yet (D-014); connect to: metal recovery from spent molybdenum catalyst, per kg",consumable:oxidation-catalyst

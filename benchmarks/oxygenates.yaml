@@ -75,6 +75,13 @@
 # inside it). The steam KPIs record no_open_reference (searched 2026-11-19, DESIGN.md source
 # register and D-012).
 #
+# acrolein-1 (#826): the propylene reference is the reactor yield of Dow's laboratory examples
+# (US 4,129,600 A), partly independent of the dataset, which takes its conversion and acrolein
+# selectivity from BASF's US 5,821,390 A. The reference leaves out the recycle of unconverted
+# propylene, which lifts the plant above a single pass, and the recovery losses, which lower it;
+# the dataset sits at the range's lower end. The steam and electricity KPIs record
+# no_open_reference (searched 2026-12-12, acrolein-1 DESIGN.md source register).
+#
 # ibuprofen-1 (#508; an aryl propionic acid, filed among the oxygenates): no open source gives a
 # plant's consumptions independent of the dataset's patents; both KPIs record no_open_reference.
 #
@@ -683,6 +690,30 @@ kpis:
     unit: kWh/kg
     no_open_reference: "No open source with the steam an acrylic acid plant exports per kg found (searched 2026-11-19, as for acrylic-acid-specific-lp-steam; the patents read cool the reactors with a molten nitrate salt and give no steam figure). The dataset's value is the two reactors' heat of reaction from the ideal-gas formation data (DESIGN.md D-005, D-006)."
 
+  acrolein-specific-propylene:
+    title: Propylene consumption per kg of acrolein (single-stage propylene oxidation)
+    unit: kg/kg
+    references:
+      - id: dow-us4129600-acrolein-yield
+        range: [0.871, 0.927]
+        basis: unallocated
+        note: "Propylene per kg of acrolein formed in the reactor, from the acrolein yields (conversion x selectivity) of the patent's examples at 87.6 % conversion or more: 81.0 to 85.9 % (Table I, Examples 6 to 9, 12 to 14 and 16) and 86.2 % (Table III, propylene); 42.080 / 56.064 kg/kmol divided by the yield. Laboratory reactor with N2 instead of steam as diluent, single pass; the yields of the reaction only, no recycle of unconverted propylene and no losses in recovery. Partly independent of acrolein-1, which takes its conversion and acrolein selectivity from US 5,821,390 A and only its acrylic acid selectivity from inside this table's range."
+        conditions: {technology: "vapour-phase oxidation of propylene with air over Mo-Co-Fe-Bi-K(-Si) oxides, 294 to 315 C, contact time 1.6 to 2.9 s, 5 to 6 vol% propylene in air and N2; laboratory tube", region: US, year: 1978}
+        source:
+          citation: "Childress, D. L.; Hayes, W. V.; Poppe, R. L. (Dow Chemical) (1978) Method for making acrolein and catalyst therefor. US Patent 4,129,600 A"
+          url: https://patents.google.com/patent/US4129600A/en
+          locator: "Table I (Examples 5 to 16), Table III (Example 21)"
+          kind: other
+          accessed: "2026-12-12"
+  acrolein-specific-lp-steam:
+    title: LP steam heat imported to the recovery columns per kg of acrolein
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of acrolein found (searched 2026-12-12: Google Patents US 3,433,840 A, US 9,115,067 B1 and US 5,821,390 A read, which give column compositions and laboratory rates but no plant steam; the IARC monograph volume 128; the EU LVOC BREF 2017 has no acrolein chapter). The dataset's value is the part of scripts/acrolein_balance.py's reboiler duties that the reactor's own let-down steam does not cover (acrolein-1 DESIGN.md D-008, D-015)."
+  acrolein-specific-electricity:
+    title: Electricity per kg of acrolein
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity use per kg of acrolein found (searched 2026-12-12, as for acrolein-specific-lp-steam; the patents give laboratory rates and no compressor or pump power). The dataset's value is DWSIM's air compressor and recycle blower power and scripts/acrolein_balance.py's pumps (acrolein-1 DESIGN.md D-004, D-008, D-010)."
+
   asa-specific-salicylic-acid:
     title: Salicylic acid consumption per kg of acetylsalicylic acid (acetylation with acetic anhydride)
     unit: kg/kg
@@ -1071,6 +1102,17 @@ datasets:
         reference: mitsubishi-patents-aa-yield
       acrylic-acid-specific-lp-steam: {expression: feed:LPS / product:PRODUCT, per: product:PRODUCT}
       acrylic-acid-specific-hp-steam-export: {expression: product:STMX / product:PRODUCT, per: product:PRODUCT}
+  - process: acrolein-1
+    dataset: acrolein-by-propylene-partial-oxidation-60-kt-a-concept
+    conditions: {technology: "single-stage propylene oxidation with air, steam and recycled off-gas in a salt-cooled multitubular reactor whose HP steam, let down, heats the recovery's reboilers, acid quench to incineration, absorption in water, desorption and rectification to about 97 wt% acrolein; continuous, 60 kt/a", basis: "concept balance, US 5,821,390 A's conversion and selectivity, ASSUMED by-product split and recoveries after US 3,433,840 A and US 9,115,067 B1; gas section by DWSIM, recovery duties from pure-component data (DESIGN.md D-004 to D-012)"}
+    kpis:
+      # propylene (99.581 wt% of the feed) per kg of acrolein (97.1145 wt% of the product)
+      acrolein-specific-propylene:
+        expression: feed:C3F * 0.99581 / (product:ACRP * 0.971145)
+        per: product:ACRP
+        reference: dow-us4129600-acrolein-yield
+      acrolein-specific-lp-steam: {expression: feed:LPS / product:ACRP, per: product:ACRP}
+      acrolein-specific-electricity: {expression: feed:POWER / product:ACRP, per: product:ACRP}
   - process: acetylsalicylic-acid-1
     dataset: acetylsalicylic-acid-by-semi-batch-acetylation-of-salicylic-acid-with-acetic-anhydride-in-acetic-acid
     conditions: {technology: "salicylic acid in the recycled mother liquor with sulfuric acid, acetic anhydride dosed at 358 K, cooling crystallisation to 293 K, two alternating filter-dryers with an acetic acid reslurry wash, 60 % of the liquor recycled, the rest distilled directly at 15 kPa(a) (no second-crop reactor)", basis: "concept balance, the charge and solubility after US 2 731 492 A Example I, ASSUMED kinetics, filter and dryer data (DESIGN.md D-004 to D-009)"}

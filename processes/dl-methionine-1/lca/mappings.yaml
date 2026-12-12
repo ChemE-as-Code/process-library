@@ -3,14 +3,15 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
 # library `dataset`, the exchange's `chemical` slug or `atlas: false`.
 #
-# The methyl mercaptan (feed:MESHF) links the Atlas producer methanethiol-1.
+# The acrolein (feed:ACRF) links the Atlas producer acrolein-1 at its acrolein content, the
+# methyl mercaptan (feed:MESHF) the Atlas producer methanethiol-1.
 # What stays unmapped is a gap (lci/gaps.json) and marks this process preliminary (ADR 0026):
-# feed:ACRF (acrolein) has no library producer and no shared
-# entry; feed:HCNF (hydrogen cyanide) has no library producer that exports it (as
+# feed:HCNF (hydrogen cyanide) has no library producer that exports it (as
 # methyl-methacrylate-1); the off-gas, the
 # residue and the purge have no treatment entry yet (DESIGN.md D-014).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:ACRF": {dataset: {path: processes/acrolein-1/lca/dataset.yaml, product: "product:ACRP"}, content: {component: ACR, fraction: 0.971145}, source: "the Atlas producer acrolein-1 (propylene partial oxidation, concept), at its acrolein content: this exchange counts pure acrolein (D-003), acrolein-1's product is commercial-grade acrolein with 97.11 wt% acrolein (its stream S23; ACR 0.971145 in its dataset's composition), so the build links 1/0.971145 = 1.0297 kg of product per kg of acrolein (`content`, ADR 0043; acrolein-1 DESIGN.md D-014)"}
   "feed:MESHF": {dataset: {path: processes/methanethiol-1/lca/dataset.yaml, product: "product:MESH"}, source: "the Atlas producer methanethiol-1, liquid methyl mercaptan (about 99.8 wt%) from methanol and H2S over caesium tungstate, the mercaptan this feed takes (taken as pure, D-003); its transport is not counted"}
   "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia, the NH3 loop's make-up (D-005)"}
   "feed:CO2F": {use: carbon-dioxide-liquid, atlas: false, source: "merchant liquid CO2, the CO2 loop's make-up, a fossil industrial by-product (D-007, D-014); not the library's dense captured CO2 (carbon-capture-1, direct-air-capture-1), a different grade and supply"}
