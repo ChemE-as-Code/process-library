@@ -6,8 +6,10 @@
 # 2019 data (2022): the power mix of the smelters per IAI region, recorded in each market's
 # statistic note (single facts, cited). aluminium-1 takes the grid electricity of its site, not a
 # power source of its own, so the power mix cannot be linked as routes; it becomes a link with
-# the regional datasets (#1754). Only the IAI regions the markets schema names are encoded: the
-# world, China, Canada and Europe (West and Central).
+# the regional datasets (#1754). IAI regions are filed under the markets schema's codes with
+# their countries in statistic.area: Africa RAF, Asia without China RAS, the Gulf Cooperation
+# Council RME, North America RNA, Oceania OCE, South America RLA, Europe (West and Central) RER;
+# IAI's Russia and Eastern Europe has no code of its own and is not encoded.
 schema: cheme-as-code/markets/v1
 
 markets:
@@ -157,6 +159,244 @@ markets:
           url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
           locator: >-
             Table 2: 2019 power mix of primary aluminium smelting by IAI region (column EUR)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: RAF
+    layer: production-mix
+    title: Primary aluminium, production mix of Africa (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: "IAI's region Africa: the smelters of South Africa, Mozambique, Guinea and Egypt"
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 51 %, coal 49 %.
+        aluminium-1 is not specific to a power source: it takes the grid electricity of the site
+        (its D-010), so the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 51 %, coal 49 %), 100 %:
+            all of it supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 1 (the countries of each IAI region) and Table 2: 2019 power mix of primary
+            aluminium smelting by IAI region (column AFR)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: RAS
+    layer: production-mix
+    title: Primary aluminium, production mix of Asia (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: >-
+        IAI's region Asia (without China): the smelters of India, Kazakhstan and Türkiye; China is
+        its own IAI region and market
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 3 %, coal 97 %.
+        aluminium-1 is not specific to a power source: it takes the grid electricity of the site
+        (its D-010), so the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 3 %, coal 97 %), 100 %:
+            all of it supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 1 (the countries of each IAI region) and Table 2: 2019 power mix of primary
+            aluminium smelting by IAI region (column OAS)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: RME
+    layer: production-mix
+    title: Primary aluminium, production mix of the Middle East (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: >-
+        IAI's region Gulf Cooperation Council: the smelters of Bahrain, Oman, Qatar, Saudi Arabia
+        and the United Arab Emirates, filed under the Middle East
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: natural gas 100 %.
+        aluminium-1 is not specific to a power source: it takes the grid electricity of the site
+        (its D-010), so the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (natural gas 100 %), 100 %: all
+            of it supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 1 (the countries of each IAI region) and Table 2: 2019 power mix of primary
+            aluminium smelting by IAI region (column GCC)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: RNA
+    layer: production-mix
+    title: Primary aluminium, production mix of North America (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: "IAI's region North America: the smelters of Canada and the United States"
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 82 %, coal 14 %,
+        natural gas 1 %, nuclear 1 %, other renewable 2 %. aluminium-1 is not specific to a power
+        source: it takes the grid electricity of the site (its D-010), so the power mix is recorded
+        here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 82 %, coal 14 %, natural
+            gas 1 %, nuclear 1 %, other renewable 2 %), 100 %: all of it supplies Hall-Héroult
+            smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 1 (the countries of each IAI region) and Table 2: 2019 power mix of primary
+            aluminium smelting by IAI region (column NAM)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: OCE
+    layer: production-mix
+    title: Primary aluminium, production mix of Oceania (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: "IAI's region Oceania: the smelters of Australia and New Zealand"
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 30 %, coal 67 %,
+        natural gas 1 %, other renewable 3 %. aluminium-1 is not specific to a power source: it
+        takes the grid electricity of the site (its D-010), so the power mix is recorded here, not
+        linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 30 %, coal 67 %, natural
+            gas 1 %, other renewable 3 %), 101 % as printed (the table rounds; its total column says
+            100 %): all of it supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 1 (the countries of each IAI region) and Table 2: 2019 power mix of primary
+            aluminium smelting by IAI region (column OCA)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: RLA
+    layer: production-mix
+    title: Primary aluminium, production mix of Latin America (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: >-
+        IAI's region South America: the smelters of Argentina, Brazil, Jamaica, Guyana and
+        Venezuela, filed under Latin America
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 80 %, natural gas 20
+        %. aluminium-1 is not specific to a power source: it takes the grid electricity of the site
+        (its D-010), so the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 80 %, natural gas 20 %),
+            100 %: all of it supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 1 (the countries of each IAI region) and Table 2: 2019 power mix of primary
+            aluminium smelting by IAI region (column SAM)
           accessed: "2026-12-12"
     excluded:
       - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
