@@ -54,6 +54,28 @@ kpis:
       lifetime and loss rates per charge, not per unit of cold; US DOE FEMP and ASHRAE 90.1 tables
       give efficiencies only). The dataset's 1.73 g/MWh follows from its ASSUMED charge per kW and
       loss rates inside the IPCC/GHG Protocol ranges (utility-chiller DESIGN.md D-005).
+  ammonia-refrigeration-specific-electricity:
+    title: Electricity per kWh of cold of a water-cooled ammonia refrigeration plant below 6 degC (compressors and secondary-loop pump)
+    unit: kWh/kWh
+    no_open_reference: >-
+      No open source giving the full-load electricity of water-cooled ammonia ice-water or brine
+      plants at stated evaporating and condensing temperatures found (searched 2026-12-12: US DOE
+      FEMP's chiller guidance and minimum tables and ASHRAE 90.1 as FEMP tabulates it rate
+      chillers at AHRI 550/590's 44 degF chilled water only; a web search found no open
+      efficiency table of ammonia screw compressors or plants at brine levels). The datasets carry the ASHRAE 90.1 Path A
+      minimum's compressor efficiency onto their own ammonia cycles (DESIGN.md D-003 of
+      utility-ice-water, utility-brine-minus-15 and utility-brine-minus-30), so the value is a
+      calculation, not a check.
+  ammonia-refrigeration-specific-refrigerant-emission:
+    title: Ammonia emitted per MWh of cold of an ammonia refrigeration plant
+    unit: kg/MWh
+    no_open_reference: >-
+      No open source giving refrigerant emissions per unit of cold found (searched 2026-12-12, as
+      for chiller-specific-refrigerant-emission: the GHG Protocol HFC tool 1.0 and the IPCC good
+      practice defaults it tabulates give charge, lifetime and loss rates per charge for chillers
+      and for industrial refrigeration, not per unit of cold). The datasets' 0.69 and 1.95 g/MWh
+      follow from their ASSUMED charge per kW and loss rates inside those ranges (DESIGN.md D-005
+      of the three utilities).
   instrument-air-compressor-specific-power:
     title: Electricity per kg of humid intake air of an oil-free screw compressor package
     unit: kWh/kg
@@ -146,6 +168,36 @@ datasets:
         out_of_range_reason: "The dataset's 0.2038 kWh/kWh includes the chilled-water pump (0.0173 kWh/kWh), which the AHRI rating leaves out; the compressor alone is 0.1864 kWh/kWh, inside the range. It is also rated 0.67 K colder than AHRI's 44 degF chilled water (D-003)."
       chiller-specific-refrigerant-emission:
         expression: emission:R134A / product:cold * 1000
+        per: product:cold
+  - process: utility-ice-water
+    dataset: ammonia-chiller-ice-water-1c
+    conditions: {technology: "water-cooled single-stage ammonia chiller, open screw, 1000 kW, ice water 6/1 degC, cooling water 25/35 degC", basis: "concept balance: ASHRAE 90.1 Path A full-load minimum's efficiency on the ammonia cycle at -2/37 degC; ice-water pump 300 kPa (DESIGN.md D-003, D-004)"}
+    kpis:
+      ammonia-refrigeration-specific-electricity:
+        expression: feed:electricity / product:cold
+        per: product:cold
+      ammonia-refrigeration-specific-refrigerant-emission:
+        expression: emission:NH3 / product:cold * 1000
+        per: product:cold
+  - process: utility-brine-minus-15
+    dataset: ammonia-brine-chiller-brine-at-minus-15c
+    conditions: {technology: "water-cooled two-stage ammonia plant, open flash intercooler, two screws, 1000 kW, 40 wt% ethylene glycol brine -10/-15 degC, cooling water 25/35 degC", basis: "concept balance: ASHRAE 90.1 Path A full-load minimum's efficiency for each stage at -20/5.3/37 degC; brine pump 300 kPa (DESIGN.md D-003, D-004)"}
+    kpis:
+      ammonia-refrigeration-specific-electricity:
+        expression: feed:electricity / product:cold
+        per: product:cold
+      ammonia-refrigeration-specific-refrigerant-emission:
+        expression: emission:NH3 / product:cold * 1000
+        per: product:cold
+  - process: utility-brine-minus-30
+    dataset: ammonia-brine-chiller-brine-at-minus-30c
+    conditions: {technology: "water-cooled two-stage ammonia plant, open flash intercooler, two screws, 1000 kW, 55 wt% ethylene glycol brine -25/-30 degC, cooling water 25/35 degC", basis: "concept balance: ASHRAE 90.1 Path A full-load minimum's efficiency for each stage at -35/-4.3/37 degC; brine pump 300 kPa (DESIGN.md D-003, D-004)"}
+    kpis:
+      ammonia-refrigeration-specific-electricity:
+        expression: feed:electricity / product:cold
+        per: product:cold
+      ammonia-refrigeration-specific-refrigerant-emission:
+        expression: emission:NH3 / product:cold * 1000
         per: product:cold
   - process: utility-instrument-air
     dataset: instrument-air-8bara-dried

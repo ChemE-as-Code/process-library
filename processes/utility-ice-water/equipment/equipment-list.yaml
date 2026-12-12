@@ -1,0 +1,37 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties scripts/balance.py gives. Design pressures, temperatures and materials are not
+# set (basic engineering is out of scope, DESIGN.md D-008). All values ASSUMED unless a source is named.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Oil-injected screw compressor, ammonia, open drive, with oil separator and water-cooled oil cooler'
+    note: '231.3 kW electric input at full load, -2 degC evaporating / 37 degC condensing, 3.39 t/h of ammonia (D-003); capacity control by slide valve or speed (part load not modelled, L-6).'
+  - id: eq_e101
+    TagName: E-101
+    type: PlateHeatExchanger
+    EquipmentDescription: 'Flooded plate evaporator with surge drum: ammonia boiling, ice water 6 to 1 degC on the other side'
+    note: '1020.8 kW (the 1000 kW delivered plus the ice-water pump''s heat), 3 K approach to the leaving ice water (D-003, D-004).'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Water-cooled condenser (ammonia condensing in the shell, cooling water 25 to 35 degC in the tubes) with the compressor oil cooler'
+    note: '1252.1 kW, 2 K approach to the leaving cooling water; about 108 t/h of cooling water (D-003).'
+  - id: eq_d101
+    TagName: D-101
+    type: Vessel
+    EquipmentDescription: Liquid receiver with the charging connection; holds the charge during service
+    note: 'Charge of the circuit about 100 kg ammonia (0.10 kg/kW, ASSUMED, D-005); relief valves to a safe location outdoors (D-007).'
+  - id: eq_v101
+    TagName: V-101
+    type: ProcessEquipment
+    EquipmentDescription: Expansion valve (evaporator level control)
+    note: '1429 to 398 kPa(a), isenthalpic, vapour quality 0.15 at the outlet (D-003).'
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: Ice-water circulation pump (duty and standby)
+    note: '174.7 m3/h against 300 kPa, 20.8 kW at an efficiency of 0.70 (D-004); its energy stream E2 enters the evaporator step E101, where its heat is removed.'

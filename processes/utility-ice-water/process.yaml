@@ -1,0 +1,71 @@
+# Process Atlas manifest of a library utility (library ADR 0049). Schema:
+# schemas/process.schema.json (cheme-as-code/process/v1). A concept-stage Tier 2 entry:
+# flowsheet, balance solved by core, LCI generated from it (lca/dataset.yaml). plant.yaml stays
+# the engineering manifest.
+schema: cheme-as-code/process/v1
+id: utility-ice-water
+title: "Ice water at 1 degC from an ammonia chiller"
+summary: >-
+  Utility: cold as ice water at 1 degC (return 6 degC) from a water-cooled single-stage ammonia
+  (R-717) screw chiller, 1000 kW, condenser on cooling water at 25/35 degC. COP 4.41 from the
+  ASHRAE 90.1 Path A full-load minimum taken on the ammonia cycle; ammonia leakage, installation
+  and end-of-life losses counted as ammonia to air. Concept stage.
+description: |
+  The chiller delivers 1000 kW of cold to the site's consumers as ice water supplied at 1 degC
+  and returned at 6 degC: the level between utility-chiller's 6 degC chilled water and the brines
+  of utility-brine-minus-15 and utility-brine-minus-30 (library ADR 0049). Ammonia evaporates at
+  -2 degC in a flooded plate evaporator with a surge drum, is compressed by an oil-injected
+  open-drive screw compressor, condenses at 37 degC against cooling water at 25/35 degC from the
+  site's cooling tower (utility-cooling-tower) and returns through an expansion valve. An
+  ice-water pump inside the boundary circulates the loop; its work ends as heat in the ice water
+  and is removed by the evaporator.
+
+  The compressor's efficiency follows utility-chiller's method: the ASHRAE 90.1 minimum
+  full-load efficiency of a water-cooled positive-displacement chiller of 150 to 300 tons (0.628
+  kW/ton at AHRI 550/590 rating conditions, as US DOE FEMP tabulates it) applies to a chiller of
+  any refrigerant; on the ammonia cycle at the rating conditions it gives an overall compressor
+  efficiency of 0.745, carried to the design's temperatures. The refrigerant losses (100 kg
+  charge, 5 %/a leakage, installation and end-of-life losses annualised over 20 years, from the
+  IPCC good practice ranges for chillers) are replaced by make-up and leave as ammonia to air:
+  0.69 g per 1000 kWh of cold. All values are concept estimates; the cycle's states and duties
+  come from scripts/balance.py (CoolProp), core balances the refrigerant circuit. See DESIGN.md.
+families: [utilities]
+keywords: [utility, refrigeration, ice water, chilled water, chiller, ammonia, R-717, COP, refrigerant leakage, vapour compression]
+facets: {feedstock_basis: [electricity], unit_operations: [compression, heat-exchange], region: generic}
+# Honest claim: concept, the lowest level; the cycle is a script balance on a sourced full-load
+# efficiency (DESIGN.md L-1, L-2).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD of the refrigeration circuit with a closed mass balance (cheme validate,
+    propagate --check: the circuit torn at the suction gas, the make-up mixer and the lumped leak
+    split solved by core). The cycle's states, the compressor power from a sourced full-load
+    efficiency, the condenser duty and the ice-water pump come from scripts/balance.py (first law
+    closed). The preliminary gate-to-gate LCI is generated from the flowsheet; its electricity,
+    condenser heat, ammonia make-up and compressor oil link in the Atlas build, and the ammonia
+    lost is an emission to air. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3", note: "ammonia make-up replacing the losses, 0.69 g per 1000 kWh of cold (D-005)"}
+  outputs:
+    - {chemical: chilled-water, role: main-product, inventory_key: "product:cold", note: "kWh of cold delivered as ice water at 1 degC (return 6 degC)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:electricity", note: "252.1 kWh per 1000 kWh of cold: compressor 231.3, ice-water pump 20.8"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:heat-rejected", note: "1252.1 kWh of condenser and oil-cooler heat per 1000 kWh of cold, to cooling water at 25/35 degC"}
+basis:
+  capacity: "1000 kW of cold (284 tons of refrigeration); one hour of operation is the 1000 kWh basis of the dataset (ASSUMED size)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen), a site with a cooling-water system at 25/35 degC
+references:
+  - {title: "US DOE Federal Energy Management Program: Minimum Efficiency Requirements Tables for Heating and Cooling Product Categories (water-chilling packages, ASHRAE 90.1 Path A and Path B), document of 30 December 2022", url: "https://www.energy.gov/femp/articles/minimum-efficiency-requirements-tables-heating-and-cooling-product-categories"}
+  - {title: "World Resources Institute and WBCSD (2005) GHG Protocol HFC Tool, Version 1.0, Table 2 (default values from the IPCC Good Practice Guidance 2000)", url: "https://ghgprotocol.org/sites/default/files/hfc-cfc_1.pdf"}
+  - {title: "Gao, K. et al.: the reference equation of state of ammonia with an associating term, J. Phys. Chem. Ref. Data (CoolProp 8.0.0's equation of state for Ammonia, bibliography key Gao-JPCRD-2020)"}
+  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
+  - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+publication: {status: public, license: CC-BY-4.0}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-ice-water, access: public}

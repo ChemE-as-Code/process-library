@@ -1,0 +1,370 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# A water-cooled, two-stage ammonia (R-717) refrigeration plant with an open flash intercooler,
+# delivering 1000 kW of cold as glycol brine at -15 degC (return -10 degC), its condenser on
+# cooling water at 25/35 degC (utility-cooling-tower), DESIGN.md D-001 to D-005.
+# Where the values come from:
+# - cheme process propagate: the refrigerant flows and compositions downstream of the tear (the
+#   intercooler's content S3, its flow a design value), the intercooler's vapour/liquid split, the
+#   make-up mixer M101 and the leak split SP101;
+# - scripts/balance.py (run with `cheme run scripts/balance.py`, library ADR 0027): the
+#   circulating refrigerant of each stage, the intercooler's split, the make-up, the leak split and
+#   every duty, from the ammonia cycle (CoolProp 8.0.0) and the sourced full-load efficiency
+#   (D-003), given here as ASSUMED with the script as source;
+# - temperatures and pressures are the cycle's states at the design's evaporating (-20 degC),
+#   intermediate (5.3 degC) and condensing (37 degC) temperatures (D-003), from the script.
+# The brine and the cooling water cross the boundary as energy: the cold delivered (E3, the
+# product, a cold carrier at -15 degC) and the condenser heat (E4) (D-001, L-3).
+schema: cheme/process/v1
+kind: flowsheet
+title: "Ammonia brine chiller: brine at minus 15C"
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 1000 kW of cold as 40 wt% ethylene glycol brine supplied at -15 degC and returned at -10 degC, two-stage ammonia, condenser on cooling water 25/35 degC, full load, 8000 h/a (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: NH3, title: "Refrigerant ammonia (R-717) make-up (top-ups replacing the losses, D-005)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: electricity
+    title: Electric power (AC, grid)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k102, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+products:
+  - id: cold
+    title: "Cold delivered: glycol brine supplied at -15 degC, returned at -10 degC"
+    # the plant's product (lca/lca.yaml functional unit), a utility terminal so that it carries
+    # its level: core requires category utility for a terminal with utility: (D-001)
+    category: utility
+    utility: {kind: refrigerant, level: BR-15, supply_temperature: {value: 258.15, provenance: assumed, source: "D-002: brine supplied at -15 degC"}, return_temperature: {value: 263.15, provenance: assumed, source: "D-002: returned at -10 degC, ASSUMED"}}
+    ports: [{id: e101, direction: in, kind: energy}]
+  - id: heat-rejected
+    title: "Condenser and oil-cooler heat to cooling water, 25/35 degC (utility-cooling-tower)"
+    category: utility
+    utility: {kind: cooling_water, level: CW, supply_temperature: {value: 298.15, provenance: assumed, source: "D-001: utility-cooling-tower supplies 25 degC"}, return_temperature: {value: 308.15, provenance: assumed, source: "D-001: and takes it back at 35 degC"}}
+    ports: [{id: e102, direction: in, kind: energy}]
+  - {id: LEAK, title: "Ammonia lost to the atmosphere (leaks, installation and end of life, annualised, D-005)", category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: RC
+    title: Two-stage refrigeration circuit and brine pump
+    class: Cooling
+    ports:
+      - {id: makeup, direction: in}
+      - {id: leak, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: pump, direction: in, kind: energy}
+      - {id: cold, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  - id: E101
+    block: RC
+    title: Flooded shell-and-tube evaporator with surge drum (brine in the tubes)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pump, direction: in, kind: energy, delegates: pump}
+      - {id: cold, direction: out, kind: energy, delegates: cold}
+  - id: K101
+    block: RC
+    title: Low-stage (booster) oil-injected screw compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  # the open flash intercooler: the low-stage gas is bubbled through liquid at the intermediate
+  # pressure, the condensate is flashed into it; vapour to the high stage, liquid to the
+  # evaporator. Core carries its mass only: a mixer and a split whose vapour fraction is the
+  # script's (D-003, L-4)
+  - id: M102
+    block: RC
+    title: "Open flash intercooler: low-stage gas and flashed condensate in"
+    class: Mixing
+    links: [{target: equipment, ref: D-102}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: liq, direction: in}
+      - {id: out, direction: out}
+  - id: SP102
+    block: RC
+    title: "Open flash intercooler: saturated vapour to the high stage, saturated liquid to the evaporator"
+    class: SplittingMaterial
+    split: {vap: 0.56076042}
+    links: [{target: equipment, ref: D-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out}
+  - id: K102
+    block: RC
+    title: High-stage oil-injected screw compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  - id: E102
+    block: RC
+    title: Condenser and oil coolers (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # the receiver takes the make-up; the leak is lumped at one point of the circuit (D-005, L-4)
+  - id: M101
+    block: RC
+    title: High-pressure liquid receiver (charging connection for the make-up)
+    class: Mixing
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: liq, direction: in}
+      - {id: mk, direction: in, delegates: makeup}
+      - {id: out, direction: out}
+  - id: SP101
+    block: RC
+    title: "Refrigerant losses, lumped (leaks from joints, seals and service, annualised)"
+    class: SplittingMaterial
+    split: {leak: 5.023248e-07}
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: circ, direction: out}
+      - {id: leak, direction: out, delegates: leak}
+  - id: V102
+    block: RC
+    title: Expansion valve, condensate into the intercooler (intercooler level control)
+    class: RegulatingFlow
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V101
+    block: RC
+    title: Expansion valve, intercooler liquid into the evaporator (evaporator level control)
+    class: RegulatingFlow
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+
+tears:
+  - stream: S3
+    initial: {flow: 6922.7, unit: kg/h, basis: mass_fraction, composition: {NH3: 1.0}}
+
+streams:
+  - id: S1
+    title: Low-stage suction gas (saturated vapour)
+    from: E101.out
+    to: K101.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 253.15, provenance: assumed, source: "D-003: evaporating at -20 degC, 5 K below the -15 degC brine leaving (ASSUMED approach)"}
+        pressure: {value: 190.026, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at -20 degC (CoolProp 8.0.0)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: saturated vapour from the surge drum, no superheat (ASSUMED)"}
+        flow: {value: 3040.72, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: 50ddbd10d91e0306}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S13', fingerprint: 50ddbd10d91e0306}
+  - id: S2
+    title: Low-stage discharge gas
+    from: K101.out
+    to: M102.gas
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 338.849, provenance: assumed, source: "scripts/balance.py: at the intermediate pressure with the low stage's whole electric input in the gas; in the plant part of it leaves with the injected oil to the oil cooler (D-003)"}
+        pressure: {value: 521.137, provenance: assumed, source: "scripts/balance.py: the geometric mean of the evaporating and condensing pressures, equal stage pressure ratios of 2.74 (D-003)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: superheated vapour"}
+        flow: {value: 3040.72, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: d0e863e4396041fd}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: d0e863e4396041fd}
+  - id: S3
+    title: "Intercooler content (the tear: low-stage gas and flashed condensate mixed)"
+    from: M102.out
+    to: SP102.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 278.45, provenance: assumed, source: "scripts/balance.py: saturation at the intermediate pressure, 5.3 degC"}
+        pressure: {value: 521.137, provenance: assumed, source: "scripts/balance.py: the intermediate pressure (D-003)"}
+        phase: {value: two-phase, provenance: assumed, source: "D-003: the intercooler holds saturated liquid and vapour"}
+        flow: {value: 6922.7, provenance: assumed, source: "scripts/balance.py: the low stage's 3040.7 kg/h (evaporator duty 1024.41 kW over h1 - h7) plus the high stage's 3881.9 kg/h (the intercooler's energy balance) (D-003)"}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle M102 from S11 S2 (tear, wegstein)', fingerprint: d94e67205c71b43c}
+  - id: S4
+    title: High-stage suction gas (saturated vapour)
+    from: SP102.vap
+    to: K102.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 278.45, provenance: assumed, source: "D-003: saturated vapour at 5.3 degC"}
+        pressure: {value: 521.137, provenance: assumed, source: "scripts/balance.py: the intermediate pressure"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        flow: {value: 3881.98, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: 024fb5f24f6bf61f}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: c46639c245e8f1d8}
+  - id: S5
+    title: High-stage discharge gas
+    from: K102.out
+    to: E102.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 368.412, provenance: assumed, source: "scripts/balance.py: at the condensing pressure with the high stage's whole electric input in the gas; in the plant part of it leaves with the injected oil to the oil cooler, lumped with E-102 (D-003)"}
+        pressure: {value: 1429.194, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at 37 degC (CoolProp 8.0.0)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003: superheated vapour"}
+        flow: {value: 3881.98, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S4', fingerprint: f107bfc215009b87}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S4', fingerprint: f107bfc215009b87}
+  - id: S6
+    title: Condensed refrigerant (saturated liquid)
+    from: E102.out
+    to: M101.liq
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "D-003: condensing at 37 degC, 2 K above the 35 degC cooling water leaving (ASSUMED approach); no subcooling (ASSUMED)"}
+        pressure: {value: 1429.194, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at 37 degC"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 3881.98, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: b26ab6b8678a03f0}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S5', fingerprint: b26ab6b8678a03f0}
+  - id: S7
+    title: Ammonia make-up
+    from: NH3.out
+    to: M101.mk
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005: from a cylinder at ambient temperature"}
+        pressure: {value: 1429.194, provenance: assumed, source: "D-005: charged into the receiver"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 0.00195, provenance: assumed, source: "scripts/balance.py: 15.6 kg/a of losses replaced (200 kg charge x (7 %/a leakage + 1 % at installation and 15 % at end of life over 20 a)) over 8000 h/a (D-005)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005: anhydrous refrigerant-grade ammonia"}
+  - id: S9
+    title: Liquid from the receiver
+    from: M101.out
+    to: SP101.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 1429.194, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 3881.98, provenance: calculated, source: 'cheme process propagate: mixer M101 from S6 S7', fingerprint: 8bac8ff2ead98a55}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S6 S7', fingerprint: b3dcb72d8d38fcbe}
+  - id: S10
+    title: Liquid to the intercooler's expansion valve
+    from: SP101.circ
+    to: V102.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 310.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 1429.194, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 3881.98, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9 S8', fingerprint: 6b102b4eb88ad3fa}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: e7c84657680ed946}
+  - id: S11
+    title: Condensate flashed into the intercooler
+    from: V102.out
+    to: M102.liq
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 278.45, provenance: assumed, source: "D-003: isenthalpic expansion to 5.3 degC"}
+        pressure: {value: 521.137, provenance: assumed, source: "scripts/balance.py: the intermediate pressure"}
+        phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: vapour quality 0.122 after the valve"}
+        flow: {value: 3881.98, provenance: calculated, source: 'cheme process propagate: pass-through V102 from S10', fingerprint: 7bc2214f2690e5a7}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through V102 from S10', fingerprint: 7bc2214f2690e5a7}
+  - id: S12
+    title: Intercooler liquid (saturated) to the evaporator's expansion valve
+    from: SP102.liq
+    to: V101.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 278.45, provenance: assumed, source: "D-003: saturated liquid at 5.3 degC"}
+        pressure: {value: 521.137, provenance: assumed, source: "scripts/balance.py: the intermediate pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 3040.72, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3 S4', fingerprint: b8af235d8e191931}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S3', fingerprint: c46639c245e8f1d8}
+  - id: S13
+    title: Expanded refrigerant to the evaporator
+    from: V101.out
+    to: E101.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 253.15, provenance: assumed, source: "D-003: isenthalpic expansion to -20 degC"}
+        pressure: {value: 190.026, provenance: assumed, source: "scripts/balance.py: ammonia saturation pressure at -20 degC"}
+        phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: vapour quality 0.087 after the valve"}
+        flow: {value: 3040.72, provenance: calculated, source: 'cheme process propagate: pass-through V101 from S12', fingerprint: 1e48f9730b6e4679}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through V101 from S12', fingerprint: 1e48f9730b6e4679}
+  - id: S8
+    title: Ammonia lost to the atmosphere
+    from: SP101.leak
+    to: LEAK.in
+    template: refrigerant
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005: released as gas at ambient temperature"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 0.00195001, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: e9b149aa06b3d536}
+        composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S9', fingerprint: e7c84657680ed946}
+  # Energy streams (D-003, D-004): duties from scripts/balance.py
+  - id: E1
+    title: Low-stage compressor power
+    kind: energy
+    from: electricity.k101
+    to: K101.power
+    state:
+      design:
+        duty: {value: 152.659, provenance: assumed, source: "scripts/balance.py: isentropic work from -20 degC to the intermediate pressure over the overall efficiency 0.7449, which gives 0.628 kW/ton (SRC-2, ASHRAE 90.1 Path A full-load minimum) on the ammonia cycle at AHRI 550/590 conditions (D-003)"}
+  - id: E5
+    title: High-stage compressor power
+    kind: energy
+    from: electricity.k102
+    to: K102.power
+    state:
+      design:
+        duty: {value: 205.102, provenance: assumed, source: "scripts/balance.py: isentropic work from the intermediate pressure to 37 degC condensing over the same overall efficiency 0.7449 (D-003)"}
+  - id: E2
+    title: "Brine pump power (its work ends as heat in the brine, removed in E-101)"
+    kind: energy
+    from: electricity.p201
+    to: E101.pump
+    state:
+      design:
+        duty: {value: 24.413, provenance: assumed, source: "scripts/balance.py: 205.1 m3/h of 40 wt% ethylene glycol brine (5 K range; heat capacity 3.38 kJ/(kg K) and density 1065 kg/m3 at -12.5 degC from CoolProp's incompressible-fluid model MEG) against 300 kPa, pump and motor efficiency 0.70, ASSUMED (D-004)"}
+  - id: E3
+    title: "Cold delivered to the consumers (the product)"
+    kind: energy
+    from: E101.cold
+    to: cold.e101
+    state:
+      design:
+        duty: {value: 1000.0, provenance: assumed, source: "D-002: 1000 kW of cold, ASSUMED plant size (one hour of operation is the 1000 kWh functional unit)"}
+  - id: E4
+    title: Condenser and oil-cooler heat to cooling water
+    kind: energy
+    from: E102.cw
+    to: heat-rejected.e102
+    state:
+      design:
+        duty: {value: 1382.174, provenance: assumed, source: "scripts/balance.py: the evaporator duty (1024.41 kW) plus both compressors' electric input (357.76 kW), first law (D-003)"}
+layout: {bfd: {}, pfd: {}}
