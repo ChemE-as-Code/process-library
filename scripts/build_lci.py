@@ -4005,7 +4005,8 @@ def main(argv: list[str] | None = None) -> int:
         markets = len(index.get("markets", []))
         print(f"lci: {count} activit{'y' if count == 1 else 'ies'} from {len(index['processes'])} process(es), {markets} market(s) -> {args.out / 'lci'}")
         if report.gaps:
-            print(f"lci: {len(report.gaps)} mapping gap(s) in {len(index['gaps'])} preliminary process(es), exported unlinked -> {args.out / 'lci' / 'gaps.json'}")
+            what = "gap(s), mapping and open," if args.background else "mapping gap(s)"
+            print(f"lci: {len(report.gaps)} {what} in {len(index['gaps'])} preliminary process(es), exported unlinked -> {args.out / 'lci' / 'gaps.json'}")
         if args.background:
             missing = ", ".join(f"{tid} ({n})" for tid, n in sorted(report.open_missing.items()))
             mapping = sum(1 for g in report.gaps if g["link"] != "open")
